@@ -1,3 +1,4 @@
+// Source by chat 2r-lanes0709-esk (esk), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 #include "D2Assert.h"
 struct Game {char pad[0x106];unsigned char version;};
 struct Object {char pad[0x2e0];Game* game;unsigned char current;unsigned char previous;};

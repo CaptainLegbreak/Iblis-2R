@@ -1,3 +1,4 @@
+// Source by chat 2r-mkh0 (esk), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 #include "D2Assert.h"
 // Complete primary MonsterTbls2014 SuperUniques adapted to current52B schema/postpass; actual32B Field/40Bcallback/24B row-vector source. All actual asserts retained.
 using Size=unsigned long long;
@@ -24,8 +25,8 @@ struct D2DataTablesSlotStrc{Tables*table;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
 // iblis: differs actual overlay/sound fields, identical16B dataset slots.
 __forceinline void FreeVector(D2VectorStrc*v){if(!(v->nCapacity&0x8000000000000000)){void*memory=v->pData;auto a=sub_0000000140BB4BD0();a->pVtbl->Free(a,memory);v->pData=nullptr;}}
-void* sub_00000001407D2ED0(); // 0x00000001407D2ED0
-int ParseString(void*,char*,int*,int); // 0x000000014023D9F0
+void* CreateLinker(); // 0x00000001407D2ED0
+unsigned short ParseString(char const*);   // 0x000000014023D9F0
 void sub_00000001402BD020(D2VectorStrc*,Size); // 0x00000001402BD020
 // iblis: differs same proven52B record vector resize; first24B fields/count ABI identical to matched Array.
 // 0x00000001402B4310
@@ -58,7 +59,7 @@ void DATATBLS_LoadSuperUniquesTxt(unsigned char version){
 { "TC(H) Desecrated",22,0,48,(char*)table+0xDA8 },
 { "end",0,0,0,nullptr }
  };
- table->uniqueLink=sub_00000001407D2ED0();
+ table->uniqueLink=CreateLinker();
  D2VectorStrc*target;
  {
   D2VectorStrc rows;Callback callback(g_000000014172A538,&rows);

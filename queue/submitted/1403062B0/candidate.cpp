@@ -1,3 +1,4 @@
+// Source by chat 2r-mkh0 (esk), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 #include "D2Assert.h"
 // Complete primary OutJung.cpp BuildKurast and inlined Bazaar/SpawnEx fixed-picked work.
 // Current ordinary caller binds dataset+Level; modern five-slot SpawnPreset backend fixes flags15 internally.
