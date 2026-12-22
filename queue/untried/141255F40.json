@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:15:54Z",
+  "reason": "same family as 0x141235630/0x1412315C0: a C-style vtable struct with the slot read into a local gives the original's call r10, but the early &reply argument store stays unsolved"
+ }
+]
