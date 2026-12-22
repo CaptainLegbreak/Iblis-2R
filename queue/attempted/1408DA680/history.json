@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:34:48Z",
+  "released": "2026-12-22 06:41:08Z",
+  "reason": "253/255: render pass setup through the context at device+0x20 (slots 0x238, 0x290, 0x298, 0x2F0, declared with filler slots in candidate.cpp). Everything matches but the 20-byte state descriptor passed to slot 0x2F0: the original writes it before the call to 0x1408FDF10 as dword 3 at +0, qword 1 at +4, qword 0 (from a zero register) at +0xC; ours folds it into one 16-byte constant plus a dword. Tried 5 ints, field-by-field before the call, pack(4) with long long / pointer members.",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_00000001408DA680: ours is 253 bytes, the original is 255",
+  "best": true
+ }
+]
