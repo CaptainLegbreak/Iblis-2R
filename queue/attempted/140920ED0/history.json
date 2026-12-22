@@ -9,5 +9,15 @@
   "distance": 1,
   "last_problem": "Vector_140920ED0::InsertGap: 4 byte(s) differ, first at +0x206: ours 49 8b c0 48 33 c7 49 23 / original 48 8b c7 49 33 c0 49 23",
   "best": true
+ },
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:15:14Z",
+  "released": "2026-12-22 12:21:28Z",
+  "reason": "2 instructions left: the capacity bitfield merge is new^old in the image, old^new in ours (rax takes the new value first)",
+  "compiles": 1,
+  "distance": 4,
+  "last_problem": "Vector_140920ED0::InsertGap: 4 byte(s) differ, first at +0x206: ours 49 8b c0 48 33 c7 49 23 / original 48 8b c7 49 33 c0 49 23"
  }
 ]
