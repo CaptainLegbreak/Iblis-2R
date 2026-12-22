@@ -1,21 +1,3 @@
-
-## 2r-5d28 (claude), 2026-12-22 04:34:05Z
-
-# 1411168E0
-
-Best draft below: right size (427), right registers, vtables equal. Two scheduling differences remain in the
-inlined callable constructor:
-1. retail loads the owner `mov rcx,[rsp+0x20]` before `lea rax / mov [rbx],rax` (base vptr); ours after `lea rdx,[rsp+0x28]`.
-2. retail writes the lambda message's vptr `mov [rsp+0x28],rbp; lea rcx,[rsp+0x48]` before the derived vptr store `mov [rbx],rax`; ours after.
-
-Both mean that retail's compiler knew the heap block cannot alias the lambda temporary, i.e. that MergeFrom 0x141245D20,
-0x140724520 and ~UnknownFieldSet 0x140A7CCF0 do not keep the pointer they get. Giving any one of them a visible
-non-capturing body did not move the stores and MergeFrom's body changes the register saves (IPRA, 438 bytes).
-Tried without effect: __restrict, __declspec(restrict) inline allocator, volatile or plain vptr members,
-noinline real bodies, c++17, temporary passed straight to the push (430 bytes, rbp frame).
-The other six of the family should show the same two differences.
-
-```cpp
 // 0x00000001411168E0  registers a friends listener callback: binds the owner and a message copy, queues it under the lock
 #include "D2R/Allocator.h"
 #include "google/protobuf/message.h"
@@ -26,7 +8,7 @@ class UnknownFieldSet
 {
 public:
     inline UnknownFieldSet() : fields_(NULL) {}
-    ~UnknownFieldSet();   // 0x0000000140A7CCF0
+    __declspec(noalias) ~UnknownFieldSet();   // 0x0000000140A7CCF0
 
 private:
     void* fields_;
@@ -48,7 +30,7 @@ Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0*, Storage_1400781C0*);
 struct Array_C2D740;
 void sub_0000000140C2D740(Array_C2D740*, unsigned long long);   // 0x0000000140C2D740
 struct Array_140724520;
-void sub_0000000140724520(Array_140724520*);   // 0x0000000140724520
+__declspec(noalias) void sub_0000000140724520(Array_140724520*);   // 0x0000000140724520
 
 
 struct Array_140724520
@@ -62,48 +44,45 @@ struct Array_140724520
     ~Array_140724520() { sub_0000000140724520(this); }
 };
 
-class Message_0000000141245D20 : public ::google::protobuf::Message
+// The typed MergeFrom, under the name its own unit gives the message.
+struct Message_0000000141245D20
 {
-public:
-    Message_0000000141245D20() { SharedCtor(); }
-    Message_0000000141245D20(const Message_0000000141245D20& from) { SharedCtor(); MergeFrom(from); }
-    ~Message_0000000141245D20() {}
+    // noalias (here and on the two destructors' callees) is non-original: the link saw that none of them keeps its argument.
+    __declspec(noalias) void MergeFrom(const Message_0000000141245D20& from);   // 0x0000000141245D20
+};
 
-    ::google::protobuf::Message* New() const;                                                  // 0x00000001412458B0
-    void Clear();                                                                              // 0x00000001411B2570
-    bool IsInitialized() const;                                                                // 0x00000001400A8580
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);         // 0x0000000141245930
-    int ByteSize() const;                                                                      // 0x0000000141245B10
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;    // 0x00000001411B2730
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;   // 0x0000000141245A70
-    int GetCachedSize() const;                                                                 // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);                                    // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);                                   // 0x0000000141245BE0
-    void MergeFrom(const Message_0000000141245D20& from);                                      // 0x0000000141245D20
-    ::google::protobuf::Metadata GetMetadata() const;                                          // 0x0000000141245E90
+extern void* g_00000001417E5080[];   // 0x00000001417E5080
 
-private:
-    void SetCachedSize(int size) const;                                                        // 0x0000000140712760
+struct FriendMessage_1411168E0
+{
+    void** pVtbl;                                          // 0x00
+    ::google::protobuf::UnknownFieldSet tUnknown;           // 0x08
+    unsigned int nHasBits;                                  // 0x10
+    int nCachedSize;                                        // 0x14
+    unsigned long long nField1;                             // 0x18
+    Array_140724520 tField2;                                // 0x20
+
+    FriendMessage_1411168E0() : pVtbl(g_00000001417E5080) { SharedCtor(); }
+    FriendMessage_1411168E0(const FriendMessage_1411168E0& from) : pVtbl(g_00000001417E5080)
+    {
+        SharedCtor();
+        ((Message_0000000141245D20*)this)->MergeFrom((const Message_0000000141245D20&)from);
+    }
+    ~FriendMessage_1411168E0() { pVtbl = g_00000001417E5080; }
     void SharedCtor()
     {
-        _cached_size_ = 0;
-        field1_ = 0;
-        ::memset(_has_bits_, 0, sizeof(_has_bits_));
+        nCachedSize = 0;
+        nField1 = 0;
+        nHasBits = 0;
     }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;   // 0x08
-    ::google::protobuf::uint32 _has_bits_[1];               // 0x10
-    mutable int _cached_size_;                              // 0x14
-    ::google::protobuf::uint64 field1_;                     // 0x18
-    Array_140724520 field2_;                                // 0x20
 };
 
 struct Lambda_1411168E0
 {
     void* pOwner;                           // 0x00
-    Message_0000000141245D20 tMessage;      // 0x08
+    FriendMessage_1411168E0 tMessage;      // 0x08
 
-    Lambda_1411168E0(void* p, const Message_0000000141245D20& m) : pOwner(p), tMessage(m) {}
+    Lambda_1411168E0(void* p, const FriendMessage_1411168E0& m) : pOwner(p), tMessage(m) {}
 };
 
 // Slot 0 stands for the compiler's deleting destructor.
@@ -180,7 +159,7 @@ struct Owner_1411168E0
     char prefix[0x3B8];
     _RTL_SRWLOCK lock;                      // 0x3B8
     Array_134D420 array;                    // 0x3C0
-    void sub_00000001411168E0(void* pUnused, const Message_0000000141245D20& tMessage);
+    void sub_00000001411168E0(void* pUnused, const FriendMessage_1411168E0& tMessage);
     __forceinline void Post(const Callback& v)
     {
         AcquireSRWLockExclusive(&lock);
@@ -191,9 +170,8 @@ struct Owner_1411168E0
 
 // Queues a callback that holds the owner and a copy of the message.
 // 0x00000001411168E0
-void Owner_1411168E0::sub_00000001411168E0(void* pUnused, const Message_0000000141245D20& tMessage)
+void Owner_1411168E0::sub_00000001411168E0(void* pUnused, const FriendMessage_1411168E0& tMessage)
 {
     Callback tCallback(Lambda_1411168E0(this, tMessage));
     Post(tCallback);
 }
-```
