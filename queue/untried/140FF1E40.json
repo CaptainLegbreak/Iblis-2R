@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 11:30:08Z",
+  "reason": "twin of 0x140F97D20 (same constructor shape: member vtable, tick-handler registration under spin lock); see its notes for the store-scheduling issue at the top"
+ }
+]
