@@ -16,5 +16,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:57:38Z",
   "reason": "not compiled: SSE intrinsic family"
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 06:05:21Z",
+  "reason": "Hand-written assembly, not compiler output: frame through rbp with every argument stored to its home slot, then an unrolled 16x16 byte block copy with movdqu/movdqa (looks like libvpx's or a codec's yasm copy routine). Probably third-party: a candidate for lane 2 to mark."
  }
 ]
