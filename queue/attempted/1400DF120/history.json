@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:08:47Z",
+  "released": "2026-12-22 12:12:45Z",
+  "reason": "erase size recomputed from the count in the original (ours reuses the loop end); rest matches, see NOTES.md",
+  "compiles": 11,
+  "distance": 1013,
+  "last_problem": "sub_00000001400DF120: ours is 397 bytes, the original is 383",
+  "best": true
+ }
+]
