@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014060E9A0",
+ "target": "Vector_000000014060EAC0::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::J$03::?$_Atomic_integral::fetch_add, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, WeakPtr_14060EAC0::WeakPtr_14060EAC0, WeakPtr_14060EAC0::~WeakPtr_14060EAC0, Entry_14060EAC0::Entry_14060EAC0, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014060E9A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "942ebb1e36e52a012bec0e6c2782bd42b6087e57cb9fe2e0895a97008f30539f",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:49:46",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
