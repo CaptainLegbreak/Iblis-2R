@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EE3940",
+ "target": "sub_0000000140EE3940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): State_140EE45E0::Reset"
+ ],
+ "functions_verified": [
+  "0x0000000140EE3940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4af5a288460d7b20d028341cc9e862434d0360f9489276f0b12a8ff717425085",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:19:18",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:45:34Z",
+   "released": "2026-12-22 06:53:47Z",
+   "reason": "210/216. Item picker setup: Reset() (or 0x140EE45E0(this, true) when +0x88 is 0), copy the item span to +0x38, total the items' weights (+4) into +0x48 and OR in whether any item's +0x5C differs from g_141D38140 (+0x60), then 0x140EE3A20; on failure Reset() and false, else total > 0. Left: the original re-reads the item array pointer (+0x38) and g_141D38140 on every pass and indexes by a byte offset; ours keeps both in registers and walks a pointer. Tried unsigned char flag, explicit or, n88 read into a local.",
+   "compiles": 5,
+   "distance": 1006,
+   "last_problem": "sub_0000000140EE3940: ours is 210 bytes, the original is 216",
+   "best": true
+  }
+ ]
+}
