@@ -71,6 +71,8 @@ if __name__=='__main__':
     R.sort(key=lambda r:(r[0],abs(r[1]-SZ) if isinstance(r[1],int) else 9999))
     print('variants %d of %d, orig %d B %d insns'%(len(R),total,SZ,len(ORIG)))
     for r in R[:12]: print(r)
+    if R[0][0]==9999:
+        ok,out=compile_unit([os.path.join(p,f) for p,_,fs in os.walk(D) for f in fs if f=='v0.cpp'][0],os.path.join(D,'x.obj')); print('first compile error:',out[-900:])
     best=R[0]; shutil.copy([os.path.join(p,f) for p,_,fs in os.walk(D) for f in fs if f=='v%d.cpp'%best[2]][0],os.path.join(TMP,VA+'.best.cpp'))
     # marginal effect of each choice
     for q,cn in enumerate(CH):

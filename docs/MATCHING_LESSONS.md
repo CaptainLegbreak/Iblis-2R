@@ -1872,6 +1872,22 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
   at an 8-aligned slot in the original, which also turns our `movdqa` into its `movdqu`.
 - **contrib/vary.py** compiles every combination of the choices in a template (`{{a||b}}`), about 40 a second, and ranks
   them by differing instructions: 500 to 700 shapes in under 20 seconds. It found the lesson above.
+- **Only the stack slots' order is wrong** (bytes and size equal but for rbp/rsp offsets). What moved slots, in the order to try:
+  1. Declare the object where it lives and hand it **by reference to a `__forceinline` helper** that holds the rest of the
+     body (`{ String t; Accept(pCommand, t, ...); }`). The helper's own temporaries then come below it. Fixed 0x140C5C0F0,
+     where the types, the scopes and the order of declaration changed nothing.
+  2. Move one branch's body, with its temporaries, into a helper of its own, or leave early with `return` where there is
+     an if/else (0x141114F60).
+  3. An inner `{ }` round a job's Function, so that it shares its slot with an inlined helper's temporary.
+  4. Under /GS the structs with a non-pointer array member (`unsigned has_bits[1]`, `u64 aInline[4]`) go above those
+     without one; `void* a[4]` and plain members don't count. A capture on the stack may need to be a scalars-only twin of
+     the one the job stores (0x141109920, 0x141114F60).
+- **`// iblis: std:c++17`** evaluates the object of a member call before its arguments: it fixes a vtable store that ours
+  puts above a getter's call (0x140C408A0). For a plain call, name the getter's result first and index after it.
+- **`*p ? strlen(p) : 0` on a literal** that the image still tests (`movzx; neg; sbb; and`): read it through
+  `*(const volatile char*)p` in the view's constructor (0x140C408A0, 0x140C5C0F0).
+- **A real virtual class against a marked `g_` vtable global**: the vptr stores are scheduled differently. If only that store
+  is out of place, write the class with its virtual functions (0x140C408A0).
 
 ## A hash map's range handed to a by-value loop (2r-5fe7, 2026-12-22)
 
