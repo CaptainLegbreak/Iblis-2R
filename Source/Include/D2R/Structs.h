@@ -7718,6 +7718,7 @@ struct Function_14094EFA0;
 struct Function_1409541D0;
 struct Function_1409C9340;
 struct Function_140B1B230;
+struct Function_140C78D40;
 struct Function_140C81080;
 struct Function_140CC8590;
 struct Function_140D10B40;
@@ -8252,6 +8253,7 @@ struct Handler_1414FC7F0;
 struct Handler_1414FC910;
 struct Handler_141500E50;
 struct Handler_141500F60;
+struct Handlers_140C78D40;
 struct Handlers_1413586F0;
 struct Handles_14095BA40;
 struct Handles_1409809B0;
@@ -14915,6 +14917,7 @@ struct Object_140C712D0;
 struct Object_140C72040;
 struct Object_140C73A00;
 struct Object_140C774B0;
+struct Object_140C78D40;
 struct Object_140C79550;
 struct Object_140C81080;
 struct Object_140C82B70;
@@ -78594,6 +78597,11 @@ struct Function_140B1B230
     char _unk0x00[0x8];                           // size only, from 0x0000000140B1B230
 };
 
+struct Function_140C78D40
+{
+    unsigned long long aWords[5];                    // +0x00  0x0000000140C78D40
+};
+
 struct Function_140C81080
 {
     char _unk0x00[0x10];                           // size only, from 0x0000000140C81080
@@ -81696,6 +81704,21 @@ struct Handler_141500F60
 {
     void* pVtbl;                                     // +0x00  0x0000000141500F60
     Owner_141500F60* pOwner;                         // +0x08  0x0000000141500F60
+};
+
+struct Handlers_140C78D40
+{
+    Function_140C78D40 t00;                          // +0x00  0x0000000140C78D40
+    Function_140C78D40 t28;                          // +0x28  0x0000000140C78D40
+    Function_140C78D40 t50;                          // +0x50  0x0000000140C78D40
+    Function_140C78D40 t78;                          // +0x78  0x0000000140C78D40
+    Function_140C78D40 tA0;                          // +0xA0  0x0000000140C78D40
+    Function_140C78D40 tC8;                          // +0xC8  0x0000000140C78D40
+    Function_140C78D40 tF0;                          // +0xF0  0x0000000140C78D40
+    Function_140C78D40 t118;                         // +0x118  0x0000000140C78D40
+    Function_140C78D40 t140;                         // +0x140  0x0000000140C78D40
+    Function_140C78D40 t168;                         // +0x168  0x0000000140C78D40
+    Function_140C78D40 t190;                         // +0x190  0x0000000140C78D40
 };
 
 struct Handlers_1413586F0
@@ -128668,6 +128691,12 @@ struct Object_140C774B0
     const void* pVtbl;                               // +0x00  0x0000000140C774B0
     char _unk0x08[0x28];
     char tMember[0x08];                              // +0x30  0x0000000140C774B0
+};
+
+struct Object_140C78D40
+{
+    char _unk0x00[0x18];
+    Handlers_140C78D40 tHandlers;                    // +0x18  0x0000000140C78D40
 };
 
 struct Object_140C79550

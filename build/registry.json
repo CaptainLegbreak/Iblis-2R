@@ -43695,7 +43695,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 315 unit(s)",
+"source": "declarations in 316 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_0000000141E14C40[4];"
 },
 "0x0000000141E14C70": {
@@ -117790,9 +117790,9 @@
 },
 "0x0000000140378EF0": {
 "name": "sub_0000000140378EF0",
-"proto": "void(Game_14041B130*,void(*)(Game_14041B130*,Unit_14041B130*,Unit_14041B130*),Unit_14041B130*)",
-"source": "declarations in 10 unit(s)",
-"text": "void sub_0000000140378EF0(Game_14041B130*,void(*)(Game_14041B130*,Unit_14041B130*,Unit_14041B130*),Unit_14041B130*);"
+"proto": "void(D2GameStrc*,void(*)(D2GameStrc*,D2UnitStrc*,void*),void*)",
+"source": "definition in 0x0000000140378EF0",
+"text": "void sub_0000000140378EF0(D2GameStrc* pGame, PLAYERCALLBACK pfnCallback, void* pArg);"
 },
 "0x00000001403790D0": {
 "name": "sub_00000001403790D0",
@@ -205267,6 +205267,12 @@
 "proto": "void*(void*,unsigned int)",
 "source": "definition in 0x0000000140C78CC0",
 "text": "void* sub_0000000140C78CC0(void* pObject, unsigned int nFlags);"
+},
+"0x0000000140C78D40": {
+"name": "sub_0000000140C78D40",
+"proto": "void(Object_140C78D40*,Handlers_140C78D40*)",
+"source": "definition in 0x0000000140C78D40",
+"text": "void sub_0000000140C78D40(Object_140C78D40* pObject, Handlers_140C78D40* pNew);"
 },
 "0x0000000140C78EF0": {
 "name": "sub_0000000140C78EF0",
