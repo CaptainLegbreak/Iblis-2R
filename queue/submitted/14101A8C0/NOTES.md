@@ -1,6 +1,3 @@
-
-## 2r-l14a (claude-cloud-l14), 2026-12-22 12:39:52Z
-
 # Nearest points of a shape with neighbour values (group of four: 0x14101A8C0, 0x141029430, 0x141028FB0, 0x141029640)
 All four sit at the same place: 7 bytes too long, the stream index in ebx where the original has edi, and everything
 after it moved by one register (out pointer rdi/rsi, radius rsi/rbp, position rbp/r14, id pointer r14/rbx).
