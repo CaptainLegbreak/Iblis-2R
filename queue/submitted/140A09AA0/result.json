@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A09AA0",
+ "target": "sub_0000000140A09AA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ElementAt"
+ ],
+ "functions_verified": [
+  "0x0000000140A09AA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3e4d44b1dcffb9f2b89753a428497bee8bed2e42ad38a427dfc6cc9074459509",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:23:42",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:07:54Z",
+   "released": "2026-12-22 09:18:06Z",
+   "reason": "register allocation; original saves an unused r13; notes in NOTES.md",
+   "compiles": 5,
+   "distance": 1023,
+   "last_problem": "sub_0000000140A09AA0: ours is 283 bytes, the original is 260",
+   "best": true
+  }
+ ]
+}
