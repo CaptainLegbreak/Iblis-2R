@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408C9E70",
+ "target": "sub_00000001408C9E70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeIndex_1408C9E70, Name_1408C9E70::Name_1408C9E70, Info_1408C9E70::Info_1408C9E70"
+ ],
+ "functions_verified": [
+  "0x00000001408C9E70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x66",
+  "moved the static guard's initialiser inline at +0x7e (53 bytes)",
+  "aligned the jump table at +0xf0 to 4 bytes again"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0089b825b1ecebafde3a2402e629d5baa738f8cd07da4d9f644048d834fb5a39",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:35:25",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 2,
+ "history": []
+}
