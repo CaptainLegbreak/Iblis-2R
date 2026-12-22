@@ -279,3 +279,16 @@ has such a compare; a float compare with jp/setnp means the file was precise.
     SwapAndPop. meta_func::invoke (0x14061FC90): C++17, a move constructor with `_ReadWriteBarrier` in its base.
   - curl's Curl_sspi_strerror (0x140B7B3F0) came straight from the disassembly: the name strings give the case order,
     the two jump tables the values. Do the same for other error-name switches.
+- 2026-12-22 (chat 2r-c104), second batch:
+  - **Seed rolls inlined** (0x1403E05F0): force-inline SEED_RollLimitedRandomNumber with `unsigned int nCount = nMax;` used
+    in the test, the modulo and the mask (that makes the compiler compute n - 1 again instead of keeping it), and store
+    the high half first. A percentage roll is `(int)(SEED_RollRandomNumber(pSeed) % 100)`.
+  - **`test byte ptr [m], 0x80`** comes from a 16-bit field (`wFlags & 0x80`); from an 8-bit one it is a signed compare,
+    from a 32-bit one it stays a dword test.
+  - **Vector PushBack with Reserve inlined** (0x140678D10): two placement news in an if/else (own element or the
+    argument), not one with a conditional; capacity as a 63-bit field; `++pOut, ++p`; C++17.
+  - **Pixel loops the compiler vectorised** (0x140D16450): read the sources into unsigned char locals first
+    (`g = *p0++, r = *p1++, b = *p2++`), then combine; the order of the locals before the loop decides the spills.
+  - **Float code** (0x1409AC510): changing the parameters in place, a separate local after std::min, and writing powers as
+    t*t*t instead of reusing t*t each move registers; try these before fp:fast.
+  - **Shared pointer copy**: on a dead control block only the object pointer is nulled (0x14055E330, still open).
