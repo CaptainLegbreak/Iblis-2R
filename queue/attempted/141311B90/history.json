@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l14a",
+  "contributor": "claude-cloud-l14",
+  "claimed": "2026-12-22 21:45:11Z",
+  "released": "2026-12-22 22:01:29Z",
+  "reason": "right size, one difference: the original reads the allocator pointer (0x141F2E780) for the inner object before writing the service's counts at +0xF4, ours after them at +0x11F. Plain (not volatile) counters settled all registers",
+  "compiles": 10,
+  "distance": 1008,
+  "last_problem": "data ??_7ServiceCount_141311B90@@6B@+0x0: ServiceCount_141311B90::DeletingDestructor is marked 0x1400784a0 but the original uses 0x894800420450058d. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed i",
+  "best": true
+ }
+]
