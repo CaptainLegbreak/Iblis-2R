@@ -7,16 +7,47 @@ struct ErrorCode_141358570
     const void* pCategory;
 };
 
-struct Failure_141358570
+class Failure_141358570
 {
-    void* aData[5];
+public:
+    Failure_141358570() {}
+    void* pVtbl;
+    const char* pWhat;
+    bool bDoFree;
+    int nCode;
+    void* pCategory;
 };
 
 struct Fatal_1407C1FA0;
-ErrorCode_141358570* sub_0000000141352880(ErrorCode_141358570* pOut);   // 0x0000000141352880
-// iblis: differs this caller receives the error code through the hidden return pointer
+struct D2Category141352880Strc;
+extern D2Category141352880Strc g_0000000141D38100;   // 0x0000000141D38100
+
+namespace
+{
+struct D2Code141352880Strc
+{
+    int nCode;                          // 0x00
+    D2Category141352880Strc* pCategory; // 0x08
+};
+
+// Internal linkage so the compiler knows the call leaves rdx alone, as the linker did.
+// 0x0000000141352880
+// iblis: differs the result is written through the out pointer the by-value return uses
+__declspec(noinline) D2Code141352880Strc* sub_0000000141352880(D2Code141352880Strc* pCode)
+{
+    pCode->nCode = 1;
+    pCode->pCategory = &g_0000000141D38100;
+    return pCode;
+}
+}
 Failure_141358570* sub_0000000141352920(Failure_141358570* pThis, const char* szMessage, ErrorCode_141358570* pCode);   // 0x0000000141352920
 [[noreturn]] void sub_00000001407C1FA0(Fatal_1407C1FA0* pFatal);   // 0x00000001407C1FA0
+
+// The failure's constructor takes the error code by reference; the code is a temporary here.
+__forceinline Failure_141358570* MakeFailure_141358570(Failure_141358570* pFailure, const char* szMessage, const D2Code141352880Strc& tCode)
+{
+    return sub_0000000141352920(pFailure, szMessage, (ErrorCode_141358570*)&tCode);
+}
 
 struct Ios_141358570
 {
@@ -42,7 +73,7 @@ void sub_0000000141358570(Ios_141358570* pThis, unsigned int nState)
         szMessage = "ios_base::failbit set";
     else
         szMessage = "ios_base::eofbit set";
-    ErrorCode_141358570 tCode;
+    D2Code141352880Strc tCode;
     Failure_141358570 tFailure;
-    sub_00000001407C1FA0((Fatal_1407C1FA0*)sub_0000000141352920(&tFailure, szMessage, sub_0000000141352880(&tCode)));
+    sub_00000001407C1FA0((Fatal_1407C1FA0*)MakeFailure_141358570(&tFailure, szMessage, *sub_0000000141352880(&tCode)));
 }
