@@ -94,10 +94,10 @@ struct Handler_140C2E800
 void Handler_140C2E800::sub_0000000140C2E800(Event_140C2E800* const& rEvent)
 {
     Event_140C2E800* pEvent = rEvent;
-    String_140C2E800 sValue;
+    { String_140C2E800 sValue;
     pState->nLastTime = pEvent->tInfo.nTime;
     ++pState->nEvents;
     Manager* pManager = (Manager*)sub_0000000140C062C0();
     if (sub_0000000140C09180(pManager, (Owner*)pEvent, (String_140035890*)&sValue))
-        pState->tInfo = pEvent->tInfo;
+        pState->tInfo = pEvent->tInfo; }
 }
