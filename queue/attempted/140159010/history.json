@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:01:42Z",
+  "released": "2026-12-22 06:04:22Z",
+  "reason": "Like matched 140156F80: unless g_141EBE4B7 or the pipe (823E40(AB080())) is idle, reads the player slot's skill (+0x1C of the 0xB8-byte slots at registry+0xD28, index g_141EBE5EC as unsigned); -1 \u2192 false; guard g_141E28F1A \u2192 true; else if registry+0xD20 ready DAA50(reg, player, skill, 0); true. Body order matches; ours pushes rbx at entry and merges the returns (135 B), the image shrink-wraps rbx (saved after the early exits, sub rsp,0x28) with four separate epilogues (177 B).",
+  "compiles": 2,
+  "distance": 1041,
+  "last_problem": "sub_0000000140159010: ours is 135 bytes, the original is 177",
+  "best": true
+ }
+]
