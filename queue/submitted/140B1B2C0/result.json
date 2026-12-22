@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1B2C0",
+ "target": "sub_0000000140B1B2C0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B1B2C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0d1572f4795f23e6d2628d711c8dfa847033b4c59fffe7726eb06960d0e68d1c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:28:24",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:24:12",
+   "released": "2026-12-12 06:24:35",
+   "reason": "uses __CxxFrameHandler4 (try/catch or an unwound local); the project flags do not enable /EH",
+   "compiles": 1,
+   "distance": 1020,
+   "last_problem": "sub_0000000140B1B2C0: ours is 3 bytes, the original is 23",
+   "best": true
+  }
+ ]
+}
