@@ -150,8 +150,6 @@ inline void LogMessage_ProtoMerge::Finish()
     (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
 
-void sub_000000014110CA40(void* pTo, const void* pFrom);   // 0x000000014110CA40
-// iblis: differs repeated field merge keeps a void* physical view of the field object
 
 void sub_0000000140C2B580(void* pThis, const void* pValue);   // 0x0000000140C2B580
 // iblis: differs keeps a void* view of the string/field merge helper argument
