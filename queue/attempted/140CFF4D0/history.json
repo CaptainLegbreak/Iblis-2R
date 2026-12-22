@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:42:51Z",
+  "released": "2026-12-22 13:44:41Z",
+  "reason": "near miss 413 vs 423: bindings panel message handler; logic and case layout match. Left: the original keeps g_UI in rdi across the ControllerActionBegin hash (declaring sub_1400649B0 __declspec(noalias) reproduces that) and shrink-wraps the rbp/rdi saves into that case, so the final base call stays a tail jump while that case calls the base and returns; ours saves them in the prologue and merges both base calls",
+  "compiles": 3,
+  "distance": 1010,
+  "last_problem": "sub_0000000140CFF4D0: ours is 413 bytes, the original is 423",
+  "best": true
+ }
+]
