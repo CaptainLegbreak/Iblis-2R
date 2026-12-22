@@ -5,6 +5,7 @@
   "0x00000001415DC0E8": "CryptReleaseContext",
   "0x00000001415DC0F0": "CryptGetHashParam",
   "0x00000001415DC0F8": "CryptDestroyHash",
+  "0x00000001415DC100": "CryptHashData",
   "0x00000001415DC108": "CryptCreateHash",
   "0x00000001415DC110": "CryptGenRandom",
   "0x00000001415DC118": "CryptAcquireContextW",

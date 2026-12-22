@@ -1,0 +1,150 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411060E0",
+ "target": "Owner_1411060E0::sub_00000001411060E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Notify_1411060E0"
+ ],
+ "functions_verified": [
+  "0x00000001411060E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2b",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x64",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x9d",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0xd6",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x10f",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x148",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x181",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x1ba",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x1f3",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x22c",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x265",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x29e",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x2d7",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x310",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0"
+  },
+  {
+   "at": "+0x349",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8, rax",
+   "bytes": "4c8bc0",
+   "tail": true
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6b134052267d24b10f79c0a75cffbe050fe0cf98eb7a37deec65a38b193293f7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:54:58",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:03:05"
+}
