@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B498E0",
+ "target": "sub_0000000140B498E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Request_140B498E0::Finish, Ref_140B498E0::Ref_140B498E0, Ref_140B498E0::~Ref_140B498E0, Step"
+ ],
+ "functions_verified": [
+  "0x0000000140B498E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9d0b5127f92aca73ee473ab23631923182aa5776957cc30ae5541ad3be63afb6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:55:29",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:57:08Z",
+   "released": "2026-12-22 11:02:45Z",
+   "reason": "finish block placement and state re-read",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_0000000140B498E0: ours is 228 bytes, the original is 226",
+   "best": true
+  }
+ ]
+}
