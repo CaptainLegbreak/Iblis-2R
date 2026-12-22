@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:20:17Z",
+  "released": "2026-12-22 18:26:02Z",
+  "reason": "copy/iterator codegen differs; structure in notes",
+  "compiles": 4,
+  "distance": 1039,
+  "last_problem": "sub_0000000140A43D30: ours is 333 bytes, the original is 396",
+  "best": true
+ }
+]
