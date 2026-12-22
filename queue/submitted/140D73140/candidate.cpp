@@ -170,9 +170,9 @@ struct Message_14120B5B0;
 struct Owner_140718AE0;
 struct Owner_140721DA0;
 struct RepeatedPtrField_140724610;
-struct SubMerge_14073E200;
+struct Message_000000014073E200;
 struct SubMerge_140740E30;
-struct SubMerge_140749830;
+struct Message_0000000140749830;
 struct SubMerge_14075A760;
 struct SubMessage_140721C60;
 struct SubMessage_140721D00;
@@ -190,20 +190,18 @@ struct RepeatedPtrField_140724610
 {
     void MergeFrom(const RepeatedPtrField_140724610& other);   // 0x0000000140724610
 };
-struct SubMerge_14073E200
+struct Message_000000014073E200
 {
-    void sub_000000014073E200(const void* pFrom);   // 0x000000014073E200
-    // iblis: differs called here on the sub-message; the established declaration only takes its address
+    void MergeFrom(const Message_000000014073E200& from);   // 0x000000014073E200
 };
 struct SubMerge_140740E30
 {
     void sub_0000000140740E30(const void* pFrom);   // 0x0000000140740E30
     // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
-struct SubMerge_140749830
+struct Message_0000000140749830
 {
-    void sub_0000000140749830(const void* pFrom);   // 0x0000000140749830
-    // iblis: differs called here on the sub-message; the established declaration only takes its address
+    void MergeFrom(const Message_0000000140749830& from);   // 0x0000000140749830
 };
 struct SubMerge_14075A760
 {
@@ -258,7 +256,7 @@ void Message_0000000140D73140::MergeFrom(const Message_0000000140D73140& from)
     {
         if (from.has_18())
         {
-            ((SubMerge_140749830*)sub_0000000140718AE0((Owner_140718AE0*)this))->sub_0000000140749830(from.get_18());
+            ((Message_0000000140749830*)sub_0000000140718AE0((Owner_140718AE0*)this))->MergeFrom(*(const Message_0000000140749830*)from.get_18());
         }
         if (from.has_20())
         {
@@ -274,7 +272,7 @@ void Message_0000000140D73140::MergeFrom(const Message_0000000140D73140& from)
         }
         if (from.has_50())
         {
-            ((SubMerge_14073E200*)sub_0000000140721DA0((Owner_140721DA0*)this))->sub_000000014073E200(from.get_50());
+            ((Message_000000014073E200*)sub_0000000140721DA0((Owner_140721DA0*)this))->MergeFrom(*(const Message_000000014073E200*)from.get_50());
         }
         if (from.has_58())
         {
