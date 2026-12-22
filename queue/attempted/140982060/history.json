@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 05:30:01Z",
+  "released": "2026-12-22 05:36:36Z",
+  "reason": "Near miss, same size (627), 39 bytes differ: register choice only (old end kept in r8 not rdx, idx+n added from r13 not r9) plus the 63-bit capacity bitfield's xor operand order. Logic done: array of owning pointers (move = copy + null, move-assign destroys the target first via 0x14098D5A0), gap result {first, end of moved-from part, last} built at one return in the no-grow block; grow = cap + cap/2, moves around the gap, destroys and frees the old storage when owned. Twin 0x1409822E0 has the same code.",
+  "compiles": 12,
+  "distance": 39,
+  "last_problem": "OwnedArray_140982060::MakeGap: 39 byte(s) differ, first at +0x60: ours c5 4e 8d 0c fd 00 00 00 / original c1 4e 8d 0c fd 00 00 00",
+  "best": true
+ }
+]
