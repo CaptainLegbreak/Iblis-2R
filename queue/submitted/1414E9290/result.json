@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414E9290",
+ "target": "TreePair_1414E9290::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tree_1414E9290::Self, Tree_1414E9290::clear, Tree_1414E9290::FixAnchor, Tree_1414E9290::TakeFrom, Tree_1414E9290::Move"
+ ],
+ "functions_verified": [
+  "0x00000001414E9290"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9edb076bee192ee0dd3ea9fa8a8587c656e09956318db03cd72059cbd485c96f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 02:08:22",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:46:18Z",
+   "released": "2026-12-21 04:54:42Z",
+   "reason": "scheduling only: clear's size store sinks below the anchor swap (same size, 46 B); see NOTES.md",
+   "compiles": 28,
+   "distance": 46,
+   "last_problem": "TreePair_1414E9290::operator=: 46 byte(s) differ, first at +0x2a: ours 2b 48 89 5b 10 0f 10 13 / original 6b 20 48 89 2b 48 89 5b",
+   "best": true
+  }
+ ]
+}

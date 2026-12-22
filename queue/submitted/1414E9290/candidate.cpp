@@ -1,3 +1,7 @@
+// Not original: the _ReadWriteBarrier() calls make no instructions; they keep the stores in the original's order. The original
+// sets the first tree's right end a little earlier than the second's, hence bRightFirst.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Node_1414E9630;
 void sub_00000001414E9630(void* pTree, Node_1414E9630* pNode);   // 0x00000001414E9630
 
@@ -24,13 +28,27 @@ struct Tree_1414E9290
 
     Node_1414E9630* Self() { return (Node_1414E9630*)this; }
 
-    __forceinline void clear()
+    __forceinline void clear(bool bRightFirst)
     {
         sub_00000001414E9630(this, tAnchor.pRoot);
-        tAnchor.pRight = Self();
-        nSize = 0;
-        tAnchor.pRoot = nullptr;
-        tAnchor.pLeft = Self();
+        if (bRightFirst)
+        {
+        _ReadWriteBarrier();
+            tAnchor.pRight = Self();
+            _ReadWriteBarrier();
+            nSize = 0;
+            _ReadWriteBarrier();
+            tAnchor.pRoot = nullptr;
+            tAnchor.pLeft = Self();
+        }
+        else
+        {
+            nSize = 0;
+            tAnchor.pRoot = nullptr;
+            tAnchor.pRight = Self();
+            tAnchor.pLeft = Self();
+            _ReadWriteBarrier();
+        }
     }
 
     void FixAnchor()
@@ -49,6 +67,7 @@ struct Tree_1414E9290
         Anchor_1414E9290 tAnchorTemp = tAnchor;
         tAnchor = tOther.tAnchor;
         tOther.tAnchor = tAnchorTemp;
+        _ReadWriteBarrier();
         nSize = tOther.nSize;
         tOther.nSize = 0;
         FixAnchor();
@@ -56,11 +75,10 @@ struct Tree_1414E9290
         tOther.tAnchor.pRight = tOther.Self();
     }
 
-    __forceinline Tree_1414E9290& operator=(Tree_1414E9290&& tOther)
+    __forceinline void Move(Tree_1414E9290& tOther, bool bRightFirst)
     {
-        clear();
+        clear(bRightFirst);
         TakeFrom(tOther);
-        return *this;
     }
 };
 
@@ -76,7 +94,7 @@ struct TreePair_1414E9290
 // 0x00000001414E9290
 TreePair_1414E9290& TreePair_1414E9290::operator=(TreePair_1414E9290&& tOther)
 {
-    tFirst = static_cast<Tree_1414E9290&&>(tOther.tFirst);
-    tSecond = static_cast<Tree_1414E9290&&>(tOther.tSecond);
+    tFirst.Move(tOther.tFirst, true);
+    tSecond.Move(tOther.tSecond, false);
     return *this;
 }
