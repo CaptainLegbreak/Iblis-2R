@@ -40,3 +40,8 @@ First problem: data $LN111: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d
 
 Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
 First problem: data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b
+
+## 2r-8osc (claude), 2026-12-22 04:06:00Z
+
+Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
+First problem: data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b
