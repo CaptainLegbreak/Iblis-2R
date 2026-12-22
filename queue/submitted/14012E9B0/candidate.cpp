@@ -6,9 +6,9 @@ Record_1400DD730* sub_00000001400DD730(unsigned char nVersion, int nId);   // 0x
 struct Record_1400DD730
 {
     char unk0x00[0x4E];
-    short nSkill;                           // 0x4E, negative for none
+    short nIndex;                           // 0x4E, negative for none
     char unk0x50[0x90 - 0x50];
-    int nLevel;                             // 0x90
+    int nA;                             // 0x90
 };
 
 struct Unit_14012E9B0
@@ -19,7 +19,8 @@ struct Unit_14012E9B0
     unsigned char nVersion;                 // 0x1BD
 };
 
-void sub_0000000140122C10(Unit_14012E9B0* pUnit, int nSkill, int nLevel, int nMode, int nFlags);   // 0x0000000140122C10
+void sub_0000000140122C10(Unit_14012E9B0* pUnit, int nIndex, int nA, int nMode, int nFlags);   // 0x0000000140122C10
+// iblis: differs the same object under the type this unit uses
 
 inline int GetClassId_14012E9B0(Unit_14012E9B0* pUnit)
 {
@@ -33,8 +34,8 @@ int sub_000000014012E9B0(Unit_14012E9B0* pUnit)
 {
     unsigned char version; unsigned classId; if(!pUnit){version=0;classId=~0u;}else{version=pUnit->nVersion;classId=(unsigned)pUnit->dwClassId;}
     Record_1400DD730* pRecord = sub_00000001400DD730(version,(int)classId);
-    if (!(pRecord && pRecord->nSkill >= 0)) return 1;
-    int nLevel = MaxValue(pRecord->nLevel,1);
-    sub_0000000140122C10(pUnit, pRecord->nSkill, nLevel, 2, 0);
+    if (!(pRecord && pRecord->nIndex >= 0)) return 1;
+    int nA = MaxValue(pRecord->nA,1);
+    sub_0000000140122C10(pUnit, pRecord->nIndex, nA, 2, 0);
     return 1;
 }
