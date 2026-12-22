@@ -30,7 +30,12 @@ struct D2TxtRowVector
     }
 };
 
-void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x00000001402A4770
+struct Array_1402A4770;
+void sub_00000001402A4770(Array_1402A4770* pThis, Array_1402A4770* pOther);   // 0x00000001402A4770
+static __forceinline void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther)
+{
+    sub_00000001402A4770(reinterpret_cast<Array_1402A4770*>(pThis), reinterpret_cast<Array_1402A4770*>(pOther));
+}
 
 struct D2TxtRowCallback {
  struct Functor {void*vtable;D2TxtRowVector*rows;Functor(){}};
@@ -46,7 +51,7 @@ void DATATBLS_CompileTxt(unsigned char nDataSet, const char* szName, const char*
 struct D2DataTables
 {
     unsigned char pad0x0[0x14D8];
-    D2TxtRowVector tTable;   // +0x14D8
+    D2TxtRowVector tLvlPrest;   // +0x14D8
 };
 
 struct D2DataTablesSlotStrc { D2DataTables* tables; void* other; };
@@ -55,18 +60,7 @@ __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char version) {
  D2_ASSERT(version >= 1 && version <= 3);
  return g_aDataTables[version].tables;
 }
-// Header-light standard declarations and ordinary minimum implementation, keeping the verified body.
-namespace std{extern "C" Size strlen(const char*);extern "C" void* memcpy(void*,const void*,Size);template<class T>inline const T& min(const T&a,const T&b){return b<a?b:a;}}
-using size_t=Size;
-int sub_00000001402A4F30(char*,const char*,...); // 0x00000001402A4F30
-inline void CopyPath(char* dest,const char* source){auto count=std::min<size_t>(59,std::strlen(source));std::memcpy(dest,source,count);dest[count]=0;}
-namespace PrefixLocal{static __declspec(noinline) void Normalize(void*,char*);}
-// Complete verified ordinary path-prefix body; private visibility exposes its genuinely unused directory input.
-// 0x00000001402A0710
-void PrefixLocal::Normalize(void*,char* path){const auto length=std::strlen(path);if(length){auto p=path;auto remaining=length;for(;remaining;--remaining,++p)if(*p=='/')*p='\\';if(length>1){char full[60];sub_00000001402A4F30(full,"%s\\%s","data\\global\\tiles",path);CopyPath(path,full);}}}
-
-
-
+void sub_00000001402A0710(void* pUnused, char* szPath);   // 0x00000001402A0710
 
 // Complete primary LvlTbls.cpp571, current23-field/428-byte data specialization.
 // Independently identified in24AF70 master between CharTemplate and source-proven LvlWarp/Maze.
@@ -113,7 +107,7 @@ void sub_00000001402A1020(unsigned char nDataSet){
             tRows.pData = nullptr;
         }
 
-        D2TxtRowVector* pTarget = &pDataTables->tTable;
+        D2TxtRowVector* pTarget = &pDataTables->tLvlPrest;
         if (pTarget != &tResult)
         {
             if (pTarget->nCapacity >= 0)
@@ -134,9 +128,9 @@ void sub_00000001402A1020(unsigned char nDataSet){
     }
     // Current428-byte records omit classic Expansion. Optional old preload is absent;
     // the actual game-data path-prefix pass remains for all six file names.
-    auto records=static_cast<unsigned char*>(pDataTables->tTable.pData);
-    for(Size i=0;i<pDataTables->tTable.nSize;++i){
+    auto records=static_cast<unsigned char*>(pDataTables->tLvlPrest.pData);
+    for(Size i=0;i<pDataTables->tLvlPrest.nSize;++i){
         auto file=reinterpret_cast<char*>(records+i*428+64);
-        for(Size j=0;j<6;++j){PrefixLocal::Normalize(nullptr,file);file+=60;}
+        for(Size j=0;j<6;++j){sub_00000001402A0710(nullptr, file);file+=60;}
     }
 }
