@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "Entry_1410EE890::Entry_1410EE890: ours is 375 bytes, the original is 394",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:18:11Z",
+  "released": "2026-12-22 04:18:38Z",
+  "reason": "register permutation from the prologue (rbx/rbp/r12/r14 vs rsi/rdi/r13/r15), 1 byte longer; not a store-order case",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "Entry_1410EE890::Entry_1410EE890: ours is 393 bytes, the original is 394"
  }
 ]
