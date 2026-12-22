@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "sub_0000000141062680: ours is 166 bytes, the original is 172",
   "best": true
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:44:53Z",
+  "released": "2026-12-22 11:04:49Z",
+  "reason": "Needs an entry for 0x140528700 argument 1 in build/ltcg_dropped_args.json (owner): the call never sets rdx. With a field-wise Span copy and the bounds as a sub-object with its own Reset, the rest is the register the pointer sits in (r8, since rdx was taken by the dropped argument) and the unused rdi.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_0000000141062680: ours is 162 bytes, the original is 172"
  }
 ]
