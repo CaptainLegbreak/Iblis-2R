@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:41:11Z",
+  "released": "2026-12-22 09:56:22Z",
+  "reason": "1049 of 1049 bytes, same instructions: the three sums are xmm8/7/9 in the original and 8/9/7 in ours, the same rotation as in 0x141002100 and 0x141000900. See NOTES.md",
+  "compiles": 456,
+  "distance": 1001,
+  "last_problem": "data __xmm@00000000414cb021423f697941fb53f8 would sit at 0x18200a0ac, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
+  "best": true
+ }
+]
