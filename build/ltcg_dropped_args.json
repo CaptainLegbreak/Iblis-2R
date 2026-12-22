@@ -2965,6 +2965,15 @@
    "sites": 4,
    "manual": true,
    "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; none of the 4 call sites sets it; no tail calls or address-taken uses"
+  },
+  "0x00000001403399D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 10,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 10 call sites (8 callers) sets rcx for the call, and the body writes rcx before reading it; user's standing yes"
   }
  }
 }
