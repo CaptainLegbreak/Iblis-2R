@@ -10012,6 +10012,7 @@ struct Key_140B93870;
 struct Key_140C17C70;
 struct Key_140C200A0;
 struct Key_140C559F0;
+struct Key_140D33230;
 struct Key_140D495B0;
 struct Key_140D496A0;
 struct Key_140D49790;
@@ -13833,6 +13834,7 @@ struct Node_140D24F80;
 struct Node_140D25040;
 struct Node_140D25100;
 struct Node_140D269C0;
+struct Node_140D33230;
 struct Node_140D37D60;
 struct Node_140D46520;
 struct Node_140D495B0;
@@ -15540,6 +15542,7 @@ struct Optional_140C51790;
 struct Optional_140C51DD0;
 struct Optional_140C52D70;
 struct Optional_140D2E3B0;
+struct Optional_140D33230;
 struct Optional_14110CFC0;
 struct Optional_14133F6A0;
 struct Optional_141369600;
@@ -16934,6 +16937,7 @@ struct Pair_140C200A0;
 struct Pair_140C2D0A0;
 struct Pair_140C2D3C0;
 struct Pair_140CBDD80;
+struct Pair_140D33230;
 struct Pair_140D5EF60;
 struct Pair_140E7DCB0;
 struct Pair_140E7E450;
@@ -24503,6 +24507,7 @@ struct Value_140C80D50;
 struct Value_140C80E20;
 struct Value_140C9F910;
 struct Value_140CF2D80;
+struct Value_140D33230;
 struct Value_140D57B70;
 struct Value_140F47F40;
 struct Value_140F48300;
@@ -91054,6 +91059,20 @@ struct Key_140C559F0
     void* p08;                                       // +0x08  0x0000000140C559F0
 };
 
+struct Optional_140D33230
+{
+    char _unk0x00[0x8];                           // size only, from 0x0000000140D33230
+};
+
+struct Key_140D33230
+{
+    unsigned long long nId;                          // +0x00  0x0000000140D33230
+    unsigned char nKind;                             // +0x08  0x0000000140D33230
+    bool bFlag;                                      // +0x09  0x0000000140D33230
+    char _unk0x0A[0x2];
+    Optional_140D33230 tValue;                       // +0x0C  0x0000000140D33230
+};
+
 struct Key_140D495B0
 {
     const char* pText;                               // +0x00  0x0000000140D495B0
@@ -118480,6 +118499,23 @@ struct Node_140D25100
 {
     char _unk0x00[0x18];
     float fKey;                                      // +0x18  0x0000000140D25100
+};
+
+struct Value_140D33230
+{
+    char _unk0x00[0x8];                           // size only, from 0x0000000140D33230
+};
+
+struct Pair_140D33230
+{
+    Key_140D33230 tKey;                              // +0x00  0x0000000140D33230
+    Value_140D33230 tValue;                          // +0x18  0x0000000140D33230
+};
+
+struct Node_140D33230
+{
+    Node_140D33230* pNext;                           // +0x00  0x0000000140D33230
+    Pair_140D33230 tPair;                            // +0x08  0x0000000140D33230
 };
 
 struct Node_140D46520

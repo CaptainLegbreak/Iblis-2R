@@ -213446,6 +213446,12 @@
 "source": "definition in 0x0000000140D32D20",
 "text": "bool Panel_140D32D20::sub_0000000140D32D20(bool bMode);"
 },
+"0x0000000140D33230": {
+"name": "Map_140D33230::operator[]",
+"proto": "Value_140D33230&(Key_140D33230 const&)",
+"source": "definition in 0x0000000140D33230",
+"text": "Value_140D33230& Map_140D33230::operator[](const Key_140D33230& tKey);"
+},
 "0x0000000140D33430": {
 "name": "sub_0000000140D33430",
 "proto": "void(Owner*)",
