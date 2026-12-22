@@ -1,15 +1,14 @@
 extern "C" void* memcpy(void* pDst, const void* pSrc, unsigned long long nSize);
 #pragma intrinsic(memcpy)
 
-template <int N>
-inline void CopyBytes_140F0AAD0(void* pDst, const void* pSrc)
+template <int N> inline void CopyBytes_140F0AAD0(void* pDst, const void* pSrc)
 {
     memcpy(pDst, pSrc, N);
 }
 
 // Copies a value of 1, 2, 3, 4, 6, 8, 12 or 16 bytes; other sizes copy nothing.
 // 0x0000000140F0AAD0
-void sub_0000000140F0AAD0(void* __restrict pDst, const void* pSrc, unsigned int nSize)
+void sub_0000000140F0AAD0(void* __restrict pDst, const void* __restrict pSrc, unsigned int nSize)
 {
     switch (nSize)
     {
