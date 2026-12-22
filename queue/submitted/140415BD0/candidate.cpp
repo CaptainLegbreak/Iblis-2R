@@ -1,4 +1,6 @@
 // iblis: std:c++17
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include <algorithm>
 #include "D2Assert.h"
 struct D2ActiveRoomStrc;
@@ -9,4 +11,7 @@ inline int ApplyRatio_293A70(int value,int multiplier,int divisor){if(!divisor)r
 
 int sub_0000000140413240(D2UnitStrc*,int,int); // 0x0000000140413240
 // 0x0000000140415BD0
-int sub_0000000140415BD0(D2UnitStrc* unit,D2UnitStrc* target,int radius){if(!radius)return 100;int y=Y(target);int x=X(target);unsigned distance=sub_0000000140413240(unit,x,y);unsigned limited=distance>(unsigned)radius?(unsigned)radius:distance;int percent=ApplyRatio_293A70(radius-limited,100,radius);const int& bound=100;int value;if(percent<0)value=0;else{percent=std::min(percent,bound);value=100*percent/(295-2*percent);}int result=0;if(value>=0)result=std::min(value,bound);return result;}
+int sub_0000000140415BD0(D2UnitStrc* unit,D2UnitStrc* target,int radius){if(!radius)return 100;int y=Y(target);int x=X(target);unsigned distance=sub_0000000140413240(unit,x,y);unsigned limited=distance>(unsigned)radius?(unsigned)radius:distance;int percent=ApplyRatio_293A70(radius-limited,100,radius);const int& bound=100;int value;if(percent<0)value=0;else{percent=std::min(percent,bound); { void* q_; if (unit) q_ = 0; else q_ = (void*)(unit); if (q_) { _ReadWriteBarrier(); } }value=100*percent/(295-2*percent);}
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    { void* pNone; if (percent) pNone = 0; else pNone = (void*)(percent); if (pNone) { _ReadWriteBarrier(); } }
+int result=0;if(value>=0)result=std::min(value,bound);return result;}

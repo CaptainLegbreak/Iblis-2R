@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140415BD0",
+ "target": "sub_0000000140415BD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): X, Y, ApplyRatio_293A70, min"
+ ],
+ "functions_verified": [
+  "0x0000000140415BD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c2e0096b4ff22c0d2546c66261b63ce209bdbe8fe8ad4eac70e662d7f4eee2df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:54:54",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:48:24",
+   "released": "2026-12-17 06:53:12",
+   "reason": "256B/12diff solely percentageR9/bound100R8 swappednativeR8/R9 afterA7; exact ratio/prefix/formula using actual ApplyRatio and verified413240. Seven probes: explicit negative-zero phi fixed shape, boundref/C++17 inert. Peer1_3 has fresh-eye handoff.",
+   "compiles": 7,
+   "distance": 12,
+   "last_problem": "sub_0000000140415BD0: 12 byte(s) differ, first at +0xa7: ours c8 eb 14 8b c1 99 f7 ff / original c0 eb 14 8b c1 99 f7 ff",
+   "best": true
+  }
+ ]
+}

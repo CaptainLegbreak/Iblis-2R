@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 06:53:12
-
-Seven grounded scratch probes, latest256B/native256 with12 register-only differences from+A7 onward: percentageR9/bound100R8 versus nativepercentageR8/bound100R9. First ratio/prefix exact; actual verified413240 and actual ApplyRatio293A70 body reused. Plain nested ifclamps239, stdmax/min244, stdclampC++17272, structured zero-result252. Explicit negative percentage assigns value0 ELSE min+formula then common final nonnegative min yields256/12diff. constbound reference and C++17 both inert. Current source C++17 only last probe, no standard dependence; earlier same12 C++14. Next agent may restore ordinary boundvalue and14. All X/Y generic real getters, no fabricated helper. First lowlevel ratio phi uses full64MOV branch naturally, native. Peer1_3 notified for later fresh eyes.
