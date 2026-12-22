@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:18:35Z",
+  "released": "2026-12-22 10:30:27Z",
+  "reason": "RapidJSON GetString(obj, name, out): FindMember (0x140069470, a member returning a non-trivial iterator through the hidden result pointer in rdx) != MemberEnd (members&0xFFFFFFFFFFFF + count*32) and value IsString (flags word at value+0xE, bit 10) -> out = String(GetString(), *p ? strlen : 0) via MoveFrom 88E90, temp freed, return true; else 69E00(out, 0, 0), return false. Remaining: the original derefs the returned iterator through rax after computing MemberEnd (count shl 5 first); ours reloads it from [rsp+0x20] and computes the base first; rbx is saved in rdx's home slot in the original, r9's in ours. Tried a named iterator, a reference to the temporary, .p on the temporary and a forced copy.",
+  "compiles": 13,
+  "distance": 1002,
+  "last_problem": "sub_00000001410FB3A0: ours is 256 bytes, the original is 251",
+  "best": true
+ }
+]
