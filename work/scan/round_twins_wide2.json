@@ -4394,10 +4394,12 @@
     "ratio": 1.0,
     "size_gap": 3
    },
-   "class": "target",
-   "class_reason": "no member is middleware; no library shape signals",
-   "middleware_members": 0,
-   "library_modules": []
+   "class": "middleware",
+   "class_reason": "all three members are dense PopcornFX runtime callback/shared-pointer wrappers (signal 5/6); no game data, free hook g_141DE7278, sub_1407E5090",
+   "middleware_members": 3,
+   "library_modules": [
+    "PopcornFX"
+   ]
   },
   {
    "name": "g104_sub_xor_lea_mov",
