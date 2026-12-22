@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FC6810",
+ "target": "sub_0000000140FC6810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeBlock_140FC6810"
+ ],
+ "functions_verified": [
+  "0x0000000140FC6810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "18ceeb930315f92b33a41c01608182d0e13035ae43cec44f2bc3f34800a32ca7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:23:13",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-15 13:38:16",
+   "released": "2026-12-15 13:39:56",
+   "reason": "array of structs whose first field is a freed pointer; body matches but MSVC shrink-wraps rbp/rdi saves after the null check (original saves them in the prologue and zeroes ebp before the check); early return, guarded block and nested-array template all give the same 1 extra byte",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_0000000140FC6810: ours is 181 bytes, the original is 180",
+   "best": true
+  }
+ ]
+}
