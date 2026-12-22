@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 04:35:58Z
-
 # 0x141112C80 (family of 3 with 0x1411132A0, 0x1411137E0)
 
 candidate.cpp has every instruction and the whole stack frame right; 7 bytes differ. In the second copy of the reply
