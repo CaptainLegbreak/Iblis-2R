@@ -1,4 +1,0 @@
-
-## 2r-uct3 (claude), 2026-12-12 23:08:34
-
-A weak-handle getter: fail when the handle is null or expired (counts block null, or use count 0), then fail when the object is null, else write one 8-byte field and return true. The original keeps the handle in rax, re-reads `*ppHandle` after the expiry test, loads the use count with `mov eax,[rax+8]; test eax,eax; sete cl` and uses `mov ecx,1` for the null-counts case. Every source form here (inline helper with ternary, `!uses`, unsigned and long counts, `||` form, a member wrapper with IsExpired/Get, a local for the object) keeps the handle in rcx without the reload and compares with `xor eax,eax; cmp [rdx+8],eax`, two bytes shorter. Looks like the cross-module inlining LTCG does. The three siblings 140D5DF80, 140D5E120 and 140D5E2C0 differ only in the field offset (0xB8, 0xC8, 0xD8).
