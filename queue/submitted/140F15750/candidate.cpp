@@ -1,3 +1,7 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// non-original: a load that keeps its place, as an atomic load does.
+template<class T> __forceinline T Load_140F15750(const T& value) { const T n = value; _ReadWriteBarrier(); return n; }
 struct Elem3 { unsigned char b[3]; };
 struct Elem6 { unsigned short w[3]; };
 struct Elem12 { unsigned int d[3]; };
@@ -38,9 +42,15 @@ void sub_0000000140F15750(Buffer_140F15750* pA, unsigned int nA, Buffer_140F1575
     {
         unsigned int nOffA = nA * 16;
         unsigned int nOffB = nB * 16;
-        Elem16 tA = *(Elem16*)(pA->pData + nOffA);
+        Elem16 tA = *(Elem16*)(Load_140F15750(pA->pData) + nOffA);
         Elem16 tB = *(Elem16*)(pB->pData + nOffB);
         *(Elem16*)(pB->pData + nOffB) = tA;
+        {
+            // non-original: a check that can never hold and leaves no code. It makes the pointer count as used once more, which decides its register.
+            void* pNone;
+            if (pA->pData) pNone = nullptr; else pNone = (void*)pA->pData;
+            if (pNone) _ReadWriteBarrier();
+        }
         *(Elem16*)(pA->pData + nOffA) = tB;
         break;
     }
