@@ -3537,6 +3537,15 @@
    "sites": 1,
    "manual": true,
    "evidence": "the only call site sets neither r9 nor the stack slot; the body writes r9 before any read and never uses the slot"
+  },
+  "0x000000014036BC40": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "none of the 4 call sites stores the stack slot; the body never uses it"
   }
  }
 }
