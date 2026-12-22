@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141383D80",
+ "target": "Timeout_141383D80::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, std::E$00::?$_Atomic_storage::load, Sink_141383D80::IsOverride, LogMessage_141383D80::LogMessage_141383D80, LogMessage_141383D80::Stream, MinLevel_141383D80, IsLogged_141383D80, ?6$0BG, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000141383D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "87a3182a7d4537c6f8d57e84310072a404d7e595cb4d3395d4ed76b01cbee18f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:22:49",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": []
+}
