@@ -21,9 +21,13 @@ struct ProtoString_1413B9650
         }
     }
 };
-extern ProtoString_1413B9650* const g_0000000141DEAF58;   // 0x0000000141DEAF58
+// non-original: internal linkage tells the compiler what link-time code generation knew, that no pointer reaches
+// this global; the helper only keeps it from being taken for a constant.
+static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+void SetEmpty_1411A6930(ProtoString_1413B9650* p) { g_0000000141DEAF58 = p; }
 struct Object_1411A6930;
-extern Object_1411A6930* g_0000000141E0F9C0;   // 0x0000000141E0F9C0
+struct D2Object140C60C80Strc;
+extern D2Object140C60C80Strc* default_instance_;   // 0x0000000141E0F9C0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
@@ -44,7 +48,7 @@ struct Repeated_1411A6930
 
     __forceinline ~Repeated_1411A6930() { sub_0000000140724520((Array_140724520*)this); }
 };
-struct __declspec(novtable) Base_1411A6930
+struct Base_1411A6930
 {
     virtual ~Base_1411A6930() {}
 };
@@ -54,7 +58,7 @@ struct Object_1411A6930 : Base_1411A6930
     char unk0x010[8];
     Message_1411A6930* p18;                 // 0x18
     Message_1411A6930* p20;                 // 0x20
-    ProtoString_1413B9650* volatile pString;         // 0x28
+    ProtoString_1413B9650* pString;         // 0x28
     Repeated_1411A6930 t030;                // 0x30
     char unk0x048[8];
     Message_1411A6930* pChoice;             // 0x50: the oneof's value
@@ -62,7 +66,6 @@ struct Object_1411A6930 : Base_1411A6930
 
     Object_1411A6930();
     ~Object_1411A6930() override { SharedDtor(); }
-    __forceinline static void DeleteString(ProtoString_1413B9650*& p) { if (p != g_0000000141DEAF58) delete p; }
     __forceinline void ClearChoice()
     {
         switch (nCase)
@@ -79,7 +82,7 @@ struct Object_1411A6930 : Base_1411A6930
             delete pString;
         if (nCase)
             ClearChoice();
-        if (this != g_0000000141E0F9C0)
+        if ((void*)this != default_instance_)
         {
             delete p18;
             delete p20;
