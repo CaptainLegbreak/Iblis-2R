@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014058B480",
+ "target": "sub_000000014058B480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Pools::Allocate, RefCount_14058B480::AddUse, Shared_14058B480::Shared_14058B480, Captures_14058B480::Captures_14058B480, Captures_14058B480::~Captures_14058B480, Lambda_14058B480::Lambda_14058B480, Lambda_14058B480::~Lambda_14058B480, Holder_14058B480::Holder_14058B480, move, Storage_14058B480::Storage_14058B480, Storage_14058B480::Set, Job_14058B480::Job_14058B480, Job_14058B480::Set, JobPointer_14058B480::JobPointer_14058B480, JobPointer_14058B480::~JobPointer_14058B480, Submit"
+ ],
+ "functions_verified": [
+  "0x000000014058B480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4449b52b5f15a8572ce83876be6bdc0b48a4e7129beb38f7b79b80c3e8fe496d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:57:29",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l11q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:42:00Z",
+   "released": "2026-12-22 07:45:49Z",
+   "reason": "16 bytes: only pOwner (rbx) and &pRequest->tRequest (rdi) swapped at +0xA..+0x6B, rest equal; ~27 forms tried (see notes)",
+   "compiles": 40,
+   "distance": 16,
+   "last_problem": "Request_14058B480::Run: 16 byte(s) differ, first at +0xa: ours 57 48 81 ec 90 02 00 00 / original 53 48 81 ec 90 02 00 00",
+   "best": true
+  }
+ ]
+}
