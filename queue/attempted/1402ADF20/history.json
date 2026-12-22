@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:03:37Z",
+  "released": "2026-12-22 19:12:21Z",
+  "reason": "11 bytes: argument load order before 0x1407D2F30; notes in NOTES.md",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "sub_00000001402ADF20: ours is 417 bytes, the original is 410",
+  "best": true
+ }
+]
