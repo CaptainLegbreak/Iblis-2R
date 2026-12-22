@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400FEBA0",
+ "target": "sub_00000001400FEBA0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400FEBA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f6d9ddf7ac25aaba090fe52c2f812dbc8f93d3b8b237c87b102e248f58deb0a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:46:05",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:41:16",
+   "released": "2026-12-12 22:44:22",
+   "reason": "5 bytes off: the movsd handle copy lands in rcx's home slot (frame 0x28) where the original has its own frame slot (frame 0x38); everything else equal. Variants in NOTES.md.",
+   "compiles": 16,
+   "distance": 5,
+   "last_problem": "sub_00000001400FEBA0: 5 byte(s) differ, first at +0x3: ours 28 f2 0f 10 01 f2 0f 11 / original 38 f2 0f 10 01 f2 0f 11",
+   "best": true
+  }
+ ]
+}
