@@ -1,3 +1,4 @@
+#include <string.h>
 struct Source_141087470
 {
     void* pData;   // 0x00
@@ -28,7 +29,7 @@ void* sub_0000000141087470(void* p1, Source_141087470* pSource, void* p3, void* 
     tFirst.pResult = &tResult;
     tFirst.nCount = pSource->nCount;
     tSecond.nCount = pSource->nCount;
-    tResult = {};
+    memset(&tResult, 0, sizeof(tResult));
     tFirst.nStart = 0;
     tSecond.pResult = &tResult;
     tSecond.nStart = 0;

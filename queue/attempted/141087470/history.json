@@ -9,5 +9,16 @@
   "distance": 1008,
   "last_problem": "sub_0000000141087470: ours is 167 bytes, the original is 153",
   "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:32:55Z",
+  "released": "2026-12-22 19:33:58Z",
+  "reason": "the dropped arg 8 of 14108AFE0 is now recorded. candidate.cpp: 155 vs 153 after the pass, no push rbx any more. memset (or float fields) gives the original's movups; zeroing after the nStart/second.pResult stores matches the order. Left: scheduling only. The original stores first.pResult right away, loads nFlags late into eax, and stores second.pResult (r11) after the movups. Ours loads nFlags into r11d up front and stores second.pResult early. A ctor on the range is worse (158).",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "sub_0000000141087470: ours is 160 bytes, the original is 153",
+  "best": true
  }
 ]
