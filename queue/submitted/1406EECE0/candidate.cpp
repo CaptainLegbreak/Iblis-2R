@@ -68,13 +68,15 @@ struct Class_1406EECE0
     long long tMember;
 };
 
+// Stores the value through the member's own assignment.
+void sub_0000000140708640(Class_1406EECE0* pClass, long long tValue);   // 0x0000000140708640
 // 0x00000001406EECE0
 bool sub_00000001406EECE0(MetaHandle_1406EECE0 tInstance, MetaAny_140548580 tValue)
 {
     Class_1406EECE0* pClass = (Class_1406EECE0*)sub_00000001406F75F0(reinterpret_cast<const Any_1406F75F0*>(&tInstance.tAny));
     if (pClass && sub_00000001406F76D0(reinterpret_cast<MetaAny_1406F76D0*>(&tValue)))
     {
-        pClass->tMember = *static_cast<const long long*>(sub_00000001406FA160(reinterpret_cast<const Any_1406FA160*>(&tValue)));
+        sub_0000000140708640(pClass, *static_cast<const long long*>(sub_00000001406FA160(reinterpret_cast<const Any_1406FA160*>(&tValue))));
         return true;
     }
     return false;
