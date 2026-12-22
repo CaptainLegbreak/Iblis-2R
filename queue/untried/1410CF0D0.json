@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:16:58Z",
   "reason": "SSE matrix/quaternion build (8 ctor calls, shufps lane packing) with /GS and xmm6 save; callee 1410CD970 open"
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:56:14Z",
+  "reason": "Not tried in this pass."
  }
 ]
