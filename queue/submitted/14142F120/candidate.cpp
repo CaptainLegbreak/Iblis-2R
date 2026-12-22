@@ -26,18 +26,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -160,8 +160,20 @@ inline void LogMessage_ProtoMerge::Finish()
 }
 
 #include <cstddef>
-#define GOOGLE_CHECK(EXPRESSION) \
-    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+// non-original: in the image each CHECK's message has a stack slot of its own, where this compiler lets the two
+// temporaries share one. The second one's type leaves room for the first in front, which gives the image's frame.
+struct SecondLogMessage_ProtoMerge
+{
+    void* aUnused[sizeof(LogMessage_ProtoMerge) / sizeof(void*)];
+    LogMessage_ProtoMerge tMessage;
+
+    __forceinline SecondLogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine) : tMessage(nLevel, szFile, nLine) {}
+
+    template <unsigned int N>
+    __forceinline LogMessage_ProtoMerge& operator<<(const char (&szText)[N]) { return tMessage << szText; }
+};
+#define GOOGLE_CHECK_MESSAGE(MESSAGE, EXPRESSION) \
+    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = MESSAGE(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
 // Whether the protobuf library has started, and whether its start-up has finished.
 extern bool g_0000000141DEAADA;   // 0x0000000141DEAADA
@@ -172,8 +184,6 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-void sub_000000014142F100();   // 0x000000014142F100
-
 struct Object_14142F3B0
 {
     char aData[0x68];
@@ -181,20 +191,22 @@ struct Object_14142F3B0
     Object_14142F3B0();   // 0x000000014142F3B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
 };
-struct D2UnknownIface;
-extern D2UnknownIface* g_0000000141E10AB8;   // 0x0000000141E10A78
-extern bool g_0000000141F71B34;   // 0x0000000141F71B2D
+void sub_000000014142F100();   // 0x000000014142F100
 
-// protobuf_AddDesc: makes the file's message's default instance once.
+extern struct D2UnknownIface* g_0000000141E10AB8;   // 0x0000000141E10AB8
+extern bool g_0000000141F71B34;   // 0x0000000141F71B34
+
+// protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x000000014142F120
 void sub_000000014142F120()
 {
     if (g_0000000141F71B34)
         return;
     g_0000000141F71B34 = true;
-#line 79 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\pb_telemetry\\telemetry\\game_site_ping.pb.cc"
-    GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
-    GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
+#line 35 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\pb_telemetry\\telemetry\\game_site_ping.pb.cc"
+    GOOGLE_CHECK_MESSAGE(LogMessage_ProtoMerge, ::google::protobuf::internal::IsStartupProtobufLibraryStarted());
+#line 36
+    GOOGLE_CHECK_MESSAGE(SecondLogMessage_ProtoMerge, !::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     g_0000000141E10AB8 = (D2UnknownIface*)new Object_14142F3B0;
     sub_0000000140A6C280(&sub_000000014142F100);
 }
