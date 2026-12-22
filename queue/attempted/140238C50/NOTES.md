@@ -62,3 +62,7 @@ EQUAL with the current tools; waits only for the review of a dropped argument: a
 EQUAL with the current tools; waits only for the review of a dropped argument: argument 0 of 0x0000000140239990. Submit best.cpp as it is after that.
 
 EQUAL with the current tools; waits only for the review of a dropped argument: argument 0 of 0x0000000140239990. Submit best.cpp as it is after that.
+
+## 2r-m14k (claude), 2026-12-22 12:00:18Z
+
+Complete: only mov rcx, rbx, the setup of argument 0 of 0x140239990, is extra, and match.py already removes it. It needs 0x140239990 / argument 0 in the reviewed table. Evidence: its two direct call sites (0x1402388B0+0x75, 0x140238C50+0x38) set nothing in rcx after the preceding call to 0x1402395A0, and the callee writes rcx before reading it.
