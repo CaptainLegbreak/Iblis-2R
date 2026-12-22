@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:18:45Z",
+  "released": "2026-12-22 06:37:41Z",
+  "reason": "only the order of two lea before the copy loop (destination base first in the original); element nesting solved, see NOTES",
+  "compiles": 208,
+  "distance": 2,
+  "last_problem": "Vector_14139ABB0::PushBack: 4 byte(s) differ, first at +0xe2: ours 7e 58 48 8d 5d 58 0f 1f / original 5d 58 48 8d 7e 58 0f 1f",
+  "best": true
+ }
+]
