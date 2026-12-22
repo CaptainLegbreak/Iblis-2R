@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141392C80",
+ "target": "sub_0000000141392C80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String::String, String::~String, StreamBuffer::StreamBuffer, StreamBuffer::~StreamBuffer, StringBuffer::StringBuffer, StringBuffer::GetText, IosBase::IosBase, IosBase::Init, OutStream::OutStream, OutStream::~OutStream, StringStream::StringStream, StringStream::~StringStream, WriteBase64, LocalStream::LocalStream, LocalStream::~LocalStream"
+ ],
+ "functions_verified": [
+  "0x0000000141392C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "CoCreateGuid": "0x00000001415DD248"
+ },
+ "source_sha256": "e1b1d1014f3d3976c74f99391ade8a6836147e3c71605626071d4ac3f947fe88",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:08:01",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:26:35"
+}

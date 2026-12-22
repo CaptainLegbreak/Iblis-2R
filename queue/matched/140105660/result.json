@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140105660",
+ "target": "Vector_140105660::InsertGap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_140105660::CopyRange, Vector_140105660::MoveBackward"
+ ],
+ "functions_verified": [
+  "0x0000000140105660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "36cf202d45e477c4852a4539d4694b0dbf6bdee2871c89c2c8942d30e0b14481",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:25:11",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:59:19",
+   "released": "2026-12-17 10:15:35",
+   "reason": "437/native452: in-place copy cursor strength reduction and outer NV roles differ; genuine construction/physical-result/cursor/standard families exhausted, minimized member-return source retained.",
+   "compiles": 7,
+   "distance": 1015,
+   "last_problem": "Array::sub_0000000140105660: ours is 437 bytes, the original is 452",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:26:35"
+}

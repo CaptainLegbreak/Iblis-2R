@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D3D990",
+ "target": "StringBuffer_140D3D990::StringBuffer_140D3D990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StreamBuffer_140D3D990::StreamBuffer_140D3D990, StreamBuffer_140D3D990::setg, StreamBuffer_140D3D990::setp, Text_140D3D990::Text_140D3D990"
+ ],
+ "functions_verified": [
+  "0x0000000140D3D990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "060b3c5dfb183afbc2b9b96752c285a5cb341e959e7b362cf708808dc0c7ad4f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:24:45",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 23:15:42",
+   "released": "2026-12-16 23:25:29",
+   "reason": "189 B/13 late epilogue ordering bytes; all main stream cursor/string/flag logic exact after explicit branches. Labelled compiler barrier reduces26 to13; real ctor/deferred endstore inert. Notes state unusedRSI is already reproduced naturally.",
+   "compiles": 6,
+   "distance": 13,
+   "last_problem": "sub_0000000140D3D990: 13 byte(s) differ, first at +0xa2: ours 89 7b 30 48 8b 6c 24 38 / original 8b c3 48 89 7b 30 48 8b",
+   "best": true
+  },
+  {
+   "chat": "2r-cl12",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:07:42Z",
+   "released": "2026-12-22 11:20:31Z",
+   "reason": "Stream buffer constructor, now with real classes (read and write areas, SetGet, SetPut, engine string). Everything matches but the last instructions: the original restores rbp and rsi after the last store, ours lifts the two restores above the putBegin store. A trailing barrier or volatile stores give 13 bytes. Something at the end was removed late in the original build.",
+   "compiles": 2,
+   "distance": 13,
+   "last_problem": "Stream_140D3D990::Stream_140D3D990: 26 byte(s) differ, first at +0x9a: ours 8b 6c 24 38 48 8b 74 24 / original 89 43 20 48 89 43 28 48"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:26:35"
+}

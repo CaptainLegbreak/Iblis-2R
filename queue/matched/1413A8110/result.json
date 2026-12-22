@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413A8110",
+ "target": "sub_00000001413A8110",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413A8110"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x37",
+   "callee": "0x0000000140069FB0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rax",
+   "bytes": "488bc8"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f8ecda0d2b349174e10658e2dc8a600b447bdeca4c3343f59986b193fa09bd6b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:08:14",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:25:27Z",
+   "released": "2026-12-21 22:30:44Z",
+   "reason": "Map erase(key) with value destructor sub_1413A58A0 at node+0x30: one instruction short of EQUAL, same as 0x1413340D0. The original never sets rcx before calling sub_140069FB0 (unused first argument); ours adds mov rcx,rax. Would match with a dropped-argument entry for arg 0 of 0x140069FB0.",
+   "compiles": 2,
+   "distance": 15,
+   "last_problem": "sub_00000001413A8110: ours is 194 bytes, the original is 187",
+   "best": true
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:46:54Z",
+   "released": "2026-12-21 22:48:02Z",
+   "reason": "Exact apart from the dropped first argument of 0x140069FB0: the checker now removes our 'mov rcx, rax', but the 3 extra bytes push the early-return je from 127 to 130 bytes, so ours needs a 6-byte je where the original has a 2-byte one. match.py would need to re-shorten jumps after removing a dropped-argument setup. Source passes nHash as the unused argument.",
+   "compiles": 3,
+   "distance": 15,
+   "last_problem": "sub_00000001413A8110: ours is 194 bytes, the original is 187"
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:38:01Z",
+   "released": "2026-12-22 05:38:09Z",
+   "reason": "The source is right: 0x1413340D0 with a member at node+0x30 that 0x1413A58A0 destroys. The original never sets rcx for 0x140069FB0's first argument (dropped by link-time code generation); our xor ecx,ecx is stripped by match.py, but it pushes the je at +0x22 past 127 bytes (the original jumps over exactly 127), so ours stays a six-byte jump and is 4 bytes longer. Needs match.py to re-encode a branch after stripping.",
+   "compiles": 9,
+   "distance": 1006,
+   "last_problem": "sub_00000001413A8110: ours is 193 bytes, the original is 187"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:26:35"
+}

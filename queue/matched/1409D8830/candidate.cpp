@@ -1,4 +1,9 @@
-// FreeType 2.9.1 (src/base/ftobjs.c): Destroy_Module.
+// Destroy_Module from the published source of FreeType 2.9.1 (src/base/ftobjs.c, src/base/ftutil.c),
+// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
+// Copyright 1996-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// Copyright 2002-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
+// FreeType project license (NOTICE-FreeType.txt).
 
 #define NULL  0
 #define FT_MODULE( x )  ( (FT_Module)(x) )

@@ -215,7 +215,8 @@
   "0x00000001415DD208": "CoInitializeEx",
   "0x00000001415DD210": "CoUninitialize",
   "0x00000001415DD228": "CoTaskMemFree",
-  "0x00000001415DD230": "CoCreateInstance"
+  "0x00000001415DD230": "CoCreateInstance",
+  "0x00000001415DD248": "CoCreateGuid"
  },
  "slots": [
   "0x00000001415DC000",

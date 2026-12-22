@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141372CD0",
+ "target": "sub_0000000141372CD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String::String, String::~String, StreamBuffer::StreamBuffer, StreamBuffer::~StreamBuffer, StringBuffer::StringBuffer, StringBuffer::GetText, IosBase::IosBase, IosBase::Init, OutStream::OutStream, OutStream::~OutStream, InStream::InStream, InStream::~InStream, InOutStream::InOutStream, InOutStream::~InOutStream, StringInOutStream::StringInOutStream, StringInOutStream::~StringInOutStream, ?A0x74886717::TextStream::~TextStream, operator<<, operator<<, operator new, GetAllocator, Counts::Counts, TryAddRef, StringPiece::StringPiece, uprv_free, UnicodeString::~UnicodeString, RegexMatcher::RegexMatcher, Holder::Holder, MakeMatcher, URegexMatcher::?$Shared::?$Shared, URegexMatcher::?$Shared::?$Shared, URegexMatcher::?$Shared::?$Shared, URegexMatcher::?$Shared::?$Shared, URegexMatcher::?$Shared::~?$Shared, ?6$03, ?6$$CBD, ?6$02, ?6$01"
+ ],
+ "functions_verified": [
+  "0x0000000140326780",
+  "0x0000000141372CD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "80e694a1ec7da4717ce5ad01a4775ce739af3f216a3360af94c8b40ecc59624a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 17:40:46",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:26:35"
+}
