@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 08:13:01Z",
+  "released": "2026-12-22 08:28:50Z",
+  "reason": "needs 0x140B1BF20 matched first: LTCG knew it does not keep the hidden result pointer; see NOTES.md",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "Owner_140B296C0::SeekEnd: ours is 170 bytes, the original is 168",
+  "best": true
+ }
+]
