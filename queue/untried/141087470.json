@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 08:05:52Z",
+  "reason": "Dropped-arg entry for 0x14108AFE0 now exists, but the earlier note says it was still 158 vs 153 with it (rbx vs r11 for the result)."
+ }
+]
