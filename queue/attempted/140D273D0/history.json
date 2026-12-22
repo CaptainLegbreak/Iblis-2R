@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:03:16Z",
+  "released": "2026-12-22 04:21:29Z",
+  "reason": "byte-keyed RB map emplace (node built first, torn down on a duplicate): all instructions match; only registers differ because the original keeps the parent node in r8 across the call to 0x1400B0EC0 (LTCG knows that callee leaves r8 alone), ours uses rbx",
+  "compiles": 4,
+  "distance": 30,
+  "last_problem": "MapOwner_140D273D0::Emplace: 30 byte(s) differ, first at +0x58: ours 49 8b de 48 85 c9 74 31 / original 4d 8b c6 48 85 c9 74 31",
+  "best": true
+ }
+]
