@@ -11,7 +11,7 @@ struct PetData { unsigned flags; unsigned id; D2PetInfo_363FA0 info; PetData* ne
 struct PetList { PetData* first; int count; char padc[0x14]; };
 struct PlayerPets { PetList* lists; };
 struct PlayerData { char pad[0x98]; PlayerPets* pets; };
-struct Owner_140250F10;
+struct StatList;
 struct D2UnitStrc
 {
     int dwUnitType;                         // 0x000
@@ -20,7 +20,7 @@ struct D2UnitStrc
     int mode;                         // 0x00C
     PlayerData* pPlayerData;                // 0x010
     char pad18[0x70];
-    Owner_140250F10* stats;             // 0x088
+    StatList* stats;             // 0x088
     char pad90[0x94];
     unsigned dwFlagEx;                       // 0x124
     unsigned secondaryFlags;                      // 0x128
@@ -55,8 +55,8 @@ struct Record_1402B5AA0
 Record_1402B5AA0* sub_00000001402B5AA0(unsigned char nType, int bAlt, int nId, int nLevel); // 0x00000001402B5AA0
 struct Record_1400F94C0;
 Record_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nId); // 0x00000001400F94C0
-struct Info_140250F10;
-int sub_0000000140250F10(Owner_140250F10* pOwner, int nKey, Info_140250F10* pInfo); // 0x0000000140250F10
+struct StatRecord;
+int sub_0000000140250F10(StatList* pOwner, int nKey, StatRecord* pInfo); // 0x0000000140250F10
 
 static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int, D2GameStrc*, unsigned);
 // 0x0000000140377260
@@ -124,13 +124,13 @@ inline D2UnitStrc* GetFirstPet(D2GameStrc* game, D2UnitStrc* player, int type)
 }
 inline int GetStat(D2UnitStrc* pUnit, int nStat)
 {
-    Owner_140250F10* pStats = pUnit->stats;
+    StatList* pStats = pUnit->stats;
     if (!pStats)
         return 0;
     Record_1400F94C0* pRecord = sub_00000001400F94C0(pUnit->tableIndex, nStat);
     if (!pRecord)
         return 0;
-    return sub_0000000140250F10(pStats, nStat << 16, reinterpret_cast<Info_140250F10*>(pRecord));
+    return sub_0000000140250F10(pStats, nStat << 16, reinterpret_cast<StatRecord*>(pRecord));
 }
 inline bool IsDead(D2UnitStrc* pUnit)
 {
