@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-21 04:36:31Z",
   "reason": "FreeType gray_convert_glyph_inner (volatile error, ft_setjmp, FT_Outline_Decompose(&ras.outline, &func_interface, &ras), gray_record_cell unless ras.invalid, else 0x40). Only blocker: LTCG dropped FT_Outline_Decompose's constant func_interface arg (rdx never set); 0x1409D8FD0 needs a build/ltcg_drop"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "time": "2026-12-22 09:10:11Z",
+  "reason": "equal but inconsistent with the tree; the source needs its declarations settled by hand"
  }
 ]
