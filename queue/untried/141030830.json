@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 09:06:14Z",
   "reason": "not attempted by 2r-6yyw (large)"
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "time": "2026-12-22 11:55:33Z",
+  "reason": "in the PopcornFX range (0x140ED0000-0x1410F0000): probably library code, waits for the verifier's marking"
  }
 ]
