@@ -20,5 +20,15 @@
   "distance": 1,
   "last_problem": "Message_1413F93C0::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x2f: ours 32 e8 00 00 00 00 ff c7 / original 16 e8 ab 34 68 ff ff c7",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 02:11:58Z",
+  "released": "2026-12-22 02:13:16Z",
+  "reason": "one byte: SIB order of the repeated element load ([rsi+rdx] in the image, [rdx+rsi] ours); 25 source variants without effect",
+  "compiles": 60,
+  "distance": 1,
+  "last_problem": "Message_1413F93C0::SerializeWithCachedSizes: ours is 116 bytes, the original is 92"
  }
 ]
