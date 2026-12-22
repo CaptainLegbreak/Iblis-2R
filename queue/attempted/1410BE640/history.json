@@ -9,5 +9,15 @@
   "distance": 1018,
   "last_problem": "sub_00000001410BE640: ours is 344 bytes, the original is 362",
   "best": true
+ },
+ {
+  "chat": "2r-qssz",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:44:16Z",
+  "released": "2026-12-22 08:01:29Z",
+  "reason": "344 vs 362 bytes: flow now equal with a counted-reference class (see NOTES); left: size product kept as w in ecx times h*d then lea *4 (ours folds imul/shl), and one more live value that pushes the temp into the frame",
+  "compiles": 6,
+  "distance": 1018,
+  "last_problem": "sub_00000001410BE640: ours is 344 bytes, the original is 362"
  }
 ]
