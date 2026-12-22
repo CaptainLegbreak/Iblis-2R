@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402D0F40",
+ "target": "sub_00000001402D0F40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSeed, Roll, PowerOfTwoRoll"
+ ],
+ "functions_verified": [
+  "0x00000001402D0F40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "daf16bdcf7403ccdf481a2fb9ff33653b06a54982ecae4bc207164b06cbed51c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:20:01",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 01:39:34",
+   "released": "2026-12-17 01:44:06",
+   "reason": "Six probes; actual Codex SetRandomElixirFileIndex identified, closest222vs226 seed/accessor/register and membership branch residues; larger32-bit helper variant discarded",
+   "compiles": 6,
+   "distance": 1021,
+   "last_problem": "sub_00000001402D0F40: ours is 247 bytes, the original is 226",
+   "best": true
+  },
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 16:51:27",
+   "released": "2026-12-18 16:53:40",
+   "reason": "Actual fullunpaired3D3480/Codex elixir source: constref row+separate9/7+explicit increment/shift improves freshbody228to224/native226. PowerOfTwo boundary inert228, layeredGetData232 discarded. Item/nullseed RSI/RDI roles and first seed address branch remain. Faithful224 source/notes retained.",
+   "compiles": 12,
+   "distance": 1002,
+   "last_problem": "sub_00000001402D0F40: ours is 224 bytes, the original is 226",
+   "best": true
+  }
+ ]
+}
