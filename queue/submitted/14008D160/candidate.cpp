@@ -28,6 +28,7 @@ struct Path_14008D0D0
 Path_14008D0D0 sub_000000014008CE00();   // 0x000000014008CE00
 bool sub_000000014008D0D0();   // 0x000000014008D0D0
 bool sub_0000000140BBA110(void* pUnused, const char* szPath);   // 0x0000000140BBA110
+// iblis: differs its result is used here
 
 extern void* g_0000000141F26598;   // 0x0000000141F26598
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(void* hWnd, int nCmdShow);

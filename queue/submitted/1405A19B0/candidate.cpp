@@ -28,7 +28,7 @@ struct Item_1405A19B0
 };
 
 // Where new elements go: [pFirst, pAssign) holds old elements to assign over, [pAssign, pLast) is raw memory.
-struct Gap_1405A19B0
+struct Gap_1405BBB10
 {
     Item_1405A19B0* pFirst;                           // 0x00
     Item_1405A19B0* pAssign;                          // 0x08
@@ -66,8 +66,13 @@ struct Vector_1405A19B0
             bNotOwned = 0;
         }
     }
-    Gap_1405A19B0 sub_00000001405BBB10(Item_1405A19B0* pWhere);   // 0x00000001405BBB10
     Item_1405A19B0* Place(const unsigned int& nKey);
+};
+
+struct Entry_1405BBB10;
+struct Vector_1405BBB10
+{
+    Gap_1405BBB10 InsertGap(Entry_1405BBB10* pPosition);   // 0x00000001405BBB10
 };
 
 // 0x00000001405A19B0
@@ -96,7 +101,7 @@ Item_1405A19B0* Vector_1405A19B0::Place(const unsigned int& nKey)
     if (nKey >= pLower->n00)
         return pLower;
     const long long nAt = pLower - pData;
-    const Gap_1405A19B0 tGap = sub_00000001405BBB10(pLower);
+    const Gap_1405BBB10 tGap = reinterpret_cast<Vector_1405BBB10*>(this)->InsertGap(reinterpret_cast<Entry_1405BBB10*>(pLower));
     Item_1405A19B0* const pLive = tGap.pFirst;
     Item_1405A19B0* const pRaw = tGap.pAssign;
     if (pLive == pRaw)

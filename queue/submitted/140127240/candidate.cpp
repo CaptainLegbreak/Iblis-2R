@@ -81,7 +81,7 @@ struct D2MissileStrc
 {
     unsigned flags;
     D2UnitStrc* pOwner;
-    D2UnitStrc* origin;
+    D2UnitStrc* pOrigin;
     D2UnitStrc* target;
     int missile, x, y, targetX, targetY, gfx, velocity, skill, level, loops;
     char payload48[0x20];
@@ -105,7 +105,7 @@ int sub_0000000140127240(D2UnitStrc* u, D2UnitStrc* hit)
     D2MissileStrc p;
     memset(&p, 0, sizeof p);
     p.pOwner = pOwner;
-    p.origin = u;
+    p.pOrigin = u;
     p.skill = Skill(u);
     p.level = Level(u);
     p.castId = Extra(u);

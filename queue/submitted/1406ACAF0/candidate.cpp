@@ -18,7 +18,7 @@ struct Panel_1406770C0
     virtual EnumType_000000014014D5A0* GetType();   // slot 11 (+0x58)
 
     char aUnk08[0x88 - 0x08];
-    char tText[0x28];                       // 0x88
+    char aText[0x28];                       // 0x88
 
     void sub_00000001406770C0();   // 0x00000001406770C0
 };
@@ -68,6 +68,6 @@ void Screen_1406ACAF0::sub_00000001406ACAF0(D2Object140D33A80Strc* pRoot, const 
     if (!IsA_1406ACAF0(pBox, pWanted))
         return;
     const TextEntry_1406ACAF0& tEntry = pTable->pEntries[nIndex];
-    sub_0000000140069E00(pBox->tText, tEntry.pText, tEntry.nLength);
+    sub_0000000140069E00(pBox->aText, tEntry.pText, tEntry.nLength);
     pBox->sub_00000001406770C0();
 }
