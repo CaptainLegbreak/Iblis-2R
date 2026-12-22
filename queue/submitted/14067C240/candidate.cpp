@@ -28,7 +28,7 @@ struct UI {
     char pad0[185];
     bool bEnabled;
 };
-extern UI* g_0000000141EF6910; // 0x0000000141EF6910
+static UI* g_0000000141EF6910; // 0x0000000141EF6910
 extern float g_0000000141EDE590; // 0x0000000141EDE590
 
 struct PanelVtbl_14067C240
@@ -57,9 +57,9 @@ void sub_000000014067C240(sub_000000014066C040_Panel* panel, float fTime)
     float fPosition = fTime * panel->rate + panel->fraction;
     float fWhole = floorf(fPosition);
     panel->fraction = fPosition - fWhole;
-    FrameBuffer* current = panel->pActive;
+
     if (panel->bLoop) {
-        int count = FrameCount_14067C240(current);
+        int count = FrameCount_14067C240((panel->pActive));
         panel->frame = ((int)fWhole + panel->frame) % count;
         panel->frame = (panel->frame + count) % count;
         return;

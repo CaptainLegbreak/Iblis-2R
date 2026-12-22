@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014067C240",
+ "target": "sub_000000014067C240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FrameCount_14067C240"
+ ],
+ "functions_verified": [
+  "0x000000014067C240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "817eb20947e03e60beed44602f63c9eba56507a19747c5914123d63824ca719a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:26:56",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:46:16Z",
+   "released": "2026-12-22 18:53:27Z",
+   "reason": "animation step for the panel type of matched 0x14067BE90: same size (428) once the frame-count helper is __forceinline and the UI pointer is read before the fraction store; left: the original loads pActive before the UI pointer and keeps the UI pointer in rax (ours r8)",
+   "compiles": 9,
+   "distance": 1010,
+   "last_problem": "sub_000000014067C240+0x36: g_0000000141EF6910 is marked 0x141ef6910 but the original uses 0x14067c302",
+   "best": true
+  }
+ ]
+}
