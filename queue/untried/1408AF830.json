@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:56:49Z",
+  "reason": "inlined vector reserve of 0x68-byte elements (allocator vcall, element moves); needs the element type and its move"
+ }
+]
