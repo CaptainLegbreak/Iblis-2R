@@ -4,8 +4,8 @@ extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 extern const char g_00000001418111D0[];   // 0x00000001418111D0
 
-void sub_0000000140713320();   // 0x0000000140713320
 struct ProtoString_1413B9650;
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
 struct String_14142A770
@@ -17,10 +17,12 @@ struct String_14142A770
 
     String_14142A770()
     {
-        nSize = 0;
+
         pData = szBuffer;
         nCapacity = 0x800000000000000fULL;
+        nSize = 0;
         pData[0] = 0;
+
     }
 };
 
@@ -49,8 +51,8 @@ struct Object_14142A770 : Base_14142A770
         sub_0000000140713320();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         pFirst = pEmpty;
-        pSecond = pEmpty;
         nCachedSize = 0;
+        pSecond = pEmpty;
         n38 = 0;
         n3C = 0;
         n40 = 0;

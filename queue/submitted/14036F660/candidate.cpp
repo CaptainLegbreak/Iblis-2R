@@ -12,11 +12,11 @@ struct Game {
     unsigned char reserved2[8656 - 372];
     ObjectControl* objects;
 };
-struct Event {
+struct TimedEvent_14036F660 {
     Game* game;
     Unit* unit;
 };
-void sub_0000000140336310(Game*, Unit*, int, unsigned int, void*, int, int, int); // 0x0000000140336310
+void Event(Game*, Unit*, int, unsigned int, void*, int, int, int); // 0x0000000140336310
 
 inline unsigned int SEED_RollRandomNumber(Seed* pSeed)
 {
@@ -26,7 +26,7 @@ inline unsigned int SEED_RollRandomNumber(Seed* pSeed)
     return static_cast<unsigned int>(value);
 }
 
-inline int SEED_RollLimitedRandomNumber(Seed* pSeed, int nMax)
+inline int SEED_RollLimitedRandomNumber(Seed* pSeed, const int& nMax)
 {
     if (nMax <= 0)
         return 0;
@@ -37,8 +37,7 @@ inline int SEED_RollLimitedRandomNumber(Seed* pSeed, int nMax)
 
 // Schedules event 8 for the unit a random 25 to 274 frames from now.
 // 0x000000014036F660
-void sub_000000014036F660(Event* event)
+void sub_000000014036F660(TimedEvent_14036F660* event)
 {
-    Game* game = event->game;
-    sub_0000000140336310(game, event->unit, 8, game->frame + 25 + SEED_RollLimitedRandomNumber(&event->game->objects->seed, 250), nullptr, 0, 0, 0);
+    Event(event->game, event->unit, 8, event->game->frame + 25 + SEED_RollLimitedRandomNumber(&event->game->objects->seed, 250), nullptr, 0, 0, 0);
 }
