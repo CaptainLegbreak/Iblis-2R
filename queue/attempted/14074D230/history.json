@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 3,
   "last_problem": "protobuf_AddDesc_14074D230: 3 byte(s) differ, first at +0x26b: ours 4c 89 70 38 4c 89 70 2c / original 44 89 70 3c 4c 89 70 2c"
+ },
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:21:48Z",
+  "released": "2026-12-22 07:22:14Z",
+  "reason": "generated drafts: draft: DIFF protobuf_AddDesc_14074D230: 3 byte(s) differ, first at +0x26b: ours 4c 89 70 38 4c 89 70 2c / original 44 89 70 3c 4c 89 70 2c",
+  "compiles": 2,
+  "distance": 3,
+  "last_problem": "protobuf_AddDesc_14074D230: 3 byte(s) differ, first at +0x26b: ours 4c 89 70 38 4c 89 70 2c / original 44 89 70 3c 4c 89 70 2c"
  }
 ]
