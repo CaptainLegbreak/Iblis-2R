@@ -1,7 +1,8 @@
 struct sub_0000000141003B10_Row
 {
-    char unk0x00[0x08];
-    int nValue;                         // 0x08
+    int aValues[3];                     // 0x00
+
+    int Get(int nColumn) const { return aValues[nColumn]; }
 };
 
 struct Entry_1410387D0
@@ -22,7 +23,8 @@ extern "C" int __cdecl abs(int nValue);
 // 0x00000001410387D0
 void sub_00000001410387D0(void* pFirst, void* pSecond, void* pThird)
 {
-    int nValue = -g_0000000141D26A50[g_0000000141F64F2C].nValue;
+    sub_0000000141003B10_Row tRow = g_0000000141D26A50[g_0000000141F64F2C];
+    int nValue = -tRow.Get(2);
     int nSign = nValue < 0 ? -1 : 1;
     unsigned int nIndex = abs(nValue) - 1;
     sub_0000000141035220(pFirst, pSecond, pThird, (nIndex + 4) * 16, static_cast<float>(nSign), &g_0000000142091C90[nIndex]);
