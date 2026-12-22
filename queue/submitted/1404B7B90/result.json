@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B7B90",
+ "target": "sub_00000001404B7B90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindUnit"
+ ],
+ "functions_verified": [
+  "0x0000000140377260",
+  "0x00000001404B7B90",
+  "0x00000001407C0760"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xd4",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xf8",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9f4420aa0c693e40bb4775246f4a9b3634ec195c9a3aa811f23cf7e5d8b0719e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:58:07",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 01:51:52",
+   "released": "2026-12-20 01:56:14",
+   "reason": "main path exact (inline SUNIT_GetServerUnit x2, noinline static 0x140377260 as in 0x1403772D0). Left: only the 2 retail assert blocks: original skips nLine setup (r9 already 0 = pOwner) and uses mov ecx,6; ours xor r9d + lea ecx,[r9+6]. Matcher-side question (12 such DisplayHalt sites).",
+   "compiles": 6,
+   "distance": 1017,
+   "last_problem": "?A0x7d823a63::sub_00000001404B7B90: ours is 280 bytes, the original is 262",
+   "best": true
+  }
+ ]
+}
