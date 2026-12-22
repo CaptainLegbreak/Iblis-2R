@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406EF1C0",
+ "target": "sub_00000001406EF1C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BasicAny_1406EF1C0::BasicAny_1406EF1C0, BasicAny_1406EF1C0::BasicAny_1406EF1C0, MetaAny_1406EF1C0::MetaAny_1406EF1C0, MetaAny_1406EF1C0::MetaAny_1406EF1C0, MetaAny_1406EF1C0::operator=, MetaAny_1406EF1C0::~MetaAny_1406EF1C0, Swap_1406EF1C0, Swap_1406EF1C0, MetaHandle_1406EF1C0::MetaHandle_1406EF1C0, MetaHandle_1406EF1C0::~MetaHandle_1406EF1C0, Registry_1406EF1C0::Emplace"
+ ],
+ "functions_verified": [
+  "0x00000001406EF1C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "593f35e59dd951d94654a687e34a06682e6cfd66b7a53ab5eba002f7da5b4a49",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:45:23",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": []
+}
