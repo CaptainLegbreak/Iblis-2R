@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-19 20:50:56
-
-Ordinary modern client CalculatePath wrapper positively proved by TWO exact sources1C2620 GfxUtil1130 and1D08F0; sole gameplay dependency26B2A0 unchanged opaque all4slots(path,unit,0,1). Whole owned local flow monster/path.retry381/velocityA0 rollbackA8/mode4C/skillflag1000 ported. Return source int boolean (old callers ignore and declarevoid), two original inputs retained. Five compiles: initialbool-return251norm, int earlyreturn256, genuine single result lifetime/commonreturn237norm THREE operandbytes only: native skills pointerRDX versusoursRAX at+6F/+76/+7C. True nested Units480->CommonSkills760 Used and nullable Flags1507 boundaries both inert. All one actual path assertion preserved; no helper parity/barrier/volatile/fakeformal/argumentomission. Not EQUAL. Source full modernlocal adaptation explicitlylabelled.

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407EA790",
+ "target": "sub_00000001407EA790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Slot_1407EA790::Slot_1407EA790, Storage_1407EA790::Storage_1407EA790, Object_1407EA790::Object_1407EA790"
+ ],
+ "functions_verified": [
+  "0x00000001407EA790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "189bf9b076cd3526ce23b2d88bed87a24d79ce70df37af6cf3ceb9ecbeb1fc6c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:59:28",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 18:53:56",
+   "released": "2026-12-16 18:57:32",
+   "reason": "155B/9diff: this and member-array loop count use RBX/RSI opposite original RSI/RBX;9 ctor/base/tail/placement/standard probes flat",
+   "compiles": 9,
+   "distance": 9,
+   "last_problem": "Object_1407EA790::Object_1407EA790: 9 byte(s) differ, first at +0x25: ours d9 89 29 48 89 69 08 48 / original f1 89 29 48 89 69 08 48",
+   "best": true
+  }
+ ]
+}
