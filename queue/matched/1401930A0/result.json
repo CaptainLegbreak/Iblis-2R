@@ -1,0 +1,121 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401930A0",
+ "target": "sub_00000001401930A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mix_1401930A0"
+ ],
+ "functions_verified": [
+  "0x00000001401930A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x80",
+   "callee": "0x000000014019B180",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6bc16f9b5d949e8cc09d939e5f716685aa0eb82630c27ef21facf7d1b7c119ec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:35:36",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 19:02:34",
+   "released": "2026-12-14 19:09:50",
+   "reason": "all but the lea rcx that LTCG dropped for callee 14019B180 (rcx drop, needs owner approval)",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "sub_00000001401930A0: ours is 157 bytes, the original is 150",
+   "best": true
+  },
+  {
+   "chat": "2r-qssz",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:48:12Z",
+   "released": "2026-12-22 10:58:02Z",
+   "reason": "Byte equal, but 0x00000001401930A0 matches only with dropped arguments nobody has reviewed: argument 0 of 0x000000014019B180. The equal source is in this folder; submit it once that is reviewed.",
+   "compiles": 9,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Mix_1401930A0",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:58:37Z",
+   "released": "2026-12-22 11:00:24Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x000000014019B180",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Hash_1401930A0"
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:07:15Z",
+   "released": "2026-12-22 11:07:37Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x000000014019B180",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Hash_1401930A0"
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:11:02Z",
+   "released": "2026-12-22 11:11:14Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x000000014019B180",
+   "compiles": 8,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Hash_1401930A0"
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:12:47Z",
+   "released": "2026-12-22 11:13:01Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x000000014019B180",
+   "compiles": 9,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Hash_1401930A0"
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:17:15Z",
+   "released": "2026-12-22 11:17:31Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x000000014019B180",
+   "compiles": 10,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Hash_1401930A0"
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:19:56Z",
+   "released": "2026-12-22 11:20:11Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x000000014019B180",
+   "compiles": 11,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Hash_1401930A0"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

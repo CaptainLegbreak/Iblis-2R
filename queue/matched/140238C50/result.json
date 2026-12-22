@@ -1,0 +1,119 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140238C50",
+ "target": "sub_0000000140238C50",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140238C50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x38",
+   "callee": "0x0000000140239990",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbx",
+   "bytes": "488bcb"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1d2df00e694cc4e848acdcd97c1a8e84ff6374ff4214b7bcd6b18b4295c72469",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:33:42",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:17:24",
+   "released": "2026-12-13 08:22:32",
+   "reason": "LTCG dropped the unused first argument of 0x140239990 (not in ltcg_dropped_args.json)",
+   "compiles": 2,
+   "distance": 1019,
+   "last_problem": "sub_0000000140238C50: ours is 117 bytes, the original is 98",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:38:48Z",
+   "released": "2026-12-22 11:39:18Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140239990",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:42:03Z",
+   "released": "2026-12-22 11:42:19Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140239990",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "EQUAL"
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:43:23Z",
+   "released": "2026-12-22 11:43:36Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140239990",
+   "compiles": 8,
+   "distance": 0,
+   "last_problem": "EQUAL"
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:47:15Z",
+   "released": "2026-12-22 11:47:31Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140239990",
+   "compiles": 9,
+   "distance": 0,
+   "last_problem": "EQUAL"
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:49:22Z",
+   "released": "2026-12-22 11:49:37Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140239990",
+   "compiles": 10,
+   "distance": 0,
+   "last_problem": "EQUAL"
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:50:29Z",
+   "released": "2026-12-22 11:50:43Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140239990",
+   "compiles": 11,
+   "distance": 0,
+   "last_problem": "EQUAL"
+  },
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:56:37Z",
+   "released": "2026-12-22 12:00:18Z",
+   "reason": "complete but for one unused argument the original does not set; needs 0x140239990 argument 0 reviewed, evidence in NOTES.md",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Call_0000000140239470"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

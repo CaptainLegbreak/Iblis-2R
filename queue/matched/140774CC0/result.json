@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140774CC0",
+ "target": "std::_Pop_heap_hole_by_index",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): move, forward, _Push_heap_by_index"
+ ],
+ "functions_verified": [
+  "0x0000000140774CC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "84d899614b5b82c6ea2f82105930e1a89d98f3475c61041a4fa30c7dcbaafad4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:50:06",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

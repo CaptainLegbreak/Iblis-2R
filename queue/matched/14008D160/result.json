@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014008D160",
+ "target": "sub_000000014008D160",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Path_14008D0D0::~Path_14008D0D0"
+ ],
+ "functions_verified": [
+  "0x000000014008D160"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5c",
+   "callee": "0x0000000140BBA110",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "09e26a817682db20528c853abc69e1aa880e9e8dfc0c4f2d740e610055b6b922",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:33:54",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l16f",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:15:41Z",
+   "released": "2026-12-22 08:26:38Z",
+   "reason": "source EQUAL once 0x140BBA110 [0] is in the reviewed dropped-args table (5 sites, none sets rcx); see NOTES.md",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Path_14008D0D0::~Path_14008D0D0",
+   "best": true
+  },
+  {
+   "chat": "2r-l16f",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 12:15:39",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

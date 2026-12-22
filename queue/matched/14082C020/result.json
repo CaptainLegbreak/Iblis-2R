@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014082C020",
+ "target": "Prepare",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_14082C020::MoveRange, Vector_14082C020::Reserve, Vector_14082C020::PushBack, Numbers_14082C020::Add"
+ ],
+ "functions_verified": [
+  "0x000000014082C020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dc0f1d8459d8853f53f86d1de565f776f5b35ea8cdb3a8efca95f1cfca301fe2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:33:30",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

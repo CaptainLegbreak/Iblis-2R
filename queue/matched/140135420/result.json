@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140135420",
+ "target": "sub_0000000140135420",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): $01::?$Raw_L::Get, UNITS_GetXPosition, UNITS_GetYPosition, Get_L"
+ ],
+ "functions_verified": [
+  "0x0000000140135420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3ca970495362efebbe990a1ceb42fcfe3c9618a9438d896f604332a7032acc28",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:47:27",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lqct",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-20 01:18:47",
+   "released": "2026-12-20 01:21:58",
+   "reason": "rbx/r11 swapped for pUnit2 and x1",
+   "compiles": 20,
+   "distance": 1001,
+   "last_problem": "sub_0000000140135420: ours is 217 bytes, the original is 215",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

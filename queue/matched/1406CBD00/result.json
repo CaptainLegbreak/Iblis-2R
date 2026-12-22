@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406CBD00",
+ "target": "MainMenu_1406CBD00::Update",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406CBD00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0e2814b76ba31d3bc907b7853deb78f035100e8a45e15290f3c7b2513e632279",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:42:46",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

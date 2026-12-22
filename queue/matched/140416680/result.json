@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140416680",
+ "target": "sub_0000000140416680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetClient_140416680"
+ ],
+ "functions_verified": [
+  "0x0000000140416680"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x24",
+   "callee": "0x000000014037EBD0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "34c5042d764717485a88ae0e1f4cb7ab2f41fd399c8efb222cda572d57035c31",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:33:51",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:12:42Z",
+   "released": "2026-12-22 11:17:18Z",
+   "reason": "EQUAL in work/140416680/candidate.cpp (copy it), but submit.py refuses it: the match drops argument 0 (pGame) of 0x14037EBD0 at the second call, and that entry is not in build/ltcg_dropped_args.json yet. Needs the owner/verifier to add 0x14037EBD0 arg 0; then submit as is. The source passes nullptr for the dropped game.",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): GetClient_140416680",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

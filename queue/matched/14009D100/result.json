@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014009D100",
+ "target": "sub_000000014009D100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length, Copy"
+ ],
+ "functions_verified": [
+  "0x000000014009D100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "33c9d3ca0386e9d87883f6d699e5eb9445cde1d1c999f327ccc2cfedf4ddbcd3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:43:42",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl12",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:10:19Z",
+   "released": "2026-12-22 08:32:22Z",
+   "reason": "33 bytes, all in the first inlined string copy: the original keeps the looked-up text in rax through the strlen loop (index in rcx) and only then copies it to rdx for memcpy; ours moves it to rdx first and indexes with rax. Everything else equal, incl. the stack slots (declare szColor, tName, szBuffer in that order). Tried: strlcpy/strncpy-style helpers (inline, forceinline, template N, view by value and by reference, min by reference), source as const&, cast at the call or in a local, strlen as end pointer.",
+   "compiles": 1,
+   "distance": 38,
+   "last_problem": "sub_000000014009D100: 38 byte(s) differ, first at +0x3f: ours 20 4d 89 73 e8 48 89 44 / original 28 4d 89 73 e8 48 89 44",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405393F0",
+ "target": "sub_00000001405393F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_1405393F0::operator=, Array_1405393F0::operator=, Pair_1405393F0::operator="
+ ],
+ "functions_verified": [
+  "0x00000001405393F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "31ffce6955e9c24de35da62169492daa66a664e6183b5fdbf26d5620d3f3c0ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:35:47",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l16f",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:51:32Z",
+   "released": "2026-12-22 08:01:06Z",
+   "reason": "same size and instructions; register names and two lea/mov positions at +0x17..+0x67 differ (move of a pair of handles); see NOTES.md",
+   "compiles": 3,
+   "distance": 4,
+   "last_problem": "sub_00000001405393F0: ours is 248 bytes, the original is 242",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

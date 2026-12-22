@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405BB400",
+ "target": "sub_00000001405BB400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, OptionalBool_1405BB400::OptionalBool_1405BB400, Record_1405BB400::Record_1405BB400, uninitialized_copy, _Adl_verify_range, _Get_unwrapped, _Idl_distance, _Get_unwrapped_n, PEAURecord_1405BB400::?$_Uninitialized_backout::?$_Uninitialized_backout, PEAURecord_1405BB400::?$_Uninitialized_backout::~?$_Uninitialized_backout, PEAURecord_1405BB400::?$_Uninitialized_backout::_Release, _Emplace_back, _Seek_wrapped, _Destroy_range, forward, _Construct_in_place, forward, addressof, _Voidify_iter"
+ ],
+ "functions_verified": [
+  "0x00000001405BB400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "237c236cdf63f1a6d64f8cbb446fd3d5b93c7e7e465125372aaeae7c59ecbfc8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:43:43",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-f03z",
+   "contributor": "claude",
+   "claimed": "2026-12-16 13:47:15",
+   "released": "2026-12-16 13:52:02",
+   "reason": "139 vs 147 bytes. From prologue rsi holds end instead of destination delta. Tried explicit offsets, placement copy, nested optional, byte cursor and loop order.",
+   "compiles": 11,
+   "distance": 1008,
+   "last_problem": "sub_00000001405BB400: ours is 139 bytes, the original is 147",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

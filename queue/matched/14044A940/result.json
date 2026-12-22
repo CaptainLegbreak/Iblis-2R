@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014044A940",
+ "target": "sub_000000014044A940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetId_14044A940"
+ ],
+ "functions_verified": [
+  "0x000000014044A940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9ce2edcf4281ded6464a64d47d88e4748f0a32c7d341c750dc1e519cc0f360dc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:39:57",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:03:38",
+   "released": "2026-12-16 22:07:55",
+   "reason": "156/158B missile stays EAX instead of copied EDX; ID helper uses EDX vs ECX.8 source variants; canonical helper return-status annotation differs existing void caller.",
+   "compiles": 8,
+   "distance": 1001,
+   "last_problem": "sub_000000014044A940: ours is 156 bytes, the original is 158",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 15:29:35",
+   "released": "2026-12-18 15:40:13",
+   "reason": "One new source-grounded targetY/X snapshot probe from imported56E190 RoyalStrike source inert:156/native158 sameold2B missile/castID roles. No oldfamilyrepeats; sourceevidence saved.",
+   "compiles": 9,
+   "distance": 1001,
+   "last_problem": "sub_000000014044A940: ours is 156 bytes, the original is 158"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

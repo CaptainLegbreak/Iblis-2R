@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140667470",
+ "target": "sub_0000000140667470",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Node_140667470::GetChild"
+ ],
+ "functions_verified": [
+  "0x0000000140667470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b2333683cccdeb5d4d74e3d08d7d7a904fd152e02521f2891dcef5116544017b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:35:17",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:41:25Z",
+   "released": "2026-12-22 05:45:40Z",
+   "reason": "factory vtable load scheduled after the parent test; everything else matches",
+   "compiles": 7,
+   "distance": 11,
+   "last_problem": "sub_0000000140667470: 11 byte(s) differ, first at +0x2f: ours 48 85 db 75 04 48 8b 5f / original 4c 8b 08 48 85 db 75 04",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403DF4D0",
+ "target": "sub_00000001403DF4D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetPlayer, GetX, GetY, GetLevelCount"
+ ],
+ "functions_verified": [
+  "0x00000001403DF4D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x157",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x17d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0cf59662f8bb792d6d57cbe0374982670fdd773fc50b6a3760bd47f5c7ff014c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:34:43",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

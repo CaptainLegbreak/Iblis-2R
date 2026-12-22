@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014023C850",
+ "target": "sub_000000014023C850",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindItem_14023C850"
+ ],
+ "functions_verified": [
+  "0x000000014023C850"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xde",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6b7341569cb974aeef597b0fc68aa951dbe63cec5cbadb5c7e69233c2e0384ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:48:25",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:18:03Z",
+   "released": "2026-12-22 11:19:20Z",
+   "reason": "rbx/rdi swap only (level id in rbx and hint room in rdi in the original). The logic matches with FindItem inlined as in 0x14023D330, taking the version byte through",
+   "compiles": 6,
+   "distance": 1007,
+   "last_problem": "sub_000000014023C850: ours is 252 bytes, the original is 245",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

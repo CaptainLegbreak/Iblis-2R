@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406B0970",
+ "target": "Layout_1406B0970::sub_00000001406B0970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): $03::?$Raw_L::Get, Point_1406B0970::Point_1406B0970, Get_L"
+ ],
+ "functions_verified": [
+  "0x00000001406B0970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bfe1ef6592a141b9c8d4bed006299131f370d0b50556ce27ee2de581a67a141d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:30:18",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:49:53",
+   "released": "2026-12-12 23:53:59",
+   "reason": "register choice only: the ternary-with-constructor form gives the right shape but builds the packed point in rcx instead of rax",
+   "compiles": 27,
+   "distance": 20,
+   "last_problem": "Layout_1406B0970::sub_00000001406B0970: 20 byte(s) differ, first at +0x19: ours 49 fc 41 03 49 f4 41 8b / original 41 fc 41 03 41 f4 41 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

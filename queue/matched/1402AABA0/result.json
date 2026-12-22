@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402AABA0",
+ "target": "sub_00000001402AABA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ToSubtile, Inside, SetRect"
+ ],
+ "functions_verified": [
+  "0x00000001402AABA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x24c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cf6c0ea02cd86b252d83443785dd95846af5e94c575ecf8119961450d07e3962",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:48:26",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 22:15:28",
+   "released": "2026-12-19 22:18:11",
+   "reason": "Fullprimary + actual4slot add-only specialization ABI established; realToSubtile pointerhelper fixesallscalarphase.611normalized/native611 only44SIMD scheduling/registerbytes,3bodiesbounded. No EQUAL/privateparity or omittedinputs.",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "sub_00000001402AABA0: ours is 618 bytes, the original is 611",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140536930",
+ "target": "sub_0000000140536930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Entry_140536930::Entry_140536930, Vector_140536930::operator[], Vector_140536930::Reserve, Vector_140536930::PushBack, BackInserter_140536930::operator=, BackInserter_140536930::operator*, BackInserter_140536930::operator++"
+ ],
+ "functions_verified": [
+  "0x0000000140536930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b14b2ba0a8fb4b4138572e810a0c9b37ea8a67ab4216d01085a46e48a6fdb7da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:49:28",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:52:06Z",
+   "released": "2026-12-22 12:04:35Z",
+   "reason": "one register: the new element's index in rcx, ours in rdx; everything else equal (NOTES.md)",
+   "compiles": 218,
+   "distance": 5,
+   "last_problem": "sub_0000000140536930: 5 byte(s) differ, first at +0x162: ours 57 08 48 03 d2 48 3b 77 / original 4f 08 48 03 c9 48 3b 77",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

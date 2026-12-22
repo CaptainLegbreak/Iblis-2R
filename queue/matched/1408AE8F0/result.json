@@ -1,0 +1,69 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408AE8F0",
+ "target": "sub_00000001408AE8F0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408AE8F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6e",
+   "callee": "0x0000000140710190",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "522b72cd622f1eb06fbca2b140604215c56f42e5d85dcaa3c2ebe4d6c37e4d06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:36:34",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 17:55:31",
+   "released": "2026-12-16 18:02:58",
+   "reason": "156/154B solely firstRCX setup before140710190, original drops unused unknownfirstarg; no tableentry. Emptytag hypothesis discarded, real prototype grounding needed.",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001408AE8F0: ours is 156 bytes, the original is 154",
+   "best": true
+  },
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:06:08Z",
+   "released": "2026-12-22 12:08:50Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140710190 (an uninitialized-move helper; the copy range starts in rdx). One barrier gives the image's order (submit this best source unchanged once the entry exists)",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  },
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:26:30Z",
+   "released": "2026-12-22 12:33:09Z",
+   "reason": "equal; waits for one unused argument's review, see NOTES.md",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): ReserveEntries"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

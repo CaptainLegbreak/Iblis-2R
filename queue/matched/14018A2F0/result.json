@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014018A2F0",
+ "target": "sub_000000014018A2F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length_14018A2F0, String_14018A2F0::String_14018A2F0, String_14018A2F0::~String_14018A2F0"
+ ],
+ "functions_verified": [
+  "0x000000014018A2F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cafa3b7614b5184086e39d16df6274dde1c61919a8f57e82f1f5ec8c6058ead3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:40:20",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 06:21:24Z",
+   "released": "2026-12-22 06:24:29Z",
+   "reason": "search loop register choice only; see NOTES.md",
+   "compiles": 6,
+   "distance": 19,
+   "last_problem": "sub_000000014018A2F0: 19 byte(s) differ, first at +0x1e: ours 48 8b f1 33 db 8b fb 8b / original 33 db 48 8b f1 8b fb 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}

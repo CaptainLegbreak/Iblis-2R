@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014040D650",
+ "target": "sub_000000014040D650",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, QUESTS_GetQuestData"
+ ],
+ "functions_verified": [
+  "0x000000014040D650"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "600faeffade7f8bd3bbd83c6a98318a2fd7bb371c25c1fa12e5f7b389a8fe153",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:46:53",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 10:26:21",
+   "released": "2026-12-13 10:32:16",
+   "reason": "2 bytes: retail ors state 5 straight into memory, ours reuses the cached byte; rest equal",
+   "compiles": 9,
+   "distance": 1009,
+   "last_problem": "sub_000000014040D650: ours is 227 bytes, the original is 218",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33"
+}
