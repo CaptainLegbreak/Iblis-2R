@@ -9,5 +9,16 @@
   "distance": 1181,
   "last_problem": "sub_000000014004AB20: ours is 3 bytes, the original is 184",
   "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 06:56:33Z",
+  "released": "2026-12-22 07:12:14Z",
+  "reason": "frame 0x10 smaller than the original (unused 16-byte slot); notes",
+  "compiles": 7,
+  "distance": 26,
+  "last_problem": "sub_000000014004AB20: ours is 180 bytes, the original is 184",
+  "best": true
  }
 ]
