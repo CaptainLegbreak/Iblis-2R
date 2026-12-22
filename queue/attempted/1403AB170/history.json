@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:12:45Z",
+  "released": "2026-12-22 18:51:59Z",
+  "reason": "4 bytes left after the dropped arguments: in the 9-or-more-players branch retail stores nExperience [rbx+4] before nHP [rbx]; about 100 spellings and automut leave the order as it is.",
+  "compiles": 300,
+  "distance": 1001,
+  "last_problem": "sub_00000001403AB170: ours is 506 bytes, the original is 501",
+  "best": true
+ }
+]
