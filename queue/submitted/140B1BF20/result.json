@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1BF20",
+ "target": "sub_0000000140B1BF20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsEnd_140B1BF20, Head_140B1BF20, Ref_140B1BF20::Ref_140B1BF20, Find_140B1BF20"
+ ],
+ "functions_verified": [
+  "0x0000000140B1BF20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x98",
+  "the instructions around the TLS read put in the image's order (2 instructions at +0x98): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5b3f3f527f60df6eb34ff032154d1957cc3e4bdaa4d1175fe249a59e7d64a726",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:29:36",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 12:17:38",
+   "released": "2026-12-17 12:18:09",
+   "reason": "uses C++ EH (__CxxFrameHandler4); this toolchain builds without /EH, so the unwind tables can't match",
+   "compiles": 1,
+   "distance": 1208,
+   "last_problem": "sub_0000000140B1BF20: ours is 3 bytes, the original is 211",
+   "best": true
+  }
+ ]
+}
