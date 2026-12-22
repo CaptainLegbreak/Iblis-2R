@@ -9,5 +9,16 @@
   "distance": 10,
   "last_problem": "Owner::Complete: 10 byte(s) differ, first at +0x19: ours f2 48 8d 4a 08 49 8b e8 / original ea 48 8d 4a 08 49 8b d8",
   "best": true
+ },
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:16:56Z",
+  "released": "2026-12-22 13:17:10Z",
+  "reason": "one register pair: id wants rbx and object rsi, ours the other way; 8 bytes",
+  "compiles": 11,
+  "distance": 8,
+  "last_problem": "Waiter_140B34140::sub_0000000140B34140: ours is 105 bytes, the original is 169",
+  "best": true
  }
 ]
