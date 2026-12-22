@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001413687B0",
  "target": "Owner_1413602F0::sub_00000001413687B0",
  "problems": [
@@ -33,5 +33,7 @@
    "last_problem": "Owner_1413687B0::Visit: 1 byte(s) differ, first at +0x56: ours 52 48 8b 3b 48 85 ff 75 / original 11 48 8b 3b 48 85 ff 75",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:55:34"
 }

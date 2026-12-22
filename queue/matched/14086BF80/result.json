@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014086BF80",
  "target": "sub_000000014086BF80",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "Z:\\home\\claude\\iblis-2r\\Source\\Include\\entt\\core\\type_traits.hpp(149): error C2504: 'entt::type_list_element<0,entt::type_list<>>': base class undefined",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:55:34"
 }
