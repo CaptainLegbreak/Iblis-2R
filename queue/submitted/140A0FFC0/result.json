@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A0FFC0",
+ "target": "sub_0000000140A0FFC0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A0FFC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6e71bd9465598dbc27bfd2d9b9de2189907d0c92b92472a19d388f043da39948",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:24:05",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:40:46Z",
+   "released": "2026-12-22 05:50:42Z",
+   "reason": "near miss, 15 bytes, epilogue only: everything matches up to the last statement (nStackSaved = nStack). The original stores it before restoring rbx/rbp/rsi; ours restores rbp/rsi first, then stores, then rbx. Tried an unsigned field, a non-const count pointer, an int return of the stored value, a local, volatile store and a barrier (worse).",
+   "compiles": 10,
+   "distance": 15,
+   "last_problem": "sub_0000000140A0FFC0: 15 byte(s) differ, first at +0x144: ours 48 8b 6c 24 38 48 8b 74 / original 89 43 34 48 8b 5c 24 30",
+   "best": true
+  }
+ ]
+}

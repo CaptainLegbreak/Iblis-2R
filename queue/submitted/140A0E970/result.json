@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A0E970",
+ "target": "sub_0000000140A0E970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TT_MulFix14, Move_Zp2_Point"
+ ],
+ "functions_verified": [
+  "0x0000000140A0E970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "157cf0efeb7cff9fafe4f7bd86015ca721c8de13e8c97679b78d3057cafe58bf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:24:05",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": []
+}
