@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:49:44Z",
+  "released": "2026-12-22 13:07:10Z",
+  "reason": "everything equal but registers: ours gives the path parameter rsi, the original r15 (and rsi, r14 to the string constants). Source is the matched sibling 0x140845700 with the list call changed; about 9,000 variants and forms of the loop, the compare and the text helper tried",
+  "compiles": 3,
+  "distance": 1016,
+  "last_problem": "sub_0000000140844460+0x18: __security_cookie is marked 0x14198b178 but the original uses 0x154f13f81. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]
