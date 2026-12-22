@@ -2881,3 +2881,10 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
 - 0x00000001401174E0, argument 2 (r8): its one direct call site, in 0x1401176E0, never sets r8; the callee writes r8 before reading it. Frees 0x1401176E0.
 - 0x0000000140090F10, argument 0 (rcx): nothing in rcx at 0x14015A330, 0x140092CC0+0x46 and 0x1407CC450+0x52; 0x140090FE0 calls it with its own rcx still in place. The callee only
   spills rcx and overwrites the slot. Frees 0x14015A330 and 0x1407CC450.
+- **The `each` recipe in full** (about 25 functions in a day; `queue/*/1405BE680` is a short one to copy). The visitor looks the entity up in a table
+  and emplaces the component elsewhere. What to choose per function: the component's size from the index stride; `push_back(Component(t))` when a
+  temporary is made, `push_back(t)` when the copy goes straight in; `return pBegin + pTable->nEntries` or `pTable->End()` for the miss (it decides
+  where the loop's index lives); `const` or plain component; the found entry stored at once or after the emplace.
+- **A temporary of plain data without a stack cookie**: give it an empty user constructor (`T() {}`), or hold a pointer in it.
+- **A growth function that takes the temporary's address makes ours reload it**: `__declspec(noalias)` on `_Emplace_reallocate` (0x1406FB8C0).
+- **A visitor whose entity is loaded before the component's address**: take the entity by `const entt::entity&` (0x140913B50).

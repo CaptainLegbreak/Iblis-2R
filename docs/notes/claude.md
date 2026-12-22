@@ -460,3 +460,23 @@ Solved from one template each: InsertGap 0x14051E800, 0x1408F83A0, 0x1408F4530, 
 
 0x14083A080 moves a range of 0xC8-byte elements; its first parameter is never read, exactly as argument 0 of 0x1408B7FF0,
 which the table already has. 0x1408AE820 (`queue/attempted/1408AE820`) sets no rcx before the call and compares EQUAL with it.
+
+## 2026-12-22 — for the owner: eight EnTT `each` functions that are equal but for LTCG (2r-m2zg)
+Each is `basic_view<entity, exclude_t<>, Component>::each(visitor)` whose visitor copies a component into another registry. The vector's in-place
+construction (`construct(allocator&, T*, const T&)`) never reads its allocator, so the call site leaves rcx alone.
+For build/ltcg_dropped_args.json, argument 0 (rcx) of the callee, all but 0x1405C6900 already in ltcg_proved_args.json as proved:
+
+| function | callee | also needs the padding rule |
+| --- | --- | --- |
+| 0x1405BCB80 | 0x1405C6B50 | no |
+| 0x1405BDCE0 | 0x1405C7B50 | no |
+| 0x1405BE1F0 | 0x1405C7F80 | no |
+| 0x1405BC940 | 0x1405C6900 | yes |
+| 0x1405BD860 | 0x1405C77F0 | yes |
+| 0x1405BE440 | 0x1405C8590 | yes |
+| 0x1408C3110 | 0x1408C55B0 | no |
+| 0x1406FA5B0 | 0x1406FC690 | no |
+
+The padding rule: with the setup taken out, the last loop head would need 12 bytes of padding. tools/ltcg.py puts them in; the compiler (and the
+image) leaves such a head unaligned. Where the pad would be 12 bytes or more and the image has none there, it should be dropped. With that rule
+in a scratch copy the three functions marked "yes" are equal. The sources are the released candidates, ready to submit.
