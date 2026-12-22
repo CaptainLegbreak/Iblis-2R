@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:53:34Z",
+  "released": "2026-12-22 12:59:48Z",
+  "reason": "near miss: original keeps re-testing type/flags (not threaded), 342 vs 404",
+  "compiles": 2,
+  "distance": 1040,
+  "last_problem": "sub_00000001403E0CB0: ours is 364 bytes, the original is 404",
+  "best": true
+ }
+]
