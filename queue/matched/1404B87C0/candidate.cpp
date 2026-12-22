@@ -12,7 +12,7 @@ struct Unit {
     unsigned char reserved[328];
     UnitEvent* events;
 };
-void sub_0000000140336780(Game*, Unit*, int, unsigned int, int, int, int); // 0x140336780
+void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int); // 0x140336780
 
 // 0x1404B87C0
 void sub_00000001404B87C0(Game* game, Unit* unit)
@@ -30,5 +30,5 @@ void sub_00000001404B87C0(Game* game, Unit* unit)
         earliest = 0;
     }
     if (earliest <= 0 || earliest > static_cast<int>(game->frame + 50))
-        sub_0000000140336780(game, unit, 2, game->frame + 50, 0, 0, 0);
+        EVENT_SetEvent(game, unit, 2, game->frame + 50, 0, 0, 0);
 }

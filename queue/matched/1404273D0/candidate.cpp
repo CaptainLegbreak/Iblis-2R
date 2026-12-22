@@ -71,7 +71,7 @@ void sub_0000000140424EF0(Quest* quest, Event* event);   // 0x0000000140424EF0
 void sub_0000000140424F60(State* state,Args* args);   // 0x0000000140424F60
 void sub_0000000140425050(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x0000000140425050
 void ACT1Q4_Callback04_ItemPickedUp(Quest* quest, void* event);   // 0x00000001404255B0
-void sub_0000000140425610(Quest* quest);   // 0x0000000140425610
+void ACT1Q4_Callback06_ResetInifussTree(Quest* quest);   // 0x0000000140425610
 bool sub_00000001404257F0(D2QuestDataStrc* pQuestData);   // 0x00000001404257F0
 bool sub_0000000140426D50(D2QuestDataStrc* pQuest);   // 0x0000000140426D50
 void sub_0000000140426E10(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);   // 0x0000000140426E10
@@ -87,7 +87,7 @@ void sub_00000001404273D0(D2QuestDataStrc* pQuest)
     pQuest->nQuest = 4;
     pQuest->apfCallbacks[3] = sub_0000000140425050;
     pQuest->apfCallbacks[4] = (QuestCallback)ACT1Q4_Callback04_ItemPickedUp;
-    pQuest->apfCallbacks[6] = (QuestCallback)sub_0000000140425610;
+    pQuest->apfCallbacks[6] = (QuestCallback)ACT1Q4_Callback06_ResetInifussTree;
     pQuest->apfCallbacks[14] = sub_0000000140424C80;
     pQuest->apfCallbacks[9] = (QuestCallback)sub_0000000140424EF0;
     pQuest->apfCallbacks[8] = sub_0000000140427230;

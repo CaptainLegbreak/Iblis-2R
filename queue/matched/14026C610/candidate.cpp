@@ -3,7 +3,7 @@
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 
-float sub_000000014026A2F0(float fValue, float fMin, float fMax);   // 0x000000014026A2F0
+float PATH_WrapDirectionValue(float fValue, float fMin, float fMax);   // 0x000000014026A2F0
 
 inline float AbsF_14026C610(float f)
 {
@@ -29,5 +29,5 @@ void sub_000000014026C610(Mover_14026C610* pThis, float fStep)
     if (AbsF_14026C610(fDelta) > AbsF_14026C610(pThis->fTarget - pThis->fCurrent))
         pThis->fCurrent = pThis->fTarget;
     else
-        pThis->fCurrent = sub_000000014026A2F0(pThis->fCurrent + fDelta, 0.0f, 64.0f);
+        pThis->fCurrent = PATH_WrapDirectionValue(pThis->fCurrent + fDelta, 0.0f, 64.0f);
 }

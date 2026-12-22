@@ -8,7 +8,7 @@ void QUESTS_StateDebug(Quest*, int); // 0x140367AF0
 void UpdateQuest(Quest*); // 0x140424DE0
 
 // 0x140425610
-void sub_0000000140425610(Quest* quest)
+void ACT1Q4_Callback06_ResetInifussTree(Quest* quest)
 {
     if (quest->completed != 1 && quest->state <= 5) {
         QUESTS_StateDebug(quest, 3);

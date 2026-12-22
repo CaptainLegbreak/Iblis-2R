@@ -14,15 +14,15 @@ struct UnitRecord {
 };
 UnitRecord* sub_0000000140078690(unsigned char, int); // 0x140078690
 bool sub_0000000140290F30(Unit*, unsigned int); // 0x140290F30
-void sub_0000000140336780(Game*, Unit*, int, unsigned int, int, int, int); // 0x140336780
+void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int); // 0x140336780
 
 // 0x1403B0170
-void sub_00000001403B0170(Game* game, Unit* unit, int delay)
+void D2GAME_SKILLS_SetDelay(Game* game, Unit* unit, int delay)
 {
     UnitRecord* record = sub_0000000140078690(game->tableIndex, !unit ? 0xFFFFFFFFu : unit->classId);
     if (record && record->minDelay > delay)
         delay = record->minDelay;
     unsigned int frame = game->frame + delay;
     if (sub_0000000140290F30(unit, frame))
-        sub_0000000140336780(game, unit, 12, frame, 0, 0, 0);
+        EVENT_SetEvent(game, unit, 12, frame, 0, 0, 0);
 }

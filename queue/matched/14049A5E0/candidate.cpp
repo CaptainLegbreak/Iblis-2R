@@ -16,7 +16,7 @@ void sub_0000000140335020(Game_140335020* pGame, Unit_140335020* pUnit);   // 0x
 
 struct Game;
 struct Unit;
-void sub_0000000140336780(Game* game, Unit* unit, int type, unsigned int frame, int param, int extra, int flags);   // 0x0000000140336780
+void EVENT_SetEvent(Game* game, Unit* unit, int type, unsigned int frame, int param, int extra, int flags);   // 0x0000000140336780
 
 struct D2ActiveRoomStrc;
 struct CollisionGrid_1402AB0A0
@@ -142,5 +142,5 @@ void sub_000000014049A5E0(D2GameStrc* pGame, D2UnitStrc* pUnit)
         pLinked = pNext;
     }
 
-    sub_0000000140336780(reinterpret_cast<Game*>(pGame), reinterpret_cast<Unit*>(pUnit), 2, pGame->frame + 12, 0, 0, 0);
+    EVENT_SetEvent(reinterpret_cast<Game*>(pGame), reinterpret_cast<Unit*>(pUnit), 2, pGame->frame + 12, 0, 0, 0);
 }

@@ -116,7 +116,7 @@ struct BankSlot
 extern BankSlot g_0000000141E14C40[4]; // 0x0000000141E14C40
 // iblis: differs: complete source caller Unit/Game views; all physical arguments unchanged.
 void sub_0000000140378920(Game*, Unit*, int);                          // 0x0000000140378920
-void sub_0000000140336780(Game*, Unit*, int, unsigned, int, int, int); // 0x0000000140336780
+void EVENT_SetEvent(Game*, Unit*, int, unsigned, int, int, int); // 0x0000000140336780
 // Event.cpp518 actual inlined earliest-positive frame traversal.
 inline int GetEventFrame(Game*, Unit* unit, int type)
 {
@@ -170,7 +170,7 @@ __forceinline int Body_(Game* game, ModeChange* change)
     {
         if (CheckState(unit, 21))
         {
-            sub_0000000140336780(k_game, unit, 2, k_game->frame + 45, 0, 0, 0);
+            EVENT_SetEvent(k_game, unit, 2, k_game->frame + 45, 0, 0, 0);
             return 1;
         }
         if (unit && unit->nType == 1 && unit->pData)
@@ -186,7 +186,7 @@ __forceinline int Body_(Game* game, ModeChange* change)
                     delay = record->delay[style.nFirst];
                 if (delay <= 0)
                     delay = 15;
-                sub_0000000140336780(k_game, unit, 2, delay + k_game->frame, 0, 0, 0);
+                EVENT_SetEvent(k_game, unit, 2, delay + k_game->frame, 0, 0, 0);
             }
         }
     }

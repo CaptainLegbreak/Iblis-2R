@@ -6,7 +6,7 @@ struct Path {char pad[0x60];int mask;};
 struct Unit {int type;char pad4[0xc];ObjectData* object;char pad18[0x20];Path* path;};
 inline int Footprint(Path* path){if(!path)return 0xffff;return path->mask;}
 // 0x000000014027E8B0
-int sub_000000014027E8B0(Unit* unit) {
+int UNITS_GetCollisionMask(Unit* unit) {
  D2_ASSERT(unit);
  switch(unit->type) {
  case 2:

@@ -12,7 +12,7 @@ struct Unit {
     unsigned char reserved[328];
     UnitEvent* events;
 };
-void sub_0000000140336780(Game*, Unit*, int, unsigned int, int, int, int); // 0x140336780
+void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int); // 0x140336780
 
 void sub_0000000140335020(Game*, UnitEvent*); // 0x140335020
 
@@ -29,5 +29,5 @@ void sub_000000014042C680(Game* game, Unit* unit, int delay)
                 sub_0000000140335020(game, event);
         }
     }
-    sub_0000000140336780(game, unit, 2, game->frame + delay, 0, 0, 0);
+    EVENT_SetEvent(game, unit, 2, game->frame + delay, 0, 0, 0);
 }

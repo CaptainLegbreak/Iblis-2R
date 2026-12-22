@@ -2,7 +2,7 @@
 extern "C" float __cdecl fmodf(float x, float y);
 
 // 0x000000014026A2F0
-float sub_000000014026A2F0(float fValue, float fMin, float fMax)
+float PATH_WrapDirectionValue(float fValue, float fMin, float fMax)
 {
     if (fMin > fValue)
         fValue = fMax - fmodf(fMin - fValue, fMax - fMin);

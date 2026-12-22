@@ -80,7 +80,7 @@ inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
 // state 1 unless quest 10 has state 3, 'vip ' and 'box ' and 'msf ' move to state 2 with quest 10's state 3 and to
 // state 6 without it, then sub_000000014040A0D0 runs for the player.
 // 0x000000014040AB00
-void sub_000000014040AB00(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
+void ACT2Q2_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
     const auto* pItemsTxtRecord = reinterpret_cast<const D2ItemsTxt*>(sub_000000014025BCE0(pQuestData->pGame->nItemsTxtVersion, !pQuestArg->pTarget ? static_cast<unsigned int>(-1) : static_cast<unsigned int>(pQuestArg->pTarget->dwClassId)));
     D2BitBufferStrc* pQuestFlags = static_cast<D2BitBufferStrc*>(sub_000000014030DF30(reinterpret_cast<Owner_14030DF30*>(pQuestArg->pGame), reinterpret_cast<Unit_14030DF30*>(pQuestArg->pPlayer)));

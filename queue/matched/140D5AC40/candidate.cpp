@@ -2,7 +2,7 @@
 
 
 // 0x0000000140D5AC40
-long long sub_0000000140D5AC40(char* pThis)
+long long CLIENTS_GetFirstClient(char* pThis)
 {
     return *(long long*)(pThis + 312);
 }

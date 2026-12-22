@@ -1,4 +1,4 @@
-float sub_000000014026A2F0(float fValue, float fMin, float fMax);   // 0x000000014026A2F0
+float PATH_WrapDirectionValue(float fValue, float fMin, float fMax);   // 0x000000014026A2F0
 
 extern const int g_0000000141728550[64];   // 0x0000000141728550
 
@@ -25,7 +25,7 @@ struct Mover_14026C0B0
 // 0x000000014026C0B0
 void sub_000000014026C0B0(Mover_14026C0B0* pThis, float fValue)
 {
-    const float fTarget = sub_000000014026A2F0(fValue, 0.0f, 64.0f);
+    const float fTarget = PATH_WrapDirectionValue(fValue, 0.0f, 64.0f);
     Unit_14026C0B0* pUnit = pThis->pUnit;
     bool bSnap = false;
     if (pUnit)

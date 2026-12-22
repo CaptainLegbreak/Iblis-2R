@@ -8,12 +8,12 @@ struct Unit {
     int id;
     int mode;
 };
-void sub_0000000140336780(Game*, Unit*, int, unsigned int, int, int, int); // 0x140336780
+void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int); // 0x140336780
 
 // 0x1403D7E00
 void sub_00000001403D7E00(Game* game, Unit* unit, unsigned char param, int enabled)
 {
     if (!enabled || (unit && unit->mode != 0))
         return;
-    sub_0000000140336780(game, unit, 7, game->frame + 4, param, 0, 0);
+    EVENT_SetEvent(game, unit, 7, game->frame + 4, param, 0, 0);
 }

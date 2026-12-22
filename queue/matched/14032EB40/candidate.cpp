@@ -21,7 +21,7 @@ struct Unit {
 };
 StatRecord* sub_00000001400F94C0(unsigned char, int); // 0x1400F94C0
 int sub_0000000140250F10(StatList*, int, StatRecord*); // 0x140250F10
-void sub_0000000140336780(Game*, Unit*, int, unsigned int, int, int, int); // 0x140336780
+void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int); // 0x140336780
 
 // 0x14032EB40
 void sub_000000014032EB40(Game* game, Unit* unit)
@@ -45,5 +45,5 @@ void sub_000000014032EB40(Game* game, Unit* unit)
         event = next;
     }
     if (!earliest)
-        sub_0000000140336780(game, unit, 3, game->frame + 2500 / rate + 1, 0, 0, 0);
+        EVENT_SetEvent(game, unit, 3, game->frame + 2500 / rate + 1, 0, 0, 0);
 }

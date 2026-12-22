@@ -2169,3 +2169,11 @@ address,name,source,evidence,module,file,note
 0x00000001414910F0,sub_00000001414910F0,library,botan-block,Botan,,Botan 2.10 (package_cache/botan asserts and messages throughout the block)
 0x0000000141491240,sub_0000000141491240,library,botan-block,Botan,,Botan 2.10 (package_cache/botan asserts and messages throughout the block)
 0x0000000141467F00,sub_0000000141467F00,library,botan-block,Botan,,Botan 2.10 (package_cache/botan asserts and messages throughout the block)
+0x0000000140254220,STATLIST_SetStatValue,inferred,d2r93847-compiled-similar,D2Common,,D2R 93847 0x00000001402F3030
+0x000000014026A2F0,PATH_WrapDirectionValue,inferred,d2r93847-same-code,D2Common,,D2R 93847 0x0000000140343890
+0x000000014027E8B0,UNITS_GetCollisionMask,d2moo,d2r93847-compiled-similar,D2Common,,D2R 93847 0x0000000140349890
+0x0000000140336780,EVENT_SetEvent,d2moo,d2r93847-same-code,D2Game,,D2R 93847 0x000000014048B720
+0x00000001403B0170,D2GAME_SKILLS_SetDelay,inferred,d2r93847-compiled-similar,D2Game,Source/D2Game/Skills/Skills.cpp,D2R 93847 0x0000000140439470
+0x000000014040AB00,ACT2Q2_Callback04_ItemPickedUp,d2moo,d2r93847-shared-callees,D2Game,Source/D2Game/Quests/a2q2.cpp,D2R 93847 0x00000001405A3450
+0x0000000140425610,ACT1Q4_Callback06_ResetInifussTree,d2moo,d2r93847-compiled-similar,D2Game,Source/D2Game/Quests/a1q4.cpp,D2R 93847 0x00000001405DFD60
+0x0000000140D5AC40,CLIENTS_GetFirstClient,inferred,d2r93847-compiled,D2Game,Source/D2Game/Game/Clients.cpp,D2R 93847 0x0000000140484D70
