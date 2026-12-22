@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408C5180",
+ "target": "sub_00000001408C5180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Less_1408C5180::operator(), ?A0xa2543040::AdjustHeap_1408C5180, MakeHeap_1408C5180, SortHeap_1408C5180"
+ ],
+ "functions_verified": [
+  "0x00000001408C5180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2b3ea93678f3a444ea6f2d30cc95673c4224ec7e6c22e3f24ece5fae661ec928",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:31:26",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:34:55Z",
+   "released": "2026-12-22 03:39:14Z",
+   "reason": "same heap sort as 1401B53F0 on unsigned ints, same register gap",
+   "compiles": 4,
+   "distance": 1025,
+   "last_problem": "sub_00000001408C5180: ours is 356 bytes, the original is 331",
+   "best": true
+  }
+ ]
+}
