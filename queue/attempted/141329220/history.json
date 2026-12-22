@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:53:40",
+  "released": "2026-12-17 01:56:37",
+  "reason": "160B19diff: byteatomic/queue prefix exact; FILETIME seconds conversion correct but idstore RCX/RAX scheduling and unionhome38vs40 differ. Result snapshot inert; original state/clock source boundary needed.",
+  "compiles": 2,
+  "distance": 19,
+  "last_problem": "sub_0000000141329220: 19 byte(s) differ, first at +0x3b: ours 43 08 48 8d 4c 24 30 c7 / original 4b 08 c7 81 b0 00 00 00",
+  "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "",
+  "released": "2026-12-22 23:52:09",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, the volatile flag is backed by the locked exchange, and the barrier sits only in the copied-in 0x1413205C0, which is allowed, but only with a label. Please resubmit with one comment on AtomicLoad: non-original, stands for the atomic load of the flag byte at +0x179, evidence: this fu",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

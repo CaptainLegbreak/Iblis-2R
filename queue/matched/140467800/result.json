@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140467800",
  "target": "sub_0000000140467800",
  "problems": [
@@ -78,5 +78,7 @@
    "distance": 1020,
    "last_problem": "SKILLS_SrvDo119_DruidSummon: ours is 604 bytes, the original is 584"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:52:09"
 }

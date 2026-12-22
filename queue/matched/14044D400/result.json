@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014044D400",
  "target": "SKILLS_SrvDo046_DragonClaw",
  "problems": [
@@ -52,5 +52,7 @@
    "last_problem": "SKILLS_SrvDo046_DragonClaw: ours is 659 bytes, the original is 645",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:52:09"
 }
