@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014123A4E0",
+ "target": "sub_000000014123A4E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Function_14123A4E0::Get, Function_14123A4E0::Function_14123A4E0, Handler_14123A4E0::Handler_14123A4E0, Handler_14123A4E0::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014123A4E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a7b6463fa36b6a7bc5a74f5429f920a6cba1b56ec47e640eacc9b9a65e2dc5dd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:58:53",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
