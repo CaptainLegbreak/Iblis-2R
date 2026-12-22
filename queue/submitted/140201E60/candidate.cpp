@@ -17,7 +17,8 @@ Room_140076480*sub_0000000140076480(Unit_140076480*); // 0x0000000140076480
 inline D2UnitStrc*Target(D2UnitStrc*u){return reinterpret_cast<D2UnitStrc*>(sub_0000000140076480(reinterpret_cast<Unit_140076480*>(u)));}
 inline unsigned char Version(D2UnitStrc*u){if(!u)return 0;return u->version;}
 inline int Owner(D2UnitStrc*u){if(!u)return -1;return u->owner;}
-int sub_00000001401B7730(D2UnitStrc*,int*,int*); // 0x00000001401B7730
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) int sub_00000001401B7730(D2UnitStrc*,int*,int*); // 0x00000001401B7730
 // iblis: differs same actual Unit prefix view as known target-coordinate helper.
 void SKILLDESC_MissileScatter(D2UnitStrc*,int,int,int,int,int,int,int); // 0x0000000140201C80
 // Primary SkillDesc.cpp4056 local seed/random scatter helper, all eight inputs opaque unchanged.
