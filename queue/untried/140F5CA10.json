@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 07:18:52Z",
   "reason": "Looked, not tried: colour conversion by mode: 1 or 2 run 0x140F08D70 with tmp, 0, g_141F64F2C, in and an alpha flag for rgb and copy alpha; otherwise a plain copy. The original keeps in->a in xmm3 across the call because LTCG knows the callee leaves xmm3 alone, which a unit compile cannot reproduce "
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 07:36:24Z",
+  "reason": "the image keeps xmm3 (the input's w) across the call to 0x140F08D70, which only LTCG's knowledge of that open callee allows; register technique needs the callee verified first"
  }
 ]
