@@ -1,0 +1,58 @@
+#include <cstring>
+
+struct ProtoString_1413B9650;
+// file-local: the link knew that no pointer reaches it
+static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct Message_00000001412684B0
+{
+    virtual void* sub_00000001412671A0(unsigned int nFlags);   // 0x00000001412671A0
+    void* p08;                                // 0x08
+    unsigned int nHasBits;                           // 0x10
+    int nCachedSize;                        // 0x14
+    void* p18;                                // 0x18
+    void* p20;                                // 0x20
+    int n28;                                // 0x28
+    int n2C;                                // 0x2C
+    int n30;                                // 0x30
+    int n34;                                // 0x34
+    int n38;                                // 0x38
+    int n3C;                                // 0x3C
+    int n40;                                // 0x40
+    int n44;                                // 0x44
+    int n48;                                // 0x48
+    int n4C;                                // 0x4C
+    int n50;                                // 0x50
+    int n54;                                // 0x54
+    int n58;                                // 0x58
+    char unk0x5c[4];
+
+    Message_00000001412684B0(const Message_00000001412684B0& from);
+    void MergeFrom(const Message_00000001412684B0& from);   // 0x00000001412684B0
+};
+
+// A message's constructor: its members cleared, its strings at the shared empty string.
+// 0x0000000141267200
+Message_00000001412684B0::Message_00000001412684B0(const Message_00000001412684B0& from)
+{
+    p08 = 0;
+    sub_0000000140713320();
+    nCachedSize = 0;
+    memset(&nHasBits, 0, sizeof(nHasBits));
+    p18 = g_0000000141DEAF58;
+    p20 = g_0000000141DEAF58;
+    n28 = 1;
+    n2C = 0;
+    n30 = 0;
+    n34 = 1065353216;
+    n38 = 0;
+    n3C = 0;
+    n40 = 0;
+    n44 = 0;
+    n48 = 0;
+    n4C = 0;
+    n50 = 0;
+    n54 = 0;
+    n58 = 0;
+    MergeFrom(from);
+}
