@@ -1,0 +1,228 @@
+// 0x000000014070E240  reads one component from the data file: adds it to the entity, then loads its fields through EnTT meta
+// iblis: std:c++17
+#include <new>
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+
+// A string with its buffer inside it; the capacity's high bit marks the inline buffer.
+struct String_14070E240
+{
+    char* pData;                        // 0x00
+    unsigned long long nSize;           // 0x08
+    long long nCapacity;                // 0x10 (top bit: the inline buffer)
+    char aBuffer[0x30];                 // 0x18
+
+    String_14070E240()
+    {
+        nSize = 0;
+        aBuffer[0] = 0;
+        pData = aBuffer;
+        nCapacity = (long long)0x800000000000002full;
+    }
+};
+struct Object_1401B0260;
+void sub_00000001401B0260(Object_1401B0260* pElement);   // 0x00000001401B0260
+struct Component_14070E240_
+{
+    void* pFirst = nullptr;                 // 0x00
+    void* pSecond = nullptr;                // 0x08
+    int nField10 = 0;                       // 0x10
+    void* pField18 = nullptr;               // 0x18
+    int nField20 = 0;                       // 0x20
+    String_14070E240 tFirstMember;                  // 0x28
+    String_14070E240 tSecondMember;                 // 0x70
+    String_14070E240 tThirdMember;                  // 0xB8
+    float fField100 = 0;                    // 0x100
+    float fField104 = 0;                    // 0x104
+    bool bField108 = false;                 // 0x108
+
+    ~Component_14070E240_() { sub_00000001401B0260((Object_1401B0260*)this); }
+};
+
+struct Object_1401B01C0;
+Object_1401B01C0* sub_00000001401B01C0(Object_1401B01C0* pThis, Object_1401B01C0* pOther);   // 0x00000001401B01C0
+
+struct Vector_1401B15C0
+{
+    Component_14070E240_* pBegin;
+    Component_14070E240_* pEnd;
+    Component_14070E240_* pCapacity;
+
+    Component_14070E240_* sub_00000001406FE9D0(Component_14070E240_* pWhere, Component_14070E240_&& tValue);   // 0x00000001406FE9D0
+};
+
+struct Registry_14070E240;
+struct Delegate_1401B15C0
+{
+    void (*pFn)(void* pInstance, Registry_14070E240* pRegistry, unsigned int nEntity);   // 0x00
+    void* pInstance;                                                                   // 0x08
+};
+
+// EnTT storage of the components: a paged sparse set of entities with one component per entity, and the delegates told when one
+// is added.
+struct Pool_1401B15C0
+{
+    char _unk0x00[0x8];
+    unsigned int** ppPages;             // 0x08
+    char _unk0x10[0x28];
+    Vector_1401B15C0 tValues;           // 0x38
+    Delegate_1401B15C0* pBegin;         // 0x50
+    Delegate_1401B15C0* pEnd;           // 0x58
+
+    Component_14070E240_* Emplace(Registry_14070E240* pRegistry, unsigned int nEntity);
+    void Publish(Registry_14070E240& tRegistry, unsigned int nEntity) const
+    {
+        for (const Delegate_1401B15C0 *p = pBegin, *e = pEnd; p != e; ++p)
+            p->pFn(p->pInstance, &tRegistry, nEntity);
+    }
+    void PublishRef(Registry_14070E240& tRegistry, const unsigned int& nEntity) const
+    {
+        for (const Delegate_1401B15C0 *p = pBegin, *e = pEnd; p != e; ++p)
+            p->pFn(p->pInstance, &tRegistry, nEntity);
+    }
+    unsigned long long Index(unsigned int n) const { return ppPages[(n >> 8) & 0xFFF][n & 0xFF]; }
+    Component_14070E240_& Get(unsigned int n) { return tValues.pBegin[Index(n)]; }
+    const Component_14070E240_& GetC(unsigned int n) const { return tValues.pBegin[Index(n)]; }
+};
+
+void sub_00000001405394F0(Pool_1401B15C0* pPool, int nEntity);   // 0x00000001405394F0
+// iblis: differs the sparse-set insert other units declared on their own pool views
+
+typedef Component_14070E240_ Component_14070E240;
+
+int sub_0000000140087430();   // 0x0000000140087430
+void sub_000000014005F410();   // 0x000000014005F410
+struct Callable_1401AE050;
+void sub_00000001401AE050(Callable_1401AE050* pFirst, Callable_1401AE050* pSecond);   // 0x00000001401AE050
+
+struct MetaAny_14070E240;
+struct Descriptor_1406E6BA0
+{
+    char pad00[0x90];
+    void (*pfnDtor)(void* pInstance);   // 0x90
+};
+
+enum AnyOperation_14070E240
+{
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+};
+typedef void* (*AnyVtable_14070E240)(int nOp, const MetaAny_14070E240* pAny, void* pOther);
+struct Storage_1407110F0;
+void* sub_00000001407110F0(int nOp, Storage_1407110F0* pStorage, void* pOther);   // 0x00000001407110F0
+struct Object_1406E6BA0;
+Object_1406E6BA0* sub_00000001406E6BA0();   // 0x00000001406E6BA0
+
+template <class T>
+inline void Swap_14070E240(T& a, T& b)
+{
+    T t = a;
+    a = b;
+    b = t;
+}
+
+// basic_any: the operation table and 16 bytes of storage.
+struct BasicAny_14070E240
+{
+    AnyVtable_14070E240 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    unsigned long long nStorage10;  // 0x10
+
+    __forceinline BasicAny_14070E240()
+    {
+        nStorage10 = 0;
+        pfnVtable = (AnyVtable_14070E240)&sub_0000000140087430;
+        pStorage08 = nullptr;
+    }
+    __forceinline explicit BasicAny_14070E240(Component_14070E240* pReference)
+        : pfnVtable((AnyVtable_14070E240)&sub_00000001407110F0), pStorage08(pReference)
+    {
+    }
+};
+
+// meta_any: a basic_any, its own vtable and the meta type node.
+struct MetaAny_14070E240 : BasicAny_14070E240
+{
+    void (*pVtable)();              // 0x18
+    const Descriptor_1406E6BA0* pNode;      // 0x20
+
+    __forceinline MetaAny_14070E240() : pVtable(nullptr), pNode(nullptr) {}
+    __forceinline explicit MetaAny_14070E240(Component_14070E240* pReference)
+        : BasicAny_14070E240(pReference), pVtable(&sub_000000014005F410), pNode((const Descriptor_1406E6BA0*)sub_00000001406E6BA0())
+    {
+    }
+    __forceinline MetaAny_14070E240(MetaAny_14070E240&& other) : MetaAny_14070E240()
+    {
+        sub_00000001401AE050((Callable_1401AE050*)this, (Callable_1401AE050*)&other);
+        Swap_14070E240(pVtable, other.pVtable);
+        Swap_14070E240(pNode, other.pNode);
+    }
+    __forceinline MetaAny_14070E240& operator=(MetaAny_14070E240&& other)
+    {
+        sub_00000001401AE050((Callable_1401AE050*)&other, (Callable_1401AE050*)this);
+        Swap_14070E240(other.pVtable, pVtable);
+        Swap_14070E240(other.pNode, pNode);
+        return *this;
+    }
+    __forceinline ~MetaAny_14070E240()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
+};
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_1406EF1C0
+{
+    MetaAny_14070E240 tAny;
+
+    __forceinline explicit MetaHandle_1406EF1C0(Component_14070E240& tReference) { tAny = MetaAny_14070E240(&tReference); }
+};
+
+// a one-pointer handle, passed by value
+struct Reader_1406EF1C0 { void* pReader; ~Reader_1406EF1C0() {}  };
+struct Value_1406EF1C0 { const void* pValue;  };
+void sub_00000001406E5560(MetaHandle_1406EF1C0 tInstance, Reader_1406EF1C0 tReader, const Value_1406EF1C0& tValue);   // 0x00000001406E5560
+
+// EnTT emplace: adds an empty component for nEntity, tells the delegates and returns the new component.
+inline Component_14070E240_* Pool_1401B15C0::Emplace(Registry_14070E240* pRegistry, unsigned int nEntity)
+{
+    {
+        Component_14070E240_&& tNew = Component_14070E240_{};
+        Vector_1401B15C0* v = &tValues;
+        if (tValues.pEnd != tValues.pCapacity)
+        {
+            sub_00000001401B01C0((Object_1401B01C0*)tValues.pEnd, (Object_1401B01C0*)&tNew);
+            ++v->pEnd;
+        }
+        else
+            v->sub_00000001406FE9D0(tValues.pEnd, static_cast<Component_14070E240_&&>(tNew));
+    }
+    sub_00000001405394F0(this, nEntity);
+    Delegate_1401B15C0* pDelegateEnd = pEnd;
+    for (Delegate_1401B15C0* pDelegate = pBegin; pDelegate != pDelegateEnd; ++pDelegate)
+        pDelegate->pFn(pDelegate->pInstance, pRegistry, nEntity);
+    return &tValues.pBegin[ppPages[(nEntity >> 8) & 0xFFF][nEntity & 0xFF]];
+}
+
+struct Registry_14070E240
+{
+    Pool_1401B15C0& Assure();   // 0x00000001401B15C0
+    Component_14070E240& Emplace(unsigned int nEntity) { return *Assure().Emplace(this, nEntity); }
+};
+
+// 0x000000014070E240
+Component_14070E240& sub_000000014070E240(Registry_14070E240& tRegistry, unsigned int nEntity, Reader_1406EF1C0 tReader, const Value_1406EF1C0& tValue)
+{
+    Component_14070E240& tComponent = tRegistry.Emplace(nEntity);
+    sub_00000001406E5560(MetaHandle_1406EF1C0(tComponent), tReader, Value_1406EF1C0(tValue));
+    return tComponent;
+}
