@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 19:11:52Z",
+  "reason": "needs the layout of the 0x1A0-byte game-join request built by 0x1404CD910 (vtable 0x141736450, three strings and a callback at rbp-0x78) and of 0x140C22DD0's queue; no verified unit uses them yet"
+ }
+]
