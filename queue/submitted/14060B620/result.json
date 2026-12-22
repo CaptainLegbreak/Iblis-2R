@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014060B620",
+ "target": "Array_14060B620::Array_14060B620",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String64_14060B620::String64_14060B620, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014060B620"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2bd7316ef4c7284c5d3b0a91b9631e2b93dabb19dd7fca84622eb24599d6693d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:57:05",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:30:32",
+   "released": "2026-12-19 22:38:57",
+   "reason": "loop strength reduction differs, 306 of 304 bytes",
+   "compiles": 11,
+   "distance": 1002,
+   "last_problem": "Array_14060B620::Array_14060B620: ours is 306 bytes, the original is 304",
+   "best": true
+  }
+ ]
+}

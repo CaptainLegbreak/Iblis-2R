@@ -25,7 +25,8 @@ struct SharedRef_140937B70
     }
     ~SharedRef_140937B70()
     {
-        Shared_0000000140614050** ppShared = &pShared;
+        Shared_0000000140614050** ppSharedLocal = &pShared;
+    Shared_0000000140614050**& ppShared = ppSharedLocal;
         Shared_0000000140614050* p = *ppShared;
         if (p && _InterlockedExchangeAdd(&p->nRefs, -1) == 1)
         {

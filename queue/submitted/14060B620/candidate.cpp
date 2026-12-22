@@ -66,7 +66,8 @@ Array_14060B620::Array_14060B620(const Span_14060B620& tFrom)
     : pData(nullptr), nSize(0), nCapacity(0)
 {
     const String64_14060B620* pEnd = tFrom.pData + tFrom.nCount;
-    const String64_14060B620* pSource = tFrom.pData;
+    const String64_14060B620* pSourceLocal = tFrom.pData;
+    const String64_14060B620*& pSource = pSourceLocal;
     long long nCount = pEnd - pSource;
     Allocator_14060B620* pAllocator = sub_0000000140BB4BD0();
     AllocFn_14060B620 pfnAlloc = pAllocator->pVtbl->pfnAlloc;
