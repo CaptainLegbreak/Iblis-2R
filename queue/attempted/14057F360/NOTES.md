@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:52:54Z
-
 # 0x14057F360 — move-assign a 24-byte-element array (steal owned storage, else copy into own/inline storage)
 
 Best source: candidate.cpp (334 bytes, same length; register assignment only).
