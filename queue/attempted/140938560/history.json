@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:08:30Z",
+  "released": "2026-12-22 18:11:50Z",
+  "reason": "376 vs 385, all logic and registers match: the only difference is that the original computes &tCurrent (lea r8,[this+0x438]) separately at the end of both the started and not-started paths (then jmp), ours once after they join. Siblings 140938B70.. share the shape",
+  "compiles": 15,
+  "distance": 1005,
+  "last_problem": "Object_140938560::sub_0000000140938560: ours is 376 bytes, the original is 385",
+  "best": true
+ }
+]
