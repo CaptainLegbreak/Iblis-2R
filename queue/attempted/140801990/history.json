@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:05:00Z",
+  "released": "2026-12-22 07:09:04Z",
+  "reason": "Unregister a (handler, context) pair under the SRW lock at +0x40: find (npos is g_141D38140), copy it out, last entry copied over it with a byte loop (the auto-vectorizer gives the overlap check, movups and the byte fallback; memmove is a call), unlock, then call handler(ctx, item, 1) for every item at +0x28/+0x30. candidate.cpp has the shape; left: the find loop's addressing (original mov edx,eax; shl rdx,4; [rcx+rdx], ours add rax,rax; [r8+8*rax]), the removed pair kept on the stack in the original vs in xmm6 in ours, and register naming.",
+  "compiles": 2,
+  "distance": 1016,
+  "last_problem": "Registry_140801990::sub_0000000140801990: ours is 315 bytes, the original is 299",
+  "best": true
+ }
+]
