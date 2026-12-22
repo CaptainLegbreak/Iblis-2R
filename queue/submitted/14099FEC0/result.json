@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014099FEC0",
+ "target": "sub_000000014099FEC0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014099FEC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d8d3ae721b8432f41ecae97d4e1dca9c313d14ddfc7f4aab429de0bc61505820",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:42:24",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 13:55:28",
+   "released": "2026-12-13 13:58:08",
+   "reason": "Capacity grower on global 0x141E52510 (bitfield cap:63). Best differs only in movabs scheduling and xor operand order of the bitfield insert (11 bytes). Tried raw long long masks, bitfield via cast, struct global at 0x141E52500.",
+   "compiles": 7,
+   "distance": 11,
+   "last_problem": "sub_000000014099FEC0: 11 byte(s) differ, first at +0x11: ours 49 b9 ff ff ff ff ff ff / original 4c 8b c1 49 b9 ff ff ff",
+   "best": true
+  }
+ ]
+}
