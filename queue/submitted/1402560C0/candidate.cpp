@@ -37,7 +37,7 @@ struct Unit
 {
     int type;                               // 0x00
     char pad04[0x88 - 0x04];
-    void* p88;                              // 0x88
+    void* stats;                              // 0x88
     char pad90[0x1BD - 0x90];
     unsigned char tableIndex;               // 0x1BD
 };
@@ -45,20 +45,21 @@ struct Unit
 int sub_0000000140251640(void* pTarget, int nKey);   // 0x0000000140251640
 void sub_0000000140251160(void* pTarget, int nKey, int nValue, Record_1400F94C0* pRecord, Unit* pUnit);   // 0x0000000140251160
 
+inline bool HasType(Unit* pUnit)
+{
+    if (pUnit->type == 0)
+        return true;
+    return pUnit->type == 1;
+}
+
 // 0x00000001402560C0
 void sub_00000001402560C0(Unit* pUnit, Source_1402560C0* pSource)
 {
     if (!pUnit || !pSource)
         return;
 
-    switch (pUnit->type)
-    {
-    case 0:
-    case 1:
-        break;
-    default:
+    if (!HasType(pUnit))
         return;
-    }
 
     List_1402560C0* pList = pSource->pList;
     if (!pList || pList->n1C >= 0)
@@ -80,8 +81,8 @@ void sub_00000001402560C0(Unit* pUnit, Source_1402560C0* pSource)
 
                 Record_1400F94C0* pLinked = sub_00000001400F94C0(nVersion, pRecord->aLinked[i]);
                 int nKey = pRecord->aLinked[i] << 16;
-                int nValue = sub_0000000140251640(pUnit->p88, nKey);
-                sub_0000000140251160(pUnit->p88, nKey, nValue, pLinked, pUnit);
+                int nValue = sub_0000000140251640(pUnit->stats, nKey);
+                sub_0000000140251160(pUnit->stats, nKey, nValue, pLinked, pUnit);
             }
             break;
         }

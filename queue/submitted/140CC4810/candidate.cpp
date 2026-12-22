@@ -36,6 +36,9 @@ Setting_00000001400A4060* sub_00000001401D6510();   // 0x00000001401D6510
 Setting_00000001400A4060* sub_00000001401D62D0();   // 0x00000001401D62D0
 
 // Binds the panel to its options (LevelDifferenceEnabled, MaxPlayers, MaxLevelDifference, DesecratedZonesEnabled, WideItemDropEnabled, AllowBnetFriendsJoin, OfflineDesecratedZonesEnabled), then refreshes it.
+// "MaxPlayers"
+extern const char g_000000014178BB88[];   // 0x000000014178BB88
+
 // 0x0000000140CC4810
 void sub_0000000140CC4810(Panel_140CFE5D0* pPanel)
 {
@@ -53,7 +56,7 @@ void sub_0000000140CC4810(Panel_140CFE5D0* pPanel)
     }
     {
         String_140088E90 tName;
-        sub_000000014005CDA0((String_140035890*)&tName, "MaxPlayers", 10);
+        sub_000000014005CDA0((String_140035890*)&tName, g_000000014178BB88, g_000000014178BB88[0] ? 10 : 0);
         Setting_00000001400A4060* pSource = sub_00000001401D5F60();
         unsigned long long nKey = sub_00000001400649B0("etMaxPlayers", 0xaf640e4c86024182ull);
         sub_0000000140D10360(pPanel, nKey, pSource, &tName);
