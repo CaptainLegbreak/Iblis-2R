@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 13:40:24Z",
+  "reason": "calls the protected 0x140073B10 and the open 0x140074BB0 and 0x14027F320, with checks on structures not yet named; not attempted in this batch."
+ }
+]

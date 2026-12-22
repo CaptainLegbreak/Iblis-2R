@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 13:40:24Z",
+  "reason": "the call to 0x1405F7F00 never sets its fifth argument ([rsp+0x20]), and this function's own fifth argument is unused (it was passed through). Neither is listed in build/ltcg_dropped_args.json. Owner, please list 0x1405F7F00 arg 4 and 0x1405F8A50 arg 4."
+ }
+]
