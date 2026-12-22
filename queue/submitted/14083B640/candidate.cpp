@@ -4,8 +4,44 @@ struct Storage_14083C3D0;
 void* sub_000000014083C3D0(int nOp, Storage_14083C3D0* pSrc, void* pDst);   // 0x000000014083C3D0
 struct Storage_14083C4B0;
 void* sub_000000014083C4B0(int nOp, Storage_14083C4B0* pSrc, void* pDst);   // 0x000000014083C4B0
-struct String_140035890;
-String_140035890* sub_0000000140111C30(String_140035890* pThis, const String_140035890* pOther);   // 0x0000000140111C30
+extern "C" int __cdecl memcmp(const void* a, const void* b, unsigned long long n);
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+
+struct String_140035890
+{
+    char* pData;                    // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
+    char aBuffer[16];               // 0x18
+};
+struct View_140111C30
+{
+    const char* pText;              // 0x00
+    unsigned long long nLength;     // 0x08
+};
+String_140035890* sub_0000000140111C30(String_140035890* pString, const View_140111C30* pSource);   // 0x0000000140111C30
+struct Value_14083B640
+{
+    String_140035890 tName;                 // 0x00
+    unsigned char aUnknown28[0x90];   // 0x28
+    int nValueB8;   // 0xB8
+    bool bValueBC;   // 0xBC
+
+    Value_14083B640(const Value_14083B640& o)
+    {
+        sub_0000000140111C30(&tName, reinterpret_cast<const View_140111C30*>(&o));
+        nValueB8 = o.nValueB8;
+        bValueBC = o.bValueBC;
+    }
+};
 int sub_0000000140835060();   // 0x0000000140835060
 
 struct Name_14083B640
@@ -26,7 +62,7 @@ struct Info_14083B640
 struct HeapStorage_14083B640
 {
     void* pfManager;                        // 0x00
-    String_140035890* pValue;                          // 0x08
+    Value_14083B640* pValue;                          // 0x08
 };
 
 // The manager of a 0xC0-byte value held on the heap: copies it into a new block (0), moves the pointer (1),
@@ -40,7 +76,7 @@ void* sub_000000014083B640(int nOp, HeapStorage_14083B640* pSrc, void* pDst)
     case 0:
     {
         void* pMemory = GetAllocator()->Allocate(0xC0, 16);
-        static_cast<HeapStorage_14083B640*>(pDst)->pValue = pMemory ? sub_0000000140111C30(static_cast<String_140035890*>(pMemory), pSrc->pValue) : nullptr;
+        static_cast<HeapStorage_14083B640*>(pDst)->pValue = pMemory ? new (pMemory) Value_14083B640(*pSrc->pValue) : nullptr;
         return nullptr;
     }
     case 6:
@@ -51,10 +87,16 @@ void* sub_000000014083B640(int nOp, HeapStorage_14083B640* pSrc, void* pDst)
         return nullptr;
     case 2:
     {
-        String_140035890* pValue = pSrc->pValue;
-        IAllocator* pAllocator = GetAllocator();
+        String_140035890* pValue = &pSrc->pValue->tName;
         if (pValue)
-            pAllocator->Free(pValue);
+        {
+            if ((long long)pValue->nCapacity >= 0)
+            {
+                char* pData = pValue->pData;
+                sub_0000000140BB4BD0()->Free(pData);
+            }
+            GetAllocator()->Free(pValue);
+        }
         return nullptr;
     }
     case 3:
