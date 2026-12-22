@@ -16,5 +16,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:37:30Z",
   "reason": "721-byte constructor-like setup: two make_shared-style allocations on a lazily set global allocator, a tagged-pointer value type (low bit = heap) copied through 0x14008F8C0 twice, then a weak-to-strong lock and 0x141313EB0/0x141313C50; the tagged value type is not identified yet."
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 05:56:55Z",
+  "reason": "lane 4 moved to the vector reserve family that its new dropped-args entries unblock; not started"
  }
 ]
