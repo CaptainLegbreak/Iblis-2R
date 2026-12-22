@@ -1,60 +1,33 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_00000001417EDBF0[];   // 0x00000001417EDBF0
+// bgs::protocol::authentication::v2::client::LogonQueueState::New, as protoc wrote it in authentication_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/authentication_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void bgs::protocol::authentication::v2::client::LogonQueueState::SharedCtor() {
+  _cached_size_ = 0;
+  position_ = 0u;
+  estimated_queue_exit_time_s_ = GOOGLE_ULONGLONG(0);
+  exit_time_deviation_s_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_14128A9F0
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned long long n18;   // 0x18
-    unsigned long long n20;   // 0x20
-    unsigned char n28, n29, n2A, n2B;   // 0x28
-    char pad2C[0x4];
+IBLIS_CTOR bgs::protocol::authentication::v2::client::LogonQueueState::LogonQueueState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.authentication.v2.client.LogonQueueState)
+}
 
-    Object_14128A9F0()
-    {
-        pVtbl = g_00000001417EDBF0;
-        n08 = 0;
-        n10 = 0;
-        n28 = 0;
-        n29 = 0;
-        n2A = 0;
-        n2B = 0;
-        n18 = 0;
-        n20 = 0;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::authentication::v2::client::LogonQueueState::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR bgs::protocol::authentication::v2::client::LogonQueueState::~LogonQueueState() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.authentication.v2.client.LogonQueueState)
+  SharedDtor();
+}
 
-// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x000000014128A9F0
-Object_14128A9F0* sub_000000014128A9F0()
-{
-    return new (GetAllocator()->Allocate(0x30, 0x10)) Object_14128A9F0;
+bgs::protocol::authentication::v2::client::LogonQueueState* bgs::protocol::authentication::v2::client::LogonQueueState::New() const {
+  return new LogonQueueState;
 }

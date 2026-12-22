@@ -1,38 +1,14 @@
-struct IHandler_141299BA0
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsReady();
-};
-
-struct Owner_141299BA0
-{
-    char unk0x00[0x30];
-    IHandler_141299BA0* pHandler;           // 0x30
-};
-
-struct Node_141299BA0
-{
-    char unk0x00[0x10];
-    unsigned int nFlags;                    // 0x10
-    char unk0x14[0x30 - 0x14];
-    IHandler_141299BA0* pHandler;           // 0x30
-
-    bool HasFlag(int nFlag) const { return (nFlags >> nFlag) & 1; }
-    IHandler_141299BA0* GetHandler() const;
-};
-
-extern Owner_141299BA0* g_0000000141E10418;   // 0x0000000141E10418
-
-inline IHandler_141299BA0* Node_141299BA0::GetHandler() const
-{
-    return pHandler ? pHandler : g_0000000141E10418->pHandler;
-}
+// bgs::protocol::channel::v1::ListChannelsOptions::IsInitialized, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141299BA0
-bool sub_0000000141299BA0(Node_141299BA0* pNode)
-{
-    return (pNode->nFlags & 0x40) && (!pNode->HasFlag(6) || pNode->GetHandler()->IsReady());
+bool bgs::protocol::channel::v1::ListChannelsOptions::IsInitialized() const {
+  if ((_has_bits_[0] & 0x00000040) != 0x00000040) return false;
+
+  if (has_attribute_filter()) {
+    if (!this->attribute_filter().IsInitialized()) return false;
+  }
+  return true;
 }

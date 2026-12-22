@@ -1,57 +1,49 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_00000001417EFF78[];   // 0x00000001417EFF78
+// bgs::protocol::channel::v1::SubscriberId::New, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SubscriberId* SubscriberId_default_instance_;   // 0x0000000141E10448
+}  // namespace v1
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::channel::v1::SubscriberId::SharedCtor() {
+  _cached_size_ = 0;
+  account_ = NULL;
+  game_account_ = NULL;
+  process_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_14129E210
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned long long n18;   // 0x18
-    unsigned long long n20;   // 0x20
-    unsigned char n28[8];   // 0x28
+IBLIS_CTOR bgs::protocol::channel::v1::SubscriberId::SubscriberId()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v1.SubscriberId)
+}
 
-    Object_14129E210()
-    {
-        pVtbl = g_00000001417EFF78;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        n20 = 0;
-        for (int i = 0; i < 8; ++i)
-            n28[i] = 0;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::channel::v1::SubscriberId::SharedDtor() {
+  if (this != SubscriberId_default_instance_) {
+    delete account_;
+    delete game_account_;
+    delete process_;
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR bgs::protocol::channel::v1::SubscriberId::~SubscriberId() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v1.SubscriberId)
+  SharedDtor();
+}
 
-// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x000000014129E210
-Object_14129E210* sub_000000014129E210()
-{
-    return new (GetAllocator()->Allocate(0x30, 0x10)) Object_14129E210;
+bgs::protocol::channel::v1::SubscriberId* bgs::protocol::channel::v1::SubscriberId::New() const {
+  return new SubscriberId;
 }

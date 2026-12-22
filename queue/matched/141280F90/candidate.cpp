@@ -1,45 +1,26 @@
-struct String_14074CA20;
-void sub_0000000140A7C730(int nField, const String_14074CA20* pValue, void* pOutput);   // 0x0000000140A7C730
-void sub_0000000140A6BA30(void* pTarget, int nValue);   // 0x0000000140A6BA30
+// bgs::protocol::session::v2::client::BenefactorId::SerializeWithCachedSizes, as protoc wrote it in session_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct UnknownNode_141280F90
-{
-    void* p00;
-    void* pValue;                                   // 0x08
-};
-
-struct UnknownRef_141280F90
-{
-    UnknownNode_141280F90* pNode;               // 0x00
-
-    void Forward(void* pOutput);   // 0x0000000140A6CB10
-};
-
-struct Message_141280F90
-{
-    void* pVtbl;                            // 0x00
-    UnknownRef_141280F90 tUnknown;          // 0x08
-    char pad10[0x8];                        // 0x10
-    union
-    {
-        String_14074CA20* pName;            // 0x18
-        int nValue;                         // 0x18
-    };
-    int nCase;                              // 0x20
-};
-
-// Writes the set member of the oneof (1: a string, 2: a varint under tag 0x10), then any unknown fields.
 // 0x0000000141280F90
-void sub_0000000141280F90(Message_141280F90* pThis, void* pOutput)
-{
-    if (pThis->nCase == 1)
-        sub_0000000140A7C730(pThis->nCase, pThis->pName, pOutput);
-    if (pThis->nCase == 2)
-    {
-        int nValue = pThis->nValue;
-        sub_0000000140A6BA30(pOutput, 0x10);
-        sub_0000000140A6BA30(pOutput, nValue);
-    }
-    if (pThis->tUnknown.pNode && pThis->tUnknown.pNode->pValue)
-        pThis->tUnknown.Forward(pOutput);
+void bgs::protocol::session::v2::client::BenefactorId::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.session.v2.client.BenefactorId)
+  // optional string uuid = 1;
+  if (has_uuid()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->uuid(), output);
+  }
+
+  // optional uint32 external_id = 2;
+  if (has_external_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->external_id(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.session.v2.client.BenefactorId)
 }

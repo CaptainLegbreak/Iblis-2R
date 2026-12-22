@@ -1,14 +1,29 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::authentication::v2::client::LogonQueueUpdateNotification::GetMetadata, as protoc wrote it in authentication_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/authentication_listener.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014128B130(void* p1, void* p2);   // 0x000000014128B130
-extern void* g_0000000141F67AE8;   // 0x0000000141F67AE8
-extern void* g_0000000141F67AD0;   // 0x0000000141F67AD0
+namespace bgs {
+namespace protocol {
+namespace authentication {
+namespace v2 {
+namespace client {
+extern const ::google::protobuf::Descriptor* LogonQueueUpdateNotification_descriptor_;   // 0x0000000141F67AE8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonQueueUpdateNotification_reflection_;   // 0x0000000141F67AD0
+void protobuf_AssignDescriptorsOnce();   // 0x000000014128B130
+}  // namespace client
+}  // namespace v2
+}  // namespace authentication
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x000000014128C640
-void** sub_000000014128C640(void* p1, void** pOut)
-{
-    sub_000000014128B130(p1, pOut);
-    pOut[0] = g_0000000141F67AE8;
-    pOut[1] = g_0000000141F67AD0;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::authentication::v2::client::LogonQueueUpdateNotification::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = LogonQueueUpdateNotification_descriptor_;
+  metadata.reflection = LogonQueueUpdateNotification_reflection_;
+  return metadata;
 }

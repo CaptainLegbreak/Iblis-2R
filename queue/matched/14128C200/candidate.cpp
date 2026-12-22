@@ -1,96 +1,21 @@
-struct Unknown_14074CA20
-{
-    void* p0;                  // 0x00
-    void* p8;                           // 0x08 (non-null when there are unknown fields)
-};
+// bgs::protocol::authentication::v2::client::LogonQueueUpdateNotification::SerializeWithCachedSizes, as protoc wrote it in authentication_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/authentication_listener.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries stay in the frame.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-// CodedOutputStream, the direct-buffer part.
-struct CodedOutputStream_14128C200
-{
-    void* pStream;                          // 0x00
-    unsigned char* pBuffer;                 // 0x08
-    int nBufferSize;                        // 0x10
-
-    unsigned char* GetDirectBufferForNBytesAndAdvance(int nSize)
-    {
-        if (nBufferSize < nSize)
-            return 0;
-        unsigned char* pResult = pBuffer;
-        nBufferSize -= nSize;
-        pBuffer += nSize;
-        return pResult;
-    }
-};
-
-struct IMessage_14128C200
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void SerializeWithCachedSizes(CodedOutputStream_14128C200* pOutput);
-    virtual unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
-    virtual int GetCachedSize();
-};
-
-struct Message_14128C200
-{
-    void* pVtbl;                            // 0x00
-    Unknown_14074CA20* pUnknown;            // 0x08
-    unsigned int nHasBits;                  // 0x10
-    char unk0x14[0x04];
-    IMessage_14128C200* pField1;            // 0x18
-
-    static Message_14128C200* default_instance_;   // 0x0000000141E10388
-};
-
-void sub_0000000140A6BA30(CodedOutputStream_14128C200* pTarget, int nValue);   // 0x0000000140A6BA30
-// iblis: differs the output stream is typed here because its direct-buffer fields are used inline
-void Forward(Unknown_14074CA20** ppUnknown, CodedOutputStream_14128C200* pOutput);   // 0x0000000140A6CB10
-// iblis: differs the output stream is typed here because its direct-buffer fields are used inline
-
-// WireFormatLite::WriteMessageMaybeToArray.
-static inline void WriteMessageMaybeToArray_14128C200(int nTag, IMessage_14128C200* pValue, CodedOutputStream_14128C200* pOutput)
-{
-    sub_0000000140A6BA30(pOutput, nTag);
-    GOOGLE_DCHECK(pValue != 0);
-    const int nSize = pValue->GetCachedSize();
-    sub_0000000140A6BA30(pOutput, nSize);
-    unsigned char* pTarget = pOutput->GetDirectBufferForNBytesAndAdvance(nSize);
-    if (pTarget)
-        pValue->SerializeWithCachedSizesToArray(pTarget);
-    else
-        pValue->SerializeWithCachedSizes(pOutput);
-}
-
-// Serializes a message with one optional sub-message (field 1), then any unknown fields.
 // 0x000000014128C200
-void sub_000000014128C200(Message_14128C200* pThis, CodedOutputStream_14128C200* pOutput)
-{
-    if (*(unsigned char*)&pThis->nHasBits & 1)
-        WriteMessageMaybeToArray_14128C200(0x0A, pThis->pField1 ? pThis->pField1 : Message_14128C200::default_instance_->pField1, pOutput);
-    if (pThis->pUnknown && pThis->pUnknown->p8)
-        Forward(&pThis->pUnknown, pOutput);
+void bgs::protocol::authentication::v2::client::LogonQueueUpdateNotification::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.authentication.v2.client.LogonQueueUpdateNotification)
+  // optional .bgs.protocol.authentication.v2.client.LogonQueueState state = 1;
+  if (has_state()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      1, this->state(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.authentication.v2.client.LogonQueueUpdateNotification)
 }

@@ -1,168 +1,60 @@
-// A protobuf 2.6 generated message: ByteSize as protoc 2.6.1 writes it (drafted by tools/pbsize.py
-// from the class in its parser's unit, 0x14127D8A0).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-
-// the message whose vtable at slot 0 has 0x000000014127D440 (its deleting destructor)
-class Object_14127D440 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field1() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline bool has_field2() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline bool has_field3() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline bool has_field4() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline bool has_field5() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline ::google::protobuf::int32 field5() const { return field5_; }
-    inline bool has_field6() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline bool has_field7() const { return (_has_bits_[0] & 0x00000040u) != 0; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline const ::google::protobuf::string& field1() const { return *field1_; }
-    inline ::google::protobuf::string* mutable_field1() {
-      set_has_field1();
-      if (field1_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field1_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field1_;
-    }
-    inline const ::google::protobuf::string& field2() const { return *field2_; }
-    inline ::google::protobuf::string* mutable_field2() {
-      set_has_field2();
-      if (field2_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field2_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field2_;
-    }
-    inline const ::google::protobuf::string& field3() const { return *field3_; }
-    inline ::google::protobuf::string* mutable_field3() {
-      set_has_field3();
-      if (field3_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field3_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field3_;
-    }
-    inline const ::google::protobuf::string& field4() const { return *field4_; }
-    inline ::google::protobuf::string* mutable_field4() {
-      set_has_field4();
-      if (field4_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field4_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field4_;
-    }
-    inline const ::google::protobuf::string& field6() const { return *field6_; }
-    inline ::google::protobuf::string* mutable_field6() {
-      set_has_field6();
-      if (field6_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field6_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field6_;
-    }
-    inline const ::google::protobuf::string& field7() const { return *field7_; }
-    inline ::google::protobuf::string* mutable_field7() {
-      set_has_field7();
-      if (field7_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field7_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field7_;
-    }
-
-    Object_14127D440();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x000000014127D8A0
-    int ByteSize() const;
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-    inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
-    inline void set_has_field5() { _has_bits_[0] |= 0x00000010u; }
-    inline void set_has_field6() { _has_bits_[0] |= 0x00000020u; }
-    inline void set_has_field7() { _has_bits_[0] |= 0x00000040u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::string* field1_;
-    ::google::protobuf::string* field2_;
-    ::google::protobuf::string* field3_;
-    ::google::protobuf::string* field4_;
-    ::google::protobuf::string* field6_;
-    ::google::protobuf::string* field7_;
-    ::google::protobuf::int32 field5_;
-};
+// bgs::protocol::session::v2::client::RestoreOptions::ByteSize, as protoc wrote it in session_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014127E060
-int Object_14127D440::ByteSize() const {
+int bgs::protocol::session::v2::client::RestoreOptions::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional string field1 = 1;
-    if (has_field1()) {
+    // optional string client_address = 1;
+    if (has_client_address()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field1());
+          this->client_address());
     }
 
-    // optional string field2 = 2;
-    if (has_field2()) {
+    // optional string mac_address = 2;
+    if (has_mac_address()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field2());
+          this->mac_address());
     }
 
-    // optional string field3 = 3;
-    if (has_field3()) {
+    // optional string platform = 3;
+    if (has_platform()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field3());
+          this->platform());
     }
 
-    // optional string field4 = 4;
-    if (has_field4()) {
+    // optional string locale = 4;
+    if (has_locale()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field4());
+          this->locale());
     }
 
-    // optional int32 field5 = 5;
-    if (has_field5()) {
+    // optional int32 application_version = 5;
+    if (has_application_version()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::Int32Size(
-          this->field5());
+          this->application_version());
     }
 
-    // optional string field6 = 6;
-    if (has_field6()) {
+    // optional string user_agent = 6;
+    if (has_user_agent()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field6());
+          this->user_agent());
     }
 
-    // optional string field7 = 7;
-    if (has_field7()) {
+    // optional string auth_platform = 7;
+    if (has_auth_platform()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field7());
+          this->auth_platform());
     }
 
   }

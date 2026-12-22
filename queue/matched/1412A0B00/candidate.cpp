@@ -1,54 +1,32 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern void* g_00000001417F0ED0[];   // 0x00000001417F0ED0
+// bgs::protocol::session::v1::SessionOptions::New, as protoc wrote it in session_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void bgs::protocol::session::v1::SessionOptions::SharedCtor() {
+  _cached_size_ = 0;
+  billing_ = true;
+  presence_ = true;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_1412A0B00
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    bool b18;   // 0x18
-    bool b19;   // 0x19
+IBLIS_CTOR bgs::protocol::session::v1::SessionOptions::SessionOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.session.v1.SessionOptions)
+}
 
-    Object_1412A0B00()
-    {
-        pVtbl = g_00000001417F0ED0;
-        n08 = 0;
-        n10 = 0;
-        b18 = true;
-        b19 = true;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::session::v1::SessionOptions::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR bgs::protocol::session::v1::SessionOptions::~SessionOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.session.v1.SessionOptions)
+  SharedDtor();
+}
 
-// Allocates and constructs the object on the default allocator; null when the allocation fails.
 // 0x00000001412A0B00
-Object_1412A0B00* sub_00000001412A0B00()
-{
-    return new (GetAllocator()->Allocate(0x20, 0x10)) Object_1412A0B00;
+bgs::protocol::session::v1::SessionOptions* bgs::protocol::session::v1::SessionOptions::New() const {
+  return new SessionOptions;
 }

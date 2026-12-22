@@ -1,89 +1,57 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format.h"
-
-bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-
-class Object_141281D40 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-
-    Object_141281D40();
-    virtual ~Object_141281D40() {}
-
-    Object_141281D40* New() const;   // 0x0000000141281DB0
-    void Clear();   // 0x0000000141193130
-    bool IsInitialized() const;   // 0x00000001400A8580
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-    int ByteSize() const;   // 0x00000001412820D0
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141281F80
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141282040
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412821E0
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141282320
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint32 field1_;
-    ::google::protobuf::uint32 field2_;
-    ::google::protobuf::uint32 field3_;
-};
+// bgs::protocol::session::v2::client::SessionVariables::MergePartialFromCodedStream, as protoc wrote it in session_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/session_types.ltcg.h"
 
 // 0x0000000141281E20
-bool Object_141281D40::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::session::v2::client::SessionVariables::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.session.v2.client.SessionVariables)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional uint32 field1 = 1;
+      // optional uint32 creation_timeout_s = 1;
       case 1: {
         if (tag == 8) {
-          DO_((sub_0000000140711F50(input, &field1_)));
-          set_has_field1();
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &creation_timeout_s_)));
+          set_has_creation_timeout_s();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_recommended_mark_alive_interval_s;
         break;
       }
 
-      // optional uint32 field2 = 2;
+      // optional uint32 recommended_mark_alive_interval_s = 2;
       case 2: {
         if (tag == 16) {
-         parse_field2:
-          DO_((sub_0000000140711F50(input, &field2_)));
-          set_has_field2();
+         parse_recommended_mark_alive_interval_s:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &recommended_mark_alive_interval_s_)));
+          set_has_recommended_mark_alive_interval_s();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(24)) goto parse_field3;
+        if (input->ExpectTag(24)) goto parse_max_mark_alive_interval_s;
         break;
       }
 
-      // optional uint32 field3 = 3;
+      // optional uint32 max_mark_alive_interval_s = 3;
       case 3: {
         if (tag == 24) {
-         parse_field3:
-          DO_((sub_0000000140711F50(input, &field3_)));
-          set_has_field3();
+         parse_max_mark_alive_interval_s:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &max_mark_alive_interval_s_)));
+          set_has_max_mark_alive_interval_s();
         } else {
           goto handle_unusual;
         }
@@ -105,8 +73,10 @@ bool Object_141281D40::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.session.v2.client.SessionVariables)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.session.v2.client.SessionVariables)
   return false;
 #undef DO_
 }

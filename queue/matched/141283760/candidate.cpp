@@ -1,40 +1,27 @@
-// Writes the message to the output stream: field 1 and field 2 when present, then any unknown fields.
-struct String_14074CA20;
-void sub_0000000140A7C730(int nField, const String_14074CA20* pValue, void* pOutput);   // 0x0000000140A7C730
-
-struct UnknownNode_141283760
-{
-    void* p0;
-    void* pData;   // 0x08
-};
-
-struct UnknownRef_141283760
-{
-    UnknownNode_141283760* pNode;
-    void Forward(void* pOutput);   // 0x0000000140A6CB10
-};
-
-struct Message_0000000141283760
-{
-    void* pVtbl;
-    UnknownRef_141283760 tUnknown;         // 0x08
-    unsigned int nHasBits;                 // 0x10
-    const String_14074CA20* pField1;       // 0x18
-    const String_14074CA20* pField2;       // 0x20
-
-    bool HasBit(int nBit) const
-    {
-        return (nHasBits >> nBit) & 1;
-    }
-};
+// bgs::protocol::profanity::v1::WordFilter::SerializeWithCachedSizes, as protoc wrote it in profanity_filter_config.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/profanity_filter_config.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141283760
-void sub_0000000141283760(Message_0000000141283760* pThis, void* pOutput)
-{
-    if (pThis->HasBit(0))
-        sub_0000000140A7C730(1, pThis->pField1, pOutput);
-    if (pThis->HasBit(1))
-        sub_0000000140A7C730(2, pThis->pField2, pOutput);
-    if (pThis->tUnknown.pNode && pThis->tUnknown.pNode->pData)
-        pThis->tUnknown.Forward(pOutput);
+void bgs::protocol::profanity::v1::WordFilter::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.profanity.v1.WordFilter)
+  // required string type = 1;
+  if (has_type()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->type(), output);
+  }
+
+  // required string regex = 2;
+  if (has_regex()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      2, this->regex(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.profanity.v1.WordFilter)
 }

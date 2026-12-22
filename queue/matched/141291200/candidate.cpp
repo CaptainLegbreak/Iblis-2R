@@ -1,14 +1,23 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::FieldRestriction::GetMetadata, as protoc wrote it in field_options.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/global_extensions/field_options.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014128EA00(void* p1, void* p2);   // 0x000000014128EA00
-extern void* g_0000000141F67B38;   // 0x0000000141F67B38
-extern void* g_0000000141F67B00;   // 0x0000000141F67B00
+namespace bgs {
+namespace protocol {
+extern const ::google::protobuf::Descriptor* FieldRestriction_descriptor_;   // 0x0000000141F67B38
+extern const ::google::protobuf::internal::GeneratedMessageReflection* FieldRestriction_reflection_;   // 0x0000000141F67B00
+void protobuf_AssignDescriptorsOnce();   // 0x000000014128EA00
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x0000000141291200
-void** sub_0000000141291200(void* p1, void** pOut)
-{
-    sub_000000014128EA00(p1, pOut);
-    pOut[0] = g_0000000141F67B38;
-    pOut[1] = g_0000000141F67B00;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::FieldRestriction::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = FieldRestriction_descriptor_;
+  metadata.reflection = FieldRestriction_reflection_;
+  return metadata;
 }

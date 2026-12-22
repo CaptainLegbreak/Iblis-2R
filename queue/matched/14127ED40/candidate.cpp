@@ -1,14 +1,29 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::session::v2::client::SessionId::GetMetadata, as protoc wrote it in session_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014127C1E0(void* p1, void* p2);   // 0x000000014127C1E0
-extern void* g_0000000141F67980;   // 0x0000000141F67980
-extern void* g_0000000141F67958;   // 0x0000000141F67958
+namespace bgs {
+namespace protocol {
+namespace session {
+namespace v2 {
+namespace client {
+extern const ::google::protobuf::Descriptor* SessionId_descriptor_;   // 0x0000000141F67980
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionId_reflection_;   // 0x0000000141F67958
+void protobuf_AssignDescriptorsOnce();   // 0x000000014127C1E0
+}  // namespace client
+}  // namespace v2
+}  // namespace session
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x000000014127ED40
-void** sub_000000014127ED40(void* p1, void** pOut)
-{
-    sub_000000014127C1E0(p1, pOut);
-    pOut[0] = g_0000000141F67980;
-    pOut[1] = g_0000000141F67958;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::session::v2::client::SessionId::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = SessionId_descriptor_;
+  metadata.reflection = SessionId_reflection_;
+  return metadata;
 }

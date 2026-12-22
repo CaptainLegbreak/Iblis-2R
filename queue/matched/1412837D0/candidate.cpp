@@ -1,43 +1,30 @@
-// Writes the message's two set fields, then any unknown fields it carries.
-struct Node_00000001412837D0
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_00000001412837D0
-{
-    Node_00000001412837D0* pNode;
-    unsigned char* Get(unsigned char* pTarget);   // 0x0000000140A6CCA0
-};
-
-unsigned char* sub_0000000140713C40(int nField, unsigned long long nValue, unsigned char* pTarget);   // 0x0000000140713C40
-// iblis: differs this serializer passes the 64-bit field value and the output cursor as plain bytes, as the other field writers here do
-
-struct Message_00000001412837D0
-{
-    void* pVtbl;
-    Metadata_00000001412837D0 tMetadata;   // 0x08
-    unsigned int nHasBits;                 // 0x10
-    unsigned long long nField1;            // 0x18
-    unsigned long long nField2;            // 0x20
-
-    bool HasBit(int nBit) const
-    {
-        return (nHasBits >> nBit) & 1;
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget);
-};
+// bgs::protocol::profanity::v1::WordFilter::SerializeWithCachedSizesToArray, as protoc wrote it in profanity_filter_config.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/profanity_filter_config.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001412837D0
-unsigned char* Message_00000001412837D0::Serialize(unsigned char* pTarget)
-{
-    if (HasBit(0))
-        pTarget = sub_0000000140713C40(1, nField1, pTarget);
-    if (HasBit(1))
-        pTarget = sub_0000000140713C40(2, nField2, pTarget);
-    if (tMetadata.pNode && tMetadata.pNode->p8)
-        pTarget = tMetadata.Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* bgs::protocol::profanity::v1::WordFilter::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.profanity.v1.WordFilter)
+  // required string type = 1;
+  if (has_type()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        1, this->type(), target);
+  }
+
+  // required string regex = 2;
+  if (has_regex()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        2, this->regex(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.profanity.v1.WordFilter)
+  return target;
 }
