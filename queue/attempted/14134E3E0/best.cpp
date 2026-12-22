@@ -55,8 +55,10 @@ struct Context_14134E3E0
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 void* sub_000000014134DB80(Result_14134E3E0* pOut, void* p1, void* p2, void* p3, void* p4, void* p5);   // 0x000000014134DB80
-void* sub_000000014134D510(void* pBase, void* pKey);   // 0x000000014134D510
-void sub_0000000140097000(void* pDest, void* pSource);   // 0x0000000140097000
+struct SharedPtr_140548190;
+const SharedPtr_140548190* sub_000000014134D510(void* pTable, void* pKey);   // 0x000000014134D510
+struct SharedPtr_140097000;
+SharedPtr_140097000* sub_0000000140097000(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
 
 // 0x000000014134E3E0
 void sub_000000014134E3E0(Context_14134E3E0* pThis, void* pUnused1, void* pUnused2)
@@ -71,8 +73,7 @@ void sub_000000014134E3E0(Context_14134E3E0* pThis, void* pUnused1, void* pUnuse
     Result_14134E3E0 tResult;
     Result_14134E3E0* pResult = reinterpret_cast<Result_14134E3E0*>(sub_000000014134DB80(&tResult, reinterpret_cast<char*>(pThis) + 0x18, reinterpret_cast<char*>(pThis) + 0x40, nullptr, &tBound, reinterpret_cast<char*>(pOther) + 0x78));
     void* pOtherAfter = pThis->pOther08;
-    void* pEntry = sub_000000014134D510(reinterpret_cast<char*>(pOtherAfter) + 0x108, &pThis->pField10);
-    sub_0000000140097000(pEntry, pResult);
+    sub_0000000140097000((SharedPtr_140097000*)sub_000000014134D510(reinterpret_cast<char*>(pOtherAfter) + 0x108, &pThis->pField10), (SharedPtr_140097000*)pResult);
 
     RefCounted_14134E3E0* pRef = tResult.p1;
     if (pRef && _InterlockedExchangeAdd(&pRef->nUses, -1) == 1)
