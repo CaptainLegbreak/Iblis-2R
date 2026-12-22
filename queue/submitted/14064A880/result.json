@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014064A880",
+ "target": "sub_000000014064A880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??B?$Atomic@J@@QEBAJXZ, J::?$Atomic::operator&, RefCount_14064A880::IncrefNz, Handle_14064A880::Handle_14064A880, Handle_14064A880::~Handle_14064A880, LockedHandle_14064A880::LockedHandle_14064A880, LockedHandle_14064A880::~LockedHandle_14064A880"
+ ],
+ "functions_verified": [
+  "0x000000014064A880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f0df5982bfd06804017741b716a4e61fc6fbcda3efe03a61bf0d645bd989c9a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:51:27",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 11:20:20",
+   "released": "2026-12-17 11:30:18",
+   "reason": "locks a global weak ref twice into the result, takes an SRW lock, drops the temp; ops right but retail duplicates the first store into each branch and re-tests the rep on the null path (14 bytes short)",
+   "compiles": 9,
+   "distance": 1014,
+   "last_problem": "sub_000000014064A880: ours is 237 bytes, the original is 251",
+   "best": true
+  }
+ ]
+}
