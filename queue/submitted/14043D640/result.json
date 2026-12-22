@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014043D640",
+ "target": "sub_000000014043D640",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014043D640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "61c9f22f91b61e85307e98428141b311043b6c93e62a84fa9365e2cf6e226426",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:27:54",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 05:30:41",
+   "released": "2026-12-17 05:34:07",
+   "reason": "Actual Codex ACT3Q1 initializer adapted: plain274/296B, volatile zero transfer287/296B; native frame28/stack10 source-shape unresolved.",
+   "compiles": 2,
+   "distance": 1009,
+   "last_problem": "sub_000000014043D640: ours is 287 bytes, the original is 296",
+   "best": true
+  }
+ ]
+}
