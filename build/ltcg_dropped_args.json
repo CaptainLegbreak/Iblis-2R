@@ -2658,6 +2658,132 @@
    "sites": 15,
    "manual": true,
    "evidence": "Reviewed by the verifier: none of the 15 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x00000001409C4BF0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x00000001409CEF10": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x00000001409B27B0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x00000001409C0F80": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x00000001405C8590": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 4 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x00000001405C6900": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 4 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x00000001405C77F0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 4 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x00000001402A0710": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 3 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x0000000140817920": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 3 call sites sets r8 for the call and the body never reads it."
+  },
+  "0x00000001408176E0": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets r8 for the call and the body never reads it."
+  },
+  "0x000000014080F790": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets r8 for the call and the body never reads it."
+  },
+  "0x000000014080C4E0": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets r8 for the call; the body only stores it to its home slot ([rbp+0x40]), which nothing reads."
+  },
+  "0x0000000140817EA0": {
+   "name": "",
+   "dropped": [
+    5
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 3 call sites sets the stack slot of argument 5 ([rsp+0x28]) for the call and the body never reads it."
+  },
+  "0x0000000140817D80": {
+   "name": "",
+   "dropped": [
+    5
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 3 call sites sets the stack slot of argument 5 ([rsp+0x28]) for the call and the body never reads it."
   }
  }
 }
