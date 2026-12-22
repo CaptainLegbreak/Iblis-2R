@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B339E0",
+ "target": "HashIndex_140B33B50::sub_0000000140B339E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Ref_140B339E0::Ref_140B339E0, Ref_140B339E0::~Ref_140B339E0, Entry_140B339E0::Entry_140B339E0, Entry_140B339E0::~Entry_140B339E0, ??_GEntry_140B339E0@@QEAAPEAXI@Z, move"
+ ],
+ "functions_verified": [
+  "0x0000000140B339E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "07b8ca1feab41465f4a5666190598bce70bd2af3dc9915d15249f64401a48509",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:42:39",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 3,
+ "history": []
+}
