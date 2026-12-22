@@ -157,7 +157,7 @@ struct CmdQueue_140A58040
     ID3D11DeviceContext1_140A58040* pContext1;  // 0x28
 
     ID3D11Buffer_140A58040* Upload(UploadBuffer_140A58040* pBuffer, unsigned int nSlot, unsigned int nOffset, unsigned int nSize);   // 0x0000000140A56E30
-    ID3D11Buffer_140A58040* sub_0000000140A57060(UploadBuffer_140A58040* pBuffer, unsigned int nKey, unsigned int nOffset, unsigned int nSize);   // 0x0000000140A57060
+    ID3D11Buffer_140A58040* UploadConstants(UploadBuffer_140A58040* pBuffer, unsigned int nKey, unsigned int nOffset, unsigned int nSize);   // 0x0000000140A57060
 };
 
 struct Binding_140A58040
@@ -185,7 +185,7 @@ inline void SetConstantBuffers_140A58040(const bool* pUse11_1, CmdQueue_140A5804
                 {
                     unsigned int nSize = tBinding.nSize << 4;
                     unsigned int nKey = ((nSize | 0x0) >> 4) | ((nStartSlot + i) << 16);
-                    pResult = pQueue->sub_0000000140A57060(pBuffer, nKey, tBinding.nOffset << 4, nSize);
+                    pResult = pQueue->UploadConstants(pBuffer, nKey, tBinding.nOffset << 4, nSize);
                 }
             }
             apBuffers[i] = pResult;
