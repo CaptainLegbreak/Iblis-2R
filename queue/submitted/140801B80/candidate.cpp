@@ -1,14 +1,16 @@
+#include <atomic>
+#include <intrin.h>
 #include <intrin.h>
 
 typedef void (*Free_0000000140614050)(void*, int);
-extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void** ppBlock);   // 0x00000001407E3030
-void sub_00000001407E7E40(void* dest, const void* source, long long length);   // 0x00000001407E7E40
+extern Free_0000000140614050 g_0000000141DE7278;                             // 0x0000000141DE7278
+void sub_00000001407E3030(void** ppBlock);                                   // 0x00000001407E3030
+void sub_00000001407E7E40(void* dest, const void* source, long long length); // 0x00000001407E7E40
 
 struct Body_140801B80
 {
     virtual void Destroy(int bDelete);
-    volatile long nRefs;                // 0x08
+    volatile long nRefs; // 0x08
 };
 
 struct Ref_140801B80
@@ -18,7 +20,7 @@ struct Ref_140801B80
     ~Ref_140801B80()
     {
         Body_140801B80* pBody = p;
-        if (pBody && _InterlockedExchangeAdd(&pBody->nRefs, -1) == 1)
+        if (pBody && ((*(std::atomic<int>*)(&pBody->nRefs))--) == 1)
         {
             pBody->Destroy(0);
             if (g_0000000141DE7278)
@@ -32,8 +34,8 @@ struct Ref_140801B80
 
 struct Array_140801B80
 {
-    Ref_140801B80* pData;               // 0x00
-    unsigned int nSize;                 // 0x08
+    Ref_140801B80* pData; // 0x00
+    unsigned int nSize;   // 0x08
 
     void Erase(unsigned int nFirst, unsigned int nLast);
 };
