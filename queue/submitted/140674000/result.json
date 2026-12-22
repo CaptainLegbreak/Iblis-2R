@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140674000",
+ "target": "Grid_140674000::sub_0000000140674000",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PlayCursorSound_140674000, Moved_140674000"
+ ],
+ "functions_verified": [
+  "0x0000000140674000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4f4db05b0c4cb6eb4eea75c0405211794c1b9ee10ca418301e037fd032f6cb57",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:11:31",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
