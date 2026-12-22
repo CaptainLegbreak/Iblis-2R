@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:12:06Z",
+  "released": "2026-12-22 13:20:32Z",
+  "reason": "1 to 4 instructions off, see notes",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000140158280+0x7f: g_0000000141E11688 is marked 0x141e11688 but the original uses 0x128cb9204. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]
