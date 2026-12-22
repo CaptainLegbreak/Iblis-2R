@@ -10,5 +10,11 @@
   "contributor": "claude-cloud-l2",
   "time": "2026-12-22 05:48:45Z",
   "reason": "hand-written SSE2 16x16 block copy (frame-pointer asm, every argument spilled): not C++; likely libvpx asm"
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 05:57:38Z",
+  "reason": "not compiled: SSE intrinsic family"
  }
 ]
