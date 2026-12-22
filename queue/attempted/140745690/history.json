@@ -41,5 +41,15 @@
   "compiles": 3,
   "distance": 6,
   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\140745690\\candidate.cpp(275): error C2011: 'ProtoString_1413B9650': 'struct' type redefinition"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:25:05Z",
+  "released": "2026-12-22 03:25:24Z",
+  "reason": "protoc-form draft: sub_0000000140745690: 6 byte(s) differ, first at +0x28d: ours 63 4f 38 48 8b 47 30 48 / original 8b 47 30 48 63 4f 38 48",
+  "compiles": 5,
+  "distance": 6,
+  "last_problem": "sub_0000000140745690: 6 byte(s) differ, first at +0x28d: ours 63 4f 38 48 8b 47 30 48 / original 8b 47 30 48 63 4f 38 48"
  }
 ]

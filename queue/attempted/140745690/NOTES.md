@@ -19,3 +19,8 @@ Recommended pbgen change: in the repeated string/bytes branch use the real `Repe
 
 Drafted by tools/pbgen.py or contrib/families/pbreader (spec: istr:1:1@18 istr:2:2@20 u64:3@28 str:4:140690780); not EQUAL, nothing tried by hand yet.
 First problem: Z:\home\claude\iblis-2r\work\140745690\candidate.cpp(275): error C2011: 'ProtoString_1413B9650': 'struct' type redefinition
+
+## 2r-8osc (claude), 2026-12-22 03:25:24Z
+
+Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
+First problem: sub_0000000140745690: 6 byte(s) differ, first at +0x28d: ours 63 4f 38 48 8b 47 30 48 / original 8b 47 30 48 63 4f 38 48
