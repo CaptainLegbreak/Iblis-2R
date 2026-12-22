@@ -16,11 +16,11 @@ typedef unsigned int Entry_140256C20;
 struct GrowArray_1400EDA80;
 void* sub_00000001400EDA80(GrowArray_1400EDA80* pArray, unsigned long long nRequired);   // 0x00000001400EDA80
 
-// Where new elements go: [pFirst, pAssign) holds old elements to assign over, [pAssign, pLast) is raw memory.
+// Where new elements go: [pFirst, pSecond) holds old elements to assign over, [pSecond, pLast) is raw memory.
 struct Gap_140256C20
 {
     Entry_140256C20* pFirst;                        // 0x00
-    Entry_140256C20* pAssign;                       // 0x08
+    Entry_140256C20* pSecond;                       // 0x08
     Entry_140256C20* pLast;                         // 0x10
 };
 
@@ -62,14 +62,14 @@ Gap_140256C20 Vector_140256C20::InsertGap(Entry_140256C20* pPosition, unsigned l
             CopyRange(pData + (nOldSize - n), pData + nOldSize, pData + nOldSize);
             MoveBackward(pPosition, pData + (nOldSize - n), pData + nOldSize);
             tGap.pFirst = pPosition;
-            tGap.pAssign = pPosition + n;
+            tGap.pSecond = pPosition + n;
             tGap.pLast = pPosition + n;
         }
         else
         {
             CopyRange(pPosition, pData + nOldSize, pData + (nIndex + n));
             tGap.pFirst = pPosition;
-            tGap.pAssign = pData + nOldSize;
+            tGap.pSecond = pData + nOldSize;
             tGap.pLast = pData + (nIndex + n);
         }
     }
@@ -87,7 +87,7 @@ Gap_140256C20 Vector_140256C20::InsertGap(Entry_140256C20* pPosition, unsigned l
         pData = pNew;
         bNotOwned = 0;
         tGap.pFirst = pFirst;
-        tGap.pAssign = pFirst;
+        tGap.pSecond = pFirst;
         tGap.pLast = pAfter;
     }
     return tGap;
