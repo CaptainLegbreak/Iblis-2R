@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:17:48Z",
+  "released": "2026-12-22 08:32:16Z",
+  "reason": "213 of 217: neg of the position is shared by the two arms in ours, done per arm in the original; see NOTES",
+  "compiles": 48,
+  "distance": 1004,
+  "last_problem": "D2UIWidgetStrc::sub_000000014067E9A0: ours is 213 bytes, the original is 217",
+  "best": true
+ }
+]
