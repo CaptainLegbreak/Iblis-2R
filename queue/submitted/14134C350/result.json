@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014134C350",
+ "target": "Owner_134D420::sub_000000014134C350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_14134C350::Text_14134C350, Text_14134C350::Text_14134C350, Function_14134C350::Function_14134C350, Task_14134C350::Task_14134C350, Task_14134C350::Task_14134C350, CallableBase_14134C350::CallableBase_14134C350, Callable_14134C350::Callable_14134C350, Callback::Callback"
+ ],
+ "functions_verified": [
+  "0x000000014134C350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "287765a2313ff55017d98042062c3856e9f7bc99462e6eb62e0f8ec2d3b63787",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 02:54:45",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:30:10Z",
+   "released": "2026-12-22 04:38:07Z",
+   "reason": "adds a handler: id = InterlockedIncrement64(+0xB0), lambda {owner, id, String(view), int, Callback copy} passed BY VALUE to the Callback ctor (so its dtor 14134C490 runs before 14134D420), heap callable 0x70 with g_141717548 then g_1417FA1E0. 308 vs 307: only the allocator vtable goes through r9 (ours) instead of rax, and this/id swap rsi/rbp",
+   "compiles": 8,
+   "distance": 1001,
+   "last_problem": "Owner_134D420::sub_000000014134C350: ours is 308 bytes, the original is 307",
+   "best": true
+  }
+ ]
+}
