@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014008D8A0",
+ "target": "sub_000000014008D8A0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014008D8A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a1367e4a6ebb08cb456a8460edf0b3f1f7d9fbc312459a9c2f30515aedb5c30d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:26:44",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l5q3",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:17:44",
+   "released": "2026-12-14 05:12:44",
+   "reason": "only prologue move order differs (orig mov rbx,rcx first then rdi/rsi, ours loads pData first); grow arg is masked capacity+1; tried free fn, member fn with const T&, index after capacity (see NOTES)",
+   "compiles": 4,
+   "distance": 34,
+   "last_problem": "Array_14008D8A0::PushBack: 34 byte(s) differ, first at +0x14: ours fa 48 8b f2 48 8b d9 48 / original d9 48 8b fa 48 8b f2 48",
+   "best": true
+  }
+ ]
+}
