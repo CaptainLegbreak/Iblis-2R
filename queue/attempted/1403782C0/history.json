@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:01:32Z",
+  "released": "2026-12-22 10:12:58Z",
+  "reason": "unset 8th call argument and rect kept on the stack",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "Layout_1403782C0::sub_00000001403782C0: ours is 230 bytes, the original is 227",
+  "best": true
+ }
+]
