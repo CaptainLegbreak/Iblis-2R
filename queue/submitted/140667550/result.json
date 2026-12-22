@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140667550",
+ "target": "sub_0000000140667550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsSameName, <lambda_13d8e3b2f317d8be5abdcdc7f116a150>::operator(), <lambda_13d8e3b2f317d8be5abdcdc7f116a150>::<lambda_13d8e3b2f317d8be5abdcdc7f116a150>"
+ ],
+ "functions_verified": [
+  "0x0000000140667550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7fbde15a1b35c963879f2c99159a87d7e1f26b280a98e49d33051f702af9ee78",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:46:23",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 16:21:59",
+   "released": "2026-12-13 16:32:53",
+   "reason": "Name search with inlined byte compare: body matches except register allocation (c2/pRight land in r8d/rdx vs edx/r8, rbx/rdi swapped), 134 vs 131; operand orders tried",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "sub_0000000140667550: ours is 134 bytes, the original is 131",
+   "best": true
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:28:50",
+   "released": "2026-12-19 23:33:49",
+   "reason": "name search: 131 bytes now (reversed compare args), only the hoisted first-char/pointer rbx/rdi swap left; 8 forms tried",
+   "compiles": 14,
+   "distance": 8,
+   "last_problem": "sub_0000000140667550: 8 byte(s) differ, first at +0x1d: ours 1a 48 8d 7a 01 0f 1f 40 / original 3a 48 8d 5a 01 0f 1f 40",
+   "best": true
+  }
+ ]
+}

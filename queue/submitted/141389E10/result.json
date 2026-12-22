@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141389E10",
+ "target": "Owner_141389E10::Register",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, String_140035890::~String_140035890, MakeString, Callback_141389E10::Callback_141389E10, Callback_141389E10::~Callback_141389E10, Guard_141389E10::Guard_141389E10, Guard_141389E10::~Guard_141389E10"
+ ],
+ "functions_verified": [
+  "0x0000000141389E10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "06c70d2650f6c0207a0133d2567a6f9a0275e51ba7b8e6899c45562676b6b477",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:46:23",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": []
+}
