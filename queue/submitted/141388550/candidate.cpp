@@ -25,15 +25,26 @@ struct Iterator_141388550
     Node_141388550** ppBucket;
     Node_141388550** ppEnd;
 
-    void Next()
+    Iterator_141388550(Node_141388550* p, Node_141388550** ppFirst, Node_141388550** ppLast)
+        : pNode(p), ppBucket(ppFirst), ppEnd(ppLast)
     {
-        if (pNode && (pNode = pNode->pNext) != nullptr)
-            return;
-        while (++ppBucket < ppEnd)
+    }
+
+    void SkipEmpty()
+    {
+        for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
         {
-            if ((pNode = *ppBucket) != nullptr)
+            pNode = *ppBucket;
+            if (pNode)
                 return;
         }
+    }
+    void Next()
+    {
+        if (pNode)
+            pNode = pNode->pNext;
+        if (!pNode)
+            SkipEmpty();
     }
 };
 
@@ -44,30 +55,20 @@ struct Map_141388550
     Node_141388550** ppBuckets;     // 0xB8
     unsigned long long nSize;       // 0xC0
 
+    Iterator_141388550 End()
+    {
+        return Iterator_141388550(nullptr, ppBuckets + nBuckets, ppBuckets + nBuckets);
+    }
     Iterator_141388550 Begin()
     {
-        Iterator_141388550 it;
-        Node_141388550** ppFirst = ppBuckets;
-        if (!ppFirst)
+        if (ppBuckets)
         {
-            it.pNode = nullptr;
-            it.ppEnd = ppBuckets + nBuckets;
-            it.ppBucket = it.ppEnd;
+            Iterator_141388550 it(*ppBuckets, ppBuckets, ppBuckets + nBuckets);
+            if (!it.pNode)
+                it.SkipEmpty();
             return it;
         }
-        it.ppEnd = ppFirst + nBuckets;
-        it.pNode = *ppFirst;
-        it.ppBucket = ppFirst;
-        if (!it.pNode)
-        {
-            for (Node_141388550** pp = ppFirst + 1; pp < it.ppEnd; ++pp)
-            {
-                it.ppBucket = pp;
-                if ((it.pNode = *pp) != nullptr)
-                    break;
-            }
-        }
-        return it;
+        return End();
     }
 };
 
