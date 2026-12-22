@@ -31,6 +31,8 @@ Buffer_1405199D0* sub_00000001405199D0(Buffer_1405199D0* pThis, const char* pFir
     pThis->pData = nullptr;
     pThis->nCount = 0;
     pThis->nCapacity = 0;
-    unsigned long long nSize = pLast - pFirst; Rs(pThis, (unsigned long long)(pLast - pFirst)); memcpy(pThis->pData, pFirst, (unsigned long long)(pLast - pFirst)); pThis->nCount = (unsigned long long)(pLast - pFirst);
+    Rs(pThis, (unsigned long long)(pLast - pFirst));
+    memcpy(pThis->pData, pFirst, (unsigned long long)(pLast - pFirst));
+    pThis->nCount = (unsigned long long)(pLast - pFirst);
     return pThis;
 }
