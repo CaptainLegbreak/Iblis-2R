@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FAA080",
+ "target": "sub_0000000140FAA080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec4::Vec4"
+ ],
+ "functions_verified": [
+  "0x0000000140FAA080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "69b7de8e7e990667fd3b0a37fdc5b228ee738283c956b0dafeee5293dbc64f0a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:39:04",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l9k4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 19:53:04",
+   "released": "2026-12-14 00:16:18",
+   "reason": "zero-register split: original zeroes xmm1 early for +0x9C and a later xmm0 for +0x8C/+0xAC, and stores +0x8C before +0x88; best 9 bytes with memsets in order A,C,scale,B; tried single memset, float stores, vec3 layouts, block struct",
+   "compiles": 23,
+   "distance": 9,
+   "last_problem": "sub_0000000140FAA080: 9 byte(s) differ, first at +0x47: ours 89 83 88 00 00 00 0f 11 / original 0f 11 83 8c 00 00 00 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:40:35"
+}

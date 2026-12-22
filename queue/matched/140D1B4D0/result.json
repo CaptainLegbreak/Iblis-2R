@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D1B4D0",
+ "target": "sub_0000000140D1B4D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_000000014005D060::~String_000000014005D060, Record_140D1B4D0::~Record_140D1B4D0, Record_140D1B4D0::Record_140D1B4D0, ??_GRecord_140D1B4D0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140D1B4D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2c6f5a4819c642985d20ece1e287b25147c28d7b3ca606c472f8a6e557c9d68d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:39:03",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 01:42:29",
+   "released": "2026-12-21 01:50:54",
+   "reason": "extra induction variable for the first byte store",
+   "compiles": 9,
+   "distance": 1021,
+   "last_problem": "sub_0000000140D1B4D0: ours is 249 bytes, the original is 228",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:40:35"
+}

@@ -1,0 +1,111 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141259480",
+ "target": "Message_141259480::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141259480::HasFields, RepeatedPtrFieldBase::size, USub_141259480::?$RepeatedPtrField::Get, Message_141259480::unknown_fields, Message_141259480::items_size, Message_141259480::items, Get"
+ ],
+ "functions_verified": [
+  "0x0000000141259480"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x27",
+   "callee": "0x000000014125CFE0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a874589bbe0b7b9173b22ec5553aa8943c044397490c21774b22038567788f1e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:39:04",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:07:16",
+   "released": "2026-12-14 00:08:29",
+   "reason": "LTCG: element writer's first arg dropped, LTCG frame; 116 vs 115",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "Message_0000000141259480::Serialize: ours is 116 bytes, the original is 115",
+   "best": true
+  },
+  {
+   "chat": "2r-s01k",
+   "contributor": "claude",
+   "claimed": "2026-12-16 13:06:29",
+   "released": "2026-12-16 13:16:58",
+   "reason": "LTCG: element writer 0x14125CFE0 has its constant field-number param removed, so rcx is unset at the call. Every form that defines rcx swaps this/offset (rdi/rsi vs original rsi/rdi) or adds bytes; a 2-param prototype matches everything except the call-site registers. A post-compile ltcg_dropped_args entry would not be enough. Variants in NOTES",
+   "compiles": 22,
+   "distance": 16,
+   "last_problem": "Message_141259480::Serialize: ours is 120 bytes, the original is 115",
+   "best": true
+  },
+  {
+   "chat": "2r-m2s7",
+   "contributor": "claude",
+   "claimed": "2026-12-16 14:45:31",
+   "released": "2026-12-16 14:50:54",
+   "reason": "LTCG dropped param 0 of element writer 0x14125CFE0 (only call site, rcx unset, tag hard-coded). Even with an in-memory dropped [0] entry, 16 bytes differ: this and the induction offset swap rsi/rdi. About 20 loop, accessor and writer variants did not move it; see NOTES",
+   "compiles": 47,
+   "distance": 16,
+   "last_problem": "Message_141259480::Serialize: ours is 120 bytes, the original is 115"
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-21 23:46:39Z",
+   "released": "2026-12-21 23:46:51Z",
+   "reason": "protobuf function, generated drafts: array: DIFF Message_141259500::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_141259500::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59; array-helpers: DIFF Message_141259500::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_141259500::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8",
+   "compiles": 5,
+   "distance": 1005,
+   "last_problem": "Message_141259500::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:15:33Z",
+   "released": "2026-12-22 02:17:34Z",
+   "reason": "tools/pbtoarray.py draft, no mode EQUAL, nothing tried by hand: Message_141259480::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115",
+   "compiles": 10,
+   "distance": 1005,
+   "last_problem": "Message_141259480::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115"
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:15:29Z",
+   "released": "2026-12-22 03:15:49Z",
+   "reason": "generated drafts: array: DIFF Message_141259500::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_141259500::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59; plain: NODRAFT no cached size; array-helpers: DIFF Message_141259500::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_141259500::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7",
+   "compiles": 9,
+   "distance": 1005,
+   "last_problem": "Message_141259480::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115"
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:51:31Z",
+   "released": "2026-12-22 03:54:41Z",
+   "reason": "generated drafts: array: DIFF Message_141259500::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_141259500::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59; plain: NODRAFT no cached size; array-helpers: DIFF Message_141259500::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_141259500::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7",
+   "compiles": 13,
+   "distance": 1005,
+   "last_problem": "Message_141259480::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:40:35"
+}

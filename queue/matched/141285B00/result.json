@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141285B00",
+ "target": "Handler_141285B00::sub_0000000141285B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::~String_140035890, Error_141285B00::Error_141285B00, Error_141285B00::Error_141285B00, Error_141285B00::~Error_141285B00, GetAllocator_141285B00, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, Metadata_141285B00::Metadata_141285B00, Metadata_141285B00::~Metadata_141285B00, Response_141285B00::Response_141285B00, Response_141285B00::~Response_141285B00, Header_141285B00::HasDetail, XUError_141285B00::?$Function_141285B00::Get, XUError_141285B00::?$Function_141285B00::operator(), _NPEAXUResponse_141285B00::?$Function_141285B00::Get, _NPEAXUResponse_141285B00::?$Function_141285B00::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000141285B00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cba3321019f11e4993a9df4fd667549a0f58c5251d6b6bf23c7959aa5f876069",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:39:04",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:38:08Z",
+   "released": "2026-12-22 10:47:00Z",
+   "reason": "18 bytes, all stack slots: the frame is 0x30 larger in the original because the failure Error (0xBC0, rbp-0x71) and tError (rbp-0x41) have their own slots, with the parse body pointer below both (rbp-0x79). Ours share one slot, as the solved siblings (0x14120ACD0, 0x1412261B0) do. All instructions agree. The reply has one string field freed inline. Tried: named/braced/bound failure error, nested ifs, inverted condition, the parse, failure and report steps as inline or forceinline members, a SharedDtor, automut (400 rewrites).",
+   "compiles": 3,
+   "distance": 18,
+   "last_problem": "Handler_141285B00::sub_0000000141285B00: 18 byte(s) differ, first at +0x16: ours b0 00 00 00 48 8b 05 00 / original e0 00 00 00 48 8b 05 57",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:40:35"
+}
