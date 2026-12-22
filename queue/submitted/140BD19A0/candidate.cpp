@@ -62,9 +62,7 @@ unsigned long long sub_0000000140BD19A0(char* pTo, unsigned long long nCapacity,
             {
                 if ((unsigned char)(c - '0') > 10)
                 {
-                    if (*pFormat)
-                        continue;
-                    break;
+                    goto Next;
                 }
                 char d = c;
                 do
@@ -83,11 +81,19 @@ unsigned long long sub_0000000140BD19A0(char* pTo, unsigned long long nCapacity,
                     c = *++pField;
                 }
             }
-            if (nIndex < nArguments)
+            if (nIndex >= nArguments)
+            {
+                ++p;
+                goto Next;
+            }
             {
                 if (*pField == ':')
                     ++pField;
-                if (p - pField < 256)
+                if (p - pField >= 256)
+                {
+                    ++p;
+                    goto Next;
+                }
                 {
                     char aOptions[256];
                     Copy_140BD19A0(aOptions, sizeof(aOptions), pField, p);

@@ -80,21 +80,24 @@ __forceinline bool HandleInput(LootFilterPanel_140D0CBC0* pThis, Message_140D0CB
             int nCode = pMessage->pData->nCode;
             if (nCode == 0x16)
             {
-                if (!pThis->pTabs)
-                    return bResult;
-                sub_00000001406B1890(pThis->pTabs, 1, nullptr, (void*)2);
+                if (pThis->pTabs)
+                {
+                    sub_00000001406B1890(pThis->pTabs, 1, nullptr, (void*)2);
+                    if (g_0000000141EF6910)
+                        g_0000000141EF6910->pending = true;
+                    bResult = true;
+                }
             }
-            else
+            else if (nCode == 0x17 || nCode == 0)
             {
-                if (nCode != 0x17 && nCode != 0)
-                    return bResult;
-                if (!pThis->pList || pGroup->selected != pThis->pList)
-                    return bResult;
-                pThis->pListView->Activate(pThis->pListView->pCurrent);
+                if (pThis->pList && pGroup->selected == pThis->pList)
+                {
+                    pThis->pListView->Activate(pThis->pListView->pCurrent);
+                    if (g_0000000141EF6910)
+                        g_0000000141EF6910->pending = true;
+                    bResult = true;
+                }
             }
-            if (g_0000000141EF6910)
-                g_0000000141EF6910->pending = true;
-            bResult = true;
         }
     }
     return bResult;

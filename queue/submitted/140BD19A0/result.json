@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BD19A0",
+ "target": "sub_0000000140BD19A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LengthUpTo_140BD19A0, Copy_140BD19A0, Room_140BD19A0"
+ ],
+ "functions_verified": [
+  "0x0000000140BD19A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "970d543e21f309b40e4fee704653919daf4657f044b8d300666cd0b9af4c4fd1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 16:54:03",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-21 23:09:19Z",
+   "released": "2026-12-21 23:36:34Z",
+   "reason": "same length, 29 bytes: only the scheduling of the options terminator store against the argument address (+0x18C) differs; NOTES lists what was tried",
+   "compiles": 138,
+   "distance": 4,
+   "last_problem": "sub_0000000140BD19A0: 29 byte(s) differ, first at +0x18c: ours c6 44 3c 30 00 4c 8d 4c / original 48 c1 e6 04 4c 8d 4c 24",
+   "best": true
+  }
+ ]
+}

@@ -23,11 +23,16 @@ inline void sub_00000001402DD3C0(D2Object1402DD3C0Strc* pObject, int nValue)
 
 inline unsigned int sub_00000001402DD3E0_GetFlags(D2Object1402DD3C0Strc* pObject)
 {
-    if (pObject && pObject->nType == 3 && pObject->pData)
+    if (!pObject || pObject->nType != 3)
     {
-        return pObject->pData->dwFlags;
+        return 0;
     }
-    return 0;
+    D2Data1402DD3C0Strc* pData = pObject->pData;
+    if (!pData)
+    {
+        return 0;
+    }
+    return pData->dwFlags;
 }
 
 inline void sub_00000001402DD3E0_SetFlags(D2Object1402DD3C0Strc* pObject, unsigned int dwFlags)

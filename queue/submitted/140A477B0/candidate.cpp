@@ -1,3 +1,5 @@
+// A time value kept in a one-member struct, as a duration or time-point type would be.
+template <class T> struct OneMember { T v; };
 union _LARGE_INTEGER { long long QuadPart; };
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(_LARGE_INTEGER* lpPerformanceCount);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -36,13 +38,13 @@ struct Renderer_140A477B0
 
 // Polls GetData while it returns S_FALSE, sleeping 1 ms between tries, until nTimeout nanoseconds have passed.
 // 0x0000000140A477B0
-long sub_0000000140A477B0(Renderer_140A477B0* pThis, void* pAsync, void* pData, unsigned int nDataSize, long long nTimeout)
+long sub_0000000140A477B0(Renderer_140A477B0* pThis, void* pAsync, void* pData, unsigned int nDataSize, OneMember<long long> nTimeout)
 {
-    const unsigned long long nStart = TIME_GetNanoseconds();
+    OneMember<unsigned long long> nStart = { TIME_GetNanoseconds() };
     long nResult = pThis->pContext->GetData(pAsync, pData, nDataSize, 0);
     while (nResult == 1)
     {
-        if ((long long)(TIME_GetNanoseconds() - nStart) >= nTimeout)
+        if ((long long)(TIME_GetNanoseconds() - nStart.v) >= nTimeout.v)
             break;
         Sleep(1);
         nResult = pThis->pContext->GetData(pAsync, pData, nDataSize, 0);
