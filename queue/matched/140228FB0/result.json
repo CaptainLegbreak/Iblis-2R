@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140228FB0",
+ "target": "sub_0000000140228FB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0xe92b9dcd::D2UIPointStrc::D2UIPointStrc, ?A0xe92b9dcd::D2UIRectStrc::D2UIRectStrc, InlineRect_140228FB0, IsTyped_140228FB0, IsTyped_140228FB0"
+ ],
+ "functions_verified": [
+  "0x0000000140228FB0",
+  "0x0000000140667940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "77a2d4d64321c9b11f9936edb0c123dfdd88e9b64ea20cdc35031352d7c4b998",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:40:34",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:46:44Z",
+   "released": "2026-12-22 11:48:43Z",
+   "reason": "chat panel widget binding (typed finds of InputBox/ChannelName, widths summed): all calls and stores match; left is LTCG IPRA: the original keeps the first width in r8 across the call to D2UIWidgetStrc::GetRect (0x140667940), which LTCG knows leaves r8/r9 alone; ours must keep it in rsi (4 bytes). Note: 0x140667600 is declared as sub_0000000140667600 because both it and 0x140667550 are named UI_FindDescendantByName and the matcher maps by plain name",
+   "compiles": 5,
+   "distance": 1004,
+   "last_problem": "ChatPanel_140228FB0::BindWidgets: ours is 268 bytes, the original is 272",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:41:38"
+}

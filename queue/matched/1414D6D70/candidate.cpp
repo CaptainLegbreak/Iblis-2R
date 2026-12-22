@@ -1,4 +1,4 @@
-// s_mp_sqr from the published source of LibTomMath 1.0.1 (bn_s_mp_sqr.c).
+// s_mp_sqr from the published source of LibTomMath 1.1.0 (bn_s_mp_sqr.c).
 // It is LibTomMath's own code, not a reconstruction. LibTomMath is in the public domain.
 
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
@@ -28,10 +28,10 @@ typedef struct
 
 // free
 void free(void*);   // 0x000000014157AA04
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // malloc
 void* sub_0000000141585E48(size_t);   // 0x0000000141585E48
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 
 // mp_init_size
 // 0x00000001414D2E20

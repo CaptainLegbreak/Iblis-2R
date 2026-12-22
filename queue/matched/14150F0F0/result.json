@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014150F0F0",
+ "target": "sub_000000014150F0F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_14132C9A0::Text_14132C9A0, Text_14132C9A0::Text_14132C9A0, Text_14132C9A0::Text_14132C9A0, Text_14132C9A0::~Text_14132C9A0, Text_14132C9A0::Append"
+ ],
+ "functions_verified": [
+  "0x000000014150F0F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8e661225b1455c6e8b905b09d55b472119333f4a2a8c22138e61286768b763ad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:40:35",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:35:21Z",
+   "released": "2026-12-22 12:55:01Z",
+   "reason": "25 bytes: register choice inside the inlined move constructor only (original keeps the 0x7FFF... mask in rcx and loads the reset capacity after the masked store; ours uses rdx and hoists lea rax,[r8+0x18]). Shape: Text(first) + \".\" via 0x14005F130, copied, then + second and moved into the result; Text type from 0x14132C9A0. Tried store orders, raw capacity masks, a Reset helper.",
+   "compiles": 4,
+   "distance": 25,
+   "last_problem": "sub_000000014150F0F0: 25 byte(s) differ, first at +0xb4: ours ba ff ff ff ff ff ff ff / original b9 ff ff ff ff ff ff ff",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:41:38"
+}

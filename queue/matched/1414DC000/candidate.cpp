@@ -1,4 +1,4 @@
-// mp_div_2 from the published source of LibTomMath 1.0.1 (bn_mp_div_2.c).
+// mp_div_2 from the published source of LibTomMath 1.1.0 (bn_mp_div_2.c).
 // It is LibTomMath's own code, not a reconstruction. LibTomMath is in the public domain.
 
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);

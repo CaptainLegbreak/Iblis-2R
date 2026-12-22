@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140478590",
+ "target": "sub_0000000140478590",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140478590"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xaf",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f5364e86d7eb82b531188689002e30fc508eba1e5d6158d7aead617ce9a1484e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:39:18",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 23:32:21",
+   "released": "2026-12-16 23:36:30",
+   "reason": "198norm23 bytes: wrong shared epilogue/nullrecord branch and nonmonster store/save order; framecount local scope fixes191norm",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "sub_0000000140478590: ours is 205 bytes, the original is 198",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:41:38"
+}

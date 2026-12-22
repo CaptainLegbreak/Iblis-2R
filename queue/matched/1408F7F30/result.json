@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408F7F30",
+ "target": "Vector_1408F83A0::Insert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, List_1408F7F30::List_1408F7F30, List_1408F7F30::~List_1408F7F30, Item_1408F7F30::Item_1408F7F30, Item_1408F7F30::Item_1408F7F30, Item_1408F7F30::operator=, Item_1408F7F30::~Item_1408F7F30, Found_1408F7F30::Found_1408F7F30, Vector_1408F83A0::Reserve, Vector_1408F83A0::LowerBound, AtK"
+ ],
+ "functions_verified": [
+  "0x00000001408F7F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dd7d7858070e257d96768421ba255fb983cf08bda798358459e9f723b67b803d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:40:03",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:41:38"
+}
