@@ -375,12 +375,9 @@ Still open: 0x14074D230 (3 bytes), 0x140A956B0, 0x141192A20, 0x14119BDC0 (6 byte
   an allocator's `Construct`/`Destroy`, allocator traits with a tag. That alone solved 0x1406D8D40. An accessor
   without arguments counts nothing, a named local 1, a construct layer 5 to 10. Still open for want of more layers:
   0x141127140, 0x141128310, 0x140C502F0, 0x140C50860 (EQUAL only with padding locals, which is not source: not submitted).
-- **A constant argument LTCG propagated** (`InsertGap(position, n)` called with 1 only, 0x14008AA90): define the member
-  `__declspec(noinline)` with its real parameter list and add the one caller that passes the constant. Writing `n = 1`
-  as a local gives different code (18 spots against 1).
-- **The larger of two through a reference**: `const unsigned long long& nMax = nGrown >= nNew ? nGrown : nNew;` (as
-  std::max returns it) turns the merge above to start from the new value where the plain ternary starts from the old
-  one, when the result stays in the same register (0x14008AA90).
+- **A constant argument LTCG propagated** (`InsertGap(position, n)` called with 1 only): the count as a plain, not const,
+  local, `unsigned long long n = 1;` (2r-m15k's lesson in MATCHING_LESSONS.md, "Open a gap in an array"; my first source for
+  0x14008AA90 only matched in the link-time build and was rejected). Take queue/matched/14008AA90 as the model.
 - **PushBack's own element through `operator[]`** (`(*this)[nIndex]`) gives the original's `[base + index]` addressing
   and register choice (0x1414E5F90, 0x1406C1EC0, 0x1406E8080, 0x1406D8D40).
 - **InsertGap** (0x1400BCE40): the result is a named `tGap` filled member by member, index first, `nSize += n;
@@ -409,3 +406,15 @@ is settled, leave them alone (0x140089B40 was tried before this was noticed, and
   - 0x1408DC7E0: 0 of 2 direct call sites set rcx; releases 0x1408D9220
   - 0x1408DCC00: 0 of 1 direct call sites set rcx; releases 0x1408D9220
   - 0x140CCF080: 1 of 2 direct call sites set rcx; releases 0x140CD0300
+- **InsertGap ports** (13 functions so far come from one template). What varies: the element's copy, and three small choices:
+  - The element: `{int, 16 or 24 bytes}` with a copy constructor and assignment by member (0x1405BBB10, 0x1408FD470, 0x1408FD720);
+    `{{int, int}, float}` (0x140534B80: the float in third place decides the address arithmetic); four `__m128` (0x140647380).
+  - The capacity merge: `mov rax, new; xor rax, old` is the BlzMax form with `nWanted`; the other order is the plain ternary.
+  - The last copy's target: `pFirst + n` written twice, or a local `pAfter` (0x140647380 and 0x140D1BA40 need it written twice).
+  - A vector that is one global (the method's rcx is never read, 0x1404CA8D0): `Vector* pThis = &g_X;` and `pThis->` throughout.
+  - The copy loop is a call that keeps rax free (0x140D24090, 0x140D215D0): define the callee `static __declspec(noinline)`
+    with its verified body, call it through an inline `CopyRange`, and keep the old size in bytes in a local
+    (`nOldBytes = nOldSize * sizeof(T)`, `(T*)((char*)pData + nOldBytes)`): that turns `[rcx + r15]` into `[r15 + rcx]`.
+- **A push on a global vector** (0x14064E7C0): members of the global directly, growth through `const u64& nMax = ...`, and
+  the owned test on the whole word (a union with `long long nWord`, `nWord >= 0`) when the original has `test rcx, rcx; js`
+  where a bit field gives `bt rcx, 0x3f`.
