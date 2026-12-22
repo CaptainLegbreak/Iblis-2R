@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:05:41Z",
   "reason": "Same setter template as 1407F9360 (array of 12- or 16-byte limits-checked entries); start from 1407F9360's best source (released Dec 22 with notes), swapping the element size, the limit check and the array helpers."
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:26:33Z",
+  "reason": "Same template as 0x1407F9360 (property setter with delegates and revert), only element size and callees differ; 0x1407F9360 is a near miss on register choice. Port from it once it matches."
  }
 ]
