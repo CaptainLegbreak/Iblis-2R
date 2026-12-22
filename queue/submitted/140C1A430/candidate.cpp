@@ -2,6 +2,7 @@
 #include <new>
 
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+// iblis: differs the result is unused and the length is a plain integer here
 
 struct Result_140C05A70
 {
@@ -87,10 +88,19 @@ struct Settings_140C1A430
     Settings_140C1A430& operator=(const Settings_140C1A430& tOther);
 };
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_140C1A430(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // Copy assignment.
 // 0x0000000140C1A430
 Settings_140C1A430& Settings_140C1A430::operator=(const Settings_140C1A430& tOther)
 {
+    DroppedBuffer_140C1A430(3);
     n00 = tOther.n00;
     n08 = tOther.n08;
     tName = tOther.tName;

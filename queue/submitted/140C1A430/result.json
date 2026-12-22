@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C1A430",
+ "target": "Settings_140C1A430::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140C1A430::operator=, Text_140C1A430::operator=, _K::?$Optional_140C1A430::Construct, _K::?$Optional_140C1A430::operator=, DroppedBuffer_140C1A430"
+ ],
+ "functions_verified": [
+  "0x0000000140C1A430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1ef7f816213065e7875979bda791688696598bc21bbf6d2d18feb4cfa05e7e6c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:42:34",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:42:48Z",
+   "released": "2026-12-22 10:49:03Z",
+   "reason": "the two optional<u64> assignments: the original's assign path reads through a temporary; rest matches",
+   "compiles": 4,
+   "distance": 1037,
+   "last_problem": "Settings_140C1A430::operator=: ours is 239 bytes, the original is 276",
+   "best": true
+  },
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:08:01Z",
+   "released": "2026-12-22 11:09:34Z",
+   "reason": "optional assign: right branch shape with the 0x141119670 form, but the original keeps a stack slot for the unwritten temporary (frame 0x30 vs 0x20)",
+   "compiles": 11,
+   "distance": 42,
+   "last_problem": "Settings_140C1A430::operator=: 42 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 20 8b 02 / original 18 57 48 83 ec 30 8b 02",
+   "best": true
+  }
+ ]
+}
