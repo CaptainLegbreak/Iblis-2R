@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 18:20:50Z",
+  "reason": "SSE intrinsics loop (mulps/cvttps2dq/pshuflw table lookups 4 at a time, then a tail loop); skipped this round"
+ }
+]
