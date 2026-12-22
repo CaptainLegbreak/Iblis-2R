@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EDEF20",
+ "target": "Owner_140EDEF20::sub_0000000140EDEF20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Alloc_140EDEF20, Lock_140EDEF20::Lock_140EDEF20, Lock_140EDEF20::~Lock_140EDEF20, NewPool_140EDEF20, GetThreadSlot_140EDEF20, At_140EDEF20"
+ ],
+ "functions_verified": [
+  "0x0000000140EDEF20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xbe",
+   "callee": "0x0000000140EDF040",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbx",
+   "bytes": "488bcb"
+  },
+  {
+   "at": "+0xfc",
+   "callee": "0x0000000140EDF040",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbx",
+   "bytes": "488bcb"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "10a74c0f47551ef317761dfcadb905e008239c4b386fc503776cb142f89384b1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:34:45",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:43:58Z",
+   "released": "2026-12-22 09:50:25Z",
+   "reason": "Per-thread pool Acquire through this->+0xD8 (pools: lock, shared Pool_140EDF150 at +0x28, per-thread array +0x1180, count +0x1188), sibling of attempted 140EDE1C0 (whose 2-byte candidate this adapts). Candidate in work/ after dropped-arg removal: the slot ends up in edx (original ecx, which is why 140EDF040's dropped 'this' shows as the slot), the pool-array load is scheduled before the slot move, and the final pool load has its base/index swapped like 140EDE1C0.",
+   "compiles": 1,
+   "distance": 1006,
+   "last_problem": "Owner_140EDEF20::Acquire: ours is 288 bytes, the original is 282",
+   "best": true
+  }
+ ]
+}
