@@ -41,7 +41,9 @@ struct Shared_14058C3E0
         if (pControl && _InterlockedDecrement(&pControl->nStrong) == 0)
         {
             pControl->Dispose();
-            if (_InterlockedDecrement(&pControl->nWeak) == 0)
+            long n = _InterlockedExchangeAdd(&pControl->nWeak, -1);
+            n -= 1;
+            if (!n)
                 pControl->Destroy();
         }
     }
@@ -49,7 +51,7 @@ struct Shared_14058C3E0
 
 struct Triple_14058C3E0 { float aValues[3]; };
 struct Quad_14058C3E0 { float aValues[4]; };
-struct Block_14058C3E0 { float aValues[24]; };
+struct Block_14058C3E0 { double aValues[12]; };
 
 struct Record_140597870
 {
@@ -78,6 +80,10 @@ struct Vector_14059E450
     void Reserve(unsigned long long nCount);   // 0x000000014059E450
 };
 
+__forceinline void Construct(Record_140597870* p, Triple_14058C3E0 a, const Shared_14058C3E0& tOwner, void* nKey, Quad_14058C3E0 b, Block_14058C3E0 c, void* nValue)
+{
+    new (p) Record_140597870(tOwner, nKey, a, b, c, nValue);
+}
 // Append a record constructed from a shared owner and the supplied value blocks.
 // 0x000000014058C3E0
 Record_140597870* sub_000000014058C3E0(Vector_14059E450* pDest, const Shared_14058C3E0& tOwner,
@@ -87,7 +93,7 @@ Record_140597870* sub_000000014058C3E0(Vector_14059E450* pDest, const Shared_140
     if (pDest->nSize == pDest->nCapacity)
         pDest->Reserve(pDest->nCapacity + 1);
     Record_140597870* pNext = pDest->pData + pDest->nSize;
-    new (pNext) Record_140597870(tOwner, nKey, tTriple, tQuad, tBlock, nValue);
+    Construct(pNext, tTriple, tOwner, nKey, tQuad, tBlock, nValue);
     ++pDest->nSize;
     return pNext;
 }

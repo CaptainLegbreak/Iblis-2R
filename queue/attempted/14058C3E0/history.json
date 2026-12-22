@@ -9,5 +9,16 @@
   "distance": 1083,
   "last_problem": "sub_000000014058C3E0: ours is 410 bytes, the original is 327",
   "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:55:55Z",
+  "released": "2026-12-22 13:00:33Z",
+  "reason": "near miss, see notes",
+  "compiles": 2,
+  "distance": 134,
+  "last_problem": "sub_000000014058C3E0: 134 byte(s) differ, first at +0x4e: ours f2 0f 10 03 44 8b 53 08 / original 48 8b 8c 24 90 00 00 00",
+  "best": true
  }
 ]
