@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 09:15:33Z",
+  "reason": "lower_bound/erase on a sorted 16-byte vector under SRW locks (g_141E4F808, g_141E4F8A8), refcount drop at +0x160, calls Registry 0x140A15F10, 0x140981BF0, 0x140981C60, 0x140BC8180; not started for time."
+ }
+]
