@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C721A0",
+ "target": "Owner_140C721A0::sub_0000000140C721A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, String_140C721A0::String_140C721A0, String_140C721A0::Resize, RequestBase_140C721A0::RequestBase_140C721A0, Request_140C721A0::Request_140C721A0, Request_140C721A0::operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140C721A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "681bb878fba777b6c77d0b5df5baee82d41f47c5f93438ee0a31055c4b4ca252",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:05:31",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": []
+}
