@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140089A40",
+ "target": "sub_0000000140089A40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_140087940::Handle_140087940, Handle_140087940::operator=, Handle_140087940::~Handle_140087940, Entry_140087940::Callable, RunStep"
+ ],
+ "functions_verified": [
+  "0x0000000140089A40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1771c3d3f2f9496bb6565621e14828bfb30fd1d3f8f56d4c151f8145bb0b0069",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:04:25",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 3,
+ "history": []
+}
