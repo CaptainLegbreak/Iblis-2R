@@ -90,7 +90,8 @@
     5,
     422,
     0
-   ]
+   ],
+   "evidence": "Known exception to the rule that no caller sets a dropped argument: the tail call in 0x140A6C830 really sets argument 1 (verifier, 2026-12-22), so that call is written with it; the entry stays for the other sites."
   },
   "0x0000000140A7C520": {
    "name": "",
