@@ -1,3 +1,5 @@
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
 struct AllocatorObject_140C6A9B0;
 struct AllocatorVtbl_140C6A9B0
 {
@@ -34,7 +36,7 @@ struct Message_00000001411765B0
         p08 = nullptr;
         p14 = nullptr;
         p1C = nullptr;
-        n10 = 0;
+        memset(&n10, 0, sizeof(n10));
         MergeFrom(from);
     }
 };

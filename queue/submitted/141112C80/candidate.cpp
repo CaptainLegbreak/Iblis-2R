@@ -1,5 +1,7 @@
 // Queues a finished request on the owner's callback list: the error, the reply and the caller's callback are captured
 // in a callable, which is pushed under the list's lock.
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
 #include <new>
 
 struct IAllocator_415AEB00;
@@ -190,7 +192,7 @@ struct Response_141112C80 : MessageBase_141112C80
     {
         nCachedSize = 0;
         nField2 = 0;
-        aHasBits = 0;
+        memset(&aHasBits, 0, sizeof(aHasBits));
         reinterpret_cast<Message_000000014123F4B0*>(this)->MergeFrom(reinterpret_cast<const Message_000000014123F4B0&>(tOther));
     }
 };

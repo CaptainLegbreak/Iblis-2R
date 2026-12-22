@@ -1,3 +1,5 @@
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
 void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
 
 struct Entry_000000014092A1C0
@@ -26,11 +28,11 @@ void sub_000000014092A1C0(Object_000000014092A1C0* pThis)
         return;
     for (unsigned int i = 0; i < 4; ++i)
         sub_00000001403264A0(&pThis->aEntries[i]);
-    pThis->pUnk48 = nullptr;
+    memset(&pThis->pUnk48, 0, sizeof(pThis->pUnk48));
     pThis->pUnk50 = nullptr;
     pThis->pUnk58 = nullptr;
     pThis->pUnk60 = nullptr;
     pThis->pUnk68 = nullptr;
-    pThis->pUnk70 = nullptr;
+    memset(&pThis->pUnk70, 0, sizeof(pThis->pUnk70));
     pThis->fScale = 1.0f;
 }
