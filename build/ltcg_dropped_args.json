@@ -1995,6 +1995,16 @@
    "sites": 1,
    "manual": true,
    "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 1 call sites sets rdx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x00000001403C8020": {
+   "name": "",
+   "dropped": [
+    0,
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): neither of the 2 call sites sets rcx or rdx for the call, no tail calls or address-taken uses; the callee, and what it passes on, never reads them before writing them, and it does read r8 and r9; owner told the chat to go ahead"
   }
  }
 }
