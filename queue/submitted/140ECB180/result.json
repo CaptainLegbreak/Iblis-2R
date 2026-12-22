@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140ECB180",
+ "target": "sub_0000000140ECB180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReciprocalSqrt_140ECB180"
+ ],
+ "functions_verified": [
+  "0x0000000140ECB180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7b34c1bbb3c43411512ea9e2e6e18b246f28e6b69ccdbc2bd44769d3439eeabe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:19:54",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": []
+}
