@@ -33,14 +33,14 @@ extern "C" void _mm_mfence(void);
 extern "C" long _InterlockedExchange(long volatile* pTarget, long nValue);
 
 struct sub_0000000140F14C40_Guard;
-void sub_000000014093E9A0(sub_0000000140F14C40_Guard* pGuard, void* pMutex);   // 0x000000014093E9A0
+void SpinGuard_140F0F260(sub_0000000140F14C40_Guard* pGuard, void* pMutex);   // 0x000000014093E9A0
 
 // Holds a spin lock while it lives.
 struct SpinGuard_1409537C0
 {
     long volatile* pLock;
 
-    __forceinline explicit SpinGuard_1409537C0(long volatile* p) { sub_000000014093E9A0(reinterpret_cast<sub_0000000140F14C40_Guard*>(this), (void*)p); }
+    __forceinline explicit SpinGuard_1409537C0(long volatile* p) { SpinGuard_140F0F260(reinterpret_cast<sub_0000000140F14C40_Guard*>(this), (void*)p); }
     __forceinline ~SpinGuard_1409537C0()
     {
         _mm_mfence();
@@ -135,6 +135,7 @@ struct Holder_1409537C0
 void sub_00000001409537C0(Holder_1409537C0* pThis)
 {
     sub_00000001409538C0(reinterpret_cast<Holder_140953740*>(pThis));
-    pThis->tHandler = Delegate_1409537C0(pThis->pOwner, sub_0000000140953620);
-    pThis->pEvent->Add(pThis->tHandler);
+    auto& tHandlerRef = pThis->tHandler;
+    tHandlerRef = Delegate_1409537C0(pThis->pOwner, sub_0000000140953620);
+    pThis->pEvent->Add(tHandlerRef);
 }

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A20610",
+ "target": "sub_0000000140A20610",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ConvertFlags_0000000140A20610"
+ ],
+ "functions_verified": [
+  "0x0000000140A20610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "081ee9d80a1f881528aaa95d22cda7747bdc1b23ddb321e6682f892c2c242042",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:37:17",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-20 00:31:06",
+   "released": "2026-12-20 00:36:39",
+   "reason": "register allocation in the AABB case; notes list forms tried",
+   "compiles": 16,
+   "distance": 1002,
+   "last_problem": "sub_0000000140A20610: ours is 291 bytes, the original is 289",
+   "best": true
+  }
+ ]
+}

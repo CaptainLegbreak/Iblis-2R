@@ -3,7 +3,7 @@ extern "C" unsigned long long strlen(const char* sz);
 
 // Hashes a string by sampling about 32 of its characters: h = h * 37 + c.
 // 0x00000001414352E0
-unsigned int sub_00000001414352E0(const char* szText)
+unsigned long long sub_00000001414352E0(const char* szText)
 {
     unsigned int nHash = 0;
     if (szText)

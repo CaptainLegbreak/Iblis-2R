@@ -66,11 +66,12 @@ static __forceinline unsigned int ConvertFlags_0000000140A20610(unsigned int nFl
 // 0x0000000140A20610
 void sub_0000000140A20610(Desc_0000000140A20610* pDesc, const Binding_0000000140A20610* pBinding)
 {
+    auto& tMain = pBinding->pMain;
     switch (pBinding->nKind)
     {
     case 0:
     {
-        Resource_0000000140A20610* pMain = pBinding->pMain;
+        Resource_0000000140A20610* pMain = tMain;
         Resource_0000000140A20610* pExtra = pBinding->pExtra;
         Resource_0000000140A20610* pAux = pBinding->pAux;
         pDesc->tTexture.nKind = 0;
@@ -87,7 +88,7 @@ void sub_0000000140A20610(Desc_0000000140A20610* pDesc, const Binding_0000000140
     }
     case 1:
     {
-        Resource_0000000140A20610* pMain = pBinding->pMain;
+        Resource_0000000140A20610* pMain = tMain;
         pDesc->tBuffer.nKind = 1;
         pDesc->tBuffer.nFlags = ConvertFlags_0000000140A20610(pBinding->nFlags);
         pDesc->tBuffer.nSize = pBinding->nSize;
