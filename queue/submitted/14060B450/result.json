@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014060B450",
+ "target": "_Emplace_reallocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, Outer_14060B450::Outer_14060B450, UOuter_14060B450::?$allocator::allocate, UOuter_14060B450::?$allocator::deallocate, UOuter_14060B450::?$allocator::max_size, UOuter_14060B450::V?$allocator::?$_Normal_allocator_traits::max_size, UOuter_14060B450::?$vector::max_size, UOuter_14060B450::?$vector::capacity, UOuter_14060B450::?$vector::_Umove, UOuter_14060B450::?$vector::_Umove_if_noexcept, UOuter_14060B450::?$vector::_Destroy, UOuter_14060B450::?$vector::_Calculate_growth, UOuter_14060B450::?$vector::_Change_array, UOuter_14060B450::?$vector::_Getal, UOuter_14060B450::?$vector::_Getal, UOuter_14060B450::V?$allocator::?$_Compressed_pair::_Get_first, UOuter_14060B450::V?$allocator::?$_Compressed_pair::_Get_first, _Uninitialized_move, UOuter_14060B450::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, UOuter_14060B450::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, UOuter_14060B450::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, _Destroy_range, _Get_unwrapped, move, _Emplace_back, _Unfancy, forward, construct, forward, construct, min"
+ ],
+ "functions_verified": [
+  "0x000000014060B450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6499ec5b42e3f1e4186469d62d61e157039f14db44363688b00c65983a1b829e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:28:28",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-twin2",
+   "contributor": "claude",
+   "claimed": "2026-12-22T11:03:30Z",
+   "released": "2026-12-22T11:25:00Z",
+   "reason": "g173 vector emplace: regalloc differs (nNewSize r13 vs spilled, pNewRecord spill vs r13), ours 415/435 vs 432/451",
+   "compiles": 1,
+   "distance": 1016,
+   "last_problem": "sub_000000014060B450: ours is 435 bytes, the original is 451",
+   "best": true
+  }
+ ]
+}
