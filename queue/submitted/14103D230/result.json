@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014103D230",
+ "target": "sub_000000014103D230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Stream_14103D230::Begin, Stream_14103D230::End, Op, Reduce"
+ ],
+ "functions_verified": [
+  "0x000000014103D230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1fa306c98c1e873174311bf986f6db78af885631de17944106f75851e9da5cd9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:22:38",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-20 00:22:25",
+   "released": "2026-12-20 00:26:21",
+   "reason": "body matches; result goes through the stack in the original (frame), see NOTES.md",
+   "compiles": 5,
+   "distance": 1024,
+   "last_problem": "sub_000000014103D230: ours is 187 bytes, the original is 211",
+   "best": true
+  }
+ ]
+}
