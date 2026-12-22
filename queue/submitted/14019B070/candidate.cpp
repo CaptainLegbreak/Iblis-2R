@@ -26,7 +26,8 @@ struct Array_14019B070
     unsigned long long bNotOwned : 1;
 };
 
-extern Array_14019B070 g_0000000141E14978;   // 0x0000000141E14978
+static Array_14019B070 g_0000000141E14978;   // 0x0000000141E14978
+// iblis: differs this unit uses the type it needs of it
 
 // Grows the global array to hold at least nRequired elements (by half again at least).
 // 0x000000014019B070
