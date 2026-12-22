@@ -64,7 +64,7 @@ struct ProtoString_1413B9650
     }
 };
 
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
 inline void ClearString(ProtoString_1413B9650* pDefault, ProtoString_1413B9650* pString)
 {
@@ -72,10 +72,10 @@ inline void ClearString(ProtoString_1413B9650* pDefault, ProtoString_1413B9650* 
         pString->Clear();
 }
 
-struct Child_141286A90;
-void sub_0000000141288C60(Child_141286A90* pThis);   // 0x0000000141288C60
+struct Message_141288C60;
+void sub_0000000141288C60(Message_141288C60* pThis);   // 0x0000000141288C60
 
-struct Child_141286A90
+struct Message_141288C60
 {
     void* pVtbl;                            // 0x00
     UnknownFieldSet_141286A90 tUnknown;     // 0x08
@@ -119,7 +119,7 @@ struct Message_141286A90
     ProtoString_1413B9650* pFirst;          // 0x18
     unsigned long long nSecond;             // 0x20
     ProtoString_1413B9650* pThird;          // 0x28
-    Child_141286A90* pFourth;               // 0x30
+    Message_141288C60* pFourth;               // 0x30
 
     bool HasBit(int nBit) const
     {
