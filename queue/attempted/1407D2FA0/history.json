@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l17k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:52:04Z",
+  "released": "2026-12-22 08:10:11Z",
+  "reason": "size copy in rax feeds both the end pointer and the new entry's value (ours copies the data pointer), and the new entry is at [rsp+0x20], ours in rcx's home slot",
+  "compiles": 1,
+  "distance": 1014,
+  "last_problem": "sub_00000001407D2FA0_AddId: ours is 321 bytes, the original is 307",
+  "best": true
+ }
+]
