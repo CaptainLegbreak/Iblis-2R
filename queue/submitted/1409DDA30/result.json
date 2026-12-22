@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409DDA30",
+ "target": "sub_00000001409DDA30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_DivFix, cff_parse_fixed_dynamic"
+ ],
+ "functions_verified": [
+  "0x00000001409DD440",
+  "0x00000001409DD4F0",
+  "0x00000001409DDA30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cf72dd6ac5b4041ac872f4c4ce2503a8dc56de2947058ab7737560937d25a32b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:23:00",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": []
+}
