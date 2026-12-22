@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CE3180",
+ "target": "sub_0000000140CE3180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): VideoOptionsPanel_0000000140CE3180::VideoOptionsPanel_0000000140CE3180, VideoOptionsPanel_0000000140CE3180::~VideoOptionsPanel_0000000140CE3180"
+ ],
+ "functions_verified": [
+  "0x0000000140CE3180",
+  "0x00000001415D58F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (296 bytes)",
+  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b30d698789ea7610a6514d140d8f5903fd4e681e0e57b9f28dc50c8e89cc2efe",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:29:01",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}

@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FD5D70",
+ "target": "thunk:vdtor:Object_140FD5D70",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140FD5D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x10 -> +0x18, rsi home +0x18 -> +0x20; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "203d71264f6c4b381f89660d388589a4d905767759938a7ae3a0f2e61912b3ed",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:32:42",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}

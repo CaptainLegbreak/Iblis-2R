@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406F08A0",
+ "target": "sub_00000001406F08A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_140548580::TypeInfo_140548580, TypeInfo_140548580::TypeInfo_140548580, TypeInfo_140548580::operator==, GetTypeInfo_1406F08A0, FindBase_1406F08A0, MetaAny_140548580::Type, MetaAny_140548580::Data, MetaAny_140548580::AnyCast, MetaAny_140548580::TryCast, MetaAny_140548580::~MetaAny_140548580, MetaHandle_1406F08A0::~MetaHandle_1406F08A0"
+ ],
+ "functions_verified": [
+  "0x00000001406F08A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0266ed8cb005c3c4cb4fa48bb16a710f03b32f85bfd1c09b564b0b7449423294",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 05:34:01",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 13:27:00",
+   "released": "2026-12-20 13:27:19",
+   "reason": "meta_setter generator (chat 2r-cx7a) did not match: DIFF   sub_00000001406F08A0: ours is 314 bytes, the original is 482",
+   "compiles": 1,
+   "distance": 1168,
+   "last_problem": "sub_00000001406F08A0: ours is 314 bytes, the original is 482",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}

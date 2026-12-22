@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141278740",
+ "target": "sub_0000000141278740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_141278740, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, Base_141278740::~Base_141278740"
+ ],
+ "functions_verified": [
+  "0x0000000141278740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "59f5269ccc4377c10bcd125598cd358ef84ebfc7bec4a25e2a03bf8162875dd8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:29:14",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:48:43",
+   "released": "2026-12-19 21:51:03",
+   "reason": "vtable store scheduling vs register choice; see NOTES.md",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Message_141278740::~Message_141278740+0x1e: g_0000000141DEAF58 is marked 0x141deaf58 but the original uses 0x142b0d053"
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:48:05Z",
+   "released": "2026-12-22 04:48:43Z",
+   "reason": "copy of a solved function, ported: family of 141208F80: INCONSISTENT the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md): candidate.cpp:62: global g_00000001417EB630 is declared char[] here but void*[] by its declarations in 1 unit(s); use that prototype, or say why it must differ with `// iblis: differs <reason>` on the next li",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}

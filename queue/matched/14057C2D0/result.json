@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014057C2D0",
+ "target": "HashMap_14057C2D0::Erase",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_14057C2D0::~SharedPtr_14057C2D0, Node_14057C2D0::~Node_14057C2D0, ??_GNode_14057C2D0@@QEAAPEAXI@Z, HashKey_14057C2D0"
+ ],
+ "functions_verified": [
+  "0x000000014057C2D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "10c200fd1330e0bc7e9d4e18c865fd91badb6fcaefb09a090dacffd2c2baae7d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:28:35",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 11:41:13",
+   "released": "2026-12-20 11:49:46",
+   "reason": "one compare left: weak-count decrement tested as lea eax,[rbp-1]; test (original) vs cmp ebp,1 (ours); everything else matches with a custom ref-count block (Destroy/DeleteThis at vtable +0x10/+0x18). See NOTES for forms tried.",
+   "compiles": 9,
+   "distance": 1006,
+   "last_problem": "SharedMap_14057C2D0::Erase: ours is 263 bytes, the original is 269",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}

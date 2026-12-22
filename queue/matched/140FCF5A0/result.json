@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FCF5A0",
+ "target": "sub_0000000140FCF5A0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FCF5A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1da0345a6b02b267b8f6287aab3cdb04818dfef73d921d33ec7d6e130e71e906",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:52:57",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:19:47",
+   "released": "2026-12-13 07:22:50",
+   "reason": "sibling of 140FCF540 (see its reason): same size and instructions as the original, but the scheduler hoists the member-pointer and kind-0x21 constant stores ahead of the key's field copies (original copies the key first). Tried a local request, field assignments, a request constructor (init list and body), inline wrappers by reference and by value",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140FCF5A0+0x12: Handler_140FCF5A0::OnRequest is marked 0x140fcab70 but the original uses 0x171213a43"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}

@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141294720",
+ "target": "sub_0000000141294720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::GetDirectBufferPointerInline, google::protobuf::io::CodedInputStream::ReadLittleEndian32FromArray, google::protobuf::io::CodedInputStream::ExpectTagFromArray, google::protobuf::io::?A0x1dd31402::ReadVarint32FromArray, min, google::protobuf::internal::WireFormatLite::DecodeFloat, ReadPrimitiveFromArray, google::protobuf::M::?$RepeatedField::size, google::protobuf::M::?$RepeatedField::Add, google::protobuf::M::?$RepeatedField::AddAlreadyReserved, google::protobuf::M::?$RepeatedField::Capacity, ReadFloat_141294720"
+ ],
+ "functions_verified": [
+  "0x0000000141294720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7a28596fbeb2be403bfdf8734db63367fb6acaf4901219d07b450cefa83523b9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:17:28",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}

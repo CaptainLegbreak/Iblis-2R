@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014127C4B0",
+ "target": "sub_000000014127C4B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x000000014127C4B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c7ffe67f3ff71e87230b2844ddb96c6495ca66fcdce6a3a27c3aa3a94bb68ce3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:48:58",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}

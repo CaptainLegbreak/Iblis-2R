@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411223D0",
+ "target": "Deleter_1411223D0::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, FreeMemory_1411223D0, MessageBase_1411223D0::~MessageBase_1411223D0, Metadata_1411223D0::~Metadata_1411223D0, Message_1411223D0::~Message_1411223D0, Field_1411223D0::~Field_1411223D0, Value_1411223D0::~Value_1411223D0, ??_GValue_1411223D0@@QEAAPEAXI@Z, GetAllocator, Table_1411223D0::Clear, Table_1411223D0::~Table_1411223D0, Table_1411223D0::operator delete, ??_GTable_1411223D0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001411223D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b44964af81edbbe0fb8e2cbf1cdc3cd3e52cf3dbe7c95f078cec0760e2557ae4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:12:10",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}

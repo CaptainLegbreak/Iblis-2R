@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141289AC0",
+ "target": "sub_0000000141289AC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_141289AC0::UnknownFieldSet_141289AC0, Repeated_141289AC0::Repeated_141289AC0, Message_141289AC0::Message_141289AC0, Message_141289AC0::SharedCtor, Message_141289AC0::operator new"
+ ],
+ "functions_verified": [
+  "0x0000000141289AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "53f9cd80e354c4ac98ebbf91c52c7a298cc729ae00971a837edc1dd1ec72f8bb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:05:35",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:27:24",
+   "released": "2026-12-17 06:30:15",
+   "reason": "Four construction/snapshot/publication probes,165/native165 fifteen post-Init pointer/zero-store scheduling bytes remain. Actual ctor fixes deferred save/nullreturn.",
+   "compiles": 4,
+   "distance": 15,
+   "last_problem": "sub_0000000141289AC0: 15 byte(s) differ, first at +0x6c: ours 0d 00 00 00 00 48 89 4b / original 05 27 14 b6 00 48 89 7b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}

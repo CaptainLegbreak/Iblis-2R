@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141047800",
+ "target": "Image_141047800::Convert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Frame_141047800::Frame_141047800"
+ ],
+ "functions_verified": [
+  "0x0000000141047800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ebc9ee909142bb69eb6badd5172b38f7fb4ac23608cbf647d6a5847f254839e3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:50:12",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}

@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411CEF70",
+ "target": "sub_00000001411CEF70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_1411CEF70, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, Base_1411CEF70::~Base_1411CEF70"
+ ],
+ "functions_verified": [
+  "0x00000001411CEF70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9416be289025d635e49c373c657d9c1a861a78de2816460ce4127e7d78793078",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:47:32",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:42:07",
+   "released": "2026-12-19 21:46:00",
+   "reason": "register swap (this in rsi, string in rdi); see NOTES.md",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "Owner_1411CEF70::~Owner_1411CEF70+0x91: g_000000014176C5F0 is marked 0x14176c5f0 but the original uses 0xcc64f68e"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}
