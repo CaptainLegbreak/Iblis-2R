@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140087870",
+ "target": "sub_0000000140087870",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_140087870::Handle_140087870, operator new, Move"
+ ],
+ "functions_verified": [
+  "0x0000000140087870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "785ae520a1dd2bcdb2a8d11c0dd1263201de6032b3591e804281740f18cfc74a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:32:56",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 21:32:07",
+   "released": "2026-12-12 21:36:34",
+   "reason": "twin of 0x1400876C0: original spills rcx home at entry and builds the moved handle there; ours uses rdx home (42 vs 46); see 0x1400876C0 notes",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "Outer_140087870::Add: ours is 42 bytes, the original is 46",
+   "best": true
+  }
+ ]
+}
