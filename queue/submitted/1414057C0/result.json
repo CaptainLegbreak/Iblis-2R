@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414057C0",
+ "target": "sub_00000001414057C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, LiteString_1414057C0::LiteString_1414057C0, Object_1414057C0::Object_1414057C0, RefCountObj_1414057C0::RefCountObj_1414057C0"
+ ],
+ "functions_verified": [
+  "0x00000001414057C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ae1e4cf5ad5efbf81460c04b50ed454f336b4e7d4cb4e254c743ef21b013dd51",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:48:10",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:20:55Z",
+   "released": "2026-12-21 03:32:37Z",
+   "reason": "make-shared family: 1 byte short (twin of 1413E31D0)",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_00000001414057C0: ours is 173 bytes, the original is 174",
+   "best": true
+  }
+ ]
+}
