@@ -29,11 +29,13 @@ unsigned int sub_000000014057C680(World_14087CC20* pWorld);   // 0x000000014057C
 struct Record_140644A30;
 struct Table_140644A30;
 Record_140644A30* sub_0000000140554000(Table_140644A30* pTable, void* pSource, unsigned int nHandle);   // 0x0000000140554000
+static __forceinline Record_140644A30* Call_0000000140554000(Table_140644A30* a0, void* a1, unsigned int a2) { return sub_0000000140554000(a0, a1, a2); }
 void sub_000000014070B5E0(Record_140644A30* pRecord, World_14087CC20* pWorld, unsigned int nEntity, unsigned int nParent);   // 0x000000014070B5E0
 struct Transform_140528D70;
 struct Matrix_140528D70;
 void sub_0000000140528D70(Transform_140528D70* pTransform, const Matrix_140528D70* pMatrix);   // 0x0000000140528D70
 void* sub_000000014055EFE0(Pool_1405922D0* pPool, World_14087CC20* pWorld, unsigned int nEntity);   // 0x000000014055EFE0
+static __forceinline void* Call_000000014055EFE0(Pool_1405922D0* a0, World_14087CC20* a1, unsigned int a2) { return sub_000000014055EFE0(a0, a1, a2); }
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 struct Model_14087CC20
 {
@@ -54,12 +56,12 @@ unsigned int sub_000000014087CC20(void* pOwner, void* pSource, const Matrix_1405
     if (pModel)
     {
         unsigned int nEntity = sub_000000014057C680(pWorld);
-        Record_140644A30* pRecord = sub_0000000140554000((Table_140644A30*)&((Registry_1401B2D50*)pWorld)->Assure(), pWorld, nEntity);
+        Record_140644A30* pRecord = Call_0000000140554000((Table_140644A30*)&((Registry_1401B2D50*)pWorld)->Assure(), pWorld, nEntity);
         sub_000000014070B5E0(pRecord, pWorld, nEntity, nParent);
         sub_0000000140528D70((Transform_140528D70*)pRecord, pMatrix);
         if (pWorld->Valid(nParent) && szName && *szName)
         {
-            void* pString = sub_000000014055EFE0(&((Registry_1405922D0*)pWorld)->Assure(), pWorld, nEntity);
+            void* pString = Call_000000014055EFE0(&((Registry_1405922D0*)pWorld)->Assure(), pWorld, nEntity);
             sub_0000000140069E00(pString, szName, *szName ? strlen(szName) : 0);
         }
         Model_14087CC20* p = sub_00000001405FC4D0(pWorld, nEntity);
