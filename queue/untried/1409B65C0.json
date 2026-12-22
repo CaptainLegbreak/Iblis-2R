@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 13:05:28Z",
+  "reason": "blocked on a dropped argument. The call to 0x14097EB00 sets no r9 (its pUnused, argument 3, is never read) but 0x14097EB00 is not in ltcg_dropped_args.json; an owner must list it. Shape: load the two named assets from this+0xF0/+0xF8 (SSO strings, negative length = heap) through the instance from 0x"
+ }
+]

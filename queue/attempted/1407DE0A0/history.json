@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:56:07Z",
+  "released": "2026-12-22 13:05:28Z",
+  "reason": "18 bytes: only the two saved registers are swapped (original keeps the source in rbx and the target in rdi, ours the other way). Fields, the four part copies through 0x1407DDFE0, the size check against 0x80000000 and the copy through GetAllocator() all match. Tried member and free forms, compare order, inline copy helpers with either argument order, size held in a local, alloc result in a local.",
+  "compiles": 4,
+  "distance": 18,
+  "last_problem": "Desc_1407DE0A0::sub_00000001407DE0A0: 18 byte(s) differ, first at +0xc: ours da 48 8b f9 48 3b d1 0f / original fa 48 8b d9 48 3b d1 0f",
+  "best": true
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:56:07Z",
+  "released": "2026-12-22 13:05:28Z",
+  "reason": "Logic matches: party entry for the local player (type 7, owner = player id, state 0) from the 0x141ED9CA8 list or -1, event 0x5B via 0x140143FD0, item position/quality/mode/id, special = !IsA(0x12) && group byte 8 == 0, then 0x14014AD20 with 12 arguments. Left: the original keeps -1 in ebp and reuses it for the missing-unit id, reads the player id before testing the list head and keeps the result in esi; ours allocates differently. Tried helper and inline forms of the lookup, quality, mode/id and the special test.",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_000000014016A150: ours is 322 bytes, the original is 338",
+  "best": true
+ }
+]
