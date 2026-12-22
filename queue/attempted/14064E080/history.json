@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:41:47Z",
+  "released": "2026-12-22 07:51:52Z",
+  "reason": "Sibling of 14064DB40 (its TryLock/optional-service source copied): lock_guard outer, cached value at +0x58/+0x5C, lock_guard inner, no target -> 0, optional service 14064A980: absent -> last value +0x68, else Check (vtbl 0x1B0) then Get(&target, &n, 1) (vtbl 0x200), n != -2 -> store +0x68 and return it, else 0; destroy service, clear engaged. Logic right; the original saves rsi in the inner-lock branch and never uses it (saved-but-unused register wall), and keeps the result in edi with p in rbx. Ours differs in those registers/frame.",
+  "compiles": 3,
+  "distance": 1013,
+  "last_problem": "Owner_14064E080::sub_000000014064E080: ours is 291 bytes, the original is 278",
+  "best": true
+ }
+]
