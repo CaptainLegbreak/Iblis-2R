@@ -18,12 +18,12 @@ original's slots when all of this holds:
     pushes and `sub rsp` the function has made at that point), and the fixed frame after the prolog is the same size;
   * each such register goes to one slot on our side and one slot on the original's, the pairing is one to one, and
     every other save or restore of that register agrees with it;
-  * no other instruction on either side touches a slot the pairing involves.
+  * no other instruction on either side touches any byte of a slot the pairing involves.
 
 A local or temporary the compiler keeps in a home slot moves the same way (0x1407E8220: a string temporary in r8's home,
 ours in rdx's). When the differing instructions are not saves or restores, normalise() accepts them instead if every
 rsp access to a home slot, on every instruction of the function, follows one one-to-one renaming of whole slots (the
-offset inside a slot unchanged), no slot that moves holds a callee-saved register, and nothing else differs. Home slots hold nothing at entry, so such a renaming cannot change what the function does.
+offset inside a slot unchanged; an access that reaches into a second slot renames that one too, to the next one), no slot that moves holds a callee-saved register, and nothing else differs. Home slots hold nothing at entry, so such a renaming cannot change what the function does.
 
 It then rewrites those displacements and the matching UWOP_SAVE_NONVOL offsets in our unwind info, and match.py
 compares again. Nothing else in the function, its relocations or its unwind info is relaxed. match.py tries it only
@@ -52,6 +52,14 @@ def _rsp_mem(ins):
         if op.type == x86.X86_OP_MEM and op.mem.base == x86.X86_REG_RSP and op.mem.index == 0:
             return op.mem.disp
     return None
+
+
+def _slots(ins, home):
+    """The 8-byte slots an rsp access starting `home` bytes above the return address touches (1 to 4 are the home slots, 5 is
+    the fifth argument). `lea` only takes an address: it counts as the slot it points into."""
+    size = 1 if ins.id == x86.X86_INS_LEA else max(op.size for op in ins.operands
+                                                   if op.type == x86.X86_OP_MEM and op.mem.base == x86.X86_REG_RSP)
+    return range(home // 8, (home + max(size, 1) - 1) // 8 + 1)
 
 
 def _save_restore(ins):
@@ -106,22 +114,23 @@ def _locals(ours, orig, od, rd, containing):
                 return None, 'a differing instruction does not use a home slot'
             continue
         ho, hr = da - od[k], db - rd[k]
-        home = 8 <= ho < 40, 8 <= hr < 40
+        so, sr = _slots(a, ho), _slots(b, hr)
+        home = any(1 <= s <= 4 for s in so), any(1 <= s <= 4 for s in sr)
         if home[0] != home[1] or (not home[0] and ho != hr):
             return None, 'a displacement is not a home slot on both sides'
         if not home[0]:
             if k in containing:
                 return None, 'a differing instruction does not use a home slot'
             continue
-        if ho % 8 != hr % 8 or ren.setdefault(ho // 8, hr // 8) != hr // 8:
+        if ho % 8 != hr % 8 or len(so) != len(sr) or any(ren.setdefault(x, y) != y for x, y in zip(so, sr)):
             return None, 'the home slots are not renamed one for one'
         if k in containing:
-            if ho // 8 in saves[0] or hr // 8 in saves[1]:
+            if any(s in saves[0] for s in so) or any(s in saves[1] for s in sr):
                 return None, 'a differing instruction uses a slot that holds a callee-saved register'
             if not a.disp_size or (a.disp_offset, a.disp_size) != (b.disp_offset, b.disp_size) or any(
                     not a.address + a.disp_offset <= i < a.address + a.disp_offset + a.disp_size for i in containing[k]):
                 return None, 'bytes other than the displacement differ'
-    if len(set(ren.values())) != len(ren):
+    if len(set(ren.values())) != len(ren) or any(x != y and not (1 <= x <= 4 and 1 <= y <= 4) for x, y in ren.items()):
         return None, 'the slot renaming is not one to one'
     return ren, ''
 
@@ -215,7 +224,7 @@ def normalise(obj, fsym, img, va):
                 if home != pairing[sr[0]][which]:
                     return None, ['%s side saves or restores a paired register elsewhere' % side]
                 continue
-            if home in involved_o:
+            if any(8 * s in involved_o for s in _slots(ins, home)):
                 return None, ['%s side uses a paired home slot for something else' % side]
     # the rewrite: our displacements become the original's
     out = bytearray(data)
