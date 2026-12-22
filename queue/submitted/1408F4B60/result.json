@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408F4B60",
+ "target": "Vector_1408F4B60::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Entry_1408F3960::Entry_1408F3960, Vector_1408F4B60::Reserve"
+ ],
+ "functions_verified": [
+  "0x00000001408F4B60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "28826a9754cd3e509c4d1671e173587e44b2491cf6a47c1a288850d5660bda35",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 05:41:28",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": []
+}
