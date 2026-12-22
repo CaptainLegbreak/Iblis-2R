@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:12:45Z",
+  "released": "2026-12-22 18:51:43Z",
+  "reason": "Map insert, structure complete (482/484 bytes): only registers differ. Retail keeps this in rdi, pOut in r14, end/nRight/found in rsi; ours has this r14, pOut rsi, others rdi, and the vtable temp in r8 (moves mov edx,70h up). Reading ppBuckets/nBucketCount from the members after the hash (no locals) fixes the edx order and r15/r14 but keeps rsi/rdi swapped and does not reuse them across the hash call; noalias on the hash does not help. The one-member struct for the pair pointer is needed.",
+  "compiles": 242,
+  "distance": 1001,
+  "last_problem": "Map_140140720::sub_0000000140140720+0x30: sub_0000000140086D30 is marked 0x140086d30 but the original uses 0x119fc18df. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); ",
+  "best": true
+ }
+]
