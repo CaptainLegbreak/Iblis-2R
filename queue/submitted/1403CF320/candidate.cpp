@@ -34,7 +34,7 @@ struct Game_1403CF320
 };
 StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nStat);   // 0x00000001400F94C0
 int sub_0000000140250F10(StatList* pStats, int nStatAndLayer, StatRecord* pRecord);   // 0x0000000140250F10
-void sub_0000000140254410(Unit* pUnit, int nStat, int nValue, int nLayer);   // 0x0000000140254410
+void sub_0000000140254410(Unit* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
 int sub_0000000140256210(Unit* pUnit);   // 0x0000000140256210
 bool sub_00000001403CEFE0(Unit* unit, int threshold);   // 0x00000001403CEFE0
 // The helpers defined inline have no call here: the link inlined them.
