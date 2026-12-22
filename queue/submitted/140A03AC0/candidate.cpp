@@ -19,7 +19,8 @@ unsigned int sub_0000000140A03AC0(const Table_140A03AC0* pTable, unsigned int nK
     while (pLow <= pHigh)
     {
         const Entry_140A03AC0* pMid = pLow + ((pHigh - pLow) >> 1);
-        unsigned int nMidKey = pMid->nKey;
+        unsigned int nMidKeyLocal = pMid->nKey;
+    unsigned int& nMidKey = nMidKeyLocal;
         if (nMidKey == nKey)
         {
             pFound = pMid;

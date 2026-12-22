@@ -1,3 +1,4 @@
+// iblis: std:c++17
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_000000014178D468[];   // 0x000000014178D468
 
@@ -22,7 +23,8 @@ struct IAllocator_140BB4BD0
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-IAllocator_140BB4BD0* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+struct IAllocator_415AEB00;
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Erased_140C212C0
 {
@@ -59,7 +61,7 @@ __forceinline void CopyErased_140C212C0(Erased_140C212C0* pTo, const Erased_140C
         pWhere = pTo;
     else
     {
-        pWhere = sub_0000000140BB4BD0()->Alloc(nSize, 0x10);
+        pWhere = ((IAllocator_140BB4BD0*)sub_0000000140BB4BD0())->Alloc(nSize, 0x10);
         if (pWhere != pTo)
             pTo->nTagged = (unsigned long long)pWhere | 1;
     }
