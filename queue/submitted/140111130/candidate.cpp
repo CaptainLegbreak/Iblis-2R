@@ -87,7 +87,7 @@ struct BlzHashTable
     float fMaxLoadFactor;                   // 0x18
 };
 extern BlzHashTable g_00000001419E6788;   // 0x00000001419E6788
-void sub_140111770(unsigned long long nRequested);   // 0x0000000140111770
+void sub_140111770(BlzHashTable* pMap, unsigned long long nRequested);   // 0x0000000140111770
 
 inline int Compare_140111130(const char* pLeft, unsigned long long nLeft, const char* pRight, unsigned long long nRight)
 {
@@ -105,15 +105,14 @@ static __forceinline bool RehashIfFull(BlzHashTable* pMap)
 {
     if ((float)pMap->nSize / (float)pMap->nBucketCount > pMap->fMaxLoadFactor)
     {
-        sub_140111770(pMap->nBucketCount * 2);
+        sub_140111770(nullptr, pMap->nBucketCount * 2);
         return true;
     }
     return false;
 }
 
-__forceinline BlzHashNode** FindLink(BlzHashNode** ppLink, const char* pText, unsigned long long nLength)
+__forceinline BlzHashNode** FindLink(BlzHashNode** ppLink, BlzHashNode* pNode, const char* pText, unsigned long long nLength)
 {
-    BlzHashNode* pNode = *ppLink;
     while (pNode)
     {
         if (Compare_140111130(pText, nLength, pNode->tPair.tKey.pData, pNode->tPair.tKey.nSize) == 0)
@@ -129,14 +128,15 @@ __forceinline BlzHashNode* GetNode(BlzHashTable* pMap, const View_140111C30* pKe
     BlzHashNode** ppBuckets = pMap->ppBuckets;
     if (!ppBuckets)
     {
-        sub_140111770(pMap->nBucketCount);
+        sub_140111770(nullptr, pMap->nBucketCount);
         ppBuckets = pMap->ppBuckets;
     }
     unsigned long long nLength = pKey->nLength;
     const char* pText = pKey->pText;
     unsigned long long nHash = sub_0000000140064860(pText, nLength);
-    BlzHashNode** ppBucket = &ppBuckets[(pMap->nBucketCount - 1) & nHash];
-    BlzHashNode** ppLink = FindLink(ppBucket, pText, nLength);
+    nHash &= pMap->nBucketCount - 1;
+    BlzHashNode** ppBucket = &ppBuckets[nHash];
+    BlzHashNode** ppLink = FindLink(ppBucket, ppBuckets[nHash], pText, nLength);
     if (!*ppLink)
     {
         BlzHashNode* pNode = static_cast<BlzHashNode*>(sub_0000000140BB4BD0()->Allocate(sizeof(BlzHashNode), 16));
@@ -151,7 +151,8 @@ __forceinline BlzHashNode* GetNode(BlzHashTable* pMap, const View_140111C30* pKe
 }
 
 // 0x0000000140111130
-Value_140111130* sub_0000000140111130(BlzHashTable* pUnused, const View_140111C30* pKey)
+Value_140111130* sub_0000000140111130(BlzHashTable* pUnused_p, const View_140111C30* pKey)
 {
+    BlzHashTable* pUnused = pUnused_p;
     return &GetNode(&g_00000001419E6788, pKey)->tPair.tValue;
 }
