@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:30:44Z",
+  "released": "2026-12-22 09:31:57Z",
+  "reason": "Median of nine over object pointers keyed by the object's int at +0x88 (1401E3B30 template, (*p)->nKey). First two medians match; in the third our build keeps the object pointers live and reloads keys per compare (406 vs 397), the original loads the three keys first as in the other medians. Tried keys read into locals in Median3, a key helper, a pointer predicate functor, non-const element pointers.",
+  "compiles": 9,
+  "distance": 1009,
+  "last_problem": "sub_0000000140690C50: ours is 406 bytes, the original is 397",
+  "best": true
+ }
+]
