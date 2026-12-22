@@ -9,5 +9,15 @@
   "distance": 4,
   "last_problem": "sub_0000000140680150: 4 byte(s) differ, first at +0x2b: ours 0d 00 00 00 00 48 8b 96 / original 05 90 67 87 01 48 8b 96",
   "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:55:55Z",
+  "released": "2026-12-22 13:00:56Z",
+  "reason": "near miss, see notes",
+  "compiles": 2,
+  "distance": 4,
+  "last_problem": "sub_0000000140680150: 4 byte(s) differ, first at +0x2b: ours 0d 00 00 00 00 48 8b 96 / original 05 90 67 87 01 48 8b 96"
  }
 ]
