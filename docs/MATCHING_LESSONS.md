@@ -2625,3 +2625,28 @@ About fifty push / emplace / reserve / resize / gap functions of the engine's ar
   in; the folded arithmetic (`add rcx,-20h` before `shl rbx,5`) comes from that. The element's key is a struct, which keeps its store ahead of the zeroes.
 - **A value cleared whole and then partly again** (`mov [rdi+30h],rax; mov [rdi+34h],eax`, 0x1413680A0): a union of the 8-byte whole and its two halves,
   with `nAll(0)` in the constructor's list and the second half set in its body.
+
+## Look-alikes that are not twins, and one-line changes that finish them (2r-qssz, 2026-12-22)
+
+`contrib/lookalike.py list` gives every open function its three nearest solved ones (shared runs of four instructions), and `pair <VA> <solved>`
+shows only where the two differ. Of about 180 open functions with a solved neighbour above a share of 0.6, 125 matched by carrying the solved
+source over. When the port is a few bytes off, these settled it:
+
+- **The last call stays a `jmp`** although the argument is the address of a parameter: `__declspec(noalias)` on the callee's declaration (0x14138B0A0).
+- **Element copies**: a copy constructor written member by member (`a(o.a), b(o.b)`) gives 8-byte copies through rax and rcx; the default one gives
+  xmm copies (0x14061DB10, 0x1405BC490). A flag beside a point stays outside the point's struct (0x1405C1050).
+- **Append works out the destination first**: `int* pDest = &a->pData[a->nCount]; const int* p = nIndex < a->nCount ? &a->pData[nIndex] : &nValue; *pDest = *p;`
+  (0x14036D870).
+- **A constant count stays out of the address arithmetic** when it is read through a reference: `size_t k_ = 1; size_t& k = k_;` (0x140097AA0).
+- **Loads of a begin/end pair come before the member stores** when a wrapper passes both by value to the constructor (0x1410F3A00).
+- **Callee registers known in the caller** (values kept in rax, rcx, rdx or r8 to r11 across a call to a small verified function): put a `static __declspec(noinline)`
+  copy of the callee, with its marker, into the unit (0x1407F9360, 0x1407F9560, 0x1407F9770).
+- **Three-way compare in a lower bound**: `a < b ? true : a > b ? false : c` (0x1405380C0). **A packet whose fields each test the same pointer**: one conditional a
+  field, `p->type = !unit ? 6 : unit->type;` (0x1403BABA0).
+- **A loop end held in a struct of one pointer** and the begin through a reference: the move assignments of the growable arrays.
+- **Unread parameters** in front of the read ones, and `++pDest, ++pFirst` in that order, for the uninitialised copy and move loops.
+- **`if (*psz) return strlen(psz); return 0;`** and `*psz ? strlen(psz) : 0` and the test the other way round are three different functions: only the first leaves the loop
+  unpadded and the zero case out of line (0x1407C3200).
+- **The whole body, its tail or one loop in a lambda** (`return [&]() -> R { ... }();`) gives rbx, rsi and rdi in another order: contrib/automut.py, MSET=9.
+- **Equal only with a dropped argument that nobody has reviewed**: callers of 0x14016F830 (argument 0), 0x14019B180 (argument 0), 0x1401ED710 (argument 1) and 0x140942460.
+  Their sources are in `queue/attempted` where I had one (0x1401930A0); a review of those four callees frees them.

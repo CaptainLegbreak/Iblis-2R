@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8 or any of them together (which sets, 12), JOBS=<processes> (4).
+and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9 or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -601,10 +601,68 @@ def muts8(s,va):
     for k,t in out:
         if t not in seen: seen.add(t); r.append((k,t))
     return r
+def muts9(s,va):
+    """A ninth set: the body, its tail, a loop or a block inside a lambda, or the whole body in an inlined helper of the same parameters."""
+    out=[]
+    add=lambda k,t: out.append((k,t)) if t!=s else None
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    if not mk: return out
+    t0=mk[-1].end(); b=s.find('{',t0); e=scope_end(s,b+1); head=s[t0:b]
+    m=re.match(r'\s*((?:static |inline |__declspec\(noinline\) |extern "C" )*)([\w:<>, ]+?[ *&]+)((?:\w+(?:<[^()]*?>)?::)*[~\w]+)\s*\(([^{};]*)\)\s*(const)?\s*$',head,re.S)
+    if b<0 or not m or '//' in head: return out
+    ret=m.group(2).strip(); body=s[b+1:e]
+    if not ret or ret.split()[0] in('return','else') : return out
+    # e is at the closing brace, or just behind it
+    if body.rstrip().endswith('}') and s[e-1]=='}': body=s[b+1:e-1]; e-=1
+    # the ends of the body's own statements
+    ends=[]; d=p=0; i=0; q=None
+    while i<len(body):
+        c=body[i]
+        if q:
+            if c=='\\': i+=1
+            elif c==q: q=None
+        elif c in '"\'': q=c
+        elif body.startswith('//',i): i=body.find('\n',i); i=len(body) if i<0 else i; continue
+        elif c=='(' : p+=1
+        elif c==')' : p-=1
+        elif c=='{' : d+=1
+        elif c=='}' :
+            d-=1
+            if d==0 and p==0 and not re.match(r'\s*(else|while|;|catch|\(|[\w*&]+\s*[;=])',body[i+1:]): ends.append(i+1)
+        elif c==';' and d==0 and p==0 and not re.match(r'\s*else\b',body[i+1:]): ends.append(i+1)
+        i+=1
+    r='' if ret=='void' else 'return '
+    for cp in ('&','=') if '&' not in ret else ('&',):
+        for j,x in enumerate([0]+ends[:-1][:14]):
+            if x and re.search(r'\b(goto|case)\b',body): continue
+            if re.search(r'\bif \([^{}]*$',body[:x].rsplit('\n',1)[-1]): continue
+            add(f'lam{cp}{j}', s[:b+1]+body[:x]+f'\n    // non-original: a lambda around the code; the original probably inlined a helper here\n    {r}[{cp}]() -> {ret}\n    {{'+body[x:].rstrip()+'\n    }();\n'+s[e:])
+    st=[0]+ends
+    # one statement (a loop, an if) or two neighbours, when nothing leaves them
+    for j in range(len(st)-1):
+        for w in (1,2,3):
+            if j+w>=len(st) or j>14: break
+            x=body[st[j]:st[j+w]]
+            if re.search(r'\b(return|goto)\b',x) or not x.strip(): continue
+            if re.search(r'^[ \t]*(?:const )?[A-Za-z_][\w:<>]*[ *&]+\w+(?: = [^;]+|\([^;]*\)|\[[^;]*\])?;',re.sub(r'\{.*\}','',x,flags=re.S),re.M): continue
+            if re.search(r'\b(break|continue)\b',x) and not re.search(r'\b(for|while|do|switch)\b',x): continue
+            add(f'blk{j}_{w}', s[:b+1]+body[:st[j]]+'\n    [&]\n    {'+x+'\n    }();'+body[st[j+w]:]+s[e:])
+    # a helper of the same parameters
+    ps=m.group(4).strip()
+    if '::' not in m.group(3) and '(' not in ps and '<' not in ps:
+        L=[] if ps in('','void') else [q.split('=')[0].strip() for q in ps.split(',')]; nm=[(re.search(r'(\w+)$',q) or [''])[0] for q in L]
+        if all(nm) and all(re.search(r'[ *&]\w+$',q) for q in L):
+            for k in range(2 if L else 1):
+                pp=', '.join(L) if not k else ', '.join(q if '&' in q else re.sub(r'(\w+)$',r'const& \1' if '*' not in q else r'const& \1',q) for q in L)
+                add(f'hlp{k}', s[:t0]+s[t0:t0]+f'{m.group(2)}{m.group(3)}({m.group(4)})\n{{\n    {r}Body_({", ".join(nm)});\n}}\n'+s[e+1:] if False else s[:mk[-1].start()]+f'\n__forceinline {ret} Body_({pp})\n{{'+body+'}\n'+s[mk[-1].start():b+1]+f'\n    {r}Body_({", ".join(nm)});\n'+s[e:])
+    seen=set(); z=[]
+    for k,t in out:
+        if t not in seen: seen.add(t); z.append((k,t))
+    return z
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8)) if k in m for x in f(s,va)]
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):
