@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 19:00:00Z",
+  "reason": "libcurl (checks the 0xbab1e multi-handle magic; calls libcurl middleware): library code, skip"
+ }
+]
