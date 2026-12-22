@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "time": "2026-12-22 22:37:47Z",
+  "reason": "hand-written SSSE3 assembly of the video library (own rbp frame, pushes after the stack is moved, movdqa saves), not C++"
+ }
+]

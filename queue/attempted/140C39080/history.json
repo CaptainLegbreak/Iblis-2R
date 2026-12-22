@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-22 22:21:16Z",
+  "released": "2026-12-22 22:37:47Z",
+  "reason": "every instruction equal, five of them placed differently: the original loads the vtable address and the allocator pointer before the stores into the new object, and stores the null holder before copying it; tried real vtables, plain fields, class operator new, noexcept, helper pointers, c++17.",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "data ??_7Base_140C39080@@6B@ would sit at 0x149231a31, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
+  "best": true
+ }
+]
