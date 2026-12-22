@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:40:20Z",
+  "released": "2026-12-22 18:54:08Z",
+  "reason": "403/405; 8-byte value copied through movsd/stack in the original; notes in NOTES.md",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "Object_141353270::sub_0000000141353270+0x161: sub_0000000140BB4BD0 is marked 0x140bb4bd0 but the original uses 0x1592f1c8a. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this on",
+  "best": true
+ }
+]
