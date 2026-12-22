@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:35:13Z",
+  "released": "2026-12-22 18:40:11Z",
+  "reason": "blz::map<{string,string}, {ptr,ptr}>::operator[] (0x80-byte nodes, key strings built with 0x14005CDA0, comparator 0x141501DD0 whose arg 0 is a recorded dropped arg, predecessor 0x1400B0EC0, rebalance 0x1400BD060), written after the set insert in 0x1408226D0. Same calls and stores; ours keeps the key in r14 and the found node in rbx with home-slot saves, the image keeps the key in rbp/the parent in rdi with pushes and lays the !less branch inline after the loop; 351 vs 366 after the tolerance.",
+  "compiles": 2,
+  "distance": 1009,
+  "last_problem": "Map_141501A90::operator[]: ours is 357 bytes, the original is 366",
+  "best": true
+ }
+]
