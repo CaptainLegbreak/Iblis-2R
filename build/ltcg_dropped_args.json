@@ -1476,6 +1476,24 @@
    "sites": 2,
    "manual": true,
    "evidence": "verifier check 2026-12-22: neither of the 2 call sites sets argument 0, the callee writes rcx before reading it, and nothing else refers to the function (element-move helper of a vector reserve)"
+  },
+  "0x00000001401B4990": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: the only call site (in 0x1401B27F0) holds only scratch in r8, and nothing else refers to the function; the callee saves r8 to its home slot, but its save of r12 overwrites that slot on every path before the only reload"
+  },
+  "0x00000001405EB170": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 4 call sites sets argument 0, the callee writes rcx before reading it, and nothing else refers to the function"
   }
  }
 }
