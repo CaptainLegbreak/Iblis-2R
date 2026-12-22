@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 07:21:48Z",
+  "reason": "16-bit intrusive refcounts under a critical section; the second parameter's home slot is spilled at entry and then reused for the reference passed to 0x14061CB20, which needs more study than this pass allows"
+ }
+]
