@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140413FB0",
+ "target": "sub_0000000140413FB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsDead_140413FB0, IsTarget_140413FB0, UseAgain_140413FB0"
+ ],
+ "functions_verified": [
+  "0x0000000140413FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b590a1c3b702ed5f5960ce51c1eab42a90664cf1fb382db02ae8d35e6344bd3b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:24:14",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 09:59:06",
+   "released": "2026-12-13 10:13:28",
+   "reason": "all equal but the scratch register: original parks origin in r10 and reads flags into edx, ours parks game in r11 (5 B)",
+   "compiles": 10,
+   "distance": 5,
+   "last_problem": "sub_0000000140413FB0: 5 byte(s) differ, first at +0x2: ours d9 4d 85 c0 74 33 45 8b / original d2 4d 85 c0 74 33 45 8b",
+   "best": true
+  }
+ ]
+}
