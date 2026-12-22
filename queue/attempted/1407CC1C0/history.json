@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 17:46:32Z",
+  "released": "2026-12-22 17:51:29Z",
+  "reason": "three inlined copies of a guarded static; the thread-local index changes the registers (source in lane13/fix)",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x45; gave the index register to the guard read at +0x54; folded _tls_index to 0 at +0x132; folded _tls_index to 0 at +0x186; moved the static guard's initialiser inline at +0x66 (61 bytes); moved the static guard's initialiser inline at +0x149 (61 byt",
+  "best": true
+ }
+]
