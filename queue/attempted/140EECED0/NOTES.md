@@ -12,3 +12,12 @@ saved register holds which value, two alignment nops that follow from it, and `m
 - 0x140EEF0D0 never reads its first argument and the caller sets nothing for it, so an exact match may need a
   dropped-argument entry [0] for it. Passing the record pointer, which happens to be in rcx, is the way round it.
 - Family: 0x140EED590, 0x140EEDC90, 0x140EEE3A0 have the same shape.
+
+## 2r-iyeu (claude), 2026-12-22 14:25:24Z
+
+Every instruction equals the original except `mov rcx, this` before the last call: 0x140EEF0D0 never reads its first argument and the original
+sets nothing for it, so it needs a reviewed dropped-argument entry [0] for 0x140EEF0D0. ltcg_prove.py can't prove it alone, because rcx is written for
+another purpose in the same block (it still holds the first record's address). Passing that address instead moves five registers.
+What settled the rest: the stream index in a one-member struct, set after the array's constructor from a layout pointer read before it; and
+the grown size worked out behind a const reference to the needed count (`lea edx,[rcx+8]` instead of `[rdi+9]`).
+Family: 0x140EED590, 0x140EEDC90, 0x140EEE3A0 have the same shape.
