@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414DD960",
+ "target": "sub_00000001414DD960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): mp_clamp"
+ ],
+ "functions_verified": [
+  "0x00000001414DD960"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7ec03f93d88da9b6d916b4e428588f5133b9717e317491f80ea4ab6956ec3b06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:44:56",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 4,
+ "history": []
+}
