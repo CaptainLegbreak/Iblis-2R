@@ -1,105 +1,51 @@
-#include <new>
-struct Node_140912E60;
-struct BlzIntHashTable
-{
-    unsigned long long nBucketCount;
-    Node_140912E60** ppBuckets;
-    unsigned long long nSize;
-    float fMaxLoadFactor;
-};
-void sub_0000000140097090_Rehash(BlzIntHashTable*, unsigned long long);   // 0x140097090
-// iblis: differs Actual independently EQUAL97090 rehash definition uses BlzIntHashTable; older Hash_1405BBDA0 declaration is same prefix viewed by grow helper.
+#include <cstring>
+#include <intrin.h>
+// Non-original physical ABI view: generic rehash shares the observed header and node next/key prefix across mapped-value instantiations; its canonical declaration is retained. Allocator slot has the observed allocate(this,bytes,alignment) contract.
+// iblis: std:c++17
+using Size=unsigned long long;
 struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x140BB4BD0
-struct VTable
-{
-    void* unused;
-    void* (*Allocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long);
-};
+IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
+struct Allocator;
+struct AllocatorTable{void(*slot0)();void*(*allocate)(Allocator*,Size,Size);};
+struct Allocator{const AllocatorTable*table;};
+// Value-initialised: zeroed as a whole, then each member by its own initialiser. The link kept both; the barrier (non-original) shows it.
+struct Info_88AEA0{void*a;int b;bool c,d;int e;void*f;Info_88AEA0(){__m128*p=(__m128*)this;_mm_storeu_ps((float*)p,_mm_setzero_ps());_mm_storeu_ps((float*)(p+1),_mm_setzero_ps());_ReadWriteBarrier();a=nullptr;c=false;d=false;e=0;f=nullptr;}};struct Value_88AEA0{Info_88AEA0 info;Size g;Value_88AEA0(){g=0;}};
+struct Node_88AEA0{Node_88AEA0*next;int key;Value_88AEA0 value;};
+struct BlzIntHashTable;
+void sub_0000000140097090_Rehash(BlzIntHashTable*,Size); // 0x0000000140097090
+// iblis: differs This instantiation has the same hash-table header and signed-int key, but a 24-byte mapped value rather than the canonical int mapped value.
+struct Map_88AEA0{Size bucketsCount;Node_88AEA0**buckets;Size count;float maxLoad;};
+#include <new>
+static inline Size Hash_88AEA0(long long key){Size h=key;h=(h^(h>>33))*0xFF51AFD7ED558CCDull;h=(h^(h>>33))*0xC4CEB9FE1A85EC53ull;return h^(h>>33);}
+static inline void Rehash_88AEA0(Map_88AEA0*p,Size n){sub_0000000140097090_Rehash(reinterpret_cast<BlzIntHashTable*>(p),n);}
+static __forceinline Node_88AEA0** Locate_88AEA0(Node_88AEA0**link,int key){Node_88AEA0*node=*link;while(node){if(key==node->key)break;link=&node->next;node=node->next;}return link;}
+static __forceinline Node_88AEA0* FindOrInsert_88AEA0(Map_88AEA0*self,const int*key){
+ if(!self->buckets)Rehash_88AEA0(self,self->bucketsCount);
+ Node_88AEA0**bucket=&self->buckets[Hash_88AEA0(*key)&(self->bucketsCount-1)];
+ Node_88AEA0**link=Locate_88AEA0(bucket,*key);
 
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct Value_140912E60
-{
-    void* p00;                                  // 0x00
-    int n08;                                    // 0x08
-    short w0C;                                  // 0x0C
-    short w0E;                                  // 0x0E
-    int n10;                                    // 0x10
-    int n14;                                    // 0x14
-    void* p18;                                  // 0x18
-    void* p20;                                  // 0x20
-
-    Value_140912E60()
-    {
-        memset(this, 0, sizeof(*this));
-        p00 = nullptr;
-        w0C = 0;
-        n10 = 0;
-        p18 = nullptr;
-        p20 = nullptr;
-    }
-};
-
-struct Node_140912E60
-{
-    Node_140912E60* pNext;                      // 0x00
-    int nKey;                                   // 0x08
-    Value_140912E60 tValue;                // 0x10
-};
-static_assert(sizeof(Node_140912E60) == 56, "node size");
-
-inline unsigned long long Hash(const int& key)
-{
-    unsigned long long x = static_cast<long long>(key);
-    x ^= x >> 33;
-    x *= 0xff51afd7ed558ccdULL;
-    x ^= x >> 33;
-    x *= 0xc4ceb9fe1a85ec53ULL;
-    x ^= x >> 33;
-    return x;
+ if(!*link){
+ auto allocator=reinterpret_cast<Allocator*>(sub_0000000140BB4BD0());
+ auto allocate=allocator->table->allocate;
+ auto node=static_cast<Node_88AEA0*>(allocate(allocator,sizeof(Node_88AEA0),16));
+ node->next=*bucket;node->key=*key;new(&node->value)Value_88AEA0;
+ *bucket=node;++self->count;
+ if(float(self->count)/float(self->bucketsCount)>self->maxLoad)Rehash_88AEA0(self,self->bucketsCount*2);
+ return node;
+ }return *link;
 }
 
-inline Node_140912E60** FindLink(Node_140912E60** link, int key)
-{
-    auto node = *link;
-    while (node)
-    {
-        if (key == node->nKey)
-            break;
-        link = &node->pNext;
-        node = *link;
-    }
-    return link;
-}
 
-inline Node_140912E60* GetNode(BlzIntHashTable* map, const int* key)
-{
-    if (!map->ppBuckets)
-        sub_0000000140097090_Rehash(map, map->nBucketCount);
-    auto bucket = &map->ppBuckets[Hash(*key) & (map->nBucketCount - 1)];
-    auto link = FindLink(bucket, *key);
-    if (!*link)
-    {
-        auto allocator = sub_0000000140BB4BD0();
-        auto allocate = (*reinterpret_cast<VTable**>(allocator))->Allocate;
-        auto node = static_cast<Node_140912E60*>(allocate(allocator, sizeof(Node_140912E60), 16));
-        node->pNext = *bucket;
-        node->nKey = *key;
-        new (&node->tValue) Value_140912E60();
-        *bucket = node;
-        ++map->nSize;
-        if ((float)map->nSize / (float)map->nBucketCount > map->fMaxLoadFactor)
-            sub_0000000140097090_Rehash(map, map->nBucketCount * 2);
-        return node;
-    }
-    return *link;
-}
 
-// The value stored under the key, inserted value-initialised when missing (blz hash map of ints, operator[]).
+
 // 0x0000000140912E60
-Value_140912E60* sub_0000000140912E60(BlzIntHashTable* map, const int* key)
-{
-    return &GetNode(map, key)->tValue;
-}
+Value_88AEA0* sub_0000000140912E60(Map_88AEA0*self,const int*key){return &FindOrInsert_88AEA0(self,key)->value;}
+
+
+
+
+
+
+
+
+

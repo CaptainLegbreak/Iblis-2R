@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "sub_0000000140912E60: ours is 389 bytes, the original is 392",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:56:18Z",
+  "released": "2026-12-22 11:02:23Z",
+  "reason": "27 bytes: scheduling of the xorps and of the last zero around the 32-byte clear of the new node's value; layout solved",
+  "compiles": 4,
+  "distance": 27,
+  "last_problem": "sub_0000000140912E60: 27 byte(s) differ, first at +0xc0: ours 0f 57 c0 48 8b f8 48 89 / original 48 8b f8 0f 57 c0 48 89",
+  "best": true
  }
 ]
