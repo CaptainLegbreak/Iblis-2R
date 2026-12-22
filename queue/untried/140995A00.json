@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 10:20:25Z",
+  "reason": "Calls 0x140998000 with rcx=this and r8 set but rdx never set (LTCG dropped it), and 0x140998000 has no entry in build/ltcg_dropped_args.json yet. Shape: if m38 differs from the arg's +0x1C, call vfn3 then tail-call vfn1(arg, data); else when the cursor point (cvttss2si of the data's point) moved or "
+ }
+]
