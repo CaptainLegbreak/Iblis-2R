@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413848A0",
+ "target": "sub_00000001413848A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140035890::String_140035890, Value_1413848A0::Value_1413848A0, Pair_1413848A0::CopyFrom, Map_1413848A0::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001413848A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x59",
+   "callee": "0x0000000140069FB0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rax",
+   "bytes": "488bc8"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "810fc787117ffb5d13fbed38230bb8df1813afc5425dd42e0c3082fda51da549",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:28:41",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9ydx",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:59:09Z",
+   "released": "2026-12-22 08:09:04Z",
+   "reason": "register naming only: bucket array and node share a register in ours, two in the original; see NOTES.md",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_00000001413848A0: ours is 325 bytes, the original is 319",
+   "best": true
+  }
+ ]
+}
