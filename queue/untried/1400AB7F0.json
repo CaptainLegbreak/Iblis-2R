@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 06:01:36Z",
+  "reason": "1 byte off after 7 compiles by 2r-8hpw (zero-register copy and SIB order); nothing new to try here"
+ }
+]
