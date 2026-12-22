@@ -9,5 +9,16 @@
   "distance": 136,
   "last_problem": "sub_0000000140828910: 136 byte(s) differ, first at +0x1c: ours f2 48 8b e9 e8 00 00 00 / original fa 4c 8b f1 e8 4b 27 d1",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:36:57Z",
+  "released": "2026-12-22 10:52:00Z",
+  "reason": "12 instructions: constructor order settled (nBits24 and the defaults first, then the key, then +0x30..+0x70 assigned in the body); left are esi/edi between the entity and the listener loop end, and the add at +0x40, which the image does before the +0x30..+0x70 stores. v->pLast against pPool->tValues.pLast settles the pool and registry registers",
+  "compiles": 4,
+  "distance": 46,
+  "last_problem": "sub_0000000140828910: 46 byte(s) differ, first at +0x1c: ours f2 4c 8b f1 e8 00 00 00 / original fa 4c 8b f1 e8 4b 27 d1",
+  "best": true
  }
 ]

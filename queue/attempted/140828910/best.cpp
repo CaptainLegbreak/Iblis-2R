@@ -28,7 +28,7 @@ struct Component_140828910
     void* p78 = 0;                      // 0x78
     int n80 = 0;                        // 0x80
 
-    explicit Component_140828910(const unsigned long long& nValue) : nKey(nValue), nBits24(0) {}
+    explicit Component_140828910(unsigned long long nValue) : nBits24(0) { nKey = nValue; p30 = 0; p38 = 0; p40 = 0; p48 = 0; p50 = 0; p58 = 0; p60 = 0; p68 = 0; p70 = 0; } 
 };
 
 struct Vector_140828DE0
@@ -38,7 +38,7 @@ struct Vector_140828DE0
     Component_140828910* pEnd;      // 0x10
 };
 
-void sub_0000000140836950(Vector_140828DE0* pVector, Component_140828910* pWhere, const unsigned long long* pValue);   // 0x0000000140836950
+__declspec(noalias) void sub_0000000140836950(Vector_140828DE0* pVector, Component_140828910* pWhere, const unsigned long long* pValue);   // 0x0000000140836950
 
 struct Delegate_140828DE0
 {
@@ -68,15 +68,15 @@ void sub_00000001405394F0(Notifier_140554A70* pNotifier, int nValue);   // 0x000
 Component_140828910* sub_0000000140828910(Registry_14053B080* pRegistry, unsigned int nEntity, const unsigned long long* pValue)
 {
     Pool_140828DE0* pPool = &pRegistry->Assure();
-    Vector_140828DE0& tValues = pPool->tValues;
-    if (tValues.pLast != tValues.pEnd)
     {
-        new (tValues.pLast) Component_140828910(*pValue);
-        ++tValues.pLast;
-    }
-    else
-    {
-        sub_0000000140836950(&tValues, tValues.pLast, pValue);
+        Vector_140828DE0* v = &pPool->tValues;
+        if (pPool->tValues.pLast != pPool->tValues.pEnd)
+        {
+            ::new ((void*)pPool->tValues.pLast) Component_140828910(*pValue);
+            ++v->pLast;
+        }
+        else
+            sub_0000000140836950(v, pPool->tValues.pLast, pValue);
     }
     sub_00000001405394F0(reinterpret_cast<Notifier_140554A70*>(pPool), nEntity);
     Delegate_140828DE0* pEnd = pPool->pEnd;
