@@ -6,6 +6,7 @@
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
 #include "google/protobuf/repeated_field.h"
+#include "google/protobuf/io/coded_stream_ltcg.h"
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 #include <assert.h>
@@ -48,7 +49,7 @@ bool sub_0000000141180360(Message_141180360* pThis, ::google::protobuf::io::Code
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
       // field 1 (prim)
       case 1: {
-        if (tag == 10) {
+        if (tag == 8) {
          parse_field1:
           DO_((sub_000000014118FD40(1, 8, input, &pThis->field1_)));
         } else if (tag == 10) {
@@ -56,7 +57,7 @@ bool sub_0000000141180360(Message_141180360* pThis, ::google::protobuf::io::Code
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(10)) goto parse_field1;
+        if (input->ExpectTag(8)) goto parse_field1;
         if (input->ExpectTag(18)) goto parse_field2;
         break;
       }
