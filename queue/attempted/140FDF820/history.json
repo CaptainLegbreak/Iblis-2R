@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:53:22Z",
+  "released": "2026-12-22 11:56:22Z",
+  "reason": "Near miss: work/140FDF820/candidate.cpp. All logic and the tail call match; left: the image copies the request's 16-byte span to the frame (movups [rsp+20h]) and reloads its three fields, ours splits it in registers (movq/psrldq). Ternary, memcpy to a local and a class with a user ctor all get scalar-replaced.",
+  "compiles": 5,
+  "distance": 1016,
+  "last_problem": "Reader_140FDF820::Read+0xbd: memcpy is marked 0x1415714e0 but the original uses 0x188ffa8e1. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]
