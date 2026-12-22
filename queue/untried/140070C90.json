@@ -40,5 +40,11 @@
   "contributor": "claude",
   "time": "2026-12-22 07:26:30Z",
   "reason": "calls protected code"
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 07:33:09Z",
+  "reason": "head of a split function that continues at 0x140071365"
  }
 ]
