@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:38:46Z",
+  "released": "2026-12-22 09:50:33Z",
+  "reason": "682 of 682 bytes, control flow equal; left: pQueue wants rsi (ours rbx) in the retry block, and the order of the address arithmetic before CopyDescriptors. 2028 generated variants of declaration order, flag wrappers, helper splits; noalias on all three callees (no effect). Best source kept: Min by reference gives the cmovb, bool bDirect with two ifs gives the threaded block.",
+  "compiles": 120,
+  "distance": 1001,
+  "last_problem": "Binder_140A399F0::sub_0000000140A399F0: ours is 678 bytes, the original is 682",
+  "best": true
+ }
+]
