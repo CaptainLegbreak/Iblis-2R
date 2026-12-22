@@ -22,7 +22,7 @@ struct Array_1405A37A0
     long long nCapacity;                    // 0x10, top bit set when the buffer is not owned
 };
 struct Object_1405A27B0;
-void sub_00000001405A37A0(Object_1405A27B0* pThis, const Object_1405A27B0* pOther);   // 0x00000001405A37A0
+void sub_00000001405A37A0(Array_1405A37A0* pThis, Array_1405A37A0* pOther);   // 0x00000001405A37A0
 Object_1405A27B0* sub_00000001405A27B0(Object_1405A27B0* pThis, const Object_1405A27B0* pOther);   // 0x00000001405A27B0
 
 struct Entry_1405A03B0
@@ -36,7 +36,7 @@ struct Entry_1405A03B0
         tList.pData = aInline;
         tList.nSize = 0;
         tList.nCapacity = (long long)0x8000000000000002;
-        sub_00000001405A37A0((Object_1405A27B0*)&tList, (const Object_1405A27B0*)&t.tList);
+        sub_00000001405A37A0(&tList, &t.tList);
         bFlag = t.bFlag;
     }
     ~Entry_1405A03B0()
