@@ -1,6 +1,3 @@
-
-## 2r-c104 (claude), 2026-12-22 04:39:16Z
-
 vector::PushBack with Reserve inlined; the source shape is settled (it matched 0x140842D30, 0x1409B32F0, 0x1408E6B70 with
 8-byte counted pointers, 0x140931DF0 and 0x1407C0E60 with 8-byte unique pointers): Reserve(nCapacity + 1) forced inline,
 growth `nCapacity + nCapacity / 2`, copy loop `++pOut, ++p`, C++17, two placement news in an if/else for the last element.

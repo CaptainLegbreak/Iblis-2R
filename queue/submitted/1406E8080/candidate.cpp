@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include <atomic>
 #include <new>
 
@@ -46,6 +47,7 @@ struct Vector_1406E8080
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
 
+    __forceinline Entry_1406E8080& operator[](unsigned long long n) { return pData[n]; }
     __forceinline void Reserve(unsigned long long nRequired)
     {
         if (nRequired > nCapacity)
@@ -57,7 +59,7 @@ struct Vector_1406E8080
             Entry_1406E8080* pNew = (Entry_1406E8080*)sub_0000000140BB4BD0()->Allocate(nNew * sizeof(Entry_1406E8080), 0x10);
             Entry_1406E8080* pOut = pNew;
             Entry_1406E8080* pEnd = pData + nSize;
-            for (Entry_1406E8080* p = pData; p != pEnd; ++p, ++pOut)
+            for (Entry_1406E8080* p = pData; p != pEnd; ++pOut, ++p)
                 new (pOut) Entry_1406E8080(static_cast<Entry_1406E8080&&>(*p));
             pEnd = pData + nSize;
             for (Entry_1406E8080* p = pData; p != pEnd; ++p)
@@ -78,13 +80,13 @@ struct Vector_1406E8080
 // 0x00000001406E8080
 void Vector_1406E8080::PushBack(Entry_1406E8080&& tValue)
 {
-    Entry_1406E8080* pFirst = pData;
-    unsigned long long nIndex = &tValue - pFirst;
+    unsigned long long nIndex = &tValue - pData;
     if (nSize == nCapacity)
         Reserve(nCapacity + 1);
+    Entry_1406E8080* pTo = pData + nSize;
     if (nIndex < nSize)
-        new (pData + nSize) Entry_1406E8080(static_cast<Entry_1406E8080&&>(pData[nIndex]));
+        new (pTo) Entry_1406E8080(static_cast<Entry_1406E8080&&>((*this)[nIndex]));
     else
-        new (pData + nSize) Entry_1406E8080(static_cast<Entry_1406E8080&&>(tValue));
+        new (pTo) Entry_1406E8080(static_cast<Entry_1406E8080&&>(tValue));
     ++nSize;
 }
