@@ -31,10 +31,19 @@ struct Widget_1406B06F0
     void sub_00000001406B06F0();
 };
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_1406B06F0(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // Rebuilds every item, puts the scroll position back and re-selects the item that was selected, if it still exists.
 // 0x00000001406B06F0
 void Widget_1406B06F0::sub_00000001406B06F0()
 {
+    DroppedBuffer_1406B06F0(3);
     int nCount = GetItemCount();
     OptionalInt_1406B06F0 tSelected = this->tSelected;
     float fScroll = sub_00000001406B1C80();

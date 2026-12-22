@@ -24,10 +24,19 @@ struct Object_1410322D0
 
 void sub_0000000141032F50(Object_1410322D0* pObject, int nPending);   // 0x0000000141032F50
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_1410322D0(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // Applies any pending change, then recomputes the scaled size from the size and the scale; a zero scale clears it.
 // 0x00000001410322D0
 void sub_00000001410322D0(Object_1410322D0* pObject)
 {
+    DroppedBuffer_1410322D0(3);
     if (pObject->nPending)
     {
         sub_0000000141032F50(pObject, pObject->nPending);

@@ -35,10 +35,19 @@ public:
     int nState;                         // 0x78
 };
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_141357030(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // Copies the buffer's text into pResult: the written part when writing is allowed, else the readable part.
 // 0x0000000141357030
 String_141357030* sub_0000000141357030(const StringBuf_141357030* pBuf, String_141357030* pResult)
 {
+    DroppedBuffer_141357030(3);
     new (pResult) String_141357030();
     int nState = pBuf->nState;
     if (!(nState & 2))
