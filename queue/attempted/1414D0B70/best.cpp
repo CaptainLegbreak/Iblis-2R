@@ -33,7 +33,7 @@ void sub_00000001414D0B70(HashContext_1414D0B70* pContext, const unsigned char* 
         }
     }
     sub_00000001414D1020(pContext->aState, pData, nLength >> 6);
-    const unsigned int nRest = static_cast<unsigned int>(nLength) & 63;
+    unsigned long long nRest = static_cast<unsigned int>(nLength) & 63;
     pData += nLength - nRest;
     for (; nUsed < nRest; ++nUsed)
         pContext->aBlock[nUsed] = pData[nUsed];
