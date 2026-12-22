@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413FDE70",
+ "target": "sub_00000001413FDE70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, LiteString_1413FDE70::LiteString_1413FDE70, Message_1413FDE70::Message_1413FDE70, Message_1413FDE70::SharedCtor, operator new, RefCountObj_1413FDE70::RefCountObj_1413FDE70"
+ ],
+ "functions_verified": [
+  "0x00000001413FDE70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a7b78cab8f069fca3ce3151e77407b8617ba75114d32d5f6b56ac9e6b8438f0c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:46:48",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 02:53:59Z",
+   "released": "2026-12-21 02:56:17Z",
+   "reason": "make-shared family (needs real vtable classes); layout noted",
+   "compiles": 2,
+   "distance": 1168,
+   "last_problem": "sub_00000001413FDE70: ours is 3 bytes, the original is 171",
+   "best": true
+  }
+ ]
+}

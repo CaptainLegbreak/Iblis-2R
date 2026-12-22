@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413B7510",
+ "target": "sub_00000001413B7510",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, LiteString_1413B7510::LiteString_1413B7510, Object_1413B7510::Object_1413B7510, RefCountObj_1413B7510::RefCountObj_1413B7510"
+ ],
+ "functions_verified": [
+  "0x00000001413B7510"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "281206d9a8a3faba07e606efa36a7e6cf92af8a0b4bbd2bafa2f2b3b785eb961",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:46:51",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:11:58Z",
+   "released": "2026-12-21 03:14:55Z",
+   "reason": "3 bytes: block register (rcx vs rax); stores match",
+   "compiles": 9,
+   "distance": 1003,
+   "last_problem": "sub_00000001413B7510: ours is 170 bytes, the original is 173",
+   "best": true
+  }
+ ]
+}
