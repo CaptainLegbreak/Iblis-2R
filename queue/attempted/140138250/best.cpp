@@ -4,8 +4,29 @@ extern "C" unsigned char __cdecl _rotl8(unsigned char nValue, unsigned char nShi
 extern "C" unsigned char __cdecl _rotr8(unsigned char nValue, unsigned char nShift);
 #pragma intrinsic(_rotl8, _rotr8)
 
-void sub_0000000140078480(unsigned char* pByte);   // 0x0000000140078480
-void sub_0000000140078490(unsigned char* pByte);   // 0x0000000140078490
+namespace
+{
+// 0x0000000140078480
+__declspec(noinline) void sub_0000000140078480_impl(unsigned char* pByte)
+{
+    unsigned char n = _rotr8(*pByte, 3);
+    n ^= 0xD0;
+    n -= 0x45;
+    *pByte = _rotr8(n, 2);
+}
+
+// 0x0000000140078490
+__declspec(noinline) void sub_0000000140078490_impl(unsigned char* pByte)
+{
+    unsigned char n = _rotl8(*pByte, 2);
+    n += 0x45;
+    n ^= 0xD0;
+    *pByte = _rotl8(n, 3);
+}
+}
+
+inline void sub_0000000140078480(unsigned char* pByte) { sub_0000000140078480_impl(pByte); }
+inline void sub_0000000140078490(unsigned char* pByte) { sub_0000000140078490_impl(pByte); }
 
 struct ModuleRange_140138250
 {

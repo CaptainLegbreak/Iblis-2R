@@ -9,5 +9,16 @@
   "distance": 1021,
   "last_problem": "sub_0000000140138250: ours is 214 bytes, the original is 235",
   "best": true
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 00:16:22Z",
+  "released": "2026-12-22 00:17:35Z",
+  "reason": "r9 image base now right with both guard callees internal (216 vs 235 B); left: guard byte stored to the 4-byte parameter's home slot in each branch, and the unfoldable add cl,4/sub cl,4 pair. NOTES.md",
+  "compiles": 2,
+  "distance": 1019,
+  "last_problem": "sub_0000000140138250: ours is 216 bytes, the original is 235",
+  "best": true
  }
 ]
