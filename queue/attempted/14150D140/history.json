@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:57:31Z",
+  "released": "2026-12-22 12:02:55Z",
+  "reason": "char compare inlined late in the original (redundant zero test kept) and register allocation; see NOTES.md",
+  "compiles": 2,
+  "distance": 1021,
+  "last_problem": "Tree_14150D140::FindInsertPos: ours is 370 bytes, the original is 391",
+  "best": true
+ }
+]
