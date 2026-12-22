@@ -1,10 +1,8 @@
-// The visited objects: slot 3 takes the arguments (called through its vcall thunk at 0x140519ED0).
+// The visited objects: slot 1 takes the arguments (called through its vcall thunk at 0x140519ED0).
 struct C_140519ED0
 {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3(void* pFirst, void* pSecond, void* pThird);
+    virtual void Slot1(void* pFirst, void* pSecond, void* pThird);
 };
 
 struct Node_1413686E0
@@ -51,7 +49,7 @@ struct Group_1413686E0
 // 0x00000001413686E0
 void sub_00000001413686E0(Group_1413686E0* pThis, void* pFirst, void* pSecond, void* pThird)
 {
-    void (C_140519ED0::*pfnVisit)(void*, void*, void*) = &C_140519ED0::Slot3;
+    void (C_140519ED0::*pfnVisit)(void*, void*, void*) = &C_140519ED0::Slot1;
     if (pThis->pFirst)
         (pThis->pFirst->*pfnVisit)(pFirst, pSecond, pThird);
     if (!pThis->ppBuckets)
@@ -69,3 +67,4 @@ void sub_00000001413686E0(Group_1413686E0* pThis, void* pFirst, void* pSecond, v
         ++it;
     }
 }
+
