@@ -1,13 +1,22 @@
-#include "D2R/BlzString.h"
-#include "D2R/Allocator.h"
+struct String_140035890;
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
 #include <string.h>
+#include <emmintrin.h>
 
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
+void sub_000000014005F130(void* pString, void* pText, long long nLength);   // 0x000000014005F130
+
+// The default allocator.
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 // The lock this loader guards its state with.
-IAllocator* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
 struct ILock_141368DE0
 {
     virtual void Slot0();
@@ -15,12 +24,6 @@ struct ILock_141368DE0
     virtual void Unlock();               // slot 2
 };
 
-// An error code and its kind, passed by value in one register.
-struct ErrorCode_141368DE0
-{
-    int nCode;
-    int nKind;
-};
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // Where the loader reports a failed request.
@@ -39,24 +42,39 @@ struct Capture_141368DE0
     void* pRequest;
 };
 
+extern const char g_00000001417FED20[];   // 0x00000001417FED20
 // The completion callback handed to the load, behind its own vtable.
-extern const char g_00000001417FED20[];
 struct Callback_141368DE0
 {
     const void* pVtbl;
     Capture_141368DE0 tCapture;
-    Callback_141368DE0(Capture_141368DE0 tFrom) : pVtbl(g_00000001417FED20), tCapture(tFrom) {}
+    void* apRest[2];
+    Callback_141368DE0(Capture_141368DE0 tFrom) : pVtbl(g_00000001417FED20) { _mm_storeu_ps((float*)&tCapture, *(__m128*)&tFrom); }
 };
-extern const char g_00000001417FED20[];   // 0x00000001417FED20
 
 // Load options: nothing set.
 struct Options_141368DE0
 {
-    char aValue[0x28];
+    void* apValue[5];
     bool bSet;
     Options_141368DE0() : bSet(false) {}
 };
 
+struct Path_141368DE0
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+    Path_141368DE0() {}
+    ~Path_141368DE0() { if (!(nCapacity & 0x8000000000000000ull)) { char* pOld = pData; sub_0000000140BB4BD0()->Free(pOld); } }
+};
+struct Guard_141368DE0
+{
+    ILock_141368DE0* pLock;
+    Guard_141368DE0(ILock_141368DE0* pFrom) : pLock(pFrom) { pLock->Lock(false); }
+    ~Guard_141368DE0() { pLock->Unlock(); }
+};
 struct Loader_141368DE0
 {
     char _unk0x00[8];
@@ -74,8 +92,7 @@ struct Loader_141368DE0
 // 0x0000000141368DE0
 void Loader_141368DE0::sub_0000000141368DE0(void* pRequest, const char* pName)
 {
-    ILock_141368DE0* pLock = this->pLock;
-    pLock->Lock(false);
+    Guard_141368DE0 tGuard(pLock);
     if (bBusy)
     {
         tErrors.Report(pRequest, 0x50000000Eull, g_00000001415F6C40);
@@ -86,16 +103,10 @@ void Loader_141368DE0::sub_0000000141368DE0(void* pRequest, const char* pName)
     }
     else
     {
-        Options_141368DE0 tOptions;
-        union PathStorage { String_140035890 tPath; PathStorage() {} ~PathStorage() {} } u;
-        String_140035890& tPath = u.tPath;
-        sub_000000014005CDA0(&tPath, "/game/", 6);
-        sub_000000014005F130(&tPath, pName, *pName ? strlen(pName) : 0);
-        Callback_141368DE0 tCallback(Capture_141368DE0{ this, pRequest });
+        Path_141368DE0 tPath;
+        sub_000000014005CDA0((String_140035890*)&tPath, "/game/", 6);
+        sub_000000014005F130(&tPath, (void*)pName, *pName ? strlen(pName) : 0);
         bBusy = true;
-        sub_0000000141369AB0(&tPath, &tOptions, true, &tCallback);
-        if (!((tPath.nCapacity >> 63) & 1))
-            sub_0000000140BB4BD0()->Free(tPath.pData);
+        sub_0000000141369AB0((String_140035890*)&tPath, &Options_141368DE0(), true, &Callback_141368DE0(Capture_141368DE0{ this, pRequest }));
     }
-    pLock->Unlock();
 }
