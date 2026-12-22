@@ -53,47 +53,50 @@ bool sub_0000000140EE5330(void* pObject, Registry_140EE5330* pRegistry)
 {
     if (!pRegistry->pTarget || !pRegistry->nEnabled)
         return false;
-    unsigned int nCount = pRegistry->nCount;
-    if (nCount >= pRegistry->nCapacity)
+    return [&]() -> bool
     {
-        unsigned int nNeeded = nCount + 1;
-        unsigned int nNew;
-        if (!nNeeded)
+        unsigned int nCount = pRegistry->nCount;
+        if (nCount >= pRegistry->nCapacity)
         {
-            nNew = nNeeded + 8;
-        }
-        else
-        {
-            nNew = nNeeded + 8 + nNeeded / 2;
-            if (nNew < nNeeded)
-                return true;
-        }
-        unsigned long long nBytes = (unsigned long long)nNew * sizeof(Callback_140EE5330);
-        if (!nBytes)
-        {
-            void* pOld = pRegistry->pData;
-            if (!pOld)
-                return true;
-            if (g_0000000141DE7278)
+            unsigned int nNeeded = nCount + 1;
+            unsigned int nNew;
+            if (!nNeeded)
             {
-                ((FreeOne_140EE5330)g_0000000141DE7278)(pOld);
+                nNew = nNeeded + 8;
+            }
+            else
+            {
+                nNew = nNeeded + 8 + nNeeded / 2;
+                if (nNew < nNeeded)
+                    return true;
+            }
+            unsigned long long nBytes = (unsigned long long)nNew * sizeof(Callback_140EE5330);
+            if (!nBytes)
+            {
+                void* pOld = pRegistry->pData;
+                if (!pOld)
+                    return true;
+                if (g_0000000141DE7278)
+                {
+                    ((FreeOne_140EE5330)g_0000000141DE7278)(pOld);
+                    return true;
+                }
+                ((FreeOne_140EE5330)sub_00000001407E3030)(pOld);
                 return true;
             }
-            ((FreeOne_140EE5330)sub_00000001407E3030)(pOld);
-            return true;
+            Callback_140EE5330* pData = (Callback_140EE5330*)(g_0000000141DE7260 ? g_0000000141DE7260(pRegistry->pData, nBytes, 8, 0) : sub_00000001407E2E00(pRegistry->pData, nBytes, 8, 0));
+            if (!pData)
+                return true;
+            pRegistry->pData = pData;
+            pRegistry->nCapacity = nNew;
         }
-        Callback_140EE5330* pData = (Callback_140EE5330*)(g_0000000141DE7260 ? g_0000000141DE7260(pRegistry->pData, nBytes, 8, 0) : sub_00000001407E2E00(pRegistry->pData, nBytes, 8, 0));
-        if (!pData)
-            return true;
-        pRegistry->pData = pData;
-        pRegistry->nCapacity = nNew;
-    }
-    pRegistry->nCount = nCount + 1;
-    Callback_140EE5330* pEntry = &pRegistry->pData[nCount];
-    if (pEntry)
-    {
-        pEntry->pObject = pObject;
-        pEntry->pfnHandler = sub_0000000140EE5450;
-    }
-    return true;
+        pRegistry->nCount = nCount + 1;
+        Callback_140EE5330* pEntry = &pRegistry->pData[nCount];
+        if (pEntry)
+        {
+            pEntry->pObject = pObject;
+            pEntry->pfnHandler = sub_0000000140EE5450;
+        }
+        return true;
+    }();
 }

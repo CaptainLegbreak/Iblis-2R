@@ -15,8 +15,9 @@ struct StringView_1401EB9D0
     const char* pData;
     unsigned long long nSize;
 };
-void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
-inline const char* Localize_140C1B740(StringView_1401EB9D0 tName)
+// LTCG saw that this only writes through its arguments
+__declspec(noalias) void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
+inline const char* Localize_140C1B740(const StringView_1401EB9D0& tName)
 {
     return (const char*)sub_00000001404C3C50(&tName);
 }
@@ -95,12 +96,11 @@ void sub_0000000140C1B740(void* pUnused, const int& nResult, const unsigned long
     const unsigned long long nA = nFirst;
     const unsigned long long nB = nSecond;
     LocalString_140C1B740 sText;
-    StringView_1401EB9D0 tName;
+    const char* szFormat;
     if (nResult == 0)
-        tName = { "D2CommandChannelResponseRejectSuccess", 0x25 };
+        szFormat = Localize_140C1B740({ "D2CommandChannelResponseRejectSuccess", 0x25 });
     else
-        tName = { "D2CommandChannelResponseRejectFailed", 0x24 };
-    const char* szFormat = Localize_140C1B740(tName);
+        szFormat = Localize_140C1B740({ "D2CommandChannelResponseRejectFailed", 0x24 });
     sub_000000014005EDE0(&sText, szFormat, nB, nA);
     if (sText.nSize > 0)
     {

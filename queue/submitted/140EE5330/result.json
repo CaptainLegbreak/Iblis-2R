@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EE5330",
+ "target": "sub_0000000140EE5330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_31f33029e861da9d1ffa29fa019694ef>::operator(), <lambda_31f33029e861da9d1ffa29fa019694ef>::<lambda_31f33029e861da9d1ffa29fa019694ef>"
+ ],
+ "functions_verified": [
+  "0x0000000140EE5330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ad217fc6952492c63f8221c32240bf9e0d383fe91bb572d8822cc62ffd686f11",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:08:40",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:32:07Z",
+   "released": "2026-12-22 07:37:15Z",
+   "reason": "epilogue duplication after the free calls; logic matches; notes in NOTES.md",
+   "compiles": 6,
+   "distance": 1050,
+   "last_problem": "sub_0000000140EE5330: ours is 232 bytes, the original is 286",
+   "best": true
+  }
+ ]
+}
