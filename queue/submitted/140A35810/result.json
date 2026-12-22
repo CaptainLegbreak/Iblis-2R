@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A35810",
+ "target": "Owner_140A35810::Enqueue",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MakeRequest"
+ ],
+ "functions_verified": [
+  "0x0000000140A35810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "40526ca9fb81da886eb2e9406bfb4322b6d82636cbcfeb3136c256aee46f1310",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:37:10",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:24:24",
+   "released": "2026-12-12 23:27:30",
+   "reason": "near miss or LTCG; see notes",
+   "compiles": 7,
+   "distance": 1010,
+   "last_problem": "sub_0000000140A35810: ours is 78 bytes, the original is 68",
+   "best": true
+  },
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:00:09Z",
+   "released": "2026-12-21 05:01:40Z",
+   "reason": "the message is the verified OverrideRecord_140A60560 {nA, nB, nC=0x0B, nOriginal=0x80, nValue=0x80, nF=-1} pushed into the Queue_140A30A60 at owner+0x38 through an inline helper taking the record by value (work/140A35810 has the best form). Now same length (68 B) and same instructions; only the frame differs: ours puts the by-value copy 16-aligned at rsp+0x40 (sub rsp,0x68, movaps), the original packs it at rsp+0x38 (sub rsp,0x58, movups). Callee in the unit (IPRA), a const& helper with an explicit copy, and an aggregate-initialised const local change nothing or get longer.",
+   "compiles": 4,
+   "distance": 13,
+   "last_problem": "sub_0000000140A35810: 13 byte(s) differ, first at +0x6: ours 68 48 89 50 b8 48 83 c1 / original 58 48 89 50 c8 48 83 c1",
+   "best": true
+  }
+ ]
+}

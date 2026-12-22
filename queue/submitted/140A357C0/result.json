@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A357C0",
+ "target": "Owner_140A357C0::Enqueue",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MakeRequest"
+ ],
+ "functions_verified": [
+  "0x0000000140A357C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "68406624ffa915db413eb08527d8a739489a4f03e49be5e233f7e830831fcc13",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:37:10",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:23:33",
+   "released": "2026-12-12 23:26:44",
+   "reason": "message copy matches but original addresses the frame via mov rax,rsp; see NOTES",
+   "compiles": 1,
+   "distance": 1010,
+   "last_problem": "sub_0000000140A357C0: ours is 78 bytes, the original is 68",
+   "best": true
+  }
+ ]
+}
