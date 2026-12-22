@@ -6,6 +6,7 @@
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
 #include "google/protobuf/repeated_field.h"
+#include "google/protobuf/io/coded_stream_ltcg.h"
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 #include <assert.h>
@@ -88,7 +89,7 @@ bool sub_00000001412A5AB0(Message_1412A5AB0* pThis, ::google::protobuf::io::Code
             ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
           goto success;
         }
-        if ((800u <= tag && tag < 817u)) {
+        if ((800u <= tag && tag < 80000u)) {
           DO_(sub_0000000140AB2A90(&pThis->_extensions_, tag, input, Message_1412A5AB0::default_instance_, &pThis->_unknown_fields_));
           continue;
         }
