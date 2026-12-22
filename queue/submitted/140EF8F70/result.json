@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EF8F70",
+ "target": "sub_0000000140EF8F70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callback_140EF8F70::Callback_140EF8F70, Callback_140EF8F70::operator=, Callback_140EF8F70::operator==, Callback_140EF8F70::Clear, Callback_140EF8F70::IsEmpty, operator new, SmallArray_1407F3920::IsHeap, SmallArray_1407F3920::Count, SmallArray_1407F3920::SetCount, SmallArray_1407F3920::Capacity, SmallArray_1407F3920::Elements, SmallArray_1407F3920::Find, SmallArray_1407F3920::Add, SetIterator_0000000140EF8ED0::Pick"
+ ],
+ "functions_verified": [
+  "0x0000000140EF8F70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aaa0d06246a1d2092d3f94986a58c4f97597c5e35daec020f8fc2ae519b7e93d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:50:44",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": []
+}
