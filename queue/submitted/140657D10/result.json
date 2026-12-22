@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140657D10",
+ "target": "sub_0000000140657D10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocPayload_140657D10, Slot_140657D10::Get, Slot_140657D10::Reset"
+ ],
+ "functions_verified": [
+  "0x0000000140657D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "17c3785c019911c3621a8089cc753ed151de74baa67f9203379e6eadfb42264e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:15:44",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:27:53",
+   "released": "2026-12-20 00:33:21",
+   "reason": "Payload holder copy-assign at owner+0x1A0 (reset target, GetInfo, inline if bInline and size<=0x28 and align<=8 else allocate, CopyTo slot 0x20, then reset the source). 1 byte short (276 vs 275): only the allocator call differs. The original sets rcx/r8d/rdx first and then 'mov rax,[rax]; call [rax+8]'; every source form I tried puts the vtable in r9 (virtual Allocate, a local allocator, the pSlots[1] pointer, the triple-pointer cast, three placement-choice shapes). That exact call sequence appears at 54 places in the image (e.g. 0x14008B000, 0x1407D6580 x6, 0x141137500 x3) and none of them is matched yet, so it is a family-wide gap.",
+   "compiles": 8,
+   "distance": 1001,
+   "last_problem": "sub_0000000140657D10: ours is 276 bytes, the original is 275",
+   "best": true
+  }
+ ]
+}

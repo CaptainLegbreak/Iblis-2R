@@ -42,14 +42,15 @@ struct Node_140C17FD0
 // Frees a subtree of map nodes (name to message): each node's message, its name and the node itself.
 // 0x0000000140C17FD0
 void sub_0000000140C17FD0(void* pTree, Node_140C17FD0* pNode)
-{
-    if (!pNode)
+{ struct { Node_140C17FD0* v; } pNodeHeld;   // non-original: a one-member struct decides the register
+    pNodeHeld.v = pNode;
+    if (!pNodeHeld.v)
         return;
     do
     {
-        sub_0000000140C17FD0(pTree, pNode->pRight);
-        Node_140C17FD0* pNext = pNode->pLeft;
-        Message_140C17FD0* pMessage = &pNode->tMessage;
+        sub_0000000140C17FD0(pTree, pNodeHeld.v->pRight);
+        Node_140C17FD0* pNext = pNodeHeld.v->pLeft;
+        Message_140C17FD0* pMessage = &pNodeHeld.v->tMessage;
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
         if (pMessage != g_0000000141E0F9B8)
         {
@@ -61,12 +62,12 @@ void sub_0000000140C17FD0(void* pTree, Node_140C17FD0* pNode)
             pMessage->pVtbl = g_00000001417CE390;
         sub_0000000140A7CCF0(&pMessage->aMembers[0x0]);
         pMessage->pVtbl = g_000000014176C5F0;
-        if (pNode->nNameCapacity >= 0)
+        if (pNodeHeld.v->nNameCapacity >= 0)
         {
-            char* pName = pNode->pName;
+            char* pName = pNodeHeld.v->pName;
             sub_0000000140BB4BD0()->Free(pName);
         }
-        sub_0000000140BB4BD0()->Free(pNode);
-        pNode = pNext;
-    } while (pNode);
+        sub_0000000140BB4BD0()->Free(pNodeHeld.v);
+        pNodeHeld.v = pNext;
+    } while (pNodeHeld.v);
 }

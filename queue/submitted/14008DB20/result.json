@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014008DB20",
+ "target": "InlineString32::InlineString32",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014008DB20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "71043d13f4ce34cb73e81f1a5d1bdca81cc23c3004dbeb5411d488c81842c95a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:15:42",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:05:28",
+   "released": "2026-12-12 07:08:15",
+   "reason": "store order: original loads the capacity constant into rax after the size store and stores capacity last, keeping the buffer pointer in rdx; ours keeps the pointer in rax and loads the constant later. Tried init list, body orders, bitfield capacity:63+inline:1, inline base-class ctor with buffer/size params (16-byte sibling 14005EF60 matched with plain init list)",
+   "compiles": 9,
+   "distance": 14,
+   "last_problem": "InlineString32::InlineString32: 17 byte(s) differ, first at +0x2: ours 41 18 48 c7 41 08 00 00 / original 51 18 48 c7 41 08 00 00",
+   "best": true
+  }
+ ]
+}

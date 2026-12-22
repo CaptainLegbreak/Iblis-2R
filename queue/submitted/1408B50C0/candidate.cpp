@@ -31,7 +31,8 @@ struct SharedPointer_1408B50C0
 
     ~SharedPointer_1408B50C0()
     {
-        SharedObject* pObject = pShared;
+        SharedObject* pObjectLocal = pShared;
+    SharedObject*& pObject = pObjectLocal;
         if (pObject && _InterlockedExchangeAdd16(&pObject->nRefs, -1) == 1)
         {
             pObject->Destroy(0);

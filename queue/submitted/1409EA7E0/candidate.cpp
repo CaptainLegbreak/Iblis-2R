@@ -45,21 +45,21 @@ struct TT_CMap12Rec_FT
 // FreeType tt_cmap12_next
 // 0x00000001409EA7E0
 void sub_00000001409EA7E0(TT_CMap12Rec_FT* cmap)
-{
-    FT_FaceRec_FT* face = cmap->cmap.face;
+{ TT_CMap12Rec_FT* l_cmap = cmap;
+    FT_FaceRec_FT* face = l_cmap->cmap.face;
     FT_Byte* p;
     FT_ULong start, end, start_id, char_code;
     FT_ULong n;
     FT_UInt gindex;
 
-    if (cmap->cur_charcode >= 0xFFFFFFFFUL)
+    if (l_cmap->cur_charcode >= 0xFFFFFFFFUL)
         goto Fail;
 
-    char_code = cmap->cur_charcode + 1;
+    char_code = l_cmap->cur_charcode + 1;
 
-    for (n = cmap->cur_group; n < cmap->num_groups; n++)
+    for (n = l_cmap->cur_group; n < l_cmap->num_groups; n++)
     {
-        p = cmap->cmap.data + 16 + 12 * n;
+        p = l_cmap->cmap.data + 16 + 12 * n;
         start = FT_NEXT_ULONG(p);
         end = FT_NEXT_ULONG(p);
         start_id = FT_NEXT_ULONG(p);
@@ -87,14 +87,14 @@ void sub_00000001409EA7E0(TT_CMap12Rec_FT* cmap)
             if (gindex >= (FT_UInt)face->num_glyphs)
                 continue;
 
-            cmap->cur_charcode = char_code;
-            cmap->cur_gindex = gindex;
-            cmap->cur_group = n;
+            l_cmap->cur_charcode = char_code;
+            l_cmap->cur_gindex = gindex;
+            l_cmap->cur_group = n;
 
             return;
         }
     }
 
 Fail:
-    cmap->valid = 0;
+    l_cmap->valid = 0;
 }

@@ -9,7 +9,8 @@ struct Item_140A610F0
 unsigned char sub_0000000140A610F0(const Item_140A610F0* pItem)
 {
     unsigned int nCode = pItem->nCode;
-    unsigned int nVariant = nCode & 0xFF;
+    unsigned int nVariantLocal = nCode & 0xFF;
+    unsigned int& nVariant = nVariantLocal;
     unsigned int nKind = nCode & 0xFF00;
     switch (nKind)
     {

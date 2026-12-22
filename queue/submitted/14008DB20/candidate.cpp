@@ -14,7 +14,7 @@ struct InlineString32
 InlineString32::InlineString32()
     : pData(aInline), nSize(0)
 {
-    pData[0] = 0;
     nCapacity = 31;
+    pData[0] = 0;
     bInline = 1;
 }
