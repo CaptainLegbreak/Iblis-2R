@@ -1,4 +1,5 @@
 #include "D2Assert.h"
+#include <string.h>
 
 #pragma pack(push, 1)
 struct Packet_14034FA00
@@ -19,9 +20,9 @@ int sub_00000001403C0DE0(void* pGame, void* pClient, void* pUnit, int nArg1, int
 int sub_000000014034FA00(void* pGame, void* pClient, const unsigned char* pData, int nSize)
 {
     D2_ASSERT(nSize == sizeof(Packet_14034FA00));
-    Packet_14034FA00 tPacket = *(const Packet_14034FA00*)pData;
-    void* pUnit = sub_00000001403C3C30(pClient, tPacket.nUnitId);
-    int nResult = sub_00000001403C0DE0(pGame, pClient, pUnit, tPacket.nArg1, tPacket.nArg2, tPacket.nArg3);
+    Packet_14034FA00 tPacket;
+    memcpy(&tPacket, pData, nSize);
+    int nResult = sub_00000001403C0DE0(pGame, pClient, sub_00000001403C3C30(pClient, tPacket.nUnitId), tPacket.nArg1, tPacket.nArg2, tPacket.nArg3);
     if (nResult == 1)
         return 1;
     return nResult;

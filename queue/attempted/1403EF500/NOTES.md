@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-16 23:20:28
-
-Tagged callable wrapper: vtable17338D8, capturedowner at+8, inputkind2 copies id/typeDWORDs into two addressed locals, invokes slot8 then destroys slot0 and releases05F1C0. Guarded read of exactly two vtableentries normalized runtimebase:005F330 (matched scalar deleting destructor77B),406270 (matched wrapper17B, tailcalls3772D0 usingowner8,type/id). Actual3772D0 work source proves unit-pointer return, despite old406270 wrapper declaringvoid; native3EF500 usesRAX result. Minimal observed16B callable prefix compiles144vs177, frame lacks native250/cookie240. Full inline-storage extent has no source-backed template, peer1_3 confirmed no512-ish SBO proof. Do NOT invent charpadding from framealone. Needs real carrier/template type beforeexact attempt; actualvtablemethods only needobservedfields.

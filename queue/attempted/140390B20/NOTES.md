@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 03:59:34
-
-Gamequest36 flag update packet15B:50,questushort36,valueushort questCC,10trailingzero bytes. Captures playerclient iftype0 atplayerdataF0, looks gamequests21D8/next310, deliberately dereferences absentquest as native does (caller precondition). Native builds15Btemporary20..2E then copies15B to30..3E usingMOVSD+DWORD+WORD+BYTE before checkingclient. Our actual aggregatePacket+byvalueSend helper217vs246 fully folds temporary into outgoingpacket exceptscalarvalue, missing29B stackcopy. Compilerbarrieraftervalue, explicitmemcpycopyctor andPacketMake-return boundary allsame217B/fourcompiles, discarded/restoredminimalaggregate. Need actual packet/value copy boundary before further probes, no fabricated sideeffects. ActualSendcallee andglobals canonical.
