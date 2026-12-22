@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:51:14Z",
+  "released": "2026-12-22 05:55:59Z",
+  "reason": "same family as 141324C40/1413A7FB0/140C2D3C0 (operator[] with inline load-factor growth, lookup via 140086090 here). Field-wise key copy and a packed 0xFFFF0001 dword + zero word value give the original's stores; what is left is the family-wide register miss: the original keeps the bucket slot in r14 and the node in rdi (one more callee-saved register than ours), returning lea [node+0x18] at the end; ours keeps &value in rsi. 303 vs 302 bytes after the LTCG strip.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_000000014061BCC0: ours is 305 bytes, the original is 302",
+  "best": true
+ }
+]
