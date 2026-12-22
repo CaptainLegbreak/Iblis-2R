@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:05:19Z",
+  "released": "2026-12-22 07:06:53Z",
+  "reason": "SIMD float stream op, same blocker as 140EABB50 (tail calls); see NOTES",
+  "compiles": 1,
+  "distance": 1031,
+  "last_problem": "sub_0000000140EAE960: ours is 321 bytes, the original is 290",
+  "best": true
+ }
+]
