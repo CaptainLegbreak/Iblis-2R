@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CF09A0",
+ "target": "sub_0000000140CF09A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_140CF09A0"
+ ],
+ "functions_verified": [
+  "0x0000000140CF09A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4d4fe6bd0f124fc6bd54803b1e669e5564972b8ef38e758c9d8f480547e9bbd1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:14:59",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:20:48",
+   "released": "2026-12-19 21:23:35",
+   "reason": "vtable lea scheduled before the zero stores in the original; same size, every variant keeps ours",
+   "compiles": 8,
+   "distance": 1006,
+   "last_problem": "sub_0000000140CF09A0+0x6f: g_0000000141799280 is marked 0x141799280 but the original uses 0x140cf0bd3",
+   "best": true
+  }
+ ]
+}
