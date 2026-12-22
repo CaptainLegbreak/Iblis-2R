@@ -63,8 +63,8 @@ float Fader_140565450::StartFade(Fade_140565450* pFade, const FadeTimes_14056545
             return fCurrent;
         if (pFade->tTarget.fLevel == 1.0f && fDuration == fTime)
             return fCurrent;
-        pFade->fDuration = fTime;
         pFade->fStart = fLevel;
+        pFade->fDuration = fTime;
         FadeTarget_140565450 tTarget = { 1.0f, 0.0f };
         pFade->tTarget = tTarget;
     }

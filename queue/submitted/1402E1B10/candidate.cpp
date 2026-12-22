@@ -17,16 +17,17 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-extern D2DataTablesSlotStrc g_0000000141E14C40[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 
 inline Record_1402E1B10* GetRecord_1402E1B10(uint8_t nVersion, int nIndex)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return &g_0000000141E14C40[nVersion].pDataTables->pRecords1578[nIndex];
+    return &g_aDataTables[nVersion].pDataTables->pRecords1578[nIndex];
 }
 
 // 0x00000001402E1B10
 void sub_00000001402E1B10(uint8_t nVersion, int nIndex, Vec_1402E1B10* pOut)
 {
-    *pOut = GetRecord_1402E1B10(nVersion, nIndex)->tValue;
+    auto value = GetRecord_1402E1B10(nVersion, nIndex)->tValue;
+    *pOut = value;
 }

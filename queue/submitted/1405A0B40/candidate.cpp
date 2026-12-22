@@ -84,7 +84,9 @@ void sub_00000001405A0B40(Owner_1405A0B40* pThis, unsigned long long nFirst, uns
 {
     Entry_1405A0B40* pFirst = &pThis->pEntries[nFirst];
     Entry_1405A0B40* pSecond = &pThis->pEntries[nSecond];
-    Entry_1405A0B40 tSaved(*pFirst);
-    *pFirst = *pSecond;
-    *pSecond = tSaved;
+    {
+        Entry_1405A0B40 tSaved(*pFirst);
+        *pFirst = *pSecond;
+        *pSecond = tSaved;
+    }
 }

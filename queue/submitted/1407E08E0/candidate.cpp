@@ -22,7 +22,7 @@ long long sub_00000001407D9720(Stream_1407D9720* p, long long offset, long& len)
 struct Reader_1407D9910;
 long long sub_00000001407D9910(Reader_1407D9910* pReader, long long nOffset, long long nBytes);   // 0x00000001407D9910
 
-static inline long long GetUIntLength(IMkvReader* pReader, long long pos, long& len)
+static inline long long GetUIntLength(IMkvReader* pReader, const long long& pos, long& len)
 {
     return sub_00000001407D9820((IMkvReader_1407D9820*)pReader, pos, len);
 }
