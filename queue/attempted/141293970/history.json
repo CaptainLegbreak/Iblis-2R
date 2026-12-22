@@ -59,5 +59,15 @@
   "compiles": 7,
   "distance": 6,
   "last_problem": "sub_0000000141293970+0x36: google::protobuf::io::CodedInputStream::ReadTagFallback is marked 0x140a6b080 but the original uses 0x1b7fe2275"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:07:29Z",
+  "released": "2026-12-22 03:11:35Z",
+  "reason": "6 bytes: elements-before-size load order in the UTF-8 check of a repeated string; by-reference form fixes the order but moves this to rsi",
+  "compiles": 83,
+  "distance": 6,
+  "last_problem": "sub_0000000141293970: 6 byte(s) differ, first at +0xe9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48"
  }
 ]

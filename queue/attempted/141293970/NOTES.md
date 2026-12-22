@@ -27,3 +27,10 @@ First problem: sub_0000000141293970: 6 byte(s) differ, first at +0xe9: ours 63 4
 
 Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
 First problem: sub_0000000141293970+0x36: google::protobuf::io::CodedInputStream::ReadTagFallback is marked 0x140a6b080 but the original uses 0x1b7fe2275
+
+## 2r-8osc (claude), 2026-12-22 03:11:35Z
+
+protoc form, 6 bytes off: the UTF-8 check on the repeated string just read loads the elements before the size in the image
+(mov rax,[rdi+20h]; movsxd rcx,[rdi+28h]), the size first in ours. Reading both through one reference to the field
+(`const RepeatedPtrField<string>& f = field2_; f.Get(f.size() - 1)`) gives that order but swaps `this` from rdi to rsi. 40 forms tried.
+Same six bytes: 0x1412167E0, 0x1411B35F0, 0x140745690.
