@@ -1,4 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-18 20:16:46
-
-Whole source-positive table111 FetishAura, full SkillMonst2783 plus Skills1240/1259/3570 allocation/free/ApplyStateFromParams bodies and primary MonsterIds141..145/396..400/StatAttackRate68. Full5 AllocSearch, full4 Hostile bool1 and actual curseState25 retained. Literalbrace533B81diff; earlyduration snapshot78; ordinaryconstructor62; explicit real48B field publication phase8diff. Remaining solely initial MOV ECX,level vs first casterstore order (all other normalized bytes exact). Field compound staging inert8 then removed; scalarDuration class regressed25 and removed. Six bounded compiles; clean explicit scalar8source restored. No volatile/barrier/fakepadding/extrauses or flag/verifier changes. Sourcecurrent allfields assigned before Apply; no ctorclaim, no unknownbody work. Original exact pinned reference.

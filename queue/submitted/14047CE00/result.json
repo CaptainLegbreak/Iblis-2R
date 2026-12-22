@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014047CE00",
+ "target": "FetishAura",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, ApplyParams, FreeSearch"
+ ],
+ "functions_verified": [
+  "0x000000014047CE00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "42d576ff92121e861b229df64c79b6c1b49f3c0a0171ffd098cd1230388e1d89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:56:36",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 20:06:04",
+   "released": "2026-12-18 20:16:46",
+   "reason": "Full FetishAura source533B/8diff only first levelcopy/casterstore order. Real48B fieldpublication improves81\u21928; six bounded source probes, no qualifiers/barriers/fakeuses. Complete source helper deps known.",
+   "compiles": 6,
+   "distance": 8,
+   "last_problem": "FetishAura: 25 byte(s) differ, first at +0x145: ours 48 89 5c 24 38 48 89 7c / original 41 8b cf 48 89 5c 24 38",
+   "best": true
+  }
+ ]
+}
