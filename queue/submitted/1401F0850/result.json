@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401F0850",
+ "target": "sub_00000001401F0850",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EmoteWheelPanel_00000001401F0850::EmoteWheelPanel_00000001401F0850, EmoteWheelPanel_00000001401F0850::~EmoteWheelPanel_00000001401F0850"
+ ],
+ "functions_verified": [
+  "0x00000001401F0850",
+  "0x00000001415B21B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (126 bytes)",
+  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "616a32e705edf42e8aab414a1e5ffd8bff7b41a3289c40b894ddcd461b7c95e1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:23:59",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}

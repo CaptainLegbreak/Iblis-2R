@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401EF5A0",
+ "target": "sub_00000001401EF5A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UISwitcherPanel_00000001401EF5A0::UISwitcherPanel_00000001401EF5A0, UISwitcherPanel_00000001401EF5A0::~UISwitcherPanel_00000001401EF5A0"
+ ],
+ "functions_verified": [
+  "0x00000001401EF5A0",
+  "0x00000001415B2000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (284 bytes)",
+  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8c7287bf0c1975e82d498890b547bb3217ee43a5bdf29a2c52293a1107599062",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:24:01",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
