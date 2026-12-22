@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014044EF50",
+ "target": "SKILLS_SrvSt27_DragonTail",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::getObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, SKILLS_GetSkillsTxt1C4, SUNIT_GetTargetUnit, sub_0000000140292CD0, STATLIST_UnitGetStatValue"
+ ],
+ "functions_verified": [
+  "0x000000014044EF50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x30b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x331",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "341e51c94826174a9d44f610c5b97c82632df1fbe918a83fcd2a16f6989883d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:37:14",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 21:19:28",
+   "released": "2026-12-18 21:26:55",
+   "reason": "Full supported+primary with actualToHit/Stat bodies835raw821norm/native833; scalarctor and true nullablePathTarget boundaries inert3probes. ManyNV/home/boolphase bytes not raw2Bnearhit. Newlifetime evidence needed.",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "SKILLS_SrvSt27_DragonTail: ours is 835 bytes, the original is 833",
+   "best": true
+  }
+ ]
+}
