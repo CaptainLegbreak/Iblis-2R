@@ -2,11 +2,11 @@
 // bar's fraction and refreshes its two widgets; records whether input is free; then updates each visible child.
 struct ProgressBar_1401F23D0;
 void sub_0000000140674F70(ProgressBar_1401F23D0* pBar, float fFraction);   // 0x0000000140674F70
-extern int g_0000000141D68240;   // 0x0000000141D68240
-extern bool g_0000000141EDB053;   // 0x0000000141EDB053
-extern int g_0000000141ED9F30;   // 0x0000000141ED9F30
-extern bool g_0000000141EDE58A;   // 0x0000000141EDE58A
-extern int g_0000000141EFC158;   // 0x0000000141EFC158
+static int g_0000000141D68240;   // 0x0000000141D68240
+static bool g_0000000141EDB053;   // 0x0000000141EDB053
+static int g_0000000141ED9F30;   // 0x0000000141ED9F30
+static bool g_0000000141EDE58A;   // 0x0000000141EDE58A
+static int g_0000000141EFC158;   // 0x0000000141EFC158
 struct Widget_14018BB30
 {
     virtual void Slot00();
