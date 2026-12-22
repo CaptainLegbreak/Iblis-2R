@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:07:57Z",
+  "released": "2026-12-22 10:13:19Z",
+  "reason": "194 vs 196: factory like verified 0x1401A4C40 (alloc 0x1E8 from 0x141A87F18, base ctor 0x14066E350, vtable 0x141720D60, zero members, float 1.0 at 0x188). Only the zero for the qword at 0x180 differs: the original uses its own 'xor ecx, ecx' (0x168 and 0x1E0 share rax, 0x170 and 0x190..0x1DF are xmm stores). Tried memset of 16 or 24 bytes at 0x170, a 3-pointer vector init, store reorders, a long long at 0x168.",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_00000001401EC300: ours is 194 bytes, the original is 196",
+  "best": true
+ }
+]
