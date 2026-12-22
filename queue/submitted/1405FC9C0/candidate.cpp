@@ -54,8 +54,12 @@ struct Command_1405FC9C0 : Storage_1405FC9C0
 // 0x00000001405FC9C0
 void Owner_1405FC9C0::sub_00000001405FC9C0(const Vector3_1405FC9C0& tFrom)
 {
+    // non-original: a lambda around the code; the original probably inlined a helper here
+    [&]() -> void
+    {
     Vector3_1405FC9C0 tTo = sub_00000001405FC830(tFrom);
     World_1405FC700* pWorld = sub_00000001406DB100();
     Command_1405FC9C0 tCommand(Captures_1405FC9C0{ this, tFrom, tTo });
     sub_00000001406DB760(pWorld, 0xFFFFF, reinterpret_cast<Command_1405FC700*>(&tCommand), 1);
+    }();
 }
