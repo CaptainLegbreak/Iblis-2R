@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FA8F0",
+ "target": "sub_00000001407FA8F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Release_1407EFD90, NodeRef_1407EFD90::NodeRef_1407EFD90, NodeRef_1407EFD90::~NodeRef_1407EFD90, String_1407FA8F0::IsHeap, StringRef_1407FA8F0::StringRef_1407FA8F0, NodeBase_1407FA8F0::NodeBase_1407FA8F0, Node_1407FA8F0::Node_1407FA8F0"
+ ],
+ "functions_verified": [
+  "0x00000001407FA8F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dc1fb40582c56f8ff26031cf257f6d41a39443fc4702471cee8583f899432cb2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:26:41",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 2,
+ "history": []
+}
