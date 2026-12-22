@@ -10,7 +10,7 @@ void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 struct Shared_0000000140614050
 {
     virtual void Destroy(int nFlags);
-    long volatile nRefs;                    // 0x08
+    long nRefs;                    // 0x08
     int n0C;                                // 0x0C
     int nLength;                            // 0x10: the top bit says that the characters are elsewhere
     char aPad14[0xC];

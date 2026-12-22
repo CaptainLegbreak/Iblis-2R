@@ -52,8 +52,8 @@ struct SmallArray_1405C8590
 struct RefCount_1405C8590
 {
     virtual void Destroy();
-    long volatile nUses;
-    long volatile nWeaks;
+    long nUses;
+    long nWeaks;
 };
 
 struct WeakRef_1405C8590

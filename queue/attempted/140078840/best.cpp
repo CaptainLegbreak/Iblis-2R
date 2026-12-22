@@ -57,7 +57,7 @@ struct Queue_140078840
     void* p08;                              // 0x08
 };
 extern Queue_140078840* g_0000000141DEAAA8;   // 0x0000000141DEAAA8
-extern volatile bool g_0000000141E28F1A;   // 0x0000000141E28F1A
+extern bool g_0000000141E28F1A;   // 0x0000000141E28F1A
 extern long g_0000000141E4AFCC;   // 0x0000000141E4AFCC
 
 struct Lock_140078840
@@ -100,7 +100,7 @@ inline bool Ready_140078840()
 // 0x0000000140078840
 bool sub_0000000140078840(bool bQuick)
 {
-    if (bQuick && !g_0000000141E28F1A)
+    if (bQuick && !reinterpret_cast<std::atomic<bool>&>(g_0000000141E28F1A))
         return true;
     return Ready_140078840();
 }
