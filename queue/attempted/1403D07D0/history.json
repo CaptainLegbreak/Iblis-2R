@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:59:09Z",
+  "released": "2026-12-22 08:04:10Z",
+  "reason": "search loop exit is threaded in ours (original recomputes End() and compares after the loop), register naming follows; ~900 generated forms tried, see NOTES.md",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_00000001403D07D0+0xf3: sub_00000001400AD4E0 is marked 0x1400ad4e0 but the original uses 0x1854550c6. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
+  "best": true
+ }
+]
