@@ -1,0 +1,76 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401D3670",
+ "target": "sub_00000001401D3670",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Deleter_1401D3670::Deleter_1401D3670, Deleter_1401D3670::Deleter_1401D3670, Deleter_1401D3670::Deleter_1401D3670, Deleter_1401D3670::~Deleter_1401D3670, Deleter_1401D3670::Get, UnitHolder_1401D3670::UnitHolder_1401D3670, UnitHolder_1401D3670::UnitHolder_1401D3670, UnitHolder_1401D3670::UnitHolder_1401D3670, UnitHolder_1401D3670::Release, UnitHolder_1401D3670::~UnitHolder_1401D3670, IsExpansion, SetItemFlag, SetItemLevel"
+ ],
+ "functions_verified": [
+  "0x00000001401D3670",
+  "0x0000000140273BC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x27",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140273BC0"
+  },
+  {
+   "at": "+0x4d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140273BC0"
+  },
+  {
+   "at": "+0x73",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140273BC0"
+  },
+  {
+   "at": "+0x10c",
+   "callee": "0x00000001402537A0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "81644e316c32adf2d73a4564904e51225251c5148e70558e6c634fbb6f91f1ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:38:56",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-n5kt",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:53:06Z",
+   "released": "2026-12-22 12:09:56Z",
+   "reason": "Equal but for one dropped argument: 0x1402537A0 never reads its second argument (rdx) and none of its 15 callers sets it. Needs a reviewed entry for 0x1402537A0 argument 1 (from 0); then resubmit best.cpp as it stands.",
+   "compiles": 26,
+   "distance": 1002,
+   "last_problem": "sub_00000001401D3670: ours is 610 bytes, the original is 608",
+   "best": true
+  }
+ ]
+}

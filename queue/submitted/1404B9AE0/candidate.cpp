@@ -39,9 +39,11 @@ struct D2UnitStrc{int type;char gap[0x34];Path* path;};
 inline int X(D2UnitStrc* u){switch(u->type){case 2:case 4:case 5:return u->path->staticX;default:if(u->path)return u->path->x;return 0;}}
 inline int Y(D2UnitStrc* u){switch(u->type){case 2:case 4:case 5:return u->path->staticY;default:if(u->path)return u->path->y;return 0;}}
 int sub_0000000140413030(D2UnitStrc*,int,int); // 0x0000000140413030
-int STATES_CheckState(D2UnitStrc*,int); // 0x000000014029D380
+unsigned int STATES_CheckState(D2UnitStrc*,int); // 0x000000014029D380
 void OwnerPet(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,void*); // 0x00000001404B9AD0
+// iblis: differs the callback is written with the types its caller passes
 void IteratePets(D2GameStrc*,D2UnitStrc*,void(*)(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,void*),void*,bool); // 0x0000000140365260
+// iblis: differs the callback is written with the types its caller passes
 // Legacy permitted93847source includes fifth IteratePets flag; retained here rather than suppressing observed source formal.
 // Actual CLIENTS_GetUnitX/Y family from Codex Unknown_0045AE90.cpp: no Unit assert; ordinary path getters, as independently matched gameplay caller496170.
 __forceinline bool AIPET_IsInAnyState(D2UnitStrc* pUnit, const AiPetTargetSlot& tSlot)
@@ -77,7 +79,7 @@ void sub_00000001404B9AE0(D2GameStrc* pGame, D2UnitStrc* pUnit, AiPetTargetSearc
             D2UnitStrc* pOwner = pSearch->pOwner;
             D2UnitStrc* pCurrent = *tSlot.ppTarget;
             if ((!pCurrent || (pCurrent != pSearch->pSelf && pUnit != pOwner)) && tSlot.bTakesPlayers
-                && (!pCurrent || pCurrent->type == 1 || pUnit == pOwner))
+                && (!pCurrent || (*tSlot.ppTarget)->type == 1 || pUnit == pOwner))
             {
                 if (!AIPET_IsInAnyState(pUnit, tSlot))
                 {

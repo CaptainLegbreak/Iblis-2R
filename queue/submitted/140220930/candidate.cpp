@@ -1,4 +1,4 @@
-struct D2PathPointStrc
+struct PathPoint_140220930
 {
     unsigned short wOffsetX;                // 0x00
     unsigned short wPosX;                   // 0x02
@@ -6,9 +6,9 @@ struct D2PathPointStrc
     unsigned short wPosY;                   // 0x06
 };
 
-struct D2DynamicPathStrc
+struct DynamicPath_140220930
 {
-    D2PathPointStrc tGameCoords;            // 0x00
+    PathPoint_140220930 tGameCoords;            // 0x00
 };
 
 struct D2StaticPathStrc
@@ -26,7 +26,7 @@ struct D2UnitStrc
     char pad0x04[0x34];
     union
     {
-        D2DynamicPathStrc* pDynamicPath;    // 0x38
+        DynamicPath_140220930* pDynamicPath;    // 0x38
         D2StaticPathStrc* pStaticPath;      // 0x38
     };
 };
@@ -48,7 +48,10 @@ inline int UNITS_GetXPosition_140220930(D2UnitStrc* pUnit)
     case UNIT_TILE:
         return pUnit->pStaticPath->nXPos;
     default:
-        return pUnit->pDynamicPath ? pUnit->pDynamicPath->tGameCoords.wPosX : 0;
+        if (pUnit->pDynamicPath)
+            return pUnit->pDynamicPath->tGameCoords.wPosX;
+        else
+            return 0;
     }
 }
 
