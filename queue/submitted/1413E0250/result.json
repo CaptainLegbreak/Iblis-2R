@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413E0250",
+ "target": "Service_1413E0250::Service_1413E0250",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, String_140035890::~String_140035890, ServiceInfo_1413E0250::~ServiceInfo_1413E0250, Owner_1413B3150::~Owner_1413B3150, ServiceBase_1413E0250::ServiceBase_1413E0250"
+ ],
+ "functions_verified": [
+  "0x00000001413E0250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e57810476b017d162965f8e63d08150cebde4bc29432898a91b6108f85661121",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:54:53",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": []
+}
