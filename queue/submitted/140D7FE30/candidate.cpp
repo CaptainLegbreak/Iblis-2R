@@ -30,10 +30,12 @@ inline System_140D7FE30* NextSystem_140D7FE30(System_140D7FE30* pSystem)
 
 inline int FindEntry_140D7FE30(unsigned long long nHandle64, Entry_140D7FE30** ppEntry)
 {
-    unsigned int nHandle = (unsigned int)nHandle64;
-    unsigned int nSerial = static_cast<unsigned short>(nHandle64);
+    const unsigned long long& nHandle64Ref = nHandle64;
+    unsigned int nHandle = (unsigned int)nHandle64Ref;
+    unsigned int nSerial = static_cast<unsigned short>(nHandle64Ref);
     unsigned int nIndex = (nHandle >> 16) & 0xFFF;
     unsigned int nType = nHandle >> 28;
+    Entry_140D7FE30** const& ppEntryRef = ppEntry;
     if (nSerial != 0)
     {
         System_140D7FE30* pHead = (System_140D7FE30*)g_0000000141998658->pFirst;
@@ -49,7 +51,7 @@ inline int FindEntry_140D7FE30(unsigned long long nHandle64, Entry_140D7FE30** p
                 Entry_140D7FE30* pEntry = &pEntries[nIndex];
                 if (nSerial != 0xFFFF && pEntry->nHandle != nHandle)
                     return (unsigned int)((pEntry->nHandle & 0xFFFF) - nSerial) >= 2 ? 0xB : 0x24;
-                *ppEntry = pEntry;
+                *ppEntryRef = pEntry;
                 return 0;
             }
         }
