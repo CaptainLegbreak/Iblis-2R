@@ -1,0 +1,170 @@
+// Sends a request through the owner's channel: a small message on the stack (its has-bit and pointer set only when
+// pValue is given) and the reply callable, wrapped with this object into a new callable.
+#include <new>
+
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+
+union Tagged14005F1C0
+{
+    unsigned char bHeap : 1;
+    unsigned long long nValue;
+};
+void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pTo, Storage_1400781C0* pFrom);   // 0x00000001400781C0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+
+struct Handler_1411140A0
+{
+    virtual void Destroy(int nFlags);
+};
+
+struct Lambda_1411140A0;
+struct Function_1411140A0
+{
+    unsigned long long nTag;                // 0x00
+    char aStorage[32];                      // 0x08: the inline object
+
+    Function_1411140A0(Lambda_1411140A0&& t);
+    Function_1411140A0(const Function_1411140A0& tOther)
+    {
+        nTag = 1;
+        sub_00000001400781C0((Storage_1400781C0*)this, (Storage_1400781C0*)&tOther);
+    }
+    Function_1411140A0(Function_1411140A0&& tOther)
+    {
+        nTag = 1;
+        sub_000000014008F8C0(&nTag, &tOther.nTag);
+    }
+    __forceinline ~Function_1411140A0()
+    {
+        Handler_1411140A0* p = (*(const unsigned char*)&nTag & 1) ? (Handler_1411140A0*)(nTag & ~1ULL) : (Handler_1411140A0*)this;
+        if (p)
+        {
+            p->Destroy(0);
+            sub_000000014005F1C0((Tagged14005F1C0*)this);
+        }
+    }
+};
+
+struct Requester_1411140A0;
+struct Lambda_1411140A0
+{
+    Requester_1411140A0* pThis;             // 0x00
+    Function_1411140A0 tReply;              // 0x08
+};
+
+extern void* g_0000000141717548[];   // 0x0000000141717548
+extern void* g_00000001417BF490[];   // 0x00000001417BF490
+
+struct CallableBase_1411140A0
+{
+    void** pVtbl;                           // 0x00
+
+    CallableBase_1411140A0() : pVtbl(g_0000000141717548) {}
+};
+
+struct Callable_1411140A0 : CallableBase_1411140A0
+{
+    Lambda_1411140A0 tLambda;               // 0x08
+
+    Callable_1411140A0(Lambda_1411140A0&& t) : tLambda(static_cast<Lambda_1411140A0&&>(t))
+    {
+        pVtbl = g_00000001417BF490;
+    }
+};
+
+inline Function_1411140A0::Function_1411140A0(Lambda_1411140A0&& t)
+{
+    nTag = 1;
+    IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
+    void* (*pfnAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
+        (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))(*(void***)pAllocator)[1];
+    void* pMemory = pfnAlloc(pAllocator, sizeof(Callable_1411140A0), 16);
+    if (pMemory != this)
+        nTag = (unsigned long long)pMemory | 1;
+    new (pMemory) Callable_1411140A0(static_cast<Lambda_1411140A0&&>(t));
+}
+
+extern const char g_00000001417E4108[];   // 0x00000001417E4108
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
+void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
+
+struct Base_14006B5E0
+{
+    const void* pVtbl;
+    Base_14006B5E0(const void* p) : pVtbl(p) {}
+    ~Base_14006B5E0() { pVtbl = g_000000014176C5F0; }
+};
+
+struct Metadata_14006B5E0
+{
+    void* pData;                            // 0x08
+    Metadata_14006B5E0() : pData(nullptr) {}
+    ~Metadata_14006B5E0() { sub_0000000140A7CCF0(this); }
+};
+
+// The request message: a has-bit and one pointer field.
+struct Request_1411140A0 : Base_14006B5E0
+{
+    Metadata_14006B5E0 tMetadata;           // 0x08
+    unsigned int aHasBits[1];               // 0x10
+    int nCachedSize;                        // 0x14
+    void* pValue;                           // 0x18
+
+    Request_1411140A0(void* p) : Base_14006B5E0(g_00000001417E4108)
+    {
+        aHasBits[0] = 0;
+        nCachedSize = 0;
+        pValue = nullptr;
+        if (p)
+        {
+            aHasBits[0] = 1;
+            pValue = p;
+        }
+    }
+    ~Request_1411140A0() { pVtbl = g_00000001417E4108; }
+};
+
+struct Context_1411140A0
+{
+    char pad000[0x148];
+    struct Id_1411140A0* pId;               // 0x148
+};
+struct Id_1411140A0
+{
+    char pad00[0x08];
+    unsigned int nId;                       // 0x08
+};
+struct Owner_1411140A0
+{
+    char pad000[0xB8];
+    Context_1411140A0* pContext;            // 0xB8
+    char tChannel[8];                       // 0xC0
+};
+
+void sub_0000000141249950(unsigned int nId, void* pChannel, Request_1411140A0* pRequest, const Function_1411140A0* pReply);   // 0x0000000141249950
+
+struct Requester_1411140A0
+{
+    char pad00[0x08];
+    Owner_1411140A0* pOwner;                // 0x08
+
+    void Send(Function_1411140A0 tReply, void* pValue);
+};
+
+// 0x00000001411140A0
+void Requester_1411140A0::Send(Function_1411140A0 tReply, void* pValue)
+{
+    Request_1411140A0 tRequest(pValue);
+    Function_1411140A0 tCallable(Lambda_1411140A0{ this, tReply });
+    sub_0000000141249950(pOwner->pContext->pId->nId, pOwner->tChannel, &tRequest, &tCallable);
+}
