@@ -5,10 +5,12 @@ struct Compare_1401121C0
     int nArg2;                              // 0x08
     int nArg1;                              // 0x0C
 
-    bool operator()(void* pLeft, void* pRight) const
+    bool operator()(void* const& pLeft, void* const& pRight) const
     {
         int (*pfn)(void*, void*, int, int) = pfnLess;
-        return pfn(pLeft, pRight, nArg1, nArg2) != 0;
+        int n2 = nArg2;
+        int n1 = nArg1;
+        return pfn(pLeft, pRight, n1, n2) != 0;
     }
 };
 
