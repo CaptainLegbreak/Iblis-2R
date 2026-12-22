@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407C3200",
+ "target": "sub_00000001407C3200",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_1407C3200::StringView_1407C3200, StringView_1407C3200::Length"
+ ],
+ "functions_verified": [
+  "0x00000001407C3200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "157acf6792b2ac9891dda71f159f06d5fd3713494ac999efc9c08df91e04ae24",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:35:09",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:14:54Z",
+   "released": "2026-12-22 07:23:08Z",
+   "reason": "length phi: original merges strlen-or-0 in rax and stores once; ours stores imm 0 per path (299 vs 283)",
+   "compiles": 19,
+   "distance": 1005,
+   "last_problem": "sub_00000001407C3200: ours is 299 bytes, the original is 283",
+   "best": true
+  }
+ ]
+}
