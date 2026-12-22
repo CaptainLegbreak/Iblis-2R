@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014080B450",
+ "target": "sub_000000014080B450",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014080B450"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x30",
+   "callee": "0x00000001407E7F60",
+   "name": "sub_00000001407E7F60",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fa46484c97e7bf04f4a863dc3a477216c1909916e3aff5af49a487e52adad296",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:09:23",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:44:09",
+   "released": "2026-12-12 23:45:34",
+   "reason": "callee ignores its fifth parameter, so the caller skips that store (LTCG)",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "sub_000000014080B450: 1 byte(s) differ, first at +0x25: ours 20 49 c7 c0 ff ff ff ff / original 28 49 c7 c0 ff ff ff ff",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:13:13"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140087C50",
+ "target": "sub_0000000140087C50",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140087C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "ShellExecuteA": "0x00000001415DCC38"
+ },
+ "source_sha256": "553e99e9943bd0572bde7ee278b96ff220292764485cb689d6d43a32b4263f17",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:06:44",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:46:01Z",
+   "released": "2026-12-22 11:52:30Z",
+   "reason": "6 bytes: order of the two format-string loads before the cmovle; the rest is equal (ShellExecuteA in the unnamed slot)",
+   "compiles": 14,
+   "distance": 6,
+   "last_problem": "data ??_C@_0BJ@GNINEOJD@Failed?5to?5open?5file?5?$CC?$CFs?$CC@: 25 byte(s) differ, first at +0x0: ours 46 61 69 6c 65 64 20 74 / original 4f 70 65 6e 69 6e 67 20",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:13:13"
+}

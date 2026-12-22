@@ -157,6 +157,7 @@
   "0x00000001415DCB20": "GetFileSizeEx",
   "0x00000001415DCB30": "ReadFile",
   "0x00000001415DCB50": "ReadDirectoryChangesW",
+  "0x00000001415DCC38": "ShellExecuteA",
   "0x00000001415DCC40": "SHGetKnownFolderPath",
   "0x00000001415DCC48": "SHGetFolderPathW",
   "0x00000001415DCC50": "ShellExecuteW",

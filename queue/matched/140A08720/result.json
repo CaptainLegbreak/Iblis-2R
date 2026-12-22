@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A08720",
+ "target": "sub_0000000140A08720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_Stream_Pos, FT_Stream_ReadUShort, FT_Stream_Seek, FT_Stream_Skip, FT_Stream_ReadULong, ft_mem_qalloc, ft_mem_alloc, cplusplus_typeof"
+ ],
+ "functions_verified": [
+  "0x0000000140A08720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b04d2710167c21c5c5218b20604b04a94636f56c9ecdd87cf1c4cc0951e9b02b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:33:51",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:13:13"
+}
