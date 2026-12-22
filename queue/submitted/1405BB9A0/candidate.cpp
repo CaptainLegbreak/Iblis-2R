@@ -93,10 +93,15 @@ struct Backout_1405BB9A0
 // 0x00000001405BB9A0
 Record_1405BB9A0* sub_00000001405BB9A0(void* pAllocator, Record_1405BB9A0* pFirst, Record_1405BB9A0* pLast, Record_1405BB9A0* pDest)
 {
-    for (; pFirst != pLast; ++pFirst)
+    // non-original: a lambda around the body; its copies give the parameters the original's registers
+    return [&, pFirst, pLast, pDest]() mutable -> Record_1405BB9A0*
     {
-        new (pDest) Record_1405BB9A0(static_cast<Record_1405BB9A0&&>(*pFirst));
-        ++pDest;
-    }
-    return pDest;
+        auto& pLast2 = pLast;
+        for (; pFirst != pLast2; ++pFirst)
+        {
+            new (pDest) Record_1405BB9A0(static_cast<Record_1405BB9A0&&>(*pFirst));
+            ++pDest;
+        }
+        return pDest;
+    }();
 }

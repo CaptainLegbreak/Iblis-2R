@@ -69,8 +69,13 @@ __forceinline void MoveBound_140854AD0(Bound_140854AD0* pTo, Bound_140854AD0* pF
 // 0x0000000140854AD0
 Event140854AD0* sub_0000000140854AD0(Event140854AD0* pEvent, Bound_140854AD0* pSource)
 {
-    pEvent->pVTable = g_0000000141717548;
-    MoveBound_140854AD0(&pEvent->tBound, pSource);
-    pEvent->pVTable = g_0000000141759710;
-    return pEvent;
+    // non-original: a lambda around the body; its copies give the parameters the original's registers
+    return [&, pSource]() mutable -> Event140854AD0*
+    {
+        auto& pSource2 = pSource;
+        pEvent->pVTable = g_0000000141717548;
+        MoveBound_140854AD0(&pEvent->tBound, pSource2);
+        pEvent->pVTable = g_0000000141759710;
+        return pEvent;
+    }();
 }

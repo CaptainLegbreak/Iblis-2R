@@ -55,11 +55,15 @@ WideString_141399D10 sub_000000014132C130(const String_141399D10& tString); // 0
 bool sub_0000000141399D10(const Path_141399D10* pPath)
 {
     WideString_141399D10 tWide = sub_000000014132C130(sub_0000000141399A50(pPath));
-    DWORD nAttributes = GetFileAttributesW(tWide.pData);
-    bool bDirectory;
-    if (nAttributes == INVALID_FILE_ATTRIBUTES)
-        bDirectory = false;
-    else
-        bDirectory = (nAttributes >> 4) & 1;
-    return bDirectory;
+    // non-original: a lambda around the rest; its copies give the values the original's registers
+    return [&]() mutable -> bool
+    {
+            DWORD nAttributes = GetFileAttributesW(tWide.pData);
+            bool bDirectory;
+            if (nAttributes == INVALID_FILE_ATTRIBUTES)
+                bDirectory = false;
+            else
+                bDirectory = (nAttributes >> 4) & 1;
+            return bDirectory;
+    }();
 }

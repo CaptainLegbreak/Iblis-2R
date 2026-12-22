@@ -5,6 +5,7 @@ struct Member_1401B03A0
 };
 
 void sub_00000001401B0520(Member_1401B03A0* pThis, Member_1401B03A0* pOther);   // 0x00000001401B0520
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Point_1406FC270
 {
@@ -34,7 +35,12 @@ struct Element_1406FC270
 Element_1406FC270* sub_00000001406FC270(void* pContext, Element_1406FC270* pFirst, Element_1406FC270* pLast,
                                         Element_1406FC270* pDest)
 {
-    for (; pFirst != pLast; ++pDest, ++pFirst)
-        *pDest = *pFirst;
-    return pDest;
+    // non-original: a lambda around the body; its copies give the parameters the original's registers
+    return [&, pFirst, pLast, pDest]() mutable -> Element_1406FC270*
+    {
+        auto& pLast2 = pLast;
+        for (; pFirst != pLast2; ++pDest, ++pFirst)
+            *pDest = *pFirst;
+        return pDest;
+    }();
 }

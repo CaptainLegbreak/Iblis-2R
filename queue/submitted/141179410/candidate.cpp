@@ -225,24 +225,28 @@ void Message_0000000141179410::MergeFrom(const Message_0000000141179410& from)
     ((RepeatedPtrField_14118DB90*)&f_20)->MergeFrom(*(const RepeatedPtrField_14118DB90*)&from.f_20);
     ((RepeatedPtrField_14118DB90*)&f_38)->MergeFrom(*(const RepeatedPtrField_14118DB90*)&from.f_38);
     f_58.MergeFrom(from.f_58);
-    if (from.has_bits[0] & 0xFFu)
+    // non-original: a lambda around the rest; its copies give the values the original's registers
+    [&]() mutable
     {
-        if (from.has_18())
-        {
-            set_18(from.f_18);
-        }
-        if (from.has_1C())
-        {
-            set_1C(from.f_1C);
-        }
-        if (from.has_50())
-        {
-            set_50(from.f_50);
-        }
-        if (from.has_54())
-        {
-            set_54(from.f_54);
-        }
-    }
-    sub_0000000140A7CDE0(&internal_metadata, &from.internal_metadata);
+            if (from.has_bits[0] & 0xFFu)
+            {
+                if (from.has_18())
+                {
+                    set_18(from.f_18);
+                }
+                if (from.has_1C())
+                {
+                    set_1C(from.f_1C);
+                }
+                if (from.has_50())
+                {
+                    set_50(from.f_50);
+                }
+                if (from.has_54())
+                {
+                    set_54(from.f_54);
+                }
+            }
+            sub_0000000140A7CDE0(&internal_metadata, &from.internal_metadata);
+    }();
 }
