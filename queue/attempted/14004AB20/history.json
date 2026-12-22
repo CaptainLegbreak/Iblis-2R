@@ -20,5 +20,15 @@
   "distance": 26,
   "last_problem": "sub_000000014004AB20: ours is 180 bytes, the original is 184",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:08:59Z",
+  "released": "2026-12-22 09:13:45Z",
+  "reason": "recompiled the best once (2r-6yyw): register or frame choice left as noted; no store-order fix applies",
+  "compiles": 1,
+  "distance": 26,
+  "last_problem": "sub_000000014004AB20: 26 byte(s) differ, first at +0x6: ours 98 00 00 00 48 8b 05 00 / original a8 00 00 00 48 8b 05 47"
  }
 ]
