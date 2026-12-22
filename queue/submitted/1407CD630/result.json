@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407CD630",
+ "target": "Buffer_1407CD630::Write",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_1407CD630::Enter, Lock_1407CD630::Leave, ScopedLock_1407CD630::ScopedLock_1407CD630, ScopedLock_1407CD630::~ScopedLock_1407CD630, Bytes_1407CD630::begin, Bytes_1407CD630::end, Bytes_1407CD630::erase, Bytes_1407CD630::resize"
+ ],
+ "functions_verified": [
+  "0x00000001407CD630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a7c86f2df701f601f1dac7f91e21a22628c702afcfe1d8db16da8f7ea7f4ced2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:57:34",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-21 06:16:05Z",
+   "released": "2026-12-21 14:25:49Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
