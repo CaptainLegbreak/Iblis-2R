@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:44:25Z",
+  "released": "2026-12-22 03:50:42Z",
+  "reason": "job-system shutdown (wake workers via SRW lock + condition variable, join/close each 0x18-byte thread slot with a volatile handle and a pause spin, free the queue via 1407C1C10 and the 1B0 allocation): not attempted in depth, thread-slot type unknown",
+  "compiles": 1,
+  "distance": 1311,
+  "last_problem": "sub_000000014005E9B0: ours is 3 bytes, the original is 314",
+  "best": true
+ }
+]
