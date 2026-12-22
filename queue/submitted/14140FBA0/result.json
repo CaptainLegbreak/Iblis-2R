@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014140FBA0",
+ "target": "protobuf_AddDesc_14140FBA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Constructed_141410650::operator new, Constructed_141410B40::operator new, Object_141411B60::operator new, LiteString_14140FBA0::LiteString_14140FBA0, Object1_14140FBA0::Object1_14140FBA0, Object1_14140FBA0::operator new, Object4_14140FBA0::Object4_14140FBA0, Object4_14140FBA0::operator new, Object5_14140FBA0::Object5_14140FBA0, Object5_14140FBA0::operator new, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014140FBA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "87c551762793af5c3cd45c183c90c5aba7143038ace687466966da9f2a654b98",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:32:19",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
