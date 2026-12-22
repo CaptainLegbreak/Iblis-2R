@@ -4,7 +4,7 @@ extern "C" __m128i _mm_cmpeq_epi8(__m128i a, __m128i b);
 extern "C" int _mm_movemask_epi8(__m128i a);
 extern "C" unsigned char _BitScanForward(unsigned long* pIndex, unsigned long nMask);
 #pragma intrinsic(_BitScanForward)
-extern "C" int strncmp(const char* szLeft, const char* szRight, unsigned long long nCount);
+int sub_000000014157A8FC(const char* szString1, const char* szString2, unsigned long long nCount);   // 0x000000014157A8FC
 
 const char* sub_00000001407F4750(const char* pText, const char* pEnd, int* pValue);   // 0x00000001407F4750
 void sub_0000000140806260(unsigned int* pFlags, void* p2, ...);   // 0x0000000140806260
@@ -31,16 +31,16 @@ inline unsigned int SseStrlen_140817BB0(const char* szText)
 }
 
 // Reads a bool from the first nLength characters: "false", "true", or a number 0 or 1 followed by ')'.
-// Returns how many characters it used; on anything else it reports the expression, sets true and returns 0.
+// Returns how many characters it used; 0 when there is no number and ')'; another number is reported and sets true.
 // 0x0000000140817BB0
 int sub_0000000140817BB0(const char* szText, unsigned int nLength, bool* pValue, unsigned int* pFlags)
 {
-    if (nLength >= 5 && !strncmp(szText, "false", 5))
+    if (nLength >= 5 && !sub_000000014157A8FC(szText, "false", 5))
     {
         *pValue = false;
         return 5;
     }
-    if (nLength >= 4 && !strncmp(szText, "true", 4))
+    if (nLength >= 4 && !sub_000000014157A8FC(szText, "true", 4))
     {
         *pValue = true;
         return 4;
@@ -57,18 +57,17 @@ int sub_0000000140817BB0(const char* szText, unsigned int nLength, bool* pValue,
     }
     int nValue = 0;
     const char* pStop = sub_00000001407F4750(szText, szEnd, &nValue);
-    if (pStop && *pStop == ')')
+    if (!pStop || *pStop != ')')
+        return 0;
+    if (nValue == 0)
     {
-        if (nValue == 0)
-        {
-            *pValue = nValue != 0;
-            return (int)(pStop - szText) + 1;
-        }
-        if (nValue == 1)
-        {
-            *pValue = nValue != 0;
-            return (int)(pStop - szText) + 1;
-        }
+        *pValue = nValue != 0;
+        return (int)(pStop - szText) + 1;
+    }
+    if (nValue == 1)
+    {
+        *pValue = nValue != 0;
+        return (int)(pStop - szText) + 1;
     }
     sub_0000000140806260(pFlags, (void*)"unexpected expression: \"%s\", expecting [bool]", szText);
     *pValue = true;
