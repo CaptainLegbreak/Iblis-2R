@@ -11,48 +11,54 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Entry_14008AA90
+struct Entry_1400E3DF0
 {
     unsigned long long n00;                 // 0x00
     unsigned long long n08;                 // 0x08
 };
 
 // Where new elements go: [pFirst, pAssign) holds old elements to assign over, [pAssign, pLast) is raw memory.
-struct Gap_14008AA90
+struct Gap_1400E3DF0
 {
-    Entry_14008AA90* pFirst;                        // 0x00
-    Entry_14008AA90* pAssign;                       // 0x08
-    Entry_14008AA90* pLast;                         // 0x10
+    Entry_1400E3DF0* pFirst;                        // 0x00
+    Entry_1400E3DF0* pAssign;                       // 0x08
+    Entry_1400E3DF0* pLast;                         // 0x10
 };
 
-struct Vector_14008AA90
+static __forceinline const unsigned long long& BlzMax(const unsigned long long& a, const unsigned long long& b)
 {
-    Entry_14008AA90* pData;                         // 0x00
+    return b >= a ? b : a;
+}
+
+struct Vector_1400E3DF0
+{
+    Entry_1400E3DF0* pData;                         // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
 
-    static __forceinline Entry_14008AA90* CopyRange(const Entry_14008AA90* p, const Entry_14008AA90* pEnd, Entry_14008AA90* pTo)
+    static __forceinline Entry_1400E3DF0* CopyRange(const Entry_1400E3DF0* p, const Entry_1400E3DF0* pEnd, Entry_1400E3DF0* pTo)
     {
         for (; p != pEnd; ++pTo, ++p)
-            new (pTo) Entry_14008AA90(*p);
+            new (pTo) Entry_1400E3DF0(*p);
         return pTo;
     }
-    static __forceinline void MoveBackward(const Entry_14008AA90* pFirst, const Entry_14008AA90* pLast, Entry_14008AA90* pTo)
+    static __forceinline void MoveBackward(const Entry_1400E3DF0* pFirst, const Entry_1400E3DF0* pLast, Entry_1400E3DF0* pTo)
     {
         while (pLast != pFirst)
             *--pTo = *--pLast;
     }
-    Gap_14008AA90 InsertGap(Entry_14008AA90* pPosition, unsigned long long n);
+    Gap_1400E3DF0 InsertGap(Entry_1400E3DF0* pPosition);
 };
 
-// Makes room for n elements at a position, growing the array when it is full.
-// 0x000000014008AA90
-__declspec(noinline) Gap_14008AA90 Vector_14008AA90::InsertGap(Entry_14008AA90* pPosition, unsigned long long n)
+// Makes room for one element at a position, growing the array when it is full.
+// 0x00000001400E3DF0
+Gap_1400E3DF0 Vector_1400E3DF0::InsertGap(Entry_1400E3DF0* pPosition)
 {
-    Gap_14008AA90 tGap;
-    unsigned long long nIndex = pPosition - pData;
+    unsigned long long n = 1;                       // every caller passes 1: LTCG made the count a constant
+    Gap_1400E3DF0 tGap;
     unsigned long long nOldSize = nSize;
+    unsigned long long nIndex = pPosition - pData;
     nSize += n;
     unsigned long long nNew = nSize;
     if (nNew <= nCapacity)
@@ -75,13 +81,16 @@ __declspec(noinline) Gap_14008AA90 Vector_14008AA90::InsertGap(Entry_14008AA90* 
     }
     else
     {
+        // Half as much again, or what is asked for if that is more.
+        unsigned long long& nWanted = nNew;
         unsigned long long nGrown = nCapacity + (nCapacity >> 1);
-        const unsigned long long& nMax = nGrown >= nNew ? nGrown : nNew;
-        nNew = nMax;
-        nCapacity = nNew;
-        Entry_14008AA90* pNew = (Entry_14008AA90*)sub_0000000140BB4BD0()->Allocate(nNew * sizeof(Entry_14008AA90), 0x10);
-        Entry_14008AA90* pFirst = CopyRange(pData, pPosition, pNew);
-        CopyRange(pPosition, pData + nOldSize, pFirst + n);
+        unsigned long long nCap = nWanted;
+        nCap = BlzMax(nCap, nGrown);
+        nCapacity = nCap;
+        Entry_1400E3DF0* pNew = (Entry_1400E3DF0*)sub_0000000140BB4BD0()->Allocate(nCap * sizeof(Entry_1400E3DF0), 0x10);
+        Entry_1400E3DF0* pFirst = CopyRange(pData, pPosition, pNew);
+        Entry_1400E3DF0* pAfter = pFirst + n;
+        CopyRange(pPosition, pData + nOldSize, pAfter);
         if (!bNotOwned)
         {
             void* pMemory = pData;
@@ -91,14 +100,7 @@ __declspec(noinline) Gap_14008AA90 Vector_14008AA90::InsertGap(Entry_14008AA90* 
         bNotOwned = 0;
         tGap.pFirst = pFirst;
         tGap.pAssign = pFirst;
-        tGap.pLast = pFirst + n;
+        tGap.pLast = pAfter;
     }
     return tGap;
-}
-
-// The callers all insert one element, which link-time code generation put in for n.
-void Insert_14008AA90(Vector_14008AA90* pVector, Entry_14008AA90* pPosition, const Entry_14008AA90& tValue)
-{
-    Gap_14008AA90 tGap = pVector->InsertGap(pPosition, 1);
-    *tGap.pFirst = tValue;
 }
