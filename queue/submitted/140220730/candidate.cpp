@@ -1,3 +1,4 @@
+// iblis: std:c++17
 struct Owner_140220730
 {
     virtual void Slot0();
@@ -20,7 +21,8 @@ struct Owner_140220730
     virtual bool IsValid(long long nHandle);
 };
 
-void sub_00000001402203A0(Owner_140220730* pOwner, long long* pHandle);   // 0x00000001402203A0
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) void sub_00000001402203A0(Owner_140220730* pOwner, long long* pHandle);   // 0x00000001402203A0
 
 // 0x0000000140220730
 long long* sub_0000000140220730(Owner_140220730* pOwner, long long* pResult)
