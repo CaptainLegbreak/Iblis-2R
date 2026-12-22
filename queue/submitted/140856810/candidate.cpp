@@ -1,3 +1,7 @@
+extern "C" long _InterlockedDecrement(long volatile*);
+#pragma intrinsic(_InterlockedDecrement)
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
@@ -14,18 +18,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // The inlined operator delete: installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct Object_00000001409A2FA0;
@@ -44,6 +48,18 @@ public:
     virtual void Destroy();
     virtual void DeleteThis();
 
+    void Release()
+    {
+        if (_InterlockedExchangeAdd(&nUses, -1) - 1 == 0)
+        {
+            Destroy();
+            long n = _InterlockedExchangeAdd(&nWeaks, -1);
+            n -= 1;
+            if (!n)
+                DeleteThis();
+        }
+    }
+
     long volatile nUses;    // 0x08
     long volatile nWeaks;   // 0x0C
 };
@@ -55,14 +71,9 @@ struct SharedRef_140856810
 
     ~SharedRef_140856810()
     {
-        if (pRefCount && _InterlockedExchangeAdd(&pRefCount->nUses, -1) == 1)
-        {
-            RefCount_000000014006C010* pCount = pRefCount;
-            pCount->Destroy();
-            long nWeaks = _InterlockedExchangeAdd(&pCount->nWeaks, -1);
-            if (nWeaks - 1 == 0)
-                pRefCount->DeleteThis();
-        }
+        RefCount_000000014006C010* pCount = pRefCount;
+        if (pCount)
+            pCount->Release();
     }
 };
 
@@ -109,4 +120,5 @@ struct Object_140856810
 Object_140856810::~Object_140856810()
 {
     pVtbl = g_0000000141759A20;
+    _ReadWriteBarrier();
 }
