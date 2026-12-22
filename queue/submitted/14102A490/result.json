@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014102A490",
+ "target": "sub_000000014102A490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release_14102A490"
+ ],
+ "functions_verified": [
+  "0x000000014102A490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rdi home +0x10 -> +0x18; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "c872e02660f938a5363e620559524cede428982c6db190e1869255211012f585",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:33:27",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 13:12:14",
+   "released": "2026-12-14 13:17:18",
+   "reason": "register allocation: size negated in a copy and reloaded, same as 140F54A60",
+   "compiles": 7,
+   "distance": 38,
+   "last_problem": "sub_000000014102A490: 38 byte(s) differ, first at +0x9: ours f7 d8 48 63 f0 79 6f 48 / original 41 f7 d8 49 63 f0 79 6e",
+   "best": true
+  }
+ ]
+}
