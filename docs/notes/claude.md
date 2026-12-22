@@ -627,3 +627,9 @@ the register up, and submit.py refuses the match.
 - **A byte reverse the compiler seems to unroll by two** is written two bytes a pass (`for (i = 0; i < 0x20; i += 2, p += 2) { p[0] = q[0x1F - i]; p[1] = q[0x1E - i]; }`,
   0x1414D06E0).
 - **`while (i < n) { ...; ++i; if (!(i < n)) return r; }`** also keeps `lea rcx,[rbx*4]` with several `[base+rcx]` reads instead of one pointer per array (0x140A09AA0).
+- **A loop that isn't rotated because its test has branches of its own.** Put the test in an inline `bool` function that returns early:
+  a climb `while (!IsTop(p)) p = p->pParent;` with `return !p->pParent || p->pParent->pParent == p;` (0x140823C20), and a spin
+  `while (!TryAcquire(p, n))` with `if (cmpxchg(...) == 0) return true; return false;` (0x140B2C8B0, 0x140B3EC70; the one-line
+  `return cmpxchg(...) == 0;` is rotated). `std::atomic::compare_exchange_strong` has this shape by itself.
+- `long volatile` count with `_InterlockedExchangeAdd(&n, 1)` for the add but `std::atomic<int>` `n-- == 1` for the release: only
+  the frame's save slots change (0x140B3EC70).
