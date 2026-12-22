@@ -10,3 +10,12 @@ best.cpp is 468 bytes, same size; 19 lines differ:
 - scheduling of the aBuffers store and the count reload around `add rbx, 0x18` (retail: slot load, r11d copy, store, add, reload).
 
 Fixed on the way: `nLast + 1 == slot` operand order; swap order `n = nSpare; nSpare = 0; nPending = n`; `nLast = slot; nStart = nLast` gives retail's edx->r11d copy and the right size.
+
+## 2r-uct3 (claude), 2026-12-22 19:57:29Z
+
+Bulk insert into a sorted id table (24-byte entries, a presence bit per entry).
+
+- Everything is right but `cmp qword ptr [rbx], rbp`, twice, where ours has `cmp qword ptr [rbx], rdx` with rdx the zero just made for setne.
+  The profile build (tools/pgodiag.py) also takes rdx, so this one is a source question, not a layout question.
+- Tried: comparing against a local null, a null member of another type, `!= nullptr` in the entry's own operator bool, the flag built with
+  `? 1 : 0` / shift of a bool / unsigned long long cast, conditional empty barriers, 1500 automut variants.

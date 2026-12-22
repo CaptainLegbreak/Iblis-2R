@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 // Flushes the queued vertex-buffer bindings: records each in the slot table and its bit in the bound mask, hands
 // each run of consecutive slots to the command list in one call, then recomputes the bound range and swaps the queue.
 extern "C" unsigned char _BitScanForward64(unsigned long* pIndex, unsigned long long nMask);
@@ -63,16 +65,19 @@ void sub_0000000140A4AF50(Binder_140A4AF50* pThis, CommandList_140A4AF50* pList)
     while (pBinding != pThis->pPending + pThis->nPending)
     {
         Record_140A4AF50(pThis, pBinding);
-        aBuffers[0] = pBinding->tState.pBuffer;
+        unsigned nCount = 1;
+        void* p = pBinding->tState.pBuffer;
+        _ReadWriteBarrier();
         unsigned nLast = pBinding->nSlot;
         unsigned nStart = nLast;
-        unsigned nCount = 1;
+        _ReadWriteBarrier();
+        aBuffers[0] = p;
         ++pBinding;
         while (pBinding != pThis->pPending + pThis->nPending && nLast + 1 == pBinding->nSlot)
         {
             Record_140A4AF50(pThis, pBinding);
-            aBuffers[nCount++] = pBinding->tState.pBuffer;
             nLast = pBinding->nSlot;
+            aBuffers[nCount++] = pBinding->tState.pBuffer;
             ++pBinding;
         }
         pList->pVtbl->SetBuffers(pList, nStart, nCount, aBuffers, nullptr);
