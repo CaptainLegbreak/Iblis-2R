@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 07:16:16Z",
   "reason": "std::exception deleting destructor; needs the real <exception> class (see 0x140B18DF0), set aside"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 09:19:26Z",
+  "reason": "not attempted by 2r-6yyw: register-choice or dropped-argument blocker as noted"
  }
 ]
