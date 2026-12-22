@@ -1,5 +1,7 @@
 // 0x0000000140C1D290  lane 2r-djd1
 // Copy assignment of a small settings record whose last member is an optional integer.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct OptionalInt_140C1D290
 {
     int nValue;      // +0x0C in the record
@@ -20,6 +22,8 @@ struct Record_140C1D290
 Record_140C1D290& Record_140C1D290::operator=(const Record_140C1D290& other)
 {
     nId = other.nId;
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     bFirst = other.bFirst;
     bSecond = other.bSecond;
     struct { OptionalInt_140C1D290 t; long long nPad; } tWide;

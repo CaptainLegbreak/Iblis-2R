@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Pos_1403263E0
 {
     long long nOffset;
@@ -40,6 +42,8 @@ Pos_1403263E0 StringBuf_1403263E0::seekoff(long long nOffset, int nWay, int nMod
     {
         pText[nWritten] = 0;
         nTextSize = nWritten;
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     }
 
     Pos_1403263E0 tPosition;
