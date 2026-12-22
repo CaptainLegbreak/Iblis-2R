@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 11:13:59Z",
+  "reason": "file-pattern match with '*.' prefix, memcmp and tolower loops over a small-buffer string temp; needs the string type's inline helpers"
+ }
+]
