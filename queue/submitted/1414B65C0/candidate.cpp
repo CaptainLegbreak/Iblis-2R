@@ -3,7 +3,8 @@
 #include <intrin.h>
 extern "C" int __cdecl memcmp(const void* pA, const void* pB, unsigned long long nSize);
 #pragma intrinsic(memcmp)
-void sub_000000014157AA04(void* pMemory);   // 0x000000014157AA04
+extern "C" void free(void* pMemory);   // 0x000000014157AA04
+// iblis: differs the block is passed here
 
 struct Bytes_1414B65C0
 {
@@ -17,10 +18,11 @@ struct SecureBytes_1414B65C0 : Bytes_1414B65C0
 {
     ~SecureBytes_1414B65C0()
     {
-        if (pBegin)
+        unsigned char* p = pBegin;
+        if (p)
         {
-            __stosb(pBegin, 0, pCapacity - pBegin);
-            sub_000000014157AA04(pBegin);
+            __stosb(p, 0, pCapacity - p);
+            free(p);
             pBegin = nullptr;
             pEnd = nullptr;
             pCapacity = nullptr;
@@ -28,6 +30,7 @@ struct SecureBytes_1414B65C0 : Bytes_1414B65C0
     }
 };
 SecureBytes_1414B65C0 sub_00000001414B5900(const Bytes_1414B65C0* pInput, void* pContext, const unsigned char* pKey, unsigned long long nKeySize);   // 0x00000001414B5900
+// iblis: differs it returns a byte vector that wipes itself
 
 struct Key_1414B65C0
 {
@@ -38,11 +41,24 @@ struct Key_1414B65C0
     unsigned char* pKeyEnd;                 // 0x38
 };
 
+inline bool Equal_1414B65C0(const Bytes_1414B65C0& a, const Bytes_1414B65C0& b)
+{
+    const unsigned char* pB = b.pBegin;
+    return a.size() == b.size() && memcmp(a.pBegin, pB, a.size()) == 0;
+}
+
+// Built without unwind semantics (no eh line): the try block is there, the temporary has no state of its own.
 // 0x00000001414B65C0
 bool sub_00000001414B65C0(const Key_1414B65C0* pKey, const Bytes_1414B65C0* pExpected, const Bytes_1414B65C0* pInput, void* pContext)
 {
     if (pKey->nInputSize && pInput->size() != pKey->nInputSize)
         return false;
-    SecureBytes_1414B65C0 tTag = sub_00000001414B5900(pInput, pContext, pKey->pKeyBegin, pKey->pKeyEnd - pKey->pKeyBegin);
-    return pExpected->size() == tTag.size() && memcmp(pExpected->pBegin, tTag.pBegin, pExpected->size()) == 0;
+    try
+    {
+        return Equal_1414B65C0(*pExpected, sub_00000001414B5900(pInput, pContext, pKey->pKeyBegin, pKey->pKeyEnd - pKey->pKeyBegin));
+    }
+    catch (...)
+    {
+        return false;
+    }
 }
