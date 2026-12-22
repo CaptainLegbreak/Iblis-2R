@@ -3507,3 +3507,14 @@ About 55 open functions of the storage library (0x140B19000 to 0x140B2C000) have
 - 0x140B1BF20 (handle to object, under the global lock) is matched; its callers read the result straight from the stack because they know its body, so put that body into the unit as a `static __declspec(noinline)` function.
 
 For the owner of the judge, two gaps seen on the way: (1) when match.py removes a dropped argument's setup, or moves a static's initialiser inline, it does not move the offsets in `$ip2state$`, so 0x140B19B40 and 0x140B2B9C0 stay DIFF although their code is equal; (2) pgo.py takes the exception `nop` behind a call for loop padding when a forward jump lands right after it (0x140B2B9C0).
+
+## Locals in the frame while the parameters' home slots stay empty: a dead buffer
+- **Ours puts locals in the homes of rcx and rdx (`sub rsp, 20h`), the original keeps them in the frame (`sub rsp, 30h`) and leaves those homes empty**, everything else equal:
+  the original had a local buffer that the optimizer dropped, and with a buffer in the function the compiler keeps the homes of pointer parameters free and puts the
+  locals in the frame, though no stack cookie is left. `char aBuffer[16]; aBuffer[0] = 0;` at the top (labelled non-original) does the same (0x14111D060; try it on every
+  release that says "only stack placement").
+- **A saved register in a home slot in the original, in the frame in ours, in a function with a stack cookie**: the compiler keeps a parameter's home free when a value
+  loaded through the parameter reaches a call. Reading it into an iterator class that has a constructor (`Iterator(T** p) : pp(p) {}`; an aggregate `Iterator{ p }` does
+  not do it) frees the home (0x14111F760). The same class, instead of a plain `T**`, also gives the loop its registers.
+- **A reverse walk over two strings**: keep the end pointers and read `[-1]`; one of them in a one-member struct decides the registers (0x14116F5D0).
+- **`tMap = owner->tThird` as a reference before the loop** instead of a pointer to the owner puts node and value in one register (0x14111D060).
