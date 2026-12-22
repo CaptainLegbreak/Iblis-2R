@@ -1,3 +1,4 @@
+// Source by chat 2r-cl07 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 typedef struct _iobuf FILE;
 extern "C" int __cdecl fclose(FILE* pFile);
 extern "C" int __cdecl fopen_s(FILE** ppFile, const wchar_t* pPath, const wchar_t* pMode);   // 0x0000000141582420

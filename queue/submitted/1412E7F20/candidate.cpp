@@ -1,3 +1,4 @@
+// Source by chat 2r-w2zu (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // sljit 0.9x executable allocator's sljit_free_exec (sljitExecAllocator.c, BSD licence), Windows build: returns a JIT
 // code block to the free list, merges it with free neighbours, and releases a whole chunk with VirtualFree when enough
 // free space remains. The allocator lock is a lazily created mutex.

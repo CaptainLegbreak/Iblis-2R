@@ -1,3 +1,4 @@
+// Source by chat 2r-cl08 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 struct D2FileTimeStrc { unsigned int dwLowDateTime, dwHighDateTime; };
 union D2LargeTimeStrc { struct { unsigned int dwLow, dwHigh; }; unsigned long long qwValue; };
 typedef void (*D2GetSystemTimeFn)(D2FileTimeStrc*);

@@ -1,3 +1,4 @@
+// Source by chat 2r-8osc (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // A protobuf 2.6 lite message's MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted from the tags, readers
 // and accessors the original uses).
 #include "google/protobuf/io/coded_stream.h"
