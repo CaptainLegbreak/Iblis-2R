@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140673ED0",
+ "target": "List_140673ED0::sub_0000000140673ED0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Call_140673ED0"
+ ],
+ "functions_verified": [
+  "0x0000000140673ED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b28d32cd6ea03f8d61c45547709535e49d66597898ae4dafe150198361f24473",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:43:07",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:58:28Z",
+   "released": "2026-12-22 10:05:38Z",
+   "reason": "5 bytes, stack slots only. Twin of 0x140674110 (rows instead of columns: count at +4, index 0x548, row 0x544, selection at 0x368); same remaining problem and same notes (see queue/attempted/140674110/NOTES.md).",
+   "compiles": 3,
+   "distance": 5,
+   "last_problem": "List_140673ED0::sub_0000000140673ED0: 5 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 30 48 8b / original 20 57 48 83 ec 30 48 8b",
+   "best": true
+  },
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 11:24:26",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
