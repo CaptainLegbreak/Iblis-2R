@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415365D0",
+ "target": "sub_00000001415365D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415365D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "45745281d6e3007845d8fcd9a1cda7d122e7a6a2742053aa292a05acf0ae547c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:29:03",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 21:27:05",
+   "released": "2026-12-12 21:31:59",
+   "reason": "original keeps a real call + nop before the epilogue (no tail jmp to vslot 0x10) and loads rcx/rax before rdx; every shape tried tail-calls (50 vs 45 bytes); see notes",
+   "compiles": 8,
+   "distance": 1005,
+   "last_problem": "Handle_1415365D0::Release: ours is 50 bytes, the original is 45",
+   "best": true
+  }
+ ]
+}
