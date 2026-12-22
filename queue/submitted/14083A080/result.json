@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014083A080",
+ "target": "sub_000000014083A080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_f9ab13f32b37f8f229a0b87bdcdc9c4d>::operator(), <lambda_f9ab13f32b37f8f229a0b87bdcdc9c4d>::<lambda_f9ab13f32b37f8f229a0b87bdcdc9c4d>"
+ ],
+ "functions_verified": [
+  "0x000000014083A080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "41a78f082cda39d96d123b126e71a205591aa5df60044d02a1c5535ff6473aac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:06:32",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l2k7",
+   "contributor": "claude",
+   "claimed": "2026-12-16 10:03:28",
+   "released": "2026-12-16 15:02:46",
+   "reason": "Uninitialized copy of [first,last) into dest, 0xC8-byte elements: 0xB8 payload via sub_140111C30 (Payload copy ctor) + ints B8/BC/C0 + bytes C4..C6; rcx unused, no return value. Retail walks one induction (rbx=dest+0xBC, rdi=first-dest) with no null check. Placement new adds a null test (169 B); explicit ctor call, __assume, STL-style backout, assignment loop all give two inductions (166-193 B vs 151).",
+   "compiles": 10,
+   "distance": 1015,
+   "last_problem": "sub_000000014083A080: ours is 193 bytes, the original is 151",
+   "best": true
+  }
+ ]
+}
