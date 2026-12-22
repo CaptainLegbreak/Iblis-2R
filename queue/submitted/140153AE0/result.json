@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140153AE0",
+ "target": "sub_0000000140153AE0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140153AE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "69e69ad75fc712fb95fdd362f217ccff2c330d161c655ee7f361cab85fd05856",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:59:51",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 09:22:14",
+   "released": "2026-12-13 09:26:42",
+   "reason": "only the conditional zero store of g_141F58EE8 differs: ours if-converts to cmov (or with volatile stores an imm 0); original branches and stores a zeroed rcx. Probably PGO. See NOTES.",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "sub_0000000140153AE0: ours is 106 bytes, the original is 99",
+   "best": true
+  }
+ ]
+}
