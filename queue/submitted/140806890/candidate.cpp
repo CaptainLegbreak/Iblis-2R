@@ -1,0 +1,130 @@
+// iblis: std:c++17
+#include <atomic>
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
+void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+// iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
+
+// The characters of a shared text, after their count and length. The count is a std::atomic<int>: the original changes it
+// with lock inc [p+8] and lock xadd [p+8].
+struct Shared_0000000140614050
+{
+    virtual void Destroy(int nFlags);
+    long volatile nRefs;                    // 0x08
+    int n0C;                                // 0x0C
+    int nLength;                            // 0x10: the top bit says that the characters are elsewhere
+    char aPad14[0xC];
+    char aText[8];                          // 0x20: the characters, or the address of them
+
+    __forceinline const char* Data() const
+    {
+        const char* sz = aText;
+        if (nLength >= 0)
+            return sz;
+        return *(const char* const*)sz;
+    }
+    __forceinline unsigned int Length() const { return nLength & 0x3FFFFFFF; }
+    __forceinline void AddRef() { ++*(std::atomic<int>*)&nRefs; }
+    __forceinline void Release()
+    {
+        if ((*(std::atomic<int>*)&nRefs)-- == 1)
+        {
+            Destroy(0);
+            if (g_0000000141DE7278)
+                g_0000000141DE7278(this, 0);
+            else
+                sub_00000001407E3030(this, 0);
+        }
+    }
+};
+struct Ref;
+__declspec(noalias) void sub_00000001407E4FE0(Ref* pString);   // 0x00000001407E4FE0
+void sub_00000001407F01C0(const char* sz);   // 0x00000001407F01C0
+struct String_1407E4C80;
+__declspec(noalias) void sub_00000001407E4C80(String_1407E4C80** pString);   // 0x00000001407E4C80
+
+// Holds a counted object.
+struct Ref_140806890
+{
+    Shared_0000000140614050* pShared;       // 0x00
+
+    __forceinline Ref_140806890(const Ref_140806890& t) : pShared(t.pShared)
+    {
+        if (pShared)
+            pShared->AddRef();
+    }
+    __forceinline ~Ref_140806890()
+    {
+        Shared_0000000140614050* pOld = pShared;
+        if (pOld)
+            pOld->Release();
+    }
+    __forceinline Shared_0000000140614050* operator->() const { return pShared; }
+};
+
+// A shared text.
+struct Text_140806890
+{
+    Ref_140806890 tRef;                     // 0x00
+
+    __forceinline const char* Data() const { return tRef.pShared ? tRef->Data() : nullptr; }
+    __forceinline unsigned int Length() const { return tRef.pShared ? tRef->Length() : 0; }
+    __forceinline bool IsEmpty() const
+    {
+        const char* sz = Data();
+        return !sz || !*sz;
+    }
+    // The characters to write to, once no other text shares them.
+    __forceinline char* Writable()
+    {
+        if (tRef.pShared == nullptr)
+            return nullptr;
+        sub_00000001407E4FE0((Ref*)this);
+        return (char*)tRef->Data();
+    }
+};
+
+// Brings a path into its settled form.
+__forceinline void Tidy(Text_140806890& tPath)
+{
+    if (!tPath.IsEmpty())
+    {
+        sub_00000001407F01C0(tPath.Writable());
+        sub_00000001407E4C80((String_1407E4C80**)&tPath);
+    }
+}
+
+// Characters that need not end in a zero.
+struct TextView_140806890
+{
+    const char* pText;                      // 0x00
+    unsigned int nLength;                   // 0x08
+
+    __forceinline TextView_140806890(const Text_140806890& t) : pText(t.Data()), nLength(t.Length()) {}
+};
+
+struct Stream_140806890;
+struct Result_140806890
+{
+    Stream_140806890* pStream;
+
+    ~Result_140806890();
+};
+struct Files_140806890
+{
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual Result_140806890 Open(const TextView_140806890& tPath, bool bReal, void* p, void* p2) = 0;   // 0x20
+    Result_140806890 sub_0000000140806890(const Text_140806890& tGiven, bool bReal, void* p, void* p2);
+};
+
+// Opens a file by its path: tidies a copy of the path, then the opener that takes characters does the work.
+// 0x0000000140806890
+Result_140806890 Files_140806890::sub_0000000140806890(const Text_140806890& tGiven, bool bReal, void* p, void* p2)
+{
+    Text_140806890 tPath = tGiven;
+    Tidy(tPath);
+    return Open(TextView_140806890(tPath), bReal, p, p2);
+}
