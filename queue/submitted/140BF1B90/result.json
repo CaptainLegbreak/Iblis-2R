@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BF1B90",
+ "target": "stbi__parse_entropy_coded_data",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__jpeg_reset"
+ ],
+ "functions_verified": [
+  "0x0000000140BF1B90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0cbf796079e716cfe47db1b10140828f2fc41bb5a929edd250abe0f9e75eb2b1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:56:21",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:45:37Z",
+   "released": "2026-12-21 04:48:54Z",
+   "reason": "stb_image stbi__parse_entropy_coded_data verbatim: only a register swap (rsi/rbp) and one extra mov eax,edx in the baseline interleaved loop's w2*y2; see NOTES for layout and what was tried",
+   "compiles": 8,
+   "distance": 1016,
+   "last_problem": "stbi__parse_entropy_coded_data+0x41d: stbi__grow_buffer_unsafe is marked 0x140befc90 but the original uses 0x1409bfe99",
+   "best": true
+  }
+ ]
+}
