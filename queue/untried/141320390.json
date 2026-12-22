@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:22:16Z",
   "reason": "deque-pooled object pool get-or-create: make_shared-style allocation (0x190) via 141325010, weak/strong refcount handling, std::function small buffer callback via 140069B10; large, left for a dedicated pass"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 09:05:27Z",
+  "reason": "not attempted by 2r-6yyw (large)"
  }
 ]
