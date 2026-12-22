@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l14a",
+  "contributor": "claude-cloud-l14",
+  "claimed": "2026-12-22 22:33:48Z",
+  "released": "2026-12-22 22:36:41Z",
+  "reason": "4 bytes: in the call to 0x140839110 the original sets r9 before rdx; real std::vector unit, const references and argument forms tried",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "_Emplace_reallocate+0xca: sub_0000000140839110 is marked 0x140839110 but the original uses 0x1bd6e859e. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]
