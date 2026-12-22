@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 20:16:15Z",
+  "released": "2026-12-22 20:29:13Z",
+  "reason": "two registers after the call to 0x1402AA400: the original keeps the monster's AI control in rax and the quest's map AI in rcx (+0x127..+0x148), ours the other way round; the stack store of argument 4 of 0x14036BC40 is a dropped argument (requested)",
+  "compiles": 5,
+  "distance": 1014,
+  "last_problem": "ACT5Q3_SpawnDrehyaIcedMonsterOutsideTown: ours is 432 bytes, the original is 417",
+  "best": true
+ }
+]
