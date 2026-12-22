@@ -11,23 +11,24 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
+struct IAllocator;
 struct DefaultAllocator
 {
     const void* pVtbl;                      // 0x00
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator_415AEB00* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator_415AEB00* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator_415AEB00*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return reinterpret_cast<IAllocator_415AEB00*>(g_pAllocator);
 }
 
 struct String_1405E89F0
@@ -104,7 +105,10 @@ struct Map_1405E89F0
 struct Registry_140A15F10;
 void sub_0000000140A15F10(Registry_140A15F10* pThis, int nId, void* pPayload);   // 0x0000000140A15F10
 void sub_0000000140BC8180(void* pList, char* pObject);   // 0x0000000140BC8180
-void sub_0000000140901330(void*, void*);   // 0x0000000140901330
+struct Owner_140901330
+{
+    void Add(void* pItem);   // 0x0000000140901330
+};
 
 struct Entry_1405E89F0
 {
@@ -163,12 +167,12 @@ struct List_1405EABA0
 void sub_00000001405EABA0(void* pUnused, ListNode_1405EABA0* pWhere);   // 0x00000001405EABA0
 
 extern List_1405EABA0 g_00000001419F93C8;   // 0x00000001419F93C8
-extern Map_1405E89F0 g_0000000141A49608;   // 0x0000000141A49608
+extern unsigned long long g_0000000141A49608;   // 0x0000000141A49608
 extern unsigned long long g_0000000141D706D8;   // 0x0000000141D706D8
 extern unsigned long long g_0000000141EEE5D8;   // 0x0000000141EEE5D8
 extern char g_0000000141D0B978[];   // 0x0000000141D0B978
-extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
-extern Pool_1405E89F0 g_0000000141E16AB0;   // 0x0000000141E16AB0
+extern char g_0000000141D0C9E8[];   // 0x0000000141D0C9E8
+extern char g_0000000141E16AB0[];   // 0x0000000141E16AB0
 
 // Drops the least recently used entries of a cache until it is within its budget, or all of them.
 // 0x00000001405E89F0
@@ -179,9 +183,9 @@ void sub_00000001405E89F0(bool bAll)
     while ((bAll || g_0000000141EEE5D8 > g_0000000141D706D8) && g_00000001419F93C8.nCount != 0)
     {
         Entry_1405E89F0* pEntry = ((EntryNode_1405E89F0*)g_00000001419F93C8.head.pPrev)->pEntry;
-        sub_0000000140A15F10(&g_0000000141D0C9E8, 11, pEntry->pTexture);
-        sub_0000000140A15F10(&g_0000000141D0C9E8, 25, pEntry->pBuffer);
-        sub_0000000140901330(g_0000000141D0B978, pEntry->pView);
+        sub_0000000140A15F10(reinterpret_cast<Registry_140A15F10*>(g_0000000141D0C9E8), 11, pEntry->pTexture);
+        sub_0000000140A15F10(reinterpret_cast<Registry_140A15F10*>(g_0000000141D0C9E8), 25, pEntry->pBuffer);
+        reinterpret_cast<Owner_140901330*>(g_0000000141D0B978)->Add(pEntry->pView);
         g_0000000141EEE5D8 -= pEntry->nBytes;
         if (String_1405E89F0* pText = pEntry->pText)
         {
@@ -189,8 +193,8 @@ void sub_00000001405E89F0(bool bAll)
             GetAllocator()->Free(pText);
         }
         g_00000001419F93C8.PopBack();
-        g_0000000141A49608.Erase(pEntry->tKey);
+        reinterpret_cast<Map_1405E89F0*>(&g_0000000141A49608)->Erase(pEntry->tKey);
         pEntry->tKey.Free();
-        g_0000000141E16AB0.Free(pEntry);
+        reinterpret_cast<Pool_1405E89F0*>(g_0000000141E16AB0)->Free(pEntry);
     }
 }
