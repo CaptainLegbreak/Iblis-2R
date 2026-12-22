@@ -280,8 +280,8 @@ __forceinline void Touch(List_0000000140CA3D00* pList, Node_0000000140CA3D00* pN
 extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nBytes);
 extern List_0000000140CA3D00 g_0000000141F58E50;   // 0x0000000141F58E50
 bool sub_0000000140CA0AB0();   // 0x0000000140CA0AB0
-struct Unused_140CA0490 {};
-void sub_0000000140CA0B30(Unused_140CA0490 tUnused, unsigned long long nBuckets);   // 0x0000000140CA0B30
+struct BlzHashTable;
+void sub_0000000140CA0B30(BlzHashTable* pUnused, unsigned long long nBuckets);   // 0x0000000140CA0B30
 
 struct MapNode_140CA0490
 {
@@ -321,7 +321,7 @@ struct Map_140CA0490
     __forceinline Node_0000000140CA3D00*& operator[](unsigned long long nKey)
     {
         if (!ppBuckets)
-            sub_0000000140CA0B30({}, nBuckets);
+            sub_0000000140CA0B30(nullptr, nBuckets);
         MapNode_140CA0490** ppBucket = &ppBuckets[Hash(nKey) & (nBuckets - 1)];
         MapNode_140CA0490* pNode = *Link(ppBucket, nKey);
         if (!pNode)
