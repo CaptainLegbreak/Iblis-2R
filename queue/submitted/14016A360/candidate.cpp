@@ -1,7 +1,8 @@
 
-extern "C" void _ReadWriteBarrier(void);
+
+// Non-original: an argument passed as a class of one member; only the order of the register loads depends on it.
+template<class T> struct Par_E { T n; __forceinline Par_E(T x) : n(x) {} };
 // Non-original, no code: the value read once, before what follows; it settles the order of the loads.
-template<class T> __forceinline T SampleA_E(const T& r) { const T n = r; _ReadWriteBarrier(); return n; }
 struct ItemData_14016A360
 {
     char _unk0x00[0x4E];
@@ -26,18 +27,18 @@ inline unsigned short GetItemValue_14016A360(Unit_14016A360* pItem)
     {
         if (!pItem->pItemData)
             return 0;
-        return SampleA_E(pItem->pItemData->nValue);
+        return (pItem->pItemData->nValue);
     }
     return 0;
 }
 
 // True when the first item is of type 0x16, the second of type 0x12, and both carry the same value.
 // 0x000000014016A360
-bool sub_000000014016A360(Unit_14016A360* pFirst, Unit_14016A360* pSecond)
+bool sub_000000014016A360(Par_E<Unit_14016A360*> pFirst_c, Unit_14016A360* pSecond)
 {
-    if (!IsA(pFirst, 0x16) || !IsA(pSecond, 0x12))
+    if (!IsA(pFirst_c.n, 0x16) || !IsA(pSecond, 0x12))
         return false;
-    if (GetItemValue_14016A360(pFirst) != GetItemValue_14016A360(pSecond))
+    if (GetItemValue_14016A360(pFirst_c.n) != GetItemValue_14016A360(pSecond))
         return false;
     return true;
 }
