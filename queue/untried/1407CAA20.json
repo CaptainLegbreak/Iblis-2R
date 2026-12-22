@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "time": "2026-12-22 17:51:24Z",
+  "reason": "a hoisted thread-local pointer for an inlined static guard; the matcher's static pass doesn't cover it"
+ }
+]
