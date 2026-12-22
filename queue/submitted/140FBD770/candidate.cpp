@@ -27,21 +27,26 @@ struct Result_140FBD770
 // 0x0000000140FBD770
 bool sub_0000000140FBD770(Table_140FBD770* pThis, int nType, unsigned int nSize, Result_140FBD770* pResult, int nKey)
 {
-    pResult->nSize = 0;
-    pResult->nCount = 0;
-    pResult->pData = 0;
-    pResult->nKind = 0;
-    for (unsigned int i = 0; i < pThis->nEntries; ++i)
+    // non-original: a lambda around the body; its copies give the parameters the original's registers
+    return [&, pThis, nType]() mutable -> bool
     {
-        Entry_140FBD770* pEntry = &pThis->pEntries[i];
-        if (pEntry->bActive && nType == pEntry->nType && pEntry->nSize >= nSize && pEntry->nKey == nKey)
+        auto& pThis2 = pThis;
+        pResult->nSize = 0;
+        pResult->nCount = 0;
+        pResult->pData = 0;
+        pResult->nKind = 0;
+        for (unsigned int i = 0; i < pThis2->nEntries; ++i)
         {
-            pResult->nSize = nSize;
-            pResult->pData = pEntry->pData;
-            pResult->nCount = 1;
-            pResult->nKind = 5;
-            return true;
+            Entry_140FBD770* pEntry = &pThis2->pEntries[i];
+            if (pEntry->bActive && nType == pEntry->nType && pEntry->nSize >= nSize && pEntry->nKey == nKey)
+            {
+                pResult->nSize = nSize;
+                pResult->pData = pEntry->pData;
+                pResult->nCount = 1;
+                pResult->nKind = 5;
+                return true;
+            }
         }
-    }
-    return false;
+        return false;
+    }();
 }

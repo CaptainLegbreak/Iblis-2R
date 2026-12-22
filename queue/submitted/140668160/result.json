@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140668160",
+ "target": "sub_0000000140668160",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_933368a65db4046ae11fcdbd539145e2>::operator(), <lambda_933368a65db4046ae11fcdbd539145e2>::<lambda_933368a65db4046ae11fcdbd539145e2>"
+ ],
+ "functions_verified": [
+  "0x0000000140668160"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "034e3a908189296db83e093574932f20c7f16dd14a43df7fa18645d79f17da3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:22:14",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 04:22:03",
+   "released": "2026-12-14 04:27:28",
+   "reason": "rbx/rdi swap between the widget and the rectangle",
+   "compiles": 11,
+   "distance": 39,
+   "last_problem": "sub_0000000140668160: 39 byte(s) differ, first at +0xe: ours fa 89 44 24 30 48 8b d9 / original da 89 44 24 30 48 8b f9",
+   "best": true
+  }
+ ]
+}

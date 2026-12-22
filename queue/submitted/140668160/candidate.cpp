@@ -30,12 +30,17 @@ struct Rect_140668160 { Point origin; Point size; };
 // 0x140668160
 void sub_0000000140668160(Widget* widget, Rect_140668160* rect)
 {
-    Point origin;
-    origin.x = rect->origin.x;
-    origin.y = rect->origin.y;
-    sub_0000000140667E10(widget, &origin);
-    float scale = (widget->pParent ? sub_0000000140189160(widget->pParent) : 1.0f) * widget->fScale;
-    Point dimensions = { int(rect->size.x / scale), int(rect->size.y / scale) };
-    widget->width = dimensions.x;
-    widget->height = dimensions.y;
+    // non-original: a lambda around the body; its copies give the parameters the original's registers
+    [&, widget]() mutable
+    {
+        auto& widget2 = widget;
+        Point origin;
+        origin.x = rect->origin.x;
+        origin.y = rect->origin.y;
+        sub_0000000140667E10(widget2, &origin);
+        float scale = (widget2->pParent ? sub_0000000140189160(widget2->pParent) : 1.0f) * widget2->fScale;
+        Point dimensions = { int(rect->size.x / scale), int(rect->size.y / scale) };
+        widget2->width = dimensions.x;
+        widget2->height = dimensions.y;
+    }();
 }
