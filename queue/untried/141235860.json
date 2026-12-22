@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 04:37:42Z",
   "reason": "sibling of 0x1412315C0, same &reply store-order blocker; map in NOTES"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:24:35Z",
+  "reason": "protobuf service call family (&reply argument store order), unsolved; see 0x141235630"
  }
 ]
