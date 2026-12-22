@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 04:56:11Z",
   "reason": "Twin of 14142F120 / 141427E40 (protobuf_AddDesc, 646 bytes): the same open frame-slot blocker; port 141427E40's best when that is solved (family.py --twin)."
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:02:27Z",
+  "reason": "skipped for a later pass: protobuf AddDescriptors with GOOGLE_CHECK logging, no verified sibling yet"
  }
 ]
