@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140923AA0",
+ "target": "sub_0000000140923AA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): W4Entity::?$basic_sparse_set::page, W4Entity::?$basic_sparse_set::offset, W4Entity::?$basic_sparse_set::index, W4Entity::$$BY0A::V?$unique_ptr::?$vector::operator[], W4Entity::?$basic_storage::get, W4Entity::?$basic_storage::get, UComponent_1401AF600::?$vector::operator[], as_const, to_integral, W4Entity::$$BY0A::?$unique_ptr::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000140923AA0",
+  "0x0000000140E0AD60",
+  "0x0000000140E0B020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a47c79df7759f1f6e7c395590e34e64bf0ae3bb5e02adda3a29702bfecfd5096",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:21:41",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 12:10:18",
+   "released": "2026-12-13 12:12:16",
+   "reason": "keeps xmm3/xmm4 live across the call to 140E0B020 (LTCG knew the callee leaves them alone); a standalone unit must spill them, as in the r10/r11 lesson",
+   "compiles": 1,
+   "distance": 1118,
+   "last_problem": "sub_0000000140923AA0: ours is 3 bytes, the original is 121",
+   "best": true
+  }
+ ]
+}
