@@ -2767,3 +2767,24 @@ Others from the same day:
 - **`nanoseconds` members zeroed with `xor eax,eax; mov [..],rax`**: default member initialiser `std::chrono::nanoseconds x{}` (0x1406792A0,
   0x140CBA210).
 - **Argument order off by one move**: name the inner call's result in a local at the top of the inline helper (0x140423350).
+
+- 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x00000001402CDA70, argument 10 ([rsp+0x50]): all 13 call sites store arguments 5 to 10 and none stores the eleventh; the frames keep its slot (0x68 in the three plain forwarders, where ten arguments need 0x58); the callee reads the first ten and never the eleventh; no tail calls. Makes 0x1402CDEE0, 0x1402CDFE0, 0x1402CEDB0 EQUAL (sources in
+  queue/attempted, NOTES.md).
+- 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x000000014028FEF0, argument 4 ([rsp+0x20]): none of its 25 call sites stores a fifth argument; the callee never touches that slot; the small callers keep it in their frames (0x30 with one register pushed, 0x38 with none). Makes 0x1400FD4C0, 0x1400FD570 EQUAL (sources in
+  queue/attempted, NOTES.md).
+- 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x00000001402DFBD0, argument 4 ([rsp+0x20]): its one call site (in 0x1403E99A0) stores nothing there and keeps the slot (frame 0x30); the callee only writes the slot (a byte 0xEF) before any read. Makes 0x1403E99A0 EQUAL (sources in
+  queue/attempted, NOTES.md).
+- 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x000000014081DA30, argument 4 ([rsp+0x20]): its two call sites (0x14081D490, 0x14081D6F0) store nothing there and both keep the slot in a 0x30 frame; the callee never touches it. Makes 0x14081D490 EQUAL (sources in
+  queue/attempted, NOTES.md).
+- 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x000000014081D6F0, argument 4 ([rsp+0x20]): the two factories 0x14081D5F0 and 0x14081D670 make a plain call from a 0x30 frame where a four-argument constructor would be a tail call from 0x20; the constructor passes the same unused value on to 0x14081DA30. Makes 0x14081D5F0, 0x14081D670 EQUAL (sources in
+  queue/attempted, NOTES.md).
+- 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x0000000140BE0240, argument 4 ([rsp+0x20]): its one call site (0x140B273D0, a forwarder) keeps the slot in a 0x38 frame and stores nothing; the callee never touches it. Makes 0x140B273D0 EQUAL (sources in
+  queue/attempted, NOTES.md).
+- 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x0000000140F1CBB0, argument 4 ([rsp+0x20]): its call site in 0x140F1D570 keeps the slot (frame 0x58) and stores nothing, 0x140F1D4A0 tail-calls it; the callee uses the slot only to keep a byte 0xFF it writes itself. Makes 0x140F1D570 EQUAL (sources in
+  queue/attempted, NOTES.md).
+- **A frame 0x10 bytes larger than ours, nothing stored in it, every other byte equal** has two causes. (1) A callee's last stack argument was
+  dropped: add the argument, value `1`, and see whether the match then only asks for a review. (2) A 12-byte or 16-byte struct was read through a
+  copy that the compiler removed: `Row tRow = g_aRows[i]; tRow.Get(2)`, where `Get(int i) const { return aValues[i]; }`. The copy goes away, its stack
+  slot stays, and the field's offset stays unfolded (`lea rax,[table]; mov r10d,[rax+r9*4+8]`; 0x141038750, 0x1410387D0). The second form
+  also gives the frame where the dropped argument's store upsets the order of the other arguments (callers of 0x140293F90: 0x1400DD5D0, 0x1400DD640,
+  0x1400DD6C0, 0x1400E3CC0, 0x140140EC0, 0x1405739C0).
