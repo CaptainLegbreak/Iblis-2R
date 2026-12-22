@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:41:47Z",
+  "released": "2026-12-22 07:54:47Z",
+  "reason": "entt: emplace component (14082A9B0), copy look/variant/flag from the description at +0x9C/+0xAC/+0xB0; if the entity was not already set up (140704B80): look[0] = look[0] ?: 1, component.model = Models(+0x15FC8 of 14085BA30()).Create(this,1,-1) [140901A50 returns the owned ref by hidden pointer; move-assign releases the old with 14090D6F0], then if model kind (+0xC8) == 4 and (g_141EFC158 || g_19F8524 > 0) and 140828660(...) -> --g_19F8524; tail call 140833DF0. Body order matches (assign straight from the call result, no named local). Left: prologue. Original home-saves rbx/rbp and pushes rsi, rdi, r14 (r14 holds the returned ref pointer); ours pushes rbp/rsi/rdi and shrink-wraps r14 into the branch. pgodiag shows ours too.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "Desc_14082A8A0::sub_000000014082A8A0: ours is 271 bytes, the original is 272",
+  "best": true
+ }
+]
