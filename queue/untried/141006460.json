@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "time": "2026-12-22 04:08:02Z",
+  "reason": "Skipped for cost: base64-style decode into a string, long loops, SSE math or a 0xB8-element vector insert; templates of the last kind have stuck on register swaps."
+ }
+]
