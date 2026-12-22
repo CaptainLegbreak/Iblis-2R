@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A6EA0",
+ "target": "Setter_1413A6EA0::sub_00000001413A6EA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LocalString_1413A6EA0::LocalString_1413A6EA0, LocalString_1413A6EA0::~LocalString_1413A6EA0"
+ ],
+ "functions_verified": [
+  "0x00000001413A6EA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e703306b782b0699178e2631ae42ad071464fb1cd5d118ffae7a7113edd84399",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:10:16",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 16:34:22",
+   "released": "2026-12-13 16:38:41",
+   "reason": "Only difference: retail calls 0x14005CDA0 with rcx alone (rdx/r8 left unset, args dropped by LTCG at this site); our (p, 0, 0) adds xor edx/r8d = 115 vs 110 B. Everything else (temp blz string, assign via 0x140088E90 to owner+0x78, inline dtor freeing via 0x140BB4BD0 slot 4, return 0) matches. Needs a dropped-args entry for args 2-3 of 0x14005CDA0 (owner's call, lane 4).",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001413A6EA0: ours is 115 bytes, the original is 110",
+   "best": true
+  }
+ ]
+}
