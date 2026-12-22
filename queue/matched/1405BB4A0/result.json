@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405BB4A0",
+ "target": "sub_00000001405BB4A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Array_14057EC00::Array_14057EC00, Handle_1405BB4A0::Handle_1405BB4A0, Record_1405BB4A0::Record_1405BB4A0, move, uninitialized_move, _Adl_verify_range, _Get_unwrapped, _Idl_distance, _Get_unwrapped_n, _Uninitialized_move_unchecked, _Seek_wrapped, PEAURecord_1405BB4A0::?$_Uninitialized_backout::?$_Uninitialized_backout, PEAURecord_1405BB4A0::?$_Uninitialized_backout::~?$_Uninitialized_backout, PEAURecord_1405BB4A0::?$_Uninitialized_backout::_Release, move, _Emplace_back, forward, _Destroy_range, forward, _Construct_in_place, addressof, _Voidify_iter"
+ ],
+ "functions_verified": [
+  "0x00000001405BB4A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2fb8108e86b9804a9c2761dcf1b46c7dc505d908691d1e8633526a2502329074",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 13:26:17",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:20:08Z",
+   "released": "2026-12-22 07:23:41Z",
+   "reason": "175/174: vector _Umove of 0x30-byte elements (vtable word moved and the source given the base vtable from g_141658BC0, then the inline-one small array at +8 set empty and moved by 0x14057EC00). Same instructions apart from induction variables: the original derives the source value pointer from the destination pointer (one induction, offsets in r14/rsi, rbp = last); ours keeps a second induction for it. Tried plain loop, an element move constructor, and MSVC's backout helper shape.",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "sub_00000001405BB4A0: ours is 175 bytes, the original is 174",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:27:10"
+}
