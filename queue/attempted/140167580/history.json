@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:18:15Z",
+  "released": "2026-12-22 18:26:40Z",
+  "reason": "null path of the inlined make_shared: +0x10 hoisted into both arms; see NOTES.md",
+  "compiles": 92,
+  "distance": 1001,
+  "last_problem": "no \"// 0x0000000140167580\" line directly above the definition of the function",
+  "best": true
+ }
+]
