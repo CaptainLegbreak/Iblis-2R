@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "Pass_1408BD570::sub_00000001408BD570: ours is 284 bytes, the original is 281",
   "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:40:29Z",
+  "released": "2026-12-22 07:41:19Z",
+  "reason": "Flag tests now match: '(bool)((nFlags >> 6) & 1)' on a ushort local gives the original's 'movzx eax,cl; shr al,6; test al,1' (trick from 14131F420). Only register naming is left: original keeps pArg20 in rbp and nArg30 in r14d and saves rbx/rbp/rdi + push r14; ours uses rsi/ebp and saves rbx/rbp/rsi + push rdi. Dropped-arg values (nullptr/pTarget/this for args 0 and 7) change nothing.",
+  "compiles": 11,
+  "distance": 1003,
+  "last_problem": "Pass_1408BD570::sub_00000001408BD570: ours is 294 bytes, the original is 281"
  }
 ]
