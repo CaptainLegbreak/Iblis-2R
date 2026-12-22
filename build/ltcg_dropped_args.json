@@ -2974,6 +2974,384 @@
    "sites": 10,
    "manual": true,
    "evidence": "verifier check 2026-12-22: none of the 10 call sites (8 callers) sets rcx for the call, and the body writes rcx before reading it; user's standing yes"
+  },
+  "0x00000001405AD6A0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405BB9A0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405BB400": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405BB4A0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405BB5F0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405BB710": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405C0FD0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405C1050": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001406045A0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x0000000140604640": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x000000014063C640": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x000000014063C6C0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x000000014063CF90": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x000000014063DA90": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001406FC270": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001406FEF90": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001406FF0D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x0000000140710300": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x0000000140710380": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x0000000140710B40": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x0000000140710BD0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x0000000140839220": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x0000000140839CB0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x0000000140839F40": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x000000014083A120": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x0000000140839D60": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x000000014083A1C0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x000000014083B200": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x000000014083B080": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x000000014083B110": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x000000014083B190": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001408C19A0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001408C1A50": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001408C48A0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x0000000140929540": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405D0D60": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 4 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405D1380": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 4 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405D0E60": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 4 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405D10D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 4 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405D1240": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 4 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001408C9850": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 4 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
+  },
+  "0x00000001405D1030": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets rcx for the call, and the body writes rcx before reading it (std::vector's element mover or constructor, called without its object); user's standing yes"
   }
  }
 }
