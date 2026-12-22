@@ -1,21 +1,22 @@
-#include <intrin.h>
+#include <atomic>
 struct Index_140F68DD0
 {
     int nValue;
 };
 extern Index_140F68DD0 g_0000000141D38140;   // 0x0000000141D38140
+// iblis: differs the invalid index is a one-member class; the compiler reads it again at every compare
 
 // A counted object: deletes itself when its last holder lets go.
 struct Counted_140F68DD0
 {
     virtual void Slot00();
     virtual void Delete();                  // 0x08
-    volatile long nRefs;                    // 0x08
+    std::atomic<int> nRefs;                // 0x08
 
-    __forceinline void AddRef() { _InterlockedIncrement(&nRefs); }
+    __forceinline void AddRef() { ++nRefs; }
     __forceinline void Release()
     {
-        if (_InterlockedExchangeAdd(&nRefs, -1) == 1)
+        if (nRefs-- == 1)
             Delete();
     }
 };
@@ -75,18 +76,17 @@ struct Owner_140F68DD0 : Counted_140F68DD0
     char aPad10[0xF0];
     Items_140F68DD0 tItems;                         // 0x100
 };
-void sub_00000001407EC940(Owner_140F68DD0* pOwner);   // 0x00000001407EC940
+void sub_00000001407EC940();   // 0x00000001407EC940
 
 // The owner's list of items has changed: items of the old list that are no longer in it lose their owner,
 // and those in the new one that belong to something else are given this owner.
 // 0x0000000140F68DD0
 bool sub_0000000140F68DD0(Owner_140F68DD0* pOwner, const Items_140F68DD0* pOld)
 {
-    const auto Has = [&](const Item_140F68DD0* pItem) { return pOwner->tItems.Find(pItem).nValue != g_0000000141D38140.nValue; };
     for (unsigned int i = 0; i < pOld->nCount; ++i)
     {
         Item_140F68DD0* pItem = pOld->ppItems[i];
-        if (pItem && pItem->pOwner && pItem->pOwner == pOwner && !Has(pItem))
+        if (pItem && pItem->pOwner && pItem->pOwner == pOwner && pOwner->tItems.Find(pItem).nValue == g_0000000141D38140.nValue)
             pItem->sub_0000000140F62560(Ref_140F68DD0<Owner_140F68DD0>());
     }
     for (unsigned int i = 0; i < pOwner->tItems.nCount; ++i)
@@ -95,6 +95,6 @@ bool sub_0000000140F68DD0(Owner_140F68DD0* pOwner, const Items_140F68DD0* pOld)
         if (pItem && pItem->pOwner != pOwner)
             pItem->sub_0000000140F62560(Ref_140F68DD0<Owner_140F68DD0>(pOwner));
     }
-    sub_00000001407EC940(pOwner);
+    reinterpret_cast<void (*)(Owner_140F68DD0*)>(sub_00000001407EC940)(pOwner);
     return true;
 }

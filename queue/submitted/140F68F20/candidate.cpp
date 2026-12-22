@@ -1,21 +1,22 @@
-#include <intrin.h>
+#include <atomic>
 struct Index_140F68F20
 {
     int nValue;
 };
 extern Index_140F68F20 g_0000000141D38140;   // 0x0000000141D38140
+// iblis: differs the invalid index is a one-member class; the compiler reads it again at every compare
 
 // A counted object: deletes itself when its last holder lets go.
 struct Counted_140F68F20
 {
     virtual void Slot00();
     virtual void Delete();                  // 0x08
-    volatile long nRefs;                    // 0x08
+    std::atomic<int> nRefs;                // 0x08
 
-    __forceinline void AddRef() { _InterlockedIncrement(&nRefs); }
+    __forceinline void AddRef() { ++nRefs; }
     __forceinline void Release()
     {
-        if (_InterlockedExchangeAdd(&nRefs, -1) == 1)
+        if (nRefs-- == 1)
             Delete();
     }
 };
@@ -75,7 +76,7 @@ struct Owner_140F68F20 : Counted_140F68F20
     char aPad10[0x100];
     Items_140F68F20 tItems;                         // 0x110
 };
-void sub_00000001407EC940(Owner_140F68F20* pOwner);   // 0x00000001407EC940
+void sub_00000001407EC940();   // 0x00000001407EC940
 
 // The owner's list of items has changed: items of the old list that are no longer in it lose their owner,
 // and those in the new one that belong to something else are given this owner.
@@ -94,6 +95,6 @@ bool sub_0000000140F68F20(Owner_140F68F20* pOwner, const Items_140F68F20* pOld)
         if (pItem && pItem->pOwner != pOwner)
             pItem->sub_0000000140F62560(Ref_140F68F20<Owner_140F68F20>(pOwner));
     }
-    sub_00000001407EC940(pOwner);
+    reinterpret_cast<void (*)(Owner_140F68F20*)>(sub_00000001407EC940)(pOwner);
     return true;
 }
