@@ -2567,6 +2567,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "Reviewed by the verifier: none of the 2 call sites sets rcx for the call and the body never reads it. Argument 1: Reviewed by the verifier: none of the 2 call sites sets rdx for the call and the body never reads it."
+  },
+  "0x00000001405C0740": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 3 call sites sets r9 for the call and the body never reads it."
   }
  }
 }
