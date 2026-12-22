@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:21:11Z",
+  "released": "2026-12-22 13:27:46Z",
+  "reason": "register choice after a call of a function whose bytes are missing, see notes",
+  "compiles": 2,
+  "distance": 7,
+  "last_problem": "sub_0000000140229670: 7 byte(s) differ, first at +0x2d: ours 41 b0 01 8d 56 01 8d 4e / original 8d 4e 05 41 b0 01 8d 56",
+  "best": true
+ }
+]
