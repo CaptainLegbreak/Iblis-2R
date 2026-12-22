@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140B4DF90: ours is 151 bytes, the original is 152",
   "best": true
+ },
+ {
+  "chat": "2r-5fe7",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:29:41Z",
+  "released": "2026-12-22 08:38:07Z",
+  "reason": "a lock guard around the list call fixes the frame (5 instructions left): the original has the callback in r8 across 0x140B31BB0 and sets rdx before rcx for 0x140BC8180",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000140B4DF90: ours is 151 bytes, the original is 152"
  }
 ]
