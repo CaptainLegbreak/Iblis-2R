@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D05170",
+ "target": "sub_0000000140D05170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Style_140D05170::Style_140D05170, Base_140D05170::Base_140D05170, Panel_140D05170::Panel_140D05170, Object_140D05170::Object_140D05170"
+ ],
+ "functions_verified": [
+  "0x0000000140D05170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "916aa8c26dcb2abea75363732b7812e138a7dc488492598af121490721f1572a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:29:14",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:23:34Z",
+   "released": "2026-12-22 08:23:43Z",
+   "reason": "Durability icon widget factory; all stores right, order of three differs: the original has lea rdx (sprite name) before xor edi,edi and stores +0x90 before it zeroes the sprite's two pointers. Vtable in the base, middle and last class, and the name as a constructor argument tried.",
+   "compiles": 14,
+   "distance": 15,
+   "last_problem": "data ??_C@_0P@JFICDEBH@PANEL?1duroicon@: 15 byte(s) differ, first at +0x0: ours 50 41 4e 45 4c 2f 64 75 / original cc 48 89 5c 24 08 57 48",
+   "best": true
+  }
+ ]
+}
