@@ -1,98 +1,68 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_141185F80;
-bool sub_0000000141191190(::google::protobuf::io::CodedInputStream* input, Message_141185F80* value);   // 0x0000000141191190
-class Message_141178960;
-bool sub_000000014118EC70(::google::protobuf::io::CodedInputStream* input, Message_141178960* value);   // 0x000000014118EC70
-
-// the message whose vtable at slot 0 has 0x0000000141218B90 (its deleting destructor)
-class Object_141218B90 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Message_141185F80* mutable_field1();   // 0x0000000141170DD0
-    Message_141178960* mutable_field3();   // 0x000000014120B3C0
-
-    Object_141218B90();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_141185F80* field1_;
-    ::google::protobuf::uint64 field2_;
-    Message_141178960* field3_;
-    bool field4_;
-};
+// bgs::protocol::account::v1::AccountStateNotification::MergePartialFromCodedStream, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/account_service.ltcg.h"
 
 // 0x0000000141218D50
-bool Object_141218B90::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::account::v1::AccountStateNotification::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.account.v1.AccountStateNotification)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_141185F80 field1 = 1;
+      // optional .bgs.protocol.account.v1.AccountState account_state = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_0000000141191190(input, mutable_field1()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_account_state()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_subscriber_id;
         break;
       }
 
-      // optional uint64 field2 = 2;
+      // optional uint64 subscriber_id = 2 [deprecated = true];
       case 2: {
         if (tag == 16) {
-         parse_field2:
+         parse_subscriber_id:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field2_)));
-          set_has_field2();
+                 input, &subscriber_id_)));
+          set_has_subscriber_id();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_account_tags;
         break;
       }
 
-      // optional Message_141178960 field3 = 3;
+      // optional .bgs.protocol.account.v1.AccountFieldTags account_tags = 3;
       case 3: {
         if (tag == 26) {
-         parse_field3:
-          DO_(sub_000000014118EC70(input, mutable_field3()));
+         parse_account_tags:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_account_tags()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(32)) goto parse_field4;
+        if (input->ExpectTag(32)) goto parse_subscription_completed;
         break;
       }
 
-      // optional bool field4 = 4;
+      // optional bool subscription_completed = 4;
       case 4: {
         if (tag == 32) {
-         parse_field4:
+         parse_subscription_completed:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field4_)));
-          set_has_field4();
+                 input, &subscription_completed_)));
+          set_has_subscription_completed();
         } else {
           goto handle_unusual;
         }
@@ -114,8 +84,10 @@ bool Object_141218B90::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.account.v1.AccountStateNotification)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.account.v1.AccountStateNotification)
   return false;
 #undef DO_
 }

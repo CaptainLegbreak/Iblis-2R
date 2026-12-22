@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::presence::v1::SubscribeResult::GetMetadata, as protoc wrote it in presence_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/presence_service.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014121CF70(void* p1, void* p2);   // 0x000000014121CF70
-extern void* g_0000000141F67188;   // 0x0000000141F67188
-extern void* g_0000000141F671F8;   // 0x0000000141F671F8
+namespace bgs {
+namespace protocol {
+namespace presence {
+namespace v1 {
+extern const ::google::protobuf::Descriptor* SubscribeResult_descriptor_;   // 0x0000000141F67188
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeResult_reflection_;   // 0x0000000141F671F8
+void protobuf_AssignDescriptorsOnce();   // 0x000000014121CF70
+}  // namespace v1
+}  // namespace presence
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x0000000141221A50
-void** sub_0000000141221A50(void* p1, void** pOut)
-{
-    sub_000000014121CF70(p1, pOut);
-    pOut[0] = g_0000000141F67188;
-    pOut[1] = g_0000000141F671F8;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::presence::v1::SubscribeResult::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = SubscribeResult_descriptor_;
+  metadata.reflection = SubscribeResult_reflection_;
+  return metadata;
 }

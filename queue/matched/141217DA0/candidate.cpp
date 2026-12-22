@@ -1,105 +1,28 @@
-// Writes the message's optional sub-message field 1, then any unknown fields it carries.
-struct Node_141217DA0
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_141217DA0
-{
-    Node_141217DA0* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
-
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
-
-// The varint fallback (middleware), defined here as LTCG saw it: callers keep values in r8-r10 across it.
-static __declspec(noinline) unsigned char* sub_0000000140A6B9B0(unsigned int nValue, unsigned char* pTarget)
-{
-    pTarget[0] = (unsigned char)(nValue | 0x80);
-    if (nValue >= (1 << 7))
-    {
-        pTarget[1] = (unsigned char)((nValue >> 7) | 0x80);
-        if (nValue >= (1 << 14))
-        {
-            pTarget[2] = (unsigned char)((nValue >> 14) | 0x80);
-            if (nValue >= (1 << 21))
-            {
-                pTarget[3] = (unsigned char)((nValue >> 21) | 0x80);
-                if (nValue >= (1 << 28))
-                {
-                    pTarget[4] = (unsigned char)(nValue >> 28);
-                    return pTarget + 5;
-                }
-                pTarget[3] &= 0x7F;
-                return pTarget + 4;
-            }
-            pTarget[2] &= 0x7F;
-            return pTarget + 3;
-        }
-        pTarget[1] &= 0x7F;
-        return pTarget + 2;
-    }
-    pTarget[0] &= 0x7F;
-    return pTarget + 1;
-}
-
-inline unsigned char* WriteVarint32ToArray(unsigned int nValue, unsigned char* pTarget)
-{
-    if (nValue < 0x80)
-    {
-        *pTarget = (unsigned char)nValue;
-        return pTarget + 1;
-    }
-    return sub_0000000140A6B9B0(nValue, pTarget);
-}
-
-struct Sub_141217DA0
-{
-    void* pVtbl;                // 0x00
-    void* pMetadata;            // 0x08
-    unsigned int nHasBits;      // 0x10
-    int nCachedSize;            // 0x14
-
-    unsigned char* Serialize(unsigned char* pTarget) const;   // 0x000000014118C770
-};
-
-inline unsigned char* WriteMessageToArray(int nField, const Sub_141217DA0& tMessage, unsigned char* pTarget)
-{
-    *pTarget++ = static_cast<unsigned char>((nField << 3) | 2);
-    pTarget = WriteVarint32ToArray(tMessage.nCachedSize, pTarget);
-    return tMessage.Serialize(pTarget);
-}
-
-struct Message_141217DA0;
-extern Message_141217DA0* g_0000000141E0FF30;   // 0x0000000141E0FF30
-// iblis: differs this is the message's default instance; the field reads need its type
-
-struct Message_141217DA0
-{
-    void* pVtbl;
-    Metadata_141217DA0 tMetadata;   // 0x08
-    unsigned char nHasBits;         // 0x10
-    int nCachedSize;                // 0x14
-    Sub_141217DA0* pSub;            // 0x18
-
-    const Sub_141217DA0& sub() const
-    {
-        return pSub ? *pSub : *g_0000000141E0FF30->pSub;
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget);
-};
+// bgs::protocol::account::v1::GetAccountInfoResponse::SerializeWithCachedSizesToArray, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/account_service.ltcg.h"
 
 // 0x0000000141217DA0
-unsigned char* Message_141217DA0::Serialize(unsigned char* pTarget)
-{
-    if (nHasBits & 1)
-        pTarget = WriteMessageToArray(1, sub(), pTarget);
-    if (tMetadata.HasFields())
-        return tMetadata.Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* bgs::protocol::account::v1::GetAccountInfoResponse::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.account.v1.GetAccountInfoResponse)
+  // optional .bgs.protocol.account.v1.AccountInfo account_info = 1;
+  if (has_account_info()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->account_info(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.account.v1.GetAccountInfoResponse)
+  return target;
 }

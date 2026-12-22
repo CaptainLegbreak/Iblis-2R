@@ -1,28 +1,13 @@
-struct IMessage
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized();
-};
-struct Message
-{
-    void* pVtbl;
-    void* p8;
-    unsigned char nHasBits;
-    IMessage* pOptions;
-};
-extern Message* g_0000000141E0FF40;   // 0x0000000141E0FF40
+// bgs::protocol::account::v1::GetAccountStateResponse::IsInitialized, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001412119A0
-bool sub_00000001412119A0(Message* pThis)
-{
-    if (pThis->nHasBits & 1)
-    {
-        IMessage* pOptions = pThis->pOptions ? pThis->pOptions : g_0000000141E0FF40->pOptions;
-        if (!pOptions->IsInitialized())
-            return false;
-    }
-    return true;
+bool bgs::protocol::account::v1::GetAccountStateResponse::IsInitialized() const {
+
+  if (has_state()) {
+    if (!this->state().IsInitialized()) return false;
+  }
+  return true;
 }

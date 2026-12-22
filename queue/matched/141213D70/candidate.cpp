@@ -1,49 +1,32 @@
-struct Node_141213D70
-{
-    void* p0;
-    void* p8;
-};
+// bgs::protocol::account::v1::GetLicensesResponse::ByteSize, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/account_service.ltcg.h"
 
-struct Metadata_141213D70
-{
-    Node_141213D70* pNode;
-    int Size();   // 0x0000000140A6CFB0
-};
-
-struct Element_141213D70;
-
-int sub_000000014118FC60(Element_141213D70* pElement);   // 0x000000014118FC60
-
-struct Repeated_141213D70
-{
-    Element_141213D70** ppElements;         // 0x00
-    int nSize;                              // 0x08
-
-    int size() const { return nSize; }
-    Element_141213D70* Get(int nIndex) const { return ppElements[nIndex]; }
-};
-
-struct Message_141213D70
-{
-    void* pVtbl;
-    Metadata_141213D70 tMetadata;           // 0x08
-    char aUnk10[0x14 - 0x10];
-    int nCachedSize;                        // 0x14
-    Repeated_141213D70 tElements;           // 0x18
-
-    int ByteSize();
-};
-
-// Lite message size: one tag byte per element of the repeated message field plus each element's framed size, then
-// any unknown fields; caches the total.
 // 0x0000000141213D70
-int Message_141213D70::ByteSize()
-{
-    int nTotal = tElements.size();
-    for (int i = 0; i < tElements.size(); ++i)
-        nTotal += sub_000000014118FC60(tElements.Get(i));
-    if (tMetadata.pNode && tMetadata.pNode->p8)
-        nTotal += tMetadata.Size();
-    nCachedSize = nTotal;
-    return nTotal;
+int bgs::protocol::account::v1::GetLicensesResponse::ByteSize() const {
+  int total_size = 0;
+
+  // repeated .bgs.protocol.account.v1.AccountLicense licenses = 1;
+  total_size += 1 * this->licenses_size();
+  for (int i = 0; i < this->licenses_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->licenses(i));
+  }
+
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
 }

@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::account::v1::GameAccountNotification::GetMetadata, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014120CD70(void* p1, void* p2);   // 0x000000014120CD70
-extern void* g_0000000141F67130;   // 0x0000000141F67130
-extern void* g_0000000141F670D8;   // 0x0000000141F670D8
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+extern const ::google::protobuf::Descriptor* GameAccountNotification_descriptor_;   // 0x0000000141F67130
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GameAccountNotification_reflection_;   // 0x0000000141F670D8
+void protobuf_AssignDescriptorsOnce();   // 0x000000014120CD70
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x000000014121A5C0
-void** sub_000000014121A5C0(void* p1, void** pOut)
-{
-    sub_000000014120CD70(p1, pOut);
-    pOut[0] = g_0000000141F67130;
-    pOut[1] = g_0000000141F670D8;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::account::v1::GameAccountNotification::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = GameAccountNotification_descriptor_;
+  metadata.reflection = GameAccountNotification_reflection_;
+  return metadata;
 }

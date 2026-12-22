@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::account::v1::GetGameTimeRemainingInfoResponse::GetMetadata, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014120CD70(void* p1, void* p2);   // 0x000000014120CD70
-extern void* g_0000000141F67050;   // 0x0000000141F67050
-extern void* g_0000000141F67048;   // 0x0000000141F67048
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+extern const ::google::protobuf::Descriptor* GetGameTimeRemainingInfoResponse_descriptor_;   // 0x0000000141F67050
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetGameTimeRemainingInfoResponse_reflection_;   // 0x0000000141F67048
+void protobuf_AssignDescriptorsOnce();   // 0x000000014120CD70
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x0000000141215CA0
-void** sub_0000000141215CA0(void* p1, void** pOut)
-{
-    sub_000000014120CD70(p1, pOut);
-    pOut[0] = g_0000000141F67050;
-    pOut[1] = g_0000000141F67048;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::account::v1::GetGameTimeRemainingInfoResponse::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = GetGameTimeRemainingInfoResponse_descriptor_;
+  metadata.reflection = GetGameTimeRemainingInfoResponse_reflection_;
+  return metadata;
 }

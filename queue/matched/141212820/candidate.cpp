@@ -1,108 +1,49 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizesToArray
-// as protoc 2.6.1 writes it (drafted by tools/pbtoarray.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_array_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_14118F2C0 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_14118F2C0>(int field_number, const Message_14118F2C0& value, uint8* target);   // 0x000000014118EFD0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_14118F460 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_14118F460>(int field_number, const Message_14118F460& value, uint8* target);   // 0x000000014118F090
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_14118F530 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_14118F530>(int field_number, const Message_14118F530& value, uint8* target);   // 0x000000014118F1C0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_141212920 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_14118F2C0& field_18() const { return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const Message_14118F2C0& field_20() const { return field_20_ != NULL ? *field_20_ : *default_instance_->field_20_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const Message_14118F460& field_28() const { return field_28_ != NULL ? *field_28_ : *default_instance_->field_28_; }
-    inline bool has_field_30() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const Message_14118F530& field_30() const { return field_30_ != NULL ? *field_30_ : *default_instance_->field_30_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_141212920* default_instance_;   // 0x0000000141E0FEB8
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14118F2C0* field_18_;   // 0x18
-    Message_14118F2C0* field_20_;   // 0x20
-    Message_14118F460* field_28_;   // 0x28
-    Message_14118F530* field_30_;   // 0x30
-};
+// bgs::protocol::account::v1::GetGameAccountStateRequest::SerializeWithCachedSizesToArray, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/account_service.ltcg.h"
 
 // 0x0000000141212820
-::google::protobuf::uint8* Message_141212920::SerializeWithCachedSizesToArray(
+::google::protobuf::uint8* bgs::protocol::account::v1::GetGameAccountStateRequest::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // optional .Message_14118F2C0 field_18 = 1;
-  if (has_field_18()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        1, this->field_18(), target);
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.account.v1.GetGameAccountStateRequest)
+  // optional .bgs.protocol.EntityId account_id = 1 [deprecated = true];
+  if (has_account_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->account_id(), target);
   }
 
-  // optional .Message_14118F2C0 field_20 = 2;
-  if (has_field_20()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        2, this->field_20(), target);
+  // optional .bgs.protocol.EntityId game_account_id = 2;
+  if (has_game_account_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        2, this->game_account_id(), target);
   }
 
-  // optional .Message_14118F460 field_28 = 10;
-  if (has_field_28()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        10, this->field_28(), target);
+  // optional .bgs.protocol.account.v1.GameAccountFieldOptions options = 10;
+  if (has_options()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        10, this->options(), target);
   }
 
-  // optional .Message_14118F530 field_30 = 11;
-  if (has_field_30()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        11, this->field_30(), target);
+  // optional .bgs.protocol.account.v1.GameAccountFieldTags tags = 11;
+  if (has_tags()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        11, this->tags(), target);
   }
 
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.account.v1.GetGameAccountStateRequest)
   return target;
 }

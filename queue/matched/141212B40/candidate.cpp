@@ -1,45 +1,16 @@
-struct SubMessage_141212B40
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized();
-};
+// bgs::protocol::account::v1::GetGameAccountStateRequest::IsInitialized, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Message_141212B40
-{
-    const void* pVtbl;                      // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned int nHasBits;                  // 0x10
-    SubMessage_141212B40* pFirst;                // 0x18
-    SubMessage_141212B40* pSecond;               // 0x20
-};
-
-extern Message_141212B40* g_0000000141E0FEB8;   // 0x0000000141E0FEB8
-// iblis: differs the default instance of this message; only its sub-message pointers are read here
-
-// IsInitialized of a message with two optional sub-messages: each one that is set (or its default) must be
-// initialized.
 // 0x0000000141212B40
-bool sub_0000000141212B40(const Message_141212B40* pThis)
-{
-    if (pThis->nHasBits & 1)
-    {
-        SubMessage_141212B40* pFirst = pThis->pFirst;
-        if (!pFirst)
-            pFirst = g_0000000141E0FEB8->pFirst;
-        if (!pFirst->IsInitialized())
-            return false;
-    }
-    bool bHasSecond = (pThis->nHasBits >> 1) & 1;
-    if (bHasSecond)
-    {
-        SubMessage_141212B40* pSecond = pThis->pSecond;
-        if (!pSecond)
-            pSecond = g_0000000141E0FEB8->pSecond;
-        if (!pSecond->IsInitialized())
-            return false;
-    }
-    return true;
+bool bgs::protocol::account::v1::GetGameAccountStateRequest::IsInitialized() const {
+
+  if (has_account_id()) {
+    if (!this->account_id().IsInitialized()) return false;
+  }
+  if (has_game_account_id()) {
+    if (!this->game_account_id().IsInitialized()) return false;
+  }
+  return true;
 }

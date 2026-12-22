@@ -1,82 +1,41 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_141186FD0 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x0000000141186FD0
-    // iblis: differs this is the message's ByteSize (slot 8 of its vtable), sized here by a direct call
-};
-
-class Message_141179130 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x0000000141179130
-};
-
-class Message_1412191F0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_141186FD0& field_18() const {
-      return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_;
-    }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::uint64 field_20() const { return field_20_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const Message_141179130& field_28() const {
-      return field_28_ != NULL ? *field_28_ : *default_instance_->field_28_;
-    }
-    inline bool has_bit3() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_1412191F0* default_instance_;   // 0x0000000141E0FF28
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_141186FD0* field_18_;   // 0x18
-    ::google::protobuf::uint64 field_20_;   // 0x20
-    Message_141179130* field_28_;   // 0x28
-};
+// bgs::protocol::account::v1::AccountStateNotification::ByteSize, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/account_service.ltcg.h"
 
 // 0x00000001412191F0
-int Message_1412191F0::ByteSize() const {
+int bgs::protocol::account::v1::AccountStateNotification::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional .Message_141186FD0
-    if (has_field_18()) {
+    // optional .bgs.protocol.account.v1.AccountState account_state = 1;
+    if (has_account_state()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_18());
+          this->account_state());
     }
 
-    // optional uint64
-    if (has_field_20()) {
+    // optional uint64 subscriber_id = 2 [deprecated = true];
+    if (has_subscriber_id()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field_20());
+          this->subscriber_id());
     }
 
-    // optional .Message_141179130
-    if (has_field_28()) {
+    // optional .bgs.protocol.account.v1.AccountFieldTags account_tags = 3;
+    if (has_account_tags()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_28());
+          this->account_tags());
     }
 
-    // optional bool
-    if (has_bit3()) {
+    // optional bool subscription_completed = 4;
+    if (has_subscription_completed()) {
       total_size += 1 + 1;
     }
 

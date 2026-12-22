@@ -1,37 +1,30 @@
-struct Unknown_14074CA20
-{
-    void* p0;                  // 0x00
-    void* p8;                  // 0x08
-};
+// bgs::protocol::resources::v1::ContentHandleRequest::SerializeWithCachedSizes, as protoc wrote it in resource_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/resource_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_0000000140A7C490(int nKind, int nId, void* pEvent);   // 0x0000000140A7C490
-void Forward(Unknown_14074CA20** ppInner, void* pArg);   // 0x0000000140A6CB10
-
-struct Message_141224080
-{
-    void* p0;                          // 0x00
-    Unknown_14074CA20* pInner;         // 0x08
-    unsigned int aHasBits[1];          // 0x10
-    int nCachedSize;                   // 0x14
-    int nFirst;                        // 0x18
-    int nSecond;                       // 0x1C
-    int nThird;                        // 0x20
-
-    bool HasFirst() const { return (aHasBits[0] & 0x1u) != 0; }
-    bool HasSecond() const { return (aHasBits[0] & 0x2u) != 0; }
-    bool HasThird() const { return (aHasBits[0] & 0x4u) != 0; }
-};
-
-// Writes fields 1, 2 and 3 (32-bit integers) when present, then any unknown fields.
 // 0x0000000141224080
-void sub_0000000141224080(Message_141224080* pSelf, void* pOutput)
-{
-    if (pSelf->HasFirst())
-        sub_0000000140A7C490(1, pSelf->nFirst, pOutput);
-    if (pSelf->HasSecond())
-        sub_0000000140A7C490(2, pSelf->nSecond, pOutput);
-    if (pSelf->HasThird())
-        sub_0000000140A7C490(3, pSelf->nThird, pOutput);
-    if (pSelf->pInner && pSelf->pInner->p8)
-        Forward(&pSelf->pInner, pOutput);
+void bgs::protocol::resources::v1::ContentHandleRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.resources.v1.ContentHandleRequest)
+  // required fixed32 program = 1;
+  if (has_program()) {
+    ::google::protobuf::internal::WireFormatLite::WriteFixed32(1, this->program(), output);
+  }
+
+  // required fixed32 stream = 2;
+  if (has_stream()) {
+    ::google::protobuf::internal::WireFormatLite::WriteFixed32(2, this->stream(), output);
+  }
+
+  // optional fixed32 version = 3 [default = 1701729619];
+  if (has_version()) {
+    ::google::protobuf::internal::WireFormatLite::WriteFixed32(3, this->version(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.resources.v1.ContentHandleRequest)
 }

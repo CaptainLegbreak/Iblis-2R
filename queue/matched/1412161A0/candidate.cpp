@@ -1,57 +1,45 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern const char g_00000001417DF668[];   // 0x00000001417DF668
+// bgs::protocol::account::v1::GetCAISInfoResponse::New, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GetCAISInfoResponse* GetCAISInfoResponse_default_instance_;   // 0x0000000141E0FE88
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::account::v1::GetCAISInfoResponse::SharedCtor() {
+  _cached_size_ = 0;
+  cais_info_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_1412161A0
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned char n18, n19, n1A, n1B;   // 0x18
-    unsigned int n1C;
+IBLIS_CTOR bgs::protocol::account::v1::GetCAISInfoResponse::GetCAISInfoResponse()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.GetCAISInfoResponse)
+}
 
-    Object_1412161A0()
-    {
-        pVtbl = g_00000001417DF668;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        n19 = 0;
-        n1A = 0;
-        n1B = 0;
-        n1C = 0;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::account::v1::GetCAISInfoResponse::SharedDtor() {
+  if (this != GetCAISInfoResponse_default_instance_) {
+    delete cais_info_;
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR bgs::protocol::account::v1::GetCAISInfoResponse::~GetCAISInfoResponse() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GetCAISInfoResponse)
+  SharedDtor();
+}
 
-// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x00000001412161A0
-Object_1412161A0* sub_00000001412161A0()
-{
-    return new (GetAllocator()->Allocate(0x20, 0x10)) Object_1412161A0;
+bgs::protocol::account::v1::GetCAISInfoResponse* bgs::protocol::account::v1::GetCAISInfoResponse::New() const {
+  return new GetCAISInfoResponse;
 }

@@ -1,338 +1,89 @@
-typedef unsigned char uint8;
-typedef signed char int8;
-typedef unsigned int uint32;
+// bgs::protocol::account::v1::GetGameAccountStateRequest::MergePartialFromCodedStream, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/account_service.ltcg.h"
 
-struct CodedInput_14122C5C0
-{
-    void* pUnk00;                           // 0x00
-    const uint8* pCur;                   // 0x08
-    const uint8* pEnd;               // 0x10
-    int nTotalBytesRead;                  // 0x18
-    int overflow_bytes_;                    // 0x1C
-    uint32 nLastTag;                       // 0x20
-    bool bLegitimateEnd;           // 0x24
-    bool aliasing_enabled_;                 // 0x25
-    int nCurrentLimit;                     // 0x28
-    int nBufferSizeAfterLimit;           // 0x2C
-    int total_bytes_limit_;                 // 0x30
-    int total_bytes_warning_threshold_;     // 0x34
-    int recursion_depth_;                   // 0x38
-    int recursion_limit_;                   // 0x3C
-};
-
-typedef CodedInput_14122C5C0 CodedInputStream;
-
-const uint8* ReadVarint32FromArray(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
-bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
-int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
-
-// std::pair, std::make_pair and std::min as the STL has them (units here take no STL headers)
-template <class T1, class T2>
-struct Pair_14071CA30
-{
-    T1 first;
-    T2 second;
-    Pair_14071CA30(const T1& a, const T2& b) : first(a), second(b) {}
-};
-
-template <class T1, class T2>
-inline Pair_14071CA30<T1, T2> MakePair_14071CA30(T1 a, T2 b)
-{
-    return Pair_14071CA30<T1, T2>(a, b);
-}
-
-template <class T>
-inline const T& Min_14071CA30(const T& a, const T& b)
-{
-    return (b < a) ? b : a;
-}
-
-static inline int BufferSize(CodedInputStream* input)
-{
-    return (int)(input->pEnd - input->pCur);
-}
-
-static inline void Advance(CodedInputStream* input, int amount)
-{
-    input->pCur += amount;
-}
-
-static inline bool ReadVarint64(CodedInputStream* input, unsigned long long* value)
-{
-    if (input->pCur < input->pEnd && *input->pCur < 0x80)
-    {
-        *value = *input->pCur;
-        Advance(input, 1);
-        return true;
-    }
-    else
-    {
-        return sub_0000000140A6B230(input, value);
-    }
-}
-
-static inline bool ReadVarint32Slow(CodedInputStream* input, uint32* value)
-{
-    unsigned long long result;
-    if (!sub_0000000140A6B230(input, &result))
-        return false;
-    *value = (uint32)result;
-    return true;
-}
-
-static inline bool ReadVarint32SlowInto(CodedInputStream* input, uint32* value, unsigned long long* result)
-{
-    if (!sub_0000000140A6B230(input, result))
-        return false;
-    *value = (uint32)*result;
-    return true;
-}
-
-static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
-{
-    // LTCG inlined this after the caller was optimised: the result comes back through a
-    // temporary, so the caller keeps its own copy in a register (not original form)
-    unsigned long long temp;
-    if (BufferSize(input) >= 10 ||
-        (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
-    {
-        const uint8* end = ReadVarint32FromArray(input->pCur, &temp);
-        if (end == nullptr)
-            return false;
-        *value = (uint32)temp;
-        input->pCur = end;
-        return true;
-    }
-    else
-    {
-        uint32 temp32;
-        bool result = ReadVarint32SlowInto(input, &temp32, &temp);
-        *value = temp32;
-        return result;
-    }
-}
-
-static inline bool ReadVarint32(CodedInputStream* input, uint32* value)
-{
-    if (input->pCur < input->pEnd && *input->pCur < 0x80)
-    {
-        *value = *input->pCur;
-        Advance(input, 1);
-        return true;
-    }
-    else
-    {
-        return ReadVarint32Fallback(input, value);
-    }
-}
-
-static inline bool IncrementRecursionDepth(CodedInputStream* input)
-{
-    ++input->recursion_depth_;
-    return input->recursion_depth_ <= input->recursion_limit_;
-}
-
-static inline void DecrementRecursionDepth(CodedInputStream* input)
-{
-    if (input->recursion_depth_ > 0)
-        --input->recursion_depth_;
-}
-
-static inline bool ConsumedEntireMessage(CodedInputStream* input)
-{
-    return input->bLegitimateEnd;
-}
-
-static inline void RecomputeBufferLimits(CodedInputStream* input)
-{
-    input->pEnd += input->nBufferSizeAfterLimit;
-    int closest_limit = Min_14071CA30(input->nCurrentLimit, input->total_bytes_limit_);
-    if (closest_limit < input->nTotalBytesRead)
-    {
-        input->nBufferSizeAfterLimit = input->nTotalBytesRead - closest_limit;
-        input->pEnd -= input->nBufferSizeAfterLimit;
-    }
-    else
-    {
-        input->nBufferSizeAfterLimit = 0;
-    }
-}
-
-static inline void PopLimit(CodedInputStream* input, int limit)
-{
-    input->nCurrentLimit = limit;
-    RecomputeBufferLimits(input);
-    input->bLegitimateEnd = false;
-}
-
-unsigned int sub_0000000140A6B080(CodedInput_14122C5C0* pInput);   // 0x0000000140A6B080
-bool sub_0000000140A6C870(void* p1, unsigned int n2, void* p3);   // 0x0000000140A6C870
-// iblis: differs WireFormat::SkipField returns bool; the caller tests it
-
-static inline Pair_14071CA30<uint32, bool> ReadTagWithCutoff(CodedInputStream* input, uint32 cutoff)
-{
-    if (input->pCur < input->pEnd)
-    {
-        if (static_cast<int8>(input->pCur[0]) > 0)
-        {
-            const uint32 kMax1ByteVarint = 0x7f;
-            uint32 tag = input->nLastTag = input->pCur[0];
-            Advance(input, 1);
-            return MakePair_14071CA30(tag, cutoff >= kMax1ByteVarint || tag <= cutoff);
-        }
-    }
-    input->nLastTag = sub_0000000140A6B080(input);
-    return MakePair_14071CA30(input->nLastTag, static_cast<uint32>(input->nLastTag - 1) < cutoff);
-}
-
-static inline bool ExpectAtEnd(CodedInputStream* input)
-{
-    if (input->pCur == input->pEnd &&
-        ((input->nBufferSizeAfterLimit != 0) ||
-         (input->nTotalBytesRead == input->nCurrentLimit)))
-    {
-        input->nLastTag = 0;
-        input->bLegitimateEnd = true;
-        return true;
-    }
-    return false;
-}
-
-static inline int GetTagFieldNumber(uint32 tag)
-{
-    return static_cast<int>(tag >> 3);
-}
-
-static inline int GetTagWireType(uint32 tag)
-{
-    return static_cast<int>(tag & 7);
-}
-
-static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
-{
-    if (input->pCur < input->pEnd && input->pCur[0] == expected)
-    {
-        Advance(input, 1);
-        return true;
-    }
-    return false;
-}
-
-struct Message_141212430;
-struct Value_1410E8580;
-struct Owner_1410E8580;
-struct Message_14118E940;
-Value_1410E8580* sub_00000001410E8580(Owner_1410E8580* pThis);   // 0x00000001410E8580
-bool sub_000000014118E940(CodedInput_14122C5C0* input, Message_14118E940* value);   // 0x000000014118E940
-struct Value_14111E8B0;
-struct Owner_14111E8B0;
-Value_14111E8B0* sub_000000014111E8B0(Owner_14111E8B0* pThis);   // 0x000000014111E8B0
-struct Sub_141212430_10;
-struct Message_14117AB40;
-Sub_141212430_10* sub_000000014120B010(Message_141212430* pThis);   // 0x000000014120B010
-bool sub_000000014118ED90(CodedInput_14122C5C0* input, Message_14117AB40* value);   // 0x000000014118ED90
-struct SubMessage_14120B0A0;
-struct Message_14120B0A0;
-struct Message_141179880;
-SubMessage_14120B0A0* sub_000000014120B0A0(Message_14120B0A0* pThis);   // 0x000000014120B0A0
-bool sub_000000014118EEB0(CodedInput_14122C5C0* input, Message_141179880* value);   // 0x000000014118EEB0
-
-// A generated protobuf message (2.x).
-struct Message_141212430
-{
-    const void* pVtbl;                      // 0x00
-    void* pUnknownFields;                   // 0x08
-    uint32 aHasBits[1];                     // 0x10
-    int nCachedSize;                        // 0x14
-    Value_1410E8580* pField1;
-    Value_14111E8B0* pField2;
-    Sub_141212430_10* pField10;
-    SubMessage_14120B0A0* pField11;
-
-    bool MergePartialFromCodedStream(CodedInputStream* input);
-};
-
-#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
 // 0x0000000141212430
-bool Message_141212430::MergePartialFromCodedStream(CodedInputStream* input)
-{
-    uint32 tag;
-    for (;;)
-    {
-        Pair_14071CA30<uint32, bool> p = ReadTagWithCutoff(input, 127);
-        tag = p.first;
-        if (!p.second) goto handle_unusual;
-        switch (GetTagFieldNumber(tag))
-        {
-        case 1:
-        {
-            if (tag == 10)
-            {
-                DO_(sub_000000014118E940(input, reinterpret_cast<Message_14118E940*>(sub_00000001410E8580(reinterpret_cast<Owner_1410E8580*>(this)))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 18)) goto parse_f2;
-            break;
+bool bgs::protocol::account::v1::GetGameAccountStateRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.account.v1.GetGameAccountStateRequest)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional .bgs.protocol.EntityId account_id = 1 [deprecated = true];
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_account_id()));
+        } else {
+          goto handle_unusual;
         }
-        case 2:
-        {
-            if (tag == 18)
-            {
-            parse_f2:
-                DO_(sub_000000014118E940(input, reinterpret_cast<Message_14118E940*>(sub_000000014111E8B0(reinterpret_cast<Owner_14111E8B0*>(this)))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 82)) goto parse_f10;
-            break;
-        }
-        case 10:
-        {
-            if (tag == 82)
-            {
-            parse_f10:
-                DO_(sub_000000014118ED90(input, reinterpret_cast<Message_14117AB40*>(sub_000000014120B010(this))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 90)) goto parse_f11;
-            break;
-        }
-        case 11:
-        {
-            if (tag == 90)
-            {
-            parse_f11:
-                DO_(sub_000000014118EEB0(input, reinterpret_cast<Message_141179880*>(sub_000000014120B0A0(reinterpret_cast<Message_14120B0A0*>(this)))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectAtEnd(input)) goto success;
-            break;
-        }
-        default:
-        {
-        handle_unusual:
-            if (tag == 0 || GetTagWireType(tag) == 4)
-                goto success;
-            DO_(sub_0000000140A6C870(input, tag, &pUnknownFields));
-            break;
-        }
-        }
-    }
-success:
-    return true;
-failure:
-    return false;
-}
-#undef DO_
+        if (input->ExpectTag(18)) goto parse_game_account_id;
+        break;
+      }
 
+      // optional .bgs.protocol.EntityId game_account_id = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_game_account_id:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_game_account_id()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(82)) goto parse_options;
+        break;
+      }
+
+      // optional .bgs.protocol.account.v1.GameAccountFieldOptions options = 10;
+      case 10: {
+        if (tag == 82) {
+         parse_options:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_options()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(90)) goto parse_tags;
+        break;
+      }
+
+      // optional .bgs.protocol.account.v1.GameAccountFieldTags tags = 11;
+      case 11: {
+        if (tag == 90) {
+         parse_tags:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_tags()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.account.v1.GetGameAccountStateRequest)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.account.v1.GetGameAccountStateRequest)
+  return false;
+#undef DO_
+}

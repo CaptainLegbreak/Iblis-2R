@@ -1,75 +1,43 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it..
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Object_141210B70 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const ::google::protobuf::Message& field_18() const { return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::uint32 field_20() const { return field_20_; }
-    inline bool has_field_24() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline ::google::protobuf::uint32 field_24() const { return field_24_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const ::google::protobuf::Message& field_28() const { return field_28_ != NULL ? *field_28_ : *default_instance_->field_28_; }
-    inline bool has_field_30() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline const ::google::protobuf::Message& field_30() const { return field_30_ != NULL ? *field_30_ : *default_instance_->field_30_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Object_141210B70* default_instance_;   // 0x0000000141E0FEE8
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::Message* field_18_;   // 0x18
-    ::google::protobuf::uint32 field_20_;   // 0x20
-    ::google::protobuf::uint32 field_24_;   // 0x24
-    ::google::protobuf::Message* field_28_;   // 0x28
-    ::google::protobuf::Message* field_30_;   // 0x30
-};
+// bgs::protocol::account::v1::GetAccountStateRequest::SerializeWithCachedSizes, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141210B70
-void Object_141210B70::SerializeWithCachedSizes(
+void bgs::protocol::account::v1::GetAccountStateRequest::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional message field_18 = 1;
-  if (has_field_18()) {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.account.v1.GetAccountStateRequest)
+  // optional .bgs.protocol.EntityId entity_id = 1;
+  if (has_entity_id()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      1, this->field_18(), output);
+      1, this->entity_id(), output);
   }
 
-  // optional uint32 field_20 = 2;
-  if (has_field_20()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt32(
-      2, this->field_20(), output);
+  // optional uint32 program = 2;
+  if (has_program()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->program(), output);
   }
 
-  // optional uint32 field_24 = 3;
-  if (has_field_24()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt32(
-      3, this->field_24(), output);
+  // optional uint32 region = 3;
+  if (has_region()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(3, this->region(), output);
   }
 
-  // optional message field_28 = 10;
-  if (has_field_28()) {
+  // optional .bgs.protocol.account.v1.AccountFieldOptions options = 10;
+  if (has_options()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      10, this->field_28(), output);
+      10, this->options(), output);
   }
 
-  // optional message field_30 = 11;
-  if (has_field_30()) {
+  // optional .bgs.protocol.account.v1.AccountFieldTags tags = 11;
+  if (has_tags()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      11, this->field_30(), output);
+      11, this->tags(), output);
   }
 
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.account.v1.GetAccountStateRequest)
 }

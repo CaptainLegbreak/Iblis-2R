@@ -1,102 +1,36 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_141179810
-{
-    void Clear();   // 0x0000000141179810
-};
-
-struct Message_141179E30
-{
-    void Clear();   // 0x0000000141179E30
-};
-
-struct Message_1411788A0
-{
-    void Clear();   // 0x00000001411788A0
-};
-
-struct Message_1412108C0
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int nHasBits;
-    int nCachedSize;
-    Message_141179810* pField0;
-    int aValues[2];
-    Message_141179E30* pField3;
-    Message_1411788A0* pField4;
-
-    bool HasBit(int nBit) const
-    {
-        return (nHasBits >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// bgs::protocol::account::v1::GetAccountStateRequest::Clear, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001412108C0
-void Message_1412108C0::Clear()
-{
-    if (nHasBits & 0x1f)
-    {
-        memset(aValues, 0, sizeof(aValues));
-        if (HasBit(0) && pField0)
-            pField0->Clear();
-        if (HasBit(3) && pField3)
-            pField3->Clear();
-        if (HasBit(4) && pField4)
-            pField4->Clear();
+void bgs::protocol::account::v1::GetAccountStateRequest::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GetAccountStateRequest*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 31) {
+    ZR_(program_, region_);
+    if (has_entity_id()) {
+      if (entity_id_ != NULL) entity_id_->::bgs::protocol::EntityId::Clear();
     }
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+    if (has_options()) {
+      if (options_ != NULL) options_->::bgs::protocol::account::v1::AccountFieldOptions::Clear();
+    }
+    if (has_tags()) {
+      if (tags_ != NULL) tags_->::bgs::protocol::account::v1::AccountFieldTags::Clear();
+    }
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }
