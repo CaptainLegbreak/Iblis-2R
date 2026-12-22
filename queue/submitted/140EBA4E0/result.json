@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EBA4E0",
+ "target": "sub_0000000140EBA4E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Max"
+ ],
+ "functions_verified": [
+  "0x0000000140EBA4E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "71f08fde276aa5d3ac44cc1db648ee0e7f47311af6618d89c26a0894f45060dc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:12:11",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 06:07:42Z",
+   "released": "2026-12-21 06:09:44Z",
+   "reason": "hand-written SIMD stream family (twin of 140EB9F40: per-channel max over interleaved float streams with a 16-channel fast path tail-calling 140ED1BA0)",
+   "compiles": 1,
+   "distance": 1295,
+   "last_problem": "sub_0000000140EBA4E0: ours is 3 bytes, the original is 298",
+   "best": true
+  }
+ ]
+}

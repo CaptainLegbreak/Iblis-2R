@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EB9F40",
+ "target": "sub_0000000140EB9F40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Min"
+ ],
+ "functions_verified": [
+  "0x0000000140EB9F40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "353a0d07d38bc762491df72d4dbc6ea5e8ebcab4807e4c4c7b902700ead92f08",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:12:08",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:29:56Z",
+   "released": "2026-12-21 04:40:00Z",
+   "reason": "strided float3 min of two streams: when strides are 12 (packed) it tail-calls the vectorised 0x140ED1A30 with flags for in-place/aliasing; otherwise a scalar minss loop. Not tried (math-library stream helper)",
+   "compiles": 1,
+   "distance": 1238,
+   "last_problem": "sub_0000000140EB9F40: ours is 3 bytes, the original is 241",
+   "best": true
+  }
+ ]
+}
