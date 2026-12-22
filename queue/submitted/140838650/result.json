@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140838650",
+ "target": "_Emplace_reallocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, CountedRef::CountedRef, UCountedRef::?$InPlaceArray::?$InPlaceArray, UCountedRef::?$InPlaceArray::?$InPlaceArray, UCountedRef::?$InPlaceArray::?$InPlaceArray, SmallArray_140839220::SmallArray_140839220, SmallArray_140839220::SmallArray_140839220, SmallArray_140839220::~SmallArray_140839220, ??_GSmallArray_140839220@@QEAAPEAXI@Z, USmallArray_140839220::?$allocator::allocate, USmallArray_140839220::?$allocator::deallocate, USmallArray_140839220::?$allocator::max_size, USmallArray_140839220::V?$allocator::?$_Normal_allocator_traits::max_size, USmallArray_140839220::?$vector::max_size, USmallArray_140839220::?$vector::capacity, USmallArray_140839220::?$vector::_Umove, USmallArray_140839220::?$vector::_Umove_if_noexcept, USmallArray_140839220::?$vector::_Destroy, USmallArray_140839220::?$vector::_Calculate_growth, USmallArray_140839220::?$vector::_Change_array, USmallArray_140839220::?$vector::_Getal, USmallArray_140839220::?$vector::_Getal, USmallArray_140839220::V?$allocator::?$_Compressed_pair::_Get_first, USmallArray_140839220::V?$allocator::?$_Compressed_pair::_Get_first, USmallArray_140839220::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, USmallArray_140839220::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, USmallArray_140839220::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, _Destroy_range, _Unfancy, forward, construct, forward, construct, destroy, min"
+ ],
+ "functions_verified": [
+  "0x0000000140838650"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x20a",
+   "callee": "0x0000000140839220",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x21c",
+   "callee": "0x0000000140839220",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "01a878df535e865a5212a08165e4354594e46b185918e5a6e1a20fefc5a07ecf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:53:14",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}

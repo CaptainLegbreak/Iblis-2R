@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140835410",
+ "target": "emplace_back",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, UValue::?$allocator::allocate, UValue::?$allocator::deallocate, UValue::?$allocator::max_size, UValue::V?$allocator::?$_Normal_allocator_traits::max_size, UValue::?$vector::max_size, UValue::?$vector::capacity, UValue::?$vector::_Umove, UValue::?$vector::_Umove_if_noexcept, UValue::?$vector::_Destroy, UValue::?$vector::_Calculate_growth, UValue::?$vector::_Change_array, UValue::?$vector::_Orphan_range, UValue::?$vector::_Getal, UValue::?$vector::_Getal, UValue::V?$allocator::?$_Compressed_pair::_Get_first, UValue::V?$allocator::?$_Compressed_pair::_Get_first, _Emplace_reallocate, forward, construct, _Destroy_range, min, _Emplace_back_with_unused_capacity, _Unfancy"
+ ],
+ "functions_verified": [
+  "0x0000000140835410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "366166876f24b8732aec0b65645d975d248f0aebf54c9721aeaf3f76ce9529d0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:53:11",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
