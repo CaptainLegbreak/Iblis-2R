@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:10:45Z",
+  "reason": "Shrink-wrapped saves (rbp/rsi saved inside the branch) around an array grow; one callee still open."
+ }
+]
