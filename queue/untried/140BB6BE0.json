@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 08:05:51Z",
+  "reason": "Hinges on the unnamed import at slot 0x1415DCE20, called with (byte (handle>>16)&0xFF, 1) and returning a bit index into the bitmap at 0x141F2E698. I could not tell which Windows function that is with confidence, and a wrong name would stick for every unit. Rest is a GS-protected event build (packed"
+ }
+]
