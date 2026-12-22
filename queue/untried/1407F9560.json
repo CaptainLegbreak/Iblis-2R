@@ -10,5 +10,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:26:33Z",
   "reason": "Same template as 0x1407F9360 (property setter with delegates and revert), only element size and callees differ; 0x1407F9360 is a near miss on register choice. Port from it once it matches."
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 05:46:06Z",
+  "reason": "large; not started this session"
  }
 ]
