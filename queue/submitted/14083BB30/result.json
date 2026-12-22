@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014083BB30",
+ "target": "sub_000000014083BB30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Value_14083BB30::Value_14083BB30, Name_14083BB30::Name_14083BB30, Info_14083BB30::Info_14083BB30"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014083BB30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "65064be20b40786d6c28849bcbfd3599d8e6cf42bc3a088ccccb08bb874d95a0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:11:32",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 03:15:58Z",
+   "released": "2026-12-22 03:17:27Z",
+   "reason": "heap manager; held type copy/destroy still to write",
+   "compiles": 1,
+   "distance": 1168,
+   "last_problem": "sub_000000014083BB30: ours is 412 bytes, the original is 580",
+   "best": true
+  }
+ ]
+}
