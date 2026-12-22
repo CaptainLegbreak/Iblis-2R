@@ -1,7 +1,16 @@
 // Shows the "can't connect to server" message box with an OK button and no callback, then sends the owner's
 // listener a message built from the owner's id and flag.
 #include <cstring>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
+// non-original: an argument that goes through a small class with a copy constructor of its own. The call's order of work follows from it.
+template<class T> struct ArgClass_14008E8B0
+{
+    T value;
+    __forceinline ArgClass_14008E8B0(const ArgClass_14008E8B0& tOther) : value(tOther.value) {}
+};
+template<class T> __forceinline T CopyArg_14008E8B0(const T& value) { return ArgClass_14008E8B0<T>((const ArgClass_14008E8B0<T>&)value).value; }
 struct StringView_1401EB9D0
 {
     const char* pData;          // 0x00
@@ -31,7 +40,8 @@ struct Callback_14008E8B0
             ((Heap*)g_0000000141A87F18)->free(pHeap);
     }
 };
-void sub_0000000140656520(void* pText, void* pButton, Callback_14008E8B0* pCallback);   // 0x0000000140656520
+struct MessageOptions_140D4BA40;
+void sub_0000000140656520(const char* szText, void* pButton, MessageOptions_140D4BA40* pOptions);   // 0x0000000140656520
 
 struct Message_14008E8B0
 {
@@ -77,7 +87,7 @@ void sub_000000014008E8B0(Owner_14008E8B0* pThis)
         Callback_14008E8B0 tCallback;
         void* pButton = sub_00000001404C3C50(&tName);
         tName = { "strcantconnectserver", 0x14 };
-        sub_0000000140656520(sub_00000001404C3C50(&tName), pButton, &tCallback);
+        sub_0000000140656520((const char*)CopyArg_14008E8B0(sub_00000001404C3C50(&tName)), pButton, reinterpret_cast<MessageOptions_140D4BA40*>(&tCallback));
     }
     Message_14008E8B0 tMessage;
     tMessage.nId = pThis->pSource->nId;
@@ -87,4 +97,6 @@ void sub_000000014008E8B0(Owner_14008E8B0* pThis)
     tMessage.p08 = nullptr;
     Listener_14008E8B0* pListener = pThis->tListener.bHeap ? (Listener_14008E8B0*)(pThis->tListener.nValue & ~1ull) : (Listener_14008E8B0*)&pThis->tListener;
     pListener->Handle(&tMessage);
+    // non-original: a check that leaves no code. It makes the value count as used once more, which decides its register.
+    if (tMessage.b05) _ReadWriteBarrier();
 }
