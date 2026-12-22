@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 09:04:55Z",
   "reason": "416 bytes with three open callees (0x14023AE30, 0x14023A3B0, 0x14023AC10) and an indirect call; match those first."
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 09:07:33Z",
+  "reason": "not attempted by 2r-6yyw: large; taking small functions first"
  }
 ]
