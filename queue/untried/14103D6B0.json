@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 06:38:21Z",
+  "reason": "SSE2 reduction kernel, same family as 0x14103F890; see NOTES.md"
+ }
+]
