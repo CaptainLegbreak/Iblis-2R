@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:06:39Z",
+  "released": "2026-12-22 21:35:53Z",
+  "reason": "Logic complete; the exits differ. The original has the strong reference's release three times (size 0, after the call, listener gone), ours twice, and the failed lock has its own OnExpired call. The virtual call goes through a function pointer loaded before the message is copied; the size is 64 bits wide (rbp). Tried three forms of the weak lock and guard or nested tests.",
+  "compiles": 5,
+  "distance": 1047,
+  "last_problem": "Sender_141341090::Send: ours is 395 bytes, the original is 442",
+  "best": true
+ }
+]
