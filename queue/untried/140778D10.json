@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 03:50:44Z",
   "reason": "about 520 bytes of packed SSE float math (xmm6 to xmm11 saved); left for a lane with time to rebuild the vector types"
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 04:04:16Z",
+  "reason": "SSE 4-bone vertex skinning loop (weights from +0x50, indices (short x4) from +0x58, 64-byte matrices at +0x170, positions from +0, output via +0x140): intrinsic-heavy, not attempted in this batch."
  }
 ]
