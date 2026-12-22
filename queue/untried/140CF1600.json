@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 12:08:03Z",
+  "reason": "430-byte loot filter rule details handler (panel message, key down with GetKeyState modifiers, controller actions); same hash-handler family as 0x1406CA7F0, see its source for the message and hash conventions"
+ }
+]
