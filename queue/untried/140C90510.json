@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:50:44Z",
   "reason": "Ring-buffer advance like 140C8EAA0/140C8D470 (see 140C8D470's notes) with another element message (0x40 bytes for 140C8F380); port from 140C8D470's best source."
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:59:40Z",
+  "reason": "Looks like the same ring advance as 0x140C8F380 (see its near-miss note) for 96-byte slots; port from it once it matches."
  }
 ]
