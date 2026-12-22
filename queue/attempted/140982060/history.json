@@ -9,5 +9,15 @@
   "distance": 39,
   "last_problem": "OwnedArray_140982060::MakeGap: 39 byte(s) differ, first at +0x60: ours c5 4e 8d 0c fd 00 00 00 / original c1 4e 8d 0c fd 00 00 00",
   "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:11:12Z",
+  "released": "2026-12-22 06:15:55Z",
+  "reason": "near miss 627 vs 640: grow path byte-identical; the two in-place forward move loops keep a separate dest pointer and no loop alignment in the original (likely PGO cold code), ours uses dest-src relative indexing",
+  "compiles": 8,
+  "distance": 1013,
+  "last_problem": "Vector_140982060::MakeGap: ours is 640 bytes, the original is 627"
  }
 ]
