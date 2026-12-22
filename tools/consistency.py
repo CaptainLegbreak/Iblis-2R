@@ -33,6 +33,10 @@ MATCHED = os.path.join(ROOT, 'queue', 'matched')
 # a runtime routine the compiler calls under another name than its object file defines: setjmp() compiles to a call of
 # _setjmp or _setjmpex, and libvcruntime's setjmpex.obj names the routine __intrinsic_setjmpex
 RUNTIME_SPELLINGS = {'__intrinsic_setjmpex': ('_setjmp', '_setjmpex')}
+# One address, two functions: the game's operator delete[] has the same body as its operator delete, and the linker kept
+# one copy of the two. The unwind code of `new T[n]` calls it as the array form (0x1415AC220, for 0x1415377D0's
+# `new CommentInfo[3]`), and C++ allows no other name there. Only the name is taken: the prototype is checked as ever.
+FOLDED_NAMES = {'0x00000001405B4DA0': ('operator delete[]',)}
 DIFFERS = re.compile(r'//\s*iblis:\s*differs\b\s*(.*)')
 
 ALIASES = {
@@ -437,7 +441,8 @@ def check(src_path, target_va=None, reg=None, probed=None):
         disputed = bool(x['differs']) and bool(e) and str(e.get('source', '')).startswith('declarations')
         if name in RUNTIME_SPELLINGS.get(want, ()):
             continue
-        if want and not placeholder(want) and not local_ctor and not disputed and name.split('::')[-1] != want.split('::')[-1] \
+        if want and name not in FOLDED_NAMES.get(va, ()) and not placeholder(want) and not local_ctor and not disputed \
+                and name.split('::')[-1] != want.split('::')[-1] \
                 and '~' not in (x.get('text') or '').split('(')[0] and not want.split('::')[-1].startswith('~'):
             # a destructor is named by its class, whatever another unit called its address
             problems.append('%s: %s is %s in the verified tree; declare it under that name' % (where, va, want))
