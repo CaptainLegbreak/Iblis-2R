@@ -1,11 +1,5 @@
-// The retail assert, with the halt's unused message argument passed as an empty tag (the caller loads nothing into
-// rdx, as the image shows for this function).
-struct NoMessage_140131390 {};
-extern "C" const char* __cdecl FOG_GetReturnAddress();                                              // 0x00000001407C0760
-void FOG_DisplayHalt(int nCategory, NoMessage_140131390 tMessage, const char* pReturnAddress, int nLine);   // 0x00000001407C0350
-// iblis: differs the verified definition takes a message string it never reads; this caller passes nothing in its slot
-extern "C" [[noreturn]] void __cdecl exit(int nCode);                                               // 0x00000001415765C8
-#define D2_ASSERT(expr) if (!(expr)) { FOG_DisplayHalt(6, NoMessage_140131390{}, FOG_GetReturnAddress(), 0); exit(-1); }
+#include "D2Assert.h"
+
 
 // Ends a missile's client side: plays its class's end hook, plays the class's end sound unless that skill already runs
 // on it (looped when it rides a live target), resets its pending state, then frees it by id.
@@ -41,9 +35,45 @@ struct Unit_0000000140130B20
     unsigned char nSlot;                            // 0x1BD
 };
 
-void* sub_00000001400DD730(unsigned char nType, int nId);   // 0x00000001400DD730
-// iblis: differs the first argument is the unit's data-table slot byte (movzx ecx, byte [+0x1BD]), as in the three other units that pass a slot
-void* sub_00000001401414C0(Unit_0000000140130B20* pUnit, int nHook);   // 0x00000001401414C0
+typedef unsigned char uint8_t;
+
+struct Record_1400DD730
+{
+    char aData[0x1CC];
+};
+
+struct D2DataTablesStrc
+{
+    char unk0x00[0x1158];
+    Record_1400DD730* pRecords_1158;                    // 0x1158
+    unsigned long long nRecords_1160;
+};
+
+struct D2DataTablesSlotStrc
+{
+    D2DataTablesStrc* pDataTables;          // 0x00
+    void* pUnused;                          // 0x08
+};
+
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+
+// Returns the record for an id in the version's table, or null when the id is out of range.
+// 0x00000001400DD730
+static __declspec(noinline) Record_1400DD730* sub_00000001400DD730(uint8_t nVersion, int nId)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    if (nId >= 0)
+    {
+        D2DataTablesStrc* pDataTables = g_aDataTables[nVersion].pDataTables;
+        if ((unsigned long long)nId < pDataTables->nRecords_1160)
+            return &pDataTables->pRecords_1158[nId];
+    }
+    return nullptr;
+}
+
+struct Item_1401414C0;
+struct Owner_1401414C0;
+Item_1401414C0* sub_00000001401414C0(Owner_1401414C0* pOwner, int nHook);   // 0x00000001401414C0
 void sub_000000014010D840(void* pHook, Unit_0000000140130B20* pUnit, int nFlags);   // 0x000000014010D840
 void sub_000000014010F530(int nSoundId, void* pUnit, void* p3, int nFlags, bool b5);   // 0x000000014010F530
 // iblis: differs the fourth argument is a 32-bit flag here (sbb r9d / and r9d,3), not a pointer
@@ -51,7 +81,6 @@ void sub_0000000140098180(sub_0000000140098180_State* pState);   // 0x0000000140
 void sub_000000014006EEE0(int, int);   // 0x000000014006EEE0
 void sub_000000014006EE70(unsigned int dwUnitId, int nUnitType);   // 0x000000014006EE70
 // iblis: differs the type is passed as the whole dword here (mov edx, dword), not a zero-extended byte
-
 
 inline void* GetTarget_140131390(Unit_0000000140130B20* pUnit)
 {
@@ -64,6 +93,7 @@ inline void* GetTarget_140131390(Unit_0000000140130B20* pUnit)
     return nullptr;
 }
 
+inline ClassRecord_140131390* GetRecord(unsigned char nSlot, int nId) { return (ClassRecord_140131390*)sub_00000001400DD730(nSlot, nId); }
 // 0x0000000140131390
 void sub_0000000140131390(Unit_0000000140130B20* pUnit)
 {
@@ -82,14 +112,14 @@ void sub_0000000140131390(Unit_0000000140130B20* pUnit)
     ClassRecord_140131390* pRecord = (ClassRecord_140131390*)sub_00000001400DD730(nSlot, nClassId);
     if (pRecord->nHook >= 0)
     {
-        void* pHook = sub_00000001401414C0(pUnit, pRecord->nHook);
+        void* pHook = sub_00000001401414C0((Owner_1401414C0*)pUnit, pRecord->nHook);
         if (pHook)
             sub_000000014010D840(pHook, pUnit, 0);
     }
 
     D2_ASSERT(pUnit);
-    pRecord = (ClassRecord_140131390*)sub_00000001400DD730(pUnit->nSlot, pUnit->nClassId);
-    if (pRecord && pRecord->nSound >= 0 && !sub_00000001401414C0(pUnit, pRecord->nSound))
+    pRecord = GetRecord(pUnit->nSlot, pUnit->nClassId);
+    if (pRecord && pRecord->nSound >= 0 && !sub_00000001401414C0((Owner_1401414C0*)pUnit, pRecord->nSound))
         sub_000000014010F530(pRecord->nSound, pUnit, nullptr, GetTarget_140131390(pUnit) ? 3 : 0, false);
 
     sub_0000000140098180_State* pPending = pUnit->pPending;

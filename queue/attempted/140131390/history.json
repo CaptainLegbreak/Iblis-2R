@@ -19,5 +19,16 @@
   "compiles": 33,
   "distance": 1001,
   "last_problem": "sub_0000000140131390: ours is 301 bytes, the original is 294"
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:17:38Z",
+  "released": "2026-12-22 11:25:35Z",
+  "reason": "source solved with 0x1400DD730's body in the unit; that body's own assert setup is not covered by the checker, see NOTES",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "sub_0000000140131390: ours is 301 bytes, the original is 294",
+  "best": true
  }
 ]
