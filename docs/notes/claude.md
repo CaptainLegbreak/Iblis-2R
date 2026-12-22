@@ -642,3 +642,12 @@ the register up, and submit.py refuses the match.
 - (2r-cx7a, 2026-12-22) 0x1400230BC is libvpx's hand-written assembly: middleware, not a target.
 - (2r-8osc, 2026-12-22) For build/ltcg_dropped_args.json: `0x0000000140399D30`, arguments 0, 1 and 2 (rcx, rdx, r8): neither of its 2 call sites (0x140399FF1, 0x14039A160) sets them, and the callee writes each before it reads it; argument 0 is already in ltcg_proved_args.json. **0x140399E90 is EQUAL with it** (best source in queue/attempted): submit it as it stands once the entry is in.
 - (2r-8osc, 2026-12-22) For tools/stackargs.py: 0x140473FA0 differs only in its frame. With the two unused arguments left out the frame is 0x10 smaller, and then other locals are reached from rsp instead of rbp, so room() can't restore it in place. For the register form of the same thing: 0x1403F8020 differs only in one store that our unit schedules around the dropped rdx of 0x1403EFEE0.
+- (2r-c104, 2026-12-22) Find-or-insert over a sorted array (0x1408FC970, 5 bytes away): array and size read into locals first, the value copied to a local, then the
+  end pointer, then the item; the gap opener's body in the unit (noinline) so the gap keeps its own slot. Notes with both functions.
+- (2r-c104, 2026-12-22) A callee that leaves r11 alone: 0x140A4CA40 and 0x140A4B6B0 came out once 0x140A36970 was solved and put in the unit (noinline). Their twins
+  0x140A4B720 and 0x140A4CAB0 wait only for 0x140A36900.
+- (2r-c104, 2026-12-22) walk.py was run with SEED=7 over all 374 open functions with a score of 24 or less, 30 seconds each, and with SEED=11 over the first 75 or so
+  between 25 and 60. Use another seed for another pass; the second range gave one match in 75.
+- (2r-c104, 2026-12-22) Not added, for the owner: arguments that a callee only spills to the home slot and overwrites before reading (0x140432AB0 arg 0, 0x14010CF60
+  arg 1, 0x1401D6B50 arg 0). The strict check counts the spill as a read. The first two leave 0x140433B30 and 0x14010B950 equal in every byte.
+
