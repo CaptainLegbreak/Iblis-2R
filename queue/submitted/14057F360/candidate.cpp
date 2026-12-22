@@ -8,7 +8,8 @@ struct Allocator_14057F360
 {
     AllocatorVtbl_14057F360* pVtbl;
 };
-Allocator_14057F360* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+struct IAllocator_415AEB00;
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Element_14057F360
 {
@@ -42,25 +43,27 @@ void sub_000000014057F360(Array_14057F360* pArray, Array_14057F360* pOther)
         return;
     }
     pArray->nCount = 0;
-    const Element_14057F360* pFirst = pOther->pData;
-    const Element_14057F360* pLast = pFirst + pOther->nCount;
-    unsigned long long nCount = pLast - pFirst;
+    struct { const Element_14057F360* v; } pFirstHeld;   // non-original: a one-member struct decides the register
+    pFirstHeld.v = pOther->pData;
+    struct { const Element_14057F360* v; } pLastHeld;   // non-original: a one-member struct decides the register
+    pLastHeld.v = pFirstHeld.v + pOther->nCount;
+    unsigned long long nCount = pLastHeld.v - pFirstHeld.v;
     if (nCount > pArray->nCapacity || !pArray->bNotOwned)
     {
-        Allocator_14057F360* pAllocator = sub_0000000140BB4BD0();
+        Allocator_14057F360* pAllocator = ((Allocator_14057F360*)sub_0000000140BB4BD0());
         void* (*pfnAlloc)(Allocator_14057F360*, unsigned long long, unsigned long long) = pAllocator->pVtbl->Alloc;
         pArray->pData = (Element_14057F360*)pfnAlloc(pAllocator, nCount * sizeof(Element_14057F360), 0x10);
         pArray->bNotOwned = 0;
         pArray->nCapacity = nCount;
     }
     Element_14057F360* pDest = pArray->pData;
-    for (; pFirst != pLast; ++pFirst, ++pDest)
+    for (; pFirstHeld.v != pLastHeld.v; ++pFirstHeld.v, ++pDest)
     {
-        pDest->a = pFirst->a;
-        pDest->b = pFirst->b;
-        pDest->c = pFirst->c;
-        pDest->d = pFirst->d;
-        pDest->e = pFirst->e;
+        pDest->a = pFirstHeld.v->a;
+        pDest->b = pFirstHeld.v->b;
+        pDest->c = pFirstHeld.v->c;
+        pDest->d = pFirstHeld.v->d;
+        pDest->e = pFirstHeld.v->e;
     }
     pArray->nCount = nCount;
 }

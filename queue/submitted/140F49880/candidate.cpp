@@ -40,7 +40,8 @@ unsigned int sub_0000000140F49880(Filter_140F49880* pThis, Item_140F49880* pItem
 {
     unsigned int nSecond = 3;
     unsigned int nFirst = 3;
-    Callbacks_140F49880* pCallbacks = pThis->pCallbacks;
+    Callbacks_140F49880* pCallbacksLocal = pThis->pCallbacks;
+    Callbacks_140F49880*& pCallbacks = pCallbacksLocal;
     if (pCallbacks->pContext || pCallbacks->pfnFaces)
     {
         FaceMasks_140F49880 tMasks;
