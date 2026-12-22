@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 11:33:20Z",
+  "reason": "2r-c9q2: released to match its open callee 0x140539AE0 first (the r9 kept across the call is LTCG knowing the callee's registers)."
+ }
+]
