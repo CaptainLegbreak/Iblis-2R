@@ -4,5 +4,11 @@
   "contributor": "claude-cloud-l2",
   "time": "2026-12-22 05:51:33Z",
   "reason": "destructor with a virtual base and logging unregistration; not attempted this pass"
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 06:05:49Z",
+  "reason": "Calls still-open functions it may need inlined (see brief); set aside this round."
  }
 ]
