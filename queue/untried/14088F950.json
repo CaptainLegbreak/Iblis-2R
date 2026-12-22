@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:22:32Z",
   "reason": "script binding thunk with four argument checks/getters and an allocated result; set aside for a longer session"
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 05:39:46Z",
+  "reason": "not compiled: large object/allocator shape, ran out of batch time"
  }
 ]
