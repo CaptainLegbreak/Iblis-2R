@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-22 22:38:34Z",
+  "released": "2026-12-22 22:54:35Z",
+  "reason": "equal but for the operand order of one address ([rbx+rax] where the original has [rax+rbx]); draft in d2r/lane12/wip",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "Optional_140C0FE30::sub_0000000140C0FE30: ours is 420 bytes, the original is 425",
+  "best": true
+ }
+]
