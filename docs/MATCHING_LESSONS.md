@@ -2071,3 +2071,30 @@ Swept over every released function's best.cpp, two rewrites alone brought dozens
 - A push onto a list written as an inline helper that takes head and tail by reference puts the tail store before the head test
   (0x140A17350); a walk that keeps `pNext` in its own local gives `mov rax,[p]; mov p,rax; test rax,rax` (0x1407FBC20).
 - 2r-5fe7 is running the sweep over the whole released list (distance up to about 60) and submits what it finds; no need to repeat it.
+
+## The weak-pointer lock loop that re-reads the count (2r-l17k, 2026-12-22)
+
+Image shape: `L: mov eax,[r+8]; test eax,eax; je out; lea ecx,[rax+1]; lock cmpxchg [r+8],ecx; jne L`, with the failed compare going back to
+the load instead of reusing eax. Earlier notes call it "lock loop not rotated" or "home-slot family". One source form gives all of it
+(0x141396230, 0x141396330, 0x1413A3470 and four more):
+
+    std::atomic<int> nUses, nWeaks;                      // members of the control block, not volatile long
+    bool Lock()
+    {
+        int nCount;
+        do
+        {
+            nCount = nUses.load();
+            if (nCount == 0)
+                return false;
+        } while (!nUses.compare_exchange_strong(nCount, nCount + 1));
+        return true;
+    }
+
+- `for (;;) { load; if zero fail; if (cas) return true; }` rotates the loop; only the do/while with the negated compare stays as the image has it.
+- `compare_exchange_strong` takes the count by reference, so the count owns a home slot. That is why the image saves its registers one slot
+  later than an `_InterlockedCompareExchange` source does.
+- Release: `if (nUses.fetch_sub(1) == 1) { Destroy(); int n = nWeaks.fetch_sub(1); if (n - 1 == 0) DeleteThis(); }` gives `lea eax,[r-1]; test eax,eax`.
+- `mov r8,rcx` for this where ours has `mov rdx,rcx` means rdx is still in use: the function has a second argument that it passes on to the
+  virtual call unchanged (0x1413960B0, 0x141396130, 0x1413961B0).
+- When a failed lock jumps past the release, it returns early; a guard object whose destructor tests the pointer again gives another shape (0x140600150).
