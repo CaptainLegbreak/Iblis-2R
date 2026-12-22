@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:15:25Z",
+  "released": "2026-12-22 19:22:20Z",
+  "reason": "same slot swap as sibling 141345040 (name/function temporaries); prologue fixed",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "TcpClientImpl_141344EA0::OnSocketConnected: ours is 406 bytes, the original is 410",
+  "best": true
+ }
+]
