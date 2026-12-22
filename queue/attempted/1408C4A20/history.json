@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 03:15:58Z",
+  "released": "2026-12-22 03:18:01Z",
+  "reason": "heap manager; held type copy/destroy still to write",
+  "compiles": 1,
+  "distance": 1132,
+  "last_problem": "sub_00000001408C4A20: ours is 412 bytes, the original is 544",
+  "best": true
+ }
+]
