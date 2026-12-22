@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:17:38Z",
+  "released": "2026-12-22 19:24:18Z",
+  "reason": "435 vs 439: this is RapidJSON GenericValue::operator== (48-bit pointers). Same-unit static noinline copies of 1400DC530 (GetDouble) and 14006BE20 (StringEqual) are needed for LTCG register knowledge and both compile EQUAL. Left: in the object case the original recomputes rhs.MemberEnd() after the FindMember loop from the raw pointer/size kept in r15/r13 (extra r12/r13/r15 saves); ours CSEs it with the loop end. Tried rapidjson iterator classes and pointer-typed members.",
+  "compiles": 5,
+  "distance": 1004,
+  "last_problem": "JsonValue::operator==: ours is 435 bytes, the original is 439",
+  "best": true
+ }
+]
