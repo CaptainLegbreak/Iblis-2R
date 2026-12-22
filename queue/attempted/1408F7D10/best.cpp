@@ -38,14 +38,22 @@ inline IListener_1408F7D10* GetListener(unsigned long long uValue)
 }
 
 // Tells the global listener (when there is one) about the owner, then destroys every item and empties the list.
+struct Tag_1408F7D10
+{
+    unsigned long long nTag;
+
+    bool IsHeap() const { return (nTag & 1) != 0; }
+    bool IsSet() const { return !IsHeap() || (nTag & ~1ull); }
+    void* Get(void* pInline) const { return IsHeap() ? (void*)(nTag & ~1ull) : pInline; }
+};
 // 0x00000001408F7D10
 void sub_00000001408F7D10(Owner_1408F7D10* pThis)
 {
-    unsigned long long uValue = g_0000000141D0CCF8;
-    if (HasListener(uValue))
+    const Tag_1408F7D10 tTag = { g_0000000141D0CCF8 };
+    if (tTag.IsSet())
     {
         void* pOwner = pThis->pOwner;
-        GetListener(uValue)->OnClear(&pOwner);
+        ((IListener_1408F7D10*)tTag.Get(&g_0000000141D0CCF8))->OnClear(&pOwner);
     }
     sub_00000001408F8320(pThis->pItems, pThis->pItems + pThis->nItems);
     pThis->nItems = 0;
