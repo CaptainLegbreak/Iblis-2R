@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_0000000140468840: ours is 721 bytes, the original is 717",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:26:33Z",
+  "released": "2026-12-22 13:33:55Z",
+  "reason": "717 bytes, all equal but r14/r15 swapped: the original keeps the game in r15 and the skill record in r14 (12 instructions)",
+  "compiles": 9,
+  "distance": 1011,
+  "last_problem": "SKILLS_SrvSt58_FireClaws: ours is 731 bytes, the original is 717"
  }
 ]
