@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 06:51:02Z",
+  "reason": "large constructor: two vtables, many zeroed members, sub-objects pointing into the owner at +0x4D0/+0x7D8/+0x8D8/+0x9D8; needs the class layout"
+ }
+]
