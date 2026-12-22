@@ -3416,6 +3416,127 @@
    "sites": 2,
    "manual": true,
    "evidence": "Neither call site (0x14047AD0B, 0x1404938E4) sets r8 or r9 for the call. The callee clears r8d (0x140430EA6) and loads r9 from the stack (0x140430EC0) before it reads either. Counted over the whole image: 2 calls, no jumps, no address taken."
+  },
+  "0x0000000140194EB0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "no call site sets rcx (1 call, 1 tail jump); the body writes rcx before any read"
+  },
+  "0x0000000140D121D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "no call site sets rcx (2 calls, 1 tail jump); the body writes rcx before any read"
+  },
+  "0x0000000140F1CBB0": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "neither call site (1 call, 1 tail jump) stores the stack slot; the body only stores to it and takes its address afterwards"
+  },
+  "0x0000000140B3B6C0": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "the only call site (a tail jump) leaves r8 as it was; the body writes r8 before any read. The calling source has to pass its own third parameter here"
+  },
+  "0x0000000140B3BF60": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "the only call site (a tail jump) leaves r8 as it was; the body writes r8 before any read. The calling source has to pass its own third parameter here"
+  },
+  "0x00000001401BB980": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "none of the 6 call sites sets r9; the body writes r9 before any read"
+  },
+  "0x0000000140BE0240": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "the only call site does not store the stack slot; the body never uses it"
+  },
+  "0x000000014028FEF0": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 25,
+   "manual": true,
+   "evidence": "none of the 25 call sites stores the stack slot; the body never uses it"
+  },
+  "0x000000014081DA30": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "neither call site stores the stack slot; the body never uses it"
+  },
+  "0x0000000140430A30": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "the only call site does not store the stack slot; the body stores to it before any read"
+  },
+  "0x0000000141133390": {
+   "name": "",
+   "dropped": [
+    4,
+    5
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "the only call site stores neither stack slot; the body never uses them"
+  },
+  "0x00000001402C0CA0": {
+   "name": "",
+   "dropped": [
+    4,
+    5,
+    6
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "none of the 6 call sites stores the three stack slots; the body never uses them"
+  },
+  "0x000000014032C900": {
+   "name": "",
+   "dropped": [
+    3,
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "the only call site sets neither r9 nor the stack slot; the body writes r9 before any read and never uses the slot"
   }
  }
 }
