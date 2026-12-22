@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014074BC50",
+ "target": "Message_000000014074BC50::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, GetAllocator, ProtoString_1413B9650::ProtoString_1413B9650, operator new, Message_000000014074BC50::has_68, Message_000000014074BC50::has_64, Message_000000014074BC50::has_60, Message_000000014074BC50::has_5C, Message_000000014074BC50::has_58, Message_000000014074BC50::has_54, Message_000000014074BC50::has_50, Message_000000014074BC50::has_4C, Message_000000014074BC50::has_48, Message_000000014074BC50::has_44, Message_000000014074BC50::has_40, Message_000000014074BC50::has_3C, Message_000000014074BC50::has_38, Message_000000014074BC50::has_34, Message_000000014074BC50::has_30, Message_000000014074BC50::has_2C, Message_000000014074BC50::has_20, Message_000000014074BC50::has_28, Message_000000014074BC50::has_1C, Message_000000014074BC50::has_18, Message_000000014074BC50::set_18, Message_000000014074BC50::set_1C, Message_000000014074BC50::set_28, Message_000000014074BC50::set_20, Message_000000014074BC50::set_2C, Message_000000014074BC50::set_30, Message_000000014074BC50::set_34, Message_000000014074BC50::set_38, Message_000000014074BC50::set_3C, Message_000000014074BC50::set_40, Message_000000014074BC50::set_44, Message_000000014074BC50::set_48, Message_000000014074BC50::set_4C, Message_000000014074BC50::set_50, Message_000000014074BC50::set_54, Message_000000014074BC50::set_58, Message_000000014074BC50::set_5C, Message_000000014074BC50::set_60, Message_000000014074BC50::set_64, Message_000000014074BC50::set_68, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x000000014074BC50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "47ae73cb3797d45bfe1c53b56c7c9fc9b30da66651c6bf89d2c5685bb7d5a29f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:52:12",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
