@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140131390: ours is 295 bytes, the original is 294",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:30:47Z",
+  "released": "2026-12-22 07:31:41Z",
+  "reason": "3 bytes: movsx into eax instead of ecx for the sound id; notes in NOTES.md",
+  "compiles": 33,
+  "distance": 1001,
+  "last_problem": "sub_0000000140131390: ours is 301 bytes, the original is 294"
  }
 ]
