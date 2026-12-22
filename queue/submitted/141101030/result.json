@@ -1,0 +1,77 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141101030",
+ "target": "sub_0000000141101030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_0000000140BC1560::~String_0000000140BC1560, Text_141101030::Text_141101030, Text_141101030::~Text_141101030, GetContext, WriteEmpty"
+ ],
+ "functions_verified": [
+  "0x0000000141101030"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc5",
+   "callee": "0x0000000141133390",
+   "name": "",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], r9d",
+   "bytes": "44894c2420"
+  },
+  {
+   "at": "+0xb8",
+   "callee": "0x0000000141133390",
+   "name": "",
+   "argument": 6,
+   "removed": "mov dword ptr [rsp + 0x28], r9d",
+   "bytes": "44894c2428"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aee0e4ffffa58e7e831a93c359f0aa0efed3466743449553f47f63edd2742ed6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:35:08",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 14:16:40",
+   "released": "2026-12-20 22:25:02",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 22:31:13",
+   "released": "2026-12-20 23:11:44",
+   "reason": "structure found (conditional empty-string temporary + inline Write helper); left: original frame 0xC0 vs 0xB0 and rbx/rdi swap. See NOTES",
+   "compiles": 11,
+   "distance": 1002,
+   "last_problem": "sub_0000000141101030: ours is 337 bytes, the original is 340",
+   "best": true
+  },
+  {
+   "chat": "2r-m2zg",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:09:39Z",
+   "released": "2026-12-22 19:20:54Z",
+   "reason": "equal but for arguments 4 and 5 of 0x141133390, dropped at link time; waits for the entry in build/ltcg_dropped_args.json",
+   "compiles": 190,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): String_0000000140BC1560::~String_0000000140BC1560, Text_141101030::Text_141101030, Text_141101030::~Text_141101030, GetContext, WriteEmpty",
+   "best": true
+  }
+ ]
+}
