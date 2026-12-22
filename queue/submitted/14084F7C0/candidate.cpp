@@ -38,7 +38,7 @@ inline void FreeBuffer(Buffer& buffer)
 struct Owner_14084F7C0
 {
     Buffer tFirst;    // +0x00
-    char pad18[0x10];
+    char pad18[0xA0];
     Buffer tSecond;   // +0xB8
 
     void Clear();
