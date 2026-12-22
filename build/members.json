@@ -11527,6 +11527,20 @@
 "0x00000001401EBA40"
 ]
 },
+"BankPanel_1401EBBA0": {
+"nPlayerIndex": [
+360,
+8,
+"unsigned long long nPlayerIndex;",
+"0x00000001401EBBA0"
+],
+"nSharedIndex": [
+368,
+8,
+"unsigned long long nSharedIndex;",
+"0x00000001401EBBA0"
+]
+},
 "BankSlot": {
 "bank": [
 0,
@@ -15343,6 +15357,14 @@
 8,
 "char* pBuffer;",
 "0x0000000140BCFFD0"
+]
+},
+"Block_140C26FA0": {
+"tObject": [
+16,
+88,
+"Object_140C26FA0 tObject;",
+"0x0000000140C26FA0"
 ]
 },
 "Block_140C27070": {
@@ -92743,6 +92765,26 @@
 "0x0000000140804910"
 ]
 },
+"FileBuf_14139CBA0": {
+"_Closef": [
+124,
+1,
+"bool _Closef;",
+"0x000000014139CBA0"
+],
+"_Myfile": [
+128,
+8,
+"_iobuf* _Myfile;",
+"0x000000014139CBA0"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x000000014139CBA0"
+]
+},
 "FileData": {
 "nCount": [
 96,
@@ -115347,6 +115389,26 @@
 "0x0000000140B30490"
 ]
 },
+"Items_1401EBBA0": {
+"nCapacity": [
+16,
+8,
+"unsigned long long nCapacity;",
+"0x00000001401EBBA0"
+],
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x00000001401EBBA0"
+],
+"pData": [
+0,
+8,
+"void** pData;",
+"0x00000001401EBBA0"
+]
+},
 "Items_140EDBCA0": {
 "nItems": [
 8,
@@ -129091,6 +129153,14 @@
 8,
 "Node_140545800** ppBuckets;",
 "0x0000000140545800"
+]
+},
+"Map_14061B030": {
+"nSize": [
+16,
+8,
+"unsigned long long nSize;",
+"0x000000014061B030"
 ]
 },
 "Map_14061BB90": {
@@ -176043,6 +176113,26 @@
 4,
 "int nValue;",
 "0x00000001405FDA40"
+]
+},
+"Node_14061B030": {
+"bValue": [
+24,
+1,
+"bool bValue;",
+"0x000000014061B030"
+],
+"pNext": [
+0,
+8,
+"Node_14061B030* pNext;",
+"0x000000014061B030"
+],
+"tKey": [
+8,
+16,
+"String_140CA9E50 tKey;",
+"0x000000014061B030"
 ]
 },
 "Node_14061B950": {
@@ -238671,6 +238761,32 @@
 "0x00000001406C73B0"
 ]
 },
+"Panel_1406C8C80": {
+"pChannelDropDownButton": [
+160,
+8,
+"Widget* pChannelDropDownButton;",
+"0x00000001406C8C80"
+],
+"pChannelList": [
+152,
+8,
+"Widget* pChannelList;",
+"0x00000001406C8C80"
+],
+"pChannelName": [
+136,
+8,
+"Widget* pChannelName;",
+"0x00000001406C8C80"
+],
+"pListBackground": [
+144,
+8,
+"Widget* pListBackground;",
+"0x00000001406C8C80"
+]
+},
 "Panel_140988A90": {
 "aRest": [
 1112,
@@ -253687,6 +253803,26 @@
 8,
 "SharedObject* pObject;",
 "0x00000001406DAE40"
+]
+},
+"Raw_1401EBBA0": {
+"nCapacity": [
+16,
+8,
+"unsigned long long nCapacity;",
+"0x00000001401EBBA0"
+],
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x00000001401EBBA0"
+],
+"pData": [
+0,
+8,
+"void** pData;",
+"0x00000001401EBBA0"
 ]
 },
 "Ray_1410E0910": {

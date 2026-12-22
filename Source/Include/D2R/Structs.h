@@ -1099,6 +1099,7 @@ struct Backout_1405D1240;
 struct Backout_1405D1380;
 struct Bank;
 struct BankPages_1401EBA40;
+struct BankPanel_1401EBBA0;
 struct BankSlot;
 struct Barrier_140A2EC00;
 struct Barrier_140A31EF0;
@@ -1365,6 +1366,7 @@ struct Block_140B325F0;
 struct Block_140B4A650;
 struct Block_140B691F0;
 struct Block_140BCFFD0;
+struct Block_140C26FA0;
 struct Block_140C27070;
 struct Block_140C33C20;
 struct Block_140C9FB30;
@@ -7469,6 +7471,7 @@ struct FileAccess_140B51060;
 struct FileAccess_140BC66E0;
 struct FileAttributeData_140BC6560;
 struct FileBasicInfo_140804910;
+struct FileBuf_14139CBA0;
 struct FileData;
 struct FileFinder_140B5C390;
 struct FileFinder_140B64D80;
@@ -9539,6 +9542,7 @@ struct ItemsPanel_140D12DE0;
 struct ItemsTxt_14026E6D0;
 struct ItemsView_140B30490;
 struct Items_000000014083CF80;
+struct Items_1401EBBA0;
 struct Items_1409AB680;
 struct Items_140D2CE00;
 struct Items_140EDBCA0;
@@ -10685,6 +10689,7 @@ struct Map_140545620;
 struct Map_140545710;
 struct Map_140545800;
 struct Map_1405FDA40;
+struct Map_14061B030;
 struct Map_14061BB90;
 struct Map_14061BCC0;
 struct Map_14061BDF0;
@@ -13507,6 +13512,7 @@ struct Node_14057C3E0;
 struct Node_14057C7E0;
 struct Node_1405F83D0;
 struct Node_1405FDA40;
+struct Node_14061B030;
 struct Node_14061B950;
 struct Node_14061BAD0;
 struct Node_14061BB90;
@@ -14818,6 +14824,7 @@ struct Object_140C0CEA0;
 struct Object_140C0DD90;
 struct Object_140C218F0;
 struct Object_140C21980;
+struct Object_140C26FA0;
 struct Object_140C27070;
 struct Object_140C2AFF0;
 struct Object_140C31A80;
@@ -16934,6 +16941,7 @@ struct Panel_140683FB0;
 struct Panel_140688E60;
 struct Panel_1406B6C10;
 struct Panel_1406C73B0;
+struct Panel_1406C8C80;
 struct Panel_140988A90;
 struct Panel_140A057E0;
 struct Panel_140CA96A0;
@@ -18294,6 +18302,7 @@ struct Range_FBCEB0;
 struct Ranges_1410D7E60;
 struct Rate_00000001414DEF00;
 struct RawRef_1406DAE40;
+struct Raw_1401EBBA0;
 struct Ray_1410E0910;
 struct ReadTable_140B6F690;
 struct ReadWriteLock_1407F3760;
@@ -33364,6 +33373,13 @@ struct BankPages_1401EBA40
     unsigned long long nSharedPage;                  // +0x170  0x00000001401EBA40
 };
 
+struct BankPanel_1401EBBA0
+{
+    char _unk0x00[0x168];
+    unsigned long long nPlayerIndex;                 // +0x168  0x00000001401EBBA0
+    unsigned long long nSharedIndex;                 // +0x170  0x00000001401EBBA0
+};
+
 struct BankSlot
 {
     Bank* bank;                                      // +0x00  0x00000001403E34A0
@@ -35311,6 +35327,17 @@ struct Block_140BCFFD0
     char* p30;                                       // +0x30  0x0000000140BCFFD0
     char* pBuffer;                                   // +0x38  0x0000000140BCFFD0
     unsigned long long nSize;                        // +0x40  0x0000000140BCFFD0
+};
+
+struct Object_140C26FA0
+{
+    char _unk0x00[0x58];                           // size only, from 0x0000000140C26FA0
+};
+
+struct Block_140C26FA0
+{
+    char _unk0x00[0x10];
+    Object_140C26FA0 tObject;                        // +0x10  0x0000000140C26FA0
 };
 
 struct Object_140C27070
@@ -77045,6 +77072,15 @@ struct FileBasicInfo_140804910
     unsigned long long nChangeTime;                  // +0x18  0x0000000140804910
 };
 
+struct FileBuf_14139CBA0
+{
+    const void* pVtbl;                               // +0x00  0x000000014139CBA0
+    char _unk0x08[0x74];
+    bool _Closef;                                    // +0x7C  0x000000014139CBA0
+    char _unk0x7D[0x3];
+    _iobuf* _Myfile;                                 // +0x80  0x000000014139CBA0
+};
+
 struct FileData
 {
     char _unk0x00[0x60];
@@ -88036,6 +88072,13 @@ struct Items_000000014083CF80
     char _unk0x00[0x10];                           // size only, from 0x000000014083CF80
 };
 
+struct Items_1401EBBA0
+{
+    void** pData;                                    // +0x00  0x00000001401EBBA0
+    unsigned long long nCount;                       // +0x08  0x00000001401EBBA0
+    unsigned long long nCapacity;                    // +0x10  0x00000001401EBBA0
+};
+
 struct Items_1409AB680
 {
     char _unk0x00[0x10];                           // size only, from 0x00000001409AB680
@@ -95134,6 +95177,12 @@ struct Map_140545800
 struct Map_1405FDA40
 {
     char _unk0x00[0x10];                           // size only, from 0x00000001405FDA40
+};
+
+struct Map_14061B030
+{
+    char _unk0x00[0x10];
+    unsigned long long nSize;                        // +0x10  0x000000014061B030
 };
 
 struct Map_14061BB90
@@ -115851,6 +115900,13 @@ struct Node_1405FDA40
 {
     char _unk0x00[0xC];
     int nValue;                                      // +0x0C  0x00000001405FDA40
+};
+
+struct Node_14061B030
+{
+    Node_14061B030* pNext;                           // +0x00  0x000000014061B030
+    String_140CA9E50 tKey;                           // +0x08  0x000000014061B030
+    bool bValue;                                     // +0x18  0x000000014061B030
 };
 
 struct Value64_14061B950
@@ -144667,6 +144723,15 @@ struct Panel_1406C73B0
     char aView[0x1FC8 - 0x1D90];                     // +0x1D90  0x00000001406C73B0
 };
 
+struct Panel_1406C8C80
+{
+    char _unk0x00[0x88];
+    Widget* pChannelName;                            // +0x88  0x00000001406C8C80
+    Widget* pListBackground;                         // +0x90  0x00000001406C8C80
+    Widget* pChannelList;                            // +0x98  0x00000001406C8C80
+    Widget* pChannelDropDownButton;                  // +0xA0  0x00000001406C8C80
+};
+
 struct Slot_140988A90
 {
     char _unk0x00[0xB0];                           // size only, from 0x0000000140988A90
@@ -152165,6 +152230,13 @@ struct Ranges_1410D7E60
 struct RawRef_1406DAE40
 {
     SharedObject* pObject;                           // +0x00  0x00000001406DAE40
+};
+
+struct Raw_1401EBBA0
+{
+    void** pData;                                    // +0x00  0x00000001401EBBA0
+    unsigned long long nCount;                       // +0x08  0x00000001401EBBA0
+    unsigned long long nCapacity;                    // +0x10  0x00000001401EBBA0
 };
 
 struct Ray_1410E0910

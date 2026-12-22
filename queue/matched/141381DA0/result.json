@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141381DA0",
  "target": "Handler_141381DA0::Restart",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "sub_0000000141381DA0+0x54: g_00000001415F6C40 is marked 0x1415f6c40 but the original uses 0x1895c6a85. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:34:02"
 }

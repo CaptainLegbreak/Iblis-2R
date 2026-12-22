@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014061B030",
  "target": "Map_14061B030::operator[]",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "sub_000000014061B030: 3 byte(s) differ, first at +0x52: ours c8 4c 8d 2c cb 48 8b 1c / original c1 4c 8d 2c c3 48 8b 1c",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:34:02"
 }

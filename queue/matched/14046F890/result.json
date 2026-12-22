@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014046F890",
  "target": "sub_000000014046F890",
  "problems": [
@@ -52,5 +52,7 @@
    "last_problem": "SKILLS_SrvDo070_DoubleSwing: ours is 428 bytes, the original is 404",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:34:02"
 }
