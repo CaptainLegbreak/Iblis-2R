@@ -2823,3 +2823,40 @@ Others from the same day:
 - **The failing exit last**: the working case as a positive block, `return false` at the end of the function (0x1401926F0).
 - **A member read again after an inline bounds check**: `*(const T volatile*)&p->x`, and pass the entry to the search helper, not its name (0x140667730).
 - **Equal, but only with an unreviewed dropped argument**: listed in docs/notes/claude.md, "Dropped arguments waiting for review".
+
+## Small inline functions around calls, values and checks (2r-m14k, 2026-12-22)
+
+Most calls in the original go through a small inline function (`UNIT_GetX(pUnit)`, `STAT_Set(...)`, `ent.valid(e)`). Its parameters are worked
+out before the call is set up, and its early returns become one value. A source that calls the outer function directly has the same meaning
+and other registers. `contrib/reshape.py <VA>` tries this and a dozen other rewrites on a near miss and names the call that matters. A scan of
+2,600 near misses with the first of them solved these without any other idea: 0x14068F9D0, 0x140128190, 0x140120A40, 0x1403B0C40, 0x140CA0490,
+and it was the main step in 0x14047B060, 0x140565D50, 0x140461AE0 and 0x140299540.
+
+- **Forward the arguments**: `static __forceinline void AddPanel(List* p, Widget** pp) { sub_1402CA6E0(p, pp); }` in place of the plain call. One call
+  is usually enough; it is often a call later than the first difference.
+- **All of a getter's inputs as parameters**: the original read `pUnit->stats`, then the stat id, and only then tested the list. That needed two
+  levels, `GetListStat(pUnit->stats, nStat, pUnit->tableIndex)` around `GetRecordStat(stats, nStat, sub_1400F94C0(nVersion, nStat))` (0x140299540).
+- **The unit type check is a function**: `inline int Type(Unit* u) { return u ? u->type : 6; }` and `Type(u) == 4`. With it the null check survives long
+  enough to give each repeated getter its own reload and the first failed check one jump to the end (0x14026DD80); `u && u->type == 4` gave other
+  registers in the last two of ten copies.
+- **`cmovne` with the kept value in rcx**: `return t != u ? t : nullptr;`, not an assignment under an `if` (0x14047B060, 0x14044A560, 0x1403B0C40).
+- **One result variable against early returns**: a `je` to the shared exit with eax already zero, where ours jumps to an `xor eax, eax` two bytes before it,
+  is a function that sets `pResult` along the way and returns it once (0x14068F9D0). Moving the body to an inline of its own does the same for free
+  functions (0x1407C6360).
+- **A constant the compiler should not know**: after `if (id != 290) return;` ours passed 290 on, the original passed the variable. The check was a loop over
+  a list of ids, `HasClass(&id, 1)`; it unrolls to one compare and the value stays a variable (0x140461AE0).
+- **A counter that runs down beside a pointer** (`mov r12d, 3` ... `sub r12, 1`): `const Row* p = &aRows[i];` inside `for (unsigned i = 0; i < 3; ++i)`, all reads
+  through `p` (0x140299540).
+- **`movsd` + `mov eax` for 12 bytes**: a three-float struct member, not a double and an int (0x140837680).
+- **`lea eax, [rdi-1]` / `test eax, eax` after `lock xadd`**: `long n = _InterlockedExchangeAdd(&n, -1); n -= 1; if (!n)` in statements of their own (0x1407CC450).
+- **Quest and object lookups with three or more flag reads**: the bit masks come from the shared table through an inline `GetFlag(pData, nQuest, nBit)` (0x1404374F0);
+  an out-string on one branch is `return new (pOut) String();` (0x141350A60).
+
+Found on the way, for build/ltcg_dropped_args.json (each function named is complete but for this argument):
+
+- 0x0000000140161930, argument 0 (rcx): its direct call sites (0x1400823D0+0x76, 0x14068C960+0x504, 0x1406CDBD0+0x68) load nothing into rcx after the call before; the
+  callee writes rcx before reading it. Frees 0x1406CDBD0.
+- 0x0000000140239990, argument 0 (rcx): the same at both call sites, 0x1402388B0+0x75 and 0x140238C50+0x38. Frees 0x140238C50.
+- 0x00000001401174E0, argument 2 (r8): its one direct call site, in 0x1401176E0, never sets r8; the callee writes r8 before reading it. Frees 0x1401176E0.
+- 0x0000000140090F10, argument 0 (rcx): nothing in rcx at 0x14015A330, 0x140092CC0+0x46 and 0x1407CC450+0x52; 0x140090FE0 calls it with its own rcx still in place. The callee only
+  spills rcx and overwrites the slot. Frees 0x14015A330 and 0x1407CC450.
