@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140657A60",
+ "target": "sub_0000000140657A60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): $00::?$Raw_L::Put, Put_L"
+ ],
+ "functions_verified": [
+  "0x0000000140657A60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e8de9e93a8e252a224003d6a6b7361667b3894f7b9d7d983d5b4edb7b414033e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:22:47",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 14:16:40",
+   "released": "2026-12-20 22:25:02",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 22:30:25",
+   "released": "2026-12-20 23:11:33",
+   "reason": "same length; only order of the +0x11C byte store and lea rax,[rbx+0x158] after the 0x14005CDA0 call differs. See NOTES",
+   "compiles": 11,
+   "distance": 8,
+   "last_problem": "Object_140657A60::Object_140657A60+0x39: g_00000001415F6C40 is marked 0x1415f6c40 but the original uses 0x1192103e5",
+   "best": true
+  }
+ ]
+}
