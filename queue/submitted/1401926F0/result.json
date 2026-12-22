@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401926F0",
+ "target": "sub_00000001401926F0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001401926F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3f131610bcff597cee8a6096ac088fc0c3ad16337609dbdbc94b453f7749394e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:47:33",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-16 20:51:40",
+   "released": "2026-12-17 01:21:24",
+   "reason": "Shape twin of an already matched function; the source ported from that twin compiles but does not match yet (byte differences or tree declaration names to fix). Handed back because matching was stopped.",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "Message_1401926F0::Clear: ours is 177 bytes, the original is 176",
+   "best": true
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-19 20:57:32",
+   "released": "2026-12-19 21:09:49",
+   "reason": "The retail image has a zero-filled page over this function (survey: missing), so there is nothing real to compare against; the clone_port draft from its twin compiles but cannot be checked. Not a target until the page is recovered.",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "Message_1411832F0::sub_00000001401926F0: ours is 177 bytes, the original is 176"
+  }
+ ]
+}

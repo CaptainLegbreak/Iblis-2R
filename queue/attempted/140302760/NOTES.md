@@ -1,7 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-20 01:00:29
-
-# Desert fills complete primary and helper hierarchy
-Complete OutDesr PlaceFillsInFarOasis /PlaceFillsInLostCity source with all supplied arrays and intentionally DUPLICATED iterate-files pass. Full exact DryHills framework retains PlacePresetVariants, actual Record1AC/GetRecord14D8 count14E0 and dataset range retail assert. Source-known SpawnPreset backend actualfive slots fixes sourceflags15 internally; all five retained. No unknown callee bodies.
-
-Four bounded compiles: literal full source; equivalent negative constant divisor remainder; equivalent low/high seed-store order; independently validated actual GetDataTables getter boundary. All byte-inert across these four. FarOasis523raw/516normalized has correct size and all downstream loop/file/return operations, but early secondSeed/GetDataTables scheduling keeps tablebaseR8 versus nativeRCX and one later seed snapshot differs. Stock relocation mismatch at+C1 is ordinary shifted code/relocation, not evidence of a checker failure; no tool workaround or fake VA. LostCity571raw/564normalized/native548 also has firstseedRBX/R8 phase and sourceC2 `%5` reciprocal/remainder sequence versus native negative-quotient expression. Full source restored to first-source.cpp; alternate actual getter source separately archived. No false EQUAL, qualifiers, padding, assumed dataset constraints, omitted arrays/passes/slots, or branch steering.
