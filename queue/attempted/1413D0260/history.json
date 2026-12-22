@@ -9,5 +9,16 @@
   "distance": 1024,
   "last_problem": "sub_00000001413D0260: ours is 116 bytes, the original is 92",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 01:34:36Z",
+  "released": "2026-12-22 01:34:48Z",
+  "reason": "tools/pblite.py draft, no mode EQUAL, nothing tried by hand: Message_1413D0260::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x2f: ours 32 e8 00 00 00 00 ff c7 / original 16 e8 2b c3 6a ff ff c7",
+  "compiles": 4,
+  "distance": 1,
+  "last_problem": "Message_1413D0260::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x2f: ours 32 e8 00 00 00 00 ff c7 / original 16 e8 2b c3 6a ff ff c7",
+  "best": true
  }
 ]
