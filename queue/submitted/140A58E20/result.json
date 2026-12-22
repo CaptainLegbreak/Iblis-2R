@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A58E20",
+ "target": "Binder_140A58E20::Unbind",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindPending_140A58E20, Binder_140A58E20::SetSlot, Binder_140A58E20::UpdateRange"
+ ],
+ "functions_verified": [
+  "0x0000000140A58E20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "849cec2ff42ca7a347ce91d2ce480f1f1598f16c3fb0224291cd80577fcaac42",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:27:26",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": []
+}
