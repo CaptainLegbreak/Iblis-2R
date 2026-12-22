@@ -1,5 +1,6 @@
 // Stores a non-null pointer at slot nIndex of the locked pointer array, growing it (new slots cleared) when the
 // index is past the end. Returns false for a null pointer or when the array can't grow.
+static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 typedef struct _RTL_CRITICAL_SECTION
 {
     void* DebugInfo;
@@ -20,6 +21,7 @@ struct Array_0000000140F15BE0
     unsigned int nCapacity;     // 0x0C
 };
 bool sub_00000001407E61B0(Array_0000000140F15BE0* pArray, unsigned int nCapacity);   // 0x00000001407E61B0
+// iblis: differs the same object, seen through the types this unit names
 
 struct Table_0000000140F15BE0
 {
@@ -58,6 +60,8 @@ static __forceinline bool Resize_0000000140F15BE0(Array_0000000140F15BE0* pArray
     }
 Grown:
     pArray->nSize = nNewSize;
+            // non-original: a loop that vanishes; it only changes how the optimizer orders what is around it
+            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
     for (unsigned int i = nOldSize; i < pArray->nSize; ++i)
         pArray->pData[i] = 0;
     return true;
