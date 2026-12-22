@@ -21,7 +21,6 @@ struct String_1404D5FF0
 
     String_1404D5FF0()
     {
-        aBuffer[0] = 0;
         pData = aBuffer;
         nSize = 0;
         *(unsigned long long*)((char*)this + 0x10) = 0x800000000000000Full;
@@ -145,10 +144,12 @@ struct Handler_1404D5FF0
 void Handler_1404D5FF0::sub_00000001404D5FF0(Event_1404D5FF0* const& rEvent)
 {
     Event_1404D5FF0* pEvent = rEvent;
-    { String_1404D5FF0 sValue;
-    pState->nLastTime = pEvent->tInfo.nTime;
-    ++pState->nEvents;
-    Manager* pManager = (Manager*)sub_0000000140C062C0();
-    if (sub_0000000140C09180(pManager, (Owner*)pEvent, (String_140035890*)&sValue))
-        pState->tInfo = pEvent->tInfo; }
+    {
+        String_1404D5FF0 sValue;
+        pState->nLastTime = pEvent->tInfo.nTime;
+        ++pState->nEvents;
+        Manager* pManager = (Manager*)sub_0000000140C062C0();
+        if (sub_0000000140C09180(pManager, (Owner*)pEvent, (String_140035890*)&sValue))
+            pState->tInfo = pEvent->tInfo;
+    }
 }
