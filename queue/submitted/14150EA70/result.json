@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014150EA70",
+ "target": "Object_14150EA70::Object_14150EA70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_14150EA70::TryAddRef, Tree_14150EA70::Tree_14150EA70, Options_14150EA70::Options_14150EA70, Base_14150EA70::Base_14150EA70, USource_14150EA70::?$Shared_14150EA70::?$Shared_14150EA70, X::?$Shared_14150EA70::?$Shared_14150EA70"
+ ],
+ "functions_verified": [
+  "0x000000014150EA70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "160387b9523cb1e9e8a1da4a525bab4664f228cfd4e4bf26a12f78c336c8e31f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:44:33",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": []
+}
