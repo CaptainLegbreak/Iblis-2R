@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014085A3F0",
+ "target": "sub_000000014085A3F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Shared_0000000140614050::Data, Shared_0000000140614050::Length, Shared_0000000140614050::AddRef, Shared_0000000140614050::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Ref_14085A3F0::Ref_14085A3F0, Ref_14085A3F0::~Ref_14085A3F0, Ref_14085A3F0::operator->, Text_14085A3F0::Text_14085A3F0, Text_14085A3F0::Text_14085A3F0, Text_14085A3F0::Data, Text_14085A3F0::Length, Text_14085A3F0::operator=, Text_14085A3F0::~Text_14085A3F0, ??_GText_14085A3F0@@QEAAPEAXI@Z, TextView_141083170::TextView_141083170, TextView_141083170::TextView_141083170, TextView_141083170::TextView_141083170, Make, Name_14085A3F0::Name_14085A3F0, Name_14085A3F0::Name_14085A3F0, Name_14085A3F0::~Name_14085A3F0, Given_14085A3F0::Given_14085A3F0, Given_14085A3F0::Given_14085A3F0, Given_14085A3F0::~Given_14085A3F0, Value_14085A3F0::Value_14085A3F0, Value_14085A3F0::Value_14085A3F0, Value_14085A3F0::~Value_14085A3F0, Reallocate, UGiven_14085A3F0::?$Values_14085A3F0::?$Values_14085A3F0, UGiven_14085A3F0::?$Values_14085A3F0::SetCapacity, UGiven_14085A3F0::?$Values_14085A3F0::Grow, UGiven_14085A3F0::?$Values_14085A3F0::Add, UValue_14085A3F0::?$Values_14085A3F0::?$Values_14085A3F0, UValue_14085A3F0::?$Values_14085A3F0::SetCapacity, UValue_14085A3F0::?$Values_14085A3F0::Grow, UValue_14085A3F0::?$Values_14085A3F0::Add, Declaration_14085A3F0::Declaration_14085A3F0, HeldText_14085A3F0::HeldText_14085A3F0, HeldText_14085A3F0::~HeldText_14085A3F0, SharedPtr_141083170::SharedPtr_141083170, SharedPtr_141083170::~SharedPtr_141083170, Symbol_141083170::Symbol_141083170, Mangled_141083170::Mangled_141083170, Mangled_141083170::~Mangled_141083170, Link, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014085A3F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b94d2cfbfbd815d43fae599e0e82c0728ad21b497799cab74a6d4e4efaa1dabf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:01:03",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": []
+}
