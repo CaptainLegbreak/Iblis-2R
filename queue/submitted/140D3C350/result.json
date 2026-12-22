@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D3C350",
+ "target": "sub_0000000140D3C350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedLockGuard_140D3C350::SharedLockGuard_140D3C350, SharedLockGuard_140D3C350::~SharedLockGuard_140D3C350, Copy_140D3C350"
+ ],
+ "functions_verified": [
+  "0x0000000140D3C350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "78b00501bbbe70cced9bd554b74016d460d24012ccde3678f81fc4ed3efd9b59",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:03:13",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:18:47Z",
+   "released": "2026-12-22 05:32:19Z",
+   "reason": "Copies catalog entry name (registry+0x508590 catalog, shared SRW lock at +0x508270, state +0x508198 == 4 (volatile read), index < count +0x508280, 40-byte entries) into the string at g_141D23B78 via 69E00, then D3C6B0(owner). A guard holding the catalog pointer fixes the registers (rbx catalog, rdi saved unused); left: the 69E00 argument setup, the image loads r8/rdx from [rax+rcx*8] and does lea rcx,g last, ours computes the entry index in rdx and sets rcx first. Tried entry pointer/reference/direct index, string wrapper.",
+   "compiles": 7,
+   "distance": 16,
+   "last_problem": "sub_0000000140D3C350+0x5e: g_0000000141D23B78 is marked 0x141d23b78 but the original uses 0xcc1bcc7a",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140250F10",
+ "target": "sub_0000000140250F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetType"
+ ],
+ "functions_verified": [
+  "0x0000000140250F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "66c817527497f2a9f562d011e95126d98402c07a85ccdbbb5d64fdd8e5d7c8db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:03:13",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 05:17:49",
+   "released": "2026-12-14 05:20:07",
+   "reason": "mode 0-or-1 test folded into a range check by our compiler",
+   "compiles": 9,
+   "distance": 1003,
+   "last_problem": "sub_0000000140250F10: ours is 120 bytes, the original is 125",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:49:42",
+   "released": "2026-12-16 20:52:32",
+   "reason": "Null-safe GetType sentinel6 preserves two branches but126B vs125: CSEs memory type intoEDX. Actual Codex IsType bool/int helper stillfolds120B range. Early-null orientation/nested minimum inert; details/source NOTES.",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "sub_0000000140250F10: ours is 126 bytes, the original is 125",
+   "best": true
+  },
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 02:40:03",
+   "released": "2026-12-19 02:41:33",
+   "reason": "New proven unsignednullableUnitType representation fromexact2D5790 doesnottransfer:126/native125 same cachedEDX CSE residue. One sourcehypothesis/two launchesinclcanonicalalias cleanup; no grammarrepeats. Sourcepreserved.",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_0000000140250F10: ours is 126 bytes, the original is 125"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A60160",
+ "target": "sub_0000000140A60160",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocate, CopyRange, ConstructRange"
+ ],
+ "functions_verified": [
+  "0x0000000140A60160"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "63f17461f1dc0510a8ccd2fc7a50802e9570f782bd155ce46aa413b089838d39",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:03:13",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:15:34",
+   "released": "2026-12-19 22:24:25",
+   "reason": "same length, 26 bytes differ: original keeps old size in r14 and capacity mask in rbp, ours swaps them; tried local order, no locals, swapped compares, C++17; best.cpp has every other byte",
+   "compiles": 11,
+   "distance": 26,
+   "last_problem": "sub_0000000140A60160: 26 byte(s) differ, first at +0x22: ours 48 89 6c 24 38 48 8b 69 / original 4c 89 74 24 40 4c 8b 71",
+   "best": true
+  },
+  {
+   "chat": "2r-l18v",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:58:10Z",
+   "released": "2026-12-22 09:00:05Z",
+   "reason": "byte-equal or close, needs settling: INCONSISTENT   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:18: function sub_0000000140BB4BD0 is declared IAllocator*() here but IAllocator_415AEB00*() by its definition in 0x0000000140BB4BD0; use that prototype, or say why it must dif",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}

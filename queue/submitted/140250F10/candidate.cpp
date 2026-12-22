@@ -39,7 +39,9 @@ struct Info_140250F10
     int nMinimum;                   // 0x28
 };
 
-Entry_140250F10* sub_0000000140250C10(Table_140250F10* pTable, int nKey);   // 0x0000000140250C10
+struct Entry_140250C10;
+struct Table_140250C10;
+Entry_140250C10* sub_0000000140250C10(Table_140250C10* pTable, int nKey);   // 0x0000000140250C10
 
 // Null-safe unit-type accessor; type 6 is the game's absent-unit sentinel.
 static inline int GetType(const Mode_140250F10* pUnit)
@@ -52,13 +54,14 @@ static inline int GetType(const Mode_140250F10* pUnit)
 // 0x0000000140250F10
 int sub_0000000140250F10(Owner_140250F10* pOwner, int nKey, Info_140250F10* pInfo)
 {
-    Entry_140250F10* pEntry = sub_0000000140250C10(pOwner->nFlags < 0 ? &pOwner->tSecondary : &pOwner->tPrimary, nKey);
+    Entry_140250F10* pEntry = ((Entry_140250F10*)sub_0000000140250C10((Table_140250C10*)(pOwner->nFlags < 0 ? &pOwner->tSecondary : &pOwner->tPrimary), nKey));
     if (!pEntry)
         return 0;
     int nValue = pEntry->nValue;
     if (pInfo && (pInfo->nFlags & 2) && pOwner->nFlags < 0)
     {
-        Mode_140250F10* pMode = *(Mode_140250F10**)((char*)pOwner + 0xE0);
+        Mode_140250F10* pModeLocal = *(Mode_140250F10**)((char*)pOwner + 0xE0);
+    Mode_140250F10*& pMode = pModeLocal;
         if ((GetType(pMode) == 0 || GetType(pMode) == 1))
         {
             if (nValue < pInfo->nMinimum)

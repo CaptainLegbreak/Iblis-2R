@@ -15,7 +15,8 @@ struct IAllocator
 {
     const IAllocatorVTable* pVtbl;
 };
-IAllocator* FOG_GetAllocator();   // 0x0000000140BB4BD0
+struct IAllocator_415AEB00;
+IAllocator_415AEB00* FOG_GetAllocator();   // 0x0000000140BB4BD0
 
 struct CharVector_140A60160
 {
@@ -28,7 +29,7 @@ struct CharVector_140A60160
 // Allocates storage from the game's allocator.
 inline void* Allocate(Size nSize)
 {
-    IAllocator* pAllocator = FOG_GetAllocator();
+    IAllocator* pAllocator = ((IAllocator*)FOG_GetAllocator());
     auto pfAlloc = pAllocator->pVtbl->pfAlloc;
     return pfAlloc(pAllocator, nSize, 0x10);
 }
@@ -61,9 +62,9 @@ CharVector_140A60160* sub_0000000140A60160(CharVector_140A60160* pThis, const Ch
         }
         else if (pOther->nSize <= pThis->nCapacity)
         {
-            Size nOldSize = pThis->nSize;
             char* pData = pThis->pData;
-            memcpy(pData, pOther->pData, (pThis->nSize));
+            Size nOldSize = pThis->nSize;
+            memcpy(pData, pOther->pData, nOldSize);
             ConstructRange(pOther->pData + pThis->nSize, pOther->pData + pOther->nSize, pData + nOldSize);
             pThis->nSize = pOther->nSize;
         }
@@ -72,7 +73,7 @@ CharVector_140A60160* sub_0000000140A60160(CharVector_140A60160* pThis, const Ch
             if (!pThis->bNotOwned)
             {
                 void* pMemory = pThis->pData;
-                IAllocator* pAllocator = FOG_GetAllocator();
+                IAllocator* pAllocator = ((IAllocator*)FOG_GetAllocator());
                 pAllocator->pVtbl->pfFree(pAllocator, pMemory);
                 pThis->pData = nullptr;
             }

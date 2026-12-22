@@ -9,7 +9,7 @@ void sub_0000000140069E00(void* pString, const char* pText, unsigned long long n
 struct Owner_140D3C350;
 void sub_0000000140D3C6B0(Owner_140D3C350* pOwner);   // 0x0000000140D3C6B0
 
-extern char g_0000000141D23B78[];   // 0x0000000141D23B78
+extern void* g_0000000141D23B78;   // 0x0000000141D23B78
 
 struct SharedLockGuard_140D3C350
 {
@@ -47,7 +47,7 @@ inline bool Copy_140D3C350(Catalog_140D3C350* pCatalog, unsigned long long nInde
     if (pCatalog->nState != 4 || nIndex >= pCatalog->nEntries)
         return false;
     Entry_140D3C350* pEntry = &pCatalog->pEntries[nIndex];
-    sub_0000000140069E00(g_0000000141D23B78, pEntry->pText, pEntry->nLength);
+    sub_0000000140069E00(((char*)&g_0000000141D23B78), pEntry->pText, pEntry->nLength);
     return true;
 }
 
@@ -56,9 +56,10 @@ inline bool Copy_140D3C350(Catalog_140D3C350* pCatalog, unsigned long long nInde
 void sub_0000000140D3C350(Owner_140D3C350* pOwner)
 {
     unsigned long long nIndex = pOwner->nIndex;
-    Catalog_140D3C350* pCatalog = *reinterpret_cast<Catalog_140D3C350**>(reinterpret_cast<char*>(sub_0000000140C062C0()) + 0x508590);
-    if (!pCatalog)
+    struct { Catalog_140D3C350* v; } pCatalogHeld;   // non-original: a one-member struct decides the register
+    pCatalogHeld.v = *reinterpret_cast<Catalog_140D3C350**>(reinterpret_cast<char*>(sub_0000000140C062C0()) + 0x508590);
+    if (!pCatalogHeld.v)
         return;
-    if (Copy_140D3C350(pCatalog, nIndex))
+    if (Copy_140D3C350(pCatalogHeld.v, nIndex))
         sub_0000000140D3C6B0(pOwner);
 }
