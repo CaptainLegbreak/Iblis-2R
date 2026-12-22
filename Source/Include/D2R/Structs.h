@@ -4230,6 +4230,7 @@ struct Config_14113D4B0;
 struct Config_141333950;
 struct ConnectionNode_140822BE0;
 struct ConnectionSet_140822BE0;
+struct Connection_14081D490;
 struct Connection_14081DC00;
 struct Connection_14081DCB0;
 struct Connection_14081F400;
@@ -11102,6 +11103,7 @@ struct ListA_1414388A0;
 struct ListB_1414388A0;
 struct ListContent_140D2FC40;
 struct ListHead_1407C1440;
+struct ListHead_14081D6F0;
 struct ListHead_140B2F8E0;
 struct ListLink_140BC8180;
 struct ListNode;
@@ -26962,6 +26964,7 @@ struct Vector_14070FCC0;
 struct Vector_140710080;
 struct Vector_140710950;
 struct Vector_1407C0AC0;
+struct Vector_14081D6F0;
 struct Vector_1408285F0;
 struct Vector_140828DE0;
 struct Vector_14082AAB0;
@@ -27447,6 +27450,7 @@ struct _OSVERSIONINFOEXA;
 struct _OSVERSIONINFOEXW;
 struct _RTL_CONDITION_VARIABLE;
 struct _RTL_CRITICAL_SECTION;
+struct _RTL_CRITICAL_SECTION_1;
 struct _RTL_CRITICAL_SECTION_1410EB6D0;
 struct _RTL_CRITICAL_SECTION_1410EB7E0;
 struct _RTL_CRITICAL_SECTION_1410EF6F0;
@@ -37312,8 +37316,9 @@ struct Binding_140FBD050
 
 struct Binding_141083170
 {
-    char _unk0x00[0x10];
-    int nIndex;                                      // +0x10  0x0000000141010EE0
+    void* pUnpack;                                   // +0x00  0x0000000140FBEAB0
+    void* pFunction;                                 // +0x08  0x0000000140FBEAB0
+    int nIndex;                                      // +0x10  0x0000000140FBEAB0
 };
 
 struct Binding_1411022E0
@@ -58569,6 +58574,43 @@ struct ConnectionSet_140822BE0
     char _unk0x00[0x728];
     CRITICAL_SECTION_140822BE0 tLock;                // +0x728  0x0000000140822BE0
     RBTree_140820740 tConnections;                   // +0x750  0x0000000140822BE0
+};
+
+struct ListHead_14081D6F0
+{
+    char _unk0x00[0x10];                           // size only, from 0x000000014081D6F0
+};
+
+struct Vector_14081D6F0
+{
+    char _unk0x00[0x18];                           // size only, from 0x000000014081D6F0
+};
+
+struct _RTL_CRITICAL_SECTION_1
+{
+    char _unk0x00[0x28];                           // size only, from 0x000000014081D6F0
+};
+
+struct Connection_14081D490
+{
+    const void* pVtbl;                               // +0x00  0x000000014081D6F0
+    int n08;                                         // +0x08  0x000000014081D6F0
+    char _unk0x0C[0xC];
+    long long n18;                                   // +0x18  0x000000014081D6F0
+    char _unk0x20[0x18];
+    Vector_14081D6F0 tVector38;                      // +0x38  0x000000014081D6F0
+    char _unk0x50[0x10];
+    Vector_14081D6F0 tVector60;                      // +0x60  0x000000014081D6F0
+    char _unk0x78[0x48];
+    _RTL_CRITICAL_SECTION_1 tLock;                   // +0xC0  0x000000014081D6F0
+    char _unk0xE8[0x18];
+    ListHead_14081D6F0 tList;                        // +0x100  0x000000014081D6F0
+    char aMember110[0x138];                          // +0x110  0x000000014081D6F0
+    _RTL_CRITICAL_SECTION_1 tLock2;                  // +0x248  0x000000014081D6F0
+    char _unk0x270[0x40];
+    void* p2B0;                                      // +0x2B0  0x000000014081D6F0
+    void* p2B8;                                      // +0x2B8  0x000000014081D6F0
+    void* p2C0;                                      // +0x2C0  0x000000014081D6F0
 };
 
 struct Connection_14081DC00

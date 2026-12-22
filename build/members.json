@@ -15200,7 +15200,19 @@
 16,
 4,
 "int nIndex;",
-"0x0000000141010EE0"
+"0x0000000140FBEAB0"
+],
+"pFunction": [
+8,
+8,
+"void* pFunction;",
+"0x0000000140FBEAB0"
+],
+"pUnpack": [
+0,
+8,
+"void* pUnpack;",
+"0x0000000140FBEAB0"
 ]
 },
 "Binding_1411022E0": {
@@ -51915,6 +51927,80 @@
 40,
 "CRITICAL_SECTION_140822BE0 tLock;",
 "0x0000000140822BE0"
+]
+},
+"Connection_14081D490": {
+"aMember110": [
+272,
+312,
+"char aMember110[0x138];",
+"0x000000014081D6F0"
+],
+"n08": [
+8,
+4,
+"int n08;",
+"0x000000014081D6F0"
+],
+"n18": [
+24,
+8,
+"long long n18;",
+"0x000000014081D6F0"
+],
+"p2B0": [
+688,
+8,
+"void* p2B0;",
+"0x000000014081D6F0"
+],
+"p2B8": [
+696,
+8,
+"void* p2B8;",
+"0x000000014081D6F0"
+],
+"p2C0": [
+704,
+8,
+"void* p2C0;",
+"0x000000014081D6F0"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x000000014081D6F0"
+],
+"tList": [
+256,
+16,
+"ListHead_14081D6F0 tList;",
+"0x000000014081D6F0"
+],
+"tLock": [
+192,
+40,
+"_RTL_CRITICAL_SECTION_1 tLock;",
+"0x000000014081D6F0"
+],
+"tLock2": [
+584,
+40,
+"_RTL_CRITICAL_SECTION_1 tLock2;",
+"0x000000014081D6F0"
+],
+"tVector38": [
+56,
+24,
+"Vector_14081D6F0 tVector38;",
+"0x000000014081D6F0"
+],
+"tVector60": [
+96,
+24,
+"Vector_14081D6F0 tVector60;",
+"0x000000014081D6F0"
 ]
 },
 "Connection_14081DC00": {
