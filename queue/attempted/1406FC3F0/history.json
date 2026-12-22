@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:56:24Z",
+  "released": "2026-12-22 05:00:56Z",
+  "reason": "Near (331 vs 336 B after dropped-arg setups): std::vector<HashTable(0x20)> emplace_back(copy) at this+0x38 with _Emplace_reallocate inlined (max_size 0xFFFFFFFF, geometric grow, allocator 1406DC3E0 slot 1 with align 8, construct via 1406FDD20, where==last -> inlined copy loop, else 1405BB6A0 twice, then 1406FF030 change_array), then 1405394F0(this, nKey) and return last-1. Needs [[noreturn]] on 1401B4B70 and the capacity taken from the already-loaded end pointer. Remaining diff is register allocation only: the original spills pNew+whereoff to [rsp+0x60] and keeps &value in r15 (pushes r15, 6 pushes, frame 0x28) and the fallback loop walks two pointers; ours keeps it in rsi and fuses the loop to one index. Tried a backout struct for the loop.",
+  "compiles": 5,
+  "distance": 1020,
+  "last_problem": "Owner_1406FC3F0::sub_00000001406FC3F0: ours is 356 bytes, the original is 336",
+  "best": true
+ }
+]
