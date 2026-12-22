@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405F8C70",
+ "target": "sub_00000001405F8C70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Link_1405F8C70::Unlink, Link_1405F8C70::operator=, Link_1405F8C70::~Link_1405F8C70, GroupA_1405F8C70::operator=, GroupB_1405F8C70::operator=, Record_1405F8C70::operator=, Record_1405F8C70::~Record_1405F8C70, ??_GRecord_1405F8C70@@QEAAPEAXI@Z, Move"
+ ],
+ "functions_verified": [
+  "0x00000001405F8C70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9c5769ee9aaef798d5bd57db8ab3d814cb62a0e6e9cbc0cec2a80644a8187eb8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:34:48",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
