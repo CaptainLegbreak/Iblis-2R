@@ -3,7 +3,7 @@ struct Element_140F5D210
     unsigned char unk0x00[2];
 };
 
-void* sub_00000001403264A0(void* pElement);   // 0x00000001403264A0
+void* sub_00000001403264A0(void* pElement); // 0x00000001403264A0
 
 struct Obj_140F5D210
 {
@@ -25,8 +25,9 @@ struct Obj_140F5D210
     long long aTail[2];
 };
 
+// The parameters named u<n>_ are never read: they are inferred from the register choice alone.
 // 0x0000000140F5D210
-Obj_140F5D210* sub_0000000140F5D210(Obj_140F5D210* pThis)
+Obj_140F5D210* sub_0000000140F5D210(Obj_140F5D210* pThis, long long u1_, long long u2_)
 {
     long long* pTail = pThis->aTail;
     pThis->n00 = 0;

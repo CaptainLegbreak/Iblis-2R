@@ -1,5 +1,7 @@
 // 0x0000000140F47F40: resets the axis and value to their defaults, drops the held reference and every shared entry
 // of the inline entry list, empties the list, then refreshes.
+#include <atomic>
+#include <intrin.h>
 
 #include <intrin.h>
 
@@ -10,13 +12,13 @@ struct RefCounted_140F47F40
         void (*Slot0)(RefCounted_140F47F40* pThis);
         void (*Destroy)(RefCounted_140F47F40* pThis);
     };
-    Vtbl* pVtbl;                            // 0x00
-    long nRefs;                             // 0x08
+    Vtbl* pVtbl; // 0x00
+    long nRefs;  // 0x08
 };
 
 typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
-extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+extern Free_0000000140614050 g_0000000141DE7278;      // 0x0000000141DE7278
+void sub_00000001407E3030(void* pMemory, int nFlags); // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 struct Shared_140F47F40
@@ -41,10 +43,13 @@ struct Value_140F47F40
 
 struct EntryList_140F47F40
 {
-    unsigned int nCount;                    // 0x00
-    char aStorage[0x0F];                    // 0x04 (8-byte aligned pointer storage inside)
+    unsigned int nCount; // 0x00
+    char aStorage[0x0F]; // 0x04 (8-byte aligned pointer storage inside)
 
-    Shared_140F47F40** GetData() { return (Shared_140F47F40**)(((unsigned long long)aStorage + 7) & ~7ULL); }
+    Shared_140F47F40** GetData()
+    {
+        return (Shared_140F47F40**)(((unsigned long long)aStorage + 7) & ~7ULL);
+    }
     void Clear()
     {
         unsigned int nOld = nCount;
@@ -52,7 +57,7 @@ struct EntryList_140F47F40
         for (long long i = -(int)nOld; i < 0; ++i)
         {
             Shared_140F47F40* pEntry = ppEnd[i];
-            if (pEntry && _InterlockedExchangeAdd(&pEntry->nRefs, -1) == 1)
+            if (pEntry && ((*(std::atomic<int>*)(&pEntry->nRefs))--) == 1)
             {
                 pEntry->Destroy(0);
                 if (g_0000000141DE7278)
@@ -68,14 +73,14 @@ struct EntryList_140F47F40
 struct State_140F47F40
 {
     char unk0x00[0x60];
-    RefCounted_140F47F40* pHeld;            // 0x60
-    Vector_140F47F40 tAxis;                 // 0x68
-    Value_140F47F40 tValue;                 // 0x78
-    EntryList_140F47F40 tEntries;           // 0x88
+    RefCounted_140F47F40* pHeld;  // 0x60
+    Vector_140F47F40 tAxis;       // 0x68
+    Value_140F47F40 tValue;       // 0x78
+    EntryList_140F47F40 tEntries; // 0x88
 };
 
 struct Object_140F0A5F0;
-void sub_0000000140F0A5F0(Object_140F0A5F0* pThis);   // 0x0000000140F0A5F0
+void sub_0000000140F0A5F0(Object_140F0A5F0* pThis); // 0x0000000140F0A5F0
 
 // 0x0000000140F47F40
 void sub_0000000140F47F40(State_140F47F40* pThis)
@@ -93,7 +98,7 @@ void sub_0000000140F47F40(State_140F47F40* pThis)
     if (pHeld)
     {
         pThis->pHeld = nullptr;
-        if (_InterlockedExchangeAdd(&pHeld->nRefs, -1) == 1)
+        if (((*(std::atomic<int>*)(&pHeld->nRefs))--) == 1)
             pHeld->pVtbl->Destroy(pHeld);
     }
     pThis->tEntries.Clear();
