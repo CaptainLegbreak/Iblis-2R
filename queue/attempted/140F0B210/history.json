@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:27:16Z",
+  "released": "2026-12-22 06:33:58Z",
+  "reason": "183/185, logic exact. Image counts the 32-bit list count down in rbp and walks ppItems by a byte offset (rdi+=8 on base r13) while values/entries are pointers; size_t index keeps the table rematerialised but compares up, unsigned/int index turns ppItems into a pointer and holds the table in a register.",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "sub_0000000140F0B210: ours is 183 bytes, the original is 185",
+  "best": true
+ }
+]
