@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 01:19:05Z",
+  "released": "2026-12-22 01:20:37Z",
+  "reason": "protobuf draft from tools/pbdecode.py, all modes: Message_141276080::ByteSize: ours is 787 bytes, the original is 768",
+  "compiles": 10,
+  "distance": 1019,
+  "last_problem": "Message_141276080::ByteSize: ours is 787 bytes, the original is 768",
+  "best": true
+ }
+]
