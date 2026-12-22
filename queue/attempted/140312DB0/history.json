@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:24:28Z",
+  "released": "2026-12-22 18:29:01Z",
+  "reason": "EQUAL with one LTCG dropped argument: argument 0 (pGame, rcx) of 0x14030A120 in this function (0x140312DB0). Needs that entry in build/ltcg_dropped_args.json from the verifier/owner; then work/140312DB0/candidate.cpp submits as is (client loops over game+0x138 with the GetPlayer inline from 0x14030AF50).",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): GetPlayer, FindClient_140312DB0",
+  "best": true
+ }
+]
