@@ -19,7 +19,7 @@ public:
     inline bool has_field_28() const { return (_has_bits_[0] & 0x00000004u) != 0; }
     inline const ::google::protobuf::string& field_28() const { return *field_28_; }
     inline int field_30_size() const { return field_30_.size(); }
-    inline ::google::protobuf::uint32 field_30(int index) const { return field_30_.Get(index); }
+    inline ::google::protobuf::uint32 field_30(int index) const { return field_30_.data()[index]; }
     inline int field_48_size() const { return field_48_.size(); }
     inline const ::google::protobuf::Message& field_48(int index) const { return field_48_.Get(index); }
     inline bool has_field_60() const { return (_has_bits_[0] & 0x00000020u) != 0; }
