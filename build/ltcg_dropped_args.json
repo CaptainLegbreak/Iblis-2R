@@ -1422,6 +1422,60 @@
    "sites": 2,
    "manual": true,
    "evidence": "verifier check 2026-12-22: neither of the 2 call sites sets argument 0, the callee writes rcx before reading it, and nothing else refers to the function"
+  },
+  "0x0000000140839ED0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: neither of the 2 call sites sets argument 0, the callee writes rcx before reading it, and nothing else refers to the function (element-move helper of a vector reserve)"
+  },
+  "0x0000000140839C00": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: neither of the 2 call sites sets argument 0, the callee writes rcx before reading it, and nothing else refers to the function (element-move helper of a vector reserve)"
+  },
+  "0x00000001407109F0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: neither of the 2 call sites sets argument 0, the callee writes rcx before reading it, and nothing else refers to the function (element-move helper of a vector reserve)"
+  },
+  "0x00000001408B7CD0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: neither of the 2 call sites sets argument 0, the callee writes rcx before reading it, and nothing else refers to the function (element-move helper of a vector reserve)"
+  },
+  "0x00000001408B7E80": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: neither of the 2 call sites sets argument 0, the callee writes rcx before reading it, and nothing else refers to the function (element-move helper of a vector reserve)"
+  },
+  "0x00000001408B7FF0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: neither of the 2 call sites sets argument 0, the callee writes rcx before reading it, and nothing else refers to the function (element-move helper of a vector reserve)"
   }
  }
 }
