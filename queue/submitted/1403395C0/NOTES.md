@@ -1,6 +1,3 @@
-
-## 2r-c104 (claude), 2026-12-22 05:02:51Z
-
 vector::EmplaceBack(const T&) with Reserve inlined, returning the new element. Same shape as 0x1407BBF40, 0x140C525B0 and
 0x141313EB0 (matched). Element 0x790: 16 plain bytes, an object at +0x10 (moved by 0x1402C8100, copied by 0x1402C8000,
 destroyed by 0x140087380), a bool at +0x780, two ints at +0x784 and +0x788.
