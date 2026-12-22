@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C4040",
+ "target": "Registry_1407C4040::FindInsertPos",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Compare_1407C4040, Compare_1407C4040"
+ ],
+ "functions_verified": [
+  "0x00000001407C4040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "808637122d1a3a3a7169ef734935396e563ea5b62f7bb23053c0269dbd88d930",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:25:47",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 08:12:39",
+   "released": "2026-12-17 08:20:33",
+   "reason": "Six probes,best real member-return311/native308 not3diff. Native parentRSI/nodeLengthRBP recovered; min source CMOV roles,extraMOVRCX,RSI and allsavehomes+8 remain. Scalarcache304,refMin301, stdpair/min311 inert. Real predecessor canonical; no padding. See NOTES.",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "Node_7C4040::sub_00000001407C4040: ours is 311 bytes, the original is 308",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:31:30"
+}

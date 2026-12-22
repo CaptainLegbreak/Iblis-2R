@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014091EAD0",
+ "target": "View_14091EAD0::SetSource",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::J$03::?$_Atomic_integral::fetch_add, SharedPtr_140548190::~SharedPtr_140548190, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014091EAD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cc7e627bef4f6eeab17f8fc71f300d5561ad45c517cb6df88056b9d4288eee57",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:09:30",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:19:15Z",
+   "released": "2026-12-22 03:27:07Z",
+   "reason": "same length; only the order after the item-range destroy differs (9 bytes): the image zeroes the item count before loading the current shared pointer's count block, ours loads it first. Weak release matches via std::atomic fetch_add(-1) - 1. Tried member-wise copy, swap-based reset, Clear() helper, explicit reset order",
+   "compiles": 6,
+   "distance": 9,
+   "last_problem": "View_14091EAD0::SetSource: 9 byte(s) differ, first at +0x37: ours 48 8b 5f 28 33 c0 48 89 / original 33 c0 48 89 47 40 48 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:31:30"
+}

@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014058AB80",
+ "target": "sub_000000014058AB80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_14058AB80::~Text_14058AB80, Function_14058AB80::Clear, RefCount_0000000140847080::IncrefNz, Handle_14058AB80::Handle_14058AB80, Handle_14058AB80::Handle_14058AB80, Handle_14058AB80::~Handle_14058AB80, ??_GHandle_14058AB80@@QEAAPEAXI@Z, LoadRequest::LoadRequest, LoadRequest::~LoadRequest, Closure_14058AB80::Closure_14058AB80, Closure_14058AB80::~Closure_14058AB80, ClosureCopy_14058AB80::~ClosureCopy_14058AB80, Bound_14058AB80::Bound_14058AB80, Bound_14058AB80::~Bound_14058AB80, Holder_14058AB80::Holder_14058AB80, LoadRequest_14058AB80::LoadRequest_14058AB80, LoadRequest_14058AB80::~LoadRequest_14058AB80, LoadRequest_14058AB80::OnLoaded, Resource_1407B9E10::Resource_1407B9E10, Resource_1407B9E10::~Resource_1407B9E10, Loaded_1407B9E10::~Loaded_1407B9E10, Loader_1407B9990::LoadNow, GetLoader, ToLower_14058AB80, HashText_14058AB80, FindExtension_14058AB80, FindIn, Entries_14058AB80::Find, ObjectRef_14083F070::Get, ObjectRef_14083F070::~ObjectRef_14083F070, Acquired_14083F070::~Acquired_14083F070, LoadResult::~LoadResult"
+ ],
+ "functions_verified": [
+  "0x000000014058AB80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9f7ee5c3a24df8198b4fc9465fbe1ca2ed62e581b4704e0a772c690eebae5e14",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:29:02",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl16",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 12:00:17",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:31:30"
+}

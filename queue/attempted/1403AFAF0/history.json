@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 20:45:38",
+  "released": "2026-12-19 20:47:06",
+  "reason": "Full primary+11 actual inputs343/native345; all operational instructions align but TargetXY fallback emitted after epilogue. Semantic target boundary inert343; structured result339. Faithful343 restored.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001403AFAF0: ours is 339 bytes, the original is 345",
+  "best": true
+ },
+ {
+  "chat": "2r-qssz",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-22 12:31:29",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

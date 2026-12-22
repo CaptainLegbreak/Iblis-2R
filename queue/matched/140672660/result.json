@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140672660",
+ "target": "sub_0000000140672660",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Payload_140C2D9A0::~Payload_140C2D9A0, Header_140672660::Pair::Pair, Header_140672660::Header_140672660, Entry_140672660::Entry_140672660, Entry_140672660::Assign, Entry_140672660::~Entry_140672660"
+ ],
+ "functions_verified": [
+  "0x0000000140672660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1dbc2cda1465b319d57484c754fa62a547b8adbd2c825226472ff98c6d59ccde",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:12:49",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:42:30Z",
+   "released": "2026-12-21 05:49:21Z",
+   "reason": "header copy uses movsd in ours; notes in NOTES.md",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "sub_0000000140672660: ours is 221 bytes, the original is 219",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:31:30"
+}

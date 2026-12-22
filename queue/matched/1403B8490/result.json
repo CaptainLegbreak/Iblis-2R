@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403B8490",
+ "target": "sub_00000001403B8490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Id, Less"
+ ],
+ "functions_verified": [
+  "0x00000001403B8490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e534e4ba94348e6fd3ff62ab1e9b5c322b1d358ee157cb11847d819121dfe60d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:46:46",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:32:23",
+   "released": "2026-12-17 02:37:36",
+   "reason": "Four comparator probes293B18diff closest, natural short-circuit lexicographic source recovers all branch shapes; first/second score R9/R10 roles swapped",
+   "compiles": 4,
+   "distance": 18,
+   "last_problem": "sub_00000001403B8490: 18 byte(s) differ, first at +0xc: ours 51 08 48 8b fa 44 8b 4a / original 49 08 48 8b fa 44 8b 52",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:31:29"
+}

@@ -188,6 +188,7 @@
   "0x00000001415DD040": "getsockname",
   "0x00000001415DD050": "htonl",
   "0x00000001415DD058": "listen",
+  "0x00000001415DD090": "ioctlsocket",
   "0x00000001415DD098": "setsockopt",
   "0x00000001415DD0B0": "WSASetLastError",
   "0x00000001415DD0B8": "WSACleanup",

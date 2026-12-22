@@ -1,0 +1,66 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404322A0",
+ "target": "sub_00000001404322A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, QUESTS_GetQuestData, DUNGEON_IsRoomInRoomList"
+ ],
+ "functions_verified": [
+  "0x00000001404322A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x108",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x12e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x154",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bf24f0e4c3b87d1720ef14dc386538f38b1ec2685b02474713415a723e65e57e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:03:57",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 11:41:32",
+   "released": "2026-12-13 11:42:43",
+   "reason": "source exact except one jump size: every instruction matches, but the je at +0xBD to the third D2_ASSERT block is rel32 in ours because the dropped lea rdx (FOG_DisplayHalt arg 2) adds 7 bytes per earlier assert block and pushes the target past rel8 range; retail is rel8. Same matcher limitation as 14040FA10. Candidate in work is final; resubmit once the matcher accounts for jump shrink after dropped-argument removal.",
+   "compiles": 3,
+   "distance": 1024,
+   "last_problem": "sub_00000001404322A0: ours is 370 bytes, the original is 345",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:31:29"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014038F1A0",
+ "target": "sub_000000014038F1A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AtA, H::?$AtS::operator[]"
+ ],
+ "functions_verified": [
+  "0x000000014038F1A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8089ed5139728ccd9828d37a811c592ecc0a67e98809e45e4405843834b776d5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:03:53",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 18:30:25",
+   "released": "2026-12-14 18:33:21",
+   "reason": "SIB base/index order in the switch-indexed mode read; rest byte-exact",
+   "compiles": 3,
+   "distance": 3,
+   "last_problem": "sub_000000014038F1A0: 3 byte(s) differ, first at +0x69: ours 10 e9 00 00 00 00 b8 50 / original 02 e9 11 01 ef ff b8 50",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:31:29"
+}

@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 07:58:45",
+  "released": "2026-12-17 08:01:53",
+  "reason": "Three probes:241 normalized/native241, only11 epilogue ordering bytes differ (RBX restore beforeMOVZX vs after). byte accumulator inert; bool ternary grows. Best restored.",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "sub_00000001403C3040: ours is 252 bytes, the original is 241",
+  "best": true
+ },
+ {
+  "chat": "2r-qssz",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-22 12:31:29",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]
