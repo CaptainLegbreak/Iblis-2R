@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A24FF0",
+ "target": "Device_0000000140A31210::CreateQueryPool",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ErrorInfo_0000000140A31210::ErrorInfo_0000000140A31210, NextId_140A24FF0, QueryPool_140A24FF0::QueryPool_140A24FF0"
+ ],
+ "functions_verified": [
+  "0x0000000140A24FF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a0763622f0220080e8a477be209877c53d495fa9b4e3b3f6b1b60974c2345374",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:15:58",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": []
+}
