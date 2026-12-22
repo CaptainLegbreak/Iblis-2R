@@ -13,17 +13,17 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
-void sub_0000000140A6BF50();   // 0x0000000140A6BF50
+IAllocator_415AEB00* sub_0000000140BB4BD0();                          // 0x0000000140BB4BD0
+void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount); // 0x000000014005F130
+void sub_0000000140A6BF50();                                          // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
 {
 };
 
-void sub_0000000140A70290(const ProtobufMessage_ProtoMerge& from, ProtobufMessage_ProtoMerge* pTo);   // 0x0000000140A70290
+void sub_0000000140A70290(const ProtobufMessage_ProtoMerge& from, ProtobufMessage_ProtoMerge* pTo); // 0x0000000140A70290
 
-extern void* g_0000000141F25B98;   // 0x0000000141F25B98
+extern void* g_0000000141F25B98; // 0x0000000141F25B98
 extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
 
 struct ProtobufMutex_ProtoMerge
@@ -62,7 +62,7 @@ struct ProtoString_ProtoMerge
     char* pData;
     unsigned long long nSize;
     unsigned long long nCapacity : 63;
-    unsigned long long bInline : 1;             // set: pData is the local buffer
+    unsigned long long bInline : 1; // set: pData is the local buffer
     char aBuffer[16];
 
     ProtoString_ProtoMerge()
@@ -120,7 +120,7 @@ struct LogFinisher_ProtoMerge
 
 typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
                                            const ProtoString_ProtoMerge& tMessage);
-extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58;   // 0x0000000141D0CF58
+extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58; // 0x0000000141D0CF58
 
 inline void LogMessage_ProtoMerge::Finish()
 {
@@ -163,31 +163,33 @@ struct ProtoString_Typed
 struct Array_140A692E0;
 struct Field_14140E610;
 struct RepeatedPtrField_14140E490;
-struct SubMerge_141408600;
+struct Message_0000000141408600;
 struct Array_140A692E0
 {
-    void Reserve(int nMinimum);   // 0x0000000140A692E0
+    void Reserve(int nMinimum); // 0x0000000140A692E0
 };
 struct RepeatedPtrField_14140E490
 {
-    void MergeFrom(const RepeatedPtrField_14140E490& other);   // 0x000000014140E490
+    void MergeFrom(const RepeatedPtrField_14140E490& other); // 0x000000014140E490
 };
-struct SubMerge_141408600
+struct Message_0000000141408600
 {
-    void sub_0000000141408600(const void* pFrom);   // 0x0000000141408600
-    // iblis: differs called here on the sub-message; the established declaration only takes its address
+    void MergeFrom(const Message_0000000141408600& from); // 0x0000000141408600
 };
-void* sub_000000014140E610(Field_14140E610* p);   // 0x000000014140E610
+void* sub_000000014140E610(Field_14140E610* p); // 0x000000014140E610
 
 // google::protobuf::RepeatedPtrField<T> (2.6), its MergeFrom inlined here.
 struct RepeatedField_14140CC40_40
 {
-    void** elements_;               // 0x00
-    int current_size_;              // 0x08
-    int allocated_size_;            // 0x0C
-    int total_size_;                // 0x10
+    void** elements_;    // 0x00
+    int current_size_;   // 0x08
+    int allocated_size_; // 0x0C
+    int total_size_;     // 0x10
 
-    const void* Get(int nIndex) const { return elements_[nIndex]; }
+    const void* Get(int nIndex) const
+    {
+        return elements_[nIndex];
+    }
 
     void MergeFrom(const RepeatedField_14140CC40_40& other)
     {
@@ -196,30 +198,51 @@ struct RepeatedField_14140CC40_40
         ((Array_140A692E0*)this)->Reserve((int)current_size_ + other.current_size_);
         for (int i = 0; i < other.current_size_; i++)
         {
-            ((SubMerge_141408600*)sub_000000014140E610((Field_14140E610*)this))->sub_0000000141408600(other.Get(i));
+            ((Message_0000000141408600*)sub_000000014140E610((Field_14140E610*)this))->MergeFrom(*(const Message_0000000141408600*)other.Get(i));
         }
     }
 };
 
 struct Message_000000014140CC40
 {
-    unsigned char head[8];                      // 0x00
-    ProtoString_Typed field_8;                  // 0x08
-    unsigned int has_bits[1];                      // 0x30
+    unsigned char head[8];     // 0x00
+    ProtoString_Typed field_8; // 0x08
+    unsigned int has_bits[1];  // 0x30
     unsigned char pad_34[0x4];
-    unsigned long long f_38;                    // 0x38
-    RepeatedField_14140CC40_40 f_40;            // 0x40
-    unsigned char f_58[0x18];                   // 0x58
-    unsigned char f_70;                         // 0x70
+    unsigned long long f_38;         // 0x38
+    RepeatedField_14140CC40_40 f_40; // 0x40
+    unsigned char f_58[0x18];        // 0x58
+    unsigned char f_70;              // 0x70
     unsigned char pad_71[0x3];
-    unsigned int f_74;                          // 0x74
+    unsigned int f_74; // 0x74
 
-    bool has_74() const { return (has_bits[0] & 0x10u) != 0; }
-    bool has_70() const { return (has_bits[0] & 0x8u) != 0; }
-    bool has_38() const { return (has_bits[0] & 0x1u) != 0; }
-    void set_38(unsigned long long value) { has_bits[0] |= 0x1u; f_38 = value; }
-    void set_70(unsigned char value) { has_bits[0] |= 0x8u; f_70 = value; }
-    void set_74(unsigned int value) { has_bits[0] |= 0x10u; f_74 = value; }
+    bool has_74() const
+    {
+        return (has_bits[0] & 0x10u) != 0;
+    }
+    bool has_70() const
+    {
+        return (has_bits[0] & 0x8u) != 0;
+    }
+    bool has_38() const
+    {
+        return (has_bits[0] & 0x1u) != 0;
+    }
+    void set_38(unsigned long long value)
+    {
+        has_bits[0] |= 0x1u;
+        f_38 = value;
+    }
+    void set_70(unsigned char value)
+    {
+        has_bits[0] |= 0x8u;
+        f_70 = value;
+    }
+    void set_74(unsigned int value)
+    {
+        has_bits[0] |= 0x10u;
+        f_74 = value;
+    }
 
     void MergeFrom(const Message_000000014140CC40& from);
 };
@@ -228,8 +251,11 @@ struct Message_000000014140CC40
 // 0x000000014140CC40
 void Message_000000014140CC40::MergeFrom(const Message_000000014140CC40& from)
 {
+    [&]
+    {
 #line 3690 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\lobby.pb.cc"
     GOOGLE_CHECK_NE(&from, this);
+    }();
     f_40.MergeFrom(from.f_40);
     ((RepeatedPtrField_14140E490*)&f_58)->MergeFrom(*(const RepeatedPtrField_14140E490*)&from.f_58);
     if (from.has_bits[0] & 0xFFu)
