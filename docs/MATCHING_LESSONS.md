@@ -2733,3 +2733,11 @@ Others from the same day:
 - **Circular search one byte off in a jump**: write the first loop as `do { if (p == pEnd) { second loop; return; } if (match) break; ++p; } while (true)`.
 - **Protobuf constructors**: `memset(has_bits, 0, sizeof has_bits)` between `cached_size = 0` and the first string pointer gives the merged
   8-byte zero store (0x141125B10).
+
+- **Accessors that make their sub-message on first use, every zero an immediate and `rax` stored on the null path** (0x1410E8610 and 14 more, long
+  open as "LTCG late inlining"): clear the has-bits and the cached size (0x10, eight bytes) in one byte loop, `for (i < 8) aHasBits[i] = 0;`, after the vtable
+  store. The loop comes back as one immediate store, no zero register is made for the others, and the vtable's `lea` lands after the
+  first store. With an `int` at 0x18 loop over that one (four bytes) instead; with a qword at 0x18 and an `int` at 0x20 loop over 0x10 and 0x20.
+  Written out byte by byte instead of in a loop, the `lea` comes one instruction early.
+- **One register swapped with another around a timestamp difference** (`rbx`/`rdi`, 0x140C84EA0 and two siblings): keep the difference in the time class itself
+  (`operator-` and a `ToMs` that both return the class) and store its member; a plain `__int64` local gives the other order.
