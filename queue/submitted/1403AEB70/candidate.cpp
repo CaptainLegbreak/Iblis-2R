@@ -7,7 +7,8 @@ struct HeapAllocator_1403AEB70
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
 };
-extern char g_0000000141D0B100[]; // 0x0000000141D0B100
+extern char allocator[]; // 0x0000000141D0B100
+// iblis: differs this unit only needs its address, as the other units that declare it as char[]
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 
@@ -60,7 +61,7 @@ Event_1403AEB70* sub_00000001403AEB70(Game_1403AEB70* pGame, D2UnitStrc* pUnit, 
     tParams.nSecond = nSecond;
     tParams.nThird = nThird;
     sub_00000001407D0100();
-    Event_1403AEB70* pEvent = static_cast<Event_1403AEB70*>(reinterpret_cast<HeapAllocator_1403AEB70*>(g_0000000141D0B100)->Allocate(sizeof(Event_1403AEB70), 0x10));
+    Event_1403AEB70* pEvent = static_cast<Event_1403AEB70*>(reinterpret_cast<HeapAllocator_1403AEB70*>(allocator)->Allocate(sizeof(Event_1403AEB70), 0x10));
     pEvent->p10 = nullptr;
     pEvent->pRoom = nullptr;
     pEvent->p20 = nullptr;
