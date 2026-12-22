@@ -1,0 +1,37 @@
+struct sub_0000000140FC9A00_Desc
+{
+    void* pData;                                     // +0x00
+    int nCount;                                      // +0x08
+    int nStride;                                     // +0x0C
+    int nType;                                       // +0x10
+};
+
+struct sub_0000000140FC9A00_Callback
+{
+    void (*pfnVisit)();                              // +0x00
+    int nAdjust;                                     // +0x08
+};
+
+struct sub_0000000140FC9A00_Source
+{
+    void* pData;                                     // +0x00
+    int nCount;                                      // +0x08
+    int nStride;                                     // +0x0C
+};
+
+void sub_0000000140FC9A00(void* pTarget, int nFlags, sub_0000000140FC9A00_Desc* pDesc, sub_0000000140FC9A00_Callback callback);   // 0x0000000140FC9A00
+void sub_0000000140FCAB70();   // 0x0000000140FCAB70
+
+// Builds a descriptor of type 0x21 over the source span (its own stride, no default) and hands it to the shared
+// visitor with this entry's callback.
+// 0x0000000140FCF5A0
+void sub_0000000140FCF5A0(sub_0000000140FC9A00_Source* pSource, void* pTarget)
+{
+    sub_0000000140FC9A00_Desc desc;
+    desc.pData = pSource->pData;
+    desc.nCount = pSource->nCount;
+    desc.nStride = pSource->nStride;
+    desc.nType = 0x21;
+    sub_0000000140FC9A00_Callback callback = { sub_0000000140FCAB70, 0 };
+    sub_0000000140FC9A00(pTarget, 0, &desc, callback);
+}
