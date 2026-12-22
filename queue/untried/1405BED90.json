@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:08:25Z",
+  "reason": "Not tried: posts a job (Job ctor as in 140574160 with this+0x1A8's allocator) holding a moved lambda {two qwords, weak pointer locked by cmpxchg on use count +8}; holder vtable 141717B20 then 1417395B0; moved-from lambda destroyed by 14054B4E0; queued at priority 0 on this+0x1A0; returns the shared "
+ }
+]
