@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:34:46Z",
+  "released": "2026-12-22 12:40:11Z",
+  "reason": "Close (best.cpp): a scroll bar made with new and a noexcept allocator operator new (0x141A87F18, 0x2820, align 4), base 0x140680400 + vtbl 0x141740A18, default member initializers for the timing fields, two inline buttons like 0x1406B6730 (0x14066CA40 + vtbl 0x141740528 + 200 at +0xA88). Left: the original keeps a 0 in esi (callee-saved, also returned as the null result: xor esi,esi; mov eax,esi) for the zero fields and the button vtable in rbp for both buttons; ours zeroes through eax and keeps the vtable in rsi. Same pattern as 0x14067B940.",
+  "compiles": 5,
+  "distance": 1015,
+  "last_problem": "sub_000000014068AE90: ours is 285 bytes, the original is 300",
+  "best": true
+ }
+]
