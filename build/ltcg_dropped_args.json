@@ -2448,6 +2448,34 @@
    "sites": 2,
    "manual": true,
    "evidence": "Reviewed by the verifier: none of the 2 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x00000001409CA5E0": {
+   "name": "",
+   "dropped": [
+    3,
+    4
+   ],
+   "sites": 7,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 7 call sites sets r9 for the call; the body only stores it to its home slot, which it overwrites before any read. Argument 4: Reviewed by the verifier: none of the 7 call sites sets the stack slot of argument 4 ([rsp+0x20]) for the call and the body never reads it."
+  },
+  "0x00000001409D1B90": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 3 call sites sets r9 for the call and the body never reads it."
+  },
+  "0x00000001409C5C30": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets r9 for the call and the body never reads it."
   }
  }
 }
