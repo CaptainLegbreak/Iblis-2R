@@ -38,7 +38,7 @@ struct IdList_1400458C0
 
     ~IdList_1400458C0()
     {
-        if (!(nCapacity & 0x8000000000000000ull))
+        if (static_cast<long long>(nCapacity) >= 0)
         {
             unsigned long long* pMemory = pData;
             IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
@@ -49,6 +49,7 @@ struct IdList_1400458C0
 };
 
 extern IdList_1400458C0* g_0000000141E538B8;   // 0x0000000141E538B8
+// iblis: differs the list this function builds; another unit reads it as a cursor set
 
 inline IdList_1400458C0& GetIdList_1400458C0()
 {
