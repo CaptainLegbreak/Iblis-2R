@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404BE120",
+ "target": "sub_00000001404BE120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_1404BE120::Release, Array_1404BE120::Release"
+ ],
+ "functions_verified": [
+  "0x00000001404BE120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "31e2ca77085a66077d786f9b5756e8a4d52f4223b60bc2aeac631213e33b35d2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:55:52",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 14:52:05",
+   "released": "2026-12-17 01:30:05",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

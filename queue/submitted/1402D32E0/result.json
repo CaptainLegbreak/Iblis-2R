@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402D32E0",
+ "target": "sub_00000001402D32E0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402D32E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x55",
+   "callee": "0x00000001402D1180",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4613450e2b23e8d0bba810dca4217017d78ac44ecd034ad9e0dcb74f920d44f8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:55:54",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 04:21:26",
+   "released": "2026-12-17 04:26:57",
+   "reason": "180/164B known2D3390 sibling unusedsecondformal gate: preservesincomingRDX acrossconverter, native restoresnone before2D1180. Newvariant passes converterint asarg9 andrecordWORD+4 asarg8. One baseline; missingfullcallee ABI/body; no fakecontract or repeatedsearch.",
+   "compiles": 1,
+   "distance": 1016,
+   "last_problem": "sub_00000001402D32E0: ours is 180 bytes, the original is 164",
+   "best": true
+  }
+ ]
+}

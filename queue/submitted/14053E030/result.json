@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014053E030",
+ "target": "Vector_14053E030::ChangeArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocator_14053E030::deallocate"
+ ],
+ "functions_verified": [
+  "0x000000014053E030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7c8b14aba3c7db7b78b0359d575d80aa9c590706fde58bb5ecf97dc5cf4949f1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:55:51",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 10:44:43",
+   "released": "2026-12-13 10:50:52",
+   "reason": "store order in tail, 14 B; 6 permutations tried",
+   "compiles": 17,
+   "distance": 14,
+   "last_problem": "sub_000000014053E030: 14 byte(s) differ, first at +0x4b: ours 43 08 48 8d 04 af 48 8b / original 3b 48 89 43 08 48 8d 04",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402D3180",
+ "target": "sub_00000001402D3180",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402D3180"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x55",
+   "callee": "0x00000001402D1180",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b7437ada491ec96e66bff156317752b2b21a38f14225bc56e2aca682f430c3a5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:55:54",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:24:26",
+   "released": "2026-12-17 09:26:15",
+   "reason": "Known bucket shadow or open2D1180 dropped-second-formal gate; full precise bounded evidence in NOTES; no fabricated clobbers",
+   "compiles": 1,
+   "distance": 1016,
+   "last_problem": "sub_00000001402D3180: ours is 184 bytes, the original is 168",
+   "best": true
+  }
+ ]
+}

@@ -1,5 +1,3 @@
-// Frees the pending buffer and clears its handle (as 0x140174090 does), resets the counter at 0x141EDAEA4,
-// passes the current mode on to 0x14017FEB0 and posts event 8.
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -20,8 +18,9 @@ void sub_0000000140183680(void* pContext, void* pUnused, unsigned long long* pVa
 void sub_000000014017FEB0(int); // 0x14017FEB0
 void sub_00000001400A1070(int, int); // 0x1400A1070
 
+// Closes the open panel (frees its buffer and resets it), then clears the state.
 // 0x00000001401766A0
-bool sub_00000001401766A0()
+bool sub_00000001401766A0(void* pUnused)
 {
     if (g_0000000141EDAFB0)
     {
