@@ -7,6 +7,9 @@ Everything here reads the image and the queue and writes drafts to `work/<VA>/`.
 - `near.py`: open functions whose code equals a solved one's up to numbers (offsets, sizes, constants).
 - `sim.py`: open functions at least 90 % like a solved one, instruction by instruction (522 on 2026-12-21; takes minutes).
 - `neardiff.py <VA> <TWIN> [context]`: what differs between the two.
+- `bounced.py`: submissions the verifier sent back whose source is still there; most only need names. `confix.py <VA> <in> <out>` and
+  `subm.py <VA> <in> <out>` settle them. Run it first.
+- `slice.py <LO> <HI> [-l]`: the ranked functions with their diffs and earlier reasons.
 - `rank.py <OUT> <min ratio>` (after `sim.py`): open functions by the number of lines that differ from the closest solved one.
 - `grep_code.py <byte regex>`: every function whose code holds a pattern, with its queue state.
 
@@ -26,6 +29,7 @@ Everything here reads the image and the queue and writes drafts to `work/<VA>/`.
   the image (0x1413C1C60, 0x1413DB070, 0x1413FEF50, 0x141416570).
 - `adgen.py <VA>`: lists what a `protobuf_AddDesc_<file>` does (163 open functions, 185 KB). A hand-written one,
   0x14127AA20, is right but for three instructions of its entry block; see its notes.
+- `addfix.py <VA> <in> <out>` (after `nport.py`): a protobuf AddDesc's path, lines, descriptor size and .proto name from the image.
 - `gen_prop.py <VA>`: a static property table and its type (0x1401F0850, 0x1401DF130; 114 functions call 0x1406655A0).
 - `fmake.py <VA>...` (with `fgen.py`): a UI factory (allocate from 0x141A87F18, base constructor, member stores), read from the
   image, written in several store orders and compiled until one is equal (0x140CD61E0 and about 30 more).
