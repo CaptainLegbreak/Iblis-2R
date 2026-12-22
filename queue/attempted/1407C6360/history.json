@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:11:17Z",
+  "released": "2026-12-22 10:17:58Z",
+  "reason": "2 bytes off: everything matches (custom weak lock from 0x1414EDAF0, lease dtor reading the rep from the member, then a local copy for Destroy and the weak decrement written as 14057DF90's ExchangeAdd(-1); nOld-1==0, DeleteThis through the member) except the vtable register for the Destroy call: the image loads it into rax (mov rax,[rbx]; call [rax+0x10]), ours into rdx. Tried Destroy through the member and pure noexcept virtuals.",
+  "compiles": 10,
+  "distance": 2,
+  "last_problem": "sub_00000001407C6360: 2 byte(s) differ, first at +0x8c: ours 13 ff 52 10 f0 0f c1 73 / original 03 ff 50 10 f0 0f c1 73",
+  "best": true
+ }
+]
