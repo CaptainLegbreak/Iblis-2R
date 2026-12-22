@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:58:57Z",
   "reason": "Not tried in this pass."
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:33:35Z",
+  "reason": "callback registration with ASSERT(callback); set aside for a longer session"
  }
 ]
