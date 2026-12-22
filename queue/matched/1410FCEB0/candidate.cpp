@@ -36,7 +36,7 @@ struct Owner_1410FCEB0
     char tTable[0x68];                      // 0xF0
     Callback_1410FCEB0 tPending;            // 0x158
 };
-void sub_00000001410FCFD0(void* pTable, int nId, int nValue);   // 0x00000001410FCFD0
+void Broadcast(void* pTable, int nId, int nValue);   // 0x00000001410FCFD0
 void sub_000000014112D840(int nId);   // 0x000000014112D840
 
 // 0x00000001410FCEB0
@@ -52,6 +52,6 @@ void sub_00000001410FCEB0(Owner_1410FCEB0* pOwner, int nId, int* pValue)
             nValue = 0xBBD;
         tCallback(nId, nValue);
     }
-    sub_00000001410FCFD0(pOwner->tTable, nId, *pValue);
+    Broadcast(pOwner->tTable, nId, *pValue);
     sub_000000014112D840(nId);
 }

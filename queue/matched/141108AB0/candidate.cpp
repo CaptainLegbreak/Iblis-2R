@@ -34,7 +34,7 @@ struct OwnerPart_141108AB0
 };
 struct Message;
 // The middle part's default instance.
-extern Message* g_0000000141E0F9B8;   // 0x0000000141E0F9B8
+extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
 
 struct Object_141108AB0
 {
@@ -62,7 +62,7 @@ void sub_0000000141108AB0(Object_141108AB0* pObject)
     sub_0000000140A7CCF0(&pObject->tThird.pMetadata);
     // non-original: the two vtable stores, written once per branch so they land after the default-instance compare
     OwnerPart_141108AB0* pSecond = &pObject->tSecond;
-    if ((void*)pSecond != (void*)g_0000000141E0F9B8)
+    if ((void*)pSecond != (void*)ChannelId_default_instance_)
     {
         pObject->tThird.pVtbl = g_000000014176C5F0;
         pSecond->pVtbl = g_00000001417CE390;

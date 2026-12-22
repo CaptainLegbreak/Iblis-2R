@@ -1,7 +1,7 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BD8D0[];   // 0x00000001417BD8D0
 
-void sub_00000001410F3B00(void* pTo, const void* pFrom);   // 0x00000001410F3B00
+void ValueVector_1410F3B00(void* pTo, const void* pFrom);   // 0x00000001410F3B00
 void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 
 struct sub_00000001410F5320_Callable
@@ -21,7 +21,7 @@ sub_00000001410F5320_Callable* sub_00000001410F5320(const sub_00000001410F5320_C
     unsigned long long* pValue = &pWhere->nValue;
     *pValue = 1;
     sub_000000014008F8C0(pValue, &pThis->nValue);
-    sub_00000001410F3B00(pWhere->aObject, pThis->aObject);
+    ValueVector_1410F3B00(pWhere->aObject, pThis->aObject);
     pWhere->pVtbl = g_00000001417BD8D0;
     return pWhere;
 }

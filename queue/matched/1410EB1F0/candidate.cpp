@@ -22,7 +22,7 @@ struct Inner_1410EB1F0
 
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-void sub_00000001411B7740(Inner_1410EB1F0* pInner);   // 0x00000001411B7740
+void SharedDtor(Inner_1410EB1F0* pInner);   // 0x00000001411B7740
 extern void* g_00000001417D1BC0[];   // 0x00000001417D1BC0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
@@ -37,7 +37,7 @@ struct Object_1410EB1F0
 void sub_00000001410EB1F0(Object_1410EB1F0* pObject)
 {
     pObject->tInner.pVtbl = (const void*)g_00000001417D1BC0;
-    sub_00000001411B7740(&pObject->tInner);
+    SharedDtor(&pObject->tInner);
     sub_0000000140A7CCF0(&pObject->tInner.pMetadata);
     *(const void* volatile*)&pObject->tInner.pVtbl = g_000000014176C5F0;
     _ReadWriteBarrier();

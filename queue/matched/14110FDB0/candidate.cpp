@@ -20,7 +20,7 @@ struct Message_14110FDB0
     void* p20;                              // 0x20
     void* p28;                              // 0x28
 };
-void sub_00000001411EB3F0(Message_14110FDB0* pThis, const Message_14110FDB0* pFrom);   // 0x00000001411EB3F0
+void MergeFrom(Message_14110FDB0* pThis, const Message_14110FDB0* pFrom);   // 0x00000001411EB3F0
 
 struct Bound_14110FDB0
 {
@@ -50,7 +50,7 @@ Callable_14110FDB0* sub_000000014110FDB0(Callable_14110FDB0* pWhere, const Bound
     pMessage->p18 = 0;
     pMessage->p20 = 0;
     pMessage->p28 = 0;
-    sub_00000001411EB3F0(pMessage, &pFrom->tMessage);
+    MergeFrom(pMessage, &pFrom->tMessage);
     new (&pWhere->tPayload) Payload_14113D830(pFrom->tPayload);
     pWhere->pVtbl = g_00000001417BEA48;
     return pWhere;

@@ -11,7 +11,7 @@ typedef unsigned long long size_t;
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417D9CA0[];   // 0x00000001417D9CA0
 extern void* g_00000001417BE928[];   // 0x00000001417BE928
-void sub_00000001411E16D0(void* pDest, const void* pSource);   // 0x00000001411E16D0
+void MergeFrom(void* pDest, const void* pSource);   // 0x00000001411E16D0
 struct Payload_14113D830
 {
     void* aData[2];
@@ -47,7 +47,7 @@ Callable_14110F2B0* sub_000000014110F2B0(Callable_14110F2B0* pWhere, const Captu
     pMessage->apData[1] = 0;
     pMessage->apData[2] = 0;
     pMessage->apData[3] = 0;
-    sub_00000001411E16D0(pMessage, pCaptures->aMessage);
+    MergeFrom(pMessage, pCaptures->aMessage);
     new (&pWhere->tTail) Payload_14113D830(pCaptures->tTail);
     pWhere->pVtbl = g_00000001417BE928;
     return pWhere;

@@ -167,7 +167,7 @@ struct IPayload_14122F2F0
     virtual void Destroy(int nFlags);
 };
 struct Bound_1410F9D70;
-void sub_00000001410F9D70(void* pEvent, void* pSource);   // 0x00000001410F9D70
+void Impl_1410F9D70(void* pEvent, void* pSource);   // 0x00000001410F9D70
 
 struct Payload_1413832F0
 {
@@ -183,7 +183,7 @@ struct Payload_1413832F0
         void* pWhere = pfnAlloc(pAllocator, 0x70, 16);
         if (pWhere != this)
             nValue = (unsigned long long)pWhere | 1;
-        sub_00000001410F9D70(pWhere, (void*)&tBound);
+        Impl_1410F9D70(pWhere, (void*)&tBound);
     }
     IPayload_14122F2F0* Get() { return (*(unsigned char*)&nValue & 1) ? (IPayload_14122F2F0*)(nValue & ~1ull) : (IPayload_14122F2F0*)this; }
     __forceinline ~Payload_1413832F0()

@@ -9,7 +9,7 @@ struct Object_140FB6C70
     void** pVtable;
     void* pBuffer;
 };
-void sub_0000000140FB6D50(Object_140FB6C70* pThis, void* pArg);   // 0x0000000140FB6D50
+void Refill(Object_140FB6C70* pThis, void* pArg);   // 0x0000000140FB6D50
 // iblis: differs 0x140FB6E10's autogen thunk declares it void(); here rcx=this and rdx=pArg are passed in
 
 // 0x0000000140FB6C70
@@ -23,6 +23,6 @@ Object_140FB6C70* sub_0000000140FB6C70(Object_140FB6C70* pThis, void* pArg)
     else
         pMemory = sub_00000001407E2F70(0x804, 0x40, 0);
     pThis->pBuffer = pMemory;
-    sub_0000000140FB6D50(pThis, pArg);
+    Refill(pThis, pArg);
     return pThis;
 }

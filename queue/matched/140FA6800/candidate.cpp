@@ -22,8 +22,8 @@ struct Owner_140FA7000
     Target_140FA7000* pTarget;              // 0x238
 };
 
-void sub_0000000140FA31B0(Owner_140FA7000* pOwner, const float& fRatio);   // 0x0000000140FA31B0
-void sub_0000000140FA7D20(Owner_140FA7000* pOwner);   // 0x0000000140FA7D20
+void SetRatio(Owner_140FA7000* pOwner, const float& fRatio);   // 0x0000000140FA31B0
+void Refresh(Owner_140FA7000* pOwner);   // 0x0000000140FA7D20
 
 // Refreshes the owner after its current value changed: fails when the value is past the maximum; otherwise (unless
 // already updating) passes on the new ratio when it changed, copies the value to the target for its type and updates.
@@ -39,7 +39,7 @@ bool sub_0000000140FA6800(Owner_140FA7000* pOwner)
     {
         float fRatio = pOwner->fMaximum > 0.0f ? pOwner->fCurrent / pOwner->fMaximum : 0.0f;
         if (fRatio != pOwner->fRatio)
-            sub_0000000140FA31B0(pOwner, fRatio);
+            SetRatio(pOwner, fRatio);
     }
 
     if (Target_140FA7000* pTarget = pOwner->pTarget)
@@ -58,7 +58,7 @@ bool sub_0000000140FA6800(Owner_140FA7000* pOwner)
             return true;
         }
     }
-    sub_0000000140FA7D20(pOwner);
+    Refresh(pOwner);
     pOwner->bUpdating = bWasUpdating;
     return true;
 }

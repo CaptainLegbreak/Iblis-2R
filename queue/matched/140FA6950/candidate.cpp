@@ -14,7 +14,7 @@ struct Owner_140FA7000
     Target_140FA7000* pTarget;              // 0x238
 };
 
-void sub_0000000140FA7D20(Owner_140FA7000* pOwner);   // 0x0000000140FA7D20
+void Refresh(Owner_140FA7000* pOwner);   // 0x0000000140FA7D20
 
 // 0x0000000140FA6950
 bool sub_0000000140FA6950(Owner_140FA7000* pOwner)
@@ -26,6 +26,6 @@ bool sub_0000000140FA6950(Owner_140FA7000* pOwner)
             return true;
         pTarget->fScale = pOwner->bHalf ? 0.5f : 1.0f;
     }
-    sub_0000000140FA7D20(pOwner);
+    Refresh(pOwner);
     return true;
 }

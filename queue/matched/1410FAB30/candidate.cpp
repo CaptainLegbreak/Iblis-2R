@@ -13,7 +13,7 @@ struct Locale_1410FAB30
     int nLocale;                            // 0x20, a four-character code such as 'enUS'
 };
 
-void sub_0000000141224340(Locale_1410FAB30* pDest, const Locale_1410FAB30* pSrc);   // 0x0000000141224340
+void MergeFrom(Locale_1410FAB30* pDest, const Locale_1410FAB30* pSrc);   // 0x0000000141224340
 
 struct Callable_1410FAB30
 {
@@ -40,7 +40,7 @@ Callable_1410FAB30* sub_00000001410FAB30(const Callable_1410FAB30* pThis, Callab
     pLocale->n18 = 0;
     pLocale->n1C = 0;
     pLocale->n10 = 0;
-    sub_0000000141224340(pLocale, &pThis->tLocale);
+    MergeFrom(pLocale, &pThis->tLocale);
     pWhere->p40 = pThis->p40;
     pWhere->pVtbl = g_00000001417BDE90;
     return pWhere;

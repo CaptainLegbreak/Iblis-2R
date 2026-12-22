@@ -1,6 +1,6 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BD680[];   // 0x00000001417BD680
-void* sub_00000001410EE890(void* pDest, const void* pSource);   // 0x00000001410EE890
+void* TupleMessage_1410ED460(void* pDest, const void* pSource);   // 0x00000001410EE890
 
 struct Captures_1410EE4D0
 {
@@ -8,7 +8,7 @@ struct Captures_1410EE4D0
     void* pTail;                       // 0x68
     void CopyFrom(const Captures_1410EE4D0& tOther)
     {
-        sub_00000001410EE890(tObject, tOther.tObject);
+        TupleMessage_1410ED460(tObject, tOther.tObject);
         pTail = tOther.pTail;
     }
 };

@@ -23,7 +23,7 @@ struct Message_141221180
     void* p60;                              // 0x60
     char unk0x68[0x70 - 0x68];
 
-    void Assign(const Message_141221180* pFrom);   // 0x0000000141221180
+    void MergeFrom(const Message_141221180* pFrom);   // 0x0000000141221180
 };
 
 struct Bound_1410F5430
@@ -62,7 +62,7 @@ __forceinline void CopyBound_1410F5430(Bound_1410F5430* pTo, const Bound_1410F54
     pMessage->nCachedSize = 0;
     pMessage->n1C = 0;
     memset(&pMessage->p60, 0, sizeof(pMessage->p60));
-    pMessage->Assign(&pFrom->tMessage);
+    pMessage->MergeFrom(&pFrom->tMessage);
     pTo->pTail = pFrom->pTail;
 }
 

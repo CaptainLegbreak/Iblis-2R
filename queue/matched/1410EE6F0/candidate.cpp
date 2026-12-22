@@ -6,7 +6,7 @@ void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFr
 
 struct Value_1410EE6F0
 {
-    void Assign(const Value_1410EE6F0* pOther);   // 0x000000014121F6C0
+    void MergeFrom(const Value_1410EE6F0* pOther);   // 0x000000014121F6C0
 
     const void* pVtable;                    // 0x00
     void* p08;                              // 0x08
@@ -48,7 +48,7 @@ __forceinline void CopyBound_1410EE6F0(Bound_1410EE6F0* pTo, const Bound_1410EE6
     pValue->p18 = nullptr;
     pValue->b40 = false;
     pValue->p38 = nullptr;
-    pValue->Assign(&pFrom->tValue);
+    pValue->MergeFrom(&pFrom->tValue);
 }
 
 // Constructs the callable from a bound value: copies the count and the held value.

@@ -21,7 +21,7 @@ struct Owner_140FA7000
 };
 
 void sub_0000000141064BB0(Target_140FA7000* pTarget);   // 0x0000000141064BB0
-void sub_0000000140FA7D20(Owner_140FA7000* pOwner);   // 0x0000000140FA7D20
+void Refresh(Owner_140FA7000* pOwner);   // 0x0000000140FA7D20
 void sub_00000001407EC940(Owner_140FA7000* pOwner);   // 0x00000001407EC940
 // iblis: differs the original passes the owner in rcx
 
@@ -44,7 +44,7 @@ bool sub_0000000140FA7000(Owner_140FA7000* pOwner)
         sub_0000000141064BB0(pTarget);
     }
 
-    sub_0000000140FA7D20(pOwner);
+    Refresh(pOwner);
     sub_00000001407EC940(pOwner);
     return true;
 }

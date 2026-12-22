@@ -1,4 +1,4 @@
-void sub_00000001411B1B10(void* pTo, const void* pFrom);   // 0x00000001411B1B10
+void Message_00000001411B22B0(void* pTo, const void* pFrom);   // 0x00000001411B1B10
 void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
 struct Payload_14113D830
 {
@@ -39,7 +39,7 @@ Event1410FC020* sub_00000001410FC020(Event1410FC020* pEvent, const Source1410FC0
 {
     pEvent->pVTable = g_0000000141717548;
     pEvent->nId = pSource->nId;
-    sub_00000001411B1B10(pEvent->tBody, pSource->tBody);
+    Message_00000001411B22B0(pEvent->tBody, pSource->tBody);
     sub_000000014005CDA0(pEvent->tData, pSource->pData, pSource->nSize);
     new (&pEvent->tTail) Payload_14113D830(pSource->tTail);
     pEvent->pVTable = g_00000001417BDFD0;

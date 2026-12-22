@@ -5,7 +5,7 @@ extern void* g_00000001417BD740[];   // 0x00000001417BD740
 
 struct Value_1410F4EE0
 {
-    void Assign(const Value_1410F4EE0* pOther);   // 0x0000000141175800
+    void MergeFrom(const Value_1410F4EE0* pOther);   // 0x0000000141175800
 
     void** pVtable;
     void* pData;
@@ -32,7 +32,7 @@ Holder_1410F4EE0* Holder_1410F4EE0::CloneInto(Holder_1410F4EE0* pDest) const
     pValue->nSize = 0;
     pValue->nCapacity = 0;
     pValue->nFlags = 0;
-    pValue->Assign(&tValue);
+    pValue->MergeFrom(&tValue);
     pDest->pVtable = g_00000001417BD740;
     return pDest;
 }

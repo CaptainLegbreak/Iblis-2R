@@ -16,8 +16,8 @@ struct Request_14110F080
     D2Object140C60C80Strc* pOptions;        // 0x28
 };
 
-extern Request_14110F080* g_0000000141E0FDD0;   // 0x0000000141E0FDD0
-extern D2Object140C60C80Strc* g_0000000141E0F9C0;   // 0x0000000141E0F9C0
+extern Request_14110F080* ChannelAddedNotification_default_instance_;   // 0x0000000141E0FDD0
+extern D2Object140C60C80Strc* ChannelDescription_default_instance_;   // 0x0000000141E0F9C0
 
 struct Owner_14110F080
 {
@@ -41,10 +41,10 @@ void sub_000000014110F080(Handle_14110F080* pHandle, const Request_14110F080* pR
     EnterCriticalSection(&pOwner->tLock);
     const D2Object140C60C80Strc* pOptions = pRequest->pOptions;
     if (!pOptions)
-        pOptions = g_0000000141E0FDD0->pOptions;
+        pOptions = ChannelAddedNotification_default_instance_->pOptions;
     void* pValue = pOptions->p18;
     if (!pValue)
-        pValue = g_0000000141E0F9C0->p18;
+        pValue = ChannelDescription_default_instance_->p18;
     sub_0000000141107BD0(pOwner, pOwner->aState, pValue);
     LeaveCriticalSection(&pOwner->tLock);
 }

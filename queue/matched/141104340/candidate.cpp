@@ -103,7 +103,7 @@ struct ScopedConnection_141104340
 };
 struct ConnectionList_1410F4210
 {
-    void sub_00000001410F4210(ScopedConnection_141104340&& tConnection);   // 0x00000001410F4210
+    void PushBack(ScopedConnection_141104340&& tConnection);   // 0x00000001410F4210
 };
 
 struct HandlerTables_1410EB6D0
@@ -132,8 +132,8 @@ struct Owner_141104340
 void Owner_141104340::sub_0000000141104340()
 {
     HandlerTables_1410EB6D0* pTables = pClient->sub_0000000140C0FD50();
-    tConnections.sub_00000001410F4210(ScopedConnection_141104340(pTables->sub_00000001410EB6D0(
+    tConnections.PushBack(ScopedConnection_141104340(pTables->sub_00000001410EB6D0(
         Function_141104340(g_000000014178E370, &sub_00000001411064D0, this))));
-    tConnections.sub_00000001410F4210(ScopedConnection_141104340(pTables->sub_00000001410EB7E0(
+    tConnections.PushBack(ScopedConnection_141104340(pTables->sub_00000001410EB7E0(
         Function_141104340(g_000000014171B3A8, &sub_00000001411065C0, this))));
 }

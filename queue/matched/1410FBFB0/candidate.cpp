@@ -1,4 +1,4 @@
-void sub_00000001411B1B10(void* pTo, const void* pFrom);   // 0x00000001411B1B10
+void Message_00000001411B22B0(void* pTo, const void* pFrom);   // 0x00000001411B1B10
 struct Payload_14113D830
 {
     void* aData[2];
@@ -23,7 +23,7 @@ struct Data1410FBFB0
     Data1410FBFB0(const Data1410FBFB0& other)
         : tHead(other.tHead)
     {
-        sub_00000001411B1B10(tBody, other.tBody);
+        Message_00000001411B22B0(tBody, other.tBody);
         nTail = other.nTail;
     }
 };

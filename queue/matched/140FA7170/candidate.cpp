@@ -47,7 +47,7 @@ void sub_0000000140FA6AF0(Owner_140FA7000* pOwner, bool bFlag);                 
 RefHolder_140FA7170* sub_0000000140FA7240(Owner_140FA7000* pOwner, RefHolder_140FA7170* pOut);   // 0x0000000140FA7240
 // iblis: differs this unit only sees the part of the type it uses
 void sub_0000000140FA80C0(void* pMember, RefHolder_140FA7170* pValue);            // 0x0000000140FA80C0
-void sub_0000000140FA7D20(Owner_140FA7000* pOwner);                               // 0x0000000140FA7D20
+void Refresh(Owner_140FA7000* pOwner);                               // 0x0000000140FA7D20
 void sub_00000001407EC940(Owner_140FA7000* pOwner);                               // 0x00000001407EC940
 // iblis: differs this unit only sees the part of the type it uses
 
@@ -60,6 +60,6 @@ void sub_0000000140FA7170(Owner_140FA7000* pOwner)
         RefHolder_140FA7170 tValue;
         sub_0000000140FA80C0(pOwner->pTarget, sub_0000000140FA7240(pOwner, &tValue));
     }
-    sub_0000000140FA7D20(pOwner);
+    Refresh(pOwner);
     sub_00000001407EC940(pOwner);
 }

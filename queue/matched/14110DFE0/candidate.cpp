@@ -13,7 +13,7 @@ struct Object_00000001410F4E20
 };
 #pragma pack(pop)
 
-void sub_00000001411765B0(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
+void MergeFrom(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
 
 struct Payload_1413832F0
 {
@@ -49,7 +49,7 @@ Callable_14110DFE0* sub_000000014110DFE0(const Callable_14110DFE0* pThis, Callab
     pObject->pSecond = 0;
     pObject->pThird = 0;
     pObject->nCount = 0;
-    sub_00000001411765B0(pObject, &pThis->tObject);
+    MergeFrom(pObject, &pThis->tObject);
     new (&pWhere->tPayload) Payload_1413832F0(pThis->tPayload);
     pWhere->pVtbl = g_00000001417BEBC8;
     return pWhere;

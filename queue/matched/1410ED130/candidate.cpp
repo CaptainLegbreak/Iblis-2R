@@ -17,7 +17,7 @@ struct Inner_1411BA1C0
     ProtoString_1413B9650* pText;           // 0x20
     char unk0x28[0x30 - 0x28];
 
-    void Assign(const Inner_1411BA1C0* pFrom);   // 0x00000001411BA1C0
+    void MergeFrom(const Inner_1411BA1C0* pFrom);   // 0x00000001411BA1C0
 };
 
 struct Bound_1410ED130
@@ -48,7 +48,7 @@ __forceinline void CopyBound_1410ED130(Bound_1410ED130* pTo, const Bound_1410ED1
     pInner->pText = pEmpty;
     pInner->p18 = nullptr;
     memset(pInner->aHasBits, 0, sizeof(pInner->aHasBits));
-    pInner->Assign(&pFrom->tInner);
+    pInner->MergeFrom(&pFrom->tInner);
     pTo->pTail = pFrom->pTail;
 }
 

@@ -103,7 +103,7 @@ struct ScopedConnection_1410F8230
 };
 struct ConnectionList_1410F4210
 {
-    void sub_00000001410F4210(ScopedConnection_1410F8230&& tConnection);   // 0x00000001410F4210
+    void PushBack(ScopedConnection_1410F8230&& tConnection);   // 0x00000001410F4210
 };
 
 struct HandlerTables_1410EB6D0
@@ -152,7 +152,7 @@ static __declspec(noinline) void* sub_0000000140C0FD50(const HashMap_140C0FD50* 
     __assume(0);
 }
 
-void sub_00000001410F92A0();   // 0x00000001410F92A0
+void Start();   // 0x00000001410F92A0
 struct Owner_1410F8230
 {
     void* pUnknown00;                       // 0x00
@@ -168,6 +168,6 @@ void Owner_1410F8230::sub_00000001410F8230()
 {
     HandlerTables_1410EB6D0* pTables = (HandlerTables_1410EB6D0*)sub_0000000140C0FD50(pClient);
     ConnectionList_1410F4210& tList = tConnections;
-    tList.sub_00000001410F4210(ScopedConnection_1410F8230(pTables->sub_00000001410EB6D0(
-        Function_1410F8230(g_00000001417BDD08, &sub_00000001410F92A0, this))));
+    tList.PushBack(ScopedConnection_1410F8230(pTables->sub_00000001410EB6D0(
+        Function_1410F8230(g_00000001417BDD08, &Start, this))));
 }

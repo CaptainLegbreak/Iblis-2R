@@ -51,7 +51,7 @@ struct Owner_140FA7000_140FA6480
     char pTarget[0x08]; // +0x238
 };
 
-void sub_000000014104E780(void* pMember);                                                      // 0x000000014104E780
+void SetAngles(void* pMember);                                                      // 0x000000014104E780
 RefHolder_140FA6480* sub_0000000140FA7240(Owner_140FA7000_140FA6480* pOwner, RefHolder_140FA6480* pOut); // 0x0000000140FA7240
 // iblis: differs this unit only sees the part of the type it uses
 struct RefHolder_140FA7170;
@@ -83,7 +83,7 @@ void sub_0000000140FA6480(Owner_140FA7000_140FA6480* pOwner)
     pSource->Load(pOwner->tState);
     {
         Updating_140FA6480 tUpdating(pOwner);
-        sub_000000014104E780(&pOwner->tSource);
+        SetAngles(&pOwner->tSource);
     }
     {
         RefHolder_140FA6480 tValue;

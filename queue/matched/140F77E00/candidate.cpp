@@ -8,7 +8,7 @@ struct Object_140F77E00
 {
 	char pData[0x78];
 
-	Object_140F77E00* sub_0000000140F78030();   // 0x0000000140F78030
+	Object_140F77E00* Object_140F78030();   // 0x0000000140F78030
 };
 
 // Allocates through the installed hook, or the default allocator, then constructs.
@@ -24,6 +24,6 @@ Object_140F77E00* sub_0000000140F77E00()
 {
 	Object_140F77E00* pObject = static_cast<Object_140F77E00*>(Allocate_140F77E00(sizeof(Object_140F77E00), 8));
 	if (pObject)
-		return pObject->sub_0000000140F78030();
+		return pObject->Object_140F78030();
 	return nullptr;
 }

@@ -16,7 +16,7 @@ extern void* g_00000001417BECE8[];   // 0x00000001417BECE8
 
 struct Value_1411ECF80
 {
-    void Assign(const Value_1411ECF80* pOther);   // 0x00000001411ECF80
+    void MergeFrom(const Value_1411ECF80* pOther);   // 0x00000001411ECF80
 
     void** pVtable;                         // 0x00
     void* p08;                              // 0x08
@@ -48,7 +48,7 @@ __forceinline void CopyBound_14110FB20(Bound_14110FB20* pTo, const Bound_14110FB
     pValue->p18 = nullptr;
     pValue->p20 = nullptr;
     pValue->p28 = nullptr;
-    pValue->Assign(&pFrom->tValue);
+    pValue->MergeFrom(&pFrom->tValue);
     new (&pTo->tPayload) Payload_14113D830(pFrom->tPayload);
 }
 

@@ -6,14 +6,14 @@ void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFr
 
 struct Member_1410EE530
 {
-    void CopyFrom(const Member_1410EE530* pOther);   // 0x00000001410EE5F0
+    void ValueVector_1410EE5F0(const Member_1410EE530* pOther);   // 0x00000001410EE5F0
 
     void* aData[3];
 };
 
 struct Value_1410EE530
 {
-    void Assign(const Value_1410EE530* pOther);   // 0x00000001411C5AE0
+    void MergeFrom(const Value_1410EE530* pOther);   // 0x00000001411C5AE0
 
     void** pVtable;                         // 0x00
     void* p08;                              // 0x08
@@ -43,14 +43,14 @@ __forceinline void CopyBound_1410EE530(Bound_1410EE530* pTo, const Bound_1410EE5
     unsigned long long* pCount = &pTo->nValue;
     *pCount = 1;
     sub_00000001400781C0(pCount, &pFrom->nValue);
-    pTo->tMember.CopyFrom(&pFrom->tMember);
+    pTo->tMember.ValueVector_1410EE5F0(&pFrom->tMember);
     Value_1410EE530* pValue = &pTo->tValue;
     pValue->pVtable = g_00000001417D2E00;
     pValue->p08 = nullptr;
     pValue->p10 = nullptr;
     pValue->p18 = nullptr;
     pValue->p20 = nullptr;
-    pValue->Assign(&pFrom->tValue);
+    pValue->MergeFrom(&pFrom->tValue);
     pTo->pExtra = pFrom->pExtra;
 }
 

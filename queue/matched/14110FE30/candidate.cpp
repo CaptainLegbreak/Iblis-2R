@@ -26,7 +26,7 @@ struct Object_00000001410F4E20
 };
 #pragma pack(pop)
 
-void sub_00000001411765B0(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
+void MergeFrom(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
 
 struct OptionalValue_14110FE30
 {
@@ -66,7 +66,7 @@ __forceinline void CopyBound_14110FE30(Bound_14110FE30* pTo, const Bound_14110FE
     pObject->pSecond = 0;
     pObject->pThird = 0;
     pObject->nCount = 0;
-    sub_00000001411765B0(pObject, &pFrom->tObject);
+    MergeFrom(pObject, &pFrom->tObject);
     sub_000000014005CDA0(pTo->aText, (const void*)pFrom->aText[0], pFrom->aText[1]);
     CopyOptional_14110FE30(&pTo->tOptional, &pFrom->tOptional);
     new (&pTo->tPayload) Payload_14113D830(pFrom->tPayload);

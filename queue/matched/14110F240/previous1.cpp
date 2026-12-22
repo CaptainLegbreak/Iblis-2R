@@ -1,0 +1,59 @@
+struct Payload_14113D830
+{
+    void* aData[2];
+
+    Payload_14113D830(const Payload_14113D830& other);   // 0x000000014006B8F0
+};
+typedef unsigned long long size_t;
+inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
+{
+    (void)nSize;
+    return pWhere;
+}
+extern void* g_0000000141717548[];   // 0x0000000141717548
+extern void* g_00000001417DB660[];   // 0x00000001417DB660
+extern void* g_00000001417BF088[];   // 0x00000001417BF088
+
+struct Value_1411FAF50
+{
+    void Assign(const Value_1411FAF50* pOther);   // 0x00000001411FAF50
+
+    void** pVtable;                         // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+};
+
+struct Bound_14110F240
+{
+    unsigned long long nId;                 // 0x00
+    Value_1411FAF50 tValue;                 // 0x08
+    Payload_14113D830 tPayload;             // 0x28
+};
+struct Event14110F240
+{
+    void** pVTable;                         // 0x00
+    Bound_14110F240 tBound;                 // 0x08
+};
+
+__forceinline void CopyBound_14110F240(Bound_14110F240* pTo, const Bound_14110F240* pFrom)
+{
+    pTo->nId = pFrom->nId;
+    Value_1411FAF50* pValue = &pTo->tValue;
+    pValue->pVtable = g_00000001417DB660;
+    pValue->p08 = nullptr;
+    pValue->p10 = nullptr;
+    pValue->p18 = nullptr;
+    pValue->Assign(&pFrom->tValue);
+    new (&pTo->tPayload) Payload_14113D830(pFrom->tPayload);
+}
+
+// Constructor from the bound values: copies the id, the held value and the payload, then sets the final vtable.
+// 0x000000014110F240
+Event14110F240* sub_000000014110F240(Event14110F240* pEvent, const Bound_14110F240* pSource)
+{
+    pEvent->pVTable = g_0000000141717548;
+    CopyBound_14110F240(&pEvent->tBound, pSource);
+    pEvent->pVTable = g_00000001417BF088;
+    return pEvent;
+}

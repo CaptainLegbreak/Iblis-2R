@@ -15,7 +15,7 @@ struct Object_00000001410F5100
     unsigned long long n38;
 };
 
-void sub_00000001412227F0(Object_00000001410F5100* pThis, const Object_00000001410F5100* pOther);   // 0x00000001412227F0
+void MergeFrom(Object_00000001410F5100* pThis, const Object_00000001410F5100* pOther);   // 0x00000001412227F0
 
 struct Callable_00000001410F5100
 {
@@ -36,7 +36,7 @@ Callable_00000001410F5100* sub_00000001410F5100(const Callable_00000001410F5100*
     pObject->n10 = 0;
     pObject->n18 = 0;
     pObject->n38 = 0;
-    sub_00000001412227F0(pObject, &pThis->tObject);
+    MergeFrom(pObject, &pThis->tObject);
     pWhere->pVtbl = g_00000001417BD6E0;
     return pWhere;
 }

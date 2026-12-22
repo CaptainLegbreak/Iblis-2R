@@ -8,7 +8,7 @@ struct Object_140FA68C0
     bool bLocked;          // 0x217
 };
 
-void sub_0000000140FA3100(Object_140FA68C0* pObject, const float* pValue);   // 0x0000000140FA3100
+void SetMaximum(Object_140FA68C0* pObject, const float* pValue);   // 0x0000000140FA3100
 
 // 0x0000000140FA68C0
 bool sub_0000000140FA68C0(Object_140FA68C0* pObject)
@@ -16,7 +16,7 @@ bool sub_0000000140FA68C0(Object_140FA68C0* pObject)
     if (!pObject->bLocked)
     {
         float fValue = pObject->fValue * pObject->fScale;
-        sub_0000000140FA3100(pObject, &fValue);
+        SetMaximum(pObject, &fValue);
     }
     return true;
 }

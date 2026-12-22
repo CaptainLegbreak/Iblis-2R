@@ -15,7 +15,7 @@ struct Owner_1410F91A0
     CRITICAL_SECTION tLock;                 // 0x90
 };
 
-void sub_00000001410F8E40(Owner_1410F91A0* pOwner, void* pItem); // 0x00000001410F8E40
+void Add(Owner_1410F91A0* pOwner, void* pItem); // 0x00000001410F8E40
 
 // 0x00000001410F91A0
 void sub_00000001410F91A0(Owner_1410F91A0* pOwner, List_1410F91A0* pList)
@@ -24,6 +24,6 @@ void sub_00000001410F91A0(Owner_1410F91A0* pOwner, List_1410F91A0* pList)
     void** p = pList->ppItems;
     void** pEnd = p + pList->nCount;
     for (; p != pEnd; ++p)
-        sub_00000001410F8E40(pOwner, *p);
+        Add(pOwner, *p);
     LeaveCriticalSection(&pOwner->tLock);
 }

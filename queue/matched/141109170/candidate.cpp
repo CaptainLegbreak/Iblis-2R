@@ -34,7 +34,7 @@ struct OwnerPart_141109170
 };
 struct Message;
 // The middle part's default instance.
-extern Message* g_0000000141E0F9B8;   // 0x0000000141E0F9B8
+extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
 
 struct Object_141109170
 {
@@ -62,7 +62,7 @@ void sub_0000000141109170(Object_141109170* pObject)
     pObject->tThird.pVtbl = (const void*)g_00000001417CBF80;
     sub_0000000140A7CCF0(&pObject->tThird.pMetadata);
     OwnerPart_141109170* pSecond = &pObject->tSecond;
-    if ((void*)pSecond != (void*)g_0000000141E0F9B8)
+    if ((void*)pSecond != (void*)ChannelId_default_instance_)
     {
         pObject->tThird.pVtbl = g_000000014176C5F0;
         pSecond->pVtbl = g_00000001417CE390;

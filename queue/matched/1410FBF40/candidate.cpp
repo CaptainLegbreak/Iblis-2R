@@ -17,13 +17,13 @@ struct Payload_1413832F0
 
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BDFA0[];   // 0x00000001417BDFA0
-void sub_00000001411B1B10(void* pTo, const void* pFrom);   // 0x00000001411B1B10
+void Message_00000001411B22B0(void* pTo, const void* pFrom);   // 0x00000001411B1B10
 
 struct Second_1410FBF40
 {
     unsigned char aData[0x40];
 
-    Second_1410FBF40(const Second_1410FBF40& other) { sub_00000001411B1B10(this, &other); }
+    Second_1410FBF40(const Second_1410FBF40& other) { Message_00000001411B22B0(this, &other); }
 };
 
 struct Captures_1410FBF40

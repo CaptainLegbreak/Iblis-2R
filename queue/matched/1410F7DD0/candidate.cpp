@@ -25,7 +25,7 @@ struct Value_141224CB0
     int n2C;                                // 0x2C
     int n30;                                // 0x30
 
-    void Assign(const Value_141224CB0* pFrom);   // 0x0000000141224CB0
+    void MergeFrom(const Value_141224CB0* pFrom);   // 0x0000000141224CB0
 };
 
 struct Bound_1410F7DD0
@@ -50,7 +50,7 @@ __forceinline void CopyValue_1410F7DD0(Value_141224CB0* pTo, const Value_141224C
     pTo->p10 = nullptr;
     pTo->n2C = 0;
     pTo->n30 = 0;
-    pTo->Assign(pFrom);
+    pTo->MergeFrom(pFrom);
 }
 
 __forceinline void CopyBound_1410F7DD0(Bound_1410F7DD0* pTo, const Bound_1410F7DD0* pFrom)

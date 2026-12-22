@@ -14,7 +14,7 @@ struct Object_00000001410F4E80
 };
 #pragma pack(pop)
 
-void sub_00000001411765B0(Object_00000001410F4E80* pThis, const Object_00000001410F4E80* pOther);   // 0x00000001411765B0
+void MergeFrom(Object_00000001410F4E80* pThis, const Object_00000001410F4E80* pOther);   // 0x00000001411765B0
 
 struct Callable_00000001410F4E80
 {
@@ -32,7 +32,7 @@ Callable_00000001410F4E80* sub_00000001410F4E80(const Callable_00000001410F4E80*
     pObject->pSecond = 0;
     pObject->pThird = 0;
     pObject->nCount = 0;
-    sub_00000001411765B0(pObject, &pThis->tObject);
+    MergeFrom(pObject, &pThis->tObject);
     pWhere->pVtbl = g_00000001417BD810;
     return pWhere;
 }

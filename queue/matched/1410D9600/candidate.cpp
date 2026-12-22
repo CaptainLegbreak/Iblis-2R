@@ -29,7 +29,7 @@ extern int g_0000000141F64F2C;   // 0x0000000141F64F2C
 
 void sub_0000000140806280(unsigned int* pFlags, void* p2, ...);   // 0x0000000140806280
 bool sub_00000001410E14D0(Ref_1410D9600 ref, Stream_1410D9600* pStream, unsigned char* pHeader, int nVersion, unsigned int* pFlags);   // 0x00000001410E14D0
-void sub_00000001410D9290(PkmmFile_1410D9600* pFile);   // 0x00000001410D9290
+void Clear(PkmmFile_1410D9600* pFile);   // 0x00000001410D9290
 
 // 0x00000001410D9600
 bool sub_00000001410D9600(PkmmFile_1410D9600* pFile, Stream_1410D9600* pStream, unsigned int* pFlags)
@@ -53,6 +53,6 @@ bool sub_00000001410D9600(PkmmFile_1410D9600* pFile, Stream_1410D9600* pStream, 
     {
         sub_0000000140806280(pFlags, (void*)"Failed reading PKMM file header");
     }
-    sub_00000001410D9290(pFile);
+    Clear(pFile);
     return false;
 }

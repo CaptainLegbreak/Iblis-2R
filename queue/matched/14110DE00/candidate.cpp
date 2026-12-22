@@ -16,7 +16,7 @@ extern void* g_00000001417BEB68[];   // 0x00000001417BEB68
 
 struct Value_1411E16D0
 {
-    void Assign(const Value_1411E16D0* pOther);   // 0x00000001411E16D0
+    void MergeFrom(const Value_1411E16D0* pOther);   // 0x00000001411E16D0
 
     void** pVtable;                         // 0x00
     void* p08;                              // 0x08
@@ -45,7 +45,7 @@ Callable_14110DE00* sub_000000014110DE00(const Callable_14110DE00* pThis, Callab
     pValue->p10 = nullptr;
     pValue->p18 = nullptr;
     pValue->p20 = nullptr;
-    pValue->Assign(&pThis->tValue);
+    pValue->MergeFrom(&pThis->tValue);
     new (&pWhere->tPayload) Payload_1413832F0(pThis->tPayload);
     pWhere->pVtbl = g_00000001417BEB68;
     return pWhere;
