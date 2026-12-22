@@ -1,3 +1,6 @@
+
+// Non-original: an argument passed as a class of one member; only the order of the register loads depends on it.
+template<class T> struct Par_E { T n; __forceinline Par_E(T x) : n(x) {} };
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -10,7 +13,8 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 void* sub_000000014005EDE0(void* pThis, const char* szFormat, ...);   // 0x000000014005EDE0
 void sub_000000014084B820(void* pUnused, int nSlot, const char* pName);   // 0x000000014084B820
-void sub_000000014084B560(void* pContext, int nSlot, void* pParam);   // 0x000000014084B560
+void sub_000000014084B560(Par_E<void*> pContext, int nSlot, void* pParam);   // 0x000000014084B560
+// iblis: differs the same object, seen through the types this unit names
 
 // A string with a 154-character inline buffer.
 struct String154_14084B720
