@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:40:30Z",
+  "released": "2026-12-22 09:43:21Z",
+  "reason": "ItemMods property function (fixed value to a stat, layer 0). candidate.cpp gives every instruction except the argument loads for 0x1402CD720: the original loads r8d,[state] and rcx first, ours r9d,[flags] and rdx first (13 bytes). The stat test must be a switch (0x10/0x11/0x12) for the sub/je chain, and the base path -(rec ? BaseStat : 0). Tried an inline wrapper for the 0x1402CD720 call, unsigned state/flags, a state local, C++14.",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_00000001402CDD90: ours is 338 bytes, the original is 324",
+  "best": true
+ }
+]
