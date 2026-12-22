@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 03:17:55Z",
+  "reason": "the body ends in a jump into the protected region at 0x140071365 (anti-tamper chunked code) and calls protected 0x14006DD30; not a target"
+ }
+]
