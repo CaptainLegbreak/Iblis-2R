@@ -124,35 +124,35 @@ struct Handle_14058AB80
 Handle_14058AB80* OwnedPair_14057DE10(Handle_14058AB80* pTo, Handle_14058AB80* pFrom);   // 0x0000000140097000
 // iblis: differs the same function, seen through the types this unit names
 
-struct Request_14058AB80;
-void sub_0000000140066270(Request_14058AB80* pThis);   // 0x0000000140066270
+struct LoadRequest;
+void sub_0000000140066270(LoadRequest* pThis);   // 0x0000000140066270
 // iblis: differs the same function, seen through the types this unit names
 
 // A request to load one file: its path, a priority and what to call once it is loaded.
-struct Request_14058AB80
+struct LoadRequest
 {
     String_14058AB80 sPath;                 // 0x00
     unsigned char nPriority;                // 0xB8
     Function_14058AB80 tOnLoaded;           // 0xC0
 
-    __forceinline Request_14058AB80(const Request_14058AB80& t)
+    __forceinline LoadRequest(const LoadRequest& t)
     {
         sub_0000000140111C30(&sPath, &t.sPath);
         nPriority = t.nPriority;
         sub_000000014057C900(&tOnLoaded, &t.tOnLoaded);
     }
-    __forceinline ~Request_14058AB80() { sub_0000000140066270(this); }
+    __forceinline ~LoadRequest() { sub_0000000140066270(this); }
 };
 
 // What runs once the bank's file is loaded: load the stream itself.
 struct Closure_14058AB80
 {
-    Request_14058AB80 tRequest;             // 0x000
+    LoadRequest tRequest;             // 0x000
     Handle_14058AB80 tResult;               // 0x108
     unsigned int nHash;                     // 0x118
     int nChannel;                           // 0x11C
 
-    __forceinline Closure_14058AB80(const Request_14058AB80& t, const Handle_14058AB80& r, unsigned int h, int n) : tRequest(t), tResult(r), nHash(h), nChannel(n) {}
+    __forceinline Closure_14058AB80(const LoadRequest& t, const Handle_14058AB80& r, unsigned int h, int n) : tRequest(t), tResult(r), nHash(h), nChannel(n) {}
 };
 struct ClosureCopy_14058AB80
 {
@@ -162,7 +162,7 @@ struct ClosureCopy_14058AB80
     __forceinline ~ClosureCopy_14058AB80()
     {
         reinterpret_cast<Handle_14058AB80*>(&aData[0x21])->~Handle_14058AB80();
-        sub_0000000140066270(reinterpret_cast<Request_14058AB80*>(this));
+        sub_0000000140066270(reinterpret_cast<LoadRequest*>(this));
     }
 };
 struct Object_1405ACAC0
@@ -345,12 +345,12 @@ struct Entries_14058AB80
 extern Entries_14058AB80 g_0000000141E4B1F8;   // 0x0000000141E4B1F8
 // iblis: differs the same global, seen through the types this unit names
 
-struct ObjectRef_14058AB80;
+struct ObjectRef_14083F070;
 struct Children_14058AB80
 {
     void* aData[3];
 
-    void PushBack(const ObjectRef_14058AB80& tItem);   // 0x000000014059E140
+    void PushBack(const ObjectRef_14083F070& tItem);   // 0x000000014059E140
 };
 struct Object_14058AB80
 {
@@ -364,26 +364,26 @@ struct Object_14058AB80
 void sub_0000000140840C20(int nHash);   // 0x0000000140840C20
 void sub_000000014083F3E0(void* pData, const void* pValue);   // 0x000000014083F3E0
 
-struct ObjectRef_14058AB80
+struct ObjectRef_14083F070
 {
     Object_14058AB80* p;
 
-    ObjectRef_14058AB80(const ObjectRef_14058AB80& t);
+    ObjectRef_14083F070(const ObjectRef_14083F070& t);
     __forceinline Object_14058AB80* Get() const { return reinterpret_cast<Object_14058AB80*>(__iso_volatile_load64(reinterpret_cast<const volatile long long*>(&p))); }
     __forceinline Object_14058AB80* operator->() const { return Get(); }
-    __forceinline ~ObjectRef_14058AB80()
+    __forceinline ~ObjectRef_14083F070()
     {
         if (Object_14058AB80* const q = Get())
             sub_0000000140840C20(q->nHash);
     }
 };
-struct Acquired_14058AB80
+struct Acquired_14083F070
 {
-    ObjectRef_14058AB80 tObject;            // 0x00
+    ObjectRef_14083F070 tObject;            // 0x00
     bool bKnown;                            // 0x08
 };
-Acquired_14058AB80 sub_0000000140840520(const char* pName);   // 0x0000000140840520
-ObjectRef_14058AB80 sub_000000014083F070(const char* pName, int nMode);   // 0x000000014083F070
+Acquired_14083F070 sub_0000000140840520(const char* pName);   // 0x0000000140840520
+ObjectRef_14083F070 sub_000000014083F070(const char* pName, int nMode);   // 0x000000014083F070
 
 struct Settings_14085BA30
 {
@@ -394,16 +394,16 @@ struct Settings_14085BA30
 Settings_14085BA30* sub_000000014085BA30();   // 0x000000014085BA30
 // iblis: differs the same function, seen through the types this unit names
 
-struct Found_1405AC710
+struct LoadResult
 {
     Handle_14058AB80 tResource;             // 0x00
     bool bKnown;                            // 0x10
 };
-Found_1405AC710 sub_00000001405AC710(Request_14058AB80 tRequest);   // 0x00000001405AC710
-Handle_14058AB80 sub_00000001405ACB50(Request_14058AB80 tRequest, int nMode, int nChannel);   // 0x00000001405ACB50
+LoadResult sub_00000001405AC710(LoadRequest tRequest);   // 0x00000001405AC710
+Handle_14058AB80 sub_00000001405ACB50(LoadRequest tRequest, int nMode, int nChannel);   // 0x00000001405ACB50
 
 // 0x000000014058AB80
-Handle_14058AB80 sub_000000014058AB80(Request_14058AB80 tRequest, int nMode, int nChannel)
+Handle_14058AB80 sub_000000014058AB80(LoadRequest tRequest, int nMode, int nChannel)
 {
     Handle_14058AB80 tResult;
     if (tRequest.sPath.nSize != 0)
@@ -415,7 +415,7 @@ Handle_14058AB80 sub_000000014058AB80(Request_14058AB80 tRequest, int nMode, int
         Entry_14058AB80* const pEntry = g_0000000141E4B1F8.Find(nHash);
         if (pEntry != g_0000000141E4B1F8.pData + g_0000000141E4B1F8.nSize)
         {
-            const Acquired_14058AB80 tAcquired = sub_0000000140840520(tRequest.sPath.pData);
+            const Acquired_14083F070 tAcquired = sub_0000000140840520(tRequest.sPath.pData);
             Object_14058AB80* const pObject = tAcquired.tObject.p;
             if (!tAcquired.bKnown)
             {
@@ -430,7 +430,7 @@ Handle_14058AB80 sub_000000014058AB80(Request_14058AB80 tRequest, int nMode, int
                     }
                     if (pFound)
                     {
-                        const ObjectRef_14058AB80 tChild = sub_000000014083F070(pFound->szName, nMode);
+                        const ObjectRef_14083F070 tChild = sub_000000014083F070(pFound->szName, nMode);
                         Object_14058AB80* const pChild = tChild.Get();
                         Object_14058AB80* const pParent = tAcquired.tObject.Get();
                         pChild->nKind = nKind;
