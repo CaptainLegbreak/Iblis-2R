@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406CE3C0",
+ "target": "sub_00000001406CE3C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetFunction_140824160, SetEnabled"
+ ],
+ "functions_verified": [
+  "0x00000001406CE3C0",
+  "0x0000000140824160"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c45f9439b43d5e481478c6a5c4e9b07682207e417334cc84af7efd587be231e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:20:32",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 11:09:39",
+   "released": "2026-12-13 11:14:34",
+   "reason": "Ctrl+M handler 104/103; import slot 0x1415DCE88 unnamed (GetKeyState vs GetAsyncKeyState), not guessed; see NOTES.md",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_00000001406CE3C0: ours is 104 bytes, the original is 103",
+   "best": true
+  }
+ ]
+}
