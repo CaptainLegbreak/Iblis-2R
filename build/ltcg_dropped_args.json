@@ -2594,6 +2594,42 @@
    "sites": 2,
    "manual": true,
    "evidence": "Reviewed by the verifier: none of the 2 call sites sets rdx for the call and the body never reads it."
+  },
+  "0x000000014019B3B0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x000000014070A680": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x0000000140847210": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: the one call site never sets rcx for the call and the body never reads it."
+  },
+  "0x00000001408F4530": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: the one call site never sets rcx for the call and the body never reads it."
   }
  }
 }
