@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:56:25Z",
+  "released": "2026-12-22 12:04:35Z",
+  "reason": "vptr store scheduling (needs the real virtual class)",
+  "compiles": 16,
+  "distance": 1274,
+  "last_problem": "sub_0000000140CECC60+0x5a: g_0000000141799170 is marked 0x141799170 but the original uses 0x140cece3e",
+  "best": true
+ }
+]
