@@ -1,0 +1,4 @@
+
+## 2r-cx7a (claude), 2026-12-22 09:14:10Z
+
+58 bytes, two instructions out of place: everything is the original's but the stores of 1.0f to +0xB8 and of {1.0f,0} to +0xBC, which ours schedules up in front of the vtable store (between lea rax and mov [rbx],rax) where the original has only xorps there; the original emits them after the zero stores to +0xB4,+0xC4,+0xCE,+0xD0,+0xD4,+0x88. The source order that gets this close is: members 0xB4-0xD4, then 0x88-0xB0, then the memset of 0xE0-0xFF, 0xD8, then 0x100-0x124. Tried: all 924 interleavings (about 900 judged) of the zero and constant stores of that first group, the memset at every position, vtable in a base of its own or volatile, a 300-step search over statement orders. Not a statement-order problem any more; what keeps those two constants from being hoisted is missing.
