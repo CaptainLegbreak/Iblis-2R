@@ -9,5 +9,15 @@
   "distance": 1065,
   "last_problem": "sub_0000000140CE9D50: ours is 416 bytes, the original is 481",
   "best": true
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:55:22Z",
+  "released": "2026-12-22 18:56:21Z",
+  "reason": "Second look: request filled by the caller and passed by const& to a forceinline sender, Event with a destructor, alt mode chosen with if/else. Still one merged send (359 bytes, no rbp frame). In 0x1401637A0 several inlined copies of a helper with a message local gave the rbp frame; here the original seems to keep two copies whose instruction order differs (ctrl stores the request before the hashes, alt after), so MSVC never merged them.",
+  "compiles": 8,
+  "distance": 1065,
+  "last_problem": "sub_0000000140CE9D50: ours is 359 bytes, the original is 481"
  }
 ]
