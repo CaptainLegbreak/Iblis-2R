@@ -185,6 +185,66 @@ _R64 = [x86.X86_REG_RAX, x86.X86_REG_RCX, x86.X86_REG_RDX, x86.X86_REG_RBX, x86.
         x86.X86_REG_R12, x86.X86_REG_R13, x86.X86_REG_R14, x86.X86_REG_R15]
 
 
+_FLAG_WRITERS = ('cmp', 'test', 'add', 'sub', 'xor', 'and', 'or', 'neg')
+
+
+def _hoistable(ins, p):
+    """True if `ins` is a register move, a lea or a constant (mov or xor) into argument register p, whole (32 or 64 bits),
+    and nothing else: no load from memory, no read of the register itself."""
+    if not _writes_only(ins, ARG_REGS[p]) or len(ins.operands) != 2 or ins.operands[0].size < 4:
+        return False
+    src = ins.operands[1]
+    if ins.mnemonic == 'xor':
+        return True
+    if ins.mnemonic == 'mov':
+        return src.type == x86.X86_OP_IMM or (src.type == x86.X86_OP_REG and src.reg not in ARG_REGS[p])
+    return ins.mnemonic == 'lea' and src.mem.base not in ARG_REGS[p] and src.mem.index not in ARG_REGS[p]
+
+
+def hoisted_setup(insns, j, p, callee_of):
+    """The indexes of the calls the setup insns[j] of argument register p serves, when the compiler placed it before a
+    branch and every one of them drops that argument (reviewed table); else None. Every path from it is followed. On each,
+    the first instruction that touches the register must be a call, or a tail call out of the function, whose reviewed
+    entry says argument p is never read. None when any path reads or writes the register first, calls anything else,
+    returns, jumps indirectly, leaves the instructions given or comes back to the setup; and, when the setup changes the
+    flags, when a path uses them before they are set again."""
+    if not _hoistable(insns[j], p):
+        return None
+    rev, at = reviewed(), {i.address: k for k, i in enumerate(insns)}
+    sites, seen, branched = set(), set(), False
+    todo = [(j + 1, insns[j].mnemonic == 'xor')]
+    while todo:
+        k, flags = todo.pop()
+        if (k, flags) in seen:
+            continue
+        seen.add((k, flags))
+        if k == j or k >= len(insns):
+            return None
+        ins = insns[k]
+        jump, call = ins.group(capstone.CS_GRP_JUMP), ins.group(capstone.CS_GRP_CALL)
+        out = callee_of(ins)
+        if call or (jump and out is not None):
+            if out is None or p not in rev.get(out, ()) or (jump and ins.mnemonic != 'jmp'):
+                return None
+            sites.add(k)
+            continue
+        if ins.group(capstone.CS_GRP_RET) or ins.group(capstone.CS_GRP_INT) or _reads(ins, ARG_REGS[p]) or _writes(ins, ARG_REGS[p]):
+            return None
+        if flags:
+            if _reads(ins, {x86.X86_REG_EFLAGS}):
+                return None
+            flags = ins.mnemonic not in _FLAG_WRITERS
+        if jump:
+            if not ins.operands or ins.operands[0].type != x86.X86_OP_IMM or ins.operands[0].imm not in at:
+                return None
+            branched = True
+            todo.append((at[ins.operands[0].imm], flags))
+            if ins.mnemonic == 'jmp':
+                continue
+        todo.append((k + 1, flags))
+    return sorted(sites) if sites and branched else None
+
+
 def _lea_from(ins, regs):
     """(destination register number, disp) if `ins` is `lea reg32, [R + disp]` with R in `regs` (no index), else None."""
     if ins.mnemonic != 'lea' or len(ins.operands) != 2 or ins.operands[0].type != x86.X86_OP_REG:
@@ -338,9 +398,10 @@ def _is_nop(ins):
     return ins.mnemonic == 'nop' or (ins.mnemonic == 'xchg' and ins.op_str in ('ax, ax', 'eax, eax'))
 
 
-def strip(obj, fsym, marker_for, drops):
+def strip(obj, fsym, marker_for, drops, hoisted=False):
     """A copy of `obj` with our setup of each dropped argument removed from the function `fsym`. `marker_for(sym)` gives
-    a callee symbol's address; `drops` is table(). Returns (new obj, [removal records]) or (None, [])."""
+    a callee symbol's address; `drops` is table(). With `hoisted`, also the setups hoisted_setup() accepts, each record
+    marked "hoisted". Returns (new obj, [removal records]) or (None, [])."""
     sec_i = fsym['sec'] - 1
     sec = obj.sections[sec_i]
     data = sec['data']
@@ -407,6 +468,28 @@ def strip(obj, fsym, marker_for, drops):
                                     for i in sorted(leas)]))
             if tail:
                 recs[-1]['tail'] = True
+    if hoisted:
+        def callee_of(ins):
+            idx = rel_at.get(ins.address + 1) if ins.size == 5 and ins.mnemonic in ('call', 'jmp') else None
+            if idx is None or (ins.mnemonic == 'jmp' and obj.symbols[idx]['sec'] == fsym['sec']):
+                return None
+            return marker_for(obj.symbols[idx])
+        found = []
+        for j, ins in enumerate(insns):
+            for p in range(4):
+                if j in cut or ins.address in repl or not _hoistable(ins, p):
+                    continue
+                sites = hoisted_setup(insns, j, p, callee_of)
+                if sites:
+                    found.append(j)
+                    for callee in sorted({callee_of(insns[k]) for k in sites}):
+                        recs.append(dict(at='+%#x' % (ins.address - fsym['value']), callee=va_key(callee),
+                                         name=drops.get(callee, {}).get('name', ''), argument=p + 1, hoisted=True,
+                                         calls=['+%#x' % (insns[k].address - fsym['value']) for k in sites if callee_of(insns[k]) == callee],
+                                         removed='%s %s' % (ins.mnemonic, ins.op_str), bytes=bytes(ins.bytes).hex()))
+        if not found:
+            return None, []
+        cut += found
     if not cut:
         return None, []
     gone = set(insns[j].address for j in cut)

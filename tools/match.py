@@ -524,11 +524,13 @@ def run_build(va, src, img, log, build):
         # remove exactly those setups from our code and compare again
         import ltcg
         last = None
-        for partial in (False, True):     # then those a callee never reads though some call sites set them
+        # then the setups our compiler placed before a branch for several such calls; then those a callee never reads
+        # though some call sites set them
+        for partial, hoisted in ((False, False), (False, True), (True, False)):
             if status != 'DIFF':
                 break
             drops = ltcg.table(partial)
-            o2, recs = ltcg.strip(obj, tsym[0], c.marker_for, drops)
+            o2, recs = ltcg.strip(obj, tsym[0], c.marker_for, drops, hoisted)
             if o2 is not None and recs != last:
                 last = recs
                 c2 = Comparer(img, o2, defs, refs)
@@ -540,7 +542,9 @@ def run_build(va, src, img, log, build):
                     status, problems = 'EQUAL', []
                     c.notes.append('  LTCG: removed %d dropped-argument setup(s): %s' % (len(recs), ', '.join(
                         '%s %s (arg %d of %s%s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee'],
-                                                    ', tail call' if r.get('tail') else '') for r in recs)))
+                                                    ', tail call' if r.get('tail') else
+                                                    ', set before a branch for the calls at ' + ' '.join(r['calls']) if r.get('hoisted') else '')
+                        for r in recs)))
                 except Mismatch as e2:
                     problems.append('with %d LTCG dropped-argument setup(s) removed: %s' % (len(recs), e2))
                     # a function can need both: the dropped setups removed, then the home slots moved
