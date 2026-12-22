@@ -11,7 +11,8 @@ struct D2UnitStrc
     int n58;                        // +0x58
 };
 
-void sub_0000000140293F90(D2UnitStrc* pUnit, int* pType, int* pClassId, int* pMode);   // 0x0000000140293F90
+void sub_0000000140293F90(D2UnitStrc* pUnit, int* pType, int* pClassId, int* pMode, int nUnused);   // 0x0000000140293F90
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 // 0x0000000140140DF0
 int sub_0000000140140DF0(D2UnitStrc* pUnit)
@@ -22,7 +23,10 @@ int sub_0000000140140DF0(D2UnitStrc* pUnit)
         int nClassId = pUnit->dwClassId;
         int nMode = ((unsigned int)nType <= 1 && pUnit->p40) ? pUnit->n58 : pUnit->mode;
         if (nType == 0)
-            sub_0000000140293F90(pUnit, &nType, &nClassId, &nMode);
+        {
+            sub_0000000140293F90(pUnit, &nType, &nClassId, &nMode, 1);
+            return nClassId;
+        }
         return nClassId;
     }
     return -1;
