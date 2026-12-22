@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140430EA0",
+ "target": "sub_0000000140430EA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, UNITS_GetX, UNITS_GetY"
+ ],
+ "functions_verified": [
+  "0x0000000140430EA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xbd",
+   "callee": "0x0000000140430A30",
+   "name": "",
+   "argument": 5,
+   "removed": "mov qword ptr [rsp + 0x20], r11",
+   "bytes": "4c895c2420"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fb3fc3403ec5053f9c8d9433b184474dc4d084e3092710731754a0365cb05c93",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:35:05",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:10:03",
+   "released": "2026-12-17 09:17:26",
+   "reason": "207/native206; actual430A30 fifth formal unused (overwritten before read), LTCG map missing; kept ordinary source argument, owner review needed.",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_0000000140430EA0: ours is 207 bytes, the original is 206",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:42:58Z",
+   "released": "2026-12-22 18:43:17Z",
+   "reason": "Equal once 0x0000000140430A30, argument 4 (the fifth, on the stack at [rsp+0x20]) is accepted as dropped: the callee writes that slot (its [rbp+0x70]) with a value of its own before any read, and this caller never sets it although it sets arguments 5 to 8. Rebuild build/ltcg_dropped_args.json with it and this source passes.",
+   "compiles": 56,
+   "distance": 0,
+   "last_problem": "sub_0000000140430EA0: ours is 211 bytes, the original is 206",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:37:41"
+}

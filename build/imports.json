@@ -213,6 +213,7 @@
   "0x00000001415DD0D0": "WSAStartup",
   "0x00000001415DD0D8": "accept",
   "0x00000001415DD0E0": "closesocket",
+  "0x00000001415DD0E8": "getpeername",
   "0x00000001415DD0F0": "send",
   "0x00000001415DD0F8": "connect",
   "0x00000001415DD108": "recv",

@@ -1,0 +1,79 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401FF7E0",
+ "target": "sub_00000001401FF7E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetVersion, UNITS_GetOwnerGUID, DATATBLS_Get"
+ ],
+ "functions_verified": [
+  "0x00000001401FF7E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xf3",
+   "callee": "0x00000001401BB980",
+   "name": "",
+   "argument": 4,
+   "removed": "movzx r9d, r12b",
+   "bytes": "450fb6cc"
+  },
+  {
+   "at": "+0x15f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2d11d45b19d4c042b548e480c6f6e4f995d70b0bacc1a7c1a43af16e6cd328ee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:36:02",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:21:28Z",
+   "released": "2026-12-22 13:26:53Z",
+   "reason": "dropped argument: 0x1401BB980 arg 3 (r9 written at 0x1401BB9AA)",
+   "compiles": 6,
+   "distance": 1001,
+   "last_problem": "sub_00000001401FF7E0: ours is 380 bytes, the original is 370",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:22:21Z",
+   "released": "2026-12-22 19:22:41Z",
+   "reason": "Equal once 0x00000001401BB980, argument 3 (r9) is accepted as dropped: the callee writes r9d before it reads it and none of its call sites sets it (docs/notes/claude.md, 2026-12-22, chat 2r-5fe7). Rebuild build/ltcg_dropped_args.json with it and this source passes.",
+   "compiles": 30,
+   "distance": 0,
+   "last_problem": "sub_00000001401FF7E0: ours is 381 bytes, the original is 370",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:23:05Z",
+   "released": "2026-12-22 19:23:15Z",
+   "reason": "Equal once 0x00000001401BB980, argument 3 (r9) is accepted as dropped: the callee writes r9d before it reads it and none of its call sites sets it (docs/notes/claude.md, 2026-12-22, chat 2r-5fe7). Rebuild build/ltcg_dropped_args.json with it and this source passes.",
+   "compiles": 31,
+   "distance": 0,
+   "last_problem": "sub_00000001401FF7E0: ours is 381 bytes, the original is 370"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:37:41"
+}
