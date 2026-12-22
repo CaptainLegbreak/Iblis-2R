@@ -26,10 +26,10 @@ struct PoolVector_1408521B0
 
     PoolVector_1408521B0(PoolVector_1408521B0&& tOther) : pData(0), nSize(0), nCapacityWord(0)
     {
-        char* pFirst = tOther.pData;
+        struct { char* v; } pFirst = { tOther.pData };
         if ((long long)tOther.nCapacityWord >= 0)
         {
-            pData = pFirst;
+            pData = pFirst.v;
             nSize = tOther.nSize;
             nCapacityWord = tOther.nCapacityWord & 0x7FFFFFFFFFFFFFFFull;
             tOther.nCapacityWord &= 0x8000000000000000ull;
@@ -39,15 +39,15 @@ struct PoolVector_1408521B0
         else
         {
             size_t n = tOther.nSize;
-            char* pLast = pFirst + n;
+            struct { char* v; } pLast = { pFirst.v + n };
             AcquireSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
             char* pNew = (char*)sub_0000000140BBD990(reinterpret_cast<Control_140BBD210*>(g_0000000141D0B5E0), 1, n);
             ReleaseSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
             pData = pNew;
             nCapacityWord = n & 0x7FFFFFFFFFFFFFFFull;
-            char* pOut = pNew;
-            for (char* p = pFirst; p != pLast; ++p, ++pOut)
-                *pOut = *p;
+            struct { char* v; } pOut = { pNew };
+            for (struct { char* v; } p = { pFirst.v }; p.v != pLast.v; ++p.v, ++pOut.v)
+                *pOut.v = *p.v;
             nSize = n;
         }
     }
