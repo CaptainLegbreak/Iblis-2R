@@ -20,5 +20,16 @@
   "distance": 1004,
   "last_problem": "sub_00000001410BF060+0x3c: sub_00000001410DB760 is marked 0x1410db760 but the original uses 0x1410c85a4",
   "best": true
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:52:10Z",
+  "released": "2026-12-22 18:59:25Z",
+  "reason": "406 of 405 bytes, control flow almost equal. Found: the counts are volatile longs, the release is a std::atomic post-decrement (its dead temporaries move rbx/rsi to the r8/r9 home slots), the first count read is an atomic load (the reload of tSource.p follows it), the reference sits in the frame (padded), and the two pixel-count*4 must be spelt differently (<<2 and *sizeof) or they are hoisted into one register. Left: p6 loaded into r10 beside n5 in eax (ours rax, stored at once), the null path right after the test (jne over it; ours at the end), depth*height in eax then width, lea r8d,[r8*4] for our shl. Struct, by-value, wrapper and local forms of n5/p6 do not change r10.",
+  "compiles": 132,
+  "distance": 1001,
+  "last_problem": "sub_00000001410BF060: ours is 410 bytes, the original is 405",
+  "best": true
  }
 ]
