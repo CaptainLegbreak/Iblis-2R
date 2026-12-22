@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 03:22:13Z",
   "reason": "not reached this round (library-shaped heap/tree/thread code); this chat moved on"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 03:38:05Z",
+  "reason": "thread pool shutdown (wake all, join and close each thread handle, a spin on a stack atomic, then free the pool's buffers); custom thread type, needs the pool's other members matched first"
  }
 ]
