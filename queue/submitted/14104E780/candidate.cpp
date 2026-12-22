@@ -51,10 +51,9 @@ bool Transform_14104E780::SetAngles()
     if (sub_00000001400C7050(fZ) >= 1e-08f)
         fSnapped = fZ;
     tAngles.fZ = fSnapped;
-    Quaternion_14104E780 tRotationOut;
-    Vector3 tRadians;
-    sub_0000000140FEC1B0(&tRadians, &tAngles);
-    tRotation = *sub_0000000140FEC320(&tRotationOut, &tRadians);
+    struct Work { Quaternion_14104E780 tRotationOut; Vector3 tRadians; } t;   // the two temporaries, in the original's stack order
+    sub_0000000140FEC1B0(&t.tRadians, &tAngles);
+    tRotation = *sub_0000000140FEC320(&t.tRotationOut, &t.tRadians);
     Update(aState);
     return true;
 }
