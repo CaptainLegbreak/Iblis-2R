@@ -1,0 +1,69 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403E99A0",
+ "target": "sub_00000001403E99A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetXPosition, UNITS_GetYPosition"
+ ],
+ "functions_verified": [
+  "0x00000001403E99A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x75",
+   "callee": "0x00000001402DFBD0",
+   "name": "sub_00000001402DFBD0",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x75",
+   "callee": "0x00000001402DFBD0",
+   "name": "sub_00000001402DFBD0",
+   "argument": 6,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "576d03fd63474a217a5753347481e747dc420e7af1ca3d5e58f4e0001f5c7cd5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:55:55",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2f6",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:07:33",
+   "released": "2026-12-16 15:22:19",
+   "reason": "3-byte frame size diff (0x20 vs 0x30): callee 0x1402DFBD0 has only 1 call site (this fn) and appears to have an unlisted LTCG dropped 5th stack arg (not in ltcg_dropped_args.json)",
+   "compiles": 3,
+   "distance": 3,
+   "last_problem": "sub_00000001403E99A0: 3 byte(s) differ, first at +0x5: ours 20 48 8b da 45 33 d2 48 / original 30 48 8b da 45 33 d2 48",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:58:04Z",
+   "released": "2026-12-22 11:58:23Z",
+   "reason": "EQUAL with argument 4 (counted from 0, [rsp+0x20]) of 0x00000001402DFBD0 dropped, which is not reviewed yet: its one call site (in 0x1403E99A0) stores nothing there and keeps the slot (frame 0x30); the callee only writes the slot (a byte 0xEF) before any read; source in NOTES.md, submit it once the entry is in build/ltcg_dropped_args.json",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "sub_00000001403E99A0: ours is 157 bytes, the original is 149",
+   "best": true
+  }
+ ]
+}

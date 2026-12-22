@@ -21,7 +21,7 @@ struct D2DrlgRoomStrc
 struct D2ActiveRoomStrc
 {
     char unk0x00[0x18];
-    D2DrlgRoomStrc* pDrlgRoom;              // 0x18
+    D2DrlgRoomStrc* data;              // 0x18
 };
 
 struct D2SeedStrc
@@ -52,7 +52,7 @@ struct D2GameStrc
     char unk0x00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
     char unk0x107[0x69];
-    int nGameFrame;                         // 0x170
+    int frame;                         // 0x170
     char unk0x174[0x5C];
     D2MonsterRegionStrc* pMonsterRegions[1]; // 0x1D0
 };
@@ -89,13 +89,17 @@ struct D2ObjOperateFnStrc
 void* sub_00000001403EECE0(D2ObjOperateFnStrc* pOp, int nQuality);   // 0x00000001403EECE0
 // iblis: differs the urn tests the dropped item the function leaves in rax
 void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x000000014027F320
-const D2ObjectsTxt* sub_000000014029C050(unsigned char nVersion, unsigned int nObjectId);   // 0x000000014029C050
-void sub_0000000140336310(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pfCallback, int nArg5, int nArg6, int nArg7);   // 0x0000000140336310
+struct D2TxtRecord_000000014029C050;
+D2TxtRecord_000000014029C050* sub_000000014029C050(unsigned char nVersion, unsigned int nObjectId);   // 0x000000014029C050
+void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pfCallback, int nArg5, int nArg6, int nArg7);   // 0x0000000140336310
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-const D2MonStats2Txt* sub_000000014006CB50(unsigned char nVersion, int nMonsterId);   // 0x000000014006CB50
+struct Linked_14006CB50;
+Linked_14006CB50* sub_000000014006CB50(unsigned char nVersion, int nMonsterId);   // 0x000000014006CB50
 void* sub_00000001403DB9C0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, void* pCoords, int nMonsterId, int nArg5, int nArg6, int nArg7, int nArg8, short nArg9);   // 0x00000001403DB9C0
-unsigned char sub_000000014027D9A0(D2UnitStrc* pUnit);   // 0x000000014027D9A0
-void sub_00000001403E7510(D2ObjOperateFnStrc* pOp, unsigned char nTrap);   // 0x00000001403E7510
+struct D2UnitStrc_14027D9A0;
+unsigned char sub_000000014027D9A0(D2UnitStrc_14027D9A0* pUnit);   // 0x000000014027D9A0
+struct Context;
+void sub_00000001403E7510(Context* pOp, unsigned char nTrap);   // 0x00000001403E7510
 
 inline int UNITS_GetUnitMode(D2UnitStrc* pUnit)
 {
@@ -114,12 +118,12 @@ inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
 {
     if (!pRoom)
         return 0;
-    return pRoom->pDrlgRoom->pLevel->nLevelId;
+    return pRoom->data->pLevel->nLevelId;
 }
 
 inline int MONSTERS_TestModeFlag2(unsigned char nVersion, int nMonsterId)
 {
-    const D2MonStats2Txt* pRecord = sub_000000014006CB50(nVersion, nMonsterId);
+    const D2MonStats2Txt* pRecord = reinterpret_cast<const D2MonStats2Txt*>(sub_000000014006CB50(nVersion, nMonsterId));
     if (!pRecord)
         return 0;
     return pRecord->nModeFlags & 4;
@@ -136,8 +140,8 @@ int OBJECTS_OperateFunction68_EvilUrn(D2ObjOperateFnStrc* pOp)
     if (sub_00000001403EECE0(pOp, 0))
     {
         UNITS_ChangeAnimMode(pOp->hObject, 1);
-        const D2ObjectsTxt* pObjectsTxtRecord = sub_000000014029C050(pOp->pGame->nItemsTxtVersion, pOp->nObjectIdx);
-        sub_0000000140336310(pOp->pGame, pOp->hObject, 1, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->nGameFrame + 1, nullptr, 0, 0, 0);
+        const D2ObjectsTxt* pObjectsTxtRecord = reinterpret_cast<const D2ObjectsTxt*>(sub_000000014029C050(pOp->pGame->nItemsTxtVersion, pOp->nObjectIdx));
+        Event(pOp->pGame, pOp->hObject, 1, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->frame + 1, nullptr, 0, 0, 0);
         if (SEED_RollRandomNumber(pOp->pSeed) % 255 <= pObjectsTxtRecord->dwParm7)
         {
             const int nLevelId = DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pOp->hObject));
@@ -155,7 +159,7 @@ int OBJECTS_OperateFunction68_EvilUrn(D2ObjOperateFnStrc* pOp)
             }
         }
 
-        sub_00000001403E7510(pOp, sub_000000014027D9A0(pOp->hObject) & 0x7F);
+        sub_00000001403E7510(reinterpret_cast<Context*>(pOp), sub_000000014027D9A0(reinterpret_cast<D2UnitStrc_14027D9A0*>(pOp->hObject)) & 0x7F);
     }
 
     return 1;

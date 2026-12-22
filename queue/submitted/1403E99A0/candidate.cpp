@@ -63,14 +63,14 @@ struct Context_1403E99A0
     D2UnitStrc* pUnit;                      // 0x10
 };
 
-void* sub_00000001402DFBD0(unsigned char nFlag, D2UnitStrc* pUnit, int nX, int nY, int nFifth);   // 0x00000001402DFBD0
+void* sub_00000001402DFBD0(unsigned char nFlag, D2UnitStrc* pUnit, int nX, int nY, int nFifth, int nSixth);   // 0x00000001402DFBD0
 void sub_00000001403DD160(void* pTarget, void* pResult);   // 0x00000001403DD160
 
 // 0x00000001403E99A0
 void sub_00000001403E99A0(unsigned char nFlag, Context_1403E99A0* pContext)
 {
     D2UnitStrc* pUnit = pContext->pUnit;
-    void* pResult = sub_00000001402DFBD0(nFlag, pUnit, UNITS_GetXPosition(pUnit), UNITS_GetYPosition(pUnit), 1);
+    void* pResult = sub_00000001402DFBD0(nFlag, pUnit, UNITS_GetXPosition(pUnit), UNITS_GetYPosition(pUnit), 1, 0);
     if (pResult)
         sub_00000001403DD160(pContext->p00, pResult);
 }
