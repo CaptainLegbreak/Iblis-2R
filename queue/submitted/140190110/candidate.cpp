@@ -27,11 +27,12 @@ struct ScrambledPtr_140190110
     }
 };
 static ScrambledPtr_140190110 g_00000001419E95B8;   // 0x00000001419E95B8
+// iblis: differs the same object under the type this unit uses
 static int g_00000001419E95C0;   // 0x00000001419E95C0
 static float g_00000001419E95C8;   // 0x00000001419E95C8
 static char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 
-char* sub_00000001400D4F90(void* pContext);   // 0x00000001400D4F90
+char* sub_00000001400D4F90();   // 0x00000001400D4F90
 // iblis: differs this unit uses the type it needs of it
 void sub_00000001400D7D30(void* pFirst, void* pUnused, void* pSecond);   // 0x00000001400D7D30
 void sub_000000014015EF90();   // 0x000000014015EF90
@@ -56,7 +57,7 @@ void sub_0000000140190110()
         g_00000001419E95C0 = 7;
         if (pOld)
         {
-            char* pState = sub_00000001400D4F90(nullptr);
+            char* pState = sub_00000001400D4F90();
             if (g_0000000141EBE4B7)
                 sub_00000001400D7D30(pState + 0x13F4, nullptr, pState + 0xDF40);
         }
