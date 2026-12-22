@@ -3626,8 +3626,8 @@ same home slot. Write the parameter as a union of what it is and what is put the
     { Inner_X* const pInner = tSlot.pInner; pInner->Add(pResult, new (&tSlot) Handle_X(Move(tHandle))); return pResult; }
 
 - 0x1400876C0 and 0x140087870 (a moved handle over the first argument), 0x140B20340 (an unread second argument: the object found, then its value).
-- **Uninitialised locals read from the spilled slot** (`movzx ebx, byte ptr [rsp+0x30]` on the paths that never set them): give those paths a volatile
-  read of the parameter, `nMajor = *reinterpret_cast<volatile unsigned char*>(&tPred);`. 0x14016F3F0 went from 22 to 2 differences that way.
+- **Uninitialised locals read from the spilled slot** (`movzx ebx, byte ptr [rsp+0x30]` on the paths that never set them, 0x14016F3F0): a volatile read of the
+  parameter shows that this is all that is missing (22 to 2 differences), but the verifier refuses volatile accesses in a target, so a plain form is still wanted.
 - It also brings 0x140B19AA0 to its two dropped arguments. Look for it whenever a release note says "spills rcx/rdx at entry".
 
 ## States without an action in an unwind table
@@ -3693,3 +3693,12 @@ table changed (ten that day), which nobody had submitted.
   [rsp] means the temporary lives in a character buffer: `alignas(8) char aTemp[sizeof(T)]; T& t = *new (aTemp) T(*last);`.
 - **An argument evaluated after another one's call operands** (0x140450EF0): pass the parts to an inlined helper that makes the inner
   call, instead of nesting the calls.
+
+## No barriers, no hand-written volatile: the empty loop does the same (2r-c104, 2026-12-22)
+
+The verifier now refuses `_ReadWriteBarrier()` and hand-written volatile accesses in a target or its own inline helpers, dead ones included (`if (VanishingLoop(1))
+*reinterpret_cast<volatile char*>(3) = 0;`). Where that line worked, a plain empty loop at the same place works too: `for (int nOnce = 1; nOnce; --nOnce) {}`
+(tried on 0x141079A40, 0x1406C7F60, 0x1406BCFA0, 0x140D2FC40: the count and the form of the loop don't matter, only that there is one more loop).
+
+- `contrib/vecgen/vanish.py` and `contrib/permute/walk.py` no longer make the refused forms (`LEVERS=1` brings them back for diagnosis).
+- `contrib/permute/clean.py OUT.jsonl` takes them out of the kept sources (461 had one) and scores what is left; `IN=OUT.jsonl walk.py LIST OUT2` goes on from there.
