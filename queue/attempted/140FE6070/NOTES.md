@@ -20,3 +20,7 @@ Logic complete; the source compiles to nearly the right size, differences are re
 - Output slice (pointer, stride, count) is computed before the null test; cursor slice only in the non-null arm.
 - Axis values are 0x140F087D0 inlined (abs of a table row through noinline 0x1400C7050).
 - Tried without gain: loop forms, id naming, nIndex type, nFlags forms, w as cast/static/array element.
+
+## 2r-cx7a (claude), 2026-12-22 11:06:00Z
+
+register choice and spills as in the notes. New here: barriers (no single place or pair helps by distance); contrib/asmclimb.py lowers the instruction difference from 203 to 161 with barriers in the output slice code and named count and shape locals, but the length moves away (1033), so the best source is unchanged.
