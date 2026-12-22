@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405BAFA0",
+ "target": "Vector_1405BAFA0::InsertGap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Element_1405C02D0::Element_1405C02D0, BlzMax, Vector_1405BAFA0::AtOffset, Vector_1405BAFA0::CopyRange, Vector_1405BAFA0::CopyTail, Vector_1405BAFA0::MoveBackward"
+ ],
+ "functions_verified": [
+  "0x00000001405BAFA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bc7f4165673f2dd36e1762222af747153757aab4ef39e5ac2286d4fecee2034d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 20:08:47",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:58:36Z",
+   "released": "2026-12-22 11:43:24Z",
+   "reason": "one spot: the capacity merge's operand order (numbering); everything else equal, see NOTES.md",
+   "compiles": 1170,
+   "distance": 2,
+   "last_problem": "Vector_1405BAFA0::InsertGap: 2 byte(s) differ, first at +0xa1: ours 49 8d 0c 18 4c 8b c5 e8 / original 4a 8d 0c 03 4c 8b c5 e8",
+   "best": true
+  }
+ ]
+}
