@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 18:22:25Z",
+  "reason": "not real code: after the 6-byte prologue the bytes decode as junk and then an int3 run to the end; looks like a patched or protected stub, not a matching target"
+ }
+]
