@@ -110285,7 +110285,7 @@
 "0x0000000140253420": {
 "name": "AllocState",
 "proto": "D2StatListStrc*(unsigned int,unsigned int,int,unsigned int)",
-"source": "declarations in 13 unit(s)",
+"source": "declarations in 14 unit(s)",
 "text": "D2StatListStrc* sub_0000000140253420(unsigned nFlags, unsigned nTimeout, int nType, unsigned nId);"
 },
 "0x00000001402535D0": {
@@ -110315,7 +110315,7 @@
 "0x0000000140253E30": {
 "name": "Merge",
 "proto": "void(D2UnitStrc*,D2StatListStrc*,int)",
-"source": "declarations in 13 unit(s)",
+"source": "declarations in 14 unit(s)",
 "text": "void sub_0000000140253E30(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);"
 },
 "0x0000000140254130": {
@@ -121531,6 +121531,12 @@
 "proto": "SmallVec*(SmallVec*)",
 "source": "definition in 0x00000001403CE3A0",
 "text": "SmallVec* sub_00000001403CE3A0(SmallVec* v);"
+},
+"0x00000001403CE4B0": {
+"name": "sub_00000001403CE4B0",
+"proto": "int(Unit*,StatChanges_1403CE4B0 const*)",
+"source": "definition in 0x00000001403CE4B0",
+"text": "int sub_00000001403CE4B0(Unit* pUnit, const StatChanges_1403CE4B0* pChanges);"
 },
 "0x00000001403CEE60": {
 "name": "Map_1403CEE60::sub_00000001403CEE60",
@@ -235903,6 +235909,12 @@
 "proto": "void(Target_141003260 const*,Context_141003260 const*)",
 "source": "definition in 0x0000000141003260",
 "text": "void sub_0000000141003260(const Target_141003260* pThis, const Context_141003260* pContext);"
+},
+"0x00000001410032E0": {
+"name": "sub_00000001410032E0",
+"proto": "void(Output_1410032E0*,Source_1410032E0 const*)",
+"source": "definition in 0x00000001410032E0",
+"text": "void sub_00000001410032E0(Output_1410032E0* pOutput, const Source_1410032E0* pSource);"
 },
 "0x00000001410033E0": {
 "name": "sub_00000001410033E0",

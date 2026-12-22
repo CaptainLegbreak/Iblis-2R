@@ -113805,6 +113805,26 @@
 "0x0000000140F0AA30"
 ]
 },
+"Indices_1410032E0": {
+"nCount": [
+12,
+4,
+"int nCount;",
+"0x00000001410032E0"
+],
+"nStride": [
+8,
+4,
+"int nStride;",
+"0x00000001410032E0"
+],
+"pData": [
+0,
+8,
+"const unsigned int* pData;",
+"0x00000001410032E0"
+]
+},
 "Indices_14101AC90": {
 "nCount": [
 24,
@@ -134711,6 +134731,26 @@
 8,
 "ResourceRef_14097ED20 tResource;",
 "0x000000014097ED20"
+]
+},
+"Lookup_1410032E0": {
+"nConstant": [
+40,
+4,
+"int nConstant;",
+"0x00000001410032E0"
+],
+"pTable": [
+16,
+8,
+"const Table_1410032E0* pTable;",
+"0x00000001410032E0"
+],
+"tIndices": [
+24,
+16,
+"Indices_1410032E0 tIndices;",
+"0x00000001410032E0"
 ]
 },
 "Lookup_14116FA10": {
@@ -229305,6 +229345,26 @@
 "0x0000000140F0AA30"
 ]
 },
+"Output_1410032E0": {
+"nCount": [
+12,
+4,
+"int nCount;",
+"0x00000001410032E0"
+],
+"nStride": [
+8,
+4,
+"int nStride;",
+"0x00000001410032E0"
+],
+"pData": [
+0,
+8,
+"float* pData;",
+"0x00000001410032E0"
+]
+},
 "Output_1410033F0": {
 "nCount": [
 8,
@@ -307807,6 +307867,14 @@
 "0x0000000141003260"
 ]
 },
+"Source_1410032E0": {
+"pLookup": [
+8,
+8,
+"const Lookup_1410032E0* pLookup;",
+"0x00000001410032E0"
+]
+},
 "Source_1410033F0": {
 "pNode": [
 8,
@@ -310549,6 +310617,46 @@
 8,
 "sub_0000000140C856E0_Time tStart;",
 "0x0000000140C856E0"
+]
+},
+"StatChange_1403CE4B0": {
+"nKind": [
+16,
+8,
+"unsigned long long nKind;",
+"0x00000001403CE4B0"
+],
+"nLayer": [
+8,
+2,
+"unsigned short nLayer;",
+"0x00000001403CE4B0"
+],
+"nStat": [
+24,
+4,
+"int nStat;",
+"0x00000001403CE4B0"
+],
+"nValue": [
+0,
+4,
+"int nValue;",
+"0x00000001403CE4B0"
+]
+},
+"StatChanges_1403CE4B0": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x00000001403CE4B0"
+],
+"pData": [
+0,
+8,
+"StatChange_1403CE4B0* pData;",
+"0x00000001403CE4B0"
 ]
 },
 "StatList": {
@@ -335367,6 +335475,14 @@
 8,
 "Entry_140FDA430* pEntries;",
 "0x0000000140FDA430"
+]
+},
+"Table_1410032E0": {
+"pValues": [
+56,
+8,
+"const float* pValues;",
+"0x00000001410032E0"
 ]
 },
 "Table_14101A8C0": {
