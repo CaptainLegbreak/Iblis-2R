@@ -1,3 +1,4 @@
+// iblis: fp:fast
 // 0x00000001410D3D90
 int sub_00000001410D3D90(void* unused, const float* v)
 {

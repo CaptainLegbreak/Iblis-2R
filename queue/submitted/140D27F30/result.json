@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D27F30",
+ "target": "Group_140D27F30::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1400959F0::Reserve, Append"
+ ],
+ "functions_verified": [
+  "0x0000000140D27F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b155aa833cefaec037e7963e5a38d62cbaed2a0994ffd273b47b810edcad71e8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:17:59",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:18:09Z",
+   "released": "2026-12-22 06:25:22Z",
+   "reason": "275 vs 272, close: Group::Add (sibling of 140D25E20): appends the element to the list's Array_1400959F0 via the aliasing-safe Append from 140285A40, but through a converted temporary (static_cast<void*>) so the spill lands at rsp+0x30 like the original; then filter, SetState (+0x10) and SetHighlight (+0x18). Left: data/size come out in rcx/rax where the original has rax/rcx, and the rbp restore sits after the store.",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "Group_140D27F30::Add: ours is 275 bytes, the original is 272",
+   "best": true
+  }
+ ]
+}

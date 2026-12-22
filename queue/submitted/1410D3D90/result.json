@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410D3D90",
+ "target": "sub_00000001410D3D90",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410D3D90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5aa813666ae53e2f00b2ed85e9a6861abe7323baed449a3ecaeae69e6aec4cb7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:17:59",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:05:06",
+   "released": "2026-12-12 07:06:55",
+   "reason": "index of the largest of three floats: original keeps the constant 2 in r8d and the result in eax; this compiler swaps the roles (ecx/eax) in every form tried",
+   "compiles": 11,
+   "distance": 20,
+   "last_problem": "sub_00000001410D3D90: 26 byte(s) differ, first at +0xa: ours b9 01 00 00 00 41 b8 02 / original 41 b8 02 00 00 00 0f 92",
+   "best": true
+  }
+ ]
+}
