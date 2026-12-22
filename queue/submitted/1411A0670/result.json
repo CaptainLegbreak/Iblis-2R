@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411A0670",
+ "target": "Object_1411A0670::Object_1411A0670",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001411A0670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a7830a8f7676ab8d0d284f6c9f7cbc0e23b8fd3f37fc05d55df2d2172cfb5ebb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:30:00",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-13 01:42:21",
+   "released": "2026-12-13 06:37:50",
+   "reason": "store order: original loads g_141DEAF58 before storing +0x10; ours stores first, same as released 1411A45F0",
+   "compiles": 5,
+   "distance": 8,
+   "last_problem": "sub_00000001411A0670+0x34: g_0000000141DEAF58 is marked 0x141deaf58 but the original uses 0x151958ff0",
+   "best": true
+  }
+ ]
+}
