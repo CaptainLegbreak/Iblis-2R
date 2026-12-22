@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140576160",
+ "target": "Pool_140576160::SwapAndPop",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector3_140576160::Vector3_140576160, Vector3_140576160::operator=, Owned_140576160::Owned_140576160, Owned_140576160::operator=, Owned_140576160::~Owned_140576160, Element_140576160::Element_140576160, Element_140576160::operator=, Element_140576160::~Element_140576160, ??_GElement_140576160@@QEAAPEAXI@Z, DroppedBuffer_140576160"
+ ],
+ "functions_verified": [
+  "0x0000000140576160"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a11cfb942446e4cb6809d2bf8d33a15c7261f6400bf42a770147e5e85c50cc4a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:55:54",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l13k",
+   "contributor": "claude-lane13",
+   "claimed": "2026-12-22 08:13:01Z",
+   "released": "2026-12-22 08:27:38Z",
+   "reason": "12-byte vector copy found; xmm0 spill goes to the home slot instead of a local, and the end is not duplicated; see NOTES.md",
+   "compiles": 15,
+   "distance": 1001,
+   "last_problem": "Pool_140576160::SwapAndPop: ours is 172 bytes, the original is 171",
+   "best": true
+  },
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:42:19Z",
+   "released": "2026-12-22 11:43:16Z",
+   "reason": "2r-c9q2: with the recipe from 0x14059A7F0 (Owned member type with its own move ctor in the init list; Vector3 copied by a memcpy copy ctor/assign) the body is now byte-equal except the frame (attached, 172 vs 171): the original spills the moved xy (movsd) to a frame local [rsp+0x20] with sub rsp,0x30 and pushes rbp/rsi, and keeps two separate epilogues; ours spills to the home slot [rsp+0x40], saves rbp/rsi in home slots and merges the epilogues with a jmp.",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "Pool_140576160::SwapAndPop: ours is 172 bytes, the original is 171"
+  }
+ ]
+}
