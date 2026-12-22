@@ -14,16 +14,18 @@ struct BlockList_140A17470
     Block_140A17470* pHead;             // 0x00
     Block_140A17470* pTail;             // 0x08
 
-    void PushBack(Block_140A17470* pBlock)
-    {
-        pBlock->pNext = nullptr;
-        if (pTail)
-            pTail->pNext = pBlock;
-        pTail = pBlock;
-        if (!pHead)
-            pHead = pBlock;
-    }
 };
+
+// Appends a block to a list given by its head and tail.
+__forceinline void PushBack_140A17470(Block_140A17470*& pHead, Block_140A17470*& pTail, Block_140A17470* pBlock)
+{
+    pBlock->pNext = nullptr;
+    if (pTail)
+        pTail->pNext = pBlock;
+    pTail = pBlock;
+    if (!pHead)
+        pHead = pBlock;
+}
 
 struct Pool_140A17470
 {
@@ -57,6 +59,6 @@ void Pool_140A17470::FreeBlock(Block_140A17470* pBlock)
         pBlock->pNext->pPrev = pBlock->pPrev;
     nUsed -= pBlock->nUsed;
     Release(pBlock->pMemory, pBlock->nSize);
-    tFree.PushBack(pBlock);
+    PushBack_140A17470(tFree.pHead, tFree.pTail, pBlock);
     nOverhead -= 0x40;
 }
