@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:35:36Z",
+  "released": "2026-12-22 09:38:15Z",
+  "reason": "Same instructions and size (354); only register choice differs. Sums over the version's skill list (tables+0x458/+0x460 shorts) the stat that each owned skill's record (+0x74 short, tested as a short before widening) names, via stat 350. The original keeps the version in ebp (pushed in the prologue), the slot pointer in r13, the end in r12 and the entry in rsi; ours: esi, r12, r13, rbp. Tried: int or non-const version, nTotal later, direct g_ indexing instead of a slot pointer, an inline Version() with both asserts, a range-for, the skill id in a local.",
+  "compiles": 19,
+  "distance": 1046,
+  "last_problem": "sub_0000000140291880: ours is 403 bytes, the original is 354",
+  "best": true
+ }
+]
