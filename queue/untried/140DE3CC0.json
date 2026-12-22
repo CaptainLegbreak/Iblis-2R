@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 04:22:29Z",
+  "reason": "FMOD library code (emulated channel init); a library-mark candidate, not a game target"
+ }
+]
