@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C1CFE0",
+ "target": "Owner_140C1CFE0::sub_0000000140C1CFE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, String_000000014005CDA0::String_000000014005CDA0, Request_140C1CFE0::Request_140C1CFE0, Owner_1411B33E0::Owner_1411B33E0, ??BOwner_1411B33E0@@QEBAAEBURequest_140C1CFE0@@XZ, Answer_140C1CFE0::Answer_140C1CFE0, Answer_140C1CFE0::~Answer_140C1CFE0, Call_140C1CFE0, LocalString_140C1CFE0::LocalString_140C1CFE0, LocalString_140C1CFE0::~LocalString_140C1CFE0, KeptCallback_140C1CFE0::KeptCallback_140C1CFE0, KeptCallback_140C1CFE0::KeptCallback_140C1CFE0, KeptCallback_140C1CFE0::~KeptCallback_140C1CFE0, Object_1410FB660::Object_1410FB660, Object_1410FB660::Object_1410FB660, FunctionImpl_140C1CFE0::FunctionImpl_140C1CFE0, Service_140C1CFE0::Post, ?0UFunctionImpl_140C1CFE0, Format"
+ ],
+ "functions_verified": [
+  "0x0000000140C1CFE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5f8891aa190633d1f4ddd579b1c9ce8c8c0c14aa91e5d71585819241d7773aee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:29:18",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:31:00"
+}

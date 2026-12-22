@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B72C20",
+ "target": "sub_0000000140B72C20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ErrorText_140B72C20, CopyLiteral_140B72C20, CopyLiteral_140B72C20, CopyLiteral_140B72C20, HexText_140B72C20, StrCopy_140B72C20, StrCat_140B72C20, IsSlash_140B72C20, ResultFromError_140B72C20, File_140B72C20::File_140B72C20, File_140B72C20::~File_140B72C20, File_140B72C20::Close, File_140B72C20::Take, TablePath_140B72C20, OpenTable_140B72C20"
+ ],
+ "functions_verified": [
+  "0x0000000140B722B0",
+  "0x0000000140B72C20",
+  "0x0000000140BC5F20",
+  "0x0000000140BC6E70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9d",
+   "callee": "0x0000000140B722B0",
+   "name": "",
+   "argument": 2,
+   "removed": "mov edx, 0x10",
+   "bytes": "ba10000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "05b1c67ca360fc802f574a8192c87f38a6e96d24e60ee8ca0d8725004a1ee308",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:29:57",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-9ydx",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:11:31Z",
+   "released": "2026-12-22 12:12:02Z",
+   "reason": "EQUAL with argument 1 (counted from 0) of 0x0000000140B722B0 dropped: the callee (matched, submitted by 2r-9ydx) never reads rdx and this call never sets it. Waits for that entry in build/ltcg_dropped_args.json; then submit work/140B72C20/candidate.cpp as it is",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): ErrorText_140B72C20, CopyLiteral_140B72C20, CopyLiteral_140B72C20, CopyLiteral_140B72C20, HexText_140B72C20, StrCopy_140B72C20, StrCat_140B72C20, IsSlash_140B72C20, ResultFromError_140B72C20, File_140B72C20::File_140B72C20, File_140B72C20::",
+   "best": true
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:29:46Z",
+   "released": "2026-12-22 14:30:59Z",
+   "reason": "best.cpp is EQUAL and consistent; waits only for the owner to list the dropped argument 1 of 0x140B722B0",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): ErrorText_140B72C20, CopyLiteral_140B72C20, CopyLiteral_140B72C20, CopyLiteral_140B72C20, HexText_140B72C20, StrCopy_140B72C20, StrCat_140B72C20, IsSlash_140B72C20, ResultFromError_140B72C20, File_140B72C20::File_140B72C20, File_140B72C20::"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:31:00"
+}

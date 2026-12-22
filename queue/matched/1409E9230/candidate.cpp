@@ -1,4 +1,8 @@
-// FreeType 2.9.1 (src/sfnt/ttcmap.c): tt_cmap4_char_map_binary.
+// tt_cmap4_char_map_binary from the published source of FreeType 2.9.1 (src/sfnt/ttcmap.c),
+// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
+// Copyright 2002-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
+// FreeType project license (NOTICE-FreeType.txt).
 
 #define FT_TYPEOF( type )
 #define FT_PAD_FLOOR( x, n )  ( (x) & ~FT_TYPEOF( x )( (n) - 1 ) )

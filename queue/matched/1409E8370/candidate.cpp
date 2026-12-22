@@ -1,4 +1,8 @@
-// FreeType 2.9.1 (src/sfnt/ttbdf.c): tt_face_find_bdf_prop.
+// tt_face_find_bdf_prop from the published source of FreeType 2.9.1 (src/sfnt/ttbdf.c),
+// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
+// Copyright 2005-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
+// FreeType project license (NOTICE-FreeType.txt).
 
 extern "C" void* memchr(const void* p, int c, unsigned long long nSize);
 extern "C" unsigned long long strlen(const char* sz);
