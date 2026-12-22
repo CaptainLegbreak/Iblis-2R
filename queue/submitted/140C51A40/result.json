@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C51A40",
+ "target": "sub_0000000140C51A40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ?A0xfafe3be5::_K::?$Optional_140C52020::?$Optional_140C52020, ?A0xfafe3be5::Record_140C52020::Record_140C52020, ?A0xfafe3be5::_K::?$Optional_140C52E10::?$Optional_140C52E10, ?A0xfafe3be5::_K::?$Optional_140C52E10::Get, ?A0xfafe3be5::_K::?$Optional_140C52E10::Get, ?A0xfafe3be5::_K::?$Optional_140C52E10::Reset, ?A0xfafe3be5::_K::?$Optional_140C52E10::Move, ?A0xfafe3be5::_K::?$Optional_140C52E10::operator=, ?A0xfafe3be5::Record_140C52E10::operator=, Optional_140C51A40::Construct, Optional_140C51A40::Reset"
+ ],
+ "functions_verified": [
+  "0x0000000140C51A40",
+  "0x0000000140C52020",
+  "0x0000000140C52E10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ad4036aea17029a5fa5c0ea557c7e0da1ecd3234ef62f97b1be305a59389b58f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:22:19",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": []
+}
