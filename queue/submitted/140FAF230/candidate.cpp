@@ -18,7 +18,8 @@ struct SharedRef_0000000140614050
     Shared_0000000140614050* pShared;
 };
 
-void sub_000000014061D0E0(SharedRef_0000000140614050* pRef, Shared_0000000140614050* pShared);   // 0x000000014061D0E0
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) void sub_000000014061D0E0(SharedRef_0000000140614050* pRef, Shared_0000000140614050* pShared);   // 0x000000014061D0E0
 
 // A counted reference to a shared object.
 struct Ref_140FAF230 : SharedRef_0000000140614050
@@ -45,7 +46,8 @@ struct Ref_140FAF230 : SharedRef_0000000140614050
     }
 };
 
-Ref_140FAF230 sub_00000001407FC850(const wchar_t* pText, int nLength);   // 0x00000001407FC850
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) Ref_140FAF230 sub_00000001407FC850(const wchar_t* pText, int nLength);   // 0x00000001407FC850
 
 extern const wchar_t g_00000001417B7E18[];   // 0x00000001417B7E18
 

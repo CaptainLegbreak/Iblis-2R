@@ -12,7 +12,8 @@ struct Table_1407D2F30
 int sub_00000001407D2F30(const Table_1407D2F30* pTable, unsigned int nKey);   // 0x00000001407D2F30
 
 struct Table_140350;
-int sub_0000000140140350(Table_140350* p, const unsigned int* key);   // 0x0000000140140350
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) int sub_0000000140140350(Table_140350* p, const unsigned int* key);   // 0x0000000140140350
 
 struct Registry_140D25980
 {
@@ -20,6 +21,7 @@ struct Registry_140D25980
     Table_1407D2F30* pKnownIds;     // 0x258
 };
 extern Registry_140D25980* g_0000000141E14C70;   // 0x0000000141E14C70
+// iblis: differs the same global, seen through the types this unit names
 
 // An insert's result: the iterator to the element and whether it was added.
 struct InsertResult_140D25980
@@ -33,7 +35,8 @@ struct IdSet_140D25980
 {
     char aData[0x68];
 
-    InsertResult_140D25980 Insert(const unsigned int& nKey);   // 0x0000000140097B70
+    // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+    __declspec(noalias) InsertResult_140D25980 Insert(const unsigned int& nKey);   // 0x0000000140097B70
 };
 
 struct Lists_140D25980

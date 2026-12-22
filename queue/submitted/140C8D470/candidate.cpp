@@ -9,17 +9,20 @@ struct Deletable_140C8D470
 };
 struct Array_14006A3D0;
 struct Message_000000014071FA80;
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern const char g_000000014174A3B8[];   // 0x000000014174A3B8
 class sub_0000000140D66610_Object;
 extern sub_0000000140D66610_Object* default_instance_;   // 0x0000000141DDCD50
+// iblis: differs the same global, seen through the types this unit names
 struct Message_000000014071FA80
 {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
     virtual void Clear();
-    void MergeFrom(const Message_000000014071FA80& from);   // 0x000000014071FA80
+    // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+    __declspec(noalias) void MergeFrom(const Message_000000014071FA80& from);   // 0x000000014071FA80
 };
 
 // The generated message.
