@@ -21,7 +21,8 @@ struct StringView_1401EB9D0
     StringView_1401EB9D0() {}
     StringView_1401EB9D0(const char* p, unsigned long long n) : pData(p), nSize(n) {}
 };
-void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
+// noalias (non-original): the link knew that this lookup keeps no pointer to its key
+__declspec(noalias) void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
 
 class Heap {
 public:
@@ -45,7 +46,8 @@ struct MessageOptions_140D4BA40
             ((Heap*)g_0000000141A87F18)->free(pBuffer);
     }
 };
-void sub_0000000140656520(const char* pszText, void* pButton, MessageOptions_140D4BA40* pOptions);   // 0x0000000140656520
+// noalias (non-original): the link knew that the message box keeps no pointer to the options it takes over
+__declspec(noalias) void sub_0000000140656520(const char* pszText, void* pButton, MessageOptions_140D4BA40* pOptions);   // 0x0000000140656520
 
 unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
 inline unsigned long long HashName(const char* pName)
