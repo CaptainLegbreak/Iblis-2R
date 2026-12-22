@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:39:03Z",
+  "reason": "FMOD rolloff callback: unordered_map lookup (fmix64 hash) of the channel's user data, weak_ptr lock/unlock with interlocked refcounts, hook call with a shared_ptr by value; set aside as large."
+ }
+]
