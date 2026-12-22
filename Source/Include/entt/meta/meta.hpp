@@ -269,7 +269,7 @@ public:
      * @param other The instance to assign from.
      * @return This meta any object.
      */
-    meta_any & operator=(meta_any other) {
+    __forceinline meta_any & operator=(meta_any other) {   // D2R: inlined everywhere by link-time code generation
         swap(other, *this);
         return *this;
     }
