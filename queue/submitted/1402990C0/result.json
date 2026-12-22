@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402990C0",
+ "target": "sub_00000001402990C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Max, Components"
+ ],
+ "functions_verified": [
+  "0x00000001402990C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x10e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2a73e4db698d642135e0a3b8181b64215e7dd451903bacd5a58fcf8011d24025",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:17:58",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:23:16",
+   "released": "2026-12-17 10:29:49",
+   "reason": "Normalized293/12diff:8NOPregenerationartifact +4genuine maxEDX/nativeEAXoperandbytes. Correct32bit2E0520indexABI fixes6setupbytes; true stdmax improves1, bounded.",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "sub_00000001402990C0: ours is 300 bytes, the original is 293",
+   "best": true
+  }
+ ]
+}

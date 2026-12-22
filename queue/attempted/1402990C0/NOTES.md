@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 10:29:49
-
-Three scratchcompiles raw300/native293; normalized19→13→12differentbytes. Normalizer regenerates originalunchanged13BloopNOP runat53..5F withlongest-firstencoding (same artifact as295330,8paddingbytes). Real2E0520completeguardedbody proves32-bitEDX/R8D indices (EDI/ESI, unsignedbounds), correcting priorbyteformal removes6call-setup-orderdiffbytes. Actual std::max byte-reference template improvesoneoperandbyte; remaining4nonpaddingbytes are max accumulator EDX/nativeEAX andreturnbyteDL/AL role. Rawcandidateoriginal NOPs already native4+9. No emittersteering/casts outsideprovenindices. Reportednormalizertogetherwith295330; coreitemcodeexclusions andtablelookups recoveredsoundly. Max family bounded, source remainsfirstparty monster/itemmetadata wrapper.
