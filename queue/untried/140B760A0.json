@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 09:41:39Z",
+  "reason": "This is libcurl's global_init (lib/easy.c, with Curl_win32_init from lib/system_win32.c inlined: WSAStartup 2.2, iphlpapi.dll if_nametoindex, QueryPerformanceFrequency), just below the curl block the owner set aside as middleware (0x140B79BA0-0x140BB4A70). Not attempted: it looks like the same third"
+ }
+]
