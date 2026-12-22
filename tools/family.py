@@ -191,6 +191,22 @@ def judge(va, text, rounds=8):
                             and not re.search(r'\b%s\b' % re.escape(new), text):
                         text = re.sub(r'\b%s\b' % re.escape(old), new, text)
                         continue
+            m = re.search(r'candidate\.cpp:(\d+): function \w+ is declared (.+?) here but (.+?)\((.*?)\) by its ', r.stdout)
+            if m:
+                # a function whose address is taken, never called here: the verified tree's prototype costs nothing
+                lines = text.splitlines()
+                line = lines[int(m.group(1)) - 1]
+                n = re.search(r'(\w+)\s*\(', line)
+                if n and '//' in line and not re.search(r'(?<!&)\b%s\s*\((?!\s*\))' % n.group(1), '\n'.join(
+                        x for k, x in enumerate(lines) if k != int(m.group(1)) - 1)):
+                    known = {'void', 'int', 'char', 'bool', 'unsigned', 'signed', 'short', 'long', 'float', 'double', 'const', '__int64', 'wchar_t'}
+                    names = [t for t in dict.fromkeys(re.findall(r'[A-Za-z_]\w*', m.group(3) + ' ' + m.group(4))) if t not in known]
+                    new = ''.join('struct %s;\n' % t for t in names if not re.search(r'\b(struct|class|enum)\s+%s\b' % t, text)) \
+                        + '%s %s(%s);   //%s' % (m.group(3), n.group(1), m.group(4), line.split('//', 1)[1])
+                    if new != line and '::' not in m.group(3) + m.group(4):
+                        lines[int(m.group(1)) - 1] = new
+                        text = '\n'.join(lines) + '\n'
+                        continue
         break
     return st, text, L[1:4]
 

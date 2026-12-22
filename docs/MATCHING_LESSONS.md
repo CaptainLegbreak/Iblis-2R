@@ -1519,3 +1519,24 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
 - **A cap read twice** (`cmp eax, [r9]` ... `mov eax, [r9]`, 0x14035C2D0, 0x140291B00): a clamp whose second read is volatile. A
   repeated version check there survives as `(unsigned char)(nVersion - 1) <= 2`.
 - **Failure paths that share one block and reload the pointer** (0x140C9C920): nested ifs with one `return false` at the end.
+
+## Families and generated code (chat 2r-9zy1, 2026-12-21)
+
+- **Copies of an open function.** `tools/family.py --groups` lists open functions that are the same code apart from the
+  addresses they use (570 groups, 2,026 functions when it was written; EnTT's `registry::assure<Component>` alone is
+  125 + 43). Match one member, then `tools/family.py <VA> --twin <solved VA> --try` ports it: every address the source
+  marks is moved to its counterpart, vtable slots and strings included. Prefer a function with many copies.
+- **Protobuf messages are generated, so generate them.** `tools/pbdecode.py` (ByteSize, MessageSizeNoVirtual),
+  `tools/pbserialize.py` (SerializeWithCachedSizes) and `tools/pbtoarray.py` (SerializeWithCachedSizesToArray,
+  WriteMessageNoVirtualToArray) read a message's fields out of the function by emulating it on a made-up object, one
+  has-bit at a time, and write protoc's own source. Try them (`--try`) before writing one of these by hand.
+- **The order around a static's TLS read.** When only a few instructions around `gs:[58h]` come in another order after the
+  PGO layout, that is the scheduler after LTCG folded `_tls_index`; `match.py` puts them in the image's order itself
+  when they do not depend on each other (`tools/tlssched.py`). Do not look for a source shape that does it.
+- **A null test the compiler drops.** The original tests a pointer the loop condition already proved non-null (an
+  iterator's `operator++` that LTCG inlined late). Write that test as an unsigned compare, `if (pNode > (Node*)0)`, and
+  where the first element is tested, `if (pNode <= (Node*)0)`: the same instruction, and the compiler no longer connects
+  it with the loop condition (0x140188480, 0x140666580: 76 functions).
+- **The STL as shipped.** `<vector>` and `<algorithm>` may be included, and code that uses them matches when it is written
+  as published: `aCalls.erase(std::remove(...), aCalls.end())` was EnTT's `sink::disconnect` at the first try
+  (0x1401B1870), where hand-written loops were 3 bytes off.
