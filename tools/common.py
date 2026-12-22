@@ -751,6 +751,84 @@ def run_cl(srcs, out, extra):
         return r.returncode, f.read().decode(errors='replace').strip()
 
 
+def linker():
+    """link.exe of the toolset cl.exe is from, or None."""
+    p = os.path.join(os.path.dirname(settings()['cl']), 'link.exe')
+    return p if os.path.exists(p) else None
+
+
+def stub_object(obj, path):
+    """Write an object that defines every symbol `obj` (an Obj) leaves undefined: a few bytes of code for a function,
+    zeroed data for the rest. It carries no information about them, so code generated against it calls and loads them
+    as it would the real ones in another library."""
+    names = {s['name']: s['type'] == 0x20 for s in obj.symbols.values() if s['sec'] == 0 and s['name']}
+    names.setdefault('__security_check_cookie', True)
+    names.setdefault('__security_cookie', False)
+    names.setdefault('__GSHandlerCheck', True)
+    code = [n for n, f in names.items() if f and not n.startswith('__imp_')]
+    data = [n for n, f in names.items() if not f or n.startswith('__imp_')]
+    text, blob = b'\xc3' + b'\xcc' * 15, bytes(256)
+    raw = [text * max(1, len(code)), blob * max(1, len(data))]
+    flags = [0x60500020, 0xC0500040]
+    at = 20 + 40 * 2
+    head, body = b'', b''
+    for name, r, fl in zip((b'.text', b'.data'), raw, flags):
+        head += struct.pack('<8sIIIIIIHHI', name, 0, 0, len(r), at + len(body), 0, 0, 0, 0, fl)
+        body += r
+    syms, strings = b'', b''
+    for sec, lst, step, typ in ((1, code, 16, 0x20), (2, data, 256, 0)):
+        for k, n in enumerate(lst):
+            syms += struct.pack('<IIIhHBB', 0, 4 + len(strings), k * step, sec, typ, 2, 0)
+            strings += n.encode() + b'\0'
+    with open(path, 'wb') as f:
+        f.write(struct.pack('<HHIIIHH', 0x8664, 2, 0, at + len(body), len(code) + len(data), 0, 0) + head + body + syms
+                + struct.pack('<I', 4 + len(strings)) + strings)
+
+
+def compile_ltcg(src, out_obj, unit_obj=None):
+    """Compile one candidate the way retail was built: /GL with the project flags, then the toolset's own linker with
+    /LTCG, which writes the code it generates to `out_obj` (/LTCGOUT), an ordinary object. `unit_obj` is the unit's plain
+    object, whose undefined symbols get stubs (undefined, the linker would call them as imports). Nothing linked is kept.
+    Returns (ok, output)."""
+    if not linker():
+        return False, 'no link.exe beside cl.exe'
+    try:
+        extra = unit_flags(src)
+    except DirectiveRefused as e:
+        return False, 'error: %s' % e
+    s = settings()
+    wine = s.get('runner') == 'wine'
+    p = (lambda x: 'Z:' + os.path.abspath(x).replace('/', '\\')) if wine else os.path.abspath
+    with tempfile.TemporaryDirectory() as d:
+        il = os.path.join(d, 'il.obj')
+        code, out = run_cl([src], il, ['/GL'] + list(extra))
+        if code or not os.path.exists(il):
+            return False, out
+        if os.path.exists(out_obj):
+            os.remove(out_obj)
+        plain = unit_obj or os.path.join(d, 'plain.obj')
+        if not unit_obj:
+            ok, out = compile_unit(src, plain)
+            if not ok:
+                return False, out
+        stubs = os.path.join(d, 'stubs.obj')
+        stub_object(Obj(plain), stubs)
+        # /FORCE: anything only the linker's inlining brings up; /OPT:NOREF: the target has no caller here
+        args = ['/nologo', '/LTCG', '/LTCGOUT:' + p(out_obj), '/DLL', '/NOENTRY', '/FORCE:UNRESOLVED', '/NODEFAULTLIB',
+                '/OPT:NOREF', '/OPT:NOICF', '/INCREMENTAL:NO', '/MACHINE:X64', '/OUT:' + p(os.path.join(d, 'x.dll')), p(il), p(stubs)]
+        env = dict(os.environ)
+        cmd = [linker()] + args
+        if wine:
+            env = {'HOME': os.path.expanduser('~'), 'PATH': '/usr/bin:/bin', 'WINEDEBUG': '-all',
+                   'WINEPREFIX': s.get('wineprefix', os.path.expanduser('~/.wine'))}
+            cmd = [s.get('wine', 'wine')] + cmd
+        with open(os.path.join(d, 'out.txt'), 'w+b') as f:      # a file, not a pipe: see run_cl
+            subprocess.run(cmd, cwd=d, env=env, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+            f.seek(0)
+            out = f.read().decode(errors='replace')
+    return os.path.exists(out_obj), out
+
+
 def compile_unit(src, out_obj, extra=()):
     """Compile one candidate with the project flags (plus /std:<x> if the unit declares one). Returns (ok, compiler output)."""
     try:

@@ -162,7 +162,9 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   `lea rdx, ""` (LTCG dropped the unused message argument): `match.py` removes that setup itself and says so
   (`LTCG: removed ...`, `build/ltcg_dropped_args.json`); keep the full macro.
 - **Link-time code generation.** The retail build was compiled with /GL and linked with /LTCG (3,238 LTCG objects in
-  its Rich header). Small functions from *other* files are inlined across files. When the original has no call where
+  its Rich header). `match.py` compiles a unit on its own first; when that differs it builds it as retail was, /GL and
+  then the linker's own code generation (`common.compile_ltcg`, about a second), and compares that by the same rules
+  (`compiled as retail was` in its output). So a frame or register only LTCG gives is no reason to release any more. Small functions from *other* files are inlined across files. When the original has no call where
   Codex calls a function, define that callee `inline` in your unit with its real body (and say so in a comment):
   `UNITS_GetRoom` (0x14027EBF0) matched that way with `PATH_GetRoom` inlined. `codex_convert.py` brings such bodies
   along from any Codex file. Calling conventions are unchanged (x64 has one).

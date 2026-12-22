@@ -1766,3 +1766,14 @@ About 200 functions came from solved ones that differ by a member, a size or an 
   name mode with a training count of 0 avoids that, and a training run that crashes leaves no profile without failing.)
 - **An unreachable register restore after a tail call** (0x140064A00, 0x1401EF550) stays a difference: the image keeps
   such restores in 877 other functions, so removing ours would not be a rule.
+
+## match.py builds a differing unit the way retail was built (2r-9zy1, 2026-12-21)
+
+- `/LTCGOUT` makes the toolset's linker write the code it generates as an ordinary object, so a unit can be compiled with
+  /GL, linked with /LTCG against stubs for its callees (`common.stub_object`), and compared like any other. match.py does
+  this whenever the plain compile differs; nothing about the compare is relaxed, and the result records `build: ltcg`.
+- What it gives that a plain compile does not: two temporaries kept in separate stack slots (0x141526360: frame 0xC0,
+  0x80 on its own), some home slots, some registers. What it does not give: effects of the callees' bodies (dropped
+  arguments, tools/ltcg.py) and of the profile (tools/pgo.py, tools/pgoflag.py; look with tools/pgodiag.py).
+- A file-local (`static`) global that the unit only writes loses its stores under LTCG: keep such a one `extern`.
+- Sources released for "register choice only" or "frame size" are worth another judge run before another idea.
