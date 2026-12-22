@@ -31,9 +31,9 @@ inline System_140D81710* NextSystem_140D81710(System_140D81710* pSystem)
 inline int FindEntry_140D81710(unsigned long long nHandle64, Entry_140D81710** ppEntry)
 {
     unsigned int nHandle = (unsigned int)nHandle64;
-    unsigned short nSerial = static_cast<unsigned short>(nHandle64);
     unsigned int nIndex = (nHandle >> 16) & 0xFFF;
     unsigned int nType = nHandle >> 28;
+    unsigned int nSerial = nHandle & 0xFFFF;
     if (nSerial != 0)
     {
         System_140D81710* pHead = (System_140D81710*)g_0000000141998658->pFirst;
@@ -57,15 +57,16 @@ inline int FindEntry_140D81710(unsigned long long nHandle64, Entry_140D81710** p
     return 0x24;
 }
 
-int sub_0000000140D9B330(Entry_140D81710* pEntry, unsigned int nA, void* pB, unsigned int nC, int nD);   // 0x0000000140D9B330
+// Sets a sound's loop points; each unit is a time unit id.
+int sub_0000000140D9B330(Entry_140D81710* pEntry, unsigned int nValue, int nValueUnit, unsigned int nOther, int nOtherUnit);   // 0x0000000140D9B330
 
-// Resolve the channel handle before forwarding the request to the channel entry.
+// Resolve the sound handle before setting its loop points.
 // 0x0000000140D81710
-int sub_0000000140D81710(unsigned long long nHandle, unsigned int nA, void* pB, unsigned int nC, int nD)
+int sub_0000000140D81710(unsigned long long nHandle, unsigned int nStart, int nStartUnit, unsigned int nEnd, int nEndUnit)
 {
     Entry_140D81710* pEntry;
     int nError = FindEntry_140D81710(nHandle, &pEntry);
     if (nError != 0)
         return nError;
-    return sub_0000000140D9B330(pEntry, nA, pB, nC, nD);
+    return sub_0000000140D9B330(pEntry, nStart, nStartUnit, nEnd, nEndUnit);
 }

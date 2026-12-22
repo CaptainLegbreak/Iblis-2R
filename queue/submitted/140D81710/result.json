@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D81710",
+ "target": "sub_0000000140D81710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): NextSystem_140D81710, FindEntry_140D81710"
+ ],
+ "functions_verified": [
+  "0x0000000140D81710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e8f47423d8b4dc41eb5031e565d24dcf7cfb6b741063ed43122d1b58ed78a3e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:25:53",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:46:52Z",
+   "released": "2026-12-22 05:01:51Z",
+   "reason": "regalloc: 4th arg kept in edi in the original; 239 vs 255",
+   "compiles": 13,
+   "distance": 1014,
+   "last_problem": "sub_0000000140D81710: ours is 239 bytes, the original is 255",
+   "best": true
+  }
+ ]
+}
