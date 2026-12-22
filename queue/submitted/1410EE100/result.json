@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410EE100",
+ "target": "Vector_00000001410EE100::Reserve",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, UnknownFieldSet_Message::UnknownFieldSet_Message, Message_00000001411943E0::Message_00000001411943E0, Message_00000001411943E0::SharedCtor, Message_00000001411943E0::Destroy"
+ ],
+ "functions_verified": [
+  "0x00000001410EE100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "125fe5f4ab4e7ec4d3222c941bd3ef3461cebaeb5355eac3e913095bdaf29074",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:06:43",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 4,
+ "history": []
+}
