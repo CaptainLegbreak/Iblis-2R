@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141371730",
  "target": "Map_141371730::sub_0000000141371730",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "Map_141371730::sub_0000000141371730: ours ends after 164 bytes, but the original continues (next byte 10)",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:53:01"
 }

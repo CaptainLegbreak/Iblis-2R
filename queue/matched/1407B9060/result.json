@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001407B9060",
  "target": "Record_1407B9060::Assign",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "Record_1407B9060::Assign: 12 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 20 0f b6 / original 18 57 48 83 ec 30 0f b6",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:53:01"
 }
