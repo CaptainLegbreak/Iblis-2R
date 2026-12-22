@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 03:55:14
-
-Quest initializer callback-slot model reconstructed:15slots270..2E0 zero, chain2E8, callbacks300/288/270/2C8/2C0/2D8/2B0 from exact source-address identities, id2F0=13/extra2F8null, enabled12/mode14=0200, block20zero andpoint30zero with redundant finalprefix writes. Callback canonical prototypes copiedregistry whereknown; unknownF660/F880 declaredaddress-only and labelled. PlainPair8 local copy232B vs244 native has28Bframe/stackzeroMOVSDtransfer; labelled volatile-double local238B recovers MOVSD but frame/scheduling6B short. No actual volatile-source claim; prefix/typedefmodels explicitly labelled. Two compiles; callback numericaddresses computedfrom owned LEAs, no bytes/disassembly committed. Need genuine small-value initialization type/frame source beforemore spelling.
