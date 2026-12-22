@@ -2747,3 +2747,23 @@ Others from the same day:
 - **`basic_view<Entity, exclude_t<>, Component>::each(Func)`** is one explicit instantiation from the published header, visitor inlined
   (0x1405BDF30, 692 bytes at the first try). A `const Component` and `push_back(const&)` instead of a temporary are the choices to try.
 - **A vtable store that belongs after the member copy**: `std::launder(this)->pVtbl = ...` in the constructor's body.
+
+## Inlined members, builders and JSON readers (2r-oahk, 2026-12-22)
+
+- **A result stored to a field before any later load moves above it**: the inlined reader wrote through an out-pointer in both branches
+  (`if (found) *pOut = ...; else *pOut = 0;`). The two stores merge at the join and stay ahead of the next statements; returning the value and
+  storing it once lets the scheduler float it down (0x140621580).
+- **rapidjson lookups**: write the member iterator as a class (empty default constructor, copy constructor, `operator!=(const&)`) and `MemberEnd()`
+  as `&members[size]`. That gives the mask-first end pointer where plain pointers don't (0x140621580).
+- **Two vectors loaded first and stored in the other order**: build both in one small struct whose constructor takes them by value (0x140621580).
+- **A saved register that seems to do nothing** is an inlined member's `this`: make the helpers members of the array or list class
+  (0x140801020, 0x140801690).
+- **A null test repeated although the pointer was just tested**: `if (p <= 0)` keeps it, `!p` is threaded away (0x140800140, 4 bytes left).
+- **`mov rax,-1` followed by `mov eax,edi`** in an `int` function: `return (int)-1ll` (0x1401ABD70).
+- **One register shared by two inlined blocks**: one variable for both and a `goto`; a `[&]` lambda keeps a store before the next load
+  (0x140FA7F10).
+- **A by-value class argument built in place** needs a real constructor and `std:c++17` (0x141101EF0).
+- **A last `Free` as a tail call though a struct with a destructor was passed on**: `__declspec(noalias)` on the callee that got it (0x1400646E0).
+- **`nanoseconds` members zeroed with `xor eax,eax; mov [..],rax`**: default member initialiser `std::chrono::nanoseconds x{}` (0x1406792A0,
+  0x140CBA210).
+- **Argument order off by one move**: name the inner call's result in a local at the top of the inline helper (0x140423350).
