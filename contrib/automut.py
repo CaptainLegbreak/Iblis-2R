@@ -175,6 +175,16 @@ def judge(va,f):
     d=match.distance(res)
     return (res['status'],d if d is not None else 99999,(res['problems'] or [''])[0][:150])
 _cu=common.compile_unit
+# the judge reads the function list and the runtime names again for every compare: once a process is enough here
+_fn=functions()
+common.functions=match.functions=lambda: _fn
+class _Json:
+    kept={}
+    def __getattr__(self,n): return getattr(json,n)
+    def load(self,f):
+        if f.name not in self.kept: self.kept[f.name]=json.load(f)
+        return self.kept[f.name]
+match.json=_Json()
 def one(a):
     va,src,limit,depth=a; t0=time.time()
     D=tempfile.mkdtemp(prefix='mut_%s_'%va[-9:],dir=TMP)
