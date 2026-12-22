@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403E34A0",
+ "target": "sub_00000001403E34A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetEventFrame, CheckState, Body_"
+ ],
+ "functions_verified": [
+  "0x0000000140377340",
+  "0x00000001403E34A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x173",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eaaf0db49724709770e990fdc975bd8a6d0859252c897aa26d99d7860f4bca29",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:28:09",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 00:12:55",
+   "released": "2026-12-19 00:16:41",
+   "reason": "Full source394normalized only4 register operand bytes: stats RCX vsnativeRAX; true switch+Schedule boundary restores allotherbytes; helper377340104EQUAL. Eightboundedprobes, see named near source.",
+   "compiles": 8,
+   "distance": 1003,
+   "last_problem": "sub_00000001403E34A0: ours is 401 bytes, the original is 394",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014018B2D0",
+ "target": "IntObjectMap_14018B2D0::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hash, FindLink, Iterator_14018B2D0::Iterator_14018B2D0, InsertResult_14018B2D0::InsertResult_14018B2D0"
+ ],
+ "functions_verified": [
+  "0x000000014018B2D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e7b9f6ee6e3598a797e357153379598d54526f6647ba768366e5c37e062c9b79",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:28:11",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-21 22:38:34Z",
+   "released": "2026-12-21 22:42:34Z",
+   "reason": "family notes, see NOTES.md",
+   "compiles": 1,
+   "distance": 1495,
+   "last_problem": "sub_000000014018B2D0: ours is 3 bytes, the original is 498",
+   "best": true
+  }
+ ]
+}
