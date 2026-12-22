@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:17:12Z",
+  "reason": "Parses up to four comma-separated values (0x14080C030 still open) after an inline SSE2 strlen (pcmpeqb/pmovmskb/bsf), with shrink-wrapped rbx/rbp saves; no source shape known for that strlen."
+ }
+]
