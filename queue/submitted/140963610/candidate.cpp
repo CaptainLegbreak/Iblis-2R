@@ -1,0 +1,51 @@
+// iblis: std:c++17
+// EnTT 3.6 (MIT): the function object inside basic_registry::view<Component...>(exclude<...>) const, which got a body of its own here:
+// the view over the pools when all exist, else an empty one.
+#define ENTT_PAGE_SIZE 1024
+#include "entt/entt.hpp"
+
+struct Component0_140963610 { int nValue; };
+struct Component1_140963610 { int nValue; };
+struct Component2_140963610 { int nValue; };
+struct Component3_140963610 { int nValue; };
+struct Excluded0_140963610 { int nValue; };
+struct Excluded1_140963610 { int nValue; };
+struct Excluded2_140963610 { int nValue; };
+struct Excluded3_140963610 { int nValue; };
+struct Excluded4_140963610 { int nValue; };
+struct Excluded5_140963610 { int nValue; };
+struct Excluded6_140963610 { int nValue; };
+
+template <class T> using Storage = entt::constness_as_t<typename entt::storage_traits<entt::entity, std::remove_const_t<T>>::storage_type, T>;
+using View_140963610 = entt::basic_view<entt::entity, entt::exclude_t<Excluded0_140963610, Excluded1_140963610, Excluded2_140963610, Excluded3_140963610, Excluded4_140963610, Excluded5_140963610, Excluded6_140963610>, const Component0_140963610, const Component1_140963610, const Component2_140963610, const Component3_140963610>;
+
+struct MakeView_140963610
+{
+    View_140963610 operator()(Storage<const Component0_140963610>* pPool0,
+        Storage<const Component1_140963610>* pPool1,
+        Storage<const Component2_140963610>* pPool2,
+        Storage<const Component3_140963610>* pPool3,
+        Storage<const Excluded0_140963610>* pExcluded0,
+        Storage<const Excluded1_140963610>* pExcluded1,
+        Storage<const Excluded2_140963610>* pExcluded2,
+        Storage<const Excluded3_140963610>* pExcluded3,
+        Storage<const Excluded4_140963610>* pExcluded4,
+        Storage<const Excluded5_140963610>* pExcluded5,
+        Storage<const Excluded6_140963610>* pExcluded6) const;
+};
+
+// 0x0000000140963610
+View_140963610 MakeView_140963610::operator()(Storage<const Component0_140963610>* pPool0,
+    Storage<const Component1_140963610>* pPool1,
+    Storage<const Component2_140963610>* pPool2,
+    Storage<const Component3_140963610>* pPool3,
+    Storage<const Excluded0_140963610>* pExcluded0,
+    Storage<const Excluded1_140963610>* pExcluded1,
+    Storage<const Excluded2_140963610>* pExcluded2,
+    Storage<const Excluded3_140963610>* pExcluded3,
+    Storage<const Excluded4_140963610>* pExcluded4,
+    Storage<const Excluded5_140963610>* pExcluded5,
+    Storage<const Excluded6_140963610>* pExcluded6) const
+{
+    return (pPool0 && pPool1 && pPool2 && pPool3 && pExcluded0 && pExcluded1 && pExcluded2 && pExcluded3 && pExcluded4 && pExcluded5 && pExcluded6) ? View_140963610{ *pPool0, *pPool1, *pPool2, *pPool3, *pExcluded0, *pExcluded1, *pExcluded2, *pExcluded3, *pExcluded4, *pExcluded5, *pExcluded6 } : View_140963610{};
+}
