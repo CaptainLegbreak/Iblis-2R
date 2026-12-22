@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:35:39Z",
+  "released": "2026-12-22 13:37:45Z",
+  "reason": "near miss: all stores right, original unrolls the 15-record loop by 5, ours fully or not at all",
+  "compiles": 8,
+  "distance": null,
+  "last_problem": "RecordTable_14098BB20::RecordTable_14098BB20: ours ends after 1439 bytes, but the original continues (next byte 0f)"
+ }
+]
