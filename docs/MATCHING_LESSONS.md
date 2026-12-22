@@ -2117,3 +2117,22 @@ difference turned out to be:
   eight more bytes of frame (0x1413A7BD0).
 - **An iterator struct passed by value, then copied into locals last one first** gives the `movaps`/`movdqa` self-copies (0x140C11570).
 - **The allocation hook** is read in the constructor before the members are cleared (0x140F504C0).
+
+## Register blocks: the value-stream reductions 0x14103D160..0x141040410 (2r-m14k, 2026-12-22)
+
+Thirty-three functions, one template (widths 1 to 4 of OR, AND, min, max, flag count and sum), called unsolved before. Fourteen are equal now;
+0x141040210 is the cleanest source to start from.
+
+- **Vector registers that start at xmm3 with xmm0 to xmm2 unused**: the loop step copies a whole block first,
+  `const Block x = *(const Block*)p; for (i < 3) v.r[i] = Op(v.r[i], x.r[i]);` with `struct Block { __m128i r[3]; }`. The copy folds away into memory
+  operands but keeps its registers. `Block v = { z, z, z };` against a loop that sets the lanes swaps which lane gets which register.
+- **`lea r,[end]; mov r2,r; sub r,0x30` ... `cmp p,r2`**: the end is stepped back for the loop and restored after it (`pEnd -= 12; for (; p <= pEnd;
+  p += 12) ...; pEnd += 12;`), not a second variable.
+- **A pointer loaded in both arms of an `if`, `lea rdx,[n+p]` in that operand order**: the end first (`End()` as an inline method that adds to
+  `Begin()`), then the start, both after the running values are set. A pointer read once ahead of the test gives other registers in both arms.
+- **`movdqa` copies of a constant into float registers** (`andps` on them later): store it through `*(__m128i*)&v[i] = _mm_set1_epi32(-1)`.
+- **A flag pick with `cmove`** (`cmp [p],0; mov edx,n; cmove edx,0`): an inline helper taking `*pStream->pData` by reference (or the member by value) with
+  `x == 0 ? b : a`; binding the reference to a local first reorders the loads.
+- **Mask the last lanes**: `t = and(vTail, load); vMask = vAll; a = Op(a, t);` keeps the early copy of the mask; doing it in one statement drops it.
+- Open: the float min/max with three calls (frame 0x10 larger, rcx's and r9's homes empty), the integer min/max (which value gets xmm3). Notes in
+  work/<VA>/NOTES.md of each.
