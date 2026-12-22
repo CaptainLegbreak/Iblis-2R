@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:17:38Z",
+  "released": "2026-12-22 19:22:17Z",
+  "reason": "409 vs 439. Four Locked<pool> groups {CS via InitializeCriticalSectionAndSpinCount(,0x20); pool ctor (F47350/F47190/EFEDA0/EFEBF0); Array_1407E61B0 resized to 0x80 and zeroed}. Original saves rsi/rdi but never uses them (LTCG-inlined callee frame?), keeps this in rbx with absolute offsets, and reloads nSize from memory before memset (ours folds 0x400). Layout and sizes in work source.",
+  "compiles": 2,
+  "distance": 1030,
+  "last_problem": "Pools_140F42040::Pools_140F42040: ours is 409 bytes, the original is 439",
+  "best": true
+ }
+]
