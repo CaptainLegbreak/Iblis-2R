@@ -34,5 +34,11 @@
   "contributor": "claude",
   "time": "2026-12-22 08:01:33Z",
   "reason": "sibling of 0x140FE6070 with one more view argument: solve that one first"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 08:58:10Z",
+  "reason": "not attempted by 2r-6yyw: large and its callees are still open"
  }
 ]
