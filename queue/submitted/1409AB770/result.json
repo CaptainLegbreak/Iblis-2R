@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409AB770",
+ "target": "sub_00000001409AB770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MaterialState_1409AB770::SetEmissive, GetFloat, GetBool"
+ ],
+ "functions_verified": [
+  "0x00000001409AB770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1244bb866e8c1d0ae32a0e6ced5d82aa5614daded7fe5b78dfa47843dd9a8d91",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:19:18",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 2,
+ "history": []
+}
