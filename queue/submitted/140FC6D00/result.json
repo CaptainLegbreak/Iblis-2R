@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FC6D00",
+ "target": "sub_0000000140FC6D00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec2_140FC6D00::Vec2_140FC6D00, Max"
+ ],
+ "functions_verified": [
+  "0x0000000140FC6D00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "098251a2d8536bf88857b1efea0d76134679297c7be0e40660f16d86ed7a0354",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:42:13",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:00:03",
+   "released": "2026-12-12 07:01:28",
+   "reason": "Vec2 max: only xmm0/xmm1 vs xmm2/xmm3 register choice differs; see NOTES",
+   "compiles": 7,
+   "distance": 6,
+   "last_problem": "sub_0000000140FC6D00: 6 byte(s) differ, first at +0x3: ours 02 48 8b c1 f3 0f 10 4a / original 12 48 8b c1 f3 0f 10 5a",
+   "best": true
+  },
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:33:55Z",
+   "released": "2026-12-22 03:35:26Z",
+   "reason": "intrinsics reach xmm2/xmm3 (see NOTES): 25 bytes, only the x/y register pair is swapped now",
+   "compiles": 8,
+   "distance": 19,
+   "last_problem": "sub_0000000140FC6D00: 25 byte(s) differ, first at +0x3: ours 1a f3 0f 10 52 04 f3 41 / original 12 48 8b c1 f3 0f 10 5a"
+  }
+ ]
+}

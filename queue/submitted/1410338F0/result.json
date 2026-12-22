@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410338F0",
+ "target": "sub_00000001410338F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec2_1410338F0::Vec2_1410338F0, Min"
+ ],
+ "functions_verified": [
+  "0x00000001410338F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "39dce6604f7ccb298f6c5869dc4fe92694bff04fc77eed5fb5e8f7b559c77573",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:42:15",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:00:11",
+   "released": "2026-12-12 07:01:56",
+   "reason": "register choice only: original keeps the two minimums in xmm2/xmm3, this compiler picks xmm0/xmm1 for every form tried; best source is 6 bytes off",
+   "compiles": 11,
+   "distance": 6,
+   "last_problem": "sub_00000001410338F0: 6 byte(s) differ, first at +0x3: ours 02 48 8b c1 f3 0f 10 4a / original 12 48 8b c1 f3 0f 10 5a",
+   "best": true
+  }
+ ]
+}
