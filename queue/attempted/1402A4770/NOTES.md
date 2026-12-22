@@ -1,5 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-19 07:47:26
-
-NEW source-positive428B LvlPrest vector move/copy leaf, directly used by fully audited current2A1020 loader and complete primary LvlTbls571/currentschema. Actual header D2LevelTxt.h67 record with Expansion removed gives16integers,6x60byte filenames,finalDWORD428B. Only allocator dependency, no unknown gameplay behavior. Exact-same-code93847 pair has no suppliedCPP, so full ordinary current container specialization ported.
-Two meaningful source bodies: noexceptplacement copy-construction gives420B/73different bytes (extra null guard, registerroles andcopyincrementphase); starting actual trivialPOD lifetimes before complete assignment gives420B/26different. Native selfRSI/maskRBP/endRDI, source selfRDI/maskRSI/endRBP. Allcopy blocks andtailtransfers nowexact, but source sourcecursorincrement occurs one instruction earlier alongside corresponding role operands. No register spelling search, flags, padding, fakeconstructor, ABI changes or null-check deletion. Realplacementdefault initialization starts lifetimes and naturally elides no-op POD construction. Fullpreferredsource retained. No EQUAL.
