@@ -2402,3 +2402,28 @@ given back as "register choice" or "unused rbx").
 - **Two asserts that jump to one failure block**: the second is not an assert on the pointer; `p ? p->nVersion : 0` fails the version assert on the null path (0x140102080).
 - **A lock guard held for a whole method**: store a reference (`ILock& lock`), a pointer member swaps the guard and the key (0x1413817A0).
 - **A float built from bits that shows as `movd xmm0,[mem]`**: `_mm_cvtss_f32(_mm_castsi128_ps(_mm_cvtsi32_si128(n)))`; the shifts and masks stay as written (0x141056AC0).
+
+## Containers, heaps and hidden records (2r-m2zg, 2026-12-22)
+
+- **EASTL's heap algorithms are source, not a guess**: `adjust_heap`, `promote_heap`, `make_heap` and `sort_heap` written as in EASTL's heap.h match (0x1408C92C0,
+  0x1408D4890). Three details: `__forceinline` when the sort is one function; `parentPosition = (heapSize >> 1) - 1` with the exit in the middle of the
+  loop; `sort_heap` steps `--last` first and then uses `*last` and `last - first`. An element that is copied field by field but built whole has its own
+  `operator=` and a defaulted copy constructor.
+- **Free-list pools that grow by half** (15 functions around 0x140762D60..0x140785170, one source): `Max(2, n + n / 2)` with a max that takes `const int&` gives
+  the operand order of the `lea`; the same max for the high-water mark. For element sizes that are a power of two the free hook is read into a local before
+  the last link is written. Vary only the element's size and the link's offset.
+- **Erase from an index-chained hash map** (0x140B75E00, 0x140B48E30): `Find(const Key&, unsigned int*& pLink)` returning the index, and a reference to the hole
+  (`Entry& tHole = pEntries[nIndex];`) taken before the count is lowered.
+- **A constructor stores a string's capacity before its size**: `nCapacity` in the initialiser list, then `nSize = 0; aBuffer[0] = 0;` in the body. With all three in
+  the list the pair becomes one 16-byte store (0x140C18D20). A member that is zeroed whole first is value-initialised (`tKey()`), its string sits one level down.
+- **Constructor store order in general**: group the members into sub-objects with constructors of their own and put state in a base class (0x1408F88A0).
+- **A bound call built on the stack and copied field by field** (0x140C462C0): `Bind { fn; Args tArgs; }` with a memberwise copy constructor, `Callable { vtable;
+  Bind }` with the vtable set in the body. A stack slot that is only half used belongs to such a record; count from its start to find the fields.
+- **A /GS cookie with no buffer in sight**: a local record that holds three or more 4-byte fields in an array (or a nested struct of plain numbers) has one.
+- **Locals that sit 8 bytes closer than ours**: pass the object as a temporary (`Holder(tRequest)`) instead of naming it (0x140703880).
+- **An allocation through a table loaded in rdx, called as `call rax`**: a small inline `AllocateFrom(IAllocator*, size, align)` with the slot in a local
+  (0x1412352B0); written in place the slot goes to another register.
+- **`test` where ours has `and`** after an inlined mask check: write the check in the caller; an inline function's int result is computed with `and`.
+- **`sete`/`setne` before a BOOL argument**: `bFlag != 0` as the argument, not the bool itself (0x140BCE9E0).
+- **A 16-bit colour unpacked with 32-bit shifts**: parameter `unsigned int`, each channel cast `(unsigned char)(...)`, tables indexed with the cast (0x1410DB820).
+- **A 16-byte copy of two floats through an integer register or `movsd`**: a copy constructor with `_mm_store_sd(p, _mm_load_sd(q))` (0x1408CEB60).
