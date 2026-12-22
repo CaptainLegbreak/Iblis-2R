@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 19:10:02Z",
+  "reason": "Thread stack-range query (GetCurrentThreadId, RtlCaptureContext, VirtualQuery on the stack pages, guard-page checks); 0x540 frame with CONTEXT. Likely third-party crash/profiler code. Not tried."
+ }
+]
