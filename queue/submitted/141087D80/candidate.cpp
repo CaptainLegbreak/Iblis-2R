@@ -113,7 +113,7 @@ __forceinline bool Copy_141087D80(Output_141087D80& tOut, unsigned int nChannel,
         const Shape_141087D80* pShape = pModel->pShape;
         if (nChannel >= pShape->nChannels)
             return false;
-        const Layout_141087D80* pLayout = pBuffer->pLayout;
+        const Layout_141087D80* const& pLayout = pBuffer->pLayout;
         unsigned int nElement = Find_141087D80(pLayout, pShape->pChannels[nChannel].nKey);
         if (nElement != (unsigned int)g_0000000141D38140 && pLayout->pElements[nElement].nType == 0x20)
         {
