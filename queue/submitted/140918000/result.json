@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140918000",
+ "target": "Vector_140918000::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Slots_140918000::Slots_140918000, Slots_140918000::Slots_140918000, Item_140918000::Item_140918000, Item_140918000::Item_140918000, Vector_140918000::Allocate, Vector_140918000::MoveRange, Vector_140918000::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140918000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "00038697ab0b00c7504087291e66ad692e6c87589232fef1d3387f00f946eca0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:03:34",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": []
+}
