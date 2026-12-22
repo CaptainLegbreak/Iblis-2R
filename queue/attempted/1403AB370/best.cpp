@@ -53,7 +53,7 @@ struct ComponentPresets_1403AB370
     ComponentSet_1403AB370 aSets[1];        // 0x04
 };
 
-inline unsigned int SEED_RollRandomNumber_1403AB370(Seed_1403AB370* pSeed)
+__forceinline unsigned int SEED_RollRandomNumber_1403AB370(Seed_1403AB370* pSeed)
 {
     const unsigned long long nNext = (unsigned long long)pSeed->nLow * 0x6AC690C5u + pSeed->nHigh;
     pSeed->nHigh = (unsigned int)(nNext >> 32);
@@ -61,21 +61,21 @@ inline unsigned int SEED_RollRandomNumber_1403AB370(Seed_1403AB370* pSeed)
     return (unsigned int)nNext;
 }
 
-inline unsigned int SEED_RollLimitedRandomNumber_1403AB370(Seed_1403AB370* pSeed, unsigned int nMax)
+__forceinline unsigned int SEED_RollLimitedRandomNumber_1403AB370(Seed_1403AB370* pSeed, unsigned int nMax)
 {
     if ((nMax - 1) & nMax)
         return SEED_RollRandomNumber_1403AB370(pSeed) % nMax;
     return SEED_RollRandomNumber_1403AB370(pSeed) & (nMax - 1);
 }
 
-inline uint8_t* MONSTER_GetComponents_1403AB370(Unit_1403AB370* pUnit)
+__forceinline uint8_t* MONSTER_GetComponents_1403AB370(Unit_1403AB370* pUnit)
 {
     if (pUnit->dwUnitType == 1 && pUnit->pMonsterData)
         return pUnit->pMonsterData->nComponent;
     return nullptr;
 }
 
-inline MonStats2_1403AB370* MONSTER_GetMonStats2_1403AB370(Unit_1403AB370* pUnit)
+__forceinline MonStats2_1403AB370* MONSTER_GetMonStats2_1403AB370(Unit_1403AB370* pUnit)
 {
     if (pUnit->dwUnitType == 1)
         return (MonStats2_1403AB370*)sub_000000014006CB50(pUnit->nVersion, pUnit->dwClassId);
