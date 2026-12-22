@@ -6,8 +6,13 @@
 2. Must fail: four movs, or anything that isn't a mov (an instruction that writes the flags, a lea, a call), leaves
    the function alone: normalise returns no object.
 3. Must fail: the branch isn't a jg.
+4. With thread=True, `jg INIT ; jmp L ; C:` whose INIT returns to C comes out as `jle L ; INIT ; C:`; without it, or when
+   something else jumps to the `jmp L`, it doesn't.
+5. With regs, the guard read takes the original's registers; refused when one of them holds something the code still
+   reads, when the read between them uses one, and when a register isn't a volatile one.
+6. With rule=True, every loop head is padded as tools/ltcg.py's _pad_bytes says.
 """
-import os, sys
+import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pgo
 
@@ -50,7 +55,95 @@ for name, between in bad.items():
 for cc in (0xE, 0xC, 0x5, 0x7):
     if run(MOVS[0], cc) is not None:
         fails.append('3: condition %#x was taken for a guard' % cc)
+
+
+def unit(body, rel, names):
+    """An object with one function `f` = body; rel: [(offset, name, kind)]."""
+    u = Unit(b'')
+    order = ['f'] + names
+    u.symbols = {k: dict(name=n, idx=k, type=0x20 if n in ('f',) or n.startswith('_Init') else 0, cls=2, sec=1 if n == 'f' else 0, value=0)
+                 for k, n in enumerate(order)}
+    u.sections = [dict(name='.text$mn', data=body, relocs=[(o, order.index(n), k) for o, n, k in rel], characteristics=0, flags=0)]
+    return u
+
+
+TSS, HDR, FTR = '?$TSS0@f', '_Init_thread_header', '_Init_thread_footer'
+
+
+def hop_unit(entry=b''):
+    """entry ; cmp ; jg INIT ; jmp L ; C: mov rax, rbx ; ret ; L: xor eax, eax ; ret ; INIT ; jmp C"""
+    c, l = b'\x48\x8b\xc3\xc3', b'\x33\xc0\xc3'
+    head = len(entry) + 6
+    jg = bytes([0x7F, 2 + len(c) + len(l)])
+    jmp = bytes([0xEB, len(c)])
+    i = head + 2 + 2 + len(c) + len(l)
+    body = entry + CMP + jg + jmp + c + l + INIT + bytes([0xEB, (head + 4 - (i + len(INIT) + 2)) & 0xFF])
+    n = len(entry)
+    return unit(body, [(n + 2, TSS, 'REL32'), (i + 3, TSS, 'REL32'), (i + 8, HDR, 'REL32'), (i + 15, TSS, 'REL32'), (i + 20, FTR, 'REL32')], [TSS, HDR, FTR])
+
+
+def code(u, **kw):
+    new, notes = pgo.normalise(u, u.symbols[0], **kw)
+    return new and bytes(new.sections[0]['data'])
+
+
+want = CMP + bytes([0x7E, len(INIT) + 4]) + INIT + b'\x48\x8b\xc3\xc3' + b'\x33\xc0\xc3'
+if code(hop_unit(), thread=True) != want:
+    fails.append('4: the hop: %s, expected %s' % (code(hop_unit(), thread=True), want.hex()))
+if code(hop_unit()) == want:
+    fails.append('4: the hop was taken without thread=True')
+other = b'\x85\xc9\x74\x08'          # test ecx, ecx ; je <the jmp L>
+if code(hop_unit(other), thread=True) == other + want:
+    fails.append('4: a jmp something else leads to was dropped')
+
+GS = b'\x65\x48\x8b\x04\x25\x58\0\0\0'      # mov rax, gs:[58h]
+
+
+def read_unit(tail=b'\x33\xc0\xc3', between=b''):
+    """mov rax, gs:[58h] ; mov edx, [_tls_index] ; mov r8d, SECREL ; mov rcx, [rax+rdx*8] ; between ; mov eax, [r8+rcx] ;
+    cmp [$TSS], eax ; jg INIT ; tail ; INIT ; jmp tail"""
+    b = GS + b'\x8b\x15\0\0\0\0' + b'\x41\xb8\0\0\0\0' + b'\x48\x8b\x0c\xd0' + between + b'\x41\x8b\x04\x08'
+    n = len(b)
+    b += CMP + bytes([0x7F, len(tail)]) + tail
+    i = len(b)
+    b += INIT + bytes([0xEB, (n + 8 - (i + len(INIT) + 2)) & 0xFF])
+    return unit(b, [(11, '_tls_index', 'REL32'), (17, '_Init_thread_epoch', 'SECREL'), (n + 2, TSS, 'REL32'), (i + 3, TSS, 'REL32'),
+                    (i + 8, HDR, 'REL32'), (i + 15, TSS, 'REL32'), (i + 20, FTR, 'REL32')], ['_tls_index', '_Init_thread_epoch', TSS, HDR, FTR])
+
+
+# offset in edx, slot in rcx, value in r9d
+want = GS + b'\xba\0\0\0\0' + b'\x48\x8b\x08' + b'\x44\x8b\x0c\x0a' + b'\x44\x39\x0d\0\0\0\0' + bytes([0x7E, len(INIT)]) + INIT + b'\x33\xc0\xc3'
+u = read_unit()
+new, _ = pgo.normalise(u, u.symbols[0], regs=[(2, 1, 9)])
+if bytes(new.sections[0]['data']) != want:
+    fails.append('5: the registers: %s, expected %s' % (bytes(new.sections[0]['data']).hex(), want.hex()))
+elif sorted(o for o, _i, _k in new.sections[0]['relocs'])[:2] != [10, 24]:
+    fails.append('5: the relocations did not follow: %s' % sorted(new.sections[0]['relocs']))
+for name, kw, regs in (('a value read after it', dict(tail=b'\x41\x8b\xc1\xc3'), (2, 1, 9)),             # mov eax, r9d ; ret
+                       ('an argument a call may take', dict(tail=b'\xff\xd0\xc3'), (2, 1, 9)),           # call rax ; ret
+                       ('a register used in between', dict(between=b'\x49\x8b\xd9'), (2, 1, 9)),        # mov rbx, r9
+                       ('a register the function must keep', {}, (3, 1, 0)), ('one register twice', {}, (2, 2, 0))):
+    u = read_unit(**kw)
+    new, notes = pgo.normalise(u, u.symbols[0], regs=[regs])
+    if any('registers of the original' in n for n in notes):
+        fails.append('5: %s: taken' % name)
+if pgo.image_guards(want) != [(2, 1, 9)]:
+    fails.append('5: image_guards: %s' % pgo.image_guards(want))
+
+import ltcg
+for lead in range(0, 16):
+    # n nops' worth of code before a loop: cmp ; jg INIT ; <lead one-byte pushes> ; HEAD: dec ecx ; jne HEAD ; ret
+    tail = b'\x53' * lead + b'\xff\xc9\x75\xfc\xc3'
+    b = CMP + bytes([0x7F, len(tail)]) + tail
+    i = len(b)
+    b += INIT + bytes([0xEB, (8 - (i + len(INIT) + 2)) & 0xFF])
+    u = unit(b, [(2, TSS, 'REL32'), (i + 3, TSS, 'REL32'), (i + 8, HDR, 'REL32'), (i + 15, TSS, 'REL32'), (i + 20, FTR, 'REL32')], [TSS, HDR, FTR])
+    at = 8 + len(INIT) + lead
+    pad = ltcg._pad_bytes(at, 16, 4)
+    want = CMP + bytes([0x7E, len(INIT)]) + INIT + b'\x53' * lead + pgo._nops(pad) + b'\xff\xc9\x75\xfc\xc3'
+    if code(u, rule=True) != want:
+        fails.append('6: a loop head at %d: %s, expected %s' % (at % 16, (code(u, rule=True) or b'').hex(), want.hex()))
 if fails:
     print('\n'.join('FAIL ' + f for f in fails))
     sys.exit(1)
-print('ok: up to three movs are stepped over and stay in place; nothing else is')
+print('ok: movs before the branch, the jump behind a guard, the guard read\'s registers and the loop heads')

@@ -26,6 +26,12 @@ A switch's jump table (a static $LNnn label after the code) is data: when the in
 at the next 4-byte boundary after the code, padded with 0x90, as the compiler places it (0x14083C0A0, 0x1408C72A0);
 its entries are still compared. Owner-approved, 2026-12-22.
 
+Where the plain layout still differs, match.py tries the other shapes the profile build gives the same guard, and the
+image's bytes decide (tools/pgo_guardtest.py; owner-approved, 2026-12-22):
+  * the guard read's three scratch registers (offset, slot, value) as the original has them, only where each is free;
+  * `jg INIT ; jmp L ; C:` with INIT returning to C becomes `jle L ; INIT ; C:`;
+  * every loop head padded by the compiler's own rule (tools/ltcg.py, _pad_bytes).
+
 A function whose other branches the profile also reordered still differs after this; that is real PGO block
 layout and is not reproduced here.
 """
@@ -128,6 +134,170 @@ def _reallocate(insns, k, j, X, B, base, rel, obj, replaced, shift, notes, start
     notes.append('gave the index register to the guard read at +%#x' % (a_ins.address - start))
 
 
+_VOLATILE = {0, 1, 2, 8, 9, 10, 11}
+_FAMILY = {}
+for _n, _names in ((0, 'RAX EAX AX AL AH'), (1, 'RCX ECX CX CL CH'), (2, 'RDX EDX DX DL DH'), (8, 'R8 R8D R8W R8B'), (9, 'R9 R9D R9W R9B'),
+                   (10, 'R10 R10D R10W R10B'), (11, 'R11 R11D R11W R11B')):
+    for _r in _names.split():
+        _FAMILY[getattr(x86, 'X86_REG_' + _r)] = _n
+
+
+def _touched(ins):
+    """(registers read, registers written, registers whose old value is gone) of the volatile ones, by number."""
+    rd, wr = ins.regs_access()
+    full = {_FAMILY[x] for x in wr if x in _FAMILY and (x in REG64 or x in R32TO64)}
+    if ins.mnemonic[:3] in ('set', 'cmo'):
+        full = set()
+    if ins.mnemonic in ('xor', 'sub') and len(ins.operands) == 2 and ins.operands[0].type == ins.operands[1].type == x86.X86_OP_REG \
+            and ins.operands[0].reg == ins.operands[1].reg and full:
+        rd = []                 # the zeroing idiom reads nothing
+    return {_FAMILY[x] for x in rd if x in _FAMILY}, {_FAMILY[x] for x in wr if x in _FAMILY}, full
+
+
+def _dead(insns, at, reg, sym_name, scratch=False):
+    """Is the volatile register `reg` dead before insns[at]: written before it is read on every path? A call may take an
+    argument register's value, except the runtime's _Init_thread_header and _Init_thread_footer, whose one argument is in
+    rcx; a return may hand back rax. `scratch`: the register holds a value of the guard read itself (_tls_index, the thread's TLS
+    array, the slot, the offset, the epoch), which no call takes and no return hands back."""
+    where = {n.address: q for q, n in enumerate(insns)}
+    todo, seen = [at], set()
+    while todo:
+        q = todo.pop()
+        if q in seen:
+            continue
+        seen.add(q)
+        if q >= len(insns):
+            return False
+        n = insns[q]
+        rd, _wr, full = _touched(n)
+        if n.mnemonic == 'call':
+            if reg in rd:
+                return False
+            if scratch or reg in (0, 10, 11) or (reg != 1 and (sym_name(n) or '').startswith('_Init_thread_')):
+                continue
+            return False
+        if n.mnemonic == 'ret':
+            if reg == 0 and not scratch:
+                return False
+            continue
+        if reg in rd:
+            return False
+        if reg in full:
+            continue
+        br = _branch(n)
+        if br:
+            if n.operands[0].type != x86.X86_OP_IMM or n.operands[0].imm not in where:
+                if scratch and br[0] == 'jmp':
+                    continue
+                return False
+            todo.append(where[n.operands[0].imm])
+            if br[0] == 'jmp':
+                continue
+        elif n.mnemonic == 'jmp':
+            if scratch:
+                continue            # a tail call
+            return False
+        todo.append(q + 1)
+    return True
+
+
+def _guard_shape(insns, j, is_offset, is_guard):
+    """The guard read around the slot load insns[j]: (offset mov, value load, compare) as indices, or None.
+        mov A32, <offset of _Init_thread_epoch> ; mov B, [base] ; mov V32, [A+B] ; cmp [guard], V32"""
+    B = insns[j].operands[0].reg
+    use = next((q for q in range(j + 1, min(j + 5, len(insns))) if insns[q].mnemonic == 'mov' and len(insns[q].operands) == 2
+                and insns[q].operands[1].type == x86.X86_OP_MEM and B in (insns[q].operands[1].mem.base, insns[q].operands[1].mem.index)), None)
+    if use is None:
+        return None
+    m, v = insns[use].operands[1].mem, insns[use].operands[0]
+    if not m.base or not m.index or m.scale != 1 or m.disp or m.segment or v.type != x86.X86_OP_REG or v.reg not in R32TO64:
+        return None
+    A = m.index if m.base == B else m.base
+    off = next((q for q in range(use - 1, max(-1, use - 8), -1) if insns[q].mnemonic == 'mov' and insns[q].operands[0].type == x86.X86_OP_REG
+                and R32TO64.get(insns[q].operands[0].reg) == A), None)
+    cmp_ = next((q for q in range(use + 1, min(use + 5, len(insns))) if insns[q].mnemonic == 'cmp' and is_guard(insns[q])
+                 and insns[q].operands[1].type == x86.X86_OP_REG and insns[q].operands[1].reg == v.reg), None)
+    if off is None or cmp_ is None or not is_offset(insns[off]):
+        return None
+    return off, use, cmp_
+
+
+def image_guards(code):
+    """The registers (offset, slot, value) of each guard read in the original's bytes, in order."""
+    insns = list(_md().disasm(code, 0))
+    out = []
+    for j, n in enumerate(insns):
+        if n.mnemonic == 'mov' and len(n.operands) == 2 and n.operands[0].type == x86.X86_OP_REG and n.operands[0].reg in REG64 \
+                and n.operands[1].type == x86.X86_OP_MEM and not n.operands[1].mem.index and not n.operands[1].mem.disp \
+                and not n.operands[1].mem.segment and n.operands[1].mem.base in REG64:
+            g = _guard_shape(insns, j, lambda i: i.operands[1].type == x86.X86_OP_IMM,
+                             lambda i: i.operands[0].type == x86.X86_OP_MEM and i.operands[0].mem.base == x86.X86_REG_RIP)
+            if g:
+                A = insns[g[0]].operands[0].reg
+                out.append((REG64[R32TO64[A]], REG64[n.operands[0].reg], REG64[R32TO64[insns[g[1]].operands[0].reg]]))
+    return out
+
+
+def _guard_registers(insns, k, j, want, base, rel, replaced, shift, notes, start, sym_name):
+    """The guard read's three scratch registers as the original has them. With the index folded, the profile build
+    allocates offset, slot and value afresh, and the unit build cannot tell which it takes (0x1407CCD80, 0x1407CC970 and
+    tools/pgodiag.py). Only registers that hold nothing else there: each is volatile, unused by the instructions between,
+    and dead afterwards."""
+    def rels(i):
+        return [rel[o] for o in range(i.address, i.address + i.size) if o in rel]
+    g = _guard_shape(insns, j, lambda i: any(x[1] == 'SECREL' for x in rels(i)), lambda i: bool(rels(i)))
+    if g is None or base not in REG64 or not set(want) <= _VOLATILE:
+        return False
+    off, use, cmp_ = g
+    na, nb, nv = want
+    if na == nb or bytes(insns[off].bytes)[0] not in range(0xB8, 0xC0) and bytes(insns[off].bytes)[:1] != b'\x41':
+        return False
+    seq = {k, off, j, use, cmp_}
+    ours = [REG64[R32TO64[insns[off].operands[0].reg]], REG64[insns[j].operands[0].reg], REG64[R32TO64[insns[use].operands[0].reg]]]
+    if not set(ours) <= _VOLATILE:
+        return False
+    first = min(off, j)
+    if off < j and na == REG64[base]:
+        return False                    # the offset would overwrite the slot's base before it is read
+    # from the first write to the compare nothing else may touch a register of either set
+    for q in range(min(k, first), cmp_ + 1):
+        if q in seq:
+            continue
+        rd, wr, _f = _touched(insns[q])
+        if first < q and (rd | wr) & (set(want) | set(ours)):
+            return False
+    # the old values: nothing reads them once the compare is done; the new registers: nothing needs what they held
+    was = next((q for q in range(first - 1, -1, -1) if base in insns[q].regs_access()[1]), None)
+    scratch = set(ours) | {REG64[R32TO64[insns[k].operands[0].reg]]}       # the folded _tls_index too
+    if was is not None and insns[was].mnemonic == 'mov' and insns[was].operands[1].type == x86.X86_OP_MEM \
+            and insns[was].operands[1].mem.segment == x86.X86_REG_GS and insns[was].operands[1].mem.disp == 0x58:
+        scratch.add(REG64[base])
+    for x in set(want) | set(ours):
+        if not _dead(insns, cmp_ + 1, x, sym_name, x in scratch):
+            return False
+    lo = bytes([0x48 | (4 if nb >= 8 else 0) | (1 if REG64[base] >= 8 else 0), 0x8B, ((nb & 7) << 3) | (REG64[base] & 7)])
+    if REG64[base] & 7 in (4, 5):
+        return False
+    old_imm = next(o for o in range(insns[off].address, insns[off].address + insns[off].size) if o in rel) - insns[off].address
+    mov_imm = (b'\x41' if na >= 8 else b'') + bytes([0xB8 + (na & 7)]) + bytes(insns[off].bytes[-4:])
+    old_cmp = next(o for o in range(insns[cmp_].address, insns[cmp_].address + insns[cmp_].size) if o in rel) - insns[cmp_].address
+    new_cmp = (b'\x44' if nv >= 8 else b'') + bytes([0x39, ((nv & 7) << 3) | 5]) + bytes(insns[cmp_].bytes[-4:])
+    if bytes(insns[cmp_].bytes)[-6] != 0x39:
+        return False
+    # which of the two is the base register of the address follows the source operand order, kept as it is
+    m = insns[use].operands[1].mem
+    b_, i_ = (nb, na) if m.base == insns[j].operands[0].reg else (na, nb)
+    if b_ & 7 == 5:
+        b_, i_ = i_, b_
+    rex = 0x40 | (4 if nv >= 8 else 0) | (2 if i_ >= 8 else 0) | (1 if b_ >= 8 else 0)
+    replaced[insns[off].address], shift[insns[off].address] = mov_imm, (len(mov_imm) - 4) - old_imm
+    replaced[insns[j].address] = lo
+    replaced[insns[use].address] = (bytes([rex]) if rex != 0x40 else b'') + bytes([0x8B, ((nv & 7) << 3) | 4, ((i_ & 7) << 3) | (b_ & 7)])
+    replaced[insns[cmp_].address], shift[insns[cmp_].address] = new_cmp, (len(new_cmp) - 4) - old_cmp
+    notes.append('gave the guard read at +%#x the registers of the original' % (insns[off].address - start))
+    return True
+
+
 def _epoch_pointer(insns, k, j, B, base, rel, replaced, removed, shift, notes, start, sym_name):
     """Two guards in one function share a pointer to the thread's epoch. With the index folded, LTCG adds the slot to the
     offset instead of loading it first, and the offset's own register is gone:
@@ -224,9 +394,9 @@ def interesting(obj, fsym):
     return '_tls_index' in names or any('$TSS' in n for n in names)
 
 
-def normalise(obj, fsym, bare=False):
+def normalise(obj, fsym, bare=False, regs=None, rule=False, thread=False):
     """A copy of `obj` with the function `fsym` laid out as the PGO/LTCG build has it. Returns (new obj, [notes]) or
-    (None, [reason])."""
+    (None, [reason]). `bare`, `regs`, `rule` and `thread` are the other layouts match.py tries when the plain one differs."""
     sec_i = fsym['sec'] - 1
     sec = obj.sections[sec_i]
     data = sec['data']
@@ -262,6 +432,7 @@ def normalise(obj, fsym, bare=False):
     notes = []
     behind = {}                 # a guard's fall-through -> the guard's branch
     removed, replaced, shift = set(), {}, {}
+    reads = 0
     # 1. the _tls_index read folded to 0
     for k, ins in enumerate(insns):
         if ins.mnemonic != 'mov' or sym_name(ins) != '_tls_index' or len(ins.operands) != 2 \
@@ -281,7 +452,10 @@ def normalise(obj, fsym, bare=False):
                 replaced[n.address] = b
                 notes.append('folded _tls_index to 0 at +%#x' % (ins.address - start))
                 if not _epoch_pointer(insns, k, j, ops[0].reg, ops[1].mem.base, rel, replaced, removed, shift, notes, start, sym_name):
-                    _reallocate(insns, k, j, r64, ops[0].reg, ops[1].mem.base, rel, obj, replaced, shift, notes, start)
+                    want = regs[reads] if regs and reads < len(regs) else None
+                    reads += 1
+                    if want is None or not _guard_registers(insns, k, j, want, ops[1].mem.base, rel, replaced, shift, notes, start, sym_name):
+                        _reallocate(insns, k, j, r64, ops[0].reg, ops[1].mem.base, rel, obj, replaced, shift, notes, start)
                 break
             regs_r, regs_w = n.regs_access()
             if r64 in regs_r or r64 in regs_w or ins.operands[0].reg in regs_r or ins.operands[0].reg in regs_w:
@@ -321,6 +495,12 @@ def normalise(obj, fsym, bare=False):
         T = target[jg.address]
         if T <= B or T not in by_addr:
             continue
+        # `jg INIT ; jmp L ; C:` where INIT returns to C: the fall-through is only a jump, so the inverted guard takes its
+        # target (`jle L ; INIT ; C:`), as the profile build does (0x1407CCEB0)
+        hop = None
+        if thread and B in by_addr and (_branch(by_addr[B]) or ('',))[0] == 'jmp' and B in target \
+                and not any(t == B for t in target.values()):
+            hop, B = B, B + by_addr[B].size
         # the initialiser runs from T to its first unconditional exit: a jmp back to B (dropped once it is inline),
         # or a block that leaves the function (ret, or a relocated tail jump such as `jmp _Init_thread_footer`)
         J, back = None, False
@@ -339,11 +519,13 @@ def normalise(obj, fsym, bare=False):
         cold = [a for a in order if T <= a <= J]
         if any(not (T <= src <= J) and T < t <= J for src, t in target.items() if src != jg.address):
             continue    # something else jumps into the initialiser: leave it
+        if hop is not None and (not back or B not in order):
+            continue
         i_jg, i_B, i_T = order.index(jg.address), order.index(B), order.index(T)
         moved = [a for a in cold if not (back and a == J)]
         # the initialiser ends `call _Init_thread_footer ; jmp B` and B is only the epilogue: the profile-built code
         # copies the epilogue and tail-calls the footer instead (`add rsp, N ; jmp _Init_thread_footer`)
-        epi = _epilogue(insns, idx_of[B], relocs_in) if back else None
+        epi = _epilogue(insns, idx_of[B], relocs_in) if back and hop is None else None
         if epi and len(moved) >= 1 and by_addr[moved[-1]].mnemonic == 'call' and bytes(by_addr[moved[-1]].bytes)[0] == 0xE8 \
                 and relocs_in(by_addr[moved[-1]]) and (sym_name(by_addr[moved[-1]]) or '').startswith('_Init_thread_footer'):
             call = moved[-1]
@@ -358,7 +540,10 @@ def normalise(obj, fsym, bare=False):
         order = order[:i_jg + 1] + moved + order[i_B:i_T] + order[i_T + len(cold):]
         cond[jg.address] = 0xE                                                  # jle
         behind[B] = jg.address
-        target[jg.address] = B
+        target[jg.address] = B if hop is None else target[hop]
+        if hop is not None:
+            dropped[hop] = target[hop]
+            notes.append('the guard at +%#x takes the jump behind it' % (jg.address - start))
         if back:
             dropped[J] = B
         inits.add(T)
@@ -390,7 +575,22 @@ def normalise(obj, fsym, bare=False):
     # place it can cost few. With `bare` those are padded where one nop does it (match.py tries this only after the
     # plain layout differs)
     bare_heads = {}
-    if bare:
+    pads = {}         # with `rule`: a loop head, or the first nop before one -> its place in `order`
+    if rule:
+        place = {a: i for i, a in enumerate(order)}
+        back = {t for a, t in target.items() if a in place and t in place and place[t] <= place[a]}
+        first = {}
+        for f, run_ in pad_first.items():
+            first[order[place[f] + len(run_)]] = f
+        for a in back:
+            if a in first:
+                pads[first[a]] = place[a]
+            elif not isinstance(a, tuple) and a > start:
+                bare_heads[a] = 0
+                pads[a] = place[a]
+        if not pads:
+            return None, ['no loop head']
+    elif bare:
         place = {a: i for i, a in enumerate(order)}
         back = {t for a, t in target.items() if a in place and t in place and place[t] <= place[a]}
         prev = None
@@ -404,15 +604,41 @@ def normalise(obj, fsym, bare=False):
 
     # lay out: every intra-function branch at its shortest, repeated until the sizes settle
     short = {a: True for a in order if a in target}
+
+    def lead(i):
+        """ltcg._lead for the loop whose first instruction is order[i]."""
+        n = 0
+        for a in order[i:i + 5]:
+            ins = by_addr.get(a)
+            if a in target:
+                size, stop = 2 if short[a] else (5 if _branch(ins)[0] == 'jmp' else 6), True
+            elif a in synth:
+                size, stop = len(synth[a]), False
+            else:
+                size = len(replaced.get(a, b'')) or ins.size
+                stop = ins.group(capstone.CS_GRP_JUMP) or ins.group(capstone.CS_GRP_CALL) or ins.group(capstone.CS_GRP_RET)
+            if n + size > 16:
+                break
+            n += size
+            if stop:
+                break
+        return n
+
+    def pad_for(a, at):
+        if a in pads:
+            import ltcg
+            return ltcg._pad_bytes(at, 16, lead(pads[a]))
+        return (-at) % 16
+
     while True:
         pos, at = {}, start
         for a in order:
             if a in bare_heads:
-                bare_heads[a] = (-at) % 16 if (-at) % 16 <= 11 else 0
+                bare_heads[a] = pad_for(a, at) if rule else (-at) % 16 if (-at) % 16 <= 11 else 0
                 at += bare_heads[a]
             pos[a] = at
             if a in pad_first:
-                pad_size[a] = (-at) % 16
+                pad_size[a] = pad_for(a, at)
                 at += pad_size[a]
             elif a in pad_rest:
                 pass

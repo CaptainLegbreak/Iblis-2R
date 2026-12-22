@@ -611,6 +611,46 @@ def run_build(va, src, img, log, build):
                     c.notes.append('  PGO: ' + '; '.join(pnotes))
                 except Mismatch as e3:
                     problems.append('with the PGO layout and every loop head aligned: %s' % e3)
+    # the other shapes the profile build gives the same guard: the TLS offset in the index's register, the guard taking a
+    # jump behind it, loop heads padded by the compiler's own rule
+    if status == 'DIFF':
+        import itertools, pgo
+        if pgo.interesting(obj, tsym[0]):
+            seen = set()
+            guards = pgo.image_guards(img.read(int(va, 16) - BASE, next((e['size'] for v, e in functions().items() if int(v, 16) == int(va, 16)), 0)))
+            for rule, keep, thread in sorted(itertools.product((False, True), repeat=3), key=sum)[1:]:
+                o2, pnotes = pgo.normalise(obj, tsym[0], regs=guards if keep else None, rule=rule, thread=thread)
+                if o2 is None:
+                    continue
+                code = bytes(o2.sections[tsym[0]['sec'] - 1]['data'])
+                if code in seen:
+                    continue
+                seen.add(code)
+                c2 = Comparer(img, o2, defs, refs)
+                try:
+                    c2.reference(o2.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
+                except Mismatch as e3:
+                    problems.append('with the PGO layout%s%s%s: %s' % (
+                        ', the guard read in the original\'s registers' if keep else '', ', the jump behind the guard taken' if thread else '',
+                        ', loop heads padded by rule' if rule else '', e3))
+                    if not any('_tls_index' in n for n in pnotes):
+                        continue
+                    import tlssched
+                    o3, snotes = tlssched.normalise(o2, o2.symbols[tsym[0]['idx']], img, int(va, 16))
+                    if o3 is None:
+                        continue
+                    c2 = Comparer(img, o3, defs, refs)
+                    try:
+                        c2.reference(o3.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
+                    except Mismatch:
+                        continue
+                    o2, pnotes = o3, pnotes + snotes
+                obj, c, pgo_changes = o2, c2, pnotes
+                funcs = obj.functions()
+                tsym = [obj.symbols[tsym[0]['idx']]]
+                status, problems = 'EQUAL', []
+                c.notes.append('  PGO: ' + '; '.join(pnotes))
+                break
     # the retail build picked other caller home slots for callee-saved register saves (tools/homeslot.py)
     homeslot_changes = list(homeslot_both)
     if status == 'DIFF':

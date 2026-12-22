@@ -14,7 +14,9 @@ No source can move it: the load that is in the way is only gone after the link. 
 image's order, and refuses everything that is not exactly that:
 
   * only in a function whose _tls_index load tools/pgo.py folded, and only a run that holds the gs:[0x58] read or a
-    guard's read of the thread's epoch (the load whose value is compared with the static's $TSS guard next);
+    guard's read of the thread's epoch (the load whose value is compared with the static's $TSS guard next), or that lies
+    wholly between those two, where the index load stood (0x140B58480, 0x140650700: a saved parameter there trades places
+    with the epoch's offset or with another saved parameter);
   * the run is straight-line code of at most RUN instructions: no call, no branch, no branch target inside it;
   * both sides have the same instructions, byte for byte (relocated fields aside, which are compared afterwards at the
     address they refer to, like any other), each only once;
@@ -135,6 +137,15 @@ def normalise(obj, fsym, img, va):
                     if n.mnemonic == 'mov' and n.operands[1].type == x86.X86_OP_MEM:
                         epochs.add(n.address)
                     break
+    between = set()         # the instructions from a gs:[0x58] read to the epoch load that follows it in the same block
+    for q, n in enumerate(ours):
+        if n.address in epochs:
+            for p in range(q - 1, max(-1, q - 16), -1):
+                if ours[p].address in targets(ours) or any(ours[p].group(g) for g in (capstone.CS_GRP_CALL, capstone.CS_GRP_JUMP, capstone.CS_GRP_RET)):
+                    break
+                if _is_tls(ours[p]):
+                    between |= {m.address for m in ours[p:q + 1]}
+                    break
     at_orig = {i.address: k for k, i in enumerate(orig)}
     out = bytearray(ours_b)
     moved_fields, runs, k = {}, [], 0
@@ -166,7 +177,7 @@ def normalise(obj, fsym, img, va):
         if run is None:
             return None, ['a difference that is not the order of the same few instructions']
         mine, place = run
-        if not any(_is_tls(m) or m.address in epochs for m in mine):
+        if not any(_is_tls(m) or m.address in epochs for m in mine) and not all(m.address in between for m in mine):
             return None, ['the order differs away from a TLS read']
         if any(m.group(g) for m in mine for g in (capstone.CS_GRP_CALL, capstone.CS_GRP_JUMP, capstone.CS_GRP_RET)):
             return None, ['a call or branch in the run']
