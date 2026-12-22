@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:24:35Z",
+  "released": "2026-12-22 04:57:19Z",
+  "reason": "right length, about 50 bytes differ: load order and registers of the min/max block at +0x37..+0x90 (NOTES.md)",
+  "compiles": 1277,
+  "distance": 1002,
+  "last_problem": "sub_000000014101E3F0: ours is 206 bytes, the original is 192",
+  "best": true
+ }
+]
