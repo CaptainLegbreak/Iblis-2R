@@ -144917,6 +144917,62 @@
 "0x000000014132E560"
 ]
 },
+"Object_141333660": {
+"nCapacity": [
+120,
+8,
+"long long nCapacity;",
+"0x0000000141333660"
+],
+"pBuffer": [
+104,
+8,
+"void* pBuffer;",
+"0x0000000141333660"
+],
+"pOwner": [
+32,
+8,
+"Owner_141394690* pOwner;",
+"0x0000000141333660"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000141333660"
+],
+"pVtbl08": [
+8,
+8,
+"const void* pVtbl08;",
+"0x0000000141333660"
+],
+"pVtbl28": [
+40,
+8,
+"const void* pVtbl28;",
+"0x0000000141333660"
+],
+"tMap80": [
+128,
+40,
+"char tMap80[0xA8 - 0x80];",
+"0x0000000141333660"
+],
+"tMemberA8": [
+168,
+1,
+"char tMemberA8[1];",
+"0x0000000141333660"
+],
+"tTable38": [
+56,
+48,
+"char tTable38[0x68 - 0x38];",
+"0x0000000141333660"
+]
+},
 "Object_1413353E0": {
 "pVtbl": [
 0,
@@ -145491,6 +145547,26 @@
 24,
 "Buffer_141387F80 tSecond;",
 "0x0000000141387F80"
+]
+},
+"Object_141388820": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000141388820"
+],
+"tFirst": [
+16,
+16,
+"SharedPtr_141388820 tFirst;",
+"0x0000000141388820"
+],
+"tSecond": [
+32,
+16,
+"SharedPtr_141388820 tSecond;",
+"0x0000000141388820"
 ]
 },
 "Object_14138C620": {
@@ -175175,6 +175251,20 @@
 "0x000000014093E8D0"
 ]
 },
+"RefStorage_1405C87F0": {
+"pValue": [
+8,
+8,
+"Value_1405C87F0* pValue;",
+"0x00000001405C87F0"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001405C87F0"
+]
+},
 "RefString_1400363A0": {
 "aText": [
 24,
@@ -196263,6 +196353,20 @@
 "0x00000001405C6820"
 ]
 },
+"Storage_1405C87F0": {
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001405C87F0"
+],
+"tValue": [
+8,
+16,
+"Value_1405C87F0 tValue;",
+"0x00000001405C87F0"
+]
+},
 "Storage_1405CC590": {
 "pFunctor": [
 8,
@@ -200817,6 +200921,26 @@
 8,
 "void* pfManager;",
 "0x00000001406FD0E0"
+]
+},
+"Storage_1406FD2B0": {
+"nValue": [
+8,
+8,
+"unsigned long long nValue;",
+"0x00000001406FD2B0"
+],
+"pFunctor": [
+8,
+8,
+"void* pFunctor;",
+"0x00000001406FD2B0"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001406FD2B0"
 ]
 },
 "Storage_1406FD610": {

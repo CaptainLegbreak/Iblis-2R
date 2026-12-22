@@ -10502,6 +10502,7 @@ struct Object_14131B700;
 struct Object_14132B3B0;
 struct Object_14132DFA0;
 struct Object_14132E560;
+struct Object_141333660;
 struct Object_1413353E0;
 struct Object_141335490;
 struct Object_14133F6A0;
@@ -10529,6 +10530,7 @@ struct Object_141384C30;
 struct Object_141384CB0;
 struct Object_141387170;
 struct Object_141387F80;
+struct Object_141388820;
 struct Object_14138C620;
 struct Object_14138CFE0;
 struct Object_1413921A0;
@@ -12626,6 +12628,7 @@ struct RefPtr_000000014057B250;
 struct RefPtr_0000000140843490;
 struct RefPtr_14093E8D0;
 struct RefPtr_140FB5690;
+struct RefStorage_1405C87F0;
 struct RefString_1400363A0;
 struct RefString_140036520;
 struct RefString_1400366A0;
@@ -13189,6 +13192,7 @@ struct SharedPtr_1409A88F0;
 struct SharedPtr_140C06990;
 struct SharedPtr_140D57B70;
 struct SharedPtr_14137C150;
+struct SharedPtr_141388820;
 struct SharedPtr_1413A58A0;
 struct SharedPtr_1413B3870;
 struct SharedPtr_1413B3920;
@@ -14052,6 +14056,7 @@ struct Storage_1405C6580;
 struct Storage_1405C6660;
 struct Storage_1405C6740;
 struct Storage_1405C6820;
+struct Storage_1405C87F0;
 struct Storage_1405CC590;
 struct Storage_1405CC670;
 struct Storage_1405CC750;
@@ -14377,6 +14382,7 @@ struct Storage_140641A80;
 struct Storage_1406FCAB0;
 struct Storage_1406FCB90;
 struct Storage_1406FD0E0;
+struct Storage_1406FD2B0;
 struct Storage_1406FD610;
 struct Storage_1406FD7A0;
 struct Storage_1406FF1E0;
@@ -15796,6 +15802,7 @@ struct Value_14016E920;
 struct Value_14021BED0;
 struct Value_1404CD150;
 struct Value_14057C560;
+struct Value_1405C87F0;
 struct Value_1406DBD70;
 struct Value_1406DBE90;
 struct Value_140920E40;
@@ -89193,6 +89200,22 @@ struct Object_14132E560
     WideText_14132E560 tWide;                        // +0x40  0x000000014132E560
 };
 
+struct Object_141333660
+{
+    const void* pVtbl;                               // +0x00  0x0000000141333660
+    const void* pVtbl08;                             // +0x08  0x0000000141333660
+    char _unk0x10[0x10];
+    Owner_141394690* pOwner;                         // +0x20  0x0000000141333660
+    const void* pVtbl28;                             // +0x28  0x0000000141333660
+    char _unk0x30[0x8];
+    char tTable38[0x68 - 0x38];                      // +0x38  0x0000000141333660
+    void* pBuffer;                                   // +0x68  0x0000000141333660
+    char _unk0x70[0x8];
+    long long nCapacity;                             // +0x78  0x0000000141333660
+    char tMap80[0xA8 - 0x80];                        // +0x80  0x0000000141333660
+    char tMemberA8[1];                               // +0xA8  0x0000000141333660
+};
+
 struct Object_1413353E0
 {
     const void* pVtbl;                               // +0x00  0x00000001413353E0
@@ -89467,6 +89490,19 @@ struct Object_141387F80
     Buffer_141387F80 tFirst;                         // +0x10  0x0000000141387F80
     char _unk0x28[0x10];
     Buffer_141387F80 tSecond;                        // +0x38  0x0000000141387F80
+};
+
+struct SharedPtr_141388820
+{
+    char _unk0x00[0x10];                           // size only, from 0x0000000141388820
+};
+
+struct Object_141388820
+{
+    const void* pVtbl;                               // +0x00  0x0000000141388820
+    char _unk0x08[0x8];
+    SharedPtr_141388820 tFirst;                      // +0x10  0x0000000141388820
+    SharedPtr_141388820 tSecond;                     // +0x20  0x0000000141388820
 };
 
 struct String_14138C620
@@ -103729,6 +103765,12 @@ struct RefPtr_14093E8D0
     RefObject_00000001415BA1D0* p;                   // +0x00  0x000000014093E8D0
 };
 
+struct RefStorage_1405C87F0
+{
+    void* pfManager;                                 // +0x00  0x00000001405C87F0
+    Value_1405C87F0* pValue;                         // +0x08  0x00000001405C87F0
+};
+
 struct RefString_1400363A0
 {
     long nRefs;                                      // +0x00  0x00000001400363A0
@@ -112522,6 +112564,17 @@ struct Storage_1405C6820
     void* pFunctor;                                  // +0x08  0x00000001405C6820
 };
 
+struct Value_1405C87F0
+{
+    char _unk0x00[0x10];                           // size only, from 0x00000001405C87F0
+};
+
+struct Storage_1405C87F0
+{
+    void* pfManager;                                 // +0x00  0x00000001405C87F0
+    Value_1405C87F0 tValue;                          // +0x08  0x00000001405C87F0
+};
+
 struct Storage_1405CC590
 {
     void* pfManager;                                 // +0x00  0x00000001405CC590
@@ -114473,6 +114526,16 @@ struct Storage_1406FD0E0
     {
         int nValue;                                  // +0x08  0x00000001406FD0E0
         void* pFunctor;                              // +0x08  0x00000001406FD0E0
+    };
+};
+
+struct Storage_1406FD2B0
+{
+    void* pfManager;                                 // +0x00  0x00000001406FD2B0
+    union
+    {
+        unsigned long long nValue;                   // +0x08  0x00000001406FD2B0
+        void* pFunctor;                              // +0x08  0x00000001406FD2B0
     };
 };
 
