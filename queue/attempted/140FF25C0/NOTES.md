@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-17 08:53:51
-
-Guarded documented original image; recovered pages excluded. Six bounded probes. Actual eight-argument callback and every guard/field/address after dimension product exact. Straight dimension product163B; parenthesization inert. Selected readonly x snapshot forces actual separate load; staging w*z, then x, then y produces167B/25 differing bytes only product/x register roles: source partial-productR8D and xEAX, native partial-productEAX and xR8D, resultR8D common. Intrinsic/ordinary readonly load views and commuted final multiply inert; no broad arithmetic grammar repeated. Current source retains observed single x read and all wrapping32-bit product semantics, mask, matrix/region pointers and callback result. No artificial padding/extra formal or guessed vendor identity.
