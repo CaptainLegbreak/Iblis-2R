@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413C1180",
+ "target": "sub_00000001413C1180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, SecondLogMessage_ProtoMerge::SecondLogMessage_ProtoMerge, SecondLogMessage_ProtoMerge::~SecondLogMessage_ProtoMerge, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Object1_1413C1180::Object1_1413C1180, Object1_1413C1180::operator new, Object_1413C1E10::operator new, Object2_1413C1180::Object2_1413C1180, Object2_1413C1180::operator new, Object3_1413C1180::Object3_1413C1180, Object3_1413C1180::operator new, Object4_1413C1180::Object4_1413C1180, Object4_1413C1180::operator new, Object5_1413C1180::Object5_1413C1180, Object5_1413C1180::operator new, Object6_1413C1180::Object6_1413C1180, Object6_1413C1180::operator new, ?6$0FA, ?6$0FC, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x00000001413C1180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2cd7649d6c7b9bc1500c1226da97caddefca22d0056819996d881699de79d51c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:54:46",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 8,
+ "history": []
+}
