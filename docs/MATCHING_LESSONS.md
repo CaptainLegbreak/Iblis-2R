@@ -1971,6 +1971,15 @@ converting constructor and a user-written copy constructor, returned by value fr
 0x140539BB0 and 0x140069FB0 walk a bucket's chain, and their first parameter is never read. Pass the bucket index there: the image then has the index
 in rcx (`lea rcx,[rbx-1]; and rcx,rax`). Where the image has it in rdx, pass null.
 
+### A member's address kept in one register, `lea rbp,[rax+160B8h]`, where ours folds the offset into every use (0x14094EA00)
+
+The original converted a pointer the linker knew to be non-null. Write the conversion with its null test and tell the compiler:
+`Instance* p = Get(); __assume(p != nullptr); return p ? &p->tTable : nullptr;`. The test disappears, the address stays a value of its own.
+References, handle structs, integer arithmetic and local copies all fold back. A cast from derived to base has the same hidden test.
+
+From the same function: a value read before a callee and used after it (the key's text in r14) needs both callees `__declspec(noalias)` and a local
+copy; and `compare_exchange(nExpected, 3)` with the constant 3, not with the variable just compared to 3: the variable costs a home slot.
+
 ### Job objects and small stores (0x1408BCDB0)
 
 A job that copies its task: set the flag through the job pointer, move the task into a local, then hand it to the callable, all in a member of the
