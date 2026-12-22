@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:24:19Z",
+  "released": "2026-12-22 18:49:00Z",
+  "reason": "same size, 26 bytes: three moves of the second point stand before the zero stores in the original; tried statement orders, union/struct, C++14/17",
+  "compiles": 1,
+  "distance": 26,
+  "last_problem": "sub_0000000140621440: 26 byte(s) differ, first at +0x100: ours 41 20 0f 11 41 30 0f 11 / original 5f 60 0f 29 5c 24 30 f3",
+  "best": true
+ }
+]

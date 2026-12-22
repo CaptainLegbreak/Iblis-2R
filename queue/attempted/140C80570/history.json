@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:24:19Z",
+  "released": "2026-12-22 18:49:00Z",
+  "reason": "equal but for the home slots: with a /GS cookie our build keeps the parameters' slots, the original saves rbx and rsi there; tried parameter types and helper forms",
+  "compiles": 4,
+  "distance": 1007,
+  "last_problem": "sub_0000000140C80570: ours is 291 bytes, the original is 301",
+  "best": true
+ }
+]

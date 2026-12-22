@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:24:19Z",
+  "released": "2026-12-22 18:49:00Z",
+  "reason": "equal bytes; waits for the review of the dropped argument 0 of 0x1404E3DE0 (proposal in docs/notes/claude.md)",
+  "compiles": 4,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): JsonValue::IsString, JsonValue::GetBool, It::It, It::It, It::It, It::operator!=, It::operator->, Find, MemberEnd, Text_1404E3DE0::~Text_1404E3DE0, GetBool, ReadText",
+  "best": true
+ }
+]
