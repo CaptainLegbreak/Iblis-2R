@@ -51,5 +51,15 @@
   "compiles": 5,
   "distance": 6,
   "last_problem": "sub_00000001412167E0: 6 byte(s) differ, first at +0xf9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:55:04Z",
+  "released": "2026-12-22 03:55:26Z",
+  "reason": "protoc-form draft: sub_00000001412167E0: 6 byte(s) differ, first at +0xf9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48",
+  "compiles": 8,
+  "distance": 6,
+  "last_problem": "sub_00000001412167E0: 6 byte(s) differ, first at +0xf9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48"
  }
 ]

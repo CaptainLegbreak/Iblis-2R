@@ -22,3 +22,8 @@ First problem: Message_1412167E0::MergePartialFromCodedStream: ours is 407 bytes
 
 Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
 First problem: sub_00000001412167E0: 6 byte(s) differ, first at +0xf9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48
+
+## 2r-8osc (claude), 2026-12-22 03:55:26Z
+
+Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
+First problem: sub_00000001412167E0: 6 byte(s) differ, first at +0xf9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48
