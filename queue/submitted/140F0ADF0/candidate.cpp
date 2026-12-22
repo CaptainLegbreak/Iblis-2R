@@ -13,6 +13,7 @@ struct Element_140F0ADF0
 };
 
 void sub_0000000140EE3750(Element_140F0ADF0* pElement);   // 0x0000000140EE3750
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Object_140F0ADF0
 {
@@ -28,8 +29,9 @@ struct Object_140F0ADF0
 void sub_0000000140F0ADF0(Object_140F0ADF0* pThis)
 {
     Element_140F0ADF0* pFirst = reinterpret_cast<Element_140F0ADF0*>((reinterpret_cast<unsigned long long>(pThis->aStorage) + 7) & ~7ull);
+    auto& vRef = pThis->aSlots;
     for (int i = 0; i < 7; ++i)
-        pThis->aSlots[i].nCount = 0;
+        vRef[i].nCount = 0;
     Element_140F0ADF0* pLast = pFirst + 16;
     for (Element_140F0ADF0* pElement = pFirst; pElement != pLast; ++pElement)
         sub_0000000140EE3750(pElement);

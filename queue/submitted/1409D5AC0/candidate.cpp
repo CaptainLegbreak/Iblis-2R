@@ -37,25 +37,26 @@ struct Decoder_00000001409D5AC0
 void sub_00000001409D5AC0(Decoder_00000001409D5AC0* pThis)
 {
     IMemory_00000001409D5AC0* pMemory = pThis->pMemory;
-    if (pThis->tCurrent.pBufferA)
-        pMemory->pfnFree(pMemory, pThis->tCurrent.pBufferA);
-    pThis->tCurrent.pBufferA = nullptr;
-    if (pThis->tCurrent.pBufferB)
-        pMemory->pfnFree(pMemory, pThis->tCurrent.pBufferB);
-    pThis->tCurrent.pBufferB = nullptr;
-    if (pThis->tCurrent.pBufferC)
-        pMemory->pfnFree(pMemory, pThis->tCurrent.pBufferC);
-    pThis->tCurrent.pBufferC = nullptr;
-    if (pThis->tCurrent.pBufferD)
-        pMemory->pfnFree(pMemory, pThis->tCurrent.pBufferD);
-    pThis->tCurrent.pBufferD = nullptr;
-    if (pThis->tCurrent.pBufferE)
-        pMemory->pfnFree(pMemory, pThis->tCurrent.pBufferE);
-    pThis->tCurrent.pBufferE = nullptr;
-    pThis->tCurrent.nUsed = 0;
+    auto& tSub = pThis->tCurrent;
+    if (tSub.pBufferA)
+        pMemory->pfnFree(pMemory, tSub.pBufferA);
+    tSub.pBufferA = nullptr;
+    if (tSub.pBufferB)
+        pMemory->pfnFree(pMemory, tSub.pBufferB);
+    tSub.pBufferB = nullptr;
+    if (tSub.pBufferC)
+        pMemory->pfnFree(pMemory, tSub.pBufferC);
+    tSub.pBufferC = nullptr;
+    if (tSub.pBufferD)
+        pMemory->pfnFree(pMemory, tSub.pBufferD);
+    tSub.pBufferD = nullptr;
+    if (tSub.pBufferE)
+        pMemory->pfnFree(pMemory, tSub.pBufferE);
+    tSub.pBufferE = nullptr;
+    tSub.nUsed = 0;
     pThis->nPosition = 0;
     pThis->nErrors = 0;
-    pThis->tCurrent.nCount = 0;
-    pThis->tCurrent.nPending = 0;
-    pThis->tSaved = pThis->tCurrent;
+    tSub.nCount = 0;
+    tSub.nPending = 0;
+    pThis->tSaved = tSub;
 }

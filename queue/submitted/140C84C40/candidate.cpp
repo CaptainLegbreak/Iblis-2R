@@ -14,8 +14,11 @@ struct sub_0000000140C84C40_Message
 };
 
 char* sub_0000000140C84210();                                       // 0x0000000140C84210
+// iblis: differs this unit's own view of the types; same registers and sizes
 void* sub_0000000140069A60(void* pObject);                          // 0x0000000140069A60
+// iblis: differs this unit's own view of the types; same registers and sizes
 sub_0000000140C84C40_Message* sub_00000001407133C0(void* pOwner);   // 0x00000001407133C0
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct sub_0000000140C84C40_Time
 {
@@ -38,7 +41,8 @@ inline sub_0000000140C84C40_Time sub_0000000140C84C40_Now()
 void sub_0000000140C84C40(sub_0000000140C84C40_Time* pStart)
 {
     sub_0000000140C84C40_Time now = sub_0000000140C84C40_Now();
-    __int64 nElapsedMs = (__int64)(now.nNanoseconds - pStart->nNanoseconds) / 1000000;
+    auto& vRef = now.nNanoseconds;
+    __int64 nElapsedMs = (__int64)(vRef - pStart->nNanoseconds) / 1000000;
     sub_0000000140C84C40_Message* pMessage = sub_00000001407133C0(sub_0000000140069A60(sub_0000000140C84210() + 0x270));
     pMessage->nHasBits |= 2;
     pMessage->nElapsedMs = nElapsedMs;

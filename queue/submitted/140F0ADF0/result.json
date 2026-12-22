@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F0ADF0",
+ "target": "sub_0000000140F0ADF0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F0ADF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c093a3cb0f54be4a812fc85fdfdb059f4c9abaa5b87d7a23de85fd6f873563ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:57:52",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 13:58:51",
+   "released": "2026-12-13 14:02:25",
+   "reason": "instruction scheduling only (same bytes, different order); logic settled, see NOTES",
+   "compiles": 3,
+   "distance": 22,
+   "last_problem": "sub_0000000140F0ADF0: 22 byte(s) differ, first at +0x1a: ours 89 71 10 48 83 e3 f8 89 / original 48 83 e3 f8 89 71 10 48",
+   "best": true
+  }
+ ]
+}

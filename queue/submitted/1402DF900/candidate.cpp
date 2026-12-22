@@ -104,10 +104,11 @@ InsertResult_1402DF900 HashSet_1402DF900::sub_00000001402DF900(const Entry_1402D
     Node_1402DF900* pNode = (Node_1402DF900*)pfnAlloc(pAllocator, sizeof(Node_1402DF900), 0x10);
     pNode->pNext = nullptr;
     pNode->nKey = tEntry.nKey;
-    pNode->tValue.n0 = tEntry.tValue.n0;
-    pNode->tValue.n4 = tEntry.tValue.n4;
-    pNode->tValue.n6 = tEntry.tValue.n6;
-    pNode->tValue.n8 = tEntry.tValue.n8;
+    auto& tSub = pNode->tValue;
+    tSub.n0 = tEntry.tValue.n0;
+    tSub.n4 = tEntry.tValue.n4;
+    tSub.n6 = tEntry.tValue.n6;
+    tSub.n8 = tEntry.tValue.n8;
     *ppSlot = (UIntHashNode_14008B260*)pNode;
     ++nSize;
     if (static_cast<float>(nSize) / static_cast<float>(nBucketCount) > fMaxLoadFactor)

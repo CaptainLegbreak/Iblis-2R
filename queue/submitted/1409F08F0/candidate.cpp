@@ -31,8 +31,8 @@ struct Pool_1409F08F0
 int sub_00000001409F08F0(Pool_1409F08F0* pPool, Memory_1409F08F0* pMemory, char* pStart, char* pLimit)
 {
     Block_1409F08F0* pBlock = (Block_1409F08F0*)pMemory->pfnAlloc(pMemory, 0x20);
-    if (!pBlock)
-        return 0x40;
+    if (pBlock)
+    {
     pBlock->nKind = 2;
     pBlock->pStart = pStart;
     pBlock->pCursor = pStart;
@@ -42,4 +42,6 @@ int sub_00000001409F08F0(Pool_1409F08F0* pPool, Memory_1409F08F0* pMemory, char*
     pPool->pBlock = pBlock;
     pPool->pMemory = pMemory;
     return 0;
+    }
+    return 0x40;
 }

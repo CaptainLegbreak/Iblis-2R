@@ -48,7 +48,8 @@ void sub_0000000140BC8180(void* pList, char* pObject)
         Relink(pLink, pHead);
         return;
     }
-    ListLink_140BC8180* pFirst = pHead->pNext == pHead ? nullptr : pHead->pNext;
+    auto vVal = pHead->pNext;
+    ListLink_140BC8180* pFirst = vVal == pHead ? nullptr : vVal;
     if (pFirst && pLink != pFirst && pLink->nPriority < pFirst->nPriority)
     {
         Relink(pLink, pHead);
