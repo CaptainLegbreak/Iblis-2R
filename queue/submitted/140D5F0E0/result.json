@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D5F0E0",
+ "target": "Map_140D5F0E0::Erase",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_140D5F0E0::~SharedPtr_140D5F0E0, Node_140D5F0E0::~Node_140D5F0E0, ??_GNode_140D5F0E0@@QEAAPEAXI@Z, Iterator_140D5F0E0::operator++, Map_140D5F0E0::End"
+ ],
+ "functions_verified": [
+  "0x0000000140D5F0E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8a520bd8c2006b300ed1fceb68724b99267559cdb2061648d4de8f1ac4caa400",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:06:43",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
