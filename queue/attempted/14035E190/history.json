@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:36:27Z",
+  "released": "2026-12-22 12:52:54Z",
+  "reason": "equal but for the unread argument 3 (r9) of 0x14035D020: our compiler sets it at each call and orders the other setups around it",
+  "compiles": 19,
+  "distance": 1012,
+  "last_problem": "sub_000000014035E190: ours is 360 bytes, the original is 348",
+  "best": true
+ }
+]
