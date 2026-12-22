@@ -22,7 +22,7 @@ void* sub_000000014119A030(void* pMessage);   // 0x000000014119A030
 struct Msg_1411ADED0;
 bool sub_00000001411ADED0(::google::protobuf::io::CodedInputStream* input, Msg_1411ADED0* value);   // 0x00000001411ADED0
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-void* sub_00000001411A68D0(void* pMessage);   // 0x00000001411A68D0
+void* Object_1411A68D0(void* pMessage);   // 0x00000001411A68D0
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
 struct Msg_1411ADFF0;
 bool sub_00000001411ADFF0(::google::protobuf::io::CodedInputStream* input, Msg_1411ADFF0* value);   // 0x00000001411ADFF0
@@ -52,7 +52,7 @@ struct Message_1411AA2A0
       set_has_field4();
       if (field4_ == NULL) {
         void* pMemory = GetAllocator()->Allocate(0x60, 16);
-        field4_ = pMemory == NULL ? NULL : static_cast<Msg_1411ADED0*>(sub_00000001411A68D0(pMemory));
+        field4_ = pMemory == NULL ? NULL : static_cast<Msg_1411ADED0*>(Object_1411A68D0(pMemory));
       }
       return field4_;
     }

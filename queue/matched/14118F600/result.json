@@ -33,5 +33,17 @@
   }
  ],
  "verifier": "legbreak",
- "verified": "2026-12-19 14:52:06"
+ "verified": "2026-12-19 14:52:06",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:35:00Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

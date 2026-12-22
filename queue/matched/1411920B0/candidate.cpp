@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,41 +260,41 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_types_2eproto();   // 0x0000000141192A20
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F664E0;   // 0x0000000141F664E0
+extern void* RichPresenceLocalizationKey_descriptor_;   // 0x0000000141F664E0
 extern void* g_0000000141E0F958;   // 0x0000000141E0F958
 extern const int g_00000001417CBBE8[];   // 0x00000001417CBBE8
-extern void* g_0000000141F66510;   // 0x0000000141F66510
-extern void* g_0000000141F664E8;   // 0x0000000141F664E8
+extern void* RichPresenceLocalizationKey_reflection_;   // 0x0000000141F66510
+extern void* FieldKey_descriptor_;   // 0x0000000141F664E8
 extern void* g_0000000141E0F960;   // 0x0000000141E0F960
 extern const int g_00000001417CC900[];   // 0x00000001417CC900
-extern void* g_0000000141F66528;   // 0x0000000141F66528
-extern void* g_0000000141F664D8;   // 0x0000000141F664D8
+extern void* FieldKey_reflection_;   // 0x0000000141F66528
+extern void* Field_descriptor_;   // 0x0000000141F664D8
 struct Message_141E0F978
 {
     static void* default_instance_;   // 0x0000000141E0F978
 };
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* g_0000000141F66518;   // 0x0000000141F66518
-extern void* g_0000000141F664C8;   // 0x0000000141F664C8
+extern void* Field_reflection_;   // 0x0000000141F66518
+extern void* FieldOperation_descriptor_;   // 0x0000000141F664C8
 struct Owner_194F40;
 struct Message_141E0F948
 {
     static Owner_194F40* default_instance_;   // 0x0000000141E0F948
 };
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
-extern void* g_0000000141F66520;   // 0x0000000141F66520
-extern void* g_0000000141F664D0;   // 0x0000000141F664D0
+extern void* FieldOperation_reflection_;   // 0x0000000141F66520
+extern void* PresenceState_descriptor_;   // 0x0000000141F664D0
 struct Message141195680;
 struct Message_141E0F950
 {
     static Message141195680* default_instance_;   // 0x0000000141E0F950
 };
 extern const int g_000000014174A138_3[];   // 0x000000014174A138
-extern void* g_0000000141F66508;   // 0x0000000141F66508
-extern void* g_0000000141F664F8;   // 0x0000000141F664F8
-extern void* g_0000000141F66500;   // 0x0000000141F66500
+extern void* PresenceState_reflection_;   // 0x0000000141F66508
+extern void* ChannelState_descriptor_;   // 0x0000000141F664F8
+extern void* ChannelState_reflection_;   // 0x0000000141F66500
 struct Message141195EF0;
-extern Message141195EF0* g_0000000141E0F970;   // 0x0000000141E0F970
+extern Message141195EF0* ChannelState_default_instance_;   // 0x0000000141E0F970
 extern const int g_000000014176F9E0[];   // 0x000000014176F9E0
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
@@ -305,38 +305,38 @@ void sub_00000001411920B0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/presence_types.proto"));
 #line 59 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\presence_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F664E0 = (void*)file->message_type(0);
+    RichPresenceLocalizationKey_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F664E0, (Message_140712050* const&)g_0000000141E0F958, (const int*)g_00000001417CBBE8, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)RichPresenceLocalizationKey_descriptor_, (Message_140712050* const&)g_0000000141E0F958, (const int*)g_00000001417CBBE8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F66510 = pReflection1;
-    g_0000000141F664E8 = pDescriptor1;
+    RichPresenceLocalizationKey_reflection_ = pReflection1;
+    FieldKey_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F664E8, (Message_140712050* const&)g_0000000141E0F960, (const int*)g_00000001417CC900, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)FieldKey_descriptor_, (Message_140712050* const&)g_0000000141E0F960, (const int*)g_00000001417CC900, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F66528 = pReflection3;
-    g_0000000141F664D8 = pDescriptor3;
+    FieldKey_reflection_ = pReflection3;
+    Field_descriptor_ = pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F664D8, (Message_140712050* const&)Message_141E0F978::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)Field_descriptor_, (Message_140712050* const&)Message_141E0F978::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor5 = (void*)file->message_type(3);
-    g_0000000141F66518 = pReflection5;
-    g_0000000141F664C8 = pDescriptor5;
+    Field_reflection_ = pReflection5;
+    FieldOperation_descriptor_ = pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F664C8, (Message_140712050* const&)Message_141E0F948::default_instance_, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)FieldOperation_descriptor_, (Message_140712050* const&)Message_141E0F948::default_instance_, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor7 = (void*)file->message_type(4);
-    g_0000000141F66520 = pReflection7;
-    g_0000000141F664D0 = pDescriptor7;
+    FieldOperation_reflection_ = pReflection7;
+    PresenceState_descriptor_ = pDescriptor7;
     GeneratedMessageReflection_140712050* pReflection9 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F664D0, (Message_140712050* const&)Message_141E0F950::default_instance_, (const int*)g_000000014174A138_3, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)PresenceState_descriptor_, (Message_140712050* const&)Message_141E0F950::default_instance_, (const int*)g_000000014174A138_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor9 = (void*)file->message_type(5);
-    g_0000000141F66508 = pReflection9;
-    g_0000000141F664F8 = pDescriptor9;
-    g_0000000141F66500 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F664F8, (Message_140712050* const&)g_0000000141E0F970, (const int*)g_000000014176F9E0, 0x10, 0x8, -1,
+    PresenceState_reflection_ = pReflection9;
+    ChannelState_descriptor_ = pDescriptor9;
+    ChannelState_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)ChannelState_descriptor_, (Message_140712050* const&)ChannelState_default_instance_, (const int*)g_000000014176F9E0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
 }

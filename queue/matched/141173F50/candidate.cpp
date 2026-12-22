@@ -283,11 +283,11 @@ static void* g_0000000141E0F898;   // 0x0000000141E0F898
 extern const char g_00000001417CAD18[];   // 0x00000001417CAD18
 static void* g_0000000141E0F828;   // 0x0000000141E0F828
 extern const char g_00000001417CABC8[];   // 0x00000001417CABC8
-static void* g_0000000141E0F8A8;   // 0x0000000141E0F8A8
+static void* ParentalControlInfo_default_instance_;   // 0x0000000141E0F8A8
 extern const char g_00000001417CB0A8[];   // 0x00000001417CB0A8
-static void* g_0000000141E0F890;   // 0x0000000141E0F890
+static void* PlayScheduleRestriction_default_instance_;   // 0x0000000141E0F890
 extern const char g_00000001417CADB0[];   // 0x00000001417CADB0
-static void* g_0000000141E0F910;   // 0x0000000141E0F910
+static void* GameLevelInfo_default_instance_;   // 0x0000000141E0F910
 extern const char g_00000001417CC148[];   // 0x00000001417CC148
 static void* g_0000000141E0F860;   // 0x0000000141E0F860
 extern const char g_00000001417CB010[];   // 0x00000001417CB010
@@ -295,7 +295,7 @@ static void* g_0000000141E0F8C0;   // 0x0000000141E0F8C0
 extern char g_00000001417CAE48[];   // 0x00000001417CAE48
 static void* g_0000000141E0F8A0;   // 0x0000000141E0F8A0
 extern const char g_00000001417CBA20[];   // 0x00000001417CBA20
-static void* g_0000000141E0F830;   // 0x0000000141E0F830
+static void* RAFInfo_default_instance_;   // 0x0000000141E0F830
 extern const char g_00000001417CB790[];   // 0x00000001417CB790
 extern const char g_00000001417D4268[];   // 0x00000001417CB230
 extern const char g_00000001417CB580[];   // 0x00000001417CB580
@@ -311,12 +311,12 @@ extern const char g_00000001417CB8D0[];   // 0x00000001417CB8D0
 extern const char g_00000001417CBD00[];   // 0x00000001417CBD00
 extern const char g_00000001417CB2E0[];   // 0x00000001417CB2E0
 extern const char g_00000001417CB140[];   // 0x00000001417CB140
-static void* g_0000000141E0F838;   // 0x0000000141E0F838
+static void* AuthorizedData_default_instance_;   // 0x0000000141E0F838
 extern const char g_00000001417CAF78[];   // 0x00000001417CAF78
 static void* g_0000000141E0F878;   // 0x0000000141E0F878
 static void* g_0000000141F663B0;   // 0x0000000141F663B0
 extern const char g_00000001417CAA78[];   // 0x00000001417CAA78
-static void* g_0000000141E0F900;   // 0x0000000141E0F900
+static void* IgrAddress_default_instance_;   // 0x0000000141E0F900
 extern const char g_00000001417CB4D0[];   // 0x00000001417CB4D0
 static void* g_0000000141E0F810;   // 0x0000000141E0F810
 extern const char g_00000001417CB6D8[];   // 0x00000001417CB6D8
@@ -1362,15 +1362,15 @@ struct Links7_141173F50
         if (g_0000000141E0F828 == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F828;
-        if (g_0000000141E0F8A8 == nullptr)
+        if (ParentalControlInfo_default_instance_ == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
-        *(void**)((char*)this + 0x28) = (void*)g_0000000141E0F8A8;
+        *(void**)((char*)this + 0x28) = (void*)ParentalControlInfo_default_instance_;
         if (g_0000000141E0F870 == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x78) = (void*)g_0000000141E0F870;
-        if (g_0000000141E0F890 == nullptr)
+        if (PlayScheduleRestriction_default_instance_ == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
-        *(void**)((char*)this + 0x80) = (void*)g_0000000141E0F890;
+        *(void**)((char*)this + 0x80) = (void*)PlayScheduleRestriction_default_instance_;
     }
 };
 
@@ -1393,18 +1393,18 @@ struct Links9_141173F50
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141E0F910 == nullptr)
+        if (GameLevelInfo_default_instance_ == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F910;
+        *(void**)((char*)this + 0x18) = (void*)GameLevelInfo_default_instance_;
         if (g_0000000141E0F860 == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F860;
         if (g_0000000141E0F8A0 == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)g_0000000141E0F8A0;
-        if (g_0000000141E0F830 == nullptr)
+        if (RAFInfo_default_instance_ == nullptr)
             protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
-        *(void**)((char*)this + 0x30) = (void*)g_0000000141E0F830;
+        *(void**)((char*)this + 0x30) = (void*)RAFInfo_default_instance_;
     }
 };
 
@@ -1492,13 +1492,13 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto()
     g_0000000141E0F898 = (void*)new Object13_141173F50;
     Instance_141E0F908::default_instance_ = (Message_14117C750*)new Message_14117C650;
     g_0000000141E0F828 = (void*)new Object15_141173F50;
-    g_0000000141E0F8A8 = (void*)new Object16_141173F50;
-    g_0000000141E0F890 = (void*)new Object17_141173F50;
-    g_0000000141E0F910 = (void*)new Object18_141173F50;
+    ParentalControlInfo_default_instance_ = (void*)new Object16_141173F50;
+    PlayScheduleRestriction_default_instance_ = (void*)new Object17_141173F50;
+    GameLevelInfo_default_instance_ = (void*)new Object18_141173F50;
     g_0000000141E0F860 = (void*)new Object19_141173F50;
     g_0000000141E0F8C0 = (void*)new Object20_141173F50;
     g_0000000141E0F8A0 = (void*)new Object21_141173F50;
-    g_0000000141E0F830 = (void*)new Object22_141173F50;
+    RAFInfo_default_instance_ = (void*)new Object22_141173F50;
     Instance_141E0F880::default_instance_ = (Message_1411831D0*)new Object23_141173F50;
     Instance_141E0F8B0::default_instance_ = (Message_1411841A0*)new Object24_141173F50;
     g_0000000141E0F888 = (void*)new Object25_141173F50;
@@ -1509,10 +1509,10 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto()
     Instance_141E0F920::default_instance_ = (Message*)new Object30_141173F50;
     Instance_141E0F930::default_instance_ = (Message*)new Object31_141173F50;
     Instance_141E0F818::default_instance_ = (Message*)new Object32_141173F50;
-    g_0000000141E0F838 = (void*)new Object33_141173F50;
+    AuthorizedData_default_instance_ = (void*)new Object33_141173F50;
     g_0000000141E0F878 = (void*)new Object34_141173F50;
     g_0000000141F663B0 = (void*)new Object35_141173F50();
-    g_0000000141E0F900 = (void*)new Object36_141173F50;
+    IgrAddress_default_instance_ = (void*)new Object36_141173F50;
     g_0000000141E0F810 = (void*)new Object37_141173F50;
     Instance_141E0F820::default_instance_ = (Object_14118C490*)new Object38_141173F50;
     g_0000000141E0F858 = (void*)new Object39_141173F50;

@@ -120,7 +120,7 @@ struct Default_1411ACBE0
     Field2_1411ACBE0* pField2;
 };
 
-extern Default_1411ACBE0* g_0000000141E0FB88;   // 0x0000000141E0FB88
+extern Default_1411ACBE0* Attribute_default_instance_;   // 0x0000000141E0FB88
 
 unsigned char* sub_00000001411C4B00(int nField, const Field2_1411ACBE0& tMessage, unsigned char* pTarget);   // 0x00000001411C4B00
 
@@ -143,7 +143,7 @@ struct Message_1411ACBE0
         if (nFirstByte & 1)
             pTarget = sub_0000000140713C40(1, pField1, pTarget);
         if (HasBit(1))
-            pTarget = sub_00000001411C4B00(2, pField2 ? *pField2 : *g_0000000141E0FB88->pField2, pTarget);
+            pTarget = sub_00000001411C4B00(2, pField2 ? *pField2 : *Attribute_default_instance_->pField2, pTarget);
         if (tMetadata.HasFields())
             pTarget = tMetadata.Get(pTarget);
         return pTarget;

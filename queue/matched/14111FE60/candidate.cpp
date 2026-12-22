@@ -21,7 +21,7 @@ struct Message_141175800
     int n18;                                // 0x18
     char unk0x1C[0x20 - 0x1C];
 
-    void Assign(const Message_141175800* pFrom);   // 0x0000000141175800
+    void MergeFrom(const Message_141175800* pFrom);   // 0x0000000141175800
 };
 struct Message_1411765B0
 {
@@ -88,7 +88,7 @@ __forceinline void CopyBound_14111FE60(Bound_14111FE60* pTo, const Bound_14111FE
     pValue->nCachedSize = 0;
     pValue->n18 = 0;
     memset(pValue->aHasBits, 0, sizeof(pValue->aHasBits));
-    pValue->Assign(&pFrom->tValue);
+    pValue->MergeFrom(&pFrom->tValue);
     new (&pTo->tSecond) Payload_140C2D9A0(pFrom->tSecond);
     pTo->pTail = pFrom->pTail;
 }

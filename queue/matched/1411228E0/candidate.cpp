@@ -21,7 +21,7 @@ struct Value_141258FC0
     void* p10;                              // 0x10
     void* p18;                              // 0x18
 
-    void Assign(const Value_141258FC0* pFrom);   // 0x0000000141258FC0
+    void MergeFrom(const Value_141258FC0* pFrom);   // 0x0000000141258FC0
 };
 
 struct Bound_1411228E0
@@ -45,7 +45,7 @@ __forceinline void CopyValue_1411228E0(Value_141258FC0* pTo, const Value_141258F
     pTo->p08 = nullptr;
     pTo->p10 = nullptr;
     pTo->p18 = nullptr;
-    pTo->Assign(pFrom);
+    pTo->MergeFrom(pFrom);
 }
 
 __forceinline void CopyBound_1411228E0(Bound_1411228E0* pTo, const Bound_1411228E0* pFrom)

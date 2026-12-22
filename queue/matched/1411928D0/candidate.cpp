@@ -18,36 +18,36 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // The inlined operator delete: installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141E0F958;   // 0x0000000141E0F958
-extern void* g_0000000141F66510;   // 0x0000000141F66510
+extern void* RichPresenceLocalizationKey_reflection_;   // 0x0000000141F66510
 extern void* g_0000000141E0F960;   // 0x0000000141E0F960
-extern void* g_0000000141F66528;   // 0x0000000141F66528
+extern void* FieldKey_reflection_;   // 0x0000000141F66528
 extern void* g_0000000141E0F978;   // 0x0000000141E0F978
 // iblis: differs a plain pointer global here; elsewhere it is the message class's static default_instance_
-extern void* g_0000000141F66518;   // 0x0000000141F66518
+extern void* Field_reflection_;   // 0x0000000141F66518
 extern void* g_0000000141E0F948;   // 0x0000000141E0F948
 // iblis: differs a plain pointer global here; elsewhere it is the message class's static default_instance_
-extern void* g_0000000141F66520;   // 0x0000000141F66520
+extern void* FieldOperation_reflection_;   // 0x0000000141F66520
 extern void* g_0000000141E0F950;   // 0x0000000141E0F950
 // iblis: differs a plain pointer global here; elsewhere it is the message class's static default_instance_
-extern void* g_0000000141F66508;   // 0x0000000141F66508
+extern void* PresenceState_reflection_;   // 0x0000000141F66508
 extern void* g_0000000141E0F970;   // 0x0000000141E0F970
 // iblis: differs a plain pointer global here; elsewhere it is the message class's static default_instance_
-extern void* g_0000000141F66500;   // 0x0000000141F66500
+extern void* ChannelState_reflection_;   // 0x0000000141F66500
 extern void* g_0000000141E0F968;   // 0x0000000141E0F968
 
 // 0x00000001411928D0
@@ -55,28 +55,28 @@ void sub_00000001411928D0()
 {
     if (g_0000000141E0F958)
         ((Deletable_1411928D0*)g_0000000141E0F958)->DeletingDestructor(1);
-    if (g_0000000141F66510)
-        ((Deletable_1411928D0*)g_0000000141F66510)->DeletingDestructor(1);
+    if (RichPresenceLocalizationKey_reflection_)
+        ((Deletable_1411928D0*)RichPresenceLocalizationKey_reflection_)->DeletingDestructor(1);
     if (g_0000000141E0F960)
         ((Deletable_1411928D0*)g_0000000141E0F960)->DeletingDestructor(1);
-    if (g_0000000141F66528)
-        ((Deletable_1411928D0*)g_0000000141F66528)->DeletingDestructor(1);
+    if (FieldKey_reflection_)
+        ((Deletable_1411928D0*)FieldKey_reflection_)->DeletingDestructor(1);
     if (g_0000000141E0F978)
         ((Deletable_1411928D0*)g_0000000141E0F978)->DeletingDestructor(1);
-    if (g_0000000141F66518)
-        ((Deletable_1411928D0*)g_0000000141F66518)->DeletingDestructor(1);
+    if (Field_reflection_)
+        ((Deletable_1411928D0*)Field_reflection_)->DeletingDestructor(1);
     if (g_0000000141E0F948)
         ((Deletable_1411928D0*)g_0000000141E0F948)->DeletingDestructor(1);
-    if (g_0000000141F66520)
-        ((Deletable_1411928D0*)g_0000000141F66520)->DeletingDestructor(1);
+    if (FieldOperation_reflection_)
+        ((Deletable_1411928D0*)FieldOperation_reflection_)->DeletingDestructor(1);
     if (g_0000000141E0F950)
         ((Deletable_1411928D0*)g_0000000141E0F950)->DeletingDestructor(1);
-    if (g_0000000141F66508)
-        ((Deletable_1411928D0*)g_0000000141F66508)->DeletingDestructor(1);
+    if (PresenceState_reflection_)
+        ((Deletable_1411928D0*)PresenceState_reflection_)->DeletingDestructor(1);
     if (g_0000000141E0F970)
         ((Deletable_1411928D0*)g_0000000141E0F970)->DeletingDestructor(1);
-    if (g_0000000141F66500)
-        ((Deletable_1411928D0*)g_0000000141F66500)->DeletingDestructor(1);
+    if (ChannelState_reflection_)
+        ((Deletable_1411928D0*)ChannelState_reflection_)->DeletingDestructor(1);
     {
         IAllocator* pAllocator = GetAllocator();
         if (g_0000000141E0F968)

@@ -23,7 +23,7 @@ struct Msg_14117CC00
         return sub_000000014117CC00(this, input);
     }
 };
-void* sub_000000014117C650(void* pMessage);   // 0x000000014117C650
+void* Message_14117C650(void* pMessage);   // 0x000000014117C650
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
 struct Object_14117EBA0
 {
@@ -95,7 +95,7 @@ struct Message_141185F80
       set_has_field1();
       if (field1_ == NULL) {
         void* pMemory = GetAllocator()->Allocate(0x80, 16);
-        field1_ = pMemory == NULL ? NULL : static_cast<Msg_14117CC00*>(sub_000000014117C650(pMemory));
+        field1_ = pMemory == NULL ? NULL : static_cast<Msg_14117CC00*>(Message_14117C650(pMemory));
       }
       return field1_;
     }

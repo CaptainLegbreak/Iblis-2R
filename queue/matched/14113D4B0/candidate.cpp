@@ -7,7 +7,7 @@ struct Settings_14113D4B0
     virtual void Slot10();
     virtual void Clear();                   // 0x18
 };
-void sub_000000014128A660(Settings_14113D4B0* pThis, const Settings_14113D4B0* pFrom);   // 0x000000014128A660
+void MergeFrom(Settings_14113D4B0* pThis, const Settings_14113D4B0* pFrom);   // 0x000000014128A660
 struct Config_14113D4B0
 {
     char aUnk00[0x18];
@@ -53,7 +53,7 @@ void sub_000000014113D4B0(Owner_14113D4B0* pThis, void* pContext, const Config_1
         if (pFrom != pTarget)
         {
             pTarget->Clear();
-            sub_000000014128A660(pTarget, pFrom);
+            MergeFrom(pTarget, pFrom);
         }
     }
     for (unsigned long long i = 0; i < pThis->nSlots; ++i)

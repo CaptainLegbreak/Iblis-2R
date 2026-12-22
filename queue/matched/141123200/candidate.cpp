@@ -111,7 +111,7 @@ void* sub_0000000140C0FD50(const HashMap_140C0FD50* pMap);   // 0x0000000140C0FD
 struct HashMap_140C0FDC0;
 void* sub_0000000140C0FDC0(const HashMap_140C0FDC0* pMap);   // 0x0000000140C0FDC0
 
-void sub_0000000141124440();   // 0x0000000141124440
+void Start();   // 0x0000000141124440
 void sub_00000001411247B0();   // 0x00000001411247B0
 void sub_0000000141124B10();   // 0x0000000141124B10
 
@@ -162,7 +162,7 @@ void Session_141123200::Subscribe()
 {
     void* pFirst = sub_0000000140C0FD50((const HashMap_140C0FD50*)pServices);
     {
-        Handler_141123200<Callable_141124440> tCallback(Binder_141123200(&sub_0000000141124440, this));
+        Handler_141123200<Callable_141124440> tCallback(Binder_141123200(&Start, this));
         Payload_141123200 tRemove;
         tRemovers.PushBack(Element_1410F41A0(((Owner_1410EB6D0*)pFirst)->sub_00000001410EB6D0((FunctionStorage*)&tRemove, *(Slot_14008F8C0*)&tCallback)));
     }

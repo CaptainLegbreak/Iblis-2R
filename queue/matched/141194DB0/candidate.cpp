@@ -159,10 +159,10 @@ struct Owner_194F40;
 Value_1410ED3D0* sub_00000001410ED3D0(Owner_1410ED3D0* pThis);   // 0x00000001410ED3D0
 struct SubMerge_1411943E0
 {
-    void sub_00000001411943E0(const void* pFrom);   // 0x00000001411943E0
+    void MergeFrom(const void* pFrom);   // 0x00000001411943E0
 };
 
-extern Owner_194F40* g_0000000141E0F948;   // 0x0000000141E0F948
+extern Owner_194F40* FieldOperation_default_instance_;   // 0x0000000141E0F948
 
 struct Default_141E0F948
 {
@@ -193,7 +193,7 @@ void Message_0000000141194DB0::MergeFrom(const Message_0000000141194DB0& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<SubMerge_1411943E0*>(sub_00000001410ED3D0(reinterpret_cast<Owner_1410ED3D0*>(this)))->sub_00000001411943E0(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E0F948*>(g_0000000141E0F948)->f_18);
+            reinterpret_cast<SubMerge_1411943E0*>(sub_00000001410ED3D0(reinterpret_cast<Owner_1410ED3D0*>(this)))->MergeFrom(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E0F948*>(FieldOperation_default_instance_)->f_18);
         }
         if (from.has_20())
         {

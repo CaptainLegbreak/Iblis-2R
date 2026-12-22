@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -261,23 +261,23 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fattribute_types_2eproto();   // 0x0000000141197300
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F66560;   // 0x0000000141F66560
+extern void* Variant_descriptor_;   // 0x0000000141F66560
 struct Deletable_0000000141197260;
 struct Message_141E0F990
 {
     static Deletable_0000000141197260* default_instance_;   // 0x0000000141E0F990
 };
 extern const int g_00000001417CCE90[];   // 0x00000001417CCE90
-extern void* g_0000000141F66550;   // 0x0000000141F66550
-extern void* g_0000000141F66558;   // 0x0000000141F66558
+extern void* Variant_reflection_;   // 0x0000000141F66550
+extern void* Attribute_descriptor_;   // 0x0000000141F66558
 struct Message_141E0F988
 {
     static Deletable_0000000141197260* default_instance_;   // 0x0000000141E0F988
 };
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* g_0000000141F66540;   // 0x0000000141F66540
-extern void* g_0000000141F66530;   // 0x0000000141F66530
-extern void* g_0000000141F66538;   // 0x0000000141F66538
+extern void* Attribute_reflection_;   // 0x0000000141F66540
+extern void* AttributeFilter_descriptor_;   // 0x0000000141F66530
+extern void* AttributeFilter_reflection_;   // 0x0000000141F66538
 extern Deletable_0000000141197260* g_0000000141E0F980;   // 0x0000000141E0F980
 extern const int g_00000001417CBBF8[];   // 0x00000001417CBBF8
 
@@ -289,24 +289,24 @@ void sub_0000000141196D10()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/attribute_types.proto"));
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\attribute_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F66560 = (void*)file->message_type(0);
+    Variant_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66560, (Message_140712050* const&)Message_141E0F990::default_instance_, (const int*)g_00000001417CCE90, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)Variant_descriptor_, (Message_140712050* const&)Message_141E0F990::default_instance_, (const int*)g_00000001417CCE90, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F66550 = pReflection1;
-    g_0000000141F66558 = pDescriptor1;
+    Variant_reflection_ = pReflection1;
+    Attribute_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66558, (Message_140712050* const&)Message_141E0F988::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)Attribute_descriptor_, (Message_140712050* const&)Message_141E0F988::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F66540 = pReflection3;
-    g_0000000141F66530 = pDescriptor3;
+    Attribute_reflection_ = pReflection3;
+    AttributeFilter_descriptor_ = pDescriptor3;
     void* pMemory = GeneratedMessageReflection_140712050::operator new(sizeof(GeneratedMessageReflection_140712050));
     if (pMemory)
-        g_0000000141F66538 = new (pMemory) GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F66530, (Message_140712050* const&)g_0000000141E0F980, (const int*)g_00000001417CBBF8, 0x10, 0x8, -1,
+        AttributeFilter_reflection_ = new (pMemory) GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)AttributeFilter_descriptor_, (Message_140712050* const&)g_0000000141E0F980, (const int*)g_00000001417CBBF8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     else
-        g_0000000141F66538 = nullptr;
+        AttributeFilter_reflection_ = nullptr;
 }

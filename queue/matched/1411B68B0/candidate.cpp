@@ -706,7 +706,7 @@ static void* g_0000000141E0FAA8;   // 0x0000000141E0FAA8
 static struct Message* g_0000000141E0FB28;   // 0x0000000141E0FB28
 // iblis: differs the unit has several default instances
 static void* g_0000000141E0FB08;   // 0x0000000141E0FB08
-static void* g_0000000141E0FB00;   // 0x0000000141E0FB00
+static void* RefreshSessionKeyRequest_default_instance_;   // 0x0000000141E0FB00
 static void* g_0000000141E0FAF0;   // 0x0000000141E0FAF0
 static struct Message* g_0000000141E0FB40;   // 0x0000000141E0FB40
 // iblis: differs the unit has several default instances
@@ -948,7 +948,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_service_2eproto()
     g_0000000141E0FAA8 = (void*)new Object9_1411B68B0;
     g_0000000141E0FB28 = (Message*)new Object10_1411B68B0;
     g_0000000141E0FB08 = (void*)new Object11_1411B68B0;
-    g_0000000141E0FB00 = (void*)new Object12_1411B68B0;
+    RefreshSessionKeyRequest_default_instance_ = (void*)new Object12_1411B68B0;
     g_0000000141E0FAF0 = (void*)new Object13_1411B68B0;
     g_0000000141E0FB40 = (Message*)new Object14_1411B68B0;
     g_0000000141E0FAF8 = (Message*)new Object15_1411B68B0;

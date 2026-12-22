@@ -55,7 +55,7 @@ struct Owned_141197790
     virtual void Destroy(unsigned int nFlags);
 };
 struct Deletable_0000000141197260;
-extern Deletable_0000000141197260* g_0000000141E0F990;   // 0x0000000141E0F990
+extern Deletable_0000000141197260* Variant_default_instance_;   // 0x0000000141E0F990
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 struct Object_141197730
@@ -80,7 +80,7 @@ Object_141197730::~Object_141197730()
     DestroyString_141197790(p30);
     DestroyString_141197790(p38);
     DestroyString_141197790(p40);
-    if (this != reinterpret_cast<Object_141197730*>(g_0000000141E0F990))
+    if (this != reinterpret_cast<Object_141197730*>(Variant_default_instance_))
     {
         if (p50)
             p50->Destroy(1);

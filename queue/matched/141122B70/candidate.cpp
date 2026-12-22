@@ -22,7 +22,7 @@ struct Message_141175800
     int n18;                                // 0x18
     char unk0x1C[0x20 - 0x1C];
 
-    void Assign(const Message_141175800* pFrom);   // 0x0000000141175800
+    void MergeFrom(const Message_141175800* pFrom);   // 0x0000000141175800
 };
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
@@ -59,7 +59,7 @@ __forceinline void CopyValue_141122B70(Message_141175800* pTo, const Message_141
     pTo->nCachedSize = 0;
     pTo->n18 = 0;
     memset(pTo->aHasBits, 0, sizeof(pTo->aHasBits));
-    pTo->Assign(pFrom);
+    pTo->MergeFrom(pFrom);
 }
 
 __forceinline void CopyBound_141122B70(Bound_141122B70* pTo, const Bound_141122B70* pFrom)

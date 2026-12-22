@@ -13,8 +13,8 @@ struct DefaultAllocator
 };
 
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 
 struct Object_1411712F0
@@ -57,14 +57,14 @@ Object_1411712F0* sub_00000001411712F0(Message_141189CB0* pThis)
     if (pThis->n20 != 1)
     {
         sub_0000000141189DB0(pThis);
-        // non-original: LTCG knew g_0000000141F2E780 does not alias pThis and hoisted the load above n20 = 1.
-        IAllocator* pAlloc = g_0000000141F2E780;
+        // non-original: LTCG knew g_pAllocator does not alias pThis and hoisted the load above n20 = 1.
+        IAllocator* pAlloc = g_pAllocator;
         pThis->n20 = 1;
         if (!pAlloc)
         {
-            g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-            pAlloc = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-            g_0000000141F2E780 = pAlloc;
+            g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+            pAlloc = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+            g_pAllocator = pAlloc;
         }
         pThis->pObj = new (pAlloc->Allocate(0x28, 0x10)) Object_1411712F0;
     }

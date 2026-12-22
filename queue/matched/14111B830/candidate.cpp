@@ -6,7 +6,7 @@ extern void* g_00000001417BF3A0[];   // 0x00000001417BF3A0
 
 struct Value_1410F4EE0
 {
-    void Assign(const Value_1410F4EE0* pOther);   // 0x0000000141175800
+    void MergeFrom(const Value_1410F4EE0* pOther);   // 0x0000000141175800
 
     void** volatile pVtable;   // volatile stands in for the compiler-written vptr store
     void* pData;   // 0x08
@@ -29,7 +29,7 @@ struct Bound_000000014111B830
         tObject.nSize = 0;
         tObject.nCapacity = 0;
         tObject.nFlags = 0;
-        tObject.Assign(&other.tObject);
+        tObject.MergeFrom(&other.tObject);
         pExtra = other.pExtra;
     }
 };

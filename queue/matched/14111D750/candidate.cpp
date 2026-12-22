@@ -6,7 +6,7 @@ extern void* g_00000001417BF430[];   // 0x00000001417BF430
 
 struct Value_14123DDA0
 {
-    void Assign(const Value_14123DDA0* pOther);   // 0x000000014123DDA0
+    void MergeFrom(const Value_14123DDA0* pOther);   // 0x000000014123DDA0
 
     void** pVtable;                         // 0x00
     void* p08;                              // 0x08
@@ -49,7 +49,7 @@ __forceinline void CopyBound_14111D750(Bound_14111D750* pTo, const Bound_14111D7
     pValue->n28 = 0;
     pValue->p10 = nullptr;
     pValue->p30 = nullptr;
-    pValue->Assign(&pFrom->tValue);
+    pValue->MergeFrom(&pFrom->tValue);
 }
 
 // Constructor from the bound values: copies the id, a text, a value, the count and the held value, then sets the final vtable.

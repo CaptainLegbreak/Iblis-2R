@@ -192,7 +192,7 @@ struct RepeatedPtrField_14110CA40
 {
     void MergeFrom(const RepeatedPtrField_14110CA40& other);   // 0x000000014110CA40
 };
-void sub_000000014119BDC0();   // 0x000000014119BDC0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();   // 0x000000014119BDC0
 struct Message_00000001411A4FC0
 {
     void MergeFrom(const Message_00000001411A4FC0& from);   // 0x00000001411A4FC0
@@ -200,7 +200,7 @@ struct Message_00000001411A4FC0
     static const Message_00000001411A4FC0& default_instance()
     {
         if (default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         return *default_instance_;
     }
 };

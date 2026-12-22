@@ -167,10 +167,10 @@ static const char* const s_marker_0000000141193A90 = "Message_0000000141193A90::
 sub_00000001411976D0_Msg* sub_0000000140C0C470(Owner_140C0C470* pOwner);   // 0x0000000140C0C470
 struct SubMerge_141198690
 {
-    void sub_0000000141198690(const void* pFrom);   // 0x0000000141198690
+    void MergeFrom(const void* pFrom);   // 0x0000000141198690
 };
 
-extern void* g_0000000141E0F978;   // 0x0000000141E0F978
+extern void* Field_default_instance_;   // 0x0000000141E0F978
 
 struct Default_141E0F978
 {
@@ -201,11 +201,11 @@ void Message_00000001411943E0::MergeFrom(const Message_00000001411943E0& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<Message_0000000141193A90*>(sub_0000000140C0C3E0(reinterpret_cast<Owner_140C0C3E0*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000141193A90*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E0F978*>(g_0000000141E0F978)->f_18));
+            reinterpret_cast<Message_0000000141193A90*>(sub_0000000140C0C3E0(reinterpret_cast<Owner_140C0C3E0*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000141193A90*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_141E0F978*>(Field_default_instance_)->f_18));
         }
         if (from.has_20())
         {
-            reinterpret_cast<SubMerge_141198690*>(sub_0000000140C0C470(reinterpret_cast<Owner_140C0C470*>(this)))->sub_0000000141198690(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E0F978*>(g_0000000141E0F978)->f_20);
+            reinterpret_cast<SubMerge_141198690*>(sub_0000000140C0C470(reinterpret_cast<Owner_140C0C470*>(this)))->MergeFrom(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E0F978*>(Field_default_instance_)->f_20);
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

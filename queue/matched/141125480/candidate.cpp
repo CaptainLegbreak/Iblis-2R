@@ -11,7 +11,7 @@ struct Message_141125480
     char aFields[0x10];                     // 0x18
 };
 
-void sub_000000014125FA00(Message_141125480* pThis, const Message_141125480* pFrom);   // 0x000000014125FA00
+void MergeFrom(Message_141125480* pThis, const Message_141125480* pFrom);   // 0x000000014125FA00
 
 struct Tail_141125480
 {
@@ -23,7 +23,7 @@ struct Tail_141125480
         tMessage.pVtbl = g_00000001417E88C0;
         tMessage.p08 = 0;
         tMessage.n10 = 0;
-        sub_000000014125FA00(&tMessage, &other.tMessage);
+        MergeFrom(&tMessage, &other.tMessage);
         pExtra = other.pExtra;
     }
 };

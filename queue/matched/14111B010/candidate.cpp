@@ -13,7 +13,7 @@ struct Inner_14111B010
     int n30;                                // 0x30
 };
 
-void sub_00000001412486C0(Inner_14111B010* pDest, const Inner_14111B010* pSrc);   // 0x00000001412486C0
+void MergeFrom(Inner_14111B010* pDest, const Inner_14111B010* pSrc);   // 0x00000001412486C0
 
 struct Callable_14111B010
 {
@@ -36,7 +36,7 @@ Callable_14111B010* sub_000000014111B010(const Callable_14111B010* pThis, Callab
     pInner->n30 = 0;
     pInner->p10 = nullptr;
     pInner->p18 = nullptr;
-    sub_00000001412486C0(pInner, &pThis->tInner);
+    MergeFrom(pInner, &pThis->tInner);
     pWhere->pVtbl = g_00000001417BF730;
     return pWhere;
 }

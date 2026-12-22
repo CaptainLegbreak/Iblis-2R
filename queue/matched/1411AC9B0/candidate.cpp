@@ -22,7 +22,7 @@ struct CodedInput_14122C5C0
 
 typedef CodedInput_14122C5C0 CodedInputStream;
 
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
+const uint8* ReadVarint32FromArray(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
 bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
 int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
 
@@ -96,7 +96,7 @@ static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
     if (BufferSize(input) >= 10 ||
         (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->pCur, &temp);
+        const uint8* end = ReadVarint32FromArray(input->pCur, &temp);
         if (end == nullptr)
             return false;
         *value = (uint32)temp;
@@ -228,7 +228,7 @@ bool sub_0000000140A7CB80(CodedInput_14122C5C0* pInput, ProtoString_1413B9650* p
 bool sub_0000000140A93B50(const char* pData, int nSize);   // 0x0000000140A93B50
 
 struct Message_1411AC9B0;
-ProtoString_1413B9650* sub_0000000141128FE0(Message_1411AC9B0* pThis);   // 0x0000000141128FE0
+ProtoString_1413B9650* mutable_field1(Message_1411AC9B0* pThis);   // 0x0000000141128FE0
 struct Owner_140C302D0;
 struct Message_140C302D0;
 Message_140C302D0* sub_0000000140C302D0(Owner_140C302D0* pThis);   // 0x0000000140C302D0
@@ -263,7 +263,7 @@ inline bool Message_1411AC9B0::MergePartialFromCodedStream(CodedInputStream* inp
         {
             if (tag == 10)
             {
-                DO_(sub_0000000140A7CB80(input, sub_0000000141128FE0(this)));
+                DO_(sub_0000000140A7CB80(input, mutable_field1(this)));
                 DO_(sub_0000000140A93B50(pName->pData, static_cast<int>(pName->nSize)));
             }
             else

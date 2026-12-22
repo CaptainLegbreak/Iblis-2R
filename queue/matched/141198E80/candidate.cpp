@@ -119,14 +119,14 @@ struct Sub_141198E80
     unsigned int nHasBits;      // 0x10
     int nCachedSize;            // 0x14
 
-    unsigned char* Serialize(unsigned char* pTarget) const;   // 0x00000001411981F0
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget) const;   // 0x00000001411981F0
 };
 
 inline unsigned char* WriteMessageToArray(int nField, const Sub_141198E80& tMessage, unsigned char* pTarget)
 {
     *pTarget++ = static_cast<unsigned char>((nField << 3) | 2);
     pTarget = WriteVarint32ToArray(tMessage.nCachedSize, pTarget);
-    return tMessage.Serialize(pTarget);
+    return tMessage.SerializeWithCachedSizesToArray(pTarget);
 }
 
 struct Message_141198E80;
@@ -147,11 +147,11 @@ struct Message_141198E80
         return (nHasBits >> nIndex) & 1;
     }
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x0000000141198E80
-unsigned char* Message_141198E80::Serialize(unsigned char* pTarget)
+unsigned char* Message_141198E80::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_0000000140713C40(1, pString, pTarget);

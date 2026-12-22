@@ -6,7 +6,7 @@ void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFr
 
 struct Value_14111D3D0
 {
-    void Assign(const Value_14111D3D0* pOther);   // 0x000000014123D270
+    void MergeFrom(const Value_14111D3D0* pOther);   // 0x000000014123D270
 
     void** pVtable;
     void* pFirst;
@@ -31,7 +31,7 @@ Callable_14111D3D0* sub_000000014111D3D0(const Callable_14111D3D0* pThis, Callab
     pValue->pVtable = g_00000001417E3F40;
     pValue->pFirst = nullptr;
     pValue->pSecond = nullptr;
-    pValue->Assign(&pThis->tValue);
+    pValue->MergeFrom(&pThis->tValue);
     unsigned long long* pCount = &pWhere->nValue;
     *pCount = 1;
     sub_00000001400781C0(pCount, &pThis->nValue);

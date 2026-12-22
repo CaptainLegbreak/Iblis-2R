@@ -1,7 +1,7 @@
 // Erases one element from an array of 0x68-byte polymorphic elements: moves each later element down one place,
 // destroys what is left at the end and shrinks the count.
 struct Element_141126930;
-void sub_00000001411A0340(Element_141126930* pThis, Element_141126930* pOther);   // 0x00000001411A0340
+void MergeFrom(Element_141126930* pThis, Element_141126930* pOther);   // 0x00000001411A0340
 struct Element_141126930
 {
     virtual ~Element_141126930();
@@ -15,7 +15,7 @@ struct Element_141126930
         if (&tOther != this)
         {
             Clear();
-            sub_00000001411A0340(this, &tOther);
+            MergeFrom(this, &tOther);
         }
         return *this;
     }

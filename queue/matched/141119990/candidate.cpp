@@ -57,10 +57,10 @@ struct Message_00000001411D5680
         f_28 = 0;
         f_48 = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
-        sub_00000001411D5680(from);
+        MergeFrom(from);
     }
 
-    void sub_00000001411D5680(const Message_00000001411D5680& from);   // 0x00000001411D5680
+    void MergeFrom(const Message_00000001411D5680& from);   // 0x00000001411D5680
 };
 
 struct Pair_0000000141119990

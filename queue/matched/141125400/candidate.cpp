@@ -12,7 +12,7 @@ struct Message_141125400
     void* p18;                              // 0x18
 };
 
-void sub_0000000141260FD0(Message_141125400* pThis, const Message_141125400* pFrom);   // 0x0000000141260FD0
+void MergeFrom(Message_141125400* pThis, const Message_141125400* pFrom);   // 0x0000000141260FD0
 void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 
 struct Bound_141125400
@@ -26,7 +26,7 @@ struct Bound_141125400
         tMessage.p08 = 0;
         tMessage.p10 = 0;
         tMessage.p18 = 0;
-        sub_0000000141260FD0(&tMessage, &other.tMessage);
+        MergeFrom(&tMessage, &other.tMessage);
         nValue = 1;
         sub_000000014008F8C0(&nValue, &other.nValue);
     }

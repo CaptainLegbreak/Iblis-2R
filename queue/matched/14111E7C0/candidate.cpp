@@ -26,14 +26,14 @@ struct List_1407245B0
 };
 
 void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
-void sub_000000014110CA40(List_1407245B0* pThis, const List_1407245B0* pOther);   // 0x000000014110CA40
+void MergeFrom(List_1407245B0* pThis, const List_1407245B0* pOther);   // 0x000000014110CA40
 
 inline List_1407245B0& List_1407245B0::operator=(const List_1407245B0& tOther)
 {
     if (&tOther != this)
     {
         sub_00000001407245B0(this);
-        sub_000000014110CA40(this, &tOther);
+        MergeFrom(this, &tOther);
     }
     return *this;
 }

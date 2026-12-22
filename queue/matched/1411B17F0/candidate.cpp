@@ -81,7 +81,7 @@ struct Sub_1411B17F0
         return nCachedSize;
     }
 
-    unsigned char* Serialize(unsigned char* pTarget) const;   // 0x0000000141207B00
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget) const;   // 0x0000000141207B00
 };
 
 struct RepeatedPtrFieldBase
@@ -123,7 +123,7 @@ inline unsigned char* WriteMessageNoVirtualToArray(int nField, const Sub_1411B17
 {
     pTarget = WriteTagToArray(nField, 2, pTarget);
     pTarget = WriteVarint32ToArray(tMessage.GetCachedSize(), pTarget);
-    return tMessage.Serialize(pTarget);
+    return tMessage.SerializeWithCachedSizesToArray(pTarget);
 }
 
 struct Message_1411B17F0
@@ -143,11 +143,11 @@ struct Message_1411B17F0
         return tItems.Get(nIndex);
     }
 
-    unsigned char* Serialize(unsigned char* pTarget);
+    unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x00000001411B17F0
-unsigned char* Message_1411B17F0::Serialize(unsigned char* pTarget)
+unsigned char* Message_1411B17F0::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     for (int i = 0; i < items_size(); i++)
         pTarget = WriteMessageNoVirtualToArray(1, items(i), pTarget);

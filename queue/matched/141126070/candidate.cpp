@@ -34,13 +34,13 @@ struct RepeatedPtrField_140735B70
     int allocated_size_;                    // 0x0C
     int total_size_;                        // 0x10
 
-    void sub_0000000140735B70(const RepeatedPtrField_140735B70& other);   // 0x0000000140735B70
+    void MergeFrom(const RepeatedPtrField_140735B70& other);   // 0x0000000140735B70
     __forceinline void CopyFrom(const RepeatedPtrField_140735B70& other)
     {
         if (this == &other)
             return;
         current_size_ = 0;
-        sub_0000000140735B70(other);
+        MergeFrom(other);
     }
 };
 struct MemberId_141126070
@@ -123,7 +123,7 @@ struct MessageArray_141127440
             pData = nullptr;
         }
     }
-    void sub_0000000141127340(const Member_141126070& tMember);   // 0x0000000141127340
+    void Add(const Member_141126070& tMember);   // 0x0000000141127340
 };
 struct Channel_141126070
 {
@@ -164,7 +164,7 @@ bool Channel_141126070::sub_0000000141126070(const Object_141126070* pMessage, E
         if (pMember)
         {
             pMember->tRoles.CopyFrom(tChange.tRoles);
-            tChanged.sub_0000000141127340(*pMember);
+            tChanged.Add(*pMember);
         }
     }
     if (tChanged.nCount)

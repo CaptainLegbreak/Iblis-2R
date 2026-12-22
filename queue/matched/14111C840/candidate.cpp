@@ -6,7 +6,7 @@ void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFr
 
 struct Value_14111C840
 {
-    void Assign(const Value_14111C840* pOther);   // 0x00000001412412E0
+    void MergeFrom(const Value_14111C840* pOther);   // 0x00000001412412E0
 
     void** pVtable;
     void* p08;
@@ -37,7 +37,7 @@ __forceinline void CopyBound_14111C840(Bound_14111C840* pTo, const Bound_14111C8
     pValue->p10 = nullptr;
     pValue->p18 = nullptr;
     pValue->p20 = nullptr;
-    pValue->Assign(&pFrom->tValue);
+    pValue->MergeFrom(&pFrom->tValue);
     unsigned long long* pCount = &pTo->nValue;
     *pCount = 1;
     sub_00000001400781C0(pCount, &pFrom->nValue);

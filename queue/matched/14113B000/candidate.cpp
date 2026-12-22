@@ -6,7 +6,7 @@ struct Inner_14113B000
     void* aData[12];
 };
 
-void sub_000000014113B180(Inner_14113B000* pTo, const Inner_14113B000* pFrom);   // 0x000000014113B180
+void Entry_14113B180(Inner_14113B000* pTo, const Inner_14113B000* pFrom);   // 0x000000014113B180
 
 struct Callable_14113B000
 {
@@ -23,7 +23,7 @@ Callable_14113B000* sub_000000014113B000(const Callable_14113B000* pThis, Callab
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pContext = pThis->pContext;
     pWhere->nFlags = pThis->nFlags;
-    sub_000000014113B180(&pWhere->tInner, &pThis->tInner);
+    Entry_14113B180(&pWhere->tInner, &pThis->tInner);
     pWhere->pTail = pThis->pTail;
     pWhere->pVtbl = g_00000001417C56F8;
     return pWhere;

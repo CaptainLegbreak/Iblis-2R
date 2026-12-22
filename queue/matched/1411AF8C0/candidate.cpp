@@ -160,11 +160,11 @@ void sub_00000001411AF420(void* p1, void* p2);   // 0x00000001411AF420
 extern const char g_00000001417CFBF0[];   // 0x00000001417CFBF0
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern void* g_0000000141E0FA90;   // 0x0000000141E0FA90
+extern void* GetRanksRequest_default_instance_;   // 0x0000000141E0FA90
 extern const char g_00000001417CFEE8[];   // 0x00000001417CFEE8
 extern void* g_0000000141E0FA48;   // 0x0000000141E0FA48
 extern const char g_00000001417CFDB8[];   // 0x00000001417CFDB8
-extern void* g_0000000141E0FAA0;   // 0x0000000141E0FAA0
+extern void* GetRanksByPositionRequest_default_instance_;   // 0x0000000141E0FAA0
 extern const char g_00000001417D0018[];   // 0x00000001417D0018
 extern void* g_0000000141E0FA60;   // 0x0000000141E0FA60
 extern void* g_00000001417CFC88[];   // 0x00000001417CFC88
@@ -180,7 +180,7 @@ extern void* g_0000000141E0FA80;   // 0x0000000141E0FA80
 extern const char g_00000001417D00B0[];   // 0x00000001417D00B0
 extern void* g_0000000141E0FA70;   // 0x0000000141E0FA70
 extern const char g_00000001417CFA28[];   // 0x00000001417CFA28
-extern void* g_0000000141E0FA50;   // 0x0000000141E0FA50
+extern void* GetRanksByClubIdRequest_default_instance_;   // 0x0000000141E0FA50
 extern const char g_00000001417CFB58[];   // 0x00000001417CFB58
 extern void* g_0000000141E0FA58;   // 0x0000000141E0FA58
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
@@ -506,9 +506,9 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_
     protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417CF010, 2580);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v1/leaderboard_service.proto", (void (*)(void*, void*))&sub_00000001411AF420);
-    g_0000000141E0FA90 = (void*)new Object1_1411AF8C0;
+    GetRanksRequest_default_instance_ = (void*)new Object1_1411AF8C0;
     g_0000000141E0FA48 = (void*)new Object2_1411AF8C0;
-    g_0000000141E0FAA0 = (void*)new Object3_1411AF8C0;
+    GetRanksByPositionRequest_default_instance_ = (void*)new Object3_1411AF8C0;
     g_0000000141E0FA60 = (void*)new Object4_1411AF8C0;
     g_0000000141E0FA98 = (void*)new Object5_1411AF8C0;
     g_0000000141E0FA78 = (void*)new Object6_1411AF8C0;
@@ -516,7 +516,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_
     g_0000000141E0FA68 = (void*)new Object8_1411AF8C0;
     g_0000000141E0FA80 = (void*)new Object9_1411AF8C0;
     g_0000000141E0FA70 = (void*)new Object10_1411AF8C0;
-    g_0000000141E0FA50 = (void*)new Object11_1411AF8C0;
+    GetRanksByClubIdRequest_default_instance_ = (void*)new Object11_1411AF8C0;
     g_0000000141E0FA58 = (void*)new Object12_1411AF8C0;
     sub_0000000140A6C280(&sub_00000001411AF6A0);
 }

@@ -13,7 +13,7 @@ struct Object_00000001410F4E20
 };
 #pragma pack(pop)
 
-void sub_00000001411765B0(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
+void MergeFrom(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
 
 struct Bound_14111DCF0
 {
@@ -41,7 +41,7 @@ __forceinline void CopyBound_14111DCF0(Bound_14111DCF0* pTo, const Bound_14111DC
     pObject->pSecond = 0;
     pObject->pThird = 0;
     pObject->nCount = 0;
-    sub_00000001411765B0(pObject, &pFrom->tObject);
+    MergeFrom(pObject, &pFrom->tObject);
     pTo->pTail = pFrom->pTail;
 }
 
