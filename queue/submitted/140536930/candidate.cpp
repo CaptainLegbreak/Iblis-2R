@@ -39,10 +39,10 @@ struct Vector_140536930
                 nNew = nRequired;
             nCapacity = nNew;
             Entry_140536930* pNew = (Entry_140536930*)sub_0000000140BB4BD0()->Allocate(nNew * sizeof(Entry_140536930), 0x10);
-            Entry_140536930* pOut = pNew;
+            struct { Entry_140536930* v; } pOut = { pNew };
             Entry_140536930* pEnd = pData + nSize;
-            for (Entry_140536930* p = pData; p != pEnd; ++pOut, ++p)
-                new (pOut) Entry_140536930(static_cast<Entry_140536930&&>(*p));
+            for (Entry_140536930* p = pData; p != pEnd; ++pOut.v, ++p)
+                new (pOut.v) Entry_140536930(static_cast<Entry_140536930&&>(*p));
             if (!bNotOwned)
             {
                 void* pMemory = pData;
@@ -57,11 +57,11 @@ struct Vector_140536930
         unsigned long long nIndex = &tValue - pData;
         if (nSize == nCapacity)
             Reserve(nCapacity + 1);
-        Entry_140536930* pTo = pData + nSize;
+        struct { Entry_140536930* v; } pTo = { pData + nSize };
         if (nIndex < nSize)
-            new (pTo) Entry_140536930((*this)[nIndex]);
+            new (pTo.v) Entry_140536930((*this)[nIndex]);
         else
-            new (pTo) Entry_140536930(tValue);
+            new (pTo.v) Entry_140536930(tValue);
         ++nSize;
     }
 };
