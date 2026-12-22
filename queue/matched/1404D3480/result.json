@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404D3480",
+ "target": "Object_1404D3480::sub_00000001404D3480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Pending_1404D3480::Reset, String_1404D3480::String_1404D3480, String_1404D3480::~String_1404D3480, String_000000014005D060::String_000000014005D060, String_000000014005D060::~String_000000014005D060, Lambda_1404D3480::Lambda_1404D3480, Lambda_1404D3480::Lambda_1404D3480, Lambda_1404D3480::~Lambda_1404D3480, CallableBase_1404D3480::CallableBase_1404D3480, Callable_1404D3480::Callable_1404D3480, ?0ULambda_1404D3480"
+ ],
+ "functions_verified": [
+  "0x00000001404D3480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c679fcaa2f38cb12d0cc359772ec0c7b6b548e8dc1e2c26f4ea4fcacbdd2269d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:08:42",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 05:53:26",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:14:36"
+}
