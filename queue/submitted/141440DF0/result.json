@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141440DF0",
+ "target": "sub_0000000141440DF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String60_140C1D7B0::String60_140C1D7B0, String60_140C1D7B0::~String60_140C1D7B0, Result_140C1D7B0::Result_140C1D7B0, Result_140C1D7B0::~Result_140C1D7B0, Handle_141440DF0"
+ ],
+ "functions_verified": [
+  "0x0000000141440DF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2c7790e7b1f7972183d9448fbb88ca6d10e153ce3cf31b1339773c59bd5f103d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:59:44",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:06:25Z",
+   "released": "2026-12-22 05:13:03Z",
+   "reason": "Same shape as matched 140C1D7B0 on the registry singleton (140C062C0()+0x516430), handle+1, GS cookie. 30 bytes off, scheduling only: the image does 'cmp [rcx+0x18],-1' between the buffer-byte store and the pData store; ours after the capacity store. Tried handle in a local before/after the result, inline getter, string ctor store order.",
+   "compiles": 5,
+   "distance": 30,
+   "last_problem": "sub_0000000141440DF0: 30 byte(s) differ, first at +0x44: ours 8d 44 24 50 48 89 44 24 / original 83 79 18 ff 48 8d 44 24",
+   "best": true
+  }
+ ]
+}

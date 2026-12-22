@@ -62,7 +62,8 @@ inline unsigned long long Handle_141440DF0(const Owner_140C1D7B0* pOwner)
 // 0x0000000141440DF0
 bool sub_0000000141440DF0(unsigned long long* pValue)
 {
-    Owner_140C1D7B0* pOwner = reinterpret_cast<Owner_140C1D7B0*>(reinterpret_cast<char*>(sub_0000000140C062C0()) + 0x516430);
+    // non-original: __restrict, gives the original's order of loads and stores
+    Owner_140C1D7B0* __restrict pOwner = reinterpret_cast<Owner_140C1D7B0*>(reinterpret_cast<char*>(sub_0000000140C062C0()) + 0x516430);
     Result_140C1D7B0 tResult;
     bool bFound = sub_0000000140C1D700(pOwner, Handle_141440DF0(pOwner) + 1, &tResult);
     if (bFound)
