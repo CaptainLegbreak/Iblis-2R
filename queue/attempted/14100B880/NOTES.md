@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:35:37Z
-
 # 0x14100B880 — fill a Vec3 array from a strided stream of object ids (run-length by id)
 
 Best source: candidate.cpp (logic written out; 348 vs 324 bytes).
