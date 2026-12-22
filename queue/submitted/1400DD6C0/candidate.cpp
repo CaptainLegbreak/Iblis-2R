@@ -14,9 +14,15 @@ struct Object_1400DD6C0
     unsigned char nFlags;       // 0x128
 };
 
-struct Point_1400DD6C0 { int nX; int nY; };
+struct Coords_1400DD6C0
+{
+    int aValues[3];
 
-void sub_0000000140293F90(Object_1400DD6C0* pObject, unsigned int* pType, unsigned int* pId, Point_1400DD6C0* pCoord);   // 0x0000000140293F90
+    int Get(int nField) const { return aValues[nField]; }
+};
+
+void sub_0000000140293F90(Object_1400DD6C0* pObject, unsigned int* pType, unsigned int* pId, int* pCoord);   // 0x0000000140293F90
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 // 0x00000001400DD6C0
 unsigned int sub_00000001400DD6C0(Object_1400DD6C0* pObject)
@@ -27,12 +33,17 @@ unsigned int sub_00000001400DD6C0(Object_1400DD6C0* pObject)
             return pObject->nId;
         unsigned int nType = pObject->nType;
         unsigned int nId = pObject->nId;
-        Point_1400DD6C0 tCoord;
+        int nCoord;
         if (nType <= 1 && pObject->pPath)
-            tCoord.nX = pObject->nPathCoord;
+            nCoord = pObject->nPathCoord;
         else
-            tCoord.nX = pObject->nCoord;
-        sub_0000000140293F90(pObject, &nType, &nId, &tCoord);
+        {
+            // non-original: read through a copy, which leaves its 16 bytes in the frame; the original's frame holds a fifth argument
+            // that 0x140293F90 never reads and that link-time code generation dropped.
+            Coords_1400DD6C0 tCoords = *reinterpret_cast<Coords_1400DD6C0*>(&pObject->nId);
+            nCoord = tCoords.Get(2);
+        }
+        sub_0000000140293F90(pObject, &nType, &nId, &nCoord);
         return nId;
     }
     return 0xFFFFFFFF;
