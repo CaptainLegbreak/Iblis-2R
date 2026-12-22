@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014003E460",
+ "target": "sub_000000014003E460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Field_14003E460::Field_14003E460, Field_14003E460::Field_14003E460, RuntimeName"
+ ],
+ "functions_verified": [
+  "0x000000014003E460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (451 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6839ece61348e3aa6d6984d29f143a6239d53d0056b090297f71a57fd589d9b7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:47:43",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": []
+}
