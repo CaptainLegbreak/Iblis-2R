@@ -5,6 +5,7 @@
 void* sub_000000014066CA40(void* pMemory, void* pArg1, void* pArg2);   // 0x000000014066CA40
 
 extern const char g_0000000141795828[];   // 0x0000000141795828
+// iblis: differs this unit's own types for the same values
 
 // A string with a 16-byte inline buffer; the top bit of the capacity word marks storage it does not own.
 struct String_140CBE440
@@ -34,30 +35,25 @@ struct Named_140CBE440
     Named_140CBE440() : pUnk28(nullptr), pUnk30(nullptr), pUnk38(nullptr) {}
 };
 
-// The base part, built by sub_000000014066CA40, then given this kind and vtable.
-struct Head_140CBE440
+struct Base_140CBE440
 {
-    const void* pVtbl;                          // 0x000
+    virtual void Slot0();
     char aBase[0xA80];                          // 0x008
-    int nKind;                                  // 0xA88
 
-    Head_140CBE440(void* pArg1, void* pArg2)
-    {
-        sub_000000014066CA40(this, pArg1, pArg2);
-        nKind = 8;
-        pVtbl = g_0000000141795828;
-    }
+    Base_140CBE440(void* pArg1, void* pArg2);   // 0x000000014066CA40
 };
 
-struct Object_140CBE440 : Head_140CBE440
+struct Object_140CBE440 : Base_140CBE440
 {
+    int nKind;                                  // 0xA88
     Named_140CBE440 tNamed;                     // 0xA90
 
+    void Slot0() override;                      // 0x0000000140CBE4B0
     Object_140CBE440(void* pArg1, void* pArg2);
 };
 
 // 0x0000000140CBE440
 Object_140CBE440::Object_140CBE440(void* pArg1, void* pArg2)
-    : Head_140CBE440(pArg1, pArg2)
+    : Base_140CBE440(pArg1, pArg2), nKind(8)
 {
 }
