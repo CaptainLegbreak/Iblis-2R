@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:08:44Z",
+  "released": "2026-12-22 04:17:23Z",
+  "reason": "mode==2 ? buffer(+0x38).Resize(count*2) with zero fill : size=0. SetSize grows via 1407EA3C0 (cap 0 -> exact; else n+8+n/2, overflow guard). Logic and the memset part match; the original also 4x-unrolls the scalar fallback fill loop (alias-check failure path), ours does not: 290 vs 346. Tried value var, while/post-inc forms, int element",
+  "compiles": 8,
+  "distance": 1040,
+  "last_problem": "sub_0000000141047ED0: ours is 290 bytes, the original is 346",
+  "best": true
+ }
+]
