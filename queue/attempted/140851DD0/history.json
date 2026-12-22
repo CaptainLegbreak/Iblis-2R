@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:40:36Z",
+  "released": "2026-12-22 06:47:50Z",
+  "reason": "190/187, logic exact (global small-vector PushBack of 0x110-byte entries, aliasing re-read, addref + 0x140853230 copy). Left: Reserve 0x140851E90 takes the vector as rcx, folded away by LTCG and not in ltcg_dropped_args.json; the image happens to have the count in rcx there, ours loads it into rax and adds mov rcx,rax. Adding 140851E90's first arg to the dropped list would likely finish it.",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "sub_0000000140851DD0: ours is 190 bytes, the original is 187",
+  "best": true
+ }
+]
