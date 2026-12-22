@@ -9,5 +9,16 @@
   "distance": 1063,
   "last_problem": "Tree_140C6A5F0::GetInsertPos: ours is 492 bytes, the original is 555",
   "best": true
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:45:08Z",
+  "released": "2026-12-22 07:57:39Z",
+  "reason": "530 of 555 bytes: shapes agree (static 0x1400B0EC0, barriers for the reloads, see NOTES); left are PGO block layout (search loop in the middle, shared epilogue), an edx copy of the key and pHint in r8 vs r11",
+  "compiles": 23,
+  "distance": 1025,
+  "last_problem": "Tree_140C6A5F0::GetInsertPos: ours is 530 bytes, the original is 555",
+  "best": true
  }
 ]
