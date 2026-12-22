@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 06:29:43Z",
+  "reason": "hand-written asm kernel (rbp frame, spilled args, no unwind entry); see NOTES.md"
+ }
+]
