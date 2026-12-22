@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141232470",
+ "target": "sub_0000000141232470",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_14120A9B0::String_14120A9B0, String_14120A9B0::~String_14120A9B0, StringView_141232470::StringView_141232470, Compare_141232470, RpcResult_141232470::RpcResult_141232470, RpcResult_141232470::~RpcResult_141232470, Metadata_141232470::Metadata_141232470, Metadata_141232470::~Metadata_141232470, Response_141232470::Response_141232470, Response_141232470::~Response_141232470, ParseArguments_141232470::ParseArguments_141232470, Parse_141232470::Parse_141232470, Parse_141232470::Parse_141232470, ParseCallable_141232470::ParseCallable_141232470, AllocPayload_141232470, Payload_1413832F0::Payload_1413832F0, Payload_1413832F0::Reserve, Payload_1413832F0::Payload_1413832F0, Payload_1413832F0::Payload_1413832F0, Payload_1413832F0::~Payload_1413832F0, Payload_1413832F0::Get, Payload_1413832F0::operator(), Wrap_141232470, ResponseHandler_141232470::ResponseHandler_141232470, ResponseHandler_141232470::operator new, RepeatedField_141232470::RepeatedField_141232470, Message_14126D680::Message_14126D680, Message_14126D680::SetToken"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141232470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fbefc31bcdf08aab49189696041fc2065cbfdfdde9167e2761f736684c3b58fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:30:50",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
