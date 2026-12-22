@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:19:20Z",
+  "released": "2026-12-22 07:29:44Z",
+  "reason": "head of a large message handler; bodies outside the range call open functions",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "no \"// 0x0000000140CF2520\" line directly above the definition of the function"
+ }
+]
