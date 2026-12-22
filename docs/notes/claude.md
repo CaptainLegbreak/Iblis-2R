@@ -451,3 +451,8 @@ Checked: every submission in the full history, the other branches, and the best 
 - 2026-12-22 (chat 2r-m2zg), for build/ltcg_dropped_args.json: 0x14083E220, argument 2 (r8), the first component of an EnTT view functor: the callee
   writes r8 before any read and none of its 3 call sites sets it. That one entry makes 0x14083E9F0 and 0x14083ED70 EQUAL (checked locally, sources in
   queue/attempted). 0x14083EBB0 is left with the order of `mov edx` and `mov rcx` before the call (its NOTES.md says EQUAL by mistake).
+
+- 2026-12-22 (chat 2r-9ydx), for build/ltcg_dropped_args.json: 0x140183930, argument 1 (rdx): the callee only parks it in its home slot; 0 of its 10 call sites set it
+  (its sibling 0x140183680 has the same entry). That one entry makes 0x1401E6050 EQUAL (source in queue/attempted).
+- 2026-12-22 (chat 2r-9ydx): `mov r9b, 1` against `xor r9d, r9d` for one bool argument means the condition stands directly in the call
+  (`f(a, (n & 0x8000) || b)`), not in a named bool (0x1401E6050).
