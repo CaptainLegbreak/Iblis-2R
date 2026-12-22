@@ -1,4 +1,6 @@
-#include <intrin.h>
+// iblis: std:c++17
+#include <cstdlib>
+#include <atomic>
 
 extern const unsigned int g_0000000141671F90[];   // 0x0000000141671F90
 
@@ -21,8 +23,8 @@ struct RefCount_14099C760
     virtual void Slot1();
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long nUses;                    // 0x08
-    volatile long nWeaks;                   // 0x0C
+    std::atomic<int> nUses;                    // 0x08
+    std::atomic<int> nWeaks;                   // 0x0C
 };
 
 struct SharedPtr_14099C760
@@ -35,10 +37,10 @@ struct SharedPtr_14099C760
         RefCount_14099C760* p = pRef;
         if (p)
         {
-            if (_InterlockedDecrement(&p->nUses) == 0)
+            if (p->nUses.fetch_sub(1) == 1)
             {
                 p->Destroy();
-                if (!_InterlockedDecrement(&p->nWeaks))
+                if (p->nWeaks.fetch_sub(1) - 1 == 0)
                     p->DeleteThis();
             }
         }
@@ -85,8 +87,11 @@ struct Source_14099C760
     unsigned char nFormat;                  // 0x6C
 };
 
-Handle_14099C760* sub_000000014087AD90(Instance_1415BB0D0* pState, Handle_14099C760* pResult, Desc_14099C760* pDesc, void* pObject);   // 0x000000014087AD90
-// iblis: differs a member returning its handle by value: the state, the hidden result, then the arguments
+struct Instance_1415BB0D0
+{
+    // The state makes a handle from a description and an object.
+    Handle_14099C760 sub_000000014087AD90(Desc_14099C760* pDesc, void* pObject);   // 0x000000014087AD90
+};
 
 struct View_14099C760
 {
@@ -107,14 +112,13 @@ View_14099C760* View_14099C760::Create(Desc_14099C760* pDesc, SharedPtr_14099C76
     unsigned char nFormat = pSource->nFormat;
     if (IsTypedFormat_14099C760(nFormat))
     {
-        pDesc->nFormat7C = nFormat;
+        pDesc->nFormat7C = (pSource->nFormat);
     }
     else
     {
         pDesc->n70 = 1;
         pDesc->nFormat74 = pSource->nFormat;
     }
-    Handle_14099C760 tCreated;
-    tHandle = static_cast<Handle_14099C760&&>(*sub_000000014087AD90(sub_000000014085BA30(), &tCreated, pDesc, tObject.pObject));
+    tHandle = sub_000000014085BA30()->sub_000000014087AD90(pDesc, tObject.pObject);
     return this;
 }
