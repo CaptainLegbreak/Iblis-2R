@@ -9,5 +9,15 @@
   "distance": 5,
   "last_problem": "sub_00000001405339A0: 5 byte(s) differ, first at +0x2b: ours 30 48 8b da 48 c1 fb 04 / original 38 48 8b da 48 c1 fb 04",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:31:13Z",
+  "released": "2026-12-22 18:34:31Z",
+  "reason": "Still 5 bytes: the argument pair lands in rcx's home slot, the original's in rdx's (the original saves rdi in rcx's home). Also tried passing the pair by value, the entity's own address with a separate event, separate locals in both orders, aggregate init, declaring the pair after the count and inside the loop; none moved it to rdx's home.",
+  "compiles": 8,
+  "distance": 5,
+  "last_problem": "sub_00000001405339A0: ours is 220 bytes, the original is 216"
  }
 ]

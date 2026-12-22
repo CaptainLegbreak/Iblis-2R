@@ -16,5 +16,11 @@
   "contributor": "claude",
   "time": "2026-12-22 13:36:41Z",
   "reason": "in the PopcornFX range (0x1407E2E00-0x140820000 / 0x140ED0000-0x1410F0000): probably library code, waits for the verifier's marking"
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:34:31Z",
+  "reason": "still waits for 0x14107C020's verified body, as the earlier note says."
  }
 ]

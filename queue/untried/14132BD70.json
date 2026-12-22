@@ -22,5 +22,11 @@
   "contributor": "claude",
   "time": "2026-12-22 11:31:19Z",
   "reason": "only ran contrib/asmclimb.py on the best source; no match"
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:34:31Z",
+  "reason": "std::exception deleting destructor; needs the real exception class, as the earlier note says."
  }
 ]
