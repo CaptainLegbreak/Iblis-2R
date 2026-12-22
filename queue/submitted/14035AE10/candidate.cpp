@@ -17,4 +17,7 @@ struct Packet {unsigned char header,type;int id;unsigned short token;int value;}
 #pragma pack(pop)
 inline void SendPacket(Target_14035EB80* target,Packet& packet){sub_000000014035FA10(target);StringRange_14035EB80 range={reinterpret_cast<const char*>(&packet),reinterpret_cast<const char*>(&packet)+sizeof(packet)};reinterpret_cast<IEventSink_14035EB80*>(g_0000000141A04A30)->Send(target->nId,&range);}
 // 0x000000014035AE10
-void sub_000000014035AE10(Target_14035EB80* target,unsigned char type,int id,unsigned short token,int value){Packet packet;packet.header=0xa5;packet.type=type;packet.id=id;packet.token=token;packet.value=0;auto unit=Resolve(target);if(unit&&unit->dwUnitType==type)packet.value=unit->dwUnitId==id?value:packet.value;SendPacket(target,packet);}
+void sub_000000014035AE10(Target_14035EB80* target,unsigned char type,int id,unsigned short token,int value)
+{
+    // non-original: the body in a lambda, which gives the original's register and slot choice
+    auto fnBody = [&]() -> void {Packet packet;packet.header=0xa5;packet.type=type;packet.id=id;packet.token=token;packet.value=0;auto unit=Resolve(target);if(unit&&unit->dwUnitType==type)packet.value=unit->dwUnitId==id?value:packet.value;SendPacket(target,packet);}; return fnBody(); }

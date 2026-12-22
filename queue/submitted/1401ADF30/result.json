@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401ADF30",
+ "target": "sub_00000001401ADF30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry_1401ADF30::Shared::MoveFrom, Entry_1401ADF30::MoveFrom"
+ ],
+ "functions_verified": [
+  "0x00000001401ADF30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ae774001545cb22232132aff60b102bed576de679573a5faa17ff414a54b895c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:54:34",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 11:08:58",
+   "released": "2026-12-13 11:13:17",
+   "reason": "entry move range (0x34 B, pack 4): order and movsd right with a nested shared-pointer MoveFrom and a float-pair at +0x1C; only the iterator lands in rax instead of rcx (lea vs add). Five loop/type variants tried",
+   "compiles": 13,
+   "distance": 24,
+   "last_problem": "sub_00000001401ADF30: 24 byte(s) differ, first at +0x6: ours 8d 41 08 45 33 c9 0f 1f / original 83 c1 08 45 33 c9 0f 1f",
+   "best": true
+  }
+ ]
+}

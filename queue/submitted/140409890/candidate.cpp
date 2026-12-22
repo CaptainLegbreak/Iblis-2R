@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Two quest-record checks for quest 9 on one player, each an inlined callback (LTCG): with state 5 set, count the
 // player toward quest 8 unless they hold an "ass " item (as in 0x14040A580); with state 13 set, play sound 0x39.
 #include "D2Assert.h"
@@ -15,19 +16,19 @@ struct Unit
     char unk0xB4[0xB8 - 0xB4];
     Unit* pSoundSync;                       // 0xB8
     char unk0xC0[0x124 - 0xC0];
-    uint32_t dwFlagEx;                      // 0x124
+    uint32_t flags;                      // 0x124
 };
-struct Quest
+struct Quest_140409890
 {
     int id;                                 // 0x00
     unsigned char reserved[48];
     int count;                              // 0x34
     unsigned char padding[728];
-    Quest* next;                            // 0x310
+    Quest_140409890* next;                            // 0x310
 };
 struct QuestList
 {
-    Quest* first;                           // 0x00
+    Quest_140409890* first;                           // 0x00
 };
 struct Game
 {
@@ -55,8 +56,8 @@ inline D2BitBufferStrc* QuestFlags(Game* pGame, Unit* pPlayer)
 
 inline int QuestRecord_GetBit(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
-    int nBit = nQuest * 16 + nState;
-    return (pQuestFlags->pBuffer[nBit >> 3] >> (nBit & 7)) & 1;
+
+    return (pQuestFlags->pBuffer[(nQuest * 16 + nState) >> 3] >> ((nQuest * 16 + nState) & 7)) & 1;
 }
 
 inline void SUNIT_AttachSound(Unit* pUnit, int nSound, Unit* pSoundUnit)
@@ -65,7 +66,7 @@ inline void SUNIT_AttachSound(Unit* pUnit, int nSound, Unit* pSoundUnit)
     pUnit->pSoundSync = pSoundUnit;
     pUnit->nSoundId = nSound;
     sub_00000001402AA2B0(pUnit);
-    pUnit->dwFlagEx |= 0x400;
+    pUnit->flags |= 0x400;
 }
 
 inline void CountPlayerWithoutBook(Game* game, Unit* player)
@@ -75,7 +76,7 @@ inline void CountPlayerWithoutBook(Game* game, Unit* player)
     if (!QuestRecord_GetBit(pQuestFlags, 9, 5))
         return;
 
-    Quest* quest = game->quests ? game->quests->first : nullptr;
+    Quest_140409890* quest = game->quests ? game->quests->first : nullptr;
     while (quest && quest->id != 8)
         quest = quest->next;
     if (quest)

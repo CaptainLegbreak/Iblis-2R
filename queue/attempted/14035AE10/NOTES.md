@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-16 23:58:19
-
-Packet A5, packed12, type/id/token/value. Query helper flags510/cache2A8/game2E0/type29C/id2A0. Baseline raw273/norm266 vs292. Labelled _ReadWriteBarrier after weak-query resolves the observed packet-value reload and CMOVE; final raw276/norm269 has instruction-identical main body except prologue/epilogue uses pushes RBX/RBP/RSI/RDI and frame58 instead of native three incoming-home MOV saves + PUSH RDI/frame50. Consequently fifth value at A0 rather than80. C++17 and ordinary SendPacket reference helper inert. Ternary id equality needed for CMOVE; barrier is labelled non-original and not recovered source. 6 compiles. Best body of interest round-barrier.cpp; raw-distance rank may retain shorter baseline. Real 3772D0 return pointer is proved by submitted source, older registry void declarations stale. No flags modified.

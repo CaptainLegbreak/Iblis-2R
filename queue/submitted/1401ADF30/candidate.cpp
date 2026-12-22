@@ -37,10 +37,13 @@ struct Entry_1401ADF30
 };
 #pragma pack(pop)
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param0_1401ADF30 { Entry_1401ADF30* value; };
 // Moves a range of entries into uninitialized storage and returns the end of the copies.
 // 0x00000001401ADF30
-Entry_1401ADF30* sub_00000001401ADF30(Entry_1401ADF30* pFirst, Entry_1401ADF30* pLast, Entry_1401ADF30* pDest)
+Entry_1401ADF30* sub_00000001401ADF30(Param0_1401ADF30 pFirst_p, Entry_1401ADF30* pLast, Entry_1401ADF30* pDest)
 {
+    Entry_1401ADF30* pFirst = pFirst_p.value;
     for (; pFirst != pLast; ++pFirst, ++pDest)
         pDest->MoveFrom(*pFirst);
     return pDest;

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403C85C0",
+ "target": "SKILLITEM_EventFunc18_HealAfterDemonKill",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTotal, UnitStat, IsDemon, ItemStat"
+ ],
+ "functions_verified": [
+  "0x00000001403C85C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c754388607ae01fada0d9b030b45f619229839d826264d13582dcf04d4f4e2c4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:54:40",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 17:24:42",
+   "released": "2026-12-18 17:27:56",
+   "reason": "Full primary DemonHeal source324B all instruction stream exact except19 RBX/RDI owner/stat operand bytes;5bounded genuine helper/phase probes.",
+   "compiles": 5,
+   "distance": 19,
+   "last_problem": "SKILLITEM_EventFunc18_HealAfterDemonKill: 19 byte(s) differ, first at +0x16: ours f8 4d 85 c0 0f 84 0d 01 / original d8 4d 85 c0 0f 84 0d 01",
+   "best": true
+  }
+ ]
+}
