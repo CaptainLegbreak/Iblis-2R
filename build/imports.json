@@ -11,6 +11,7 @@
   "0x00000001415DC110": "CryptGenRandom",
   "0x00000001415DC118": "CryptAcquireContextW",
   "0x00000001415DC178": "CertFreeCertificateContext",
+  "0x00000001415DC188": "CertGetIssuerCertificateFromStore",
   "0x00000001415DC318": "ImmAssociateContext",
   "0x00000001415DC328": "ImmNotifyIME",
   "0x00000001415DC358": "UnmapViewOfFile",

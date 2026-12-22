@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404B7DA0",
+ "target": "sub_1404B7DA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Item_1404B7DA0::Item_1404B7DA0, Item_1404B7DA0::operator=, Vector_1404B7DA0::Allocate, Vector_1404B7DA0::MoveRange, Vector_1404B7DA0::Reserve, Vector_1404B7DA0::begin, Vector_1404B7DA0::end, Vector_1404B7DA0::PushBack, Find, GetTarget"
+ ],
+ "functions_verified": [
+  "0x00000001404B7DA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2be",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3ccade3525345538fefd9461adb01aecd1e446f7e6c4db4845ac2d2eaeffc88f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 13:45:36",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:46:28"
+}
