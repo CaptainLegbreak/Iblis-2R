@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:51:42Z",
+  "released": "2026-12-22 03:59:48Z",
+  "reason": "Descriptor-to-mode parser written in full; logic and every store match. Remaining 328 diff lines are one register swap: the original keeps the entry pointer pData+1+nIndex*2 in rdi as two separate leas and the out record in rbx, saving rsi for the block offset; MSVC here folds the +1 into displacements and swaps rbx/rdi. Tried size_t/int/unsigned index, a 2-byte entry struct, short-pointer cast and in-place param bump; none stop the fold.",
+  "compiles": 19,
+  "distance": 1004,
+  "last_problem": "sub_0000000141544DC0: ours is 712 bytes, the original is 708",
+  "best": true
+ }
+]
