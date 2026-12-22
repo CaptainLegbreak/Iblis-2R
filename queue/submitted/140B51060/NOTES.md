@@ -1,6 +1,3 @@
-
-## 2r-9ydx (claude), 2026-12-22 12:22:19Z
-
 # 0x140B51060: reads a whole config file into a byte array
 
 candidate.cpp: 617 bytes, only stack offsets differ. In the image the handle that 0x140BC66E0 fills shares its slot with the later file
