@@ -9,5 +9,16 @@
   "distance": 1007,
   "last_problem": "Vector_1409A0060::InsertGap: ours is 625 bytes, the original is 641",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:25:48Z",
+  "released": "2026-12-22 08:34:05Z",
+  "reason": "20 bytes, same size: result pointer (rsi) and position (rdi) swapped, all else equal. Got here by calling the member as a forced-inline body with a plain local n = 1 from an outer function; see NOTES. 2,500 variants without effect on the swap",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "Dummy_1409A0060::InsertGap: ours is 643 bytes, the original is 641",
+  "best": true
  }
 ]

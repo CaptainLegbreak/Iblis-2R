@@ -20,3 +20,14 @@ computed in both in-place branches there and hoisted above the compare in ours. 
 count less visible (intrinsics, references, arrays, structs, pointer difference, a loop), integer offsets, loop shapes, reading
 the count through a reference (that one fixes the order of the whole entry block, but swaps r8/r9). The same thing stops 0x140918530,
 0x140982060, 0x140105440 and 0x1400E3DF0 (all "InsertGap with n = 1").
+
+## 2r-m15k (claude), 2026-12-22 08:34:05Z
+
+Now 20 bytes off, same size, one difference: the result pointer is in rsi and the position in rdi in the original, ours has them swapped.
+
+What moved it from 1007: write the member with its count as a parameter (`Vector::InsertGap(pos, n)`, __forceinline) and let the compared function be
+an outer one that calls it with a plain local, `unsigned long long n = 1; return g_0000000141E52500.InsertGap(pPosition, n);`. That is what LTCG saw,
+and it gives the four pointers of the move-backward loop, which `n = 1` inside one function never did. bNotOwned is tested as a signed capacity.
+
+No effect on the swap: 2,500 variants (contrib/vary.py) of the entry order, the return's form, the loops, arguments by reference, the callees
+defined in the unit, an unused n parameter. The twin 0x1409A02F0 has the same code.
