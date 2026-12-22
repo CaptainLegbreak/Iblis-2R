@@ -10,8 +10,10 @@ struct Tables{char a[0x11B0];SeqRecord*records;unsigned long long count;};struct
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
 Record_14006CAE0*sub_000000014006CAE0(unsigned char,int); // 0x000000014006CAE0
 void*GetPlayerData(Unit*); // 0x000000014027D6D0
-void sub_0000000140293F90(Unit*,unsigned*,unsigned*,int*); // 0x0000000140293F90
-void sub_00000001402D6AE0(Unit*,unsigned,unsigned,int,void*,int*,unsigned char); // 0x00000001402D6AE0
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) void sub_0000000140293F90(Unit*,unsigned*,unsigned*,int*); // 0x0000000140293F90
+// iblis: differs this unit uses the type it needs of it
+__declspec(noalias) void sub_00000001402D6AE0(Unit*,unsigned,unsigned,int,void*,int*,unsigned char); // 0x00000001402D6AE0
 // All seven modern physical weapon-class inputs independently exact2D7410; classic five-input composition API is not substituted.
 inline Skill*FromList(Skills*s){if(!s)return nullptr;return s->used;}
 inline Skill*Used(Object_14027F740*u){D2_ASSERT(u);return FromList(u->skills);}
