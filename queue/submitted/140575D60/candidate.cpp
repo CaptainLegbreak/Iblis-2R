@@ -1,3 +1,5 @@
+// non-original: a one-member struct around the count keeps its store in place.
+template<class T> struct One_ { T v; One_() = default; __forceinline One_(T x) : v(x) {} __forceinline operator T&() { return v; } __forceinline operator const T&() const { return v; } __forceinline T operator->() const { return v; } };
 struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void*); };
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 struct D2BucketNode { D2BucketNode* pNext; };
@@ -32,7 +34,7 @@ struct Set_140575D60
 {
     unsigned long long nBucketCount;        // 0x00
     void** pBuckets;                        // 0x08
-    unsigned long long nCount;              // 0x10
+    One_<unsigned long long> nCount;              // 0x10
     float fMaxLoad;                         // 0x18
 
     __forceinline Set_140575D60(Set_140575D60& tOther)

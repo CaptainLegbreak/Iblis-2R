@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include <string.h>
 
 typedef int (*Compare_141436020)(void* pContext, const void* pKey, const void* pElement);
@@ -20,6 +22,11 @@ static __forceinline int Search_141436020(char* pBase, int nCount, int nSize, Co
             nCount = nMid;
         else
             nLow = nMid;
+        // non-original: a use of the result that leaves no code.
+        if (nResult)
+        {
+            _ReadWriteBarrier();
+        }
     }
     for (; nLow < nCount; ++nLow)
     {
@@ -40,7 +47,7 @@ void sub_0000000141436020(char* pBase, int nCount, int nSize, Compare_141436020 
     {
         char* pKey = pBase + (long long)i * nSize;
         int nFound = Search_141436020(pBase, i, nSize, pfnCompare, pContext, pKey);
-        int nInsert = nFound >= 0 ? nFound + 1 : ~nFound;
+        int nInsert = nFound < 0 ? ~nFound : nFound + 1;
         if (nInsert < i)
         {
             char* pSlot = pBase + nInsert * nSize;
