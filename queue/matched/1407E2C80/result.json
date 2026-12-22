@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407E2C80",
+ "target": "thunk:vdtor:Object_1407E2C80",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001407E2C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b2b2ef80f1a839fd25110485652fa21cc87fb3e04fced129d5d4327085f27b1b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:09:27",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:59:59Z",
+   "released": "2026-12-22 05:05:12Z",
+   "reason": "a load and a store swapped at +0x48: the original loads g_pAllocator before it clears pData->pObject, ours after (NOTES.md)",
+   "compiles": 58,
+   "distance": 1009,
+   "last_problem": "??_GObject_1407E2C80@@UEAAPEAXI@Z+0x4f: g_pAllocator is marked 0x141f2e780 but the original uses 0x1407e2cd3",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:13:03"
+}

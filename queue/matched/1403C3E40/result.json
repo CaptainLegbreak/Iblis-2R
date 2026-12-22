@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403C3E40",
+ "target": "Vector_1403C3E40::Resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_1403C3E40::Begin, Vector_1403C3E40::End, Vector_1403C3E40::Erase, Vector_1403C3E40::ResizeTo"
+ ],
+ "functions_verified": [
+  "0x00000001403C3E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3344d37dfbcd72223a104f71f4f3c409c61ffeae7c86cc3973e2931cf578661c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:08:09",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:13:03"
+}

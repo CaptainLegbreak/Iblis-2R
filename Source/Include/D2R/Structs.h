@@ -1971,6 +1971,7 @@ struct CallbackBase_1407B6F60;
 struct CallbackBase_1407B83F0;
 struct CallbackBase_1407B8470;
 struct CallbackBase_1407B84E0;
+struct CallbackHeader;
 struct CallbackList_1409CCA40;
 struct CallbackSlot_0000000140C569F0;
 struct CallbackSlot_0000000140C56B00;
@@ -2188,6 +2189,7 @@ struct Child_0000000140D2A490;
 struct Child_0000000140DB1A30;
 struct Child_0000000140DB1D60;
 struct Child_00000001413B9A60;
+struct Child_00000001413D56C0;
 struct Child_1401EDC40;
 struct Child_1404DBAA0;
 struct Child_1404E5FE0;
@@ -5059,6 +5061,7 @@ struct Entry_14131C650;
 struct Entry_14136BBF0;
 struct Entry_14138AFA0;
 struct Entry_14139AE10;
+struct Entry_14139EDA0;
 struct Entry_1413ACEF0;
 struct Entry_1413BA5B0;
 struct Entry_141435270;
@@ -7251,6 +7254,7 @@ struct ListNode_140B60170;
 struct ListNode_140B7A880;
 struct ListNode_140B7F610;
 struct ListNode_1412EEEF0;
+struct ListRef_14139EDA0;
 struct List_0000000140931D70;
 struct List_00000001409C4B30;
 struct List_0000000140CA3D00;
@@ -7331,6 +7335,7 @@ struct List_1411022E0;
 struct List_141181610;
 struct List_14132A4D0;
 struct List_141394770;
+struct List_14139EDA0;
 struct List_141436A60;
 struct List_1415B9DE0;
 struct Listener;
@@ -7909,6 +7914,7 @@ struct Message_00000001413CFC80;
 struct Message_00000001413D0C40;
 struct Message_00000001413D3410;
 struct Message_00000001413D37B0;
+struct Message_00000001413D56C0;
 struct Message_00000001413D57E0;
 struct Message_00000001413D6670;
 struct Message_00000001413D79C0;
@@ -12859,6 +12865,7 @@ struct Owner_141395AD0;
 struct Owner_141395BB0;
 struct Owner_141395C90;
 struct Owner_141396C10;
+struct Owner_14139EDA0;
 struct Owner_1413A35C0;
 struct Owner_1413A3610;
 struct Owner_1413A6970;
@@ -18628,6 +18635,7 @@ struct Writer_1415080E0;
 struct YV12_BUFFER_CONFIG;
 struct _CERT_CONTEXT;
 struct _Cvtvec;
+struct _DNSServiceOp_t;
 struct _JBTYPE_140BD7560;
 struct _LARGE_INTEGER;
 struct _MEMORYSTATUSEX;
@@ -20649,6 +20657,10 @@ typedef long long(*CurlSendFunc)(CurlEasy* pData, int nSocket, const void* pBuff
 typedef void (*Curl_hash_dtor)(void*);
 typedef void (*Curl_llist_dtor)(void*, void*);
 typedef void (*D2CallbackFn)(void* pContext, void* pOwner, void* pArg);
+typedef int int32_t;
+typedef int32_t DNSServiceErrorType;
+typedef unsigned int uint32_t;
+typedef uint32_t DNSServiceFlags;
 typedef unsigned long DWORD;
 typedef unsigned long long DWORDLONG;
 typedef void* (*DbgProc)();
@@ -20889,7 +20901,6 @@ typedef int (*curl_closesocket_callback)(void* clientp, curl_socket_t item);
 typedef long long curl_off_t;
 typedef void (*free_func)(voidpf opaque, voidpf address);
 typedef size_t (*hash_function)(void* key, size_t key_length, size_t slots_num);
-typedef int int32_t;
 typedef signed char int8_t;
 typedef int pcre_int32;
 typedef unsigned char pcre_uchar;
@@ -21104,7 +21115,6 @@ typedef void (*sub_00000001410FB9D0Fn)(void* pContext, void* pArg1, void* pArg2,
 typedef void (*sub_0000000141102670Fn)(void* pContext, void* pData);
 typedef void (*sub_0000000141103400Fn)(void* pContext, void* pArg1, void* pArg2, void* pState, void* pData);
 typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
 typedef unsigned char uint8;
 
@@ -35265,6 +35275,14 @@ struct CallbackBase_1407B84E0
     unsigned char nCallbackFlags;                    // +0x08  0x00000001407B84E0
 };
 
+struct CallbackHeader
+{
+    char _unk0x00[0x1C];
+    DNSServiceFlags cb_flags;                        // +0x1C  0x00000001413B2FA0
+    uint32_t cb_interface;                           // +0x20  0x00000001413B2FA0
+    DNSServiceErrorType cb_err;                      // +0x24  0x00000001413B2FA0
+};
+
 struct CallbackList_1409CCA40
 {
     Callback_1409CCA40* pData;                       // +0x00  0x00000001409CCA40
@@ -35808,6 +35826,12 @@ struct Child_00000001413B9A60
 {
     char _unk0x00[0x8];
     int nCachedSize;                                 // +0x08  0x00000001413B9A60
+};
+
+struct Child_00000001413D56C0
+{
+    char _unk0x00[0x8];
+    unsigned int nCachedSize;                        // +0x08  0x00000001413D56C0
 };
 
 struct Child_1401EDC40
@@ -54851,6 +54875,12 @@ struct Entry_14139AE10
     Value_14139AE10 tValue;                          // +0x28  0x000000014139AE10
 };
 
+struct Entry_14139EDA0
+{
+    char _unk0x00[0x30];
+    int nKind;                                       // +0x30  0x000000014139EDA0
+};
+
 struct Entry_1413BA5B0
 {
     const void* pVtbl;                               // +0x00  0x00000001413BA5B0
@@ -66806,6 +66836,11 @@ struct ListNode_1412EEEF0
     ListNode_1412EEEF0* pNext;                       // +0x08  0x00000001412EEEF0
 };
 
+struct ListRef_14139EDA0
+{
+    List_14139EDA0* pList;                           // +0x00  0x000000014139EDA0
+};
+
 struct List_0000000140931D70
 {
     Node_0000000140931D70* pHead;                    // +0x00  0x0000000140931D70
@@ -67331,6 +67366,13 @@ struct List_14132A4D0
 struct List_141394770
 {
     char _unk0x00[0x1];                           // size only, from 0x0000000141394770
+};
+
+struct List_14139EDA0
+{
+    char _unk0x00[0x2C];
+    int nCount;                                      // +0x2C  0x000000014139EDA0
+    Entry_14139EDA0* pEntries;                       // +0x30  0x000000014139EDA0
 };
 
 struct List_141436A60
@@ -71904,6 +71946,18 @@ struct Message_00000001413D37B0
     char _unk0x34[0x4];
     const ProtoString_1413B9650* f_38;               // +0x38  0x00000001413D37B0
     unsigned int f_40;                               // +0x40  0x00000001413D37B0
+};
+
+struct Message_00000001413D56C0
+{
+    char _unk0x00[0x10];
+    unsigned int nExtraSize;                         // +0x10  0x00000001413D56C0
+    char _unk0x14[0x1C];
+    unsigned int nHasBits;                           // +0x30  0x00000001413D56C0
+    unsigned int nCachedSize;                        // +0x34  0x00000001413D56C0
+    unsigned int nFirst;                             // +0x38  0x00000001413D56C0
+    unsigned int nSecond;                            // +0x3C  0x00000001413D56C0
+    Child_00000001413D56C0* pChild;                  // +0x40  0x00000001413D56C0
 };
 
 struct Message_00000001413D57E0
@@ -108758,6 +108812,12 @@ struct Owner_141396C10
     RefCount_141396C10* pRefCount;                   // +0x20  0x0000000141396C10
 };
 
+struct Owner_14139EDA0
+{
+    char _unk0x00[0x8];
+    unsigned char nType;                             // +0x08  0x000000014139EDA0
+};
+
 struct Owner_1413A35C0
 {
     char _unk0x00[0x40];
@@ -141537,6 +141597,13 @@ struct YV12_BUFFER_CONFIG
     int color_range;                                 // +0x7C  0x0000000140E364A0
     int render_width;                                // +0x80  0x0000000140E364A0
     int render_height;                               // +0x84  0x0000000140E364A0
+};
+
+struct _DNSServiceOp_t
+{
+    char _unk0x00[0x48];
+    void* AppCallback;                               // +0x48  0x00000001413B2FA0
+    void* AppContext;                                // +0x50  0x00000001413B2FA0
 };
 
 struct _JBTYPE_140BD7560

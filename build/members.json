@@ -28269,6 +28269,26 @@
 "0x00000001407B84E0"
 ]
 },
+"CallbackHeader": {
+"cb_err": [
+36,
+4,
+"DNSServiceErrorType cb_err;",
+"0x00000001413B2FA0"
+],
+"cb_flags": [
+28,
+4,
+"DNSServiceFlags cb_flags;",
+"0x00000001413B2FA0"
+],
+"cb_interface": [
+32,
+4,
+"uint32_t cb_interface;",
+"0x00000001413B2FA0"
+]
+},
 "CallbackList_1409CCA40": {
 "nSize": [
 8,
@@ -29287,6 +29307,14 @@
 4,
 "int nCachedSize;",
 "0x00000001413B9A60"
+]
+},
+"Child_00000001413D56C0": {
+"nCachedSize": [
+8,
+4,
+"unsigned int nCachedSize;",
+"0x00000001413D56C0"
 ]
 },
 "Child_1401EDC40": {
@@ -64249,6 +64277,14 @@
 "0x000000014139AE10"
 ]
 },
+"Entry_14139EDA0": {
+"nKind": [
+48,
+4,
+"int nKind;",
+"0x000000014139EDA0"
+]
+},
 "Entry_1413BA5B0": {
 "pVtbl": [
 0,
@@ -89517,6 +89553,14 @@
 "0x00000001412EEEF0"
 ]
 },
+"ListRef_14139EDA0": {
+"pList": [
+0,
+8,
+"List_14139EDA0* pList;",
+"0x000000014139EDA0"
+]
+},
 "List_0000000140931D70": {
 "pHead": [
 0,
@@ -90601,6 +90645,20 @@
 8,
 "void** pData;",
 "0x000000014132A0A0"
+]
+},
+"List_14139EDA0": {
+"nCount": [
+44,
+4,
+"int nCount;",
+"0x000000014139EDA0"
+],
+"pEntries": [
+48,
+8,
+"Entry_14139EDA0* pEntries;",
+"0x000000014139EDA0"
 ]
 },
 "List_141436A60": {
@@ -101889,6 +101947,44 @@
 4,
 "unsigned int has_bits;",
 "0x00000001413D37B0"
+]
+},
+"Message_00000001413D56C0": {
+"nCachedSize": [
+52,
+4,
+"unsigned int nCachedSize;",
+"0x00000001413D56C0"
+],
+"nExtraSize": [
+16,
+4,
+"unsigned int nExtraSize;",
+"0x00000001413D56C0"
+],
+"nFirst": [
+56,
+4,
+"unsigned int nFirst;",
+"0x00000001413D56C0"
+],
+"nHasBits": [
+48,
+4,
+"unsigned int nHasBits;",
+"0x00000001413D56C0"
+],
+"nSecond": [
+60,
+4,
+"unsigned int nSecond;",
+"0x00000001413D56C0"
+],
+"pChild": [
+64,
+8,
+"Child_00000001413D56C0* pChild;",
+"0x00000001413D56C0"
 ]
 },
 "Message_00000001413D57E0": {
@@ -180705,6 +180801,14 @@
 "0x0000000141396C10"
 ]
 },
+"Owner_14139EDA0": {
+"nType": [
+8,
+1,
+"unsigned char nType;",
+"0x000000014139EDA0"
+]
+},
 "Owner_1413A35C0": {
 "handler": [
 64,
@@ -258807,6 +258911,20 @@
 4,
 "int y_width;",
 "0x0000000140E364A0"
+]
+},
+"_DNSServiceOp_t": {
+"AppCallback": [
+72,
+8,
+"void* AppCallback;",
+"0x00000001413B2FA0"
+],
+"AppContext": [
+80,
+8,
+"void* AppContext;",
+"0x00000001413B2FA0"
 ]
 },
 "_LARGE_INTEGER": {
