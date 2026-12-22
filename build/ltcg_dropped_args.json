@@ -2052,6 +2052,15 @@
    "sites": 3,
    "manual": true,
    "evidence": "Reviewed by the verifier: none of the 3 call sites sets r8 for the call and the body never reads it before writing it."
+  },
+  "0x000000014057B0B0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 6 call sites sets rcx for the call and the body overwrites it before any read."
   }
  }
 }
