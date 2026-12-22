@@ -63,6 +63,8 @@ Slot_14092DC40* sub_00000001405FC4D0(void* pRegistry, unsigned int nEntity);   /
 // 0x000000014092DC40
 Node_14092DC40* sub_000000014092DC40(void* pUnused, void* pKey, unsigned int nEntity)
 {
+    return [pUnused, &pKey, nEntity]() mutable -> Node_14092DC40*
+    {
     void* pRegistry = sub_00000001406DB100();
     if (sub_000000014058CBB0(static_cast<Registry_14058CBB0*>(pRegistry), nEntity))
         return nullptr;
@@ -82,4 +84,5 @@ Node_14092DC40* sub_000000014092DC40(void* pUnused, void* pKey, unsigned int nEn
         }
     }
     return pNode;
+}();
 }

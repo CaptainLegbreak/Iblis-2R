@@ -43,14 +43,17 @@ struct Resources_140A185A0
 void sub_0000000140A185A0(void* pThis, Resources_140A185A0* pResources)
 {
     Device_140A185A0* pDevice = pResources->pDevice;
-    if (pResources->bActive)
+    [&]() -> void
     {
-        if (pDevice)
-            pDevice->SetState(nullptr, nullptr);
-    }
-    SafeRelease(pResources->p10);
-    SafeRelease(pResources->p18);
-    SafeRelease(pResources->p20);
-    SafeRelease(pResources->p28);
-    SafeRelease(pResources->pDevice);
+        if (pResources->bActive)
+        {
+            if (pDevice)
+                pDevice->SetState(nullptr, nullptr);
+        }
+        SafeRelease(pResources->p10);
+        SafeRelease(pResources->p18);
+        SafeRelease(pResources->p20);
+        SafeRelease(pResources->p28);
+        SafeRelease(pResources->pDevice);
+    }();
 }

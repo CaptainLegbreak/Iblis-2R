@@ -172,5 +172,5 @@ void* stbi__pic_load(stbi__context* s, int* px, int* __restrict py, int* comp, i
     *py = y;
     result = stbi__convert_format(result, 4, req_comp, x, y);
 
-    return result;
+    { void* vRet = result; return vRet; }
 }

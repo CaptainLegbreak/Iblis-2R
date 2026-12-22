@@ -28,7 +28,10 @@ bool sub_0000000140FCA800(Object_140FCA800* pThis, Span_140FCA800* pOut)
     if (!pOut->pData || !pOut->nCount || pOut->nStride != sizeof(Vec3_140FCA800))
         return false;
     Vec3_140FCA800* pEnd = (Vec3_140FCA800*)((char*)pOut->pData + pOut->nCount * pOut->nStride);
-    for (Vec3_140FCA800* p = pOut->pData; p < pEnd; ++p)
-        *p = pSource->vValue;
-    return true;
+    return [&]() -> bool
+    {
+        for (Vec3_140FCA800* p = pOut->pData; p < pEnd; ++p)
+            *p = pSource->vValue;
+        return true;
+    }();
 }

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409936A0",
+ "target": "sub_00000001409936A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Flag_1409936A0, <lambda_d823e68d03b2da06a999548da35e9c3b>::operator(), <lambda_d823e68d03b2da06a999548da35e9c3b>::<lambda_d823e68d03b2da06a999548da35e9c3b>"
+ ],
+ "functions_verified": [
+  "0x00000001409936A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "71999f70fa50e6f7d4c4b48ec85b91e395beecf9400d6e3d05340b9b08ab503a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:57:29",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:00:16",
+   "released": "2026-12-17 00:04:50",
+   "reason": "159B16 differing scheduling bytes: cmp oldtype hoisted before slot handle/active writes; Flag helper fixed constant/cmov roles; barrier/volatile variants rejected",
+   "compiles": 8,
+   "distance": 16,
+   "last_problem": "sub_00000001409936A0: ours is 156 bytes, the original is 159",
+   "best": true
+  }
+ ]
+}
