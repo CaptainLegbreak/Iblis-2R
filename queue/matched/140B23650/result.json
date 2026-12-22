@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B23650",
+ "target": "sub_0000000140B23650_Source::Create",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Usub_0000000140B23650_Base::?$sub_0000000140B23650_Owned::~?$sub_0000000140B23650_Owned, Usub_0000000140B23650_Made::?$sub_0000000140B23650_Owned::~?$sub_0000000140B23650_Owned, ?0Usub_0000000140B23650_Made"
+ ],
+ "functions_verified": [
+  "0x0000000140B23650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "23eefae59cf6aa904468bda5a43f41fe1fc9a69b62250a2175dac255b7eafadc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:09:24",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:24:24",
+   "released": "2026-12-12 23:27:40",
+   "reason": "near miss or LTCG; see notes",
+   "compiles": 6,
+   "distance": 1004,
+   "last_problem": "sub_0000000140B23650_Source::Create: ours is 64 bytes, the original is 68",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}

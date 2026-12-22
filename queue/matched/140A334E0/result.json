@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A334E0",
+ "target": "CopyCmdListImpl_0000000140A334E0::End",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Outer"
+ ],
+ "functions_verified": [
+  "0x0000000140A334E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "afa24a06b356d757fd66bb22b6552b48a1b8f754c58a1d137250dd15d0c42fed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:40:57",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:33:46Z",
+   "released": "2026-12-22 09:36:12Z",
+   "reason": "190 vs 194, see NOTES.md: bundle variant of the verified 0x140A33310; left the whole-object pointer kept in rsi and the result temporary's slot",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "CopyCmdListImpl_0000000140A334E0::End: ours is 190 bytes, the original is 194",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}

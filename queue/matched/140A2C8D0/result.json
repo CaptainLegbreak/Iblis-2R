@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A2C8D0",
+ "target": "sub_0000000140A2C8D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BlzMax, Array_140A2C8D0::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140A2C8D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a87ea063276f12600da88fed742d99d9a5c8bdd999f2d117b6cd63a9ba2adc29",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:49:09",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:34:07",
+   "released": "2026-12-20 00:39:29",
+   "reason": "epilogue restore placed before the final store; same length",
+   "compiles": 15,
+   "distance": 11,
+   "last_problem": "sub_0000000140A2C8D0: 11 byte(s) differ, first at +0x11e: ours 8b 6c 24 50 48 89 01 48 / original 89 01 48 ff 47 08 48 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}

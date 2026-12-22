@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B23E50",
+ "target": "sub_0000000140B23E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x0000000140B23E50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ad9b73687ba763c3f58395625d0d44e84cfc507fb72cc845ec60712f6b5818bd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:04:56",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:15:35",
+   "released": "2026-12-13 07:20:17",
+   "reason": "scheduling of the default-allocator init: original interleaves lea/store pairs, ours hoists the second lea; six source shapes tried",
+   "compiles": 2,
+   "distance": 10,
+   "last_problem": "sub_0000000140B23E50: 10 byte(s) differ, first at +0x2d: ours 8d 0d 00 00 00 00 48 89 / original 89 05 35 a8 40 01 48 8d",
+   "best": true
+  },
+  {
+   "chat": "2r-twin1",
+   "contributor": "claude",
+   "claimed": "2026-12-21 17:24:32Z",
+   "released": "2026-12-21 17:39:34Z",
+   "reason": "Scalar deleting destructor. Same as 140B23050: _ReadWriteBarrier after default-allocator vtable store fixes store/lea order; 6-byte diff remains in epilogue (ours restores rbx before mov rax,rdi, original moves rax first). Tried local return vars and branch returns.",
+   "compiles": 3,
+   "distance": 6,
+   "last_problem": "sub_0000000140B23E50: 10 byte(s) differ, first at +0x2d: ours 8d 0d 00 00 00 00 48 89 / original 89 05 35 a8 40 01 48 8d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}

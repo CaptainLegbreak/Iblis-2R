@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A564A0",
+ "target": "Binder_140A562F0::sub_0000000140A564A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindPending_140A562F0"
+ ],
+ "functions_verified": [
+  "0x0000000140A564A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8aabe640153b5b7d38ef8cd8cabc2329b9f32d55e81d7440a1352b9bfebb3c08",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:17:00",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}

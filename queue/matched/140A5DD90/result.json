@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A5DD90",
+ "target": "Reader_140A5DD90::GetCurrent",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): View_140A5DD90::View_140A5DD90, View_140A5DD90::GetFirst, View_140A5DD90::GetSecond"
+ ],
+ "functions_verified": [
+  "0x0000000140A5DD90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1091c9672c7ca343f168b4be46be8a8ed7761e040d3e105553c2bac69fb10df5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:48:24",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 17:07:02",
+   "released": "2026-12-14 17:13:28",
+   "reason": "register/addressing: optional sub-object checks compare through the entry base in the original",
+   "compiles": 8,
+   "distance": 1002,
+   "last_problem": "Reader_140A5DD90::GetCurrent: ours is 134 bytes, the original is 138",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}

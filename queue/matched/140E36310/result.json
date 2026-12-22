@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E36310",
+ "target": "sub_0000000140E36310",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Format_140E36310, Vsnprintf_140E36310, SetMessage_140E36310"
+ ],
+ "functions_verified": [
+  "0x0000000140E36310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9ae218fedc4842511107c92b4bdd503a8966d60941f1f521bd268e3d53b7eb09",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:21:46",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-15 13:48:13",
+   "released": "2026-12-15 13:51:39",
+   "reason": "error record setter (code, optional vsnprintf of 0x4f chars into +8, then longjmp to +0x60 if +0x58 set); logic matches, but the original saves rbx (never used) and keeps the record in rdi, format in rsi, va_list in rbp in a 0x50 frame; ours keeps the record in rbx in 0x40 (one or two inline vsnprintf layers, va_list placement and an inline setter returning the length all give 139 vs 149)",
+   "compiles": 4,
+   "distance": 1010,
+   "last_problem": "sub_0000000140E36310: ours is 139 bytes, the original is 149",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}

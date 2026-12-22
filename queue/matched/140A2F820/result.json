@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A2F820",
+ "target": "CmdList_140A2F820::SetVertexBuffers",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CmdList_140A2F820::Track"
+ ],
+ "functions_verified": [
+  "0x0000000140A2F820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d1f0c839737c63bd2a3f41460a44254ff136dd6e08730f0e43239be02420b5c9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:33:16",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}

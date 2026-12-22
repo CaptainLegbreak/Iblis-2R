@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141506BB0",
+ "target": "Map_141506BB0::sub_0000000141506BB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pair_141506BB0::Pair_141506BB0"
+ ],
+ "functions_verified": [
+  "0x0000000141506BB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "77a92155890202b9910739147909cc9bfe861e757c0eca8dc175ec9063d2792a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:21:46",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}

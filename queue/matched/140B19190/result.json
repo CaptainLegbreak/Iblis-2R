@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B19190",
+ "target": "sub_0000000140B19190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x0000000140B19190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "21e6b6983502fb24a256ec1e32ce0cd9addeb8b26c63e76574181805aa7ec5f5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:32:16",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lym7",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:31:03",
+   "released": "2026-12-13 00:35:03",
+   "reason": "the body matches; the store of the default allocator vtable comes before lea of its address in the original but after it in ours, and the vtable lea/mov rbx order differs (scheduling, same as 140BC1250)",
+   "compiles": 6,
+   "distance": 1015,
+   "last_problem": "sub_0000000140B19190+0x9: g_000000014173CBA8 is marked 0x14173cba8 but the original uses 0x148b71ee5",
+   "best": true
+  },
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:22:15Z",
+   "released": "2026-12-22 04:23:54Z",
+   "reason": "scheduling only (vtable lea vs mov rbx, allocator stores); 4 more forms tried, see NOTES",
+   "compiles": 6,
+   "distance": 1015,
+   "last_problem": "sub_0000000140B19190+0x9: g_000000014173CBA8 is marked 0x14173cba8 but the original uses 0x148b71ee5"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}

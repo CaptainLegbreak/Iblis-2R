@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A4C930",
+ "target": "Recorder_140A4C930::Record",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FormatV"
+ ],
+ "functions_verified": [
+  "0x0000000140A4C930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ce36e49f173e86f033d6461617ba30a00ae8fc3605e4593e0fc978c967f10692",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:52:49",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B34CF0",
+ "target": "sub_0000000140B34CF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Link_140B34CF0::Unlink, Guard_140B34CF0::Guard_140B34CF0, Guard_140B34CF0::~Guard_140B34CF0, Owner_140B34CF0::GetLock"
+ ],
+ "functions_verified": [
+  "0x0000000140B34CF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1f73b9a815c811a33d5a7231ce0ef51a3b2c9a6a5c434e16dc77e023514a17da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:04:49",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}
