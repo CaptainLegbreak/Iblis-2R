@@ -1,4 +1,8 @@
-// FreeType 2.9.1 (src/psnames/psmodule.c): ps_unicodes_char_next.
+// ps_unicodes_char_next from the published source of FreeType 2.9.1 (src/psnames/psmodule.c),
+// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
+// Copyright 1996-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
+// FreeType project license (NOTICE-FreeType.txt).
 
 #define VARIANT_BIT         0x80000000UL
 #define BASE_GLYPH( code )  ( (FT_UInt32)( (code) & ~VARIANT_BIT ) )

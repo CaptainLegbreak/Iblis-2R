@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415371C0",
+ "target": "JsonValue_14136C180::operator[]",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator new[], operator delete[], std::_Iterator_base0::_Adopt, GetAllocator, valueAllocator, CZString::CZString, CZString::~CZString, CZString::operator<, VCZString::V?$_Tmap_traits::?$_Tree::end, VCZString::V?$_Tmap_traits::?$_Tree::find, VCZString::V?$_Tmap_traits::?$_Tree::_Getcomp, VCZString::V?$_Tmap_traits::?$_Tree::_Get_scary, VCZString::V?$_Tmap_traits::?$_Tree::_Get_scary, VCZString::?$less::operator(), VCZString::U?$less::?$_Compressed_pair::_Get_first, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::?$_Tree_unchecked_const_iterator, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::operator*, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::operator==, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::?$_Tree_const_iterator, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_iterator::?$_Tree_iterator, _Find, addressof, _Find_lower_bound, _Lower_bound_duplicate, addressof, _Kfn"
+ ],
+ "functions_verified": [
+  "0x00000001415371C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "62aa0af5226d1cc6f703fb5d0ef0f93164320525079ea23a8848f4a0f5b6dbb9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:38:29",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 11:13:14",
+   "released": "2026-12-17 11:15:44",
+   "reason": "uses __CxxFrameHandler4 (C++ EH); the flags do not enable /EH",
+   "compiles": 1,
+   "distance": 1161,
+   "last_problem": "sub_00000001415371C0: ours is 3 bytes, the original is 164",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:39:54"
+}

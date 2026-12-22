@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141536AE0",
+ "target": "JsonValue_14136C180::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue_14136C180::swap, swap, move"
+ ],
+ "functions_verified": [
+  "0x0000000141536AE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5111b3a1204f7240d4912c4391a77792b60eb42e53765e378ad98addb2d1c9af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:38:27",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:24:42",
+   "released": "2026-12-13 23:32:19",
+   "reason": "scheduling only (28 bytes): payload load hoisted above the tag swap; temp needs >16 bytes for the 0x40 frame",
+   "compiles": 14,
+   "distance": 28,
+   "last_problem": "sub_0000000141536AE0: 28 byte(s) differ, first at +0x13: ours 48 8b 0b 0f be 53 08 0f / original 0f be 53 08 0f b6 44 24",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:39:54"
+}

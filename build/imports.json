@@ -175,6 +175,7 @@
   "0x00000001415DCD88": "SystemParametersInfoW",
   "0x00000001415DCDB8": "MessageBoxW",
   "0x00000001415DCDC0": "GetWindowRect",
+  "0x00000001415DCDD8": "GetClientRect",
   "0x00000001415DCDE8": "ShowWindow",
   "0x00000001415DCE08": "DestroyWindow",
   "0x00000001415DCE18": "GetMenu",

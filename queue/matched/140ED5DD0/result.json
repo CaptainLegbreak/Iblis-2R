@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ED5DD0",
+ "target": "sub_0000000140ED5DD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SignOf, Sign"
+ ],
+ "functions_verified": [
+  "0x0000000140ED5DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0766ca8f0d511d095a43b5b4e17a8872ab54a4dff93d7e06bcd6176294084465",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:38:26",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 03:35:47Z",
+   "released": "2026-12-22 03:42:13Z",
+   "reason": "16-wide loop schedule differs (original interleaves loads, constant in xmm6); 213 vs 233 (see NOTES.md)",
+   "compiles": 4,
+   "distance": 1020,
+   "last_problem": "sub_0000000140ED5DD0: ours is 213 bytes, the original is 233",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:39:54"
+}

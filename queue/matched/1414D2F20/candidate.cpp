@@ -32,7 +32,7 @@ typedef struct
 int sub_00000001414D2F20(const mp_int *G, const mp_int *X, const mp_int *P, mp_int *Y);   // 0x00000001414D2F20
 // mp_copy
 int sub_00000001414D34A0(const mp_int *a, mp_int *b);   // 0x00000001414D34A0
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // fast_mp_invmod
 int sub_00000001414D3530(const mp_int *a, const mp_int *b, mp_int *c);   // 0x00000001414D3530
 // mp_invmod_slow
@@ -41,15 +41,15 @@ int sub_00000001414D3E10(const mp_int *a, const mp_int *b, mp_int *c);   // 0x00
 int sub_00000001414DA7C0(const mp_int *G, const mp_int *X, const mp_int *P, mp_int *Y, int redmode);   // 0x00000001414DA7C0
 // mp_clear_multi
 void sub_00000001414DB3A0(mp_int *mp, ...);   // 0x00000001414DB3A0
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // s_mp_exptmod
 int sub_00000001414DB430(const mp_int *G, const mp_int *X, const mp_int *P, mp_int *Y, int redmode);   // 0x00000001414DB430
 // free
 void free(void*);   // 0x000000014157AA04
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // malloc
 void* sub_0000000141585E48(size_t);   // 0x0000000141585E48
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 
 static __forceinline int mp_init(mp_int *a)
 {

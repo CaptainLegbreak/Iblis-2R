@@ -1,4 +1,8 @@
-// FreeType 2.9.1 (src/pshinter/pshrec.c): ps_dimension_end.
+// ps_dimension_end from the published source of FreeType 2.9.1 (src/pshinter/pshrec.c),
+// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
+// Copyright 2001-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
+// FreeType project license (NOTICE-FreeType.txt).
 
 #define FT_MIN( a, b )  ( (a) < (b) ? (a) : (b) )
 
