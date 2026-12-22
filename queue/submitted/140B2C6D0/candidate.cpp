@@ -8,14 +8,15 @@ struct HashContext_140B2C6D0
     unsigned int aState[5];                 // 0x08
     unsigned char aBlock[64];               // 0x1C
 
-    void Update(const unsigned char* pData, size_t nLength);
+    void Update(const void* pInput, size_t nLength);
 };
 
 void sub_0000000140B2BF60(unsigned int* pState, const unsigned char* pBlock);   // 0x0000000140B2BF60
 
 // 0x0000000140B2C6D0
-void HashContext_140B2C6D0::Update(const unsigned char* pData, size_t nLength)
+void HashContext_140B2C6D0::Update(const void* pInput, size_t nLength)
 {
+    const unsigned char* pData = static_cast<const unsigned char*>(pInput);
     unsigned int nUsed = (static_cast<unsigned int>(nBits) >> 3) & 63;
     nBits += nLength * 8;
     if (nUsed)
