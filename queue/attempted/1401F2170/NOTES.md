@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-17 09:59:55
-
-Compatibility: original-image guarded runner, recovered pages excluded. Five grounded source probes, noexact. Real base666EE0 forwards3physicalargs; base88 extent confirmedmatched666E10. Typed observedvectors/scalars/ownedwords throughFC+8. Initial170 hadincorrect secondzero-vectorwidth12 not8, corrected169/86diff. Native vptrLEA afterbase, size94pair immediate thenvptrstore, zeroXMM/EAX, size9C, position,tailzeros,late scale A0/A4,extra16EC/FC8. Explicit scalarphases169 wrongprefixrelocposition (not toolbug) anduseszeroECX/earlyreturnRAX; nativezeroEAX/returnlate. Real memset(position,12)171; selectedvolatilevptrpublicationinert169 andremoved. No compilerflags, asm or padding. Bestcorrectlayout169source savedbytool; need genuine base/memberconstructor boundary, not more scalarspellings.
