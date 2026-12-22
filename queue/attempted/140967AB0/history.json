@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 07:19:08Z",
+  "released": "2026-12-22 07:25:46Z",
+  "reason": "5 bytes: frame 0x30 smaller; also /GS cookie from the state type (safebuffers stand-in in best); notes",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "sub_0000000140967AB0: ours is 241 bytes, the original is 233",
+  "best": true
+ }
+]
