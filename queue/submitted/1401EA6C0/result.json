@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401EA6C0",
+ "target": "sub_00000001401EA6C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindUnitWidget"
+ ],
+ "functions_verified": [
+  "0x00000001401EA6C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7df8807b5ba8d037c374420f172e34249019e27a1cc4f821a9ad41ae56e8f2cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:56:56",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 11:06:22",
+   "released": "2026-12-17 11:09:00",
+   "reason": "Four RTTI/lifetime probes:170B source now correct loop/result shape but native RDI save before Find, ours after nonnullFind; RBX save/stringLEA phase differs. Apparent string relocation failure is shifted instruction, needs real home boundary.",
+   "compiles": 4,
+   "distance": 1009,
+   "last_problem": "data ??_C@_0BC@NHMBIPBA@horadriccube_grid@ would sit at 0xcd66d704, outside the image: the original's instruction there is not ours",
+   "best": true
+  }
+ ]
+}
