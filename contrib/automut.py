@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B or any of them together (which sets, 12), JOBS=<processes> (4).
+and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B|C or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -755,10 +755,63 @@ def muts11(s,va):
     for k,t in out:
         if t not in seen: seen.add(t); z.append((k,t))
     return z
+DEADH='extern "C" void _ReadWriteBarrier(void);\n#pragma intrinsic(_ReadWriteBarrier)\n'
+def muts12(s,va):
+    """A twelfth set, 'C': uses that leave no code. `if (x) { _ReadWriteBarrier(); }` and a null pointer chosen by a test
+    of x disappear, but only after the registers have been given out, so each adds weight to x (or to the constant zero)."""
+    out=[]
+    i=0
+    while re.match(r'[ \t]*(//[^\n]*)?\n',s[i:]): i+=re.match(r'[ \t]*(//[^\n]*)?\n',s[i:]).end()
+    H='' if '_ReadWriteBarrier(void)' in s or re.search(r'#include\s*<intrin',s) else DEADH
+    # bodies: the target first, then every other function written in the file
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    t0=mk[-1].end() if mk else 0
+    bodies=[]; k=0
+    for m in re.finditer(r'\)\s*(?:const\b\s*)?(?:noexcept\b\s*)?(?:override\b\s*)?(?::[^;{}]*)?\{',s):
+        b=m.end()-1
+        if b<k: continue
+        d=0; q=m.start()
+        while q>=0:                       # the parameter list's opening bracket
+            if s[q]==')': d+=1
+            elif s[q]=='(':
+                d-=1
+                if d==0: break
+            q-=1
+        if re.search(r'\b(if|for|while|switch|catch|sizeof)\s*$',s[:q]) or not re.search(r'[\w>=+\-*\])]\s*$',s[:q]): continue
+        e=scope_end(s,b+1); k=e; bodies.append((q,m.start(),b,e))
+    bodies.sort(key=lambda x: not (x[0]>=t0))
+    cap=int(os.environ.get('DEADMAX','600'))
+    for n,(q,r,b,e) in enumerate(bodies):
+        body=s[b+1:e]; target=q>=t0 and n==0
+        pars=[re.search(r'([A-Za-z_]\w*)\s*(?:=.*)?$',a.strip()) for a in re.split(r',(?![^<>()]*[>)])',s[q+1:r]) if a.strip()]
+        names=[(x.group(1),-1) for x in pars if x and x.group(1) not in('void','int','const')]
+        names+=[(m[1],m.end()) for m in re.finditer(r'(?:[\w>]\s*[*&]*\s*(?:const\s+)?|[*&]\s*)\b([A-Za-z_]\w*)\s*(?:=(?!=)|;)',body) if m[1] not in('return','break','continue','else','nullptr','true','false') and not re.search(r'(?:->|\.)\s*$',body[:m.start(1)])]
+        names+=[(x,-1) for x in dict.fromkeys(re.findall(r'(?<![\w.>])((?:[A-Za-z_]\w*)(?:(?:->|\.)\w+)+)(?!\s*\(|\w)',body))][:12]
+        fld=[x for x in dict.fromkeys(re.findall(r'(?<![\w.>:])([pnbt][A-Z]\w*)\b(?!\s*\()',body)) if x not in {a for a,_ in names}][:8]
+        names+=[(x,-1) for x in fld]
+        if re.search(r'::~?\w+\s*$',s[:q]) or not target: names.append(('this',-1))
+        seen=set(); nm=[]
+        for x,p in names:
+            if x not in seen: seen.add(x); nm.append((x,p))
+        # places: the start of the body and behind each statement, not before an else and not inside brackets
+        pos=[0]; d=0
+        for j,c in enumerate(body):
+            if c in '([': d+=1
+            elif c in ')]': d-=1
+            elif c in ';{}' and d==0 and not re.match(r'\s*(?:(?://[^\n]*)?\n\s*)*(?:else\b|case\b|default\b|while\s*\([^;{]*\)\s*;|[;,)=])',body[j+1:]): pos.append(j+1)
+        for x,p0 in nm:
+            for j in pos:
+                if j<p0: continue
+                at=b+1+j
+                F=[('u',f' if ({x}) {{ _ReadWriteBarrier(); }}')]
+                if target: F.append(('z',f' {{ void* q_; if ({x}) q_ = 0; else q_ = (void*)({x}); if (q_) {{ _ReadWriteBarrier(); }} }}'))
+                for t,c in F: out.append((f'd{t}:{x}@{n}.{j}',s[:i]+H+s[i:at]+c+s[at:]))
+        if len(out)>cap: break
+    return out
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11)) if k in m for x in f(s,va)]
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11),('C',muts12)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):
