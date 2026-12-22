@@ -9,5 +9,16 @@
   "distance": 32,
   "last_problem": "Table_140F19180::Expand: 32 byte(s) differ, first at +0x40: ours 44 0f b7 1b 48 8d 5b 08 / original 0f b7 03 48 8d 5b 08 85",
   "best": true
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:19:50Z",
+  "released": "2026-12-22 10:32:35Z",
+  "reason": "same family as 140F18B90 with 16-bit output: registers of the row's base (original copies it eax to r11d after the count test) and the byte index; see 140F18B90",
+  "compiles": 2,
+  "distance": 25,
+  "last_problem": "Table_140F19180::Expand: 25 byte(s) differ, first at +0x40: ours 44 0f b7 1b 48 8d 5b 08 / original 0f b7 03 48 8d 5b 08 85",
+  "best": true
  }
 ]

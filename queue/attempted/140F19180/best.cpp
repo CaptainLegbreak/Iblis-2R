@@ -1,5 +1,48 @@
-struct Record_140F19180;struct Table_140F19180{unsigned*p;unsigned n;void Expand(const Record_140F19180*,unsigned short*,unsigned)const;};struct Record_140F19180{unsigned pad;unsigned short offset;unsigned short pad6;};
-inline unsigned short Offset_140F19180(const Record_140F19180*p){return p->offset;}
-inline void ExpandRow_140F19180(const Table_140F19180*t,unsigned short base,unsigned n,unsigned short*out){if(n){unsigned long long index=0;auto write=out;long long remaining=n;do{*write++=static_cast<unsigned short>(base+t->p[index++]);}while(--remaining);}}
+struct Record_140F19180
+{
+    unsigned int nUnused;                   // 0x00
+    unsigned short nOffset;                // 0x04
+    unsigned short nPad;                    // 0x06
+};
+
+struct Table_140F19180
+{
+    unsigned int* pData;                    // 0x00
+    unsigned int nCount;                    // 0x08
+
+    void Expand(const Record_140F19180* pRows, unsigned short* pOut, unsigned int nRows) const;
+};
+
+inline unsigned short GetOffset_140F19180(const Record_140F19180* pRow) { return pRow->nOffset; }
+
+inline void ExpandRow_140F19180(const Table_140F19180* pTable, unsigned short nBase, unsigned int nCount, unsigned short* pOut)
+{
+    if (nCount)
+    {
+        unsigned long long nIndex = 0;
+        unsigned short* pWrite = pOut;
+        unsigned long long nLeft = nCount;
+        auto Next = [&] { return static_cast<unsigned short>(nBase + pTable->pData[nIndex++]); };
+        do
+        {
+            *pWrite = Next();
+            ++pWrite;
+        } while (--nLeft);
+    }
+}
+
+// Writes the table once a row, each value moved by the row's offset.
 // 0x0000000140F19180
-void Table_140F19180::Expand(const Record_140F19180*rows,unsigned short*out,unsigned count)const{auto t=this;unsigned n=t->n;auto end=out+static_cast<unsigned>(n*count);for(;out<end;out+=n){unsigned short base=Offset_140F19180(rows);++rows;ExpandRow_140F19180(t,base,n,out);}}
+void Table_140F19180::Expand(const Record_140F19180* pRows, unsigned short* pOut, unsigned int nRows) const
+{
+    const Table_140F19180* pTable = this;
+    unsigned int nWidth = pTable->nCount;
+    unsigned short* pEnd = pOut + static_cast<unsigned int>(nWidth * nRows);
+    for (; pOut < pEnd; pOut += nWidth)
+    {
+        unsigned short nBase = GetOffset_140F19180(pRows);
+        ++pRows;
+        ExpandRow_140F19180(pTable, nBase, nWidth, pOut);
+    }
+}
+
