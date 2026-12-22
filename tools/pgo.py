@@ -123,6 +123,52 @@ def _reallocate(insns, k, j, X, B, base, rel, obj, replaced, shift, notes, start
     notes.append('gave the index register to the guard read at +%#x' % (a_ins.address - start))
 
 
+def _epoch_pointer(insns, k, j, B, base, rel, replaced, removed, shift, notes, start):
+    """Two guards in one function share a pointer to the thread's epoch. With the index folded, LTCG adds the slot to the
+    offset instead of loading it first, and the offset's own register is gone:
+        ours  mov A32, SECREL ; mov B, [base+X*8] ; add B, A
+        LTCG  mov B32, SECREL ; add B, [base]
+    Only where A is not used again before it is written, and nothing between the two touches B."""
+    if j + 1 >= len(insns):
+        return False
+    add = insns[j + 1]
+    sec = [q for q in range(max(0, k - 3), j) if any(rel.get(o, (0, ''))[1] == 'SECREL'
+                                                    for o in range(insns[q].address, insns[q].address + insns[q].size))]
+    if len(sec) != 1 or insns[sec[0]].mnemonic != 'mov' or insns[sec[0]].operands[0].type != x86.X86_OP_REG \
+            or insns[sec[0]].operands[0].reg not in R32TO64:
+        return False
+    a_ins = insns[sec[0]]
+    A32 = a_ins.operands[0].reg
+    A = R32TO64[A32]
+    if add.mnemonic != 'add' or len(add.operands) != 2 or any(o.type != x86.X86_OP_REG for o in add.operands) \
+            or add.operands[0].reg != B or add.operands[1].reg != A or A == B or B == base:
+        return False
+    for n in insns[j + 2:j + 14]:           # A is dead: written before it is read
+        r, w = n.regs_access()
+        if A in r or A32 in r:
+            return False
+        if A in w or A32 in w or n.mnemonic == 'call':
+            break
+    else:
+        return False
+    for n in insns[sec[0] + 1:j]:
+        r, w = n.regs_access()
+        if B in r or B in w:
+            return False
+    nb, ns = REG64[B], REG64[base]
+    if ns & 7 in (4, 5):
+        return False
+    old_imm = next(o for o in range(a_ins.address, a_ins.address + a_ins.size) if o in rel) - a_ins.address
+    mov_imm = (b'\x41' if nb >= 8 else b'') + bytes([0xB8 + (nb & 7)]) + bytes(a_ins.bytes[-4:])
+    replaced[a_ins.address] = mov_imm
+    shift[a_ins.address] = (len(mov_imm) - 4) - old_imm
+    rex = 0x48 | (0x04 if nb >= 8 else 0) | (0x01 if ns >= 8 else 0)
+    replaced[insns[j].address] = bytes([rex, 0x03, ((nb & 7) << 3) | (ns & 7)])
+    removed.add(add.address)
+    notes.append('added the TLS slot to the epoch\'s offset at +%#x' % (a_ins.address - start))
+    return True
+
+
 def _epilogue(insns, k, relocs_in):
     """The instructions from insns[k] when they are only an epilogue (add rsp / pop, then ret), else None."""
     out = []
@@ -191,7 +237,8 @@ def normalise(obj, fsym):
                 removed.add(ins.address)
                 replaced[n.address] = b
                 notes.append('folded _tls_index to 0 at +%#x' % (ins.address - start))
-                _reallocate(insns, k, j, r64, ops[0].reg, ops[1].mem.base, rel, obj, replaced, shift, notes, start)
+                if not _epoch_pointer(insns, k, j, ops[0].reg, ops[1].mem.base, rel, replaced, removed, shift, notes, start):
+                    _reallocate(insns, k, j, r64, ops[0].reg, ops[1].mem.base, rel, obj, replaced, shift, notes, start)
                 break
             regs_r, regs_w = n.regs_access()
             if r64 in regs_r or r64 in regs_w or ins.operands[0].reg in regs_r or ins.operands[0].reg in regs_w:

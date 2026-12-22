@@ -13,12 +13,14 @@ and the retail build's scheduler moves the store past the gs:[0x58] read:
 No source can move it: the load that is in the way is only gone after the link. normalise() puts such a run in the
 image's order, and refuses everything that is not exactly that:
 
-  * only in a function whose _tls_index load tools/pgo.py folded, and only a run that holds the gs:[0x58] read;
+  * only in a function whose _tls_index load tools/pgo.py folded, and only a run that holds the gs:[0x58] read or a
+    guard's read of the thread's epoch (the load whose value is compared with the static's $TSS guard next);
   * the run is straight-line code of at most RUN instructions: no call, no branch, no branch target inside it;
   * both sides have the same instructions, byte for byte (relocated fields aside, which are compared afterwards at the
     address they refer to, like any other), each only once;
   * no two instructions that change places depend on each other: neither writes a register or flag the other uses, and
-    if one writes memory, the other's memory is provably elsewhere (another stack slot, or the TLS pointer).
+    if one writes memory, the other's memory is provably elsewhere (another stack slot, the TLS pointer, or the epoch,
+    which only the runtime's _Init_thread functions write).
 
 It is used only after every other compare failed, and every use is recorded in the result.
 """
@@ -53,13 +55,16 @@ def _is_tls(ins):
                                          and not o.mem.index and o.mem.disp == 0x58 for o in ins.operands)
 
 
-def _memory(ins):
+def _memory(ins, epochs=()):
     """[(place, start, end, written)]: place 'stack' (rsp + constant), 'tls' (gs:[0x58]) or None (anywhere)."""
     out = []
     for o in ins.operands:
         if o.type != x86.X86_OP_MEM or ins.mnemonic in ('lea', 'nop'):
             continue
         w = bool(o.access & capstone.CS_AC_WRITE)
+        if ins.address in epochs:
+            out.append(('epoch', 0, 4, False))
+            continue
         if o.mem.segment == x86.X86_REG_GS:
             out.append(('tls', 0, 8, w))
         elif o.mem.base == x86.X86_REG_RSP and not o.mem.index and not o.mem.segment:
@@ -69,14 +74,16 @@ def _memory(ins):
     return out
 
 
-def _independent(md, a, b):
+def _independent(md, a, b, epochs=()):
     ra, wa = ({_full(md, r) for r in s} for s in a.regs_access())
     rb, wb = ({_full(md, r) for r in s} for s in b.regs_access())
     if wa & (rb | wb) or wb & ra:
         return False
-    for pa, sa, ea, xa in _memory(a):
-        for pb, sb, eb, xb in _memory(b):
+    for pa, sa, ea, xa in _memory(a, epochs):
+        for pb, sb, eb, xb in _memory(b, epochs):
             if not (xa or xb):
+                continue
+            if 'epoch' in (pa, pb):
                 continue
             if pa is None or pb is None:
                 return False
@@ -119,6 +126,15 @@ def normalise(obj, fsym, img, va):
         return {i.operands[0].imm for i in insns if i.group(capstone.CS_GRP_JUMP) and i.operands
                 and i.operands[0].type == x86.X86_OP_IMM}
     joins = targets(ours) | targets(orig)
+    guards = {off - start for off, idx, kind in sec['relocs'] if start <= off < end and '$TSS' in obj.symbols[idx]['name']}
+    epochs = set()
+    for q, c in enumerate(ours):
+        if c.mnemonic == 'cmp' and any(c.address <= g < c.address + c.size for g in guards) and c.operands[1].type == x86.X86_OP_REG:
+            for n in reversed(ours[max(0, q - 4):q]):
+                if n.operands and n.operands[0].type == x86.X86_OP_REG and n.operands[0].reg == c.operands[1].reg:
+                    if n.mnemonic == 'mov' and n.operands[1].type == x86.X86_OP_MEM:
+                        epochs.add(n.address)
+                    break
     at_orig = {i.address: k for k, i in enumerate(orig)}
     out = bytearray(ours_b)
     moved_fields, runs, k = {}, [], 0
@@ -150,7 +166,7 @@ def normalise(obj, fsym, img, va):
         if run is None:
             return None, ['a difference that is not the order of the same few instructions']
         mine, place = run
-        if not any(_is_tls(m) for m in mine):
+        if not any(_is_tls(m) or m.address in epochs for m in mine):
             return None, ['the order differs away from a TLS read']
         if any(m.group(g) for m in mine for g in (capstone.CS_GRP_CALL, capstone.CS_GRP_JUMP, capstone.CS_GRP_RET)):
             return None, ['a call or branch in the run']
@@ -158,7 +174,7 @@ def normalise(obj, fsym, img, va):
             return None, ['a branch leads into the run']
         for x in range(len(place)):
             for y in range(x + 1, len(place)):
-                if place[x] > place[y] and not _independent(md, mine[place[x]], mine[place[y]]):
+                if place[x] > place[y] and not _independent(md, mine[place[x]], mine[place[y]], epochs):
                     return None, ['the order differs between instructions that depend on each other']
         at = mine[0].address
         for q in place:

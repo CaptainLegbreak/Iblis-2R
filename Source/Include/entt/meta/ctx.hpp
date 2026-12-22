@@ -26,12 +26,13 @@ struct ENTT_API meta_context {
     //     inline static meta_type_node *local = nullptr;
     //     inline static meta_type_node **global = &local;
 
-    [[nodiscard]] static meta_type_node * & local() ENTT_NOEXCEPT {
+    // D2R: both inlined everywhere by link-time code generation
+    [[nodiscard]] static __forceinline meta_type_node * & local() ENTT_NOEXCEPT {
         static meta_type_node *chain = nullptr;
         return chain;
     }
 
-    [[nodiscard]] static meta_type_node ** & global() ENTT_NOEXCEPT {
+    [[nodiscard]] static __forceinline meta_type_node ** & global() ENTT_NOEXCEPT {
         static meta_type_node **chain = &local();
         return chain;
     }
