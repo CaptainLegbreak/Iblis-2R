@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014150EDA0",
+ "target": "Owner_14150EDA0::sub_000000014150EDA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EraseRange_14150EDA0, UpperBound_14150EDA0"
+ ],
+ "functions_verified": [
+  "0x000000014150EDA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a71967dd70b4a69b625551ace4e7a3d5914de3c985bce51989040a0b5198f2f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:15:52",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
