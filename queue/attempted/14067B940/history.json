@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:06:27Z",
+  "released": "2026-12-22 12:18:04Z",
+  "reason": "Everything matches up to the empty-string constructors (best.cpp: alloc 0xB10/4 via 0x141A87F18, base ctor 0x14066CA40, vtbl 0x14173F6A8, the -1 ids, strings at +0xAB0/+0xAD8 need 8-byte alignment). Left: the tail. The original sets the qword at +0x948 from a 32-bit zero (mov eax,edi; mov [rbx+0x948],rax) between the colour stores, and ends with a dead qword store of 0 to [rsp+0x48] (r9 home slot), with the null path returning that same zero (mov eax,edi). Looks like an 8-byte handle temp with only its low half set, reset afterwards; tried a {u32,u32} temp with partial init, a reset after the copy, and a RAII holder (all folded or stored via the stack).",
+  "compiles": 7,
+  "distance": 1002,
+  "last_problem": "sub_000000014067B940: ours is 283 bytes, the original is 285",
+  "best": true
+ }
+]
