@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "time": "2026-12-22 07:51:34Z",
+  "reason": "not a function: 22 bytes of Arxan filler (push rbp; sub rsp,20h; int3; outsb; ... jmp far outside the image); brief.py crashes on its jump target; should be state protected"
+ }
+]
