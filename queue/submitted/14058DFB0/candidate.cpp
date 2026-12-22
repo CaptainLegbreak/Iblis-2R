@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x00000001401B15C0 (Registry_1401B15C0::Assure): the same code once relocations are masked.
 // EnTT: basic_registry::assure<Component>: the component's pool, made on first use, with its poly_storage view.
 #include <new>
 #include <cstring>
@@ -31,102 +32,102 @@ void* sub_00000001405C2B20(void* pThis);   // 0x00000001405C2B20
 struct Any_1405C2B40;
 void sub_00000001405C2B40(Any_1405C2B40* pHolder, void* pArg1, void* pArg2, void* pArg3);   // 0x00000001405C2B40
 
-struct Ends_14058DFB0 { void* pEnd; void* pCapacity; };
-struct Vector_14058DFB0
+struct Ends_1401B15C0 { void* pEnd; void* pCapacity; };
+struct Vector_1401B15C0
 {
-    void* pBegin; Ends_14058DFB0 tEnds;
+    void* pBegin; Ends_1401B15C0 tEnds;
     void ZeroV() { pBegin = nullptr; tEnds.pEnd = nullptr; *(void* volatile*)&tEnds.pCapacity = nullptr; }
     void Zero() { pBegin = nullptr; tEnds.pEnd = nullptr; tEnds.pCapacity = nullptr; }
 };
 // entt::basic_sparse_set: the sparse pages, the packed entities and the paged payload.
-class __declspec(novtable) SparseSet_14058DFB0
+class __declspec(novtable) SparseSet_1401B15C0
 {
 public:
-    SparseSet_14058DFB0() { memset(&tSparse.tEnds, 0, 16); memset(&tPacked.tEnds, 0, 16); memset(&tDense.tEnds, 0, 16); tSparse.ZeroV(); tPacked.ZeroV(); tDense.ZeroV(); }
+    SparseSet_1401B15C0() { memset(&tSparse.tEnds, 0, 16); memset(&tPacked.tEnds, 0, 16); memset(&tDense.tEnds, 0, 16); tSparse.ZeroV(); tPacked.ZeroV(); tDense.ZeroV(); }
 
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
     virtual void* Destroy(unsigned int nFlags) = 0;
 
-    Vector_14058DFB0 tSparse;              // 0x08
-    Vector_14058DFB0 tPacked;              // 0x20
-    Vector_14058DFB0 tDense;               // 0x38
+    Vector_1401B15C0 tSparse;              // 0x08
+    Vector_1401B15C0 tPacked;              // 0x20
+    Vector_1401B15C0 tDense;               // 0x38
 };
 
 // The component's storage: the sparse set, then its on_construct, on_destroy and on_update signals.
-class Pool_14058DFB0 : public SparseSet_14058DFB0
+class Pool_1401B15C0 : public SparseSet_1401B15C0
 {
 public:
-    Pool_14058DFB0() { tFirst.Zero(); tSecond.Zero(); tThird.Zero(); }
+    Pool_1401B15C0() { tFirst.Zero(); tSecond.Zero(); tThird.Zero(); }
 
     void Slot0() override;   // 0x0000000140577F60
     void Slot1() override;   // 0x0000000140577E80
     void Slot2() override;   // 0x0000000140577E00
     void* Destroy(unsigned int nFlags) override;   // 0x00000001405982E0
 
-    Vector_14058DFB0 tFirst;               // 0x50
-    Vector_14058DFB0 tSecond;              // 0x68
-    Vector_14058DFB0 tThird;               // 0x80
+    Vector_1401B15C0 tFirst;               // 0x50
+    Vector_1401B15C0 tSecond;              // 0x68
+    Vector_1401B15C0 tThird;               // 0x80
 };
 
-inline void* Allocate_14058DFB0(unsigned long long nSize, unsigned long long nAlignment)
+inline void* Allocate_1401B15C0(unsigned long long nSize, unsigned long long nAlignment)
 {
     IAllocator_14053D7B0* pAllocator = sub_00000001406DC3E0();
     void* (*pfnAllocate)(IAllocator_14053D7B0*, unsigned long long, unsigned long long) = (*(AllocatorVtbl_14053D7B0**)pAllocator)->pfnAllocate;
     return pfnAllocate(pAllocator, nSize, nAlignment);
 }
 
-typedef void* (*AnyVtable_14058DFB0)(int nOp, void* pSource, void* pDest);
+typedef void* (*AnyVtable_1401B15C0)(int nOp, void* pSource, void* pDest);
 
 // poly_storage: a reference to the pool as a basic_any, with the table of the operations on it.
-struct StorageVtable_14058DFB0
+struct StorageVtable_1401B15C0
 {
     void* pfnFirst;                         // 0x00
     void* pfnSecond;                        // 0x08
 
-    StorageVtable_14058DFB0(void* pfnA, void* pfnB)
+    StorageVtable_1401B15C0(void* pfnA, void* pfnB)
     {
         pfnSecond = pfnB;
         pfnFirst = pfnA;
     }
 };
 
-struct PolyStorage_14058DFB0
+struct PolyStorage_1401B15C0
 {
-    AnyVtable_14058DFB0 pfnVtable;         // 0x00
+    AnyVtable_1401B15C0 pfnVtable;         // 0x00
     void* pInstance;                        // 0x08
     void* pUnused10;                        // 0x10
-    const StorageVtable_14058DFB0* pVtable;  // 0x18
+    const StorageVtable_1401B15C0* pVtable;  // 0x18
 
-    static const StorageVtable_14058DFB0* GetVtable()
+    static const StorageVtable_1401B15C0* GetVtable()
     {
-        static StorageVtable_14058DFB0 s_tVtable((void*)&sub_00000001405C2B40, (void*)&sub_00000001405C2B20);
+        static StorageVtable_1401B15C0 s_tVtable((void*)&sub_00000001405C2B40, (void*)&sub_00000001405C2B20);
         return &s_tVtable;
     }
-    explicit PolyStorage_14058DFB0(Pool_14058DFB0* pPool)
-        : pfnVtable((AnyVtable_14058DFB0)&sub_00000001405CD2B0), pInstance(pPool), pVtable(GetVtable())
+    explicit PolyStorage_1401B15C0(Pool_1401B15C0* pPool)
+        : pfnVtable((AnyVtable_1401B15C0)&sub_00000001405CD2B0), pInstance(pPool), pVtable(GetVtable())
     {
     }
-    ~PolyStorage_14058DFB0() { pfnVtable(2, this, nullptr); }
-    PolyStorage_14058DFB0& operator=(PolyStorage_14058DFB0&& other)
+    ~PolyStorage_1401B15C0() { pfnVtable(2, this, nullptr); }
+    PolyStorage_1401B15C0& operator=(PolyStorage_1401B15C0&& other)
     {
         sub_00000001401AE050((Callable_1401AE050*)&other, (Callable_1401AE050*)this);
-        const StorageVtable_14058DFB0* pOther = other.pVtable;
+        const StorageVtable_1401B15C0* pOther = other.pVtable;
         other.pVtable = pVtable;
         pVtable = pOther;
         return *this;
     }
 };
 
-struct PoolData_14058DFB0
+struct PoolData_1401B15C0
 {
-    PolyStorage_14058DFB0 tPoly;           // 0x00
-    Pool_14058DFB0* pPool;                 // 0x20
+    PolyStorage_1401B15C0 tPoly;           // 0x00
+    Pool_1401B15C0* pPool;                 // 0x20
 
-    void Reset(Pool_14058DFB0* pNew)
+    void Reset(Pool_1401B15C0* pNew)
     {
-        Pool_14058DFB0* pOld = pPool;
+        Pool_1401B15C0* pOld = pPool;
         pPool = pNew;
         if (pOld)
         {
@@ -137,34 +138,34 @@ struct PoolData_14058DFB0
     }
 };
 
-struct PoolVector_14058DFB0
+struct PoolVector_1401B15C0
 {
-    PoolData_14058DFB0* pBegin;            // 0x00
-    PoolData_14058DFB0* pEnd;              // 0x08
-    PoolData_14058DFB0* pCapacity;         // 0x10
+    PoolData_1401B15C0* pBegin;            // 0x00
+    PoolData_1401B15C0* pEnd;              // 0x08
+    PoolData_1401B15C0* pCapacity;         // 0x10
 
     unsigned long long size() const { return pEnd - pBegin; }
 };
-void sub_00000001401B27F0(PoolVector_14058DFB0* pVector, unsigned long long nSize);   // 0x00000001401B27F0
+void sub_00000001401B27F0(PoolVector_1401B15C0* pVector, unsigned long long nSize);   // 0x00000001401B27F0
 
-struct Registry_14058DFB0
+struct Registry_1401B15C0
 {
-    PoolVector_14058DFB0 tPools;           // 0x00
+    PoolVector_1401B15C0 tPools;           // 0x00
 
-    Pool_14058DFB0& Assure();
+    Pool_1401B15C0& sub_000000014058DFB0();
 };
 
 // 0x000000014058DFB0
-Pool_14058DFB0& Registry_14058DFB0::Assure()
+Pool_1401B15C0& Registry_1401B15C0::sub_000000014058DFB0()
 {
     const unsigned int nIndex = sub_000000014059B7D0();
     if (nIndex >= tPools.size())
         sub_00000001401B27F0(&tPools, nIndex + 1ull);
-    PoolData_14058DFB0& tData = tPools.pBegin[nIndex];
+    PoolData_1401B15C0& tData = tPools.pBegin[nIndex];
     if (!tData.pPool)
     {
-        tData.Reset(new (Allocate_14058DFB0(sizeof(Pool_14058DFB0), 1)) Pool_14058DFB0());
-        tData.tPoly = PolyStorage_14058DFB0(tData.pPool);
+        tData.Reset(new (Allocate_1401B15C0(sizeof(Pool_1401B15C0), 1)) Pool_1401B15C0());
+        tData.tPoly = PolyStorage_1401B15C0(tData.pPool);
     }
     return *tPools.pBegin[nIndex].pPool;
 }
