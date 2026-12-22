@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140255C00",
+ "target": "sub_0000000140255C00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetErased_140255C00, DestroyErased_140255C00"
+ ],
+ "functions_verified": [
+  "0x0000000140255C00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0dd8177357bd7a68542b2d0db2a640fd1e76704b67e62758941a76605953f15a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:39:22",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:48:56Z",
+   "released": "2026-12-21 22:52:24Z",
+   "reason": "payload move: one register choice and one save placement differ; notes and best try kept",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "sub_0000000140255C00: ours is 311 bytes, the original is 307",
+   "best": true
+  }
+ ]
+}

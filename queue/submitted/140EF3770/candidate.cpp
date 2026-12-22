@@ -103,7 +103,9 @@ struct Registry_0000000140EF3770
     }
     Handle_0000000140EF3770 sub_0000000140EF3770(const Ref_0000000140EF3770& tSource, bool bFlag, void* pArg);
 };
-void sub_0000000140F3B860(Registry_0000000140EF3770* pRegistry, Ref_0000000140EF3770* pSource, bool* pbFlag, int* pnAlign);   // 0x0000000140F3B860
+struct Ref_0000000140F9C180;
+struct Registry_0000000140F9C180;
+void sub_0000000140F3B860(Registry_0000000140F9C180* pRegistry, Ref_0000000140F9C180* pSource, bool* pbFlag, int* pnAlign);   // 0x0000000140F3B860
 
 __forceinline unsigned int GetTypeId_0000000140EF3770()
 {
@@ -131,7 +133,7 @@ Handle_0000000140EF3770 Registry_0000000140EF3770::sub_0000000140EF3770(const Re
     {
         Ref_0000000140EF3770 tCopy(tSource);
         bFlag = false;
-        sub_0000000140F3B860(this, &tCopy, &bFlag, &nAlign);
+        sub_0000000140F3B860((Registry_0000000140F9C180*)this, (Ref_0000000140F9C180*)&tCopy, &bFlag, &nAlign);
         pObject = pFactory->Create(this, nTypeId, tCopy, bFlag, pArg, &nAlign, 0);
     }
     return Handle_0000000140EF3770(this, pObject);
