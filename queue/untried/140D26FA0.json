@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "time": "2026-12-22 09:56:06Z",
+  "reason": "InsertGap (model 0x140D24090) that keeps r11 across its copy callee 0x140D1F0B0, which is not verified yet: match that first and define it static noinline in the unit"
+ }
+]
