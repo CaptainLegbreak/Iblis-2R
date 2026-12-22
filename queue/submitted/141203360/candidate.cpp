@@ -6,15 +6,21 @@
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
 #include "google/protobuf/repeated_field.h"
+// the varint and limit functions of coded_stream.cc are inlined at every sub-message here
+#define inline __forceinline
 #include "google/protobuf/io/coded_stream_ltcg.h"
+#undef inline
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 #include <assert.h>
 
+struct Owner_140C356E0
+{
+    void* GetChild();   // 0x0000000140C356E0
+    // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+};
 struct Msg_14118E2B0;
 bool sub_000000014118E2B0(::google::protobuf::io::CodedInputStream* input, Msg_14118E2B0* value);   // 0x000000014118E2B0
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-void* sub_0000000140C356E0(void* pMessage);   // 0x0000000140C356E0
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
 void* sub_00000001411200A0(void* pMessage);   // 0x00000001411200A0
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
@@ -30,14 +36,9 @@ struct Msg_1412AA480
 void* sub_0000000141205A90(void* pField);   // 0x0000000141205A90
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
 bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140753F60
-bool sub_000000014123FD00(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x000000014123FD00
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-struct Msg_14123FD00
+struct Message_14123FD00
 {
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-    {
-        return sub_000000014123FD00(this, input);
-    }
+    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x000000014123FD00
 };
 void* sub_0000000141202460(void* pMessage);   // 0x0000000141202460
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
@@ -53,10 +54,10 @@ struct Message_141203360
     ::google::protobuf::string* field3_;   // 0x28
     ::google::protobuf::RepeatedPtrField< Msg_1412AA480> field4_;   // 0x30
     ::google::protobuf::uint64 field6_;   // 0x48
-    Msg_14123FD00* field8_;   // 0x50
+    Message_14123FD00* field8_;   // 0x50
     ::google::protobuf::uint32 field7_;   // 0x58
 
-    inline Msg_14118E2B0* mutable_field1() { return static_cast<Msg_14118E2B0*>(sub_0000000140C356E0(this)); }
+    inline Msg_14118E2B0* mutable_field1() { return static_cast<Msg_14118E2B0*>(reinterpret_cast<Owner_140C356E0*>(this)->GetChild()); }
     inline Msg_14118E2B0* mutable_field2() { return static_cast<Msg_14118E2B0*>(sub_00000001411200A0(this)); }
     inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
     inline ::google::protobuf::string* mutable_field3() {
@@ -71,7 +72,7 @@ struct Message_141203360
     inline Msg_1412AA480* add_field4() { return static_cast<Msg_1412AA480*>(sub_0000000141205A90(&field4_)); }
     inline void set_has_field6() { _has_bits_[0] |= 0x00000010u; }
     inline void set_has_field7() { _has_bits_[0] |= 0x00000020u; }
-    inline Msg_14123FD00* mutable_field8() { return static_cast<Msg_14123FD00*>(sub_0000000141202460(this)); }
+    inline Message_14123FD00* mutable_field8() { return static_cast<Message_14123FD00*>(sub_0000000141202460(this)); }
 };
 
 // 0x0000000141203360
