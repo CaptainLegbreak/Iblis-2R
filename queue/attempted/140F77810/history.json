@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:42:39Z",
+  "released": "2026-12-22 07:53:51Z",
+  "reason": "Destructor in the shape of matched 0x1407E8930 (members at 0x70, 0x60 freed through the 0x141DE7278 hook and nulled, shared ref at 0x50 with xadd -1 ==1, base vtable 0x1417560E8 + tail call 0x1407ECCF0). Left: the image zeroes edi right after the vtable store, before the first free; ours zeroes it after the first call (rbx save also at [rsp+0x10] there vs [rsp+8]). Plain body, member-holder classes with dtors, and Reset(nullptr) all schedule it the same.",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "Object_140F77810::~Object_140F77810+0x23: g_0000000141DE7278 is marked 0x141de7278 but the original uses 0x13b367dc2"
+ }
+]
