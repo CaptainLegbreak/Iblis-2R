@@ -15175,6 +15175,14 @@
 "0x0000000140FBD050"
 ]
 },
+"Binding_141083170": {
+"nIndex": [
+16,
+4,
+"int nIndex;",
+"0x0000000141010EE0"
+]
+},
 "Binding_1411022E0": {
 "nValue": [
 16,
@@ -65266,6 +65274,12 @@
 "int bInitialized;",
 "0x00000001404099D0"
 ],
+"nState": [
+44,
+1,
+"unsigned char nState;",
+"0x0000000140433F70"
+],
 "pFirst": [
 0,
 8,
@@ -97217,6 +97231,80 @@
 8,
 "unsigned long long action;",
 "0x00000001406B6360"
+]
+},
+"Ex": {
+"bDiabloKilled": [
+20,
+1,
+"bool bDiabloKilled;",
+"0x0000000140433F70"
+],
+"bFlag02": [
+2,
+1,
+"bool bFlag02;",
+"0x0000000140433F70"
+],
+"bFlag03": [
+3,
+1,
+"bool bFlag03;",
+"0x0000000140433F70"
+],
+"bFlag04": [
+4,
+1,
+"bool bFlag04;",
+"0x0000000140433F70"
+],
+"bFlag05": [
+5,
+1,
+"bool bFlag05;",
+"0x0000000140433F70"
+],
+"bFlag15": [
+21,
+1,
+"bool bFlag15;",
+"0x0000000140433F70"
+],
+"bSeals": [
+12,
+5,
+"bool bSeals[5];",
+"0x0000000140433F70"
+],
+"bTimerActive": [
+1,
+1,
+"bool bTimerActive;",
+"0x0000000140433F70"
+],
+"nBossesKilled": [
+88,
+4,
+"int nBossesKilled;",
+"0x0000000140433F70"
+],
+"nKillTime": [
+24,
+8,
+"unsigned long long nKillTime;",
+"0x0000000140433F70"
+],
+"pRoom": [
+72,
+8,
+"D2ActiveRoomStrc* pRoom;",
+"0x0000000140433F70"
+],
+"unk0x20": [
+32,
+4,
+"int unk0x20;",
+"0x0000000140433F70"
 ]
 },
 "ExceptionRecord_140BD36B0": {
