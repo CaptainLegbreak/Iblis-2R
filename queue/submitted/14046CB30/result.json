@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014046CB30",
+ "target": "SKILLS_SrvDo008_MultipleShot_Teeth_ShockWave",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, sub_00000001401B89A0_GetMissilesTxtCount, sub_00000001403376D0, sub_0000000140337750, UNITS_GetWeaponClass, UNITS_SetUnitFlag40, CLIENTS_GetUnitX, CLIENTS_GetUnitY"
+ ],
+ "functions_verified": [
+  "0x000000014046CB30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x43c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c596077c945d8363fc101fa2ef80e83b4e19c1d1c7e8d3c0955000234666a488",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:08:21",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 20:38:07",
+   "released": "2026-12-18 20:46:26",
+   "reason": "Complete verified privateGetXY fixes escaping-coordinate RA; caller1107norm still real nOutside store/flag phase. Helper304raw/native290 has2legitassert LEAs but stock normalizes onlymain; no macro/tool bypass.4boundedprobes.",
+   "compiles": 4,
+   "distance": 1006,
+   "last_problem": "SKILLS_SrvDo008_MultipleShot_Teeth_ShockWave: ours is 1114 bytes, the original is 1107",
+   "best": true
+  }
+ ]
+}

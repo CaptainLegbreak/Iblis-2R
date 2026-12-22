@@ -71,6 +71,7 @@ struct D2MissileStrc
 __forceinline int PATH_GetXPosition(D2DynamicPathStrc*p){D2_ASSERT(p);return p->x;}
 __forceinline int PATH_GetYPosition(D2DynamicPathStrc*p){D2_ASSERT(p);return p->y;}
 void* SKILLS_GetSkillsTxtRecord(unsigned char version, int nSkill);   // 0x000000014006CD90
+// iblis: differs this unit declares it on its own view of the same types
 struct Tables{char gap[0x1160];int count;};struct Slot{Tables*tables;void*unused;};
 extern Slot g_aDataTables[4]; // 0x0000000141E14C40
 // iblis: differs canonical16Bslots/currentDWORDmissilecount1160.
@@ -83,8 +84,12 @@ inline int UNITS_GetWeaponClass(D2UnitStrc*u){auto item=(D2UnitStrc*)Weapon(u);i
 // Complete primaryUnits2998+current matched273EC0 record-class wrapper, no invented typeguard.
 inline void UNITS_SetUnitFlag40(D2UnitStrc*u,int set){if(u){if(set)u->flags|=0x40;else u->flags&=~0x40u;}}
 int sub_00000001402C1610(unsigned char version, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
-int D2GAME_GetXAndYFromTargetUnit(GamePrefix* pGame, D2UnitStrc* pUnit, int* pX, int* pY);   // 0x00000001403B4750
-D2UnitStrc* sub_0000000140407790(GamePrefix*, D2MissileStrc*);   // 0x0000000140407790
+// iblis: differs this unit declares it on its own view of the same types
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) int D2GAME_GetXAndYFromTargetUnit(GamePrefix* pGame, D2UnitStrc* pUnit, int* pX, int* pY);   // 0x00000001403B4750
+// iblis: differs this unit declares it on its own view of the same types
+D2UnitStrc* Create(GamePrefix*, D2MissileStrc*);   // 0x0000000140407790
+// iblis: differs this unit declares it on its own view of the same types
 
 __forceinline int CLIENTS_GetUnitX(const D2UnitStrc* pUnit)
 {
@@ -168,13 +173,13 @@ int SKILLS_SrvDo008_MultipleShot_Teeth_ShockWave(GamePrefix* pGame, D2UnitStrc* 
         missile.nInitFunc = 4;
     }
 
-    missile.dwFlags |= 0x20000;
     const int nOutside = (nTotal - nActive) / 2;
+    missile.dwFlags |= 0x20000;
     for (int i = 0; i < nOutside; ++i)
     {
         missile.nTargetX = nX;
         missile.nTargetY = nY;
-        sub_0000000140407790(pGame, &missile);
+        Create(pGame, &missile);
         nX += nDx;
         nY += nDy;
     }
@@ -184,7 +189,7 @@ int SKILLS_SrvDo008_MultipleShot_Teeth_ShockWave(GamePrefix* pGame, D2UnitStrc* 
     {
         missile.nTargetX = nX;
         missile.nTargetY = nY;
-        sub_0000000140407790(pGame, &missile);
+        Create(pGame, &missile);
         nX += nDx;
         nY += nDy;
     }
@@ -195,7 +200,7 @@ int SKILLS_SrvDo008_MultipleShot_Teeth_ShockWave(GamePrefix* pGame, D2UnitStrc* 
     {
         missile.nTargetX = nX;
         missile.nTargetY = nY;
-        sub_0000000140407790(pGame, &missile);
+        Create(pGame, &missile);
         nX += nDx;
         nY += nDy;
     }

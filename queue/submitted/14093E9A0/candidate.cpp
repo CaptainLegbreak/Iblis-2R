@@ -12,10 +12,10 @@ inline bool TryAcquire(SharedLock_14093E9A0* pLock) {
     return _InterlockedCompareExchange(&pLock->nValue,(long)0x80000000u,0)==0;
 }
 // non-original: names the cycle-delay operation separately to preserve its operand lifetime.
-__forceinline void DelayCycles(unsigned int nDelay) {
+inline void DelayCycles(unsigned int nDelay) {
         unsigned long long nStart=__rdtsc();
 delay_test:
-        const long long nDelta=(long long)(__rdtsc()-g_0000000141DEA100-nStart);
+        struct W_nDelta_1 { long long v; }; W_nDelta_1 w_nDelta; w_nDelta.v = (long long)(__rdtsc()-g_0000000141DEA100-nStart); long long& nDelta = w_nDelta.v;
         const long long nElapsed=(nDelta>=1) ? nDelta : 1;
         if((unsigned long long)nElapsed>=nDelay) return;
         _mm_pause();
@@ -23,7 +23,7 @@ delay_test:
 }
 // non-original: explicit delay-loop label preserves the observed unpeeled loop.
 __forceinline void Backoff(unsigned int& nCounter) {
-    unsigned int nCount=nCounter++;
+    struct W_nCount_2 { unsigned int v; }; W_nCount_2 w_nCount; w_nCount.v = nCounter++; unsigned int& nCount = w_nCount.v;
     if(nCount<8) _mm_pause();
     else if(nCount<16) {
         DelayCycles(nCount*80);

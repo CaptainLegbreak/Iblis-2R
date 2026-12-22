@@ -12,7 +12,8 @@ struct Array_140920C90
     Entry_140920C90* pData;                 // 0x00
     uint64_t nCount;                        // 0x08
 };
-Entry_140920C90* sub_0000000140920C90(Array_140920C90* pArray, const unsigned int* pKey);   // 0x0000000140920C90
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) Entry_140920C90* sub_0000000140920C90(Array_140920C90* pArray, const unsigned int* pKey);   // 0x0000000140920C90
 
 struct RefCount_14091E570
 {
@@ -47,8 +48,9 @@ struct Owner_14091E570
 
 inline void Reset_14091E570(Handle_14091E570* pHandle)
 {
-    pHandle->pObject = nullptr;
-    RefCount_14091E570* pRep = pHandle->pRep;
+    *(void* volatile*)&pHandle->pObject = nullptr;
+    // non-original: volatile read, keeps the load before the allocator call where the original has it
+    RefCount_14091E570* pRep = *(RefCount_14091E570* volatile*)&pHandle->pRep;
     pHandle->pRep = nullptr;
     if (pRep && _InterlockedExchangeAdd(&pRep->nUses, -1) == 1)
     {
