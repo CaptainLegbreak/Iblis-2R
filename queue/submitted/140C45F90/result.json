@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C45F90",
+ "target": "Store_140C45F90::sub_0000000140C45F90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFields_140C45F90::UnknownFields_140C45F90, Message_140C45F90::Message_140C45F90, Message_140C45F90::~Message_140C45F90, Bound_140C45F90::Bound_140C45F90, Bind_140C45F90::Bind_140C45F90, Bind_140C45F90::Bind_140C45F90, GroupBind_140C45F90::GroupBind_140C45F90, GroupBind_140C45F90::GroupBind_140C45F90, GroupCallable_140C45F90::GroupCallable_140C45F90, operator new, Comparator_140C51170::Comparator_140C51170, ??_GRecord_140C0B2C0@@QEAAPEAXI@Z, Optional_140C516A0::~Optional_140C516A0, Store_140C45F90::Group, Store_140C45F90::FindGroup"
+ ],
+ "functions_verified": [
+  "0x0000000140C45F90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "73d6f7fb6342eee7652b49337cd794698733338bf7b5126be08c3fae00a11b2b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:51:22",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 3,
+ "history": []
+}
