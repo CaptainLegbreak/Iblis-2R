@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FD7070",
+ "target": "sub_0000000140FD7070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_141083170::Release, std::H$03::?$_Atomic_integral::operator--, SharedPtr_141083170::SharedPtr_141083170, SharedPtr_141083170::~SharedPtr_141083170, Symbol_141083170::Symbol_141083170, Mangled_141083170::Mangled_141083170, Mangled_141083170::~Mangled_141083170, Binding_141083170::Set, Link, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140FD7070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d81ecc0df795bca94409a050081d1e4e2d6eb3cc6f1258fa637ade717a9d34de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:39:40",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": []
+}
