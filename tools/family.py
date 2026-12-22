@@ -129,7 +129,7 @@ def port(va, twin, text, img):
     rename = {}
     for line in text.splitlines():
         m = re.search(r'^(\s*)(.*?)//\s*0x0*([0-9A-Fa-f]{6,})\s*$', line)
-        if not m or not m.group(2).strip() or int(m.group(3), 16) not in move or m.group(1):
+        if not m or not m.group(2).strip() or int(m.group(3), 16) not in move or m.group(1) or m.group(2).startswith('template'):
             continue       # an indented one is a member: it keeps its name inside its (renamed) class
         n = re.search(r'(\w+)\s*(?:\(|\[|;)', m.group(2))
         if not n:
