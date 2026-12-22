@@ -12,7 +12,10 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 extern const char g_00000001417CB438[];   // 0x00000001417CB438
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_000000014117C750(void* p0);   // 0x000000014117C750
+struct Message_14117C750
+{
+    void SharedDtor();   // 0x000000014117C750
+};
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pArray);   // 0x0000000140724520
 void sub_0000000140A7CCF0(void* p0);   // 0x0000000140A7CCF0
@@ -50,7 +53,7 @@ void sub_0000000140C06620(Owner_140C06620* pThis)
 {
     char* pMember = pThis->aMember2B28;
     *reinterpret_cast<const void**>(pMember) = g_00000001417CB438;
-    sub_000000014117C750(pMember);
+    reinterpret_cast<Message_14117C750*>(pMember)->SharedDtor();
     sub_0000000140724520(reinterpret_cast<Array_140724520*>(pMember + 0x18));
     sub_0000000140A7CCF0(pMember + 0x8);
     *reinterpret_cast<const void**>(pMember) = g_000000014176C5F0;

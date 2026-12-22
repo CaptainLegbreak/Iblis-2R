@@ -103,11 +103,11 @@ struct Callable_140D2CCA0 : CallableBase_140D2CCA0
 };
 
 // A callable: inline storage, or a tagged heap pointer in its first word.
-struct Callback_140D2CCA0
+struct Callback_1404D3620
 {
     U64 aWords[5];
 
-    template <class T> Callback_140D2CCA0(T t)
+    template <class T> Callback_1404D3620(T t)
     {
         aWords[0] = 1;
         IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
@@ -118,11 +118,11 @@ struct Callback_140D2CCA0
             aWords[0] = (U64)pMemory | 1;
         new (pMemory) Callable_140D2CCA0(static_cast<T&&>(t));
     }
-    Callback_140D2CCA0(const Callback_140D2CCA0& t);
-    ~Callback_140D2CCA0();
+    Callback_1404D3620(const Callback_1404D3620& t);
+    ~Callback_1404D3620();
 };
 
-void sub_0000000140656250(Callback_140D2CCA0 tCallback);   // 0x0000000140656250
+void sub_0000000140656250(Callback_1404D3620 tCallback);   // 0x0000000140656250
 
 struct Object_140D2CCA0
 {
@@ -137,5 +137,5 @@ void Object_140D2CCA0::sub_0000000140D2CCA0(Owner* const& rKey)
     String_140D2CCA0 sValue;
     Manager* pManager = (Manager*)sub_0000000140C062C0();
     bool bFound = sub_0000000140C09180(pManager, pKey, (String_140035890*)&sValue);
-    sub_0000000140656250(Callback_140D2CCA0(Lambda_140D2CCA0(bFound, pKey, sValue)));
+    sub_0000000140656250(Callback_1404D3620(Lambda_140D2CCA0(bFound, pKey, sValue)));
 }
