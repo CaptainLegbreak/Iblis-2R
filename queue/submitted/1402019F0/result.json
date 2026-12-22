@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402019F0",
+ "target": "sub_00000001402019F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version"
+ ],
+ "functions_verified": [
+  "0x00000001402019F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b42c8141efc0e40c612b8f66890b8465f398566cc3749c65492fe1e79e681a5c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:45:10",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 16:04:32",
+   "released": "2026-12-19 16:08:00",
+   "reason": "Full primary TargetMissile190/native188; only common MOVRCX versus null-arm XOR/non-null MOV, all3 callback inputs/actual5 creation slots preserved. Three bounded semantic source forms, no ABI omissions/checker changes.",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001402019F0: ours is 193 bytes, the original is 188",
+   "best": true
+  }
+ ]
+}

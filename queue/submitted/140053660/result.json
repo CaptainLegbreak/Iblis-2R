@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140053660",
+ "target": "sub_0000000140053660",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140053660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "caeff988d3563f3155014eeb90e1d857ed81c2677ff7f85d54f0e3cf26d42eee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:45:12",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 13:18:01",
+   "released": "2026-12-13 13:23:10",
+   "reason": "dynamic init; 106 vs 108, state block zeroed from a fresh xor in the original (cross-unit inline?)",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_0000000140053660: ours is 106 bytes, the original is 108",
+   "best": true
+  }
+ ]
+}

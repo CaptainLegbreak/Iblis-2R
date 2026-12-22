@@ -3,7 +3,8 @@
 // state block after the array is cleared, then the array's destructor sub_00000001415D4530 is registered with atexit.
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
-void sub_00000001400B0F20(void* pObject);   // 0x00000001400B0F20
+struct sub_00000001400B0F20_Value;
+sub_00000001400B0F20_Value* sub_00000001400B0F20(sub_00000001400B0F20_Value* pObject);   // 0x00000001400B0F20
 int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
 void sub_00000001415D4530();   // 0x00000001415D4530
 extern char g_0000000141E5ADB0[327680];   // 0x0000000141E5ADB0
@@ -15,7 +16,8 @@ struct State_140053660
     bool bActive;                   // 0x48
 };
 
-extern State_140053660 g_0000000141EAADB0;   // 0x0000000141EAADB0
+struct Node_140C9EBB0;
+extern Node_140C9EBB0* g_0000000141EAADB0;   // 0x0000000141EAADB0
 
 // non-original: the compiler's `vector constructor iterator' (??_H), written out so it inlines here as in ??__E
 inline void VectorConstructorIterator(void* pArray, unsigned long long nSize, unsigned long long nCount, void (*pfnCtor)(void*))
@@ -30,10 +32,10 @@ inline void VectorConstructorIterator(void* pArray, unsigned long long nSize, un
 // 0x0000000140053660
 void sub_0000000140053660()
 {
-    for (int i = 0; i < 5120; ++i)
-        sub_00000001400B0F20(g_0000000141E5ADB0 + i * 64);
-    g_0000000141EAADB0.pCurrent = nullptr;
-    g_0000000141EAADB0.bActive = false;
-    memset(g_0000000141EAADB0.apSlots, 0, sizeof(g_0000000141EAADB0.apSlots));
+    char* p = g_0000000141E5ADB0; unsigned long long n = 5120;
+    while (n-- > 0) { sub_00000001400B0F20((sub_00000001400B0F20_Value*)p); p += 64; }
+    (*(State_140053660*)&g_0000000141EAADB0).pCurrent = nullptr;
+    memset((*(State_140053660*)&g_0000000141EAADB0).apSlots, 0, sizeof((*(State_140053660*)&g_0000000141EAADB0).apSlots));
+    (*(State_140053660*)&g_0000000141EAADB0).bActive = false;
     atexit(sub_00000001415D4530);
 }
