@@ -14,10 +14,25 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from codex_convert import blocks
 
-BUILTIN = {'int', 'unsigned', 'char', 'short', 'long', 'float', 'double', 'bool', 'void', 'signed', '__int64',
+BUILTIN = {'int', 'unsigned', 'char', 'short', 'long', 'float', 'double', 'bool', 'void', 'signed', '__int64', '__int32',
            'size_t', 'wchar_t', 'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t', 'int8_t', 'int16_t', 'int32_t', 'int64_t',
            'BYTE', 'WORD', 'DWORD', 'BOOL', 'Size'}
 OUT = os.path.join(ROOT, 'Source', 'Include', 'D2R', 'Structs.h')
+# protobuf's scalar typedefs (google/protobuf/stubs/common.h on MSVC); the header includes no protobuf header
+PB_SCALARS = {'int32': '__int32', 'int64': '__int64', 'uint32': 'unsigned __int32', 'uint64': 'unsigned __int64'}
+
+
+def plain_decl(decl):
+    """decl with protobuf's scalar typedefs spelled as built-in types."""
+    return re.sub(r'(?:::)?\bgoogle::protobuf::(u?int(?:32|64))\b', lambda m: PB_SCALARS[m.group(1)], decl)
+
+
+def opaque(decl):
+    """True when the header cannot spell decl: a template, a namespaced type it declares nowhere, or a named
+    array bound."""
+    if '<' in decl or re.search(r'\[[^\]]*[A-Za-z_][^\]]*\]\s*;$', re.sub(r'0[xX][0-9A-Fa-f]+', '0', decl)):
+        return True     # an array bound the header cannot evaluate (zlib's HEAP_SIZE, D_CODES)
+    return bool(re.search(r'\w::\w|^\s*(?:const\s+)?::', re.sub(r'\w+\s*::\s*\*', '', decl)))
 
 
 def members(block):
@@ -156,6 +171,7 @@ def main():
             print('%s: probe did not compile, skipped' % d)
             continue
         for n, f, off, size, decl in found:
+            decl = plain_decl(decl)
             if ',' in decl and '<' not in decl.split(',', 1)[0]:
                 mm = re.match(r'^(.+?[\s\*])\w+\s*,', decl)
                 if mm:
@@ -223,17 +239,20 @@ def main():
                 lines.append('    union')
                 lines.append('    {')
                 for f, (o, sz, decl, va) in group:
-                    shown = ('char %s[0x%X];' % (f, sz)) if '<' in decl else decl
+                    shown = ('char %s[0x%X];' % (f, sz)) if opaque(decl) else decl
                     lines.append('        %-44s // +0x%02X  %s%s' % (shown, o, va, ': ' + decl if shown != decl else ''))
                 lines.append('    };')
             else:
                 f, (o, sz, decl, va) = group[0]
-                if '<' in decl:
-                    # a template the header does not define: keep the bytes, name the member in the comment
+                if opaque(decl):
+                    # a template or namespaced type the header does not define: keep the bytes, name the member in
+                    # the comment
                     lines.append('    %-48s // +0x%02X  %s: %s' % ('char %s[0x%X];' % (f, sz), o, va, decl))
                 else:
                     lines.append('    %-48s // +0x%02X  %s' % (decl, o, va))
             for f, (o, sz, decl, va) in group:
+                if opaque(decl):
+                    continue
                 refs |= set(re.findall(r'\b([A-Za-z_]\w*)\s*\*', decl)) - BUILTIN - {'const', 'struct', 'union', 'volatile'}
             pos = off + max(sz for _, (o, sz, _, _) in group)
         lines.append('};')
