@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CF6F50",
+ "target": "LootFilterModal_140CF6F50::OnMessage",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CF6F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b82acdbe9b4f60d046bb657398a6b70c3a8016981761a7958a0ff5db4ac3da95",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:29:31",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
