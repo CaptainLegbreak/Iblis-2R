@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:58:28Z",
+  "released": "2026-12-22 10:03:39Z",
+  "reason": "9 bytes, rbx/rdi swap only (original keeps the 1e9 result in rbx, the manager and freed pointers in rdi). Shape matched: empty value string, inlined 0x140C02F60-style setting lookup, strtoll-like 0x140BCE330(text,&end,10,0), clamp as a ?: (gives cmovg), *1e6 when positive. Tried moving the result declaration, a manager local, a bool local, a helper, unsigned result, a text local.",
+  "compiles": 11,
+  "distance": 9,
+  "last_problem": "sub_0000000140C03000: 9 byte(s) differ, first at +0x36: ours bf 00 ca 9a 3b 48 b8 0f / original bb 00 ca 9a 3b 48 b8 0f",
+  "best": true
+ }
+]
