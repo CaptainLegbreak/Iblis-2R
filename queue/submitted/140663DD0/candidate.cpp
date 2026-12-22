@@ -41,8 +41,7 @@ struct Resource_140663DD0
 struct Array_1405EB170;
 void sub_00000001405EB170(void* pUnused, Array_1405EB170* pEntry);   // 0x00000001405EB170
 void sub_00000001405E89F0(int nArg);   // 0x00000001405E89F0
-void sub_00000001405EA580(void* pObject);   // 0x00000001405EA580
-// iblis: differs releases an owner handle of unknown type here
+void AddItemUnlessNull(void* pItem);   // 0x00000001405EA580
 
 // A pending release: the resource whose last reference went away.
 struct PendingNode_140663DD0
@@ -87,7 +86,7 @@ void sub_0000000140663DD0(Ref_140663DD0* pThis)
             sub_00000001405E89F0(0);
         }
     }
-    sub_00000001405EA580(pThis->pOwner);
+    AddItemUnlessNull(pThis->pOwner);
     pThis->pResource = nullptr;
     pThis->pOwner = nullptr;
 }

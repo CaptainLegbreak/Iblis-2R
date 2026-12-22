@@ -1,5 +1,5 @@
-struct SparseSet_1405F7A50;
-void sub_00000001401B6160(SparseSet_1405F7A50* pPool);   // 0x00000001401B6160
+struct Pool_1401B6160;
+void sub_00000001401B6160(Pool_1401B6160* pPool);   // 0x00000001401B6160
 
 struct Cursor_1401B5B40
 {
@@ -27,7 +27,7 @@ void sub_00000001401B5B40(Pool_1401B5B40* pPool, const unsigned int* pFirst, con
 {
     if (pLast - pFirst == pPool->tCursor.pEnd - pPool->tCursor.pBegin)
     {
-        sub_00000001401B6160((SparseSet_1405F7A50*)pPool);
+        sub_00000001401B6160((Pool_1401B6160*)pPool);
         return;
     }
     for (; pFirst != pLast; ++pFirst)

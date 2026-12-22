@@ -47,7 +47,8 @@ struct Text_14019F3A0
     char unk0x00[0x80];
     char aStyle[1];                         // 0x80
 };
-void sub_00000001406CFD10(Text_14019F3A0* pText, Rect_14019F3A0* pRect, void* pStyle, float fScale);   // 0x00000001406CFD10
+struct Rect_14065B650;
+void sub_00000001406CFD10(const char* pText, const Rect_14065B650& tRect, void* pStyle, float fScale);   // 0x00000001406CFD10
 
 // Draws a text on a filled box of the color.
 // 0x000000014019F3A0
@@ -59,5 +60,5 @@ void sub_000000014019F3A0(const Rect_14019F3A0* pRect, Text_14019F3A0* pText, co
     sub_00000001405276D0(tRect.nX, tRect.nY, tRect.nX + tRect.nWidth, tRect.nY + tRect.nHeight, pColor);
     if (!SpriteMode_14019F3A0())
         tRect.nY -= 2;
-    sub_00000001406CFD10(pText, &tRect, pText->aStyle, GetScale_14019F3A0(g_0000000141EF6910));
+    sub_00000001406CFD10(reinterpret_cast<const char*>(pText), reinterpret_cast<const Rect_14065B650&>(tRect), pText->aStyle, GetScale_14019F3A0(g_0000000141EF6910));
 }
