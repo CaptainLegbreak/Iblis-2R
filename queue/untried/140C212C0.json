@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:14:28Z",
+  "reason": "allocator vtable register (r9 vs rax) after 5 compiles; nothing new to try here"
+ }
+]
