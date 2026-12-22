@@ -17,7 +17,7 @@ public:
     unsigned long long nCapacity;
 };
 
-const char* sub_00000001415483DC(int nError);   // 0x00000001415483DC
+const char* _Syserror_map(int nError);   // 0x00000001415483DC
 
 class IostreamCategory_1413528B0
 {
@@ -30,5 +30,5 @@ String_1413528B0 IostreamCategory_1413528B0::Message(int nError) const
 {
     if (nError == 1)
         return String_1413528B0("iostream stream error", 21);
-    return String_1413528B0(sub_00000001415483DC(nError));
+    return String_1413528B0(_Syserror_map(nError));
 }

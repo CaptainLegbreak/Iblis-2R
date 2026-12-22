@@ -10,19 +10,19 @@ struct DefaultAllocator
 {
     const void* pVtbl;
 };
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 
 // The inlined operator new: installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    IAllocator* pAllocator = g_0000000141F2E780;
+    IAllocator* pAllocator = g_pAllocator;
     if (!pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_0000000141F2E6B8;
-        g_0000000141F2E780 = pAllocator;
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        pAllocator = (IAllocator*)&g_DefaultAllocator;
+        g_pAllocator = pAllocator;
     }
     return pAllocator;
 }

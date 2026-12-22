@@ -11,21 +11,21 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
-void sub_0000000140085E30(char* pThis);   // 0x0000000140085E30
+void Member_140079D20(char* pThis);   // 0x0000000140085E30
 // iblis: differs the destructor takes only its object; the four-argument declarations come from other call sites
 // The retail linker folded two identical vtables onto one address; the code still loads each separately.
 extern const char g_00000001417743D0[];   // 0x00000001417743D0
@@ -45,7 +45,7 @@ struct Object_14130BD50
 // 0x000000014130BD50
 Object_14130BD50* sub_000000014130BD50(Object_14130BD50* pObject, unsigned int nFlags)
 {
-    sub_0000000140085E30(pObject->tMember);
+    Member_140079D20(pObject->tMember);
     pObject->pSecondVtbl = g_00000001417743D0_Second;
     pObject->pVtbl = g_00000001417743D0;
     if (nFlags & 1)

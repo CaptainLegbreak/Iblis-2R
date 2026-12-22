@@ -91,7 +91,7 @@ struct Update_14136F460
     unsigned long long nKey;                 // 0x38
 };
 // The keyed items the owner holds.
-void sub_0000000141371FD0(void* pMap, unsigned long long nKey, const Update_14136F460& tFrom);   // 0x0000000141371FD0
+void Get(void* pMap, unsigned long long nKey, const Update_14136F460& tFrom);   // 0x0000000141371FD0
 struct Map_1413717E0;
 void* sub_00000001413717E0(const Map_1413717E0* pMap, unsigned long long nKey);   // 0x00000001413717E0
 
@@ -122,7 +122,7 @@ void Owner_14136F460::sub_000000014136F460(const Update_14136F460& tFrom, const 
         Message_14136F460 tTemp;
         tSource.Get()->Fill(&pResult, &tTemp);
     }
-    sub_0000000141371FD0(aItems, tFrom.nKey, tFrom);
+    Get(aItems, tFrom.nKey, tFrom);
     void* pItem = sub_00000001413717E0(reinterpret_cast<Map_1413717E0*>(aItems), tFrom.nKey);
     tListener.Notify(pItem);
 }

@@ -11,18 +11,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    IAllocator* pAllocator = g_0000000141F2E780;
+    IAllocator* pAllocator = g_pAllocator;
     if (!pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        pAllocator = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-        g_0000000141F2E780 = pAllocator;
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+        g_pAllocator = pAllocator;
     }
     return pAllocator;
 }
@@ -80,13 +80,13 @@ public:
 // 0x00000001413403D0
 Owner_1413403D0::Owner_1413403D0()
 {
-    IAllocator* pAllocator = g_0000000141F2E780;
+    IAllocator* pAllocator = g_pAllocator;
     pShared = 0;
     if (!pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        pAllocator = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-        g_0000000141F2E780 = pAllocator;
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+        g_pAllocator = pAllocator;
     }
     void* pMemory = pAllocator->Allocate(sizeof(Shared_1413403D0), 0x10);
     pShared = pMemory ? new (pMemory) Shared_1413403D0() : 0;

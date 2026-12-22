@@ -6,9 +6,9 @@ void sub_00000001407E6260(); // 0x00000001407E6260
 struct IAllocator{virtual void Slot0();virtual void* Alloc(unsigned long long,unsigned long long);virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
 struct DefaultAllocator{const void* pVtbl;};
 extern const char g_0000000141788AB8[]; // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8; // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780; // 0x0000000141F2E780
-inline IAllocator* GetAllocator_13A7D40(){if(!g_0000000141F2E780){g_0000000141F2E6B8.pVtbl=g_0000000141788AB8;g_0000000141F2E780=(IAllocator*)&g_0000000141F2E6B8;}return g_0000000141F2E780;}
+extern DefaultAllocator g_DefaultAllocator; // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator; // 0x0000000141F2E780
+inline IAllocator* GetAllocator_13A7D40(){if(!g_pAllocator){g_DefaultAllocator.pVtbl=g_0000000141788AB8;g_pAllocator=(IAllocator*)&g_DefaultAllocator;}return g_pAllocator;}
 struct Object_13A7D40{virtual void Destroy(int);};
 // Non-original observed allocation prefix, with tagged inline/heap object and two owned blocks.
 struct Record_13A7D40{void* data;unsigned long long size;long long capacity;char inlineStorage[16];Tagged14005F1C0 tagged;char pad30[32];void* block50;void* block58;};

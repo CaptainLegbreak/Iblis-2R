@@ -10,23 +10,23 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern const char g_0000000141802F50[];   // 0x0000000141802F50
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
-void sub_000000014131F280(void* p);   // 0x000000014131F280
+void Restart(void* p);   // 0x000000014131F280
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
@@ -77,8 +77,8 @@ struct Watcher_1413A86B0
         bDone = false;
         if (pHost->pTables)
         {
-            sub_000000014131F280(pHost->pTables + 0xC0);
-            sub_000000014131F280(pHost->pTables + 0xD0);
+            Restart(pHost->pTables + 0xC0);
+            Restart(pHost->pTables + 0xD0);
         }
     }
 };

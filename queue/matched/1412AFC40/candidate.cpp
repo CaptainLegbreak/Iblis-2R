@@ -13,8 +13,8 @@ extern Deletable_0000000140714120* g_0000000141E104D8;   // 0x0000000141E104D8
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* g_0000000141E104E0;   // 0x0000000141E104E0
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern void* g_0000000141F67DA8;   // 0x0000000141F67DA8
-extern void* g_0000000141F67DC0;   // 0x0000000141F67DC0
+extern void* BlockedPlayerAddedNotification_descriptor_;   // 0x0000000141F67DA8
+extern void* BlockedPlayerRemovedNotification_descriptor_;   // 0x0000000141F67DC0
 
 void sub_00000001412AFBB0(void* p1, void* p2);   // 0x00000001412AFBB0
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_list_listener_2eproto();   // 0x00000001412AFD30
@@ -31,7 +31,7 @@ void* sub_00000001412AFC40(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_list_listener_2eproto();
         pFirst = g_0000000141E104D8;
     }
-    void* pFirstName = g_0000000141F67DA8;
+    void* pFirstName = BlockedPlayerAddedNotification_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_0000000140714120* pSecond = g_0000000141E104E0;
@@ -40,7 +40,7 @@ void* sub_00000001412AFC40(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_list_listener_2eproto();
         pSecond = g_0000000141E104E0;
     }
-    void* pSecondName = g_0000000141F67DC0;
+    void* pSecondName = BlockedPlayerRemovedNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
 }

@@ -18,7 +18,7 @@ struct Writer1403265B0
 void sub_00000001403265B0(Writer1403265B0* pWriter);   // 0x00000001403265B0
 
 struct Text_141326770;
-void sub_0000000140D3D990(Writer1403265B0* pWriter, const Text_141326770* pText, int nMode);   // 0x0000000140D3D990
+void StringBuffer_140D3D990(Writer1403265B0* pWriter, const Text_141326770* pText, int nMode);   // 0x0000000140D3D990
 
 extern const int g_00000001417C5BD8[];   // 0x00000001417C5BD8
 extern const char g_00000001417C6D48[];   // 0x00000001417C6D48
@@ -68,7 +68,7 @@ void sub_0000000141326770(const Text_141326770* pText, Value_141326770** ppValue
     tStream.tBase.pBuf = &tStream.tWriter;
     tStream.tBase.nState = 0;
     tStream.tBase.pVTable = g_00000001417C6D48;
-    sub_0000000140D3D990(&tStream.tWriter, pText, 8);
+    StringBuffer_140D3D990(&tStream.tWriter, pText, 8);
 
     if (reinterpret_cast<InStream_141327CC0*>(&tStream)->Peek() == 'b')
         *ppValue = sub_000000014131EC40(&tStream);

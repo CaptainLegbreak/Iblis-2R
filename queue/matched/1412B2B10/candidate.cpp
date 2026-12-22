@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,14 +260,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frole_types_2eproto();   // 0x00000001412B2FE0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F67DC8;   // 0x0000000141F67DC8
+extern void* Role_descriptor_;   // 0x0000000141F67DC8
 struct Deletable_00000001412B2F70;
 extern Deletable_00000001412B2F70* g_0000000141E104E8;   // 0x0000000141E104E8
 extern const int g_00000001417F39C0[];   // 0x00000001417F39C0
-extern void* g_0000000141F67DE8;   // 0x0000000141F67DE8
-extern void* g_0000000141F67DE0;   // 0x0000000141F67DE0
-extern void* g_0000000141F67DD8;   // 0x0000000141F67DD8
-extern Deletable_00000001412B2F70* g_0000000141E104F0;   // 0x0000000141E104F0
+extern void* Role_reflection_;   // 0x0000000141F67DE8
+extern void* RoleState_descriptor_;   // 0x0000000141F67DE0
+extern void* RoleState_reflection_;   // 0x0000000141F67DD8
+extern Deletable_00000001412B2F70* RoleState_default_instance_;   // 0x0000000141E104F0
 extern const int g_00000001417F39A0[];   // 0x00000001417F39A0
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
@@ -278,14 +278,14 @@ void sub_00000001412B2B10()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/role_types.proto"));
 #line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\role_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F67DC8 = (void*)file->message_type(0);
+    Role_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67DC8, (Message_140712050* const&)g_0000000141E104E8, (const int*)g_00000001417F39C0, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)Role_descriptor_, (Message_140712050* const&)g_0000000141E104E8, (const int*)g_00000001417F39C0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x88);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F67DE8 = pReflection1;
-    g_0000000141F67DE0 = pDescriptor1;
-    g_0000000141F67DD8 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67DE0, (Message_140712050* const&)g_0000000141E104F0, (const int*)g_00000001417F39A0, 0x10, 0x8, -1,
+    Role_reflection_ = pReflection1;
+    RoleState_descriptor_ = pDescriptor1;
+    RoleState_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)RoleState_descriptor_, (Message_140712050* const&)RoleState_default_instance_, (const int*)g_00000001417F39A0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x88);
 }

@@ -42,12 +42,12 @@ struct Error_141352920
 
 extern const void* g_00000001417FAC50[];   // 0x00000001417FAC50
 
-void sub_0000000140BC0FF0(Error_141352920* pThis, ErrorCode_141352920 tCode, const String_00000001407C3580& tMessage);   // 0x0000000140BC0FF0
+void SystemError_140BC0FF0(Error_141352920* pThis, ErrorCode_141352920 tCode, const String_00000001407C3580& tMessage);   // 0x0000000140BC0FF0
 
 // The derived error's constructor: the base gets the code and the message as a string, then the derived vtable.
 inline Error_141352920* Impl_141352920(Error_141352920* pThis, const char* szMessage, ErrorCode_141352920 tCode)
 {
-    sub_0000000140BC0FF0(pThis, tCode, String_00000001407C3580(szMessage));
+    SystemError_140BC0FF0(pThis, tCode, String_00000001407C3580(szMessage));
     pThis->pVtbl = g_00000001417FAC50;
     return pThis;
 }

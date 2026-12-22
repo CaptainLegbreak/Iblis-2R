@@ -1,4 +1,4 @@
-void sub_000000014131F280(void* p);   // 0x000000014131F280
+void Restart(void* p);   // 0x000000014131F280
 
 struct sub_00000001413A3F90Owner
 {
@@ -17,5 +17,5 @@ void sub_00000001413A3F90(sub_00000001413A3F90Strc* p)
 {
     char* pObj = p->pOwner->p148;
     if (pObj)
-        sub_000000014131F280(pObj + 0xB0);
+        Restart(pObj + 0xB0);
 }

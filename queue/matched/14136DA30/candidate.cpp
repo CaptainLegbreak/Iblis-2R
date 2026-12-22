@@ -1,6 +1,6 @@
 // Accessor shape read from the disassembly.
 
-void sub_000000014136D4D0(void* a0);   // 0x000000014136D4D0
+void OnDone(void* a0);   // 0x000000014136D4D0
 
 struct sub_000000014136DA30_Object
 {
@@ -11,5 +11,5 @@ struct sub_000000014136DA30_Object
 // 0x000000014136DA30
 void sub_000000014136DA30(sub_000000014136DA30_Object* pObject)
 {
-    sub_000000014136D4D0(pObject->aMember);
+    OnDone(pObject->aMember);
 }

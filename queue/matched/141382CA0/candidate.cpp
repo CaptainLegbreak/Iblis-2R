@@ -12,18 +12,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 // The unknown fields, kept as a string with a 16-byte inline buffer.
@@ -70,7 +70,7 @@ struct Message_141382CA0
 };
 
 struct RepeatedPtrField_14015C740{Message_141382CA0** data;int index,count,capacity;};
-void sub_0000000140A692E0(RepeatedPtrField_14015C740*,int); // 0x0000000140A692E0
+void Reserve(RepeatedPtrField_14015C740*,int); // 0x0000000140A692E0
 
 // RepeatedPtrField::Add: reuses a cleared element when one is left, otherwise grows the array if it is full and
 // appends a new message.
@@ -80,7 +80,7 @@ Message_141382CA0* sub_0000000141382CA0(RepeatedPtrField_14015C740* pool)
     if (pool->index < pool->count)
         return pool->data[pool->index++];
     if (pool->count == pool->capacity)
-        sub_0000000140A692E0(pool, pool->capacity + 1);
+        Reserve(pool, pool->capacity + 1);
     auto raw = (Message_141382CA0*)GetAllocator()->Allocate(0x40, 16);
     Message_141382CA0* object = raw ? new (raw) Message_141382CA0 : nullptr;
     ++pool->count;

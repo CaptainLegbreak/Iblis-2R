@@ -20,7 +20,7 @@ struct Message
 
 extern Message* g_0000000141E10528;   // 0x0000000141E10528
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
-int sub_00000001411AD2E0(Sub1_1411E5D00* pMessage);   // 0x00000001411AD2E0
+int MessageSize_1411AD2E0(Sub1_1411E5D00* pMessage);   // 0x00000001411AD2E0
 int sub_00000001411ADC60(Sub2_1411E5D00* pMessage);   // 0x00000001411ADC60
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 int Size(Unknown_14074CA20** ppUnknown);   // 0x0000000140A6CFB0
@@ -35,7 +35,7 @@ int sub_00000001412BCDD0(Message* pThis)
     {
         Message* pDefault = g_0000000141E10528;
         if (nBits & 1)
-            nSize = sub_00000001411AD2E0(pThis->pFirst ? pThis->pFirst : pDefault->pFirst) + 1;
+            nSize = MessageSize_1411AD2E0(pThis->pFirst ? pThis->pFirst : pDefault->pFirst) + 1;
         bool bSecond = (pThis->nHasBits >> 1) & 1;
         if (bSecond)
             nSize += 1 + sub_00000001411ADC60(pThis->pSecond ? pThis->pSecond : pDefault->pSecond);

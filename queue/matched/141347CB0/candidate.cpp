@@ -228,7 +228,7 @@ struct Map_141349C00
 {
     Value_141349C00* Get(const unsigned long long& nKey);   // 0x0000000141349C00
 };
-void sub_0000000141346C30(Value_141349C00* pQueue, const Shared_141347CB0* pPacket);   // 0x0000000141346C30
+void Push(Value_141349C00* pQueue, const Shared_141347CB0* pPacket);   // 0x0000000141346C30
 struct Bytes_141347CB0
 {
     const char* pData;                      // 0x00
@@ -260,7 +260,7 @@ void Channel_141347CB0::OnReceived(unsigned long long nConnection, const Bytes_1
         const char* pData = tBytes.pData;
         Holder_141347CB0* pHolder = MakeHolder_141347CB0(pData, nSize);
         Shared_141347CB0 tPacket(&pHolder->tObject, pHolder);
-        sub_0000000141346C30(pQueue, &tPacket);
+        Push(pQueue, &tPacket);
         // non-original: the release is written out; the original's reference releases from its registers here
         if (pHolder)
             pHolder->Release();

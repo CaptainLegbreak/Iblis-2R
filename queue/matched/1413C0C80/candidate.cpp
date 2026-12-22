@@ -160,7 +160,7 @@ struct Message_00000001413BFF30
 };
 struct RepeatedPtrField_140735B70
 {
-    void sub_0000000140735B70(const RepeatedPtrField_140735B70& other);   // 0x0000000140735B70
+    void MergeFrom(const RepeatedPtrField_140735B70& other);   // 0x0000000140735B70
 };
 struct RepeatedHead_1413C0C80
 {
@@ -206,8 +206,8 @@ void Message_1413C0C80::MergeFrom(const Message_1413C0C80& from)
 {
 #line 1107 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\terror_zones.pb.cc"
     GOOGLE_CHECK_NE(&from, this);
-    ((RepeatedPtrField_140735B70*)&f_38)->sub_0000000140735B70(*(const RepeatedPtrField_140735B70*)&from.f_38);
-    ((RepeatedPtrField_140735B70*)&f_50)->sub_0000000140735B70(*(const RepeatedPtrField_140735B70*)&from.f_50);
+    ((RepeatedPtrField_140735B70*)&f_38)->MergeFrom(*(const RepeatedPtrField_140735B70*)&from.f_38);
+    ((RepeatedPtrField_140735B70*)&f_50)->MergeFrom(*(const RepeatedPtrField_140735B70*)&from.f_50);
     if (from.has_bits[0] & 0xFFu)
     {
         if (from.has_48())

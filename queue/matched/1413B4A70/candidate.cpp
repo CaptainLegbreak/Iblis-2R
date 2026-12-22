@@ -100,7 +100,7 @@ struct ITransport_1413B3EE0
     virtual void AddHandler(Owner_1413B3150& tMessage);
 };
 void sub_00000001413B4DE0(Object_1413B4DE0* pMessage);   // 0x00000001413B4DE0
-void sub_00000001413B4F80(Owner_1413B3150* pMessage, ITransport_1413B3EE0* pTransport, Callback_1413B4A70* pCallback);   // 0x00000001413B4F80
+void Start(Owner_1413B3150* pMessage, ITransport_1413B3EE0* pTransport, Callback_1413B4A70* pCallback);   // 0x00000001413B4F80
 extern char g_00000001418044C8[];   // 0x00000001418044C8
 
 // What every service has: its id and transport, and the call that announces its names.
@@ -139,7 +139,7 @@ Service_1413B4A70::Service_1413B4A70(ITransport_1413B3EE0* p) : ServiceBase_1413
     {
         unsigned int nService = nId;
         Owner_1413B3150 tMessage(nService, 0x486569E3, (const Slice_1413B3150*)&(const String_140035890&)String_140035890("SetAvailableResources", 21));
-        sub_00000001413B4F80(&tMessage, pTransport, &(Callback_1413B4A70&)Callback_1413B4A70(g_0000000141804538, this));
+        Start(&tMessage, pTransport, &(Callback_1413B4A70&)Callback_1413B4A70(g_0000000141804538, this));
         pTransport->AddHandler(tMessage);
     }
 }

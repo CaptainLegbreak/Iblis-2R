@@ -96,7 +96,7 @@ struct Block_1413216E0
     long nWeaks;                    // 0x0C
     CVar_1413216E0 tVar;            // 0x10
 };
-RefCount_1413216E0* sub_0000000141325B60(void* pBlock, const Key_140095180* pName, const Key_140095180* pHelp, const int* pValue, const int* pFlags);   // 0x0000000141325B60
+RefCount_1413216E0* Block_141325B60(void* pBlock, const Key_140095180* pName, const Key_140095180* pHelp, const int* pValue, const int* pFlags);   // 0x0000000141325B60
 struct Registry_1413247B0
 {
     void sub_00000001413247B0(const Key_140095180& tName, const Key_140095180& tHelp, int value, int nFlags, Shared_1413216E0& tOut);   // 0x00000001413247B0
@@ -190,7 +190,7 @@ void Registries_1413216E0::sub_00000001413216E0(const Key_140095180& tName, cons
         return;
     }
     void* pMemory = GetAllocator()->Allocate(0x190, 0x10);
-    Block_1413216E0* pBlock = !pMemory ? nullptr : (Block_1413216E0*)sub_0000000141325B60(pMemory, &tName, &tHelp, (const int*)&value, &nFlags);
+    Block_1413216E0* pBlock = !pMemory ? nullptr : (Block_1413216E0*)Block_141325B60(pMemory, &tName, &tHelp, (const int*)&value, &nFlags);
     Shared_1413216E0 tNew(&pBlock->tVar, (RefCount_1413216E0*)pBlock);
     tOut.Assign(tNew);
     aPending.PushBack(Entry_140069B10(tNew, tOut));

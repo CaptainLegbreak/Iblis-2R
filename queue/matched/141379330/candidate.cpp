@@ -25,7 +25,7 @@ struct Address_141379330
     char a04[0x30];
     unsigned short nPort;               // 0x34
 
-    unsigned int GetIPv4() const;               // 0x00000001413465A0
+    unsigned int GetAddress() const;               // 0x00000001413465A0
     Text_141379330 ToString() const;            // 0x00000001413463A0
 };
 
@@ -51,7 +51,7 @@ struct AddressHash_141379330
 unsigned long long AddressHash_141379330::operator()(const Address_141379330& tAddress) const
 {
     if (tAddress.nKind == 2)
-        return fmix64(((unsigned long long)tAddress.GetIPv4() << 16) | tAddress.nPort);
+        return fmix64(((unsigned long long)tAddress.GetAddress() << 16) | tAddress.nPort);
     Text_141379330 tText = tAddress.ToString();
     // non-original: the destructor's free, written out with the text pointer read once, as retail's whole-program
     // optimisation (which sees that the hash writes no memory) leaves it

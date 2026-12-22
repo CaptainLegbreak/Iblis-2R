@@ -13,8 +13,8 @@ extern Deletable_0000000140714120* g_0000000141E10578;   // 0x0000000141E10578
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* g_0000000141E10570;   // 0x0000000141E10570
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern void* g_0000000141F67EE8;   // 0x0000000141F67EE8
-extern void* g_0000000141F67EF8;   // 0x0000000141F67EF8
+extern void* ChallengeExternalRequest_descriptor_;   // 0x0000000141F67EE8
+extern void* ChallengeExternalResult_descriptor_;   // 0x0000000141F67EF8
 
 void sub_00000001412C1A20(void* p1, void* p2);   // 0x00000001412C1A20
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchallenge_service_2eproto();   // 0x00000001412C1BA0
@@ -31,7 +31,7 @@ void* sub_00000001412C1AB0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchallenge_service_2eproto();
         pFirst = g_0000000141E10578;
     }
-    void* pFirstName = g_0000000141F67EE8;
+    void* pFirstName = ChallengeExternalRequest_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_0000000140714120* pSecond = g_0000000141E10570;
@@ -40,7 +40,7 @@ void* sub_00000001412C1AB0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchallenge_service_2eproto();
         pSecond = g_0000000141E10570;
     }
-    void* pSecondName = g_0000000141F67EF8;
+    void* pSecondName = ChallengeExternalResult_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
 }

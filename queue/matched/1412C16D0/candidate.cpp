@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,13 +260,13 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchallenge_service_2eproto();   // 0x00000001412C1BA0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F67EE8;   // 0x0000000141F67EE8
+extern void* ChallengeExternalRequest_descriptor_;   // 0x0000000141F67EE8
 struct Deletable_00000001412C1B30;
 extern Deletable_00000001412C1B30* g_0000000141E10578;   // 0x0000000141E10578
 extern int g_0000000141749290[];   // 0x0000000141749290
-extern void* g_0000000141F67EF0;   // 0x0000000141F67EF0
-extern void* g_0000000141F67EF8;   // 0x0000000141F67EF8
-extern void* g_0000000141F67ED8;   // 0x0000000141F67ED8
+extern void* ChallengeExternalRequest_reflection_;   // 0x0000000141F67EF0
+extern void* ChallengeExternalResult_descriptor_;   // 0x0000000141F67EF8
+extern void* ChallengeExternalResult_reflection_;   // 0x0000000141F67ED8
 extern Deletable_00000001412C1B30* g_0000000141E10570;   // 0x0000000141E10570
 extern const int g_000000014174A138[];   // 0x000000014174A138
 
@@ -278,14 +278,14 @@ void sub_00000001412C16D0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/challenge_service.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\challenge_service.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F67EE8 = (void*)file->message_type(0);
+    ChallengeExternalRequest_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67EE8, (Message_140712050* const&)g_0000000141E10578, (const int*)g_0000000141749290, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)ChallengeExternalRequest_descriptor_, (Message_140712050* const&)g_0000000141E10578, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F67EF0 = pReflection1;
-    g_0000000141F67EF8 = pDescriptor1;
-    g_0000000141F67ED8 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67EF8, (Message_140712050* const&)g_0000000141E10570, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+    ChallengeExternalRequest_reflection_ = pReflection1;
+    ChallengeExternalResult_descriptor_ = pDescriptor1;
+    ChallengeExternalResult_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)ChallengeExternalResult_descriptor_, (Message_140712050* const&)g_0000000141E10570, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
 }

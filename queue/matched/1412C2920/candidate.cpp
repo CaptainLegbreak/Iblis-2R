@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,17 +260,17 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2frange_2eproto();   // 0x00000001412C2F10
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141F67F18;   // 0x0000000141F67F18
+extern void* UnsignedIntRange_descriptor_;   // 0x0000000141F67F18
 struct Deletable_00000001412C2E70;
 extern Deletable_00000001412C2E70* g_0000000141E10590;   // 0x0000000141E10590
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* g_0000000141F67F10;   // 0x0000000141F67F10
-extern void* g_0000000141F67F30;   // 0x0000000141F67F30
+extern void* UnsignedIntRange_reflection_;   // 0x0000000141F67F10
+extern void* SignedIntRange_descriptor_;   // 0x0000000141F67F30
 extern Deletable_00000001412C2E70* g_0000000141E10580;   // 0x0000000141E10580
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
-extern void* g_0000000141F67F28;   // 0x0000000141F67F28
-extern void* g_0000000141F67F20;   // 0x0000000141F67F20
-extern void* g_0000000141F67F00;   // 0x0000000141F67F00
+extern void* SignedIntRange_reflection_;   // 0x0000000141F67F28
+extern void* FloatRange_descriptor_;   // 0x0000000141F67F20
+extern void* FloatRange_reflection_;   // 0x0000000141F67F00
 extern Deletable_00000001412C2E70* g_0000000141E10588;   // 0x0000000141E10588
 extern const int g_000000014176F700[];   // 0x000000014176F700
 
@@ -282,20 +282,20 @@ void sub_00000001412C2920()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/global_extensions/range.proto"));
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\global_extensions\\range.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141F67F18 = (void*)file->message_type(0);
+    UnsignedIntRange_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67F18, (Message_140712050* const&)g_0000000141E10590, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)UnsignedIntRange_descriptor_, (Message_140712050* const&)g_0000000141E10590, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141F67F10 = pReflection1;
-    g_0000000141F67F30 = pDescriptor1;
+    UnsignedIntRange_reflection_ = pReflection1;
+    SignedIntRange_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67F30, (Message_140712050* const&)g_0000000141E10580, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)SignedIntRange_descriptor_, (Message_140712050* const&)g_0000000141E10580, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor3 = (void*)file->message_type(2);
-    g_0000000141F67F28 = pReflection3;
-    g_0000000141F67F20 = pDescriptor3;
-    g_0000000141F67F00 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141F67F20, (Message_140712050* const&)g_0000000141E10588, (const int*)g_000000014176F700, 0x10, 0x8, -1,
+    SignedIntRange_reflection_ = pReflection3;
+    FloatRange_descriptor_ = pDescriptor3;
+    FloatRange_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)FloatRange_descriptor_, (Message_140712050* const&)g_0000000141E10588, (const int*)g_000000014176F700, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
 }

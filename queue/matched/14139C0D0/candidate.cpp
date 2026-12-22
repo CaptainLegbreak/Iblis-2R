@@ -10,7 +10,7 @@ struct FileBuf_14139C0D0
     FileBuf_14139C0D0* SetBuf(char* pBuffer, long long nCount);
 };
 
-void sub_000000014139D070(FileBuf_14139C0D0* pThis, FILE* pFile, int nMode);   // 0x000000014139D070
+void _Init(FileBuf_14139C0D0* pThis, FILE* pFile, int nMode);   // 0x000000014139D070
 
 // 0x000000014139C0D0
 FileBuf_14139C0D0* FileBuf_14139C0D0::SetBuf(char* pBuffer, long long nCount)
@@ -18,6 +18,6 @@ FileBuf_14139C0D0* FileBuf_14139C0D0::SetBuf(char* pBuffer, long long nCount)
     int nMode = pBuffer == nullptr && nCount == 0 ? 4 : 0;
     if (pFile == nullptr || setvbuf(pFile, pBuffer, nMode, nCount) != 0)
         return nullptr;
-    sub_000000014139D070(this, pFile, 1);
+    _Init(this, pFile, 1);
     return this;
 }

@@ -78,7 +78,7 @@ struct Result_1413A8CA0
 {
     void* aData[3];
 };
-Result_1413A8CA0* sub_00000001413A8CA0(Map_1413A8CA0* pMap, Result_1413A8CA0* pResult, const int* pKey, RecordPtr_1413A7760* pValue);   // 0x00000001413A8CA0
+Result_1413A8CA0* Emplace(Map_1413A8CA0* pMap, Result_1413A8CA0* pResult, const int* pKey, RecordPtr_1413A7760* pValue);   // 0x00000001413A8CA0
 
 struct Object_1413A7760
 {
@@ -91,7 +91,7 @@ inline void Insert_1413A7760(Map_1413A8CA0* pMap, const int& nId, Record_13A7D40
 {
     RecordPtr_1413A7760 tRecord = { pRecord };
     Result_1413A8CA0 tResult;
-    sub_00000001413A8CA0(pMap, &tResult, &nId, &tRecord);
+    Emplace(pMap, &tResult, &nId, &tRecord);
 }
 
 // Compiles the pattern, keeps it with its callback under a new id and returns the id.

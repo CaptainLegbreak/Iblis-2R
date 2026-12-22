@@ -99,7 +99,7 @@ struct ITransport_1413B3EE0
     virtual void AddRequest(Owner_1413B3150& tMessage);
     virtual void AddHandler(Owner_1413B3150& tMessage);
 };
-void sub_00000001413B4680(Owner_1413B3150* pMessage, ITransport_1413B3EE0* pTransport, Callback_1413B4490* pCallback);   // 0x00000001413B4680
+void Start(Owner_1413B3150* pMessage, ITransport_1413B3EE0* pTransport, Callback_1413B4490* pCallback);   // 0x00000001413B4680
 extern char g_00000001418044C8[];   // 0x00000001418044C8
 
 // What every service has: its id and transport, and the call that announces its names.
@@ -132,7 +132,7 @@ Service_1413B4490::Service_1413B4490(ITransport_1413B3EE0* p) : ServiceBase_1413
     {
         unsigned int nService = nId;
         Owner_1413B3150 tMessage(nService, 0x84E561AB, (const Slice_1413B3150*)&(const String_140035890&)String_140035890("SpamFilterMessage", 17));
-        sub_00000001413B4680(&tMessage, pTransport, &(Callback_1413B4490&)Callback_1413B4490(g_0000000141804538, this));
+        Start(&tMessage, pTransport, &(Callback_1413B4490&)Callback_1413B4490(g_0000000141804538, this));
         pTransport->AddHandler(tMessage);
     }
 }

@@ -17,7 +17,7 @@ struct Desc_1413A3390
     Desc_1413A3390() { fScale = 1.0f; pSecond = 0; pFirst = 0; nStride = 8; }
 };
 
-void sub_00000001413A3200(Object_1413A3390* pObject, int nKind, Desc_1413A3390* pDesc);   // 0x00000001413A3200
+void SendHeaders(Object_1413A3390* pObject, int nKind, Desc_1413A3390* pDesc);   // 0x00000001413A3200
 void sub_0000000140095510(Desc_1413A3390* pDesc);   // 0x0000000140095510
 // iblis: differs the hash table's destructor: only the table is passed here
 void sub_00000001413A34F0(Object_1413A3390* pObject, void* pBegin, void* pEnd);   // 0x00000001413A34F0
@@ -86,7 +86,7 @@ void Owner_14138BAF0::sub_000000014138BAF0(unsigned long long nId, void* pBegin,
             if (!pObject->bReady)
             {
                 Desc_1413A3390 desc;
-                sub_00000001413A3200(pObject, 0xC8, &desc);
+                SendHeaders(pObject, 0xC8, &desc);
                 sub_0000000140095510(&desc);
             }
             sub_00000001413A34F0(pObject, pBegin, pEnd);

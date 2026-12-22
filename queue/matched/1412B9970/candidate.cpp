@@ -199,7 +199,7 @@ struct Constructed_1412B9ED0
 };
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_types_2eproto();   // 0x00000001411C6A30
 void sub_000000014129F560();   // 0x000000014129F560
-void sub_000000014119BDC0();   // 0x000000014119BDC0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();   // 0x000000014119BDC0
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();   // 0x0000000141173F50
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417F4810[];   // 0x00000001417F4810
@@ -210,11 +210,11 @@ static Deletable_00000001412B9850* g_0000000141E10520;   // 0x0000000141E10520
 extern const char g_00000001417F4FD0[];   // 0x00000001417F4FD0
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-static Deletable_00000001412B9850* g_0000000141E10510;   // 0x0000000141E10510
+static Deletable_00000001412B9850* ChannelStateAssignment_default_instance_;   // 0x0000000141E10510
 extern const char g_00000001417F5080[];   // 0x00000001417F5080
 extern const char g_00000001417F4D70[];   // 0x00000001417F4D70
 extern const char g_00000001417F4F38[];   // 0x00000001417F4F38
-static void* g_0000000141E0FA00;   // 0x0000000141E0FA00
+static void* UniqueChannelType_default_instance_;   // 0x0000000141E0FA00
 static void* g_0000000141E0F8E0;   // 0x0000000141E0F8E0
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001412B9850();   // 0x00000001412B9850
@@ -360,9 +360,9 @@ struct Links1_1412B9970
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141E0FA00 == nullptr)
-            sub_000000014119BDC0();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FA00;
+        if (UniqueChannelType_default_instance_ == nullptr)
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
+        *(void**)((char*)this + 0x18) = (void*)UniqueChannelType_default_instance_;
     }
 };
 
@@ -393,11 +393,11 @@ struct Links4_1412B9970
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141E0FA00 == nullptr)
-            sub_000000014119BDC0();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FA00;
+        if (UniqueChannelType_default_instance_ == nullptr)
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
+        *(void**)((char*)this + 0x18) = (void*)UniqueChannelType_default_instance_;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
-            sub_000000014119BDC0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
     }
 };
@@ -416,14 +416,14 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_type
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_types_2eproto();
     sub_000000014129F560();
-    sub_000000014119BDC0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();
     protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
     protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417F4810, 1318);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/server/v2/channel_types.proto", (void (*)(void*, void*))&sub_00000001412B9700);
     Instance_141E10518::default_instance_ = (Deletable_00000001412B9850*)new Constructed_1412B9ED0;
     g_0000000141E10520 = (Deletable_00000001412B9850*)new Object2_1412B9970;
-    g_0000000141E10510 = (Deletable_00000001412B9850*)new Object3_1412B9970;
+    ChannelStateAssignment_default_instance_ = (Deletable_00000001412B9850*)new Object3_1412B9970;
     Instance_141E10530::default_instance_ = (Deletable_00000001412B9850*)new Object4_1412B9970;
     Instance_141E10538::default_instance_ = (Deletable_00000001412B9850*)new Object5_1412B9970;
     Instance_141E10528::default_instance_ = (Deletable_00000001412B9850*)new Object6_1412B9970;

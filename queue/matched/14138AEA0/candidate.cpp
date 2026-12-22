@@ -7,7 +7,7 @@ struct Pair_14138AEA0
 };
 
 struct Target_14138AEA0;
-void sub_00000001413AB9F0(Target_14138AEA0* pTarget, Pair_14138AEA0 tArgs);   // 0x00000001413AB9F0
+void Send(Target_14138AEA0* pTarget, Pair_14138AEA0 tArgs);   // 0x00000001413AB9F0
 
 struct Node_14138AEA0
 {
@@ -64,7 +64,7 @@ void Owner_14138AEA0::sub_000000014138AEA0(unsigned long long nId, void* pFirst,
         if (Node_14138AEA0* pNode = *ppLink)
         {
             Pair_14138AEA0 tArgs = { pFirst, pSecond };
-            sub_00000001413AB9F0(pNode->pTarget, tArgs);
+            Send(pNode->pTarget, tArgs);
         }
     }
 }

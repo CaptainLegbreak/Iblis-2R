@@ -3,9 +3,9 @@
 struct IAllocator{virtual void Slot0();virtual void* Alloc(unsigned long long,unsigned long long);virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
 struct DefaultAllocator{const void* pVtbl;};
 extern const char g_0000000141788AB8[]; // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8; // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780; // 0x0000000141F2E780
-inline IAllocator* GetAllocator_139F520(){if(!g_0000000141F2E780){g_0000000141F2E6B8.pVtbl=g_0000000141788AB8;g_0000000141F2E780=(IAllocator*)&g_0000000141F2E6B8;}return g_0000000141F2E780;}
+extern DefaultAllocator g_DefaultAllocator; // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator; // 0x0000000141F2E780
+inline IAllocator* GetAllocator_139F520(){if(!g_pAllocator){g_DefaultAllocator.pVtbl=g_0000000141788AB8;g_pAllocator=(IAllocator*)&g_DefaultAllocator;}return g_pAllocator;}
 extern const char g_000000014180C688[]; // 0x000000014180C688
 struct String_140035890{char* pData;unsigned long long nSize,nCapacity;char aBuffer[16];String_140035890(){nSize=0;pData=aBuffer;nCapacity=0x800000000000000full;pData[0]=0;}};
 // Non-original observed packed dword payload: only demonstrated fields are initialized.

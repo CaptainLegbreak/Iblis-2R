@@ -1,6 +1,6 @@
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
-void sub_00000001413BF2C0(void* pObject);   // 0x00000001413BF2C0
+void Clear(void* pObject);   // 0x00000001413BF2C0
 
 struct Buffer_1413BFB70
 {
@@ -22,12 +22,12 @@ void sub_00000001413BFB70(Buffer_1413BFB70* pBuffer)
     {
         if ((nBits & 1) && pBuffer->pFirst)
         {
-            sub_00000001413BF2C0(pBuffer->pFirst);
+            Clear(pBuffer->pFirst);
             nBits = pBuffer->nFlags;
         }
         if (static_cast<bool>((nBits >> 1) & 1) && pBuffer->pSecond)
         {
-            sub_00000001413BF2C0(pBuffer->pSecond);
+            Clear(pBuffer->pSecond);
         }
     }
     memset(&pBuffer->nFlags, 0, sizeof(pBuffer->nFlags));

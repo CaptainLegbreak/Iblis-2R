@@ -12,14 +12,14 @@ struct Owner_1413ACEF0
     char tMember;                 // 0x130
 };
 
-void sub_000000014061BAD0(void* pMember);   // 0x000000014061BAD0
+void Clear(void* pMember);   // 0x000000014061BAD0
 void sub_0000000141313C50(Entry_1413ACEF0* pEntry);   // 0x0000000141313C50
 
 // Releases the member at 0x130, then destroys the entries from the back.
 // 0x00000001413ACEF0
 void sub_00000001413ACEF0(Owner_1413ACEF0* pOwner)
 {
-    sub_000000014061BAD0(&pOwner->tMember);
+    Clear(&pOwner->tMember);
     while (pOwner->nEntries)
     {
         --pOwner->nEntries;

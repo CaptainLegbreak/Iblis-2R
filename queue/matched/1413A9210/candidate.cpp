@@ -75,7 +75,7 @@ struct Range_1413A3400
     void* pEnd;                             // 0x08
 };
 
-void sub_00000001413A3200(Object_1413A3390* pObject, int nKind, Desc_1413A3390* pDesc);   // 0x00000001413A3200
+void SendHeaders(Object_1413A3390* pObject, int nKind, Desc_1413A3390* pDesc);   // 0x00000001413A3200
 void sub_0000000140095510(Desc_1413A3390* pDesc);   // 0x0000000140095510
 // iblis: differs the hash table's destructor: only the table is passed here
 void sub_00000001413A3400(Object_1413A3390* pObject, Range_1413A3400* pRange);   // 0x00000001413A3400
@@ -102,7 +102,7 @@ void sub_00000001413A9210(Request_1413A9210* pThis)
         String_140035890 tText;
         sub_000000014005CDA0(&tText, "No Content", 10);
         Desc_1413A3390 desc;
-        sub_00000001413A3200(pResponse, 0xCC, &desc);
+        SendHeaders(pResponse, 0xCC, &desc);
         sub_0000000140095510(&desc);
         sub_00000001413A3400(pResponse, reinterpret_cast<Range_1413A3400*>(&tText));
     }

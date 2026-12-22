@@ -101,7 +101,7 @@ struct ITransport_1413B3EE0
 };
 void sub_00000001413B65C0(Object_1413B4DE0* pMessage);   // 0x00000001413B65C0
 void sub_00000001413B6760(Object_1413B4DE0* pMessage);   // 0x00000001413B6760
-void sub_00000001413B6900(Owner_1413B3150* pMessage, ITransport_1413B3EE0* pTransport, Callback_1413B62F0* pCallback);   // 0x00000001413B6900
+void Start(Owner_1413B3150* pMessage, ITransport_1413B3EE0* pTransport, Callback_1413B62F0* pCallback);   // 0x00000001413B6900
 extern char g_00000001418044C8[];   // 0x00000001418044C8
 
 // What every service has: its id and transport, and the call that announces its names.
@@ -146,7 +146,7 @@ Service_1413B62F0::Service_1413B62F0(ITransport_1413B3EE0* p) : ServiceBase_1413
     {
         unsigned int nService = nId;
         Owner_1413B3150 tMessage(nService, 0xA723D9AC, (const Slice_1413B3150*)&(const String_140035890&)String_140035890("SetSeasonInfo", 13));
-        sub_00000001413B6900(&tMessage, pTransport, &(Callback_1413B62F0&)Callback_1413B62F0(g_0000000141804538, this));
+        Start(&tMessage, pTransport, &(Callback_1413B62F0&)Callback_1413B62F0(g_0000000141804538, this));
         pTransport->AddHandler(tMessage);
     }
 }

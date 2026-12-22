@@ -154,14 +154,14 @@ inline void LogMessage_ProtoMerge::Finish()
 
 struct Message_000000014127B2B0;
 
-void* sub_0000000141134690(void* pThis);   // 0x0000000141134690
+void* mutable_field2(void* pThis);   // 0x0000000141134690
 struct Message_000000014127B2B0
 {
     void MergeFrom(const Message_000000014127B2B0& from);
 };
 static const char* const s_marker_000000014127B2B0 = "Message_000000014127B2B0::MergeFrom(";   // 0x000000014127B2B0
 
-extern void* g_0000000141DDCE70;   // 0x0000000141E104C0
+extern void* Identity_default_instance_;   // 0x0000000141E104C0
 
 struct Default_141E104C0
 {
@@ -196,7 +196,7 @@ void Message_00000001412AC5A0::MergeFrom(const Message_00000001412AC5A0& from)
         }
         if (from.has_20())
         {
-            reinterpret_cast<Message_000000014127B2B0*>(sub_0000000141134690(this))->MergeFrom(*reinterpret_cast<Message_000000014127B2B0*>(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E104C0*>(g_0000000141DDCE70)->f_20));
+            reinterpret_cast<Message_000000014127B2B0*>(mutable_field2(this))->MergeFrom(*reinterpret_cast<Message_000000014127B2B0*>(from.f_20 ? from.f_20 : reinterpret_cast<Default_141E104C0*>(Identity_default_instance_)->f_20));
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

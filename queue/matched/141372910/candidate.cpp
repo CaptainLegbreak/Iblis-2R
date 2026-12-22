@@ -19,7 +19,7 @@ struct Inner_141409340
     void* p30;                              // 0x30
     void* p38;                              // 0x38
 
-    void Assign(const Inner_141409340* pFrom);   // 0x0000000141409340
+    void MergeFrom(const Inner_141409340* pFrom);   // 0x0000000141409340
 };
 
 
@@ -41,7 +41,7 @@ __forceinline void CopyInner_141372910(Inner_141409340* pTo, const Inner_1414093
     pTo->tText.pData[0] = 0;
     pTo->p30 = nullptr;
     pTo->p38 = nullptr;
-    pTo->Assign(pFrom);
+    pTo->MergeFrom(pFrom);
     pTo->pVtbl = (void**)g_00000001417FF078_Derived;
 }
 
