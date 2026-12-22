@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:16:27Z",
   "reason": "loads data/hd/global/excel table through 1407B9990/1407B9E10 (open) then a weak_ptr lock loop with cmpxchg and two releases; STL shared_ptr layout work"
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 05:27:58Z",
+  "reason": "Loader for data/hd/global/excel/AttackFXGlobals.json: builds a path string (140069D50) and a load request (byte 0x64, callback vtbl g_14173BA48 inline, path pointer), calls 1407B9990()/1407B9E10 (both open) for a shared handle {ptr, block}, takes and drops a weak-to-strong ref (IncrefNz cmpxchg loop"
  }
 ]
