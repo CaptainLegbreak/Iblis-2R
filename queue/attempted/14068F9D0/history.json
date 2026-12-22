@@ -9,5 +9,16 @@
   "distance": 5,
   "last_problem": "Owner_14068F9D0::FindOrCreate: 5 byte(s) differ, first at +0xc: ours da 48 8b f9 48 85 d2 74 / original fa 48 8b d9 48 85 d2 74",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:18:09Z",
+  "released": "2026-12-22 11:19:12Z",
+  "reason": "two forms, each one fact short: (a) a result local set from sub_14068EFF0 and again from the escaped local after the list add gives the image's jump (je past the xor eax) but keeps the key in rbx and the owner in rdi; (b) returning the escaped local with a _ReadWriteBarrier() after the if gives the image's registers but jumps to the xor eax instead of past it (1 byte). The twin 0x14068EE90 is solved with the assignment inside the if. automut sets 1-7 from (a) found nothing",
+  "compiles": 9,
+  "distance": 1,
+  "last_problem": "Owner_14068F9D0::FindOrCreate: 5 byte(s) differ, first at +0xc: ours da 48 8b f9 48 85 d2 74 / original fa 48 8b d9 48 85 d2 74",
+  "best": true
  }
 ]

@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Owner_14068F9D0
 {
     unsigned char aUnknown00[0x88];
@@ -21,8 +23,13 @@ void* Owner_14068F9D0::FindOrCreate(void* pKey)
             return pEntry;
         void* pCreated = sub_000000014068EFF0(this, pKey);
         if (pCreated)
+        {
             sub_00000001402CA6E0(tList, &pCreated);
-        return pCreated;
+            // non-original: compiler barrier, keeps the original order of the statements around it
+            _ReadWriteBarrier();
+            return pCreated;
+        }
+        return *(&pCreated);
     }
     return nullptr;
 }
