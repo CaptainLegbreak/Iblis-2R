@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:09:29Z",
   "reason": "Not tried in this pass."
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "time": "2026-12-22 12:25:30Z",
+  "reason": "uses PopcornFX's allocation hooks (0x141DE7268/78), probably library code"
  }
 ]
