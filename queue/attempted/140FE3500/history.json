@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "sub_0000000140FE3500: ours is 209 bytes, the original is 202",
   "best": true
+ },
+ {
+  "chat": "2r-iyeu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:43:12Z",
+  "released": "2026-12-22 09:51:49Z",
+  "reason": "instruction order right, but the zero goes to a parameter home slot instead of the frame; start/count registers follow",
+  "compiles": 16,
+  "distance": 190,
+  "last_problem": "sub_0000000140FE3500: ours is 201 bytes, the original is 202",
+  "best": true
  }
 ]

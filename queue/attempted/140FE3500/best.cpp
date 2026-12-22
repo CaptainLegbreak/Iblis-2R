@@ -1,5 +1,16 @@
-struct View_FE3500{char*data;unsigned int count,stride;View_FE3500(const View_FE3500&source,unsigned int first,unsigned int last):data(source.data+(unsigned int)(source.stride*first)),count(last-first),stride(source.stride){}View_FE3500(char*p,unsigned int n,unsigned int s):data(p),count(n),stride(s){}};
-struct Visitor_FE3500{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Invoke(View_FE3500*,View_FE3500*,View_FE3500*,View_FE3500*,unsigned int);};
-// Non-original inferred three sliced strided views plus zero-stride scalar view and callback ABI. FourthR9 formal is observed unused.
+struct Tag {}; struct TagD { ~TagD() {} }; struct TagC { TagC(); TagC(const TagC&); int v; }; struct S8 { float a, b; }; struct S16 { char* p; unsigned a, b; };
+struct View {
+    char* pData; unsigned int nCount, nStride;
+    __forceinline View(char* p, unsigned int n, unsigned int s) : pData(p), nCount(n), nStride(s) {}
+    template <class T> __forceinline View(const T& t, unsigned int n) : pData((char*)&t), nCount(n), nStride(0) {}
+    __forceinline View Slice(unsigned int nStart, unsigned int nEnd) const { return View(pData + nStart * nStride, nEnd - nStart, nStride); }
+};
+struct Visitor { virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void Invoke(const View& a, const View& b, const View& c, const View& d, unsigned int nMode); };
 // 0x0000000140FE3500
-bool sub_0000000140FE3500(const View_FE3500*a,const View_FE3500*b,const View_FE3500*c,void*unused,unsigned int mode,unsigned int first,unsigned int last,Visitor_FE3500*visitor){unsigned int zero=0;View_FE3500 sa(*a,first,last);View_FE3500 sb(*b,first,last);View_FE3500 sc(*c,first,last);View_FE3500 sd((char*)&zero,last-first,0);visitor->Invoke(&sa,&sb,&sc,&sd,mode);return true;}
+bool sub_0000000140FE3500(const View& a, const View& b, const View& c, float, unsigned int nMode, unsigned int nStart, unsigned int nEnd, Visitor* pVisitor)
+{
+#define A(x) x.Slice(nStart, nEnd)
+#define ZZ View(z, nEnd - nStart)
+    const int y[1] = {0}; pVisitor->Invoke(A(a), A(b), A(c), View(y, nEnd - nStart), nMode);
+    return true;
+}
