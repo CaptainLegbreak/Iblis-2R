@@ -1,0 +1,1 @@
+TACT config field parser twin (g128, twin 140B3BB00 released by 2r-whbo): best.cpp is 300 bytes vs 297. Only difference: at 0x99 our build adds mov r8d,r10d before the tail call to 0x140B3B6C0; the original leaves r8d untouched. Same length-register allocation as twin 140B3BB00.
