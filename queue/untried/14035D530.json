@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 18:51:41Z",
+  "reason": "2r-c9q2: looked only; bit-stream packet writer (0x1407CD3B0 per field, sizes picked by value range 0x100/0x10000) with a /GS frame; needs time"
+ }
+]
