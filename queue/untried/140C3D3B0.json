@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 12:08:06Z",
+  "reason": "Tail call to 0x140C2B320 sets rdx/r8/r9 but not rcx (LTCG-dropped arg 0) and 0x140C2B320 is not in build/ltcg_dropped_args.json, which only the owner may extend. Logic: key = ((w>>2)&1) | (w bit6 ? 2 : 0) | {1:0,2:4,3:8}[g_141D67CD0] (else D2_ASSERT), w = g_141D6795D; look the key up (unsigned, fmix"
+ }
+]
