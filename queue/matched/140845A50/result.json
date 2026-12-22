@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140845A50",
+ "target": "sub_0000000140845A50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_000000014005D060::~String_000000014005D060, String_140069D50::String_140069D50, String_140069D50::~String_140069D50, ??_GString_140069D50@@QEAAPEAXI@Z, Text_140845A50::Text_140845A50, Text_140845A50::~Text_140845A50, JsonValue::IsObject, JsonValue::IsArray, JsonValue::IsString, JsonValue::GetString, JsonValue::Begin, JsonIterator::JsonIterator, JsonIterator::JsonIterator, JsonIterator::Base, JsonIterator::operator->, JsonIterator::operator==, JsonIterator::operator!=, Members, MemberEnd, FindIn, operator new, Scratch_140845A50::Scratch_140845A50, Scratch_140845A50::~Scratch_140845A50, GetText, Assign, ReadText, ToLower, IsSame, TextureRef_140845A50::~TextureRef_140845A50, CompareText, Contains"
+ ],
+ "functions_verified": [
+  "0x0000000140845A50",
+  "0x0000000140BC5FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "383ce11291def3334055d9c9162a2eb3be36cc67b435d2f80e2e67925f96aeaf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:16:33",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:19:46"
+}

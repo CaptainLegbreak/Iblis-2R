@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140655E30",
+ "target": "sub_0000000140655E30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::IsUint, MemberIterator_140069470::MemberIterator_140069470, MemberIterator_140069470::operator!=, MemberIterator_140069470::operator->, Object_140069470::GetMembers, Object_140069470::MemberEnd, Object_00000001407C68F0::~Object_00000001407C68F0, TheSettings, SettingsLock::SettingsLock, SettingsLock::~SettingsLock, TryGet"
+ ],
+ "functions_verified": [
+  "0x0000000140655E30",
+  "0x00000001415B9DB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x2e",
+  "gave the index register to the guard read at +0x34",
+  "moved the static guard's initialiser inline at +0x48 (61 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c1f7a24f66308984163a3b441fd4e215ef7f18eefcfdeee18eb201af705346d1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:16:51",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 06:08:07Z",
+   "released": "2026-12-22 06:14:43Z",
+   "reason": "flag-byte test shape and end operand order; see NOTES.md",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x2e; gave the index register to the guard read at +0x34; moved the static guard's initialiser inline at +0x48 (61 bytes)): sub_0000000140655E30: ours is 235 bytes, the original is 240",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:19:46"
+}

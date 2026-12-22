@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FEE3A0",
+ "target": "sub_0000000140FEE3A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Result::Value"
+ ],
+ "functions_verified": [
+  "0x0000000140FEE3A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rdi home +0x20 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "72c54a3e8a1d5e1ef3877a7359318f50dfbeca07802622c6aebc2b54c1ed9bfe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 17:57:09",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 05:24:12",
+   "released": "2026-12-17 05:30:07",
+   "reason": "164/16458 GPR/multiply/load-phase/home differences. Opaque provider8B output grounded by payload+4 and cookie boundary; C++17/products inert, physicaltable view165changesdispatch, ordinary virtual best retained.",
+   "compiles": 3,
+   "distance": 58,
+   "last_problem": "sub_0000000140FEE3A0: ours is 165 bytes, the original is 164",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:19:46"
+}

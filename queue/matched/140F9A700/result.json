@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F9A700",
+ "target": "sub_0000000140F9A700",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_140F9A700, Buffer_140F9A700::~Buffer_140F9A700, ??_GBuffer_140F9A700@@QEAAPEAXI@Z, Ref_140F9A700::~Ref_140F9A700, ??_GRef_140F9A700@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140F9A700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "8fa0fc5d328a4d1f2a38776e287b396ff207147549447e6b48cd289899411773",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:02:27",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:19:46"
+}

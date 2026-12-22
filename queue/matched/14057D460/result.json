@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014057D460",
+ "target": "Value_14057D460::Value_14057D460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): $07::?$Raw_L::Get, Tree_14057D460::Tree_14057D460, Tree_14057D460::Tree_14057D460, Get_L, SmallArray_14057D460::SmallArray_14057D460, SmallArray_14057D460::SmallArray_14057D460"
+ ],
+ "functions_verified": [
+  "0x000000014057D460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4dc4486872ffc1053044f96954a81d9aa449d3baae63fd2643639fe174bfc614",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:16:27",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-22 06:40:59Z",
+   "released": "2026-12-22 06:48:08Z",
+   "reason": "Move constructor: float pair, int, rb-tree (anchor swap, src reset), small array moved by 0x14024D5D0, trailing values. Same size, 39 bytes of scheduling left (where the tree address is formed and the size store sits among the anchor stores). Source at d2r/lane1-near/14057D460.cpp.",
+   "compiles": 8,
+   "distance": 39,
+   "last_problem": "Value_14057D460::Value_14057D460: 39 byte(s) differ, first at +0xe: ours 48 8b d9 f2 0f 11 01 4c / original 4c 8d 41 10 f2 0f 11 01",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:19:46"
+}

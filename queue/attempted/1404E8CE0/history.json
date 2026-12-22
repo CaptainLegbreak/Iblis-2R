@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 17:35:00Z",
+  "released": "2026-12-22 17:46:07Z",
+  "reason": "one byte left: the end-of-text store is [rax+rbx] in the original and [rbx+rax] here (source in lane13/fix)",
+  "compiles": 16,
+  "distance": 1003,
+  "last_problem": "Remover_1404E8CE0::sub_00000001404E8CE0: ours is 470 bytes, the original is 467",
+  "best": true
+ },
+ {
+  "chat": "2r-qssz",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-22 18:19:46",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

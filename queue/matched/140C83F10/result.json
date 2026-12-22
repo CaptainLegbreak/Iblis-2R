@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C83F10",
+ "target": "sub_0000000140C83F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): At, Min_140C83F10, Max_140C83F10, Clamp_140C83F10, Tracks_140C83F10::U<unnamed-type-aTracks>::?$ArrayView::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000140C83F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5dfa81e88e1d6b7072b41411ed54aa703cdae4edeb31b63d04f78adad004b8d9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:16:56",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:46:18Z",
+   "released": "2026-12-21 04:52:20Z",
+   "reason": "2 bytes: max update not tail-merged as in the original; best v4 247 vs 249; see NOTES.md",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "sub_0000000140C83F10: ours is 247 bytes, the original is 249",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:19:46"
+}

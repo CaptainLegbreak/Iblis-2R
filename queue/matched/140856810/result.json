@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140856810",
+ "target": "Object_140856810::~Object_140856810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, RefCount_000000014006C010::Release, SharedRef_140856810::~SharedRef_140856810, OwnedA_140856810::~OwnedA_140856810, OwnedB_140856810::~OwnedB_140856810"
+ ],
+ "functions_verified": [
+  "0x0000000140856810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "25fa00ceab8c790efa215f23d06c9d60959ec61e67e29a1b727e2132e4aece04",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:18:09",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-20 01:18:32",
+   "released": "2026-12-20 01:23:48",
+   "reason": "vptr store vs +0x28 load order",
+   "compiles": 4,
+   "distance": 1015,
+   "last_problem": "Object_140856810::~Object_140856810+0x11: g_0000000141759A20 is marked 0x141759a20 but the original uses 0x1895ef36d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:19:46"
+}
