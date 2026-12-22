@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "Object_140937A30::Start: ours is 378 bytes, the original is 385",
   "best": true
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:48:21Z",
+  "released": "2026-12-22 11:54:04Z",
+  "reason": "OnStart returns bool and is called once at the end, also when the stage is the same or was merged; that gives the original's flow and 376 of 385 bytes. Left: the original keeps &tCurrent in r8, loaded again on both sides of the bStarted test, and pContext in rdi (ours r14)",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "Object_140937A30::Start: ours is 376 bytes, the original is 385"
  }
 ]
