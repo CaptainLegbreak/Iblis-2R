@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014071A1A0",
+ "target": "protobuf_AddDesc_14071A1A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, InternalRegisterGeneratedFile, Object1_14071A1A0::Object1_14071A1A0, Object1_14071A1A0::operator new, Object2_14071A1A0::Object2_14071A1A0, Object2_14071A1A0::operator new, Links1_14071A1A0::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014071A1A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4c0ec885c4b8593a4885692688e35eb56670bbca4dc58e8b192f011677ac19c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:15:06",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 06:13:03",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 07:03:20Z",
+   "released": "2026-12-22 07:03:45Z",
+   "reason": "AddDesc ported from closest verified twins; still differs",
+   "compiles": 2,
+   "distance": 1023,
+   "last_problem": "protobuf_AddDesc_14071A1A0: ours is 1297 bytes, the original is 1274",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:19:06"
+}

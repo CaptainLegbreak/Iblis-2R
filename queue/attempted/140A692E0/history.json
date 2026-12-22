@@ -1,0 +1,33 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-16 20:35:05",
+  "released": "2026-12-16 20:45:27",
+  "reason": "6 bytes off: original copies the new size to rcx before storing the capacity at +0x53 (scheduling); everything else equal. See NOTES.md.",
+  "compiles": 28,
+  "distance": 6,
+  "last_problem": "Array_140A692E0::Reserve: 6 byte(s) differ, first at +0x53: ours 89 43 10 48 8b c8 b8 08 / original 48 8b c8 89 43 10 b8 08",
+  "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:14:55Z",
+  "released": "2026-12-21 03:16:47Z",
+  "reason": "Tried int/long long/reference temporaries for the new capacity, assignment inside new[], separate pNew: the capacity store always lands before mov rcx,rax.",
+  "compiles": 8,
+  "distance": 6,
+  "last_problem": "Array_140A692E0::Reserve: ours is 227 bytes, the original is 253"
+ },
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-22 07:19:06",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "matched only through the unaccepted link-time fallback (a38292f6ba); rework until the plain unit build compares equal, and use a reviewed dropped-args entry if an argument is really unused",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

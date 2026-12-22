@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014100B7C0",
+ "target": "sub_000000014100B7C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pool_14100B7C0::GetData, Pool_14100B7C0::AddRef"
+ ],
+ "functions_verified": [
+  "0x000000014100B7C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c61a48ba84098f122d4acae13147d6d19f18437d74ecd8051c987d3b6491a6fe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:18:04",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 07:16:28Z",
+   "released": "2026-12-22 07:16:50Z",
+   "reason": "ported from look-alike 14100B700; differs",
+   "compiles": 2,
+   "distance": 6,
+   "last_problem": "sub_000000014100B7C0: 6 byte(s) differ, first at +0x18: ours 04 48 8d 54 24 60 48 8b / original 06 48 8d 54 24 60 48 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:19:06"
+}

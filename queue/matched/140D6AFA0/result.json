@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D6AFA0",
+ "target": "Message_0000000140D6AFA0::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, Message_0000000140D6AFA0::has_58, Message_0000000140D6AFA0::has_50, Message_0000000140D6AFA0::has_48, Message_0000000140D6AFA0::has_40, Message_0000000140D6AFA0::has_20, Message_0000000140D6AFA0::has_18, Message_0000000140D6AFA0::get_18, Message_0000000140D6AFA0::get_20, Message_0000000140D6AFA0::get_40, Message_0000000140D6AFA0::get_48, Message_0000000140D6AFA0::get_50, Message_0000000140D6AFA0::get_58, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x0000000140D6AFA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b5c6ce11f2c7d4dee70760a89d2a3e744339d42e1c2086dcae797b1994adbf3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 23:17:13",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 05:53:26",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:19:06"
+}
