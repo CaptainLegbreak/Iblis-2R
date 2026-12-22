@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140823C20",
+ "target": "sub_0000000140823C20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, IsTop, GetTree"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140823C20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "db6d8025e7ec1d5f439ced99e63ad6243a32294ec0992ec077dab9054a3b4f8e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:53:16",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 15:12:25",
+   "released": "2026-12-14 15:21:48",
+   "reason": "loop rotation of the tree climb (see NOTES)",
+   "compiles": 7,
+   "distance": 1004,
+   "last_problem": "sub_0000000140823C20: ours is 131 bytes, the original is 135",
+   "best": true
+  }
+ ]
+}
