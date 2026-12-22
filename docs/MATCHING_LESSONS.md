@@ -3232,3 +3232,16 @@ Each of these finished at least one function that had only registers or a few mo
   `tObject()` in its constructor, `__declspec(novtable)` on the count base. A lone `xor edx, edx` for one of many zero stores is a member of its own struct type
   cleared with `{}` (0x140C27070, 0x140C26FA0).
 - **A hash map copy with rbx saved for nothing**: the node's pair is copied by its own copy constructor (0x1414E6430).
+
+## EnTT groups, std::sort helpers and shared-pointer blocks (2r-l17k, 2026-12-22)
+
+- **Owning group handlers and sort** come from the published header: explicit instantiations of `basic_registry::group_handler<...>::maybe_valid_if<T>`,
+  `discard_if` (0x1405BF0E0, 0x1405B90F0) and `basic_group::sort<T>` (0x1405960D0). Declare each `assure<T>` as a specialization with its marker, and
+  specialize `basic_sparse_set::swap` as `__forceinline` with the library's own body.
+- **std::sort's helpers** can be instantiated on their own: `template void std::_Med3_unchecked<It, std::_Ref_fn<Pred>>(...)` and the like
+  (0x1405E07A0, 0x1405DDF50, 0x1405E0580, 0x1405DE120, 0x1405D90D0). The comparison decides the bytes: `a < b || (a == b && ...)` on two locals was the
+  only one of eleven spellings that gave all of them. Where a caller keeps a helper's result in registers across the next calls, declare the helper `__declspec(noalias)`.
+  Where registers rotate, make the predicate local to the unit (a lambda returned by a static function).
+- **Constructor of a shared pointer's block** (0x1413253D0 and seven more): arguments that are small classes with a copy constructor of their own, passed by value
+  into the inlined constructor, put the first stores ahead of the copy of `this`. Two byte members stored the other way round wanted placement new for each.
+- **Weak-pointer lock loop** and more: see the section by the same chat above.
