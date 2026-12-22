@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:10:21Z",
+  "released": "2026-12-22 19:16:31Z",
+  "reason": "435 vs 436, one register choice: the protobuf message at +0x28 (vtbl 1417CBD98, metadata, cached size at +0x10, 8 zero bytes at +0x14 as one unaligned qword via pack(4), bool at +0x20) - orig zeroes cached size and bool from a fresh xor eax,eax, ours reuses edi. Everything else (Session base + Subscribe, intermediate base for vtbl 1417BFCA8, six Registry_1410FD550 members, Table via 1411224F0) matches.",
+  "compiles": 17,
+  "distance": 14,
+  "last_problem": "Object_141120310::Object_141120310: ours is 435 bytes, the original is 436",
+  "best": true
+ }
+]
