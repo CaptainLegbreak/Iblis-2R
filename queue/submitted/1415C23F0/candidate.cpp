@@ -41,6 +41,7 @@ struct Vector_1415C23F0
 };
 
 static Vector_1415C23F0 g_00000001420BDB88;   // 0x00000001420BDB88
+// iblis: differs the same object, seen through the types this unit names
 
 // Exit-time destructor of a global vector: frees every element's buffer, then the vector's own storage.
 // 0x00000001415C23F0
