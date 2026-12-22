@@ -1,4 +1,3 @@
-// Whether the given widget is the ladder panel: finds "LadderPanel" and checks that it is of the ladder panel's type.
 struct WidgetType {
     unsigned char reserved[16];
     WidgetType* parent;
@@ -17,28 +16,34 @@ struct Widget {
     virtual void slot10() = 0;
     virtual WidgetType* type() = 0;
 };
+extern const char g_0000000141741100[]; // 0x141741100
 struct UI;
 extern UI* g_0000000141EF6910; // 0x141EF6910
 Widget* sub_000000014068FC60(UI*, const char*); // 0x14068FC60
 WidgetType* sub_0000000140D2E510(); // 0x140D2E510
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
 
-// 0x140D30B10
-bool sub_0000000140D30B10(Widget* pWidget)
+inline Widget* FindFocus_140D30B10()
 {
-    Widget* pPanel = nullptr;
-    if (g_0000000141EF6910 && (pPanel = sub_000000014068FC60(g_0000000141EF6910, "LadderPanel")) != nullptr)
+    if (g_0000000141EF6910)
     {
-        WidgetType* expected = sub_0000000140D2E510();
-        WidgetType* type = pPanel->type();
-        while (type != expected)
+        Widget* pChild = sub_000000014068FC60(g_0000000141EF6910, g_0000000141741100);
+        if (pChild)
         {
-            if (!type || !(type = type->parent))
+            WidgetType* pExpected = sub_0000000140D2E510();
+            for (WidgetType* pType = pChild->type(); pType; pType = pType->parent)
             {
-                pPanel = nullptr;
-                break;
+                if (pType == pExpected)
+                    return pChild;
             }
         }
     }
-    return pWidget == pPanel;
+    return nullptr;
+}
+
+// Whether the widget is the one of that name in the UI, when that one has the expected type.
+// 0x0000000140D30B10
+bool sub_0000000140D30B10(Widget* pWidget)
+{
+    return pWidget == FindFocus_140D30B10();
 }

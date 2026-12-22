@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400D1B10",
+ "target": "sub_00000001400D1B10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Coord_1400D18B0::Coord_1400D18B0, <lambda_80fc5abc4ca99fba31f3aba60d62944a>::operator(), <lambda_80fc5abc4ca99fba31f3aba60d62944a>::<lambda_80fc5abc4ca99fba31f3aba60d62944a>"
+ ],
+ "functions_verified": [
+  "0x00000001400D1B10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa5",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xcb",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d8288bd07f8259778fc52af838501a2b36324e73cc227bd723cf5b43146e5c67",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:24:50",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:37:43Z",
+   "released": "2026-12-22 09:41:55Z",
+   "reason": "2 bytes off: the int out local lands in the home area here, original gives it its own slot in a 0x30 frame (same as 14016B530; bigger locals bring a /GS cookie). See NOTES.md",
+   "compiles": 9,
+   "distance": 1016,
+   "last_problem": "sub_00000001400D1B10: ours is 235 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
