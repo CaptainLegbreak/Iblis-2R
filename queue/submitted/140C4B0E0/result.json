@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C4B0E0",
+ "target": "Store_140C4B0E0::sub_0000000140C4B0E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Bound_140C4B0E0::Bound_140C4B0E0, Bind_140C4B0E0::Bind_140C4B0E0, Bind_140C4B0E0::Bind_140C4B0E0, Callable_140C4B0E0::Callable_140C4B0E0, operator new, Comparator_140C51170::Comparator_140C51170"
+ ],
+ "functions_verified": [
+  "0x0000000140C4B0E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x106",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f58c2f3187a521c2c9079c780c4bcab31532c333f7548796abfd49a525359854",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:54:56",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 4,
+ "history": []
+}
