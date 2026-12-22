@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:25:34Z",
+  "released": "2026-12-22 06:32:19Z",
+  "reason": "Register naming only: candidate.cpp (plain C, allocation if/else, early return on null, ctor stores in order, addref, copy settings, *out=obj then addref/release) has the same instructions and size order as the original, but MSVC gives obj=rbx/out=rdi/src=rsi/owner=rbp/kind=r14d where the original has obj=rdi/out=rsi/src=rbp/owner=r14/kind=ebx, and saves rsi/rdi in home slots instead of pushing. Tried a C++ ctor + intrusive Ref class (adds a null check), unsigned char kind, a copy temp and an out alias; none moved the registers.",
+  "compiles": 4,
+  "distance": 1016,
+  "last_problem": "sub_0000000140FC9800: ours is 306 bytes, the original is 278",
+  "best": true
+ }
+]
