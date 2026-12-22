@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:07:20Z",
+  "released": "2026-12-22 10:11:04Z",
+  "reason": "Near miss (356 vs 369). count(key) on a string-keyed tree (node: parent +0, left +8, right +0x10, key {ptr,len} at +0x20): binary search with memcmp(min len) then (int)len diff, then distance(found, next(found)) using the SGI header-trick successor. Logic and successor loop are right; orig hoists key ptr/len into r15/rsi and the node key ptr into r14 each iteration (pushes r14/r15) and keeps a 32-bit copy of the key length in ebp. Tried key by value, local copy, 4-scalar compare, min variants: all 356. Candidate in work/140D54CD0.",
+  "compiles": 9,
+  "distance": 1013,
+  "last_problem": "sub_0000000140D54CD0: ours is 356 bytes, the original is 369",
+  "best": true
+ }
+]
