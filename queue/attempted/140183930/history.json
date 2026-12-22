@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:47:09Z",
+  "released": "2026-12-22 18:49:49Z",
+  "reason": "2r-c9q2: draft with the right logic (typed-buffer registry set: find by the fixed key 0x838E27F92C679132 with the hash folded to 0x8CFA4CD5C8419DED, else emplace an Owned new object {0,0,0,true} via 0x1400F9010 and find again at run time; then clear the flag and 0x1406577E0(obj, value, 4) as a tail call). Left: the original homes rdx at entry (param 2 is unused here but used by the same-shaped 0x1400F8DE0 and 0x14010D180) and reuses that home slot for the Owned temporary and rcx's home for the key, which shifts the saves (rbx/r14 late) and the temporaries; ours saves rbp/rdi and keeps zero in rbp. Tried an empty tag and a by-value key struct as parameter 2.",
+  "compiles": 5,
+  "distance": 1030,
+  "last_problem": "sub_0000000140183930: ours is 507 bytes, the original is 537",
+  "best": true
+ }
+]
