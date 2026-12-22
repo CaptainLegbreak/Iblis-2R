@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401401B0",
+ "target": "Vector_1401401B0::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_1401401B0::MoveRange, Vector_1401401B0::Reserve"
+ ],
+ "functions_verified": [
+  "0x00000001401401B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f4c1083a9cd92f720b7260b0479e672d593533a325c6e6dac476fb055c978da7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:55:23",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 12:49:06",
+   "released": "2026-12-17 12:54:22",
+   "reason": "Five grounded variants all411/native402; capacity/header and olddata/source/index/end GPR roles differ. Real virtual allocator/C++17, defined flat-address alias index, Reserve and std::uninitialized_move inert. Actual264B ctor/range-dtor ABI retained, clean source preserved.",
+   "compiles": 5,
+   "distance": 1009,
+   "last_problem": "sub_00000001401401B0: ours is 411 bytes, the original is 402",
+   "best": true
+  }
+ ]
+}
