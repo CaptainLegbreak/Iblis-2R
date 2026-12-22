@@ -20,5 +20,15 @@
   "distance": 2,
   "last_problem": "sub_000000014054D280: 2 byte(s) differ, first at +0x77: ours 06 48 89 44 24 20 48 89 / original 0e 48 89 4c 24 20 48 89",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:42:12Z",
+  "released": "2026-12-22 08:45:05Z",
+  "reason": "2 bytes, rcx against rax for the owner's first word: 60 variants (copy constructor, helper by reference, one-member structs, static global, either load order) all give rax",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "sub_000000014054D280: 2 byte(s) differ, first at +0x77: ours 06 48 89 44 24 20 48 89 / original 0e 48 89 4c 24 20 48 89"
  }
 ]
