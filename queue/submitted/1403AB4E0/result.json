@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403AB4E0",
+ "target": "sub_00000001403AB4E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetMonsterData, HasMonsterFlag"
+ ],
+ "functions_verified": [
+  "0x00000001403AB4E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9c921709f644390bc2657f7653925fe1bc7c6513e2722cb36c3edf4c15b2c06c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:50:17",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 08:19:48",
+   "released": "2026-12-17 08:23:39",
+   "reason": "Four probes: scalar ChangeArgs removesGS; native duplicate trait checks CSE to263. Labelled DWORDfirst-type equality277 retains checks, but type/data colors and TESTbyte/AND scheduling/homes remain; C++17 275. NOTES.",
+   "compiles": 4,
+   "distance": 1003,
+   "last_problem": "sub_00000001403AB4E0: ours is 275 bytes, the original is 280",
+   "best": true
+  }
+ ]
+}

@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 08:23:39
-
-Four probes272/263/277/275 native280. Initial ChangeArgs charunused[6] introduced GS cookie: replace with scalar ushortpad2/uintpad4 actual16B flags+pointer record, removescookie/frame68 and gives263; contents unchanged/uninitialized exceptflags0 andptr0. Native separately checks monstertraits with redundant second typeCMP and reloadsdata; normal Champion/Unique helpersCSE this down. Labelled DWORDmemcmp first-kind equality retains secondcheck277; remaining native kindR8/dataRDX vsoursEDX/RAX, firsttrait nativeTESTbyte vsMOVZX+AND and input/savedhomes/call-arg order. Explicit Champion branch+C++17 gives275 but notexact. Restored277best, labelnonoriginalmemcmp accurately. Realrecordflag0x3f bit2/type-change controlflow present; no originaltraits identity claimed beyondobserved byte26 masksF/10.
