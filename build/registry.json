@@ -6303,7 +6303,7 @@
 "0x0000000141748AB8": {
 "name": "g_0000000141748AB8",
 "proto": "int[]",
-"source": "declarations in 10 unit(s)",
+"source": "declarations in 11 unit(s)",
 "text": "extern int g_0000000141748AB8[];"
 },
 "0x0000000141748B60": {
@@ -6327,7 +6327,7 @@
 "0x0000000141749290": {
 "name": "g_0000000141749290",
 "proto": "int[]",
-"source": "declarations in 28 unit(s)",
+"source": "declarations in 29 unit(s)",
 "text": "extern int g_0000000141749290[];"
 },
 "0x00000001417492A0": {
@@ -6357,7 +6357,7 @@
 "0x0000000141749CD4": {
 "name": "g_0000000141749CD4",
 "proto": "int[]",
-"source": "declarations in 30 unit(s)",
+"source": "declarations in 31 unit(s)",
 "text": "extern int g_0000000141749CD4[];"
 },
 "0x0000000141749CD8": {
@@ -6393,7 +6393,7 @@
 "0x000000014174A138": {
 "name": "g_000000014174A138",
 "proto": "int[]",
-"source": "declarations in 35 unit(s)",
+"source": "declarations in 36 unit(s)",
 "text": "extern const int g_000000014174A138[];"
 },
 "0x000000014174A140": {
@@ -6549,7 +6549,7 @@
 "0x000000014174C238": {
 "name": "g_000000014174C238",
 "proto": "int[]",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const int g_000000014174C238[];"
 },
 "0x000000014174C2E0": {
@@ -9267,7 +9267,7 @@
 "0x000000014176BFB8": {
 "name": "g_000000014176BFB8",
 "proto": "void*[]",
-"source": "declarations in 120 unit(s)",
+"source": "declarations in 121 unit(s)",
 "text": "extern void* g_000000014176BFB8[];"
 },
 "0x000000014176C5B0": {
@@ -9627,7 +9627,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 2069 unit(s)",
+"source": "declarations in 2070 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BA8": {
@@ -15651,7 +15651,7 @@
 "0x00000001417CE7D8": {
 "name": "g_00000001417CE7D8",
 "proto": "int[]",
-"source": "declarations in 6 unit(s)",
+"source": "declarations in 7 unit(s)",
 "text": "extern const int g_00000001417CE7D8[];"
 },
 "0x00000001417CE7F8": {
@@ -16296,6 +16296,12 @@
 "source": "declarations in 5 unit(s)",
 "text": "extern const char g_00000001417D9A28[];"
 },
+"0x00000001417D9AC0": {
+"name": "g_00000001417D9AC0",
+"proto": "int[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const int g_00000001417D9AC0[];"
+},
 "0x00000001417D9AD8": {
 "name": "g_00000001417D9AD8",
 "proto": "char[]",
@@ -16325,6 +16331,12 @@
 "proto": "char[]",
 "source": "declarations in 3 unit(s)",
 "text": "extern const char g_00000001417D9D38[];"
+},
+"0x00000001417D9DD0": {
+"name": "g_00000001417D9DD0",
+"proto": "int[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const int g_00000001417D9DD0[];"
 },
 "0x00000001417D9DE8": {
 "name": "g_00000001417D9DE8",
@@ -16427,6 +16439,12 @@
 "proto": "void*[]",
 "source": "declarations in 3 unit(s)",
 "text": "extern void* g_00000001417DA768[];"
+},
+"0x00000001417DA800": {
+"name": "g_00000001417DA800",
+"proto": "int[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const int g_00000001417DA800[];"
 },
 "0x00000001417DA900": {
 "name": "g_00000001417DA900",
@@ -29745,7 +29763,7 @@
 "0x0000000141D0CF58": {
 "name": "g_0000000141D0CF58",
 "proto": "ProtobufLogHandler_ProtoMerge*",
-"source": "declarations in 751 unit(s)",
+"source": "declarations in 752 unit(s)",
 "text": "extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58;"
 },
 "0x0000000141D0CF90": {
@@ -38193,7 +38211,7 @@
 "0x0000000141D70684": {
 "name": "questDebug",
 "proto": "int",
-"source": "declarations in 15 unit(s)",
+"source": "declarations in 16 unit(s)",
 "text": "extern int questDebug;"
 },
 "0x0000000141D706AC": {
@@ -39249,7 +39267,7 @@
 "0x0000000141DEAF70": {
 "name": "g_0000000141DEAF70",
 "proto": "int",
-"source": "declarations in 751 unit(s)",
+"source": "declarations in 752 unit(s)",
 "text": "extern int g_0000000141DEAF70;"
 },
 "0x0000000141DEAF88": {
@@ -41289,7 +41307,7 @@
 "0x0000000141E0FD30": {
 "name": "g_0000000141E0FD30",
 "proto": "Message_1411DEC70*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern Message_1411DEC70* g_0000000141E0FD30;"
 },
 "0x0000000141E0FD38": {
@@ -44865,7 +44883,7 @@
 "0x0000000141E14C70": {
 "name": "g_0000000141E14C70",
 "proto": "DataTables_1400AB780*",
-"source": "declarations in 20 unit(s)",
+"source": "declarations in 21 unit(s)",
 "text": "extern DataTables_1400AB780* g_0000000141E14C70;"
 },
 "0x0000000141E14C80": {
@@ -64503,13 +64521,13 @@
 "0x0000000141F25B98": {
 "name": "g_0000000141F25B98",
 "proto": "void*",
-"source": "declarations in 752 unit(s)",
+"source": "declarations in 753 unit(s)",
 "text": "extern void* g_0000000141F25B98;"
 },
 "0x0000000141F25BB0": {
 "name": "g_0000000141F25BB0",
 "proto": "DescriptorPool_140712050 const*",
-"source": "declarations in 120 unit(s)",
+"source": "declarations in 121 unit(s)",
 "text": "extern const DescriptorPool_140712050* g_0000000141F25BB0;"
 },
 "0x0000000141F25BB8": {
@@ -64941,13 +64959,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_DefaultAllocator",
 "proto": "DefaultAllocator",
-"source": "declarations in 2096 unit(s)",
+"source": "declarations in 2097 unit(s)",
 "text": "extern DefaultAllocator g_DefaultAllocator;"
 },
 "0x0000000141F2E780": {
 "name": "g_pAllocator",
 "proto": "IAllocator*",
-"source": "declarations in 2096 unit(s)",
+"source": "declarations in 2097 unit(s)",
 "text": "extern IAllocator* g_pAllocator;"
 },
 "0x0000000141F2E788": {
@@ -67491,211 +67509,211 @@
 "0x0000000141F66BB0": {
 "name": "AttributeChangedNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* AttributeChangedNotification_descriptor_;"
 },
 "0x0000000141F66BB8": {
 "name": "SendMessageNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* SendMessageNotification_descriptor_;"
 },
 "0x0000000141F66BC0": {
 "name": "RevokeInvitationRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RevokeInvitationRequest_reflection_;"
 },
 "0x0000000141F66BC8": {
 "name": "AcceptInvitationRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AcceptInvitationRequest_reflection_;"
 },
 "0x0000000141F66BD0": {
 "name": "SendSuggestionRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* SendSuggestionRequest_descriptor_;"
 },
 "0x0000000141F66BD8": {
 "name": "SuggestionAddedNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* SuggestionAddedNotification_descriptor_;"
 },
 "0x0000000141F66BE0": {
 "name": "GetPublicChannelTypesResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* GetPublicChannelTypesResponse_descriptor_;"
 },
 "0x0000000141F66BE8": {
 "name": "UnsubscribeRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* UnsubscribeRequest_descriptor_;"
 },
 "0x0000000141F66BF0": {
 "name": "SetAttributeRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* SetAttributeRequest_descriptor_;"
 },
 "0x0000000141F66BF8": {
 "name": "SetMemberAttributeRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* SetMemberAttributeRequest_descriptor_;"
 },
 "0x0000000141F66C00": {
 "name": "MemberRoleChangedNotification_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberRoleChangedNotification_reflection_;"
 },
 "0x0000000141F66C08": {
 "name": "SubscribeResponse_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeResponse_reflection_;"
 },
 "0x0000000141F66C10": {
 "name": "GetChannelResponse_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetChannelResponse_reflection_;"
 },
 "0x0000000141F66C18": {
 "name": "TypingIndicatorNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* TypingIndicatorNotification_descriptor_;"
 },
 "0x0000000141F66C20": {
 "name": "KickRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* KickRequest_reflection_;"
 },
 "0x0000000141F66C28": {
 "name": "FindChannelRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* FindChannelRequest_descriptor_;"
 },
 "0x0000000141F66C30": {
 "name": "SendMessageNotification_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SendMessageNotification_reflection_;"
 },
 "0x0000000141F66C38": {
 "name": "InvitationAddedNotification_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* InvitationAddedNotification_reflection_;"
 },
 "0x0000000141F66C40": {
 "name": "GetChannelResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* GetChannelResponse_descriptor_;"
 },
 "0x0000000141F66C48": {
 "name": "UnassignRoleRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* UnassignRoleRequest_descriptor_;"
 },
 "0x0000000141F66C50": {
 "name": "GetJoinVoiceTokenRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetJoinVoiceTokenRequest_reflection_;"
 },
 "0x0000000141F66C58": {
 "name": "SubscribeResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* SubscribeResponse_descriptor_;"
 },
 "0x0000000141F66C60": {
 "name": "DissolveChannelRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* DissolveChannelRequest_reflection_;"
 },
 "0x0000000141F66C68": {
 "name": "DeclineInvitationRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* DeclineInvitationRequest_reflection_;"
 },
 "0x0000000141F66C70": {
 "name": "MemberRoleChangedNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* MemberRoleChangedNotification_descriptor_;"
 },
 "0x0000000141F66C78": {
 "name": "SetTypingIndicatorRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SetTypingIndicatorRequest_reflection_;"
 },
 "0x0000000141F66C80": {
 "name": "SetTypingIndicatorRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* SetTypingIndicatorRequest_descriptor_;"
 },
 "0x0000000141F66C88": {
 "name": "JoinRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* JoinRequest_reflection_;"
 },
 "0x0000000141F66C90": {
 "name": "GetChannelRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* GetChannelRequest_descriptor_;"
 },
 "0x0000000141F66C98": {
 "name": "InvitationRemovedNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* InvitationRemovedNotification_descriptor_;"
 },
 "0x0000000141F66CA0": {
 "name": "LeaveRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LeaveRequest_reflection_;"
 },
 "0x0000000141F66CA8": {
 "name": "AcceptInvitationRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* AcceptInvitationRequest_descriptor_;"
 },
 "0x0000000141F66CB0": {
 "name": "SetAttributeRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SetAttributeRequest_reflection_;"
 },
 "0x0000000141F66CB8": {
 "name": "SendInvitationRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SendInvitationRequest_reflection_;"
 },
 "0x0000000141F66CC0": {
 "name": "FindChannelRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* FindChannelRequest_reflection_;"
 },
 "0x0000000141F66CC8": {
@@ -67707,247 +67725,247 @@
 "0x0000000141F66CD0": {
 "name": "InvitationRemovedNotification_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* InvitationRemovedNotification_reflection_;"
 },
 "0x0000000141F66CD8": {
 "name": "SuggestionAddedNotification_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SuggestionAddedNotification_reflection_;"
 },
 "0x0000000141F66CE0": {
 "name": "MemberRemovedNotification_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberRemovedNotification_reflection_;"
 },
 "0x0000000141F66CE8": {
 "name": "GetChannelRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetChannelRequest_reflection_;"
 },
 "0x0000000141F66CF0": {
 "name": "LeaveRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* LeaveRequest_descriptor_;"
 },
 "0x0000000141F66CF8": {
 "name": "TypingIndicatorNotification_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* TypingIndicatorNotification_reflection_;"
 },
 "0x0000000141F66D00": {
 "name": "DeclineInvitationRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* DeclineInvitationRequest_descriptor_;"
 },
 "0x0000000141F66D08": {
 "name": "GetPublicChannelTypesRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* GetPublicChannelTypesRequest_descriptor_;"
 },
 "0x0000000141F66D10": {
 "name": "PrivacyLevelChangedNotification_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* PrivacyLevelChangedNotification_reflection_;"
 },
 "0x0000000141F66D18": {
 "name": "PrivacyLevelChangedNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* PrivacyLevelChangedNotification_descriptor_;"
 },
 "0x0000000141F66D20": {
 "name": "CreateChannelRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* CreateChannelRequest_descriptor_;"
 },
 "0x0000000141F66D28": {
 "name": "AssignRoleRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AssignRoleRequest_reflection_;"
 },
 "0x0000000141F66D30": {
 "name": "MemberAddedNotification_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberAddedNotification_reflection_;"
 },
 "0x0000000141F66D38": {
 "name": "MemberAddedNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* MemberAddedNotification_descriptor_;"
 },
 "0x0000000141F66D40": {
 "name": "UnsubscribeRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsubscribeRequest_reflection_;"
 },
 "0x0000000141F66D48": {
 "name": "DissolveChannelRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* DissolveChannelRequest_descriptor_;"
 },
 "0x0000000141F66D50": {
 "name": "GetJoinVoiceTokenResponse_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetJoinVoiceTokenResponse_reflection_;"
 },
 "0x0000000141F66D58": {
 "name": "AssignRoleRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* AssignRoleRequest_descriptor_;"
 },
 "0x0000000141F66D60": {
 "name": "MemberAttributeChangedNotification_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberAttributeChangedNotification_reflection_;"
 },
 "0x0000000141F66D68": {
 "name": "KickRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* KickRequest_descriptor_;"
 },
 "0x0000000141F66D70": {
 "name": "GetPublicChannelTypesResponse_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetPublicChannelTypesResponse_reflection_;"
 },
 "0x0000000141F66D78": {
 "name": "GetJoinVoiceTokenRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* GetJoinVoiceTokenRequest_descriptor_;"
 },
 "0x0000000141F66D80": {
 "name": "CreateChannelRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* CreateChannelRequest_reflection_;"
 },
 "0x0000000141F66D88": {
 "name": "SetPrivacyLevelRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SetPrivacyLevelRequest_reflection_;"
 },
 "0x0000000141F66D90": {
 "name": "SendMessageRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* SendMessageRequest_descriptor_;"
 },
 "0x0000000141F66D98": {
 "name": "SendMessageRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SendMessageRequest_reflection_;"
 },
 "0x0000000141F66DA0": {
 "name": "SetPrivacyLevelRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* SetPrivacyLevelRequest_descriptor_;"
 },
 "0x0000000141F66DA8": {
 "name": "RevokeInvitationRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* RevokeInvitationRequest_descriptor_;"
 },
 "0x0000000141F66DB0": {
 "name": "InvitationAddedNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* InvitationAddedNotification_descriptor_;"
 },
 "0x0000000141F66DB8": {
 "name": "MemberRemovedNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* MemberRemovedNotification_descriptor_;"
 },
 "0x0000000141F66DC0": {
 "name": "SendInvitationRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* SendInvitationRequest_descriptor_;"
 },
 "0x0000000141F66DC8": {
 "name": "SendSuggestionRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SendSuggestionRequest_reflection_;"
 },
 "0x0000000141F66DD0": {
 "name": "AttributeChangedNotification_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AttributeChangedNotification_reflection_;"
 },
 "0x0000000141F66DD8": {
 "name": "SetMemberAttributeRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SetMemberAttributeRequest_reflection_;"
 },
 "0x0000000141F66DE0": {
 "name": "JoinRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* JoinRequest_descriptor_;"
 },
 "0x0000000141F66DE8": {
 "name": "SubscribeRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* SubscribeRequest_descriptor_;"
 },
 "0x0000000141F66DF0": {
 "name": "GetPublicChannelTypesRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetPublicChannelTypesRequest_reflection_;"
 },
 "0x0000000141F66DF8": {
 "name": "SubscribeRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeRequest_reflection_;"
 },
 "0x0000000141F66E00": {
 "name": "MemberAttributeChangedNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* MemberAttributeChangedNotification_descriptor_;"
 },
 "0x0000000141F66E08": {
 "name": "UnassignRoleRequest_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnassignRoleRequest_reflection_;"
 },
 "0x0000000141F66E10": {
 "name": "GetJoinVoiceTokenResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* GetJoinVoiceTokenResponse_descriptor_;"
 },
 "0x0000000141F66E18": {
@@ -118901,7 +118919,7 @@
 "0x000000014032CE10": {
 "name": "DropItem",
 "proto": "void(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int*,int,int,int)",
-"source": "declarations in 15 unit(s)",
+"source": "declarations in 16 unit(s)",
 "text": "void DropItem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pPlayer, int* pItemLevel, int nUnused, int nQuality, int nFlags);"
 },
 "0x000000014032D250": {
@@ -119537,7 +119555,7 @@
 "0x000000014033F500": {
 "name": "LogQuest",
 "proto": "void(D2GameStrc*,char const*,int,int)",
-"source": "declarations in 15 unit(s)",
+"source": "declarations in 16 unit(s)",
 "text": "void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);"
 },
 "0x000000014033F8A0": {
@@ -127459,6 +127477,12 @@
 "proto": "void(Quest*,Event*)",
 "source": "definition in 0x000000014043B8A0",
 "text": "void sub_000000014043B8A0(Quest* quest, Event* event);"
+},
+"0x000000014043BC90": {
+"name": "sub_000000014043BC90",
+"proto": "void(D2QuestDataStrc*,D2QuestArgStrc*)",
+"source": "definition in 0x000000014043BC90",
+"text": "void sub_000000014043BC90(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);"
 },
 "0x000000014043BDC0": {
 "name": "Spawn",
@@ -196625,7 +196649,7 @@
 "0x0000000140A69D80": {
 "name": "sub_0000000140A69D80",
 "proto": "void*()",
-"source": "declarations in 378 unit(s)",
+"source": "declarations in 379 unit(s)",
 "text": "void* sub_0000000140A69D80();"
 },
 "0x0000000140A69E20": {
@@ -196721,7 +196745,7 @@
 "0x0000000140A6BF50": {
 "name": "sub_0000000140A6BF50",
 "proto": "void()",
-"source": "declarations in 751 unit(s)",
+"source": "declarations in 752 unit(s)",
 "text": "void sub_0000000140A6BF50();"
 },
 "0x0000000140A6C280": {
@@ -197009,7 +197033,7 @@
 "0x0000000140A80830": {
 "name": "sub_0000000140A80830",
 "proto": "void()",
-"source": "declarations in 120 unit(s)",
+"source": "declarations in 121 unit(s)",
 "text": "void sub_0000000140A80830();"
 },
 "0x0000000140A808C0": {
@@ -220483,6 +220507,12 @@
 "proto": "void(bool)",
 "source": "definition in 0x0000000140D25980",
 "text": "void Tracker_140D25980::sub_0000000140D25980(bool bAdd);"
+},
+"0x0000000140D25C70": {
+"name": "sub_0000000140D25C70",
+"proto": "void(Object_140D25C70*,bool,long long,long long)",
+"source": "definition in 0x0000000140D25C70",
+"text": "void sub_0000000140D25C70(Object_140D25C70* pObject, bool bOn, long long u2_, long long u3_);"
 },
 "0x0000000140D25F30": {
 "name": "sub_0000000140D25F30",
@@ -260405,7 +260435,7 @@
 "0x00000001411DC9B0": {
 "name": "sub_00000001411DC9B0",
 "proto": "void()",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x00000001411DC9B0",
 "text": "void sub_00000001411DC9B0();"
 },
 "0x00000001411DE450": {

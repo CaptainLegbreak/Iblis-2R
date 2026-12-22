@@ -57191,6 +57191,20 @@
 "0x0000000140438660"
 ]
 },
+"D2Act3Quest4Strc": {
+"bDropPending": [
+2,
+1,
+"bool bDropPending;",
+"0x000000014043BC90"
+],
+"bDropped": [
+0,
+1,
+"bool bDropped;",
+"0x000000014043BC90"
+]
+},
 "D2Act3Quest5Strc": {
 "bOrmusActivated": [
 4,
@@ -65834,6 +65848,12 @@
 "PlayerList players;",
 "0x0000000140409BB0"
 ],
+"tAct3Quest4": [
+32,
+3,
+"D2Act3Quest4Strc tAct3Quest4;",
+"0x000000014043BC90"
+],
 "tCoords": [
 36,
 8,
@@ -71869,6 +71889,20 @@
 4,
 "int nMonStatsTxtRecordCount;",
 "0x00000001401D1950"
+]
+},
+"DataTables_140D25C70": {
+"nRecords": [
+4904,
+4,
+"int nRecords;",
+"0x0000000140D25C70"
+],
+"pRecords": [
+4896,
+8,
+"Record_140D25C70* pRecords;",
+"0x0000000140D25C70"
 ]
 },
 "Data_0000000140280D90": {
@@ -89751,6 +89785,20 @@
 8,
 "Panel_140D25440* pPanel;",
 "0x0000000140D25440"
+]
+},
+"Entry_140D25C70": {
+"bFirst": [
+8,
+1,
+"bool bFirst;",
+"0x0000000140D25C70"
+],
+"nId": [
+0,
+1,
+"unsigned char nId;",
+"0x0000000140D25C70"
 ]
 },
 "Entry_140D3C350": {
@@ -222905,6 +222953,20 @@
 "0x0000000140D1F270"
 ]
 },
+"Object_140D25C70": {
+"pEntry": [
+16,
+8,
+"Entry_140D25C70* pEntry;",
+"0x0000000140D25C70"
+],
+"pSettings": [
+56,
+8,
+"Settings_140D25C70* pSettings;",
+"0x0000000140D25C70"
+]
+},
 "Object_140D2CE00": {
 "bHasText": [
 408,
@@ -279877,6 +279939,14 @@
 "0x0000000140D03BF0"
 ]
 },
+"Record_140D25C70": {
+"bFirst": [
+8,
+1,
+"bool bFirst;",
+"0x0000000140D25C70"
+]
+},
 "Record_140D336D0": {
 "aBlock": [
 32,
@@ -303733,6 +303803,20 @@
 1,
 "unsigned char nLevel;",
 "0x0000000140CD5290"
+]
+},
+"Settings_140D25C70": {
+"tFirst": [
+88,
+32,
+"HashSet_1401405B0 tFirst;",
+"0x0000000140D25C70"
+],
+"tSecond": [
+192,
+32,
+"HashSet_1401405B0 tSecond;",
+"0x0000000140D25C70"
 ]
 },
 "Settings_140D548C0": {
@@ -343737,6 +343821,26 @@
 8,
 "Entry_1400DF040* pEntries;",
 "0x00000001400DF040"
+]
+},
+"Table_1401405B0": {
+"nBucketCount": [
+0,
+8,
+"unsigned long long nBucketCount;",
+"0x0000000140D25C70"
+],
+"nSize": [
+16,
+8,
+"unsigned long long nSize;",
+"0x0000000140D25C70"
+],
+"ppBuckets": [
+8,
+8,
+"Node_1401405B0** ppBuckets;",
+"0x0000000140D25C70"
 ]
 },
 "Table_140166900": {

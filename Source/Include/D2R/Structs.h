@@ -4636,6 +4636,7 @@ struct CycleStep_140299D60;
 struct D2Act1Quest4Strc;
 struct D2Act2Quest1Strc;
 struct D2Act3Quest1Strc;
+struct D2Act3Quest4Strc;
 struct D2Act3Quest5Strc;
 struct D2Act5Quest3Strc;
 struct D2Act5Quest5Strc;
@@ -5338,6 +5339,7 @@ struct DataNode_1408701D0;
 struct DataNode_1408702C0;
 struct DataTables_1400AB780;
 struct DataTables_1401D1950;
+struct DataTables_140D25C70;
 struct Data_0000000140280D90;
 struct Data_0000000140297EA0;
 struct Data_0000000140470F50;
@@ -7107,6 +7109,7 @@ struct Entry_140D17AB0;
 struct Entry_140D1BA40;
 struct Entry_140D22B30;
 struct Entry_140D25440;
+struct Entry_140D25C70;
 struct Entry_140D3C350;
 struct Entry_140D59FD0;
 struct Entry_140D5A540;
@@ -8892,6 +8895,7 @@ struct HashNode_1413872A0;
 struct HashNode_141388F30;
 struct HashNode_1413932C0;
 struct HashPool_14076FAC0;
+struct HashSet_1401405B0;
 struct HashSet_1410ECA30;
 struct HashSet_1410FD660;
 struct HashState_140BCA340;
@@ -16073,6 +16077,7 @@ struct Object_140D0FA90;
 struct Object_140D13A20;
 struct Object_140D13B60;
 struct Object_140D1F270;
+struct Object_140D25C70;
 struct Object_140D2CE00;
 struct Object_140D2E3B0;
 struct Object_140D2E440;
@@ -19932,6 +19937,7 @@ struct Record_140D03BF0;
 struct Record_140D1B4D0;
 struct Record_140D21850;
 struct Record_140D24EC0;
+struct Record_140D25C70;
 struct Record_140D336D0;
 struct Record_140D9BF70;
 struct Record_140EF09F0;
@@ -21781,6 +21787,7 @@ struct Settings_140C84E20;
 struct Settings_140C84E60;
 struct Settings_140CB2170;
 struct Settings_140CD5290;
+struct Settings_140D25C70;
 struct Settings_140D548C0;
 struct Settings_140DD6CE0;
 struct Settings_140DE6130;
@@ -24784,6 +24791,7 @@ struct Table_00000001414DEDB0;
 struct Table_14006B870;
 struct Table_140085870;
 struct Table_1400DF040;
+struct Table_1401405B0;
 struct Table_140166900;
 struct Table_140166A80;
 struct Table_14016E2B0;
@@ -61466,6 +61474,13 @@ struct D2Act3Quest1Strc
     };
 };
 
+struct D2Act3Quest4Strc
+{
+    bool bDropped;                                   // +0x00  0x000000014043BC90
+    char _unk0x01[0x1];
+    bool bDropPending;                               // +0x02  0x000000014043BC90
+};
+
 struct D2Act3Quest5Strc
 {
     char _unk0x00[0x4];
@@ -65245,6 +65260,7 @@ struct D2QuestDataStrc
         uint8_t bCompleted;                          // +0x20  0x000000014043C690
         bool bSewerStairsInitialized;                // +0x20  0x0000000140439E80
         unsigned char bSpawned;                      // +0x20  0x0000000140437150
+        D2Act3Quest4Strc tAct3Quest4;                // +0x20  0x000000014043BC90
         D2QuestGUIDStrc tGUIDs20;                    // +0x20  0x0000000140408A30
         PlayerList_140437080 tPlayers;               // +0x20  0x0000000140437080
         D2Act5Quest5Strc tQuestDataEx;               // +0x20  0x000000014038F3A0
@@ -67751,6 +67767,13 @@ struct DataTables_1401D1950
 {
     char _unk0x00[0xF98];
     int nMonStatsTxtRecordCount;                     // +0xF98  0x00000001401D1950
+};
+
+struct DataTables_140D25C70
+{
+    char _unk0x00[0x1320];
+    Record_140D25C70* pRecords;                      // +0x1320  0x0000000140D25C70
+    int nRecords;                                    // +0x1328  0x0000000140D25C70
 };
 
 struct Data_0000000140280D90
@@ -77521,6 +77544,13 @@ struct Entry_140D25440
     Panel_140D25440* pPanel;                         // +0x08  0x0000000140D25440
     int nId;                                         // +0x10  0x0000000140D25440
     unsigned char nState;                            // +0x14  0x0000000140D25440
+};
+
+struct Entry_140D25C70
+{
+    unsigned char nId;                               // +0x00  0x0000000140D25C70
+    char _unk0x01[0x7];
+    bool bFirst;                                     // +0x08  0x0000000140D25C70
 };
 
 struct Entry_140D3C350
@@ -88532,6 +88562,11 @@ struct HashPool_14076FAC0
     IdPool_14076FAC0 tPool;                          // +0x00  0x000000014076FAC0
     int* pBuckets;                                   // +0x18  0x000000014076FAC0
     int nBucketCount;                                // +0x20  0x000000014076FAC0
+};
+
+struct HashSet_1401405B0
+{
+    char _unk0x00[0x20];                           // size only, from 0x0000000140D25C70
 };
 
 struct HashState_140BCA340
@@ -139424,6 +139459,14 @@ struct Object_140D13B60
     String_140D13B60 t178;                           // +0x178  0x0000000140D13B60
 };
 
+struct Object_140D25C70
+{
+    char _unk0x00[0x10];
+    Entry_140D25C70* pEntry;                         // +0x10  0x0000000140D25C70
+    char _unk0x18[0x20];
+    Settings_140D25C70* pSettings;                   // +0x38  0x0000000140D25C70
+};
+
 struct Object_140D2CE00
 {
     char _unk0x00[0x170];
@@ -166371,6 +166414,12 @@ struct Record_140D03BF0
     unsigned char nShift;                            // +0x14  0x0000000140D03BF0
 };
 
+struct Record_140D25C70
+{
+    char _unk0x00[0x8];
+    bool bFirst;                                     // +0x08  0x0000000140D25C70
+};
+
 struct Record_140D336D0
 {
     void* p00;                                       // +0x00  0x0000000140D336D0
@@ -177191,6 +177240,14 @@ struct Settings_140CD5290
     char _unk0x00[0xA];
     bool bOverride;                                  // +0x0A  0x0000000140CD5290
     unsigned char nLevel;                            // +0x0B  0x0000000140CD5290
+};
+
+struct Settings_140D25C70
+{
+    char _unk0x00[0x58];
+    HashSet_1401405B0 tFirst;                        // +0x58  0x0000000140D25C70
+    char _unk0x78[0x48];
+    HashSet_1401405B0 tSecond;                       // +0xC0  0x0000000140D25C70
 };
 
 struct Settings_140D548C0
@@ -194413,6 +194470,13 @@ struct Table_1400DF040
     char _unk0x00[0x28];
     Entry_1400DF040* pEntries;                       // +0x28  0x00000001400DF040
     unsigned long long nEntries;                     // +0x30  0x00000001400DF040
+};
+
+struct Table_1401405B0
+{
+    unsigned long long nBucketCount;                 // +0x00  0x0000000140D25C70
+    Node_1401405B0** ppBuckets;                      // +0x08  0x0000000140D25C70
+    unsigned long long nSize;                        // +0x10  0x0000000140D25C70
 };
 
 struct Table_140166900
