@@ -1,0 +1,64 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140691980",
+ "target": "sub_0000000140691980",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TIME_GetNanoseconds, Initializer_0000000140691980::Initializer_0000000140691980, Children_140691980::begin, Children_140691980::end"
+ ],
+ "functions_verified": [
+  "0x0000000140691980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x16",
+  "moved the static guard's initialiser inline at +0x2e (54 bytes)",
+  "padded the loop heads again for their new place"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2a3ac189b628c38b14c676248a98e10c043ab1088b3d990173da34ade4bee863",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:00:51",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:41:07Z",
+   "released": "2026-12-22 10:45:58Z",
+   "reason": "equal after the PGO layout except pgo.py re-pads the loop head 13 bytes; original has none (tool); see NOTES.md",
+   "compiles": 7,
+   "distance": 1013,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x16; moved the static guard's initialiser inline at +0x2e (54 bytes); padded the loop heads again for their new place): sub_0000000140691980: ours is 227 bytes, the original is 214",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:15:27Z",
+   "released": "2026-12-22 18:15:43Z",
+   "reason": "EQUAL once tools/pgo.py leaves a loop head unpadded where the compiler would (ltcg._pad_bytes rule); see the 2r-5fe7 line in docs/notes/claude.md",
+   "compiles": 11,
+   "distance": 0,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x16; moved the static guard's initialiser inline at +0x2e (54 bytes); padded the loop heads again for their new place): sub_0000000140691980: ours is 227 bytes, the original is 214",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:17:54Z",
+   "released": "2026-12-22 18:18:06Z",
+   "reason": "EQUAL once tools/pgo.py leaves a loop head unpadded where the compiler would (ltcg._pad_bytes rule); see the 2r-5fe7 line in docs/notes/claude.md",
+   "compiles": 12,
+   "distance": 0,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x16; moved the static guard's initialiser inline at +0x2e (54 bytes); padded the loop heads again for their new place): sub_0000000140691980: ours is 227 bytes, the original is 214"
+  }
+ ]
+}
