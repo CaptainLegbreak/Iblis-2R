@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:34:14Z
-
 # 0x14103FAD0 — per-component count of set masks in a list of int3 masks (SSE)
 
 Best source: candidate.cpp (317 of 323 bytes; logic and the whole SIMD shape agree).
