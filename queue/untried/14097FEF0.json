@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "time": "2026-12-22 11:30:16Z",
+  "reason": "calls 0x140980030 (open) with a stack argument that is never set (arg 6 at rsp+0x28) and never reads its own arg 9: a dropped argument, needs 0x140980030 first"
+ }
+]
