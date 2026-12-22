@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 09:38:41Z",
+  "reason": "Caller keeps rdx and r11 live across calls to 0x140F5CB70/0x140F5CBC0 (LTCG knows those leaf callees leave them alone); a non-LTCG build must reload them, so the register flow can't match."
+ }
+]
