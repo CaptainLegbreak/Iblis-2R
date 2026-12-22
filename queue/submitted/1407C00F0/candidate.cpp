@@ -60,14 +60,13 @@ inline void CopyString(char* szTo, const char* szFrom, unsigned long long nSize)
     memcpy(szTo, szFrom, n);
     szTo[n] = 0;
 }
-inline unsigned long long GetPhysicalMemory()
+// Leaves the count as it is when the system does not answer.
+inline void GetPhysicalMemory(unsigned long long* pBytes)
 {
-    unsigned long long nBytes;
     _MEMORYSTATUSEX tStatus;
     tStatus.dwLength = sizeof(tStatus);
     if (GlobalMemoryStatusEx(&tStatus))
-        nBytes = tStatus.ullTotalPhys;
-    return nBytes;
+        *pBytes = tStatus.ullTotalPhys;
 }
 
 // Records the system's name and version, and how much memory the machine has.
@@ -87,5 +86,7 @@ void sub_00000001407C00F0()
     }
     else
         CopyString(g_0000000141EF86C0, szName, sizeof(g_0000000141EF86C0));
-    g_0000000141EF8FF0 = GetPhysicalMemory();
+    unsigned long long nBytes;
+    GetPhysicalMemory(&nBytes);
+    g_0000000141EF8FF0 = nBytes;
 }
