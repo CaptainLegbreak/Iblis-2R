@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014135A330",
+ "target": "thunk:vdtor:Object_14135A330",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014135A330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7417fc63512bf241caa4936da80394a829eb1ad02a599d9f78cdaef6e536bbc2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:12:03",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
