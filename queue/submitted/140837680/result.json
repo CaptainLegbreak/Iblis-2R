@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140837680",
+ "target": "sub_0000000140837680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Component_140837680::Component_140837680, Component_140837680::Component_140837680, Component_140837680::~Component_140837680"
+ ],
+ "functions_verified": [
+  "0x0000000140837680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "371878e1552200bb88bdce1013779add8cf6e01feb5d3876e898fcd2ac495d81",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:54:30",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:18:47Z",
+   "released": "2026-12-22 09:25:24Z",
+   "reason": "18 bytes: move copy scheduling; notes in NOTES.md",
+   "compiles": 15,
+   "distance": 18,
+   "last_problem": "sub_0000000140837680: 18 byte(s) differ, first at +0x52: ours 48 89 02 f2 0f 10 44 24 / original f2 0f 10 44 24 28 48 89",
+   "best": true
+  },
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:36:57Z",
+   "released": "2026-12-22 10:51:50Z",
+   "reason": "2 instructions: the store of the double at +8 comes after the 4-byte array's copy, the image has it right after the load of +0x10. __declspec(noalias) on 0x14083AEB0 gives the image's crossed loads and stores (it did not before). Tried: delegating move constructor in 4 forms, field types of +8 and +0x14, automut sets 1-8",
+   "compiles": 7,
+   "distance": 14,
+   "last_problem": "sub_0000000140837680: 14 byte(s) differ, first at +0x5f: ours 89 42 10 8b 44 24 34 89 / original f2 0f 11 42 08 89 42 10",
+   "best": true
+  }
+ ]
+}

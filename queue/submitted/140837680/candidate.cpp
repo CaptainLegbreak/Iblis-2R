@@ -11,24 +11,22 @@ void sub_000000014091C340(void* pOwned);   // 0x000000014091C340
 
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
-struct Bytes4_140837680
+struct Vector3_140837680
 {
-    char a[4];
+    float x;
+    float y;
+    float z;
 };
-
-typedef Bytes4_140837680 T;
-typedef double V;
 struct Component_140837680
 {
     void* pOwned;               // 0x00
-    V fValue;              // 0x08
-    int n10;                    // 0x10
-    T t14;       // 0x14
+    Vector3_140837680 tValue;     // 0x08
+    int nValue14;                 // 0x14
     int nCount = 1;             // 0x18
 
     Component_140837680() { memset(this, 0, 0x18); }
     Component_140837680(Component_140837680&& tOther) noexcept
-        : pOwned(tOther.pOwned), fValue(tOther.fValue), n10(tOther.n10), t14(tOther.t14)
+        : pOwned(tOther.pOwned), tValue(tOther.tValue), nValue14(tOther.nValue14)
     {
         tOther.pOwned = nullptr;
     }
