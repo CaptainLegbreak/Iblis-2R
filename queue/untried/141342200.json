@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 11:16:20Z",
+  "reason": "chain of interface vcalls (slots 8/0x10/0x18) feeding 0x14131F210 three times; needs the interface types"
+ }
+]
