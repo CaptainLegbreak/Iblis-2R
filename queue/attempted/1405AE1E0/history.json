@@ -20,5 +20,15 @@
   "distance": 23,
   "last_problem": "sub_00000001405AE1E0: 25 byte(s) differ, first at +0x9: ours 50 83 39 00 48 8b fa 48 / original 60 83 39 00 48 8b fa 48",
   "best": true
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:49:05Z",
+  "released": "2026-12-22 14:54:42Z",
+  "reason": "no source change found by the searches (all automut sets, 400 variants); it stays with the frame-size note",
+  "compiles": 1,
+  "distance": 23,
+  "last_problem": "sub_00000001405AE1E0: 23 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 60 83 39 / original 10 57 48 83 ec 60 83 39"
  }
 ]

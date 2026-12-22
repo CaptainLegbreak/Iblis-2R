@@ -9,5 +9,16 @@
   "distance": 1004,
   "last_problem": "sub_0000000140810790: ours is 552 bytes, the original is 559",
   "best": true
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:49:05Z",
+  "released": "2026-12-22 14:54:42Z",
+  "reason": "558 of 559 bytes by keeping a copy of nIndex next to its parameter (automut set 9); registers still differ from the first loop on (rbp/rsi for the key, count held in ecx vs edi)",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_0000000140810790: ours is 558 bytes, the original is 559",
+  "best": true
  }
 ]

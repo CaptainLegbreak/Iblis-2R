@@ -51,11 +51,11 @@ struct Table_140FA86A0
         ppBuckets = nullptr;
         nCapacity = 0;
         nCount = 0;
-        void* pMemory = Alloc(nNew);
-        ppBuckets = (Node_140FA86A0**)pMemory;
-        if (pMemory)
+
+        ppBuckets = (Node_140FA86A0**)(Alloc(nNew));
+        if ((Alloc(nNew)))
         {
-            memset(pMemory, 0, nNew * sizeof(Node_140FA86A0*));
+            memset((Alloc(nNew)), 0, nNew * sizeof(Node_140FA86A0*));
             nCapacity = nNew;
         }
         else

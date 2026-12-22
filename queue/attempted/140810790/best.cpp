@@ -98,34 +98,34 @@ struct EnumTable_140810790
 
 // 0x0000000140810790
 unsigned int sub_0000000140810790(const char* pText, unsigned int nTextLength, int nValue, unsigned int* pFlags, int* pOut, const EnumTable_140810790* pTable)
-{
-    if (pTable)
+{ const EnumTable_140810790* k_pTable = pTable;
+    if (k_pTable)
     {
         unsigned int nNameLength = 0;
         while (pText[nNameLength] && (g_0000000141DE7530[(unsigned char)pText[nNameLength]] & 0x880))
             ++nNameLength;
-        unsigned int nIndex = pTable->FindName(pText, nNameLength);
+        unsigned int& nIndex = *(unsigned int*)&pTable; nIndex = k_pTable->FindName(pText, nNameLength);
         if (nIndex != g_0000000141D38140)
         {
-            *pOut = pTable->pEntries[nIndex].nValue;
+            *pOut = k_pTable->pEntries[nIndex].nValue;
             if (nNameLength)
                 return nNameLength;
         }
     }
     unsigned int nUsed = 0;
-    const char* pEnd = sub_00000001407FE870(reinterpret_cast<Result_14080C0B0*>(pTable ? &nValue : pOut), pText, pText + nTextLength);
+    const char* pEnd = sub_00000001407FE870(reinterpret_cast<Result_14080C0B0*>(k_pTable ? &nValue : pOut), pText, pText + nTextLength);
     if (pEnd)
         nUsed = (unsigned int)(pEnd - pText);
     else
         sub_000000014080C1A0(pFlags, pText);
-    if (!pTable)
+    if (!k_pTable)
         return nUsed;
     if (nUsed)
     {
-        unsigned int nIndex = pTable->FindValue(nValue);
+        unsigned int nIndex = k_pTable->FindValue(nValue);
         if (nIndex != g_0000000141D38140)
         {
-            *pOut = pTable->pEntries[nIndex].nValue;
+            *pOut = k_pTable->pEntries[nIndex].nValue;
             return nUsed;
         }
         String_1407E4900 sName = MakeString_140810790(pText, nUsed);
