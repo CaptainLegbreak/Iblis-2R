@@ -1,3 +1,4 @@
+// Source by chat 2r-pty9 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 #include <new>
 
 struct IAllocator_415AEB00

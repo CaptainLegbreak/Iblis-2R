@@ -1,3 +1,4 @@
+// Source by chat 2r-cl08 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // 0x0000000140BCBBD0
 #include <cstring>
 

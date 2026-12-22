@@ -1,3 +1,4 @@
+// Source by chat 2r-cl07 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // iblis: std:c++17
 
 struct sub_0000000140D17160_Inner { char pad[0x18]; void* pKey; };

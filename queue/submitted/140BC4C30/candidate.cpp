@@ -1,3 +1,4 @@
+// Source by chat 2r-fla4 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 struct RBNode_140820CD0
 {
     RBNode_140820CD0* pParent;      // 0x00

@@ -1,3 +1,4 @@
+// Source by chat 2r-7a4c (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // Percent-decodes a URL component into a buffer: "%XY" becomes one byte; once the buffer is full the rest is only
 // counted. Returns the number of decoded characters, or -1 when a '%' is not followed by two hex digits.
 inline bool IsHexDigit_140BCF3D0(unsigned char c)
