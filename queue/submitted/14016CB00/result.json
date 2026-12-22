@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014016CB00",
+ "target": "sub_000000014016CB00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetLeaderId, IsMember, GetStat"
+ ],
+ "functions_verified": [
+  "0x000000014016CB00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f15d68c6969f84a90225a9f7022add4d7289e1d8f43dd2f872e7bcb24a6c04e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:53:34",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": []
+}
