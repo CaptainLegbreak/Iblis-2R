@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406E7FE0",
+ "target": "Array_1406E7FE0::Erase",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, Weak_1406E7FE0::~Weak_1406E7FE0, ??_GWeak_1406E7FE0@@QEAAPEAXI@Z, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, Assign_1406E7FE0, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001406E7FE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "53bdf3ace353f178ac46b466254effbd0cd6774e0ae642919e1e174cf10c730b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:24:07",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:03:38",
+   "released": "2026-12-16 22:08:03",
+   "reason": "160/158B unordered weak erase exact operations; ownerR14 vsRSI and decrementESI vsEBP add2REX. Cached control fixed162, then member/helper/linkage/size probes flat.",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "Array_1406E7FE0::Erase: ours is 160 bytes, the original is 158",
+   "best": true
+  }
+ ]
+}
