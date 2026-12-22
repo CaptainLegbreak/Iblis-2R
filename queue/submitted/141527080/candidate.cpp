@@ -6,6 +6,7 @@
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
 #include "google/protobuf/repeated_field.h"
+#include "google/protobuf/io/coded_stream_ltcg.h"
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 #include <assert.h>
@@ -57,6 +58,7 @@ struct CodedOutput_1413D2BF0
         Refresh();
         bHadError = false;
     }
+    CodedOutput_1413D2BF0() {}
     ~CodedOutput_1413D2BF0()
     {
         if (nBufferSize > 0)
@@ -148,7 +150,28 @@ bool sub_0000000141527080(Message_141527080* pThis, ::google::protobuf::io::Code
   StringOutput_1413D2BF0 tUnknownString;
   tUnknownString.pVtbl = g_00000001417708F0;
   tUnknownString.pTarget = &pThis->pMetadata;
-  CodedOutput_1413D2BF0 tUnknown(&tUnknownString);
+    CodedOutput_1413D2BF0 tUnknown;
+    void* pData;
+    tUnknown.pOutput = &tUnknownString;
+    tUnknown.pBuffer = nullptr;
+    tUnknown.nBufferSize = 0;
+    tUnknown.nTotalBytes = 0;
+    tUnknown.bHadError = false;
+    tUnknown.bAliasing = false;
+    {
+        OutputNext_1413D2BF0 pfNext = (OutputNext_1413D2BF0)tUnknown.pOutput->pVtbl[1];
+        if (pfNext(tUnknown.pOutput, &pData, &tUnknown.nBufferSize))
+        {
+            tUnknown.pBuffer = (unsigned char*)pData;
+            tUnknown.nTotalBytes += tUnknown.nBufferSize;
+        }
+        else
+        {
+            tUnknown.pBuffer = nullptr;
+            tUnknown.nBufferSize = 0;
+        }
+        tUnknown.bHadError = false;
+    }
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
   for (;;) {
