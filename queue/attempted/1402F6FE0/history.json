@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:44:39Z",
+  "released": "2026-12-22 07:54:41Z",
+  "reason": "near miss: returns 0 if rect n overlaps an earlier rect (skipping slot table g_141642A9C[n].nSkip, 24-byte rows) or rect 0 grown by 200 in y/h overlaps rects[i]. Candidate in work matches instructions except: pList lands in rbx (ours rdi) and, in the second test, the original reloads first.y/first.h from memory after the +-200 stores while ours forwards them (looks like LTCG inlining of an out-of-line Overlaps helper).",
+  "compiles": 5,
+  "distance": 1004,
+  "last_problem": "sub_00000001402F6FE0: ours is 302 bytes, the original is 306",
+  "best": true
+ }
+]
