@@ -1,0 +1,4 @@
+
+## 2r-cx7a (claude), 2026-12-22 20:59:08Z
+
+One instruction differs: after the client loop the original has cmp rax,0 (4 bytes), ours test rax,rax (3 bytes); everything else is equal once the nops shift. rax/rcx/rdx in that loop come right by keeping the count in a union { unsigned long long n; void* q; } (or an a[1] array) or behind a barrier. A barrier between the type test and IsDead (nType passed by value) keeps the second test of r10d. Reading pRoom->nClients again behind a barrier gives cmp qword ptr [rbx+70h],0 instead: the original looks like that memory compare with the register put back late. Tried signed/unsigned/pointer compares, <=0, <1, switch, volatile, a stack copy, zero held in a struct, memcpy, loop forms. No verified function has cmp r64,0 + je yet; 0x140361CF0 has the same loop.
