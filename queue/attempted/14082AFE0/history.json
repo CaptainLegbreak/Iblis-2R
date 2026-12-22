@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:11:52Z",
+  "released": "2026-12-22 11:23:56Z",
+  "reason": "Candidate in work/ gets the shape right: iterator wrapper around 0x140069470 (FindMember 'bounds') + MemberEnd, kObject check (flags word ==3), two reads of 'min'/'max' through a fresh Value* copy (same stack slot as the find's output), then the pool record (0x14058DDA0 + 0x140556C20) gets min/max twice; stack vectors are __m128 (movaps) and the record is pack(4) (movups), store order matches. Left: save style (original keeps rbx/rsi in home slots and pushes rdi; ours pushes all three) and the register choice in the MemberEnd math after the call (original r8=json, r9=members, r10=count, rcx=mask).",
+  "compiles": 10,
+  "distance": 1005,
+  "last_problem": "sub_000000014082AFE0: ours is 222 bytes, the original is 237",
+  "best": true
+ }
+]
