@@ -1764,6 +1764,1118 @@
   "0x0000000140E0A090": {
    "state": "middleware",
    "reason": "FMOD Ex 4 (built from contrib\\fmod4 in the game build): called only from FMOD code (call graph), just after the last function citing an fmod4 source file; set aside by owner decision 2026-12-22"
+  },
+  "0x0000000140B79BA0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B79C50": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B79DA0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7A110": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7A270": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7A400": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7A4A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7A7D0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7A8F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7AD60": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7AE20": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7B200": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7B2D0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7B3F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7BB30": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7BBC0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7BC80": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7BD50": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7E4C0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7E530": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7E7C0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7EC20": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7ED40": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7F180": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7F390": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7F540": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7F730": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7F7D0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7F8A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7F980": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7FBF0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7FD40": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B7FFF0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B80660": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B807D0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B80970": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B80AC0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B80BF0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B80DE0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B80F30": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B80FF0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B81200": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B81300": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B81520": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B81910": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B819F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B81B30": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B81DC0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B81ED0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B81F90": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B826B0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B82D00": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B82F60": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B830D0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B83260": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B83480": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B84900": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B84C10": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B85130": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B85210": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B85440": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B856A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B85790": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B85C70": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B85F30": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B860D0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B862E0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B864B0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B86750": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B869A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B87420": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B87900": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B879B0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B87F50": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B88070": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B88230": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B885D0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B887F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B88CB0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B88F00": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B892A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B894E0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B89800": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B89AF0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B89F30": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8ADE0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8B100": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8B250": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8B790": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8B940": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8BB20": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8BE70": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8BFA0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8C520": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8C700": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8C7D0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8C8C0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8CB20": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8D700": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8D7A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8D8B0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8D9C0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8DAA0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8DBB0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8DDC0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8E0F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8E410": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8E4A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8E790": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8EFF0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8F1A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8F300": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8F4F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8F6E0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8F8A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8F940": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8FCD0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B8FDD0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B90000": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B90F00": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B90FE0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B91530": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B91740": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B92190": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B928A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B92D10": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B92FB0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B933E0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B93570": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B93980": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B93A60": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B93BD0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B93D30": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B93DD0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B93EC0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B94040": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B94750": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B95320": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B95C70": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B96870": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B96A50": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B96D90": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B97050": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B974B0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B975C0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B976E0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B97860": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B97F70": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B980A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B985F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B98A90": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B98BB0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B98E90": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B99220": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B99410": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B994F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B996D0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B99900": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B99B90": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9A150": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9A2D0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9A640": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9A790": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9AB30": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9AD90": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9AF10": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9B0C0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9B410": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9B690": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9B920": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9BC90": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9C680": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9C8D0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9D6F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9D7C0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9E3A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9EFD0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9F200": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9F360": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9F400": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9F670": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9F730": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9F7C0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9F840": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9F9F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9FCF0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9FF50": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B9FFB0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA0270": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA0300": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA0390": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA04F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA05A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA0620": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA08D0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA0B10": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA0C00": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA0D90": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA1360": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA15E0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA1920": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA2020": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA2310": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA25C0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA2750": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA3270": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA3950": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA40F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA4200": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA42A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA43F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA48F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA4B50": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA4D30": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA57E0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA5990": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA6160": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA62E0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA6530": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA6730": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA6780": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA6A50": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA7030": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA7220": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA7650": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA77F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA7940": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA7D40": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA7E40": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA8710": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA8860": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA8A30": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA8CF0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BA9330": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAA2C0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAAA30": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAAF50": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAB140": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAB450": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BABB30": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BABC40": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAC1F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAC3C0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAC5E0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BACA20": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAD790": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAD860": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BADF30": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAE120": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAE560": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAEBC0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAF840": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BAFCF0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB0760": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB0A80": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB0DF0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB1070": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB1210": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB1510": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB15B0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB1830": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB1A20": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB1B40": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB1F60": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB2170": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB2550": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB2A40": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB30F0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB3750": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB39A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB3B80": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB4190": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB4230": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB4320": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB44C0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140BB46A0": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+  },
+  "0x0000000140B76230": {
+   "state": "middleware",
+   "reason": "libcurl (third-party library, owner ruling 2026-12-22): Curl_ssl, the TLS backend table"
+  },
+  "0x0000000141439350": {
+   "state": "middleware",
+   "reason": "ICU (third-party library, owner ruling 2026-12-22): common/umapfile.cpp uprv_mapFile"
   }
  }
 }

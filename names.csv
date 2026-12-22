@@ -28610,7 +28610,7 @@ address,name,source,evidence,module,file,note
 0x0000000140B75E00,sub_0000000140B75E00,placeholder,,,,
 0x0000000140B75F70,sub_0000000140B75F70,placeholder,,,,
 0x0000000140B760A0,sub_0000000140B760A0,placeholder,,,,
-0x0000000140B76230,sub_0000000140B76230,placeholder,,,,
+0x0000000140B76230,sub_0000000140B76230,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): Curl_ssl, the TLS backend table"
 0x0000000140B762E0,sub_0000000140B762E0,placeholder,,,,
 0x0000000140B76310,sub_0000000140B76310,placeholder,,,,
 0x0000000140B763B0,sub_0000000140B763B0,placeholder,,,,
@@ -28631,33 +28631,33 @@ address,name,source,evidence,module,file,note
 0x0000000140B79470,sub_0000000140B79470,placeholder,,,,
 0x0000000140B79650,sub_0000000140B79650,placeholder,,,,
 0x0000000140B797D0,sub_0000000140B797D0,placeholder,,,,
-0x0000000140B79BA0,sub_0000000140B79BA0,placeholder,,,,
-0x0000000140B79C50,sub_0000000140B79C50,placeholder,,,,
-0x0000000140B79DA0,sub_0000000140B79DA0,placeholder,,,,
-0x0000000140B7A110,sub_0000000140B7A110,placeholder,,,,
-0x0000000140B7A270,sub_0000000140B7A270,placeholder,,,,
-0x0000000140B7A400,sub_0000000140B7A400,placeholder,,,,
-0x0000000140B7A4A0,sub_0000000140B7A4A0,placeholder,,,,
-0x0000000140B7A7D0,sub_0000000140B7A7D0,placeholder,,,,
+0x0000000140B79BA0,sub_0000000140B79BA0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B79C50,sub_0000000140B79C50,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B79DA0,sub_0000000140B79DA0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7A110,sub_0000000140B7A110,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7A270,sub_0000000140B7A270,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7A400,sub_0000000140B7A400,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7A4A0,sub_0000000140B7A4A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7A7D0,sub_0000000140B7A7D0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B7A880,sub_0000000140B7A880,placeholder,,,,
-0x0000000140B7A8F0,sub_0000000140B7A8F0,placeholder,,,,
-0x0000000140B7AD60,sub_0000000140B7AD60,placeholder,,,,
-0x0000000140B7AE20,sub_0000000140B7AE20,placeholder,,,,
-0x0000000140B7B200,sub_0000000140B7B200,placeholder,,,,
-0x0000000140B7B2D0,sub_0000000140B7B2D0,placeholder,,,,
-0x0000000140B7B3F0,sub_0000000140B7B3F0,placeholder,,,,
-0x0000000140B7BB30,sub_0000000140B7BB30,placeholder,,,,
-0x0000000140B7BBC0,sub_0000000140B7BBC0,placeholder,,,,
-0x0000000140B7BC80,sub_0000000140B7BC80,placeholder,,,,
-0x0000000140B7BD50,sub_0000000140B7BD50,placeholder,,,,
+0x0000000140B7A8F0,sub_0000000140B7A8F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7AD60,sub_0000000140B7AD60,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7AE20,sub_0000000140B7AE20,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7B200,sub_0000000140B7B200,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7B2D0,sub_0000000140B7B2D0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7B3F0,sub_0000000140B7B3F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7BB30,sub_0000000140B7BB30,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7BBC0,sub_0000000140B7BBC0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7BC80,sub_0000000140B7BC80,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7BD50,sub_0000000140B7BD50,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B7E370,sub_0000000140B7E370,placeholder,,,,
 0x0000000140B7E3A0,sub_0000000140B7E3A0,placeholder,,,,
 0x0000000140B7E440,sub_0000000140B7E440,placeholder,,,,
 0x0000000140B7E4B0,sub_0000000140B7E4B0,placeholder,,,,
-0x0000000140B7E4C0,sub_0000000140B7E4C0,placeholder,,,,
-0x0000000140B7E530,sub_0000000140B7E530,placeholder,,,,
+0x0000000140B7E4C0,sub_0000000140B7E4C0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7E530,sub_0000000140B7E530,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B7E760,sub_0000000140B7E760,placeholder,,,,
-0x0000000140B7E7C0,sub_0000000140B7E7C0,placeholder,,,,
+0x0000000140B7E7C0,sub_0000000140B7E7C0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B7E9F0,sub_0000000140B7E9F0,placeholder,,,,
 0x0000000140B7EA00,sub_0000000140B7EA00,placeholder,,,,
 0x0000000140B7EA50,sub_0000000140B7EA50,placeholder,,,,
@@ -28665,367 +28665,367 @@ address,name,source,evidence,module,file,note
 0x0000000140B7EAC0,sub_0000000140B7EAC0,placeholder,,,,
 0x0000000140B7EB40,sub_0000000140B7EB40,placeholder,,,,
 0x0000000140B7EBE0,sub_0000000140B7EBE0,placeholder,,,,
-0x0000000140B7EC20,sub_0000000140B7EC20,placeholder,,,,
-0x0000000140B7ED40,sub_0000000140B7ED40,placeholder,,,,
-0x0000000140B7F180,sub_0000000140B7F180,placeholder,,,,
-0x0000000140B7F390,sub_0000000140B7F390,placeholder,,,,
+0x0000000140B7EC20,sub_0000000140B7EC20,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7ED40,sub_0000000140B7ED40,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7F180,sub_0000000140B7F180,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7F390,sub_0000000140B7F390,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B7F430,sub_0000000140B7F430,placeholder,,,,
 0x0000000140B7F4D0,sub_0000000140B7F4D0,placeholder,,,,
-0x0000000140B7F540,sub_0000000140B7F540,placeholder,,,,
+0x0000000140B7F540,sub_0000000140B7F540,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B7F5D0,sub_0000000140B7F5D0,placeholder,,,,
 0x0000000140B7F610,sub_0000000140B7F610,placeholder,,,,
-0x0000000140B7F730,sub_0000000140B7F730,placeholder,,,,
-0x0000000140B7F7D0,sub_0000000140B7F7D0,placeholder,,,,
-0x0000000140B7F8A0,sub_0000000140B7F8A0,placeholder,,,,
-0x0000000140B7F980,sub_0000000140B7F980,placeholder,,,,
+0x0000000140B7F730,sub_0000000140B7F730,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7F7D0,sub_0000000140B7F7D0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7F8A0,sub_0000000140B7F8A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B7F980,sub_0000000140B7F980,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B7FB50,sub_0000000140B7FB50,placeholder,,,,
-0x0000000140B7FBF0,sub_0000000140B7FBF0,placeholder,,,,
+0x0000000140B7FBF0,sub_0000000140B7FBF0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B7FCF0,sub_0000000140B7FCF0,placeholder,,,,
-0x0000000140B7FD40,sub_0000000140B7FD40,placeholder,,,,
+0x0000000140B7FD40,sub_0000000140B7FD40,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B7FED0,sub_0000000140B7FED0,placeholder,,,,
 0x0000000140B7FF40,sub_0000000140B7FF40,placeholder,,,,
-0x0000000140B7FFF0,sub_0000000140B7FFF0,placeholder,,,,
-0x0000000140B80660,sub_0000000140B80660,placeholder,,,,
+0x0000000140B7FFF0,sub_0000000140B7FFF0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B80660,sub_0000000140B80660,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B80740,sub_0000000140B80740,placeholder,,,,
-0x0000000140B807D0,sub_0000000140B807D0,placeholder,,,,
-0x0000000140B80970,sub_0000000140B80970,placeholder,,,,
-0x0000000140B80AC0,sub_0000000140B80AC0,placeholder,,,,
-0x0000000140B80BF0,sub_0000000140B80BF0,placeholder,,,,
-0x0000000140B80DE0,sub_0000000140B80DE0,placeholder,,,,
-0x0000000140B80F30,sub_0000000140B80F30,placeholder,,,,
-0x0000000140B80FF0,sub_0000000140B80FF0,placeholder,,,,
-0x0000000140B81200,sub_0000000140B81200,placeholder,,,,
-0x0000000140B81300,sub_0000000140B81300,placeholder,,,,
-0x0000000140B81520,sub_0000000140B81520,placeholder,,,,
-0x0000000140B81910,sub_0000000140B81910,placeholder,,,,
-0x0000000140B819F0,sub_0000000140B819F0,placeholder,,,,
-0x0000000140B81B30,sub_0000000140B81B30,placeholder,,,,
-0x0000000140B81DC0,sub_0000000140B81DC0,placeholder,,,,
-0x0000000140B81ED0,sub_0000000140B81ED0,placeholder,,,,
-0x0000000140B81F90,sub_0000000140B81F90,placeholder,,,,
-0x0000000140B826B0,sub_0000000140B826B0,placeholder,,,,
-0x0000000140B82D00,sub_0000000140B82D00,placeholder,,,,
+0x0000000140B807D0,sub_0000000140B807D0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B80970,sub_0000000140B80970,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B80AC0,sub_0000000140B80AC0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B80BF0,sub_0000000140B80BF0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B80DE0,sub_0000000140B80DE0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B80F30,sub_0000000140B80F30,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B80FF0,sub_0000000140B80FF0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B81200,sub_0000000140B81200,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B81300,sub_0000000140B81300,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B81520,sub_0000000140B81520,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B81910,sub_0000000140B81910,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B819F0,sub_0000000140B819F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B81B30,sub_0000000140B81B30,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B81DC0,sub_0000000140B81DC0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B81ED0,sub_0000000140B81ED0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B81F90,sub_0000000140B81F90,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B826B0,sub_0000000140B826B0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B82D00,sub_0000000140B82D00,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B82EB0,sub_0000000140B82EB0,placeholder,,,,
 0x0000000140B82ED0,sub_0000000140B82ED0,placeholder,,,,
-0x0000000140B82F60,sub_0000000140B82F60,placeholder,,,,
+0x0000000140B82F60,sub_0000000140B82F60,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B83060,sub_0000000140B83060,placeholder,,,,
-0x0000000140B830D0,sub_0000000140B830D0,placeholder,,,,
+0x0000000140B830D0,sub_0000000140B830D0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B831C0,sub_0000000140B831C0,placeholder,,,,
-0x0000000140B83260,sub_0000000140B83260,placeholder,,,,
+0x0000000140B83260,sub_0000000140B83260,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B83370,sub_0000000140B83370,placeholder,,,,
-0x0000000140B83480,sub_0000000140B83480,placeholder,,,,
-0x0000000140B84900,sub_0000000140B84900,placeholder,,,,
+0x0000000140B83480,sub_0000000140B83480,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B84900,sub_0000000140B84900,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B84B00,sub_0000000140B84B00,placeholder,,,,
 0x0000000140B84BF0,sub_0000000140B84BF0,placeholder,,,,
-0x0000000140B84C10,sub_0000000140B84C10,placeholder,,,,
+0x0000000140B84C10,sub_0000000140B84C10,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B85040,sub_0000000140B85040,placeholder,,,,
 0x0000000140B850D0,sub_0000000140B850D0,placeholder,,,,
-0x0000000140B85130,sub_0000000140B85130,placeholder,,,,
-0x0000000140B85210,sub_0000000140B85210,placeholder,,,,
-0x0000000140B85440,sub_0000000140B85440,placeholder,,,,
+0x0000000140B85130,sub_0000000140B85130,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B85210,sub_0000000140B85210,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B85440,sub_0000000140B85440,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B855D0,sub_0000000140B855D0,placeholder,,,,
-0x0000000140B856A0,sub_0000000140B856A0,placeholder,,,,
-0x0000000140B85790,sub_0000000140B85790,placeholder,,,,
-0x0000000140B85C70,sub_0000000140B85C70,placeholder,,,,
-0x0000000140B85F30,sub_0000000140B85F30,placeholder,,,,
+0x0000000140B856A0,sub_0000000140B856A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B85790,sub_0000000140B85790,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B85C70,sub_0000000140B85C70,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B85F30,sub_0000000140B85F30,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B86050,sub_0000000140B86050,placeholder,,,,
-0x0000000140B860D0,sub_0000000140B860D0,placeholder,,,,
-0x0000000140B862E0,sub_0000000140B862E0,placeholder,,,,
-0x0000000140B864B0,sub_0000000140B864B0,placeholder,,,,
+0x0000000140B860D0,sub_0000000140B860D0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B862E0,sub_0000000140B862E0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B864B0,sub_0000000140B864B0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B86710,sub_0000000140B86710,placeholder,,,,
-0x0000000140B86750,sub_0000000140B86750,placeholder,,,,
-0x0000000140B869A0,sub_0000000140B869A0,placeholder,,,,
-0x0000000140B87420,sub_0000000140B87420,placeholder,,,,
+0x0000000140B86750,sub_0000000140B86750,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B869A0,sub_0000000140B869A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B87420,sub_0000000140B87420,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B87890,sub_0000000140B87890,placeholder,,,,
-0x0000000140B87900,sub_0000000140B87900,placeholder,,,,
-0x0000000140B879B0,sub_0000000140B879B0,placeholder,,,,
-0x0000000140B87F50,sub_0000000140B87F50,placeholder,,,,
+0x0000000140B87900,sub_0000000140B87900,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B879B0,sub_0000000140B879B0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B87F50,sub_0000000140B87F50,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B88000,sub_0000000140B88000,placeholder,,,,
-0x0000000140B88070,sub_0000000140B88070,placeholder,,,,
-0x0000000140B88230,sub_0000000140B88230,placeholder,,,,
-0x0000000140B885D0,sub_0000000140B885D0,placeholder,,,,
-0x0000000140B887F0,sub_0000000140B887F0,placeholder,,,,
-0x0000000140B88CB0,sub_0000000140B88CB0,placeholder,,,,
-0x0000000140B88F00,sub_0000000140B88F00,placeholder,,,,
-0x0000000140B892A0,sub_0000000140B892A0,placeholder,,,,
-0x0000000140B894E0,sub_0000000140B894E0,placeholder,,,,
-0x0000000140B89800,sub_0000000140B89800,placeholder,,,,
-0x0000000140B89AF0,sub_0000000140B89AF0,placeholder,,,,
-0x0000000140B89F30,sub_0000000140B89F30,placeholder,,,,
-0x0000000140B8ADE0,sub_0000000140B8ADE0,placeholder,,,,
-0x0000000140B8B100,sub_0000000140B8B100,placeholder,,,,
-0x0000000140B8B250,sub_0000000140B8B250,placeholder,,,,
+0x0000000140B88070,sub_0000000140B88070,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B88230,sub_0000000140B88230,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B885D0,sub_0000000140B885D0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B887F0,sub_0000000140B887F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B88CB0,sub_0000000140B88CB0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B88F00,sub_0000000140B88F00,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B892A0,sub_0000000140B892A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B894E0,sub_0000000140B894E0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B89800,sub_0000000140B89800,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B89AF0,sub_0000000140B89AF0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B89F30,sub_0000000140B89F30,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8ADE0,sub_0000000140B8ADE0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8B100,sub_0000000140B8B100,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8B250,sub_0000000140B8B250,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B8B470,sub_0000000140B8B470,placeholder,,,,
 0x0000000140B8B640,sub_0000000140B8B640,placeholder,,,,
 0x0000000140B8B6F0,sub_0000000140B8B6F0,placeholder,,,,
-0x0000000140B8B790,sub_0000000140B8B790,placeholder,,,,
-0x0000000140B8B940,sub_0000000140B8B940,placeholder,,,,
-0x0000000140B8BB20,sub_0000000140B8BB20,placeholder,,,,
+0x0000000140B8B790,sub_0000000140B8B790,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8B940,sub_0000000140B8B940,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8BB20,sub_0000000140B8BB20,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B8BDA0,sub_0000000140B8BDA0,placeholder,,,,
-0x0000000140B8BE70,sub_0000000140B8BE70,placeholder,,,,
-0x0000000140B8BFA0,sub_0000000140B8BFA0,placeholder,,,,
+0x0000000140B8BE70,sub_0000000140B8BE70,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8BFA0,sub_0000000140B8BFA0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B8C390,sub_0000000140B8C390,placeholder,,,,
 0x0000000140B8C3A0,sub_0000000140B8C3A0,placeholder,,,,
 0x0000000140B8C3D0,sub_0000000140B8C3D0,placeholder,,,,
 0x0000000140B8C430,sub_0000000140B8C430,placeholder,,,,
 0x0000000140B8C490,sub_0000000140B8C490,placeholder,,,,
 0x0000000140B8C4D0,sub_0000000140B8C4D0,placeholder,,,,
-0x0000000140B8C520,sub_0000000140B8C520,placeholder,,,,
-0x0000000140B8C700,sub_0000000140B8C700,placeholder,,,,
-0x0000000140B8C7D0,sub_0000000140B8C7D0,placeholder,,,,
-0x0000000140B8C8C0,sub_0000000140B8C8C0,placeholder,,,,
-0x0000000140B8CB20,sub_0000000140B8CB20,placeholder,,,,
-0x0000000140B8D700,sub_0000000140B8D700,placeholder,,,,
-0x0000000140B8D7A0,sub_0000000140B8D7A0,placeholder,,,,
-0x0000000140B8D8B0,sub_0000000140B8D8B0,placeholder,,,,
-0x0000000140B8D9C0,sub_0000000140B8D9C0,placeholder,,,,
-0x0000000140B8DAA0,sub_0000000140B8DAA0,placeholder,,,,
-0x0000000140B8DBB0,sub_0000000140B8DBB0,placeholder,,,,
-0x0000000140B8DDC0,sub_0000000140B8DDC0,placeholder,,,,
+0x0000000140B8C520,sub_0000000140B8C520,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8C700,sub_0000000140B8C700,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8C7D0,sub_0000000140B8C7D0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8C8C0,sub_0000000140B8C8C0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8CB20,sub_0000000140B8CB20,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8D700,sub_0000000140B8D700,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8D7A0,sub_0000000140B8D7A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8D8B0,sub_0000000140B8D8B0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8D9C0,sub_0000000140B8D9C0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8DAA0,sub_0000000140B8DAA0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8DBB0,sub_0000000140B8DBB0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8DDC0,sub_0000000140B8DDC0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B8E030,sub_0000000140B8E030,placeholder,,,,
-0x0000000140B8E0F0,sub_0000000140B8E0F0,placeholder,,,,
-0x0000000140B8E410,sub_0000000140B8E410,placeholder,,,,
-0x0000000140B8E4A0,sub_0000000140B8E4A0,placeholder,,,,
-0x0000000140B8E790,sub_0000000140B8E790,placeholder,,,,
+0x0000000140B8E0F0,sub_0000000140B8E0F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8E410,sub_0000000140B8E410,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8E4A0,sub_0000000140B8E4A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8E790,sub_0000000140B8E790,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B8EF80,sub_0000000140B8EF80,placeholder,,,,
 0x0000000140B8EF90,sub_0000000140B8EF90,placeholder,,,,
-0x0000000140B8EFF0,sub_0000000140B8EFF0,placeholder,,,,
+0x0000000140B8EFF0,sub_0000000140B8EFF0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B8F120,sub_0000000140B8F120,placeholder,,,,
-0x0000000140B8F1A0,sub_0000000140B8F1A0,placeholder,,,,
-0x0000000140B8F300,sub_0000000140B8F300,placeholder,,,,
-0x0000000140B8F4F0,sub_0000000140B8F4F0,placeholder,,,,
-0x0000000140B8F6E0,sub_0000000140B8F6E0,placeholder,,,,
-0x0000000140B8F8A0,sub_0000000140B8F8A0,placeholder,,,,
-0x0000000140B8F940,sub_0000000140B8F940,placeholder,,,,
-0x0000000140B8FCD0,sub_0000000140B8FCD0,placeholder,,,,
-0x0000000140B8FDD0,sub_0000000140B8FDD0,placeholder,,,,
-0x0000000140B90000,sub_0000000140B90000,placeholder,,,,
+0x0000000140B8F1A0,sub_0000000140B8F1A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8F300,sub_0000000140B8F300,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8F4F0,sub_0000000140B8F4F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8F6E0,sub_0000000140B8F6E0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8F8A0,sub_0000000140B8F8A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8F940,sub_0000000140B8F940,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8FCD0,sub_0000000140B8FCD0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B8FDD0,sub_0000000140B8FDD0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B90000,sub_0000000140B90000,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B90ED0,sub_0000000140B90ED0,placeholder,,,,
-0x0000000140B90F00,sub_0000000140B90F00,placeholder,,,,
+0x0000000140B90F00,sub_0000000140B90F00,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B90F80,sub_0000000140B90F80,placeholder,,,,
-0x0000000140B90FE0,sub_0000000140B90FE0,placeholder,,,,
-0x0000000140B91530,sub_0000000140B91530,placeholder,,,,
-0x0000000140B91740,sub_0000000140B91740,placeholder,,,,
-0x0000000140B92190,sub_0000000140B92190,placeholder,,,,
-0x0000000140B928A0,sub_0000000140B928A0,placeholder,,,,
+0x0000000140B90FE0,sub_0000000140B90FE0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B91530,sub_0000000140B91530,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B91740,sub_0000000140B91740,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B92190,sub_0000000140B92190,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B928A0,sub_0000000140B928A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B92CF0,sub_0000000140B92CF0,placeholder,,,,
-0x0000000140B92D10,sub_0000000140B92D10,placeholder,,,,
-0x0000000140B92FB0,sub_0000000140B92FB0,placeholder,,,,
-0x0000000140B933E0,sub_0000000140B933E0,placeholder,,,,
-0x0000000140B93570,sub_0000000140B93570,placeholder,,,,
+0x0000000140B92D10,sub_0000000140B92D10,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B92FB0,sub_0000000140B92FB0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B933E0,sub_0000000140B933E0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B93570,sub_0000000140B93570,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B93760,sub_0000000140B93760,placeholder,,,,
 0x0000000140B937E0,sub_0000000140B937E0,placeholder,,,,
 0x0000000140B93870,sub_0000000140B93870,placeholder,,,,
-0x0000000140B93980,sub_0000000140B93980,placeholder,,,,
-0x0000000140B93A60,sub_0000000140B93A60,placeholder,,,,
+0x0000000140B93980,sub_0000000140B93980,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B93A60,sub_0000000140B93A60,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B93B90,sub_0000000140B93B90,placeholder,,,,
-0x0000000140B93BD0,sub_0000000140B93BD0,placeholder,,,,
-0x0000000140B93D30,sub_0000000140B93D30,placeholder,,,,
-0x0000000140B93DD0,sub_0000000140B93DD0,placeholder,,,,
+0x0000000140B93BD0,sub_0000000140B93BD0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B93D30,sub_0000000140B93D30,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B93DD0,sub_0000000140B93DD0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B93E60,sub_0000000140B93E60,placeholder,,,,
 0x0000000140B93E90,sub_0000000140B93E90,placeholder,,,,
-0x0000000140B93EC0,sub_0000000140B93EC0,placeholder,,,,
-0x0000000140B94040,sub_0000000140B94040,placeholder,,,,
-0x0000000140B94750,sub_0000000140B94750,placeholder,,,,
-0x0000000140B95320,sub_0000000140B95320,placeholder,,,,
-0x0000000140B95C70,sub_0000000140B95C70,placeholder,,,,
+0x0000000140B93EC0,sub_0000000140B93EC0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B94040,sub_0000000140B94040,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B94750,sub_0000000140B94750,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B95320,sub_0000000140B95320,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B95C70,sub_0000000140B95C70,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B966A0,sub_0000000140B966A0,placeholder,,,,
 0x0000000140B966C0,sub_0000000140B966C0,placeholder,,,,
 0x0000000140B96730,sub_0000000140B96730,placeholder,,,,
 0x0000000140B96770,sub_0000000140B96770,placeholder,,,,
 0x0000000140B96810,sub_0000000140B96810,placeholder,,,,
 0x0000000140B96840,sub_0000000140B96840,placeholder,,,,
-0x0000000140B96870,sub_0000000140B96870,placeholder,,,,
-0x0000000140B96A50,sub_0000000140B96A50,placeholder,,,,
+0x0000000140B96870,sub_0000000140B96870,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B96A50,sub_0000000140B96A50,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B96CF0,sub_0000000140B96CF0,placeholder,,,,
-0x0000000140B96D90,sub_0000000140B96D90,placeholder,,,,
-0x0000000140B97050,sub_0000000140B97050,placeholder,,,,
-0x0000000140B974B0,sub_0000000140B974B0,placeholder,,,,
+0x0000000140B96D90,sub_0000000140B96D90,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B97050,sub_0000000140B97050,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B974B0,sub_0000000140B974B0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B97570,sub_0000000140B97570,placeholder,,,,
-0x0000000140B975C0,sub_0000000140B975C0,placeholder,,,,
-0x0000000140B976E0,sub_0000000140B976E0,placeholder,,,,
-0x0000000140B97860,sub_0000000140B97860,placeholder,,,,
-0x0000000140B97F70,sub_0000000140B97F70,placeholder,,,,
-0x0000000140B980A0,sub_0000000140B980A0,placeholder,,,,
+0x0000000140B975C0,sub_0000000140B975C0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B976E0,sub_0000000140B976E0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B97860,sub_0000000140B97860,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B97F70,sub_0000000140B97F70,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B980A0,sub_0000000140B980A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B984D0,sub_0000000140B984D0,placeholder,,,,
-0x0000000140B985F0,sub_0000000140B985F0,placeholder,,,,
+0x0000000140B985F0,sub_0000000140B985F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B98730,sub_0000000140B98730,placeholder,,,,
 0x0000000140B989B0,sub_0000000140B989B0,placeholder,,,,
-0x0000000140B98A90,sub_0000000140B98A90,placeholder,,,,
-0x0000000140B98BB0,sub_0000000140B98BB0,placeholder,,,,
-0x0000000140B98E90,sub_0000000140B98E90,placeholder,,,,
-0x0000000140B99220,sub_0000000140B99220,placeholder,,,,
-0x0000000140B99410,sub_0000000140B99410,placeholder,,,,
-0x0000000140B994F0,sub_0000000140B994F0,placeholder,,,,
+0x0000000140B98A90,sub_0000000140B98A90,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B98BB0,sub_0000000140B98BB0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B98E90,sub_0000000140B98E90,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B99220,sub_0000000140B99220,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B99410,sub_0000000140B99410,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B994F0,sub_0000000140B994F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B99610,sub_0000000140B99610,placeholder,,,,
-0x0000000140B996D0,sub_0000000140B996D0,placeholder,,,,
-0x0000000140B99900,sub_0000000140B99900,placeholder,,,,
-0x0000000140B99B90,sub_0000000140B99B90,placeholder,,,,
-0x0000000140B9A150,sub_0000000140B9A150,placeholder,,,,
-0x0000000140B9A2D0,sub_0000000140B9A2D0,placeholder,,,,
-0x0000000140B9A640,sub_0000000140B9A640,placeholder,,,,
+0x0000000140B996D0,sub_0000000140B996D0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B99900,sub_0000000140B99900,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B99B90,sub_0000000140B99B90,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9A150,sub_0000000140B9A150,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9A2D0,sub_0000000140B9A2D0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9A640,sub_0000000140B9A640,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B9A690,sub_0000000140B9A690,placeholder,,,,
-0x0000000140B9A790,sub_0000000140B9A790,placeholder,,,,
-0x0000000140B9AB30,sub_0000000140B9AB30,placeholder,,,,
+0x0000000140B9A790,sub_0000000140B9A790,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9AB30,sub_0000000140B9AB30,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B9AD00,sub_0000000140B9AD00,placeholder,,,,
 0x0000000140B9AD10,sub_0000000140B9AD10,placeholder,,,,
 0x0000000140B9AD40,sub_0000000140B9AD40,placeholder,,,,
-0x0000000140B9AD90,sub_0000000140B9AD90,placeholder,,,,
-0x0000000140B9AF10,sub_0000000140B9AF10,placeholder,,,,
-0x0000000140B9B0C0,sub_0000000140B9B0C0,placeholder,,,,
-0x0000000140B9B410,sub_0000000140B9B410,placeholder,,,,
-0x0000000140B9B690,sub_0000000140B9B690,placeholder,,,,
-0x0000000140B9B920,sub_0000000140B9B920,placeholder,,,,
-0x0000000140B9BC90,sub_0000000140B9BC90,placeholder,,,,
-0x0000000140B9C680,sub_0000000140B9C680,placeholder,,,,
-0x0000000140B9C8D0,sub_0000000140B9C8D0,placeholder,,,,
-0x0000000140B9D6F0,sub_0000000140B9D6F0,placeholder,,,,
-0x0000000140B9D7C0,sub_0000000140B9D7C0,placeholder,,,,
-0x0000000140B9E3A0,sub_0000000140B9E3A0,placeholder,,,,
-0x0000000140B9EFD0,sub_0000000140B9EFD0,placeholder,,,,
-0x0000000140B9F200,sub_0000000140B9F200,placeholder,,,,
+0x0000000140B9AD90,sub_0000000140B9AD90,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9AF10,sub_0000000140B9AF10,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9B0C0,sub_0000000140B9B0C0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9B410,sub_0000000140B9B410,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9B690,sub_0000000140B9B690,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9B920,sub_0000000140B9B920,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9BC90,sub_0000000140B9BC90,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9C680,sub_0000000140B9C680,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9C8D0,sub_0000000140B9C8D0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9D6F0,sub_0000000140B9D6F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9D7C0,sub_0000000140B9D7C0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9E3A0,sub_0000000140B9E3A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9EFD0,sub_0000000140B9EFD0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9F200,sub_0000000140B9F200,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B9F340,sub_0000000140B9F340,placeholder,,,,
 0x0000000140B9F350,sub_0000000140B9F350,placeholder,,,,
-0x0000000140B9F360,sub_0000000140B9F360,placeholder,,,,
-0x0000000140B9F400,sub_0000000140B9F400,placeholder,,,,
-0x0000000140B9F670,sub_0000000140B9F670,placeholder,,,,
-0x0000000140B9F730,sub_0000000140B9F730,placeholder,,,,
-0x0000000140B9F7C0,sub_0000000140B9F7C0,placeholder,,,,
-0x0000000140B9F840,sub_0000000140B9F840,placeholder,,,,
+0x0000000140B9F360,sub_0000000140B9F360,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9F400,sub_0000000140B9F400,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9F670,sub_0000000140B9F670,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9F730,sub_0000000140B9F730,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9F7C0,sub_0000000140B9F7C0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9F840,sub_0000000140B9F840,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B9F900,sub_0000000140B9F900,placeholder,,,,
-0x0000000140B9F9F0,sub_0000000140B9F9F0,placeholder,,,,
+0x0000000140B9F9F0,sub_0000000140B9F9F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B9FCC0,sub_0000000140B9FCC0,placeholder,,,,
 0x0000000140B9FCD0,sub_0000000140B9FCD0,placeholder,,,,
-0x0000000140B9FCF0,sub_0000000140B9FCF0,placeholder,,,,
+0x0000000140B9FCF0,sub_0000000140B9FCF0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140B9FF20,sub_0000000140B9FF20,placeholder,,,,
 0x0000000140B9FF30,sub_0000000140B9FF30,placeholder,,,,
-0x0000000140B9FF50,sub_0000000140B9FF50,placeholder,,,,
-0x0000000140B9FFB0,sub_0000000140B9FFB0,placeholder,,,,
-0x0000000140BA0270,sub_0000000140BA0270,placeholder,,,,
-0x0000000140BA0300,sub_0000000140BA0300,placeholder,,,,
-0x0000000140BA0390,sub_0000000140BA0390,placeholder,,,,
-0x0000000140BA04F0,sub_0000000140BA04F0,placeholder,,,,
-0x0000000140BA05A0,sub_0000000140BA05A0,placeholder,,,,
-0x0000000140BA0620,sub_0000000140BA0620,placeholder,,,,
+0x0000000140B9FF50,sub_0000000140B9FF50,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140B9FFB0,sub_0000000140B9FFB0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA0270,sub_0000000140BA0270,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA0300,sub_0000000140BA0300,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA0390,sub_0000000140BA0390,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA04F0,sub_0000000140BA04F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA05A0,sub_0000000140BA05A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA0620,sub_0000000140BA0620,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BA0760,sub_0000000140BA0760,placeholder,,,,
-0x0000000140BA08D0,sub_0000000140BA08D0,placeholder,,,,
+0x0000000140BA08D0,sub_0000000140BA08D0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BA09A0,sub_0000000140BA09A0,placeholder,,,,
 0x0000000140BA0A90,sub_0000000140BA0A90,placeholder,,,,
-0x0000000140BA0B10,sub_0000000140BA0B10,placeholder,,,,
-0x0000000140BA0C00,sub_0000000140BA0C00,placeholder,,,,
-0x0000000140BA0D90,sub_0000000140BA0D90,placeholder,,,,
-0x0000000140BA1360,sub_0000000140BA1360,placeholder,,,,
-0x0000000140BA15E0,sub_0000000140BA15E0,placeholder,,,,
-0x0000000140BA1920,sub_0000000140BA1920,placeholder,,,,
+0x0000000140BA0B10,sub_0000000140BA0B10,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA0C00,sub_0000000140BA0C00,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA0D90,sub_0000000140BA0D90,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA1360,sub_0000000140BA1360,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA15E0,sub_0000000140BA15E0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA1920,sub_0000000140BA1920,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BA1FB0,sub_0000000140BA1FB0,placeholder,,,,
-0x0000000140BA2020,sub_0000000140BA2020,placeholder,,,,
+0x0000000140BA2020,sub_0000000140BA2020,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BA20D0,sub_0000000140BA20D0,placeholder,,,,
 0x0000000140BA2160,sub_0000000140BA2160,placeholder,,,,
 0x0000000140BA2210,sub_0000000140BA2210,placeholder,,,,
-0x0000000140BA2310,sub_0000000140BA2310,placeholder,,,,
-0x0000000140BA25C0,sub_0000000140BA25C0,placeholder,,,,
-0x0000000140BA2750,sub_0000000140BA2750,placeholder,,,,
+0x0000000140BA2310,sub_0000000140BA2310,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA25C0,sub_0000000140BA25C0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA2750,sub_0000000140BA2750,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BA3130,sub_0000000140BA3130,placeholder,,,,
-0x0000000140BA3270,sub_0000000140BA3270,placeholder,,,,
-0x0000000140BA3950,sub_0000000140BA3950,placeholder,,,,
+0x0000000140BA3270,sub_0000000140BA3270,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA3950,sub_0000000140BA3950,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BA40A0,sub_0000000140BA40A0,placeholder,,,,
-0x0000000140BA40F0,sub_0000000140BA40F0,placeholder,,,,
-0x0000000140BA4200,sub_0000000140BA4200,placeholder,,,,
-0x0000000140BA42A0,sub_0000000140BA42A0,placeholder,,,,
+0x0000000140BA40F0,sub_0000000140BA40F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA4200,sub_0000000140BA4200,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA42A0,sub_0000000140BA42A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BA4350,sub_0000000140BA4350,placeholder,,,,
-0x0000000140BA43F0,sub_0000000140BA43F0,placeholder,,,,
-0x0000000140BA48F0,sub_0000000140BA48F0,placeholder,,,,
-0x0000000140BA4B50,sub_0000000140BA4B50,placeholder,,,,
-0x0000000140BA4D30,sub_0000000140BA4D30,placeholder,,,,missing: 1 zero-filled page(s) in the image
+0x0000000140BA43F0,sub_0000000140BA43F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA48F0,sub_0000000140BA48F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA4B50,sub_0000000140BA4B50,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA4D30,sub_0000000140BA4D30,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BA5710,sub_0000000140BA5710,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140BA5750,sub_0000000140BA5750,placeholder,,,,missing: 1 zero-filled page(s) in the image
 0x0000000140BA57B0,sub_0000000140BA57B0,placeholder,,,,
 0x0000000140BA57C0,sub_0000000140BA57C0,placeholder,,,,
-0x0000000140BA57E0,sub_0000000140BA57E0,placeholder,,,,missing: 1 zero-filled page(s) in the image
-0x0000000140BA5990,sub_0000000140BA5990,placeholder,,,,missing: 1 zero-filled page(s) in the image
-0x0000000140BA6160,sub_0000000140BA6160,placeholder,,,,
-0x0000000140BA62E0,sub_0000000140BA62E0,placeholder,,,,
+0x0000000140BA57E0,sub_0000000140BA57E0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA5990,sub_0000000140BA5990,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA6160,sub_0000000140BA6160,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA62E0,sub_0000000140BA62E0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BA6430,sub_0000000140BA6430,placeholder,,,,
 0x0000000140BA64F0,sub_0000000140BA64F0,placeholder,,,,
-0x0000000140BA6530,sub_0000000140BA6530,placeholder,,,,
-0x0000000140BA6730,sub_0000000140BA6730,placeholder,,,,
-0x0000000140BA6780,sub_0000000140BA6780,placeholder,,,,
-0x0000000140BA6A50,sub_0000000140BA6A50,placeholder,,,,
-0x0000000140BA7030,sub_0000000140BA7030,placeholder,,,,
-0x0000000140BA7220,sub_0000000140BA7220,placeholder,,,,
+0x0000000140BA6530,sub_0000000140BA6530,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA6730,sub_0000000140BA6730,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA6780,sub_0000000140BA6780,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA6A50,sub_0000000140BA6A50,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA7030,sub_0000000140BA7030,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA7220,sub_0000000140BA7220,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BA7610,sub_0000000140BA7610,placeholder,,,,
-0x0000000140BA7650,sub_0000000140BA7650,placeholder,,,,
+0x0000000140BA7650,sub_0000000140BA7650,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BA77E0,sub_0000000140BA77E0,placeholder,,,,
-0x0000000140BA77F0,sub_0000000140BA77F0,placeholder,,,,
-0x0000000140BA7940,sub_0000000140BA7940,placeholder,,,,
-0x0000000140BA7D40,sub_0000000140BA7D40,placeholder,,,,
-0x0000000140BA7E40,sub_0000000140BA7E40,placeholder,,,,
-0x0000000140BA8710,sub_0000000140BA8710,placeholder,,,,
-0x0000000140BA8860,sub_0000000140BA8860,placeholder,,,,
-0x0000000140BA8A30,sub_0000000140BA8A30,placeholder,,,,
-0x0000000140BA8CF0,sub_0000000140BA8CF0,placeholder,,,,
-0x0000000140BA9330,sub_0000000140BA9330,placeholder,,,,
-0x0000000140BAA2C0,sub_0000000140BAA2C0,placeholder,,,,
-0x0000000140BAAA30,sub_0000000140BAAA30,placeholder,,,,
-0x0000000140BAAF50,sub_0000000140BAAF50,placeholder,,,,
-0x0000000140BAB140,sub_0000000140BAB140,placeholder,,,,
-0x0000000140BAB450,sub_0000000140BAB450,placeholder,,,,
+0x0000000140BA77F0,sub_0000000140BA77F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA7940,sub_0000000140BA7940,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA7D40,sub_0000000140BA7D40,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA7E40,sub_0000000140BA7E40,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA8710,sub_0000000140BA8710,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA8860,sub_0000000140BA8860,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA8A30,sub_0000000140BA8A30,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA8CF0,sub_0000000140BA8CF0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BA9330,sub_0000000140BA9330,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BAA2C0,sub_0000000140BAA2C0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BAAA30,sub_0000000140BAAA30,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BAAF50,sub_0000000140BAAF50,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BAB140,sub_0000000140BAB140,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BAB450,sub_0000000140BAB450,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BABB10,sub_0000000140BABB10,placeholder,,,,
-0x0000000140BABB30,sub_0000000140BABB30,placeholder,,,,
+0x0000000140BABB30,sub_0000000140BABB30,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BABB50,sub_0000000140BABB50,placeholder,,,,
 0x0000000140BABB90,sub_0000000140BABB90,placeholder,,,,
 0x0000000140BABC10,sub_0000000140BABC10,placeholder,,,,
-0x0000000140BABC40,sub_0000000140BABC40,placeholder,,,,
+0x0000000140BABC40,sub_0000000140BABC40,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BABFD0,sub_0000000140BABFD0,placeholder,,,,
 0x0000000140BABFF0,sub_0000000140BABFF0,placeholder,,,,
 0x0000000140BAC020,sub_0000000140BAC020,placeholder,,,,
 0x0000000140BAC040,sub_0000000140BAC040,placeholder,,,,
 0x0000000140BAC0C0,sub_0000000140BAC0C0,placeholder,,,,
-0x0000000140BAC1F0,sub_0000000140BAC1F0,placeholder,,,,
-0x0000000140BAC3C0,sub_0000000140BAC3C0,placeholder,,,,
-0x0000000140BAC5E0,sub_0000000140BAC5E0,placeholder,,,,
-0x0000000140BACA20,sub_0000000140BACA20,placeholder,,,,
+0x0000000140BAC1F0,sub_0000000140BAC1F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BAC3C0,sub_0000000140BAC3C0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BAC5E0,sub_0000000140BAC5E0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BACA20,sub_0000000140BACA20,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BAD760,sub_0000000140BAD760,placeholder,,,,
-0x0000000140BAD790,sub_0000000140BAD790,placeholder,,,,
-0x0000000140BAD860,sub_0000000140BAD860,placeholder,,,,
-0x0000000140BADF30,sub_0000000140BADF30,placeholder,,,,
-0x0000000140BAE120,sub_0000000140BAE120,placeholder,,,,
-0x0000000140BAE560,sub_0000000140BAE560,placeholder,,,,
-0x0000000140BAEBC0,sub_0000000140BAEBC0,placeholder,,,,
-0x0000000140BAF840,sub_0000000140BAF840,placeholder,,,,
+0x0000000140BAD790,sub_0000000140BAD790,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BAD860,sub_0000000140BAD860,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BADF30,sub_0000000140BADF30,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BAE120,sub_0000000140BAE120,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BAE560,sub_0000000140BAE560,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BAEBC0,sub_0000000140BAEBC0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BAF840,sub_0000000140BAF840,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BAFC20,sub_0000000140BAFC20,placeholder,,,,
-0x0000000140BAFCF0,sub_0000000140BAFCF0,placeholder,,,,
+0x0000000140BAFCF0,sub_0000000140BAFCF0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BB05B0,sub_0000000140BB05B0,placeholder,,,,
 0x0000000140BB05E0,sub_0000000140BB05E0,placeholder,,,,
 0x0000000140BB0650,sub_0000000140BB0650,placeholder,,,,
-0x0000000140BB0760,sub_0000000140BB0760,placeholder,,,,
-0x0000000140BB0A80,sub_0000000140BB0A80,placeholder,,,,
+0x0000000140BB0760,sub_0000000140BB0760,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB0A80,sub_0000000140BB0A80,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BB0D20,sub_0000000140BB0D20,placeholder,,,,
-0x0000000140BB0DF0,sub_0000000140BB0DF0,placeholder,,,,
-0x0000000140BB1070,sub_0000000140BB1070,placeholder,,,,
-0x0000000140BB1210,sub_0000000140BB1210,placeholder,,,,
+0x0000000140BB0DF0,sub_0000000140BB0DF0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB1070,sub_0000000140BB1070,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB1210,sub_0000000140BB1210,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BB13E0,sub_0000000140BB13E0,placeholder,,,,
-0x0000000140BB1510,sub_0000000140BB1510,placeholder,,,,
-0x0000000140BB15B0,sub_0000000140BB15B0,placeholder,,,,
+0x0000000140BB1510,sub_0000000140BB1510,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB15B0,sub_0000000140BB15B0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BB17B0,sub_0000000140BB17B0,placeholder,,,,
-0x0000000140BB1830,sub_0000000140BB1830,placeholder,,,,
-0x0000000140BB1A20,sub_0000000140BB1A20,placeholder,,,,
-0x0000000140BB1B40,sub_0000000140BB1B40,placeholder,,,,
-0x0000000140BB1F60,sub_0000000140BB1F60,placeholder,,,,
-0x0000000140BB2170,sub_0000000140BB2170,placeholder,,,,
-0x0000000140BB2550,sub_0000000140BB2550,placeholder,,,,
-0x0000000140BB2A40,sub_0000000140BB2A40,placeholder,,,,
-0x0000000140BB30F0,sub_0000000140BB30F0,placeholder,,,,
-0x0000000140BB3750,sub_0000000140BB3750,placeholder,,,,
-0x0000000140BB39A0,sub_0000000140BB39A0,placeholder,,,,
-0x0000000140BB3B80,sub_0000000140BB3B80,placeholder,,,,
+0x0000000140BB1830,sub_0000000140BB1830,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB1A20,sub_0000000140BB1A20,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB1B40,sub_0000000140BB1B40,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB1F60,sub_0000000140BB1F60,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB2170,sub_0000000140BB2170,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB2550,sub_0000000140BB2550,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB2A40,sub_0000000140BB2A40,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB30F0,sub_0000000140BB30F0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB3750,sub_0000000140BB3750,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB39A0,sub_0000000140BB39A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB3B80,sub_0000000140BB3B80,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BB4140,sub_0000000140BB4140,placeholder,,,,
-0x0000000140BB4190,sub_0000000140BB4190,placeholder,,,,
+0x0000000140BB4190,sub_0000000140BB4190,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BB41A0,sub_0000000140BB41A0,placeholder,,,,
-0x0000000140BB4230,sub_0000000140BB4230,placeholder,,,,
-0x0000000140BB4320,sub_0000000140BB4320,placeholder,,,,
-0x0000000140BB44C0,sub_0000000140BB44C0,placeholder,,,,
-0x0000000140BB46A0,sub_0000000140BB46A0,placeholder,,,,
+0x0000000140BB4230,sub_0000000140BB4230,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB4320,sub_0000000140BB4320,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB44C0,sub_0000000140BB44C0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
+0x0000000140BB46A0,sub_0000000140BB46A0,placeholder,,,,"libcurl (third-party library, owner ruling 2026-12-22): the curl block 0x140B79BA0-0x140BB4A70, whose verified units cite libcurl source files (lib/url.c, lib/mime.c, lib/vtls, ...)"
 0x0000000140BB4A70,sub_0000000140BB4A70,placeholder,,,,
 0x0000000140BB4AB0,sub_0000000140BB4AB0,placeholder,,,,
 0x0000000140BB4B20,sub_0000000140BB4B20,placeholder,,,,
@@ -50604,7 +50604,7 @@ address,name,source,evidence,module,file,note
 0x0000000141439230,sub_0000000141439230,placeholder,,,,
 0x0000000141439240,sub_0000000141439240,placeholder,,,,
 0x00000001414392D0,sub_00000001414392D0,placeholder,,,,
-0x0000000141439350,sub_0000000141439350,placeholder,,,,
+0x0000000141439350,sub_0000000141439350,placeholder,,,,"ICU (third-party library, owner ruling 2026-12-22): common/umapfile.cpp uprv_mapFile"
 0x0000000141439490,sub_0000000141439490,placeholder,,,,
 0x0000000141439530,sub_0000000141439530,placeholder,,,,
 0x0000000141439550,sub_0000000141439550,placeholder,,,,
