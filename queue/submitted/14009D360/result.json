@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014009D360",
+ "target": "sub_000000014009D360",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetScale_14009D360"
+ ],
+ "functions_verified": [
+  "0x000000014009D360",
+  "0x0000000140189160"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "431c4fb5645c1d7f6b852a229eeed3f2ac7664420a1b84adecb2c6da022c15cf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:27:28",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": []
+}
