@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409B2D60",
+ "target": "sub_00000001409B2D60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard_0000000140FA82B0::Guard_0000000140FA82B0, Guard_0000000140FA82B0::~Guard_0000000140FA82B0, Registry_0000000140FA82B0::Find"
+ ],
+ "functions_verified": [
+  "0x00000001409B2D60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aeda140e46c823cc13de1ff1d3d1e28bb30b02a9f623c76fecde87f6370d6019",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:05:36",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:11:15",
+   "released": "2026-12-20 00:21:16",
+   "reason": "234 B vs 237: logic and layout match; the original recomputes lea rcx,[owner+8] in both branches after the id < nHandlers compare, ours hoists it above the compare (inline, GetHandler member, lock wrapper all hoist). An early-return GetHandler keeps both leas but flips the block order. Registers differ by a consistent permutation (this rdi/owner rbp/id esi in the original).",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "Link_1409B2D60::Release: ours is 234 bytes, the original is 237",
+   "best": true
+  },
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:06:43Z",
+   "released": "2026-12-22 05:10:44Z",
+   "reason": "now 24 bytes, structure equal: GetHandler written as a select (p = id < n ? pp[id] : nullptr; Leave; return p) gives the per-branch lea/Leave and the threaded null check. Left: register permutation (original this=rdi, owner=rbp, id=esi, rbx saved unused; ours rbx/rsi/edi, rbp saved unused); an inline TypeId helper does not change it",
+   "compiles": 3,
+   "distance": 24,
+   "last_problem": "Link_1409B2D60::Release: 24 byte(s) differ, first at +0x1: ours 53 41 56 41 57 48 83 ec / original 57 41 56 41 57 48 83 ec",
+   "best": true
+  }
+ ]
+}

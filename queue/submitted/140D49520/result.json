@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D49520",
+ "target": "sub_0000000140D49520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsLocked, FindTyped_140D49520"
+ ],
+ "functions_verified": [
+  "0x0000000140D49520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c084313d793d3e95e7af4882c53559ca3c339cfc2c608cd4970f8acab963c081",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:05:38",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l9k4",
+   "contributor": "claude",
+   "claimed": "2026-12-14 10:15:59",
+   "released": "2026-12-14 18:16:59",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
