@@ -1,3 +1,5 @@
+
+template<class T> __forceinline T LoadB(const T& r) { _ReadWriteBarrier(); const T n = r; _ReadWriteBarrier(); return n; }
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -27,6 +29,9 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pObject, const char* pData, unsigned long long nSize);   // 0x000000014005CDA0
+
 struct String_1413519E0
 {
     char* pData;                            // 0x00
@@ -37,7 +42,7 @@ struct String_1413519E0
     template <unsigned long long N>
     String_1413519E0(const char (&szText)[N])
     {
-        sub_000000014005CDA0(this, szText, N - 1);
+        sub_000000014005CDA0((String_140035890*)this, szText, N - 1);
     }
     ~String_1413519E0()
     {
@@ -48,8 +53,6 @@ struct String_1413519E0
         }
     }
 };
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
-
 struct Callable_1413519E0
 {
     virtual void Destroy(bool bFree) = 0;
@@ -62,7 +65,7 @@ union Tagged14005F1C0
 };
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 
-extern const char g_00000001417FA6D0[];   // 0x00000001417FA6D0
+extern void* g_00000001417FA6D0[];   // 0x00000001417FA6D0
 
 struct Client_1413519E0;
 
@@ -132,7 +135,8 @@ inline int Client_1413519E0::GetPort()
 
 struct Client_141356120;
 void sub_0000000141356120(Client_141356120* pClient);   // 0x0000000141356120
-void sub_00000001404D4910(void* pPart);   // 0x00000001404D4910
+struct SharedPtr_1404D4910;
+void sub_00000001404D4910(SharedPtr_1404D4910* pPart);   // 0x00000001404D4910
 
 struct Rpc_1413519E0
 {
@@ -148,11 +152,11 @@ void sub_00000001413519E0(Rpc_1413519E0* pThis)
     {
         pThis->pClient->pTransport->Close(pThis->pClient->pConnection);
         Client_1413519E0* pClient = pThis->pClient;
-        ITransport_1413519E0* pTransport = pClient->pTransport;
+        ITransport_1413519E0* pTransport = LoadB(pClient->pTransport);
         void* (*pfnConnect)(ITransport_1413519E0*, const String_1413519E0&, int, const Function_1413519E0&) =
             (*(void* (***)(ITransport_1413519E0*, const String_1413519E0&, int, const Function_1413519E0&))pTransport)[0];
         pThis->pClient->pConnection = pfnConnect(pTransport, String_1413519E0("WebsocketRpcClient::Reconnect"), pClient->GetPort(), Function_1413519E0(pClient));
     }
-    sub_00000001404D4910(&pThis->pClient->p180);
+    sub_00000001404D4910((SharedPtr_1404D4910*)&pThis->pClient->p180);
     pThis->pClient->bConnected = false;
 }
