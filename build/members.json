@@ -127180,6 +127180,18 @@
 "char aMembers[0x40];",
 "0x000000014008EBC0"
 ],
+"aStrings": [
+392,
+216,
+"Rec aStrings[3];",
+"0x0000000140D4DE80"
+],
+"b260": [
+608,
+1,
+"bool b260;",
+"0x0000000140D4DE80"
+],
 "bClosing": [
 1402,
 1,
@@ -127209,6 +127221,12 @@
 1,
 "unsigned char nType;",
 "0x000000014046B2B0"
+],
+"p168": [
+360,
+8,
+"void* p168;",
+"0x0000000140D4DE80"
 ],
 "pController": [
 336,
@@ -138887,6 +138905,20 @@
 "0x0000000140CD0700"
 ]
 },
+"Object_140CD0850": {
+"n868": [
+2152,
+4,
+"int n868;",
+"0x0000000140CD0850"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000140CD0850"
+]
+},
 "Object_140CD1710": {
 "nA88": [
 2696,
@@ -143291,6 +143323,58 @@
 56,
 "Storage_1410E25C0 tStorage;",
 "0x00000001410E25C0"
+]
+},
+"Object_1410E67A0": {
+"pBlock38": [
+56,
+8,
+"void* pBlock38;",
+"0x00000001410E67A0"
+],
+"pBlock48": [
+72,
+8,
+"void* pBlock48;",
+"0x00000001410E67A0"
+],
+"pBlock58": [
+88,
+8,
+"void* pBlock58;",
+"0x00000001410E67A0"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x00000001410E67A0"
+]
+},
+"Object_1410E6880": {
+"pBlock38": [
+56,
+8,
+"void* pBlock38;",
+"0x00000001410E6880"
+],
+"pBlock48": [
+72,
+8,
+"void* pBlock48;",
+"0x00000001410E6880"
+],
+"pBlock58": [
+88,
+8,
+"void* pBlock58;",
+"0x00000001410E6880"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x00000001410E6880"
 ]
 },
 "Object_1410E78B0": {
@@ -166585,6 +166669,20 @@
 32,
 "PolyStorage_14058DB90 tPoly;",
 "0x000000014058DB90"
+]
+},
+"PoolData_14058E1C0": {
+"pPool": [
+32,
+8,
+"Pool_14058E1C0* pPool;",
+"0x000000014058E1C0"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14058E1C0 tPoly;",
+"0x000000014058E1C0"
 ]
 },
 "PoolData_14058F390": {
@@ -201021,6 +201119,20 @@
 "0x00000001405D1D20"
 ]
 },
+"Storage_1405D1F30": {
+"pValue": [
+8,
+8,
+"Value_1405D1F30* pValue;",
+"0x00000001405D1F30"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001405D1F30"
+]
+},
 "Storage_1405D2140": {
 "pFunctor": [
 8,
@@ -205199,6 +205311,20 @@
 "0x00000001406FF2C0"
 ]
 },
+"Storage_1406FF390": {
+"pValue": [
+8,
+8,
+"Value_1406FF390* pValue;",
+"0x00000001406FF390"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001406FF390"
+]
+},
 "Storage_1406FF5C0": {
 "pFunctor": [
 8,
@@ -206529,6 +206655,48 @@
 "0x000000014083D8B0"
 ]
 },
+"Storage_1408C6830": {
+"pValue": [
+8,
+8,
+"Value_1408C6830* pValue;",
+"0x00000001408C6830"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001408C6830"
+]
+},
+"Storage_1408C6A40": {
+"pValue": [
+8,
+8,
+"Value_1408C6A40* pValue;",
+"0x00000001408C6A40"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001408C6A40"
+]
+},
+"Storage_1408C6C50": {
+"pValue": [
+8,
+8,
+"Value_1408C6C50* pValue;",
+"0x00000001408C6C50"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001408C6C50"
+]
+},
 "Storage_1408C7D20": {
 "pfManager": [
 0,
@@ -206905,6 +207073,20 @@
 8,
 "void* pfManager;",
 "0x00000001408CAE10"
+]
+},
+"Storage_1408CAEE0": {
+"pValue": [
+8,
+8,
+"Value_1408CAEE0* pValue;",
+"0x00000001408CAEE0"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001408CAEE0"
 ]
 },
 "Storage_1408CB110": {
@@ -207311,6 +207493,20 @@
 16,
 "Value_1408F6520 tValue;",
 "0x00000001408F6520"
+]
+},
+"Storage_1408F6600": {
+"pValue": [
+8,
+8,
+"Value_1408F6600* pValue;",
+"0x00000001408F6600"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001408F6600"
 ]
 },
 "Storage_1408F6810": {
@@ -209773,6 +209969,38 @@
 8,
 "char* pData;",
 "0x0000000140C05A70"
+]
+},
+"String_140C17E80": {
+"aBuffer": [
+24,
+16,
+"char aBuffer[0x10];",
+"0x0000000140C17E80"
+],
+"bOwned": [
+40,
+1,
+"bool bOwned;",
+"0x0000000140C17E80"
+],
+"nCapacity": [
+16,
+8,
+"long long nCapacity;",
+"0x0000000140C17E80"
+],
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x0000000140C17E80"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x0000000140C17E80"
 ]
 },
 "String_140C19CB0": {
@@ -216184,7 +216412,7 @@
 24,
 16,
 "char aBuffer[0x10];",
-"0x0000000140C19CB0"
+"0x0000000140C17E80"
 ],
 "bOwned": [
 40,
@@ -216196,7 +216424,7 @@
 16,
 8,
 "long long nCapacity;",
-"0x0000000140C19CB0"
+"0x0000000140C17E80"
 ],
 "nSize": [
 8,
