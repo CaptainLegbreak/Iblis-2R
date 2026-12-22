@@ -108,6 +108,8 @@
  ],
  "verifiers_note": "Only these contributors run tools/verify.py. Everyone else claims, matches and submits; a submission turns green only when a verifier recompiles it.",
  "claim_size": 7,
+ "queue_reopen_after": "",
+ "queue_reopen_note": "UTC time (YYYY-MM-DD HH:MM:SSZ) or empty. A function whose latest attempt got no closer than an earlier one waits (tools/workqueue.py waits); attempts released before this time stop counting, so setting it opens the waiting functions again. Set it after a change to the matching tools or lessons that could move them, once tools/rejudge.py has collected what the change solved by itself.",
  "claim_order": "bottom-up",
  "claim_order_note": "bottom-up: callees before callers, the most-called first (build/callgraph.json, tools/callgraph.py; AGENTS.md \"Callees before callers\"). size: the old order, smallest first."
 }

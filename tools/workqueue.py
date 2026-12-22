@@ -20,6 +20,10 @@ have no Z and were written in the writer's local time; they are read as this mac
 A claim older than CLAIM_HOURS is stale (its chat died or forgot it): the next claim.py releases it for the chat,
 recording "claim expired", and the function is open again.
 
+A function waits (is not handed out) when its latest attempt got no closer than an earlier one, until the tools have
+learned something (config "queue_reopen_after"); claim.py --waiting still hands it to a chat with a new idea. Functions
+with the same code (build/families.json) are handed out one at a time until one is solved, then all as copies.
+
 A VA is open when it is a target (not library code, not Arxan-protected, not verified) and nobody holds it. Folder
 and file names are the VA's last 9 hex digits (14048FF00 for 0x000000014048FF00).
 """
@@ -137,10 +141,90 @@ def call_standing(funcs, st):
     return unresolved, waiting
 
 
+REOPEN_AFTER = CFG.get('queue_reopen_after', '')
+_FAMILIES = None
+
+
+def families():
+    """{VA: [every target with the same code, itself included]} from build/families.json (tools/family.py --write)."""
+    global _FAMILIES
+    if _FAMILIES is None:
+        p = os.path.join(ROOT, 'build', 'families.json')
+        _FAMILIES = {}
+        for x in (json.load(open(p))['families'] if os.path.exists(p) else []):
+            vs = [va_key(v) for v in x]
+            for v in vs:
+                _FAMILIES[v] = vs
+    return _FAMILIES
+
+
+def waits(hist):
+    """True when the latest real attempt got no closer than an earlier one: two agents stopped at the same place, so a
+    third one with the same tools would too. Expired claims and attempts with no compared object say nothing. Attempts
+    released before queue_reopen_after (build/config.json) don't count: set it when the tools have learned something."""
+    since = parse_time(REOPEN_AFTER) if REOPEN_AFTER else 0
+    ds = []
+    for h in hist:
+        if not h.get('compiles') or h.get('distance') is None:
+            continue
+        try:
+            if since and parse_time(h.get('released') or '') < since:
+                continue
+        except ValueError:
+            pass
+        ds.append(h['distance'])
+    return len(ds) > 1 and ds[-1] >= min(ds[:-1])
+
+
+def family_standing(funcs, st):
+    """{VA: ('copy', a solved member) | ('family', open members) | ('later', why) } for the open members of a family.
+
+    copy: a member is solved, and nobody has failed to port it to this one yet (tools/family.py, clone_port.py).
+    family: none is solved, and this is the one member handed out: the one whose best source is closest.
+    later: another member is the one to solve first, somebody holds one, or the family waits (see waits)."""
+    out = {}
+    for vs in {id(x): x for x in families().values()}.values():
+        vs = [v for v in vs if funcs.get(v, {}).get('state', 'missing') not in NOT_TARGETS]
+        state = {v: st.get(v, (None, {})) for v in vs}
+        solved = [v for v in vs if state[v][0] == 'matched'] or [v for v in vs if state[v][0] == 'submitted']
+        left = [v for v in vs if state[v][0] not in ('submitted', 'matched')]
+        if solved:
+            for v in left:
+                if not state[v][1].get('history'):
+                    out[v] = ('copy', solved[0])
+            continue
+        if len(left) < 2:
+            continue
+        held = [v for v in left if state[v][0] == 'claimed' and not expired(state[v][1])]
+        hist = {v: state[v][1].get('history', []) for v in left}
+
+        def close(v):
+            d = best_distance(hist[v])
+            return (d is None, d or 0, v)
+        tried = sorted((v for v in left if hist[v]), key=close)
+        first = tried[0] if tried else left[0]
+        if held:
+            why = 'held through %s' % held[0]
+        elif any(waits(hist[v]) for v in left):
+            why = 'waits: attempts on the family stopped at the same place'
+        else:
+            why = 'solve %s first' % first
+            out[first] = ('family', len(left))
+        for v in left:
+            out.setdefault(v, ('later', why))
+    return out
+
+
 def open_functions(filters, chat=None, order=None):
     """Open VAs in hand-out order, after filters (module, file, name, max_size, named, codex, fresh, tried).
 
-    Order (claim_order in build/config.json, or order=):
+    What pays most goes first, whatever the order (owner, 2026-12-21):
+      copies of a solved function nobody has failed to port yet; then unsolved families (build/families.json), the
+      largest first, one member of each at a time; then everything else.
+    Functions that wait are left out: waits() and family_standing() say when. filters 'waiting' gives only those, and
+    'all' (claim.py --va, --list) leaves nothing out.
+
+    Order of the rest (claim_order in build/config.json, or order=):
       bottom-up (default): fewest attempts first (a function nobody has tried beats one that beat three agents), then
         functions whose direct callees are all resolved before those still waiting on one, the most-called first
         (open callers waiting on it: the ones LTCG most likely inlined into bigger functions), then functions with an
@@ -159,6 +243,9 @@ def open_functions(filters, chat=None, order=None):
             names[r['address']] = r
     paired = codex_paired()
     skipped = untried_chats() if chat else {}
+    fam = family_standing(funcs, st)
+    gone = {id(families()[v]) for v, (_, i) in st.items() if v in families() and
+            (tried_by(i.get('history', []), chat) or chat in skipped.get(v, ()))} if chat else set()
     out = []
     for va, fn in funcs.items():
         if fn['state'] in NOT_TARGETS:
@@ -190,11 +277,22 @@ def open_functions(filters, chat=None, order=None):
             continue
         if filters.get('tried') and not hist:
             continue
+        kind, arg = fam.get(va, (None, None))
+        waiting_now = waits(hist) or (kind == 'later' and arg.startswith('waits'))
+        if filters.get('waiting'):
+            if not waiting_now:
+                continue
+        elif not filters.get('all'):
+            if waiting_now or kind == 'later':
+                continue
+            if kind == 'family' and id(families()[va]) in gone:
+                continue        # this chat has already tried another member
         if order == 'bottom-up':
             key = (len(hist), unresolved.get(va, 0) > 0, -waiting.get(va, 0), va not in paired, fn['size'])
         else:
             key = (len(hist), va not in paired, fn['size'])
-        out.append((key, fn['size'], va, r, len(hist)))
+        first = (0, fn['size']) if kind == 'copy' else (1, -arg) if kind == 'family' else (2, 0)
+        out.append((first + key, fn['size'], va, r, len(hist)))
     out.sort(key=lambda x: (x[0], x[2]))
     return [(size, va, r, n) for _, size, va, r, n in out]
 

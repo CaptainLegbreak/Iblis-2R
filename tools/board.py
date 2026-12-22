@@ -7,7 +7,7 @@
 import argparse, collections, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, functions, queue_state, va_key, show_notes, SETTINGS
-from workqueue import open_functions, expired, CLAIM_SIZE, CLAIM_HOURS, NOT_TARGETS, codex_paired
+from workqueue import open_functions, family_standing, expired, CLAIM_SIZE, CLAIM_HOURS, NOT_TARGETS, codex_paired
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--open', type=int, default=0)
@@ -35,6 +35,10 @@ print('  not targets: %d library functions, %d Arxan-protected, %d missing (zero
 stale = sum(1 for s, i in st.values() if s == 'claimed' and expired(i))
 print('queue: %d claimed (%d stale, released at the next claim), %d attempted and open again, %d submitted, %d matched'
       % (by_state['claimed'], stale, by_state['attempted'], by_state['submitted'], by_state['matched']))
+_fam = family_standing(functions(), st)
+print('  handed out first: %d copies of solved functions, then %d unsolved families; %d functions wait (two attempts stopped at the same place)'
+      % (sum(k == 'copy' for k, _ in _fam.values()), sum(k == 'family' for k, _ in _fam.values()),
+         len(open_functions(dict(waiting=True)))))
 print('  a chat claims up to %d at a time; a claim goes stale after %g hours' % (CLAIM_SIZE, CLAIM_HOURS))
 
 chats = collections.defaultdict(list)

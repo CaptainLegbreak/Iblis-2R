@@ -7,13 +7,19 @@
   claim.py --chat 2r-3f2a --codex       only functions Iblis-Codex has a 1.14d body for (fastest to match)
   claim.py --chat 2r-3f2a --fresh       only functions nobody has attempted yet
   claim.py --chat 2r-3f2a --tried       only functions other agents attempted and released (start from their best)
+  claim.py --chat 2r-3f2a --waiting     only functions held back because two attempts stopped at the same place: for a
+                                        new idea or a tool change, not for another try of the same kind
   claim.py --chat 2r-3f2a --file Units.cpp / --module D2Client / --named / --max-size 200 / --min-size 64
   claim.py --chat 2r-3f2a --order size  the old order (smallest first), for this claim only
   claim.py --chat 2r-3f2a --va 0x14027EBF0         one specific function
   claim.py --chat 2r-3f2a --rework 0x14027EBF0     a verified function, to rewrite its source closer to the original
   claim.py --mine [--chat 2r-3f2a]      what you hold
 
-Hand-out order (bottom-up, build/config.json "claim_order"): fewest attempts first, then functions whose direct
+Hand-out order: copies of an already solved function first, then unsolved families (functions with the same code,
+build/families.json), the largest first and one member of each, then single functions. A function whose latest attempt
+got no closer than an earlier one is not handed out (see --waiting). --va and --list take anything open.
+
+Order of the single functions (bottom-up, build/config.json "claim_order"): fewest attempts first, then functions whose direct
 callees are all resolved (submitted, verified, or not targets), the most-called first, then Iblis-Codex pairs, then the
 smallest. So a function's callees come before it, and the small functions LTCG inlined into big ones come first of all
 (tools/callgraph.py). --order size restores the old order: attempts, Codex pairs, smallest. A chat never gets back a
@@ -41,6 +47,8 @@ ap.add_argument('--min-size', type=int)
 ap.add_argument('--codex', action='store_true', help='only functions with an Iblis-Codex counterpart (fastest to match)')
 ap.add_argument('--fresh', action='store_true', help='only functions nobody has attempted')
 ap.add_argument('--tried', action='store_true', help='only functions other agents attempted and released')
+ap.add_argument('--waiting', action='store_true', help='only functions whose last two attempts stopped at the same place '
+                '(for a new idea or a tool change)')
 ap.add_argument('--rework', metavar='VA', help='claim a verified function to rewrite its source closer to the original '
                 'form; the verified source stays until the new one verifies')
 ap.add_argument('--order', choices=('bottom-up', 'size'), help='hand-out order for this claim (default: claim_order '
@@ -92,12 +100,13 @@ def apply():
             die('%s is not a function start in build/functions.json' % va)
         if fn['state'] in NOT_TARGETS:
             die('%s is %s: not a target' % (va, fn['state']))
-        cands = [c for c in open_functions({}) if c[1] == va]
+        cands = [c for c in open_functions(dict(all=True)) if c[1] == va]
         if not cands:
             die('%s is not open (%s)' % (va, queue_state().get(va, ('?',))[0]))
     else:
         cands = open_functions(dict(module=a.module, file=a.file, name=a.name, named=a.named, max_size=a.max_size,
-                                    min_size=a.min_size, codex=a.codex, fresh=a.fresh, tried=a.tried), chat,
+                                    min_size=a.min_size, codex=a.codex, fresh=a.fresh, tried=a.tried,
+                                    waiting=a.waiting, all=bool(a.list)), chat,
                                order=a.order)
         if a.list:
             want = {va_key(l.split()[0]) for l in open(a.list) if l.strip() and not l.startswith('#')}
@@ -118,6 +127,18 @@ got = commit_and_push(['queue'], 'claim (%s, %s)' % (chat, who), apply) or []
 for size, va, row, n in got:
     print('  %s  %5d B  %-40s %s%s' % (va, size, row.get('name', ''), row.get('file', ''),
                                       '  (attempted %d time(s) before: brief.py starts from the best)' % n if n else ''))
+if got:
+    st = queue_state()
+    fam = family_standing(functions(), st)
+    for size, va, row, n in got:
+        kind, arg = fam.get(va, (None, None))
+        if kind == 'copy':
+            print('  %s is a copy of %s, already solved: python tools/family.py %s --twin %s --try' % (short(va), short(arg), va, arg))
+        elif va in families() and not a.rework:
+            left = sum(1 for v in families()[va] if st.get(v, ('',))[0] not in ('submitted', 'matched'))
+            if left > 1:
+                print('  %s stands for %d functions with the same code: solving it gives the queue the other %d as copies'
+                      % (short(va), left, left - 1))
 print('claimed %d; next: python tools/brief.py <VA> for each' % len(got))
 if got:
     print('when every one is submitted or released: python tools/grind.py --chat %s  (it claims the next batch)' % chat)
