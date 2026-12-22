@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-16 23:22:45
-
-158B, relocation/scheduling mismatch; 5 recorded compiles. Generated message string destructor: native thisRSI/stringRDI vs ours thisRDI/stringRSI, same calls/conditions/layout; ours restoresRSI before final base-vtable write, shifting relocation. Natural string-member reread162B; cached pointer before vtable store restores158B. Volatile/plain vptr, destructor wrapper/direct lifecycle body, inline delete helper/manual string destructor are body-flat. Genuine global operator delete remains out-of-line122B even forceinline; class-specific inline deallocation view158B models actual engine delete and is explicitly labelled. Fresh global-deletion boundary/register-allocation mechanism needed; no wider repeat of same grammar. Strongest natural hierarchy+cached pointer source retained. Guarded documented original image; recovered pages excluded.
