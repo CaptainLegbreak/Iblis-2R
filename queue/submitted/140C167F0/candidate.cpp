@@ -55,14 +55,14 @@ inline Node_140C167F0* Next_140C167F0(Node_140C167F0* pNode)
     }
     else
     {
-        Node_140C167F0* pTemp = pNode->pParent;
-        while (pNode == pTemp->pRight)
+        struct { Node_140C167F0* v; } pTemp = { pNode->pParent };
+        while (pNode == pTemp.v->pRight)
         {
-            pNode = pTemp;
-            pTemp = pTemp->pParent;
+            pNode = pTemp.v;
+            pTemp.v = pTemp.v->pParent;
         }
-        if (pNode->pRight != pTemp)
-            pNode = pTemp;
+        if (pNode->pRight != pTemp.v)
+            pNode = pTemp.v;
     }
     return pNode;
 }
