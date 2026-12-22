@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:27:59Z
-
 # 0x140820FB0 — std::set<long long>-style insert-unique (member, returns pair<node,bool>)
 
 Best source: candidate.cpp (305 of 311 bytes; logic and layout agree with the original).
