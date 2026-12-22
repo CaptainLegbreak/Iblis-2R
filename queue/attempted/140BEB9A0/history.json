@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:38:30Z",
+  "released": "2026-12-22 08:45:04Z",
+  "reason": "equal but for two dropped stack arguments (7 and 8) of 0x140BEAAF0 and a loop nop; needs a reviewed dropped-args entry, see NOTES",
+  "compiles": 23,
+  "distance": 1003,
+  "last_problem": "sub_0000000140BEB9A0: ours is 229 bytes, the original is 235",
+  "best": true
+ }
+]
