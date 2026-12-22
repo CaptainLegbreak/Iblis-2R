@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BD1F90",
+ "target": "sub_0000000140BD1F90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x0000000140BD1F90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2cb6fe97bb11e5961a743ddb805f8a26a2501018cd1c4ad5c23a012c68ccfc29",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:47:52",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-f07o",
+   "contributor": "claude",
+   "claimed": "2026-12-16 13:58:27",
+   "released": "2026-12-16 14:04:56",
+   "reason": "1 byte at +0x22: SIB order of the length loop cmp [str+len+1] (original base=string, index=counter). Hand do-while from -1 gives the shape but swapped SIB; intrinsic strlen gives right SIB but inc/cmp shape in rbx (144 B). See NOTES.md",
+   "compiles": 30,
+   "distance": 1,
+   "last_problem": "sub_0000000140BD1F90: ours is 131 bytes, the original is 147",
+   "best": true
+  }
+ ]
+}
