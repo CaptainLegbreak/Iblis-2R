@@ -160,6 +160,7 @@ struct Default_141DEB8F8
 struct Child_140C82D80;
 struct Message_0000000140740E30;
 struct Message_000000014074F2A0;
+struct Message_0000000140750790;
 struct Message_0000000140754B00;
 struct Message_0000000140756C60;
 struct Message_14072B3E0;
@@ -169,7 +170,6 @@ struct Message_14072B5C0;
 struct Message_140C82D80;
 struct Owner_14072B450;
 struct Owner_14072B500;
-struct SubMerge_140750790;
 struct Sub_14072B5C0;
 struct sub_000000014073F6D0_Object;
 struct Message_0000000140740E30
@@ -179,6 +179,10 @@ struct Message_0000000140740E30
 struct Message_000000014074F2A0
 {
     void MergeFrom(const Message_000000014074F2A0& from);   // 0x000000014074F2A0
+};
+struct Message_0000000140750790
+{
+    void MergeFrom(const Message_0000000140750790& from);   // 0x0000000140750790
 };
 struct Message_0000000140754B00
 {
@@ -191,11 +195,6 @@ struct Message_0000000140756C60
 struct Message_140C82D80
 {
     Child_140C82D80* MutableChild();   // 0x0000000140C82D80
-};
-struct SubMerge_140750790
-{
-    void sub_0000000140750790(const void* pFrom);   // 0x0000000140750790
-    // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
 sub_000000014073F6D0_Object* sub_000000014072B3E0(Message_14072B3E0* pThis);   // 0x000000014072B3E0
 Message_14072B450* sub_000000014072B450(Owner_14072B450* pThis);   // 0x000000014072B450
@@ -264,7 +263,7 @@ struct Message_0000000140D7D160
     bool has_20() const { return (has_bits[0] & 0x2u) != 0; }
     bool has_18() const { return (has_bits[0] & 0x1u) != 0; }
     const Message_0000000140740E30& get_18() const { return f_18 ? *(const Message_0000000140740E30*)f_18 : *(const Message_0000000140740E30*)((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_18; }
-    const void* get_20() const { return f_20 ? f_20 : ((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_20; }
+    const Message_0000000140750790& get_20() const { return f_20 ? *(const Message_0000000140750790*)f_20 : *(const Message_0000000140750790*)((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_20; }
     const Message_0000000140756C60& get_28() const { return f_28 ? *(const Message_0000000140756C60*)f_28 : *(const Message_0000000140756C60*)((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_28; }
     const Message_0000000140754B00& get_30() const { return f_30 ? *(const Message_0000000140754B00*)f_30 : *(const Message_0000000140754B00*)((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_30; }
     const Message_000000014074F2A0& get_38() const { return f_38 ? *(const Message_000000014074F2A0*)f_38 : *(const Message_000000014074F2A0*)((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_38; }
@@ -307,7 +306,7 @@ void Message_0000000140D7D160::MergeFrom(const Message_0000000140D7D160& from)
         }
         if (from.has_20())
         {
-            ((SubMerge_140750790*)sub_000000014072B450((Owner_14072B450*)this))->sub_0000000140750790(from.get_20());
+            ((Message_0000000140750790*)sub_000000014072B450((Owner_14072B450*)this))->MergeFrom(from.get_20());
         }
         if (from.has_28())
         {
