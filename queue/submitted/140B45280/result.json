@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B45280",
+ "target": "Owner_140B45280::Remove",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LockGuard_140B45280::LockGuard_140B45280, LockGuard_140B45280::~LockGuard_140B45280"
+ ],
+ "functions_verified": [
+  "0x0000000140B45280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8fdf78e90f83c1492e9e07c1deea0523ce7d01765d148b38d6940a090a4d78c4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:30:00",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:41:42",
+   "released": "2026-12-17 03:44:19",
+   "reason": "180/163B native RBX lock saved unconditionally/RDI node, ours RSIlock/RBXnode deferred save causing duplicate release epilogues. Three grounded forms ordinary, real LockGuard RAII and true member Remove all180. Full map/list/free semantics preserved; register/lifetime boundary unresolved.",
+   "compiles": 3,
+   "distance": 1017,
+   "last_problem": "Owner_140B45280::Remove: ours is 180 bytes, the original is 163",
+   "best": true
+  }
+ ]
+}
