@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:23:56Z",
+  "released": "2026-12-22 08:24:05Z",
+  "reason": "EnTT emplace. 10 bytes, one register: the storage pointer is in r15 and r14 is saved but unused in the original; ours has them the other way round. The component constructor takes its scale by value (loads from 0x14165BB70 come first). Four constructor forms, three emplace_back forms and eight bodies tried.",
+  "compiles": 50,
+  "distance": 0,
+  "last_problem": "sub_0000000140861A50: 10 byte(s) differ, first at +0x24: ours f0 48 8b 50 40 48 3b 50 / original f8 48 8b 50 40 48 3b 50",
+  "best": true
+ }
+]
