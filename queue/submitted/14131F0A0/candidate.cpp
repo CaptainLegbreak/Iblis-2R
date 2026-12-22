@@ -66,6 +66,7 @@ struct Ref_14131F0A0
 
 struct Factory_14131FBD0;
 Factory_14131FBD0* sub_000000014131BF80();   // 0x000000014131BF80
+// iblis: differs called here without an argument, as LTCG left it; the other units pass the unused object
 void sub_000000014131FBD0(Factory_14131FBD0* pFactory, const View_14131F0A0* pName, void* pParent, void* pUnused, int nKind, Ref_14131F0A0* pResult);   // 0x000000014131FBD0
 // iblis: differs open callee; prototype read from this call site
 
@@ -82,8 +83,9 @@ Ref_14131F0A0* sub_000000014131F0A0(Ref_14131F0A0* pResult, const View_14131F0A0
         const View_14131F0A0 tPrefix = { "Stats.", 6 };
         const View_14131F0A0* pShort = sub_00000001404C4530(&sName, &tPrefix, &tSuffix);
         Panel_14131F0A0* pPanel = pResult->pPanel;
+        char* pProperties = pPanel->tProperties;
         String_140035890 sKey("name", 4);
-        String_140C03CC0* pEntry = sub_0000000140C03CC0((Map_140C03CC0*)pPanel->tProperties, (const String_140CA9E50*)&sKey);
+        String_140C03CC0* pEntry = sub_0000000140C03CC0((Map_140C03CC0*)pProperties, (const String_140CA9E50*)&sKey);
         sub_0000000140069E00(pEntry, pShort->pData, pShort->nSize);
     }
     sub_0000000140069E00(pResult->pPanel->sStyle, "Stats.Generic", 0xD);

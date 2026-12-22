@@ -45,15 +45,16 @@ void sub_0000000140359300(Action_140359300* pAction, unsigned char* pEnabled)
     unsigned int nId = pAction->nId;
     D2_ASSERT(pGame);
     D2UnitStrc** ppBucket = sub_0000000140377260(0, pGame, nId);
-    if (!ppBucket)
-        return;
-    for (D2UnitStrc* pUnit = *ppBucket; pUnit; pUnit = pUnit->pListNext)
+    if (ppBucket)
     {
-        if (pUnit->id == nId)
+        for (D2UnitStrc* pUnit = *ppBucket; pUnit; pUnit = pUnit->pListNext)
         {
-            if (bEnabled)
-                sub_000000014034CB80(pGame, pUnit, pAction->aData, true, pAction->aData2, *reinterpret_cast<void**>(reinterpret_cast<char*>(pAction)+0x10));
-            return;
+            if (pUnit->id == nId)
+            {
+                if (bEnabled)
+                    sub_000000014034CB80(pAction->pGame, pUnit, pAction->aData, true, pAction->aData2, *reinterpret_cast<void**>(reinterpret_cast<char*>(pAction)+0x10));
+                return;
+            }
         }
     }
 }
