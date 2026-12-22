@@ -28,5 +28,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:10:09Z",
   "reason": "999 B twin of 0x140FE6070 (same code but an extra push rdi and a smaller frame); open callees 0x140FEC100 and 0x140805AE0"
+ },
+ {
+  "chat": "2r-cl16",
+  "contributor": "claude",
+  "time": "2026-12-22 08:01:33Z",
+  "reason": "sibling of 0x140FE6070 with one more view argument: solve that one first"
  }
 ]
