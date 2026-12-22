@@ -9,5 +9,15 @@
   "distance": 1013,
   "last_problem": "Document_1404CB2C0::sub_00000001404CB2C0: ours is 423 bytes, the original is 436",
   "best": true
+ },
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:35:09Z",
+  "released": "2026-12-22 12:35:55Z",
+  "reason": "only re-checked: the rejected submission is 423 of 436 bytes; the image stores {0, 0x100} as one constant pair",
+  "compiles": 2,
+  "distance": 1013,
+  "last_problem": "Document_1404CB2C0::sub_00000001404CB2C0: ours is 423 bytes, the original is 436"
  }
 ]
