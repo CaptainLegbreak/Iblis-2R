@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141125E20",
+ "target": "sub_0000000141125E20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ref_141125E20::key, Link_141125E20::from, Link_141125E20::to"
+ ],
+ "functions_verified": [
+  "0x0000000141125E20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6bebf38686cee2b2db9b5d5763b3f62d4ccf4c1694fb4c349ac1523c75999499",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:36:27",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 16:49:44",
+   "released": "2026-12-13 17:52:27",
+   "reason": "Link search with protobuf-style default-instance accessors: logic and loads match, register allocation differs (we keep pTo in rdi and save it, end in rbx; original pTo in rbx, end in r11, nId in edx), 143 vs 131. Tried plain loop, begin/end array, find_if with lambda.",
+   "compiles": 4,
+   "distance": 1012,
+   "last_problem": "sub_0000000141125E20: ours is 143 bytes, the original is 131",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

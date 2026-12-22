@@ -36,5 +36,18 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-22 09:57:45"
+ "verified": "2026-12-22 09:57:45",
+ "reworks": [
+  {
+   "contributor": "claude-lane13",
+   "chat": "2r-l13k",
+   "verified": "2026-12-22 11:50:57",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001414EDAF0"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

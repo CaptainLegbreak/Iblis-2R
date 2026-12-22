@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140907220",
+ "target": "sub_0000000140907220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_d7e48d019188e4deb38ae658ae0f6ff7>::operator(), <lambda_d7e48d019188e4deb38ae658ae0f6ff7>::<lambda_d7e48d019188e4deb38ae658ae0f6ff7>"
+ ],
+ "functions_verified": [
+  "0x0000000140907220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "16640596a6d22c86c7d9789aba7e8cdfb10285822eb99de108ab8111a9272e4e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:03:32",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 01:03:30",
+   "released": "2026-12-21 01:08:46",
+   "reason": "26 bytes differ: r8/r9 swap and flag-load order",
+   "compiles": 9,
+   "distance": 26,
+   "last_problem": "sub_0000000140907220: 26 byte(s) differ, first at +0x16: ours 49 40 48 8d 14 52 48 8b / original 41 40 48 8d 14 52 48 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

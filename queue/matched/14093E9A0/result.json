@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014093E9A0",
+ "target": "sub_000000014093E9A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TryAcquire, DelayCycles, Backoff"
+ ],
+ "functions_verified": [
+  "0x000000014093E9A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "afda46d662d16f2e1389693618016059ef5a31e3810555d8cc3ee4dfd4a8d915",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:08:20",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 19:18:22",
+   "released": "2026-12-16 19:31:22",
+   "reason": "Exclusive lock268 vs232; first timestamp comparison peeled like7F3760. 64-bit delay/volatile calibration produce identicalbody; source family plateau.",
+   "compiles": 4,
+   "distance": 1036,
+   "last_problem": "sub_000000014093E9A0: ours is 268 bytes, the original is 232",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F07AF0",
+ "target": "sub_0000000140F07AF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, EntryArray_140F07AF0::Absorb, Swap_140F07AF0, Swap_140F07AF0, <lambda_80e6fe9522f055c3d07c4bc30850cea0>::operator(), <lambda_80e6fe9522f055c3d07c4bc30850cea0>::<lambda_80e6fe9522f055c3d07c4bc30850cea0>"
+ ],
+ "functions_verified": [
+  "0x0000000140F07AF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "37d7ec121563d3c979179901f64cafe907bdbb166c0b8202a7e0f31ced7117bc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:36:31",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:12:19",
+   "released": "2026-12-16 21:16:40",
+   "reason": "292 B/29-byte register residue same as earlier eleven-probe settings twin; new byte/scalar pair identical, real std::pair297 B; grounded family exhausted",
+   "compiles": 4,
+   "distance": 29,
+   "last_problem": "sub_0000000140F07AF0: 29 byte(s) differ, first at +0x11: ours f9 48 8b da 8b 8a 80 00 / original f1 48 8b da 8b 8a 80 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

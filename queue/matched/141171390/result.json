@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141171390",
+ "target": "sub_0000000141171390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, SubMessage_141171390::SubMessage_141171390"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141171390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "de612636b74b9985df6f3244722151ca2f3b6481809365db4d3bc251beaf72c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:46:22",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 17:16:19",
+   "released": "2026-12-14 17:24:41",
+   "reason": "zero stores stay immediate in target, ours share a zero register",
+   "compiles": 25,
+   "distance": 1002,
+   "last_problem": "sub_0000000141171390: ours is 132 bytes, the original is 138",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

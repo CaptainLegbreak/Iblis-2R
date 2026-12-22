@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412315C0",
+ "target": "Client_1412315C0::sub_00000001412315C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message1411FD5E0::Message1411FD5E0, Message1411FD5E0::~Message1411FD5E0, GetService, Function_1412315C0::Get"
+ ],
+ "functions_verified": [
+  "0x00000001412315C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "54067273481aba151724b4520b7757dfe79d5be2ed745f0b84d7a08a364eabc7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:45:21",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:22:15Z",
+   "released": "2026-12-22 04:29:20Z",
+   "reason": "only the &reply argument store order is left; map and forms in NOTES",
+   "compiles": 14,
+   "distance": 1001,
+   "last_problem": "Owner_1412315C0::sub_00000001412315C0+0x21: g_00000001417DB5C8 is marked 0x1417db5c8 but the original uses 0x18ee3499d",
+   "best": true
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 04:53:08Z",
+   "released": "2026-12-22 04:56:48Z",
+   "reason": "retried the best source with the current matcher (home-slot, PGO and dropped-args passes): same difference as the notes describe",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "Owner_1412315C0::sub_00000001412315C0: ours is 256 bytes, the original is 255"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

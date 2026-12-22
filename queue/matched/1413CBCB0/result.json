@@ -1,0 +1,64 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413CBCB0",
+ "target": "sub_00000001413CBCB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, google::protobuf::io::CodedInputStream::ReadVarint32, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::ConsumedEntireMessage, google::protobuf::io::CodedInputStream::PopLimit, google::protobuf::io::CodedInputStream::IncrementRecursionDepth, google::protobuf::io::CodedInputStream::DecrementRecursionDepth, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::RecomputeBufferLimits, google::protobuf::io::CodedInputStream::ReadVarint32Fallback, google::protobuf::io::CodedInputStream::ReadVarint32Slow, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, min, ReadPrimitive, Msg_1413CA3C0::MergePartialFromCodedStream, Msg_1413CAAC0::MergePartialFromCodedStream, Msg_1413CB260::MergePartialFromCodedStream, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::Refresh, Message_1413CBCB0::add_field1, Message_1413CBCB0::set_has_field3, Message_1413CBCB0::mutable_field3, Message_1413CBCB0::set_has_field4, Message_1413CBCB0::set_has_field5, Message_1413CBCB0::set_has_field6, Message_1413CBCB0::mutable_field7, Message_1413CBCB0::set_has_field8, Message_1413CBCB0::set_has_field9, Message_1413CBCB0::mutable_field9, Message_1413CBCB0::set_has_field10, Message_1413CBCB0::set_has_field11, Message_1413CBCB0::add_field12, Message_1413CBCB0::add_field13, Message_1413CBCB0::set_has_field14, Message_1413CBCB0::mutable_field14, Message_1413CBCB0::set_has_field15, ReadMessageNoVirtual, ReadMessageNoVirtual, ReadMessageNoVirtual, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140A6AFF0",
+  "0x00000001413CBCB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ca254afd4af3b52467463b87d4192ddd921a4d473031e8ad1a2cb51852149ff1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:47:34",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:43:18Z",
+   "released": "2026-12-22 03:43:36Z",
+   "reason": "protoc-form draft: sub_00000001413CBCB0: ours is 2372 bytes, the original is 2748",
+   "compiles": 2,
+   "distance": 1376,
+   "last_problem": "sub_00000001413CBCB0: ours is 2216 bytes, the original is 2748",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:09:38Z",
+   "released": "2026-12-22 04:10:02Z",
+   "reason": "protoc-form draft: sub_00000001413CBCB0: ours is 2372 bytes, the original is 2748",
+   "compiles": 6,
+   "distance": 1,
+   "last_problem": "sub_00000001413CBCB0: ours is 2372 bytes, the original is 2748",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 07:19:06",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "matched only through the unaccepted link-time fallback (a38292f6ba); rework until the plain unit build compares equal, and use a reviewed dropped-args entry if an argument is really unused",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

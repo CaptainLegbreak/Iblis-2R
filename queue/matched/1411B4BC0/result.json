@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411B4BC0",
+ "target": "sub_00000001411B4BC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, SubMessage_1411B4BC0::SubMessage_1411B4BC0"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001411B4BC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b3cd702b12e9bdf136cae46a8ed3383c02ebabfbc061f0968797dafe638de4f5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:44:29",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 14:46:21",
+   "released": "2026-12-14 14:48:48",
+   "reason": "LTCG late inlining: constructor zeroes with immediate stores (as 1411035D0)",
+   "compiles": 3,
+   "distance": 1018,
+   "last_problem": "sub_00000001411B4BC0: ours is 116 bytes, the original is 134",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

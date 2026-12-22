@@ -42,13 +42,10 @@ struct SharedRef_00000001414EDAF0
     // std::shared_ptr's construction from a weak reference (_Construct_from_weak)
     void LockFrom(const WeakRef_00000001414EDAF0& tWeak)
     {
-        RefCount_00000001414EDAF0* pRef = tWeak.pRefCount;
         pObject = tWeak.pObject;
         pRefCount = tWeak.pRefCount;
-        if (tWeak.pRefCount)
-        {
-            if (!tWeak.pRefCount->IncrefNz()) pObject = nullptr;
-        }
+        if (tWeak.pRefCount && !tWeak.pRefCount->IncrefNz())
+            pObject = nullptr;
     }
 };
 

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C49BF0",
+ "target": "sub_0000000140C49BF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Compare_140C49BF0"
+ ],
+ "functions_verified": [
+  "0x0000000140C49BF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d75f0d6012b800729ba4bcafba68d159e422dddeab0870d2bbf5a7d4ea94d340",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:38:58",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 11:15:58",
+   "released": "2026-12-14 11:19:11",
+   "reason": "register allocation: zero kept in saved rbx for compares and returns",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_0000000140C49BF0: ours is 127 bytes, the original is 132",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

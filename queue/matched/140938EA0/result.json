@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140938EA0",
+ "target": "sub_0000000140938EA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reallocate, Vector3_140938EA0::Vector3_140938EA0, MinOf, MaxOf, Min, Max, Box_140938EA0::Add, Array_140938EA0::SetCapacity, Array_140938EA0::Add"
+ ],
+ "functions_verified": [
+  "0x0000000140938EA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "63d0cab4c17741a8df7d7ecf8f267c58395f15aa95d91e1eefa708965343815c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:44:56",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:01:55Z",
+   "released": "2026-12-22 03:02:02Z",
+   "reason": "428 of 428 bytes, 22 differ: only the order in which the three floats of the bounds are loaded and their registers (original loads z, x, y into xmm2, xmm0, xmm3; ours x, y, z into xmm1, xmm2, xmm0). The stack cookie needs a float[3] filled in a loop and copied by a constructor. About 70 forms of the min/max and of the vector tried, and fp:fast. The other seven 428-byte functions (0x140939480, 0x140939F10, 0x14093A600, 0x14093AF60, 0x14093B650, 0x14093BC30, 0x14093C2C0) and the three of 377 bytes (0x140937BD0) differ from it only in addresses and offsets.",
+   "compiles": 138,
+   "distance": 22,
+   "last_problem": "sub_0000000140938EA0: 22 byte(s) differ, first at +0x124: ours 8b 20 03 00 00 f3 0f 10 / original 93 28 03 00 00 f3 0f 10",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

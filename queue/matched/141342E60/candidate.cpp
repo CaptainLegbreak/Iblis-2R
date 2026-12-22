@@ -81,7 +81,6 @@ String_140035890* sub_0000000141342E60(String_140035890* pString, StreamBufItera
     StreamBufIterator_141342E60 tFirst = *pFirst;
     pString->nSize = 0;
     pString->pData = pString->aBuffer;
-    pString->nSize = 0;
     pString->nCapacity = 0x800000000000000F;
     pString->pData[0] = 0;
     for (; !(tFirst == tLast); ++tFirst)

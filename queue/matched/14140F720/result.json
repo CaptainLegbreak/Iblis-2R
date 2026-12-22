@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014140F720",
+ "target": "sub_000000014140F720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, LiteString_14140F720::LiteString_14140F720, Message_14140F720::Message_14140F720, Message_14140F720::SharedCtor, operator new, RefCountObj_14140F720::RefCountObj_14140F720"
+ ],
+ "functions_verified": [
+  "0x000000014140F720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "03a2a251a42e049c44c54697ca63a5ef5083ff0534c4ecc575d87ebee67672e8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:31:32",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:09:20Z",
+   "released": "2026-12-21 05:13:36Z",
+   "reason": "make_shared memset store elimination differs; notes in NOTES.md",
+   "compiles": 7,
+   "distance": 1006,
+   "last_problem": "sub_000000014140F720: ours is 189 bytes, the original is 195",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141256030",
+ "target": "Client_141256030::sub_0000000141256030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Deletable_00000001411FEE30::Deletable_00000001411FEE30, Deletable_00000001411FEE30::~Deletable_00000001411FEE30, GetService, Function_141256030::Get"
+ ],
+ "functions_verified": [
+  "0x0000000141256030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bfec1e9a2ea4cdc4fd4e0c36d08112ee51f033fe7b322aaeb63341ed9923389e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:45:54",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:43:03Z",
+   "released": "2026-12-22 03:53:18Z",
+   "reason": "232/235 B, scheduling of the service call only; see NOTES",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "Client_141256030::sub_0000000141256030: ours is 232 bytes, the original is 235",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

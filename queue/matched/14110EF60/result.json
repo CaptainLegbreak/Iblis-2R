@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110EF60",
+ "target": "sub_000000014110EF60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_14110EF60::Lock_14110EF60, Lock_14110EF60::~Lock_14110EF60, Table_14110BB20::Erase, Table_14110BB20::Remove, Object_1411FC790::HasReason, Object_1411FC790::GetChannel"
+ ],
+ "functions_verified": [
+  "0x000000014110EF60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "64dbc68b75a27bae91e585fd0887b64682cb7a2c387bd9f5be867bf24c8c0ba5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:29:39",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CB9790",
+ "target": "Entry_140CB9790::Set",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140088E90::~String_140088E90, String_140088E90::Take"
+ ],
+ "functions_verified": [
+  "0x0000000140088E90",
+  "0x0000000140CB9790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x20 -> +0x18; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "b307a6972d0c67f69c69f31c6503a5d6131334d395cc2d326163b1200b1f5ccb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:42:08",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:35:10Z",
+   "released": "2026-12-22 09:42:10Z",
+   "reason": "Skill entry Set(source, skill, second, level). Candidate in work/ is the same size: left are rbp's save slot (original r8's home 0x80, ours r9's 0x88) and the order of 'mov [rdi+0x96c], eax' / 'mov r8, rsi' / 'lea rdx' before the CB98B0 call and of 'lea rcx' / 'mov rdx, rax' before MoveFrom. The rest (null-first version read, if/else for the 16-byte rect copy, string temp dtor with a local data pointer) matches.",
+   "compiles": 2,
+   "distance": 25,
+   "last_problem": "Entry_140CB9790::Set: 25 byte(s) differ, first at +0x69: ours 88 00 00 00 0f b6 68 07 / original 80 00 00 00 0f b6 68 07",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

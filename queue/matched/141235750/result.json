@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141235750",
+ "target": "Client_141235750::sub_0000000141235750",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reply_141235750::Reply_141235750, Reply_141235750::~Reply_141235750, GetService, Function_141235750::Get"
+ ],
+ "functions_verified": [
+  "0x0000000141235750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f224b55bba9adc2cd2f158fac929bcb2a65bca5003ac2ff884028b4bb0a23fff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:45:53",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:49:19Z",
+   "released": "2026-12-22 05:57:43Z",
+   "reason": "store scheduling only: original stores the reply's address to the 6th-arg slot before the ctor stores; see NOTES.md",
+   "compiles": 12,
+   "distance": 1003,
+   "last_problem": "Client_141235750::sub_0000000141235750: ours is 260 bytes, the original is 263",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

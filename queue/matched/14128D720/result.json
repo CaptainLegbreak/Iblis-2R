@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014128D720",
+ "target": "Owner_14128D720::mutable_field7",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Field7_14128D720::Field7_14128D720, Owner_14128D720::value_case, Owner_14128D720::has_field7, Owner_14128D720::set_has_field7, Owner_14128D720::clear_value"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014128D720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "80c581d888aac2b4705644c7b219ef143163e41074ec720242913b89fee498ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:48:03",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:13:41Z",
+   "released": "2026-12-22 03:18:34Z",
+   "reason": "same family as 14128D630; see its notes",
+   "compiles": 1,
+   "distance": 1225,
+   "last_problem": "sub_000000014128D720: ours is 3 bytes, the original is 228",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}

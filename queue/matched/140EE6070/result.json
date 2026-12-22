@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EE6070",
+ "target": "Allocator_140EE6070::sub_0000000140EE6070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Alloc_140EE6070, Lock_140EE6070::Lock_140EE6070, Lock_140EE6070::~Lock_140EE6070, FreeSlots_140EE6070::Pop, Pool_140EE6180::Pop, Ref_140EE6070::Ref_140EE6070"
+ ],
+ "functions_verified": [
+  "0x0000000140EE6070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d98fdfe022ebb9621eb494bd0928991035b1c9e2ce2003a429e4bb1f82da3d13",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:45:36",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:04:57Z",
+   "released": "2026-12-21 05:06:33Z",
+   "reason": "pool slot Acquire family (see 140EDE3D0's draft): rbx saved/restored but never used (LTCG); released on sight",
+   "compiles": 1,
+   "distance": 1256,
+   "last_problem": "sub_0000000140EE6070: ours is 3 bytes, the original is 259",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
+}
