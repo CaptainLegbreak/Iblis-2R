@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401C3E50",
+ "target": "sub_00000001401C3E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Evaluate, X, Y, Count, Type, TargetXValue, TargetX, Direction, DirectionTo"
+ ],
+ "functions_verified": [
+  "0x00000001401C3E50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3cc",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3f2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5ad456bf61962ed87de530e27167717501a954dfef60d4412b57031ac3a6649b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:19:17",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 16:53:31",
+   "released": "2026-12-19 17:00:54",
+   "reason": "Complete PlrSkills1503 modern knownAPI port1032/native1026; targetY R9 vs nativeR8 plus typecopy. Actual point-construction order and semantic DirectionTo guard boundary inert; full actual getters/callback/factory inputs retained.",
+   "compiles": 3,
+   "distance": 1020,
+   "last_problem": "sub_00000001401C3E50: ours is 1046 bytes, the original is 1026",
+   "best": true
+  }
+ ]
+}

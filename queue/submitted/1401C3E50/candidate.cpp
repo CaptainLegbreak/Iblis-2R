@@ -15,7 +15,7 @@ void*sub_00000001401316E0(D2MissileStrc*,int); // 0x1401316E0
 // Known modern local CreateClientMissile API, observed second zero input preserved.
 inline unsigned char Version(Unit*u){if(!u)return 0;return u->version;}
 inline int Evaluate(unsigned char v,Unit*u,int calc,int id,int level){return sub_00000001402C1610(v,reinterpret_cast<Object_1402019A0*>(u),calc,id,level);}
-__forceinline int X(Unit*u){switch(u->type){case 2:case 4:case 5:return u->path->staticX;default:if(u->path)return u->path->x;return 0;}}
+__forceinline int X(Unit*u){auto unit=u;switch(unit->type){case 2:case 4:case 5:return unit->path->staticX;default:if(unit->path)return unit->path->x;return 0;}}
 __forceinline int Y(Unit*u){switch(u->type){case 2:case 4:case 5:return u->path->staticY;default:if(u->path)return u->path->y;return 0;}}
 struct Tables{char gap[0x1160];int missiles;};struct Slot{Tables*t;void*other;};extern Slot g_aDataTables[4]; // 0x141E14C40
 // iblis: differs actual16B slots/missileCount1160.
