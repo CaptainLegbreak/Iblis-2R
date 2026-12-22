@@ -1,4 +1,8 @@
 // Swaps two components of an EnTT storage: a name, a value, a flag and an owned object.
+// Not original, two devices for what LTCG knew: noalias on the string functions (they touch nothing but their strings), and
+// volatile where the temporary is read or cleared although nothing can see it (the string's storage in the destructor,
+// the owned pointer after the move).
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -16,13 +20,13 @@ struct String_140088E90
     long long nCapacity;            // 0x10
     char aBuffer[0xA0];             // 0x18
 
-    String_140088E90(String_140088E90&& other) noexcept;   // 0x00000001402A5050
-    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+    __declspec(noalias) String_140088E90(String_140088E90&& other) noexcept;   // 0x00000001402A5050
+    __declspec(noalias) void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
     __forceinline ~String_140088E90()
     {
         if (nCapacity >= 0)
         {
-            void* p = pData;
+            void* p = *static_cast<void* volatile*>(&pData);
             sub_0000000140BB4BD0()->Free(p);
         }
     }
@@ -30,6 +34,7 @@ struct String_140088E90
 struct Object_00000001405A2640;
 Object_00000001405A2640* sub_00000001405A2640(Object_00000001405A2640* pThis, Object_00000001405A2640* pOther);   // 0x00000001405A2640
 void sub_000000014094EC60(void* pOwned);   // 0x000000014094EC60
+// iblis: differs it is passed the owned pointer it deletes; the other units forward without naming the argument
 
 struct Owned_14059F850
 {
@@ -41,7 +46,7 @@ struct Owned_14059F850
         if (p)
             sub_000000014094EC60(p);
         p = other.p;
-        other.p = 0;
+        *static_cast<void* volatile*>(&other.p) = 0;
         return *this;
     }
 };
