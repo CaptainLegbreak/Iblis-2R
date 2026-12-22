@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:52:24Z",
+  "released": "2026-12-22 10:03:41Z",
+  "reason": "Get-or-create the owner's shared object (+0x138, intrusive count at +8): allocate 0x58 via the hook, construct with 140FD9A10, take a reference, Init via 140FD9C50(+0x178, +0x168, byte +0x160), assign back to +0x138 (inc new, release old), release the local reference, return the pointer. Candidate in work/ (written with gotos and explicit inc/Release) is 290 vs 295: the create path reuses the known-zero rbx for 'lea ecx,[rbx+0x58]' where the original sets r8d=0, edx=8, ecx=0x58, and this/-1 sit in rsi/rbp swapped. A Ref class or std::atomic keeps &count in a spare register (longer); the ternary form is longer.",
+  "compiles": 6,
+  "distance": 1005,
+  "last_problem": "Owner_140FB5D70::GetShared: ours is 331 bytes, the original is 295",
+  "best": true
+ }
+]
