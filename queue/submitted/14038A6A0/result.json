@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014038A6A0",
+ "target": "ACT5Q3_Callback03_ChangedLevel",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BITMANIP_GetBitState, QUESTRECORD_GetQuestState, QUESTS_UnitIterate"
+ ],
+ "functions_verified": [
+  "0x000000014038A6A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1c1",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4c187f172078e51d8246bf12b4878f2bb98942d1eac94e4c23c76f2730035f6b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:55:51",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 15:40:57",
+   "released": "2026-12-18 15:46:27",
+   "reason": "New full PrisonOfIce source470normalized/native472; actual immutable masktable folds firstbit, dynamic index buffer/table lifetimes remain. Readonly buffer snapshot/maskcommute/member view inert; six bounded scratch probes, no padding/flags. Source/notes preserved.",
+   "compiles": 6,
+   "distance": 1005,
+   "last_problem": "ACT5Q3_Callback03_ChangedLevel: ours is 477 bytes, the original is 472",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 16:37:25",
+   "released": "2026-12-18 16:43:16",
+   "reason": "One fresh realprivateQuickRemove108B EQUAL; main470/native472 unchanged. Prior dynamicbit buffer/table lifetime residue, no repeatgrammar; fullsource/receipt preserved",
+   "compiles": 7,
+   "distance": 1005,
+   "last_problem": "ACT5Q3_Callback03_ChangedLevel: ours is 477 bytes, the original is 472"
+  }
+ ]
+}

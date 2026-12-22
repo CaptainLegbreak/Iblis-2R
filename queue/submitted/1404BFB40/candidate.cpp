@@ -19,8 +19,10 @@ int sub_00000001404BFB40(Object_1404BFB40* pObject)
 {
     D2_ASSERT(pObject);
     Lists_1404BFB40* pLists = pObject->pLists;
-    int nResult = sub_00000001404BFA00(pObject, pLists->pSecond);
+    auto value1 = pLists->pSecond;
+    int nResult = sub_00000001404BFA00(pObject, value1);
     if (nResult)
         return nResult;
-    return sub_00000001404BFA00(pObject, pObject->pLists->pFirst);
+    auto value2 = pObject->pLists->pFirst;
+    return sub_00000001404BFA00(pObject, value2);
 }
