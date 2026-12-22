@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:30:14Z",
+  "released": "2026-12-22 12:33:53Z",
+  "reason": "Local noinline 0x140189160 (anonymous namespace, as in 0x1401891A0) now keeps the width float in xmm1 across the scale call like the original (best.cpp). Left: the original keeps the 0x1401DAF20 position in rbx and stores x, y (shr 32), w, h only after both floorf calls, then does y = y - 0x1401DAE00() - 0x1401DAE80() in ebx; ours stores the position early (to the stack or to the result) and the size adds load the margin first. Uses the verified 0x1401DAE00/0x1401DAE80 and PositionPhysical 0x140667CC0.",
+  "compiles": 3,
+  "distance": 1013,
+  "last_problem": "sub_00000001401DC940: ours is 264 bytes, the original is 277",
+  "best": true
+ }
+]
