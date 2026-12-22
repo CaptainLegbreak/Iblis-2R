@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 13:15:49Z",
+  "reason": "wait-for-completion wrapper. Looks the key up with 0x140B2C930 (out pair at rsp+0x20: object, slot pointer); none -> store 0 in the slot, return 3; object done (+0x31 == 0) -> hand it to 0x140B33F10 and return its byte +0x30; else CreateEventA, swap the object callback at +0x20/+0x28 for a local lam"
+ }
+]

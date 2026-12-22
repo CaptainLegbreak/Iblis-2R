@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 13:15:49Z",
+  "reason": "blocked on dropped arguments. Every call to 0x140151020 (nUnused, nLeft, nUnused2, nRight) sets no rcx and no r8, and 0x140151020 is not in ltcg_dropped_args.json; an owner must list arguments 0 and 2. Shape: cursor at 0x141EDADD0/D4, mode checks 0x1400A03E0(1)/(4) set panel side 3 and clear 0x141EC"
+ }
+]
