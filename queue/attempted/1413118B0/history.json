@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l10m",
+  "contributor": "claude-lane10",
+  "claimed": "2026-12-22 18:30:35Z",
+  "released": "2026-12-22 18:35:51Z",
+  "reason": "a port of 0x141314110 needs the same _ReadWriteBarrier() in the target; without it zero and the parameter swap rsi and rdi",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "Registry_1413118B0::sub_00000001413118B0: ours is 735 bytes, the original is 732",
+  "best": true
+ }
+]
