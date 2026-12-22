@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140783CF0",
+ "target": "sub_0000000140783CF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocMemory, FreeMemory, Max"
+ ],
+ "functions_verified": [
+  "0x0000000140783CF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d5c56ed6d6f3bf0f0e0cecb1285c9230caa7164a61426758ad0cfa1ee0ca438d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 02:41:48",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
