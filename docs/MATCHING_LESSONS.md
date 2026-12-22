@@ -3518,3 +3518,15 @@ For the owner of the judge, two gaps seen on the way: (1) when match.py removes 
   not do it) frees the home (0x14111F760). The same class, instead of a plain `T**`, also gives the loop its registers.
 - **A reverse walk over two strings**: keep the end pointers and read `[-1]`; one of them in a one-member struct decides the registers (0x14116F5D0).
 - **`tMap = owner->tThird` as a reference before the loop** instead of a pointer to the owner puts node and value in one register (0x14111D060).
+
+## A permuter that sees progress when sizes differ (2r-pty9, 2026-12-22)
+
+- `contrib/permute/` ranks sources by aligned instruction difference instead of by raw bytes, and takes steps that change nothing.
+  Read its README. It rates all attempted functions in about half an hour (4 processors); the low scores are the ones worth another look.
+- **Vector code: the order of the two broadcasts.** The position is loaded before the scale is broadcast: `const Float4 vPosition(Load3(...));`
+  stands before `const Float4 vScale(fScale);` (0x14102AF00 family).
+- **`((u64)hi << 32 | lo) & mask | type` that the compiler folds**: write `n * 0x100000000ull` for the shift and read the masked value back
+  from a one-member struct through a const reference before the last `|` (0x1410EFBA0).
+- **A check that never holds**: `void* pNone; if (p) pNone = nullptr; else pNone = (void*)p; if (pNone) _ReadWriteBarrier();` leaves no code, but
+  the pointer counts as used once more, which can decide who gets the callee-saved register (0x140F15750, 0x140413FB0, 0x140EFF590).
+- **Old attempts can be equal already**: the matcher has learnt a lot since they were given back. A scratch match of every `best.cpp` found 20 of them.
