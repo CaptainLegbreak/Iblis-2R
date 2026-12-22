@@ -3020,3 +3020,16 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
 - **A default text with its length as `cmp byte [text],0; ...`** (`neg al; sbb r8,r8; and r8d,N`): the text is a constant in another file:
   `extern const char g_...[N + 1];` and `szText[0] ? N : 0`.
 - **An argument that the callee ignores**: where the setup must cost nothing, pass a value that the register already holds (0x14143E820).
+
+### Uses that leave no code: the answer to many "only two registers swapped" cases (2026-12-22, chat 2r-m19c)
+
+- **`if (x) { _ReadWriteBarrier(); }` compiles to nothing, but only after the registers have been given out.** It counts as one more use of `x`, so `x` moves
+  up in the order in which the compiler hands out registers. A swapped pair (rsi/rdi, r14/r15, rbx/rdi) with everything else equal is usually this order.
+  0x14096E680 (r14/r15): one such test in the shared reference's destructor.
+- **The same for the constant zero**, which has no name to test: a null pointer chosen by a test of something the function already has in a register,
+  `void* q; if (p) q = nullptr; else q = p; if (q) { _ReadWriteBarrier(); }`. This settles the shared-holder functions that keep the zero in rdi and the
+  reference counts in rsi (0x141316B20, tried before with several hundred spellings; its copies 0x141316DE0, 0x1413173D0 and 0x1413185E0 are equal
+  with the same source and their own creator, 0x14131A7F0, 0x14131AA40, 0x14131AC90). Which value is tested matters: `tHolder.pRefCount` leaves nothing,
+  `tHolder.pObject` leaves a `cmov`.
+- **`contrib/automut.py` tries both forms on every variable at every statement: `MSET=C`** (`LIM=500`; about 40 seconds a function). It finds
+  0x14096E680 from the old source by itself. Label the line non-original in the source you submit.
