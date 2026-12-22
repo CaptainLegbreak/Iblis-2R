@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-22 01:07:21",
+ "time": "2026-12-21 17:17:27",
  "files": {
   "tools/board.py": "9aff559a7993be7dc6b0b845c40892b1bc28727caa64e846bccb0d3685b457b9",
   "tools/brief.py": "aa6a7dcba5a2fa7618e79af60c118cfcd94e2e5d3714a48b0d04018e199e613e",
@@ -9,7 +9,7 @@
   "tools/clone_port.py": "3a8c36a9c82a1bd60041ced7ee3752256e94bcc83b5f671895336c2e3520490e",
   "tools/codex_convert.py": "57ba74d11829fa28122d64ff9d09cb5575693e1b5414d0633d904b124afdc9b0",
   "tools/codex_pairs.py": "2b582f9b7182e34a3da84a54b809ba04dde0c231bc1bb4a679f941587d543372",
-  "tools/common.py": "f781fca41c5c94bffc1c6000c9d3dcc6ab27a49519a73e96bbbd6b2df42f4e8f",
+  "tools/common.py": "d6bbca7d5908f835f27982323548e75c7bbb331d99f52aca9224a8c6ef90b0b5",
   "tools/consistency.py": "bbb3c008e22dd0b22fc1688b39e40b46f83e18889691ffee80516d07eae33bb1",
   "tools/d2r93847_compiled.py": "1787716d96a8aa8749796b253b2f1fb52a65a4606e4296a15b800a8a9df98ecb",
   "tools/d2r93847_pairs.py": "6c76da0fbe116215b902b8808df0d48369bc4ac895619397f9b38b92f6b0ccee",
@@ -23,6 +23,7 @@
   "tools/ltcg.py": "1af66a2f6a6bdbc1d0e90e18b1136b67661cc6c9b531f62c82e799a598cfb85b",
   "tools/match.py": "a278e0ab6d3e3fc25134905e9f61b0435ea5cd5c4f9fae77754c96d916de9c72",
   "tools/modernize.py": "6d8a552fbcea4455e4f1f8fd074a92c97783b28768e7a9984d26f3ae0c100d48",
+  "tools/nulltest.py": "2d53b02441691c84841b39758ffe86d2d5cb34397b7d8963ddcc2ce3805673ab",
   "tools/pbdecode.py": "150096b6c5681672172d809dd6abf6e72b64fa1d1b4c609e344733927ecc6d6a",
   "tools/pbgen.py": "fdb0d62a00ce35bd872aafbdafdf126795560673d742f39821b8072a8119424b",
   "tools/pbserialize.py": "3f4ad8fc280923739d67dd2b8703b808004366bba360918bee6b56f0ab1abca0",
