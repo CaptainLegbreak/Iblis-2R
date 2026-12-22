@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407C0570",
+ "target": "sub_00000001407C0570",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407C0570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "local(s) moved to the original's home slots (+0x18 -> +0x10; 3 instruction(s))"
+ ],
+ "imports": {},
+ "source_sha256": "9c04af196cfdd121137323be6521ce20fa6a4d47071fde73ba23f149b6220161",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:28:33",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:36:18",
+   "released": "2026-12-12 06:39:41",
+   "reason": "3 B differ: the {int,bool} local lives in rcx's home slot (rsp+38h) in the original, rdx's (rsp+40h) in ours; store order fixed (bFlag first). Tried aggregate init, ctor, const& temporary",
+   "compiles": 7,
+   "distance": 3,
+   "last_problem": "sub_00000001407C0570: 3 byte(s) differ, first at +0x8: ours 40 c6 44 24 44 01 89 4c / original 38 c6 44 24 3c 01 89 4c",
+   "best": true
+  }
+ ]
+}

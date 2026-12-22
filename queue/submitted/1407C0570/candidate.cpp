@@ -1,3 +1,4 @@
+// Source by chat 2r-cl07 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 struct Unk1407C0570Arg
 {
     int nValue;                             // 0x00
