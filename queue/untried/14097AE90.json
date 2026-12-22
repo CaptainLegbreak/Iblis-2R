@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 19:13:24Z",
+  "reason": "Big reset/constructor: zeroes many fields with scheduled movups (0x84..0x1f0), FNV basis 0x811c9dc5 at +0, tagged storage =1 at +0xf8. Store order is compiler-scheduled; not tried."
+ }
+]
