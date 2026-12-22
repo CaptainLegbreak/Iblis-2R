@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141173F50",
+ "target": "protobuf_AddDesc_141173F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Message_14117C650::operator new, InternalRegisterGeneratedFile, Object1_141173F50::Object1_141173F50, Object1_141173F50::operator new, Object2_141173F50::Object2_141173F50, Object2_141173F50::operator new, Object3_141173F50::Object3_141173F50, Object3_141173F50::operator new, Object4_141173F50::Object4_141173F50, Object4_141173F50::operator new, Object5_141173F50::Object5_141173F50, Object5_141173F50::operator new, Object6_141173F50::Object6_141173F50, Object6_141173F50::operator new, Object7_141173F50::Object7_141173F50, Object7_141173F50::operator new, Object8_141173F50::Object8_141173F50, Object8_141173F50::operator new, Object9_141173F50::Object9_141173F50, Object9_141173F50::operator new, Object10_141173F50::Object10_141173F50, Object10_141173F50::operator new, Object11_141173F50::Object11_141173F50, Object11_141173F50::operator new, Object12_141173F50::Object12_141173F50, Object12_141173F50::operator new, Object13_141173F50::Object13_141173F50, Object13_141173F50::operator new, Object15_141173F50::Object15_141173F50, Object15_141173F50::operator new, Object16_141173F50::Object16_141173F50, Object16_141173F50::operator new, Object17_141173F50::Object17_141173F50, Object17_141173F50::operator new, Object18_141173F50::Object18_141173F50, Object18_141173F50::operator new, Object19_141173F50::Object19_141173F50, Object19_141173F50::operator new, Object20_141173F50::Object20_141173F50, Object20_141173F50::operator new, Object21_141173F50::Object21_141173F50, Object21_141173F50::operator new, Object22_141173F50::Object22_141173F50, Object22_141173F50::operator new, Object23_141173F50::Object23_141173F50, Object23_141173F50::operator new, Object24_141173F50::Object24_141173F50, Object24_141173F50::operator new, Object25_141173F50::Object25_141173F50, Object25_141173F50::operator new, Object26_141173F50::Object26_141173F50, Object26_141173F50::operator new, Object27_141173F50::Object27_141173F50, Object27_141173F50::operator new, Object28_141173F50::Object28_141173F50, Object28_141173F50::operator new, Object29_141173F50::Object29_141173F50, Object29_141173F50::operator new, Object30_141173F50::Object30_141173F50, Object30_141173F50::operator new, Object31_141173F50::Object31_141173F50, Object31_141173F50::operator new, Object32_141173F50::Object32_141173F50, Object32_141173F50::operator new, Object33_141173F50::Object33_141173F50, Object33_141173F50::operator new, Object34_141173F50::Object34_141173F50, Object34_141173F50::operator new, Object35_141173F50::operator new, Object36_141173F50::Object36_141173F50, Object36_141173F50::operator new, Object37_141173F50::Object37_141173F50, Object37_141173F50::operator new, Object38_141173F50::Object38_141173F50, Object38_141173F50::operator new, Object39_141173F50::Object39_141173F50, Object39_141173F50::operator new, Object40_141173F50::Object40_141173F50, Object40_141173F50::operator new, Links1_141173F50::InitAsDefaultInstance, Links2_141173F50::InitAsDefaultInstance, Links3_141173F50::InitAsDefaultInstance, Links4_141173F50::InitAsDefaultInstance, Links5_141173F50::InitAsDefaultInstance, Links6_141173F50::InitAsDefaultInstance, Links7_141173F50::InitAsDefaultInstance, Links8_141173F50::InitAsDefaultInstance, Links9_141173F50::InitAsDefaultInstance, Links10_141173F50::InitAsDefaultInstance, Links11_141173F50::InitAsDefaultInstance, Links12_141173F50::InitAsDefaultInstance, Links13_141173F50::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141173F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d4ada9ae7be6fd9eed4eb1da783fc97e0d338ac1c373a9d5d29e5bcdc83e04bf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:56:37",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}

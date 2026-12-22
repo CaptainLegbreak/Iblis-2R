@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413C5290",
+ "target": "protobuf_AddDesc_1413C5290",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Constructed_1413CB7D0::operator new, Constructed_1413CD780::operator new, Object_1413CF4D0::operator new, Object_1413CFF30::operator new, Object_1413D04C0::operator new, Object_1413D0EA0::operator new, LiteString_1413C5290::LiteString_1413C5290, Object1_1413C5290::Object1_1413C5290, Object1_1413C5290::operator new, Object2_1413C5290::Object2_1413C5290, Object2_1413C5290::operator new, Object3_1413C5290::Object3_1413C5290, Object3_1413C5290::operator new, Object4_1413C5290::Object4_1413C5290, Object4_1413C5290::operator new, Object5_1413C5290::Object5_1413C5290, Object5_1413C5290::operator new, Object6_1413C5290::Object6_1413C5290, Object6_1413C5290::operator new, Object7_1413C5290::Object7_1413C5290, Object7_1413C5290::operator new, Object8_1413C5290::Object8_1413C5290, Object8_1413C5290::operator new, Object11_1413C5290::Object11_1413C5290, Object11_1413C5290::operator new, Object12_1413C5290::Object12_1413C5290, Object12_1413C5290::operator new, Object13_1413C5290::Object13_1413C5290, Object13_1413C5290::operator new, Object14_1413C5290::Object14_1413C5290, Object14_1413C5290::operator new, Object15_1413C5290::Object15_1413C5290, Object15_1413C5290::operator new, Links1_1413C5290::InitAsDefaultInstance, Links2_1413C5290::InitAsDefaultInstance, Links3_1413C5290::InitAsDefaultInstance, Links4_1413C5290::InitAsDefaultInstance, Links5_1413C5290::InitAsDefaultInstance, Links6_1413C5290::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001413C5290"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b9f87b641269ee97d38531c29734484430448c645c337605249dcbb7025aeaed",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:56:34",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
