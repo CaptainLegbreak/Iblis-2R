@@ -14,11 +14,12 @@ struct D2UnitSearchStrc_140310830
 };
 
 D2UnitDataStrc_14037EA50* sub_000000014037EA50(D2UnitStrc* pUnit);   // 0x000000014037EA50
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 // Inlined across files (LTCG).
 inline unsigned int sub_UnitData_GetFlag8(D2UnitDataStrc_14037EA50* pData)
 {
-    return pData->dwFlags & 8;
+    { unsigned int tResult = pData->dwFlags & 8; return tResult; }
 }
 
 // 0x0000000140310830

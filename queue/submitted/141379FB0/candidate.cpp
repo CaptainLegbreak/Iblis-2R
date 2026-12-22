@@ -5,6 +5,7 @@ union Tagged14005F1C0
 };
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 // The object a callable holds, inline or on the heap: slot 0 destroys it, slot 1 calls it.
 struct Held_141379FB0
@@ -20,9 +21,9 @@ struct Function_141379FB0
 
     unsigned long long& Word() { return *(unsigned long long*)abStorage; }
     Held_141379FB0* Target()
-    {
+    { return [&]() -> Held_141379FB0* {
         return ((Tagged14005F1C0*)abStorage)->bHeap ? (Held_141379FB0*)(Word() & ~1ull) : (Held_141379FB0*)abStorage;
-    }
+    }(); }
     bool Empty()
     {
         return (Word() & 1) && !(Word() & ~1ull);

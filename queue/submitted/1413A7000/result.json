@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A7000",
+ "target": "sub_00000001413A7000",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner_1413A7000::GetInner, <lambda_3a8d47a9bf7449e8d1989b7522176319>::operator(), <lambda_3a8d47a9bf7449e8d1989b7522176319>::<lambda_3a8d47a9bf7449e8d1989b7522176319>"
+ ],
+ "functions_verified": [
+  "0x00000001413A7000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6c09500ae9c59ff68ff662c6fd596b48b38a48f1612e5fdf044f4883a253a210",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:23:07",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 06:51:30",
+   "released": "2026-12-14 06:58:42",
+   "reason": "register choice: pState and owner registers swapped (rdi/rbx), 13 bytes",
+   "compiles": 9,
+   "distance": 13,
+   "last_problem": "sub_00000001413A7000: 13 byte(s) differ, first at +0x17: ours 8b 59 18 48 89 7c 24 20 / original 89 7c 24 20 48 8b 79 18",
+   "best": true
+  }
+ ]
+}

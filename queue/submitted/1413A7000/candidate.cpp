@@ -19,11 +19,11 @@ struct Owner_1413A7000
     Inner_1413A7000* pInner;                // 0x28
 
     Inner_1413A7000* GetInner()
-    {
+    { return [&]() -> Inner_1413A7000* {
         if (pInner && (bool)((pInner->nFlags >> 4) & 1) && g_0000000141EBD620)
             GetCurrentThreadId();
         return pInner;
-    }
+    }(); }
 };
 struct Stream_1413A7000
 {

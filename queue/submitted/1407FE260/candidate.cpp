@@ -61,7 +61,7 @@ extern "C" __declspec(dllimport) int __stdcall SwitchToThread();
 extern GetActiveProcessorCount_t g_0000000141DEA0A0;   // 0x0000000141DEA0A0
 extern SetThreadGroupAffinity_t g_0000000141DEA088;    // 0x0000000141DEA088
 
-inline unsigned long GetActiveProcessorCount_1407FE260(unsigned short nGroup)
+inline unsigned long GetActiveProcessorCount_1407FE260( unsigned short const& nGroup)
 {
     GetActiveProcessorCount_t pfnGetActiveProcessorCount = g_0000000141DEA0A0;
     return pfnGetActiveProcessorCount(nGroup);
