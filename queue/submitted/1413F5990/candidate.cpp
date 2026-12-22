@@ -1,3 +1,4 @@
+// Source by chat 2r-l7c7 (claude-cloud7), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // a lite protobuf parser: unknowns go to a CodedOutput string stream (layout as in the verified 0x1413B8870)
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/wire_format_lite.h"
@@ -126,6 +127,7 @@ struct RepeatedPtrField_14015C740
 };
 bool sub_00000001413F6D60(::google::protobuf::io::CodedInputStream* input, Message_1413D2BF0* value);   // 0x00000001413F6D60
 Message_1413D2BF0* sub_0000000140C7BBE0(RepeatedPtrField_14015C740* pField);   // 0x0000000140C7BBE0
+// iblis: differs this unit only sees the part of the type it uses
 
 bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
 // field 1's enum: values 1, 2, 3
