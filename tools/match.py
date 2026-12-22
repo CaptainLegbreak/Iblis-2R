@@ -550,6 +550,22 @@ def run_build(va, src, img, log, build):
                                 c.notes.append('  PGO: ' + '; '.join(pnotes + snotes))
                             except Mismatch as e6:
                                 problems.insert(0, 'with the PGO layout and %s: %s' % ('; '.join(snotes), e6))
+    # the same layout, with padding for the loop heads that had none in the unit build and need little at their new place
+    if status == 'DIFF':
+        import pgo
+        if pgo.interesting(obj, tsym[0]):
+            o2, pnotes = pgo.normalise(obj, tsym[0], bare=True)
+            if o2 is not None:
+                c2 = Comparer(img, o2, defs, refs)
+                try:
+                    c2.reference(o2.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
+                    obj, c, pgo_changes = o2, c2, pnotes
+                    funcs = obj.functions()
+                    tsym = [obj.symbols[tsym[0]['idx']]]
+                    status, problems = 'EQUAL', []
+                    c.notes.append('  PGO: ' + '; '.join(pnotes))
+                except Mismatch as e3:
+                    problems.append('with the PGO layout and every loop head aligned: %s' % e3)
     # the retail build picked other caller home slots for callee-saved register saves (tools/homeslot.py)
     homeslot_changes = list(homeslot_both)
     if status == 'DIFF':

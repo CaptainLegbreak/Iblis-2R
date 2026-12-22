@@ -125,6 +125,19 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   it at the next 4-byte boundary, padded with 0x90 as the image has it (`ret; nop` then the table). Every code,
   padding and table byte is still compared. 0x14083C0A0, 0x1408C9D40, 0x1408CB710, 0x1408C72A0, 0x14083B460 (EnTT
   `basic_any` managers with an inline type index).
+- **Loop padding and unwind entries after the PGO move** (owner-approved matcher change, 2026-12-22): two effects of moving a
+  static's initialiser inline that tools/pgo.py now follows. (1) A loop head with no padding in the unit build (it landed on 16
+  bytes, or needed too many) is padded to 16 bytes at its new place when that takes at most 11 bytes; match.py tries this only after
+  the plain layout differs. (2) An initialiser that had its own `.pdata` entry only because it stood away from the code whose saves it
+  shares loses that entry when it lands inside a region with the same saved registers. Code and padding bytes are still all
+  compared, and so are the remaining unwind entries. 0x1406CFBD0, 0x140656060.
+- **Counted references are `std::atomic<int>`, not `volatile long` with `_Interlocked...`** (0x140FC3560, 0x140EFFB80): `++p->nRefs` and
+  `p->nRefs-- == 1` give the same `lock inc` and `lock xadd`, but the operands own home slots, so the register saves and locals move to
+  where the image has them (pushes instead of home-slot saves, a larger frame). Try it wherever only saves and home slots differ
+  around an inlined AddRef or Release.
+- **An all-zero static whose zeroing the compiler drops** (0x140083570, 0x1406CFBD0): the image stores the zeros inside the guard, ours
+  turns them into constant initialisation. Declare the object `extern` and use a static `Init` struct whose constructor clears it and
+  calls `atexit` with the teardown. A loop over the qwords keeps separate 8-byte stores.
 - **Split unwind data from PGO shrink-wrapping** (owner-approved matcher change, 2026-12-19): where the profile moved a
   static's initialiser inline and the initialiser saves a register (`mov [rsp+0x30], rbx` inside the block), the
   retail build gives the function a root `.pdata` entry plus chained ones (the save's block, then a code-less tail);

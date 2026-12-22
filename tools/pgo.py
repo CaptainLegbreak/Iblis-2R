@@ -224,7 +224,7 @@ def interesting(obj, fsym):
     return '_tls_index' in names or any('$TSS' in n for n in names)
 
 
-def normalise(obj, fsym):
+def normalise(obj, fsym, bare=False):
     """A copy of `obj` with the function `fsym` laid out as the PGO/LTCG build has it. Returns (new obj, [notes]) or
     (None, [reason])."""
     sec_i = fsym['sec'] - 1
@@ -296,6 +296,7 @@ def normalise(obj, fsym):
             target[ins.address] = ins.operands[0].imm
             cond[ins.address] = br[1]
     dropped = {}      # a dropped jmp's address -> where it went
+    inits = set()     # where each initialiser stood
     synth = {}        # an instruction made here (a copied epilogue) -> its bytes
     for k, ins in enumerate(insns):
         if ins.mnemonic != 'cmp' or k + 1 >= len(insns):
@@ -360,6 +361,7 @@ def normalise(obj, fsym):
         target[jg.address] = B
         if back:
             dropped[J] = B
+        inits.add(T)
         notes.append('moved the static guard\'s initialiser inline at +%#x (%d bytes)' % (jg.address - start, J - T))
     if not notes:
         return None, ['no folded TLS read or guard layout to change']
@@ -384,12 +386,30 @@ def normalise(obj, fsym):
         run = []
     pad_rest = {x for r in pad_first.values() for x in r[1:]}
     pad_size = {}
+    # a loop head without padding in the unit build either landed on 16 bytes or would have cost too many; at its new
+    # place it can cost few. With `bare` those are padded where one nop does it (match.py tries this only after the
+    # plain layout differs)
+    bare_heads = {}
+    if bare:
+        place = {a: i for i, a in enumerate(order)}
+        back = {t for a, t in target.items() if a in place and t in place and place[t] <= place[a]}
+        prev = None
+        for a in order:
+            if a in back and not isinstance(a, tuple) and a > start and prev not in pad_rest \
+                    and prev not in pad_first:
+                bare_heads[a] = 0
+            prev = a
+        if not bare_heads:
+            return None, ['no loop head without padding']
 
     # lay out: every intra-function branch at its shortest, repeated until the sizes settle
     short = {a: True for a in order if a in target}
     while True:
         pos, at = {}, start
         for a in order:
+            if a in bare_heads:
+                bare_heads[a] = (-at) % 16 if (-at) % 16 <= 11 else 0
+                at += bare_heads[a]
             pos[a] = at
             if a in pad_first:
                 pad_size[a] = (-at) % 16
@@ -443,6 +463,9 @@ def normalise(obj, fsym):
     relaid_pads = False
     for a in order:
         ins = by_addr.get(a)
+        if bare_heads.get(a):
+            out += _nops(bare_heads[a])
+            relaid_pads = True
         if a in pad_first:
             ours = sum(by_addr[x].size for x in pad_first[a])
             if ours == pad_size[a]:
@@ -513,4 +536,52 @@ def normalise(obj, fsym):
                 ch = True
         if ch:
             sx['data'] = bytes(d)
+    _merge_unwind(o2, fsym, notes, {new(t) for t in inits})
     return o2, notes
+
+
+def _merge_unwind(o2, fsym, notes, moved):
+    """Drop an unwind entry whose code now lies inside another entry of the function with the same unwind info: a
+    static's initialiser had its own entry only because it stood away from the code whose saves it shares."""
+    def info(sx, off):
+        r = [x for x in sx['relocs'] if x[0] == off + 8][0]
+        x = o2.symbols[r[1]]
+        a = x['value'] + struct.unpack_from('<i', sx['data'], off + 8)[0]
+        xs = o2.sections[x['sec'] - 1]
+        n = 4 + 2 * ((xs['data'][a + 2] + 1) & ~1) + (12 if xs['data'][a] >> 3 & 4 else 0)
+        rel = []
+        for ro, idx, kind in xs['relocs']:
+            if a <= ro < a + n:
+                t = o2.symbols[idx]
+                rel.append((ro - a, kind, t['sec'], t['value'] + struct.unpack_from('<i', xs['data'], ro)[0]))
+        b = bytearray(xs['data'][a:a + n])
+        b[1] = 0        # the prologue's size and offsets: the initialiser starts with the saves already made
+        k = 0
+        while k < b[2]:
+            op, arg = b[5 + 2 * k] & 15, b[5 + 2 * k] >> 4
+            b[4 + 2 * k] = 0
+            k += {1: 3 if arg else 2, 4: 2, 5: 3, 8: 2, 9: 3}.get(op, 1)
+        for ro, _k, _s, _v in rel:
+            b[ro:ro + 4] = bytes(4)
+        return bytes(b), tuple(sorted(rel))
+
+    ents = []
+    for si, sx in enumerate(o2.sections):
+        if sx['name'] != '.pdata':
+            continue
+        at = {off: idx for off, idx, _k in sx['relocs']}
+        for off in sorted(at):
+            t = o2.symbols[at[off]]
+            if off % 12 or t['sec'] != fsym['sec'] or off + 4 not in at or off + 8 not in at:
+                continue
+            e = o2.symbols[at[off + 4]]
+            ents.append((t['value'] + struct.unpack_from('<i', sx['data'], off)[0],
+                         e['value'] + struct.unpack_from('<i', sx['data'], off + 4)[0], si, off))
+    for b, e, si, off in ents:
+        for b2, e2, si2, off2 in ents:
+            if (si, off) != (si2, off2) and b in moved and b2 < b < e2 \
+                    and info(o2.sections[si], off) == info(o2.sections[si2], off2):
+                sx = o2.sections[si]
+                sx['relocs'] = [r for r in sx['relocs'] if not off <= r[0] < off + 12]
+                notes.append('the initialiser at +%#x shares the unwind entry around it' % (b - fsym['value']))
+                break
