@@ -3,6 +3,7 @@
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message_lite.h"
 #include "google/protobuf/wire_format_lite.h"
+#include "google/protobuf/wire_format.h"
 #include "google/protobuf/repeated_field.h"
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format_lite_ltcg.h"
@@ -26,6 +27,9 @@ void Message_1413D0260::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
   // repeated String field1 = 1;
   for (int i = 0; i < this->field1_size(); i++) {
+    ::google::protobuf::internal::WireFormat::VerifyUTF8String(
+      this->field1(i).data(), this->field1(i).length(),
+      ::google::protobuf::internal::WireFormat::SERIALIZE);
     ::google::protobuf::internal::WireFormatLite::WriteString(
       1, this->field1(i), output);
   }

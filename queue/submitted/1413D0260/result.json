@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413D0260",
+ "target": "Message_1413D0260::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::data, String_140035890::size, String_140035890::length, google::protobuf::internal::RepeatedPtrFieldBase::size, UString_140035890::?$RepeatedPtrField::size, UString_140035890::?$RepeatedPtrField::Get, google::protobuf::internal::WireFormat::VerifyUTF8String, Message_1413D0260::field1_size, Message_1413D0260::field1, Message_1413D0260::unknown_fields, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001413D0260"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "53b0d93a79f3544d6046ad720eea626070afa7ce8fc0080dcb669911c387608b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:17:19",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:09:52",
+   "released": "2026-12-13 07:12:54",
+   "reason": "repeated-message serializer (field 1 loop, then unknown fields tail call): body matches except the prologue; the original pushes rbx/rbp/rdi and keeps only rsi in a home slot, ours saves rbx/rbp to home slots (116 vs 92 bytes with loop padding); extra parameters did not move it",
+   "compiles": 9,
+   "distance": 1024,
+   "last_problem": "sub_00000001413D0260: ours is 116 bytes, the original is 92",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:34:36Z",
+   "released": "2026-12-22 01:34:48Z",
+   "reason": "tools/pblite.py draft, no mode EQUAL, nothing tried by hand: Message_1413D0260::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x2f: ours 32 e8 00 00 00 00 ff c7 / original 16 e8 2b c3 6a ff ff c7",
+   "compiles": 4,
+   "distance": 1,
+   "last_problem": "Message_1413D0260::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x2f: ours 32 e8 00 00 00 00 ff c7 / original 16 e8 2b c3 6a ff ff c7",
+   "best": true
+  }
+ ]
+}
