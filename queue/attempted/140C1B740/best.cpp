@@ -16,7 +16,7 @@ struct StringView_1401EB9D0
     unsigned long long nSize;
 };
 void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
-inline const char* Localize_140C1B740(const StringView_1401EB9D0& tName)
+inline const char* Localize_140C1B740(StringView_1401EB9D0 tName)
 {
     return (const char*)sub_00000001404C3C50(&tName);
 }
@@ -95,11 +95,12 @@ void sub_0000000140C1B740(void* pUnused, const int& nResult, const unsigned long
     const unsigned long long nA = nFirst;
     const unsigned long long nB = nSecond;
     LocalString_140C1B740 sText;
-    const char* szFormat;
+    StringView_1401EB9D0 tName;
     if (nResult == 0)
-        szFormat = Localize_140C1B740({ "D2CommandChannelResponseRejectSuccess", 0x25 });
+        tName = { "D2CommandChannelResponseRejectSuccess", 0x25 };
     else
-        szFormat = Localize_140C1B740({ "D2CommandChannelResponseRejectFailed", 0x24 });
+        tName = { "D2CommandChannelResponseRejectFailed", 0x24 };
+    const char* szFormat = Localize_140C1B740(tName);
     sub_000000014005EDE0(&sText, szFormat, nB, nA);
     if (sText.nSize > 0)
     {
