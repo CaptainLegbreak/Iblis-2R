@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:34:46Z",
+  "released": "2026-12-22 12:41:09Z",
+  "reason": "Logic in best.cpp: parent position (0x140667CC0) and size (0x1401891A0) once; if visible, for each visible child: when +0x88 is set, skip children whose rect doesn't overlap the parent's (width = min(rights) - max(lefts), height likewise, both > 0), else call vtable +0x18. The original keeps r10/r11 (child x/y) live across 0x1401891A0, so best.cpp defines the verified 0x1401891A0/0x140667940/0x140189160 locally (anonymous namespace, noinline, from 0x1401891A0's source) for IPRA. Left: the original holds parent x/y/w/h in r14/r15/r12 + a stack copy and uses rbx/rbp for the loop with 5 pushes; ours spills differently (2 pushes, 0x48 frame) and orders the min/max differently.",
+  "compiles": 1,
+  "distance": 1008,
+  "last_problem": "sub_00000001406B1D60: ours is 308 bytes, the original is 300",
+  "best": true
+ }
+]
