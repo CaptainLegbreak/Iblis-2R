@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014135E760",
+ "target": "sub_000000014135E760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_14135E760::Text_14135E760, Text_14135E760::Text_14135E760, Text_14135E760::~Text_14135E760, Text_14135E760::Wrap, ConfigVar_14135E760::ConfigVar_14135E760, Field_14135E760::operator=, GetAllocator, Counts_14135E760::Counts_14135E760, Names_14135E760::operator[], Statistic_14135E760::Statistic_14135E760, Holder_14135E760::Holder_14135E760"
+ ],
+ "functions_verified": [
+  "0x000000014135E760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "18eafba22e966487932d50188739ea807ae66dbca1dcc0cce04f00c8a2caea83",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:47:42",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:22:38"
+}

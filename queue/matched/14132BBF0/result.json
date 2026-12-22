@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014132BBF0",
+ "target": "sub_000000014132BBF0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014132BBF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "54968db74f020693c1cfb9547f313458e32107eab6b74f2df321221315477208",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:46:53",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:53:59Z",
+   "released": "2026-12-21 04:57:10Z",
+   "reason": "string-stream style writer on the stack (virtual base: vbtable offset at [vptr+4], frame pointer prologue rbp=rsp-0x57, /GS) filled by 141399760 then copied into a String via 5CDA0; not tried",
+   "compiles": 1,
+   "distance": 1249,
+   "last_problem": "sub_000000014132BBF0: ours is 3 bytes, the original is 252",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:22:38"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014105E090",
+ "target": "sub_000000014105E090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec3_14105E090::Vec3_14105E090"
+ ],
+ "functions_verified": [
+  "0x000000014105E090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f6d63680e911beb61e8f42bdc54ddaddbf8c682581dfa601ad1f23fec15e2174",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:45:53",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 11:34:47",
+   "released": "2026-12-13 11:40:51",
+   "reason": "bounds writer; original keeps a /GS cookie from cross-module LTCG inlining of the Vec3 code, ours scalar-replaces (69 vs 104)",
+   "compiles": 5,
+   "distance": 1035,
+   "last_problem": "sub_000000014105E090: ours is 69 bytes, the original is 104",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:22:38"
+}

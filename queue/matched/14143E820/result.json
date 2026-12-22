@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014143E820",
+ "target": "sub_000000014143E820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String::String, String::String, String::~String, StreamBuffer::StreamBuffer, StreamBuffer::~StreamBuffer, StringBuffer::StringBuffer, StringBuffer::GetText, IosBase::IosBase, IosBase::~IosBase, IosBase::Init, OutStream::OutStream, OutStream::~OutStream, InStream::InStream, InStream::~InStream, InOutStream::InOutStream, InOutStream::~InOutStream, StringInOutStream::StringInOutStream, StringInOutStream::~StringInOutStream, ??_DStringInOutStream@@QEAAXXZ, ?A0xc32c42e8::TextStream::~TextStream, operator<<, operator new, Certificate_14143E820::Certificate_14143E820, Info_14143E820::Info_14143E820, Info_14143E820::~Info_14143E820, ?6$0DB, ?6$07, ?6$0N, ?6$0BC, ?6$0BA"
+ ],
+ "functions_verified": [
+  "0x0000000140326780",
+  "0x000000014143E820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "72ba1fc0ffea8f5adc7f1c638b2a43a32307b0306bd1b0c94cd94ab6d47ff0ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 13:04:43",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:22:38"
+}
