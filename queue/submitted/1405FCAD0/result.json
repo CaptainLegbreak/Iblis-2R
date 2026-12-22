@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405FCAD0",
+ "target": "Owner_1405FCAD0::sub_00000001405FCAD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Handler_1405FCAD0::Handler_1405FCAD0, Command_1405FCAD0::Command_1405FCAD0, Command_1405FCAD0::~Command_1405FCAD0, <lambda_d7d4e8bdc1baa63f8c801bfafb3c0a12>::operator(), <lambda_d7d4e8bdc1baa63f8c801bfafb3c0a12>::<lambda_d7d4e8bdc1baa63f8c801bfafb3c0a12>"
+ ],
+ "functions_verified": [
+  "0x00000001405FCAD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "895e65e4bede63b5fb8af679b6856dbb237a4aae8b42ce64f3d0d9c3ef242041",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 16:57:27",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": []
+}
