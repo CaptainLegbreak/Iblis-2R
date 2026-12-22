@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141118DC0",
+ "target": "sub_0000000141118DC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callback_141118DC0::Get, Callback_141118DC0::~Callback_141118DC0, ??_GCallback_141118DC0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000141118DC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cf298e3410f0423969f33a068269d58e9492b9ad9301d249443259b7b50fd6dd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:41:44",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 01:53:34Z",
+   "released": "2026-12-22 02:04:12Z",
+   "reason": "last stores scheduled differently; see NOTES.md",
+   "compiles": 1,
+   "distance": 7,
+   "last_problem": "Owner_141118DC0::sub_0000000141118DC0: 7 byte(s) differ, first at +0xdf: ours 48 89 03 0f 11 43 08 48 / original 0f 11 43 08 48 89 03 48",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411D6770",
+ "target": "sub_00000001411D6770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_1411D6770::UnknownFieldSet_1411D6770, Repeated_1411D6770::Repeated_1411D6770, Message_1411D6770::Message_1411D6770, Message_1411D6770::SharedCtor, Message_1411D6770::operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411D6770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "10ef5f0a2a7c4a10d9e8824dae4bbd19ed3cd626d9fb3a37f7b83ed277d03ac0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:41:43",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 05:30:50",
+   "released": "2026-12-17 05:37:57",
+   "reason": "164/16415 post-init String/global/return register scheduling. Actual Base plus genuine class nothrow new fixed nullable/prologue layout; empty getter/publication probes inert and removed,6compiles inclcleanup.",
+   "compiles": 6,
+   "distance": 15,
+   "last_problem": "sub_00000001411D6770: 15 byte(s) differ, first at +0x6c: ours 0d 00 00 00 00 48 8b c3 / original 05 77 47 c1 00 48 89 7b",
+   "best": true
+  }
+ ]
+}
