@@ -9,5 +9,16 @@
   "distance": 1009,
   "last_problem": "Iterator_140F05FF0::Next: ours is 504 bytes, the original is 513",
   "best": true
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 05:51:45Z",
+  "released": "2026-12-22 05:53:39Z",
+  "reason": "Lane 1 short try: 511 of 513 now (lane 4's 504 + one change). A _ReadWriteBarrier() between the found callback's two field stores and nIndex = i keeps the object store in the found block (it was being merged with the else branch's store), so the blocks and stores now line up with the original. Left: register choice only. Ours keeps the not-found index g_141D38140 in r14d loaded before the list's element pointer, and the list count in ebp; the original loads g into eax after it and keeps the count in r14d. It also saves rbp before clearing tCurrent. Tried with no gain: reading the visited flags inside Find, a local for the not-found index, reading the count from the list each time. Source: /mnt/project-files/d2r/lane1-next-140F06740-511.cpp",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "Iterator_140F05FF0::Next: ours is 511 bytes, the original is 513",
+  "best": true
  }
 ]

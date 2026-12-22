@@ -102,7 +102,7 @@ __forceinline unsigned int Find_140F06740(SmallArray_1407F3920& tArray, unsigned
 {
     for (unsigned int j = 0; j < nCount; ++j)
     {
-        Callback_140F05EB0* pData = Data_140F06740(tArray, nRaw);
+        Callback_140F05EB0* pData = Data_140F06740(tArray, tArray.nCountAndFlag);
         if (pData[j].pObject == pCallback->pObject && pData[j].pfnCall == pCallback->pfnCall)
             return j;
     }
@@ -154,6 +154,7 @@ bool Iterator_140F05FF0::Next()
                 {
                     tCurrent.pfnCall = pCallback->pfnCall;
                     tCurrent.pObject = pCallback->pObject;
+                    _ReadWriteBarrier();
                     nIndex = i;
                     break;
                 }
