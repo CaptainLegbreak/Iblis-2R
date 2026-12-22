@@ -5,7 +5,7 @@ os.chdir(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__))
 for f in ('/tmp/rank10','/tmp/rankall'):
     if os.path.exists(f):
         for l in open(f): n,v,t=l.split(); old[v]=(int(n),t)
-R=sorted(pickle.load(open(os.path.expanduser('~/sim.pkl'),'rb')),reverse=True); best={}
+R=sorted(pickle.load(open('work/_near/sim.pkl','rb')),reverse=True); best={}
 for r in R:
     v=r[2]
     if r[0]<float(sys.argv[2]) or v in best or any(os.path.isdir(f'queue/{q}/{v}') for q in('matched','submitted')): continue
