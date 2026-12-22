@@ -18,7 +18,7 @@ struct sub_0000000140D2ABA0_Owner
     unsigned long long nChildren;
 };
 
-extern bool g_0000000141F58E4F; // 0x0000000141F58E4F
+static bool g_0000000141F58E4F; // 0x0000000141F58E4F
 
 // 0x0000000140D2ABA0
 void sub_0000000140D2ABA0(sub_0000000140D2ABA0_Owner* pOwner)

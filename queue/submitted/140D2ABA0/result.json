@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D2ABA0",
+ "target": "sub_0000000140D2ABA0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D2ABA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6e4b4c64fbce525c6d6d38c0cadab07a002d1451e99de08683efd67e43cfde03",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:43:38",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:54:25",
+   "released": "2026-12-13 00:55:54",
+   "reason": "flag compare scheduled before the global store",
+   "compiles": 6,
+   "distance": 37,
+   "last_problem": "sub_0000000140D2ABA0: 37 byte(s) differ, first at +0x4: ours 0f b6 41 51 c6 05 00 00 / original 80 79 51 00 c6 05 a0 e2",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 07:19:06",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "matched only through the unaccepted link-time fallback (a38292f6ba); rework until the plain unit build compares equal, and use a reviewed dropped-args entry if an argument is really unused",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
