@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "Pool_14093F770::sub_000000014093F770: ours is 184 bytes, the original is 185",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:01:36Z",
+  "released": "2026-12-22 03:01:44Z",
+  "reason": "184 of 185 bytes. A member function returning an index by value (this in rcx, result in rdx). The original saves r14 and never uses it (as 0x140F15BE0 does); ours puts this in r15 and loses the second compare of the old size with the new one before the fill loop.",
+  "compiles": 25,
+  "distance": 1001,
+  "last_problem": "Table_14093F770::sub_000000014093F770: ours is 184 bytes, the original is 185"
  }
 ]
