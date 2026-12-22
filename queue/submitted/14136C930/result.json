@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014136C930",
+ "target": "sub_000000014136C930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_14136C930::SkipEmpty, Iterator_14136C930::operator++"
+ ],
+ "functions_verified": [
+  "0x0000000140519EBC",
+  "0x000000014136C930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d6b0cb514bb7b82e2a2749dbbe4ecebfdcbfa07c851c3523886d2bb441122f9f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:26:12",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 23:29:04",
+   "released": "2026-12-19 23:40:45",
+   "reason": "one byte off (jump threading of the first-bucket search exit); see NOTES.md",
+   "compiles": 23,
+   "distance": 1,
+   "last_problem": "Owner_14136C930::Visit: 1 byte(s) differ, first at +0x55: ours 50 48 8b 3b 48 85 ff 75 / original 11 48 8b 3b 48 85 ff 75",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:02:41Z",
+   "released": "2026-12-22 02:02:48Z",
+   "reason": "copy of a solved function, ported: family of 14130BB60: DIFF ??_9C_140519EBC@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 40",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "??_9C_140519EBC@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 40"
+  }
+ ]
+}
