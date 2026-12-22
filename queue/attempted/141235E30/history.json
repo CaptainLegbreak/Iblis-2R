@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:05:00Z",
+  "released": "2026-12-22 07:07:00Z",
+  "reason": "Like 14123A860: a stack reply message (vtbl 1417D9568, default instance 141E0FCA0, four owned sub-messages at +0x18..+0x30 deleted in the dtor, metadata dtor 140A7CCF0), service slot 5 (bool) through a C-style vtable fn pointer for call r10, then the callback Invoke(&reply) on success. candidate.cpp matches the calls and the destruction; left is the order of the reply's construction stores (original stores &reply to the out-arg slot first, then metadata/hasbits/+0x18, then the vptr; ours stores the vptr first). Sibling 141235990 is the same shape.",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "Client_141235E30::sub_0000000141235E30+0x27: g_00000001417D9568 is marked 0x1417d9568 but the original uses 0x18ee391f3",
+  "best": true
+ }
+]
