@@ -64,6 +64,7 @@ __forceinline int CLIENTS_GetUnitY(const D2UnitStrc* pUnit)
 
 
 void* GetSkill(unsigned char,int); // 0x000000014006CD90
+// iblis: differs this unit declares it on its own view of the same types
 void Validate(D2GameStrc*,D2UnitStrc*); // 0x0000000140378760
 // iblis: differs actual ordinary game/unit validation inputs both retained.
 int Eval(unsigned char,D2UnitStrc*,unsigned,int,int); // 0x00000001402C1610
@@ -74,6 +75,8 @@ RoomEx* UNITS_GetRoom(D2UnitStrc*); // 0x000000014027EBF0
 inline D2UnitStrc* Target(D2GameStrc*g,D2UnitStrc*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->dwUnitType!=5);auto p=u->pDynamicPath;if(!p)return nullptr;auto word=(unsigned long long)p->target;return (D2UnitStrc*)(word!=(unsigned long long)u?word:0);}
 // Labelled Win64 pointer identity view; no tags/extra reads.
 inline int Distance(int x,int y,int tx,int ty){const int dx=tx-x,dy=ty-y;return dx*dx+dy*dy;}
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param1_140447670 { D2UnitStrc* value; };
 // Full actual SkillAss890 ordinary target+town test.
 // 0x0000000140447670
-int SKILLS_SrvSt22_PsychicHammer(D2GameStrc*g,D2UnitStrc*u,int skill,int level){auto t=Target(g,u);if(t&&!Town(UNITS_GetRoom(u))&&!Town(UNITS_GetRoom(t))){switch(t->dwUnitType){case 0:case 1:return 1;default:return 0;}}return 0;}
+int SKILLS_SrvSt22_PsychicHammer(D2GameStrc*g, Param1_140447670 u_p, int skill, int level){ D2UnitStrc* u = u_p.value;auto t=Target(g,u);if(t&&!Town(UNITS_GetRoom(u))&&!Town(UNITS_GetRoom(t))){switch(t->dwUnitType){case 0:case 1:return 1;default:return 0;}}return 0;}

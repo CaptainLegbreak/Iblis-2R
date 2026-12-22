@@ -1,7 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-19 22:18:11
-
-# ApplyAdjacentRoomTileCollision source and ABI
-Positiveidentity fullprimaryCollisn279 +owned471B allocator2AAEC0 three tile-category calls; natural72B Tile exactD2DrlgMaps.h33. Completeowned611B body inputs onlyRCXgrid,RDXadjacentGrid,R8tiles,R9count. Entry+28 fifth never read/escaped orforwarded; all stack reloads track incomingRDXhome/localcount. Unconditional2AA6B0 call is AddTileCollisionFlags (modernordergrid,tile,x,y), with subsequent SetRect flags alwaysOR. No SetTile branch. Thus modern4-input add-only specialization differs classicUSED fifthremoveFlag, not fakeunusedomission. Parentcanuseactual4 onceindependentABIevidence retained; allfourinputs preserved, no dropmapchanges.
-Three completebodies: flattenTileToSubtile613normalized/native611 with26LCSgroups. ACTUAL fullCommonSkills448 ToSubtile(int*,int*) source boundary restores ALL scalarflow/roles/saves/homes611B, only44bytes/5LCSgroups automaticSIMD operand/schedule differences at+195..1CF. C++17 identicalnegative. No EQUAL/helperparity/clobberclaim, no vectorintrinsic/barrier/padding/flags. LiteralSetRect Collisn258 and Inside Dungeon561 retained, fullassert unchanged. OnlyopaqueordinaryAddTile child2AA6B0; no protectedbodywork.
-Currentcandidate std17 tested; std14 precedingactual-helper body hasexactly same611/44result. This is not44differentsemanticoperations: vectorpor registerallocation and instructionorderingonly. No forcingwide/narrow API or handSIMD.

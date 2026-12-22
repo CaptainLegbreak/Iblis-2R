@@ -10,5 +10,7 @@ struct Slot{Tables* tables;void* other;};
 extern Slot g_aDataTables[]; // 0x141E14C40
 // iblis: differs Observed monster-record count atF98 in version table prefix.
 inline int GetBaseId(Game* game,Unit* unit){int id=unit->id;auto record=sub_000000014006CAE0(unit->version,id);if(record)id=record->base;if(id>=0){unsigned char version=game->version;D2_ASSERT(version>=1&&version<=3);if(id<g_aDataTables[version].tables->count)return id;}return -1;}
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param2_1404AE460 { Unit* value; };
 // 0x1404AE460
-int sub_00000001404AE460(Game* game,Unit* self,Unit* unit,Count* count){if(self==unit||!unit||unit->type!=1||unit->mode==0||unit->mode==12)return 0;int id=GetBaseId(game,unit);switch((short)id){case 453:case 461:if(!sub_0000000140255080(unit))++count->value;break;}return 0;}
+int sub_00000001404AE460(Game* game, Unit* self, Param2_1404AE460 unit_p, Count* count){ Unit* unit = unit_p.value;if(self==unit||!unit||unit->type!=1||unit->mode==0||unit->mode==12)return 0;int id=GetBaseId(game,unit);switch((short)id){case 453:case 461:if(!sub_0000000140255080(unit))++count->value;break;}return 0;}

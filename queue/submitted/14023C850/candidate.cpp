@@ -38,11 +38,14 @@ struct RoomInfo_14023C850
     unsigned short nLoaded;                 // 0x2A
 };
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param2_14023C850 { int value; };
 // Finds (or creates) the level by id, looks up the room at the given spot in it, starting from the hint room's own
 // room when that room is in the same level, and counts a room that is not loaded yet.
 // 0x000000014023C850
-void sub_000000014023C850(unsigned char nVersion, Holder_14023D330* pHolder, int nLevelId, int nX, int nY, Room_14023C850* pHint)
+void sub_000000014023C850(unsigned char nVersion, Holder_14023D330* pHolder, Param2_14023C850 nLevelId_p, int nX, int nY, Room_14023C850* pHint)
 {
+    int nLevelId = nLevelId_p.value;
     D2_ASSERT(pHolder);
     RoomEx_14023C850* pHintRoom = pHint ? pHint->pRoomEx : nullptr;
     Owner* pDrlg = pHolder->pOwner;
