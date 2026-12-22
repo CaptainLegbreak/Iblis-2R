@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:37:58Z",
+  "released": "2026-12-22 13:40:29Z",
+  "reason": "Widget factory: Alloc(0x478,4) from g_141A87F18, base ctor 0x14066E350, 7 bool flags at 0x168 (written before the vtable 0x141794100, so they belong to an inline intermediate base whose vtable store is dead; candidate fakes it with pVtbl=0 then flags), 5 null ptrs, three 16-byte inline strings at 0x198/0x1C0/0x1E8, a 0x200-inline string at 0x210 built then cleared via 0x14005CEC0(this,0), zeroed ints/ptrs at 0x428..0x470. Same instructions and size; only scheduling differs: image does xor esi before the flags and lea rbx after them, and computes the big string's inline pointer into rcx before the third small string's pData store (ours uses rax and moves rcx=rbx earlier). Sibling pattern from 0x14018B820.",
+  "compiles": 7,
+  "distance": 1008,
+  "last_problem": "sub_0000000140CB05F0+0x68: g_0000000141794100 is marked 0x141794100 but the original uses 0x140cc74e3",
+  "best": true
+ }
+]
