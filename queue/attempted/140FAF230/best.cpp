@@ -27,9 +27,9 @@ struct Ref_140FAF230 : SharedRef_0000000140614050
     Ref_140FAF230(const Ref_140FAF230& tOther);
     ~Ref_140FAF230()
     {
-        Shared_0000000140614050* p = pShared;
-        if (p && _InterlockedExchangeAdd(&p->nRefs, -1) == 1)
+        if (pShared && _InterlockedExchangeAdd(&pShared->nRefs, -1) == 1)
         {
+            Shared_0000000140614050* p = pShared;
             p->Destroy(0);
             if (g_0000000141DE7278)
                 g_0000000141DE7278(p, 0);
