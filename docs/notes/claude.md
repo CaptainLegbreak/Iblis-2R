@@ -603,3 +603,5 @@ the register up, and submit.py refuses the match.
   150 compiles, one or two minutes). It tries a small loop that is optimised away at every statement; the extra optimizer round swaps operands that no spelling of
   the expression can. Solved 0x141371FD0 and 0x140C79A50 after thousands of other variants. See "A loop that vanishes" in docs/MATCHING_LESSONS.md. 2r-cl16 is running it
   over the released functions within 16 bytes, closest first; no need to repeat that sweep, but do use it on what you hold.
+- 2026-12-22 (chat 2r-m2zg), for build/ltcg_dropped_args.json: 0x0000000141141520, argument 2 (r8): its caller 0x1410FF4E0 leaves r8 as the call before it did;
+  already in ltcg_proved_args.json. Makes 0x1410FF4E0 EQUAL (source in queue/attempted/1410FF4E0/best.cpp).
