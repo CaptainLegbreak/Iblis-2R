@@ -3430,3 +3430,20 @@ About 220 near misses set a `g_` vtable by hand. Rewriting one as the real class
   type, `pThis->tHead.Ref() = pOther->tHead;`. (The other way round, the load through `const T& Get() const`, gives `movaps` loads.)
 - **An iterator's erase that writes back into the caller's own iterator** (0x1414E2B50): the result temporary shares the iterator's slot only when the
   result pointer is written out in the declaration (`void Erase(It* pNext, It tWhere)` with an `iblis: differs` line).
+
+## A loop that vanishes: operand order when everything else is right (2r-cl16, 2026-12-22)
+
+The compiler goes round its optimizer until nothing changes, and each round can swap the two sides of a sum, an `and` or an `xor`. So which side ends up
+first (`lea rax, [rcx+rdx]` or `[rdx+rcx]`, `mov rax, old; xor rax, new` or `mov rax, new; xor rax, old`) depends on how many rounds the *whole function*
+took, and no way of writing the sum itself changes it. A small loop that is optimised away completely adds a round. The original has such loops from code we
+cannot see (asserts compiled out, copies of zero elements). When only operand order or one register pair is left, put one in:
+
+    // non-original: a loop that vanishes; it only changes how often the optimizer goes round, which decides the order of operands
+    static __forceinline int VanishingLoop(int n) { int nSum = 0; for (int i = 0; i < n; ++i) nSum += i; return nSum; }
+    ...
+    if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
+
+Its place matters (inside the growth branch, before the call, ...), and so does the count (0, 1, 2), so try them all by machine: `contrib/vecgen/vanish.py` does.
+It leaves no instruction behind. First solved with it: 0x141371FD0 (3 bytes for two days, about 2,000 variants before) and 0x140C79A50 (11 bytes). Together with
+the local copy of the capacity word (section above) it covers every operand order seen in the growing arrays so far.
+

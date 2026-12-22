@@ -29,3 +29,7 @@ to `work/<VA>/candidate.cpp`, and an equal one (with its consistency notes settl
 new capacity), `capsource.py` (where the sums and the xor read the word). `grow.py` holds the growth forms as
 replacements. `orders.sh VA` lists the operand orders each variant gave; `pat.py REGEX` finds solved functions whose
 original has an instruction pattern.
+
+`vanish.py` is a varfile too: it puts a loop that vanishes at every statement position of the inline code and the target, four kinds
+at each (`python contrib/vecgen/vars.py <VA> contrib/vecgen/vanish.py`, about 150 compiles; `KINDS=a` tries one kind only). Run it on
+any function that is right except for the order of operands or a register pair; see "A loop that vanishes" in docs/MATCHING_LESSONS.md.
