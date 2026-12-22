@@ -3201,3 +3201,21 @@ Each of these finished at least one function that had only registers or a few mo
 - **SSE under `fp:fast`:** the order of the saved xmm registers follows where the splats are made. `Float4(fRadius * fScale)`
   after the cell position gave the original's order, before it gave another.
 - **All-ones ids:** write `0xFFFFFFFF` as `unsigned int`; as `-1` of type int the compiler shares it with other -1 values.
+
+### The SetPanel family, and more small shapes (2026-12-22, chat 2r-m14k)
+
+- **About 60 functions carry an inlined `SetPanel(nPanel, open/close/toggle, bNotify)`** (constants 0xAF64024C86022D1E, 0xAF63FE4C86022652 and
+  0xAF640D4C86023FCF; strings "OpenPanel", "ClosePanel", "PanelManager"; a send through 0x1406577E0). The full body, with the side calls of every
+  panel number, is in the matched 0x1401560B0 and 0x140CC6490: copy it and change the numbers. What to choose per function: whether the notice is sent
+  through a helper of its own, and the panel's side call. A copy whose registers hang on what the protected 0x1400A03E0 leaves alone can't be matched yet.
+- **Two free home slots, or a frame 0x10 bigger than ours, beside `mov [value],x; cmp [flag],0; jne; mov [flag],1`**: the game's own optional again,
+  also in the middle of a long loop. The class from 0x140CB6940 made 0x140CB8070 (1,255 bytes) equal in one step.
+- **`xor ecx, ecx` against `xor cl, cl` for a byte argument that is 0 on one side**: `p ? p->b : (unsigned char)0` in the argument gives the first, an
+  `if` with two returns the second.
+- **`if (x & FLAG) return true; return false;`** and `return (x & FLAG) != 0;` give different code after inlining. Try both on a wrong `setne`.
+- **A by-value parameter of an inline function that is read late in the original**: take it as `const int&`.
+- **A value kept in r9 or r11 across a call to a function of the same file**: the original knew what the callee leaves alone. Put a
+  `static __declspec(noinline)` copy of the solved callee in the unit.
+- **A string whose constructor writes the size, the pointer, the capacity and then the zero byte through the pointer**:
+  `{ nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000F; pData[nSize] = 0; }`.
+- **A branch that ours turns into `cmov`**: a volatile read or `_ReadWriteBarrier()` in one arm keeps it, but look for the optional above first.

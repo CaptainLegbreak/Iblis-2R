@@ -557,3 +557,4 @@ the register up, and submit.py refuses the match.
   - Lock-free queue heads {node, tag}: leave the struct unaligned (movups for some locals, movaps for others) and copy right after each `Load()`,
     which returns by value (0x140C18770).
   - `v * f` with the float splatted inside each call folds the memory operand; one shared `__m128` local loads the points into registers instead.
+- 2026-12-22 (chat 2r-m14k), for build/ltcg_dropped_args.json: 0x00000001401ED710, argument 1 (rdx): neither of its 2 direct call sites sets it (0x1401EC949, 0x1401ED08E); the callee stores it in its home slot and writes rdx before it reads it. Needed by 0x1401ECEA0, which is not complete yet
