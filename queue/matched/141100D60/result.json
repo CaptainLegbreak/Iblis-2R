@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141100D60",
  "target": "Owner_141100D60::sub_0000000141100D60",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "sub_0000000141100D60: 6 byte(s) differ, first at +0x96: ours 44 24 20 48 8d 4f 10 48 / original 4c 24 20 48 89 4f 08 48",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:16:03"
 }
