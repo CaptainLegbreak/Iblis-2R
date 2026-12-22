@@ -1,3 +1,4 @@
+// Source by chat 2r-c104 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // Appends the text of every JSON value in a range to a vector of strings: std::transform with a back inserter.
 #include <new>
 extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);

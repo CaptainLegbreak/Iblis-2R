@@ -31,46 +31,44 @@ struct Array_140150620
     }
 };
 
-struct Node_140CA9E50
+struct Node_140666580
 {
-    Node_140CA9E50* pNext;              // 0x00
+    Node_140666580* pNext;              // 0x00
     const char* szName;                 // 0x08
     char aKey10[0x20];
     int nValue;                         // 0x30
 };
 
-struct NameMap_140666580
+struct NameMap_140666760
 {
     unsigned long long nBucketCount;    // 0x00
-    Node_140CA9E50** ppBuckets;         // 0x08
+    Node_140666580** ppBuckets;         // 0x08
     unsigned long long nCount;          // 0x10
 };
-NameMap_140666580* sub_00000001406651A0();   // 0x00000001406651A0
+NameMap_140666760* sub_00000001406651A0();   // 0x00000001406651A0
 
 // Walks every node of a map (the iterator of the verified 0x14013FFA0).
 struct Iterator_140666580
 {
-    Node_140CA9E50* pNode;              // 0x00
-    Node_140CA9E50** ppBucket;          // 0x08
-    Node_140CA9E50** ppEnd;             // 0x10
+    Node_140666580* pNode;              // 0x00
+    Node_140666580** ppBucket;          // 0x08
+    Node_140666580** ppEnd;             // 0x10
 
     void SkipEmpty()
     {
-        if (!pNode)
+        for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
         {
-            for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
-            {
-                pNode = *ppBucket;
-                if (pNode)
-                    break;
-            }
+            pNode = *ppBucket;
+            if (pNode)
+                break;
         }
     }
     Iterator_140666580& operator++()
     {
-        if (pNode)
+        if (pNode > (Node_140666580*)0)
             pNode = pNode->pNext;
-        SkipEmpty();
+        if (!pNode)
+            SkipEmpty();
         return *this;
     }
     bool operator!=(const Iterator_140666580& other) const { return pNode != other.pNode; }
@@ -86,15 +84,16 @@ struct EnumType_140666580
 void EnumType_140666580::GetValues(Array_140150620* pValues)
 {
     sub_0000000140150620(pValues, sub_00000001406651A0()->nCount + pValues->nCount);
-    NameMap_140666580* pMap = sub_00000001406651A0();
+    NameMap_140666760* pMap = sub_00000001406651A0();
     if (pMap->ppBuckets)
     {
         Iterator_140666580 it;
         it.pNode = *pMap->ppBuckets;
         it.ppBucket = pMap->ppBuckets;
         it.ppEnd = pMap->ppBuckets + pMap->nBucketCount;
-        it.SkipEmpty();
-        for (; it.ppBucket < it.ppEnd; ++it)
+        if (it.pNode <= (Node_140666580*)0)
+            it.SkipEmpty();
+        for (; it.pNode; ++it)
         {
             Element_140150620 tElement;
             tElement.szName = it.pNode->szName;
