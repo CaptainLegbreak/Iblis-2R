@@ -1,11 +1,22 @@
 #include "D2Assert.h"
-// Non-original minimal state-word layout; signedDWORD count access follows this exact callsite while existing table getter reads64bits.
-struct StatList{char p[0x1c];int flags;char p20[0xb2c];unsigned words[1];};struct Unit{char p[0x88];StatList* stats;char p90[0x98];unsigned flagsEx;char p12c[0x91];unsigned char version;};struct Tables{char p[0x2d0];int count;};struct D2DataTablesSlotStrc{Tables* pDataTables;void* unused;};
-extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-struct Record_1401B75D0{char p[0x12];unsigned char flags;char tail[0x31];};
-Record_1401B75D0* sub_00000001401B75D0(unsigned char,int); // 0x00000001401B75D0
-void sub_00000001402AA2B0(Unit*); // 0x00000001402AA2B0
-// iblis: differs same Unit prefix as canonical D2UnitStrc.
-void sub_00000001403DDD40(Unit*,int); // 0x00000001403DDD40
-// 0x00000001403DDDD0
-void sub_00000001403DDDD0(Unit* unit,int mode){D2_ASSERT(unit&&unit->version>=1&&unit->version<=3);auto version=unit->version;if(g_aDataTables[version].pDataTables->count>228){auto stats=unit->stats;if(stats&&stats->flags<0){auto old=stats->words[0];stats->words[0]=old|0x10;if(!(old&0x10)){version=unit->version;D2_ASSERT(version>=1&&version<=3);int count=g_aDataTables[version].pDataTables->count;int offset=(count+31)/32;stats->words[offset]|=0x10;auto record=sub_00000001401B75D0(version,228);if(record&&(record->flags&2))unit->flagsEx|=8;}}sub_00000001402AA2B0(unit);}sub_00000001403DDD40(unit,mode);}
+struct StatList{char pad[0x1c];int ownership;char pad2[0xb2c];// non-original: variable trailing state-word view; extent is supplied by the native table count, not a claimed one-element array.
+unsigned* states(){return reinterpret_cast<unsigned*>(reinterpret_cast<char*>(this)+0xb4c);}};
+struct D2UnitStrc{int type;char pad[8];int mode;char pad2[0x78];StatList* stats;char pad3[0x98];unsigned flags;char pad4[0x91];unsigned char version;};
+struct D2DataTablesStrc{char pad[0x2d0];int count;};struct D2DataTablesSlotStrc{D2DataTablesStrc* tables;void* unused;};
+extern D2DataTablesSlotStrc g_aDataTables[]; // 0x141E14C40
+struct Record_1401B75D0{char pad[0x12];unsigned char flags;};
+Record_1401B75D0* sub_00000001401B75D0(unsigned char,int); // 0x1401B75D0
+void sub_00000001402AA2B0(D2UnitStrc*); // 0x1402AA2B0
+__forceinline D2DataTablesStrc* Tables(unsigned char version){D2_ASSERT(version>=1&&version<=3);return g_aDataTables[version].tables;}
+void sub_00000001403DDD40(D2UnitStrc*,int); // 0x1403DDD40
+// Sets state 228 on the unit.
+__forceinline void SetState228(D2UnitStrc* unit){D2_ASSERT(unit&&unit->version>=1&&unit->version<=3);{unsigned char version=unit->version;if(g_aDataTables[version].tables->count<=228)return;auto stats=unit->stats;if(stats&&stats->ownership<0){unsigned previous=stats->states()[0];stats->states()[0]=previous|0x10;if(!(previous&0x10)){unsigned char currentVersion=unit->version;int count=Tables(currentVersion)->count;stats->states()[(count+31)/32]|=0x10;auto record=sub_00000001401B75D0(currentVersion,228);if(record&&(record->flags&2))unit->flags|=8;}}sub_00000001402AA2B0(unit);}
+}
+
+// Sets state 228 on the unit, then passes the value on.
+// 0x1403DDDD0
+void sub_00000001403DDDD0(D2UnitStrc* unit,int value)
+{
+    SetState228(unit);
+    sub_00000001403DDD40(unit,value);
+}
