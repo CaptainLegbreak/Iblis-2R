@@ -9,5 +9,15 @@
   "distance": 7,
   "last_problem": "Owner_141112C80::sub_0000000141112C80: 7 byte(s) differ, first at +0x10a: ours 48 8d 55 b7 4c 89 39 48 / original 4c 89 39 48 8d 55 b7 48",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 04:53:08Z",
+  "released": "2026-12-22 04:57:39Z",
+  "reason": "retried the best source with the current matcher (home-slot, PGO and dropped-args passes): same difference as the notes describe",
+  "compiles": 1,
+  "distance": 7,
+  "last_problem": "Owner_141112C80::sub_0000000141112C80: 7 byte(s) differ, first at +0x10a: ours 48 8d 55 b7 4c 89 39 48 / original 4c 89 39 48 8d 55 b7 48"
  }
 ]
