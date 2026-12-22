@@ -15,7 +15,7 @@ namespace QuestHash {static __declspec(noinline) D2UnitStrc** Bucket(int,D2GameS
 // 0x0000000140377260
 D2UnitStrc** QuestHash::Bucket(int t,D2GameStrc*g,unsigned id){switch(t){case 0:return &g->players[id&127];case 1:return &g->monsters[id&127];case 2:return &g->objects[id&127];case 3:return &g->missiles[id&127];case 4:return &g->items[id&127];}return nullptr;}
 inline Act1Quest2Data* QUESTS_GetQuestData(D2GameStrc*g,int id){D2_ASSERT(id>=0);if(!g->control)return nullptr;for(auto q=g->control->first;q;q=q->next)if(q->id==id)return q;return nullptr;}
-inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc*g,int type,int id){D2_ASSERT(g);auto slot=type==5?&g->tiles:QuestHash::Bucket(type,g,id);if(slot)for(auto u=*slot;u;u=u->next)if(u->id==id)return u;return nullptr;}
+inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc*g,int type,int id){D2_ASSERT(g);auto slot=type==5?&g->tiles:QuestHash::Bucket(type,g,id);if(!slot)return nullptr;for(auto u=*slot;u;u=u->next)if(u->id==id)return u;return nullptr;}
 template<int Q,int S>inline int GetState(D2BitBufferStrc*b){D2_ASSERT(b);return (b->pBuffer[Q*2+S/8]&(1u<<(S&7)))!=0;}
 template<int Q,int S>inline void SetState(D2BitBufferStrc*b){D2_ASSERT(b);b->pBuffer[Q*2+S/8]|=(unsigned char)(1u<<(S&7));}
 // 0x0000000140421AF0

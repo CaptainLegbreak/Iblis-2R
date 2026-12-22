@@ -33,8 +33,10 @@ bool sub_00000001410CC460(Buffer_1410CC460* pBuffer, unsigned int nSize)
             unsigned long long nTag = pBuffer->nTaggedData & 0xF;
             void* pMemory = (void*)(pBuffer->nTaggedData - nTag);
             if (pMemory)
+            {
                 Free_1410CC460(pMemory);
-            pBuffer->nTaggedData = nTag;
+                pBuffer->nTaggedData = nTag;
+            }
             pBuffer->nCapacity = 0;
             pBuffer->nSize = 0;
             return true;

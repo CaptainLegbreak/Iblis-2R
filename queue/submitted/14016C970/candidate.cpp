@@ -54,7 +54,7 @@ struct Registration_14016C970
     Map_1400893F0 tClasses;                     // 0x10
 };
 
-extern unsigned long long g_00000001419EA018;   // 0x00000001419EA018
+extern char g_00000001419EA018[];   // 0x00000001419EA018
 extern Registration_14016C970** g_00000001419EA020;   // 0x00000001419EA020
 
 struct Iterator_14016C970
@@ -91,7 +91,7 @@ bool UI_HasAdvancedStashRegistrationForItemClass(unsigned int nClass)
         return false;
     Iterator_14016C970 it;
     it.ppBucket = g_00000001419EA020;
-    it.ppEnd = g_00000001419EA020 + g_00000001419EA018;
+    it.ppEnd = g_00000001419EA020 + *reinterpret_cast<unsigned long long*>(g_00000001419EA018);
     it.pNode = *it.ppBucket;
     if (!it.pNode)
     {
@@ -102,9 +102,9 @@ bool UI_HasAdvancedStashRegistrationForItemClass(unsigned int nClass)
                 break;
         }
     }
-    for (; it.pNode; it.Next())
+    for (Iterator_14016C970 tNext = it; tNext.pNode; tNext.Next())
     {
-        if (it.pNode->tClasses.Contains(nClass))
+        if (tNext.pNode->tClasses.Contains(nClass))
             return true;
     }
     return false;

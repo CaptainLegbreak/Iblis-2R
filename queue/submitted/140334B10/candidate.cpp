@@ -14,7 +14,7 @@ inline unsigned char IsEnabled(Game* game,int id) {
  auto item=game->items[id];
  if(!item)return 0;
  auto contains=Contains(game,id);
- if(contains!=item->active) contains=0;
+ if(contains!=item->active) return 0;
  return contains;
 }
 inline int Value(Game* game,int id,unsigned char index,int alternate) {
