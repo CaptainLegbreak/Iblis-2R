@@ -1,4 +1,5 @@
 #include <string.h>
+#include <intrin.h>
 struct Source_141087470
 {
     void* pData;   // 0x00
@@ -27,11 +28,21 @@ void* sub_0000000141087470(void* p1, Source_141087470* pSource, void* p3, void* 
     Range_141087470 tFirst;
     Range_141087470 tSecond;
     tFirst.pResult = &tResult;
+    struct
+    {
+        Result_141087470* p;
+    } tHeld;
+    tHeld.p = &tResult;
     tFirst.nCount = pSource->nCount;
     tSecond.nCount = pSource->nCount;
     memset(&tResult, 0, sizeof(tResult));
+    struct
+    {
+        int n;
+    } tFlags;
+    tFlags.n = nFlags;
     tFirst.nStart = 0;
-    tSecond.pResult = &tResult;
+    tSecond.pResult = tHeld.p;
     tSecond.nStart = 0;
-    return sub_000000014108AFE0(p1, pSource, p3, p4, &tFirst, &tSecond, nFlags, false, pExtra);
+    return sub_000000014108AFE0(p1, pSource, p3, p4, &tFirst, &tSecond, tFlags.n, true, pExtra);
 }

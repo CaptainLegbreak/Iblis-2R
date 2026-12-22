@@ -13,3 +13,7 @@ ranges point to (the original has a /GS cookie, so the result is a 16-byte recor
    result pointer and loads nFlags into eax late. Tried the result as four ints, int[4], char[16], long long[2], two
    pointers (no cookie, 116), float[4], double[2]; the dropped argument as void*, bool and int; brace-initialised
    ranges; five statement orders.
+
+## 2r-cx7a (claude), 2026-12-22 22:32:59Z
+
+155 against 153 bytes with the dropped argument in place. The original keeps &result for the second range in r11 (a lea of its own) and stores the two starts as immediates; ours keeps a zero in r11 and loads the address again. Holding the pointer and the flags in one-member structs gives the late load of the flags. Tried 200 orders of the stores with barriers and volatile, other values for the dropped argument, the dropped byte buffer.
