@@ -777,7 +777,48 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
                 changed = True
         if changed:
             sx['data'] = bytes(d)
+    _move_unwind_codes(obj, o2, fsym, end, new)
     return o2, recs
+
+
+# slots a code takes in an UNWIND_INFO, by operation (UWOP_ALLOC_LARGE, 1, takes 2 or 3 by its info)
+_UNWIND_SLOTS = {0: 1, 2: 1, 3: 1, 4: 2, 5: 3, 8: 2, 9: 3, 10: 1}
+
+
+def _move_unwind_codes(obj, o2, fsym, end, new):
+    """The unwind codes of the function's .pdata entries, after a setup among the prologue's saves was taken out. A code
+    holds the offset, from the entry's start, of the end of the instruction it describes (a late register save can stand
+    well behind the frame's allocation), and the header holds the prologue's size: both move with the code before them.
+    Only those bytes change, and what they come to is compared with the original's like all the rest."""
+    done = set()
+    for pi, sec in enumerate(obj.sections):
+        if sec['name'] != '.pdata':
+            continue
+        at = {off: idx for off, idx, _ in sec['relocs']}
+        for off in range(0, len(sec['data']) - 11, 12):
+            if off not in at or off + 8 not in at or obj.symbols[at[off]]['sec'] != fsym['sec']:
+                continue
+            begin = obj.symbols[at[off]]['value'] + struct.unpack_from('<I', sec['data'], off)[0]
+            if not fsym['value'] <= begin < end:
+                continue
+            x = obj.symbols[at[off + 8]]
+            u = x['value'] + struct.unpack_from('<I', sec['data'], off + 8)[0]
+            if x['sec'] <= 0 or (x['sec'], u) in done:
+                continue
+            done.add((x['sec'], u))
+            d = bytearray(o2.sections[x['sec'] - 1]['data'])
+            if u + 4 > len(d) or d[u] & 7 != 1:
+                continue
+            places, k = [u + 1], 0
+            while k < d[u + 2]:
+                p = u + 4 + 2 * k
+                op, info = d[p + 1] & 15, d[p + 1] >> 4
+                places.append(p)
+                k += (2 if info == 0 else 3) if op == 1 else _UNWIND_SLOTS.get(op, 1)
+            for p in places:
+                if begin + d[p] <= end:
+                    d[p] = new(begin + d[p]) - new(begin)
+            o2.sections[x['sec'] - 1]['data'] = bytes(d)
 
 
 # ---------------------------------------------------------------- the evidence
