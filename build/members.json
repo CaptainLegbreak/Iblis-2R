@@ -34499,12 +34499,40 @@
 "0x0000000140689080"
 ]
 },
+"Component_140565340": {
+"fScaleX": [
+0,
+4,
+"float fScaleX;",
+"0x0000000140565340"
+],
+"fScaleY": [
+8,
+4,
+"float fScaleY;",
+"0x0000000140565340"
+],
+"nTimer": [
+24,
+4,
+"int nTimer;",
+"0x0000000140565340"
+]
+},
 "Component_14068B030": {
 "pVTable": [
 0,
 8,
 "const void* pVTable;",
 "0x000000014068B030"
+]
+},
+"Component_14083E120": {
+"pOwner": [
+0,
+8,
+"void* pOwner;",
+"0x000000014083E120"
 ]
 },
 "CompositePanel": {
@@ -36811,6 +36839,14 @@
 32,
 "BlockHeader_140BBD210 tBlockNull;",
 "0x0000000140BBD150"
+]
+},
+"Control_140CBB970": {
+"tObject": [
+16,
+24,
+"Payload_140CBB970 tObject;",
+"0x0000000140CBB970"
 ]
 },
 "Control_14133F750": {
@@ -39532,7 +39568,13 @@
 116,
 4,
 "int nRoomType;",
-"0x00000001402C91D0"
+"0x00000001402C9110"
+],
+"nTiles": [
+42,
+2,
+"unsigned short nTiles;",
+"0x00000001402C9110"
 ],
 "nType": [
 112,
@@ -54491,6 +54533,20 @@
 "0x0000000140B7E760"
 ]
 },
+"EntityList_14083E120": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x000000014083E120"
+],
+"pEntities": [
+0,
+8,
+"unsigned int* pEntities;",
+"0x000000014083E120"
+]
+},
 "Entity_1401B4610": {
 "nId": [
 16,
@@ -65058,7 +65114,7 @@
 0,
 8,
 "void** pVtbl;",
-"0x0000000140718BA0"
+"0x0000000140712050"
 ]
 },
 "Generator_00000001410553E0": {
@@ -80807,6 +80863,20 @@
 8,
 "Node_1407D7EF0** ppBuckets;",
 "0x00000001407D7EF0"
+]
+},
+"Map_1408518C0": {
+"nBuckets": [
+0,
+8,
+"unsigned long long nBuckets;",
+"0x00000001408518C0"
+],
+"ppBuckets": [
+8,
+8,
+"Node_1408518C0** ppBuckets;",
+"0x00000001408518C0"
 ]
 },
 "Map_140851CD0": {
@@ -115595,6 +115665,20 @@
 "0x00000001401400E0"
 ]
 },
+"Node_1401414C0": {
+"pItem": [
+0,
+8,
+"Item_1401414C0* pItem;",
+"0x00000001401414C0"
+],
+"pNext": [
+8,
+8,
+"Node_1401414C0* pNext;",
+"0x00000001401414C0"
+]
+},
 "Node_140141550": {
 "pData": [
 0,
@@ -116831,6 +116915,14 @@
 8,
 "Node_14084C0A0* pNext;",
 "0x000000014084C0A0"
+]
+},
+"Node_1408518C0": {
+"pNext": [
+0,
+8,
+"Node_1408518C0* pNext;",
+"0x00000001408518C0"
 ]
 },
 "Node_140851CD0": {
@@ -118377,6 +118469,26 @@
 "0x0000000140F14A40"
 ]
 },
+"Node_140F3C1A0": {
+"member": [
+48,
+16,
+"Member30 member;",
+"0x0000000140F3C1A0"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000140F3C1A0"
+],
+"pad0x08": [
+8,
+40,
+"char pad0x08[0x28];",
+"0x0000000140F3C1A0"
+]
+},
 "Node_140F5C390": {
 "body": [
 64,
@@ -118963,6 +119075,26 @@
 "0x0000000140F76A50"
 ]
 },
+"Node_140F82810": {
+"member": [
+48,
+16,
+"Member30 member;",
+"0x0000000140F82810"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000140F82810"
+],
+"pad0x08": [
+8,
+40,
+"char pad0x08[0x28];",
+"0x0000000140F82810"
+]
+},
 "Node_140FA7060": {
 "pTarget": [
 248,
@@ -118989,6 +119121,26 @@
 8,
 "Target_140FCBA10* pTarget;",
 "0x0000000140FCBA10"
+]
+},
+"Node_14108D000": {
+"member": [
+48,
+16,
+"Member30 member;",
+"0x000000014108D000"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x000000014108D000"
+],
+"pad0x08": [
+8,
+40,
+"char pad0x08[0x28];",
+"0x000000014108D000"
 ]
 },
 "Node_1410EA7D0": {
@@ -142629,6 +142781,20 @@
 "0x0000000140C204C0"
 ]
 },
+"OptionalShared_140CBB970": {
+"bHasValue": [
+16,
+1,
+"bool bHasValue;",
+"0x0000000140CBB970"
+],
+"tValue": [
+0,
+16,
+"Shared_140CBB970 tValue;",
+"0x0000000140CBB970"
+]
+},
 "OptionalString_14008DFC0": {
 "bHasValue": [
 280,
@@ -145043,6 +145209,14 @@
 8,
 "Msg_0000000140733420* pSub;",
 "0x0000000140140D30"
+]
+},
+"Owner_1401414C0": {
+"pFirst": [
+192,
+8,
+"Node_1401414C0* pFirst;",
+"0x00000001401414C0"
 ]
 },
 "Owner_140141550": {
@@ -158245,6 +158419,14 @@
 "0x00000001403E4760"
 ]
 },
+"PayloadBase_140CBB970": {
+"nMode": [
+8,
+4,
+"int nMode;",
+"0x0000000140CBB970"
+]
+},
 "PayloadInfo_14008D6F0": {
 "bInline": [
 16,
@@ -159353,6 +159535,398 @@
 "0x00000001400859D0"
 ]
 },
+"PoolData_1401B15C0": {
+"pPool": [
+32,
+8,
+"Pool_1401B15C0* pPool;",
+"0x00000001401B15C0"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_1401B15C0 tPoly;",
+"0x00000001401B15C0"
+]
+},
+"PoolData_1401B19B0": {
+"pPool": [
+32,
+8,
+"Pool_1401B19B0* pPool;",
+"0x00000001401B19B0"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_1401B19B0 tPoly;",
+"0x00000001401B19B0"
+]
+},
+"PoolData_1401B2D50": {
+"pPool": [
+32,
+8,
+"Pool_1401B2D50* pPool;",
+"0x00000001401B2D50"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_1401B2D50 tPoly;",
+"0x00000001401B2D50"
+]
+},
+"PoolData_140536100": {
+"pPool": [
+32,
+8,
+"Pool_140536100* pPool;",
+"0x0000000140536100"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_140536100 tPoly;",
+"0x0000000140536100"
+]
+},
+"PoolData_14053A4F0": {
+"pPool": [
+32,
+8,
+"Pool_14053A4F0* pPool;",
+"0x000000014053A4F0"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14053A4F0 tPoly;",
+"0x000000014053A4F0"
+]
+},
+"PoolData_14053A700": {
+"pPool": [
+32,
+8,
+"Pool_14053A700* pPool;",
+"0x000000014053A700"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14053A700 tPoly;",
+"0x000000014053A700"
+]
+},
+"PoolData_14053AE70": {
+"pPool": [
+32,
+8,
+"Pool_14053AE70* pPool;",
+"0x000000014053AE70"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14053AE70 tPoly;",
+"0x000000014053AE70"
+]
+},
+"PoolData_14053B080": {
+"pPool": [
+32,
+8,
+"Pool_14053B080* pPool;",
+"0x000000014053B080"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14053B080 tPoly;",
+"0x000000014053B080"
+]
+},
+"PoolData_14053B7C0": {
+"pPool": [
+32,
+8,
+"Pool_14053B7C0* pPool;",
+"0x000000014053B7C0"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14053B7C0 tPoly;",
+"0x000000014053B7C0"
+]
+},
+"PoolData_14053BC10": {
+"pPool": [
+32,
+8,
+"Pool_14053BC10* pPool;",
+"0x000000014053BC10"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14053BC10 tPoly;",
+"0x000000014053BC10"
+]
+},
+"PoolData_14053C300": {
+"pPool": [
+32,
+8,
+"Pool_14053C300* pPool;",
+"0x000000014053C300"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14053C300 tPoly;",
+"0x000000014053C300"
+]
+},
+"PoolData_14053C750": {
+"pPool": [
+32,
+8,
+"Pool_14053C750* pPool;",
+"0x000000014053C750"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14053C750 tPoly;",
+"0x000000014053C750"
+]
+},
+"PoolData_14053C960": {
+"pPool": [
+32,
+8,
+"Pool_14053C960* pPool;",
+"0x000000014053C960"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14053C960 tPoly;",
+"0x000000014053C960"
+]
+},
+"PoolData_140548960": {
+"pPool": [
+32,
+8,
+"Pool_140548960* pPool;",
+"0x0000000140548960"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_140548960 tPoly;",
+"0x0000000140548960"
+]
+},
+"PoolData_14054AEA0": {
+"pPool": [
+32,
+8,
+"Pool_14054AEA0* pPool;",
+"0x000000014054AEA0"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14054AEA0 tPoly;",
+"0x000000014054AEA0"
+]
+},
+"PoolData_14057FCC0": {
+"pPool": [
+32,
+8,
+"Pool_14057FCC0* pPool;",
+"0x000000014057FCC0"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14057FCC0 tPoly;",
+"0x000000014057FCC0"
+]
+},
+"PoolData_140580010": {
+"pPool": [
+32,
+8,
+"Pool_140580010* pPool;",
+"0x0000000140580010"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_140580010 tPoly;",
+"0x0000000140580010"
+]
+},
+"PoolData_140580220": {
+"pPool": [
+32,
+8,
+"Pool_140580220* pPool;",
+"0x0000000140580220"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_140580220 tPoly;",
+"0x0000000140580220"
+]
+},
+"PoolData_1405805A0": {
+"pPool": [
+32,
+8,
+"Pool_1405805A0* pPool;",
+"0x00000001405805A0"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_1405805A0 tPoly;",
+"0x00000001405805A0"
+]
+},
+"PoolData_140580D80": {
+"pPool": [
+32,
+8,
+"Pool_140580D80* pPool;",
+"0x0000000140580D80"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_140580D80 tPoly;",
+"0x0000000140580D80"
+]
+},
+"PoolData_14058BAA0": {
+"pPool": [
+32,
+8,
+"Pool_14058BAA0* pPool;",
+"0x000000014058BAA0"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14058BAA0 tPoly;",
+"0x000000014058BAA0"
+]
+},
+"PoolData_14058C580": {
+"pPool": [
+32,
+8,
+"Pool_14058C580* pPool;",
+"0x000000014058C580"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14058C580 tPoly;",
+"0x000000014058C580"
+]
+},
+"PoolData_14058CD10": {
+"pPool": [
+32,
+8,
+"Pool_14058CD10* pPool;",
+"0x000000014058CD10"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14058CD10 tPoly;",
+"0x000000014058CD10"
+]
+},
+"PoolData_14058D160": {
+"pPool": [
+32,
+8,
+"Pool_14058D160* pPool;",
+"0x000000014058D160"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14058D160 tPoly;",
+"0x000000014058D160"
+]
+},
+"PoolData_14058D370": {
+"pPool": [
+32,
+8,
+"Pool_14058D370* pPool;",
+"0x000000014058D370"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14058D370 tPoly;",
+"0x000000014058D370"
+]
+},
+"PoolData_14058D580": {
+"pPool": [
+32,
+8,
+"Pool_14058D580* pPool;",
+"0x000000014058D580"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14058D580 tPoly;",
+"0x000000014058D580"
+]
+},
+"PoolData_14058D980": {
+"pPool": [
+32,
+8,
+"Pool_14058D980* pPool;",
+"0x000000014058D980"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14058D980 tPoly;",
+"0x000000014058D980"
+]
+},
+"PoolData_14058DB90": {
+"pPool": [
+32,
+8,
+"Pool_14058DB90* pPool;",
+"0x000000014058DB90"
+],
+"tPoly": [
+0,
+32,
+"PolyStorage_14058DB90 tPoly;",
+"0x000000014058DB90"
+]
+},
 "PoolList_140F44730": {
 "pFirst": [
 40,
@@ -159409,6 +159983,230 @@
 8,
 "void* pMemory;",
 "0x0000000140167210"
+]
+},
+"PoolVector_1401B15C0": {
+"pBegin": [
+0,
+8,
+"PoolData_1401B15C0* pBegin;",
+"0x00000001401B15C0"
+]
+},
+"PoolVector_1401B19B0": {
+"pBegin": [
+0,
+8,
+"PoolData_1401B19B0* pBegin;",
+"0x00000001401B19B0"
+]
+},
+"PoolVector_1401B2D50": {
+"pBegin": [
+0,
+8,
+"PoolData_1401B2D50* pBegin;",
+"0x00000001401B2D50"
+]
+},
+"PoolVector_140536100": {
+"pBegin": [
+0,
+8,
+"PoolData_140536100* pBegin;",
+"0x0000000140536100"
+]
+},
+"PoolVector_14053A4F0": {
+"pBegin": [
+0,
+8,
+"PoolData_14053A4F0* pBegin;",
+"0x000000014053A4F0"
+]
+},
+"PoolVector_14053A700": {
+"pBegin": [
+0,
+8,
+"PoolData_14053A700* pBegin;",
+"0x000000014053A700"
+]
+},
+"PoolVector_14053AE70": {
+"pBegin": [
+0,
+8,
+"PoolData_14053AE70* pBegin;",
+"0x000000014053AE70"
+]
+},
+"PoolVector_14053B080": {
+"pBegin": [
+0,
+8,
+"PoolData_14053B080* pBegin;",
+"0x000000014053B080"
+]
+},
+"PoolVector_14053B7C0": {
+"pBegin": [
+0,
+8,
+"PoolData_14053B7C0* pBegin;",
+"0x000000014053B7C0"
+]
+},
+"PoolVector_14053BC10": {
+"pBegin": [
+0,
+8,
+"PoolData_14053BC10* pBegin;",
+"0x000000014053BC10"
+]
+},
+"PoolVector_14053C300": {
+"pBegin": [
+0,
+8,
+"PoolData_14053C300* pBegin;",
+"0x000000014053C300"
+]
+},
+"PoolVector_14053C750": {
+"pBegin": [
+0,
+8,
+"PoolData_14053C750* pBegin;",
+"0x000000014053C750"
+]
+},
+"PoolVector_14053C960": {
+"pBegin": [
+0,
+8,
+"PoolData_14053C960* pBegin;",
+"0x000000014053C960"
+]
+},
+"PoolVector_140548960": {
+"pBegin": [
+0,
+8,
+"PoolData_140548960* pBegin;",
+"0x0000000140548960"
+]
+},
+"PoolVector_14054AEA0": {
+"pBegin": [
+0,
+8,
+"PoolData_14054AEA0* pBegin;",
+"0x000000014054AEA0"
+]
+},
+"PoolVector_14057FCC0": {
+"pBegin": [
+0,
+8,
+"PoolData_14057FCC0* pBegin;",
+"0x000000014057FCC0"
+]
+},
+"PoolVector_140580010": {
+"pBegin": [
+0,
+8,
+"PoolData_140580010* pBegin;",
+"0x0000000140580010"
+]
+},
+"PoolVector_140580220": {
+"pBegin": [
+0,
+8,
+"PoolData_140580220* pBegin;",
+"0x0000000140580220"
+]
+},
+"PoolVector_1405805A0": {
+"pBegin": [
+0,
+8,
+"PoolData_1405805A0* pBegin;",
+"0x00000001405805A0"
+]
+},
+"PoolVector_140580D80": {
+"pBegin": [
+0,
+8,
+"PoolData_140580D80* pBegin;",
+"0x0000000140580D80"
+]
+},
+"PoolVector_14058BAA0": {
+"pBegin": [
+0,
+8,
+"PoolData_14058BAA0* pBegin;",
+"0x000000014058BAA0"
+]
+},
+"PoolVector_14058C580": {
+"pBegin": [
+0,
+8,
+"PoolData_14058C580* pBegin;",
+"0x000000014058C580"
+]
+},
+"PoolVector_14058CD10": {
+"pBegin": [
+0,
+8,
+"PoolData_14058CD10* pBegin;",
+"0x000000014058CD10"
+]
+},
+"PoolVector_14058D160": {
+"pBegin": [
+0,
+8,
+"PoolData_14058D160* pBegin;",
+"0x000000014058D160"
+]
+},
+"PoolVector_14058D370": {
+"pBegin": [
+0,
+8,
+"PoolData_14058D370* pBegin;",
+"0x000000014058D370"
+]
+},
+"PoolVector_14058D580": {
+"pBegin": [
+0,
+8,
+"PoolData_14058D580* pBegin;",
+"0x000000014058D580"
+]
+},
+"PoolVector_14058D980": {
+"pBegin": [
+0,
+8,
+"PoolData_14058D980* pBegin;",
+"0x000000014058D980"
+]
+},
+"PoolVector_14058DB90": {
+"pBegin": [
+0,
+8,
+"PoolData_14058DB90* pBegin;",
+"0x000000014058DB90"
 ]
 },
 "Pool_0000000140A3A9A0": {
@@ -168873,6 +169671,14 @@
 "0x0000000140C9FC60"
 ]
 },
+"RefCount_140CBB970": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000140CBB970"
+]
+},
 "RefCount_140D56D90": {
 "nUses": [
 8,
@@ -170639,6 +171445,14 @@
 "0x000000014075ADA0"
 ]
 },
+"RepeatedPtrField_14075CFA0": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x000000014075CFA0"
+]
+},
 "RepeatedPtrField_14075D240": {
 "nAllocated": [
 12,
@@ -170899,6 +171713,22 @@
 "0x000000014113D6E0"
 ]
 },
+"RepeatedPtrField_14118DB90": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x000000014118DB90"
+]
+},
+"RepeatedPtrField_14118DD10": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x000000014118DD10"
+]
+},
 "RepeatedPtrField_1411918C0": {
 "nAllocated": [
 12,
@@ -171081,6 +171911,22 @@
 "0x0000000141191D20"
 ]
 },
+"RepeatedPtrField_141195FA0": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x0000000141195FA0"
+]
+},
+"RepeatedPtrField_1411AC440": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x00000001411AC440"
+]
+},
 "RepeatedPtrField_1411AE5D0": {
 "nAllocated": [
 12,
@@ -171235,6 +172081,14 @@
 8,
 "Message_1411C4D50** ppElements;",
 "0x00000001411C4D50"
+]
+},
+"RepeatedPtrField_1411CF4F0": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x00000001411CF4F0"
 ]
 },
 "RepeatedPtrField_1411DC3B0": {
@@ -171393,6 +172247,14 @@
 "0x000000014121B510"
 ]
 },
+"RepeatedPtrField_141222A40": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x0000000141222A40"
+]
+},
 "RepeatedPtrField_141225640": {
 "nAllocated": [
 12,
@@ -171471,6 +172333,30 @@
 "0x0000000141239B70"
 ]
 },
+"RepeatedPtrField_141243290": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x0000000141243290"
+]
+},
+"RepeatedPtrField_141243410": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x0000000141243410"
+]
+},
+"RepeatedPtrField_141243590": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x0000000141243590"
+]
+},
 "RepeatedPtrField_141244530": {
 "nAllocated": [
 12,
@@ -171547,6 +172433,14 @@
 8,
 "Message_1412447E0** ppElements;",
 "0x00000001412447E0"
+]
+},
+"RepeatedPtrField_141248990": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x0000000141248990"
 ]
 },
 "RepeatedPtrField_141248EB0": {
@@ -172043,6 +172937,14 @@
 "0x00000001413BC990"
 ]
 },
+"RepeatedPtrField_1413C47C0": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x00000001413C47C0"
+]
+},
 "RepeatedPtrField_1413C4CA0": {
 "nAllocated": [
 12,
@@ -172145,6 +173047,14 @@
 8,
 "Message_1413D1E40** ppElements;",
 "0x00000001413D1E40"
+]
+},
+"RepeatedPtrField_1413DFA30": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x00000001413DFA30"
 ]
 },
 "RepeatedPtrField_1413DFED0": {
@@ -172277,6 +173187,22 @@
 "0x00000001413EBA60"
 ]
 },
+"RepeatedPtrField_1413F6BE0": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x00000001413F6BE0"
+]
+},
+"RepeatedPtrField_14140E490": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x000000014140E490"
+]
+},
 "RepeatedPtrField_141412600": {
 "nAllocated": [
 12,
@@ -172301,6 +173227,14 @@
 8,
 "Message_141412600** ppElements;",
 "0x0000000141412600"
+]
+},
+"RepeatedPtrField_1414180F0": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x00000001414180F0"
 ]
 },
 "RepeatedPtrField_14141E470": {
@@ -172353,6 +173287,30 @@
 8,
 "Message_1414202C0** ppElements;",
 "0x00000001414202C0"
+]
+},
+"RepeatedPtrField_1414240F0": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x00000001414240F0"
+]
+},
+"RepeatedPtrField_141424270": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x0000000141424270"
+]
+},
+"RepeatedPtrField_14151CC60": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x000000014151CC60"
 ]
 },
 "RepeatedPtrField_141523C30": {
@@ -179417,6 +180375,20 @@
 "0x0000000140C34390"
 ]
 },
+"Shared_140CBB970": {
+"pControl": [
+8,
+8,
+"Control_140CBB970* pControl;",
+"0x0000000140CBB970"
+],
+"pObject": [
+0,
+8,
+"Payload_140CBB970* pObject;",
+"0x0000000140CBB970"
+]
+},
 "Shared_140D641B0": {
 "n28": [
 40,
@@ -183695,6 +184667,14 @@
 16,
 "Array_140C73170 tItems;",
 "0x0000000140C73170"
+]
+},
+"Source_140CBB970": {
+"nMode": [
+364,
+4,
+"int nMode;",
+"0x0000000140CBB970"
 ]
 },
 "Source_140CD5290": {
@@ -215771,6 +216751,14 @@
 "0x0000000141066B30"
 ]
 },
+"Vec3_1408D8650": {
+"a": [
+0,
+12,
+"float a[3];",
+"0x00000001408D8650"
+]
+},
 "Vec3_140F14380": {
 "z": [
 8,
@@ -215939,6 +216927,14 @@
 4,
 "float z;",
 "0x0000000140854F20"
+]
+},
+"Vector3_140932EE0": {
+"aValues": [
+0,
+12,
+"float aValues[3];",
+"0x0000000140932EE0"
 ]
 },
 "Vector3_140E13B60": {
