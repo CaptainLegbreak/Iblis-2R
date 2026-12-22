@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:16:36Z",
+  "released": "2026-12-22 19:31:33Z",
+  "reason": "logic complete; the original re-tests nSkill>=0 && nHandler>0 after the call to 0x1401453B0, ours merges the checks (separate statements and an inline tried). GetStat must be forceinline; the dead check is type 1 mode 12 / type 0 mode 17 only.",
+  "compiles": 8,
+  "distance": 1014,
+  "last_problem": "sub_00000001401CF010: ours is 558 bytes, the original is 572",
+  "best": true
+ }
+]
