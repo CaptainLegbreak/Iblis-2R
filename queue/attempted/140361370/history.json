@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:26:46Z",
+  "released": "2026-12-22 13:38:20Z",
+  "reason": "Five bytes differ, all the home slot of rbx: ours saves rbx at [rsp+10h] and keeps slot 1 for the bool that IsNew's two exits meet in, the original saves rbx at [rsp+8] and leaves slot 2 unused (rsi in slot 3 in both). Everything else is equal. IsNew has to return bool with two returns (an int or one && expression drops the slot and the shr/and pair). Tried: bit-fields, out parameter, struct result, named local, GetLevel helper, forceinline, int/unsigned char returns.",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "sub_0000000140361370: ours is 425 bytes, the original is 418",
+  "best": true
+ }
+]
