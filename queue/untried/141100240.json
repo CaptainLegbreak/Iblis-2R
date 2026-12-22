@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 12:05:48Z",
+  "reason": "Inline small-buffer callback built on the stack (vtbl 0x14171B3A8 at +0, member/lambda invoker 0x1410FF830 at +8, then a 16-byte capture {uninitialized 8 bytes, this} copied with movups from a temp), passed to 0x141141ED0(this+0x30, this+0x80+0x30, bAllZero, &cb) when the Steam context (0x141F40E20 "
+ }
+]
