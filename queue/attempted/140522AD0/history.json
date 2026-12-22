@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:58:28Z",
+  "released": "2026-12-22 10:04:52Z",
+  "reason": "268 vs 297 (after dropped-arg removal). Real signature is Point(Point packed in rcx, float scale in xmm1) returning the packed point, not the registry's (View*, float). Logic is complete; left: the original builds the screen-size pair in memory (qword zeroed at rcx home, then 640/480 or 800/600 dword stores, then a qword load + shr) and keeps the point in rbx with shr 32; ours keeps both in registers. Also has an explicit case -1 assert.",
+  "compiles": 4,
+  "distance": 1022,
+  "last_problem": "sub_0000000140522AD0: ours is 275 bytes, the original is 297",
+  "best": true
+ }
+]
