@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 18:46:11Z",
+  "reason": "2r-c9q2: looked only; entt-style component replace (0xB0-byte copy with a counted pointer, sparse-set swap-remove with 0x1000-entry pages, signal loop, tail call through the storage vtable)"
+ }
+]
