@@ -1,47 +1,67 @@
-extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
-extern "C" long _InterlockedDecrement(long volatile* Addend);
-#pragma intrinsic(_InterlockedCompareExchange)
-#pragma intrinsic(_InterlockedDecrement)
+#include <atomic>
 
-// A shared_ptr control block: uses at 8, weak references at 0xC.
+struct Target_14133F590;
+
+// The shared pointer's control block.
 struct RefCount_14133F590
 {
-    virtual void Unknown00();
-    virtual void Unknown08();
+    virtual void Slot0();
+    virtual void Slot1();
     virtual void Destroy();
     virtual void DeleteThis();
+    std::atomic<int> nUses;     // 0x08
+    std::atomic<int> nWeaks;    // 0x0C
 
-    volatile long nUses;            // 0x08
-    volatile long nWeaks;           // 0x0C
-
-    bool IncrementIfNonZero()
+    bool Lock()
     {
-        long nCount;
+        int nCount;
         do
         {
-            nCount = nUses;
+            nCount = nUses.load();
             if (nCount == 0)
                 return false;
-        } while (_InterlockedCompareExchange(&nUses, nCount + 1, nCount) != nCount);
+        } while (!nUses.compare_exchange_strong(nCount, nCount + 1));
         return true;
     }
-
-    void DecrementWeak()
-    {
-        if (_InterlockedDecrement(&nWeaks) == 0)
-            DeleteThis();
-    }
-
     void Release()
     {
-        if (_InterlockedDecrement(&nUses) == 0)
+        if (nUses.fetch_sub(1) == 1)
         {
             Destroy();
-            DecrementWeak();
+            if (nWeaks.fetch_sub(1) - 1 == 0)
+                DeleteThis();
         }
     }
 };
 
+struct WeakPtr_14133F590
+{
+    Target_14133F590* pObject;                  // 0x00
+    RefCount_14133F590* pRep;       // 0x08
+};
+struct StrongPtr_14133F590
+{
+    Target_14133F590* pObject = nullptr;
+    RefCount_14133F590* pRep = nullptr;
+
+    StrongPtr_14133F590(const WeakPtr_14133F590& tWeak)
+    {
+        pRep = tWeak.pRep;
+        if (pRep)
+        {
+            if (pRep->Lock())
+                pObject = tWeak.pObject;
+            else
+                pRep = nullptr;
+        }
+    }
+
+    ~StrongPtr_14133F590()
+    {
+        if (pRep)
+            pRep->Release();
+    }
+};
 struct Target_14133F590
 {
     virtual void Unknown00();
@@ -85,8 +105,7 @@ public:
     char pad000[0x1E8];             // 0x000
     Handler_14133F590* pHandler;    // 0x1E8
     char pad1F0[0x258 - 0x1F0];
-    Target_14133F590* pTarget;      // 0x258  weak pointer
-    RefCount_14133F590* pShared;    // 0x260
+    WeakPtr_14133F590 tTarget;      // 0x258
 
     bool sub_000000014133F590(void* pArg, int nValue);
 };
@@ -95,15 +114,9 @@ public:
 // 0x000000014133F590
 bool Owner_14133F590::sub_000000014133F590(void* pArg, int nValue)
 {
-    RefCount_14133F590* pRep = pShared;
-    if (pRep && !pRep->IncrementIfNonZero())
-        pRep = nullptr;
-    bool bResult;
-    if (pRep && pTarget)
-        bResult = pTarget->Check();
-    else
-        bResult = nValue ? pHandler->HandleWith(pArg, Request_14133F590(nValue)) : pHandler->Handle(pArg);
-    if (pRep)
-        pRep->Release();
-    return bResult;
+    StrongPtr_14133F590 tLocked(tTarget);
+    if (tLocked.pObject)
+        return tLocked.pObject->Check();
+    Handler_14133F590* pSink = pHandler;
+    return nValue ? pSink->HandleWith(pArg, Request_14133F590(nValue)) : pSink->Handle(pArg);
 }
