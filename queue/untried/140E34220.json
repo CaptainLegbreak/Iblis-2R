@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 04:05:13Z",
+  "reason": "codec table builder (21 x 16-bit cumulative entries at +0x8A filling 64-bit words, then bsr-normalised entries using the table g_1417AD750 up to the count at +0xE4): looks like a range-coder/LZ decoder setup; needs the library identified. Not attempted."
+ }
+]
