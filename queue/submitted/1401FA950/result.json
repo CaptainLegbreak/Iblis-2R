@@ -1,0 +1,72 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401FA950",
+ "target": "sub_00000001401FA950",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables, GetVersion, StateBits, CheckState, EnableState, GetUsedSkill"
+ ],
+ "functions_verified": [
+  "0x00000001401FA950"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1ef",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x215",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x23b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x261",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "588695e391f40e8e0eb108e1f3e6e0680c91ef82047df99abecabab165bc75b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:34:00",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 15:02:22",
+   "released": "2026-12-19 15:10:09",
+   "reason": "CompleteprimaryClientStart52+realStatehelpers611B:617\u2192606normalized,notisolated5B (homes/pushes,MEMTEST/rawmask,typedefault/versionCFG). Sevenboundedactualsource probes inclinertMasks/Versionjoin; all4asserts/currentclock40/flags preserved. No fakeuses/flags/checkchanges.",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "sub_00000001401FA950: ours is 634 bytes, the original is 611",
+   "best": true
+  }
+ ]
+}
