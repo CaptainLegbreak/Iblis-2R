@@ -417,15 +417,70 @@ def _ident(decl):
 INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"')
 
 
-# 'MessageSizeNoVirtual<Foo>(': an explicit specialization on one class
-SPECIALIZATION = re.compile(r'(\w+)<(\w+)>\s*\(')
+MARK_INSTANCE = re.compile(r'^\s*//\s*(0x[0-9A-Fa-f]{16})\s+instance:(.+?)\s*$')
+
+# 'MessageSizeNoVirtual<Foo>(', 'allow_cast<const Foo*>(' or 'meta_node<void>::resolve(': an explicit specialization
+SPECIALIZATION = re.compile(r'(\w+)<([^<>]+)>(::\w+)?\s*\(')
+
+
+def specialization(line):
+    """'Name<Arg>' or 'Class<Arg>::Name' for a declaration of an explicit specialization, spelled as mangled_spec()
+    spells the compiler's symbol; None for anything else."""
+    m = SPECIALIZATION.search(line)
+    if not m:
+        return None
+    a = re.sub(r'\s+', ' ', m.group(2).strip())
+    a = re.sub(r'\b(struct|class|enum) ', '', a)
+    a = re.sub(r'\s*([*&])\s*', r'\1', a)
+    a = re.sub(r'^((?:unsigned )?\w+) const\b', r'const \1', a)
+    return '%s<%s>%s' % (m.group(1), a, m.group(3) or '')
+
+
+_MANGLED_BASIC = {'X': 'void', 'H': 'int', 'I': 'unsigned int', '_J': '__int64', '_K': 'unsigned __int64', '_N': 'bool', 'D': 'char',
+                  'E': 'unsigned char', 'F': 'short', 'G': 'unsigned short', 'M': 'float', 'N': 'double'}
+
+
+def _mangled_type(s):
+    """(C++ spelling, rest) of a type in a decorated name: basic types, classes, enums, and pointers, references and
+    const over them. None for anything else."""
+    for code, qual in (('$$CB', 'const '), ('$$CA', '')):
+        if s.startswith(code):
+            r = _mangled_type(s[len(code):])
+            return r and (qual + r[0], r[1])
+    m = re.match(r'(PE|QE|AE|\$\$QE)([AB])', s)
+    if m:
+        r = _mangled_type(s[m.end():])
+        return r and (('const ' if m.group(2) == 'B' else '') + r[0] + {'PE': '*', 'QE': '*const', 'AE': '&', '$$QE': '&&'}[m.group(1)], r[1])
+    m = re.match(r'(?:[TUV]|W4)(\w+)@@', s)
+    if m:
+        return m.group(1), s[m.end():]
+    for n in (2, 1):
+        if s[:n] in _MANGLED_BASIC:
+            return _MANGLED_BASIC[s[:n]], s[n:]
+    return None
+
+
+def mangled_spec(raw, qualified=False):
+    """specialization()'s spelling of a decorated name with one template argument, or None. qualified: with its class or
+    namespace in front, as an instance marker writes it."""
+    m = re.match(r'\?\?\$(\w+)@', raw)
+    r = _mangled_type(raw[m.end():]) if m else None
+    if r and r[1].startswith('@'):
+        owner = re.match(r'@(\w+)@', r[1])
+        return ('%s::' % owner.group(1) if qualified and owner else '') + '%s<%s>' % (m.group(1), r[0])
+    m = re.match(r'\?(\w+)@\?\$(\w+)@', raw)
+    r = _mangled_type(raw[m.end():]) if m else None
+    if r and r[1].startswith('@'):
+        return '%s<%s>::%s' % (m.group(2), r[0], m.group(1))
+    return None
 
 
 def markers(src_path, _seen=None):
     """(definitions, references): name -> address, following #include "..." into Source/Include and the file's folder.
     A '// 0xVA' line alone marks the next definition; a trailing '// 0xVA' marks a declaration of a callee/global.
     '// 0xVA thunk vcall:<Class>' or '// 0xVA thunk adjustor:<Class::Method>' marks a compiler-made thunk;
-    '// 0xVA thunk vdtor:<Class>' a compiler-made scalar deleting destructor (??_G)."""
+    '// 0xVA thunk vdtor:<Class>' a compiler-made scalar deleting destructor (??_G);
+    '// 0xVA instance:any::basic_vtable<void>' the address of a template instance a header makes itself."""
     _seen = _seen if _seen is not None else set()
     _seen.add(os.path.abspath(src_path))
     lines = open(src_path, errors='replace').read().splitlines()
@@ -446,6 +501,10 @@ def markers(src_path, _seen=None):
         if m:
             defs['thunk:%s:%s' % (m.group(2), m.group(3))] = int(m.group(1), 16)
             continue
+        m = MARK_INSTANCE.match(line)
+        if m:
+            refs['QUAL:spec:' + m.group(2).replace(' *', '*')] = int(m.group(1), 16)
+            continue
         m = MARK_DEF.match(line)
         if m:
             for nxt in lines[i + 1:i + 6]:
@@ -460,10 +519,10 @@ def markers(src_path, _seen=None):
             name = _ident(line)
             if name:
                 refs[name] = int(m.group(1), 16)
-                spec = SPECIALIZATION.search(line.split('//')[0])
+                spec = specialization(line.split('//')[0])
                 if spec:
                     # also under its argument, so two explicit specializations of one template keep their own markers
-                    refs['QUAL:spec:%s<%s>' % (spec.group(1), spec.group(2))] = int(m.group(1), 16)
+                    refs['QUAL:spec:' + spec] = int(m.group(1), 16)
                 scope = _scope_at(lines, i)
                 if scope and '::' not in name:
                     # also under its full name, so two classes' members of one name keep their own markers

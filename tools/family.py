@@ -154,13 +154,17 @@ def port(va, twin, text, img):
     return text
 
 
-def judge(va, text, rounds=8):
-    """(status, text, first lines): compares, and applies what the judge says outright about a marker or a name."""
+def judge(va, text, rounds=10, compare=None):
+    """(status, text, first lines): compares, and applies what the judge says outright about a marker or a name.
+    compare(va, path) -> match.py's output lines, for a caller that keeps the judge in its own process."""
     d = os.path.join(WORK, short(va))
     os.makedirs(d, exist_ok=True)
     for _ in range(rounds):
         open(os.path.join(d, 'candidate.cpp'), 'w').write(text)
-        r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'match.py'), va, '--scratch'], capture_output=True, text=True)
+        if compare:
+            r = subprocess.CompletedProcess([], 0, compare(va, os.path.join(d, 'candidate.cpp')), '')
+        else:
+            r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'tools', 'match.py'), va, '--scratch'], capture_output=True, text=True)
         L = [x for x in r.stdout.splitlines() if x.strip() and not x.startswith('(scratch')] or ['? ' + r.stderr[-200:]]
         st = L[0].strip()
         if st == 'DIFF':

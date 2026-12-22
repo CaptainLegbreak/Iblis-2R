@@ -62,9 +62,9 @@ class Comparer:
         if '@@' in raw and len(raw.split('@@', 1)[1]) >= 2 and raw.split('@@', 1)[1][0] in 'WOG':
             return self.known.get(raw)
         base = undecorate_base(raw)
-        spec = re.match(r'\?\?\$(\w+)@[VU](\w+)@@@', raw)
-        if spec and 'QUAL:spec:%s<%s>' % spec.groups() in self.refs:
-            return self.refs['QUAL:spec:%s<%s>' % spec.groups()]   # an explicit specialization: exactly this one
+        for spec in (mangled_spec(raw, True), mangled_spec(raw)):
+            if spec and 'QUAL:spec:' + spec in self.refs:
+                return self.refs['QUAL:spec:' + spec]   # an explicit specialization: exactly this one
         if 'QUAL:' + base in self.refs:
             return self.refs['QUAL:' + base]     # a member marked inside its class: exactly this one
         for table in (self.defs, self.refs):
@@ -420,8 +420,8 @@ def run(va, src, img, log=True):
         if len(tsym) > 1:
             # several explicit specializations of one template: the one the marked definition names
             m = re.search(r'^\s*//\s*0x0*%X\s*$\n([^{;]*)' % int(va, 16), open(src, encoding='utf-8').read(), re.M | re.I)
-            spec = SPECIALIZATION.search(m.group(1)) if m else None
-            named = [t for t in tsym if spec and re.match(r'\?\?\$%s@[VU]%s@@@' % spec.groups(), t['name'])]
+            spec = specialization(m.group(1)) if m else None
+            named = [t for t in tsym if spec and mangled_spec(t['name']) == spec]
             tsym = named if len(named) == 1 else tsym
     if not tsym:
         return dict(status='REJECTED', problems=['%s is not defined in the object (inlined away? make it non-static)' % target])

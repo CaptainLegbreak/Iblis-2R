@@ -226,6 +226,8 @@ def declarations(src_path):
         m = MARK_TRAIL.search(line)
         if not m or not line.split('//')[0].strip():
             continue
+        if re.match(r'template\s*<\s*>', line):
+            continue        # an instance of a published template: the library names it, and match.py checks its address
         nxt = lines[i + 1] if i + 1 < len(lines) else ''
         d = DIFFERS.search(line.split(m.group(0))[-1]) or DIFFERS.search(nxt)
         member = line.startswith((' ', '\t'))

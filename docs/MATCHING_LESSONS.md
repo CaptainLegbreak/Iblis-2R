@@ -1540,3 +1540,14 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
 - **The STL as shipped.** `<vector>` and `<algorithm>` may be included, and code that uses them matches when it is written
   as published: `aCalls.erase(std::remove(...), aCalls.end())` was EnTT's `sink::disconnect` at the first try
   (0x1401B1870), where hand-written loops were 3 bytes off.
+
+## EnTT 3.6 as published (chat 2r-9zy1, 2026-12-21)
+
+- `Source/Include/entt/` is EnTT 3.6.0 (MIT), the version D2R's asserts name (`package_cache\entt\3.6.0.2`). Include
+  `"entt/entt.hpp"` in a `std:c++17` unit and instantiate the library's own template: 0x140551140, `internal::invoke` of a
+  function with four arguments, is one line. D2R's differences are marked `D2R:` in the headers.
+- Name the instances a unit only refers to with a declaration of the specialization and a trailing marker:
+  `template<> bool entt::meta_any::allow_cast<Foo*>();   // 0x...`. Where a header makes the instance itself, a line
+  `// 0x... instance:meta_any::basic_vtable<void>` does the same.
+- An argument's kind shows in the order the call sets its arguments up: a small class passed by value (even one that fits a
+  register) is set up before the ones that go through a pointer; an enum or a plain pointer after them.
