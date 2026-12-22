@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014134A150",
+ "target": "sub_000000014134A150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey"
+ ],
+ "functions_verified": [
+  "0x000000014134A150"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "12f76d34a80ada11b74d60310db3a9c14ddccd1513376d5975fe4f7d9e81bef9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:41:04",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fupq",
+   "contributor": "claude",
+   "claimed": "2026-12-21 00:01:13",
+   "released": "2026-12-21 00:03:59",
+   "reason": "fresh 93847 medium-confidence port compiled but differs (LTCG inlined lambdas/asserts/profiler scope, larger size); not matched in scan",
+   "compiles": 1,
+   "distance": 1044,
+   "last_problem": "sub_000000014134A150_Rehash: ours is 527 bytes, the original is 483",
+   "best": true
+  }
+ ]
+}
