@@ -31,5 +31,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001408523E0: ours is 886 bytes, the original is 885",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:40:53Z",
+  "released": "2026-12-22 22:33:07Z",
+  "reason": "Lower-casing solved (if (cLower == backslash) cLower = '/'; *p = cLower;), and the count read once per test through a volatile. Left: rcx homed by the first instruction (writing the parameter to itself gives the slot but later), rax/rcx swapped in the chain move, the order of the two global loads at the loop's end.",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_00000001408523E0: ours is 906 bytes, the original is 885"
  }
 ]
