@@ -1749,6 +1749,26 @@
    "sites": 6,
    "manual": true,
    "evidence": "verifier check 2026-12-22: none of the 6 call sites sets rcx for the call, no tail calls or address-taken uses; the verified definition declares the first parameter as unused and the body never reads rcx before writing it; user's standing yes"
+  },
+  "0x00000001414FBBF0": {
+   "name": "",
+   "dropped": [
+    4,
+    5,
+    6
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: the one call site (0x1414E37D3) stores nothing in the three stack slots, no tail calls or address-taken uses, and the callee never reads them: the empty predicate and two iterator tags of the library's std::equal over two trees; no verified definition yet; user's standing yes"
+  },
+  "0x0000000140398F00": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets rcx (it still holds what the call before left), no tail calls or address-taken uses; the callee never reads rcx; no verified definition yet; user's standing yes"
   }
  }
 }
