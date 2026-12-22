@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014068EF40",
+ "target": "sub_000000014068EF40",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014068EF40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "126c09c9344d9ec283fbcb05478c303e79f3a37bb4d91f87397c31d8e33ee504",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:50:19",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:47:39Z",
+   "released": "2026-12-22 06:00:51Z",
+   "reason": "Sibling of 14068EE90 for \"GlobalData\" (type 65B830, field +0xD0?): same source shape and the same stop. Find-or-create the named child (68FC60 / 68EFF0, added via 2CA6E0 to the list at +0x88) and keep it in +0xD0 if its type chain (vfunc 0x58, parent +0x10) reaches the type function, else null. Best 179 vs 176: ours keeps 'mov rbx,rax' after the create and puts the new-child local in rdx's home (0x38) with rbx saved at +8; the image keeps the local in rcx's home (0x30), saves rbx at +0x10, and on a failed create jumps straight to the null store. Tried ternary/cmov, cast helper, early return, a named copy of this.",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_000000014068EF40: ours is 179 bytes, the original is 176",
+   "best": true
+  }
+ ]
+}
