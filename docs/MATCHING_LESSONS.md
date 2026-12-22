@@ -3068,3 +3068,24 @@ From the regex/address/certificate helpers (0x1403235E0, 0x140323950, 0x14143C4B
   { if (x out) return 0; } return 1;` (0x140284760, a unit next to a rectangle).
 - 2026-12-22 (chat 2r-9ydx), for build/ltcg_dropped_args.json: 0x0000000140B69270, arguments 1 and 3 (rdx and r9): none of its call sites sets them (0x140B73E70, 0x140B73EB0, 0x140B5CDE0, 0x140B74200, 0x140B74470, 0x140B5E4B0, 0x140B73C40, 0x140B682A0); the callee clears rdx at +0x30 and writes r9 at +0x56 before any read. Makes 0x140B5CDE0 EQUAL (source in queue/attempted). Two values that seem to be passed on untouched can be such leftovers: when a register pair will not come out, count the uses without them.
 - 2026-12-22 (chat 2r-9ydx): the entry for 0x0000000140B69270 (arguments 1 and 3) also makes 0x140B74200 and 0x140B74470 EQUAL (sources in queue/attempted).
+
+## How to tell a C++17 unit, and noalias around an array (2026-12-22, chat 2r-cl12)
+
+- **An allocator call shows the language version.** With two arguments, `sub_0000000140BB4BD0()->Allocate(n + 1, 16)` compiles to
+  `mov rcx,rax; lea rdx,..; mov r8d,16; mov rax,[rax]; call [rax+8]` under `// iblis: std:c++17` (the object comes first) and to
+  `lea rdx,..; mov r8d,16; mov rcx,rax; mov r9,[rax]; call [r9+8]` without it. Of the verified functions that hold the first
+  form 123 of 123 have the flag, of those with the second 0 of 20. Where the flag is needed and the arguments still run
+  right to left, the source named one of them in a local first (0x14143F660).
+- **A local array read in registers before a call, on both paths of a test** (`mov rbx,[count]; test rbx,rbx; je ..; mov rsi,[data];
+  mov rcx,rdi; call`): the link knew which calls touch the array. `__declspec(noalias)` on every callee around it, with
+  the destructor reading the data pointer once into a local, gives the original's flow (0x141127A40). The same for a value kept in a
+  register next to the local whose address was passed (0x1413ABC80).
+- **Two 8-byte loads narrowed to `mov eax,[..]; sub eax,ecx`** where the original subtracts 64 bits and stores 32: keep the size and
+  the pointer in a small struct and set its members one by one (0x14143A750).
+- **`cmp r15,rax; jne; cmp r14,[rsp+x]` on a 16-byte value just stored with movups** is `memcmp(&a, &b, 16) == 0`, not two compares.
+- **A copy of a 40-byte time struct of which 32 bytes are used** still needs all ten ints in the struct: the frame shows it (0x1407C1C90).
+
+- 2026-12-22 (chat 2r-cl12), for build/ltcg_dropped_args.json: 0x000000014143E820, argument 0 (rcx): the callee never reads rcx before
+  writing it, and its call site in 0x14143E4C0 sets only r8d and rdx.
+- 2026-12-22 (chat 2r-cl12), for build/ltcg_dropped_args.json: 0x0000000141148CC0, argument 0 (rcx): the callee loads its map from the global
+  0x141F66210 and never reads rcx; its second call site in 0x141148B70 sets only rdx.
