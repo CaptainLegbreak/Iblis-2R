@@ -176,9 +176,11 @@ struct ActionData_140D02310;
 struct Action_1401DC750;
 struct Action_1401F6AC0;
 struct ActualStaticRoomView;
+struct AdapterInfo_140A60B60;
 struct AdapterInfo_140C99EB0;
 struct Adapter_1409CCC30;
 struct Adapter_140A1B320;
+struct Adapter_140A60B60;
 struct Adapter_140B2F040;
 struct AddressList_14116FA10;
 struct Address_141346120;
@@ -4170,6 +4172,7 @@ struct Component_140706BE0;
 struct Component_1407097E0;
 struct Component_14070B510;
 struct Component_14070BAA0;
+struct Component_14070DA10;
 struct Component_14070E0C0;
 struct Component_14070E240_;
 struct Component_14082A9B0;
@@ -7710,6 +7713,7 @@ struct Extent_140A39140;
 struct Extent_140FDF170;
 struct Extent_14104E930;
 struct Extent_1410C3C80;
+struct ExtraData_1401D3E70;
 struct Extra_1406776D0;
 struct Extra_140A20740;
 struct Extra_140A35960;
@@ -8301,6 +8305,7 @@ struct Functor_1410EE5D0;
 struct Functor_141325D60;
 struct Functor_141325E30;
 struct Functor_1413260A0;
+struct G;
 struct GUID;
 struct Game;
 struct GameClock;
@@ -9376,6 +9381,7 @@ struct ID3D12Fence;
 struct ID3D12GraphicsCommandList;
 struct ID3D12GraphicsCommandList4_140A35400;
 struct ID3D12PipelineState;
+struct IDXGIAdapter;
 struct IDXGIFactory1;
 struct IDeletable_140C6F050;
 struct IDevice140A34900;
@@ -9995,6 +10001,7 @@ struct InventoryPtr_14037AD50;
 struct InventoryRecord;
 struct InventoryRef_14037AD50;
 struct Inventory_14016CB00;
+struct Inventory_1401D3E70;
 struct Inventory_1401DC750;
 struct Inventory_1401F4BA0;
 struct Inventory_140226130;
@@ -10050,6 +10057,7 @@ struct ItemData_1400FEA50;
 struct ItemData_14016A360;
 struct ItemData_14016B530;
 struct ItemData_1401D3670;
+struct ItemData_1401D3E70;
 struct ItemData_1401DC750;
 struct ItemData_1401EC440;
 struct ItemData_14026DD80;
@@ -10604,11 +10612,13 @@ struct JpegDecoder_140BF1A40;
 struct JsonIterator;
 struct JsonIterator_1400EDAF0;
 struct JsonIterator_140544CF0;
+struct JsonIterator_14070DA10;
 struct JsonIterator_1408759D0;
 struct JsonLoad6730;
 struct JsonMember;
 struct JsonMember_140544CF0;
 struct JsonMember_1407097E0;
+struct JsonMember_14070DA10;
 struct JsonMember_1408759D0;
 struct JsonObject;
 struct JsonRef;
@@ -18409,6 +18419,7 @@ struct Path_14045D7F0;
 struct Path_140473240;
 struct Path_1404B7DA0;
 struct Path_140950B20;
+struct Paths_14070DA10;
 struct Payload;
 struct PayloadBase_140CBB970;
 struct PayloadInfo_14008D6F0;
@@ -23171,6 +23182,7 @@ struct SpawnPoint;
 struct Spec_1403EF500;
 struct Spec_140BC5040;
 struct Spec_140BC5440;
+struct Speech_140173280;
 struct SpeedChannel_140D99460;
 struct Spend_1400FE6F0;
 struct Spends_1400FE6F0;
@@ -24395,6 +24407,7 @@ struct String_1406C7F60;
 struct String_1406CC730;
 struct String_1406FC850;
 struct String_1407097E0;
+struct String_14070DA10;
 struct String_140713C40;
 struct String_14074CA20;
 struct String_1407B9370;
@@ -30204,6 +30217,12 @@ struct ActualStaticRoomView
     D2ActiveRoomStrc*room;                           // +0x00  0x000000014032ED00
 };
 
+struct AdapterInfo_140A60B60
+{
+    char _unk0x00[0x78];
+    unsigned char nCategory;                         // +0x78  0x0000000140A60B60
+};
+
 struct AdapterInfo_140C99EB0
 {
     const char* szName;                              // +0x00  0x0000000140C99EB0
@@ -30223,6 +30242,12 @@ struct Adapter_140A1B320
     char _unk0x00[0x130];
     Display_140A1B320** ppDisplays;                  // +0x130  0x0000000140A1B320
     unsigned long long nDisplays;                    // +0x138  0x0000000140A1B320
+};
+
+struct Adapter_140A60B60
+{
+    char _unk0x00[0x10];
+    IDXGIAdapter* pAdapter;                          // +0x10  0x0000000140A60B60
 };
 
 struct Adapter_140B2F040
@@ -58274,6 +58299,17 @@ struct Component_14070BAA0
     Vec3_14070BAA0 tSecondExtent;                    // +0x48  0x000000014070BAA0
 };
 
+struct Paths_14070DA10
+{
+    char _unk0x00[0x8];
+    unsigned long long nSize;                        // +0x08  0x000000014070DA10
+};
+
+struct Component_14070DA10
+{
+    Paths_14070DA10 tFiles;                          // +0x00  0x000000014070DA10
+};
+
 struct Component_14070E0C0
 {
     char _unk0x00[0x70];
@@ -81506,6 +81542,12 @@ struct Extent_1410C3C80
     int nDepth;                                      // +0x08  0x00000001410C3C80
 };
 
+struct ExtraData_1401D3E70
+{
+    char _unk0x00[0x10];
+    Unit* pNextItem;                                 // +0x10  0x00000001401D3E70
+};
+
 struct Extra_140A20740
 {
     char _unk0x00[0x1];
@@ -84906,6 +84948,15 @@ struct Functor_1413260A0
 {
     char _unk0x00[0x8];
     void* pObject;                                   // +0x08  0x00000001413260A0
+};
+
+struct G
+{
+    char _unk0x00[0x8];
+    Speech_140173280* pSpeeches;                     // +0x08  0x0000000140173280
+    int nSpeeches;                                   // +0x10  0x0000000140173280
+    int id;                                          // +0x14  0x0000000140173280
+    bool bRead;                                      // +0x18  0x0000000140173280
 };
 
 struct GUID
@@ -93786,6 +93837,13 @@ struct Inventory_14016CB00
     Member_14016CB00* pMembers;                      // +0x68  0x000000014016CB00
 };
 
+struct Inventory_1401D3E70
+{
+    unsigned int dwMagic;                            // +0x00  0x00000001401D3E70
+    char _unk0x04[0xC];
+    Unit* pFirstItem;                                // +0x10  0x00000001401D3E70
+};
+
 struct Inventory_1401DC750
 {
     char _unk0x00[0x5C4];
@@ -94235,6 +94293,12 @@ struct ItemData_1401D3670
     int nItemLevel;                                  // +0x38  0x00000001401D3670
     char _unk0x3C[0x4];
     unsigned short wFormat;                          // +0x40  0x00000001401D3670
+};
+
+struct ItemData_1401D3E70
+{
+    char _unk0x00[0xA0];
+    ExtraData_1401D3E70 tExtraData;                  // +0xA0  0x00000001401D3E70
 };
 
 struct ItemData_1401DC750
@@ -97687,6 +97751,11 @@ struct JsonIterator_140544CF0
     const JsonMember_140544CF0* pMember;             // +0x00  0x0000000140544CF0
 };
 
+struct JsonIterator_14070DA10
+{
+    const JsonMember_14070DA10* pMember;             // +0x00  0x000000014070DA10
+};
+
 struct JsonIterator_1408759D0
 {
     const JsonMember_1408759D0* pMember;             // +0x00  0x00000001408759D0
@@ -97726,6 +97795,12 @@ struct JsonMember_1407097E0
 {
     char _unk0x00[0x10];
     JsonValue_1406E5560 value;                       // +0x10  0x00000001407097E0
+};
+
+struct JsonMember_14070DA10
+{
+    char _unk0x00[0x10];
+    JsonValue_1406E5560 value;                       // +0x10  0x000000014070DA10
 };
 
 struct JsonMember_1408759D0
@@ -184691,6 +184766,11 @@ struct Spec_140BC5440
     bool b34;                                        // +0x34  0x0000000140BC5440
 };
 
+struct Speech_140173280
+{
+    unsigned short nId;                              // +0x00  0x0000000140173280
+};
+
 struct SpeedChannel_140D99460
 {
     char _unk0x00[0x6C];
@@ -192632,6 +192712,12 @@ struct String_14068B8C0
 {
     char* pData;                                     // +0x00  0x000000014068B8C0
     unsigned long long nSize;                        // +0x08  0x000000014068B8C0
+};
+
+struct String_14070DA10
+{
+    char _unk0x00[0x8];
+    unsigned long long nSize;                        // +0x08  0x000000014070DA10
 };
 
 struct String_140713C40

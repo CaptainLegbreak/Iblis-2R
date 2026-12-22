@@ -217,6 +217,14 @@
 "0x000000014032ED00"
 ]
 },
+"AdapterInfo_140A60B60": {
+"nCategory": [
+120,
+1,
+"unsigned char nCategory;",
+"0x0000000140A60B60"
+]
+},
 "AdapterInfo_140C99EB0": {
 "nDevice": [
 18,
@@ -263,6 +271,14 @@
 8,
 "Display_140A1B320** ppDisplays;",
 "0x0000000140A1B320"
+]
+},
+"Adapter_140A60B60": {
+"pAdapter": [
+16,
+8,
+"IDXGIAdapter* pAdapter;",
+"0x0000000140A60B60"
 ]
 },
 "Adapter_140B2F040": {
@@ -51375,6 +51391,14 @@
 "0x000000014070BAA0"
 ]
 },
+"Component_14070DA10": {
+"tFiles": [
+0,
+2968,
+"Paths_14070DA10 tFiles;",
+"0x000000014070DA10"
+]
+},
 "Component_14070E0C0": {
 "fMax": [
 116,
@@ -97801,6 +97825,14 @@
 "0x00000001410C3C80"
 ]
 },
+"ExtraData_1401D3E70": {
+"pNextItem": [
+16,
+8,
+"Unit* pNextItem;",
+"0x00000001401D3E70"
+]
+},
 "Extra_140A20740": {
 "nLayout": [
 1,
@@ -103963,6 +103995,32 @@
 8,
 "void* pObject;",
 "0x00000001413260A0"
+]
+},
+"G": {
+"bRead": [
+24,
+1,
+"bool bRead;",
+"0x0000000140173280"
+],
+"id": [
+20,
+4,
+"int id;",
+"0x0000000140173280"
+],
+"nSpeeches": [
+16,
+4,
+"int nSpeeches;",
+"0x0000000140173280"
+],
+"pSpeeches": [
+8,
+8,
+"Speech_140173280* pSpeeches;",
+"0x0000000140173280"
 ]
 },
 "GUID": {
@@ -123031,6 +123089,20 @@
 "0x000000014016CB00"
 ]
 },
+"Inventory_1401D3E70": {
+"dwMagic": [
+0,
+4,
+"unsigned int dwMagic;",
+"0x00000001401D3E70"
+],
+"pFirstItem": [
+16,
+8,
+"Unit* pFirstItem;",
+"0x00000001401D3E70"
+]
+},
 "Inventory_1401DC750": {
 "nUnitId": [
 1476,
@@ -123615,6 +123687,14 @@
 2,
 "unsigned short wFormat;",
 "0x00000001401D3670"
+]
+},
+"ItemData_1401D3E70": {
+"tExtraData": [
+160,
+24,
+"ExtraData_1401D3E70 tExtraData;",
+"0x00000001401D3E70"
 ]
 },
 "ItemData_1401DC750": {
@@ -130623,6 +130703,14 @@
 "0x0000000140544CF0"
 ]
 },
+"JsonIterator_14070DA10": {
+"pMember": [
+0,
+8,
+"const JsonMember_14070DA10* pMember;",
+"0x000000014070DA10"
+]
+},
 "JsonIterator_1408759D0": {
 "pMember": [
 0,
@@ -130661,6 +130749,14 @@
 16,
 "JsonValue_1406E5560 value;",
 "0x00000001407097E0"
+]
+},
+"JsonMember_14070DA10": {
+"value": [
+16,
+16,
+"JsonValue_1406E5560 value;",
+"0x000000014070DA10"
 ]
 },
 "JsonMember_1408759D0": {
@@ -261071,6 +261167,14 @@
 "0x0000000140950B20"
 ]
 },
+"Paths_14070DA10": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x000000014070DA10"
+]
+},
 "PayloadBase_140CBB970": {
 "nMode": [
 8,
@@ -320399,6 +320503,14 @@
 "0x0000000140BC5440"
 ]
 },
+"Speech_140173280": {
+"nId": [
+0,
+2,
+"unsigned short nId;",
+"0x0000000140173280"
+]
+},
 "SpeedChannel_140D99460": {
 "fMaxSpeed": [
 108,
@@ -339121,6 +339233,14 @@
 8,
 "unsigned long long nSize;",
 "0x00000001407097E0"
+]
+},
+"String_14070DA10": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x000000014070DA10"
 ]
 },
 "String_140713C40": {
