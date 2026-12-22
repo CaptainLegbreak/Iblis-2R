@@ -57,7 +57,7 @@ struct Map_14061BAD0
 };
 
 struct Object_140616010;
-void sub_0000000140616180(Object_140616010* pThis);   // 0x0000000140616180
+void sub_0000000140616180(void* pThis);   // 0x0000000140616180
 void sub_000000014061AE90(Object_140616010* pThis);   // 0x000000014061AE90
 
 struct Object_140616010
