@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:30:48Z",
+  "released": "2026-12-22 21:42:08",
+  "reason": "Twin SSE conversion kernels: chunk count 8 vs 0xc vs 0x10 (add eax,eax / lea edx,[rax+rax*2] / lea eax,[rax*4]); 140ECBE70 also reorders addps/mulps math; same globals/exit.",
+  "best": true,
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]

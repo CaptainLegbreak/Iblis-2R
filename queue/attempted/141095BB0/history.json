@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:30:47Z",
+  "released": "2026-12-22 21:42:08",
+  "reason": "Twin SSE interpolation kernels: 141095BB0 reads node fields +0x28/+0x34 and child +8/+0x14; 141096410 reads +0x38/+0x44 and +0x18/+0x24; 141097DB0 reads +0x78/+0x84 and reorders index/pixel loads in the inner loop.",
+  "best": true,
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]
