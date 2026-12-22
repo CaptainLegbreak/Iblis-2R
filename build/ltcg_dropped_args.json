@@ -2104,7 +2104,7 @@
    "dropped": [
     1
    ],
-   "sites": 21,
+   "sites": 19,
    "manual": true,
    "evidence": "Reviewed by the verifier: none of the 21 call sites sets rdx for the call and the body never reads it."
   },
@@ -3618,9 +3618,18 @@
    "dropped": [
     0
    ],
-   "sites": 21,
+   "sites": 19,
    "manual": true,
    "evidence": "read by hand 2026-12-22 (2r-c104), owner's yes to this pattern: rcx is only spilled to its home slot, and that slot takes the loop's start value (0x14036AFFC) on the one way in before anything reads it; the register is written at 0x14036AFA1 before it is read; no call site sets it to the game"
+  },
+  "0x0000000140434620": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rdx on no path before writing it, calls and tail calls followed; the only call site does not set it; no tail calls or address-taken uses"
   }
  }
 }
