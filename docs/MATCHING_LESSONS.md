@@ -3657,3 +3657,39 @@ table changed (ten that day), which nobody had submitted.
 - `mov [rsp+18h],rbx; push rbp; push rsi; ...` was the dropped byte buffer once more (0x1403CF320): see "The original keeps a temporary in
   its own frame". The buffer also corrected every register there.
 - `if (c == '\\') c = '/'; *p = c;` and `*p = c == '\\' ? '/' : c;` give different registers in a lower-casing loop (0x1408523E0).
+## Array new, sunk seed stores, homes and assert order (2r-8osc, 2026-12-22)
+
+- **`new T[n]()` over the counted allocator** (0x140362420): `new (NewEntries(n)) T[n]()` with `<new>`, where `NewEntries` allocates
+  `n * sizeof(T) + 8`, writes the count and clears members in a loop, and T has default member initialisers with
+  `__declspec(noinline) T() = default;   // 0x...`. That gives the early `mul` / `cmovo`, the memset and the constructor loop.
+- **Seed rolls whose high-half store sits in both branches of the limited roll**: the roll returns the whole 64-bit product
+  (`unsigned long long`) and the limited roll returns `unsigned int`, with casts at the use (0x140489520, 0x14049ED80).
+- **A coordinate pair passed by value and overwritten**: when the entry stores a parameter in its home slot and that slot later holds
+  { x, y }, declare the parameter as the pair and fill it (0x14045ED80).
+- **Which home slot a small temporary gets** follows the order in which the parameters die: taking `&pQuestData->tQuestDataEx` in a
+  local first moved both the temporary and the saved registers to the original's slots (0x14043DF20).
+- **An assert block that comes first after the return**, before those of earlier asserts: `if (p) { ...; return; } D2_ASSERT(false);`
+  in the inlined helper instead of `D2_ASSERT(p);` (0x14043DF20).
+- **`mov edx,2; cmp; je; mov edx,3; call`** where ours makes a setcc: both branches store the same field afterwards and one of the
+  stores is volatile, so the calls are only merged late (0x14043DF20).
+- **A fallback that keeps its branch** (`mov ebp,eax; test eax,eax; jne; mov ebp,r14d`): write it as
+  `if (!pList || (n = Stat()) == 0) n = nDefault;`; `n ? n : nDefault` gives a cmov (0x140443B00).
+- **A second `n & (n - 1)` test that survives**: the value is unsigned in the rounding helper, int outside it (0x140451BA0).
+- **End pointer and loop counter have their registers swapped**: hold begin and end in one small struct (0x1403621F0).
+- `pArg->pGame` in a local before the call changed the registers of a quest state test 40 instructions later (0x14040BD50).
+- One volatile read of the first of two fields passed as arguments orders the argument setup (0x1404B9550).
+- **Empty strings with a longer buffer in place** (0x1404E2380, 0x1404E2180): write the capacity as `nCapacity : 63` and `bNotOwned : 1`
+  and set them twice, first 0xF (the base string's), then N - 1. The dead first store is what reserves the home slot and moves
+  `mov rcx, this` behind the terminator; one 64-bit store never gets there.
+- **Assigning an array's new storage** (0x1404C63D0): `SetStorage(pNew, tOther.nSize)` as an inlined member with
+  `pData`, `bNotOwned = 0`, `nCapacity` in that order loads the size before the pointer is stored.
+- **Element copies in 8 and 4 bytes instead of one xmm** (0x1404B83C0): the element has its own copy constructor and the loop is
+  placement new over a move iterator (the shape of 0x1401B05F0).
+- `QUESTS_EventCallback(&tArg)` reading the game back from the argument, instead of taking it as a parameter, put the stores of the
+  argument before the first load (0x140333010).
+- An argument the link dropped still counts as a use of its value: pass null for it when two saved registers are swapped (0x140473FA0).
+- **EASTL heaps** (0x14041FAB0): the game's heap sort is EASTL's `make_heap` / `sort_heap` (`parent = ((n - 2) >> 1) + 1`, children at
+  `2 * i + 2`, `promote_heap` after the hole reaches the bottom), not the standard library's. A /GS cookie with a 16-byte temporary at
+  [rsp] means the temporary lives in a character buffer: `alignas(8) char aTemp[sizeof(T)]; T& t = *new (aTemp) T(*last);`.
+- **An argument evaluated after another one's call operands** (0x140450EF0): pass the parts to an inlined helper that makes the inner
+  call, instead of nesting the calls.
