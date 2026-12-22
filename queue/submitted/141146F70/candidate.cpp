@@ -1,3 +1,6 @@
+// iblis: std:c++17
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -205,6 +208,8 @@ inline void PushBack_141146F70(Deque_0000000141148000* pDeque, Record_1411463E0&
 void sub_0000000141146F70(Owner_141146F70* pThis, Source_141146F70* pSource, const StringView_1411463E0& tName)
 {
     Deque_0000000141148000& tQueue = pThis->tDeque;
-    const int nValue = pSource->nValue;
+    int const& nValue = pSource->nValue;
     tQueue.PushBack(Record_1411463E0(pThis->tFirst, nValue, tName, pSource->tSecond));
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
 }
