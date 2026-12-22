@@ -1,5 +1,7 @@
 // Fills a device info record for the device with this id: rate (/100), two 16-bit and two 8-bit fields and a valid
 // flag when the slot is in use and has its data, and always the byte at +1. Returns 0 or a 0x8092xxxx error.
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
 long sub_0000000141545AA0();   // 0x0000000141545AA0
 void sub_0000000141545AD0();   // 0x0000000141545AD0
 long sub_000000014153EDF0(int nId);   // 0x000000014153EDF0
@@ -7,7 +9,7 @@ long sub_000000014153EDF0(int nId);   // 0x000000014153EDF0
 struct Slot_14153F350;
 int sub_000000014153F350(int nId, Slot_14153F350** ppSlot, bool bUsedOnly);   // 0x000000014153F350
 
-extern bool g_0000000141D4ADF2;   // 0x0000000141D4ADF2
+extern char g_0000000141D4ADF2;   // 0x0000000141D4ADF2
 
 struct DeviceSlot_14153DAD0
 {
@@ -54,11 +56,9 @@ int sub_000000014153DAD0(int nId, DeviceInfo_14153DAD0* pInfo)
     DeviceSlot_14153DAD0* pSlot;
     if (sub_000000014153F350(nId, reinterpret_cast<Slot_14153F350**>(&pSlot), false) == 0)
     {
-        unsigned long long* pWords = reinterpret_cast<unsigned long long*>(pInfo);
-        pWords[0] = 0;
-        pWords[1] = 0;
-        pWords[2] = 0;
-        *reinterpret_cast<unsigned int*>(pWords + 3) = 0;
+        memset(&pInfo->fRate, 0, 8);
+        memset(&pInfo->n08, 0, 8);
+        memset(&pInfo->pad0D[3], 0, 12);
         if (pSlot->bUsed && pSlot->p160)
         {
             pInfo->fRate = (float)pSlot->nRate / 100.0f;

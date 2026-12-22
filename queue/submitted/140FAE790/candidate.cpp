@@ -40,8 +40,7 @@ struct Registered_140FAE790
     }
 };
 
-struct Base_140FA2E70;
-void sub_0000000140FA2E70(Base_140FA2E70* pThis, int nSetting);   // 0x0000000140FA2E70
+void* Base_140FA2E70(void* pObject, int nValue);   // 0x0000000140FA2E70
 
 struct Object_140FAE790 : Registered_140FAE790
 {
@@ -61,9 +60,9 @@ struct Object_140FAE790 : Registered_140FAE790
 // 0x0000000140FAE790
 Object_140FAE790::Object_140FAE790()
 {
-    sub_0000000140FA2E70((Base_140FA2E70*)this, g_0000000142621D40);
+    Base_140FA2E70(this, g_0000000142621D40);
     pVtbl = g_00000001417B8A50;
-    n150 = 0;
+    memset(&n150, 0, sizeof(n150));
     n9B0 = 0;
     n9B8 = 0;
     n9C0 = 0;

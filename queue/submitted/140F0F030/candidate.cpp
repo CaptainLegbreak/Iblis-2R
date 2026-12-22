@@ -1,3 +1,5 @@
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
 #include <new>
 typedef void (*Free_0000000140614050)(void*, int);
 extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
@@ -5,6 +7,7 @@ void sub_00000001407E3030(void** ppBlock);   // 0x00000001407E3030
 typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlign, int nFlags);
 extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2F70
+// iblis: differs called the way the allocation hook is called, since it stands in for the hook
 
 static inline void FreeBlock(void* p)
 {
@@ -80,7 +83,7 @@ void sub_0000000140F0F030(Object_140F0F030* pThis)
         }
         else
         {
-            pThis->pRange = nullptr;
+            memset(&pThis->pRange, 0, sizeof(pThis->pRange));
         }
     }
     else

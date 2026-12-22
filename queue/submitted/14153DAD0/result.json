@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014153DAD0",
+ "target": "sub_000000014153DAD0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014153DAD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "76ba9e4da2e5c832df0689ab2c3f1972f6bd3ae7355fc713475e11070606a558",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:39:10",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 13:55:12",
+   "released": "2026-12-20 13:58:10",
+   "reason": "all stores/constants right; success tail differs (orig zero in eax for stores, result 0 in ebx across unlock, tail duplicated per arm). See NOTES.",
+   "compiles": 12,
+   "distance": 1003,
+   "last_problem": "sub_000000014153DAD0: ours is 296 bytes, the original is 324",
+   "best": true
+  }
+ ]
+}

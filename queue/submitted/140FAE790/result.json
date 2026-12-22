@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FAE790",
+ "target": "Object_140FAE790::Object_140FAE790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsTrackerActive, Registered_140FAE790::Registered_140FAE790"
+ ],
+ "functions_verified": [
+  "0x0000000140FAE790"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x57",
+   "callee": "0x00000001407EEF60",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6269aea542874e1d4c60d6510a76660e6a80a3e15008dec07c0a6e967f4fd513",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:39:08",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:01:09Z",
+   "released": "2026-12-22 08:05:01Z",
+   "reason": "Tracked-object ctor in the shape of matched 0x140F02930 (tracker registration with key g_0x141E0F060 / 0x140FAB830 and tag g_0x141E0F058, then 0x140FA2E70(this, g_0x142621D40), vtable, field clears, memset 0x810 of the aligned inline storage). After the LTCG dropped-arg setup only one swap is left: the image sets r8d=0x810 after the +0x150 store, ours before it. Store/memset order and a volatile +0x150 do not move it.",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "Object_140FAE790::Object_140FAE790: ours is 192 bytes, the original is 190",
+   "best": true
+  }
+ ]
+}
