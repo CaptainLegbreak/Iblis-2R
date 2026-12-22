@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:19:13Z",
+  "released": "2026-12-22 19:23:31Z",
+  "reason": "Logic complete, 374 vs 384, candidate in work/1401B71D0 (g1.cpp std::clamp version). Tween update: once per frame (g_141EDE584 vs g_141D70660) the step = TIME_GetNanoseconds() - g_141D70668, capped at 1e8 ns, goes to g_141D70670. If tween+0x20 != frame and total +0x18 != 0: current +0x10 += step, store the frame, t = sub_1401B7120(tween) (Ease), value +0x24 = clamp((1-t)*from + to*t, min(from,to), max(from,to)) with from +8 and to +0xC. When t == 1, switch loop +4: 1 resets current; 2 and 3 call this function again and tail-call sub_1401B7350(tween, false/true). Left: (1) the original selects max then min by pointer (cmovbe/cmova of &from/&to), loads *min, spills v to the stack and does the final hi/v pick through a pointer, the std::clamp shape with reference results; ours folds to values. A volatile pointer pick as in 1401B7120 gets the stack spill but not the order. (2) In the inline time function the original zeroes edx before mov r8, and keeps delta in rdx with the 1e8 constant in rcx.",
+  "compiles": 4,
+  "distance": 1005,
+  "last_problem": "sub_00000001401B71D0: ours is 374 bytes, the original is 384",
+  "best": true
+ }
+]
