@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 12:55:01Z",
+  "reason": "names of a map as a vector of strings with EH (eh:sc): if !this->+8 return {}; reserve(map size) via 0x141532DC0 (open) with the length check calling 0x1401B4B70; for each node (iterator advanced by 0x141537930, kept on the stack) push a string built from node+0x20 (strlen + 0x1407C3660) with 0x1414"
+ }
+]
