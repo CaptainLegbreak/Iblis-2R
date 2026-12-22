@@ -16,5 +16,11 @@
   "contributor": "claude",
   "time": "2026-12-22 19:43:30Z",
   "reason": "automut from best.cpp for 100 s found nothing better; layout as in the notes"
+ },
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "time": "2026-12-22 19:56:17Z",
+  "reason": "taking never-tried functions instead"
  }
 ]
