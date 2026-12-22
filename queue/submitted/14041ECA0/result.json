@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014041ECA0",
+ "target": "Array_14041ECA0::Array_14041ECA0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014041ECA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4187265bc1719d282a023966c18642094e66007fd0fb2463170b3ce117423403",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:13:35",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 23:08:50",
+   "released": "2026-12-16 23:13:58",
+   "reason": "flat copyctor177vs176 countR14 insteadRBP; cap bitfields/constiterators inert; delegating range160 rejected",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "Array::Array: ours is 160 bytes, the original is 176",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140237A90",
+ "target": "CommandGroup_140237A90::Load",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Path_140237A90::~Path_140237A90, CommandEntry_140237A90::CommandEntry_140237A90, CommandEntry_140237A90::~CommandEntry_140237A90, ?0$0BP"
+ ],
+ "functions_verified": [
+  "0x0000000140237A90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9830aad5d46668ae20c6f50080bb6f37c813fe4b98fb0067f14c9fb16976deb9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:13:38",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
