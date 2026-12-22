@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 11:09:37Z",
+  "reason": "resize of 0x48-byte entries, each with an allocator-tagged string assigned 'b:256K*=z'; no sibling or verified string type to build on"
+ }
+]
