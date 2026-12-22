@@ -17,8 +17,8 @@ struct Writer1403265B0
 };
 void sub_00000001403265B0(Writer1403265B0* pWriter);   // 0x00000001403265B0
 
-struct Text_141326830;
-void sub_0000000140D3D990(Writer1403265B0* pWriter, const Text_141326830* pText, int nMode);   // 0x0000000140D3D990
+struct Text_141326770;
+void sub_0000000140D3D990(Writer1403265B0* pWriter, const Text_141326770* pText, int nMode);   // 0x0000000140D3D990
 
 extern const int g_00000001417C5BD8[];   // 0x00000001417C5BD8
 extern const char g_00000001417C6D48[];   // 0x00000001417C6D48
@@ -34,7 +34,7 @@ struct StreamBase_141326830
 
 // An input stream over a string buffer: the vbtable, the count of the last read, the buffer, then the
 // virtual base.
-struct StringStream_141326830
+struct StringStream_141326770
 {
     const int* pVbTable;            // 0x00
     long long nCount;               // 0x08
@@ -55,14 +55,15 @@ struct InStream_141327CC0 : virtual StreamBase_141327CC0
     int Peek();   // 0x0000000141327CC0
 };
 
-int sub_000000014131EC40(StringStream_141326830* pStream);   // 0x000000014131EC40
+int sub_000000014131EC40(StringStream_141326770* pStream);   // 0x000000014131EC40
+// iblis: differs the parsed value is taken as an int here (eax is stored), not as the pointer another caller keeps
 struct IStream_141328210;
 IStream_141328210& sub_0000000141328210(IStream_141328210& tStream, int& nValue);   // 0x0000000141328210
 
 // 0x0000000141326830
-void sub_0000000141326830(const Text_141326830* pText, int* ppValue)
+void sub_0000000141326830(const Text_141326770* pText, int* ppValue)
 {
-    StringStream_141326830 tStream;
+    StringStream_141326770 tStream;
     tStream.pVbTable = g_00000001417C5BD8;
     tStream.nCount = 0;
     tStream.tBase.pBuf = &tStream.tWriter;
