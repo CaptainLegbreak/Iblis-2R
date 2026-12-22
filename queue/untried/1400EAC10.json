@@ -28,5 +28,11 @@
   "contributor": "claude-cloud-l2",
   "time": "2026-12-22 06:34:01Z",
   "reason": "Arxan junk bytes inside the body after the protected call 0x140105ED0; not compilable"
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 06:35:34Z",
+  "reason": "Arxan-protected, not a target: opaque-predicate junk and rdtsc woven in after the call to 0x140105ED0 (already marked protected); the survey missed this caller. Owner may want it added to build/protected.json."
  }
 ]
