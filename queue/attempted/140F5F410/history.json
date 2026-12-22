@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "claimed": "2026-12-22 17:39:12Z",
+  "released": "2026-12-22 18:05:48Z",
+  "reason": "logic right, left are padding, the order at the start and r11/r14; see NOTES.md",
+  "compiles": 2,
+  "distance": 1016,
+  "last_problem": "sub_0000000140F5F410: ours is 306 bytes, the original is 290",
+  "best": true
+ }
+]

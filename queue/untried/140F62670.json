@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 11:27:28Z",
   "reason": "in the PopcornFX range (0x140ED0000-0x1410F0000): probably library code, waits for the verifier's marking"
+ },
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "time": "2026-12-22 18:05:48Z",
+  "reason": "only the 13-byte text compare differs, which looks like code optimised for size in a cold block"
  }
 ]
