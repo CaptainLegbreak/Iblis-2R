@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:52:05Z",
+  "released": "2026-12-22 05:03:08Z",
+  "reason": "Node constructor (pos=g_141650EF0, rot=g_141650EA0 identity, kind 2, scale 1/1, index -1, small vector at +0x50 with in-place storage at +0x70 and cap word 0x8000000000000001, then 140620530(this,src)). Layout settled (n24/n28 ints, 0x190 bytes). Not matched: the image zero-fills 0x58..0x190 with a 0x138 memset first and stores bytes 0x21/0x23/0x3F before it; default member inits give no memset, body assignments give 208 vs 190. 5 compiles.",
+  "compiles": 4,
+  "distance": 1012,
+  "last_problem": "Node_140620470::Node_140620470: ours is 208 bytes, the original is 190",
+  "best": true
+ }
+]
