@@ -75,14 +75,9 @@ bool sub_00000001407248B0(::google::protobuf::io::CodedInputStream* input, Msg_1
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
 void* sub_000000014075D320(void* pMessage);   // 0x000000014075D320
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-bool sub_000000014075DE20(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x000000014075DE20
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-struct Msg_14075DE20
+struct Message_14075DE20
 {
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-    {
-        return sub_000000014075DE20(this, input);
-    }
+    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x000000014075DE20
 };
 void* sub_000000014075D3C0(void* pMessage);   // 0x000000014075D3C0
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
@@ -99,7 +94,7 @@ struct Message_14075F160
     Enum6_14075F160 field6_;   // 0x3C
     Msg_1407249D0* field4_;   // 0x40
     Msg_1407248B0* field5_;   // 0x48
-    Msg_14075DE20* field8_;   // 0x50
+    Message_14075DE20* field8_;   // 0x50
     Enum7_14075F160 field7_;   // 0x58
 
     inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
@@ -120,7 +115,7 @@ struct Message_14075F160
     inline void set_field6(Enum6_14075F160 value) { assert(Enum6_14075F160_IsValid(value)); set_has_field6(); field6_ = value; }
     inline void set_has_field7() { _has_bits_[0] |= 0x00000040u; }
     inline void set_field7(Enum7_14075F160 value) { assert(Enum7_14075F160_IsValid(value)); set_has_field7(); field7_ = value; }
-    inline Msg_14075DE20* mutable_field8() { return static_cast<Msg_14075DE20*>(sub_000000014075D3C0(this)); }
+    inline Message_14075DE20* mutable_field8() { return static_cast<Message_14075DE20*>(sub_000000014075D3C0(this)); }
 };
 
 // 0x000000014075F160
