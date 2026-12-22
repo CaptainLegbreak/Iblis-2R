@@ -5,7 +5,8 @@
 typedef void* (*sub_0000000140BA64F0_Alloc)(unsigned long long nCount, unsigned long long nSize);
 extern sub_0000000140BA64F0_Alloc g_0000000141997AF8;   // 0x0000000141997AF8
 
-void sub_0000000140B80AC0(void* data, const char* fmt, ...);   // 0x0000000140B80AC0
+void Curl_failf(void* data, const char* fmt, ...);   // 0x0000000140B80AC0
+// iblis: differs the same function, seen through the types this unit names
 
 enum CURLcode
 {
@@ -96,7 +97,7 @@ CURLcode sub_0000000140B99410(Curl_easy_140B99410* data, connectdata_140B99410* 
             conn->transport = TRNSPRT_QUIC;
         else
         {
-            sub_0000000140B80AC0(data, "HTTP/3 requested for non-HTTPS URL");
+            Curl_failf(data, "HTTP/3 requested for non-HTTPS URL");
             return CURLE_URL_MALFORMAT;
         }
     }
