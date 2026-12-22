@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:57:27Z",
+  "released": "2026-12-22 09:55:13Z",
+  "reason": "the element's third member (a float moved through xmm0) and with it the loops' second pointer at +8; see NOTES.md for the groupings tried",
+  "compiles": 576,
+  "distance": 1058,
+  "last_problem": "Vector_140921220::InsertGap: ours is 617 bytes, the original is 733",
+  "best": true
+ }
+]
