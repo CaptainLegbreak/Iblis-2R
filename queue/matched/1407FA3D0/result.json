@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407FA3D0",
+ "target": "sub_00000001407FA3D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HeldRef_1407FA3D0::HeldRef_1407FA3D0, HeldRef_1407FA3D0::~HeldRef_1407FA3D0, std::H$03::?$_Atomic_integral::operator--, Z::P6A_NPEAX::?$Callback_1407FA3D0::IsSet, P6A_NPEAXPEBUSharedRef_0000000140614050::?$Callback_1407FA3D0::IsSet, P6A_NPEAXPEBUSharedRef_0000000140614050::?$Callback_1407FA3D0::IsSet, Validate, ?RPEBUSharedRef_0000000140614050, ?RPEBUSharedRef_0000000140614050, ?R$$V, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407FA3D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bcf42167de133316f793fe906c25d596c818a5064b75a28732f8756b87a8d36c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:29:26",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:33:26Z",
+   "released": "2026-12-22 03:43:53Z",
+   "reason": "shared-ref property setter with validate/changing/changed delegates ({offset, fn} at desc+0x28/+0x18/+0x08) and revert on refusal: logic right; original loads each delegate target into rax and calls it (call rax), ours folds call [mem]; best ~309-323 vs 328",
+   "compiles": 4,
+   "distance": 1005,
+   "last_problem": "sub_00000001407FA3D0: ours is 323 bytes, the original is 328",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:55:24"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408AFE10",
+ "target": "sub_00000001408AFE10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Allocate_1408AFE10, Reserve_1408AFE10"
+ ],
+ "functions_verified": [
+  "0x00000001408AFE10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7cb52daf14b42713a0b7e3ef01739439cff21b9893cce4c2a50ee5f57b9b282d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:03:33",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:29:24Z",
+   "released": "2026-12-22 09:31:15Z",
+   "reason": "pool reserve family with a 16-byte-aligned 0x60 component: the generated draft is right except that the original copies with movaps and this compiler gives movups for any copy through a pointer (same blocker as 0x140983AB0); 274 vs 273",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_00000001408AFE10: ours is 274 bytes, the original is 273",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:55:24"
+}

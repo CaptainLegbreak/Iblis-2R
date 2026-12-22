@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407F8F50",
+ "target": "sub_00000001407F8F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AtLeast_1407FAE60, AtMost_1407FAE60, AllZero_1407FAE60, Array_1407EEC00::Array_1407EEC00, Array_1407EEC00::~Array_1407EEC00, Array_1407EEC00::Assign, Array_1407EEC00::CopyFrom, Z::P6A_NPEAX::?$Callback_1407F8F50::IsSet, P6A_NPEAXPEBUArray_1407EEC00::?$Callback_1407F8F50::IsSet, P6A_NPEAXPEBUArray_1407EEC00::?$Callback_1407F8F50::IsSet, Validate, ?RPEBUArray_1407EEC00, ?RPEBUArray_1407EEC00, ?R$$V"
+ ],
+ "functions_verified": [
+  "0x00000001407F8F50",
+  "0x00000001407FAE60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bbc822e5432de3074818e5c736f6a366420445287251d86f8bc85e93b4ccca6c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:18:39",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:55:24"
+}

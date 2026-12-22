@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407D0DD0",
+ "target": "LOGMANAGER_OpenDatedLogFile",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LOGMANAGER_GetTimeZoneBias, SStrCopy"
+ ],
+ "functions_verified": [
+  "0x00000001407D0DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "GetTimeZoneInformation": "0x00000001415DC440"
+ },
+ "source_sha256": "ae0014c78a721bc6f8b1fcd799fd646f847f49c74ba17c8802d6cde1c809b52b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:13:51",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 17:43:50",
+   "released": "2026-12-11 17:53:54",
+   "reason": "2 bytes: daylight adjustment emitted as add r8d,-60 (ours) vs sub r8d,60 (original) at +0x9C; everything else EQUAL; tried 15 arithmetic forms, c++17; see NOTES.md",
+   "compiles": 6,
+   "distance": 2,
+   "last_problem": "LOGMANAGER_OpenDatedLogFile: 2 byte(s) differ, first at +0x9e: ours c0 c4 41 f7 d8 44 89 05 / original e8 3c 41 f7 d8 44 89 05",
+   "best": true
+  },
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:08:25",
+   "released": "2026-12-12 05:11:12",
+   "reason": "2 bytes: add r8d,-60 vs original sub r8d,60. Field RMW form (tzi.nBias -= 60) gives sub but keeps a dead store to the local; 10 register forms all give add; see NOTES.md",
+   "compiles": 21,
+   "distance": 2,
+   "last_problem": "LOGMANAGER_OpenDatedLogFile: 2 byte(s) differ, first at +0x9e: ours c0 c4 41 f7 d8 44 89 05 / original e8 3c 41 f7 d8 44 89 05"
+  },
+  {
+   "chat": "2r-hard01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 06:53:11Z",
+   "released": "2026-12-21 07:05:20Z",
+   "reason": "2 bytes at +0x9C: original emits sub r8d,3Ch, cl emits add r8d,-60h (same length, different opcode/immediate); many source forms tried, see NOTES",
+   "compiles": 8,
+   "distance": 2,
+   "last_problem": "LOGMANAGER_OpenDatedLogFile: 2 byte(s) differ, first at +0x9e: ours c0 c4 41 f7 d8 44 89 05 / original e8 3c 41 f7 d8 44 89 05"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:55:24"
+}
