@@ -23,7 +23,7 @@ struct Event {
     Game* game;
     Unit* unit;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x14038F290
 void sub_000000014038F290(Event* event)
@@ -39,7 +39,7 @@ void sub_000000014038F290(Event* event)
     return;
 found:
     if (quest->enabled)
-        sub_000000014027F320(event->unit, 2);
+        UNITS_ChangeAnimMode(event->unit, 2);
     else
-        sub_000000014027F320(event->unit, 0);
+        UNITS_ChangeAnimMode(event->unit, 0);
 }

@@ -58,7 +58,7 @@ struct D2QuestArgStrc
 
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
-void sub_000000014033F500(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014033F500
+void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014033F500
 D2ItemsTxt* sub_000000014025BCE0(uint8_t nVersion, int nItemId);   // 0x000000014025BCE0
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
@@ -66,7 +66,7 @@ void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
 void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x0000000140367AF0
 int sub_000000014043A9B0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014043A9B0
 int sub_000000014043A8B0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014043A8B0
-extern int g_0000000141D70684;   // 0x0000000141D70684
+extern int questDebug;   // 0x0000000141D70684
 
 inline void QUESTS_UnitIterate(D2QuestDataStrc* pQuestData, uint8_t nState, SUNIT_IterateCallback pfCallback)
 {
@@ -101,8 +101,8 @@ inline void SUNIT_AttachSound(D2UnitStrc* pUnit, int nSound, D2UnitStrc* pSoundU
 // 0x000000014043B600
 void ACT3Q3_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-    if (g_0000000141D70684)
-        sub_000000014033F500(pQuestData->pGame, "ginbinn acquired", 16, 4);
+    if (questDebug)
+        LogQuest(pQuestData->pGame, "ginbinn acquired", 16, 4);
 
     D2ItemsTxt* pItemsTxtRecord = sub_000000014025BCE0(pQuestData->pGame->nItemsTxtVersion, !pQuestArg->pTarget ? -1 : pQuestArg->pTarget->dwClassId);
     if (pQuestData->bNotIntro && pItemsTxtRecord->dwCode == ' 33g')

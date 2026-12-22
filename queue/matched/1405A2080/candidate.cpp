@@ -10,7 +10,7 @@ public:
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_000000014091C340(void* pObject);   // 0x000000014091C340
+void Release(void* pObject);   // 0x000000014091C340
 // iblis: differs the object pointer is passed in rcx here; other units declare it without the parameter
 void sub_000000014084CCB0(void* pObject);   // 0x000000014084CCB0
 
@@ -31,7 +31,7 @@ void sub_00000001405A2080(Owner_1405A2080* pOwner)
 {
     if (pOwner->p1E0)
     {
-        sub_000000014091C340(pOwner->p1E0);
+        Release(pOwner->p1E0);
     }
     if (pOwner->p1C8)
     {

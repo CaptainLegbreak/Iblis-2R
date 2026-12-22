@@ -35,7 +35,7 @@ struct D2BitBufferStrc
 struct Owner_14030DF30;
 struct Unit_14030DF30;
 void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
-void sub_0000000140365F90(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, uint16_t nNpcId, int nStartIndex);   // 0x0000000140365F90
+void QUESTS_InitScrollTextChain(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, uint16_t nNpcId, int nStartIndex);   // 0x0000000140365F90
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -60,5 +60,5 @@ void sub_0000000140431630(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     if (QUESTRECORD_GetQuestState(pQuestFlags, 24, 0))
         return;
 
-    sub_0000000140365F90(pQuestData, pQuestArg->pTextControl, UNITS_GetClassId(pQuestArg->pTarget), 0);
+    QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, UNITS_GetClassId(pQuestArg->pTarget), 0);
 }

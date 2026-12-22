@@ -2,7 +2,7 @@
 // Removes the element at an index by moving the last element into its place and dropping the last one.
 struct Resource_14091C340
 {
-    void sub_000000014091C340();   // 0x000000014091C340
+    void Release();   // 0x000000014091C340
 };
 
 struct Vector_14059BC70
@@ -22,14 +22,14 @@ struct Owned_14059BC70
         Resource_14091C340* pNew = t.p;
         t.p = nullptr;
         if (p)
-            p->sub_000000014091C340();
+            p->Release();
         p = pNew;
         return *this;
     }
     ~Owned_14059BC70()
     {
         if (p)
-            p->sub_000000014091C340();
+            p->Release();
     }
 };
 

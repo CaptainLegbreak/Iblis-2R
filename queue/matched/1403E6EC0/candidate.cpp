@@ -34,9 +34,9 @@ struct OperateArgs_1403E6EC0
     unsigned int nObjectId;
 };
 
-void sub_000000014027F320(Unit* pUnit, int nMode);   // 0x000000014027F320
+void UNITS_ChangeAnimMode(Unit* pUnit, int nMode);   // 0x000000014027F320
 D2TxtRecord_000000014029C050* sub_000000014029C050(unsigned char nVersion, unsigned int nIndex);   // 0x000000014029C050
-void sub_0000000140336310(Game* pGame, Unit* pUnit, int nEventType, unsigned int nFrame, void* pArg, int a6, int a7, int a8);   // 0x0000000140336310
+void Event(Game* pGame, Unit* pUnit, int nEventType, unsigned int nFrame, void* pArg, int a6, int a7, int a8);   // 0x0000000140336310
 
 static inline unsigned int UNITS_GetUnitMode(Unit* pUnit)
 {
@@ -49,11 +49,11 @@ int sub_00000001403E6EC0(OperateArgs_1403E6EC0* pOp)
     if (UNITS_GetUnitMode(pOp->pObject) != 0)
         return 0;
 
-    sub_000000014027F320(pOp->pObject, 1);
+    UNITS_ChangeAnimMode(pOp->pObject, 1);
 
     if (sub_000000014029C050(pOp->pGame->tableIndex, pOp->nObjectId)->nMode1)
     {
-        sub_0000000140336310(pOp->pGame, pOp->pObject, 1, (sub_000000014029C050(pOp->pGame->tableIndex, pOp->nObjectId)->dwFrameCnt1 >> 8) + pOp->pGame->frame + 1, nullptr, 0, 0, 0);
+        Event(pOp->pGame, pOp->pObject, 1, (sub_000000014029C050(pOp->pGame->tableIndex, pOp->nObjectId)->dwFrameCnt1 >> 8) + pOp->pGame->frame + 1, nullptr, 0, 0, 0);
     }
 
     D2_ASSERT(UNITS_GetUnitMode(pOp->pObject) != 0);

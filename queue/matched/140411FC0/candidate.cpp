@@ -29,7 +29,7 @@ struct Event {
     D2GameStrc* game;
     Unit* unit;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 void QUESTS_CreateTimer(D2QuestDataStrc*, bool (*)(D2GameStrc*, D2QuestDataStrc*), int); // 0x1403669E0
 bool sub_0000000140411B50(D2GameStrc*, D2QuestDataStrc*); // 0x140411B50
@@ -52,8 +52,8 @@ found:
     if (quest->pending && !quest->timerStarted && !quest->opened) {
         QUESTS_CreateTimer(quest, sub_0000000140411B50, 1);
         quest->timerStarted = true;
-        sub_000000014027F320(event->unit, 2);
+        UNITS_ChangeAnimMode(event->unit, 2);
     } else if (quest->opened) {
-        sub_000000014027F320(event->unit, 2);
+        UNITS_ChangeAnimMode(event->unit, 2);
     }
 }

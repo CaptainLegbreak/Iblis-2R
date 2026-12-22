@@ -30,7 +30,7 @@ struct Event {
     int x;
     int y;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x14043C1F0
 void sub_000000014043C1F0(Event* event)
@@ -48,5 +48,5 @@ found:
     quest->unitId = !event->unit ? -1 : event->unit->id;
     quest->x = event->x;
     quest->y = event->y;
-    sub_000000014027F320(event->unit, quest->mode);
+    UNITS_ChangeAnimMode(event->unit, quest->mode);
 }

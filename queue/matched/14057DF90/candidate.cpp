@@ -10,7 +10,7 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014091E930(void* pObject);   // 0x000000014091E930
+void Release(void* pObject);   // 0x000000014091E930
 // iblis: differs releases the object passed in rcx; the tree declares it with no parameters
 
 struct RefCount_14057DF90
@@ -48,14 +48,14 @@ struct SharedPtr_140548190
 };
 void sub_0000000140548190(SharedPtr_140548190* pBegin, SharedPtr_140548190* pEnd);   // 0x0000000140548190
 
-// An object released through sub_000000014091E930.
+// An object released through Release.
 struct Owned_14057DF90
 {
     void* pObject;
     ~Owned_14057DF90()
     {
         if (pObject)
-            sub_000000014091E930(pObject);
+            Release(pObject);
     }
 };
 

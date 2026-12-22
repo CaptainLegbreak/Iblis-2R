@@ -2,7 +2,7 @@
 extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
 #pragma intrinsic(memcpy)
 
-void sub_000000014091C340(void* pItem);   // 0x000000014091C340
+void Release(void* pItem);   // 0x000000014091C340
 // iblis: differs the item is passed in rcx
 
 struct Vector3_140576160
@@ -23,14 +23,14 @@ struct Owned_140576160
         void* pNew = t.p;
         t.p = nullptr;
         if (p)
-            sub_000000014091C340(p);
+            Release(p);
         p = pNew;
         return *this;
     }
     ~Owned_140576160()
     {
         if (p)
-            sub_000000014091C340(p);
+            Release(p);
     }
 };
 

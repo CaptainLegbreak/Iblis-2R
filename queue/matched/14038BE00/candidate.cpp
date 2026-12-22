@@ -5,7 +5,7 @@ struct D2QuestDataStrc{int id;char gap4[4];D2GameStrc*game;char gap10[3];unsigne
 struct Op{D2GameStrc*game;D2UnitStrc*object;D2UnitStrc*player;};struct Flags{unsigned char*data;};struct DeleteOptions{unsigned char output;bool flag;};
 // Non-original opaque deletion context exposes only caller-initialized second byte=false; first byte is an output/opaque field and is never read here.
 void* GetPlayerData(D2UnitStrc*); // 0x000000014027D6D0
-D2UnitStrc* FindItem(void*,unsigned,unsigned char); // 0x000000014032D450
+D2UnitStrc* ITEMS_FindQuestItemInInventory(void*,unsigned,unsigned char); // 0x000000014032D450
 // iblis: differs actual item-pointer result/codebits preserve canonicalWin64 representation.
 struct Unit;
 void Scroll(void*,Unit*,Unit*,unsigned short); // 0x000000014036B470
@@ -31,7 +31,7 @@ inline int GetFlag(Flags*f,int q,int bit){D2_ASSERT(f);long long index=(long lon
 inline void SetFlag(Flags*f,int q,int bit){D2_ASSERT(f);long long index=(long long)(q*16)+bit;f->data[index>>3]|=(unsigned char)g_dwBitMasks[index&7];}
 inline D2QuestDataStrc* GetQuest(D2GameStrc*g){if(!g->control)return nullptr;for(auto q=g->control->first;q;q=q->next)if(q->id==33)return q;return nullptr;}
 inline D2GameStrc* GetQuestGame(D2QuestDataStrc*q){return q->game;}
-inline D2UnitStrc* Potion(D2GameStrc*g,D2UnitStrc*u){auto d=g->difficulty;auto p=GetPlayerData(u);return FindItem(p,0x20656369,d);}
+inline D2UnitStrc* Potion(D2GameStrc*g,D2UnitStrc*u){auto d=g->difficulty;auto p=GetPlayerData(u);return ITEMS_FindQuestItemInInventory(p,0x20656369,d);}
 inline void Iterate(D2QuestDataStrc*q,int state,Callback cb){q->state=(unsigned char)state;SUNIT_IterateUnitsOfType(q->game,0,nullptr,cb);}
 inline void TriggerFX(D2GameStrc*g){g->control->event=16;SUNIT_IterateUnitsOfType(g,0,nullptr,(Callback)FX);}
 // Complete primary QUESTS1950 wrapper only; no FX callback/packet body is part of this unit.

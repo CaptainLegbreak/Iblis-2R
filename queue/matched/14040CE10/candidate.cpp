@@ -34,7 +34,7 @@ struct Unit_14030DF30;
 void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
 void* GetPlayerData(D2UnitStrc*);   // 0x000000014027D6D0
 // iblis: differs the player is passed as this file's D2UnitStrc, the same unit structure
-void* FindItem(void*, int, unsigned char);   // 0x000000014032D450
+void* ITEMS_FindQuestItemInInventory(void*, int, unsigned char);   // 0x000000014032D450
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -59,7 +59,7 @@ inline void* QUESTS_FindPlayerItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, int n
 {
     const unsigned char nDifficulty = pGame->nSlot;
     void* pPlayerData = GetPlayerData(pPlayer);
-    return FindItem(pPlayerData, nItemCode, nDifficulty);
+    return ITEMS_FindQuestItemInInventory(pPlayerData, nItemCode, nDifficulty);
 }
 
 // 0x000000014040CE10

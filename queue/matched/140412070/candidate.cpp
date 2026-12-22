@@ -27,7 +27,7 @@ struct D2ActiveRoomStrc
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-unsigned char sub_00000001402593D0(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
 struct D2QuestEventStrc
 {
     unsigned char unk0x00;                  // 0x00
@@ -76,7 +76,7 @@ void sub_0000000140412070(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg)
         return;
     }
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pPlayer);
-    if (pRoom && sub_00000001402593D0(pGame->nItemsTxtVersion, pRoom->data->level->id) == 1)
+    if (pRoom && DATATBLS_GetActFromLevel(pGame->nItemsTxtVersion, pRoom->data->level->id) == 1)
     {
         QUESTS_RemoveAct2Items(pGame, pPlayer);
         QUESTRECORD_SetQuestState(pQuestFlags, 10, 0);

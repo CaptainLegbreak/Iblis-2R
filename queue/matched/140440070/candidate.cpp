@@ -12,8 +12,8 @@ struct Unit_140440070
 };
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, Unit_140440070* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-unsigned short sub_000000014037E960(void* pD8, Unit_140440070* pPlayer);   // 0x000000014037E960
-void sub_000000014037E200(D2GameStrc* pGame, unsigned short nId, int (*pfnCallback)(D2GameStrc*, Unit_140440070*, void*), void* pArg);   // 0x000000014037E200
+unsigned short PartyId(void* pD8, Unit_140440070* pPlayer);   // 0x000000014037E960
+void IterateParty(D2GameStrc* pGame, unsigned short nId, int (*pfnCallback)(D2GameStrc*, Unit_140440070*, void*), void* pArg);   // 0x000000014037E200
 int sub_000000014043FF90(D2GameStrc* pGame, Unit_140440070* pPlayer, void* pArg);   // 0x000000014043FF90
 
 // QUESTRECORD_GetQuestState, inlined across files by LTCG.
@@ -32,9 +32,9 @@ int sub_0000000140440070(D2GameStrc* pGame, Unit_140440070* pPlayer)
     D2_ASSERT(pQuestFlags);
     if (QUESTRECORD_GetQuestState(pQuestFlags, 22, 13) && pPlayer && pPlayer->pD8 && pPlayer->dwUnitType == 0)
     {
-        unsigned short nId = sub_000000014037E960(pPlayer->pD8, pPlayer);
+        unsigned short nId = PartyId(pPlayer->pD8, pPlayer);
         if (nId != 0xFFFF)
-            sub_000000014037E200(pGame, nId, sub_000000014043FF90, nullptr);
+            IterateParty(pGame, nId, sub_000000014043FF90, nullptr);
     }
     return 0;
 }

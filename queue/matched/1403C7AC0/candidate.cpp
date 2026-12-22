@@ -131,7 +131,7 @@ struct D2DamageStrc
 static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 
-void sub_0000000140398940(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,D2DamageStrc*); // 0x140398940
+void SUNITDMG_ExecuteEvents(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,D2DamageStrc*); // 0x140398940
 // 0x1403C7AC0
 int sub_00000001403C7AC0(D2GameStrc*game,int event,D2UnitStrc*attacker,D2UnitStrc*target,D2DamageStrc*input,int skillId,int skillLevel){
  if(!attacker||!target)return 0;
@@ -147,5 +147,5 @@ int sub_00000001403C7AC0(D2GameStrc*game,int event,D2UnitStrc*attacker,D2UnitStr
  int roll=(int)((unsigned)seed%100);if(roll>=percent)return 0;
  int length=2*(percent-roll)+25;length=D2_MIN(D2_MAX(length,25),250);
  D2DamageStrc damage;damage.dwFrzLen=length;
- sub_0000000140398940(game,attacker,target,1,&damage);return 1;
+ SUNITDMG_ExecuteEvents(game,attacker,target,1,&damage);return 1;
 }

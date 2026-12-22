@@ -9,7 +9,7 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Shared_000000014063F490;
-void sub_0000000140642DF0(Shared_000000014063F490* pShared);   // 0x0000000140642DF0
+void Release(Shared_000000014063F490* pShared);   // 0x0000000140642DF0
 // iblis: differs its body reads the shared object from rcx (mov r14, rcx), so it takes it as a parameter; the other units only forward to it with no arguments
 
 extern const void* const g_0000000141658B80;   // 0x0000000141658B80
@@ -22,7 +22,7 @@ struct Ref_14057EB70
     void Reset()
     {
         if (pShared)
-            sub_0000000140642DF0(pShared);
+            Release(pShared);
         pShared = nullptr;
     }
 };

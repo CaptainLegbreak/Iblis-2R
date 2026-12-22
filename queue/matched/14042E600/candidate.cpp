@@ -28,7 +28,7 @@ struct Damage
     unsigned flags;
 };
 Record_14006CAE0* sub_000000014006CAE0(unsigned char, int); // 0x000000014006CAE0
-void Overlay(void* p0, int p1);   // 0x0000000140281300
+void UNITS_SetOverlay(void* p0, int p1);   // 0x0000000140281300
 inline unsigned Random(Seed* seed)
 {
     unsigned long long value = 0x6ac690c5ull * seed->low + seed->high;
@@ -71,6 +71,6 @@ void sub_000000014042E600(Unit_14042E600* unit, Unit_14042E600* target, Damage* 
             damage->flags = flags | 0x10;
             return;
         }
-        Overlay((void*)target, 54);
+        UNITS_SetOverlay((void*)target, 54);
     }
 }

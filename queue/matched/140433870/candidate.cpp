@@ -29,7 +29,7 @@ struct Owner_14030DF30;
 struct Unit_14030DF30;
 void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-unsigned char sub_00000001402593D0(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
 void sub_0000000140433780(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2BitBufferStrc* pQuestFlags);   // 0x0000000140433780
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -51,6 +51,6 @@ void sub_0000000140433870(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     if (!pRoom)
         return;
 
-    if (sub_00000001402593D0(pGame->nItemsTxtVersion, pRoom->data->level->id) == 3)
+    if (DATATBLS_GetActFromLevel(pGame->nItemsTxtVersion, pRoom->data->level->id) == 3)
         sub_0000000140433780(pGame, pPlayer, pQuestFlags);
 }

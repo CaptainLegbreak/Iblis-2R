@@ -10,7 +10,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_000000014091C340(void* pItem);   // 0x000000014091C340
+void Release(void* pItem);   // 0x000000014091C340
 // iblis: differs the item is passed in rcx
 
 struct Element_0000000140548120
@@ -34,6 +34,6 @@ void sub_0000000140548120(Element_0000000140548120* pFirst, Element_000000014054
             sub_0000000140BB4BD0()->Free(pMemory);
         }
         if (pFirst->pItem)
-            sub_000000014091C340(pFirst->pItem);
+            Release(pFirst->pItem);
     }
 }

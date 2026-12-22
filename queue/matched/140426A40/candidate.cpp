@@ -105,7 +105,7 @@ D2BitBufferStrc* sub_000000014030DF30(D2GameStrc*,D2UnitStrc*); // 0x00000001403
 // iblis: differs known equivalent owner/player prefix view, returned entry is quest bitbuffer.
 void* GetPlayerData(D2UnitStrc*); // 0x000000014027D6D0
 // iblis: differs D2UnitStrc is the same proven unit-prefix ABI; opaque inventory/player-data pointer is forwarded unchanged.
-D2UnitStrc* FindItem(void*,unsigned,unsigned char); // 0x000000014032D450
+D2UnitStrc* ITEMS_FindQuestItemInInventory(void*,unsigned,unsigned char); // 0x000000014032D450
 // iblis: differs typed item-pointer result and unsigned four-character item code preserve the canonical void-pointer/int Win64 representation.
 D2UnitStrc* sub_000000014032CE10(D2GameStrc*,D2UnitStrc*,int,int*,D2ItemDropStrc*,int,int); // 0x000000014032CE10
 // iblis: differs this complete caller proves returned RAX item pointer is consumed and R8D is quality2; prior single declaration void-return/pointer-quality conflicts with those observed uses. Full seven arguments retained for standard LTCG handling.
@@ -130,7 +130,7 @@ inline Act1QuestData* QUESTS_GetQuestData(D2GameStrc*g,int id){if(!g->control)re
 inline unsigned UNITS_GetUnitMode(const D2UnitStrc*u){return u?u->mode:0;}
 inline int UNITS_GetUnitId(D2UnitStrc*u,const char*,int){if(!u)return -1;return u->id;}
 inline void SUNIT_AttachSound(D2UnitStrc*u,unsigned short sound,D2UnitStrc*t){D2_ASSERT(u);u->sound=sound;u->soundTarget=t;sub_00000001402AA2B0(u);u->flags|=0x400;}
-inline D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc*g,D2UnitStrc*u,unsigned code){auto diff=g->nSlot;auto inv=GetPlayerData(u);return FindItem(inv,code,diff);}
+inline D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc*g,D2UnitStrc*u,unsigned code){auto diff=g->nSlot;auto inv=GetPlayerData(u);return ITEMS_FindQuestItemInInventory(inv,code,diff);}
 inline void UNITS_SetDropItemCode(D2UnitStrc*u,unsigned code){D2_ASSERT(u);u->drop=code;}
 template<int Q,int N>inline bool GetQuestState(D2BitBufferStrc*b){D2_ASSERT(b);return (b->pBuffer[Q*2+N/8]&(1u<<(N&7)))!=0;}
 inline void ACT1Q4_DebugStartedQuest(Act1QuestData*q){if(questDebug)LogQuest(q->pGame,"Started quest",13,4);}

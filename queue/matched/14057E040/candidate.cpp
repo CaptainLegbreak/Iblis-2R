@@ -2,10 +2,10 @@
 // Move-assigns a record: plain fields are copied, the owned object at +0x08 is
 // released and taken over, and the members at +0x20 and +0x38 move themselves.
 
-void sub_000000014091E930(void* pOwned);   // 0x000000014091E930
+void Release(void* pOwned);   // 0x000000014091E930
 // iblis: differs releases the object passed in rcx; the tree declares it with no parameters
 
-// Owns an object released through sub_000000014091E930.
+// Owns an object released through Release.
 struct Owned_14057E040
 {
     void* pObject;
@@ -13,7 +13,7 @@ struct Owned_14057E040
     Owned_14057E040& operator=(Owned_14057E040&& tRight)
     {
         if (pObject)
-            sub_000000014091E930(pObject);
+            Release(pObject);
         pObject = tRight.pObject;
         tRight.pObject = nullptr;
         return *this;

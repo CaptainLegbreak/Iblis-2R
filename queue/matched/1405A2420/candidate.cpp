@@ -9,7 +9,7 @@ struct Inner_1405A26B0
     void* pData[0xB];
 };
 
-void sub_0000000140088E90(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
+void MoveFrom(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
 
 struct Vector3_1405A2420
 {
@@ -34,7 +34,7 @@ Object_1405A2420* sub_00000001405A2420(Object_1405A2420* pThis, Object_1405A2420
 {
     pThis->tHead = pOther->tHead;
     pThis->p20 = pOther->p20;
-    sub_0000000140088E90(&pThis->tInner, &pOther->tInner);
+    MoveFrom(&pThis->tInner, &pOther->tInner);
     pThis->tFirst = pOther->tFirst;
     pThis->tSecond = pOther->tSecond;
     pThis->nD8 = pOther->nD8;

@@ -21,7 +21,7 @@ struct Game {
     unsigned char reserved[8664];
     QuestList* quests;
 };
-void GetPosition(Unit*, Position*); // 0x14027E6D0
+void UNITS_GetPosition(Unit*, Position*); // 0x14027E6D0
 
 // 0x140428420
 int sub_0000000140428420(Game* game, Unit* unit, Position* output)
@@ -39,7 +39,7 @@ int sub_0000000140428420(Game* game, Unit* unit, Position* output)
     if (!quest)
         return 0;
     if (!quest->useSaved) {
-        GetPosition(unit, output);
+        UNITS_GetPosition(unit, output);
         return 1;
     }
     *output = quest->position;

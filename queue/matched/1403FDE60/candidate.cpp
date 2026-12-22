@@ -48,9 +48,9 @@ int GetTotal(StatList*,int,StatRecord*); // 0x0000000140250F10
 int MaxLife(Unit*); // 0x0000000140256210
 void SetStat(Unit*,int,int,unsigned short); // 0x0000000140254410
 // iblis: differs real254410 fourthushortlayer, allfouractualformalsretained.
-void Overlay(void*,int); // 0x0000000140281300
+void UNITS_SetOverlay(void*,int); // 0x0000000140281300
 inline Seed* UnitSeed(Unit*u){D2_ASSERT(u);return&u->seed;}
 __forceinline int Stat(Unit*u,int stat){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=Cost(u->version,stat);if(!record)return 0;return GetTotal(list,stat<<16,record);}
 // Wholeprimary2720/005AC350 andfullsupported460BC0. Allmin/max/heal/stat/seed roles knownordinary offline gameplay, no cryptographic RNG or protected body.
 // 0x00000001403FDE60
-int MISSMODE_SrvHit43_HealingVortex(Game*g,Unit*u,Unit*unit){auto row=sub_00000001400DD730(g->version,ClassId(u));if(!row||!unit)return 1;const int skill=SkillId(u);const int level=Level(u);if(!GetSkill(g->version,skill))return 1;auto owner=Owner(g,u);const int min=MinDamage(g->version,owner,skill,level,1);owner=Owner(g,u);const int max=MaxDamage(g->version,owner,skill,level,1);const int heal=(int)Limited(UnitSeed(u),max-min)+min;int hp=Stat(unit,6);const int limit=MaxLife(unit);if(hp!=limit&&row->overlay>0)Overlay(unit,row->overlay);hp+=heal;SetStat(unit,6,hp<limit?hp:limit,0);if(!row->collide)return 0;return 1;}
+int MISSMODE_SrvHit43_HealingVortex(Game*g,Unit*u,Unit*unit){auto row=sub_00000001400DD730(g->version,ClassId(u));if(!row||!unit)return 1;const int skill=SkillId(u);const int level=Level(u);if(!GetSkill(g->version,skill))return 1;auto owner=Owner(g,u);const int min=MinDamage(g->version,owner,skill,level,1);owner=Owner(g,u);const int max=MaxDamage(g->version,owner,skill,level,1);const int heal=(int)Limited(UnitSeed(u),max-min)+min;int hp=Stat(unit,6);const int limit=MaxLife(unit);if(hp!=limit&&row->overlay>0)UNITS_SetOverlay(unit,row->overlay);hp+=heal;SetStat(unit,6,hp<limit?hp:limit,0);if(!row->collide)return 0;return 1;}

@@ -63,7 +63,7 @@ struct D2ActiveRoomStrc
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void sub_0000000140365F90(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, unsigned short nNpcId, int nStartIndex);   // 0x0000000140365F90
+void QUESTS_InitScrollTextChain(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, unsigned short nNpcId, int nStartIndex);   // 0x0000000140365F90
 
 // QUESTRECORD_GetQuestState and QUESTRECORD_SetQuestState, inlined across files by LTCG.
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -116,5 +116,5 @@ void sub_0000000140412D80(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     D2_ASSERT(pQuestFlags);
     if (QUESTRECORD_GetQuestState(pQuestFlags, 14, 1) || QUESTRECORD_GetQuestState(pQuestFlags, 14, 0))
         return;
-    sub_0000000140365F90(pQuestData, pQuestArg->pTextControl, nNpcId, 0);
+    QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 0);
 }

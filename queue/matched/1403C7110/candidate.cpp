@@ -132,8 +132,8 @@ static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 
 
-void sub_0000000140398940(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,D2DamageStrc*); // 0x140398940
-void sub_000000014039A0C0(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,D2DamageStrc*); // 0x14039A0C0
+void SUNITDMG_ExecuteEvents(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,D2DamageStrc*); // 0x140398940
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,D2DamageStrc*); // 0x14039A0C0
 // Non-original class identity for the proved ordinary per-hit context publication/restoration.
 // Unsigned physical context IDs preserve full DWORD wrap and UINT_MAX null-game sentinel.
 inline unsigned NextContext(D2GameStrc*game){if(!game)return~0u;unsigned old=game->contextCounter;unsigned next=old==0x7ffffffeu?1:old+1;game->contextCounter=next;return next;}
@@ -146,6 +146,6 @@ int SKILLITEM_EventFunc11_ApplyFireDamage(D2GameStrc*game,int event,D2UnitStrc*a
  D2DamageStrc damage;
  // non-original: initialize the independent actual damage component before flag publication, as validated in exact Cold12.
  damage.dwFireDamage=amount<<8;damage.nEffectParam=0x2D;damage.wResultFlags|=0x4021;
- {HitContextScope scope(game,attacker);sub_0000000140398940(game,attacker,target,1,&damage);sub_000000014039A0C0(game,attacker,target,&damage);}
+ {HitContextScope scope(game,attacker);SUNITDMG_ExecuteEvents(game,attacker,target,1,&damage);SUNITDMG_ExecuteMissileDamage(game,attacker,target,&damage);}
  return 1;
 }

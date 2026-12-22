@@ -12,7 +12,7 @@ struct Event {
     Game* game;
     Unit* unit;
 };
-void sub_0000000140336310(Game*, Unit*, int, unsigned int, void*, int, int, int); // 0x140336310
+void Event(Game*, Unit*, int, unsigned int, void*, int, int, int); // 0x140336310
 
 // 0x1403D5AC0
 void sub_00000001403D5AC0(Unit* unit, unsigned char eventParam)
@@ -21,5 +21,5 @@ void sub_00000001403D5AC0(Unit* unit, unsigned char eventParam)
         return;
     Game* game = unit->game;
     if (game)
-        sub_0000000140336310(game, unit, 7, game->frame + 75, nullptr, eventParam, 0, 0);
+        Event(game, unit, 7, game->frame + 75, nullptr, eventParam, 0, 0);
 }

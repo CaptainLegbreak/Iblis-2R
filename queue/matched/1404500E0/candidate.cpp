@@ -10,7 +10,7 @@ struct D2SrvDo51Strc;
 
 union Tagged14005F1C0;
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged); // 0x000000014005F1C0
-void sub_00000001403991D0(D2DamageStrc* pDestination, const D2DamageStrc* pSource); // 0x00000001403991D0
+void Damage_1403991D0(D2DamageStrc* pDestination, const D2DamageStrc* pSource); // 0x00000001403991D0
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 int SKILLS_ApplyMindBlastConversion(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUnit, D2SrvDo51Strc* pArgs); // 0x000000014044FA30
@@ -101,7 +101,7 @@ int SKILLS_AuraCallback_MindBlast(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc*
     if (!SKILLS_ApplyMindBlastConversion(pAuraCallback->pGame, pAuraCallback->pOwner, pUnit, pArgs))
     {
         D2DamageStrc damage;
-        sub_00000001403991D0(&damage, pArgs->pDamage);
+        Damage_1403991D0(&damage, pArgs->pDamage);
         SUNITDMG_ExecuteEvents(pAuraCallback->pGame, pAuraCallback->pOwner, pUnit, 1, &damage);
         SUNITDMG_ExecuteMissileDamage(pAuraCallback->pGame, pAuraCallback->pOwner, pUnit, &damage);
     }

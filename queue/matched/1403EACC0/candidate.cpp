@@ -37,10 +37,10 @@ struct Params_1403EACC0
     int nValue;                             // 0x0C
 };
 
-extern TableEntry_1403EACC0 g_000000014164D80C[];   // 0x000000014164D80C
+extern TableEntry_1403EACC0 g_ShrineTable[];   // 0x000000014164D80C
 
 void sub_00000001403EAC80(void* pGame, sub_00000001403EAC80_Unit* pUnit);   // 0x00000001403EAC80
-void sub_00000001403AEF40(Event_1403EACC0* pEvent);   // 0x00000001403AEF40
+void ApplyState(Event_1403EACC0* pEvent);   // 0x00000001403AEF40
 // 0x000000014028F7C0
 void sub_000000014028F7C0(sub_00000001403EAC80_Unit* pUnit, bool bFlag);
 // 0x00000001403640F0
@@ -57,9 +57,9 @@ void sub_00000001403EACC0(void* pUnused, Context_1403EACC0* pContext, Params_140
     tEvent.n18 = pParams->nValue;
     tEvent.nKind = 0xB;
     tEvent.n20 = 0;
-    tEvent.n24 = g_000000014164D80C[pParams->nIndex].nValue;
+    tEvent.n24 = g_ShrineTable[pParams->nIndex].nValue;
     tEvent.pfnCallback = sub_00000001403EAC80;
-    sub_00000001403AEF40(&tEvent);
+    ApplyState(&tEvent);
     }
 
     sub_00000001403EAC80_Unit* pUnit = pContext->pUnit;

@@ -14,13 +14,13 @@ struct Notifier_140554A70
     Listener_140554A70* pListenersEnd;     // 0x40
 };
 
-Notifier_140554A70* sub_00000001401B2F60(void* pSource);   // 0x00000001401B2F60
+Notifier_140554A70* Assure(void* pSource);   // 0x00000001401B2F60
 void sub_00000001405394F0(Notifier_140554A70* pNotifier, int nValue);   // 0x00000001405394F0
 
 // 0x000000014056F370
 void sub_000000014056F370(void* pSource, int nValue)
 {
-    Notifier_140554A70* pNotifier = sub_00000001401B2F60(pSource);
+    Notifier_140554A70* pNotifier = Assure(pSource);
     sub_00000001405394F0(pNotifier, nValue);
     Listener_140554A70* pEnd = pNotifier->pListenersEnd;
     for (Listener_140554A70* pListener = pNotifier->pListenersBegin; pListener != pEnd; ++pListener)

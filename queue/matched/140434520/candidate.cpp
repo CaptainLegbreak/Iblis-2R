@@ -22,7 +22,7 @@ struct Context {
     Unit* unit;
 };
 
-void GetPosition(Unit*, Position*); // 0x14027E6D0
+void UNITS_GetPosition(Unit*, Position*); // 0x14027E6D0
 void ApplyPosition(Context*, Position*); // 0x140434360
 
 // 0x140434520
@@ -38,7 +38,7 @@ void sub_0000000140434520(Context* context)
     }
     quest = nullptr;
 found:
-    GetPosition(context->unit, &quest->locations[1]);
+    UNITS_GetPosition(context->unit, &quest->locations[1]);
     quest->locations[1].x -= 39;
     quest->locations[1].y += 33;
     ApplyPosition(context, &quest->locations[1]);

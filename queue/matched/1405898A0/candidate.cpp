@@ -13,14 +13,14 @@ struct Capture_1405898A0
     void** ppValue;
 };
 
-void* sub_000000014058D980(Table_1405898A0* pTable);   // 0x000000014058D980
+void* Assure(Table_1405898A0* pTable);   // 0x000000014058D980
 void sub_00000001405BE680(void** ppIterator, Capture_1405898A0 tCapture);   // 0x00000001405BE680
 
 // 0x00000001405898A0
 void sub_00000001405898A0(Owner_1405898A0* pOwner)
 {
     void* pValue = pOwner->pValue;
-    void* pIterator = sub_000000014058D980(pOwner->pTable);
+    void* pIterator = Assure(pOwner->pTable);
     Capture_1405898A0 tCapture = { pOwner, &pValue };
     sub_00000001405BE680(&pIterator, tCapture);
 }

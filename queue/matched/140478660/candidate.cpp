@@ -87,7 +87,7 @@ void* SKILLS_GetSkillsTxtRecord(unsigned char nItemsTxtVersion, int nSkill);   /
 Record_1400DD730* DATATBLS_GetMissilesTxtRecord(unsigned char nItemsTxtVersion, int nId);   // 0x00000001400DD730
 // iblis: differs source-proven current physical missile prefix exposes velocity bytesC0/C1 within canonical record extent.
 int D2GAME_GetXAndYFromTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);   // 0x00000001403B4750
-D2UnitStrc* sub_0000000140407790(D2GameStrc*, D2MissileStrc*);   // 0x0000000140407790
+D2UnitStrc* Create(D2GameStrc*, D2MissileStrc*);   // 0x0000000140407790
 int sub_00000001404784D0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001404784D0
 // iblis: differs complete verified4784D0 uses same ordinary game/unit pointer prefixes and intresult; full twoformals retained.
 void sub_00000001404782B0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel);   // 0x00000001404782B0
@@ -180,7 +180,7 @@ int SKILLS_SrvDo095_MonInferno(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillI
         return 0;
     }
 
-    D2UnitStrc* pMissile = sub_0000000140407790(pGame, &missileParams);
+    D2UnitStrc* pMissile = Create(pGame, &missileParams);
     if (!pMissile)
     {
         sub_00000001404784D0(pGame, pUnit);

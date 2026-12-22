@@ -18,7 +18,7 @@ struct Pool_140568030
     Delegate_140568030* pUpdateEnd;         // 0x70
 };
 
-Pool_140568030* sub_0000000140594450(void* pRegistry);   // 0x0000000140594450
+Pool_140568030* Assure(void* pRegistry);   // 0x0000000140594450
 void sub_00000001405394F0(Pool_140568030* pPool, int nEntity);   // 0x00000001405394F0
 // iblis: differs the sparse-set insert the other unit declared on its notifier view; this unit sees the whole pool
 
@@ -35,7 +35,7 @@ static __forceinline bool Contains_140568030(Pool_140568030* pPool, unsigned int
 // 0x0000000140568030
 void sub_0000000140568030(void* pRegistry, unsigned int nEntity)
 {
-    Pool_140568030* pPool = sub_0000000140594450(pRegistry);
+    Pool_140568030* pPool = Assure(pRegistry);
     if (Contains_140568030(pPool, nEntity))
     {
         Delegate_140568030* pEnd = pPool->pUpdateEnd;

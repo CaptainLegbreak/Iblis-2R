@@ -11,13 +11,13 @@ __forceinline int GetX(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return
 __forceinline int GetY(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->y;default:if(u->path)return u->path->y;return 0;}}
 struct D2MissileStrc{unsigned flags;D2UnitStrc*owner;D2UnitStrc*origin;D2UnitStrc*target;int missileId,x,y,targetX,targetY,gfx,velocity,skillId,skillLevel,loops;char gap48[0x20];int castId;char gap6c[4];unsigned initMode,initArg;char gap78[0x20];};
 static_assert(sizeof(D2MissileStrc)==0x98,"actualparameters");
-D2UnitStrc*sub_0000000140407790(D2GameStrc*,D2MissileStrc*); // 0x0000000140407790
+D2UnitStrc*Create(D2GameStrc*,D2MissileStrc*); // 0x0000000140407790
 // Full primaryMonsterUnique2547 +validatedUMOD23/0, actual modern init-mode1 chargedbolt adaptation.
 // 0x00000001403D9CF0
 void sub_00000001403D9CF0(D2GameStrc*g,D2UnitStrc*u,int mod,int unique){
  D2MissileStrc p={};p.flags=0x21;p.owner=u;p.x=GetX(u);p.y=GetY(u);p.skillLevel=Level(u);p.castId=NextContext(g);
  const int dx[]={0,1,0,-1};const int dy[]={-1,0,1,0};p.missileId=321;p.initMode=1;
- for(int j=0;j<4;++j){int x=GetX(u);int y=GetY(u);int targetX=dx[j]+x;int targetY=dy[j]+y;for(int i=0;i<2;++i){p.initArg=i;p.targetX=targetX;p.targetY=targetY;sub_0000000140407790(g,&p);}}
+ for(int j=0;j<4;++j){int x=GetX(u);int y=GetY(u);int targetX=dx[j]+x;int targetY=dy[j]+y;for(int i=0;i<2;++i){p.initArg=i;p.targetX=targetX;p.targetY=targetY;Create(g,&p);}}
 }
 
 

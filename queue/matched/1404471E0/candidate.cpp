@@ -103,13 +103,13 @@ struct D2DamageStrc
 
 static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
-void Overlay(void*,int); // 0x0000000140281300
+void UNITS_SetOverlay(void*,int); // 0x0000000140281300
 void SUNITDMG_ExecuteEvents(Game*,Unit*,Unit*,int,D2DamageStrc*); // 0x0000000140398940
 int Formula(unsigned char,Unit*,int,int,int); // 0x00000001402C1610
 // iblis: differs actual five-formal source-backed formula ABI, equivalent unit prefix.
-// Actual primarySkillSor1453/005CAC50 FrozenArmor, anchored index2. Current eighth eventcontext publication/restoration preserved; actual two-formal retail Overlay prototype from exactmatched400830.
+// Actual primarySkillSor1453/005CAC50 FrozenArmor, anchored index2. Current eighth eventcontext publication/restoration preserved; actual two-formal retail UNITS_SetOverlay prototype from exactmatched400830.
 // 0x00000001404471E0
 int sub_00000001404471E0(Game*game,int event,Unit*attacker,Unit*unit,D2DamageStrc*incoming,int skill,int level,int context){if(!attacker||!unit)return 0;const int type=unit->type;const int player=0;
 // non-original: explicit DWORD equality retains the observed separate player/monster guards without changing accepted types.
 if(std::memcmp(&type,&player,sizeof(type))!=0&&type!=1)return 0;if(incoming&&incoming->physical<=0)return 0;int useLevel=level;// non-original: one volatile-qualified read of the stable incoming stack parameter models the observed post-guard snapshot. The parameter remains unchanged.
-const int skillId=*static_cast<volatile const int*>(&skill);auto row=(const Skill*)GetSkill(game->version,skillId);if(!row)return 0;if(useLevel<0)useLevel=1;D2DamageStrc damage{};damage.wResultFlags|=0x20;damage.freezeLength=Formula(game->version,attacker,row->calc[0],skillId,useLevel);int old=attacker->context;attacker->context=context;SUNITDMG_ExecuteEvents(game,attacker,unit,1,&damage);attacker->context=old;if(row->overlay>=0&&row->overlay<OverlayCount(game->version))Overlay(unit,row->overlay);return 1;}
+const int skillId=*static_cast<volatile const int*>(&skill);auto row=(const Skill*)GetSkill(game->version,skillId);if(!row)return 0;if(useLevel<0)useLevel=1;D2DamageStrc damage{};damage.wResultFlags|=0x20;damage.freezeLength=Formula(game->version,attacker,row->calc[0],skillId,useLevel);int old=attacker->context;attacker->context=context;SUNITDMG_ExecuteEvents(game,attacker,unit,1,&damage);attacker->context=old;if(row->overlay>=0&&row->overlay<OverlayCount(game->version))UNITS_SetOverlay(unit,row->overlay);return 1;}

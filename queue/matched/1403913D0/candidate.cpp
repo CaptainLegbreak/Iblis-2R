@@ -18,7 +18,7 @@ struct Quest {
     unsigned char remaining[584];
     Quest* next;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x1403913D0
 void sub_00000001403913D0(QuestEvent* event)
@@ -32,6 +32,6 @@ void sub_00000001403913D0(QuestEvent* event)
     }
     quest = nullptr;
 found:
-    sub_000000014027F320(event->unit, quest->mode);
+    UNITS_ChangeAnimMode(event->unit, quest->mode);
     quest->mode = 2;
 }

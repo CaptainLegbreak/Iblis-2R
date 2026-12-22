@@ -56,7 +56,7 @@ int sub_00000001403B4750(D2GameStrc*,D2UnitStrc*,int*,int*); // 0x00000001403B47
 // Positive complete Skills.cpp2267 GetXAndYFromTargetUnit ordinary gameplay output role; no opaque body work.
 
 int sub_0000000140449750(D2GameStrc*,D2UnitStrc*,int,int); // 0x0000000140449750
-int sub_000000014044C6A0(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,int,int,int,int,int); // 0x000000014044C6A0
+int Around(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,int,int,int,int,int); // 0x000000014044C6A0
 // Full SkillAss2550 caller/physicalflow establishes ordinary progressive calc(version throughGame) and CreateMissilesAroundTarget plus actual context ninth; opaque unchanged.
 // 0x000000014044C940
-int sub_000000014044C940(D2GameStrc*g,D2UnitStrc*u,int skill,int level){auto rec=sub_000000014006CD90(g->version,skill);if(!rec)return 0;int missile=sub_00000001404495E0(u,skill);if(missile<0)return 0;int count=sub_0000000140449750(g,u,skill,level);if(count<=0)return 0;int range=sub_00000001402C1610(g->version,u,rec->auraRange,skill,level);return sub_000000014044C6A0(g,u,u,missile,count,range,skill,level,Context(u));}
+int sub_000000014044C940(D2GameStrc*g,D2UnitStrc*u,int skill,int level){auto rec=sub_000000014006CD90(g->version,skill);if(!rec)return 0;int missile=sub_00000001404495E0(u,skill);if(missile<0)return 0;int count=sub_0000000140449750(g,u,skill,level);if(count<=0)return 0;int range=sub_00000001402C1610(g->version,u,rec->auraRange,skill,level);return Around(g,u,u,missile,count,range,skill,level,Context(u));}

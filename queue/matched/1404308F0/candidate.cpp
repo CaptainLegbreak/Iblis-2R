@@ -3,7 +3,7 @@ struct HeapAllocator_1404308F0
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 
@@ -78,7 +78,7 @@ int sub_00000001404308F0(D2GameStrc* pGame, D2UnitStrc* pOwner, int nId, int nUn
         {
             Links_1404308F0* pLinks = GetLinks_1404308F0(pOwner);
             sub_00000001407D0100();
-            Link_1404308F0* pLink = (Link_1404308F0*)reinterpret_cast<HeapAllocator_1404308F0*>(g_0000000141D0B100)->Alloc(0x10, 0x10);
+            Link_1404308F0* pLink = (Link_1404308F0*)reinterpret_cast<HeapAllocator_1404308F0*>(allocator)->Alloc(0x10, 0x10);
             *pLink = Link_1404308F0();
             pLink->nUnitId = pUnit->id;
             if (pLinks->pLinks)

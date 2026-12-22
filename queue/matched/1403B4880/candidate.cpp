@@ -3,7 +3,7 @@ struct Path{unsigned short unknown0,x,unknown4,y;};struct StaticPath{char gap[0x
 struct D2UnitStrc{int dwUnitType;char gap4[0x34];union{Path*path;StaticPath*staticPath;};};
 struct D2MissileStrc{unsigned flags;D2UnitStrc*owner,*origin,*target;int missileId,x,y,targetX,targetY,gfx,velocity,skillId,skillLevel,loops;char gap48[0x20];int castId;char gap6C[4];unsigned initMode,initArg;char gap78[0x20];};
 static_assert(sizeof(D2MissileStrc)==152,"actual source-provedparameterextent");
-D2UnitStrc*sub_0000000140407790(D2GameStrc*,D2MissileStrc*); // 0x140407790
+D2UnitStrc*Create(D2GameStrc*,D2MissileStrc*); // 0x140407790
 inline int CLIENTS_GetUnitXInline(D2UnitStrc*u){switch(u->dwUnitType){case 2:case 4:case 5:return u->staticPath->x;default:if(u->path)return u->path->x;return 0;}}
 inline int CLIENTS_GetUnitYInline(D2UnitStrc*u){switch(u->dwUnitType){case 2:case 4:case 5:return u->staticPath->y;default:if(u->path)return u->path->y;return 0;}}
 // FullprimarySkills3027 SKILLS_CreateMissileRing64actualoffsets. ExactUMODCold3D8DC0 provescurrenteightsemanticinputs; moderncontextDWORD68 retained betweenlevel/velocity. Known ordinary servermissilefactory remainsopaque, no downstreamimplementation.
@@ -44,6 +44,6 @@ void sub_00000001403B4880(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pOr
     {
         missileParams.targetX = xOffsets[i];
         missileParams.targetY = yOffsets[i];
-        sub_0000000140407790(pGame, &missileParams);
+        Create(pGame, &missileParams);
     }
 }

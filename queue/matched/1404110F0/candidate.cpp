@@ -36,8 +36,8 @@ struct Owner_14030DF30;
 struct Unit_14030DF30;
 void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-uint16_t sub_000000014037E960(void* pUnkD8, D2UnitStrc* pUnit);   // 0x000000014037E960
-void sub_000000014037E200(D2GameStrc* pGame, uint16_t nPartyId, PartyCallback_00000001404110F0 pfCallback, void* pArg);   // 0x000000014037E200
+uint16_t PartyId(void* pUnkD8, D2UnitStrc* pUnit);   // 0x000000014037E960
+void IterateParty(D2GameStrc* pGame, uint16_t nPartyId, PartyCallback_00000001404110F0 pfCallback, void* pArg);   // 0x000000014037E200
 int sub_0000000140411010(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140411010
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -71,9 +71,9 @@ int sub_00000001404110F0(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     QUESTRECORD_SetQuestState(pQuestFlags, 14, 5);
     if (pPlayer && pPlayer->pUnkD8 && pPlayer->dwUnitType == 0)
     {
-        uint16_t nPartyId = sub_000000014037E960(pPlayer->pUnkD8, pPlayer);
+        uint16_t nPartyId = PartyId(pPlayer->pUnkD8, pPlayer);
         if (nPartyId != 0xFFFF)
-            sub_000000014037E200(pGame, nPartyId, sub_0000000140411010, nullptr);
+            IterateParty(pGame, nPartyId, sub_0000000140411010, nullptr);
     }
     return 0;
 }

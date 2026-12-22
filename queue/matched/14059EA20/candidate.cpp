@@ -9,7 +9,7 @@ struct IAllocator_415AEB00
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_000000014084CCB0(void* pObject);   // 0x000000014084CCB0
-void sub_000000014091C340(void* pItem);   // 0x000000014091C340
+void Release(void* pItem);   // 0x000000014091C340
 // iblis: differs takes the item, which the other units' callers leave out
 
 struct Item_14059EB00
@@ -27,7 +27,7 @@ struct Item_14059EB00
     ~Item_14059EB00()
     {
         if (pItem)
-            sub_000000014091C340(pItem);
+            Release(pItem);
         if (pObject)
             sub_000000014084CCB0(pObject);
         if (nCapacity >= 0)

@@ -33,7 +33,7 @@ D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);  
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 typedef void(*PartyCallback_000000014040E650)(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);
-unsigned short sub_000000014037E960(void* pUnkD8, D2UnitStrc* pUnit);   // 0x000000014037E960
+unsigned short PartyId(void* pUnkD8, D2UnitStrc* pUnit);   // 0x000000014037E960
 void sub_000000014037E200(D2GameStrc* pGame, unsigned short nPartyId, PartyCallback_000000014040E650 pfCallback, void* pArg);   // 0x000000014037E200
 // iblis: differs this callback, 0x14040E580, is defined taking the party walk's argument and returning nothing
 void sub_000000014040E580(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);   // 0x000000014040E580
@@ -74,7 +74,7 @@ int sub_000000014040E650(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     QUESTRECORD_SetQuestState(pQuestFlags, 12, 7);
     if (pPlayer && pPlayer->pUnkD8 && pPlayer->dwUnitType == 0)
     {
-        unsigned short nPartyId = sub_000000014037E960(pPlayer->pUnkD8, pPlayer);
+        unsigned short nPartyId = PartyId(pPlayer->pUnkD8, pPlayer);
         if (nPartyId != 0xFFFF)
             sub_000000014037E200(pGame, nPartyId, sub_000000014040E580, nullptr);
     }

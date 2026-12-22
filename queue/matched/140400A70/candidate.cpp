@@ -12,7 +12,7 @@ int GetTotal(StatList*,int,StatRecord*); // 0x140250F10
 struct D2GameStrc;struct D2UnitStrc;
 D2UnitStrc* sub_00000001403772D0(D2GameStrc*,int,int); // 0x1403772D0
 // iblis: differs actual complete submitted3772D0 definition returns the located unit; majority weak void declarations discard this genuine result.
-int GetDamage(Game*,Unit*,Unit*,Damage*); // 0x1403F07E0
+int DamageValue(Game*,Unit*,Unit*,Damage*); // 0x1403F07E0
 void AddDamage(Game*,Unit*,void*,Damage*,int); // 0x1403F0E40
 // Non-original bounded record projections preserve actual returned record extents and bytes.
 inline unsigned ClassId(Unit*u){if(!u)return~0u;return u->classId;}

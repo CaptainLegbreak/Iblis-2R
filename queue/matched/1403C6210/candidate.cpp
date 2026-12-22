@@ -13,12 +13,12 @@ struct Game {
     unsigned char reserved[262];
     unsigned char tableIndex;
 };
-int sub_0000000140273B40(Unit*); // 0x140273B40
+int ITEMS_GetFileIndex(Unit*); // 0x140273B40
 
 // 0x1403C6210
 bool sub_00000001403C6210(Game* game, Unit*, Unit* item)
 {
-    int stat = sub_0000000140273B40(item);
+    int stat = ITEMS_GetFileIndex(item);
     if (!sub_00000001400F94C0(game->tableIndex, stat) || !item)
         return false;
     StatList* stats = item->stats;

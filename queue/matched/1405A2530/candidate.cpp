@@ -8,7 +8,7 @@ struct Inner_1405A2530
     unsigned char aData[0x98];
 };
 
-void sub_0000000140088E90(Inner_1405A2530* pDst, const Inner_1405A2530* pSrc);   // 0x0000000140088E90
+void MoveFrom(Inner_1405A2530* pDst, const Inner_1405A2530* pSrc);   // 0x0000000140088E90
 // iblis: differs here the member it copies is a 0x98-byte block at 0x28
 
 struct Object_1405A2530
@@ -29,7 +29,7 @@ Object_1405A2530* sub_00000001405A2530(Object_1405A2530* pThis, const Object_140
 {
     pThis->tHead = pOther->tHead;
     pThis->p20 = pOther->p20;
-    sub_0000000140088E90(&pThis->tInner, &pOther->tInner);
+    MoveFrom(&pThis->tInner, &pOther->tInner);
     pThis->nC0 = pOther->nC0;
     pThis->nC4 = pOther->nC4;
     pThis->nC8 = pOther->nC8;

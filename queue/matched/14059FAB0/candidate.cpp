@@ -27,7 +27,7 @@ struct Inner_1405A26B0
     }
 };
 
-void sub_0000000140088E90(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
+void MoveFrom(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
 
 struct Pool_14059FAB0
 {
@@ -41,6 +41,6 @@ void sub_000000014059FAB0(Pool_14059FAB0* pPool, unsigned long long nIndexA, uns
     Inner_1405A26B0* pA = &pPool->pElements[nIndexA];
     Inner_1405A26B0* pB = &pPool->pElements[nIndexB];
     Inner_1405A26B0 tTmp(static_cast<Inner_1405A26B0&&>(*pA));
-    sub_0000000140088E90(pA, pB);
-    sub_0000000140088E90(pB, &tTmp);
+    MoveFrom(pA, pB);
+    MoveFrom(pB, &tTmp);
 }

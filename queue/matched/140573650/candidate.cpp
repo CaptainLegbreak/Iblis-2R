@@ -22,7 +22,7 @@ inline void* TryGet(void* pPool, Entity nEntity)
     return ((Pool<nSize>*)pPool)->contains(nEntity) ? &((Pool<nSize>*)pPool)->get(nEntity) : nullptr;
 }
 struct Pool_1405F4690;
-Pool_1405F4690 * sub_0000000140590370(void *);   // 0x0000000140590370
+Pool_1405F4690 * Assure(void *);   // 0x0000000140590370
 
 // Lifted from the image's own code with Ghidra's decompiler, its shape then found by search: names and types are inferred.
 // 0x0000000140573650
@@ -43,7 +43,7 @@ void sub_0000000140573650(long long nArg1, long long *pArg2, void **pArg3, int n
         for (; pValue4 != pValue1; pValue4 = pValue4 + 1)
         {
             nValue1 = *pValue4;
-            pValue2 = sub_0000000140590370(*pArg3);
+            pValue2 = Assure(*pArg3);
             nValue2 = (unsigned long long)((nValue1 >> 8) & 0xfff);
             pValue3 = (long long)(TryGet<0x20>((void *)((long long)pValue2), (Entity)nValue1));
             if (pValue3 != 0)

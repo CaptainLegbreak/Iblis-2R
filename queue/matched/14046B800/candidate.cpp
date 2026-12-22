@@ -142,7 +142,7 @@ void SUNITDMG_AllocCombat(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* 
 inline int UNITS_GetUnitType(D2UnitStrc*u){if(!u)return 6;return u->type;}
 void MONSTERMODE_UpdateModeAttackStats(D2UnitStrc* pUnit, int nMode);   // 0x000000014042DB70
 void sub_00000001403B5C20(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5C20
-void sub_000000014039B150(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20);   // 0x000000014039B150
+void Drain(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20);   // 0x000000014039B150
 
 
 void SetSkillSequence(D2UnitStrc*,int,int); // 0x00000001403B6710
@@ -154,7 +154,7 @@ int Hostile(GamePrefix*,D2UnitStrc*,D2UnitStrc*,bool); // 0x0000000140379B10
 // iblis: differs same true ordinary Game/Unit prefixes as canonical Game/Unit views; physicalfour-slot signature including observed fourthbool unchanged.
 // Complete supported558590/primaryImpale caller establishes actual eventrefresh and ordinary hostility roles, fullformals kept.
 int DamageBonus(D2UnitStrc*,int,D2UnitStrc*,int,int,int,int,unsigned char); // 0x0000000140394F40
-void* sub_00000001402826C0(void*); // 0x00000001402826C0
+void* Weapon(void*); // 0x00000001402826C0
 int HasDurability(D2UnitStrc*); // 0x0000000140272840
 // iblis: differs same actual ordinary Unit pointerprefix as canonical Unit definition; one pointer argument/int result unchanged.
 void DamageImpaleWeapon(GamePrefix*,D2UnitStrc*,D2UnitStrc*,int,int); // 0x000000014046B580
@@ -196,7 +196,7 @@ int SKILLS_SrvSt07_Impale(GamePrefix* pGame, D2UnitStrc* pUnit, int nSkillId, in
         sub_00000001403B5C20(pUnit, &damage, nSkillId, nSkillLevel);
         damage.dwHitFlags = 1;
 
-        D2UnitStrc* pItem = static_cast<D2UnitStrc*>(sub_00000001402826C0(pUnit));
+        D2UnitStrc* pItem = static_cast<D2UnitStrc*>(Weapon(pUnit));
         if (pItem && HasDurability(pItem))
         {
             const int nChance = sub_00000001402C1610(pGame->version, pUnit, pSkillsTxtRecord->dwCalc[1], nSkillId, nSkillLevel);

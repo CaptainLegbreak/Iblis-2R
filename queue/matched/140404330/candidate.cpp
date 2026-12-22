@@ -10,7 +10,7 @@ struct DamageAllocator;
 
 union Tagged14005F1C0;
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged); // 0x000000014005F1C0
-void sub_00000001403991D0(D2DamageStrc* pDestination, const D2DamageStrc* pSource); // 0x00000001403991D0
+void Damage_1403991D0(D2DamageStrc* pDestination, const D2DamageStrc* pSource); // 0x00000001403991D0
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage); // 0x0000000140398940
@@ -100,7 +100,7 @@ int sub_0000000140404330(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit)
     D2MissileHitArgsStrc* pArgs = (D2MissileHitArgsStrc*)pAuraCallback->pArgs;
 
     D2DamageStrc damage;
-    sub_00000001403991D0(&damage, &pArgs->tDamage);
+    Damage_1403991D0(&damage, &pArgs->tDamage);
     SUNITDMG_ExecuteEvents(pArgs->pGame, pArgs->pAttacker, pUnit, 1, &damage);
     SUNITDMG_ExecuteMissileDamage(pArgs->pGame, pArgs->pAttacker, pUnit, &damage);
     return 1;

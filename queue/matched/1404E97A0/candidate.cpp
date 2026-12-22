@@ -6,7 +6,7 @@ struct Owned_1404E97A0
 
 extern char g_000000014174F058[];   // 0x000000014174F058
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern void* g_0000000141DDCE28;   // 0x0000000141DDCE28
+extern void* CharacterConverted_default_instance_;   // 0x0000000141DDCE28
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // A member with an out-of-line destructor.
@@ -45,7 +45,7 @@ struct Message_1404E97A0 : Base_1404E97A0
     ~Message_1404E97A0()
     {
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if ((void*)this != (void*)g_0000000141DDCE28)
+        if ((void*)this != (void*)CharacterConverted_default_instance_)
         {
             pVtbl = g_000000014174F058;
             if (pOwned18)

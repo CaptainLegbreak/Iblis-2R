@@ -26,13 +26,13 @@ struct Context_14043AC50
 };
 struct Unit;
 void* GetPlayerData(Unit*); // 0x000000014027D6D0
-void* FindItem(void* pPlayerData, int nCode, unsigned char nVersion);   // 0x000000014032D450
+void* ITEMS_FindQuestItemInInventory(void* pPlayerData, int nCode, unsigned char nVersion);   // 0x000000014032D450
 
 __forceinline void* HasCode_14043AC50(Context_14043AC50* pContext, Unit* pPlayer)
 {
     const unsigned char nVersion = pContext->pGame->nVersion;
     void* pData = GetPlayerData(pPlayer);
-    return FindItem(pData, 0x20333367, nVersion);
+    return ITEMS_FindQuestItemInInventory(pData, 0x20333367, nVersion);
 }
 
 // 0x000000014043AC50

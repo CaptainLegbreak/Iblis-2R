@@ -22,7 +22,7 @@ struct Owner_14030DF30;
 struct Unit_14030DF30;
 void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
 void* GetPlayerData(Unit*); // 0x14027D6D0
-void* FindItem(void*, int, unsigned char); // 0x14032D450
+void* ITEMS_FindQuestItemInInventory(void*, int, unsigned char); // 0x14032D450
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -48,7 +48,7 @@ int sub_000000014043AFF0(Game* game, Unit* player)
     {
         unsigned char difficulty = game->difficulty;
         void* data = GetPlayerData(player);
-        if (!FindItem(data, ' 33g', difficulty))
+        if (!ITEMS_FindQuestItemInInventory(data, ' 33g', difficulty))
             QUESTRECORD_SetQuestState(pQuestFlags, 19, 14);
     }
     return 0;

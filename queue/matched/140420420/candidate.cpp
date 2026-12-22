@@ -28,7 +28,7 @@ struct D2QuestArgStrc
 };
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-void sub_0000000140365F90(D2QuestDataStrc* pQuestData, unsigned long long nMessage, int nItemId, int bClass3);   // 0x0000000140365F90
+void QUESTS_InitScrollTextChain(D2QuestDataStrc* pQuestData, unsigned long long nMessage, int nItemId, int bClass3);   // 0x0000000140365F90
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -48,5 +48,5 @@ void sub_0000000140420420(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     D2_ASSERT(pQuestFlags);
     if (QUESTRECORD_GetQuestState(pQuestFlags, 0, 0))
         return;
-    sub_0000000140365F90(pQuestData, pQuestArg->nMessage, 155, pQuestArg->pPlayer && pQuestArg->pPlayer->dwClassId == 3);
+    QUESTS_InitScrollTextChain(pQuestData, pQuestArg->nMessage, 155, pQuestArg->pPlayer && pQuestArg->pPlayer->dwClassId == 3);
 }

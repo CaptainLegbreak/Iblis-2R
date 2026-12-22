@@ -14,8 +14,8 @@ struct OrbQuest{char u0[0x2C];unsigned char smashed;char u2D[0x1B];unsigned char
 // Actual64B spawn-record extent proven matched430680/submitted430750; real fields from MonsterSpawn.cpp315.
 // Non-original default-null tail member models the observed real spawn-record initialization phase; no unknown fields initialized.
 struct SpawnArgs_140430680{void*game;D2ActiveRoomStrc*room;void*owner;int id,enabled,zero,x,y,value;unsigned short flags;unsigned short unknown;unsigned unknown2;void*extra=nullptr;};
-void* sub_000000014042FF30(SpawnArgs_140430680*); // 0x000000014042FF30
-inline D2UnitStrc* Spawn(Game*g,D2ActiveRoomStrc*r,int x,int y,int id,int mode,short flags){SpawnArgs_140430680 a;a.zero=0;a.id=id;a.enabled=mode;a.room=r;a.game=g;a.value=-1;a.owner=nullptr;a.flags=flags;a.x=x;a.y=y;return (D2UnitStrc*)sub_000000014042FF30(&a);}
+void* Spawn(SpawnArgs_140430680*); // 0x000000014042FF30
+inline D2UnitStrc* Spawn(Game*g,D2ActiveRoomStrc*r,int x,int y,int id,int mode,short flags){SpawnArgs_140430680 a;a.zero=0;a.id=id;a.enabled=mode;a.room=r;a.game=g;a.value=-1;a.owner=nullptr;a.flags=flags;a.x=x;a.y=y;return (D2UnitStrc*)Spawn(&a);}
 // 0x000000014043F0B0
 void sub_000000014043F0B0(Init*op){
  auto q=(OrbQuest*)FindQuest(op->game,19);

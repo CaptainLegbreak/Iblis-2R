@@ -32,7 +32,7 @@ struct sub_0000000140427650_Context
 };
 
 void sub_0000000140365E40(Unit* pUnit, Unit* pOther, int nMode);   // 0x0000000140365E40
-void sub_000000014027F320(Unit* pUnit, int nMode);   // 0x000000014027F320
+void UNITS_ChangeAnimMode(Unit* pUnit, int nMode);   // 0x000000014027F320
 
 inline sub_0000000140427650_Node* FindNode_140427650(sub_0000000140427650_Game* pGame, int nType)
 {
@@ -57,5 +57,5 @@ void sub_0000000140427650(sub_0000000140427650_Context* pContext)
     }
     if (pContext->pUnit && pContext->pUnit->mode == 2)
         return;
-    sub_000000014027F320(pContext->pUnit, 2);
+    UNITS_ChangeAnimMode(pContext->pUnit, 2);
 }

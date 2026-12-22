@@ -7,7 +7,7 @@ struct IAllocator_14053D7B0
     virtual void Free(void* pMemory);
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
-void sub_0000000140950CC0(void* pItem);   // 0x0000000140950CC0
+void Release(void* pItem);   // 0x0000000140950CC0
 // iblis: differs the callee takes the item in rcx; the void() declarations elsewhere leave the argument out
 
 struct Element_14059C8C0
@@ -29,7 +29,7 @@ inline void DestroyRange_14059C8C0(Element_14059C8C0* pFirst, Element_14059C8C0*
     for (; pFirst != pLast; ++pFirst)
     {
         if (pFirst->pItem)
-            sub_0000000140950CC0(pFirst->pItem);
+            Release(pFirst->pItem);
     }
 }
 

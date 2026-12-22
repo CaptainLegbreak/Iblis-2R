@@ -58,14 +58,14 @@ struct D2QuestArgStrc
 
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
-void sub_000000014033F500(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014033F500
+void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014033F500
 D2ItemsTxt* sub_000000014025BCE0(uint8_t nVersion, int nItemId);   // 0x000000014025BCE0
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
 void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x0000000140367AF0
 int sub_000000014043C3D0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014043C3D0
-extern int g_0000000141D70684;   // 0x0000000141D70684
+extern int questDebug;   // 0x0000000141D70684
 
 inline void QUESTS_UnitIterate(D2QuestDataStrc* pQuestData, uint8_t nState, SUNIT_IterateCallback pfCallback)
 {
@@ -106,8 +106,8 @@ void ACT3Q4_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
         return;
     }
 
-    if (g_0000000141D70684)
-        sub_000000014033F500(pQuestData->pGame, "something acquired", 18, 4);
+    if (questDebug)
+        LogQuest(pQuestData->pGame, "something acquired", 18, 4);
 
     const uint32_t dwItemCode = sub_000000014025BCE0(pQuestArg->pGame->nItemsTxtVersion, !pQuestArg->pTarget ? -1 : pQuestArg->pTarget->dwClassId)->dwCode;
     if (dwItemCode == ' 43g')

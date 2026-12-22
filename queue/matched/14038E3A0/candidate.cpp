@@ -52,7 +52,7 @@ struct D2ActiveRoomStrc
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-unsigned char sub_00000001402593D0(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
 
 StatRecord* sub_00000001400F94C0(unsigned char, int); // 0x1400F94C0
 int sub_0000000140250EA0(StatList*, int, StatRecord*); // 0x140250EA0
@@ -101,7 +101,7 @@ void sub_000000014038E3A0(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     if (!pRoom)
         return;
     const int nLevelId = pRoom->data->level->id;
-    if (!nLevelId || sub_00000001402593D0(pGame->nItemsTxtVersion, nLevelId) != 4)
+    if (!nLevelId || DATATBLS_GetActFromLevel(pGame->nItemsTxtVersion, nLevelId) != 4)
         return;
     QUESTRECORD_SetQuestState(pQuestFlags, 39, 0);
     QUESTRECORD_SetQuestState(pQuestFlags, 39, 13);

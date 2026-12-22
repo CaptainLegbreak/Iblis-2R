@@ -11,7 +11,7 @@ struct Element_14059C680
 {
     char a[0x20];
 };
-void sub_0000000140085E30(char* pThis);   // 0x0000000140085E30
+void Member_140079D20(char* pThis);   // 0x0000000140085E30
 // iblis: differs only the object pointer is passed on this path, as most matched callers declare it
 struct Vector_14059C680
 {
@@ -22,7 +22,7 @@ struct Vector_14059C680
 inline void DestroyRange_14059C680(Element_14059C680* pFirst, Element_14059C680* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
-        sub_0000000140085E30(reinterpret_cast<char*>(pFirst));
+        Member_140079D20(reinterpret_cast<char*>(pFirst));
 }
 
 // Releases a vector of 0x20-byte elements: destroys each one, frees the storage through the allocator and leaves

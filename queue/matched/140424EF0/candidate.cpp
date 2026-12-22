@@ -18,7 +18,7 @@ struct Quest {
 };
 int GetItemCode(Unit*); // 0x14026E470
 void QUESTS_StateDebug(Quest*, int); // 0x140367AF0
-void UpdateQuest(Quest*); // 0x140424DE0
+void ACT1Q4_ResetInifussTree(Quest*); // 0x140424DE0
 
 // 0x140424EF0
 void sub_0000000140424EF0(Quest* quest, Event* event)
@@ -32,6 +32,6 @@ void sub_0000000140424EF0(Quest* quest, Event* event)
     if (memcmp(&quest->itemCount, &empty, sizeof(empty)) == 0 &&
         quest->state <= 5 && quest->completed != 1 && quest->ready == 1) {
         QUESTS_StateDebug(quest, 3);
-        UpdateQuest(quest);
+        ACT1Q4_ResetInifussTree(quest);
     }
 }

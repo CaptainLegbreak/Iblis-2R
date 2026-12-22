@@ -22,7 +22,7 @@ struct String_140088E90
 
 struct Entry_1405B71B0;
 void sub_00000001405B71B0(Entry_1405B71B0* pFirst, Entry_1405B71B0* pLast);   // 0x00000001405B71B0
-void sub_000000014091C340(void* pData);   // 0x000000014091C340
+void Release(void* pData);   // 0x000000014091C340
 // iblis: differs the image passes the item in rcx here (as in 0x1405B71B0 and 0x1405442A0)
 
 struct Object_1405A28F0;
@@ -59,7 +59,7 @@ Object_1405A28F0* sub_00000001405A2B90(Object_1405A28F0* pThis, Object_1405A28F0
     pThis->tSecond.MoveFrom(pOther->tSecond);
     pThis->aThird.MoveFrom(pOther->aThird);
     if (pThis->pOwned)
-        sub_000000014091C340(pThis->pOwned);
+        Release(pThis->pOwned);
     pThis->pOwned = pOther->pOwned;
     pOther->pOwned = nullptr;
     return pThis;

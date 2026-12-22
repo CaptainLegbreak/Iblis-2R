@@ -8,7 +8,7 @@ struct IAllocator_14053D7B0
     virtual void Free(void* pMemory);
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
-void sub_000000014091C340(void* pObject);   // 0x000000014091C340
+void Release(void* pObject);   // 0x000000014091C340
 // iblis: differs the original passes the entry's object in rcx; other units declare it without parameters
 struct Entry_14059C760
 {
@@ -26,7 +26,7 @@ inline void DestroyRange_14059C760(Entry_14059C760* pFirst, Entry_14059C760* pLa
     for (; pFirst != pLast; ++pFirst)
     {
         if (pFirst->pObject)
-            sub_000000014091C340(pFirst->pObject);
+            Release(pFirst->pObject);
     }
 }
 // 0x000000014059C760

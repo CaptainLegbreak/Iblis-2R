@@ -1,4 +1,4 @@
-void sub_0000000140950CC0(void* pItem);   // 0x0000000140950CC0
+void Release(void* pItem);   // 0x0000000140950CC0
 // iblis: differs the item is passed in rcx
 
 struct ItemRef_140576D40
@@ -14,7 +14,7 @@ struct ItemRef_140576D40
     ItemRef_140576D40& operator=(ItemRef_140576D40&& other)
     {
         if (pItem)
-            sub_0000000140950CC0(pItem);
+            Release(pItem);
         pItem = other.pItem;
         other.pItem = 0;
         return *this;
@@ -23,7 +23,7 @@ struct ItemRef_140576D40
     ~ItemRef_140576D40()
     {
         if (pItem)
-            sub_0000000140950CC0(pItem);
+            Release(pItem);
     }
 };
 

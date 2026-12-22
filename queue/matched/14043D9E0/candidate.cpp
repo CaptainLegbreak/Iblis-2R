@@ -11,7 +11,7 @@ struct D2BitBufferStrc{unsigned char*pBuffer;};
 D2BitBufferStrc* PlayerFlags(D2GameStrc*,D2UnitStrc*); // 0x000000014030DF30
 // iblis: differs actual typed gameplay prefix and questflag pointer result have the same physical ABI as canonical aliases.
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc*); // 0x000000014027EBF0
-unsigned char ActNo(unsigned char,int); // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char,int); // 0x00000001402593D0
 // Full known gameplay caller establishes actual version/level roles and byte act result; callee remains opaque.
 inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc*r){if(!r)return 0;return r->pDrlgRoom->pLevel->nLevelId;}
 inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc*g,int id){if(!g->quests)return nullptr;for(auto q=g->quests->pFirst;q;q=q->next)if(q->id==id)return q;return nullptr;}
@@ -58,7 +58,7 @@ int ACT3Q5_UnitIterate_UpdateQuestStateAfterMonsterKill(D2GameStrc* pGame, D2Uni
         return 0;
     }
 
-    if (ActNo(pGame->nItemsTxtVersion, DUNGEON_GetLevelIdFromRoom(pPlayerRoom)) != 2)
+    if (DATATBLS_GetActFromLevel(pGame->nItemsTxtVersion, DUNGEON_GetLevelIdFromRoom(pPlayerRoom)) != 2)
     {
         return 0;
     }

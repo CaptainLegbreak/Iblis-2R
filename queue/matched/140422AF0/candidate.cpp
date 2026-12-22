@@ -41,7 +41,7 @@ struct D2QuestEventStrc
 
 D2BitBufferStrc* sub_000000014030DF30(Game* pGame, D2UnitStrc* pUnit);   // 0x000000014030DF30
 // iblis: differs the verified tree names the game struct both Game and D2GameStrc; this unit uses Game (LogQuest's prototype)
-void sub_0000000140366FF0(Game* pGame, D2UnitStrc* pUnit, uint32_t dwCode, D2QuestEventStrc* pEvent);   // 0x0000000140366FF0
+void DeleteItem(Game* pGame, D2UnitStrc* pUnit, uint32_t dwCode, D2QuestEventStrc* pEvent);   // 0x0000000140366FF0
 void LogQuest(Game* pGame, const char* szMessage, int nArg2, int nArg3);   // 0x000000014033F500
 extern int32_t questDebug;   // 0x0000000141D70684
 
@@ -82,7 +82,7 @@ void ACT1Q3_SetRewardGranted(Game* pGame, D2UnitStrc* pUnit)
 
     D2QuestEventStrc tEvent;
     tEvent.unk0x01 = 0;
-    sub_0000000140366FF0(pGame, pUnit, ' mdh', &tEvent);
+    DeleteItem(pGame, pUnit, ' mdh', &tEvent);
 
     D2_ASSERT(pQuestFlags);
 

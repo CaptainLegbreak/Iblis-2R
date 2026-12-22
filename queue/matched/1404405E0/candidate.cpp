@@ -40,7 +40,7 @@ struct Event {
     Unit* unit;
     Room* room;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x1404405E0
 void sub_00000001404405E0(Event* event)
@@ -56,12 +56,12 @@ void sub_00000001404405E0(Event* event)
     quest = nullptr;
 found:
     if (event->room && event->room->data->level->id == 104) {
-        sub_000000014027F320(event->unit, 2);
+        UNITS_ChangeAnimMode(event->unit, 2);
         return;
     }
     if (quest) {
         quest->initialized = true;
         quest->unitId = !event->unit ? -1 : event->unit->id;
-        sub_000000014027F320(event->unit, quest->mode);
+        UNITS_ChangeAnimMode(event->unit, quest->mode);
     }
 }

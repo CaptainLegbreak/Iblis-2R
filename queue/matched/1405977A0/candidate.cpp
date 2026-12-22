@@ -5,7 +5,7 @@ public:
     char aData[0xB8];
 };
 
-void sub_000000014091C340(void* pItem);   // 0x000000014091C340
+void Release(void* pItem);   // 0x000000014091C340
 // iblis: differs it takes the item in rcx; units that only pass it on declare it without arguments
 
 struct ItemPtr_1405977A0
@@ -15,7 +15,7 @@ struct ItemPtr_1405977A0
     __forceinline ItemPtr_1405977A0& operator=(ItemPtr_1405977A0&& tOther)
     {
         if (p)
-            sub_000000014091C340(p);
+            Release(p);
         p = tOther.p;
         tOther.p = nullptr;
         return *this;

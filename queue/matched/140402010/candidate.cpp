@@ -96,7 +96,7 @@ struct D2DataTablesSlotStrc{D2DataTablesStrc* pDataTables;void* unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 inline int MissileCount(unsigned char v){D2_ASSERT(v>=1&&v<=3);return static_cast<int>(g_aDataTables[v].pDataTables->count);}
 bool sub_00000001402D7D50(unsigned char nItemsTxtVersion, D2UnitStrc* pMissile, D2UnitStrc* pOwner, int nMissile, int nSubMissile, D2MissileParamVector* pParams);   // 0x00000001402D7D50
-D2UnitStrc* sub_0000000140407790(D2GameStrc*, D2MissileStrc*); // 0x0000000140407790
+D2UnitStrc* Create(D2GameStrc*, D2MissileStrc*); // 0x0000000140407790
 int sub_00000001403F17D0(D2GameStrc* pGame, D2UnitStrc* pMissile);   // 0x00000001403F17D0
 // iblis: differs full93847 missile movement source463100 and this real return-value use establish two gameplay parameters and int result; legacy void declaration is weak.
 
@@ -141,7 +141,7 @@ int sub_0000000140402010(D2GameStrc* pGame, D2UnitStrc* pMissile)
         D2MissileStrc* const pEnd = tParams.pData + tParams.nSize;
         for (D2MissileStrc* pParam = tParams.pData; pParam != pEnd; ++pParam)
         {
-            sub_0000000140407790(pGame, pParam);
+            Create(pGame, pParam);
         }
     }
 

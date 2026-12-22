@@ -20,7 +20,7 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 struct Object_14039E300
 {
@@ -54,5 +54,5 @@ void sub_000000014039E300(void* pUnused, Object_14039E300* pObject)
         sub_0000000140BB4BD0()->Free(pMemory);
         pObject->pData = 0;
     }
-    reinterpret_cast<IAllocator_415AEB00*>(g_0000000141D0B100)->Free(pObject);
+    reinterpret_cast<IAllocator_415AEB00*>(allocator)->Free(pObject);
 }

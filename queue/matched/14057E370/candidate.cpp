@@ -9,7 +9,7 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Item_14057E370;
-void sub_000000014091C340(void* pItem);   // 0x000000014091C340
+void Release(void* pItem);   // 0x000000014091C340
 // iblis: differs the item is passed in rcx
 
 struct PointerArray_14057E370
@@ -26,7 +26,7 @@ void sub_000000014057E370(PointerArray_14057E370* pArray)
     for (Item_14057E370** p = pArray->pData, **pEnd = pArray->pData + pArray->nCount; p != pEnd; ++p)
     {
         if (*p)
-            sub_000000014091C340(*p);
+            Release(*p);
     }
     if (pArray->nCapacity >= 0)
     {

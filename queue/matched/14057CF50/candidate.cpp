@@ -1,5 +1,5 @@
 struct Owned_14057CF50;
-void sub_00000001406435A0();   // 0x00000001406435A0
+void Release();   // 0x00000001406435A0
 // (declared as the other units have it; it frees the object passed in rcx)
 
 struct Member20_14057E040;
@@ -33,7 +33,7 @@ Record_14057CF50& Record_14057CF50::operator=(Record_14057CF50&& tOther)
     bEnabled = tOther.bEnabled;
     tBlock = tOther.tBlock;
     if (pOwned)
-        reinterpret_cast<void (*)(Owned_14057CF50*)>(sub_00000001406435A0)(pOwned);
+        reinterpret_cast<void (*)(Owned_14057CF50*)>(Release)(pOwned);
     pOwned = tOther.pOwned;
     tOther.pOwned = nullptr;
     sub_0000000140097000((Member20_14057E040*)aMemberB8, (Member20_14057E040*)tOther.aMemberB8);

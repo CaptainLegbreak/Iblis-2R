@@ -9,7 +9,7 @@ Record_1400F94C0* sub_00000001400F94C0(unsigned char,int); // 0x1400F94C0
 int sub_0000000140250F10(StatList*,int,StatRecord*); // 0x140250F10
 void sub_0000000140254410(Unit*,int,int,unsigned short); // 0x140254410
 // iblis: differs The verified254410 definition uses unsigned short layer; older int declarations are wider opaque views of this physical slot.
-void sub_0000000140281300(void*,int); // 0x140281300
+void UNITS_SetOverlay(void*,int); // 0x140281300
 // Complete real nullable StatsEx UnitGetStatValue body (current dataset adaptation); record tags share one physical object.
 inline int Stat(Unit*u,int id,unsigned short layer){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=sub_00000001400F94C0(u->version,id);if(!record)return 0;return sub_0000000140250F10(list,(id<<16)+layer,reinterpret_cast<StatRecord*>(record));}
 static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
@@ -42,5 +42,5 @@ int sub_00000001403C7910(Game*game,int event,Unit*attacker,Unit*target,Damage*da
  if(updated<maximum)maximum=updated;
  sub_0000000140254410(attacker,8,maximum,0);
  // Retail canonical overlay entry has two physical formals; old unused flags argument absent in current verified declarations.
- sub_0000000140281300(attacker,152);return 1;
+ UNITS_SetOverlay(attacker,152);return 1;
 }

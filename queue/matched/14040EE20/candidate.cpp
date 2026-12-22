@@ -25,7 +25,7 @@ struct Event {
     Game* game;
     Unit* unit;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x14040EE20
 void sub_000000014040EE20(Event* event)
@@ -40,6 +40,6 @@ void sub_000000014040EE20(Event* event)
     }
     return;
 found:
-    sub_000000014027F320(event->unit, quest->mode);
+    UNITS_ChangeAnimMode(event->unit, quest->mode);
     quest->unitId = !event->unit ? -1 : event->unit->id;
 }

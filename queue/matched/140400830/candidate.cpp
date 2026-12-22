@@ -17,7 +17,7 @@ struct sub_0000000140400830_Ref
 };
 
 sub_0000000140127A60_Entry* sub_00000001400DD730(void* pContext, int nId);   // 0x00000001400DD730
-void sub_0000000140281300(void* pTarget, int nValue);   // 0x0000000140281300
+void UNITS_SetOverlay(void* pTarget, int nValue);   // 0x0000000140281300
 
 // 0x0000000140400830
 void sub_0000000140400830(sub_0000000140400830_Owner* pOwner, sub_0000000140400830_Ref* pRef, void* pTarget)
@@ -25,5 +25,5 @@ void sub_0000000140400830(sub_0000000140400830_Owner* pOwner, sub_00000001404008
     int nId = !pRef ? -1 : pRef->nId;
     sub_0000000140127A60_Entry* pEntry = sub_00000001400DD730((void*)(unsigned long long)pOwner->nContext, nId);
     if (pEntry && pTarget && pEntry->n58 > 0)
-        sub_0000000140281300(pTarget, pEntry->n58);
+        UNITS_SetOverlay(pTarget, pEntry->n58);
 }

@@ -7,7 +7,7 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014091E930(void* pObject);   // 0x000000014091E930
+void Release(void* pObject);   // 0x000000014091E930
 // iblis: differs releases the object passed in rcx; the tree declares it with no parameters
 
 struct Buffer_405975B0
@@ -37,7 +37,7 @@ struct Entry_405975B0
     ~Entry_405975B0()
     {
         if (pObject)
-            sub_000000014091E930(pObject);
+            Release(pObject);
     }
 };
 

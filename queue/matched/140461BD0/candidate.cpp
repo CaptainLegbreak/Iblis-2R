@@ -14,7 +14,7 @@ inline Tables* Data(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[
 inline int X(Unit*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->x;default:if(u->path)return u->path->x;return 0;}}
 inline int Y(Unit*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->y;default:if(u->path)return u->path->y;return 0;}}
 struct D2MissileStrc{unsigned flags;D2UnitStrc*owner;D2UnitStrc*origin;D2UnitStrc*target;int missile,x,y,targetX,targetY,gfx,velocity,skill,level,loops;char p48[0x5C-0x48];int range;char p60[0x68-0x60];int castId;char p6C[4];int initializer,initArg;char p78[0x98-0x78];};
-D2UnitStrc* sub_0000000140407790(D2GameStrc*,D2MissileStrc*); // 0x140407790
+D2UnitStrc* Create(D2GameStrc*,D2MissileStrc*); // 0x140407790
 int TargetXY(D2GameStrc*,Unit*,int*,int*); // 0x1403B4750
 int sub_00000001404495E0(D2UnitStrc*,int); // 0x1404495E0
 // Non-original physical nullable-member view preserves the actual data30/data34 target fields and source guards.
@@ -23,4 +23,4 @@ inline void SetX(Unit*u,int x){auto p=TargetField(u,0x30);if(p)*p=x;}
 inline void SetY(Unit*u,int y){auto p=TargetField(u,0x34);if(p)*p=y;}
 // Complete SkillDruid.cpp243 WakeOfDestruction.
 // 0x140461BD0
-int Wake(D2GameStrc*g,Unit*u,int skill,int level){if(!sub_000000014006CD90(g->version,skill))return 0;int id=sub_00000001404495E0(reinterpret_cast<D2UnitStrc*>(u),skill);int x,y;if(id<0||id>=Data(g->version)->missileCount||!TargetXY(g,u,&x,&y))return 0;if(u)u->flags|=0x40;D2MissileStrc p={};p.flags=2;p.missile=id;p.owner=reinterpret_cast<D2UnitStrc*>(u);p.origin=reinterpret_cast<D2UnitStrc*>(u);p.skill=skill;p.level=level;p.targetX=x-X(u);p.targetY=y-Y(u);auto missile=reinterpret_cast<Unit*>(sub_0000000140407790(g,&p));if(!missile)return 0;SetX(missile,-p.targetY);SetY(missile,p.targetX);return 1;}
+int Wake(D2GameStrc*g,Unit*u,int skill,int level){if(!sub_000000014006CD90(g->version,skill))return 0;int id=sub_00000001404495E0(reinterpret_cast<D2UnitStrc*>(u),skill);int x,y;if(id<0||id>=Data(g->version)->missileCount||!TargetXY(g,u,&x,&y))return 0;if(u)u->flags|=0x40;D2MissileStrc p={};p.flags=2;p.missile=id;p.owner=reinterpret_cast<D2UnitStrc*>(u);p.origin=reinterpret_cast<D2UnitStrc*>(u);p.skill=skill;p.level=level;p.targetX=x-X(u);p.targetY=y-Y(u);auto missile=reinterpret_cast<Unit*>(Create(g,&p));if(!missile)return 0;SetX(missile,-p.targetY);SetY(missile,p.targetX);return 1;}

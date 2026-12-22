@@ -33,7 +33,7 @@ struct Event {
     Game* game;
     Unit* unit;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x1404275E0
 void sub_00000001404275E0(Event* event)
@@ -50,7 +50,7 @@ void sub_00000001404275E0(Event* event)
     }
     {
         if (!event->unit || event->unit->mode != 2)
-            sub_000000014027F320(event->unit, 2);
+            UNITS_ChangeAnimMode(event->unit, 2);
         return;
     }
 found:
@@ -61,5 +61,5 @@ found:
         mode = 1;
         quest->mode = mode;
     }
-    sub_000000014027F320(event->unit, mode);
+    UNITS_ChangeAnimMode(event->unit, mode);
 }

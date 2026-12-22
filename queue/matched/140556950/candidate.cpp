@@ -28,7 +28,7 @@ struct Table_140644A30 : Sparse_1407082A0
     Record_140644A30* pRecords;             // 0x38
 };
 
-Table_140644A30* sub_0000000140580D80(void* pSource);   // 0x0000000140580D80
+Table_140644A30* Assure(void* pSource);   // 0x0000000140580D80
 Record_140644A30* sub_0000000140556510(Table_140644A30* pTable, void* pSource, unsigned int nHandle);   // 0x0000000140556510
 
 // Looks up a record by handle in an EnTT-style sparse table (page = bits 8-19, slot = low byte, 0xFFFFF in a slot's low
@@ -38,7 +38,7 @@ Record_140644A30* sub_0000000140556510(Table_140644A30* pTable, void* pSource, u
 // 0x0000000140556950
 Record_140644A30* sub_0000000140556950(void* pSource, unsigned int nHandle)
 {
-    Table_140644A30* pTable = sub_0000000140580D80(pSource);
+    Table_140644A30* pTable = Assure(pSource);
     if (pTable->Contains(nHandle))
     {
         return &pTable->pRecords[pTable->SparseRef(nHandle)];

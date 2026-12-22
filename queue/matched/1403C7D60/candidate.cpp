@@ -35,7 +35,7 @@ int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStatId, uns
 __forceinline D2SeedStrc* sub_000000014034A1E0(D2UnitStrc*u){return reinterpret_cast<D2SeedStrc*>(&u->seedLow);}
 __forceinline int UNITS_GetUnitType(D2UnitStrc*u){return u?u->type:6;}
 __forceinline bool sub_000000014038E870(D2UnitStrc*u,unsigned flag){return u->data&&(u->data->flags&flag)!=0;}
-void sub_0000000140433D20(Event_1403EACC0* pParams);   // 0x00000001403AEF40
+void ApplyState(Event_1403EACC0* pParams);   // 0x00000001403AEF40
 
 static __forceinline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -122,6 +122,6 @@ int SKILLITEM_EventFunc15_OpenWounds(D2GameStrc* pGame, int nEvent, D2UnitStrc* 
     tCurse.nFlags = -nHpRegen;
     tCurse.nState = 62;
     // Canonical opaque event pointer view of the actual supported curse-parameter record. Return unused.
-    sub_0000000140433D20(reinterpret_cast<Event_1403EACC0*>(&tCurse));
+    ApplyState(reinterpret_cast<Event_1403EACC0*>(&tCurse));
     return 1;
 }

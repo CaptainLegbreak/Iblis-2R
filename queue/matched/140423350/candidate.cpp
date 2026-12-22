@@ -7,7 +7,7 @@ Record_1400F94C0* sub_00000001400F94C0(unsigned char,int); // 0x00000001400F94C0
 struct Unit_14027D6D0;
 void* sub_000000014027D6D0(Unit_14027D6D0* pUnit);   // 0x000000014027D6D0
 struct D2ItemStrc;
-void* FindItem(void* pInventory, int dwCode, unsigned char nSlot);   // 0x000000014032D450
+void* ITEMS_FindQuestItemInInventory(void* pInventory, int dwCode, unsigned char nSlot);   // 0x000000014032D450
 
 struct D2GameStrc_140423350
 {
@@ -52,7 +52,7 @@ inline int GetStat_140423350(D2UnitStrc_140423350* pUnit, int nStat)
 inline void* FindItem_140423350(D2UnitStrc_140423350* pUnit, int dwCode, unsigned char nSlot)
 {
     void* pInventory = sub_000000014027D6D0((Unit_14027D6D0*)pUnit);
-    return FindItem(pInventory, dwCode, nSlot);
+    return ITEMS_FindQuestItemInInventory(pInventory, dwCode, nSlot);
 }
 
 // Whether the quest has something to say for the unit of class 154: not once its flag 1 is set; before it has started

@@ -47,5 +47,17 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-22 18:57:22"
+ "verified": "2026-12-22 18:57:22",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:09:59Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

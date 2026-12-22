@@ -103,7 +103,7 @@ struct D2DamageStrc
 
 static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
-void Overlay(void*,int); // 0x0000000140281300
+void UNITS_SetOverlay(void*,int); // 0x0000000140281300
 void SUNITDMG_ExecuteEvents(Game*,Unit*,Unit*,int,D2DamageStrc*); // 0x0000000140398940
 void SUNITDMG_ExecuteMissileDamage(Game*,Unit*,Unit*,D2DamageStrc*); // 0x000000014039A0C0
 void RollElements(Unit*,D2DamageStrc*,int,int); // 0x00000001403B5C20
@@ -112,4 +112,4 @@ void RollElements(Unit*,D2DamageStrc*,int,int); // 0x00000001403B5C20
 int sub_0000000140447430(Game*game,int event,Unit*attacker,Unit*unit,D2DamageStrc*incoming,int skill,int level,int context){if(!attacker||!unit)return 0;const int type=unit->type;const int player=0;
 // non-original: explicit DWORD equality retains the observed separate player/monster guards without changing accepted types.
 if(std::memcmp(&type,&player,sizeof(type))!=0&&type!=1)return 0;int useLevel=level;// non-original: one volatile-qualified read of the stable incoming stack parameter models the observed post-guard snapshot. The parameter remains unchanged.
-const int skillId=*static_cast<volatile const int*>(&skill);auto row=(const Skill*)GetSkill(game->version,skillId);if(!row)return 0;if(useLevel<0)useLevel=1;D2DamageStrc damage{};RollElements(attacker,&damage,skillId,useLevel);damage.classActive=1;damage.hitClass|=0xD;damage.wResultFlags=0x4021;int old=attacker->context;attacker->context=context;SUNITDMG_ExecuteEvents(game,attacker,unit,1,&damage);SUNITDMG_ExecuteMissileDamage(game,attacker,unit,&damage);attacker->context=old;if(row->overlay>=0&&row->overlay<OverlayCount(game->version))Overlay(unit,row->overlay);return 1;}
+const int skillId=*static_cast<volatile const int*>(&skill);auto row=(const Skill*)GetSkill(game->version,skillId);if(!row)return 0;if(useLevel<0)useLevel=1;D2DamageStrc damage{};RollElements(attacker,&damage,skillId,useLevel);damage.classActive=1;damage.hitClass|=0xD;damage.wResultFlags=0x4021;int old=attacker->context;attacker->context=context;SUNITDMG_ExecuteEvents(game,attacker,unit,1,&damage);SUNITDMG_ExecuteMissileDamage(game,attacker,unit,&damage);attacker->context=old;if(row->overlay>=0&&row->overlay<OverlayCount(game->version))UNITS_SetOverlay(unit,row->overlay);return 1;}

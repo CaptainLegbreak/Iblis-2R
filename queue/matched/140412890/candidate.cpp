@@ -4,11 +4,11 @@ struct QuestData {
     void* context;
     bool eligible;
 };
-int GetProgress(Unit*, void*); // 0x1402CADB0
+int UNITS_GetDistanceToOtherUnit(Unit*, void*); // 0x1402CADB0
 
 // 0x140412890
 void sub_0000000140412890(void*, Unit* player, QuestData* data)
 {
-    if (data->context && GetProgress(player, data->context) < 12)
+    if (data->context && UNITS_GetDistanceToOtherUnit(player, data->context) < 12)
         data->eligible = true;
 }

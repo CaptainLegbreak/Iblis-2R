@@ -44,10 +44,10 @@ struct D2ActiveRoomStrc
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-unsigned char sub_00000001402593D0(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
 void* GetPlayerData(D2UnitStrc* pUnit);   // 0x000000014027D6D0
 // iblis: differs declared on the quest tree's unit type
-void* FindItem(void* pInventory, int dwCode, unsigned char nSlot);   // 0x000000014032D450
+void* ITEMS_FindQuestItemInInventory(void* pInventory, int dwCode, unsigned char nSlot);   // 0x000000014032D450
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -71,7 +71,7 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
 inline void* QUESTS_FindPlayerItem(D2UnitStrc* pUnit, int dwCode, unsigned char nSlot)
 {
     void* pInventory = GetPlayerData(pUnit);
-    return FindItem(pInventory, dwCode, nSlot);
+    return ITEMS_FindQuestItemInInventory(pInventory, dwCode, nSlot);
 }
 
 // Quest 19 count: for a player in an act value 2 level, unless quest 18 is done, counts players carrying neither
@@ -85,7 +85,7 @@ int sub_000000014043E710(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
     int nLevelId = pRoom->data->level->id;
     if (!nLevelId)
         return 0;
-    if (sub_00000001402593D0(pGame->nItemsTxtVersion, nLevelId) != 2)
+    if (DATATBLS_GetActFromLevel(pGame->nItemsTxtVersion, nLevelId) != 2)
         return 0;
     D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pGame, 19);
     if (!pQuestData)

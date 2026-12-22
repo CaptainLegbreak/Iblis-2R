@@ -9,7 +9,7 @@ void sub_00000001403C9CA0(void*,Unit*,int,int); // 0x1403C9CA0
 void sub_000000014029D1C0(void*,int,int); // 0x14029D1C0
 struct Unit_1401BCFE0;
 int sub_000000014029D850(Unit_1401BCFE0*,int); // 0x14029D850
-void sub_000000014027FE50(D2UnitStrc*,const char*,int); // 0x14027FE50
+void Animation(D2UnitStrc*,const char*,int); // 0x14027FE50
 void sub_000000014028F7C0(D2UnitStrc*,bool); // 0x14028F7C0
 // iblis: differs completecurrentcallback publishes only DL=1 for actualsecondflag, proving byte ABI view versus weak older intcaller declaration; allTWOinputs retained and existing ordinary passive-refresh API remains opaque, no body/parity claim.
 void sub_00000001403640F0(D2GameStrc*,D2UnitStrc*); // 0x1403640F0

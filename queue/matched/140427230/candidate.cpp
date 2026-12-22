@@ -39,7 +39,7 @@ void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUni
 // iblis: differs typed with the quest tree's unit and callback types; the iterator passes each unit and the data pointer to the callback
 int sub_00000001404271B0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pData);   // 0x00000001404271B0
 // iblis: differs declared with the unit iterator's callback type
-void sub_000000014032CE10(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pPlayer, int* pItemLevel, int nUnused, int nQuality, int nFlags);   // 0x000000014032CE10
+void DropItem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pPlayer, int* pItemLevel, int nUnused, int nQuality, int nFlags);   // 0x000000014032CE10
 
 static const int gnMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
 
@@ -86,6 +86,6 @@ void sub_0000000140427230(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     for (int i = 0; i < 8; ++i)
     {
         int nItemLevel;
-        sub_000000014032CE10(pQuestArg->pGame, pQuestArg->pTarget, nullptr, &nItemLevel, 0, -1, 0);
+        DropItem(pQuestArg->pGame, pQuestArg->pTarget, nullptr, &nItemLevel, 0, -1, 0);
     }
 }

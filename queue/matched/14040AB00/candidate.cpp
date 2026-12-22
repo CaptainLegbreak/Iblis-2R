@@ -59,7 +59,7 @@ struct Unit_14030DF30;
 Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, unsigned int nItemId);   // 0x000000014025BCE0
 void* sub_000000014030DF30(Owner_14030DF30* pGame, Unit_14030DF30* pPlayer);   // 0x000000014030DF30
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-unsigned char ActNo(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
 int sub_000000014040A0D0(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014040A0D0
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -87,7 +87,7 @@ void ACT2Q2_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
     D2_ASSERT(pQuestFlags);
     const int bState3 = QUESTRECORD_GetQuestState(pQuestFlags, 10, 3);
     pQuestData->nStatusFlags = 0;
-    if (pQuestData->nAct == ActNo(pQuestArg->pGame->nItemsTxtVersion, DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pQuestArg->pPlayer))))
+    if (pQuestData->nAct == DATATBLS_GetActFromLevel(pQuestArg->pGame->nItemsTxtVersion, DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pQuestArg->pPlayer))))
     {
         D2BitBufferStrc* pPlayerFlags = static_cast<D2BitBufferStrc*>(sub_000000014030DF30(reinterpret_cast<Owner_14030DF30*>(pQuestArg->pGame), reinterpret_cast<Unit_14030DF30*>(pQuestArg->pPlayer)));
         D2_ASSERT(pPlayerFlags);

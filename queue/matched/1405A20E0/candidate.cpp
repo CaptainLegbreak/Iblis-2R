@@ -37,7 +37,7 @@ struct BigString_1405A20E0
 };
 
 void sub_000000014084CCB0(void* pObject);   // 0x000000014084CCB0
-void sub_000000014091C340(void* pObject);   // 0x000000014091C340
+void Release(void* pObject);   // 0x000000014091C340
 // iblis: differs the call passes the object to release in rcx, so it takes one pointer argument
 
 struct SharedRef_1405A20E0
@@ -61,7 +61,7 @@ struct LinkedRef_1405A20E0
     LinkedRef_1405A20E0& operator=(LinkedRef_1405A20E0&& tOther)
     {
         if (p)
-            sub_000000014091C340(p);
+            Release(p);
         p = tOther.p;
         tOther.p = nullptr;
         return *this;

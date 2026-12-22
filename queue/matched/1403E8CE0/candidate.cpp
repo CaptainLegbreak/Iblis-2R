@@ -5,7 +5,7 @@ struct Game{char gap[0x106];unsigned char version;};struct Op{Game*game;Unit*obj
 struct Level{char gap[0x1f8];int id;};struct RoomEx{char gap[0x90];Level*level;};struct Room{char gap[0x18];RoomEx*ex;};
 Room*UNITS_GetRoom(Unit*); // 0x000000014027EBF0
 // iblis: differs same source-known Unit/Room identities with consumed prefix only; actual helper remains opaque.
-unsigned char ActNo(unsigned char,int); // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char,int); // 0x00000001402593D0
 Room*FreeCoordinatesImpl(Room*,Coord*,Coord*,int,unsigned,unsigned,int,int,int); // 0x00000001402ACDB0
 // Full actual Collisn.cpp1188 nine-slot helper contract; source wrapper1565 supplies nullfield/masks/50/1.
 int sub_00000001403B4430(Game*,Unit*,Room*,int,int,int,Unit**,int,int,int); // 0x00000001403B4430
@@ -20,6 +20,6 @@ __forceinline void Coords(Unit*u,Coord*c){D2_ASSERT(u);switch(u->type){case 2:ca
 __forceinline Room*FreeCoordinates(Room*r,Coord*c,int size,unsigned mask,int adjacent){return FreeCoordinatesImpl(r,c,nullptr,size,mask,mask,adjacent,50,1);}
 // Complete primary ObjMode1605 and source-anchored shrine17. Dataset first callback formal is genuine modern dispatch, evenunused here.
 // 0x00000001403E8CE0
-void D2GAME_SHRINES_Portal(unsigned char unused,Op*op,void*record){Room*room=UNITS_GetRoom(op->player);Coord c;Coords(op->player,&c);unsigned char act=ActNo(op->game->version,LevelId(room));int town=Town(op->game->version,act);if(FreeCoordinates(UNITS_GetRoom(op->player),&c,3,0x1c09,0))sub_00000001403B4430(op->game,op->player,room,c.x+5,c.y+5,town,nullptr,59,0,0);}
+void D2GAME_SHRINES_Portal(unsigned char unused,Op*op,void*record){Room*room=UNITS_GetRoom(op->player);Coord c;Coords(op->player,&c);unsigned char act=DATATBLS_GetActFromLevel(op->game->version,LevelId(room));int town=Town(op->game->version,act);if(FreeCoordinates(UNITS_GetRoom(op->player),&c,3,0x1c09,0))sub_00000001403B4430(op->game,op->player,room,c.x+5,c.y+5,town,nullptr,59,0,0);}
 
 

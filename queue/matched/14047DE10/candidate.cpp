@@ -45,7 +45,7 @@ inline bool IsType_14047DE10(Unit* pUnit)
 struct D2GameStrc;
 void sub_000000014029D1C0(void*,int,int); // 0x000000014029D1C0
 void sub_00000001403B5940(Unit* unit);   // 0x00000001403B5940
-void sub_00000001403ACDB0(Unit* pUnit);   // 0x00000001403ACDB0
+void SKILLS_ClampVitalsAndUpdateAnimRate(Unit* pUnit);   // 0x00000001403ACDB0
 
 // 0x000000014047DE10
 void sub_000000014047DE10(D2GameStrc* pGame, Unit* pUnit, int nValue)
@@ -63,5 +63,5 @@ void sub_000000014047DE10(D2GameStrc* pGame, Unit* pUnit, int nValue)
         }
     }
     sub_00000001403B5940(pUnit);
-    sub_00000001403ACDB0(pUnit);
+    SKILLS_ClampVitalsAndUpdateAnimRate(pUnit);
 }

@@ -5,7 +5,7 @@ Record_1400F94C0* StatCost(unsigned char,int); // 0x1400F94C0
 int FullStat(StatList*,int,StatRecord*); // 0x140250F10
 void SetStat(Unit*,int,int,unsigned short); // 0x140254410
 // iblis: differs actual submitted254410 definition establishes fourth ushort layer; six older int caller declarations are weak.
-void Overlay(void*,int); // 0x140281300
+void UNITS_SetOverlay(void*,int); // 0x140281300
 // Current two-argument ordinary overlay ABI also established matched400830, old unused third formal removed.
 inline int GetTotal(unsigned char version,StatList*stats,int stat,unsigned short layer){if(!stats)return 0;auto record=StatCost(version,stat);if(!record)return 0;return FullStat(stats,(stat<<16)+layer,reinterpret_cast<StatRecord*>(record));}
 inline int UnitStat(Unit*unit,int stat,unsigned short layer){if(!unit)return 0;return GetTotal(unit->version,unit->stats,stat,layer);}
@@ -24,5 +24,5 @@ int SKILLITEM_EventFunc28_HealAfterKill(Game*game,int event,Unit*attacker,Unit*u
  mana+=shifted;
  mana=mana>0?mana:0;
  reinterpret_cast<void(*)(Unit*,int,int,int)>(SetStat)(attacker,6,mana<maximum?mana:maximum,0);
- Overlay(attacker,151);return 1;
+ UNITS_SetOverlay(attacker,151);return 1;
 }

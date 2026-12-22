@@ -32,7 +32,7 @@ struct Storage_140828A30
     }
 };
 
-Storage_140828A30* sub_000000014058D790(Registry_140828A30* pRegistry);   // 0x000000014058D790
+Storage_140828A30* Assure(Registry_140828A30* pRegistry);   // 0x000000014058D790
 struct Notifier_140554A70;
 void sub_00000001405394F0(Notifier_140554A70* pStorage, int nEntity);   // 0x00000001405394F0
 
@@ -46,7 +46,7 @@ inline void Notify_140828A30(Listener_140828A30* pBegin, Listener_140828A30* pEn
 // 0x00000001405569E0
 void sub_00000001405569E0(Registry_140828A30* pRegistry, unsigned int nEntity)
 {
-    Storage_140828A30* pStorage = sub_000000014058D790(pRegistry);
+    Storage_140828A30* pStorage = Assure(pRegistry);
     if (pStorage->Contains(nEntity))
     {
         Notify_140828A30(pStorage->pUpdateBegin, pStorage->pUpdateEnd, pRegistry, nEntity);

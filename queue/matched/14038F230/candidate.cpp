@@ -24,7 +24,7 @@ struct Event {
     Game* game;
     Unit* unit;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x14038F230
 void sub_000000014038F230(Event* event)
@@ -40,5 +40,5 @@ void sub_000000014038F230(Event* event)
     return;
 found:
     quest->objectId70 = !event->unit ? -1 : event->unit->id;
-    sub_000000014027F320(event->unit, quest->objectMode6C);
+    UNITS_ChangeAnimMode(event->unit, quest->objectMode6C);
 }

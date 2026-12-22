@@ -5,7 +5,7 @@ struct State_1403AF410
     int nMarked;             // 0x64
 };
 
-void* sub_00000001402826C0(void* pObject);   // 0x00000001402826C0
+void* Weapon(void* pObject);   // 0x00000001402826C0
 bool sub_00000001402D78F0(void* pObject, void* pOwner);   // 0x00000001402D78F0
 void sub_00000001403AFC50(void* pContext, void* pObject, bool bMatched);   // 0x00000001403AFC50
 
@@ -15,7 +15,7 @@ void sub_00000001403AFC50(void* pContext, void* pObject, bool bMatched);   // 0x
 void sub_00000001403AF410(void* pContext, void* pObject, State_1403AF410* pState)
 {
     bool bMatched = false;
-    void* pOwner = sub_00000001402826C0(pObject);
+    void* pOwner = Weapon(pObject);
     pState->nFlags |= 0x10000;
     if (sub_00000001402D78F0(pObject, pOwner))
     {

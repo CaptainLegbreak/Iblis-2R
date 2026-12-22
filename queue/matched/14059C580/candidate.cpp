@@ -10,7 +10,7 @@ struct IAllocator_14053D7B0
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
-void sub_0000000140085E30(char* pMember);   // 0x0000000140085E30
+void Member_140079D20(char* pMember);   // 0x0000000140085E30
 // iblis: differs this caller passes only the object; the destructor reads no other argument
 
 struct Entry_14059C580
@@ -28,7 +28,7 @@ struct Vector_14059C580
 inline void DestroyRange_14059C580(Entry_14059C580* pFirst, Entry_14059C580* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
-        sub_0000000140085E30(pFirst->tValue);
+        Member_140079D20(pFirst->tValue);
 }
 
 // 0x000000014059C580

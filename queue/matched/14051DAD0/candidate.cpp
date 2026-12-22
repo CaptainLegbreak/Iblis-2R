@@ -64,7 +64,7 @@ struct Item_14051DAD0
         return *this;
     }
 };
-void sub_000000014051E6F0(Item_14051DAD0* pTo, Item_14051DAD0* pFrom);   // 0x000000014051E6F0
+void Element_14051E470(Item_14051DAD0* pTo, Item_14051DAD0* pFrom);   // 0x000000014051E6F0
 // iblis: differs the same function, seen through the types this unit names
 void sub_000000014051E470(Item_14051DAD0* pFirst, Item_14051DAD0* pLast);   // 0x000000014051E470
 // iblis: differs the same function, seen through the types this unit names
@@ -87,7 +87,7 @@ struct Vector_14051DAD0
     static __forceinline Item_14051DAD0* CopyRange(Item_14051DAD0* p, Item_14051DAD0* pEnd, Item_14051DAD0* pTo)
     {
         for (; p != pEnd; ++pTo, ++p)
-            sub_000000014051E6F0(pTo, p);
+            Element_14051E470(pTo, p);
         return pTo;
     }
     static __forceinline void MoveBackward(Item_14051DAD0* pFirst, Item_14051DAD0* pLast, Item_14051DAD0* pTo)

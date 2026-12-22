@@ -143,7 +143,7 @@ inline int sub_00000001402141E0(unsigned char v){return Table(v)->statCount;}
 struct Combat{void*unknown;int aType,aId,dType,dId;D2DamageStrc damage;Combat*next;};
 inline D2DamageStrc* sub_000000014044D660(D2UnitStrc*u,D2UnitStrc*t){if(!u||!t)return nullptr;for(auto c=u->combat;c;c=c->next)if(c->aType==u->type&&c->aId==u->id&&c->dType==t->type&&c->dId==t->id)return &c->damage;return nullptr;}
 void sub_0000000140447D00(GamePrefix* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nState, int nStat);   // 0x0000000140447D00
-void sub_000000014039B150(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20);   // 0x000000014039B150
+void Drain(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20);   // 0x000000014039B150
 void Validate(GamePrefix*,D2UnitStrc*); // 0x0000000140378760
 // iblis: differs complete actual SUnit.cpp718/754 target-validation source and confirmed GetXY callers use game/unit, both physicalargs retained; old one-arg declaration loses real unit input.
 // Non-original Win64 identity view preserves actual source pointer equality, no tags/extra accesses. Validated GetXY/Target source mechanism.
@@ -197,6 +197,6 @@ int SKILLS_SrvDo034_TigerStrike_CobraStrike_RoyalStrike(GamePrefix* pGame, D2Uni
         sub_0000000140447D00(pGame, pUnit, nSkillId, nSkillLevel, pSkillsTxtRecord->nAuraSourceState, pSkillsTxtRecord->n74);
     }
 
-    sub_000000014039B150(pGame, pUnit, pTarget, 0, true);
+    Drain(pGame, pUnit, pTarget, 0, true);
     return 1;
 }

@@ -37,9 +37,9 @@ struct D2UnitStrc{int type;int cls;int id;char p[0xC4];Parent3EB720* parent;char
 struct D2ActiveRoomStrc;
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc*); // 0x000000014027EBF0
 struct Context3EB720{D2GameStrc* game;D2UnitStrc* unit;D2UnitStrc* owner;void* data;void* unknownTail[2];};
-void sub_00000001403EECE0(Context3EB720*,int); // 0x00000001403EECE0
+void Drop(Context3EB720*,int); // 0x00000001403EECE0
 __forceinline D2UnitStrc* FindOwner3EB720(D2GameStrc* game,int id){auto bucket=sub_0000000140377260(0,game,(unsigned)id);if(bucket){for(auto owner=*bucket;owner;owner=owner->next)if(owner->id==id)return owner;}return nullptr;}
 // Non-original capture storage includes unobserved tail reservation to model native frame extent; no original context size claim.
 // Non-original capture/partial unit views. Complete actual generic hash helper private noinline exposes its proved preserved GUID register.
 // 0x00000001403EB720
-void sub_00000001403EB720(D2GameStrc* game,D2UnitStrc* unit){Context3EB720 context;context.game=game;context.unit=unit;UNITS_GetRoom(unit);context.data=*(void**)((char*)game+0x21D0);D2_ASSERT(unit);int id=unit->parent?unit->parent->id:-1;auto owner=FindOwner3EB720(game,id);context.owner=owner;sub_00000001403EECE0(&context,0);}
+void sub_00000001403EB720(D2GameStrc* game,D2UnitStrc* unit){Context3EB720 context;context.game=game;context.unit=unit;UNITS_GetRoom(unit);context.data=*(void**)((char*)game+0x21D0);D2_ASSERT(unit);int id=unit->parent?unit->parent->id:-1;auto owner=FindOwner3EB720(game,id);context.owner=owner;Drop(&context,0);}

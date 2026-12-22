@@ -40,10 +40,10 @@ struct D2ActiveRoomStrc
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-unsigned short sub_000000014037E960(void* pUnkD8, D2UnitStrc* pPlayer);   // 0x000000014037E960
-void sub_000000014037E200(D2GameStrc* pGame, unsigned short nId, int (*pfnCallback)(D2GameStrc*, D2UnitStrc*), void* pArg);   // 0x000000014037E200
+unsigned short PartyId(void* pUnkD8, D2UnitStrc* pPlayer);   // 0x000000014037E960
+void IterateParty(D2GameStrc* pGame, unsigned short nId, int (*pfnCallback)(D2GameStrc*, D2UnitStrc*), void* pArg);   // 0x000000014037E200
 int sub_0000000140425970(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140425970
-// iblis: differs declared as the two-argument int callback that sub_000000014037E200 takes
+// iblis: differs declared as the two-argument int callback that IterateParty takes
 void sub_000000014035E2F0(D2ClientStrc* pClient, int nUnused, unsigned char nType, int nArg, D2BitBufferStrc* pQuestFlags);   // 0x000000014035E2F0
 
 inline D2ClientStrc* GetClient(D2UnitStrc* pUnit)
@@ -86,9 +86,9 @@ int sub_0000000140425A50(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     sub_000000014035E2F0(GetClient(pPlayer), 0, 6, 0, pFlags);
     if (pPlayer && pPlayer->pUnkD8 && pPlayer->dwUnitType == 0)
     {
-        unsigned short nId = sub_000000014037E960(pPlayer->pUnkD8, pPlayer);
+        unsigned short nId = PartyId(pPlayer->pUnkD8, pPlayer);
         if (nId != 0xFFFF)
-            sub_000000014037E200(pGame, nId, sub_0000000140425970, nullptr);
+            IterateParty(pGame, nId, sub_0000000140425970, nullptr);
     }
     return 0;
 }

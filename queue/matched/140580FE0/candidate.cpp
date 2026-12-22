@@ -12,13 +12,13 @@ struct sub_0000000140580FE0_Closure
     void** ppValue;
 };
 
-void* sub_000000014058D370(void* pKey);   // 0x000000014058D370
+void* Assure(void* pKey);   // 0x000000014058D370
 void sub_00000001405BCB80(void** ppResult, sub_0000000140580FE0_Closure tClosure);   // 0x00000001405BCB80
 
 // 0x0000000140580FE0
 void sub_0000000140580FE0(sub_0000000140580FE0_Object* pThis)
 {
     void* pValue = pThis->pValue;
-    void* pResult = sub_000000014058D370(pThis->pKey);
+    void* pResult = Assure(pThis->pKey);
     sub_00000001405BCB80(&pResult, { pThis, &pValue });
 }

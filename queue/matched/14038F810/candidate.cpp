@@ -28,7 +28,7 @@ struct Event {
     Game* game;
     Unit* unit;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x14038F810
 void sub_000000014038F810(Event* event)
@@ -45,9 +45,9 @@ void sub_000000014038F810(Event* event)
 found:
     quest->initialized = true;
     quest->unitId = !event->unit ? -1 : event->unit->id;
-    sub_000000014027F320(event->unit, quest->mode);
+    UNITS_ChangeAnimMode(event->unit, quest->mode);
     if (!quest->blocked && quest->mode != 2) {
         quest->mode = 2;
-        sub_000000014027F320(event->unit, 1);
+        UNITS_ChangeAnimMode(event->unit, 1);
     }
 }

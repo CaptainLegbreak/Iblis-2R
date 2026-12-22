@@ -1,4 +1,4 @@
-void sub_0000000140950CC0(void* pItem);   // 0x0000000140950CC0
+void Release(void* pItem);   // 0x0000000140950CC0
 // iblis: differs the item is passed in rcx
 
 struct Element_140576CD0
@@ -22,7 +22,7 @@ void sub_0000000140576CD0(Owner_140576CD0* pOwner)
     for (Element_140576CD0* pElement = pOwner->pBegin; pElement != pEnd; ++pElement)
     {
         if (pElement->pItem)
-            sub_0000000140950CC0(pElement->pItem);
+            Release(pElement->pItem);
     }
     pOwner->pEnd = pOwner->pBegin;
 }

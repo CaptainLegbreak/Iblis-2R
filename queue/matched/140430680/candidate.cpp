@@ -70,7 +70,7 @@ struct SpawnArgs_140430680
 
     SpawnArgs_140430680() {}
 };
-void* sub_000000014042FF30(SpawnArgs_140430680* pArgs);   // 0x000000014042FF30
+void* Spawn(SpawnArgs_140430680* pArgs);   // 0x000000014042FF30
 
 // Fills the spawn arguments with the unit's room and position and the given values, then spawns through 0x14042FF30.
 // 0x0000000140430680
@@ -88,5 +88,5 @@ void* sub_0000000140430680(D2GameStrc* pGame, D2UnitStrc* pUnit, int n18, int n1
     tArgs.p10 = nullptr;
     tArgs.nX = GetUnitX_140430680(pUnit);
     tArgs.nY = GetUnitY_140430680(pUnit);
-    return sub_000000014042FF30(&tArgs);
+    return Spawn(&tArgs);
 }

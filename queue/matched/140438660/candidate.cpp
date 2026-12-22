@@ -44,17 +44,17 @@ __forceinline int QUESTRECORD_GetQuestState(D2BitBufferStrc*b,int q,int state){D
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 struct Unit;struct Game;
 void* GetPlayerData(Unit*); // 0x000000014027D6D0
-void* FindItem(void*,int,unsigned char); // 0x000000014032D450
-__forceinline D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc*g,D2UnitStrc*u,unsigned code){unsigned char diff=*(unsigned char*)((char*)g+0x104);void* inventory=GetPlayerData(reinterpret_cast<Unit*>(u));return static_cast<D2UnitStrc*>(FindItem(inventory,static_cast<int>(code),diff));}
+void* ITEMS_FindQuestItemInInventory(void*,int,unsigned char); // 0x000000014032D450
+__forceinline D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc*g,D2UnitStrc*u,unsigned code){unsigned char diff=*(unsigned char*)((char*)g+0x104);void* inventory=GetPlayerData(reinterpret_cast<Unit*>(u));return static_cast<D2UnitStrc*>(ITEMS_FindQuestItemInInventory(inventory,static_cast<int>(code),diff));}
 unsigned short PartyId(void*,D2UnitStrc*); // 0x000000014037E960
 __forceinline unsigned short SUNIT_GetPartyId(D2UnitStrc*u){if(u){auto g=u->game;if(g&&u->type==0)return PartyId(g,u);}return 0xFFFF;}
-void PARTY_IteratePartyMembers(D2GameStrc* pGame, unsigned short nPartyId, PartyCallbackFunction pCallback, void* pArgs);   // 0x000000014037E200
+void IterateParty(D2GameStrc* pGame, unsigned short nPartyId, PartyCallbackFunction pCallback, void* pArgs);   // 0x000000014037E200
 void sub_00000001405EC1F0(Game* pGame, Unit* pUnit);   // 0x00000001404385F0
-unsigned char ActNo(unsigned char nItemsTxtVersion, int nLevelId); // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId); // 0x00000001402593D0
 
 static __forceinline unsigned char QUESTS_GetActNoFromLevelId(D2GameStrc* pGame, int nLevelId)
 {
-    return ActNo(pGame->nItemsTxtVersion, nLevelId);
+    return DATATBLS_GetActFromLevel(pGame->nItemsTxtVersion, nLevelId);
 }
 
 // 0x0000000140438660
@@ -85,7 +85,7 @@ bool ACT3Q1_StatusFilterCallback(D2QuestDataStrc* pQuest, D2UnitStrc* pPlayer, D
     {
         pQuestDataEx->bTomeAcquired = 0;
         // Explicit Win64 callback entry adaptation: actual verified callback is void(Game*,Unit*), dispatcher source ignores callback return.
-        PARTY_IteratePartyMembers(pQuest->pGame, nPartyId, reinterpret_cast<PartyCallbackFunction>(sub_00000001405EC1F0), nullptr);
+        IterateParty(pQuest->pGame, nPartyId, reinterpret_cast<PartyCallbackFunction>(sub_00000001405EC1F0), nullptr);
         if (pQuestDataEx->bTomeAcquired)
         {
             *pStatus = 2;

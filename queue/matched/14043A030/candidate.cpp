@@ -28,7 +28,7 @@ struct Event {
     Game* game;
     Unit* unit;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x14043A030
 void sub_000000014043A030(Event* event)
@@ -51,5 +51,5 @@ found:
     Unit* target = event->unit;
     if (quest->active)
         mode = static_cast<volatile Quest*>(quest)->objectMode16;
-    sub_000000014027F320(target, mode);
+    UNITS_ChangeAnimMode(target, mode);
 }

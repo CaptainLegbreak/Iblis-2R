@@ -14,7 +14,7 @@ struct Resource_14058B720
     // An atomic load between the compiler barriers of its header.
     bool IsReady() const { _ReadWriteBarrier(); const unsigned char n = nState; _ReadWriteBarrier(); return n == 4; }
 };
-void sub_000000014091C340(Resource_14058B720* pShared);   // 0x000000014091C340
+void Release(Resource_14058B720* pShared);   // 0x000000014091C340
 // iblis: differs it takes the object to release (rcx is set for the call here)
 
 struct RefPtr
@@ -30,7 +30,7 @@ struct RefPtr
     ~RefPtr()
     {
         if (pShared)
-            sub_000000014091C340(pShared);
+            Release(pShared);
     }
 };
 

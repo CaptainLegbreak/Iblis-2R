@@ -28,7 +28,7 @@ struct Event_140429F40
     D2GameStrc* pGame;                      // 0x00
     Unit* pUnit;                            // 0x08
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
 {
@@ -48,5 +48,5 @@ void sub_0000000140429F40(Event_140429F40* pEvent)
     D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pEvent->pGame, 5);
     D2_ASSERT(pQuestData);
     if (!pQuestData->bNotIntro)
-        sub_000000014027F320(pEvent->pUnit, 3);
+        UNITS_ChangeAnimMode(pEvent->pUnit, 3);
 }

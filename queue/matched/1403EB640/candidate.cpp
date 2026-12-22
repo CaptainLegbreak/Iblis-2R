@@ -11,7 +11,7 @@ unsigned char Interact(Unit*); // 0x000000014027D9A0
 // iblis: differs same ordinary unitpointer physicalprefix; canonical D2UnitStrc_14027D9A0 is the accessor view of this unit, not a different runtime object.
 void Trap(Op*,unsigned char); // 0x00000001403E7510
 // iblis: differs source-proven ordinary operation-context prefix, canonical byte operation.
-unsigned short TrapId(Op*); // 0x0000000140336F00
+unsigned short OBJRGN_GetTrapMonsterId(Op*); // 0x0000000140336F00
 void SpawnTrap(Op*,int,int); // 0x00000001403E6F90
 // Full primary SpawnTrapMonster actual3formals including animmode8 retained; no inferred omission.
 inline unsigned Mode(const Unit*u){return u?u->mode:0;}

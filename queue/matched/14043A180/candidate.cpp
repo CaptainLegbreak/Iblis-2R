@@ -16,18 +16,18 @@ struct Game {
     QuestList* quests;
 };
 void* GetPlayerData(Unit*); // 0x14027D6D0
-void* FindItem(void*, int, unsigned char); // 0x14032D450
+void* ITEMS_FindQuestItemInInventory(void*, int, unsigned char); // 0x14032D450
 
 // 0x14043A180
 int sub_000000014043A180(Game* game, Unit* player)
 {
     unsigned char difficulty = game->difficulty;
     void* data = GetPlayerData(player);
-    if (FindItem(data, 544367217, difficulty))
+    if (ITEMS_FindQuestItemInInventory(data, 544367217, difficulty))
         return 0;
     difficulty = game->difficulty;
     data = GetPlayerData(player);
-    if (!FindItem(data, 540173937, difficulty)) {
+    if (!ITEMS_FindQuestItemInInventory(data, 540173937, difficulty)) {
         Quest* quest = game->quests ? game->quests->first : nullptr;
         while (quest && quest->id != 16)
             quest = quest->next;
