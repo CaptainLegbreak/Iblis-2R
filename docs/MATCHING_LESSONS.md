@@ -3358,3 +3358,29 @@ About 220 near misses set a `g_` vtable by hand. Rewriting one as the real class
   the context-node makers 0x140F789B0, 0x140F7FF40, 0x1407E9C00 and 0x1407E9D10, which differ only in kind and size.
 - Exception deleting destructors 0x14132BD70 and 0x1413529D0 need `eh:a` with an unwind state that starts at the vtable store; one `nop` is
   missing in every form tried.
+
+## Growing arrays: operand order of the growth sum, and a few more levers (2r-cl16, 2026-12-22)
+
+- **`lea rax, [half + cap]` instead of the usual `[cap + half]`** comes from where the capacity word was read. Through a pointer (`this`, a
+  member) it is always `[cap + half]`; with a global array or a **local copy of the word** it is `[half + cap]` (149 against 15 functions, no
+  exception). For an array behind a pointer copy the word first: `const RoomWord tRoom = reinterpret_cast<const RoomWord*>(this)[2];` with
+  `struct RoomWord { U64 nCapacity : 63; U64 bNotOwned : 1; };`, and compute the growth from `tRoom.nCapacity`. Solved 0x1408F7F30, 0x1402C5D60 and
+  0x1409AB2F0, each the last two bytes. How the sum itself is written (order, casts, helpers, pointer arithmetic) never changes it.
+  Still open: `[half + cap]` first and `[step + cap]` second with `mov rax, old; xor rax, new` (0x141371FD0, 0x141387BD0).
+- **A JSON integer read into `eax`, stored after the next string is loaded** (`mov eax, [rax+10h]; .. lea r8, name; mov [rbx+8], eax`): return
+  early, then a conditional: `if (t == MemberEnd(p)) return 0; return t->value.IsInt() ? t->value.nInt : 0;`. With one `&&` test the value goes to `ecx`
+  and is stored at once (0x1402C6800, 0x1402C5D60).
+- **`cmova` in a clamp of signed values** after a sign test: `Clamp` taking and returning `const int&` (0x1402C5D60).
+- **Two groups of three words cleared as `movups; mov [..], rax` with separate zeros**: two `memset(&member, 0, 24)` calls in the constructor of the
+  *outer* type. Any constructor of the inner type merges them into one 48-byte clear (0x1402C6800).
+- **`new (p) T()` against `new (p) T`**: with parentheses a type without a constructor of its own is zeroed first and its member initializers
+  store again; without them only the initializers run.
+- **A pointer global assigned last** (`tFlags.Set(0); g = tFlags.pWords;`) keeps the pointer in `rax` while the object is set up, though the store itself is
+  scheduled early (0x14019B860).
+- **A record copied out of a table by value** when only its tail is used (`Record aAll[1] = {*p}`): the compiler drops the unused loads; the leftover pattern is
+  two `movups` from the middle of the record, a `movsd`, a `mov` and an `unpcklpd` (0x14019B860).
+- **Hash map iteration**: in `begin()` advance plain parameters (`for (++p; p < pLast; ++p)`) and copy them into the iterator afterwards; the same loop on the
+  iterator's own members gives `lea rax, [rdi+8]; mov rdi, rax` (0x1406D3800).
+- **`operator new` on the game's allocator** in LTCG code: `void* p = GetAllocator()->Allocate(sizeof(T), 16); if (!p) return nullptr; return new (p) T(..)`, taking the
+  constructor's argument by `const&` so that it is read after the null test (0x1406D3800).
+

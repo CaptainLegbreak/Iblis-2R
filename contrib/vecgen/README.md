@@ -20,3 +20,12 @@ to `work/<VA>/candidate.cpp`, and an equal one (with its consistency notes settl
   push built in are one `R` with a few lines of code this way (0x1403334A0, 0x1408FE020, 0x140536F30).
 - `amx.py VA SECS [FROM.cpp]` runs `contrib/automut.py` again and again from the best source so far; it finishes most of the ones
   that are a few bytes off. `merge.py` puts a solved gap opener's body into the function that calls it.
+
+## Trying variants of one candidate
+
+`vars.py VA VARFILE` compiles every variant a varfile defines (`V = {name: [(old, new), ...]}`, replacements in
+`work/<VA>/candidate.cpp`), four at a time, best first, without touching the candidate. Varfiles here:
+`capword.py` (the growth sums read a local copy of the capacity word), `capstore.py` (that, times the ways to store the
+new capacity), `capsource.py` (where the sums and the xor read the word). `grow.py` holds the growth forms as
+replacements. `orders.sh VA` lists the operand orders each variant gave; `pat.py REGEX` finds solved functions whose
+original has an instruction pattern.
