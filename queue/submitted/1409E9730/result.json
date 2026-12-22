@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E9730",
+ "target": "sub_00000001409E9730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): tt_cmap4_char_map_linear"
+ ],
+ "functions_verified": [
+  "0x00000001409E9730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f91dfac4d25fee13322eccc0678b73809e94d09d5cdf7984c3418007c6ed2c07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:20:35",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:40:30",
+   "released": "2026-12-14 00:44:03",
+   "reason": "FreeType tt_cmap4_char_index with tt_cmap4_char_map_linear(next=0) inlined, 2.10 source. Only diff: ours tail-duplicates the offset==0 gindex block (delta=1 path and offset==0 path) and puts the offset path before the exit; original has one shared block. 603 vs 594.",
+   "compiles": 12,
+   "distance": 1009,
+   "last_problem": "sub_00000001409E9730: ours is 603 bytes, the original is 594",
+   "best": true
+  },
+  {
+   "chat": "2r-iale",
+   "contributor": "claude",
+   "claimed": "2026-12-21 02:24:34Z",
+   "released": "2026-12-21 02:27:29Z",
+   "reason": "FreeType cmap4 now compiles without the missing private ftcmap.h. Best 595 vs 594 bytes. At +0x1C3 the original shares the direct glyph-index calculation and places the indirect case after the epilogue. MSVC duplicates the direct calculation and changes the index registers.",
+   "compiles": 19,
+   "distance": 1001,
+   "last_problem": "sub_00000001409E9730: ours is 595 bytes, the original is 594",
+   "best": true
+  }
+ ]
+}
