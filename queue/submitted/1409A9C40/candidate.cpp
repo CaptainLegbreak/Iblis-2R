@@ -1,5 +1,6 @@
 // Sends the item to the owner's two lists (flags 1 and 9), then appends the second list's head to the slot array.
 void sub_0000000140980790(void* pList, void* pItem, char nFlags);   // 0x0000000140980790
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Head_1409A9C40
 {
@@ -44,10 +45,13 @@ void sub_00000001409A9C40(Object_1409A9C40* pObject, void* pItem, Slots_1409A9C4
     sub_0000000140980790(pObject->pOwner->pSecond, pItem, 9);
     void* pValue = pObject->pOwner->pSecond->pValue;
     Slot_1409A9C40* pSlot = &pSlots->aSlots[pSlots->nCount++];
-    pSlot->pValue = pValue;
-    pSlot->bUsed = 1;
-    if (pSlot->nState == 2)
-        pSlot->nState = 3;
-    else
-        pSlot->nState = 1;
+    [&]() -> void
+    {
+        pSlot->pValue = pValue;
+        pSlot->bUsed = 1;
+        if (pSlot->nState == 2)
+            pSlot->nState = 3;
+        else
+            pSlot->nState = 1;
+    }();
 }

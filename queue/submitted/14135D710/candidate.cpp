@@ -81,14 +81,17 @@ FileStream_14135D710* sub_000000014135D710(FileStream_14135D710* pThis, const wc
     *pOut = 0;
     if (fopen_s(&pThis->pFile, pPath, szMode) != 0)
         return nullptr;
-    if (nFlags & 2)
+    return [&]() -> FileStream_14135D710*
     {
-        if (sub_0000000141582BF4(pThis->pFile, 0, 2) != 0)
+        if (nFlags & 2)
         {
-            fclose(pThis->pFile);
-            pThis->pFile = nullptr;
+            if (sub_0000000141582BF4(pThis->pFile, 0, 2) != 0)
+            {
+                fclose(pThis->pFile);
+                pThis->pFile = nullptr;
+            }
         }
-    }
-    pThis->bOpen = true;
-    return pThis;
+        pThis->bOpen = true;
+        return pThis;
+    }();
 }

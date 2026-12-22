@@ -24,7 +24,7 @@ public:
 sub_00000001409A6370_Record sub_00000001409A6370_Owner::Get() const
 {
     sub_00000001409A6370_Record record = {};
-    record.nType = 1;
+    [&]() { record.nType = 1; }();
     record.nValue = m_nValue;
     return record;
 }

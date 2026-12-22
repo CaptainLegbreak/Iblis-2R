@@ -23,11 +23,14 @@ void sub_0000000140927E10(void* pThis, sub_0000000140927E10_Object* pObject)
     Pool_1405EDB20* pPool = (Pool_1405EDB20*)sub_00000001406DB100();
     unsigned int nHandle = pObject->nHandle;
     unsigned long long nSlot = nHandle & 0xFFFFF;
-    if (nSlot < (unsigned long long)(pPool->pSlotsEnd - pPool->pSlots) && pPool->pSlots[nSlot] == nHandle)
+    [&]() -> void
     {
-        sub_00000001405339A0(pPool, nHandle);
-        unsigned int nIndex = nHandle & 0xFFFFF;
-        pPool->pSlots[nIndex] = ((nHandle & 0xFFF00000) + 0x100000) | pPool->nFree;
-        pPool->nFree = nIndex;
-    }
+        if (nSlot < (unsigned long long)(pPool->pSlotsEnd - pPool->pSlots) && pPool->pSlots[nSlot] == nHandle)
+        {
+            sub_00000001405339A0(pPool, nHandle);
+            unsigned int nIndex = nHandle & 0xFFFFF;
+            pPool->pSlots[nIndex] = ((nHandle & 0xFFF00000) + 0x100000) | pPool->nFree;
+            pPool->nFree = nIndex;
+        }
+    }();
 }

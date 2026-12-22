@@ -29,7 +29,8 @@ struct Node_14110C260
     int nId;                                // +0x28
 };
 
-extern Defaults_14110C260* g_0000000141E0F9B8;   // 0x0000000141E0F9B8
+extern Defaults_14110C260* default_instance_;   // 0x0000000141E0F9B8
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Table_14110C260
 {
@@ -38,12 +39,12 @@ struct Table_14110C260
 
 __forceinline const Descriptor_14110C260* NodeDescriptor_14110C260(const Node_14110C260* pNode)
 {
-    return pNode->pDescriptor ? pNode->pDescriptor : g_0000000141E0F9B8->pDescriptor;
+    return pNode->pDescriptor ? pNode->pDescriptor : default_instance_->pDescriptor;
 }
 
 __forceinline const Descriptor_14110C260* KeyDescriptor_14110C260(const Key_14110C260* pKey)
 {
-    return pKey->pDescriptor ? pKey->pDescriptor : g_0000000141E0F9B8->pDescriptor;
+    return pKey->pDescriptor ? pKey->pDescriptor : default_instance_->pDescriptor;
 }
 
 __forceinline bool KeysEqual_14110C260(const Key_14110C260* pKey, const Node_14110C260* pNode)
@@ -59,11 +60,14 @@ __forceinline bool KeysEqual_14110C260(const Key_14110C260* pKey, const Node_141
 Node_14110C260* Table_14110C260::FindBefore(Node_14110C260* pHead, const Key_14110C260* pKey)
 {
     Node_14110C260* pPrev = pHead;
-    for (Node_14110C260* pNode = pHead->pNext; pNode; pNode = pNode->pNext)
+    return [&]() -> Node_14110C260*
     {
-        if (KeysEqual_14110C260(pKey, pNode))
-            return pPrev;
-        pPrev = pNode;
-    }
-    return pPrev;
+        for (Node_14110C260* pNode = pHead->pNext; pNode; pNode = pNode->pNext)
+        {
+            if (KeysEqual_14110C260(pKey, pNode))
+                return pPrev;
+            pPrev = pNode;
+        }
+        return pPrev;
+    }();
 }

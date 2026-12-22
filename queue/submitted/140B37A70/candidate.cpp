@@ -33,7 +33,10 @@ void sub_0000000140B37A70(RefCounted_140B37A70* pObject)
 {
     void** pSlot = sub_0000000140B2C8B0((char*)pObject + 0x38);
     Ref_140B37A70 ref(pObject);
-    sub_0000000140B37AE0(ref.p);
-    if (pSlot)
-        *pSlot = 0;
+    [&]() -> void
+    {
+        sub_0000000140B37AE0(ref.p);
+        if (pSlot)
+            *pSlot = 0;
+    }();
 }

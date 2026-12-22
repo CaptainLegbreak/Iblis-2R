@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409A9C40",
+ "target": "sub_00000001409A9C40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_ba49795cd96bd578a6ca2a9fa37177c8>::operator(), <lambda_ba49795cd96bd578a6ca2a9fa37177c8>::<lambda_ba49795cd96bd578a6ca2a9fa37177c8>"
+ ],
+ "functions_verified": [
+  "0x00000001409A9C40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9801b0b0e0e8ce378f1b8cc0eb7515d55d54198afbd0867cc3390f6de231a950",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:50:59",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 18:17:34",
+   "released": "2026-12-14 18:22:31",
+   "reason": "store scheduling: same size, rbx restore and byte store order differ",
+   "compiles": 8,
+   "distance": 68,
+   "last_problem": "sub_00000001409A9C40: 68 byte(s) differ, first at +0x41: ours 5c 24 30 48 8b 48 28 48 / original 48 28 48 8b 51 08 8b 0e",
+   "best": true
+  }
+ ]
+}
