@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408B75E0",
+ "target": "sub_00000001408B75E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member_1408B75E0::operator=, $0KA::?$String_1408B75E0::operator=, $0EA::?$String_1408B75E0::operator=, Record_1408B75E0::operator="
+ ],
+ "functions_verified": [
+  "0x00000001408B75E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d9129c04d0866b8d720de7c993dcd549ce840cf406d5ce521fcf98bd4ab33a06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:54:56",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 3,
+ "history": []
+}
