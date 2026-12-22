@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 03:10:40Z",
+  "reason": "Microsoft STL basic_filebuf<char>::pbackfail; library template code (see NOTES.md)"
+ }
+]
