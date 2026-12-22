@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411B1B10",
+ "target": "Message_00000001411B22B0::Message_00000001411B22B0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001411B1B10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e8a73116f8b258b266ebb7c17aad2d31fda2836c3efe095afa5cecb4e5db51b1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:33:57",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:34:35",
+   "released": "2026-12-13 07:39:12",
+   "reason": "the cleared fields are stored around the shared empty-string load in another order here",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001411B1B10+0x34: g_0000000141DEAF58 is marked 0x141deaf58 but the original uses 0x15192a490"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:39:35"
+}

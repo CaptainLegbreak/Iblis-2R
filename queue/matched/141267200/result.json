@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141267200",
+ "target": "Message_00000001412684B0::Message_00000001412684B0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141267200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7ae7adee386640101fafdc3f809a57c8ddaaf98ff099db499545f169d38105b9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:34:20",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 06:18:21",
+   "released": "2026-12-14 06:24:48",
+   "reason": "store order of the has-bits zero",
+   "compiles": 16,
+   "distance": 9,
+   "last_problem": "sub_0000000141267200: 9 byte(s) differ, first at +0x35: ours 8b cf 48 89 47 18 48 89 / original 89 77 10 48 8b cf 48 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:39:35"
+}

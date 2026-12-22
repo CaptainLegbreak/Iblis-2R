@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412A5850",
+ "target": "Object_1412A5850::Object_1412A5850",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ExtensionSet_ProtoMerge::ExtensionSet_ProtoMerge"
+ ],
+ "functions_verified": [
+  "0x00000001412A5850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4f8fd854e675cf1097f2950943fbee38aee67000ae3021f88148668f2f1d6018",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:30:18",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:53:38",
+   "released": "2026-12-13 06:56:47",
+   "reason": "protobuf message constructor: 8 bytes off on the order of the last three stores (original stores the zero at +0x38 between loading and storing the empty-string pointer); source orders and memset forms tried",
+   "compiles": 9,
+   "distance": 8,
+   "last_problem": "sub_00000001412A5850: 8 byte(s) differ, first at +0x42: ours 43 40 48 8b c3 48 89 7b / original 7b 38 48 89 43 40 48 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:39:35"
+}

@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014136BCE0",
+ "target": "Callback_14136BCE0::Callback_14136BCE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, CopyBound_14136BCE0"
+ ],
+ "functions_verified": [
+  "0x000000014136BCE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ae8e252586820b7a5a1ff44344dc13a473da225a37a7b0b5d4a1b4b8f87ddb78",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 07:31:04",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:39:35"
+}

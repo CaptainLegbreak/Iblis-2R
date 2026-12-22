@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014081FE40",
+ "target": "sub_000000014081FE40",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014081FE40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bd8facf713c0de993ec799f6c2ddec55e34a1499e5b3f1ecaf0d7a9295195fa2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:37:38",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-19 22:02:48",
+   "released": "2026-12-19 22:17:22",
+   "reason": "scheduling of the exchange value (13 bytes, same length); see NOTES.md",
+   "compiles": 6,
+   "distance": 13,
+   "last_problem": "sub_000000014081FE40: 13 byte(s) differ, first at +0x59: ours 48 c7 43 18 ff ff ff ff / original b8 07 00 00 00 48 c7 43",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 07:19:06",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "matched only through the unaccepted link-time fallback (a38292f6ba); rework until the plain unit build compares equal, and use a reviewed dropped-args entry if an argument is really unused",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:39:35"
+}
