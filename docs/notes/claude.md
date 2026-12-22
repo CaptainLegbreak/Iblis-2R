@@ -355,3 +355,10 @@ Port the nearest one and describe the element.
 - **Members copied last to first** in the loop but stored first to last at the append (0x140358070): two different constructors.
 - **Not solved**: 0x14139ABB0 (the order of two lea), 0x1408FD270 (zero stores through rcx), 0x140111A40 (loop base), 0x141128310,
   0x141127140, 0x1406E8080, 0x1406D8D40, 0x1406C1EC0, 0x1407C1970.
+
+## 2026-12-21 — 2r-9zy1: protobuf_AddDesc, one source to swap
+
+0x1413F1CA0 was submitted with a source that needed tools/pgoflag.py, which is gone. When the verifier rejects it, run
+`python contrib/families/protobuf_adddesc.py 1413F1CA0` and submit work/adddesc/1413F1CA0.cpp: it matches on its own.
+Still open: 0x14074D230 (3 bytes), 0x140A956B0, 0x141192A20, 0x14119BDC0 (6 bytes), 0x14124C8F0 (7 bytes), 0x141297DF0,
+0x1412A0470 (3 bytes), 0x14141C670.
