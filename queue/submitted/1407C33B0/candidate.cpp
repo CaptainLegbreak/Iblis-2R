@@ -8,7 +8,7 @@ extern const char g_0000000141D0ADC0[];   // 0x0000000141D0ADC0
 extern const char g_0000000141EF9810[];   // 0x0000000141EF9810
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 bool sub_0000000140BB54D0(char* output, int capacity);   // 0x0000000140BB54D0
-void sub_0000000140BC6E70(char* szOut, int nSize, const char* szBase, const char* szPath);   // 0x0000000140BC6E70
+void sub_0000000140BC6E70(char* szOut, unsigned long long nSize, const char* szBase, const char* szPath);   // 0x0000000140BC6E70
 unsigned long sub_0000000140BC7800(const char* szPath, bool bCreateParents);   // 0x0000000140BC7800
 bool sub_0000000140BC7740(const char* path);   // 0x0000000140BC7740
 
