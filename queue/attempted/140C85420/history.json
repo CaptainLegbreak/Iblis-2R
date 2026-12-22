@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:43:38Z",
+  "released": "2026-12-22 12:48:51Z",
+  "reason": "Logic in candidate (341 vs 343): record = sub_1400696D0(manager+0x2D78); now = QPC ns (ticks/f*1e9 + ticks%f*1e9/f); clock = registry; elapsed = running(+0x5085F0==1) ? now2-start(+0x5085D0) : stop(+0x5086C0)-start; record: flags(+0x10)|=0xA, +0x30 = clock+0x5085F8, +0x20 = elapsed/1e6 (signed); if self+0x60: +0x28=(now-self+0x58)/1e6, flags|=4; self+0x58=now; set self+0x60. Left (LTCG scheduling): original keeps QPC's counter in a frame local (sub rsp 0x30) where ours uses rcx's home slot; original does the /1e6 before the second registry call (ours sinks it after, whatever the inline shape); first NowNs computes q*1e9 after the second div; bool tests are cmp byte [mem] vs our movzx/test.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_0000000140C85420: ours is 341 bytes, the original is 343",
+  "best": true
+ }
+]
