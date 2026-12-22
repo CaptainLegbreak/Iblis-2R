@@ -8,8 +8,11 @@ A member is proved when a verified function's body uses it: the match shows the 
 original uses. Members a candidate declares but never touches prove nothing and are left out. The header lists every
 proved member at its offset, pads the gaps it knows nothing about, and names the function that proved each member,
 so a new candidate can copy the parts it needs (candidates stay self-contained).
+
+The new header is compiled before it takes the place of the old one: when it doesn't compile, the old one stays and the
+exit code isn't 0 (tools/headers_test.py).
 """
-import argparse, collections, json, os, re, struct, sys
+import argparse, collections, json, os, re, shutil, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from codex_convert import blocks
@@ -163,6 +166,10 @@ def main():
             bare = re.match(r'^typedef\s+(\w+)\s+(\w+)\s*;$', t)          # typedef _iobuf FILE; needs the struct keyword
             if bare and bare.group(1) not in BUILTIN:                       # in the header, which declares no _iobuf
                 t = 'typedef struct %s %s;' % (bare.group(1), bare.group(2))
+            # a type from a namespace (`using Storage = entt::basic_storage<...>;`): the header includes no library and
+            # declares no namespace, so it could not compile it. A member of that type gets a size-only definition below
+            if set(re.findall(r'\b([A-Za-z_]\w*)\s*::(?!\s*\*)', t)) - set(structs):
+                continue
             aliases.setdefault(name, t)
         if not structs:
             continue
@@ -314,13 +321,17 @@ def main():
                  set(re.findall(r'[(,]\s*(?:const\s+)?([A-Za-z_]\w*)\s+[A-Za-z_]\w*\s*(?=[,)])', t))) - BUILTIN - WORDS - set(aliases)
     refs -= set(used_alias)
     body += ['struct %s;' % r for r in sorted(refs | set(names))] + [''] + [aliases[a] for a in used_alias] + [''] + ['\n\n'.join(defs), '']
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, 'w').write('\n'.join(body))
-    t = os.path.join(tmp, 'selfcheck.cpp')
+    # compiled from a folder of its own first: #include "..." looks beside the including file before Source/Include
+    new = os.path.join(tmp, 'new', 'D2R', 'Structs.h')
+    os.makedirs(os.path.dirname(new), exist_ok=True)
+    open(new, 'w').write('\n'.join(body))
+    t = os.path.join(tmp, 'new', 'selfcheck.cpp')
     open(t, 'w').write('#include "D2R/Structs.h"\nint iblis_header_selfcheck;\n')
     ok, out = compile_unit(t, os.path.join(tmp, 'selfcheck.obj'))
     if not ok:
-        die('the generated header does not compile:\n' + '\n'.join(l for l in out.splitlines() if 'error' in l)[:2000])
+        die('the generated header does not compile, so %s stays as it was:\n' % os.path.relpath(OUT, ROOT) + '\n'.join(l for l in out.splitlines() if 'error' in l)[:2000])
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    shutil.copyfile(new, OUT)
     print('%s: %d structs, %d members%s' % (os.path.relpath(OUT, ROOT), len(names), sum(len(v) for v in proved.values()),
                                            ', %d conflicts' % len(conflicts) if conflicts else ''))
 

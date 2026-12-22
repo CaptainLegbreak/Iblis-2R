@@ -188,7 +188,12 @@ def apply():
     if ok_any():
         # the tree the next candidates are checked against: members, then names and prototypes
         if not a.skip_headers:
-            subprocess.call([sys.executable, '-I', os.path.join(ROOT, 'tools', 'headers.py')])
+            header = 'Source/Include/D2R/Structs.h'
+            if subprocess.call([sys.executable, '-I', os.path.join(ROOT, 'tools', 'headers.py')]):
+                # the matches stand; only the header waits, and the one in the repo is the last that compiled
+                git('checkout', '-q', 'HEAD', '--', header)
+                print('%s was NOT regenerated (headers.py failed, see above): this recording keeps the old one' % header,
+                      file=sys.stderr)
         import consistency
         consistency.build()
     json.dump(dict(verifier=s['name'], time=time.strftime('%Y-%m-%d %H:%M:%S'), files=guarded_hashes()),
