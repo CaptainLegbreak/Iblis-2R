@@ -503,3 +503,8 @@ Protobuf 2.6.1 function drafted by tools/pbtoarray.py; what each variant gave:
 Tried the in-unit technique: 0x1411C27D0's verified body copied in with internal linkage (static noinline, in its
 own namespace), caller in protoc 2.6.1 form with RepeatedPtrField. Same 16 bytes (this in rdi, offset in rsi). The
 callee's register use isn't the cause. Plain protoc form (work copy as candidate.cpp) already gets the right ending.
+
+## 2r-8osc (claude), 2026-12-22 02:17:06Z
+
+tools/pbtoarray.py drafts this function, but no mode of it is EQUAL. Closest result: Message_1411BB770::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115
+Nothing was tried by hand; best.cpp is the closest draft.
