@@ -12,7 +12,8 @@ struct sub_00000001400FD4C0_Message
 #pragma pack(pop)
 
 void* sub_000000014006DD30(int nUnit, unsigned char bKind);   // 0x000000014006DD30
-void sub_000000014028FEF0(void* pUnit, int nValue, unsigned char bFlag, unsigned char bMode);   // 0x000000014028FEF0
+// iblis: differs this unit's own view of the types; same registers and sizes
+void sub_000000014028FEF0(void* pUnit, int nValue, unsigned char bFlag, unsigned char bMode, int nDropped);   // 0x000000014028FEF0
 
 // 0x00000001400FD4C0
 void sub_00000001400FD4C0(const sub_00000001400FD4C0_Message* pMessage)
@@ -20,5 +21,5 @@ void sub_00000001400FD4C0(const sub_00000001400FD4C0_Message* pMessage)
     int nValue = pMessage->wValue;
     void* pUnit = sub_000000014006DD30(pMessage->nUnit, pMessage->bKind);
     if (pUnit)
-        sub_000000014028FEF0(pUnit, nValue, pMessage->bFlag, pMessage->bMode);
+        sub_000000014028FEF0(pUnit, nValue, pMessage->bFlag, pMessage->bMode, 1);
 }
