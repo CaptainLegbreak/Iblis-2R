@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140621580",
+ "target": "sub_0000000140621580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonIterator::JsonIterator, JsonIterator::JsonIterator, JsonIterator::JsonIterator, JsonIterator::operator!=, JsonIterator::operator->, JsonRef_140621580::JsonRef_140621580, JsonRef_140621580::End, ReadFloat_140621580, Load_140621580, Ends_140621580::Ends_140621580"
+ ],
+ "functions_verified": [
+  "0x0000000140621580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "319ef8611bd416c73441ff4508d7b8ca721f1e4216ec494dc8acac0241adc694",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:49:21",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": []
+}
