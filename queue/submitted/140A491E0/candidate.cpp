@@ -23,14 +23,8 @@ void sub_0000000140A491E0(Tagged_0000000140A491E0* pThis)
     if (pThis->IsHeap())
     {
         IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
-        if (pThis->IsHeap())
-        {
-            pAllocator->Free((void*)(pThis->nValue & ~1ull));
-        }
-        else
-        {
-            pAllocator->Free(pThis);
-        }
+        void* pMemory = pThis->IsHeap() ? (void*)(pThis->nValue & ~1ull) : (void*)pThis;
+        pAllocator->Free(pMemory);
     }
     pThis->nValue = 1;
 }
