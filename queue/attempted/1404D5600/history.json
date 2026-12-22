@@ -8,5 +8,16 @@
   "compiles": 3,
   "distance": null,
   "last_problem": "sub_00000001404D5600+0x23: g_0000000141D706AC is marked 0x141d706ac but the original uses 0xf0cc5bf2. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ },
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 21:57:42Z",
+  "released": "2026-12-22 22:20:56Z",
+  "reason": "near: right size, the seven stores after 0x140C062C0 come in another order",
+  "compiles": 27,
+  "distance": 18,
+  "last_problem": "data ??_C@_0BC@OHLBLBAK@rontEndNavigation@: 18 byte(s) differ, first at +0x0: ours 72 6f 6e 74 45 6e 64 4e / original cc cc cc cc cc cc 48 89",
+  "best": true
  }
 ]
