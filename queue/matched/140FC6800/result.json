@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FC6800",
+ "target": "sub_0000000140FC6800",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FC6800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c6b7a1ab5a6649bc196729f1a673980183467ecc821a16d24823132825ea3faf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:50:22",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:44:17",
+   "released": "2026-12-12 05:46:28",
+   "reason": "original: movss xmm0,[rcx]; mulss xmm0,[rcx+4]. Ours always loads +4 first and multiplies by +0, whatever the operand order (pointer, reference, member, array, locals, compound *=). Only the load order differs",
+   "compiles": 9,
+   "distance": 6,
+   "last_problem": "sub_0000000140FC6800: 6 byte(s) differ, first at +0x3: ours 41 04 f3 0f 59 01 c3 / original 01 f3 0f 59 41 04 c3",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:04:50"
+}
