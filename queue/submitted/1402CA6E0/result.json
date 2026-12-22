@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402CA6E0",
+ "target": "sub_00000001402CA6E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1402CA6E0::Reserve"
+ ],
+ "functions_verified": [
+  "0x00000001402CA6E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7a853412b21f7b0850e325e9a402b615cac0d120d9851ba1a911484ec2d9c360",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:17:04",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:03:24",
+   "released": "2026-12-16 21:11:37",
+   "reason": "Actual GrowBy helper restores306 B but114 scratch/scheduling bytes differ; bounded type/standard/helper probes preserved, need real source context",
+   "compiles": 9,
+   "distance": 114,
+   "last_problem": "sub_00000001402CA6E0: ours is 307 bytes, the original is 306",
+   "best": true
+  },
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:08:13Z",
+   "released": "2026-12-22 04:09:20Z",
+   "reason": "store-order pass (2r-6yyw): recompiled the best once, unchanged; the remaining difference is register allocation or SIB operand order, not store order",
+   "compiles": 1,
+   "distance": 114,
+   "last_problem": "sub_00000001402CA6E0: 114 byte(s) differ, first at +0x15: ours 49 10 4c 8b f2 48 2b ee / original 51 10 48 2b ee 4c 89 7c"
+  }
+ ]
+}

@@ -1,14 +1,15 @@
 // iblis: std:c++17
-// EnTT: basic_registry::view<...>(exclude<...>) const for two components and one excluded component: the pools that
-// exist make the view, and the smaller of the two component pools drives the iteration. A missing pool gives an empty view.
+// EnTT: basic_registry::view<...>(exclude) const for two components and one excluded: the pools that exist make the view,
+// and the smaller of the two drives the iteration. A missing pool gives an empty view.
 #include <algorithm>
 #include <memory>
 #include <tuple>
 #include <vector>
 
-int sub_00000001405BA0B0();   // 0x00000001405BA0B0
 int sub_00000001401B4200();   // 0x00000001401B4200
-int sub_00000001405BA770();   // 0x00000001405BA770
+int sub_00000001405BA0B0();   // 0x00000001405BA0B0
+unsigned long long sub_00000001405BA770();   // 0x00000001405BA770
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Packed_1408B0CB0
 {
@@ -34,7 +35,7 @@ struct PoolB_1408B0CB0 : SparseSet_1408B0CB0
 {
     static unsigned int TypeIndex() { return sub_00000001401B4200(); }
 };
-struct PoolC_1408B0CB0 : SparseSet_1408B0CB0
+struct PoolX_1408B0CB0 : SparseSet_1408B0CB0
 {
     static unsigned int TypeIndex() { return sub_00000001405BA770(); }
 };
@@ -42,8 +43,8 @@ struct PoolC_1408B0CB0 : SparseSet_1408B0CB0
 struct View_1408B0CB0
 {
     const std::tuple<const PoolA_1408B0CB0*, const PoolB_1408B0CB0*> pools;   // 0x00
-    const std::tuple<const PoolC_1408B0CB0*> filter;                          // 0x10
-    const SparseSet_1408B0CB0* const view;                                    // 0x18
+    const std::tuple<const PoolX_1408B0CB0*> filter;                                  // 0x10
+    const SparseSet_1408B0CB0* const view;                                            // 0x18
 
     const SparseSet_1408B0CB0* candidate() const
     {
@@ -53,8 +54,8 @@ struct View_1408B0CB0
     }
 
     View_1408B0CB0() noexcept : view{} {}
-    View_1408B0CB0(const PoolA_1408B0CB0& a, const PoolB_1408B0CB0& b, const PoolC_1408B0CB0& c) noexcept
-        : pools{ &a, &b }, filter{ &c }, view{ candidate() }
+    View_1408B0CB0(const PoolA_1408B0CB0& a, const PoolB_1408B0CB0& b, const PoolX_1408B0CB0& x) noexcept
+        : pools{ &a, &b }, filter{ &x }, view{ candidate() }
     {
     }
 };
@@ -77,15 +78,15 @@ struct Registry_1408B0CB0
     const Pool* assure() const
     {
         const auto index = Pool::TypeIndex();
-        return (!(index < size()) || !pBegin[index].pPool) ? nullptr : static_cast<const Pool*>(pBegin[index].pPool);
+        return ((index >= size()) || !pBegin[index].pPool) ? nullptr : static_cast<const Pool*>(pBegin[index].pPool);
     }
 
-    View_1408B0CB0 View() const;
+    View_1408B0CB0 sub_00000001408B0CB0() const;
 };
 
 // 0x00000001408B0CB0
-View_1408B0CB0 Registry_1408B0CB0::View() const
+View_1408B0CB0 Registry_1408B0CB0::sub_00000001408B0CB0() const
 {
     return [](auto*... cpools) { return (cpools && ...) ? View_1408B0CB0{ *cpools... } : View_1408B0CB0{}; }(
-        assure<PoolA_1408B0CB0>(), assure<PoolB_1408B0CB0>(), assure<PoolC_1408B0CB0>());
+        assure<PoolA_1408B0CB0>(), assure<PoolB_1408B0CB0>(), assure<PoolX_1408B0CB0>());
 }
