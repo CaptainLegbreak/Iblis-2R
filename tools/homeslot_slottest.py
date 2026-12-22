@@ -196,7 +196,7 @@ def main():
     print('ok: %d pairs, %s' % (count, ', '.join('%d %s' % (n, k) for k, n in seen.most_common())))
 
 
-FRAMES = (0x20, 0x40)
+FRAMES = (0, 0x20, 0x40)
 
 if __name__ == '__main__':
     main()

@@ -25,6 +25,11 @@ ours in rdx's). When the differing instructions are not saves or restores, norma
 rsp access to a home slot, on every instruction of the function, follows one one-to-one renaming of whole slots (the
 offset inside a slot unchanged; an access that reaches into a second slot renames that one too, to the next one), no slot that moves holds a callee-saved register, and nothing else differs. Home slots hold nothing at entry, so such a renaming cannot change what the function does.
 
+A function with no frame at all has its home slots at [rsp+8] to [rsp+0x20] throughout, and the same checks apply to it with
+a frame of 0. On both sides it must never move or copy rsp, make no call, reach the stack only through [rsp+d] above the
+return address, and have one unwind record that holds nothing but register saves. A function that never moves rsp but fails
+any of that is refused.
+
 It then rewrites those displacements and the matching UWOP_SAVE_NONVOL offsets in our unwind info, and match.py
 compares again. Nothing else in the function, its relocations or its unwind info is relaxed. match.py tries it only
 after a plain compare, the LTCG and the PGO passes have failed, and records what it changed in the result.
@@ -100,6 +105,74 @@ def _depths(insns):
     return out, frame
 
 
+def _still(insns):
+    """Whether rsp keeps its value up to each `ret` and is used only as [rsp+d] above the return address. So every access to
+    the stack is one that the checks below see. No call, push, pop, lea or copy of rsp passes."""
+    for ins in insns:
+        if ins.id == x86.X86_INS_RET and not ins.operands:
+            continue
+        if ins.group(capstone.CS_GRP_CALL) or ins.id == x86.X86_INS_LEA and _uses_rsp(ins):
+            return False
+        read, written = ins.regs_access()
+        if any(r in RSP for r in written):
+            return False
+        mem = [op for op in ins.operands if op.type == x86.X86_OP_MEM and op.mem.base == x86.X86_REG_RSP]
+        if not mem:
+            if _uses_rsp(ins) or any(r in RSP for r in read):
+                return False
+            continue
+        if len(mem) != 1 or mem[0].mem.index != 0 or any(op.type == x86.X86_OP_REG and op.reg in RSP for op in ins.operands):
+            return False
+        if mem[0].mem.disp < 8:
+            return False
+    return True
+
+
+RSP = {x86.X86_REG_RSP, x86.X86_REG_ESP, x86.X86_REG_SP, x86.X86_REG_SPL}
+
+
+def _uses_rsp(ins):
+    return any(op.type == x86.X86_OP_REG and op.reg in RSP or op.type == x86.X86_OP_MEM and (op.mem.base in RSP or op.mem.index in RSP)
+               for op in ins.operands)
+
+
+def _only_saves(info):
+    """Whether a raw unwind record holds nothing but UWOP_SAVE_NONVOL codes: no push, allocation, frame register,
+    handler or chained parent."""
+    if len(info) < 4 or info[0] != 1 or info[3] or info[2] % 2 or len(info) < 4 + 2 * info[2]:
+        return False   # info[0]: version 1 with no flags; info[3]: the frame register
+    return all(info[5 + 2 * i] & 15 == 4 for i in range(0, info[2], 2))
+
+
+def _frameless(obj, fsym, start, end, img, va, ours, orig):
+    """Whether neither side has any stack frame, so that a home slot's displacement is the same at every instruction."""
+    if not _still(ours) or not _still(orig):
+        return False
+    chain = img.unwind_chain(va - BASE)
+    if len(chain) != 1 or chain[0][0] != va - BASE:
+        return False
+    raw = img.read(chain[0][2], 4)
+    if not _only_saves(img.read(chain[0][2], 4 + 2 * raw[2])):
+        return False
+    seen = 0
+    for s in obj.sections:
+        if s['name'] != '.pdata':
+            continue
+        for off, idx, kind in s['relocs']:
+            t = obj.symbols[idx]
+            if off % 12 or t['sec'] != fsym['sec'] or not start <= t['value'] + struct.unpack_from('<i', s['data'], off)[0] < end:
+                continue
+            xr = [r for r in s['relocs'] if r[0] == off + 8]
+            if len(xr) != 1:
+                return False
+            xsym = obj.symbols[xr[0][1]]
+            p0 = xsym['value'] + struct.unpack_from('<i', s['data'], off + 8)[0]
+            if not _only_saves(obj.sections[xsym['sec'] - 1]['data'][p0:]):
+                return False
+            seen += 1
+    return seen == 1
+
+
 def _locals(ours, orig, od, rd, containing):
     """The slot renaming {our slot: original's} when only locals in home slots moved, or (None, reason)."""
     ren = {}
@@ -169,6 +242,8 @@ def normalise(obj, fsym, img, va):
         return None, ['no differing bytes']
     od, oframe = _depths(ours)
     rd, rframe = _depths(orig)
+    if oframe is None and rframe is None and _frameless(obj, fsym, start, end, img, va, ours, orig):
+        oframe = rframe = 0
     if oframe is None or oframe != rframe:
         return None, ['no fixed frame, or not the same size']
     at = {ins.address: k for k, ins in enumerate(ours)}
