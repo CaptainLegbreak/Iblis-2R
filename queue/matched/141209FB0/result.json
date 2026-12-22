@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141209FB0",
+ "target": "Handler_141209FB0::sub_0000000141209FB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::~String_140035890, Error_141209FB0::Error_141209FB0, Error_141209FB0::Error_141209FB0, Error_141209FB0::~Error_141209FB0, Response_141209FB0::Response_141209FB0, Response_141209FB0::~Response_141209FB0, Header_141209FB0::HasDetail, XUError_141209FB0::?$Function_141209FB0::Get, XUError_141209FB0::?$Function_141209FB0::operator(), _NPEAXUResponse_141209FB0::?$Function_141209FB0::Get, _NPEAXUResponse_141209FB0::?$Function_141209FB0::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000141209FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "db5d6a517bbad66488b0a9fb9f6695c23bb8b104887bbd9b2f7e95a288fee399",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:49:17",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:11:24"
+}

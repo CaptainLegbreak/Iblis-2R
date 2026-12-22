@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B2C6D0",
+ "target": "HashContext_140B2C6D0::Update",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B2C6D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7f2e725fadd3a97e1e73046e8e07b52293167214224534beb1f7a32dfec0e163",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:44:48",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 04:24:05Z",
+   "released": "2026-12-22 04:31:48Z",
+   "reason": "4 bytes: two prologue register moves swapped; rest matches, see NOTES.md",
+   "compiles": 3,
+   "distance": 4,
+   "last_problem": "HashContext_140B2C6D0::Update: 4 byte(s) differ, first at +0x20: ours 48 8b da 4c 89 7c 24 48 / original 4c 8b f1 4c 89 7c 24 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:11:24"
+}

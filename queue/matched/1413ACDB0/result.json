@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413ACDB0",
+ "target": "Service_1413ACDB0::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTimeMs, Guard_1413ACDB0::Guard_1413ACDB0, Guard_1413ACDB0::~Guard_1413ACDB0"
+ ],
+ "functions_verified": [
+  "0x00000001413ACDB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2a4c46abafa2f2dda42c08ae6c1aca98c7472d930e75be9584deec3facd44b36",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:51:00",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:11:24"
+}

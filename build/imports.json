@@ -154,6 +154,7 @@
   "0x00000001415DCF20": "LoadStringW",
   "0x00000001415DCFA8": "timeGetTime",
   "0x00000001415DD030": "socket",
+  "0x00000001415DD038": "ntohs",
   "0x00000001415DD040": "getsockname",
   "0x00000001415DD050": "htonl",
   "0x00000001415DD058": "listen",
