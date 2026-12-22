@@ -11,26 +11,26 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 
 struct Element_14008ACC0
 {
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
+    void* p00; // 0x00
+    void* p08; // 0x08
 };
 
 struct Array_14008ACC0
 {
-    Element_14008ACC0* pData;                           // 0x00
-    unsigned long long nSize;               // 0x08
+    Element_14008ACC0* pData; // 0x00
+    unsigned long long nSize; // 0x08
     union
     {
         struct
         {
-            unsigned long long nCapacity : 63;  // 0x10
-            unsigned long long bFixed : 1;      //      set: pData is storage the array does not own
+            unsigned long long nCapacity : 63; // 0x10
+            unsigned long long bFixed : 1;     //      set: pData is storage the array does not own
         };
-        unsigned long long nCapacityWord;       // 0x10
+        unsigned long long nCapacityWord; // 0x10
     };
 };
 
@@ -39,9 +39,7 @@ void sub_000000014008ACC0(Array_14008ACC0* pThis, Array_14008ACC0* pOther)
 {
     if (!pOther->bFixed)
     {
-        Element_14008ACC0* ppData = pOther->pData;
-        pThis->bFixed = 0;
-        pThis->pData = ppData;
+        pThis->pData = pOther->pData; pThis->bFixed = 0;
         pThis->nSize = pOther->nSize;
         pThis->nCapacity = pOther->nCapacity;
         pOther->pData = 0;
@@ -50,16 +48,15 @@ void sub_000000014008ACC0(Array_14008ACC0* pThis, Array_14008ACC0* pOther)
         return;
     }
     pThis->nSize = 0;
-    Element_14008ACC0* ppBegin = pOther->pData;
-    Element_14008ACC0* ppEnd = ppBegin + pOther->nSize;
-    unsigned long long nCount = ppEnd - ppBegin;
+    struct WppBegin { Element_14008ACC0* v; } ppBegin_; ppBegin_.v = pOther->pData; Element_14008ACC0*& ppBegin = ppBegin_.v; struct { Element_14008ACC0* v; } ppEndHeld; ppEndHeld.v = ppBegin + pOther->nSize;
+    unsigned long long nCount = ppEndHeld.v - ppBegin;
     if (nCount > pThis->nCapacity || !pThis->bFixed)
     {
         pThis->pData = (Element_14008ACC0*)sub_0000000140BB4BD0()->Allocate(nCount * sizeof(Element_14008ACC0), 16);
         pThis->nCapacityWord = nCount & 0x7FFFFFFFFFFFFFFF;
     }
     Element_14008ACC0* ppOut = pThis->pData;
-    for (; ppBegin != ppEnd; ++ppBegin, ++ppOut)
+    for (; ppBegin != ppEndHeld.v; ++ppBegin, ++ppOut)
     {
         *ppOut = *ppBegin;
     }
