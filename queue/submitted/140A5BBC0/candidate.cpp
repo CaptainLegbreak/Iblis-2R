@@ -9,14 +9,14 @@ struct UIntHashNode_14008B260
     UIntHashNode_14008B260* pNext;                  // +0x00
     unsigned int nKey;                              // +0x08
 };
-struct UIntHashTable_14008B260
+struct UIntHashTable_140A5BD30
 {
     unsigned long long nBucketCount;                // +0x00
     UIntHashNode_14008B260** ppBuckets;             // +0x08
     unsigned long long nSize;                       // +0x10
     float fMaxLoadFactor;                           // +0x18
 };
-void sub_0000000140A5BD30(UIntHashTable_14008B260* pTable, unsigned long long nBucketCount);   // 0x0000000140A5BD30
+void sub_0000000140A5BD30(UIntHashTable_140A5BD30* pTable, unsigned long long nBucketCount);   // 0x0000000140A5BD30
 
 struct Node_140A5BBC0
 {
@@ -24,7 +24,7 @@ struct Node_140A5BBC0
     unsigned int nKey;                      // 0x08
     long long nValue;                       // 0x10
 };
-struct Map_140A5BBC0 : UIntHashTable_14008B260
+struct Map_140A5BBC0 : UIntHashTable_140A5BD30
 {
     long long& sub_0000000140A5BBC0(const unsigned int& nKey);
 };
