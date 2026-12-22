@@ -50,10 +50,25 @@ def _md():
     return md
 
 
+PROVED = os.path.join(ROOT, 'build', 'ltcg_proved_args.json')
+_TABLE = {}
+
+
 def table():
-    if not os.path.exists(TABLE):
-        return {}
-    return {int(k, 16): v for k, v in json.load(open(TABLE))['callees'].items()}
+    """{callee: {'dropped': [...], ...}}: the reviewed entries, and what tools/ltcg_prove.py proved for every other callee."""
+    key = tuple(os.path.getmtime(p) if os.path.exists(p) else 0 for p in (TABLE, PROVED))
+    if key not in _TABLE:
+        t = {}
+        if key[1]:
+            t = {int(k, 16): dict(dropped=v, proved=True) for k, v in json.load(open(PROVED))['callees'].items()}
+        if key[0]:
+            for k, v in json.load(open(TABLE))['callees'].items():
+                k = int(k, 16)
+                extra = [p for p in t.get(k, {}).get('dropped', []) if p not in v['dropped']]
+                t[k] = dict(v, dropped=sorted(v['dropped'] + extra))
+        _TABLE.clear()
+        _TABLE[key] = t
+    return _TABLE[key]
 
 
 def _writes_only(ins, regs):
@@ -516,6 +531,9 @@ def strip(obj, fsym, marker_for, drops):
             if any(o in rel_at for o in range(ins.address, ins.address + ins.size)):
                 continue
             nd = map_new(ins.operands[0].imm) - (slot_at[old_slot[old]] + 2)
+            o = slot_at[old_slot[old]] - fsym['value']
+            if want is not None and want[o:o + len(b0) - 4] == b0[:-4]:
+                continue        # the image kept this one long (0x140254C70), as the compiler does near the limit
             if -128 <= nd < 128:
                 short.add(old)
                 changed = True
