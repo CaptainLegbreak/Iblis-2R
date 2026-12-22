@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F44600",
+ "target": "sub_0000000140F44600",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_140F44600, FreeChain_140F44600, Buckets_140F44600::begin, Buckets_140F44600::end, Buckets_140F44600::Free"
+ ],
+ "functions_verified": [
+  "0x0000000140F44600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7460710c17f484f64d5b743d3e655fbc7d825b2aa63a8fc91233302d2de42d27",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:18:14",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": []
+}
