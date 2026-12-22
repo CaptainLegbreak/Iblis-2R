@@ -9,5 +9,16 @@
   "distance": 1231,
   "last_problem": "sub_000000014131A250: ours is 3 bytes, the original is 234",
   "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 06:56:33Z",
+  "released": "2026-12-22 07:04:25Z",
+  "reason": "234/234, 14 bytes: register numbering in the inlined copy; notes in NOTES.md",
+  "compiles": 6,
+  "distance": 14,
+  "last_problem": "sub_000000014131A250: 14 byte(s) differ, first at +0x13: ours 02 48 85 db 0f 84 ad 00 / original 12 48 85 db 0f 84 ad 00",
+  "best": true
  }
 ]
