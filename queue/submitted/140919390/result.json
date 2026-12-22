@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140919390",
+ "target": "sub_0000000140919390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_140919390::End"
+ ],
+ "functions_verified": [
+  "0x0000000140919390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a077e42b9a65e76dea2ed4e3367d9d21ba8ceb43583e8f4d0ae8ea5c338a15e6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:28:33",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-20 00:14:20",
+   "released": "2026-12-20 00:17:55",
+   "reason": "7 bytes: save home slots and one lea operand order",
+   "compiles": 5,
+   "distance": 7,
+   "last_problem": "sub_0000000140919390+0x65: g_0000000141D0CEA0 is marked 0x141d0cea0 but the original uses 0x17b369984",
+   "best": true
+  }
+ ]
+}
