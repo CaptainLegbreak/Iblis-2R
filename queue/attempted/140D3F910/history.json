@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:44:19Z",
+  "released": "2026-12-22 06:44:35Z",
+  "reason": "25 bytes from +0x68, scheduling: order of the first string's size/pointer/capacity stores around the int at +0x558. From contrib/families/near/fmake.py; all 36 string member orders tried.",
+  "compiles": 106,
+  "distance": 25,
+  "last_problem": "sub_0000000140D3F910: 25 byte(s) differ, first at +0x68: ours 89 93 58 05 00 00 48 89 / original 48 89 93 68 05 00 00 48",
+  "best": true
+ }
+]
