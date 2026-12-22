@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:54:07Z",
+  "released": "2026-12-22 07:59:17Z",
+  "reason": "One address folded: original keeps lea rdi,[rax+0B0h] for the session's socket (used for the load and the call), ours folds +0B0h into the load; 1 byte longer. Tried locals, helpers, barrier, __assume, null-preserving conversion; see NOTES",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "Client_141350B30::Shutdown: ours is 262 bytes, the original is 260",
+  "best": true
+ }
+]
