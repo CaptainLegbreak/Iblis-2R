@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:16:36Z",
+  "released": "2026-12-22 19:30:18Z",
+  "reason": "rehash args 0 and 2 are proved dropped, so pass the map; the find loop keeps next and prev in separate registers and threads the miss straight to the insert; value zeroed through the node pointer.",
+  "compiles": 9,
+  "distance": 1010,
+  "last_problem": "BlzIntHashTable::Get+0x28: g_0000000141A891B0 is marked 0x141a891b0 but the original uses 0xcbb94f4c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]
