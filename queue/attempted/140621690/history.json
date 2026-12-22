@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:49:19Z",
+  "released": "2026-12-22 10:53:26Z",
+  "reason": "register choice only: original saves rsi but never uses it (LTCG) and keeps this in rdi; ours puts this in rsi. Logic, strlen do-while and the owned-asset move all line up",
+  "compiles": 5,
+  "distance": 24,
+  "last_problem": "sub_0000000140621690: 24 byte(s) differ, first at +0x14: ours f1 48 8d 15 00 00 00 00 / original f9 48 8d 15 4c fc 0f 01",
+  "best": true
+ }
+]
