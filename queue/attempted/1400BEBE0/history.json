@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:07:17Z",
+  "released": "2026-12-22 19:12:58Z",
+  "reason": "Close, 336 vs 352, candidate in work/1400BEBE0. Item light restart: radius = 0, colour = 12; take the light from the base item's ItemsTxt (sub_14025BCE0(ver or 0, classId or -1), +0x134 short radius, +0x138 byte colour); for a unique (quality 7, fileIndex >= 0) from sub_14009A910 (+0x88/+0x94), for a set (quality 5) from sub_14009A8A0 (+0x86/+0x94) (take = if radius > 0: colour if non-zero, radius); then sub_14010F530(0xD8, item, 0, 0, 0) and, when radius > 0, p = sub_14010F530(radius, item, colour, 0, 0) (registry says void: differs note) and the light entry in g_141E122A0[g_141E122A8] whose +0xC == p gets +0x24 = 0xB4. Inline GetQuality/GetFileIndex helpers (item && type 4 && itemData) give the original's re-test of itemData before the set check. Left: ours cross-jumps the unique and set 'take' tails into one block and if-converts the colour (cmove); the original keeps both separate and branchy (its unique tail uses edx/ecx, the set tail ecx/eax). Tried TakeLight template, locals per path, holders, statement order.",
+  "compiles": 10,
+  "distance": 1016,
+  "last_problem": "sub_00000001400BEBE0: ours is 336 bytes, the original is 352",
+  "best": true
+ }
+]
