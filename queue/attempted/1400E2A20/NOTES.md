@@ -1,7 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-19 21:57:33
-
-# RefreshUnitGfx source-led attempt
-Positive identity: exact1CDAE0 refresh call + full Codex Client/ENGINE/Gfx.cpp3505. Current player/monster/object switch independently corroborates source dependency roles: DF2A0 returns loaded graphics layer, DF620 monster mode, DF760 object mode; all kept opaque. ConvertMode293F90 canonical4 inputs retained. Source UNUSED second formal retained, matching actual initial home store.
-Four complete probes: literal typed row model226 normalized; actual two-byte Gfx row+labelled parameter mode-storage reuse225 but broad stack/home/branch differences; real AnimSeq boundary +unsigned type/class/index224; original local mode plus C++17 current221/native225. No EQUAL. Native frame30 and tail dispatches versus source frame20 and call-return; initial null/type/sequence publication also differs. Not an isolated four-byte near-hit. No source ABI omissions, fakeclobbers, qualifiers, barriers, padding, or tool modifications. C++17 supported directive only. Reuse test removed in final faithful body.
-Full primary GfxUtil.cpp1570 byte setter and CommonUnits1285 AnimMode/422 AnimSeq retained. Actual assertion unchanged. Current code all dependency roles known; no protected dependency body read/compiled. Best raw-distance may select prior variant; current corrected true two-byte row +full helper source is explicitly the final candidate.
