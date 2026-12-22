@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:56:43Z",
+  "released": "2026-12-22 08:02:19Z",
+  "reason": "register permutation (zero/this/-1); see NOTES",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "Object_1413A5940::operator=+0x7d: sub_0000000140097000 is marked 0x140097000 but the original uses 0x1105098a9. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look the"
+ }
+]
