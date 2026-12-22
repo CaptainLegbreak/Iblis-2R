@@ -1,3 +1,11 @@
+#include <intrin.h>
+// non-original: reads a pointer with an intrinsic, which the compiler moves less freely than a plain load
+template<class T> __forceinline T* ReadPointer(T* const& pMember)
+{
+    __int64 nValue = __iso_volatile_load64((const volatile __int64*)&pMember);
+    return *(T**)&nValue;
+}
+
 struct Vec3_0000000140D5E3A0
 {
     float fX;                               // 0x00
@@ -31,5 +39,5 @@ bool sub_0000000140D5E860(Object_0000000140D5E3A0* pThis, float fFromX, float fF
         return false;
     Vec3_0000000140D5E3A0 tFrom(fFromX, fFromY, fFromZ);
     Vec3_0000000140D5E3A0 tTo(fToX, fToY, fToZ);
-    return sub_0000000140D7F250(pThis->pScene, nullptr, nullptr, 0, &tFrom, &tTo) == 0;
+    return sub_0000000140D7F250(ReadPointer(pThis->pScene), pThis->unk0x08, nullptr, 0, &tFrom, &tTo) == 0;
 }

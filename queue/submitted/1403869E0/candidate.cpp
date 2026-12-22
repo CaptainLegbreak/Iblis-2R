@@ -3,23 +3,27 @@ struct D2BitBufferStrc
 {
     unsigned char* pBuffer;
 };
-struct D2ActiveRoomStrc;
 struct D2QuestDataStrc
 {
     int id;                                 // 0x00
-    char unk0x04[0x28 - 0x04];
-    D2ActiveRoomStrc* pRoom;                // 0x28
+    char unk0x04[0x13 - 0x04];
+    unsigned char nState;                   // 0x13
+    unsigned char nInitNo;                  // 0x14
+    char unk0x15[0x28 - 0x15];
+    struct D2ActiveRoomStrc* pRoom28;       // 0x28
     char unk0x30[0x310 - 0x30];
     D2QuestDataStrc* next;                  // 0x310
 };
-struct QuestList
+struct D2QuestInfoStrc
 {
-    D2QuestDataStrc* first;                 // 0x00
+    D2QuestDataStrc* pLastQuest;            // 0x00
 };
 struct D2GameStrc
 {
-    char unk0x00[0x21D8];
-    QuestList* quests;                      // 0x21D8
+    char unk0x00[0x106];
+    unsigned char nItemsTxtVersion;         // 0x106
+    char unk0x107[0x21D8 - 0x107];
+    D2QuestInfoStrc* pQuestControl;         // 0x21D8
 };
 struct D2UnitStrc;
 struct Level
@@ -34,11 +38,11 @@ struct RoomData
 };
 struct D2ActiveRoomStrc
 {
-    D2ActiveRoomStrc** ppRoomsNear;         // 0x00
+    D2ActiveRoomStrc** ppRoomList;          // 0x00
     char unk0x08[0x18 - 0x08];
     RoomData* data;                         // 0x18
     char unk0x20[0x40 - 0x20];
-    int nNumRoomsNear;                      // 0x40
+    unsigned int nNumRooms;                 // 0x40
 };
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
@@ -59,32 +63,38 @@ inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, 
     pQuestFlags->pBuffer[nBit >> 3] |= gnMasks[nBit & 7];
 }
 
-inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuestId)
+inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
 {
-    if (pGame->quests)
+    if (!pGame->pQuestControl)
+        return nullptr;
+    for (D2QuestDataStrc* pQuestData = pGame->pQuestControl->pLastQuest; pQuestData; pQuestData = pQuestData->next)
     {
-        for (D2QuestDataStrc* pQuest = pGame->quests->first; pQuest; pQuest = pQuest->next)
-        {
-            if (pQuest->id == nQuestId)
-                return pQuest;
-        }
+        if (pQuestData->id == nQuest)
+            return pQuestData;
     }
     return nullptr;
 }
 
-inline int DUNGEON_AreRoomsAdjacent(D2ActiveRoomStrc* pRoom1, D2ActiveRoomStrc* pRoom2)
+// DUNGEON_IsRoomInRoomList: whether the second room is the first room or one of its neighbours.
+inline int DUNGEON_IsRoomInRoomList(D2ActiveRoomStrc* pRoom, D2ActiveRoomStrc* pOther)
 {
-    if (pRoom1 == pRoom2)
+    if (pRoom == pOther)
         return 1;
-    for (unsigned int i = 0; i < pRoom1->nNumRoomsNear; ++i)
+    const unsigned int nNumRooms = pRoom->nNumRooms;
+    D2ActiveRoomStrc** ppRoomList = pRoom->ppRoomList;
+    if (!nNumRooms)
+        return 0;
+    unsigned int i = 0;
+    do
     {
-        if (pRoom1->ppRoomsNear[i] == pRoom2)
+        if (ppRoomList[i] == pOther)
             return 1;
-    }
+    } while (++i < nNumRooms);
     return 0;
 }
 
-// Quest 35: unless state 0 is set, a player in or next to quest 31's room gets states 1 and 13.
+// Quest 35: unless state 0 is set, when the player's room is the game's quest 31 room (+0x28) or next to it, sets states 1
+// and 13.
 // 0x00000001403869E0
 int sub_00000001403869E0(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
@@ -95,8 +105,7 @@ int sub_00000001403869E0(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     D2_ASSERT(pQuestFlags);
     if (QUESTRECORD_GetQuestState(pQuestFlags, 35, 0))
         return 0;
-    D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pGame, 31);
-    if (!DUNGEON_AreRoomsAdjacent(pRoom, pQuest->pRoom))
+    if (!DUNGEON_IsRoomInRoomList(pRoom, QUESTS_GetQuestData(pGame, 31)->pRoom28))
         return 0;
     QUESTRECORD_SetQuestState(pQuestFlags, 35, 1);
     QUESTRECORD_SetQuestState(pQuestFlags, 35, 13);

@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D5E860",
+ "target": "sub_0000000140D5E860",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec3_0000000140D5E3A0::Vec3_0000000140D5E3A0, ReadPointer"
+ ],
+ "functions_verified": [
+  "0x0000000140D5E860"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x51",
+   "callee": "0x0000000140D7F250",
+   "name": "",
+   "argument": 2,
+   "removed": "mov rdx, qword ptr [rbx + 8]",
+   "bytes": "488b5308"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8a11289c73b829d2a1562c78d55299ec2204f89a1863551d225ff413311f5513",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:13:38",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 16:35:56",
+   "released": "2026-12-13 16:37:09",
+   "reason": "9 bytes of scheduling left after the LTCG strip; notes in NOTES.md",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_0000000140D5E860: ours is 179 bytes, the original is 177",
+   "best": true
+  }
+ ]
+}
