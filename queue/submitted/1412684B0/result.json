@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412684B0",
+ "target": "Message_00000001412684B0::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, GetAllocator, ProtoString_1413B9650::ProtoString_1413B9650, operator new, Message_00000001412684B0::has_58, Message_00000001412684B0::has_54, Message_00000001412684B0::has_50, Message_00000001412684B0::has_4C, Message_00000001412684B0::has_48, Message_00000001412684B0::has_44, Message_00000001412684B0::has_40, Message_00000001412684B0::has_3C, Message_00000001412684B0::has_38, Message_00000001412684B0::has_34, Message_00000001412684B0::has_30, Message_00000001412684B0::has_2C, Message_00000001412684B0::has_28, Message_00000001412684B0::has_20, Message_00000001412684B0::has_18, Message_00000001412684B0::set_18, Message_00000001412684B0::set_20, Message_00000001412684B0::set_28, Message_00000001412684B0::set_2C, Message_00000001412684B0::set_30, Message_00000001412684B0::set_34, Message_00000001412684B0::set_38, Message_00000001412684B0::set_3C, Message_00000001412684B0::set_40, Message_00000001412684B0::set_44, Message_00000001412684B0::set_48, Message_00000001412684B0::set_4C, Message_00000001412684B0::set_50, Message_00000001412684B0::set_54, Message_00000001412684B0::set_58, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x00000001412684B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ea29b38ea2b2d9cbe315a67df7cc609fe5e8fecc3d1784d912e7a3e9b3b86d6a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:49:39",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": []
+}

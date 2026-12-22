@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413D2FB0",
+ "target": "Message_00000001413D2FB0::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, GetAllocator, ProtoString_1413B9650::ProtoString_1413B9650, operator new, ProtoString_Typed::Append, Message_00000001413D2FB0::has_40, Message_00000001413D2FB0::has_38, Message_00000001413D2FB0::set_38, Message_00000001413D2FB0::set_40, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x00000001413D2FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c3c0947c7cf3535846817c156e5fe7ee885bc3c67996614d8ab507e727ac0c29",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:49:40",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lf02",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:06:49",
+   "released": "2026-12-19 03:33:46",
+   "reason": "612-byte two-string arena MergeFrom: candidate matches every byte but uses r15 where the original uses r12 for the capacity constant 0x800000000000000f (6 bytes differ); tried setter inline/helper/lambda/constructor order/definition order/operand swaps, all give r15",
+   "compiles": 121,
+   "distance": 6,
+   "last_problem": "Message_00000001413D2FB0::MergeFrom: 6 byte(s) differ, first at +0xe: ours 57 48 81 ec 80 00 00 00 / original 54 48 81 ec 80 00 00 00",
+   "best": true
+  },
+  {
+   "chat": "2r-fc30",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 04:46:10",
+   "released": "2026-12-19 04:47:51",
+   "reason": "cloud family protobuf_mergefrom_string_arena: DIFF -   Message_00000001413D2FB0::MergeFrom: 6 byte(s) differ, first at +0xe: ours 57 48 81 ec 80 00 00 00 / original 54 48 81 ec 80 00 00 00",
+   "compiles": 2,
+   "distance": 6,
+   "last_problem": "Message_00000001413D2FB0::MergeFrom: 6 byte(s) differ, first at +0xe: ours 57 48 81 ec 80 00 00 00 / original 54 48 81 ec 80 00 00 00"
+  },
+  {
+   "chat": "2r-fc31",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 04:55:22",
+   "released": "2026-12-19 04:57:16",
+   "reason": "cloud family protobuf_mergefrom_string_arena: DIFF -   Message_00000001413D2FB0::MergeFrom: 6 byte(s) differ, first at +0xe: ours 57 48 81 ec 80 00 00 00 / original 54 48 81 ec 80 00 00 00",
+   "compiles": 2,
+   "distance": 6,
+   "last_problem": "Message_00000001413D2FB0::MergeFrom: 6 byte(s) differ, first at +0xe: ours 57 48 81 ec 80 00 00 00 / original 54 48 81 ec 80 00 00 00"
+  }
+ ]
+}
