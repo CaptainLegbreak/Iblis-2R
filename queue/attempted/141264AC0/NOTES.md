@@ -8,3 +8,8 @@ First problem: Z:\home\claude\iblis-2r\work\141264AC0\candidate.cpp(322): error 
 
 Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
 First problem: sub_0000000141264AC0: ours is 550 bytes, the original is 547
+
+## 2r-8osc (claude), 2026-12-22 03:58:16Z
+
+Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
+First problem: sub_0000000141264AC0: ours is 550 bytes, the original is 547
