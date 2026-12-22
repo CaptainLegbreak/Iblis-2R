@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include <cstring>
 
 struct IAllocator_415AEB00
@@ -11,6 +13,7 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+// iblis: differs this unit declares it on its own view of the same types
 const char* sub_00000001400A0720(int);   // 0x00000001400A0720
 
 inline unsigned long long Length_14018A2F0(const char* psz)
@@ -68,9 +71,11 @@ void sub_000000014018A3E0(Panel_14018A2F0* pThis, String_14018A2F0* pName, Slot_
 // 0x000000014018A2F0
 void sub_000000014018A2F0(Panel_14018A2F0* pThis, int nId)
 {
-    unsigned int nIndex = 0;
+    int nIndex = 0;
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     long long i = 0;
-    for (const int* pId = pThis->aIds; i < 16; ++i, ++pId, ++nIndex)
+    for (const int* pId = pThis->aIds; i < 16; ++nIndex, ++i, ++pId)
     {
         if (*pId == nId)
         {
