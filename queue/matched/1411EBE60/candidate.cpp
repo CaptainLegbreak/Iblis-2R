@@ -1,128 +1,35 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// bgs::protocol::channel::v2::SendInvitationRequest::Clear, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField_1411EBE60
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields_1411EBE60
-{
-    UnknownField_1411EBE60* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_1411EBE60
-{
-    UnknownFields_1411EBE60* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
+// channel_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::channel::v2::SendInvitationOptions::Clear() {
+  if (_has_bits_[0 / 32] & 7) {
+    if (has_channel_id()) {
+      if (channel_id_ != NULL) channel_id_->::bgs::protocol::channel::v2::ChannelId::Clear();
     }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
+    if (has_target_id()) {
+      if (target_id_ != NULL) target_id_->::bgs::protocol::account::v1::GameAccountHandle::Clear();
     }
-};
-
-struct Message_140752410
-{
-    void Clear();   // 0x0000000140752410
-};
-
-struct Message_14119CD90
-{
-    void Clear();   // 0x000000014119CD90
-};
-
-struct Message_1411A84E0
-{
-    void Clear();   // 0x00000001411A84E0
-};
-
-struct Child_1411EBE60
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_1411EBE60 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    Message_14119CD90* pSub18;           // 0x18
-    Message_140752410* pSub20;           // 0x20
-    Message_1411A84E0* pSub28;           // 0x28
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
+    if (has_slot()) {
+      if (slot_ != NULL) slot_->::bgs::protocol::channel::v2::ChannelSlot::Clear();
     }
-
-    void Clear()
-    {
-        if (aHasBits[0] & 7)
-        {
-            if (HasBit(0) && pSub18)
-                pSub18->Clear();
-            if (HasBit(1) && pSub20)
-                pSub20->Clear();
-            if (HasBit(2) && pSub28)
-                pSub28->Clear();
-        }
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_1411EBE60
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_1411EBE60 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    Message_140752410* pSub18;           // 0x18
-    Child_1411EBE60* pChild20;              // 0x20
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
 // 0x00000001411EBE60
-void Message_1411EBE60::Clear()
-{
-    if (aHasBits[0] & 3)
-    {
-        if (HasBit(0) && pSub18)
-            pSub18->Clear();
-        if (HasBit(1) && pChild20)
-            pChild20->Clear();
+void bgs::protocol::channel::v2::SendInvitationRequest::Clear() {
+  if (_has_bits_[0 / 32] & 3) {
+    if (has_agent_id()) {
+      if (agent_id_ != NULL) agent_id_->::bgs::protocol::account::v1::GameAccountHandle::Clear();
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_options()) {
+      if (options_ != NULL) options_->::bgs::protocol::channel::v2::SendInvitationOptions::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }
