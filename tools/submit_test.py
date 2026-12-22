@@ -14,6 +14,9 @@ is touched.
    another contributor, submitted and verified are refused with the reason; a claim made again after a send-back and a
    rework's claim are taken, and so is the contributor's own claim when the chat id isn't given. The states come from
    queue_state() on a queue folder of the test's own.
+6. The source is held to the verified tree as it is now, not as it was when match.py ran: a callee whose verified
+   definition has another prototype since, and a definition by a name that another verified function took since, are
+   refused with match.py's message; the unchanged registry, and a line with `// iblis: differs <reason>`, are taken.
 """
 import json, os, shutil, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -129,10 +132,53 @@ try:
         ok, why = submits(clean, held=held)
         if ok != (want is None) or (want or '') not in why:
             fails.append('5: %s: %s %s' % (name, 'taken' if ok else 'refused', why))
+
+    # 6: a registry that changed after the match
+    ns['a'].chat = CHAT
+    consistency, real_reg, real_cand = ns['consistency'], ns['consistency'].REGISTRY, open(cand).read()
+    seen = consistency.declarations(cand)
+    callee = next(x for x in seen if x['kind'] == 'func' and not x['member'] and not x['differs']
+                  and consistency.registry()['functions'].get(x['va'], {}).get('proto'))
+    own = next(x for x in seen if x['kind'] == 'def' and x['va'] == va_key(int(VA, 16)))
+
+    def with_registry(change, line=None):
+        reg = json.load(open(real_reg))
+        change(reg)
+        consistency.REGISTRY = os.path.join(tmp, 'registry_%d.json' % len(os.listdir(tmp)))
+        json.dump(reg, open(consistency.REGISTRY, 'w'))
+        lines = real_cand.split('\n')
+        if line:
+            lines.insert(callee['line'], line)
+        open(cand, 'w').write('\n'.join(lines))
+        try:
+            return submits(dict(clean, source_sha256=sha256(cand)))
+        finally:
+            consistency.REGISTRY = real_reg
+            open(cand, 'w').write(real_cand)
+
+    def other_proto(reg):
+        reg['functions'][callee['va']].update(proto='float(double,double,double)', source='definition in ' + callee['va'])
+
+    def name_taken(reg):
+        reg['functions']['0x00000001DEADBEF0'] = dict(name=own['name'], proto=None, source='', text='')
+    placeholder, consistency.placeholder = consistency.placeholder, lambda n: n != own['name'] and placeholder(n)
+    try:
+        for name, change, line, want in (
+                ('nothing changed', lambda reg: None, None, None),
+                ('a callee has another prototype', other_proto, None, 'is declared %s here but float(double,double,double)' % callee['proto']),
+                ('the same, with a reason', other_proto, '// iblis: differs this unit passes its own view', None),
+                ('the name is taken', name_taken, None, 'is already the name of 0x00000001DEADBEF0'),
+                ('back to the real one', lambda reg: None, None, None)):
+            ok, why = with_registry(change, line)
+            if ok != (want is None) or (want or '') not in why:
+                fails.append('6: %s: %s %s' % (name, 'taken' if ok else 'refused', why))
+    finally:
+        consistency.placeholder = placeholder
 finally:
     ltcg.TABLE, ltcg.PROVED = saved
     shutil.rmtree(tmp)
 if fails:
     print('\n'.join('FAIL ' + f for f in fails))
     sys.exit(1)
-print('ok: reviewed entries submit; unreviewed ones, functions that are not targets and ones the chat does not hold are refused')
+print('ok: reviewed entries submit; unreviewed ones, functions that are not targets, ones the chat does not '
+      'hold and sources that disagree with the verified tree are refused')

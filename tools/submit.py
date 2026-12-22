@@ -14,7 +14,7 @@ import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from workqueue import *
-import ltcg
+import ltcg, consistency, headers
 
 ap = argparse.ArgumentParser()
 ap.add_argument('va', nargs='+')
@@ -23,6 +23,24 @@ a = ap.parse_args()
 
 
 NOT_GAME_CODE = dict(middleware='library code', protected='anti-tamper code', missing='a page that is all zeros')
+
+
+_REGISTRY = [None, None]     # build/registry.json with its (time, size), read again only when a pull brought a newer one
+
+
+def disagreements(va, cand):
+    """What the source says differently from the verified tree as it is now (build/registry.json): match.py checked it when it
+    ran, but functions verified since may have settled a callee's prototype or taken a name."""
+    try:
+        st = os.stat(consistency.REGISTRY)
+        stamp = (st.st_mtime_ns, st.st_size)
+    except OSError:
+        stamp = None
+    if _REGISTRY[0] is None or _REGISTRY[1] != stamp:
+        _REGISTRY[:] = [consistency.registry(), stamp]
+    # the probe of a source match.py has just compared comes from its cache
+    probed = headers.probe(open(cand, errors='replace').read(), tag='submit_' + short(va)) or []
+    return consistency.check(cand, va, reg=_REGISTRY[0], probed=probed)
 
 
 def check(va, queue=None, funcs=None):
@@ -63,6 +81,10 @@ def check(va, queue=None, funcs=None):
             va, held[1].get('contributor'), held[1].get('chat'), ' (chat %s)' % a.chat if a.chat else '')
     if last.get('source_sha256') != sha256(cand):
         return None, 'candidate.cpp changed since the EQUAL run: run tools/match.py %s again' % va
+    bad = disagreements(va, cand)
+    if bad:
+        return None, ('%s is equal, but its source disagrees with the verified tree as it is now:\n  %s\nFix the source, run '
+                      'tools/match.py %s again, then submit' % (va, '\n  '.join(bad), va))
     return last, None
 
 
