@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 04:45:32Z
-
 Everything matches except the "not found" end of the hinted entity-map lookup.
 The original recomputes `end()` there (`lea rbx, [r9 + rax*8]`) before `cmp rbx, r8`;
 ours reuses the end already in r8 (`mov rbx, r8`).
