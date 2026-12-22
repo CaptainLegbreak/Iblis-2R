@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 04:59:05Z",
   "reason": "SSE shuffle chain (movss/shufps 0xe1/0xc6/0x27/0x39 building two float4s from half sums and half differences of 2D points, 4 per loop) after an 8x loop of 1403264A0 inits, with GS frame and xmm6 spill; this is the SSE-intrinsics family that has not reproduced for me. Open callee 1410CD970 too."
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 05:16:58Z",
+  "reason": "SSE matrix/quaternion build (8 ctor calls, shufps lane packing) with /GS and xmm6 save; callee 1410CD970 open"
  }
 ]
