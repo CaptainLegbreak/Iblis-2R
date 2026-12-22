@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:21:18Z",
+  "released": "2026-12-22 08:21:45Z",
+  "reason": "EnTT swap, same family. 65 bytes, all scheduling: the original loads the float at +0xB8 and the bool at +0xBC together, then stores them (bool first), and tests the temporary's capacity before moving the pointer at +0xC0. Separate members give load/store pairs; a {float,bool} struct copies as one 8-byte move (32 bytes shorter).",
+  "compiles": 4,
+  "distance": 65,
+  "last_problem": "sub_000000014059F850: 65 byte(s) differ, first at +0x42: ours f3 0f 10 83 b8 00 00 00 / original 0f b6 83 bc 00 00 00 48",
+  "best": true
+ }
+]
