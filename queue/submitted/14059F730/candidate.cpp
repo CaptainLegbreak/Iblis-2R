@@ -28,18 +28,20 @@ struct String_140088E90
 };
 struct Object_00000001405A2640;
 Object_00000001405A2640* sub_00000001405A2640(Object_00000001405A2640* pThis, Object_00000001405A2640* pOther);   // 0x00000001405A2640
-void sub_000000014094EC60(void* pOwned);   // 0x000000014094EC60
-// iblis: differs takes the owned object, which the other units' callers leave out
+struct Resource_14094EC60
+{
+    void Release();   // 0x000000014094EC60
+};
 
 struct Owned_14059F850
 {
-    void* p;
+    Resource_14094EC60* p;
 
     __forceinline Owned_14059F850(Owned_14059F850&& other) : p(other.p) { other.p = 0; }
     __forceinline ~Owned_14059F850()
     {
         if (p)
-            sub_000000014094EC60(p);
+            p->Release();
     }
 };
 
