@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:54:56Z",
+  "released": "2026-12-22 20:16:00Z",
+  "reason": "only the call to 0x1403DB9C0 differs (plus one schedule step around it): the original stores neither argument 5, 6 nor 7 ([rsp+0x28], [rsp+0x30], [rsp+0x38]) and keeps the word 0 at [rsp+0x40]; ours stores zeros in all three. Everything else is instruction for instruction equal",
+  "compiles": 5,
+  "distance": 1012,
+  "last_problem": "OBJECTS_OperateFunction68_EvilUrn: ours is 452 bytes, the original is 440",
+  "best": true
+ }
+]
