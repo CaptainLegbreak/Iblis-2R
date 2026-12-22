@@ -1,35 +1,41 @@
 // 0x00000001402D5510: walks a path of 16-bit points from pFrom and finds where the walked distance reaches the
 // straight-line distance from pOrigin (cell centres at +0.5), writing that point; false when the path never does.
-extern "C" float __cdecl sqrtf(float);
-extern "C" float __cdecl fabsf(float);
-#pragma intrinsic(sqrtf, fabsf)
+extern "C" double __cdecl fabs(double);
+#pragma intrinsic(fabs)
+union __declspec(intrin_type) __declspec(align(16)) __m128 { float m128_f32[4]; };
+extern "C" __m128 _mm_set_ss(float fValue);
+extern "C" __m128 _mm_sqrt_ss(__m128 tValue);
+extern "C" float _mm_cvtss_f32(__m128 tValue);
+inline float Root(float value) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(value))); }
 
 struct Point16_1402D5510
 {
-    unsigned short nX;
-    unsigned short nY;
+    unsigned int nPacked;
 };
+static __forceinline float CenterX(Point16_1402D5510 t) { return (float)(int)(t.nPacked & 0xFFFF) + 0.5f; }
+static __forceinline float CenterY(Point16_1402D5510 t) { return (float)(int)(t.nPacked >> 16) + 0.5f; }
 
 // 0x00000001402D5510
 bool sub_00000001402D5510(Point16_1402D5510 tOrigin, Point16_1402D5510 tFrom, const Point16_1402D5510* pPath, int nCount, Point16_1402D5510* pOut)
 {
     if (nCount < 1)
         return false;
+    bool bFound = false;
     float fTravelled = 0.0f;
-    const float fOriginX = (float)tOrigin.nX + 0.5f;
-    const float fOriginY = (float)tOrigin.nY + 0.5f;
-    float fPrevX = (float)tFrom.nX + 0.5f;
-    float fPrevY = (float)tFrom.nY + 0.5f;
+    const float fOriginX = CenterX(tOrigin);
+    const float fOriginY = CenterY(tOrigin);
+    float fPrevX = CenterX(tFrom);
+    float fPrevY = CenterY(tFrom);
     for (long long i = 0; i < nCount; ++i)
     {
-        const float fX = (float)pPath[i].nX + 0.5f;
-        const float fY = (float)pPath[i].nY + 0.5f;
+        const float fX = CenterX(pPath[i]);
+        const float fY = CenterY(pPath[i]);
         const float fDX = fX - fPrevX;
         const float fDY = fY - fPrevY;
         const float fLengthSq = fDX * fDX + fDY * fDY;
-        const float fLength = sqrtf(fLengthSq);
+        const float fLength = Root(fLengthSq);
         const float fTotal = fLength + fTravelled;
-        const float fReach = sqrtf((fY - fOriginY) * (fY - fOriginY) + (fX - fOriginX) * (fX - fOriginX));
+        const float fReach = Root((fY - fOriginY) * (fY - fOriginY) + (fX - fOriginX) * (fX - fOriginX));
         if (fTotal >= fReach)
         {
             const float fOffX = fPrevX - fOriginX;
@@ -47,19 +53,20 @@ bool sub_00000001402D5510(Point16_1402D5510 tOrigin, Point16_1402D5510 tFrom, co
                 fDirY = fDY;
             }
             const float fB = (fOffY * fDirY + fOffX * fDirX - fTravelled) * 2.0f;
-            if (fabsf(fB) > 1.1754943508222875e-35f)
+            if ((float)fabs(fB) > 1.1754943508222875e-35f)
             {
+                bFound = true;
                 const float fT = (fTravelled * fTravelled - (fOffY * fOffY + fOffX * fOffX)) / fB;
-                Point16_1402D5510 tPoint;
-                tPoint.nX = (unsigned short)(int)(fDirX * fT + fPrevX);
-                tPoint.nY = (unsigned short)(int)(fDirY * fT + fPrevY);
-                *pOut = tPoint;
-                return true;
+                unsigned short aPoint[2];
+                aPoint[0] = (unsigned short)(int)(fDirX * fT + fPrevX);
+                aPoint[1] = (unsigned short)(int)(fDirY * fT + fPrevY);
+                *pOut = *reinterpret_cast<Point16_1402D5510*>(aPoint);
+                break;
             }
         }
         fTravelled = fTotal;
         fPrevX = fX;
         fPrevY = fY;
     }
-    return false;
+    return bFound;
 }
