@@ -9,5 +9,15 @@
   "distance": 1015,
   "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x10a (62 bytes); padded the loop heads again for their new place): sub_00000001408DD2D0: ours is 1000 bytes, the original is 985",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:03:31Z",
+  "released": "2026-12-22 04:06:31Z",
+  "reason": "store-order pass (2r-6yyw): recompiled the best once, unchanged; its remaining difference is not a store-order case, so the barrier/volatile fixes do not apply",
+  "compiles": 1,
+  "distance": 1015,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x10a (62 bytes); padded the loop heads again for their new place): sub_00000001408DD2D0: ours is 1000 bytes, the original is 985"
  }
 ]
