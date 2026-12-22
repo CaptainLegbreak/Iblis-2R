@@ -295,3 +295,14 @@ has such a compare; a float compare with jp/setnp means the file was precise.
 - 2026-12-21 (chat 2r-9zy1): the best.cpp released with 0x14053A910 (EnTT assure, family of 11) is 578 bytes against 573,
   not the form its release reason describes (same size, only rsi and rdi swapped), which was not kept. That form came
   from the published header with the static type index written out inline in the unit instead of called.
+- 2026-12-22 (chat 2r-5d28): inlined callbacks, shared pointers and trees:
+  - **Two make_shared in one function** (0x1413154D0): give each control block its own class with virtual functions
+    (template on a `__declspec(novtable)` base that sets the counts). The folded vtables have one address in the image,
+    but one shared `extern` for both lets the compiler lift the `lea` above the first null check.
+  - make_shared: `if (!pMemory) pRep = nullptr; else pRep = new (pMemory) ...` and fill a default-built result
+    (`tResult.pObject = ...; tResult.pRefCount = ...`). Returning `Shared(p, c)` lets the compiler drop later null checks.
+  - Release: `long nLeft = xadd(&nWeaks, -1); if (nLeft - 1 == 0)` for `lea edx, [r-1]; test edx, edx`.
+  - **Callable wrapper**: `struct FunctionImpl : FunctionImplBase, Lambda` (captures as the second base) gives base
+    vptr, captures, derived vptr in that order.
+  - **Red-black rebalance** (0x1408DCE50): name the parent and the grandparent once per pass, but read
+    `pNode->pParent` again after the inner rotation.
