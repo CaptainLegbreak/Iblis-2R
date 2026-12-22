@@ -3422,3 +3422,11 @@ About 220 near misses set a `g_` vtable by hand. Rewriting one as the real class
   For the siblings of the move-into-array family the null-pointer use on `tOther.pData` at the start of the body did it (0x14053A110).
 - **A 24-byte struct** is copied as `movups` and `movsd`; a 16-byte member and a double beside it give `movups` and `mov rax`.
 - **ID3D11DeviceContext slot 34 (+0x110)** is OMSetRenderTargetsAndUnorderedAccessViews: -1 targets, two nulls, first, count, views, null (0x140A493F0).
+
+- **Locals in the frame, not in the home area** (0x1404C5190): the compiler puts small address-taken locals into the caller's home slots first, so
+  callee-saved registers then land in the frame. If the original has it the other way round (`lea r8, [rsp+0x20]` and saves at +0x60..+0x78), the
+  locals are members of one struct that is too big for a slot (16 bytes and more), here a decoder's state and character with an unused pointer.
+- **`movups` load and `movaps` store** (0x14084D5D0): assign to the aligned member through a method, `T& Ref() { return *this; }` on an `alignas(16)`
+  type, `pThis->tHead.Ref() = pOther->tHead;`. (The other way round, the load through `const T& Get() const`, gives `movaps` loads.)
+- **An iterator's erase that writes back into the caller's own iterator** (0x1414E2B50): the result temporary shares the iterator's slot only when the
+  result pointer is written out in the declaration (`void Erase(It* pNext, It tWhere)` with an `iblis: differs` line).
