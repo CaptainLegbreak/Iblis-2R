@@ -164,7 +164,8 @@ Record_1400F94C0* sub_00000001400F94C0(unsigned char nDataFlag, int nStatId);   
 int GetTotal(StatList* pStatList, int nLayer_StatId, Record_1400F94C0* pItemStatCostTxtRecord);   // 0x0000000140250F10
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage);   // 0x000000014039A0C0
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
-void Overlay(D2UnitStrc* pUnit, int nOverlay);   // 0x0000000140281300
+void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x0000000140281300
+// iblis: differs its third parameter is unused, and the callers in this build leave r8 unset
 // iblis: differs the same object under the type this unit uses
 
 inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit, int bSet)
@@ -246,7 +247,7 @@ int SKILLS_SrvDo100_DiabCold(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId,
     SUNITDMG_ExecuteMissileDamage(pGame, pUnit, pTarget, &damage);
     if (pSkillsTxtRecord->wSrvOverlay > 0 && pSkillsTxtRecord->wSrvOverlay <= DATATBLS_GetOverlayTxtCount(pGame->nItemsTxtVersion))
     {
-        Overlay(pTarget, pSkillsTxtRecord->wSrvOverlay);
+        UNITS_SetOverlay(pTarget, pSkillsTxtRecord->wSrvOverlay);
     }
 
     return 1;
