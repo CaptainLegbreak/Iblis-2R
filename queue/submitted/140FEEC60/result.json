@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FEEC60",
+ "target": "sub_0000000140FEEC60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x0000000140FEEC60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ffea4ff68f95af41853d4f2d4b1c7a943214a3f5ecf8b997f8637e474ef6e2ca",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:40:24",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 07:52:55",
+   "released": "2026-12-14 07:58:49",
+   "reason": "null-check knowledge: deleting destructor keeps the null test only under LTCG",
+   "compiles": 4,
+   "distance": 1005,
+   "last_problem": "sub_0000000140FEEC60: ours is 124 bytes, the original is 129",
+   "best": true
+  }
+ ]
+}

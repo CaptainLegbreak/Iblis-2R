@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FD1100",
+ "target": "sub_0000000140FD1100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value_140FD1870::Value_140FD1870"
+ ],
+ "functions_verified": [
+  "0x0000000140FD1100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "113b5b43727f465d80ff97aefc2425c4f16964bf729b9e08e460653e743d5b94",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:40:25",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 09:03:13",
+   "released": "2026-12-13 09:11:15",
+   "reason": "right size (96 B) but the two stack values are swapped: original puts the empty 0x21 value at rsp+0x40 and the 0x20 value at rsp+0x58; every declaration/temporary order tried keeps the 0x20 value at 0x40 (see NOTES)",
+   "compiles": 9,
+   "distance": 69,
+   "last_problem": "sub_0000000140FD1100: 69 byte(s) differ, first at +0xd: ours 49 89 43 c8 33 d2 8b 41 / original c7 44 24 50 21 00 00 00",
+   "best": true
+  }
+ ]
+}
