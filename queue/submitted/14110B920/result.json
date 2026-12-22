@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014110B920",
+ "target": "Owner_14110B920::sub_000000014110B920",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Slot_14008F8C0::Get, Entry_1410ECA30::~Entry_1410ECA30, FunctionImplBase::FunctionImplBase, EmptyFunctionImpl_141798A38::EmptyFunctionImpl_141798A38, Callable_14110B920::Callable_14110B920, Callable_14110B920::Callable_14110B920, FunctionImpl_1410ECC10::FunctionImpl_1410ECC10, AllocPayload_14008F8C0, Payload_14113D830::Get, Payload_14113D830::~Payload_14113D830, FunctionImpl_14110CBC0::FunctionImpl_14110CBC0, HandlerTable_14110B920::Add, ?0UFunctionImpl_14110CBC0"
+ ],
+ "functions_verified": [
+  "0x000000014110B920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d8a5dc1f9034f1a6d5845d93db5679a61f48e119498b81fcfc894daccff65b46",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:12:03",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": []
+}
