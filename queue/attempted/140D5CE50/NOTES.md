@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-17 10:49:52
-
-Compatibility: mandatory authenticated original-image runner; recovered pages excluded. Sixcompilecalls includingfreshminimization. Actualnullablehandle→sharedcount8→channel10, floatfield8C clamped0..5 anddirtyA4/A8 bit400,tailD593E0. Ordinarymin113short; selectedreadonlyvolatile min-reference load recoversnativevalue/limit homes20/10 +CMOVBE145. Nested Expired/Get methodview inert145; volatile sharedcount read151. Compilerboundariesaftercount/value151 changewritephase butnotnativeboolmaterialization, removed. Finalfreshminimized160 keepsactualSETE/TESTAL butrepnullshortcutsreturnfalse; nativedefaultEDX1+TESTDL andhandlemanagerR9/R10 preserved. Remainingnativebool/default/read/writephases, no dummyuses/flags/padding. UnusedEmpty/barriers removed. Rangealone doesnotproveFMODidentity (publicsignaturediffers); noclassificationasserted. Rotate type/expirationcontract source evidence.

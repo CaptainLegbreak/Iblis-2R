@@ -39,14 +39,13 @@ struct StringView_1401EB9D0
 void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
 
 struct Widget;
-struct Screen_140D02900
+struct Screen_140CEDB00
 {
     char _unk0x00[0x440];
     Widget* pWidget;            // 0x440
 };
 Widget* sub_000000014018B0C0();   // 0x000000014018B0C0
 void sub_0000000140670C80(Widget* pWidget, int nIndex, const String_140035890& tText);   // 0x0000000140670C80
-
 
 inline unsigned long long Length_140D02900(const char* psz)
 {
@@ -55,37 +54,38 @@ inline unsigned long long Length_140D02900(const char* psz)
     return 0;
 }
 
-struct Group_140D02900
+__forceinline const char* GetText_140D02900(StringView_1401EB9D0 tName)
+{
+    return (const char*)sub_00000001404C3C50(&tName);
+}
+struct Item_140D02900
 {
     char unk0x000[0xA88];
     bool bExpanded;                         // 0xA88
 };
-
-struct Panel_140D02900
+struct Object_140D02900
 {
     char unk0x000[0x860];
-    Group_140D02900* pGroup;                // 0x860
+    Item_140D02900* pItem;                  // 0x860
 };
 
-// Sets the loot filter category button's text 2 to "collapse" or "expand", whichever the group's state calls for.
+// Sets the third of the controller prompts to expanding or collapsing the loot filter's category.
 // 0x0000000140D02900
-void sub_0000000140D02900(Panel_140D02900* pThis)
+void sub_0000000140D02900(Object_140D02900* pObject)
 {
-    if (!pThis->pGroup)
+    if (!pObject->pItem)
         return;
-    Screen_140D02900* pScreen = (Screen_140D02900*)sub_000000014018B0C0();
+
+    Screen_140CEDB00* pScreen = (Screen_140CEDB00*)sub_000000014018B0C0();
     if (pScreen)
     {
         Widget* pWidget = pScreen->pWidget;
-        if (pWidget)
-        {
-            StringView_1401EB9D0 tName;
-            tName.nSize = pThis->pGroup->bExpanded ? 0x1A : 0x18;
-            tName.pData = pThis->pGroup->bExpanded ? "LootFilterCollapseCategory" : "LootFilterExpandCategory";
-            const char* pszText = (const char*)sub_00000001404C3C50(&tName);
-            String_140035890 tText;
-            sub_000000014005CDA0(&tText, pszText, Length_140D02900(pszText));
-            sub_0000000140670C80(pWidget, 2, tText);
-        }
+        if (!pWidget)
+            return;
+        const char* pszText = !pObject->pItem->bExpanded ? GetText_140D02900({ "LootFilterExpandCategory", 0x18 })
+                                                       : GetText_140D02900({ "LootFilterCollapseCategory", 0x1a });
+        String_140035890 tText;
+        sub_000000014005CDA0(&tText, pszText, Length_140D02900(pszText));
+        sub_0000000140670C80(pWidget, 2, tText);
     }
 }
