@@ -1,4 +1,4 @@
-struct IAllocator_1409539B0
+struct D2Interface14092C060Strc
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -6,7 +6,7 @@ struct IAllocator_1409539B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern IAllocator_1409539B0* g_0000000141F25B80;   // 0x0000000141F25B80
+extern D2Interface14092C060Strc* g_0000000141F25B80;   // 0x0000000141F25B80
 
 struct Element_1409539B0
 {
@@ -43,7 +43,8 @@ void sub_00000001409539B0(Vector_1409539B0* pThis)
         }
         else
         {
-            g_0000000141F25B80->Free(pThis->pData);
+            if ((long long)pThis->nCapacity >= 0)
+                g_0000000141F25B80->Free(pThis->pData);
             pThis->pData = nullptr;
             pThis->nCapacity &= 0x8000000000000000;
         }

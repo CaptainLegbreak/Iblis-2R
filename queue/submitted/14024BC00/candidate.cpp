@@ -4,6 +4,7 @@ struct AllocatorVtbl { void* slot0; void* (*Alloc)(IAllocator_415AEB00*, unsigne
 struct IAllocator_415AEB00 { AllocatorVtbl* pVtbl; };
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 struct Array {unsigned short* data;unsigned long long size;long long capacity;};
+inline void Drop(Array* self){if(self->capacity>=0){auto old=self->data;auto a=sub_0000000140BB4BD0();a->pVtbl->Free(a,old);}}
 inline bool HasSlack(Array* self){auto capacity=static_cast<unsigned long long>(self->capacity)&0x7fffffffffffffffull;return self->size<capacity;}
 // 0x000000014024BC00
 void sub_000000014024BC00(Array* self) {
@@ -17,7 +18,7 @@ void sub_000000014024BC00(Array* self) {
    if(self->capacity>=0){auto old=self->data;auto a=sub_0000000140BB4BD0();a->pVtbl->Free(a,old);}
    self->data=data;self->capacity=self->size&0x7fffffffffffffffull;
   } else {
-   auto old=self->data;auto a=sub_0000000140BB4BD0();a->pVtbl->Free(a,old);
+   Drop(self);
    self->data=nullptr;self->capacity&=static_cast<long long>(0x8000000000000000ull);
   }
  }

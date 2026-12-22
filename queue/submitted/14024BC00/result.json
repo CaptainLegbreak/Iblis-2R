@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014024BC00",
+ "target": "sub_000000014024BC00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Drop, HasSlack"
+ ],
+ "functions_verified": [
+  "0x000000014024BC00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "351897322b1c854830f32b546558fdd4c55fce245295f3a3c07aba2c6ee9ac7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:37:28",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:47:19",
+   "released": "2026-12-16 21:51:19",
+   "reason": "269B2 operands onlyempty highbitmask RAXvsRCX. Rawtag+HasSlack best; defaultC++14 worsens31diff. Real CopyRelease-family inlineoutlines176B/forceinline318B, rejected. Samebarrier24BFE0/24C1A0. NOTES.",
+   "compiles": 4,
+   "distance": 2,
+   "last_problem": "sub_000000014024BC00: ours is 318 bytes, the original is 269",
+   "best": true
+  }
+ ]
+}
