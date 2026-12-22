@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014087CB40",
+ "target": "sub_000000014087CB40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Component_14087CB40::Component_14087CB40, Component_14087CB40::Component_14087CB40, Component_14087CB40::Component_14087CB40, Component_14087CB40::~Component_14087CB40"
+ ],
+ "functions_verified": [
+  "0x000000014087CB40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "be2ecc1bdf43a1fd74ecf1a062cac552291190e303075aaaf5959cec70fa653d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:29:18",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": []
+}
