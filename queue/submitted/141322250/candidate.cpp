@@ -1,5 +1,6 @@
 // Creates a console variable by name, or returns the one that already exists; a second log source under the same name
 // is an error.
+#include <atomic>
 #include "D2R/Allocator.h"
 
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
@@ -181,7 +182,8 @@ struct Map_140095180
     float fMaxLoad;
     Iterator_140095180 Find(const Key_140095180& key) const;   // 0x0000000140095180
 };
-Shared_141322250* sub_0000000141324C40(Map_140095180* pMap, const Key_140095180* pKey);   // 0x0000000141324C40
+struct Shared_141321910;
+Shared_141321910* sub_0000000141324C40(Map_140095180* pMap, const Key_140095180* pKey);   // 0x0000000141324C40
 struct Array_70DF20;
 struct SharedPtr_140548190;
 void sub_000000014070DF20(Array_70DF20* p, SharedPtr_140548190* source);   // 0x000000014070DF20
@@ -199,14 +201,14 @@ struct Text_141325010 : String_140035890
         }
     }
 };
-struct Stats_141320320
+struct Stats_1413205C0
 {
     double dAverage;                    // 0x00
     double dMin;                        // 0x08
     double dMax;                        // 0x10
     double dTotal;                      // 0x18
 };
-void sub_00000001413205C0(const unsigned char* pSample, Stats_141320320* pStats, int nMode);   // 0x00000001413205C0
+void sub_00000001413205C0(const unsigned char* pSample, Stats_1413205C0* pStats, int nMode);   // 0x00000001413205C0
 union Tagged14005F1C0
 {
     unsigned char bHeap : 1;
@@ -245,7 +247,7 @@ struct VarBase_141325010
     char _unk0x08[0xB0 - 0x08];
     int nFlags;                             // 0xB0
     char _unk0xB4[4];
-    Stats_141320320 tStats;                 // 0xB8
+    Stats_1413205C0 tStats;                 // 0xB8
     char _unk0xD8[0x120 - 0xD8];
     int nMode;                              // 0x120
     char _unk0x124[4];
@@ -260,17 +262,17 @@ struct Flags_141325010
     Flags_141325010(const Flags_141325010& tOther) : n(tOther.n) {}
 };
 // A console variable of one type: its value and its default.
+__forceinline void Put(unsigned char* p, unsigned char n) { *p = n; }
+__forceinline void PutA(unsigned char& r, unsigned char n) { __iso_volatile_store8((volatile char*)&r, n); }
 struct Var_141325010 : VarBase_141325010
 {
     unsigned char nValue;                   // 0x178
     unsigned char nDefault;                 // 0x179
+    __forceinline void Rec() { sub_00000001413205C0(&nDefault, &tStats, nMode); }
     __forceinline Var_141325010(const Key_140095180& tName, const Key_140095180& tHelp, unsigned char n, Flags_141325010 tFlags)
-        : VarBase_141325010(tName, tHelp, Text_141325010("u8_at", 5), Text_141325010("u8", 2), tFlags.n)
+        : VarBase_141325010(tName, tHelp, Text_141325010("u8", 2), Text_141325010("u8_at", 5), tFlags.n)
     {
-        pVtbl = g_00000001417F7AE0;
-        nDefault = n;
-        nValue = n;
-        sub_00000001413205C0(&nDefault, &tStats, nMode);
+        pVtbl = g_00000001417F7AE0; unsigned char* pnValue = &nValue; *pnValue = n; unsigned char* pnDefault = &nDefault; *pnDefault = n; sub_00000001413205C0(&nDefault, &tStats, nMode);
         { Bound_141325010 t(g_00000001417F7548, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tPrint); }
         { Bound_141325010 t(g_00000001417F7458, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tParse); }
     }
@@ -418,7 +420,7 @@ void Registry_141322250::sub_0000000141322250(const Key_140095180& tName, const 
         *(const void* volatile*)((char*)&tStream + tStream.pVbTable[1]) = g_0000000141732110;
     }
     tOut.pObject->nFlags = 0;
-    sub_0000000141324C40(&tVars, &tName)->Assign(tOut);
+    ((Shared_141322250*)sub_0000000141324C40(&tVars, &tName))->Assign(tOut);
     VarArray_141322250* p = &aVars;
     p->Push(Shared_141322250(tOut));
 }
