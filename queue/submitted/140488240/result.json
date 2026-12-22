@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140488240",
+ "target": "sub_0000000140488240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RollPercent_140488240"
+ ],
+ "functions_verified": [
+  "0x0000000140488240"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x105",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7dc9ac114d9a3a76b0041c05c65ccbac44715f59c574077458a74e2cf9a75025",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:16:26",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 5,
+ "history": []
+}
