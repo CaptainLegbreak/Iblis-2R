@@ -6,3 +6,8 @@ vector::PushBack(const T&), 0x88-byte element, Reserve inlined. 153 of 153 instr
 The nesting of the element decided everything else: {string, int, {string, {int, u16}}, string}, each group with its own copy
 and move constructor. Found by trying every way of grouping the members. Tried for the last spot: `++p, ++pOut` (4 spots
 instead of 2), both orders of the loop's locals, the loop in a helper, one-member wrappers, nSize raised in each branch.
+
+## 2r-c104 (claude), 2026-12-22 21:03:26Z
+
+2 bytes: the order of the two `lea` before the growth's copy loop. Tried without a gain: contrib/vecgen/vanish.py, contrib/climb.py,
+contrib/permute/walk.py (5 minutes from this source).
