@@ -8,18 +8,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct TextRef_14008DF30
@@ -113,15 +113,19 @@ struct OptionalEvent_140D2DE00
 // 0x0000000140D2DE00
 OptionalEvent_140D2DE00* sub_0000000140D2DE00(Source_140D2DE00* pSource, OptionalEvent_140D2DE00* pResult)
 {
-    if (pSource->bEnabled)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    return [&]() -> OptionalEvent_140D2DE00*
     {
-        void* pMemory = GetAllocator()->Allocate(0x58, 0x10);
-        RefCountObj_140D2DE00* pRep = pMemory ? new (pMemory) RefCountObj_140D2DE00(pSource) : nullptr;
-        pResult->bHasValue = true;
-        pResult->pObject = &pRep->tObject;
-        pResult->pRep = pRep;
+        if (pSource->bEnabled)
+        {
+            void* pMemory = GetAllocator()->Allocate(0x58, 0x10);
+            RefCountObj_140D2DE00* pRep = pMemory ? new (pMemory) RefCountObj_140D2DE00(pSource) : nullptr;
+            pResult->bHasValue = true;
+            pResult->pObject = &pRep->tObject;
+            pResult->pRep = pRep;
+            return pResult;
+        }
+        pResult->bHasValue = false;
         return pResult;
-    }
-    pResult->bHasValue = false;
-    return pResult;
+    }();
 }

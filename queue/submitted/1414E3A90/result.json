@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414E3A90",
+ "target": "sub_00000001414E3A90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, RefCountBase_1414E3A90::RefCountBase_1414E3A90, SharedTree_1414E3A90::SharedTree_1414E3A90, SharedTree_1414E3A90::operator new, <lambda_c0379ef9741f53a30dad2bb057911d09>::operator(), <lambda_c0379ef9741f53a30dad2bb057911d09>::<lambda_c0379ef9741f53a30dad2bb057911d09>"
+ ],
+ "functions_verified": [
+  "0x00000001414E3A90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0464cd788a07dae23e9e8d38e5ae50a4c138255f6e761a789c259494e4281700",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:40:47",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 01:23:29",
+   "released": "2026-12-21 01:29:54",
+   "reason": "12 bytes: store order of the shared block pointer vs count",
+   "compiles": 14,
+   "distance": 12,
+   "last_problem": "sub_00000001414E3A90: 12 byte(s) differ, first at +0xa0: ours 89 73 38 48 8b 74 24 40 / original 48 89 7b 30 89 73 38 48",
+   "best": true
+  }
+ ]
+}

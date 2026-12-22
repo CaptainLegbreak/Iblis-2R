@@ -37,29 +37,33 @@ struct WindowData_140BB5EF0
 // 0x0000000140BB5EF0
 void sub_0000000140BB5EF0(void* hWnd, CursorSet_140BB5EF0* pCursorSet, unsigned int nTime)
 {
-    WindowData_140BB5EF0* pData = (WindowData_140BB5EF0*)GetWindowLongPtrW(hWnd, -21);
-    if (pCursorSet == 0 || pCursorSet->nFrames == 0)
-        pCursorSet = g_0000000141E538B8;
-    if (pData->hTimerQueue == 0)
-        pData->hTimerQueue = CreateTimerQueue();
-    else if (pData->hTimer != 0)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [=]() mutable -> void
     {
-        DeleteTimerQueueTimer(pData->hTimerQueue, pData->hTimer, 0);
-        pData->hTimer = 0;
-    }
-    pData->pCursorSet = pCursorSet;
-    if (pCursorSet->nRate != 0xFFFFFFFF)
-    {
-        pData->nFrame = (nTime / pCursorSet->nRate) % pCursorSet->nFrames;
-        CreateTimerQueueTimer(&pData->hTimer, pData->hTimerQueue, sub_0000000140BB5E20, hWnd, pCursorSet->nRate - nTime % pCursorSet->nRate, pCursorSet->nRate, 0x20);
-    }
+        WindowData_140BB5EF0* pData = (WindowData_140BB5EF0*)GetWindowLongPtrW(hWnd, -21);
+        if (pCursorSet == 0 || pCursorSet->nFrames == 0)
+            pCursorSet = g_0000000141E538B8;
+        if (pData->hTimerQueue == 0)
+            pData->hTimerQueue = CreateTimerQueue();
+        else if (pData->hTimer != 0)
+        {
+            DeleteTimerQueueTimer(pData->hTimerQueue, pData->hTimer, 0);
+            pData->hTimer = 0;
+        }
+        pData->pCursorSet = pCursorSet;
+        if (pCursorSet->nRate != 0xFFFFFFFF)
+        {
+            pData->nFrame = (nTime / pCursorSet->nRate) % pCursorSet->nFrames;
+            CreateTimerQueueTimer(&pData->hTimer, pData->hTimerQueue, sub_0000000140BB5E20, hWnd, pCursorSet->nRate - nTime % pCursorSet->nRate, pCursorSet->nRate, 0x20);
+        }
 
-    tagPOINT tPoint;
-    if (GetCursorPos(&tPoint) && SendMessageW(hWnd, 0x84, 0, (long long)(((unsigned short)tPoint.x) | ((unsigned long)((unsigned short)tPoint.y) << 16))) == 1)
-    {
-        WindowData_140BB5EF0* pWindow = (WindowData_140BB5EF0*)GetWindowLongPtrW(hWnd, -21);
-        CursorSet_140BB5EF0* pSet = pWindow->pCursorSet;
-        void** ppCursor = pWindow->bAnimated ? &pSet->pCursors[pWindow->nFrame % pSet->nFrames] : g_0000000141E538B8->pCursors;
-        SetCursor(*ppCursor);
-    }
+        tagPOINT tPoint;
+        if (GetCursorPos(&tPoint) && SendMessageW(hWnd, 0x84, 0, (long long)(((unsigned short)tPoint.x) | ((unsigned long)((unsigned short)tPoint.y) << 16))) == 1)
+        {
+            WindowData_140BB5EF0* pWindow = (WindowData_140BB5EF0*)GetWindowLongPtrW(hWnd, -21);
+            CursorSet_140BB5EF0* pSet = pWindow->pCursorSet;
+            void** ppCursor = pWindow->bAnimated ? &pSet->pCursors[pWindow->nFrame % pSet->nFrames] : g_0000000141E538B8->pCursors;
+            SetCursor(*ppCursor);
+        }
+    }();
 }

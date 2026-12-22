@@ -16,18 +16,18 @@ struct DefaultAllocator
 };
 
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct String_140035890
@@ -104,12 +104,16 @@ struct Object_1414E3A90
 // 0x00000001414E3A90
 Object_1414E3A90* sub_00000001414E3A90(Object_1414E3A90* pThis, const Name_1414E3A90* pName, const sub_00000001414E3680* pTree, int nCount)
 {
-    sub_000000014005CDA0(&pThis->tName, pName->pText, pName->nLength);
-    SharedTree_1414E3A90* pShared = new SharedTree_1414E3A90(*pTree);
-    pThis->pTree = &pShared->tTree;
-    pThis->pShared = pShared;
-    pThis->nCount = nCount;
-    pThis->bFirst = false;
-    pThis->bSecond = false;
-    return pThis;
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    return [&]() -> Object_1414E3A90*
+    {
+        sub_000000014005CDA0(&pThis->tName, pName->pText, pName->nLength);
+        SharedTree_1414E3A90* pShared = new SharedTree_1414E3A90(*pTree);
+        pThis->pTree = &pShared->tTree;
+        pThis->pShared = pShared;
+        pThis->nCount = nCount;
+        pThis->bFirst = false;
+        pThis->bSecond = false;
+        return pThis;
+    }();
 }
