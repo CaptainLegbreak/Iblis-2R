@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:46:16Z",
+  "released": "2026-12-22 18:49:10Z",
+  "reason": "move assignment, same size and instruction sequence as the original (429): name copied by an index loop (vectorized with overlap check), item list (64 inline items) stolen or copied with the count taken as end-begin. Only a register permutation remains: original this=rsi, other=rbp, &other.items=rdi, zero=r15; ours this=rdi, other=rsi, &other.items=r15, zero=rbp",
+  "compiles": 11,
+  "distance": 276,
+  "last_problem": "Record_1400E0EE0::operator=: 276 byte(s) differ, first at +0x2: ours 74 24 20 57 41 56 41 57 / original 6c 24 20 56 57 41 56 48",
+  "best": true
+ }
+]
