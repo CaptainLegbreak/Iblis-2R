@@ -95,7 +95,7 @@ inline int sub_000000014016E920(HashMap_14016E920* pMap, unsigned long long nKey
 struct D2DataTablesStrc
 {
     char pad000[0x2D0];
-    int nCount2D0;                          // 0x2D0
+    int nFlagCount;                          // 0x2D0
 };
 
 struct D2DataTablesSlotStrc
@@ -104,12 +104,12 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-extern D2DataTablesSlotStrc g_0000000141E14C40[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 
 inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return g_0000000141E14C40[nVersion].pDataTables;
+    return g_aDataTables[nVersion].pDataTables;
 }
 
 struct PlayerData_14016B140
@@ -120,7 +120,8 @@ struct PlayerData_14016B140
     unsigned int dwFlags;                   // 0xB48
 };
 
-struct Unit
+struct Unit;
+struct UnitView_14016B140
 {
     int nType;                              // 0x000
     char pad004[0x88 - 0x04];
@@ -131,22 +132,36 @@ struct Unit
 struct D2UnitStrc;
 
 Unit* sub_000000014016B260();   // 0x000000014016B260
-// iblis: differs the unit argument is still in rcx from this function's own parameter
-bool sub_000000014016B4D0(D2UnitStrc* pUnit);   // 0x000000014016B4D0
+// non-original: stands for what the original build knew about this function: it leaves the memory of its callers alone.
+__declspec(noalias) bool sub_000000014016B4D0(D2UnitStrc* pUnit);   // 0x000000014016B4D0
 bool sub_00000001400A03E0(int nId);   // 0x00000001400A03E0
-struct Optional{int value;bool engaged;};
-bool sub_000000014016B530(unsigned char,Unit*,Optional*); // 0x000000014016B530
+struct Request_14016B530
+{
+    int nUnitId;                            // 0x00
+    bool bPending;                          // 0x04
+};
+bool sub_000000014016B530(unsigned char,Unit*,Request_14016B530*); // 0x000000014016B530
 extern void* g_0000000141EF6918;   // 0x0000000141EF6918
 
 // Opens the unit's panel: hands off to 0x14016B4D0 for a player-side unit whose data carries flag 0x20000 on a new
 // enough data table; otherwise, when panel 0x18 is available, opens tab 4 with the remembered position if there is
 // one.
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_14016B140(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
+// iblis: differs the unit argument is still in rcx from this function's own parameter
 // 0x000000014016B140
 bool sub_000000014016B140(Unit* pUnit)
 {
+    DroppedBuffer_14016B140(3);
     if (!pUnit)
         return false;
-    Unit* pOwner = sub_000000014016B260();
+    UnitView_14016B140* pOwner = (UnitView_14016B140*)sub_000000014016B260();
     if (!pOwner)
         return false;
     switch (pOwner->nType)
@@ -154,7 +169,7 @@ bool sub_000000014016B140(Unit* pUnit)
     case 0:
     case 1:
     case 3:
-        if (DATATBLS_GetDataTables(pOwner->nVersion)->nCount2D0 > 0xD1)
+        if (DATATBLS_GetDataTables(pOwner->nVersion)->nFlagCount > 0xD1)
         {
             PlayerData_14016B140* pData = pOwner->pData;
             if (pData && pData->n1C < 0 && (pData->dwFlags & 0x20000))
@@ -166,12 +181,12 @@ bool sub_000000014016B140(Unit* pUnit)
         return false;
     void* pTable = g_0000000141EF6918;
     const unsigned long long nKey = 0x8D4D18A675312BD4ull;
-    Optional tPosition;
-    tPosition.engaged = false;
+    Request_14016B530 tPosition;
+    tPosition.bPending = false;
     if (sub_0000000140167010((const Set_140167010*)pTable, nKey))
     {
-        tPosition.value = sub_000000014016E920((HashMap_14016E920*)pTable, nKey);
-        tPosition.engaged = true;
+        tPosition.nUnitId = sub_000000014016E920((HashMap_14016E920*)pTable, nKey);
+        tPosition.bPending = true;
     }
     if (!sub_000000014016B530(4, pUnit, &tPosition))
         return false;

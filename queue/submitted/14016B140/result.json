@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014016B140",
+ "target": "sub_000000014016B140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Set_140167010::Hash, Set_140167010::Find, sub_0000000140167010, sub_000000014016E920, DATATBLS_GetDataTables, DroppedBuffer_14016B140"
+ ],
+ "functions_verified": [
+  "0x0000000140167010",
+  "0x000000014016B140",
+  "0x000000014016E920"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x108",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a46c2cedc46330fea834b9e34563c7c2835b9d8585d75dafe2008e6d24d015a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:20:54",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:16:16Z",
+   "released": "2026-12-22 07:24:23Z",
+   "reason": "292 vs 287: tail call and LTCG register use around the two set lookups; notes in NOTES.md",
+   "compiles": 8,
+   "distance": 1012,
+   "last_problem": "sub_000000014016B140: ours is 299 bytes, the original is 287",
+   "best": true
+  }
+ ]
+}

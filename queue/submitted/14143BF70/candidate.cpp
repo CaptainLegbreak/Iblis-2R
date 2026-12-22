@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" void* __cdecl memcpy(void* pDest, const void* pSource, unsigned long long nSize);
 #pragma intrinsic(memcpy)
 
@@ -84,6 +86,7 @@ bool Stream_14143C820::Write(const char* pData, unsigned long long* pSize)
         }
         nInUsed += tRequest.nInUsed;
         tOut.nUsed += tRequest.nOutUsed;
+        _ReadWriteBarrier();
         if (!pEngine->KeepsInput())
         {
             memcpy(pInData, pInData + nInUsed, nInSize - nInUsed);

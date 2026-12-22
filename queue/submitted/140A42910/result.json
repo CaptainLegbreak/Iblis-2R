@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A42910",
+ "target": "sub_0000000140A42910",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A42910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "19d74b5447483b4835294adfae0eb5638a63494f2ec03982ce083c32aa175206",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:20:53",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 08:06:49",
+   "released": "2026-12-17 08:08:46",
+   "reason": "Five frame/homebytes only:30h vs40h; descriptor visible16B/callback4 registerargs. No proof for extra16B storage; localalign16 inert removed",
+   "compiles": 2,
+   "distance": 5,
+   "last_problem": "sub_0000000140A42910: 5 byte(s) differ, first at +0x12: ours 30 0f b6 42 30 48 8b fa / original 40 0f b6 42 30 48 8b fa",
+   "best": true
+  }
+ ]
+}
