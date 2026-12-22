@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FDF940",
+ "target": "thunk:vdtor:Object_140FDF940",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140FDF940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x10 -> +0x18, rsi home +0x18 -> +0x20; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "bf342f04491a31a6cfcc22dc50dc71a139949dcbc7278979dbe5225c8e2de8de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:10:03",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:18:47Z",
+   "released": "2026-12-22 05:24:17Z",
+   "reason": "23 bytes, all one register swap: the original has this in rbx and the released pointer in rdi, ours the other way round (NOTES.md)",
+   "compiles": 22,
+   "distance": 23,
+   "last_problem": "??_GObject_140FDF940@@UEAAPEAXI@Z: ours is 172 bytes, the original is 258",
+   "best": true
+  }
+ ]
+}
