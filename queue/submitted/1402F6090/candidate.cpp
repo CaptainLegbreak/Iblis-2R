@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct D2SeedStrc
 {
     unsigned int nLowSeed;                  // 0x00
@@ -6,8 +8,8 @@ struct D2SeedStrc
 
 struct D2CoordStrc
 {
-    int nPosX;                              // 0x00
-    int nPosY;                              // 0x04
+    int nX;                              // 0x00
+    int nY;                              // 0x04
     int nWidth;                             // 0x08
     int nHeight;                            // 0x0C
 };
@@ -54,6 +56,8 @@ int sub_00000001402F6090(void* pUnused, D2DrlgLevelLinkDataStrc* pLevelLinkData)
         int nRand = (pLevelLinkData->nRand[0][nIteration] + 1) % 4;
         if (nRand == pLevelLinkData->nRand[1][nIteration])
             return 0;
+        // non-original: compiler barrier, keeps the original order of the statements around it
+        _ReadWriteBarrier();
         pLevelLinkData->nRand[0][nIteration] = nRand;
     }
 
@@ -62,24 +66,24 @@ int sub_00000001402F6090(void* pUnused, D2DrlgLevelLinkDataStrc* pLevelLinkData)
     switch (pLevelLinkData->nRand[0][pLevelLinkData->nIteration])
     {
     case 0:
-        pCoord->nPosX = pLinked->nPosX;
-        pCoord->nPosY = pLinked->nPosY + pLinked->nHeight;
-        pCoord->nPosX -= 16;
+        pCoord->nX = pLinked->nX;
+        pCoord->nY = pLinked->nY + pLinked->nHeight;
+        pCoord->nX -= 16;
         break;
     case 1:
-        pCoord->nPosX = pLinked->nPosX - pCoord->nWidth;
-        pCoord->nPosY = pLinked->nPosY;
-        pCoord->nPosY -= 16;
+        pCoord->nX = pLinked->nX - pCoord->nWidth;
+        pCoord->nY = pLinked->nY;
+        pCoord->nY -= 16;
         break;
     case 2:
-        pCoord->nPosX = pLinked->nPosX + pLinked->nWidth - pCoord->nWidth;
-        pCoord->nPosY = pLinked->nPosY - pCoord->nHeight;
-        pCoord->nPosX += 16;
+        pCoord->nX = pLinked->nX + pLinked->nWidth - pCoord->nWidth;
+        pCoord->nY = pLinked->nY - pCoord->nHeight;
+        pCoord->nX += 16;
         break;
     case 3:
-        pCoord->nPosX = pLinked->nPosX + pLinked->nWidth;
-        pCoord->nPosY = pLinked->nPosY + pLinked->nHeight - pCoord->nHeight;
-        pCoord->nPosY += 16;
+        pCoord->nX = pLinked->nX + pLinked->nWidth;
+        pCoord->nY = pLinked->nY + pLinked->nHeight - pCoord->nHeight;
+        pCoord->nY += 16;
         break;
     }
     return 1;
