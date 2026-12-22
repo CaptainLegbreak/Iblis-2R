@@ -10039,6 +10039,7 @@ struct ItemArray_1407EA200;
 struct ItemData;
 struct ItemDataStrc;
 struct ItemData_1400FEA50;
+struct ItemData_14016A360;
 struct ItemData_14016B530;
 struct ItemData_1401D3670;
 struct ItemData_1401DC750;
@@ -25880,6 +25881,7 @@ struct Unit_1401567E0;
 struct Unit_140156B90;
 struct Unit_1401577D0;
 struct Unit_140158B40;
+struct Unit_14016A360;
 struct Unit_14016C600;
 struct Unit_140172890;
 struct Unit_14017FEB0;
@@ -94106,6 +94108,12 @@ struct ItemData_1400FEA50
 {
     char _unk0x00[0x18];
     unsigned int dwFlags;                            // +0x18  0x00000001400FEA50
+};
+
+struct ItemData_14016A360
+{
+    char _unk0x00[0x4E];
+    unsigned short nValue;                           // +0x4E  0x000000014016A360
 };
 
 struct ItemData_14016B530
@@ -200686,6 +200694,13 @@ struct Unit_140158B40
     int nMode;                                       // +0x0C  0x0000000140158B40
     char _unk0x10[0x114];
     unsigned int nFlags;                             // +0x124  0x0000000140158B40
+};
+
+struct Unit_14016A360
+{
+    int dwUnitType;                                  // +0x00  0x000000014016A360
+    char _unk0x04[0xC];
+    ItemData_14016A360* pItemData;                   // +0x10  0x000000014016A360
 };
 
 struct Unit_14016C600

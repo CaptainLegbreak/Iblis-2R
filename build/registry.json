@@ -104726,6 +104726,12 @@
 "source": "definition in 0x000000014016A2B0",
 "text": "bool sub_000000014016A2B0();"
 },
+"0x000000014016A360": {
+"name": "sub_000000014016A360",
+"proto": "bool(Par_E<Unit_14016A360*>,Unit_14016A360*)",
+"source": "definition in 0x000000014016A360",
+"text": "bool sub_000000014016A360(Par_E<Unit_14016A360*> pFirst_c, Unit_14016A360* pSecond);"
+},
 "0x000000014016A5D0": {
 "name": "sub_000000014016A5D0",
 "proto": "bool(Unit*,Unit*,bool)",
@@ -112715,7 +112721,7 @@
 "0x0000000140273980": {
 "name": "IsA",
 "proto": "int(void*,int)",
-"source": "declarations in 22 unit(s)",
+"source": "declarations in 23 unit(s)",
 "text": "int IsA(void*, int);"
 },
 "0x0000000140273B40": {

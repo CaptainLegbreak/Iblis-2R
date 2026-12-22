@@ -123403,6 +123403,14 @@
 "0x00000001400FEA50"
 ]
 },
+"ItemData_14016A360": {
+"nValue": [
+78,
+2,
+"unsigned short nValue;",
+"0x000000014016A360"
+]
+},
 "ItemData_14016B530": {
 "nBodyLoc": [
 85,
@@ -358527,6 +358535,20 @@
 4,
 "int nType;",
 "0x0000000140158B40"
+]
+},
+"Unit_14016A360": {
+"dwUnitType": [
+0,
+4,
+"int dwUnitType;",
+"0x000000014016A360"
+],
+"pItemData": [
+16,
+8,
+"ItemData_14016A360* pItemData;",
+"0x000000014016A360"
 ]
 },
 "Unit_14016C600": {
