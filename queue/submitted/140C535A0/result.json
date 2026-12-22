@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C535A0",
+ "target": "sub_0000000140C535A0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C535A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "94328661002420c1a8ebbbbf63d7c2cfb83aa5e719b3b78e8e7446dd87553905",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:05:08",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 13:43:43",
+   "released": "2026-12-13 13:49:06",
+   "reason": "2 bytes off: retail loads the key (*rdx) into r10 before the entry checks; ours keeps rdx and loads at the call. Tried a by-value key struct, source reorders and an inline helper. Everything else (rbx zero, [rax+rcx] indexing, setne/lea) matches with repeated pEntries[nIndex] indexing and an nOrder local.",
+   "compiles": 7,
+   "distance": 2,
+   "last_problem": "sub_0000000140C535A0: 2 byte(s) differ, first at +0x1c: ours d2 38 9c 08 90 00 00 00 / original 12 38 9c 08 90 00 00 00",
+   "best": true
+  }
+ ]
+}

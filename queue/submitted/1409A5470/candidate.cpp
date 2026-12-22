@@ -11,7 +11,7 @@ struct D2Holder1409A5470Strc
 };
 
 // 0x00000001409A5470
-long long sub_00000001409A5470(void* pUnused, D2Holder1409A5470Strc** ppHolder)
+short sub_00000001409A5470(void* pUnused, D2Holder1409A5470Strc** ppHolder)
 {
     D2Pair1409A5470Strc* pPair = (*ppHolder)->pPair;
     pPair->n0 = 10;

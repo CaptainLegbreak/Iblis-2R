@@ -15,7 +15,8 @@ struct Table_140665920
 static inline bool StrEqual_140665920(const char* a, const char* b)
 {
     int c1 = (unsigned char)*a++;
-    int c2 = (unsigned char)*b++;
+    auto value = (unsigned char)*b++;
+    int c2 = value;
     while (c1 && c1 == c2)
     {
         c1 = (unsigned char)*a++;

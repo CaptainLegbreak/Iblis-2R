@@ -18,5 +18,6 @@ Vector3_1408C63E0 Invoker_1408C63E0::Call(const long long* pFirst, const float* 
 {
     const float* pB = pSecond;
     Vector3_1408C63E0 (*pfn)(long long, float, int) = pfnCall;
-    return pfn(*pFirst, *pB, *pThird);
+    auto value = *pB;
+    return pfn(*pFirst, value, *pThird);
 }

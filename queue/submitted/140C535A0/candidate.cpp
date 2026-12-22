@@ -47,7 +47,8 @@ int sub_0000000140C535A0(Owner_140C535A0* pOwner, void** ppKey, long long* pInde
     if (pWorld->pEntries[nIndex].bActive && pWorld->pEntries[nIndex].bLinked)
     {
         Record_140C535A0* pRecord = &pWorld->pRecords[pWorld->pEntries[nIndex].nRecord];
-        if (pRecord->bValid && pRecord->bEnabled)
+        auto value = pRecord->bValid && pRecord->bEnabled;
+        if (value)
         {
             int nResult = sub_0000000140BC5FB0(pKey, pRecord->pKey);
             if (nResult >= 0)
