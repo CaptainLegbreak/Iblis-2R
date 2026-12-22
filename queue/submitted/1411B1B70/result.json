@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411B1B70",
+ "target": "sub_00000001411B1B70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_1411B1B70, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, Base_1411B1B70::~Base_1411B1B70"
+ ],
+ "functions_verified": [
+  "0x00000001411B1B70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e41628c7154ef24b5d1983e8c3cd3379f603e8f439acbce4a333d37d1a66fa1d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:29:13",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 23:16:35",
+   "released": "2026-12-16 23:22:29",
+   "reason": "158B class/string destructor: ownerRDI/stringRSI swapped from nativeRSI/RDI and final restore/vptr order differs. Cached pointer fixes162; wrappers/vptr/delete helpers flat; globaldelete stayscall122B. See NOTES.",
+   "compiles": 7,
+   "distance": 1004,
+   "last_problem": "sub_00000001411B1B70: ours is 122 bytes, the original is 158",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:46:42Z",
+   "released": "2026-12-22 04:47:11Z",
+   "reason": "copy of a solved function, ported: family of 1411CF260: INCONSISTENT the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md): candidate.cpp:62: global g_00000001417CFC88 is declared char[] here but void*[] by its declarations in 1 unit(s); use that prototype, or say why it must differ with `// iblis: differs <reason>` on the next li",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ]
+}

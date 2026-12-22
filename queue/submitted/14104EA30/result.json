@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014104EA30",
+ "target": "sub_000000014104EA30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release_14104EA30"
+ ],
+ "functions_verified": [
+  "0x000000014104EA30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rdi home +0x10 -> +0x18; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "28105963b13bea2d002fa5096d92004c47be552a4cf9aac9b057a3dbf062109a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:29:13",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 13:12:14",
+   "released": "2026-12-14 13:17:53",
+   "reason": "constant nNew=0 propagated into a Resize callee by LTCG (not covered); same family as 140F54A60, 14102A490",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_000000014104EA30: ours is 135 bytes, the original is 133",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FC2AA0",
+ "target": "sub_0000000140FC2AA0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FC2AA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "556bdef0fd4a3bf781fe5d057dce6d67455f7d66cf5e1ed10bf5198a332a8756",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:29:11",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:18:44",
+   "released": "2026-12-13 00:24:52",
+   "reason": "8 bytes off: frame 0x10 larger in the original (unexplained gap above the argument area); see NOTES.md",
+   "compiles": 14,
+   "distance": 5,
+   "last_problem": "sub_0000000140FC2AA0: 8 byte(s) differ, first at +0x3: ours 58 48 8b 01 45 8b d1 44 / original 68 48 8b 01 45 8b d1 44",
+   "best": true
+  }
+ ]
+}

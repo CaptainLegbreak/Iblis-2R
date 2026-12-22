@@ -59,7 +59,7 @@ struct ProtoString_1413B9650
 
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417EB630[];   // 0x00000001417EB630
+extern void* g_00000001417EB630[];   // 0x00000001417EB630
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
@@ -79,7 +79,7 @@ struct Base_141278740
 // A generated message with one string field.
 struct Message_141278740 : Base_141278740
 {
-    char aPad18[0x8];
+    char unk0x18[0x08];
     ProtoString_1413B9650* pString20;   // 0x20
 };
 
