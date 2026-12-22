@@ -9,5 +9,15 @@
   "distance": 24,
   "last_problem": "sub_00000001404367B0: ours is 187 bytes, the original is 188",
   "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 01:38:44Z",
+  "released": "2026-12-22 01:40:17Z",
+  "reason": "type check now in the right place; manager still copied to rdi early (original keeps rcx, type in eax); tried switch/default, nesting, combined condition",
+  "compiles": 7,
+  "distance": 24,
+  "last_problem": "sub_00000001404367B0: ours is 187 bytes, the original is 188"
  }
 ]
