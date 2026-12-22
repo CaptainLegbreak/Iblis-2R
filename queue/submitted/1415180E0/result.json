@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415180E0",
+ "target": "Message_00000001415180E0::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, GetAllocator, ProtoString_1413B9650::ProtoString_1413B9650, operator new, ProtoString_Typed::Append, Message_00000001415180E0::has_98, Message_00000001415180E0::has_90, Message_00000001415180E0::has_88, Message_00000001415180E0::has_80, Message_00000001415180E0::has_78, Message_00000001415180E0::has_70, Message_00000001415180E0::has_68, Message_00000001415180E0::has_A0, Message_00000001415180E0::has_60, Message_00000001415180E0::has_58, Message_00000001415180E0::has_50, Message_00000001415180E0::has_48, Message_00000001415180E0::has_40, Message_00000001415180E0::has_38, Message_00000001415180E0::get_38, Message_00000001415180E0::set_40, Message_00000001415180E0::set_48, Message_00000001415180E0::get_50, Message_00000001415180E0::get_58, Message_00000001415180E0::set_60, Message_00000001415180E0::set_A0, Message_00000001415180E0::set_68, Message_00000001415180E0::set_70, Message_00000001415180E0::get_80, Message_00000001415180E0::get_88, Message_00000001415180E0::get_90, Message_00000001415180E0::get_98, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x00000001415180E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d81d6675c7bd842e66fa1b475eef8fe0b5e76efea4b74a5ad921b505ee6f9e47",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 20:02:51",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
