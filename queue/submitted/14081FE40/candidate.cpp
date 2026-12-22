@@ -11,8 +11,8 @@ struct Network_1407C0350
     char unk0x00[0x10];
     ConnectionSet_140822BE0* pClient;       // 0x10
 };
-extern Network_1407C0350* g_0000000141DEA290;   // 0x0000000141DEA290
-extern unsigned long long g_0000000141D0B570;   // 0x0000000141D0B570
+static Network_1407C0350* g_0000000141DEA290;   // 0x0000000141DEA290
+static unsigned long long g_0000000141D0B570;   // 0x0000000141D0B570
 
 struct Connection_140822BE0
 {
