@@ -53,9 +53,12 @@ void sub_0000000140F156E0(sub_0000000140F156E0_Owner* pThis, const sub_000000014
     __m128 vMin = sub_0000000140F156E0_Load(&pBounds->vMin);
     __m128 vMax = sub_0000000140F156E0_Load(&pBounds->vMax);
     __m128 vBoxMin = _mm_loadu_ps(pThis->aMin);
-    __m128 vBoxMax = _mm_loadu_ps(pThis->aMax);
-    vBoxMin = _mm_min_ps(vBoxMin, vMin);
-    vBoxMax = _mm_max_ps(vBoxMax, vMax);
-    _mm_storeu_ps(pThis->aMin, vBoxMin);
-    _mm_storeu_ps(pThis->aMax, vBoxMax);
+    [&]() -> void
+    {
+        __m128 vBoxMax = _mm_loadu_ps(pThis->aMax);
+        vBoxMin = _mm_min_ps(vBoxMin, vMin);
+        vBoxMax = _mm_max_ps(vBoxMax, vMax);
+        _mm_storeu_ps(pThis->aMin, vBoxMin);
+        _mm_storeu_ps(pThis->aMax, vBoxMax);
+    }();
 }
