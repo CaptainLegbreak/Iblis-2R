@@ -2919,6 +2919,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; none of the 2 call sites sets it; no tail calls or address-taken uses"
+  },
+  "0x00000001403367C0": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets r8 for the call, the body writes r8 before reading it, and the verified definition declares an unnamed third parameter; user's standing yes"
   }
  }
 }
