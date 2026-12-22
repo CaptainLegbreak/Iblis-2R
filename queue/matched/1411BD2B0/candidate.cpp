@@ -1,105 +1,35 @@
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// bgs::protocol::session::v1::RefreshSessionKeyRequest::~RefreshSessionKeyRequest, as protoc wrote it in session_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/session_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+namespace session {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static RefreshSessionKeyRequest* RefreshSessionKeyRequest_default_instance_;   // 0x0000000141E0FB00
+}  // namespace v1
+}  // namespace session
+}  // namespace protocol
+}  // namespace bgs
 
-// The inlined operator delete: installs the default allocator on first use.
-inline IAllocator* GetAllocator_1411BD2B0()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHDTOR void bgs::protocol::session::v1::RefreshSessionKeyRequest::SharedDtor() {
+  if (session_key_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete session_key_;
+  }
+  if (this != RefreshSessionKeyRequest_default_instance_) {
+  }
 }
 
-// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
-struct ProtoString_1413B9650
-{
-    char* pData;   // 0x00
-    long long nSize;   // 0x08
-    long long nCapacity;   // 0x10
-
-    ~ProtoString_1413B9650()
-    {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        GetAllocator_1411BD2B0()->Free(pMemory);
-    }
-};
-
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417D1E20[];   // 0x00000001417D1E20
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-
-// The base message: its destructor leaves the base vtable.
-struct Base_1411BD2B0
-{
-    const void* pVtbl;   // 0x00
-    char aMetadata[0x10];   // 0x08
-
-    ~Base_1411BD2B0()
-    {
-        sub_0000000140A7CCF0(aMetadata);
-        pVtbl = g_000000014176C5F0;
-    }
-};
-
-// A generated message with 1 string field(s).
-struct Message_1411BD2B0 : Base_1411BD2B0
-{
-    ProtoString_1413B9650* pString18;   // 0x18
-
-    // Deletes each string that is not the shared empty one.
-};
-
-// The scalar deleting destructor, written out: frees the message when bit 0 of nFlags is set.
-// 0x00000001411BD2B0
-Message_1411BD2B0* sub_00000001411BD2B0(Message_1411BD2B0* pMessage, unsigned int nFlags)
-{
-    // non-original: the class's vtable store, written once per branch so it stays after the first string check
-    if (pMessage->pString18 != g_0000000141DEAF58)
-    {
-        pMessage->pVtbl = g_00000001417D1E20;
-        delete pMessage->pString18;
-    }
-    else
-        pMessage->pVtbl = g_00000001417D1E20;
-    pMessage->Base_1411BD2B0::~Base_1411BD2B0();
-    if (nFlags & 1)
-    {
-        GetAllocator_1411BD2B0()->Free(pMessage);
-    }
-    return pMessage;
+IBLIS_DTOR bgs::protocol::session::v1::RefreshSessionKeyRequest::~RefreshSessionKeyRequest() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.session.v1.RefreshSessionKeyRequest)
+  SharedDtor();
 }
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::session::v1::RefreshSessionKeyRequest::RefreshSessionKeyRequest() {}
+
+// 0x00000001411BD2B0 thunk vdtor:bgs::protocol::session::v1::RefreshSessionKeyRequest

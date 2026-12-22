@@ -1,82 +1,31 @@
-#include "D2R/Allocator.h"
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// Blizzard::Telemetry::FileOptions::~FileOptions, as protoc wrote it in telemetry_extensions.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "telemetry_extensions.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
-struct ProtoString_1413B9650
-{
-    char* pData;   // 0x00
-    long long nSize;   // 0x08
-    long long nCapacity;   // 0x10
+namespace Blizzard {
+namespace Telemetry {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static FileOptions* FileOptions_default_instance_;   // 0x0000000141DEA160
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-    ~ProtoString_1413B9650()
-    {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        GetAllocator()->Free(pMemory);
-    }
-};
-
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_0000000141758548[];   // 0x0000000141758548
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-
-// The base message: its destructor leaves the base vtable.
-struct Base_1408196A0
-{
-    const void* pVtbl;   // 0x00
-    char aMetadata[0x10];   // 0x08
-
-    ~Base_1408196A0()
-    {
-        sub_0000000140A7CCF0(aMetadata);
-        pVtbl = g_000000014176C5F0;
-    }
-};
-
-// A generated message with 1 string field(s).
-struct Message_1408196A0 : Base_1408196A0
-{
-    ProtoString_1413B9650* pString18;   // 0x18
-
-    // Deletes each string that is not the shared empty one.
-    ~Message_1408196A0()
-    {
-        // non-original: the class's vtable store, written once per branch so it stays after the first string check
-        if (pString18 != g_0000000141DEAF58)
-        {
-            pVtbl = g_0000000141758548;
-            delete pString18;
-        }
-        else
-            pVtbl = g_0000000141758548;
-    }
-};
-
-// The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
-// 0x00000001408196A0
-Message_1408196A0* sub_00000001408196A0(Message_1408196A0* pMessage, unsigned int nFlags)
-{
-    pMessage->~Message_1408196A0();
-    if (nFlags & 1)
-    {
-        GetAllocator()->Free(pMessage);
-    }
-    return pMessage;
+IBLIS_SHDTOR void Blizzard::Telemetry::FileOptions::SharedDtor() {
+  if (telemetry_message_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete telemetry_message_;
+  }
+  if (this != FileOptions_default_instance_) {
+  }
 }
+
+IBLIS_DTOR Blizzard::Telemetry::FileOptions::~FileOptions() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.FileOptions)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Blizzard::Telemetry::FileOptions::FileOptions() {}
+
+// 0x00000001408196A0 thunk vdtor:Blizzard::Telemetry::FileOptions

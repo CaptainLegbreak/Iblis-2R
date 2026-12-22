@@ -1,14 +1,11 @@
-// A compiler-made scalar deleting destructor over an out-of-line destructor: the class, a constructor the
-// compiler emits its vtable from, and the deleting destructor the judge compares (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-
-struct Object_1411D4BA0
-{
-    Object_1411D4BA0();
-    virtual ~Object_1411D4BA0();   // 0x00000001411D4C00
-};
+// bgs::protocol::friends::v2::client::SentInvitation::~SentInvitation, as protoc wrote it in friends_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_1411D4BA0::Object_1411D4BA0() {}
+bgs::protocol::friends::v2::client::SentInvitation::SentInvitation() {}
 
-// 0x00000001411D4BA0 thunk vdtor:Object_1411D4BA0
+// 0x00000001411D4BA0 thunk vdtor:bgs::protocol::friends::v2::client::SentInvitation

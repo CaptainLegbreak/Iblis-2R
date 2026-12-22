@@ -1,33 +1,19 @@
-// A protobuf 2.x generated message (only scalar fields): the compiler makes its vtable and deleting
-// destructor from the class, which the judge compares with the image (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
+// bgs::protocol::EntityId::~EntityId, as protoc wrote it in entity_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/entity_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Object_1411C5620 : public ::google::protobuf::Message
-{
-public:
-    Object_1411C5620();
-    virtual ~Object_1411C5620() {}
+IBLIS_SHDTOR void bgs::protocol::EntityId::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Object_1411C5620* New() const;   // 0x00000001411C56C0
-    void Clear();   // 0x0000000141179810
-    bool IsInitialized() const;   // 0x0000000140AA5660
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x00000001411C5730
-    int ByteSize() const;   // 0x00000001411C5940
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411C5840
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411C58D0
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411C59A0
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411C5C50
-
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-};
+IBLIS_DTOR bgs::protocol::EntityId::~EntityId() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.EntityId)
+  SharedDtor();
+}
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_1411C5620::Object_1411C5620() {}
+bgs::protocol::EntityId::EntityId() {}
 
-// 0x00000001411C5620 thunk vdtor:Object_1411C5620
+// 0x00000001411C5620 thunk vdtor:bgs::protocol::EntityId

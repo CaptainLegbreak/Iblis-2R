@@ -1,77 +1,25 @@
-#include "D2R/Allocator.h"
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::~QuestRewardUpdate_QuestRewardDetails, as protoc wrote it in game_quest_reward_update.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "game_quest_reward_update.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
-struct ProtoString_1413B9650
-{
-    char* pData;   // 0x00
-    long long nSize;   // 0x08
-    long long nCapacity;   // 0x10
-
-    ~ProtoString_1413B9650()
-    {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        GetAllocator()->Free(pMemory);
-    }
-};
-
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417A6968[];   // 0x00000001417A6968
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-
-// The base message: its destructor leaves the base vtable.
-struct Base_140D78B60
-{
-    const void* pVtbl;   // 0x00
-    char aMetadata[0x10];   // 0x08
-
-    ~Base_140D78B60()
-    {
-        sub_0000000140A7CCF0(aMetadata);
-        pVtbl = g_000000014176C5F0;
-    }
-};
-
-// A generated message with 2 string field(s).
-struct Message_140D78B60 : Base_140D78B60
-{
-    ProtoString_1413B9650* pString18;   // 0x18
-    ProtoString_1413B9650* pString20;   // 0x20
-
-    // Deletes each string that is not the shared empty one.
-};
-
-// The scalar deleting destructor, written out: frees the message when bit 0 of nFlags is set.
-// 0x0000000140D78B60
-Message_140D78B60* sub_0000000140D78B60(Message_140D78B60* pMessage, unsigned int nFlags)
-{
-    pMessage->pVtbl = g_00000001417A6968;
-    if (pMessage->pString18 != g_0000000141DEAF58)
-        delete pMessage->pString18;
-    if (pMessage->pString20 != g_0000000141DEAF58)
-        delete pMessage->pString20;
-    pMessage->Base_140D78B60::~Base_140D78B60();
-    if (nFlags & 1)
-    {
-        GetAllocator()->Free(pMessage);
-    }
-    return pMessage;
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::SharedDtor() {
+  if (quest_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete quest_name_;
+  }
+  if (quest_reward_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete quest_reward_;
+  }
+  if (this != default_instance_) {
+  }
 }
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::~QuestRewardUpdate_QuestRewardDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::QuestRewardUpdate_QuestRewardDetails() {}
+
+// 0x0000000140D78B60 thunk vdtor:Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails

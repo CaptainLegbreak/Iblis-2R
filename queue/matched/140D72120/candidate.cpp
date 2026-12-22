@@ -1,14 +1,11 @@
-// A compiler-made scalar deleting destructor over an out-of-line destructor: the class, a constructor the
-// compiler emits its vtable from, and the deleting destructor the judge compares (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-
-struct Object_140D72120
-{
-    Object_140D72120();
-    virtual ~Object_140D72120();   // 0x0000000140D72180
-};
+// Blizzard::Telemetry::Fenway::Client::SkillPointUsed::~SkillPointUsed, as protoc wrote it in game_skill_point_used.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#include "game_skill_point_used.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_140D72120::Object_140D72120() {}
+Blizzard::Telemetry::Fenway::Client::SkillPointUsed::SkillPointUsed() {}
 
-// 0x0000000140D72120 thunk vdtor:Object_140D72120
+// 0x0000000140D72120 thunk vdtor:Blizzard::Telemetry::Fenway::Client::SkillPointUsed

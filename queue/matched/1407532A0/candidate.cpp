@@ -1,82 +1,35 @@
-#include "D2R/Allocator.h"
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::~OnlineGameCreationSettings, as protoc wrote it in settings_game_online_creation.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "settings_game_online_creation.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
-struct ProtoString_1413B9650
-{
-    char* pData;   // 0x00
-    long long nSize;   // 0x08
-    long long nCapacity;   // 0x10
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static OnlineGameCreationSettings* OnlineGameCreationSettings_default_instance_;   // 0x0000000141DDCE88
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-    ~ProtoString_1413B9650()
-    {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        GetAllocator()->Free(pMemory);
-    }
-};
-
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_0000000141751010[];   // 0x0000000141751010
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-
-// The base message: its destructor leaves the base vtable.
-struct Base_1407532A0
-{
-    const void* pVtbl;   // 0x00
-    char aMetadata[0x10];   // 0x08
-
-    ~Base_1407532A0()
-    {
-        sub_0000000140A7CCF0(aMetadata);
-        pVtbl = g_000000014176C5F0;
-    }
-};
-
-// A generated message with 1 string field(s).
-struct Message_1407532A0 : Base_1407532A0
-{
-    ProtoString_1413B9650* pString18;   // 0x18
-
-    // Deletes each string that is not the shared empty one.
-    ~Message_1407532A0()
-    {
-        // non-original: the class's vtable store, written once per branch so it stays after the first string check
-        if (pString18 != g_0000000141DEAF58)
-        {
-            pVtbl = g_0000000141751010;
-            delete pString18;
-        }
-        else
-            pVtbl = g_0000000141751010;
-    }
-};
-
-// The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
-// 0x00000001407532A0
-Message_1407532A0* sub_00000001407532A0(Message_1407532A0* pMessage, unsigned int nFlags)
-{
-    pMessage->~Message_1407532A0();
-    if (nFlags & 1)
-    {
-        GetAllocator()->Free(pMessage);
-    }
-    return pMessage;
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::SharedDtor() {
+  if (difficulty_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete difficulty_;
+  }
+  if (this != OnlineGameCreationSettings_default_instance_) {
+  }
 }
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::~OnlineGameCreationSettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.OnlineGameCreationSettings)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::OnlineGameCreationSettings() {}
+
+// 0x00000001407532A0 thunk vdtor:Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings

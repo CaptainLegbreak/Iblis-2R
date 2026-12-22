@@ -1,43 +1,33 @@
-#include "D2R/Allocator.h"
-// Deleting destructor of a generated message with one owned sub-message; the default instance owns none.
+// Blizzard::Telemetry::Fenway::Client::BGSLoginAttempt::~BGSLoginAttempt, as protoc wrote it in network_bgs_login_attempt.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "network_bgs_login_attempt.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Owned_140712390
-{
-    virtual ~Owned_140712390();
-};
-extern Owned_140712390* g_0000000141DDCD10;   // 0x0000000141DDCD10
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static BGSLoginAttempt* BGSLoginAttempt_default_instance_;   // 0x0000000141DDCD10
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct Owned_00000001407126D0
-{
-    virtual void Destroy(unsigned int nFlags);
-};
-
-struct Message_00000001407126D0
-{
-    const void* pVtbl;                      // 0x00
-    void* pMetadata;                        // 0x08
-    char _unk0x10[0x20];
-    Owned_00000001407126D0* pChild;         // 0x30
-};
-
-void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
-extern const char g_0000000141748A20[];   // 0x0000000141748A20
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-
-// 0x00000001407126D0
-Message_00000001407126D0* sub_00000001407126D0(Message_00000001407126D0* pThis, unsigned int nFlags)
-{
-    if (static_cast<void*>(pThis) == static_cast<void*>(g_0000000141DDCD10))
-        pThis->pVtbl = g_0000000141748A20;
-    else
-    {
-        pThis->pVtbl = g_0000000141748A20;
-        if (pThis->pChild)
-            pThis->pChild->Destroy(1);
-    }
-    sub_0000000140A7CCF0(&pThis->pMetadata);
-    pThis->pVtbl = g_000000014176C5F0;
-    if (nFlags & 1)
-        GetAllocator()->Free(pThis);
-    return pThis;
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::BGSLoginAttempt::SharedDtor() {
+  if (this != BGSLoginAttempt_default_instance_) {
+    delete user_data_;
+  }
 }
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::BGSLoginAttempt::~BGSLoginAttempt() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.BGSLoginAttempt)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Blizzard::Telemetry::Fenway::Client::BGSLoginAttempt::BGSLoginAttempt() {}
+
+// 0x00000001407126D0 thunk vdtor:Blizzard::Telemetry::Fenway::Client::BGSLoginAttempt

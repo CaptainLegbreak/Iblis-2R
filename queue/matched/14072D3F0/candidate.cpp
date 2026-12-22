@@ -1,83 +1,35 @@
-#include "D2R/Allocator.h"
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::~BossKilled_BossDetails, as protoc wrote it in game_boss_killed.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "game_boss_killed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
-struct ProtoString_1413B9650
-{
-    char* pData;   // 0x00
-    long long nSize;   // 0x08
-    long long nCapacity;   // 0x10
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static BossKilled_BossDetails* BossKilled_BossDetails_default_instance_;   // 0x0000000141DDCDB0
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-    ~ProtoString_1413B9650()
-    {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        GetAllocator()->Free(pMemory);
-    }
-};
-
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_000000014174C6D0[];   // 0x000000014174C6D0
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-
-// The base message: its destructor leaves the base vtable.
-struct Base_14072D3F0
-{
-    const void* pVtbl;   // 0x00
-    char aMetadata[0x10];   // 0x08
-
-    ~Base_14072D3F0()
-    {
-        sub_0000000140A7CCF0(aMetadata);
-        pVtbl = g_000000014176C5F0;
-    }
-};
-
-// A generated message with 1 string field(s).
-struct Message_14072D3F0 : Base_14072D3F0
-{
-    char aPad18[0x8];
-    ProtoString_1413B9650* pString20;   // 0x20
-
-    // Deletes each string that is not the shared empty one.
-    ~Message_14072D3F0()
-    {
-        // non-original: the class's vtable store, written once per branch so it stays after the first string check
-        if (pString20 != g_0000000141DEAF58)
-        {
-            pVtbl = g_000000014174C6D0;
-            delete pString20;
-        }
-        else
-            pVtbl = g_000000014174C6D0;
-    }
-};
-
-// The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
-// 0x000000014072D3F0
-Message_14072D3F0* sub_000000014072D3F0(Message_14072D3F0* pMessage, unsigned int nFlags)
-{
-    pMessage->~Message_14072D3F0();
-    if (nFlags & 1)
-    {
-        GetAllocator()->Free(pMessage);
-    }
-    return pMessage;
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::SharedDtor() {
+  if (boss_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete boss_name_;
+  }
+  if (this != BossKilled_BossDetails_default_instance_) {
+  }
 }
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::~BossKilled_BossDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.BossKilled.BossDetails)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::BossKilled_BossDetails() {}
+
+// 0x000000014072D3F0 thunk vdtor:Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails

@@ -1,33 +1,19 @@
-// A protobuf 2.x generated message (only scalar fields): the compiler makes its vtable and deleting
-// destructor from the class, which the judge compares with the image (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
+// bgs::protocol::friends::v2::client::RemovedFriendAssignment::~RemovedFriendAssignment, as protoc wrote it in friends_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Object_1411D5F80 : public ::google::protobuf::Message
-{
-public:
-    Object_1411D5F80();
-    virtual ~Object_1411D5F80() {}
+IBLIS_SHDTOR void bgs::protocol::friends::v2::client::RemovedFriendAssignment::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Object_1411D5F80* New() const;   // 0x00000001411D5FF0
-    void Clear();   // 0x00000001411D6060
-    bool IsInitialized() const;   // 0x00000001400A8580
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x000000014071A7F0
-    int ByteSize() const;   // 0x000000014071A990
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014071A8D0
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014071A940
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411D60D0
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411D6370
-
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-};
+IBLIS_DTOR bgs::protocol::friends::v2::client::RemovedFriendAssignment::~RemovedFriendAssignment() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.friends.v2.client.RemovedFriendAssignment)
+  SharedDtor();
+}
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_1411D5F80::Object_1411D5F80() {}
+bgs::protocol::friends::v2::client::RemovedFriendAssignment::RemovedFriendAssignment() {}
 
-// 0x00000001411D5F80 thunk vdtor:Object_1411D5F80
+// 0x00000001411D5F80 thunk vdtor:bgs::protocol::friends::v2::client::RemovedFriendAssignment

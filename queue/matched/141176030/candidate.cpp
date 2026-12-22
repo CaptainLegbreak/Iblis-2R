@@ -1,33 +1,19 @@
-// A protobuf 2.x generated message (only scalar fields): the compiler makes its vtable and deleting
-// destructor from the class, which the judge compares with the image (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
+// bgs::protocol::account::v1::GameAccountHandle::~GameAccountHandle, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Object_141176030 : public ::google::protobuf::Message
-{
-public:
-    Object_141176030();
-    virtual ~Object_141176030() {}
+IBLIS_SHDTOR void bgs::protocol::account::v1::GameAccountHandle::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Object_141176030* New() const;   // 0x00000001411760D0
-    void Clear();   // 0x0000000140752410
-    bool IsInitialized() const;   // 0x0000000141176740
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x0000000141176140
-    int ByteSize() const;   // 0x00000001411763D0
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411762A0
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141176340
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141176470
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141176750
-
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-};
+IBLIS_DTOR bgs::protocol::account::v1::GameAccountHandle::~GameAccountHandle() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GameAccountHandle)
+  SharedDtor();
+}
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_141176030::Object_141176030() {}
+bgs::protocol::account::v1::GameAccountHandle::GameAccountHandle() {}
 
-// 0x0000000141176030 thunk vdtor:Object_141176030
+// 0x0000000141176030 thunk vdtor:bgs::protocol::account::v1::GameAccountHandle

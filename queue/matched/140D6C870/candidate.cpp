@@ -1,74 +1,35 @@
-#include "D2R/Allocator.h"
-// A submessage reached through its scalar deleting destructor in slot 0.
-struct Owned_140D6C870
-{
-    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-};
+// Blizzard::Telemetry::Fenway::Client::CharacterCreated::~CharacterCreated, as protoc wrote it in frontend_character_created.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "frontend_character_created.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct sub_0000000140D6C4F0_Object;
-extern char g_00000001417A4588[];   // 0x00000001417A4588
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern sub_0000000140D6C4F0_Object* g_0000000141DEB898;   // 0x0000000141DEB898
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static CharacterCreated* CharacterCreated_default_instance_;   // 0x0000000141DEB898
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-// A member with an out-of-line destructor.
-struct Member08_140D6C870
-{
-    unsigned long long nFirst;
-
-    ~Member08_140D6C870()
-    {
-        sub_0000000140A7CCF0((void*)this);
-    }
-};
-
-// The base message: its destructor leaves the base vtable.
-struct Base_140D6C870
-{
-    const void* pVtbl;   // 0x00
-
-    ~Base_140D6C870()
-    {
-        pVtbl = g_000000014176C5F0;
-    }
-};
-
-// A generated message with 3 owned submessage(s).
-struct Message_140D6C870 : Base_140D6C870
-{
-    Member08_140D6C870 tMember08;   // 0x8
-    char aPad10[0x8];
-    Owned_140D6C870* pOwned18;   // 0x18
-    Owned_140D6C870* pOwned20;   // 0x20
-    Owned_140D6C870* pOwned28;   // 0x28
-
-    // Deletes the submessages unless this is the default instance; the members and the base follow.
-    ~Message_140D6C870()
-    {
-        // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if ((void*)this != (void*)g_0000000141DEB898)
-        {
-            pVtbl = g_00000001417A4588;
-            if (pOwned18)
-                pOwned18->DeletingDestructor(1);
-            if (pOwned20)
-                pOwned20->DeletingDestructor(1);
-            if (pOwned28)
-                pOwned28->DeletingDestructor(1);
-        }
-        else
-            pVtbl = g_00000001417A4588;
-    }
-};
-
-// The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
-// 0x0000000140D6C870
-Message_140D6C870* sub_0000000140D6C870(Message_140D6C870* pMessage, unsigned int nFlags)
-{
-    pMessage->~Message_140D6C870();
-    if (nFlags & 1)
-    {
-        GetAllocator()->Free(pMessage);
-    }
-    return pMessage;
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::CharacterCreated::SharedDtor() {
+  if (this != CharacterCreated_default_instance_) {
+    delete user_data_;
+    delete character_details_;
+    delete game_context_;
+  }
 }
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::CharacterCreated::~CharacterCreated() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.CharacterCreated)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Blizzard::Telemetry::Fenway::Client::CharacterCreated::CharacterCreated() {}
+
+// 0x0000000140D6C870 thunk vdtor:Blizzard::Telemetry::Fenway::Client::CharacterCreated
