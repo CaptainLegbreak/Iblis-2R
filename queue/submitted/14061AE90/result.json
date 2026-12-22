@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014061AE90",
+ "target": "Object_14061AE90::sub_000000014061AE90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Map_14061AE90::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014061AE90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d1517e90de80d2046c0095dd3eef674158baf738ef2fbf8cc8ca21e2c726ae2c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:56:08",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": []
+}
