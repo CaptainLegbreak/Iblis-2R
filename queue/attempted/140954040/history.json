@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:41:47Z",
+  "released": "2026-12-22 08:47:01Z",
+  "reason": "reserve: shrink-wrap reproduced, but the epilogue merge and the rax/rsi choice for the new block are not; see NOTES",
+  "compiles": 11,
+  "distance": 1013,
+  "last_problem": "sub_0000000140954040: ours is 197 bytes, the original is 174",
+  "best": true
+ }
+]
