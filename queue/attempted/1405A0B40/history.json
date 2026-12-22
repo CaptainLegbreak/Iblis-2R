@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:31:59Z",
+  "released": "2026-12-22 05:39:38Z",
+  "reason": "entry swap (family of 140577560): 260 vs 260, field copy scheduling differs",
+  "compiles": 4,
+  "distance": 70,
+  "last_problem": "sub_00000001405A0B40: 70 byte(s) differ, first at +0x4c: ours f2 0f 11 44 24 68 48 8b / original 8b 43 50 48 8b cb f2 0f",
+  "best": true
+ }
+]
