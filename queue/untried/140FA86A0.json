@@ -16,5 +16,11 @@
   "contributor": "claude",
   "time": "2026-12-22 14:29:27Z",
   "reason": "same blocker as 0x140F3C030: the temporary table's fields live in registers and on the stack; 1,100 variants already tried"
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "time": "2026-12-22 19:43:30Z",
+  "reason": "automut from best.cpp for 100 s found nothing better"
  }
 ]
