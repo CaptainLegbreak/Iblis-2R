@@ -1,0 +1,57 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402CDFE0",
+ "target": "sub_00000001402CDFE0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402CDFE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xb",
+   "callee": "0x00000001402CDA70",
+   "name": "",
+   "argument": 11,
+   "removed": "mov dword ptr [rsp + 0x50], 1",
+   "bytes": "c744245001000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6e35d21272808034b6b5fd247d237428f8351be2ea00baa68dc10fa76a0a055f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:20:19",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-lym7",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:10:22",
+   "released": "2026-12-13 00:14:22",
+   "reason": "dead 0x10 bytes in the frame (0x68 vs 0x58); see NOTES.md",
+   "compiles": 6,
+   "distance": 7,
+   "last_problem": "sub_00000001402CDFE0: 7 byte(s) differ, first at +0x3: ours 58 8b 84 24 a0 00 00 00 / original 68 8b 84 24 b0 00 00 00",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:56:10Z",
+   "released": "2026-12-22 11:56:25Z",
+   "reason": "EQUAL with argument 10 (counted from 0, [rsp+0x50]) of 0x00000001402CDA70 dropped, which is not reviewed yet: all 13 call sites store arguments 5 to 10 and none stores the eleventh; the frames keep its slot (0x68 in the three plain forwarders, where ten arguments need 0x58); the callee reads the first ten and never the eleventh; no tail calls; source in NOTES.md, submit it once the entry is in build/ltcg_dropped_args.json",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "sub_00000001402CDFE0: ours is 87 bytes, the original is 79",
+   "best": true
+  }
+ ]
+}
