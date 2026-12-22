@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409540F0",
+ "target": "sub_00000001409540F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_integral::fetch_add, ResourceRef_1409540F0::ResourceRef_1409540F0, ResourceRef_1409540F0::~ResourceRef_1409540F0, std::E$00::?$_Atomic_storage::load, std::E$00::?$_Atomic_storage::compare_exchange_strong, std::E::?$atomic::compare_exchange_weak, OwnerRef_1409540F0::~OwnerRef_1409540F0, Load_1409540F0, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001409540F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bb2d3736cc7afb16fd8eabf68769ac00af2abb96fd4a58064df1167cf41040e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:33:22",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": []
+}

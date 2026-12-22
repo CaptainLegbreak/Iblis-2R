@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014019F3A0",
+ "target": "sub_000000014019F3A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetScale_14019F3A0, SpriteMode_14019F3A0, Rect_14019F3A0::Rect_14019F3A0"
+ ],
+ "functions_verified": [
+  "0x0000000140189160",
+  "0x000000014019F3A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bee51e212a84637c06118d6b0e1029799c571261e8b7b86c7c7bce041d9a45f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:33:23",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": []
+}
