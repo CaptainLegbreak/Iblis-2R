@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404E2940",
+ "target": "sub_00000001404E2940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Nontrivial_dummy_type::_Nontrivial_dummy_type, TextString::TextString, TextString::~TextString, String64_1404E2940::~String64_1404E2940, ??_GString64_1404E2940@@QEAAPEAXI@Z, std::I$00::?$_Optional_destruct_base::?$_Optional_destruct_base, std::I::?$_Optional_construct_base::?$_Optional_construct_base, std::I::?$optional::?$optional, std::I::?$optional::operator*, ??B?$optional@I@std@@QEBA_NXZ, UPoint_1404E2940::?$_Optional_destruct_base::?$_Optional_destruct_base, UPoint_1404E2940::?$_Optional_construct_base::?$_Optional_construct_base, UPoint_1404E2940::?$optional::?$optional, Overrides_140C04090::Overrides_140C04090, Overrides_140C04090::~Overrides_140C04090, MessageOptions_140D4BA40::MessageOptions_140D4BA40, MessageOptions_140D4BA40::~MessageOptions_140D4BA40, UI_AppendId, ?0$05, ?0$0BC"
+ ],
+ "functions_verified": [
+  "0x00000001404E2940"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x134",
+   "callee": "0x0000000140BBA110",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a3615ae041ed7195e01cd752671b2cf7e981080f56130757682df6c1b5ee053c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 15:35:52",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": []
+}
