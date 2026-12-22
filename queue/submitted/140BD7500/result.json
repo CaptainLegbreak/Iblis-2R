@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BD7500",
+ "target": "sub_0000000140BD7500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): _vsprintf_s_l_140BD7500, vsprintf_s_140BD7500"
+ ],
+ "functions_verified": [
+  "0x0000000140BD7500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6c250525dc18d8e2ee17bef6c8227767d166e2e1008dc4ecd5d9f31efe39f284",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:08:52",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:51:20",
+   "released": "2026-12-13 06:58:54",
+   "reason": "register assignment we cannot reproduce; see NOTES.md",
+   "compiles": 8,
+   "distance": 4,
+   "last_problem": "sub_0000000140BD7500: 4 byte(s) differ, first at +0x18: ours fa 48 8d 74 24 60 48 8b / original da 48 8d 74 24 60 48 8b",
+   "best": true
+  }
+ ]
+}
