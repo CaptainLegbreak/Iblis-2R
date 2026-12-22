@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:24:27Z",
+  "released": "2026-12-22 08:24:42Z",
+  "reason": "Closes the UI switcher and sets two flags. The original keeps g_141EF6918 in r9 across the call to 0x1400A03E0, which only link-time register knowledge allows; the plain unit loads it again after the call (3 bytes shorter). Rest equal.",
+  "compiles": 4,
+  "distance": 1003,
+  "last_problem": "sub_000000014016C860: ours is 269 bytes, the original is 272",
+  "best": true
+ }
+]
