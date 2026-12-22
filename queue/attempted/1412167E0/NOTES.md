@@ -17,3 +17,8 @@ This is a retail LTCG/PGO scheduler hoist of the base load. Source forms tested 
 
 Drafted by tools/pbgen.py or contrib/families/pbreader (spec: msg:1:1410E8580:14118E940 str:2:140690780 bool:3@38); not EQUAL, nothing tried by hand yet.
 First problem: Message_1412167E0::MergePartialFromCodedStream: ours is 407 bytes, the original is 459
+
+## 2r-8osc (claude), 2026-12-22 03:15:31Z
+
+Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
+First problem: sub_00000001412167E0: 6 byte(s) differ, first at +0xf9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48
