@@ -14,3 +14,8 @@ The best candidate here uses the real type/accessors. It matches the frame and e
 original `mov rax, [rdi+0x20]; movsxd rcx, [rdi+0x28]` (base then size) versus ours size then base.
 All tested source forms (direct `.Get`, `.data()`, local base, helper accessor, casts, non-const, unsigned/const/long index, C++17, parentheses, `Mutable`) either keep this order or change the frame/register allocation. This looks like the retail LTCG/PGO scheduler hoisting the base load; match.py has no tolerance for this swap.
 Recommended pbgen change: in the repeated string/bytes branch use the real `RepeatedPtrField<string/bytes>` member with `.size()` and `.Get(index)` accessors (keep the `RepeatedPtrField_14015C740` forward declaration only for the out-of-line `add_` helper parameter and cast `&field_`).
+
+## 2r-8osc (claude), 2026-12-22 02:55:29Z
+
+Drafted by tools/pbgen.py or contrib/families/pbreader (spec: istr:1:1@18 istr:2:2@20 u64:3@28 str:4:140690780); not EQUAL, nothing tried by hand yet.
+First problem: Z:\home\claude\iblis-2r\work\140745690\candidate.cpp(275): error C2011: 'ProtoString_1413B9650': 'struct' type redefinition
