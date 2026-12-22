@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "time": "2026-12-22 06:06:48Z",
+  "reason": "an /EHa unit (nop padding, unscheduled code): needs an /EHa form of GetAllocator(), see queue/attempted/140B3BE70"
+ }
+]
