@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 05:17:32Z",
+  "reason": "Delegate chain: three {adjust, pfn} delegates in the handler block (ctx+0x10, at +0x28/+0x30, +0x18/+0x20, +0x08/+0x10), each called as pfn(base+adjust, ...) through call rax when either half is set, with 1407ED740 copies into a local small array (freed via 1407EE6B0 + free hook) between them; the c"
+ }
+]
