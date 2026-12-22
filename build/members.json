@@ -68039,6 +68039,26 @@
 "0x00000001402CFC60"
 ]
 },
+"HandlerTable_1410EF6F0": {
+"nNextId": [
+0,
+4,
+"unsigned int nNextId;",
+"0x00000001410EF6F0"
+],
+"tHandlers": [
+8,
+32,
+"HashSet_1410ECA30 tHandlers;",
+"0x00000001410EF6F0"
+],
+"tLock": [
+40,
+40,
+"_RTL_CRITICAL_SECTION_1410EF6F0 tLock;",
+"0x00000001410EF6F0"
+]
+},
 "Handler_0000000140FCCC60": {
 "pVtbl": [
 0,
@@ -200373,6 +200393,26 @@
 "0x000000014063E130"
 ]
 },
+"Storage_14063E9B0": {
+"nValue": [
+8,
+8,
+"unsigned long long nValue;",
+"0x000000014063E9B0"
+],
+"pFunctor": [
+8,
+8,
+"void* pFunctor;",
+"0x000000014063E9B0"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x000000014063E9B0"
+]
+},
 "Storage_14063F510": {
 "pFunctor": [
 8,
@@ -201135,6 +201175,46 @@
 8,
 "void* pfManager;",
 "0x00000001406FDFF0"
+]
+},
+"Storage_1406FE0D0": {
+"pFunctor": [
+8,
+8,
+"void* pFunctor;",
+"0x00000001406FE0D0"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001406FE0D0"
+],
+"tValue": [
+8,
+8,
+"IntPair_1406FE0D0 tValue;",
+"0x00000001406FE0D0"
+]
+},
+"Storage_1406FE570": {
+"nValue": [
+8,
+8,
+"unsigned long long nValue;",
+"0x00000001406FE570"
+],
+"pFunctor": [
+8,
+8,
+"void* pFunctor;",
+"0x00000001406FE570"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001406FE570"
 ]
 },
 "Storage_1406FF1E0": {

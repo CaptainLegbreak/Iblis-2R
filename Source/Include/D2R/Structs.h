@@ -5382,6 +5382,7 @@ struct HandlerList_1403893F0;
 struct HandlerOps_140AE17D0;
 struct HandlerRow_1402CFC60;
 struct HandlerSlot_140C95A90;
+struct HandlerTable_1410EF6F0;
 struct HandlerVtbl_0000000140FCCC60;
 struct Handler_0000000140DAFA00;
 struct Handler_0000000140FCCC60;
@@ -5437,6 +5438,7 @@ struct HashNode_141386B10;
 struct HashNode_1413872A0;
 struct HashNode_141388F30;
 struct HashNode_1413932C0;
+struct HashSet_1410ECA30;
 struct HashTable_1400ACF00;
 struct HashTable_1407BB4E0;
 struct HashTable_140A1E2B0;
@@ -6028,6 +6030,7 @@ struct IntArray_1414D34A0;
 struct IntArray_1414DB3A0;
 struct IntHashNode_14057F820;
 struct IntHashTable_14057F820;
+struct IntPair_1406FE0D0;
 struct IntRect_14103D0B0;
 struct IntVector_1405563B0;
 struct IntVector_141449FE0;
@@ -14345,6 +14348,7 @@ struct Storage_14061FA30;
 struct Storage_14061FB00;
 struct Storage_14063E050;
 struct Storage_14063E130;
+struct Storage_14063E9B0;
 struct Storage_14063F510;
 struct Storage_14063F5E0;
 struct Storage_14063F6B0;
@@ -14397,6 +14401,8 @@ struct Storage_1406FD2B0;
 struct Storage_1406FD610;
 struct Storage_1406FD7A0;
 struct Storage_1406FDFF0;
+struct Storage_1406FE0D0;
+struct Storage_1406FE570;
 struct Storage_1406FF1E0;
 struct Storage_1406FF2C0;
 struct Storage_1406FF5C0;
@@ -16292,6 +16298,7 @@ struct _OSVERSIONINFOEXA;
 struct _OSVERSIONINFOEXW;
 struct _RTL_CONDITION_VARIABLE;
 struct _RTL_CRITICAL_SECTION;
+struct _RTL_CRITICAL_SECTION_1410EF6F0;
 struct _RTL_SRW141E53128;
 struct _RTL_SRW141E53190;
 struct _RTL_SRW141E531F0;
@@ -54090,6 +54097,24 @@ struct HandlerSlot_140C95A90
     char _unk0x00[0x28];                           // size only, from 0x0000000140C95A90
 };
 
+struct HashSet_1410ECA30
+{
+    char _unk0x00[0x20];                           // size only, from 0x00000001410EF6F0
+};
+
+struct _RTL_CRITICAL_SECTION_1410EF6F0
+{
+    char _unk0x00[0x28];                           // size only, from 0x00000001410EF6F0
+};
+
+struct HandlerTable_1410EF6F0
+{
+    unsigned int nNextId;                            // +0x00  0x00000001410EF6F0
+    char _unk0x04[0x4];
+    HashSet_1410ECA30 tHandlers;                     // +0x08  0x00000001410EF6F0
+    _RTL_CRITICAL_SECTION_1410EF6F0 tLock;           // +0x28  0x00000001410EF6F0
+};
+
 struct Handler_0000000140FCCC60
 {
     HandlerVtbl_0000000140FCCC60* pVtbl;             // +0x00  0x0000000140FCCC60
@@ -56708,6 +56733,11 @@ struct IntHashTable_14057F820
     IntHashNode_14057F820** ppBuckets;               // +0x08  0x000000014057F820
     unsigned long long nSize;                        // +0x10  0x000000014057F820
     float fMaxLoadFactor;                            // +0x18  0x000000014057F820
+};
+
+struct IntPair_1406FE0D0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001406FE0D0
 };
 
 struct IntRect_14103D0B0
@@ -114322,6 +114352,16 @@ struct Storage_14063E130
     void* pFunctor;                                  // +0x08  0x000000014063E130
 };
 
+struct Storage_14063E9B0
+{
+    void* pfManager;                                 // +0x00  0x000000014063E9B0
+    union
+    {
+        unsigned long long nValue;                   // +0x08  0x000000014063E9B0
+        void* pFunctor;                              // +0x08  0x000000014063E9B0
+    };
+};
+
 struct Storage_14063F510
 {
     void* pfManager;                                 // +0x00  0x000000014063F510
@@ -114655,6 +114695,26 @@ struct Storage_1406FDFF0
     {
         unsigned long long nValue;                   // +0x08  0x00000001406FDFF0
         void* pFunctor;                              // +0x08  0x00000001406FDFF0
+    };
+};
+
+struct Storage_1406FE0D0
+{
+    void* pfManager;                                 // +0x00  0x00000001406FE0D0
+    union
+    {
+        void* pFunctor;                              // +0x08  0x00000001406FE0D0
+        IntPair_1406FE0D0 tValue;                    // +0x08  0x00000001406FE0D0
+    };
+};
+
+struct Storage_1406FE570
+{
+    void* pfManager;                                 // +0x00  0x00000001406FE570
+    union
+    {
+        unsigned long long nValue;                   // +0x08  0x00000001406FE570
+        void* pFunctor;                              // +0x08  0x00000001406FE570
     };
 };
 
