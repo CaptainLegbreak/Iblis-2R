@@ -26,11 +26,13 @@ struct Handles_140576310
 {
     void* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bInline : 1;
     char aInline[0x10];                     // 0x18
 
-    Handles_140576310(Handles_140576310&& other) : pData(aInline), nSize(0), nCapacity(0x8000000000000001ull)
+    Handles_140576310(Handles_140576310&& other) : nSize(0)
     {
+        pData = aInline; nCapacity = 1; bInline = 1;
         sub_000000014057EC00(reinterpret_cast<Array_14057EC00*>(this), reinterpret_cast<Array_14057EC00*>(&other));
     }
     Handles_140576310& operator=(Handles_140576310&& other)
@@ -65,7 +67,7 @@ void Owner_140576310::sub_0000000140576310(unsigned long long nIndex)
 {
     Entry_140576310 tLast(static_cast<Entry_140576310&&>(pEnd[-1]));
     pBegin[nIndex] = static_cast<Entry_140576310&&>(tLast);
-    Entry_140576310* pOld = pEnd;
-    pOld[-1].~Entry_140576310();
-    pEnd = pOld - 1;
+    
+    pEnd[-1].~Entry_140576310();
+    pEnd = pEnd - 1;
 }
