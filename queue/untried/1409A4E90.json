@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 18:54:00Z",
+  "reason": "sorted array of (int key, vector) find-or-insert with InsertGap 0x1409A51E0 and grow 0x140979700; same family as 0x140999120 (see its notes)"
+ }
+]
