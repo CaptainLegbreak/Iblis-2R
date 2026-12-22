@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014044D400",
+ "target": "SKILLS_SrvDo046_DragonClaw",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Used, PathTargetUnit, Target, FindDamage, Dead"
+ ],
+ "functions_verified": [
+  "0x000000014044D400"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x24f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x275",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7b4b7f68fea9174ce7ae0ca5f49be54dd2e45e345a81ca09fb95f2fa6ca52656",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:49:45",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 20:13:42",
+   "released": "2026-12-18 20:17:39",
+   "reason": "Complete actual combat linkedlist/usedskill/deadstop; baseline656norm/native645. Explicit path gives645norm but relocation alignment mismatch at+94, not equal;2grounded probes and no ABI omissions.",
+   "compiles": 2,
+   "distance": 1014,
+   "last_problem": "SKILLS_SrvDo046_DragonClaw: ours is 659 bytes, the original is 645",
+   "best": true
+  }
+ ]
+}
