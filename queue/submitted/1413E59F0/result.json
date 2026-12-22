@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413E59F0",
+ "target": "Object_1413E59F0::Object_1413E59F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413E59F0::String_1413E59F0, Base_1413E59F0::Base_1413E59F0"
+ ],
+ "functions_verified": [
+  "0x00000001413E59F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f3c488eb520b2ea4ef233d6674106439ef14eb2796a02e9ad0ab3b169a2ca98a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:42:15",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:34:35",
+   "released": "2026-12-13 07:37:32",
+   "reason": "the cleared fields are stored around the shared empty-string load in another order here",
+   "compiles": 29,
+   "distance": 8,
+   "last_problem": "sub_00000001413E59F0: 13 byte(s) differ, first at +0x44: ours 43 38 48 8b c3 89 7b 48 / original 7b 30 48 89 43 38 48 8b",
+   "best": true
+  }
+ ]
+}

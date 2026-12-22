@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414DF660",
+ "target": "Map_1414DF660::sub_00000001414DF660",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hash_1414DF660"
+ ],
+ "functions_verified": [
+  "0x00000001414DF660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bff08342f997ecf3d38ffe51a84e81ad604234dd64ba92c50112491cc0f35dd7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:42:20",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
