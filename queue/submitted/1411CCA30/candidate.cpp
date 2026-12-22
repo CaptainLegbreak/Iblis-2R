@@ -177,9 +177,9 @@ int Message_1411CCA30::ByteSize() const {
 
     // optional string
     if (has_field_70()) {
-      total_size += 1 +
-        StringSizeInline(
-          this->field_70());
+      // the length read once: the original sizes this last string as (total + varint) + (length + 1)
+      int n = this->field_70().size();
+      total_size += 1 + (::google::protobuf::io::CodedOutputStream::VarintSize32(n) + n);
     }
 
   }
