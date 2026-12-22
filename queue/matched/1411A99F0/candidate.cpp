@@ -1,111 +1,32 @@
-struct Unknown_14074CA20
-{
-    void* p0;                  // 0x00
-    void* p8;                           // 0x08 (non-null when there are unknown fields)
-};
+// bgs::protocol::channel::v2::MemberDescription::SerializeWithCachedSizes, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries stay in the frame.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-// CodedOutputStream, the direct-buffer part.
-struct CodedOutputStream_1411A99F0
-{
-    void* pStream;                          // 0x00
-    unsigned char* pBuffer;                 // 0x08
-    int nBufferSize;                        // 0x10
-
-    unsigned char* GetDirectBufferForNBytesAndAdvance(int nSize)
-    {
-        if (nBufferSize < nSize)
-            return 0;
-        unsigned char* pResult = pBuffer;
-        nBufferSize -= nSize;
-        pBuffer += nSize;
-        return pResult;
-    }
-};
-
-struct IMessage_1411A99F0
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void SerializeWithCachedSizes(CodedOutputStream_1411A99F0* pOutput);
-    virtual unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
-    virtual int GetCachedSize();
-};
-
-struct String_14074CA20;
-void sub_0000000140A7C730(int nField, const String_14074CA20* pValue, void* pOutput);   // 0x0000000140A7C730
-void sub_0000000140A7C490(int nKind, int nId, void* pEvent);   // 0x0000000140A7C490
-
-struct Message_1411A99F0
-{
-    void* pVtbl;                            // 0x00
-    Unknown_14074CA20* pUnknown;            // 0x08
-    unsigned int nHasBits;                  // 0x10
-    char unk0x14[0x04];
-    IMessage_1411A99F0* pField;              // 0x18
-    const String_14074CA20* pString;        // 0x20
-    unsigned long long nValue;              // 0x28
-};
-
-struct Message;
-extern Message* default_instance_;   // 0x0000000141E0F9A0
-
-void sub_0000000140A6BA30(void* pOutput, int nValue);   // 0x0000000140A6BA30
-void sub_0000000140A6BC10(void* pTarget, unsigned long long nValue);   // 0x0000000140A6BC10
-void Forward(Unknown_14074CA20** ppUnknown, void* pOutput);   // 0x0000000140A6CB10
-
-// WireFormatLite::WriteMessageMaybeToArray.
-static inline void WriteMessageMaybeToArray_1411A99F0(int nTag, IMessage_1411A99F0* pValue, CodedOutputStream_1411A99F0* pOutput)
-{
-    sub_0000000140A6BA30(pOutput, nTag);
-    GOOGLE_DCHECK(pValue != 0);
-    const int nSize = pValue->GetCachedSize();
-    sub_0000000140A6BA30(pOutput, nSize);
-    unsigned char* pTarget = pOutput->GetDirectBufferForNBytesAndAdvance(nSize);
-    if (pTarget)
-        pValue->SerializeWithCachedSizesToArray(pTarget);
-    else
-        pValue->SerializeWithCachedSizes(pOutput);
-}
-
-// Serializes a message with a sub-message, an optional string and an optional 64-bit varint, then any unknown fields.
 // 0x00000001411A99F0
-void sub_00000001411A99F0(Message_1411A99F0* pThis, CodedOutputStream_1411A99F0* pOutput)
-{
-    if (*(unsigned char*)&pThis->nHasBits & 1)
-        WriteMessageMaybeToArray_1411A99F0(0xA, pThis->pField ? pThis->pField : reinterpret_cast<Message_1411A99F0*>(default_instance_)->pField, pOutput);
+void bgs::protocol::channel::v2::MemberDescription::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.channel.v2.MemberDescription)
+  // optional .bgs.protocol.account.v1.GameAccountHandle id = 1;
+  if (has_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      1, this->id(), output);
+  }
 
-    if (static_cast<unsigned char>(pThis->nHasBits >> 1) & 1)
-        sub_0000000140A7C730(2, pThis->pString, pOutput);
-    if (static_cast<unsigned char>(pThis->nHasBits >> 2) & 1)
-    {
-        const auto nValue = pThis->nValue;
-        sub_0000000140A6BA30(pOutput, 24);
-        sub_0000000140A6BC10(pOutput, nValue);
-    }
-    if (pThis->pUnknown && pThis->pUnknown->p8)
-        Forward(&pThis->pUnknown, pOutput);
+  // optional string battle_tag = 2;
+  if (has_battle_tag()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      2, this->battle_tag(), output);
+  }
+
+  // optional uint64 account_id = 3;
+  if (has_account_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(3, this->account_id(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.channel.v2.MemberDescription)
 }

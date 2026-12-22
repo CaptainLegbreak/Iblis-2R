@@ -1,76 +1,39 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_14118E1C0 : public ::google::protobuf::Message
-{
-public:
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_14118E1C0>(const Message_14118E1C0& value);   // 0x000000014118E1C0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_14119E1D0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_14118E1C0& field_18() const {
-      return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_;
-    }
-    inline int field_20_size() const { return field_20_.size(); }
-    inline ::google::protobuf::uint32 field_20(int index) const { return field_20_.Get(index); }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_14119E1D0* default_instance_;   // 0x0000000141E0F9C8
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14118E1C0* field_18_;   // 0x18
-    ::google::protobuf::RepeatedField< ::google::protobuf::uint32 > field_20_;   // 0x20
-    mutable int _field_20_cached_byte_size_;   // 0x30
-};
+// bgs::protocol::channel::v2::RoleAssignment::ByteSize, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.ltcg.h"
 
 // 0x000000014119E1D0
-int Message_14119E1D0::ByteSize() const {
+int bgs::protocol::channel::v2::RoleAssignment::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional .Message_14118E1C0
-    if (has_field_18()) {
+    // optional .bgs.protocol.account.v1.GameAccountHandle member_id = 1;
+    if (has_member_id()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_18());
+          this->member_id());
     }
 
   }
-  // repeated uint32 [packed = true]
+  // repeated uint32 role = 2 [packed = true];
   {
     int data_size = 0;
-    for (int i = 0; i < this->field_20_size(); i++) {
-      data_size += ::google::protobuf::internal::WireFormatLite::UInt32Size(
-        this->field_20(i));
+    for (int i = 0; i < this->role_size(); i++) {
+      data_size += ::google::protobuf::internal::WireFormatLite::
+        UInt32Size(this->role(i));
     }
     if (data_size > 0) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::Int32Size(data_size);
     }
     GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
-    _field_20_cached_byte_size_ = data_size;
+    _role_cached_byte_size_ = data_size;
     GOOGLE_SAFE_CONCURRENT_WRITES_END();
     total_size += data_size;
   }

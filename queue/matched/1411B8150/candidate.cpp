@@ -1,129 +1,77 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it..
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Object_1411B8150 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const ::google::protobuf::Message& field_18() const { return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::uint32 field_20() const { return field_20_; }
-    inline bool has_field_24() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline ::google::protobuf::uint32 field_24() const { return field_24_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const ::google::protobuf::string& field_28() const { return *field_28_; }
-    inline bool has_field_40() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline ::google::protobuf::int32 field_40() const { return field_40_; }
-    inline bool has_field_30() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline const ::google::protobuf::string& field_30() const { return *field_30_; }
-    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000040u) != 0; }
-    inline const ::google::protobuf::string& field_38() const { return *field_38_; }
-    inline bool has_field_48() const { return (_has_bits_[0] & 0x00000080u) != 0; }
-    inline const ::google::protobuf::Message& field_48() const { return field_48_ != NULL ? *field_48_ : *default_instance_->field_48_; }
-    inline bool has_field_44() const { return (_has_bits_[0] & 0x00000100u) != 0; }
-    inline bool field_44() const { return field_44_; }
-    inline bool has_field_50() const { return (_has_bits_[0] & 0x00000200u) != 0; }
-    inline const ::google::protobuf::string& field_50() const { return *field_50_; }
-    inline bool has_field_58() const { return (_has_bits_[0] & 0x00000400u) != 0; }
-    inline const ::google::protobuf::string& field_58() const { return *field_58_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Object_1411B8150* default_instance_;   // 0x0000000141E0FAD0
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::Message* field_18_;   // 0x18
-    ::google::protobuf::uint32 field_20_;   // 0x20
-    ::google::protobuf::uint32 field_24_;   // 0x24
-    ::google::protobuf::string* field_28_;   // 0x28
-    ::google::protobuf::string* field_30_;   // 0x30
-    ::google::protobuf::string* field_38_;   // 0x38
-    ::google::protobuf::int32 field_40_;   // 0x40
-    bool field_44_;   // 0x44
-    ::google::protobuf::Message* field_48_;   // 0x48
-    ::google::protobuf::string* field_50_;   // 0x50
-    ::google::protobuf::string* field_58_;   // 0x58
-};
+// bgs::protocol::session::v1::CreateSessionRequest::SerializeWithCachedSizes, as protoc wrote it in session_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/session_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411B8150
-void Object_1411B8150::SerializeWithCachedSizes(
+void bgs::protocol::session::v1::CreateSessionRequest::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional message field_18 = 1;
-  if (has_field_18()) {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.session.v1.CreateSessionRequest)
+  // optional .bgs.protocol.account.v1.Identity identity = 1;
+  if (has_identity()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      1, this->field_18(), output);
+      1, this->identity(), output);
   }
 
-  // optional fixed32 field_20 = 2;
-  if (has_field_20()) {
-    ::google::protobuf::internal::WireFormatLite::WriteFixed32(
-      2, this->field_20(), output);
+  // optional fixed32 platform = 2;
+  if (has_platform()) {
+    ::google::protobuf::internal::WireFormatLite::WriteFixed32(2, this->platform(), output);
   }
 
-  // optional fixed32 field_24 = 3;
-  if (has_field_24()) {
-    ::google::protobuf::internal::WireFormatLite::WriteFixed32(
-      3, this->field_24(), output);
+  // optional fixed32 locale = 3;
+  if (has_locale()) {
+    ::google::protobuf::internal::WireFormatLite::WriteFixed32(3, this->locale(), output);
   }
 
-  // optional string field_28 = 4;
-  if (has_field_28()) {
+  // optional string client_address = 4;
+  if (has_client_address()) {
     ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      4, this->field_28(), output);
+      4, this->client_address(), output);
   }
 
-  // optional int32 field_40 = 5;
-  if (has_field_40()) {
-    ::google::protobuf::internal::WireFormatLite::WriteInt32(
-      5, this->field_40(), output);
+  // optional int32 application_version = 5;
+  if (has_application_version()) {
+    ::google::protobuf::internal::WireFormatLite::WriteInt32(5, this->application_version(), output);
   }
 
-  // optional string field_30 = 6;
-  if (has_field_30()) {
+  // optional string user_agent = 6;
+  if (has_user_agent()) {
     ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      6, this->field_30(), output);
+      6, this->user_agent(), output);
   }
 
-  // optional bytes field_38 = 7;
-  if (has_field_38()) {
+  // optional bytes session_key = 7;
+  if (has_session_key()) {
     ::google::protobuf::internal::WireFormatLite::WriteBytesMaybeAliased(
-      7, this->field_38(), output);
+      7, this->session_key(), output);
   }
 
-  // optional message field_48 = 8;
-  if (has_field_48()) {
+  // optional .bgs.protocol.session.v1.SessionOptions options = 8;
+  if (has_options()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      8, this->field_48(), output);
+      8, this->options(), output);
   }
 
-  // optional bool field_44 = 9;
-  if (has_field_44()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      9, this->field_44(), output);
+  // optional bool requires_mark_alive = 9 [default = false];
+  if (has_requires_mark_alive()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(9, this->requires_mark_alive(), output);
   }
 
-  // optional string field_50 = 10;
-  if (has_field_50()) {
+  // optional string mac_address = 10;
+  if (has_mac_address()) {
     ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      10, this->field_50(), output);
+      10, this->mac_address(), output);
   }
 
-  // optional string field_58 = 11;
-  if (has_field_58()) {
+  // optional string auth_platform = 11;
+  if (has_auth_platform()) {
     ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      11, this->field_58(), output);
+      11, this->auth_platform(), output);
   }
 
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.session.v1.CreateSessionRequest)
 }

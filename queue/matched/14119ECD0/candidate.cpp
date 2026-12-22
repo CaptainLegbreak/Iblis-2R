@@ -1,28 +1,13 @@
-struct IMessage
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized();
-};
-struct Message
-{
-    void* pVtbl;
-    void* p8;
-    unsigned char nHasBits;
-    IMessage* pOptions;
-};
-extern Message* g_0000000141E0F9D8;   // 0x0000000141E0F9D8
+// bgs::protocol::channel::v2::AttributeAssignment::IsInitialized, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014119ECD0
-bool sub_000000014119ECD0(Message* pThis)
-{
-    if (pThis->nHasBits & 1)
-    {
-        IMessage* pOptions = pThis->pOptions ? pThis->pOptions : g_0000000141E0F9D8->pOptions;
-        if (!pOptions->IsInitialized())
-            return false;
-    }
-    return true;
+bool bgs::protocol::channel::v2::AttributeAssignment::IsInitialized() const {
+
+  if (has_member_id()) {
+    if (!this->member_id().IsInitialized()) return false;
+  }
+  return true;
 }

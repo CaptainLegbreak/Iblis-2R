@@ -1,101 +1,40 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_1411A9720;
-void sub_00000001411A9720(Message_1411A9720* pThis);   // 0x00000001411A9720
-
-struct Message_1411A6AE0;
-void sub_00000001411A6AE0(Message_1411A6AE0* pThis);   // 0x00000001411A6AE0
-
-struct Message_1411A84E0;
-void sub_00000001411A84E0(Message_1411A84E0* pThis);   // 0x00000001411A84E0
-
-struct Message_1411AA1C0
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int aHasBits[1];
-    int nCachedSize;
-    unsigned long long nValue;
-    Message_1411A9720* pField1;
-    Message_1411A9720* pField2;
-    Message_1411A6AE0* pField3;
-    Message_1411A84E0* pField4;
-    unsigned long long aValues[2];
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// bgs::protocol::channel::v2::ChannelInvitation::Clear, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411AA1C0
-void Message_1411AA1C0::Clear()
-{
-    if (aHasBits[0] & 0x7F)
-    {
-        memset(aValues, 0, sizeof(aValues));
-        nValue = 0;
-        if (HasBit(1) && pField1)
-            sub_00000001411A9720(pField1);
-        if (HasBit(2) && pField2)
-            sub_00000001411A9720(pField2);
-        if (HasBit(3) && pField3)
-            sub_00000001411A6AE0(pField3);
-        if (HasBit(4) && pField4)
-            sub_00000001411A84E0(pField4);
+void bgs::protocol::channel::v2::ChannelInvitation::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<ChannelInvitation*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 127) {
+    ZR_(creation_time_, expiration_time_);
+    id_ = GOOGLE_ULONGLONG(0);
+    if (has_inviter()) {
+      if (inviter_ != NULL) inviter_->::bgs::protocol::channel::v2::MemberDescription::Clear();
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_invitee()) {
+      if (invitee_ != NULL) invitee_->::bgs::protocol::channel::v2::MemberDescription::Clear();
+    }
+    if (has_channel()) {
+      if (channel_ != NULL) channel_->::bgs::protocol::channel::v2::ChannelDescription::Clear();
+    }
+    if (has_slot()) {
+      if (slot_ != NULL) slot_->::bgs::protocol::channel::v2::ChannelSlot::Clear();
+    }
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

@@ -1,10 +1,31 @@
-struct String_14074CA20;
-struct Message {void* vtable;struct Unknown_14074CA20*unknown;unsigned flags;unsigned pad;String_14074CA20*text;unsigned long long value;int code;};struct Unknown_14074CA20{unsigned long long capacity,count;};
-void sub_0000000140A6BA30(void*,int); // 0x0000000140A6BA30
-void sub_0000000140A6BC10(void*,unsigned long long); // 0x0000000140A6BC10
-void sub_0000000140A7C730(int,const String_14074CA20*,void*); // 0x0000000140A7C730
-void Forward(Unknown_14074CA20**,void*); // 0x0000000140A6CB10
-inline bool Flag(const Message*self,unsigned bit){return (unsigned char)(self->flags>>bit)&1;}
-// Inferred generated message serializer; observed scalar fields and optional has-bits retained.
+// bgs::protocol::leaderboard::v1::client::GetRanksRequest::SerializeWithCachedSizes, as protoc wrote it in leaderboard_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v1/leaderboard_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
 // 0x00000001411B0430
-void sub_00000001411B0430(const Message*self,void*out){if(Flag(self,0))sub_0000000140A7C730(1,self->text,out);if(Flag(self,1)){auto value=self->value;sub_0000000140A6BA30(out,16);sub_0000000140A6BC10(out,value);}if(Flag(self,2)){int code=self->code;sub_0000000140A6BA30(out,24);sub_0000000140A6BA30(out,code);}if(self->unknown && self->unknown->count)Forward(const_cast<Unknown_14074CA20**>(&self->unknown),out);}
+void bgs::protocol::leaderboard::v1::client::GetRanksRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.leaderboard.v1.client.GetRanksRequest)
+  // optional string leaderboard_id = 1;
+  if (has_leaderboard_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
+      1, this->leaderboard_id(), output);
+  }
+
+  // optional uint64 continuation = 2;
+  if (has_continuation()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(2, this->continuation(), output);
+  }
+
+  // optional uint32 count = 3 [default = 10];
+  if (has_count()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(3, this->count(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.leaderboard.v1.client.GetRanksRequest)
+}

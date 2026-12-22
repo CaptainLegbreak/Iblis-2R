@@ -1,39 +1,28 @@
-// Writes the message's one sub-message field when it is set, then any unknown fields it carries.
-struct Sub_1411A2150;
-struct Node_1411A2150
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_1411A2150
-{
-    Node_1411A2150* pNode;
-    unsigned char* Get(unsigned char* pTarget);   // 0x0000000140A6CCA0
-};
-
-struct Message_1411A2150
-{
-    void* pVtbl;
-    Metadata_1411A2150 tMetadata;   // 0x08
-    unsigned char nHasBits;   // 0x10
-    Sub_1411A2150* pSub;                // 0x18
-};
-
-extern Message_1411A2150* g_0000000141E0FA30;   // 0x0000000141E0FA30
-
-unsigned char* sub_00000001411AD100(int nField, Sub_1411A2150* pMessage, unsigned char* pTarget);   // 0x00000001411AD100
+// bgs::protocol::channel::v2::GetPublicChannelTypesOptions::SerializeWithCachedSizesToArray, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.ltcg.h"
 
 // 0x00000001411A2150
-unsigned char* sub_00000001411A2150(Message_1411A2150* pThis, unsigned char* pTarget)
-{
-    unsigned char* pOut = pTarget;
-    if (pThis->nHasBits & 1)
-    {
-        Sub_1411A2150* pMessage = pThis->pSub ? pThis->pSub : g_0000000141E0FA30->pSub;
-        pOut = sub_00000001411AD100(1, pMessage, pOut);
-    }
-    if (pThis->tMetadata.pNode && pThis->tMetadata.pNode->p8)
-        pOut = pThis->tMetadata.Get(pOut);
-    return pOut;
+::google::protobuf::uint8* bgs::protocol::channel::v2::GetPublicChannelTypesOptions::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.channel.v2.GetPublicChannelTypesOptions)
+  // optional .bgs.protocol.channel.v2.UniqueChannelType type = 1;
+  if (has_type()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->type(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.channel.v2.GetPublicChannelTypesOptions)
+  return target;
 }

@@ -1,164 +1,70 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_1411ADC60 : public ::google::protobuf::Message
-{
-public:
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1411ADC60>(const Message_1411ADC60& value);   // 0x00000001411ADC60
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_1411AD2E0 : public ::google::protobuf::Message
-{
-public:
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1411AD2E0>(const Message_1411AD2E0& value);   // 0x00000001411AD2E0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_1411ACCC0 : public ::google::protobuf::Message
-{
-public:
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1411ACCC0>(const Message_1411ACCC0& value);   // 0x00000001411ACCC0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_1411ADD70 : public ::google::protobuf::Message
-{
-public:
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1411ADD70>(const Message_1411ADD70& value);   // 0x00000001411ADD70
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_1411A74D0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_1411ADC60& field_18() const {
-      return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_;
-    }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const Message_1411AD2E0& field_20() const {
-      return field_20_ != NULL ? *field_20_ : *default_instance_->field_20_;
-    }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const ::google::protobuf::string& field_28() const { return *field_28_; }
-    inline bool has_field_48() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline ::google::protobuf::int32 field_48() const { return field_48_; }
-    inline bool has_field_4c() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline ::google::protobuf::uint32 field_4c() const { return field_4c_; }
-    inline int field_30_size() const { return field_30_.size(); }
-    inline const Message_1411ACCC0& field_30(int index) const { return field_30_.Get(index); }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_1411A74D0* default_instance_;   // 0x0000000141E0F9C0
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_1411ADC60* field_18_;   // 0x18
-    Message_1411AD2E0* field_20_;   // 0x20
-    ::google::protobuf::string* field_28_;   // 0x28
-    ::google::protobuf::RepeatedPtrField< Message_1411ACCC0 > field_30_;   // 0x30
-    ::google::protobuf::int32 field_48_;   // 0x48
-    ::google::protobuf::uint32 field_4c_;   // 0x4C
-    union { Message_1411ADD70* case110_; } union_50_;   // 0x50
-    ::google::protobuf::uint32 union_50_case_;   // 0x58
-};
+// bgs::protocol::channel::v2::ChannelDescription::ByteSize, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.ltcg.h"
 
 // 0x00000001411A74D0
-int Message_1411A74D0::ByteSize() const {
+int bgs::protocol::channel::v2::ChannelDescription::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional .Message_1411ADC60
-    if (has_field_18()) {
+    // optional .bgs.protocol.channel.v2.ChannelId id = 1;
+    if (has_id()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_18());
+          this->id());
     }
 
-    // optional .Message_1411AD2E0
-    if (has_field_20()) {
+    // optional .bgs.protocol.channel.v2.UniqueChannelType type = 2;
+    if (has_type()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_20());
+          this->type());
     }
 
-    // optional string
-    if (has_field_28()) {
+    // optional string name = 3;
+    if (has_name()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_28());
+          this->name());
     }
 
-    // optional int32
-    if (has_field_48()) {
+    // optional .bgs.protocol.channel.v2.PrivacyLevel privacy_level = 4;
+    if (has_privacy_level()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::Int32Size(
-          this->field_48());
+        ::google::protobuf::internal::WireFormatLite::EnumSize(this->privacy_level());
     }
 
-    // optional uint32
-    if (has_field_4c()) {
+    // optional uint32 member_count = 6;
+    if (has_member_count()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt32Size(
-          this->field_4c());
+          this->member_count());
     }
 
   }
-  // repeated .Message_1411ACCC0
-  total_size += 1 * this->field_30_size();
-  for (int i = 0; i < this->field_30_size(); i++) {
-    total_size += ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_30(i));
+  // repeated .bgs.protocol.v2.Attribute attribute = 5;
+  total_size += 1 * this->attribute_size();
+  for (int i = 0; i < this->attribute_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->attribute(i));
   }
 
-  switch (static_cast<int>(union_50_case_)) {
-    // optional Message_1411ADD70 = 110;
-    case 110: {
+  switch (state_type_case()) {
+    // optional .bgs.protocol.channel.v2.PublicChannelState public_channel_state = 110;
+    case kPublicChannelState: {
       total_size += 2 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          *union_50_.case110_);
+          this->public_channel_state());
       break;
     }
-    case 0: {
+    case STATE_TYPE_NOT_SET: {
       break;
     }
   }

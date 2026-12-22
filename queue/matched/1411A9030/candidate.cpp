@@ -1,59 +1,42 @@
-// Writes the message's three optional sub-message fields, then any unknown fields.
-struct Node_1411A9030
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_1411A9030
-{
-    Node_1411A9030* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
-
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
-
-struct IMessage;
-
-unsigned char* sub_00000001411ADA60(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001411ADA60
-unsigned char* sub_000000014118E0E0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x000000014118E0E0
-unsigned char* sub_00000001411AE110(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001411AE110
-
-struct Message_1411A9030;
-extern Message_1411A9030* g_0000000141E0FA40;   // 0x0000000141E0FA40
-// iblis: differs this is the message's default instance; the field reads need its type
-
-struct Message_1411A9030
-{
-    void* pVtbl;                                                  // 0x00
-    Metadata_1411A9030 tMetadata;                                 // 0x08
-    union { unsigned char nFirstByte; unsigned int nHasBits; };   // 0x10
-    int nCachedSize;                                              // 0x14
-    IMessage* pFirst;   // 0x18
-    IMessage* pSecond;   // 0x20
-    IMessage* pThird;   // 0x28
-
-    bool HasBit(int nIndex) const
-    {
-        return (nHasBits >> nIndex) & 1;
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget);
-};
+// bgs::protocol::channel::v2::SendInvitationOptions::SerializeWithCachedSizesToArray, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.ltcg.h"
 
 // 0x00000001411A9030
-unsigned char* Message_1411A9030::Serialize(unsigned char* pTarget)
-{
-    if (nFirstByte & 1)
-        pTarget = sub_00000001411ADA60(1, pFirst ? pFirst : g_0000000141E0FA40->pFirst, pTarget);
-    if (HasBit(1))
-        pTarget = sub_000000014118E0E0(2, pSecond ? pSecond : g_0000000141E0FA40->pSecond, pTarget);
-    if (HasBit(2))
-        pTarget = sub_00000001411AE110(3, pThird ? pThird : g_0000000141E0FA40->pThird, pTarget);
-    if (tMetadata.HasFields())
-        return tMetadata.Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* bgs::protocol::channel::v2::SendInvitationOptions::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.channel.v2.SendInvitationOptions)
+  // optional .bgs.protocol.channel.v2.ChannelId channel_id = 1;
+  if (has_channel_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->channel_id(), target);
+  }
+
+  // optional .bgs.protocol.account.v1.GameAccountHandle target_id = 2;
+  if (has_target_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        2, this->target_id(), target);
+  }
+
+  // optional .bgs.protocol.channel.v2.ChannelSlot slot = 3;
+  if (has_slot()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->slot(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.channel.v2.SendInvitationOptions)
+  return target;
 }

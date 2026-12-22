@@ -1,215 +1,34 @@
-// Writes the message's optional int32 field 1 and repeated sub-message field 2, then any unknown fields it carries.
-struct Node_1411995A0
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_1411995A0
-{
-    Node_1411995A0* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
-
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
-
-// The varint fallback (middleware), defined here as LTCG saw it: callers keep values in r8-r10 across it.
-static __declspec(noinline) unsigned char* sub_0000000140A6B9B0(unsigned int nValue, unsigned char* pTarget)
-{
-    pTarget[0] = (unsigned char)(nValue | 0x80);
-    if (nValue >= (1 << 7))
-    {
-        pTarget[1] = (unsigned char)((nValue >> 7) | 0x80);
-        if (nValue >= (1 << 14))
-        {
-            pTarget[2] = (unsigned char)((nValue >> 14) | 0x80);
-            if (nValue >= (1 << 21))
-            {
-                pTarget[3] = (unsigned char)((nValue >> 21) | 0x80);
-                if (nValue >= (1 << 28))
-                {
-                    pTarget[4] = (unsigned char)(nValue >> 28);
-                    return pTarget + 5;
-                }
-                pTarget[3] &= 0x7F;
-                return pTarget + 4;
-            }
-            pTarget[2] &= 0x7F;
-            return pTarget + 3;
-        }
-        pTarget[1] &= 0x7F;
-        return pTarget + 2;
-    }
-    pTarget[0] &= 0x7F;
-    return pTarget + 1;
-}
-
-inline unsigned char* WriteVarint32ToArray(unsigned int nValue, unsigned char* pTarget)
-{
-    if (nValue < 0x80)
-    {
-        *pTarget = (unsigned char)nValue;
-        return pTarget + 1;
-    }
-    return sub_0000000140A6B9B0(nValue, pTarget);
-}
-
-// The 64-bit varint writer (middleware), defined here as LTCG saw it: callers keep values in r11 across it.
-static __declspec(noinline) unsigned char* sub_0000000140A6BAE0(unsigned long long nValue, unsigned char* pTarget)
-{
-    unsigned int nPart0 = static_cast<unsigned int>(nValue);
-    unsigned int nPart1 = static_cast<unsigned int>(nValue >> 28);
-    unsigned int nPart2 = static_cast<unsigned int>(nValue >> 56);
-    int nSize;
-
-    if (nPart2 == 0)
-    {
-        if (nPart1 == 0)
-        {
-            if (nPart0 < (1 << 14))
-            {
-                if (nPart0 < (1 << 7)) { nSize = 1; goto size1; }
-                else { nSize = 2; goto size2; }
-            }
-            else
-            {
-                if (nPart0 < (1 << 21)) { nSize = 3; goto size3; }
-                else { nSize = 4; goto size4; }
-            }
-        }
-        else
-        {
-            if (nPart1 < (1 << 14))
-            {
-                if (nPart1 < (1 << 7)) { nSize = 5; goto size5; }
-                else { nSize = 6; goto size6; }
-            }
-            else
-            {
-                if (nPart1 < (1 << 21)) { nSize = 7; goto size7; }
-                else { nSize = 8; goto size8; }
-            }
-        }
-    }
-    else
-    {
-        if (nPart2 < (1 << 7)) { nSize = 9; goto size9; }
-        else { nSize = 10; goto size10; }
-    }
-
-size10: pTarget[9] = static_cast<unsigned char>((nPart2 >> 7) | 0x80);
-size9:  pTarget[8] = static_cast<unsigned char>(nPart2 | 0x80);
-size8:  pTarget[7] = static_cast<unsigned char>((nPart1 >> 21) | 0x80);
-size7:  pTarget[6] = static_cast<unsigned char>((nPart1 >> 14) | 0x80);
-size6:  pTarget[5] = static_cast<unsigned char>((nPart1 >> 7) | 0x80);
-size5:  pTarget[4] = static_cast<unsigned char>(nPart1 | 0x80);
-size4:  pTarget[3] = static_cast<unsigned char>((nPart0 >> 21) | 0x80);
-size3:  pTarget[2] = static_cast<unsigned char>((nPart0 >> 14) | 0x80);
-size2:  pTarget[1] = static_cast<unsigned char>((nPart0 >> 7) | 0x80);
-size1:  pTarget[0] = static_cast<unsigned char>(nPart0 | 0x80);
-
-    pTarget[nSize - 1] &= 0x7F;
-    return pTarget + nSize;
-}
-
-inline unsigned char* WriteInt32NoTagToArray(int nValue, unsigned char* pTarget)
-{
-    if (nValue < 0)
-        return sub_0000000140A6BAE0(static_cast<unsigned long long>(nValue), pTarget);
-    return WriteVarint32ToArray(static_cast<unsigned int>(nValue), pTarget);
-}
-
-inline unsigned char* WriteInt32ToArray(int nField, int nValue, unsigned char* pTarget)
-{
-    *pTarget++ = static_cast<unsigned char>(nField << 3);
-    return WriteInt32NoTagToArray(nValue, pTarget);
-}
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries still shape the frame.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct IMessage;
-struct Item_1411995A0;
-
-struct RepeatedPtrFieldBase
-{
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nTotalSize;      // 0x0C
-
-    int size() const
-    {
-        return nSize;
-    }
-
-    template <typename T>
-    const T& Get(int nIndex) const
-    {
-        GOOGLE_DCHECK((nIndex) >= (0));
-        GOOGLE_DCHECK((nIndex) < (size()));
-        return *static_cast<T*>(ppElements[nIndex]);
-    }
-};
-
-template <typename T>
-struct RepeatedPtrField : RepeatedPtrFieldBase
-{
-    const T& Get(int nIndex) const
-    {
-        return RepeatedPtrFieldBase::Get<T>(nIndex);
-    }
-};
-
-unsigned char* sub_0000000141199A20(int nField, const Item_1411995A0& tMessage, unsigned char* pTarget);   // 0x0000000141199A20
-
-struct Message_1411995A0
-{
-    void* pVtbl;                                // 0x00
-    Metadata_1411995A0 tMetadata;                  // 0x08
-    unsigned char nHasBits;                     // 0x10
-    int nCachedSize;                            // 0x14
-    RepeatedPtrField<Item_1411995A0> tItems;       // 0x18
-    char aPad28[8];                             // 0x28
-    int nValue;                                 // 0x30
-
-    int items_size() const
-    {
-        return tItems.size();
-    }
-
-    const Item_1411995A0& items(int nIndex) const
-    {
-        return tItems.Get(nIndex);
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget);
-};
+// bgs::protocol::AttributeFilter::SerializeWithCachedSizesToArray, as protoc wrote it in attribute_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/attribute_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/attribute_types.ltcg.h"
 
 // 0x00000001411995A0
-unsigned char* Message_1411995A0::Serialize(unsigned char* pTarget)
-{
-    if (nHasBits & 1)
-        pTarget = WriteInt32ToArray(1, nValue, pTarget);
-    for (int i = 0; i < items_size(); i++)
-        pTarget = sub_0000000141199A20(2, items(i), pTarget);
-    if (tMetadata.HasFields())
-        return tMetadata.Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* bgs::protocol::AttributeFilter::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.AttributeFilter)
+  // required .bgs.protocol.AttributeFilter.Operation op = 1;
+  if (has_op()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteEnumToArray(
+      1, this->op(), target);
+  }
+
+  // repeated .bgs.protocol.Attribute attribute = 2;
+  for (int i = 0; i < this->attribute_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        2, this->attribute(i), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.AttributeFilter)
+  return target;
 }

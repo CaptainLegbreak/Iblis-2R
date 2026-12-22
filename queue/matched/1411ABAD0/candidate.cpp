@@ -1,95 +1,66 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_1411AD4B0;
-bool sub_00000001411AD4B0(::google::protobuf::io::CodedInputStream* input, Message_1411AD4B0* value);   // 0x00000001411AD4B0
-class Message_1411A97D0;
-bool sub_00000001411AE280(::google::protobuf::io::CodedInputStream* input, Message_1411A97D0* value);   // 0x00000001411AE280
-
-// the message whose vtable at slot 0 has 0x00000001411AB8D0 (its deleting destructor)
-class Object_1411AB8D0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Message_1411AD4B0* mutable_field2();   // 0x0000000141103540
-    Message_1411A97D0* mutable_field3();   // 0x0000000141199F70
-    Message_1411A97D0* mutable_field4();   // 0x000000014119A030
-
-    Object_1411AB8D0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field7() { _has_bits_[0] |= 0x00000008u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_1411AD4B0* field2_;
-    Message_1411A97D0* field3_;
-    Message_1411A97D0* field4_;
-    ::google::protobuf::uint64 field7_;
-};
+// bgs::protocol::channel::v2::Suggestion::MergePartialFromCodedStream, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.ltcg.h"
 
 // 0x00000001411ABAD0
-bool Object_1411AB8D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::channel::v2::Suggestion::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.channel.v2.Suggestion)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_1411AD4B0 field2 = 2;
+      // optional .bgs.protocol.channel.v2.ChannelId channel_id = 2;
       case 2: {
         if (tag == 18) {
-          DO_(sub_00000001411AD4B0(input, mutable_field2()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_channel_id()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_suggester;
         break;
       }
 
-      // optional Message_1411A97D0 field3 = 3;
+      // optional .bgs.protocol.channel.v2.MemberDescription suggester = 3;
       case 3: {
         if (tag == 26) {
-         parse_field3:
-          DO_(sub_00000001411AE280(input, mutable_field3()));
+         parse_suggester:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_suggester()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(34)) goto parse_field4;
+        if (input->ExpectTag(34)) goto parse_suggestee;
         break;
       }
 
-      // optional Message_1411A97D0 field4 = 4;
+      // optional .bgs.protocol.channel.v2.MemberDescription suggestee = 4;
       case 4: {
         if (tag == 34) {
-         parse_field4:
-          DO_(sub_00000001411AE280(input, mutable_field4()));
+         parse_suggestee:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_suggestee()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(56)) goto parse_field7;
+        if (input->ExpectTag(56)) goto parse_creation_time;
         break;
       }
 
-      // optional uint64 field7 = 7;
+      // optional uint64 creation_time = 7;
       case 7: {
         if (tag == 56) {
-         parse_field7:
+         parse_creation_time:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field7_)));
-          set_has_field7();
+                 input, &creation_time_)));
+          set_has_creation_time();
         } else {
           goto handle_unusual;
         }
@@ -111,8 +82,10 @@ bool Object_1411AB8D0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.channel.v2.Suggestion)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.channel.v2.Suggestion)
   return false;
 #undef DO_
 }

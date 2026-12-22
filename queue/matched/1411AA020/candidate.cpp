@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::channel::v2::MemberDescription::GetMetadata, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014119B460(void* p1, void* p2);   // 0x000000014119B460
-extern void* g_0000000141F66620;   // 0x0000000141F66620
-extern void* g_0000000141F66640;   // 0x0000000141F66640
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+extern const ::google::protobuf::Descriptor* MemberDescription_descriptor_;   // 0x0000000141F66620
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberDescription_reflection_;   // 0x0000000141F66640
+void protobuf_AssignDescriptorsOnce();   // 0x000000014119B460
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001411AA020
-void** sub_00000001411AA020(void* p1, void** pOut)
-{
-    sub_000000014119B460(p1, pOut);
-    pOut[0] = g_0000000141F66620;
-    pOut[1] = g_0000000141F66640;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::channel::v2::MemberDescription::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = MemberDescription_descriptor_;
+  metadata.reflection = MemberDescription_reflection_;
+  return metadata;
 }
