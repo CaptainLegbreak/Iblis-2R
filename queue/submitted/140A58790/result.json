@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A58790",
+ "target": "BindingState_140A58790::Flush",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetConstantBuffers_140A58790"
+ ],
+ "functions_verified": [
+  "0x0000000140A58790",
+  "0x0000000140A5C864",
+  "0x0000000140A5C8C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3d1476408d2697ed74eb256e7d33618aac1882f443bb51789e3adbfde6fe705f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:27:37",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 2,
+ "history": []
+}
