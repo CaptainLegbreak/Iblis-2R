@@ -50,5 +50,5 @@ void sub_00000001400CA2F0(Unit_1400CA2F0* pUnit, int nHeight, int nFrames)
     }
     pMotion->nOffsetX = 0;
     pMotion->nOffsetY = 0;
-    pMotion->nVelocityZ = (-nHeight - nCount * nCount * nGravity / 2) / nCount;
+    pMotion->nVelocityZ = (-nHeight - (nFrames > 1 ? nFrames : 1) * (nFrames > 1 ? nFrames : 1) * nGravity / 2) / nCount;
 }

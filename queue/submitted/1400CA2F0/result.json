@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400CA2F0",
+ "target": "sub_00000001400CA2F0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400CA2F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3a076dab58d2c5a54a63a98e5a22523991bb7d3549c7c4f9c619d904b61e491d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:21:30",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 10:36:48",
+   "released": "2026-12-14 10:40:47",
+   "reason": "register choice: n*n*g product built in edx vs eax (8 bytes)",
+   "compiles": 10,
+   "distance": 8,
+   "last_problem": "sub_00000001400CA2F0: 8 byte(s) differ, first at +0x68: ours 0f af d0 41 0f af d0 8b / original 8b c0 41 0f af c0 0f af",
+   "best": true
+  }
+ ]
+}

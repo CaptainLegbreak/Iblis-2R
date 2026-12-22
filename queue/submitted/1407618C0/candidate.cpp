@@ -63,8 +63,8 @@ void sub_00000001407618C0(ObjA_1407618C0* pA, ObjB_1407618C0* pB)
             Handle_1407618C0 h = pNode->hHandle;
             if (h.nRaw != -1)
             {
-                Handle_1407618C0 h2 = h;
-                if (sub_000000014078FE10(&pSub->aBuckets[h.nBucket], h.nIndex, pNode, pNode->f70))
+                Handle_1407618C0 h2 = pNode->hHandle;
+                if (sub_000000014078FE10(&pSub->aBuckets[pNode->hHandle.nBucket], pNode->hHandle.nIndex, pNode, pNode->f70))
                     sub_0000000140762C60(pSub, &h2);
             }
             nIdx = pNode->nNext;

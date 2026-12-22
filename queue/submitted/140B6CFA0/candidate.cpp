@@ -52,5 +52,5 @@ void sub_0000000140B6CFA0(Table_B33C30* p, unsigned int nRequired)
     p->allocator->Free(p->next);
     p->entries = pEntries;
     p->next = pNext;
-    p->entryCapacity = nCapacity;
+    p->entryCapacity = (nRequired >= 8 ? nRequired : 8);
 }

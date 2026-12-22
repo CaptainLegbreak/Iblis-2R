@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BD20F0",
+ "target": "sub_0000000140BD20F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Step_BD20F0"
+ ],
+ "functions_verified": [
+  "0x0000000140BD20F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cbf18b71f526cc5482dcde850978ab0efc0b15831f761db4e6b6286331c9acef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:21:32",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:52:32",
+   "released": "2026-12-17 07:58:58",
+   "reason": "244 bytes,20 differing bytes: entry MOV/LEA order and first raw hash seed add grouping only. Four probes; explicit raw return fixes branch/save shape, inline Step and byteformal inert. Simpler source retained, see NOTES.",
+   "compiles": 4,
+   "distance": 20,
+   "last_problem": "sub_0000000140BD20F0: 20 byte(s) differ, first at +0xa: ours 4c 8d 59 01 b8 ed 7f ed / original b8 ed 7f ed 7f 4c 8d 59",
+   "best": true
+  }
+ ]
+}
