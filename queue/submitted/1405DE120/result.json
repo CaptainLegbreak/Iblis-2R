@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405DE120",
+ "target": "std::_Partition_by_median_guess_unchecked",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Less_1405960D0::operator(), <lambda_be4d3555c9c79db45a692c8493dfacfc>::operator(), entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UComponent_140580010::?$vector::operator[], entt::PEAW4entity::?$reverse_iterator::?$reverse_iterator, entt::PEAW4entity::?$reverse_iterator::operator*, entt::PEAW4entity::?$reverse_iterator::operator++, entt::PEAW4entity::?$reverse_iterator::operator--, entt::PEAW4entity::?$reverse_iterator::operator+, entt::PEAW4entity::?$reverse_iterator::operator-, entt::PEAW4entity::?$reverse_iterator::_Get_current, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ?GPEAW4entity, _Prev_iter, _Guess_median_unchecked, _Next_iter, ?MPEAW4entity, ?RAEAW4entity, forward, ?9PEAW4entity, iter_swap, ?8PEAW4entity, ?0AEAV?$reverse_iterator, move, swap, forward, move"
+ ],
+ "functions_verified": [
+  "0x00000001405DE120",
+  "0x00000001405E07A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "43b20a20e014a29e4143ac54e3b386860c16919c7c3c1f51bddfcab202e0d17b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:07:49",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": []
+}

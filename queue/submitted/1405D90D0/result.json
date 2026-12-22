@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405D90D0",
+ "target": "std::_Sort_unchecked",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): entt::PEAW4entity::?$reverse_iterator::?$reverse_iterator, entt::PEAW4entity::?$reverse_iterator::operator*, entt::PEAW4entity::?$reverse_iterator::operator--, entt::PEAW4entity::?$reverse_iterator::operator+, entt::PEAW4entity::?$reverse_iterator::_Get_current, ?GPEAW4entity, _Make_heap_unchecked, _Sort_heap_unchecked, move, _Pop_heap_unchecked, move, _Pop_heap_hole_unchecked, forward"
+ ],
+ "functions_verified": [
+  "0x00000001405D90D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aefc8e22cd7f39ed7d763a49ed37ab3e8fb2d00a7fce2a2aecebbba167668d70",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:07:49",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": []
+}
