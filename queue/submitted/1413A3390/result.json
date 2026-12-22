@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A3390",
+ "target": "sub_00000001413A3390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Desc_1413A3390::Desc_1413A3390"
+ ],
+ "functions_verified": [
+  "0x00000001413A3390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "67fdca3d158dc4b46a8b64cce36495f3696889aab0d08bb1ee7451805cac5730",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:56:33",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:20:26",
+   "released": "2026-12-13 08:25:42",
+   "reason": "stack desc {8,0,0,1.0f}: our compile merges stride+first into one movdqu; original stores each field (tried ctor init list and body order)",
+   "compiles": 4,
+   "distance": 15,
+   "last_problem": "sub_00000001413A3390: ours is 101 bytes, the original is 100",
+   "best": true
+  }
+ ]
+}
