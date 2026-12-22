@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 04:26:20Z",
+  "reason": "callee 0x140EDE3D0's this was dropped by LTCG (rcx never set); needs a dropped-args entry; map in NOTES"
+ }
+]
