@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410E5DC0",
+ "target": "sub_00000001410E5DC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1410E5DC0::Assign, Array_1410E5DC0::View, Object_1410E5DC0::Init, New_1410E5DC0, Holder_1410E5DC0::~Holder_1410E5DC0, Holder_1410E5DC0::Reset, Holder_1410E5DC0::Release"
+ ],
+ "functions_verified": [
+  "0x00000001410E5DC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "29f57654a7330066909e13e1f20962469a542a4bb38fad991c36a41e28f16f17",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 07:57:17",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:56:24Z",
+   "released": "2026-12-22 05:05:45Z",
+   "reason": "Near (371 vs 369 B): factory Create(kind, spanA, spanB, spanExtra) -> 0x68-byte object (alloc hook, vtbl g_1417BD2D8), optional copy of spanExtra into an owned array at +0x58 (F513C0, skipped when it is a single zero) exposed as a {ptr,count} view at +0x28, then 1410E6650 init; on failure vf0(0) + free hook and null. What got close: a unique_ptr-like Holder (dtor = Reset: destroy+free+null) with early return nullptr on each failure and return Holder.Release() (that reproduces the phantom r14 save and the shared null tail); the array clear before the copy must survive (written through a volatile store here, since the fresh object is already zero). Still off: rdi/r14 save scheduling around the alloc call, rcx/rax swapped in the extra-span checks, the count check loads span.count and compares to the member (ours loads the member), and the success path keeps the object in rbx (ours copies to rdi).",
+   "compiles": 13,
+   "distance": 1002,
+   "last_problem": "sub_00000001410E5DC0: ours is 371 bytes, the original is 369",
+   "best": true
+  }
+ ]
+}

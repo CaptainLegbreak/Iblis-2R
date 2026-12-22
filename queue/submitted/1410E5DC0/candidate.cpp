@@ -1,8 +1,11 @@
 // iblis: std:c++17
-// Creates an object from two equal-length spans and an optional third span it keeps a copy of; returns null when the spans do not fit or initialisation fails.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlign, int nFlags);
 extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2F70
+// iblis: differs called the way the allocation hook is called (size, alignment, flags), since it stands in for the hook
 typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
 extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
@@ -16,14 +19,47 @@ struct Span_1410E5DC0
     unsigned int nCount;         // 0x08
 };
 
+// A span's length on its own.
+struct Count_1410E5DC0
+{
+    unsigned int n;
+};
+
+struct Array_1410E5DC0;
+void sub_0000000140F513C0(Array_1410E5DC0* pArray, const Span_1410E5DC0* pSpan);   // 0x0000000140F513C0
+
 struct Array_1410E5DC0
 {
     unsigned int* pData;         // 0x00
     unsigned int nCount;         // 0x08
     unsigned int nCapacity;      // 0x0C
+
+    // Copies the span, unless it is empty or a single zero; false when the copy came out short.
+    __forceinline bool Assign(const Span_1410E5DC0& tSpan)
+    {
+        nCount = 0;
+        Count_1410E5DC0 tCount;
+        tCount.n = tSpan.nCount;
+        if (tSpan.pData && tCount.n != 0 && (tCount.n > 1 || tSpan.pData[0] != 0))
+        {
+            sub_0000000140F513C0(this, &tSpan);
+            return nCount == tSpan.nCount;
+        }
+        return true;
+    }
+
+    __forceinline Span_1410E5DC0 View() const
+    {
+        Span_1410E5DC0 tView;
+        tView.pData = pData;
+        tView.nCount = nCount;
+        return tView;
+    }
 };
 
-void sub_0000000140F513C0(Array_1410E5DC0* pArray, const Span_1410E5DC0* pSpan);   // 0x0000000140F513C0
+
+struct Object_1410E5DC0;
+bool sub_00000001410E6650(Object_1410E5DC0* pThis, int nKind, const Span_1410E5DC0& tFirst, const Span_1410E5DC0& tSecond);   // 0x00000001410E6650
 
 struct Object_1410E5DC0
 {
@@ -40,24 +76,18 @@ struct Object_1410E5DC0
     void* p50;                   // 0x50
     Array_1410E5DC0 tExtraCopy;  // 0x58
 
-    bool SetExtra(const Span_1410E5DC0& tSpan)
+    __forceinline bool Init(int nKind, const Span_1410E5DC0& tFirst, const Span_1410E5DC0& tSecond, const Span_1410E5DC0& tSpan)
     {
-        *(volatile unsigned int*)&tExtraCopy.nCount = 0;
-        if (tSpan.pData && tSpan.nCount && (tSpan.nCount > 1 || tSpan.pData[0] != 0))
+        if (tSpan.pData && tSpan.nCount)
         {
-            sub_0000000140F513C0(&tExtraCopy, &tSpan);
-            if (tSpan.nCount != tExtraCopy.nCount)
+            if (!tExtraCopy.Assign(tSpan))
                 return false;
+            _ReadWriteBarrier();   // non-original: the original reads the count again here
+            tExtra = tExtraCopy.View();
         }
-        Span_1410E5DC0 tView;
-        tView.pData = tExtraCopy.pData;
-        tView.nCount = tExtraCopy.nCount;
-        tExtra = tView;
-        return true;
+        return sub_00000001410E6650(this, nKind, tFirst, tSecond);
     }
 };
-
-bool sub_00000001410E6650(Object_1410E5DC0* pThis, int nKind, const Span_1410E5DC0& tFirst, const Span_1410E5DC0& tSecond);   // 0x00000001410E6650
 
 inline Object_1410E5DC0* New_1410E5DC0()
 {
@@ -112,6 +142,8 @@ struct Holder_1410E5DC0
     }
 };
 
+// Creates an object from two equal-length spans and an optional third span it keeps a copy of; returns null when the
+// spans do not fit or initialisation fails.
 // 0x00000001410E5DC0
 Object_1410E5DC0* sub_00000001410E5DC0(int nKind, const Span_1410E5DC0& tFirst, const Span_1410E5DC0& tSecond, const Span_1410E5DC0& tExtra)
 {
@@ -120,10 +152,9 @@ Object_1410E5DC0* sub_00000001410E5DC0(int nKind, const Span_1410E5DC0& tFirst, 
     Holder_1410E5DC0 tHolder{ New_1410E5DC0() };
     if (tHolder.pObject)
     {
-        if (tExtra.pData && tExtra.nCount && !tHolder.pObject->SetExtra(tExtra))
-            return nullptr;
-        if (!sub_00000001410E6650(tHolder.pObject, nKind, tFirst, tSecond))
-            return nullptr;
+        if (tHolder.pObject->Init(nKind, tFirst, tSecond, tExtra))
+            return tHolder.Release();
+        tHolder.Reset();
     }
-    return tHolder.Release();
+    return nullptr;
 }
