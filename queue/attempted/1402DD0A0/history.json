@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:56:02Z",
+  "released": "2026-12-22 11:58:31Z",
+  "reason": "Logic complete in best.cpp: inline range (type 3 missile data +0x10 clamped to 255, else 0), DynamicPath asserts (type!=5), set path type 10 with flags (f&0xFFFE00FF)|0x60000, direction 0, asserts previous!=11/!=8, distance bytes +0xBC/+0xBD = range>=77?77:range, tail call 0x14026B2A0(path,unit,0,1). The distance min matches with 'r >= 77 ? 77 : r'. Left: the original clamps the range with a branch (mov edx,0xff; cmp dx,[mem]; jl; movzx edx,byte [mem]) and our compiler always gives cmov (tried ternary, std::min<short>, if with byte reload, int clamp); the register choice (unit stays in rcx, path in r10) follows from that.",
+  "compiles": 5,
+  "distance": 1016,
+  "last_problem": "sub_00000001402DD0A0: ours is 296 bytes, the original is 277",
+  "best": true
+ }
+]
