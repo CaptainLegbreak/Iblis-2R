@@ -2,7 +2,7 @@
 struct Body{virtual void Destroy(int);volatile long refs;unsigned unknown;int flags;char gap[0xC];union{char local[1];char* external;};const char* Data()const{return flags<0?external:local;}};
 struct Ref{Body* p;~Ref();};
 typedef void (*Free_0000000140614050)(void*,int);
-extern Free_0000000140614050 g_0000000141DE7278; // 0x0000000141DE7278
+static Free_0000000140614050 g_0000000141DE7278; // 0x0000000141DE7278
 void sub_00000001407E3030(void**); // 0x00000001407E3030
 void sub_000000014061D0E0(Ref*,Body*); // 0x000000014061D0E0
 // iblis: differs inferred local-prefix layout names; physical pointer fields and refcount semantics agree with canonical SharedRef.
