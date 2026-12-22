@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:07:24Z",
   "reason": "not compiled: SSE intrinsic family"
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 06:18:44Z",
+  "reason": "SSE2 intrinsics kernel (int3 sum with mask-table tail), same family as 0x14103F890; see NOTES.md"
  }
 ]
