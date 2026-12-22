@@ -1,8 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-19 14:05:42
-
-# Ordinary TCInfo28 resize,2r-lanes0406-esk
-Positive source identity: primaryMonsterTbls1440 AddTreasureClassInfo/ReallocTCExInfo plus current full parser2B2A20 fourcalls(&RuntimeTC+38,size+1) and subsequent Info28 field uses. Actual28B fields classic0/prob4/itemId8/txtRowA/flagsC/quality[6]E/reserved1A. Only matchedallocatorBB4BD0 +established runtime memcpy dependencies; no unknown helper body work.
-Current candidate is464/native464 with ONLY7 bytes different: at+191 compiler XOR EDX,EDX precedes reserved-word zero at+1A; native zero reserved then XOR EDX,EDX. All other operational bytes match in scratch. No EQUAL claim. Member-init/body quality-array boundary is explicitly labelled non-original equivalent construction; all actual fields/defaults intact.
-Meaningful source progression: scalar default+assignment495; actual quality-array518; true fresh-storage copy-construction473 (removes incorrect redundant initialization phase); <new> failed missingSDK crtdbg.h, supported actual <vcruntime_new.h> works and removes placement null checks (464/57 differences). Genuine documented C++17 allocator virtual receiver-before-args464/28; reserved-member initialization plus real12B quality memset464/7. No checker/tool/image/settings changes, flags hacks, invented padding, barriers, qualifiers, fakeuses or alias lies. All source variants retained. <vcruntime_new.h> supplies the toolchain's real placement operators without STL <new>'s missing SDK dependency; no copied library replacement.
-No fresh helper parity. Further work needs a genuine source-level constructor phase mechanism, not zero-register spelling search.
