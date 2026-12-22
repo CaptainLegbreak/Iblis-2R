@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 12:23:30Z",
+  "reason": "787-byte options root setup: binds tab panels with precomputed keys, a controls tab only under the new UI, then walks OptionsTabs; same family as the matched 0x140CC2CB0/0x140D00250 binders but with the tab walk"
+ }
+]
