@@ -1,35 +1,13 @@
-class Message
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized() const;
-};
-
-struct Holder
-{
-    void* pVtable;
-    void* pMetadata;
-    unsigned int nHasBits;
-    unsigned int nCachedSize;
-    Message* pFirst;
-    Message* pSecond;
-};
-
-extern Holder* g_0000000141E0FFA8;   // 0x0000000141E0FFA8
+// bgs::protocol::TitleIconContentHandle::IsInitialized, as protoc wrote it in content_handle_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/content_handle_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141228090
-bool sub_0000000141228090(const Holder* pHolder)
-{
-    if ((bool)((pHolder->nHasBits >> 1) & 1))
-    {
-        const Message* pMessage = pHolder->pFirst ? pHolder->pFirst : g_0000000141E0FFA8->pFirst;
-        if (!pMessage->IsInitialized())
-        {
-            return false;
-        }
-    }
-    return true;
+bool bgs::protocol::TitleIconContentHandle::IsInitialized() const {
+
+  if (has_content_handle()) {
+    if (!this->content_handle().IsInitialized()) return false;
+  }
+  return true;
 }

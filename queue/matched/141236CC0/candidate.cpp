@@ -1,74 +1,30 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_141236CC0
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int nHasBits;
-    int nCachedSize;
-    bool aFirst[8];
-    bool aSecond[7];
-
-    void Clear();
-};
+// bgs::protocol::channel::ChannelPrivilegeSet::Clear, as protoc wrote it in channel_role_set.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/channel_role_set.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141236CC0
-void Message_141236CC0::Clear()
-{
-    if (nHasBits & 0xFF)
-        memset(aFirst, 0, sizeof(aFirst));
-    if (nHasBits & 0x7F00)
-        memset(aSecond, 0, sizeof(aSecond));
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+void bgs::protocol::channel::ChannelPrivilegeSet::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<ChannelPrivilegeSet*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(can_invite_, can_send_message_);
+  }
+  if (_has_bits_[8 / 32] & 32512) {
+    ZR_(can_receive_message_, can_approve_);
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

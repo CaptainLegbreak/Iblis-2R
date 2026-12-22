@@ -1,55 +1,48 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_00000001417E3CE0[];   // 0x00000001417E3CE0
+// bgs::protocol::friends::v2::client::UpdateFriendStateRequest::New, as protoc wrote it in friends_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v2/friends_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+namespace bgs {
+namespace protocol {
+namespace friends {
+namespace v2 {
+namespace client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static UpdateFriendStateRequest* UpdateFriendStateRequest_default_instance_;   // 0x0000000141E100A0
+}  // namespace client
+}  // namespace v2
+}  // namespace friends
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::friends::v2::client::UpdateFriendStateRequest::SharedCtor() {
+  _cached_size_ = 0;
+  target_account_id_ = GOOGLE_ULONGLONG(0);
+  options_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_141242B90
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned long long n18;   // 0x18
-    unsigned char n20[8];   // 0x20
+IBLIS_CTOR bgs::protocol::friends::v2::client::UpdateFriendStateRequest::UpdateFriendStateRequest()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.friends.v2.client.UpdateFriendStateRequest)
+}
 
-    Object_141242B90()
-    {
-        pVtbl = g_00000001417E3CE0;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        for (int i = 0; i < 8; ++i)
-            n20[i] = 0;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::friends::v2::client::UpdateFriendStateRequest::SharedDtor() {
+  if (this != UpdateFriendStateRequest_default_instance_) {
+    delete options_;
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR bgs::protocol::friends::v2::client::UpdateFriendStateRequest::~UpdateFriendStateRequest() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.friends.v2.client.UpdateFriendStateRequest)
+  SharedDtor();
+}
 
-// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x0000000141242B90
-Object_141242B90* sub_0000000141242B90()
-{
-    return new (GetAllocator()->Allocate(0x28, 0x10)) Object_141242B90;
+bgs::protocol::friends::v2::client::UpdateFriendStateRequest* bgs::protocol::friends::v2::client::UpdateFriendStateRequest::New() const {
+  return new UpdateFriendStateRequest;
 }

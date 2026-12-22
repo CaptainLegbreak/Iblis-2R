@@ -1,62 +1,37 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it (drafted by
-// tools/pbserialize.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_141239520 : public ::google::protobuf::Message
-{
-public:
-    inline int field_18_size() const { return field_18_.size(); }
-    inline const ::google::protobuf::Message& field_18(int index) const { return field_18_.Get(index); }
-    inline int field_30_size() const { return field_30_.size(); }
-    inline ::google::protobuf::uint32 field_30(int index) const { return field_30_.Get(index); }
-    inline bool has_field_48() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const ::google::protobuf::string& field_48() const { return *field_48_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::RepeatedPtrField< ::google::protobuf::Message > field_18_;   // 0x18
-    ::google::protobuf::RepeatedField< ::google::protobuf::uint32 > field_30_;   // 0x30
-    mutable int _field_30_cached_byte_size_;   // 0x40
-    ::google::protobuf::string* field_48_;   // 0x48
-};
+// bgs::protocol::channel::ChannelRoleSet::SerializeWithCachedSizes, as protoc wrote it in channel_role_set.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/channel_role_set.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141239190
-void Message_141239520::SerializeWithCachedSizes(
+void bgs::protocol::channel::ChannelRoleSet::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // repeated message field_18 = 1;
-  for (int i = 0; i < this->field_18_size(); i++) {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.channel.ChannelRoleSet)
+  // repeated .bgs.protocol.channel.ChannelRole role = 1;
+  for (int i = 0; i < this->role_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      1, this->field_18(i), output);
+      1, this->role(i), output);
   }
 
-  // repeated uint32 field_30 = 2 [packed = true];
-  if (this->field_30_size() > 0) {
+  // repeated uint32 default_role = 2 [packed = true];
+  if (this->default_role_size() > 0) {
     ::google::protobuf::internal::WireFormatLite::WriteTag(2, ::google::protobuf::internal::WireFormatLite::WIRETYPE_LENGTH_DELIMITED, output);
-    output->WriteVarint32(_field_30_cached_byte_size_);
+    output->WriteVarint32(_default_role_cached_byte_size_);
   }
-  for (int i = 0; i < this->field_30_size(); i++) {
+  for (int i = 0; i < this->default_role_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteUInt32NoTag(
-      this->field_30(i), output);
+      this->default_role(i), output);
   }
 
-  // optional string field_48 = 3;
-  if (has_field_48()) {
+  // optional string name = 3;
+  if (has_name()) {
     ::google::protobuf::internal::WireFormatLite::WriteStringMaybeAliased(
-      3, this->field_48(), output);
+      3, this->name(), output);
   }
 
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.channel.ChannelRoleSet)
 }

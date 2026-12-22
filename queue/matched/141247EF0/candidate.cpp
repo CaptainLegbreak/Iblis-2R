@@ -1,14 +1,29 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::friends::v2::client::SentInvitationRemovedNotification::GetMetadata, as protoc wrote it in friends_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/friends_listener.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_0000000141244FB0(void* p1, void* p2);   // 0x0000000141244FB0
-extern void* g_0000000141F67510;   // 0x0000000141F67510
-extern void* g_0000000141F674A8;   // 0x0000000141F674A8
+namespace bgs {
+namespace protocol {
+namespace friends {
+namespace v2 {
+namespace client {
+extern const ::google::protobuf::Descriptor* SentInvitationRemovedNotification_descriptor_;   // 0x0000000141F67510
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SentInvitationRemovedNotification_reflection_;   // 0x0000000141F674A8
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141244FB0
+}  // namespace client
+}  // namespace v2
+}  // namespace friends
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x0000000141247EF0
-void** sub_0000000141247EF0(void* p1, void** pOut)
-{
-    sub_0000000141244FB0(p1, pOut);
-    pOut[0] = g_0000000141F67510;
-    pOut[1] = g_0000000141F674A8;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::friends::v2::client::SentInvitationRemovedNotification::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = SentInvitationRemovedNotification_descriptor_;
+  metadata.reflection = SentInvitationRemovedNotification_reflection_;
+  return metadata;
 }

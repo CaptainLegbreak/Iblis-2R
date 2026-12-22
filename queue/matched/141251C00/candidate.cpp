@@ -1,66 +1,25 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_141253910 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x0000000141253910
-};
-
-class Message_141255990 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x0000000141255990
-};
-
-class Message_141251C00 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_141253910& field_18() const {
-      return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_;
-    }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const Message_141255990& field_20() const {
-      return field_20_ != NULL ? *field_20_ : *default_instance_->field_20_;
-    }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_141251C00* default_instance_;   // 0x0000000141E10130
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_141253910* field_18_;   // 0x18
-    Message_141255990* field_20_;   // 0x20
-};
+// bgs::protocol::notification::v1::PublishRequest::ByteSize, as protoc wrote it in notification_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/notification_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141251C00
-int Message_141251C00::ByteSize() const {
+int bgs::protocol::notification::v1::PublishRequest::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional .Message_141253910
-    if (has_field_18()) {
+    // optional .bgs.protocol.notification.v1.Target target = 1;
+    if (has_target()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_18());
+          this->target());
     }
 
-    // optional .Message_141255990
-    if (has_field_20()) {
+    // optional .bgs.protocol.notification.v1.Notification notification = 2;
+    if (has_notification()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_20());
+          this->notification());
     }
 
   }

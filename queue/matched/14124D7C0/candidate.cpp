@@ -1,14 +1,29 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::notification::v2::client::Filter::GetMetadata, as protoc wrote it in notification_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/notification_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014124C670(void* p1, void* p2);   // 0x000000014124C670
-extern void* g_0000000141F67550;   // 0x0000000141F67550
-extern void* g_0000000141F67548;   // 0x0000000141F67548
+namespace bgs {
+namespace protocol {
+namespace notification {
+namespace v2 {
+namespace client {
+extern const ::google::protobuf::Descriptor* Filter_descriptor_;   // 0x0000000141F67550
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Filter_reflection_;   // 0x0000000141F67548
+void protobuf_AssignDescriptorsOnce();   // 0x000000014124C670
+}  // namespace client
+}  // namespace v2
+}  // namespace notification
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x000000014124D7C0
-void** sub_000000014124D7C0(void* p1, void** pOut)
-{
-    sub_000000014124C670(p1, pOut);
-    pOut[0] = g_0000000141F67550;
-    pOut[1] = g_0000000141F67548;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::notification::v2::client::Filter::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = Filter_descriptor_;
+  metadata.reflection = Filter_reflection_;
+  return metadata;
 }

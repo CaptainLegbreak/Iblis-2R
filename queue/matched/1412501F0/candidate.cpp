@@ -1,28 +1,13 @@
-struct IMessage
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized();
-};
-struct Message
-{
-    void* pVtbl;
-    void* p8;
-    unsigned char nHasBits;
-    IMessage* pOptions;
-};
-extern Message* g_0000000141E10120;   // 0x0000000141E10120
+// bgs::protocol::notification::v2::client::SendNotificationRequest::IsInitialized, as protoc wrote it in notification_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/notification_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001412501F0
-bool sub_00000001412501F0(Message* pThis)
-{
-    if (pThis->nHasBits & 1)
-    {
-        IMessage* pOptions = pThis->pOptions ? pThis->pOptions : g_0000000141E10120->pOptions;
-        if (!pOptions->IsInitialized())
-            return false;
-    }
-    return true;
+bool bgs::protocol::notification::v2::client::SendNotificationRequest::IsInitialized() const {
+
+  if (has_options()) {
+    if (!this->options().IsInitialized()) return false;
+  }
+  return true;
 }

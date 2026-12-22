@@ -1,102 +1,28 @@
-// 0x000000014122ADB0  Writes every element of the message's repeated sub-message field 1, then any unknown fields it carries.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries still shape the frame.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct Sub_14122ADB0;
-
-struct Node_14122ADB0
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_14122ADB0
-{
-    Node_14122ADB0* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
-
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
-
-struct RepeatedPtrFieldBase
-{
-    void* pArena;        // 0x00
-    void** ppElements;   // 0x08
-    int nSize;           // 0x10
-    int nTotalSize;      // 0x14
-
-    int size() const
-    {
-        return nSize;
-    }
-
-    template <typename T>
-    const T& Get(int nIndex) const
-    {
-        GOOGLE_DCHECK((nIndex) >= (0));
-        GOOGLE_DCHECK((nIndex) < (size()));
-        return *static_cast<T*>(ppElements[nIndex]);
-    }
-};
-
-template <typename T>
-struct RepeatedPtrField : RepeatedPtrFieldBase
-{
-    const T& Get(int nIndex) const
-    {
-        return RepeatedPtrFieldBase::Get<T>(nIndex);
-    }
-};
-
-unsigned char* sub_000000014122B140(int nField, const Sub_14122ADB0& tMessage, unsigned char* pTarget);   // 0x000000014122B140
-
-struct Message_14122ADB0
-{
-    void* pVtbl;
-    Metadata_14122ADB0 tMetadata;       // 0x08
-    RepeatedPtrField<Sub_14122ADB0> tItems;  // 0x10
-
-    const Metadata_14122ADB0& unknown_fields() const
-    {
-        return tMetadata;
-    }
-
-    int items_size() const
-    {
-        return tItems.size();
-    }
-
-    const Sub_14122ADB0& items(int nIndex) const
-    {
-        return tItems.Get(nIndex);
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget);
-};
+// bgs::protocol::block_list::v1::client::BlockListState::SerializeWithCachedSizesToArray, as protoc wrote it in block_list_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v1/block_list_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v1/block_list_types.ltcg.h"
 
 // 0x000000014122ADB0
-unsigned char* Message_14122ADB0::Serialize(unsigned char* pTarget)
-{
-    for (int i = 0; i < items_size(); i++)
-        pTarget = sub_000000014122B140(1, items(i), pTarget);
-    if (unknown_fields().HasFields())
-        return unknown_fields().Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* bgs::protocol::block_list::v1::client::BlockListState::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.block_list.v1.client.BlockListState)
+  // repeated .bgs.protocol.block_list.v1.client.BlockedPlayer player = 1;
+  for (int i = 0; i < this->player_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->player(i), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.block_list.v1.client.BlockListState)
+  return target;
 }

@@ -1,21 +1,13 @@
-struct sub_000000014124D790Iface
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool Slot4();
-};
-
-struct sub_000000014124D790Strc
-{
-    char pad0[0x18];
-    sub_000000014124D790Iface* pIface;
-    int nType;
-};
+// bgs::protocol::notification::v2::client::Filter::IsInitialized, as protoc wrote it in notification_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/notification_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014124D790
-bool sub_000000014124D790(sub_000000014124D790Strc* p)
-{
-    return p->nType != 2 || p->pIface->Slot4();
+bool bgs::protocol::notification::v2::client::Filter::IsInitialized() const {
+
+  if (has_handle()) {
+    if (!this->handle().IsInitialized()) return false;
+  }
+  return true;
 }

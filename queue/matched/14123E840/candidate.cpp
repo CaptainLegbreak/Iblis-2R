@@ -1,14 +1,29 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::friends::v2::client::GetReceivedInvitationsResponse::GetMetadata, as protoc wrote it in friends_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/friends_service.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_000000014123BF00(void* p1, void* p2);   // 0x000000014123BF00
-extern void* g_0000000141F67408;   // 0x0000000141F67408
-extern void* g_0000000141F67450;   // 0x0000000141F67450
+namespace bgs {
+namespace protocol {
+namespace friends {
+namespace v2 {
+namespace client {
+extern const ::google::protobuf::Descriptor* GetReceivedInvitationsResponse_descriptor_;   // 0x0000000141F67408
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetReceivedInvitationsResponse_reflection_;   // 0x0000000141F67450
+void protobuf_AssignDescriptorsOnce();   // 0x000000014123BF00
+}  // namespace client
+}  // namespace v2
+}  // namespace friends
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x000000014123E840
-void** sub_000000014123E840(void* p1, void** pOut)
-{
-    sub_000000014123BF00(p1, pOut);
-    pOut[0] = g_0000000141F67408;
-    pOut[1] = g_0000000141F67450;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::friends::v2::client::GetReceivedInvitationsResponse::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = GetReceivedInvitationsResponse_descriptor_;
+  metadata.reflection = GetReceivedInvitationsResponse_reflection_;
+  return metadata;
 }

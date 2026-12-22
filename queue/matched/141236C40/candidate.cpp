@@ -1,69 +1,45 @@
-// Allocates and constructs a 0x28-byte object from the default allocator (installed on first use); null when the
-// allocation fails.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+// bgs::protocol::channel::ChannelPrivilegeSet::New, as protoc wrote it in channel_role_set.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/channel_role_set.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// The inlined operator new: installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void bgs::protocol::channel::ChannelPrivilegeSet::SharedCtor() {
+  _cached_size_ = 0;
+  can_invite_ = false;
+  can_invite_with_reservation_ = false;
+  can_revoke_other_invitation_ = false;
+  can_revoke_own_invitation_ = false;
+  can_kick_ = false;
+  can_dissolve_ = false;
+  can_set_privacy_ = false;
+  can_send_message_ = false;
+  can_receive_message_ = false;
+  can_set_attribute_ = false;
+  can_set_other_member_attribute_ = false;
+  can_set_own_member_attribute_ = false;
+  can_enter_game_ = false;
+  can_suggest_ = false;
+  can_approve_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417E2A40[];   // 0x00000001417E2A40
+IBLIS_CTOR bgs::protocol::channel::ChannelPrivilegeSet::ChannelPrivilegeSet()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.ChannelPrivilegeSet)
+}
 
-struct Object_141236C40
-{
-    const void* pVtbl;              // 0x00
-    void* p08;                      // 0x08
-    void* p10;                      // 0x10
-    unsigned char a18[8];
-    unsigned char a20[4];
-    bool b24;
-    bool b25;
-    bool b26;
+IBLIS_SHDTOR void bgs::protocol::channel::ChannelPrivilegeSet::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Object_141236C40() : p08(nullptr)
-    {
-        pVtbl = g_00000001417E2A40;
-        p10 = nullptr;
-        a18[0] = 0;
-        a18[1] = 0;
-        a18[2] = 0;
-        a18[3] = 0;
-        a18[4] = 0;
-        a18[5] = 0;
-        a18[6] = 0;
-        a18[7] = 0;
-        a20[0] = 0;
-        a20[1] = 0;
-        a20[2] = 0;
-        a20[3] = 0;
-        b24 = false;
-        b25 = false;
-        b26 = false;
-    }
-};
-
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
+IBLIS_DTOR bgs::protocol::channel::ChannelPrivilegeSet::~ChannelPrivilegeSet() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.ChannelPrivilegeSet)
+  SharedDtor();
+}
 
 // 0x0000000141236C40
-Object_141236C40* sub_0000000141236C40()
-{
-    void* pMemory = GetAllocator()->Alloc(0x28, 0x10);
-    return pMemory ? new (pMemory) Object_141236C40() : nullptr;
+bgs::protocol::channel::ChannelPrivilegeSet* bgs::protocol::channel::ChannelPrivilegeSet::New() const {
+  return new ChannelPrivilegeSet;
 }

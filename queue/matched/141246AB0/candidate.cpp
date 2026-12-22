@@ -1,77 +1,27 @@
-// A protobuf 2.6 generated message: ByteSize as protoc 2.6.1 writes it (drafted by tools/pbsize.py
-// from the class in its parser's unit, 0x1412468B0).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_1411D3F20 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x00000001411D46A0
-};
-// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
-{
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nAllocated;      // 0x0C
-    int nCapacity;       // 0x10
-};
-bool sub_00000001412439A0(::google::protobuf::io::CodedInputStream* input, Message_1411D3F20* value);   // 0x00000001412439A0
-Message_1411D3F20* sub_0000000141244620(RepeatedPtrField_14015C740* pField);   // 0x0000000141244620
-
-// the message whose vtable at slot 0 has 0x00000001412467B0 (its deleting destructor)
-class Object_1412467B0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field1() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::uint64 field1() const { return field1_; }
-    inline int field2_size() const { return field2_.nSize; }
-    inline const Message_1411D3F20& field2(int index) const {
-      return *static_cast<const Message_1411D3F20*>(field2_.ppElements[index]);
-    }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline Message_1411D3F20* add_field2() { return sub_0000000141244620(&field2_); }
-
-    Object_1412467B0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x00000001412468B0
-    int ByteSize() const;
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint64 field1_;
-    RepeatedPtrField_14015C740 field2_;
-};
+// bgs::protocol::friends::v2::client::ReceivedInvitationAddedNotification::ByteSize, as protoc wrote it in friends_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/friends_listener.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141246AB0
-int Object_1412467B0::ByteSize() const {
+int bgs::protocol::friends::v2::client::ReceivedInvitationAddedNotification::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional uint64 field1 = 1;
-    if (has_field1()) {
+    // optional uint64 agent_account_id = 1;
+    if (has_agent_account_id()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field1());
+          this->agent_account_id());
     }
 
   }
-  // repeated .Message_1411D3F20 field2 = 2;
-  total_size += 1 * this->field2_size();
-  for (int i = 0; i < this->field2_size(); i++) {
+  // repeated .bgs.protocol.friends.v2.client.ReceivedInvitation invitations = 2;
+  total_size += 1 * this->invitations_size();
+  for (int i = 0; i < this->invitations_size(); i++) {
     total_size +=
       ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-        this->field2(i));
+        this->invitations(i));
   }
 
   if (!unknown_fields().empty()) {
