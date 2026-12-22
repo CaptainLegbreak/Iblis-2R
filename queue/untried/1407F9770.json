@@ -16,5 +16,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:45:39Z",
   "reason": "large; not started this session"
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "time": "2026-12-22 05:51:27Z",
+  "reason": "look-alike of 0x1407F9560 (see its NOTES.md)"
  }
 ]
