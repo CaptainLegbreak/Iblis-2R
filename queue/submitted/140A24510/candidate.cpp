@@ -1,6 +1,9 @@
 #include <string.h>
 #include <algorithm>
 
+template <class T> inline T Min(T a, T b) { return a < b ? a : b; }
+template <class T> inline T Max(T a, T b) { return a > b ? a : b; }
+
 struct Binding_140A24510
 {
     unsigned int nFirst;                    // 0x00
@@ -67,13 +70,13 @@ void sub_0000000140A24510(Range_140A24510* pRanges, unsigned int nGroups, Group_
             Binding_140A24510* pBinding = &pLayout->aBindings[pItem->nBinding];
             if (!pBinding->nCount)
                 continue;
-            unsigned int nLow = std::max(pItem->nFirst, pBinding->nFirst);
-            unsigned int nHigh = std::min(pBinding->nFirst + pBinding->nCount - 1, pItem->nFirst + pItem->nCount - 1);
+            unsigned int nLow = Max(pItem->nFirst, pBinding->nFirst);
+            unsigned int nHigh = Min(pItem->nFirst + pItem->nCount - 1, pBinding->nFirst + pBinding->nCount - 1);
             if (nLow > nHigh)
                 continue;
             unsigned int nShift = pItem->nOffset - pItem->nFirst;
-            nMin = std::min(nShift + nLow, nMin);
-            nMax = std::max(nMax, nShift + nHigh);
+            nMin = Min(nMin, nShift + nLow);
+            nMax = Max(nMax, nShift + nHigh);
         }
         if (nMin <= nMax)
         {
