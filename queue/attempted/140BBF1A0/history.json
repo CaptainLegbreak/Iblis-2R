@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:54:52Z",
+  "released": "2026-12-22 19:28:19Z",
+  "reason": "C++/WinRT make_marshaler (nothrow new of the marshaler). Everything matches except the middle: the original keeps the ternary's temporaries' destroy flags in esi (3 on the QueryInterface branch, 4 on the null branch, then test sil,2 / test sil,1 with null tests on [rsp+78] and [rsp+20]); ours threads each branch and folds the flags (306 bytes with a barrier in the move constructor, 280 without). Tried c++14/17, eh:sc, eh:a, noexcept, exchange helpers, xvalue casts, a typed second pointer class, 4000 contrib/vary.py combinations. Next idea: something that stops the jump threading over the merged flags.",
+  "compiles": 55,
+  "distance": 1064,
+  "last_problem": "sub_0000000140BBF1A0: ours is 306 bytes, the original is 370",
+  "best": true
+ }
+]
