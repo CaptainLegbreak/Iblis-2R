@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A35860",
+ "target": "Owner_140A35860::Enqueue",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MakeRequest"
+ ],
+ "functions_verified": [
+  "0x0000000140A35860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "27fac52afabc99ab41187929eeae404f69759da90961cd2c0eda74b3a699256f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:38:00",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:24:24",
+   "released": "2026-12-12 23:27:34",
+   "reason": "near miss or LTCG; see notes",
+   "compiles": 2,
+   "distance": 1010,
+   "last_problem": "sub_0000000140A35860: ours is 78 bytes, the original is 68",
+   "best": true
+  }
+ ]
+}

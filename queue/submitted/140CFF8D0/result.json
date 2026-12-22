@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CFF8D0",
+ "target": "sub_0000000140CFF8D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_140CFF8D0"
+ ],
+ "functions_verified": [
+  "0x0000000140CFF8D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a41bebed3164c47beacb31ab90400c312e06d39cfa44c34e8e5f34bcc1237fbd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:38:02",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 04:14:23Z",
+   "released": "2026-12-22 04:21:45Z",
+   "reason": "vtable address loaded early but stored late; all stores otherwise match, see NOTES.md",
+   "compiles": 37,
+   "distance": 85,
+   "last_problem": "sub_0000000140CFF8D0: ours is 246 bytes, the original is 245",
+   "best": true
+  }
+ ]
+}
