@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:59:08Z",
+  "released": "2026-12-22 11:01:04Z",
+  "reason": "Tried once (271 vs 383): buffer setup (allocator callbacks at +8; three n*8 buffers at +0x10/+0x18/+0x20 and an n-byte one at +0x28, each memset; on failure store the null, free via 0x140A127B0, return 0x40; then +0x30=0, count word +8, word +0xA=0, return 0). Orig keeps four separate failure blocks (each stores its own field before freeing, 'lea edi,[rax+0x40]'), recomputes n*8 after each memset, and in the n==0 path rewrites +0x18/+0x20/+0x28; ours tail-merges the failures. Candidate in work/140A12850.",
+  "compiles": 1,
+  "distance": 1112,
+  "last_problem": "sub_0000000140A12850: ours is 271 bytes, the original is 383",
+  "best": true
+ }
+]
