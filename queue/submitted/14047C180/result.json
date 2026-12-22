@@ -1,0 +1,64 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014047C180",
+ "target": "RogueMissile",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PathTarget, Target, X, Y, Count, Total, CheckWeapon"
+ ],
+ "functions_verified": [
+  "0x000000014047C180"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x357",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x37d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3a3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7587d062c3acaa4ab4fa47b4e27fe6fcb71bd0ea95a72223983333b94978a0a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:15:59",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 20:06:04",
+   "released": "2026-12-18 20:17:07",
+   "reason": "Full RogueMissile940B/8diff only targetpointer RAX/RCX operands. Actual separate PathTarget938 and membergetter940/8; canonicalreal modernweapon/stat/full11Create ABIs retained. Fourcompiles incl one correctederror.",
+   "compiles": 4,
+   "distance": 1019,
+   "last_problem": "RogueMissile: ours is 961 bytes, the original is 940",
+   "best": true
+  }
+ ]
+}

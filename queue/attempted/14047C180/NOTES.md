@@ -1,4 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-18 20:17:07
-
-Whole source-positive table110 RogueMissile: full SkillMonst2598, full D2CommonSkills4224-4312 weapon override helper and Units2998 weaponclass source. Actual modern selectedweapon canonicalonearg2826C0 independently used in submitted283B00/matched1B8F00/1B8F50, no old unusedsecondformal fabricated. Full scalarstat routines/canonical11formalOffsetCreate; Origin branch true152B params/known Create/TargetXY and context read retained. First940normalized/8diff solely targetpointer RAXvsRCX operands. Splitting actual PathTarget getter938 (differentnullable-test CFG); meaningful Path membergetter returned940/8 inert. One compileerror correctedmemberreplacement; fourcompiler attempts total. Full helper Validate378760 remains opaque known role from complete source/independent exact46FF40. No fakeABI omission or clobbers.
