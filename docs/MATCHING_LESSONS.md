@@ -2562,6 +2562,27 @@ parameter. Label it non-original. Worth trying before any park for "register cho
   closer and three equal, so try every statement once (`contrib/climb.py`, barrier family) before restructuring.
 - **A constant loaded from .rdata** can be a `static const X g = {...};` in the unit instead of an extern (0x140861A50).
 
+### The last instruction is often logic, not scheduling (2r-m15k, 2026-12-22)
+
+A dozen functions parked at one to three instructions were solved by reading the difference as code:
+
+- **One byte in a jump** is a different target: 0x140663DD0 jumped past a call our source put inside the `if`; the call belongs after it.
+- **The same operation on the other register** is another operand: 0x1403E47F0 shifts the parameter, not the byte it read. A search tool can
+  also break the logic while it lowers the distance (a swap that lost its temporary in 0x141536AE0), so read its best source again.
+- **`mov ecx,-1; test; je; mov ecx,[p+x]`** is `!p ? -1 : p->x`; `p ? p->x : -1` gives a jump over the constant (0x14008EF90, 0x1400C39D0, there
+  with a second named ternary for the other argument).
+- **`cmp eax,[p]; jl; mov eax,[p]`** instead of a cmov: `if (n < *p) return n;` and the second read volatile (0x1402924A0).
+- **`mov eax,[m]; shr eax,4; test al,1`** is a bit field tested through `(bool)` (0x141383150).
+- **`mov qword [s],0` and then `mov dword [s],eax`**: the struct is zeroed first, then the field takes the variable, not the constant it is known
+  to equal (0x140432550).
+- **Two entries swapped by address** (0x140538A10, 0x140574BA0, 0x140577DE0): both addresses named, the first value held in a one-member struct,
+  a barrier between the two stores.
+- **8 bytes moved through a general register** where ours uses `movsd`: a pair of ints copied as one `long long` (0x140672660). A float copied with
+  `movss` where ours uses `mov`: read it volatile (0x14054AE60). `movdqu` for both zeroed halves: `_mm_setzero_si128()` and `_mm_set1_epi32(0)`
+  (0x1407C0290).
+- **A pushed register nobody uses, and `this` and another value in each other's register** (0x1406FC3F0): the arguments LTCG dropped were not
+  null. Pass the address of a member or parameter there; one the compiler hoists out of the loop takes the unused register.
+
 ## Growable arrays: move assignment, move construction, shrink, and unloading data tables (2r-m2zg, 2026-12-22)
 
 About fifty functions matched with these shapes, most at the first compile. The generators are described below, so a new
