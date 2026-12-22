@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:38:44Z",
+  "released": "2026-12-22 05:41:57Z",
+  "reason": "ours is 324 bytes against 308: the original pushes rsi, rdi and r14 (r14 is never used) and leaves the second home slot free (NOTES.md)",
+  "compiles": 1,
+  "distance": 1016,
+  "last_problem": "??_GObject_140FBE0E0@@UEAAPEAXI@Z: ours is 324 bytes, the original is 308",
+  "best": true
+ }
+]
