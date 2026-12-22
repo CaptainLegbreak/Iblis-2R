@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FCA1E0",
+ "target": "Owner_140FCA1E0::Apply",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140FCA1E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6daea98bf776f7da1aa5c8d7e62f3d22de8eddac634d63f7004b94b1a74732a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:58:19",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-13 01:35:57",
+   "released": "2026-12-13 01:39:09",
+   "reason": "type-switch apply: only register choice differs; original keeps the source pointer in r9 and the type in edx, ours uses r10/r9d (+5 bytes of REX); tried a local, inline type and blob helpers, inverted if",
+   "compiles": 8,
+   "distance": 1005,
+   "last_problem": "Owner_140FCA1E0::Apply: ours is 93 bytes, the original is 88",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:17:27"
+}

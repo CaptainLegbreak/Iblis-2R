@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F156E0",
+ "target": "sub_0000000140F156E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140F156E0_Load, <lambda_50767ba0723823f6a5fe1ad1a3857774>::operator(), <lambda_50767ba0723823f6a5fe1ad1a3857774>::<lambda_50767ba0723823f6a5fe1ad1a3857774>"
+ ],
+ "functions_verified": [
+  "0x0000000140F156E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9584e711fc0a34482af5800727cba5c9b430f8c55a2309bdca8e751af9bdb648",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:45:57",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:19:33",
+   "released": "2026-12-12 23:24:03",
+   "reason": "near miss; see notes",
+   "compiles": 9,
+   "distance": 10,
+   "last_problem": "sub_0000000140F156E0: 10 byte(s) differ, first at +0x4: ours 14 0f 57 d2 0f 54 0d 00 / original 08 0f 57 d2 0f 54 0d f1",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:17:27"
+}

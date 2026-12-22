@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F9C180",
+ "target": "Registry_0000000140F9C180::sub_0000000140F9C180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Ref_0000000140F9C180::Ref_0000000140F9C180, Ref_0000000140F9C180::~Ref_0000000140F9C180, Guard_0000000140F9C180::Guard_0000000140F9C180, Guard_0000000140F9C180::~Guard_0000000140F9C180, Handle_0000000140F9C180::Handle_0000000140F9C180, Registry_0000000140F9C180::Find, GetTypeId_0000000140F9C180, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140F9C180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "43fea8e624d4bdaf8363b81bb49de7cb2fe4c6f31bdb40a6cfaa8d41118a44af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:24:18",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:17:27"
+}

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F91270",
+ "target": "sub_0000000140F91270",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedText::GetText, ClassArray::ClassArray, ClassInfo::ClassInfo, ClassInfo::~ClassInfo, ClassNode::GetInfo, ClassMap::FindNode, RegisterClass, BeginTracking"
+ ],
+ "functions_verified": [
+  "0x0000000140F91270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9c54d3e0880f11da01a5357403bfb2e728474ae63b5c83f9170422923feb95af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:14:56",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:17:27"
+}

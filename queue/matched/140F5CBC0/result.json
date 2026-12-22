@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F5CBC0",
+ "target": "sub_0000000140F5CBC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MaxFloat"
+ ],
+ "functions_verified": [
+  "0x0000000140F5CBC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "27449182108153d5f672639af45cb92ecae5b2ce124c6882b8160825870f5191",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:31:43",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:10:59",
+   "released": "2026-12-12 23:14:03",
+   "reason": "register choice only (xmm2/xmm3 vs xmm0/xmm1); forms in NOTES",
+   "compiles": 1,
+   "distance": 12,
+   "last_problem": "sub_0000000140F5CBC0: 12 byte(s) differ, first at +0x3: ours 02 48 8b c1 f3 41 0f 5f / original 12 48 8b c1 f3 41 0f 5f",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:17:27"
+}

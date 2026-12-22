@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F5D350",
+ "target": "sub_0000000140F5D350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Slot_140F5D350::Slot_140F5D350, Storage_140F5D350::Storage_140F5D350, Object_140F5D350::Object_140F5D350"
+ ],
+ "functions_verified": [
+  "0x0000000140F5D350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ece68b642529d4407d1a5cd4a0be8c427a1ddd787d983f9a1d0d1d82c2e3bd9a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:06:56",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l1m2",
+   "contributor": "claude",
+   "claimed": "2026-12-16 10:07:00",
+   "released": "2026-12-16 20:02:31",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l1m2",
+   "contributor": "claude",
+   "claimed": "2026-12-16 20:05:38",
+   "released": "2026-12-16 20:05:46",
+   "reason": "8 bytes: register swap, ours keeps this in rbx and loop count in rsi, original the reverse. Best uses explicit ctor call to drop the placement-new null check; member order and Slot ctor confirmed.",
+   "compiles": 8,
+   "distance": 8,
+   "last_problem": "sub_0000000140F5D350: 8 byte(s) differ, first at +0x25: ours d9 89 29 48 89 69 08 48 / original f1 89 29 48 89 69 08 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:17:27"
+}

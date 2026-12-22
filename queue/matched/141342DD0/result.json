@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141342DD0",
+ "target": "sub_0000000141342DD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, FreeObject_141342DD0"
+ ],
+ "functions_verified": [
+  "0x0000000141342DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ded7b62fda3c074b4e09e6835055af68c613d75a0d840a2e09d7e5ac3115a874",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:10:21",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 12:34:05",
+   "released": "2026-12-14 12:41:00",
+   "reason": "virtual-base deleting dtor family (this-0x80 adjustor): original keeps the full object pointer in rsi and null-tests it before Free; C forms fold the test away after the vbtable read",
+   "compiles": 3,
+   "distance": 1005,
+   "last_problem": "sub_0000000141342DD0: ours is 136 bytes, the original is 141",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:17:27"
+}

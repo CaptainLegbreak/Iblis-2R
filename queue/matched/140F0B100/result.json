@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F0B100",
+ "target": "sub_0000000140F0B100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ResizeBuffer, Pool_140F0B100::Lists"
+ ],
+ "functions_verified": [
+  "0x0000000140F0B100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9d93b9617c8cff1b0fbe28c419b199907cb45d9bfd8ad98517754710b06b96d8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:12:14",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:17:27"
+}

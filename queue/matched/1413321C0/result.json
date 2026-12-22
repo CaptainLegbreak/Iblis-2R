@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413321C0",
+ "target": "sub_00000001413321C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Release_1413321C0, Block_1413321C0::~Block_1413321C0, ??_GBlock_1413321C0@@QEAAPEAXI@Z, <lambda_922d4a8dacf5e6bf24f7c586f60800ff>::operator(), <lambda_922d4a8dacf5e6bf24f7c586f60800ff>::<lambda_922d4a8dacf5e6bf24f7c586f60800ff>"
+ ],
+ "functions_verified": [
+  "0x00000001413321C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "323ef4a8393b4469e67dbf2ea0e4e447404a7d8dceb74f14eac4d4fdd216d0e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:12:06",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:22:15Z",
+   "released": "2026-12-21 04:25:17Z",
+   "reason": "scheduling: original loads pService/nId after the 0x30 base vtable store, ours hoists them; see NOTES.md",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "sub_00000001413321C0+0x56: g_0000000141718768 is marked 0x141718768 but the original uses 0x1717aab62"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:17:27"
+}

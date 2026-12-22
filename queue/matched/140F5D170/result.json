@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F5D170",
+ "target": "sub_0000000140F5D170",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F5D170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6ef5747332a9736cc9a27e67917e1a1a83f817494bd3509cd950521b5adf7dd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:06:13",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4q7",
+   "contributor": "claude",
+   "claimed": "2026-12-16 10:06:49",
+   "released": "2026-12-16 15:04:55",
+   "reason": "register swap only (rbx/rsi: this vs loop countdown), right length, 8 bytes; constructor family of 5, see NOTES",
+   "compiles": 1,
+   "distance": 8,
+   "last_problem": "sub_0000000140F5D170: 8 byte(s) differ, first at +0x22: ours d9 89 29 48 89 69 08 48 / original f1 89 29 48 89 69 08 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:17:27"
+}
