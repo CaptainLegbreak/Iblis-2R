@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:50:51Z",
+  "released": "2026-12-22 06:58:24Z",
+  "reason": "Address-keyed map operator[](Address&&): rehash if no buckets, hash 141379330 (rcx dropped by LTCG, matcher handles it), walk bucket with 141346230, insert a 0x98 node at the bucket head (key string moved by 14005D060, value ctor 14139F5E0, explicit ctor calls to avoid placement-new null checks, alloc fn pointer in a local for call r9), ++size, grow 1413A2F70. candidate.cpp has the same instruction stream; left is register naming (original this=rdi key=rsi link=r14, ours this=rsi key=r14 link=rdi) and the prologue form that goes with it, like the other map operator[]s.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "Map_1413A2DA0::sub_00000001413A2DA0: ours is 244 bytes, the original is 250",
+  "best": true
+ }
+]
