@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:15:41Z",
+  "released": "2026-12-22 08:27:27Z",
+  "reason": "erase part equal; the find loop keeps two offsets (r8 and rdx) in the image; see NOTES.md",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_0000000140568100: ours is 213 bytes, the original is 211",
+  "best": true
+ }
+]
