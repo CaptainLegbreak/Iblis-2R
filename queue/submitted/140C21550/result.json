@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C21550",
+ "target": "sub_0000000140C21550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyErased_140C21550, CopyBound_140C21550"
+ ],
+ "functions_verified": [
+  "0x0000000140C21550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "27a86b85dcd240b764020cc05aa76f80d5388e8dc81529e18ccdc19a75126108",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:40:56",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 13:43:23",
+   "released": "2026-12-13 13:45:33",
+   "reason": "1 byte: allocator vtable register (r9 vs rax); see NOTES",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_0000000140C21550: ours is 233 bytes, the original is 232",
+   "best": true
+  }
+ ]
+}

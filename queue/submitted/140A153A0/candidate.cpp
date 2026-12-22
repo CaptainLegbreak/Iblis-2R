@@ -26,12 +26,12 @@ union Result_140A153A0
 // 0x0000000140A153A0
 void sub_0000000140A153A0(void* pFirst, void* pSecond, unsigned char nSeverity, const char* szContext,
                           Result_140A153A0 tResult, int nUnused, const char* szMessage)
-{
+{ Result_140A153A0& l_tResult = tResult;
     char szResult[0x20];
-    if (!nSeverity && !tResult.nCode)
+    if (!nSeverity && !l_tResult.nCode)
         szResult[0] = 0;
     else
-        sub_00000001400BCC00(szResult, " %s (0x%08x)", tResult.nCategory < 5 ? g_00000001416714C8[tResult.nCategory] : "Unknown", tResult.nCode);
+        sub_00000001400BCC00(szResult, " %s (0x%08x)", l_tResult.nCategory < 5 ? g_00000001416714C8[l_tResult.nCategory] : "Unknown", l_tResult.nCode);
     char szContextText[0x80];
     if (szContext)
         sub_00000001407B85E0(szContextText, "%s: ", szContext);
