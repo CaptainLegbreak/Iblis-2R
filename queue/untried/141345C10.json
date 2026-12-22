@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 11:45:43Z",
+  "reason": "by-value shared_ptr and variant temporaries passed to the still-open 0x141346F70; layout unknown"
+ }
+]
