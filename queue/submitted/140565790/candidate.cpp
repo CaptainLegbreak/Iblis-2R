@@ -5,7 +5,8 @@ struct Entry_14057BEF0
     unsigned long long aData[16];
 };
 struct Array_14057BEF0;
-void sub_000000014057BDF0(Array_14057BEF0* pThis, const Entry_14057BEF0* pEntry);   // 0x000000014057BDF0
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) void sub_000000014057BDF0(Array_14057BEF0* pThis, const Entry_14057BEF0* pEntry);   // 0x000000014057BDF0
 
 struct Transform_140565790
 {
