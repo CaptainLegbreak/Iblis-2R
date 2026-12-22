@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:48:49Z",
+  "released": "2026-12-22 04:52:15Z",
+  "reason": "288/305 with PGO: inlined 13-byte compare form differs; see NOTES",
+  "compiles": 3,
+  "distance": 1007,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x16; padded the loop heads again for their new place): Node_140F62670::sub_0000000140F62670: ours is 288 bytes, the original is 305",
+  "best": true
+ }
+]
