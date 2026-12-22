@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:04:28Z",
+  "released": "2026-12-22 05:16:50Z",
+  "reason": "249 vs 249: prologue register choice (r15 zero, unused rbp) and log2 byte sequence differ",
+  "compiles": 12,
+  "distance": 1002,
+  "last_problem": "Target_14104EEF0::Init+0x3d: sub_000000014061D0E0 is marked 0x14061d0e0 but the original uses 0x18f044c12",
+  "best": true
+ }
+]
