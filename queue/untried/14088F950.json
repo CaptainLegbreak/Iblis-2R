@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:39:46Z",
   "reason": "not compiled: large object/allocator shape, ran out of batch time"
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 06:08:59Z",
+  "reason": "not started this session (SIMD, entt views, any-cast)"
  }
 ]
