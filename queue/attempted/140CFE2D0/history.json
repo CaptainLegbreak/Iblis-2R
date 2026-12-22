@@ -9,5 +9,15 @@
   "distance": 3,
   "last_problem": "sub_0000000140CFE2D0: 3 byte(s) differ, first at +0x24: ours d8 48 8b cf 48 8b 07 ff / original 17 48 8b cf 48 8b d8 ff",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:39:52Z",
+  "released": "2026-12-22 04:41:18Z",
+  "reason": "3 bytes: vtable load into rdx before mov rbx,rax (register/scheduling choice); recompiled the best once, unchanged",
+  "compiles": 1,
+  "distance": 3,
+  "last_problem": "sub_0000000140CFE2D0: 3 byte(s) differ, first at +0x24: ours d8 48 8b cf 48 8b 07 ff / original 17 48 8b cf 48 8b d8 ff"
  }
 ]
