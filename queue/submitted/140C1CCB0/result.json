@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C1CCB0",
+ "target": "Owner_140C1CCB0::sub_0000000140C1CCB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, String_000000014005CDA0::String_000000014005CDA0, GetAllocator, operator new, ProtoString_1413B9650::ProtoString_1413B9650, Request_140C1CCB0::Request_140C1CCB0, Owner_1411B2C00::Owner_1411B2C00, ??BOwner_1411B2C00@@QEBAAEBURequest_140C1CCB0@@XZ, Answer_140C1CCB0::Answer_140C1CCB0, Answer_140C1CCB0::~Answer_140C1CCB0, Call_140C1CCB0, LocalString_140C1CCB0::LocalString_140C1CCB0, LocalString_140C1CCB0::~LocalString_140C1CCB0, KeptCallback_140C1CCB0::KeptCallback_140C1CCB0, KeptCallback_140C1CCB0::KeptCallback_140C1CCB0, KeptCallback_140C1CCB0::~KeptCallback_140C1CCB0, Object_1410FB5F0::Object_1410FB5F0, Object_1410FB5F0::Object_1410FB5F0, FunctionImpl_140C1CCB0::FunctionImpl_140C1CCB0, Service_140C1CCB0::Post, ?0UFunctionImpl_140C1CCB0, Format"
+ ],
+ "functions_verified": [
+  "0x0000000140C1CCB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a46302a2f4a834d2a645e7cba4245571bea93c10cf2666a88d2ababa212e82a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:33:09",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 2,
+ "history": []
+}
