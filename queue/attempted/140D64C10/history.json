@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:33:57Z",
+  "released": "2026-12-22 05:37:56Z",
+  "reason": "35 bytes, all one register swap: the original has this in rbx and the control block in rdi, ours the other way round, as in 0x141504290 (NOTES.md)",
+  "compiles": 16,
+  "distance": 35,
+  "last_problem": "??_GObject_140D64C10@@QEAAPEAXI@Z: 35 byte(s) differ, first at +0x1: ours 57 48 83 ec 20 f6 81 a0 / original 53 48 83 ec 20 f6 81 a0",
+  "best": true
+ }
+]
