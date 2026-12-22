@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:19:45Z",
+  "released": "2026-12-22 12:27:37Z",
+  "reason": "Logic in best.cpp (same size): copies of the two 16-byte vectors (give the vector type constructors, or /GS adds a cookie), entry = table[min] with 'count-1 < idx ? count-1 : idx', the parts chosen by flag bits 0/1/2, the entry's double in the obj param's home slot, 0x140FE4F40 only when a part is set, then 0x140FE5320(&a, flags, obj). Left: callee-saved permutation (original obj=rsi, flags=rdi, bit2=rbx; ours obj=rbx, flags=rsi, bit2=rdi), and the original loads both the table and its count before testing either.",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_0000000140FE56B0: ours is 293 bytes, the original is 294",
+  "best": true
+ }
+]
