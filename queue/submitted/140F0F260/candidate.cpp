@@ -35,11 +35,10 @@ public:
 // 0x0000000140F0F260
 Owner_140F0F260* sub_0000000140F0F260(Owner_140F0F260* pOwner, Pair_140F0F260* pPair)
 {
-    if (pPair->pFirst || pPair->pSecond)
-    {
-        Owner_140F0F260* pSelf = pOwner;
-        SpinGuard_140F0F260 guard(pSelf->aLock);
-        pSelf->Apply(pPair);
-    }
+    if (!pPair->pFirst && !pPair->pSecond)
+        return pOwner;
+    Owner_140F0F260* pSelf = pOwner;
+    SpinGuard_140F0F260 guard(pSelf->aLock);
+    pSelf->Apply(pPair);
     return pOwner;
 }

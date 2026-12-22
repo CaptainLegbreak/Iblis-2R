@@ -25,5 +25,6 @@ struct D2Vector4Strc
 // 0x0000000140F32A20
 D2Vector4Strc D2Vector4Strc::MultiplyAdd(const D2Vector4Strc& tScale, const D2Vector4Strc& tOffset) const
 {
-    return *this * tScale + tOffset;
+    D2Vector4Strc vThis = *this;
+    return vThis * tScale + tOffset;
 }

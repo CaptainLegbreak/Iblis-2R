@@ -1,3 +1,4 @@
+// iblis: std:c++17
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417C5B40[];   // 0x00000001417C5B40
 
@@ -17,12 +18,12 @@ struct IErased_140C7BD90
     virtual void CloneInto(void* pWhere) const;
 };
 
-struct IAllocator_140BB4BD0
+struct IAllocator_415AEB00
 {
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-IAllocator_140BB4BD0* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Erased_140C7BD90
 {
@@ -30,6 +31,7 @@ struct Erased_140C7BD90
     char aBuffer[0x28 - 0x08];
 };
 void sub_000000014005F1C0(Erased_140C7BD90* pValue);   // 0x000000014005F1C0
+// iblis: differs called here on this unit\'s own type for the same tagged pointer
 
 __forceinline IErased_140C7BD90* GetErased_140C7BD90(Erased_140C7BD90* pValue)
 {

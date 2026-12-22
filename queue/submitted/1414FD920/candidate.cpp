@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include <atomic>
 struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK*);
