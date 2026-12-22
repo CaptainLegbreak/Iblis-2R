@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:55:09Z",
+  "released": "2026-12-22 07:58:35Z",
+  "reason": "Stats::Add(uint64 n): ++count; sum += n; count==1 ? min=max=n : (min = min(n,min), max = max(n,max)); mean = (double)sum/count; ++histogram[n ? (uint64)log2((double)n) : 0] (std::map operator[] 1414F1420); return *this. Min/max must return by value (by-reference std::min spills). Left: the original pushes rdi and never uses it (saved-but-unused register), and keeps the min store inside the count==1 branch with max joined after (ours folds both).",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "Stats_1414F12F0::sub_00000001414F12F0: ours is 282 bytes, the original is 290",
+  "best": true
+ }
+]
