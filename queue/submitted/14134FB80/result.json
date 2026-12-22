@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014134FB80",
+ "target": "sub_000000014134FB80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeString_14134FB80"
+ ],
+ "functions_verified": [
+  "0x000000014134FB80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "387441de02dda12821add8cb28ae4ce18744e98e3d3b427e764b8a7d3cd291c1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:59:42",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}

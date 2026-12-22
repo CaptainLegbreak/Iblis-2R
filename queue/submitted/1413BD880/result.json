@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413BD880",
+ "target": "sub_00000001413BD880",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413BD880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "59c48d84834199e2b212222915fb06969bb73f8cbe902138163d55c83a72f2b6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:59:36",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:09:51",
+   "released": "2026-12-13 00:12:42",
+   "reason": "Open: the original reloads the dword at +0x30 and tests bit 7 with shr/test after clearing +0x38..+0x54 (xorps+movups, then rax stores); ours folds to test byte 0x80. Tried plain shift, a bitfield union and a struct copy",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "Parser_00000001413BD880::Reset: ours ends after 65 bytes, but the original continues (next byte 30)"
+  }
+ ]
+}

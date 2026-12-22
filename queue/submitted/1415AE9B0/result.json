@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415AE9B0",
+ "target": "sub_00000001415AE9B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeBuffer"
+ ],
+ "functions_verified": [
+  "0x00000001415AE9B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "48af62f9df76b077e16e0fdd19a71d32c048674656ba0f3d4d968c81c100f9ad",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:59:38",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 02:02:57",
+   "released": "2026-12-14 02:03:32",
+   "reason": "Microsoft runtime range (0x14154xxxx-0x1415Axxxx), library code library_identity missed; not a game target",
+   "compiles": 1,
+   "distance": 1117,
+   "last_problem": "sub_00000001415AE9B0: ours is 3 bytes, the original is 120",
+   "best": true
+  }
+ ]
+}
