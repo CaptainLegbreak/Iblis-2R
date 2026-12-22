@@ -1,5 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-17 08:20:33
-
-Six scratch probes. Best actual member return311/native308 is not3 differing bytes. It recovers native parentRSI/nodeLengthRBP and hiddenRDX result ABI but retains MOVRCX,RSI before result write; all three nonvolatile save homes also+8 and min source roles/CMOV directions differ. Physical out-pointer source321, scoped cached Slice304 with extra16B stack object, scalar cache304 without it, constref min301, real member return311, std::pair/std::min311 inert. Best real member-return source retained, private7C4040-member311.cpp packet. Canonical predecessor declaration retained, no unverified private clobber model. No invented padding/unused formals/qualifiers. Original tree vendor identity remains unknown; generic RB-tree shape not sufficient provenance.
-Actual scratch compiles: 6. Original-image guarded runner/pinned compiler; checksum88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; missing/recovered pages fail closed. No exact.

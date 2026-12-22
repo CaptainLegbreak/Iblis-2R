@@ -1,3 +1,5 @@
+#include <new>
+
 struct Object_1401EF030
 {
     const void* pVtbl;           // 0x000
@@ -6,27 +8,44 @@ struct Object_1401EF030
     bool b1BC;                   // 0x1BC
 };
 extern const char g_00000001417210C0[];   // 0x00000001417210C0
-// An optional int (std::optional layout): the value, then the engaged flag.
+// An optional value: raw storage for the value, then the engaged flag. The value is constructed in place, so assigning a
+// plain value goes through a temporary whose slot stays reserved in the frame.
 struct OptionalInt_1401EF030
 {
-    int nValue;     // 0x00
-    bool bHas;      // 0x04
+    alignas(int) char aValue[sizeof(int)];     // 0x00
+    bool bHasValue;                            // 0x04
 
-    void Assign(int n)
+    int& Get() { return *reinterpret_cast<int*>(aValue); }
+    const int& Get() const { return *reinterpret_cast<const int*>(aValue); }
+
+    OptionalInt_1401EF030(int nValue)
     {
-        if (bHas)
+        new (&Get()) int(nValue);
+        bHasValue = true;
+    }
+
+    OptionalInt_1401EF030& operator=(const OptionalInt_1401EF030& tOther)
+    {
+        if (tOther.bHasValue)
         {
-            nValue = n;
+            if (bHasValue)
+                Get() = tOther.Get();
+            else
+            {
+                new (&Get()) int(tOther.Get());
+                bHasValue = true;
+            }
         }
         else
-        {
-            nValue = n;
-            bHas = true;
-        }
+            bHasValue = false;
+        return *this;
     }
 };
 extern OptionalInt_1401EF030 g_0000000141E14C38;   // 0x0000000141E14C38
-void sub_000000014066E3D0(Object_1401EF030* pThis);   // 0x000000014066E3D0
+struct Widget_14066E3D0
+{
+    ~Widget_14066E3D0();   // 0x000000014066E3D0
+};
 void sub_000000014005F410(void*, int);   // 0x000000014005F410
 // iblis: differs the other declaration takes no parameters; this call passes its arguments in registers
 struct IAllocator_00000001415B6610
@@ -48,9 +67,9 @@ Object_1401EF030* sub_00000001401EF030(Object_1401EF030* pThis, unsigned int nFl
     pThis->pVtbl = g_00000001417210C0;
     if (pThis->n1B8 != -1 && pThis->b1BC)
     {
-        g_0000000141E14C38.Assign(pThis->n1B8);
+        g_0000000141E14C38 = pThis->n1B8;
     }
-    sub_000000014066E3D0(pThis);
+    reinterpret_cast<Widget_14066E3D0*>(pThis)->~Widget_14066E3D0();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
