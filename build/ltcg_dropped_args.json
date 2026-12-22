@@ -2820,6 +2820,105 @@
    "sites": 1,
    "manual": true,
    "evidence": "verifier check 2026-12-22: the only call site leaves rcx as the arithmetic before it left it; verified as a member function, so arg 0 is this, and the body writes rcx before reading it on both paths; user's standing yes"
+  },
+  "0x0000000140CD94E0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; the only call site does not set it; no tail calls or address-taken uses"
+  },
+  "0x000000014030A120": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; none of the 2 call sites sets it; no tail calls or address-taken uses"
+  },
+  "0x0000000141141520": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads r8 on no path before writing it, calls and tail calls followed; none of the 2 call sites sets it; no tail calls or address-taken uses"
+  },
+  "0x00000001408E80D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; the only call site does not set it; no tail calls or address-taken uses"
+  },
+  "0x0000000140473240": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; none of the 4 call sites sets it; no tail calls or address-taken uses"
+  },
+  "0x00000001404E3DE0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; none of the 2 call sites sets it; no tail calls or address-taken uses"
+  },
+  "0x00000001402C95D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; the only call site does not set it; no tail calls or address-taken uses"
+  },
+  "0x00000001408E82C0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; none of the 2 call sites sets it; no tail calls or address-taken uses"
+  },
+  "0x00000001408E8320": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; none of the 2 call sites sets it; no tail calls or address-taken uses"
+  },
+  "0x00000001414E9FC0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rdx on no path before writing it, calls and tail calls followed; the only call site does not set it; no tail calls or address-taken uses"
+  },
+  "0x0000000140A01810": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; none of the 2 call sites sets it; no tail calls or address-taken uses"
   }
  }
 }
