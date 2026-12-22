@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:41:47Z",
+  "released": "2026-12-22 07:49:28Z",
+  "reason": "Cached setting lookup of 'ShareGameDataOptIn' (the literal is g_14171F610[19]; length via the 'N-1 or 0' template): table 140C03B10, temp key String (14005CDA0), hash 140064860, bucket find 140069FB0 (as in 1406657F0), free key, return entry+0x30; on a miss ask Manager+0x5087B8 vtbl+0x30 and insert {name,value} with 140C03DB0, returning the new entry's +0x30. Logic matches; the frame does not: original sub rsp,0x60 with the insert's out pointer in the same slot as the key string (rsp+0x30) and the pair at rsp+0x20; ours keeps them apart (0x70). Tried scoped blocks, a temporary key passed to an inline Find, and a by-value insert result.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_0000000140C03BA0: ours is 280 bytes, the original is 278",
+  "best": true
+ }
+]
