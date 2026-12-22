@@ -4,5 +4,11 @@
   "contributor": "claude-cloud-l2",
   "time": "2026-12-21 23:54:50Z",
   "reason": "runtime library code, not game code: body is byte-identical to libcpmt xfdint.obj _FDint (float integer-part helper); it is on lane 2's list of runtime copies the identity tool missed. Do not match"
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 01:55:34Z",
+  "reason": "looks like MSVC runtime floating-point code in the 0x14159xxxx runtime range"
  }
 ]
