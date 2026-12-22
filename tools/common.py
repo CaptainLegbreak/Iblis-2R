@@ -268,7 +268,12 @@ class Image:
         i = self._pstarts.index(rva) + 1
         while i < len(self._pstarts):
             e = self._pdata[self._pstarts[i]]
-            if self.chain_parent(e[2]) not in members:
+            # an entry can continue one that comes later (the linker folds equal unwind infos): follow it to the root
+            parent, seen = self.chain_parent(e[2]), set()
+            while parent not in members and parent in self._pdata and parent not in seen:
+                seen.add(parent)
+                parent = self.chain_parent(self._pdata[parent][2])
+            if parent not in members:
                 break
             out.append(e)
             members.add(e[0])
