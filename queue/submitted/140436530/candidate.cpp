@@ -55,7 +55,7 @@ struct D2BitBufferStrc
 struct Owner_14030DF30;
 struct Unit_14030DF30;
 void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
-void sub_0000000140365F90(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, uint16_t nNpcId, int nStartIndex);   // 0x0000000140365F90
+void QUESTS_InitScrollTextChain(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, uint16_t nNpcId, int nStartIndex);   // 0x0000000140365F90
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -78,7 +78,14 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(Game* pGame, int nQuestId)
 
 inline int UNITS_GetClassId(D2UnitStrc* pUnit)
 {
-    return !pUnit ? -1 : pUnit->dwClassId;
+    if (!pUnit)
+    {
+        return -1;
+    }
+    else
+    {
+        return pUnit->dwClassId;
+    }
 }
 
 // 0x0000000140436530
@@ -94,7 +101,7 @@ void sub_0000000140436530(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     if (!QUESTRECORD_GetQuestState(pQuestFlags, 27, 0) && !QUESTRECORD_GetQuestState(pQuestFlags, 27, 1)
         && !QUESTRECORD_GetQuestState(pQuestFlags, 27, 13))
     {
-        sub_0000000140365F90(pQuestData, pQuestArg->pTextControl, nNpcId, 0);
+        QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 0);
         return;
     }
 
@@ -102,5 +109,5 @@ void sub_0000000140436530(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     if (pQuest && pQuest->b34)
         return;
 
-    sub_0000000140365F90(pQuestData, pQuestArg->pTextControl, nNpcId, 1);
+    QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, 1);
 }
