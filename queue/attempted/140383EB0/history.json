@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:06:27Z",
+  "released": "2026-12-22 12:16:09Z",
+  "reason": "Close (best.cpp, same layout, tail and branches match; written in the style of the verified 0x1403E44E0 with Used/Flags/Dead inlines and the check flag). Left: callee-saved permutation (original game=rdi, skill=rbp, skill flags=rsi; ours game=rbp, skill=rsi, flags=rdi) and the skills container goes through rax in the original (frame sum then in eax), ours reuses rsi and puts the frame sum in ecx. Tried value locals, compound assigns, and an explicit skills-container local.",
+  "compiles": 11,
+  "distance": 1009,
+  "last_problem": "sub_0000000140383EB0: ours is 295 bytes, the original is 285",
+  "best": true
+ }
+]
