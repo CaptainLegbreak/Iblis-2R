@@ -27,7 +27,7 @@ struct String_140035890
     unsigned long long bNotOwned : 1;
     char aInline[0x10];                     // 0x18
 
-    __forceinline String_140035890() { nSize = 0; pData = aInline; 
+    __forceinline String_140035890() { nSize = 0; pData = aInline;
         *(unsigned long long*)((char*)this + 0x10) = 0x800000000000000Full;
         aInline[0] = 0;
     }
@@ -104,7 +104,9 @@ struct Client_140C55AE0
 
 struct Command_140C408A0;
 struct String_140C408A0;
-bool sub_0000000140C81110(Command_140C408A0* pCommand, String_140C408A0* pName, String_140C408A0* pRest, int nUnused);   // 0x0000000140C81110
+struct Command_140C81110;
+struct String_140C81110;
+bool sub_0000000140C81110(Command_140C81110* pCommand, String_140C81110* pName, void* pRest, unsigned long long nUnused);   // 0x0000000140C81110
 
 // The friends command that takes only a player name: hands the found id to the friends service.
 // 0x0000000140C3FB10
@@ -112,6 +114,6 @@ void sub_0000000140C3FB10(Command_140C408A0* pCommand)
 {
     String_140035890 tName;
     String_140035890 tId;
-    if (sub_0000000140C81110(pCommand, (String_140C408A0*)&tName, (String_140C408A0*)&tId, 0))
+    if (sub_0000000140C81110((Command_140C81110*)pCommand, (String_140C81110*)&tName, &tId, 0))
         Client_140C55AE0::Get()->Send(tId);
 }

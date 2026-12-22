@@ -49,15 +49,15 @@ struct RefCount_14090FB40
     }
 };
 
-struct Handle_14090FB40
+struct Handle_1401ADFB0
 {
     void* pObject;      // 0x00
     void* pControl;     // 0x08
-    Handle_14090FB40& operator=(const Handle_14090FB40& tOther);
+    Handle_1401ADFB0& operator=(const Handle_1401ADFB0& tOther);
 };
 
 // 0x00000001401ADFB0
-Handle_14090FB40& Handle_14090FB40::operator=(const Handle_14090FB40& tOther)
+Handle_1401ADFB0& Handle_1401ADFB0::operator=(const Handle_1401ADFB0& tOther)
 {
     RefCount_14090FB40* pRep = (RefCount_14090FB40*)tOther.pControl;
     void* pObj = tOther.pObject;

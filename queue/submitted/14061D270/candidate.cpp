@@ -6,7 +6,10 @@ struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 
 struct Owned_14062AD00;
-void sub_00000001406435A0();   // 0x00000001406435A0
+struct Resource_1406435A0
+{
+    void Release();   // 0x00000001406435A0
+};
 
 struct Array_14061D270
 {
@@ -61,7 +64,7 @@ struct OwnedPtr_14061D270
     ~OwnedPtr_14061D270()
     {
         if (p)
-            reinterpret_cast<void (*)(Owned_14062AD00*)>(sub_00000001406435A0)(p);
+            reinterpret_cast<Resource_1406435A0*>(p)->Release();
     }
 };
 
