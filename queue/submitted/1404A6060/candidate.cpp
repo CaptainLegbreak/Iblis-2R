@@ -19,6 +19,7 @@ struct Args_1404A6060
     Event_1404A6060* pEvent;                // 0x00
 };
 void sub_0000000140441530(Game* pGame, Unit* pUnit, Event_1404A6060* pEvent, int nFrame);   // 0x0000000140441530
+// iblis: differs this unit declares it on its own view of the same types
 
 // Clears state 12 from a player, monster or missile that has it, runs 0x140441530 and starts the unit's frame update.
 // 0x00000001404A6060
