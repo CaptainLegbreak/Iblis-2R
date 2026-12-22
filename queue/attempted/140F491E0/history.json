@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:38:59Z",
+  "released": "2026-12-22 20:05:32Z",
+  "reason": "23 of 421 bytes, one register swap in the inlined entries copy: ours has &tOther in rcx and the destination in rax, the original the reverse; all else equal. The loop keeps its counter (inc edi; cmp edi,ebp) only when the count is read through a reference and a barrier precedes the copy; pDest + i with an explicit null test gives the test rcx,rcx inside the loop. Tried: every order of the three reads, references on each, five loop shapes, float/int entries, operator= returning a reference, 25 minutes of rewrites.",
+  "compiles": 13,
+  "distance": 23,
+  "last_problem": "sub_0000000140F491E0: 23 byte(s) differ, first at +0x102: ours 4e 20 4c 8d 76 30 49 3b / original 46 20 4c 8d 76 30 49 3b",
+  "best": true
+ }
+]
