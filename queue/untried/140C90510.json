@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:46:44Z",
   "reason": "large; not started this session"
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:50:44Z",
+  "reason": "Ring-buffer advance like 140C8EAA0/140C8D470 (see 140C8D470's notes) with another element message (0x40 bytes for 140C8F380); port from 140C8D470's best source."
  }
 ]
