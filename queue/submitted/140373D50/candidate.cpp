@@ -19,13 +19,11 @@ void sub_000000014032C4B0(void* pLevel, void* pRoom, Point_140373D50* pPoint);  
 // 0x0000000140373D50
 int sub_0000000140373D50(void* pLevel, void* pRoom, Rect_140373D50* pRect)
 {
-    int nWidth = pRect->nWidth;
-    if (nWidth > 12)
-        nWidth = 12;
+    int nRectWidth = pRect->nWidth;
+    int nWidth = nRectWidth > 12 ? 12 : nRectWidth;
     unsigned int nEndX = pRect->nX + nWidth;
-    int nHeight = pRect->nHeight;
-    if (nHeight > 12)
-        nHeight = 12;
+    int nRectHeight = pRect->nHeight;
+    int nHeight = nRectHeight > 12 ? 12 : nRectHeight;
     unsigned int nEndY = pRect->nY + nHeight;
     int nCount = 0;
     for (unsigned int nX = pRect->nX + 1; nX < nEndX; nX += 2)

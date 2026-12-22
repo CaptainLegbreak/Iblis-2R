@@ -38,9 +38,10 @@ struct ClosableRef_141350B30
 
     void Close()
     {
-        if (pObject)
-            pObject->Close();
-        sub_00000001404D4910((SharedPtr_1404D4910*)this);
+        ClosableRef_141350B30* const& pThis = this;   // non-original: keeps the member's address in a register
+        if (pThis->pObject)
+            pThis->pObject->Close();
+        sub_00000001404D4910((SharedPtr_1404D4910*)pThis);
     }
 };
 
