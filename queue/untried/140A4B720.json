@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 11:40:40Z",
   "reason": "only ran contrib/asmclimb.py on the best source; no match"
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "time": "2026-12-22 22:15:26Z",
+  "reason": "waits for the body of 0x140A36900; then port 0x140A4CA40"
  }
 ]

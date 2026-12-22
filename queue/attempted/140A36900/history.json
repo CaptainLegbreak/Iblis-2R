@@ -8,5 +8,15 @@
   "compiles": 9,
   "distance": null,
   "last_problem": "sub_0000000140A36900+0xe: __ImageBase resolves to 0x12bb0f65a"
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-22 22:00:32Z",
+  "released": "2026-12-22 22:15:26Z",
+  "reason": "registers only: the operand pointer in r8 and the count in rdx, see NOTES.md; 0x140A36970 is the solved twin",
+  "compiles": 417,
+  "distance": null,
+  "last_problem": "sub_0000000140A36900+0xe: __ImageBase resolves to 0x12bb0f65a. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]
