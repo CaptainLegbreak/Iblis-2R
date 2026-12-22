@@ -1,3 +1,4 @@
+// Source by chat 2r-lanes0406-esk (esk), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 #include "D2Assert.h"
 // 0x00000001405D3390  Source/D2Game/Ai/AiPet.cpp
 // D2R-only (pet AI). Picks one of the pet's candidate actions (0x28 bytes each) and runs it through 0x1405D41B0:

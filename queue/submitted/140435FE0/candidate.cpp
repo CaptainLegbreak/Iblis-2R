@@ -1,3 +1,4 @@
+// Source by chat 2r-l5q3 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // Quest event: when the quest is past its intro, the target drops a unique item (quality 7) with the 'hfh ' drop
 // code, and the quest counts the drop.
 #include "D2Assert.h"

@@ -1,3 +1,4 @@
+// Source by chat 2r-lanes0709-esk (esk), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 #include "D2Assert.h"
 struct Pet {int unknown,id,x,y,z;char pad14[4];Pet* next;};
 struct Record_140362190 {Pet* first;char tail[24];};
