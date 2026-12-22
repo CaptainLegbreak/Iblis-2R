@@ -28,7 +28,11 @@ struct sub_00000001408FDE80_Object
 };
 
 void sub_00000001408FBE50(sub_00000001408FDE80_Owner* pOwner, sub_00000001408FDE80_Slot* pSlot, bool bFlag);   // 0x00000001408FBE50
-void sub_00000001408FBEF0(sub_00000001408FDE80_Owner* pOwner, sub_00000001408FDE80_Slot* pSlot);   // 0x00000001408FBEF0
+// iblis: differs this unit's own view of the types; same registers and sizes
+struct Manager_1408FBEF0
+{
+    void Unregister(sub_00000001408FDE80_Slot* pSlot);   // 0x00000001408FBEF0
+};
 void sub_00000001408FBC50(sub_00000001408FDE80_Owner* pOwner);   // 0x00000001408FBC50
 
 inline sub_00000001408FDE80_Handle::~sub_00000001408FDE80_Handle()
@@ -40,10 +44,13 @@ inline sub_00000001408FDE80_Handle::~sub_00000001408FDE80_Handle()
 bool sub_00000001408FDE80(sub_00000001408FDE80_Object* pObject)
 {
     sub_00000001408FDE80_Handle tHandle = pObject->tHandle;
-    sub_00000001408FDE80_Slot* pSlot = tHandle.GetSlot();
-    sub_00000001408FBE50(tHandle.pOwner, pSlot, true);
-    pSlot->Finish((char*)pSlot + 0x138);
-    sub_00000001408FBEF0(tHandle.pOwner, pSlot);
-    _InterlockedOr((long volatile*)((char*)tHandle.pOwner + 0x3328), 1 << tHandle.nIndex);
-    return true;
+    return [&]() -> bool
+    {
+        sub_00000001408FDE80_Slot* pSlot = tHandle.GetSlot();
+        sub_00000001408FBE50(tHandle.pOwner, pSlot, true);
+        pSlot->Finish((char*)pSlot + 0x138);
+        ((Manager_1408FBEF0*)(tHandle.pOwner))->Unregister(pSlot);
+        _InterlockedOr((long volatile*)((char*)tHandle.pOwner + 0x3328), 1 << tHandle.nIndex);
+        return true;
+    }();
 }
