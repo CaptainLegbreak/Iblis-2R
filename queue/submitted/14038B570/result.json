@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014038B570",
+ "target": "sub_000000014038B570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAiControl, GetMapAi, MoveMapAi, GetQuest, GetUnitId"
+ ],
+ "functions_verified": [
+  "0x000000014038B570"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xb5",
+   "callee": "0x000000014036BC40",
+   "name": "",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 1",
+   "bytes": "c744242001000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8f36d501574e5688c4ec54687f481c065bebd61e9676b6e463b16c5bd0b893a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:42:24",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": []
+}
