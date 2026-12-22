@@ -1,5 +1,3 @@
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 // Turns a setting on or off for the current entry: on adds its number to the set of its kind (after checking the table
 // allows it there), off removes it.
 struct IAllocator_415AEB00
@@ -113,7 +111,8 @@ static __forceinline Record_140D25C70* GetRecord(int nId)
 }
 static __forceinline void Erase(HashSet_1401405B0* pSet, unsigned char nKey)
 {
-    _ReadWriteBarrier();
+    // non-original, no code: an empty loop; that the function has one more loop changes how the optimizer goes round
+    for (int nOnce = 1; nOnce; --nOnce) {}
     if (!pSet->ppBuckets)
         return;
     Node_1401405B0** ppSlot = &pSet->ppBuckets[Hash_1401405B0(nKey) & (pSet->nBucketCount - 1)];
