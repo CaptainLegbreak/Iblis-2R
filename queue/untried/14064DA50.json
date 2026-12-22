@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 07:26:13Z",
+  "reason": "rbp saved and restored but never used (LTCG register save), plus shrink-wrapped saves after the early return; known blocker"
+ }
+]
