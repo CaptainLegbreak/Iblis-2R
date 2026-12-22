@@ -1,12 +1,5 @@
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+struct Object_0000000140933190;
+void sub_0000000140933190(void* pContext, Object_0000000140933190* pObject);   // 0x0000000140933190
 
 struct RBNode_140820CD0
 {
@@ -16,8 +9,6 @@ struct RBNode_140820CD0
     char nColor;                    // 0x18 (0 red, 1 black)
 };
 void sub_0000000140820CD0(RBNode_140820CD0** ppRoot, RBNode_140820CD0* pNode, RBNode_140820CD0* pParent);   // 0x0000000140820CD0
-struct RBTree_1409C1010;
-void sub_0000000140933190(RBTree_1409C1010* pTree, RBNode_140820CD0* pNode);   // 0x0000000140933190
 
 struct RBTree_1409C1010
 {
@@ -42,7 +33,7 @@ static inline RBNode_140820CD0* Maximum_1409C1010(RBNode_140820CD0* pNode)
     return pNode;
 }
 
-// Unlinks pNode from the red-black tree (rebalancing when a black node leaves), hands it to the tree to free and returns the node that
+// Unlinks pNode from the red-black tree (rebalancing when a black node leaves), frees it and returns the node that
 // followed it in order.
 // 0x00000001409C1010
 RBNode_140820CD0* sub_00000001409C1010(RBTree_1409C1010* pTree, RBNode_140820CD0* pZ)
@@ -125,7 +116,7 @@ RBNode_140820CD0* sub_00000001409C1010(RBTree_1409C1010* pTree, RBNode_140820CD0
     }
     if (pZ->nColor == 1)
         sub_0000000140820CD0(&pTree->pRoot, pX, pXParent);
-    sub_0000000140933190(pTree, pZ);
+    sub_0000000140933190(nullptr, reinterpret_cast<Object_0000000140933190*>(pZ));
     --pTree->nCount;
     return pNext;
 }
