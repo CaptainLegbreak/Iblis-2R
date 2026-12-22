@@ -1,6 +1,5 @@
 #include "D2Assert.h"
 #include <algorithm>
-#include <algorithm>
 
 struct D2SkillsTxt
 {
@@ -19,7 +18,7 @@ struct D2SkillStrc
 struct D2SkillListStrc
 {
     char pad00[0x18];
-    D2SkillStrc* pRightSkill;               // 0x18
+    D2SkillStrc* pUsedSkill;               // 0x18
 };
 
 struct D2MonsterDataStrc
@@ -34,9 +33,9 @@ struct Unit
     char pad04[0x10 - 0x04];
     D2MonsterDataStrc* pMonsterData;        // 0x10
     char pad18[0x100 - 0x18];
-    D2SkillListStrc* pSkills;               // 0x100
+    D2SkillListStrc* pPath;                 // 0x100
     char pad108[0x124 - 0x108];
-    unsigned int dwFlagEx;                  // 0x124
+    unsigned int flags;                     // 0x124
     char pad128[0x1BD - 0x128];
     unsigned char tableIndex;               // 0x1BD
 };
@@ -56,11 +55,11 @@ struct D2DataTablesSlotStrc
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 extern int g_PlayerIndex;                       // 0x0000000141EBE5EC
 
-Unit* sub_0000000140073B10(int nId);
-Unit* sub_000000014006DD30(int nUnitId, int nUnitType);
-int sub_0000000140292180(Unit* pUnit, D2SkillStrc* pSkill, bool bOther);
+Unit* sub_0000000140073B10(int nId);   // 0x0000000140073B10
+Unit* sub_000000014006DD30(int nUnitId, int nUnitType);   // 0x000000014006DD30
+int sub_0000000140292180(Unit* pUnit, D2SkillStrc* pSkill, bool bOther);   // 0x0000000140292180
 // iblis: differs registry prototype takes (Game_140291B00*, Entry_140291B00*, int); the call passes a unit, its skill and a byte flag
-int sub_00000001401BA2A0(Unit* pUnit, int nSkillId, int nSkillLevel, int nArg3, bool bArg4);
+int sub_00000001401BA2A0(Unit* pUnit, int nSkillId, int nSkillLevel, int nArg3, bool bArg4);   // 0x00000001401BA2A0
 
 inline Unit* GetOwner(Unit* pUnit)
 {
@@ -74,25 +73,27 @@ int sub_00000001401BA680(Unit* pUnit)
 {
     D2_ASSERT(pUnit);
 
-    if (!pUnit->pSkills)
+    if (!pUnit->pPath)
         return 0;
 
-    D2SkillStrc* pSkill = pUnit->pSkills->pRightSkill;
+    D2SkillStrc* pSkill = pUnit->pPath->pUsedSkill;
     if (!pSkill)
         return 0;
 
     int nSkillId = pSkill->pSkillsTxt->nSkillId;
     Unit* pPlayer = sub_0000000140073B10(g_PlayerIndex);
 
-    bool bOther = pUnit != pPlayer && (!(pUnit->dwFlagEx & 0x200) || GetOwner(pUnit) != pPlayer);
+    bool bOther = pUnit != pPlayer && (!(pUnit->flags & 0x200) || GetOwner(pUnit) != pPlayer);
 
     int nLevel = pSkill->nSkillLevel;
     if (pSkill->nOwnerGUID == -1)
         nLevel += sub_0000000140292180(pUnit, pSkill, bOther);
 
     D2_ASSERT(pUnit->tableIndex >= 1 && pUnit->tableIndex <= 3);
-    const int& nMax = *g_aDataTables[pUnit->tableIndex].pDataTables->pLimit_1500;
-    int nResult = std::max(nLevel, 0);
-    nResult = std::min(nResult, nMax);
+    int* pLimit = g_aDataTables[pUnit->tableIndex].pDataTables->pLimit_1500;
+    int nResult = nLevel > 0 ? nLevel : 0;
+    if (nResult >= *pLimit)
+        nResult = *(const volatile int*)pLimit;
+
     return sub_00000001401BA2A0(pUnit, nSkillId, nResult, 0, true);
 }
