@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014062B410",
+ "target": "Table_14062B410::sub_000000014062B410",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, Pools::Allocate, std::H$03::?$_Atomic_integral::fetch_add, Shared_000000014063F490::IsReady, RefPtr::RefPtr, RefPtr::RefPtr, RefPtr::RefPtr, RefPtr::~RefPtr, Lookup_1406395C0::~Lookup_1406395C0, Lambda_14062B410::Lambda_14062B410, Lambda_14062B410::Lambda_14062B410, Lambda_14062B410::Lambda_14062B410, Lambda_14062B410::~Lambda_14062B410, move, Holder_14062B410::Holder_14062B410, move, Storage_14062B410::Storage_14062B410, Storage_14062B410::Set, Job_14062B410::Job_14062B410, Job_14062B410::Set, JobPointer::JobPointer, JobPointer::~JobPointer, Submit, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014062B410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "62e28be9a332869c1007b42e43e7e9357246469250b03ef59844ddbe1cad27ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:46:51",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:19:52Z",
+   "released": "2026-12-22 04:29:23Z",
+   "reason": "looks up {RefPtr<Unit>, bool} via 1406395C0 (open); unless unit state(+0xC8)==4 or the flag is set, schedules a job (140574160 template: pooled Job with g_141717C38, 16-bit refs, inline holder g_14173C658 capturing the unit ref) on pools->pQueue priority 0, then returns a copy of the ref. Ref release is 140642DF0 (open). Not attempted: the two increfs before the job allocation and the single release need the exact lambda/by-value-param shape, and both lookups are open",
+   "compiles": 1,
+   "distance": 1393,
+   "last_problem": "sub_000000014062B410: ours is 3 bytes, the original is 396",
+   "best": true
+  }
+ ]
+}
