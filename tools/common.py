@@ -3,7 +3,7 @@
 Your settings live in ~/.iblis-2r.json (written by setup.py):
   {"image": ".../d2r95032.pe", "cl": ".../cl.exe", "runner": "native" | "wine", "name": "yourname"}
 """
-import hashlib, json, os, random, re, shutil, string, struct, subprocess, sys, time
+import tempfile, hashlib, json, os, random, re, shutil, string, struct, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, 'build', 'config.json')))
@@ -710,8 +710,15 @@ def compile_unit(src, out_obj, extra=()):
     inc_dirs += s.get('include', [])
     if inc_dirs:
         env['INCLUDE'] = ';'.join(inc_dirs)
-    r = subprocess.run(cmd, cwd=srcdir, env=env, capture_output=True, text=True, errors='replace')
-    out = (r.stdout + r.stderr).strip()
+    if not wine:
+        r = subprocess.run(cmd, cwd=srcdir, env=env, capture_output=True, text=True, errors='replace')
+        return r.returncode == 0 and os.path.exists(out_obj), (r.stdout + r.stderr).strip()
+    # a file, not a pipe: the first compile starts wine's services, which inherit the pipe and keep it open for as long
+    # as any other compile keeps them alive, and the reader would wait for them
+    with tempfile.TemporaryFile() as f:
+        r = subprocess.run(cmd, cwd=srcdir, env=env, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+        f.seek(0)
+        out = f.read().decode(errors='replace').strip()
     return r.returncode == 0 and os.path.exists(out_obj), out
 
 
