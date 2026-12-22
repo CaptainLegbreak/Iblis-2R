@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 04:27:42Z",
+  "reason": "same blocker as 0x14003D480 (local static folds); see its NOTES"
+ }
+]
