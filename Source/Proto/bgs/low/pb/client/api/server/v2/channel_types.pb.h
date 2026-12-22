@@ -643,7 +643,7 @@ class ActiveChannelDescription : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();
+  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140C60B30
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -652,7 +652,7 @@ class ActiveChannelDescription : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 2;
   inline const ::bgs::protocol::channel::v2::ChannelId& channel_id() const;
-  inline ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();
+  inline ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x00000001411036F0
   inline ::bgs::protocol::channel::v2::ChannelId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::channel::v2::ChannelId* channel_id);
 
@@ -1327,12 +1327,14 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& ActiveChannelDescr
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ActiveChannelDescription.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C60B30
 inline ::bgs::protocol::channel::v2::UniqueChannelType* ActiveChannelDescription::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.ActiveChannelDescription.type)
   return type_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::UniqueChannelType* ActiveChannelDescription::release_type() {
   clear_has_type();
   ::bgs::protocol::channel::v2::UniqueChannelType* temp = type_;
@@ -1368,12 +1370,14 @@ inline const ::bgs::protocol::channel::v2::ChannelId& ActiveChannelDescription::
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ActiveChannelDescription.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001411036F0
 inline ::bgs::protocol::channel::v2::ChannelId* ActiveChannelDescription::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.ActiveChannelDescription.channel_id)
   return channel_id_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::ChannelId* ActiveChannelDescription::release_channel_id() {
   clear_has_channel_id();
   ::bgs::protocol::channel::v2::ChannelId* temp = channel_id_;

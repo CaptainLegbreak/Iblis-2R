@@ -89,6 +89,14 @@ void* operator new(size_t nSize) noexcept(false)
     return GetAllocator()->Allocate(nSize, 16);
 }
 
+// delete [], inlined where a repeated field frees its elements' array
+void operator delete[](void* pMemory) noexcept
+{
+    IAllocator* pAllocator = GetAllocator();
+    if (pMemory)
+        pAllocator->Free(pMemory);
+}
+
 #ifndef IBLIS_CTOR
 #define IBLIS_CTOR
 #endif
@@ -243,6 +251,13 @@ inline string* NewString() {
 u=u.replace(a,'IBLIS_EMPTY_STRING const string* empty_string_;').replace('namespace google {','#ifdef IBLIS_CONST\n#define IBLIS_DEFAULT(T) extern T* const\n#else\n#define IBLIS_DEFAULT(T) static T*\n#endif\n#ifdef IBLIS_LOCAL\n#define IBLIS_EMPTY_STRING static\n#else\n#define IBLIS_EMPTY_STRING extern\n#endif\nnamespace google {',1)
 open(O+'generated_message_util.h','w').write(u)
 
+# pm/: pt/ with every accessor that makes a sub-message out of line, to read their addresses (pball.py profile mut)
+shutil.rmtree(B+'pm',1)
+for d,_,fs in os.walk(B+'pt'):
+    for f in fs:
+        p=os.path.join(d,f);q=B+'pm/'+os.path.relpath(p,B+'pt');os.makedirs(os.path.dirname(q),exist_ok=True);s=open(p).read()
+        if f.endswith('.pb.h'): s=re.sub(r'^inline (::[^\n]*\w+::mutable_\w+\(\) \{)$',r'__declspec(noinline) inline \1',s,flags=re.M)
+        open(q,'w').write(s)
 # x.ltcg.h: the message helpers retail kept out of line, per message type (addresses from pbharvest.py)
 S=json.load(open(B+'sym.json')) if os.path.exists(B+'sym.json') else {}
 H={'MessageSizeNoVirtual':'int WireFormatLite::MessageSizeNoVirtual< %s>(const %s& value);',
@@ -254,7 +269,7 @@ for k,v in S.items():
     if m and m.group(1) in H:
         t='::'+'::'.join([x for x in m.group(2).split('@') if x][::-1]);spec.append((t,m.group(1),v))
 json.dump(spec,open(B+'spec.json','w'))
-for t in ('pt','pl'):
+for t in ('pt','pl','pm'):
     for d,_,fs in os.walk(B+t):
         for f in fs:
             if not f.endswith('.pb.cc'): continue
@@ -267,8 +282,28 @@ for t in ('pt','pl'):
             s=s.replace('#include "google/protobuf/generated_ltcg.h"\n\n','#include "google/protobuf/generated_ltcg.h"\n#include "%s"\n'%(f[:-5]+'ltcg.h'),1);open(p,'w').write(s)
 
 s=open(O+'io/coded_stream.h').read()
-s,n=re.subn(r'(  bool ReadLittleEndian64Fallback\(uint64\* value\);)$',r'\1   // 0x0000000140A6C3F0',s,flags=re.M);print('LE64',n)
+s,n=re.subn(r'(  bool ReadLittleEndian64Fallback\(uint64\* value\);)$',r'\1   // 0x0000000140A6C3F0',s,flags=re.M);
+s=re.sub(r'(  bool ReadLittleEndian32Fallback\(uint32\* value\);)$',r'\1   // 0x0000000140753F60',s,flags=re.M)
 open(O+'io/coded_stream.h','w').write(s)
 p=O+'reflection_ops.h';s=open(p).read()
 s,n=re.subn(r'(  static void Merge\(const Message& from, Message\* to\);)',r'\1   // 0x0000000140A70290',s);assert n==1
+open(p,'w').write(s)
+
+p=O+'repeated_field.h';s=open(p).read()
+a='template <typename Element>\nRepeatedPtrField<Element>::~RepeatedPtrField() {';b='template <typename Element>\ninline void RepeatedPtrField<Element>::Clear() {'
+assert a in s and b in s
+s=s.replace(a,a.replace('\nRep','\nIBLIS_REPEATED_DTOR Rep')).replace(b,b.replace('\ninline','\nIBLIS_REPEATED_CLEAR'))
+s=s.replace('namespace google {','''// D2R: whether retail kept these two out of line differs from one element type to the next (generated_ltcg.h)
+#ifndef IBLIS_REPEATED_DTOR
+#define IBLIS_REPEATED_DTOR
+#endif
+#ifndef IBLIS_REPEATED_CLEAR
+#define IBLIS_REPEATED_CLEAR inline
+#endif
+
+namespace google {''',1)
+open(p,'w').write(s)
+
+p=O+'wire_format_lite.h';s=open(p).read()
+s,n=re.subn(r'(  static inline uint8\* Write(?:String|Bytes)ToArray\(\n[^;]*;)',r'\1   // 0x0000000140713C40',s);assert n==2,n
 open(p,'w').write(s)

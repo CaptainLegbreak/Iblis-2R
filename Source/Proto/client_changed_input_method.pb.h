@@ -231,7 +231,7 @@ class ChangedInputMethod : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();
+  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -240,7 +240,7 @@ class ChangedInputMethod : public ::google::protobuf::Message {
   inline void clear_input_method_usage();
   static const int kInputMethodUsageFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage& input_method_usage() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* mutable_input_method_usage();
+  inline ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* mutable_input_method_usage();   // 0x000000014068BB60
   inline ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* release_input_method_usage();
   inline void set_allocated_input_method_usage(::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* input_method_usage);
 
@@ -249,7 +249,7 @@ class ChangedInputMethod : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();
+  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001404E5770
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -535,12 +535,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& ChangedInputMethod
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140718AE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* ChangedInputMethod::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.user_data)
   return user_data_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* ChangedInputMethod::release_user_data() {
   clear_has_user_data();
   ::Blizzard::Telemetry::Fenway::Client::UserData* temp = user_data_;
@@ -576,12 +578,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMeth
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.input_method_usage)
   return input_method_usage_ != NULL ? *input_method_usage_ : *default_instance_->input_method_usage_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014068BB60
 inline ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* ChangedInputMethod::mutable_input_method_usage() {
   set_has_input_method_usage();
   if (input_method_usage_ == NULL) input_method_usage_ = new ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.input_method_usage)
   return input_method_usage_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* ChangedInputMethod::release_input_method_usage() {
   clear_has_input_method_usage();
   ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* temp = input_method_usage_;
@@ -617,12 +621,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& ChangedInputMet
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001404E5770
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* ChangedInputMethod::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.game_context)
   return game_context_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* ChangedInputMethod::release_game_context() {
   clear_has_game_context();
   ::Blizzard::Telemetry::Fenway::Client::GameContext* temp = game_context_;

@@ -1094,7 +1094,7 @@ class GetSessionStateResponse : public ::google::protobuf::Message {
   inline void clear_handle() PROTOBUF_DEPRECATED;
   static const int kHandleFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& handle() const PROTOBUF_DEPRECATED;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle() PROTOBUF_DEPRECATED;
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle() PROTOBUF_DEPRECATED;   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_handle() PROTOBUF_DEPRECATED;
   inline void set_allocated_handle(::bgs::protocol::account::v1::GameAccountHandle* handle) PROTOBUF_DEPRECATED;
 
@@ -1103,7 +1103,7 @@ class GetSessionStateResponse : public ::google::protobuf::Message {
   inline void clear_session();
   static const int kSessionFieldNumber = 2;
   inline const ::bgs::protocol::session::v1::SessionState& session() const;
-  inline ::bgs::protocol::session::v1::SessionState* mutable_session();
+  inline ::bgs::protocol::session::v1::SessionState* mutable_session();   // 0x00000001411B4C50
   inline ::bgs::protocol::session::v1::SessionState* release_session();
   inline void set_allocated_session(::bgs::protocol::session::v1::SessionState* session);
 
@@ -3697,12 +3697,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& GetSessionStateRes
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GetSessionStateResponse.handle)
   return handle_ != NULL ? *handle_ : *default_instance_->handle_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* GetSessionStateResponse::mutable_handle() {
   set_has_handle();
   if (handle_ == NULL) handle_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.GetSessionStateResponse.handle)
   return handle_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* GetSessionStateResponse::release_handle() {
   clear_has_handle();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = handle_;
@@ -3738,12 +3740,14 @@ inline const ::bgs::protocol::session::v1::SessionState& GetSessionStateResponse
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GetSessionStateResponse.session)
   return session_ != NULL ? *session_ : *default_instance_->session_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001411B4C50
 inline ::bgs::protocol::session::v1::SessionState* GetSessionStateResponse::mutable_session() {
   set_has_session();
   if (session_ == NULL) session_ = new ::bgs::protocol::session::v1::SessionState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.GetSessionStateResponse.session)
   return session_;
 }
+#endif
 inline ::bgs::protocol::session::v1::SessionState* GetSessionStateResponse::release_session() {
   clear_has_session();
   ::bgs::protocol::session::v1::SessionState* temp = session_;

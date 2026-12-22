@@ -428,9 +428,9 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
     field_number, int value, output) INL;
 
   static inline uint8* WriteStringToArray(
-    field_number, const string& value, output) INL;
+    field_number, const string& value, output) INL;   // 0x0000000140713C40
   static inline uint8* WriteBytesToArray(
-    field_number, const string& value, output) INL;
+    field_number, const string& value, output) INL;   // 0x0000000140713C40
 
   static inline uint8* WriteGroupToArray(
       field_number, const MessageLite& value, output) INL;

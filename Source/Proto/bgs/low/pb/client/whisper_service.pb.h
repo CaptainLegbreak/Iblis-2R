@@ -450,7 +450,7 @@ class SendWhisperResponse : public ::google::protobuf::Message {
   inline void clear_whisper();
   static const int kWhisperFieldNumber = 1;
   inline const ::bgs::protocol::whisper::v1::Whisper& whisper() const;
-  inline ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();
+  inline ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();   // 0x0000000141257600
   inline ::bgs::protocol::whisper::v1::Whisper* release_whisper();
   inline void set_allocated_whisper(::bgs::protocol::whisper::v1::Whisper* whisper);
 
@@ -1192,12 +1192,14 @@ inline const ::bgs::protocol::whisper::v1::Whisper& SendWhisperResponse::whisper
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.SendWhisperResponse.whisper)
   return whisper_ != NULL ? *whisper_ : *default_instance_->whisper_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141257600
 inline ::bgs::protocol::whisper::v1::Whisper* SendWhisperResponse::mutable_whisper() {
   set_has_whisper();
   if (whisper_ == NULL) whisper_ = new ::bgs::protocol::whisper::v1::Whisper;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.SendWhisperResponse.whisper)
   return whisper_;
 }
+#endif
 inline ::bgs::protocol::whisper::v1::Whisper* SendWhisperResponse::release_whisper() {
   clear_has_whisper();
   ::bgs::protocol::whisper::v1::Whisper* temp = whisper_;

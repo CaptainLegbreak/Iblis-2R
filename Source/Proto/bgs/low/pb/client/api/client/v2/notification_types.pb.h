@@ -198,7 +198,7 @@ class Filter : public ::google::protobuf::Message {
   inline void clear_handle();
   static const int kHandleFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& handle() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x000000014124BF00
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_handle();
   inline void set_allocated_handle(::bgs::protocol::account::v1::GameAccountHandle* handle);
 
@@ -558,6 +558,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& Filter::handle() c
   return has_handle() ? *type_.handle_
                       : ::bgs::protocol::account::v1::GameAccountHandle::default_instance();
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014124BF00
 inline ::bgs::protocol::account::v1::GameAccountHandle* Filter::mutable_handle() {
   if (!has_handle()) {
     clear_type();
@@ -566,6 +567,7 @@ inline ::bgs::protocol::account::v1::GameAccountHandle* Filter::mutable_handle()
   }
   return type_.handle_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* Filter::release_handle() {
   if (has_handle()) {
     clear_has_type();

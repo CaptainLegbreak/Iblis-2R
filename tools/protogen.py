@@ -8,7 +8,7 @@
                               result.json "reworks", like tools/modernize.py); open functions are left in work/ to submit
 
 It writes drafts and nothing else: match.py judges each one. A function no variant matches keeps its source."""
-import argparse, json, os, re, shutil, sys, time
+import argparse, itertools, json, os, re, shutil, sys, time
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
@@ -16,15 +16,18 @@ from common import *
 NAMES = json.load(open(os.path.join(ROOT, 'build', 'proto_names.json')))
 PROTO = os.path.join(ROOT, 'Source', 'Proto')
 NOINLINE, FORCE = '__declspec(noinline)', '__forceinline'
+REP_DTOR, REP_CLEAR = 'IBLIS_REPEATED_DTOR ' + NOINLINE, 'IBLIS_REPEATED_CLEAR ' + NOINLINE
 MSG = lambda how: ['IBLIS_MSG_SIZE ' + how, 'IBLIS_MSG_TOARRAY ' + how, 'IBLIS_MSG_READ ' + how]
 
 # What link-time code generation did around a function: the switches of google/protobuf/generated_ltcg.h, whether the
 # message helpers retail kept out of line are declared as such (x.ltcg.h), and whether the default instance and the
 # empty string are file-local (no other file writes them, which only the whole program shows). The plainest first.
 VARIANTS = {
-    'New':       [([], 0, 0), ([], 0, 1), (['IBLIS_SHCTOR ' + FORCE], 0, 1), (['IBLIS_CTOR ' + NOINLINE], 0, 0), (['IBLIS_SHCTOR ' + NOINLINE], 0, 0)],
-    '~':         [([], 0, 0), ([], 0, 1), (['IBLIS_SHDTOR ' + FORCE], 0, 1), (['IBLIS_DTOR ' + NOINLINE], 0, 0), (['IBLIS_SHDTOR ' + NOINLINE], 0, 0)],
-    'Clear':     [([], 0, 0), ([], 0, 1)],
+    'New':       [([], 0, 0), ([], 0, 1), (['IBLIS_SHCTOR ' + FORCE], 0, 1), (['IBLIS_CTOR ' + NOINLINE], 0, 0), (['IBLIS_SHCTOR ' + NOINLINE], 0, 0),
+                  (['IBLIS_CTOR ' + NOINLINE, 'IBLIS_SHCTOR ' + NOINLINE], 0, 0)],
+    '~':         [([], 0, 0), ([], 0, 1), (['IBLIS_SHDTOR ' + FORCE], 0, 1), (['IBLIS_DTOR ' + NOINLINE], 0, 0), (['IBLIS_SHDTOR ' + NOINLINE], 0, 0),
+                  ([REP_DTOR], 0, 0), ([REP_DTOR], 0, 1), ([REP_DTOR, 'IBLIS_SHDTOR ' + FORCE], 0, 1), ([REP_DTOR, 'IBLIS_SHDTOR ' + NOINLINE], 0, 0)],
+    'Clear':     [([], 0, 0), ([], 0, 1), ([REP_CLEAR], 0, 0), ([REP_CLEAR], 0, 1)],
     'IsInitialized': [([], 0, 0)],
     'MergeFrom': [([], 0, 0)],
     'GetMetadata': [([], 0, 0)],
@@ -34,9 +37,7 @@ VARIANTS = {
     'MergePartialFromCodedStream': [(['IBLIS_PLAIN'], 1, 0), ([], 1, 0), (['IBLIS_READ'], 1, 0), (['IBLIS_PLAIN'], 0, 0), (MSG(FORCE), 1, 0), (MSG(FORCE), 1, 1), ([], 1, 1), (['IBLIS_PLAIN'] + MSG(FORCE), 0, 0)],
 }
 
-# New compiles the destructor too (the vtable holds it): each of its variants with each of the destructor's
-VARIANTS['New'] = [(a[0] + b[0], 0, max(a[2], b[2])) for a in VARIANTS['New'] for b in VARIANTS['~']]
-VARIANTS['New'] = [v for i, v in enumerate(VARIANTS['New']) if v not in VARIANTS['New'][:i]]
+NEW = VARIANTS['New']      # New compiles its class's destructor too (the vtable holds it): work() adds the destructor's variant
 
 
 def function_text(cc, cls, name):
@@ -73,7 +74,18 @@ def original_path(file):
 PATHS = {}
 
 
-def draft(va, variant):
+BY_CLASS = {m['cls']: m for m in NAMES['messages'].values()}
+
+
+def callees(va):
+    """The sub-messages whose Clear a message's Clear calls, in order."""
+    m = NAMES['messages'][NAMES['functions'][va_key(va)]['message']]
+    cc = open(os.path.join(PROTO, m['file'][:-6] + '.pb.cc'), encoding='utf-8').read()
+    text = function_text(cc, m['cls'].split('::')[-1], 'Clear')[1] or ''
+    return list(dict.fromkeys(re.findall(r'->::([\w:]+)::Clear\(\)', text)))
+
+
+def draft(va, variant, inline=()):
     va = va_key(va)
     e = NAMES['functions'][va]
     msg = NAMES['messages'][e['message']]
@@ -141,6 +153,12 @@ def draft(va, variant):
             out += ['// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)',
                     '%s::%s::%s() {}' % (ns, cls, cls), '', '// %s thunk vdtor:%s' % (va, q), '']
     else:
+        for c in inline:        # a sub-message's own Clear, which link-time code generation inlined here
+            f = BY_CLASS[c]['file'][:-6]
+            sns, scls = c.rsplit('::', 1)
+            text = function_text(open(os.path.join(PROTO, f + '.pb.cc'), encoding='utf-8').read(), scls, name)[1]
+            out += ['// %s.pb.cc, inlined here by link-time code generation' % f.split('/')[-1],
+                    '__forceinline ' + qualify(text, sns, scls, name), '']
         add(name, mark=True)
     return '\n'.join(out).rstrip('\n') + '\n'
 
@@ -160,6 +178,7 @@ def load_paths():
 
 load_paths()
 IMG = None
+DTORS = {}      # message -> its destructor's matching variant, for New (main runs the destructors first)
 HINTS = {}      # va -> the variants to try first (--hints)
 
 
@@ -176,11 +195,22 @@ def work(va):
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, 'candidate.cpp')
     first = None
-    order = sorted(range(len(VARIANTS[kind])), key=lambda i: i not in HINTS.get(va, ()))
+    variants = VARIANTS[kind]
+    if kind == 'New':
+        known = DTORS.get(e['message'])
+        variants = [(a[0] + b[0], 0, max(a[2], b[2])) for b in ([VARIANTS['~'][known]] if known is not None else VARIANTS['~'])
+                    for a in NEW if not (b[2] == 0 and a[2] and known is not None and b != ([], 0, 0) and 'IBLIS_DTOR ' + NOINLINE not in b[0])]
+        if known is None:
+            return va, kind, 'WAITS', 'its class\'s deleting destructor has no matching variant yet, and the vtable holds it'
+    jobs = [(v, ()) for v in variants]
+    if kind == 'Clear':
+        subs = [c for c in callees(va) if c in BY_CLASS][:4]
+        jobs += [(v, pick) for v in variants for n in range(1, len(subs) + 1) for pick in itertools.combinations(subs, n)]
+    order = sorted(range(len(jobs)), key=lambda i: i not in HINTS.get(va, ()))
     for i in order:
-        v = VARIANTS[kind][i]
+        v, inline = jobs[i]
         try:
-            text = draft(va, v)
+            text = draft(va, v, inline)
         except (KeyError, ValueError, AttributeError) as x:
             return va, kind, 'NO_DRAFT', '%s: %s' % (type(x).__name__, x)
         open(path, 'w', encoding='utf-8').write(text)
@@ -234,6 +264,8 @@ def main():
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--out', help='write the results as JSON here')
     ap.add_argument('--hints', help='a JSON file of the variants to try first, by address; only its functions are drafted')
+    ap.add_argument('--again', action='store_true', help='forget what earlier runs found')
+    ap.add_argument('--retry', action='store_true', help='try again what did not match in earlier runs')
     ap.add_argument('--commit', action='store_true')
     a = ap.parse_args()
     todo = a.va or list(candidates(a.kind))
@@ -242,17 +274,42 @@ def main():
         todo = [v for v in todo if va_key(v) in HINTS]
     if a.limit:
         todo = todo[::max(1, len(todo) // a.limit)][:a.limit]
+    log = os.path.join(WORK, '_protogen', 'results.jsonl')      # what earlier runs found; --again ignores it
+    old = {}
+    if os.path.exists(log) and not a.again and not a.va:
+        old = {r[0]: r for r in map(json.loads, open(log))}
+        old = {k: r for k, r in old.items() if r[2] == 'EQUAL' or r[2] != 'WAITS' and not a.retry}
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    msg = lambda va: NAMES['functions'][va_key(va)]['message']
+    is_dtor = lambda va: NAMES['functions'][va_key(va)].get('kind') == 'deleting destructor'
+    if a.va:            # New needs its class's destructor
+        need = {msg(v) for v in todo if NAMES['functions'][va_key(v)].get('name', '').endswith('::New')}
+        todo = [v for v, e in NAMES['functions'].items() if e.get('message') in need and is_dtor(v) and v not in map(va_key, todo)] + todo
     stats, res = {}, []
     t0 = time.time()
-    with Pool(min(a.jobs, len(todo))) as pool:
-        for i, r in enumerate(pool.imap_unordered(work, todo)):
-            res.append(r)
-            stats.setdefault(r[1], {}).setdefault(r[2], 0)
-            stats[r[1]][r[2]] += 1
-            if a.va or r[2] in ('COMPILE_ERROR', 'ERROR', 'REJECTED') and stats[r[1]][r[2]] < 4:
-                print(*r, flush=True)
-            if i % 250 == 249:
-                print('%d/%d %.0fs %s' % (i + 1, len(todo), time.time() - t0, stats), flush=True)
+    for part in ([v for v in todo if is_dtor(v)], [v for v in todo if not is_dtor(v)]):
+        fresh = [v for v in part if va_key(v) not in old]
+        for r in [old[va_key(v)] for v in part if va_key(v) in old]:
+            res.append(tuple(r))
+        for r in res:
+            if r[1] == '~' and r[2] == 'EQUAL':
+                DTORS[msg(r[0])] = r[3]
+        if not fresh:
+            continue
+        with Pool(min(a.jobs, len(fresh))) as pool, open(log, 'a') as f:
+            for i, r in enumerate(pool.imap_unordered(work, fresh)):
+                res.append(r)
+                if r[1] == '~' and r[2] == 'EQUAL':
+                    DTORS[msg(r[0])] = r[3]
+                f.write(json.dumps(r) + '\n')
+                f.flush()
+                if a.va:
+                    print(*r, flush=True)
+                if i % 250 == 249:
+                    print('%d/%d %.0fs %d equal' % (i + 1, len(fresh), time.time() - t0, sum(x[2] == 'EQUAL' for x in res)), flush=True)
+    for r in res:
+        stats.setdefault(r[1], {}).setdefault(r[2], 0)
+        stats[r[1]][r[2]] += 1
     if a.out:
         json.dump(res, open(a.out, 'w'))
     for k, v in sorted(stats.items()):

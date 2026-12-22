@@ -102,7 +102,7 @@ class SendNotificationRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::notification::v2::client::SendNotificationOptions& options() const;
-  inline ::bgs::protocol::notification::v2::client::SendNotificationOptions* mutable_options();
+  inline ::bgs::protocol::notification::v2::client::SendNotificationOptions* mutable_options();   // 0x000000014111EBF0
   inline ::bgs::protocol::notification::v2::client::SendNotificationOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::notification::v2::client::SendNotificationOptions* options);
 
@@ -148,12 +148,14 @@ inline const ::bgs::protocol::notification::v2::client::SendNotificationOptions&
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v2.client.SendNotificationRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014111EBF0
 inline ::bgs::protocol::notification::v2::client::SendNotificationOptions* SendNotificationRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::notification::v2::client::SendNotificationOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v2.client.SendNotificationRequest.options)
   return options_;
 }
+#endif
 inline ::bgs::protocol::notification::v2::client::SendNotificationOptions* SendNotificationRequest::release_options() {
   clear_has_options();
   ::bgs::protocol::notification::v2::client::SendNotificationOptions* temp = options_;

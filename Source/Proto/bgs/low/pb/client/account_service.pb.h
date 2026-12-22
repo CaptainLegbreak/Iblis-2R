@@ -221,7 +221,7 @@ class ResolveAccountResponse : public ::google::protobuf::Message {
   inline void clear_id();
   static const int kIdFieldNumber = 12;
   inline const ::bgs::protocol::account::v1::AccountId& id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_id();
+  inline ::bgs::protocol::account::v1::AccountId* mutable_id();   // 0x0000000140C356E0
   inline ::bgs::protocol::account::v1::AccountId* release_id();
   inline void set_allocated_id(::bgs::protocol::account::v1::AccountId* id);
 
@@ -2857,12 +2857,14 @@ inline const ::bgs::protocol::account::v1::AccountId& ResolveAccountResponse::id
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.ResolveAccountResponse.id)
   return id_ != NULL ? *id_ : *default_instance_->id_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C356E0
 inline ::bgs::protocol::account::v1::AccountId* ResolveAccountResponse::mutable_id() {
   set_has_id();
   if (id_ == NULL) id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.ResolveAccountResponse.id)
   return id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* ResolveAccountResponse::release_id() {
   clear_has_id();
   ::bgs::protocol::account::v1::AccountId* temp = id_;

@@ -8,7 +8,7 @@ from pbcmp import *
 R=json.load(open(W+'/all.json'));B=W+'/'
 want=collections.defaultdict(list)
 for va,r in R.items():
-    q=next((q for q in ('ltcg','loc','plain','read','inl','con','conS','locSC','locNC','locNS') if r.get(q) and r[q][0]),None)
+    q=next((q for q in ('ltcg','loc','plain','read','inl','con','conS','locSC','locNC','locNS','mut','mutP','mutR') if r.get(q) and r[q][0]),None)
     if q: want[(M[F[va]['message']]['file'][:-6],q)].append((va,r[q][4]))
 T=collections.defaultdict(lambda:collections.defaultdict(list))
 for (f,q),l in want.items():

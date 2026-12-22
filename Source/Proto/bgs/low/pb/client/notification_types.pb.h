@@ -385,7 +385,7 @@ class Notification : public ::google::protobuf::Message {
   int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
   private:
   void SharedCtor();
-  void SharedDtor();
+  void SharedDtor();   // 0x0000000141254B10
   void SetCachedSize(int size) const;   // 0x0000000140712760
   public:
   ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141255E30

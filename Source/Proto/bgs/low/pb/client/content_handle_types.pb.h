@@ -224,7 +224,7 @@ class TitleIconContentHandle : public ::google::protobuf::Message {
   inline void clear_content_handle();
   static const int kContentHandleFieldNumber = 2;
   inline const ::bgs::protocol::ContentHandle& content_handle() const;
-  inline ::bgs::protocol::ContentHandle* mutable_content_handle();
+  inline ::bgs::protocol::ContentHandle* mutable_content_handle();   // 0x0000000141226560
   inline ::bgs::protocol::ContentHandle* release_content_handle();
   inline void set_allocated_content_handle(::bgs::protocol::ContentHandle* content_handle);
 
@@ -501,12 +501,14 @@ inline const ::bgs::protocol::ContentHandle& TitleIconContentHandle::content_han
   // @@protoc_insertion_point(field_get:bgs.protocol.TitleIconContentHandle.content_handle)
   return content_handle_ != NULL ? *content_handle_ : *default_instance_->content_handle_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141226560
 inline ::bgs::protocol::ContentHandle* TitleIconContentHandle::mutable_content_handle() {
   set_has_content_handle();
   if (content_handle_ == NULL) content_handle_ = new ::bgs::protocol::ContentHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.TitleIconContentHandle.content_handle)
   return content_handle_;
 }
+#endif
 inline ::bgs::protocol::ContentHandle* TitleIconContentHandle::release_content_handle() {
   clear_has_content_handle();
   ::bgs::protocol::ContentHandle* temp = content_handle_;

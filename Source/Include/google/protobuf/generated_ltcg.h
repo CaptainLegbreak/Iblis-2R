@@ -9,6 +9,14 @@ void* operator new(size_t nSize) noexcept(false)
     return GetAllocator()->Allocate(nSize, 16);
 }
 
+// delete [], inlined where a repeated field frees its elements' array
+void operator delete[](void* pMemory) noexcept
+{
+    IAllocator* pAllocator = GetAllocator();
+    if (pMemory)
+        pAllocator->Free(pMemory);
+}
+
 #ifndef IBLIS_CTOR
 #define IBLIS_CTOR
 #endif

@@ -277,7 +277,7 @@ class Attribute : public ::google::protobuf::Message {
   inline void set_name(const ::google::protobuf::string& value);
   inline void set_name(const char* value);
   inline void set_name(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_name();
+  inline ::google::protobuf::string* mutable_name();   // 0x0000000141128FE0
   inline ::google::protobuf::string* release_name();
   inline void set_allocated_name(::google::protobuf::string* name);
 
@@ -286,7 +286,7 @@ class Attribute : public ::google::protobuf::Message {
   inline void clear_value();
   static const int kValueFieldNumber = 2;
   inline const ::bgs::protocol::v2::Variant& value() const;
-  inline ::bgs::protocol::v2::Variant* mutable_value();
+  inline ::bgs::protocol::v2::Variant* mutable_value();   // 0x0000000140C302D0
   inline ::bgs::protocol::v2::Variant* release_value();
   inline void set_allocated_value(::bgs::protocol::v2::Variant* value);
 
@@ -740,6 +740,7 @@ inline void Attribute::set_name(const char* value, size_t size) {
   name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.v2.Attribute.name)
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141128FE0
 inline ::google::protobuf::string* Attribute::mutable_name() {
   set_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -748,6 +749,7 @@ inline ::google::protobuf::string* Attribute::mutable_name() {
   // @@protoc_insertion_point(field_mutable:bgs.protocol.v2.Attribute.name)
   return name_;
 }
+#endif
 inline ::google::protobuf::string* Attribute::release_name() {
   clear_has_name();
   if (name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -790,12 +792,14 @@ inline const ::bgs::protocol::v2::Variant& Attribute::value() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.v2.Attribute.value)
   return value_ != NULL ? *value_ : *default_instance_->value_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C302D0
 inline ::bgs::protocol::v2::Variant* Attribute::mutable_value() {
   set_has_value();
   if (value_ == NULL) value_ = new ::bgs::protocol::v2::Variant;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.v2.Attribute.value)
   return value_;
 }
+#endif
 inline ::bgs::protocol::v2::Variant* Attribute::release_value() {
   clear_has_value();
   ::bgs::protocol::v2::Variant* temp = value_;

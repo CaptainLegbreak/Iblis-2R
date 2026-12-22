@@ -541,19 +541,37 @@ def markers(src_path, _seen=None):
         OVERLOADS.clear()
     _seen = _seen if _seen is not None else set()
     _seen.add(os.path.abspath(src_path))
-    lines = open(src_path, errors='replace').read().splitlines()
+    includes, own_defs, own_refs, overloads, warnings = _own_markers(src_path)
     defs, refs = {}, {}
-    for line in lines:
-        m = INCLUDE.match(line)
-        if not m:
-            continue
+    for name in includes:
         for d in [os.path.dirname(os.path.abspath(src_path))] + INCLUDE_DIRS:
-            h = os.path.join(d, m.group(1))
+            h = os.path.join(d, name)
             if os.path.exists(h) and os.path.abspath(h) not in _seen:
                 hd, hr = markers(h, _seen)
                 refs.update(hr)
                 refs.update(hd)   # a definition in a header is a reference from this file's point of view
                 break
+    defs.update(own_defs)
+    refs.update(own_refs)
+    for name, parameter, address in overloads:
+        OVERLOADS.setdefault(name, {})[parameter] = address
+    MARKER_WARNINGS.extend(warnings)
+    return defs, refs
+
+
+_OWN = {}       # path -> (its stat, what _own_markers read): a generated header is thousands of lines, read by every unit
+
+
+def _own_markers(src_path):
+    """(included names, definitions, references, overloads, warnings) of one file by itself."""
+    st = os.stat(src_path)
+    key = (st.st_mtime_ns, st.st_size)
+    hit = _OWN.get(os.path.abspath(src_path))
+    if hit and hit[0] == key:
+        return hit[1]
+    lines = open(src_path, errors='replace').read().splitlines()
+    includes = [m.group(1) for m in map(INCLUDE.match, lines) if m]
+    defs, refs, overloads, warnings = {}, {}, [], []
     scopes = None
     for i, line in enumerate(lines):
         if '0x' not in line:
@@ -580,7 +598,7 @@ def markers(src_path, _seen=None):
             decl = _joined_declaration(lines, i)
             name = _ident(decl)
             if not name:
-                MARKER_WARNINGS.append('%s:%d: the marker %s could not be tied to a declaration; a callee marked only this way gets no marker-based passes'
+                warnings.append('%s:%d: the marker %s could not be tied to a declaration; a callee marked only this way gets no marker-based passes'
                                        % (os.path.basename(src_path), i + 1, m.group(1)))
             if name:
                 refs[name] = int(m.group(1), 16)
@@ -592,13 +610,15 @@ def markers(src_path, _seen=None):
                     scopes = _scopes(lines)
                 scope = scopes[i]
                 if scope and '::' not in name:
-                    OVERLOADS.setdefault(scope + '::' + name, {})[first_parameter(decl)] = int(m.group(1), 16)
+                    overloads.append((scope + '::' + name, first_parameter(decl), int(m.group(1), 16)))
                     # also under its full name, so two classes' members of one name keep their own markers
                     refs['QUAL:' + scope + '::' + name] = int(m.group(1), 16)
-    return defs, refs
+    out = (includes, defs, refs, overloads, warnings)
+    _OWN[os.path.abspath(src_path)] = (key, out)
+    return out
 
 
-SCOPE_OPEN = re.compile(r'^\s*(?:namespace\s+(\w+)|(?:class|struct)\s+(?:__declspec\([^)]*\)\s+)?(\w+)\b[^;]*)\s*\{?\s*$')
+SCOPE_OPEN = re.compile(r'^\s*(?:template\s*<.*?>\s*)?(?:namespace\s+(\w+)|(?:class|struct)\s+(?:__declspec\([^)]*\)\s+|[A-Z_]+_EXPORT\s+)?(\w+)\b[^;]*)\s*\{?\s*$')
 
 
 def _scopes(lines):

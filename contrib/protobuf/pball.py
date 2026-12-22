@@ -16,11 +16,15 @@ PROF={'ltcg':(),'plain':('IBLIS_PLAIN',),'read':('IBLIS_PLAIN','IBLIS_READ'),'lo
 
 'locI':('IBLIS_LOCAL','IBLIS_MSG_SIZE=__forceinline','IBLIS_MSG_TOARRAY=__forceinline','IBLIS_MSG_READ=__forceinline'),
 'conI':('IBLIS_LOCAL','IBLIS_CONST','IBLIS_MSG_SIZE=__forceinline','IBLIS_MSG_TOARRAY=__forceinline','IBLIS_MSG_READ=__forceinline'),
+
+'mut':(),
+'mutP':('IBLIS_PLAIN',),
+'mutR':('IBLIS_READ',),
 'inl':('IBLIS_MSG_READ=inline','IBLIS_MSG_TOARRAY=inline')}
 def one(a):
     f,pn=a;o=B+'obj/%s.%s.obj'%(f.replace('/','_'),pn)
     if os.path.exists(o): os.remove(o)
-    t='pl' if pn[:3] in('loc','con') else 'pt'
+    t='pl' if pn[:3] in('loc','con') else 'pm' if pn[:3]=='mut' else 'pt'
     ok,out=pbc.cl(B+t+'/'+f+'.pb.cc',o,PROF[pn],(B+'ov',B+t))
     if not ok: return f,pn,None,'\n'.join(l for l in out.split('\n') if 'error' in l)[:400]
     _,r=pbcmp.main(o,f+'.proto')

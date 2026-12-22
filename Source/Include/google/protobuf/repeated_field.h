@@ -58,6 +58,14 @@
 #include "google/protobuf/generated_message_util.h"
 #include "google/protobuf/message_lite.h"
 
+// D2R: whether retail kept these two out of line differs from one element type to the next (generated_ltcg.h)
+#ifndef IBLIS_REPEATED_DTOR
+#define IBLIS_REPEATED_DTOR
+#endif
+#ifndef IBLIS_REPEATED_CLEAR
+#define IBLIS_REPEATED_CLEAR inline
+#endif
+
 namespace google {
 
 namespace upb {
@@ -1086,7 +1094,7 @@ inline RepeatedPtrField<Element>::RepeatedPtrField(
 }
 
 template <typename Element>
-RepeatedPtrField<Element>::~RepeatedPtrField() {
+IBLIS_REPEATED_DTOR RepeatedPtrField<Element>::~RepeatedPtrField() {
   Destroy<TypeHandler>();
 }
 
@@ -1157,7 +1165,7 @@ inline void RepeatedPtrField<Element>::ExtractSubrange(
 }
 
 template <typename Element>
-inline void RepeatedPtrField<Element>::Clear() {
+IBLIS_REPEATED_CLEAR void RepeatedPtrField<Element>::Clear() {
   RepeatedPtrFieldBase::Clear<TypeHandler>();
 }
 

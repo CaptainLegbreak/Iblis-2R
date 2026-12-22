@@ -107,7 +107,7 @@ class SkillPointUsed_SkillUpdateDetails : public ::google::protobuf::Message {
   inline void clear_updated_skill();
   static const int kUpdatedSkillFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::Skill& updated_skill() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::Skill* mutable_updated_skill();
+  inline ::Blizzard::Telemetry::Fenway::Client::Skill* mutable_updated_skill();   // 0x0000000140D70FB0
   inline ::Blizzard::Telemetry::Fenway::Client::Skill* release_updated_skill();
   inline void set_allocated_updated_skill(::Blizzard::Telemetry::Fenway::Client::Skill* updated_skill);
 
@@ -309,12 +309,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::Skill& SkillPointUsed_SkillU
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.SkillUpdateDetails.updated_skill)
   return updated_skill_ != NULL ? *updated_skill_ : *default_instance_->updated_skill_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140D70FB0
 inline ::Blizzard::Telemetry::Fenway::Client::Skill* SkillPointUsed_SkillUpdateDetails::mutable_updated_skill() {
   set_has_updated_skill();
   if (updated_skill_ == NULL) updated_skill_ = new ::Blizzard::Telemetry::Fenway::Client::Skill;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.SkillUpdateDetails.updated_skill)
   return updated_skill_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::Skill* SkillPointUsed_SkillUpdateDetails::release_updated_skill() {
   clear_has_updated_skill();
   ::Blizzard::Telemetry::Fenway::Client::Skill* temp = updated_skill_;

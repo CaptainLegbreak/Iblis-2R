@@ -46,6 +46,7 @@ class Comparer:
             start, end, index = (unrebase(x) for x in struct.unpack('<QQQ', self.img.read(tls_rva, 24)))
             self.tls_start = start                  # SECREL fields are offsets into the TLS template
             self.known.setdefault('_tls_index', index)
+        self._names = None     # undecorated names of the unit's symbols, once asked for
         self.done = {}         # (symbol idx, address) -> True
         self.import_bindings = {}   # import name -> slot VA, for slots build/imports.json does not name yet
         self.notes = []        # human-readable lines for the report
@@ -54,6 +55,20 @@ class Comparer:
         self.starts = set(functions())
 
     # -- names and markers
+    def other_class(self, base, key):
+        """A class template's member ('...::?$RepeatedPtrField::Clear') that shares only its bare name with a marker, when the
+        unit has the function the marker names (a message's own Clear): the marker is that one's."""
+        if '?$' not in base or '::' not in base:
+            return False
+        if self._names is None:
+            self._names = {undecorate_base(s['name']) for s in self.obj.symbols.values() if s['name'].startswith('?')}
+        tail = key.split('::')[-1]
+        owners = [key] if '::' in key else [k[5:] for k in self.refs if k.startswith('QUAL:') and k.endswith('::' + tail)]
+        template = re.sub(r'^\?\$', '', base.split('::')[-2])
+        if any(k.split('::')[-2:-1] == [template] for k in owners):
+            return False                # marked inside the template itself
+        return any(k != base and k in self._names for k in owners)
+
     def marker_for(self, sym):
         raw = sym['name']
         # a compiler-made thunk shares its method's undecorated name: it is never marked by that method's marker
@@ -75,7 +90,7 @@ class Comparer:
             if base in table:
                 return table[base]
             tail = base.split('::')[-1]
-            if tail in table and '::' not in tail:
+            if tail in table and '::' not in tail and not self.other_class(base, tail):
                 cands = [k for k in table if k.split('::')[-1] == tail and not k.startswith('QUAL:')]
                 if len(cands) == 1:
                     return table[tail]
@@ -86,6 +101,7 @@ class Comparer:
             # specialization): that one, when it is the only declaration of the name
             tail = base.split('::')[-1]
             cands = [k for k in table if not k.startswith('QUAL:') and '::' in k and k.split('::')[-1] == tail]
+            cands = [k for k in cands if not self.other_class(base, k)]
             if len(cands) == 1:
                 return table[cands[0]]
         return self.known.get(sym['name'])
@@ -463,6 +479,8 @@ def run_build(va, src, img, log, build):
             o4, moved, helper_drops = obj, [], []
             for k, v in {**refs, **defs}.items():
                 f = [x for x in funcs if undecorate_base(x['name']).split('::')[-1] == k.split('::')[-1]]
+                if len(f) > 1:          # two classes' members of one name: the one its class marks with this address
+                    f = [x for x in f if refs.get('QUAL:' + undecorate_base(x['name'])) == v]
                 if va_key(v) == va or k.startswith(('thunk:', 'QUAL:')) or len(f) != 1:
                     continue
                 o5, hnotes = homeslot.normalise(o4, o4.symbols[f[0]['idx']], img, v)

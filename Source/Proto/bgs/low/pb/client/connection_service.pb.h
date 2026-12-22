@@ -136,7 +136,7 @@ class ClientSdkVersionInfo : public ::google::protobuf::Message {
   inline void set_sdk_name(const ::google::protobuf::string& value);
   inline void set_sdk_name(const char* value);
   inline void set_sdk_name(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_sdk_name();
+  inline ::google::protobuf::string* mutable_sdk_name();   // 0x0000000141128FE0
   inline ::google::protobuf::string* release_sdk_name();
   inline void set_allocated_sdk_name(::google::protobuf::string* sdk_name);
 
@@ -145,7 +145,7 @@ class ClientSdkVersionInfo : public ::google::protobuf::Message {
   inline void clear_sdk_version();
   static const int kSdkVersionFieldNumber = 2;
   inline const ::bgs::protocol::SemanticVersion& sdk_version() const;
-  inline ::bgs::protocol::SemanticVersion* mutable_sdk_version();
+  inline ::bgs::protocol::SemanticVersion* mutable_sdk_version();   // 0x0000000141129080
   inline ::bgs::protocol::SemanticVersion* release_sdk_version();
   inline void set_allocated_sdk_version(::bgs::protocol::SemanticVersion* sdk_version);
 
@@ -154,7 +154,7 @@ class ClientSdkVersionInfo : public ::google::protobuf::Message {
   inline void clear_protocol_version();
   static const int kProtocolVersionFieldNumber = 3;
   inline const ::bgs::protocol::SemanticVersion& protocol_version() const;
-  inline ::bgs::protocol::SemanticVersion* mutable_protocol_version();
+  inline ::bgs::protocol::SemanticVersion* mutable_protocol_version();   // 0x0000000141129130
   inline ::bgs::protocol::SemanticVersion* release_protocol_version();
   inline void set_allocated_protocol_version(::bgs::protocol::SemanticVersion* protocol_version);
 
@@ -1384,6 +1384,7 @@ inline void ClientSdkVersionInfo::set_sdk_name(const char* value, size_t size) {
   sdk_name_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.connection.v1.ClientSdkVersionInfo.sdk_name)
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141128FE0
 inline ::google::protobuf::string* ClientSdkVersionInfo::mutable_sdk_name() {
   set_has_sdk_name();
   if (sdk_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -1392,6 +1393,7 @@ inline ::google::protobuf::string* ClientSdkVersionInfo::mutable_sdk_name() {
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ClientSdkVersionInfo.sdk_name)
   return sdk_name_;
 }
+#endif
 inline ::google::protobuf::string* ClientSdkVersionInfo::release_sdk_name() {
   clear_has_sdk_name();
   if (sdk_name_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -1434,12 +1436,14 @@ inline const ::bgs::protocol::SemanticVersion& ClientSdkVersionInfo::sdk_version
   // @@protoc_insertion_point(field_get:bgs.protocol.connection.v1.ClientSdkVersionInfo.sdk_version)
   return sdk_version_ != NULL ? *sdk_version_ : *default_instance_->sdk_version_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141129080
 inline ::bgs::protocol::SemanticVersion* ClientSdkVersionInfo::mutable_sdk_version() {
   set_has_sdk_version();
   if (sdk_version_ == NULL) sdk_version_ = new ::bgs::protocol::SemanticVersion;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ClientSdkVersionInfo.sdk_version)
   return sdk_version_;
 }
+#endif
 inline ::bgs::protocol::SemanticVersion* ClientSdkVersionInfo::release_sdk_version() {
   clear_has_sdk_version();
   ::bgs::protocol::SemanticVersion* temp = sdk_version_;
@@ -1475,12 +1479,14 @@ inline const ::bgs::protocol::SemanticVersion& ClientSdkVersionInfo::protocol_ve
   // @@protoc_insertion_point(field_get:bgs.protocol.connection.v1.ClientSdkVersionInfo.protocol_version)
   return protocol_version_ != NULL ? *protocol_version_ : *default_instance_->protocol_version_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141129130
 inline ::bgs::protocol::SemanticVersion* ClientSdkVersionInfo::mutable_protocol_version() {
   set_has_protocol_version();
   if (protocol_version_ == NULL) protocol_version_ = new ::bgs::protocol::SemanticVersion;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ClientSdkVersionInfo.protocol_version)
   return protocol_version_;
 }
+#endif
 inline ::bgs::protocol::SemanticVersion* ClientSdkVersionInfo::release_protocol_version() {
   clear_has_protocol_version();
   ::bgs::protocol::SemanticVersion* temp = protocol_version_;

@@ -993,7 +993,7 @@ class GetPublicChannelTypesOptions : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();
+  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140C60B30
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -3750,12 +3750,14 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& GetPublicChannelTy
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.GetPublicChannelTypesOptions.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
+#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C60B30
 inline ::bgs::protocol::channel::v2::UniqueChannelType* GetPublicChannelTypesOptions::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.GetPublicChannelTypesOptions.type)
   return type_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::UniqueChannelType* GetPublicChannelTypesOptions::release_type() {
   clear_has_type();
   ::bgs::protocol::channel::v2::UniqueChannelType* temp = type_;
