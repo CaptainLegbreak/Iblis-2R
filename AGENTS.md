@@ -149,6 +149,10 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   all zeros in the image (`missing`, `build/missing.json`). The queue never hands those
   out. If a brief shows a long run of `add byte ptr [rax], al`, the function touches a zeroed page the survey missed:
   release it with `--untried "zeroed page"` and tell the owner in your notes file.
+- **EnTT template code is a game target** (owner, 2026-12-22): EnTT is a header-only library that the game compiles
+  with its own types, so its instances (storage, sparse sets, `basic_any` managers, signals) count as game code like
+  the protobuf code generated for the game's messages. Only prebuilt library code (the Microsoft runtime, ICU,
+  libvpx, Botan and the like) is `middleware`.
 - **Unwind handlers.** The brief names each function's handler. `__GSHandlerCheck` is just the stack cookie
   (/GS): an ordinary target, handled automatically (about 9,400 functions). `__CxxFrameHandler3/4` and
   `__GSHandlerCheck_EH4` are C++ exception handling (about 300 game functions): declare the model the brief reads

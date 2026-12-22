@@ -21,6 +21,10 @@ right after the guard with the condition inverted, dropping the jmp. Every branc
 again at its shortest form, as the compiler would. match.py tries it only after a plain compare has failed, and
 only on a function that reads _tls_index or a $TSS guard, and records what it changed in the result.
 
+A switch's jump table (a static $LNnn label after the code) is data: when the initialiser moves, the table goes back
+at the next 4-byte boundary after the code, padded with 0x90, as the compiler places it (0x14083C0A0, 0x1408C72A0);
+its entries are still compared. Owner-approved, 2026-12-22.
+
 A function whose other branches the profile also reordered still differs after this; that is real PGO block
 layout and is not reproduced here.
 """
@@ -224,9 +228,18 @@ def normalise(obj, fsym):
     later = [s['value'] for s in obj.symbols.values() if s['sec'] == fsym['sec'] and s['type'] == 0x20 and s['value'] > fsym['value']]
     end = min(later) if later else len(data)
     start = fsym['value']
-    insns = list(_md().disasm(data[start:end], start))
-    if not insns or insns[-1].address + insns[-1].size != end:
+    # a switch's jump table sits after the code at a static label ($LNnn), aligned to 4 by padding: the table is data,
+    # laid out again after the moved code at the next 4-byte boundary, as the compiler places it
+    labels = sorted(s['value'] for s in obj.symbols.values() if s['sec'] == fsym['sec'] and s['type'] == 0
+                    and s.get('cls') == 3 and start < s['value'] < end and s['name'].startswith('$LN'))
+    tbl = labels[0] if labels else None
+    code_end = tbl if tbl is not None else end
+    insns = list(_md().disasm(data[start:code_end], start))
+    if not insns or insns[-1].address + insns[-1].size != code_end:
         return None, ['the function does not disassemble to its end (a jump table inside it?)']
+    if tbl is not None:
+        while insns and insns[-1].mnemonic in ('nop', 'int3') and not any(start <= o < code_end and insns[-1].address <= o < insns[-1].address + insns[-1].size for o, _, _ in sec['relocs']):
+            insns.pop()     # the padding before the table
     rel = {}
     for off, idx, kind in sec['relocs']:
         if start <= off < end:
@@ -392,9 +405,18 @@ def normalise(obj, fsym):
         if not changed:
             break
 
+    code_new_end = new_end
+    tbl_new = (code_new_end + 3) & ~3 if tbl is not None else None
+    if tbl is not None:
+        new_end = tbl_new + (end - tbl)
+
     def new(off):
         if off >= end:
             return off - end + new_end
+        if tbl is not None and off >= tbl:
+            return off - tbl + tbl_new
+        if tbl is not None and insns and off >= insns[-1].address + insns[-1].size:
+            return code_new_end
         if off < start:
             return off
         a = off
@@ -430,6 +452,10 @@ def normalise(obj, fsym):
             out += replaced[a]
         else:
             out += bytes(ins.bytes)
+    if tbl is not None:
+        out += b'\x90' * (tbl_new - code_new_end) + data[tbl:end]
+        if (tbl_new - code_new_end) != (tbl - (insns[-1].address + insns[-1].size)):
+            notes.append('aligned the jump table at +%#x to 4 bytes again' % (tbl_new - start))
     out += data[end:]
     if relaid_pads:
         notes.append('padded the loop heads again for their new place')
@@ -441,6 +467,8 @@ def normalise(obj, fsym):
     gone = removed | set(dropped)
 
     def inside_gone(off):
+        if tbl is not None and off >= tbl:
+            return False        # the jump table's entries: data, kept
         a = off
         while a not in by_addr:
             a -= 1

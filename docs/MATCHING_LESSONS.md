@@ -119,6 +119,12 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   call made the difference: copying the node's key and value through `pNode->tPair.CopyFrom(pSource->tPair)`
   (a `__forceinline` member) gives that this-pointer its own register, which is folded away after allocation. Plain
   statements, or placement new (which adds a null test), do not.
+- **A switch's jump table after the PGO move** (owner-approved matcher change, 2026-12-22): when tools/pgo.py moves a
+  static's initialiser inline, the function gets shorter and the jump table that follows the code (a static `$LNnn`
+  label) used to land wherever the code ended (0xFF instead of 0x100). The pass now treats the table as data and puts
+  it at the next 4-byte boundary, padded with 0x90 as the image has it (`ret; nop` then the table). Every code,
+  padding and table byte is still compared. 0x14083C0A0, 0x1408C9D40, 0x1408CB710, 0x1408C72A0, 0x14083B460 (EnTT
+  `basic_any` managers with an inline type index).
 - **Split unwind data from PGO shrink-wrapping** (owner-approved matcher change, 2026-12-19): where the profile moved a
   static's initialiser inline and the initialiser saves a register (`mov [rsp+0x30], rbx` inside the block), the
   retail build gives the function a root `.pdata` entry plus chained ones (the save's block, then a code-less tail);
