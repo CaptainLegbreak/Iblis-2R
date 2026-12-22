@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B68F20",
+ "target": "sub_0000000140B68F20",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B68F20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0f4ff772b13f7c8e781be99436fe6ac44ce653ac040cfa801c7ff83cd4572f1c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:23:12",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:14:50",
+   "released": "2026-12-17 10:19:28",
+   "reason": "Bounded169observer10RAbytes afteractualPairlifetimefix; taggedrecord161/169 conditionalprologue; median165/169 registerroles; preciseNOTES",
+   "compiles": 2,
+   "distance": 1004,
+   "last_problem": "sub_0000000140B68F20: ours is 165 bytes, the original is 169",
+   "best": true
+  }
+ ]
+}
