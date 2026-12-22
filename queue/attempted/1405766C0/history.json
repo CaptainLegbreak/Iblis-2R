@@ -19,5 +19,15 @@
   "compiles": 23,
   "distance": 15,
   "last_problem": "sub_00000001405766C0: 15 byte(s) differ, first at +0xad: ours 8b 84 24 88 00 00 00 89 / original 48 83 7c 24 30 00 8b 84"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:47:00Z",
+  "released": "2026-12-22 09:47:54Z",
+  "reason": "contrib/barriers.py (barriers after every statement and in pairs, four sources) gives no gain on the 15 bytes at +0xAD either; see the note before.",
+  "compiles": 24,
+  "distance": 15,
+  "last_problem": "sub_00000001405766C0: 15 byte(s) differ, first at +0xad: ours 8b 84 24 88 00 00 00 89 / original 48 83 7c 24 30 00 8b 84"
  }
 ]
