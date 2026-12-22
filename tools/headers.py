@@ -20,6 +20,11 @@ from codex_convert import blocks
 BUILTIN = {'int', 'unsigned', 'char', 'short', 'long', 'float', 'double', 'bool', 'void', 'signed', '__int64', '__int32',
            'size_t', 'wchar_t', 'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t', 'int8_t', 'int16_t', 'int32_t', 'int64_t',
            'BYTE', 'WORD', 'DWORD', 'BOOL'}
+# <stdint.h>'s fixed-width types: most sources take them from that header, which Structs.h doesn't include, and a source's
+# own typedef of one goes in first
+STDINT = {'%sint%d_t' % (u, n): 'typedef %s %sint%d_t;' % (t, u, n) for n, s, w in (
+    (8, 'signed char', 'unsigned char'), (16, 'short', 'unsigned short'), (32, 'int', 'unsigned int'),
+    (64, 'long long', 'unsigned long long')) for u, t in (('', s), ('u', w))}
 OUT = os.path.join(ROOT, 'Source', 'Include', 'D2R', 'Structs.h')
 # protobuf's scalar typedefs (google/protobuf/stubs/common.h on MSVC); the header includes no protobuf header
 PB_SCALARS = {'int32': '__int32', 'int64': '__int64', 'uint32': 'unsigned __int32', 'uint64': 'unsigned __int64'}
@@ -214,6 +219,9 @@ def main():
                 conflicts.append('%s::%s at 0x%X (%s) and 0x%X (0x%s)' % (n, f, old[0], old[3], off, d))
                 continue
             proved[n].setdefault(f, (off, size, decl, '0x%016X' % int(d, 16)))
+    for name, t in STDINT.items():      # declared below only when something in the header is written with it
+        if name not in aliases:
+            aliases[name], alias_from[name] = t, None
     _flush_cache()
     json.dump({n: {f: [o, sz, decl, va] for f, (o, sz, decl, va) in mem.items()} for n, mem in proved.items()},
               open(os.path.join(ROOT, 'build', 'members.json'), 'w'), indent=0, sort_keys=True)

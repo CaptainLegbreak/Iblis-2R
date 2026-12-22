@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Checks for headers.py's aliases and for the header it leaves behind. Run after changing it.
 
-Eight small units in a temp tree stand in for queue/matched; nothing in the repo is touched.
+Nine small units in a temp tree stand in for queue/matched; nothing in the repo is touched.
 1. An alias of a type from a namespace (0x140562220's `using ... = entt::...`) stays out, also when a proved member has
    that type: the type gets a definition by size alone and the header compiles. Plain aliases, function pointers, pointers to members
    and an alias that names a type inside one of the unit's own structs still go in.
    `Size` stays the plain type in a member whose own source defines it so, though another source has a struct Size, and
    jmp_buf, an array of a C library type the header doesn't include, gets a size-only definition.
+   A fixed-width type a source takes from <stdint.h> gets the header its typedef, once and only when a member or a
+   function pointer is written with it; a source's own typedef of one stays as it wrote it.
 2. Must fail: a header that does not compile. Exit code 1, and the old header is untouched.
 """
-import io, os, shutil, sys, tempfile
+import io, os, re, shutil, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import headers as H
@@ -73,6 +75,17 @@ struct Holder_8
     Block_8 tBlock;
 };
 unsigned int f(Holder_8* p) { return p->tBlock[1]; }
+""",
+    '000000009': """#include <stdint.h>
+typedef unsigned __int64 uint64_t;
+struct Holder_9
+{
+    int16_t aIds[8];
+    uint8_t nKind;
+    uint64_t nBig;
+    int nLast;
+};
+int f(Holder_9* p) { int64_t n = p->nBig; return p->aIds[1] + p->nKind + (int)n + p->nLast; }
 """}
 tmp, fails = tempfile.mkdtemp(prefix='iblis-headers-test-'), []
 
@@ -114,6 +127,12 @@ try:
                      'typedef Word_8 Block_8[4];', 'Block_8 tBlock;'):
             if want not in first:
                 fails.append('3: the header lacks "%s"' % want)
+        for want in ('typedef short int16_t;', 'int16_t aIds[8];', 'typedef unsigned char uint8_t;', 'typedef unsigned __int64 uint64_t;'):
+            if first.count(want) != 1:
+                fails.append('4: "%s" is in the header %d times' % (want, first.count(want)))
+        for unwanted in ('int8_t;', 'int32_t', 'int64_t;'):
+            if re.search(r'(?<!u)' + unwanted, first):
+                fails.append('4: the header declares %s, which nothing in it uses' % unwanted.rstrip(';'))
         if 'using Size' in first or 'SETJMP_FLOAT128' in first:
             fails.append('3: an alias that collides with a struct, or one of a C library type, is in the header')
         if 'using Things' in first:
