@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014037EAE0",
+ "target": "sub_000000014037EAE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitId"
+ ],
+ "functions_verified": [
+  "0x000000014037EAE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xab",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xd1",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "19772951ce3dbc8220a9679f338749b3256fcdc135461bbc1e07fb85b8ea0a9a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:00:19",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:36:43",
+   "released": "2026-12-17 03:39:52",
+   "reason": "221normalizedvs225: native inputunitRAX/IDR8/prevRCX, oursplayerRAX/IDECX/prevRDX; ternary223/null-first221/carrierinert. Listunlink/heap tailshape recovered.",
+   "compiles": 3,
+   "distance": 1010,
+   "last_problem": "sub_000000014037EAE0: ours is 235 bytes, the original is 225",
+   "best": true
+  }
+ ]
+}
