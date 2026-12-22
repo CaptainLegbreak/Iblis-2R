@@ -59,7 +59,7 @@ inline String_14064E370::String_14064E370(const char* pText)
     nSize = n;
 }
 
-void sub_0000000140650590(String_14064E370* pBus, float fVolume);   // 0x0000000140650590
+void sub_0000000140650590(void* pBus, float fVolume);   // 0x0000000140650590
 
 inline const float& Min_14064E370(const float& a, const float& b)
 {
