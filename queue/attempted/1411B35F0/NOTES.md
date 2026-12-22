@@ -22,3 +22,8 @@ First problem: Z:\home\claude\iblis-2r\work\1411B35F0\candidate.cpp(275): error 
 
 Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
 First problem: sub_00000001411B35F0: 6 byte(s) differ, first at +0x16f: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48
+
+## 2r-8osc (claude), 2026-12-22 03:07:08Z
+
+Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
+First problem: sub_00000001411B35F0: ours is 485 bytes, the original is 463
