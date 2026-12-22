@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407ED630",
+ "target": "RefArray_1407ED630::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, SharedRef_1407ED630::SharedRef_1407ED630, SharedRef_1407ED630::~SharedRef_1407ED630, ??_GSharedRef_1407ED630@@QEAAPEAXI@Z, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, RefArray_1407ED630::Truncate, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407ED630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "67b715709bb12d801a89813591ecde069690ac1a610984d0e23518fb2115e7de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:43:21",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cz7q",
+   "contributor": "claude",
+   "claimed": "2026-12-20 11:42:31",
+   "released": "2026-12-20 11:51:37",
+   "reason": "10 bytes off: only register-save home slots (original leaves rcx home unused: rbx/rbp/rsi at 0x48/0x50/0x58) and edx vs eax temp; all logic and loops match. NOTES.md",
+   "compiles": 13,
+   "distance": 10,
+   "last_problem": "RefArray_1407ED630::operator=: 10 byte(s) differ, first at +0x19: ours 48 8b 6a 08 4c 89 74 24 / original 50 8b 6a 08 4c 89 74 24",
+   "best": true
+  }
+ ]
+}

@@ -1,9 +1,11 @@
+#include <atomic>
+#include <intrin.h>
 #include <intrin.h>
 #include <new>
 
 typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
-extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+extern Free_0000000140614050 g_0000000141DE7278;      // 0x0000000141DE7278
+void sub_00000001407E3030(void* pMemory, int nFlags); // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 struct Shared_0000000140614050
@@ -17,15 +19,16 @@ struct SharedRef_1407ED630
 {
     Shared_0000000140614050* pShared;
 
-    SharedRef_1407ED630(const SharedRef_1407ED630& tOther) : pShared(tOther.pShared)
+    SharedRef_1407ED630(const SharedRef_1407ED630& tOther)
+        : pShared(tOther.pShared)
     {
         if (pShared)
-            _InterlockedIncrement(&pShared->nRefs);
+            (++(*(std::atomic<int>*)(&pShared->nRefs)));
     }
     ~SharedRef_1407ED630()
     {
         Shared_0000000140614050* p = pShared;
-        if (p && _InterlockedExchangeAdd(&p->nRefs, -1) == 1)
+        if (p && ((*(std::atomic<int>*)(&p->nRefs))--) == 1)
         {
             p->Destroy(0);
             if (g_0000000141DE7278)
@@ -38,23 +41,23 @@ struct SharedRef_1407ED630
 
 struct Array_1407EA450
 {
-    void* pData;                            // 0x00
-    unsigned int nSize;                     // 0x08
-    unsigned int nCapacity;                 // 0x0C
+    void* pData;            // 0x00
+    unsigned int nSize;     // 0x08
+    unsigned int nCapacity; // 0x0C
 };
-bool sub_00000001407EA450(Array_1407EA450* pArray, unsigned int nCount);   // 0x00000001407EA450
+bool sub_00000001407EA450(Array_1407EA450* pArray, unsigned int nCount); // 0x00000001407EA450
 
 // A growable array of shared references.
 struct RefArray_1407ED630
 {
-    SharedRef_1407ED630* pData;             // 0x00
-    unsigned int nSize;                     // 0x08
-    unsigned int nCapacity;                 // 0x0C
+    SharedRef_1407ED630* pData; // 0x00
+    unsigned int nSize;         // 0x08
+    unsigned int nCapacity;     // 0x0C
 
     void Truncate(unsigned int nCount)
     {
-        SharedRef_1407ED630* pEnd = pData + nSize;
-        for (int i = (int)(nCount - nSize); i < 0; ++i)
+        unsigned int n = nSize; SharedRef_1407ED630* pEnd = pData + n;
+        for (int i = (int)(nCount - n); i < 0; ++i)
             pEnd[i].~SharedRef_1407ED630();
         nSize = nCount;
     }
