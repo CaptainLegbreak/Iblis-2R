@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 18:24:47Z",
+  "reason": "same family as 0x1404D5850 / 0x1404D5600 (GoGame + UnloadAll, error box tail-jumping to the heap Free); start from 0x1404D5850's best source, which differs only in that final tail jump"
+ }
+]
