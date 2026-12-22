@@ -1,132 +1,39 @@
-// Clears the message: its three child messages when set, its presence bits and its unknown fields.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// bgs::protocol::channel::v2::SuggestionAddedNotification::Clear, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField_1411F69D0
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields_1411F69D0
-{
-    UnknownField_1411F69D0* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_1411F69D0
-{
-    UnknownFields_1411F69D0* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
+// channel_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::channel::v2::Suggestion::Clear() {
+  if (_has_bits_[0 / 32] & 15) {
+    if (has_channel_id()) {
+      if (channel_id_ != NULL) channel_id_->::bgs::protocol::channel::v2::ChannelId::Clear();
     }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
+    if (has_suggester()) {
+      if (suggester_ != NULL) suggester_->::bgs::protocol::channel::v2::MemberDescription::Clear();
     }
-};
-
-struct Message_140752410
-{
-    void Clear();   // 0x0000000140752410
-};
-
-struct Message_14119CD90
-{
-    void Clear();   // 0x000000014119CD90
-};
-
-struct Message_1411A9720;
-void sub_00000001411A9720(Message_1411A9720* pThis);   // 0x00000001411A9720
-
-struct Child_1411F69D0
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_1411F69D0 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    Message_14119CD90* pFirst;              // 0x18
-    Message_1411A9720* pSecond;             // 0x20
-    Message_1411A9720* pThird;              // 0x28
-    unsigned long long nValue30;            // 0x30
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
+    if (has_suggestee()) {
+      if (suggestee_ != NULL) suggestee_->::bgs::protocol::channel::v2::MemberDescription::Clear();
     }
-
-    void Clear()
-    {
-        if (aHasBits[0] & 0xF)
-        {
-            if (HasBit(0) && pFirst)
-                pFirst->Clear();
-            if (HasBit(1) && pSecond)
-                sub_00000001411A9720(pSecond);
-            if (HasBit(2) && pThird)
-                sub_00000001411A9720(pThird);
-            nValue30 = 0;
-        }
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_1411F69D0
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_1411F69D0 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    Message_140752410* pFirst;              // 0x18
-    Message_140752410* pSecond;             // 0x20
-    Child_1411F69D0* pThird;                // 0x28
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+    creation_time_ = GOOGLE_ULONGLONG(0);
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
 // 0x00000001411F69D0
-void Message_1411F69D0::Clear()
-{
-    if (aHasBits[0] & 7)
-    {
-        if (HasBit(0) && pFirst)
-            pFirst->Clear();
-        if (HasBit(1) && pSecond)
-            pSecond->Clear();
-        if (HasBit(2) && pThird)
-            pThird->Clear();
+void bgs::protocol::channel::v2::SuggestionAddedNotification::Clear() {
+  if (_has_bits_[0 / 32] & 7) {
+    if (has_agent_id()) {
+      if (agent_id_ != NULL) agent_id_->::bgs::protocol::account::v1::GameAccountHandle::Clear();
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_subscriber_id()) {
+      if (subscriber_id_ != NULL) subscriber_id_->::bgs::protocol::account::v1::GameAccountHandle::Clear();
+    }
+    if (has_suggestion()) {
+      if (suggestion_ != NULL) suggestion_->::bgs::protocol::channel::v2::Suggestion::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }
