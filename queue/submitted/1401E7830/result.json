@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401E7830",
+ "target": "sub_00000001401E7830",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Initializer_1401E7830::Initializer_1401E7830, Object_1401E7830::~Object_1401E7830, ??_GObject_1401E7830@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001401E7830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x32",
+  "moved the static guard's initialiser inline at +0x4c (54 bytes)",
+  "padded the loop heads again for their new place"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "025aef32c9c8e44ef5cb90dd8f236f41a22b97c02ebdc031155af59a098b6654",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:01:48",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-oahk",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:15:44Z",
+   "released": "2026-12-22 11:23:47Z",
+   "reason": "byte-equal once tools/pgo.py caps loop-head padding at 11 bytes for heads that were padded in the unit build too (14 bytes now, original 0); owner-side rule, see NOTES",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Initializer_1401E7830::Initializer_1401E7830, Object_1401E7830::~Object_1401E7830, ??_GObject_1401E7830@@QEAAPEAXI@Z",
+   "best": true
+  }
+ ]
+}
