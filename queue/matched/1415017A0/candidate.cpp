@@ -20,7 +20,7 @@ Built_1415017A0 sub_000000014150F890(void* pKey, int nKind);   // 0x000000014150
 
 struct Table_1415017A0
 {
-    void Add(Entry_1415017A0* pEntry);   // 0x0000000141500B50
+    void operator=(Entry_1415017A0* pEntry);   // 0x0000000141500B50
 };
 
 struct Owner_1415017A0
@@ -40,7 +40,7 @@ bool sub_00000001415017A0(Owner_1415017A0* pThis, void* pKey)
     if (tBuilt.bOk)
     {
         AcquireSRWLockExclusive(&pThis->tLock);
-        pThis->tTable.Add(&tBuilt.tEntry);
+        pThis->tTable.operator=(&tBuilt.tEntry);
         ReleaseSRWLockExclusive(&pThis->tLock);
         if (sub_00000001414DDBA0())
             sub_00000001414DDBA0();

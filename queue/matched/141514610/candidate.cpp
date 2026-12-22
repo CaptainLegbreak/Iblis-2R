@@ -55,7 +55,7 @@ struct Owned_141514610
     virtual void Destroy(unsigned int nFlags);
 };
 struct Deletable_00000001415115F0;
-extern Deletable_00000001415115F0* g_0000000141E11300;   // 0x0000000141E11300
+extern Deletable_00000001415115F0* Context_ProgramInfo_default_instance_;   // 0x0000000141E11300
 
 struct Message_141514610
 {
@@ -79,7 +79,7 @@ Message_141514610* sub_0000000141514610(Message_141514610* pThis, unsigned int n
     DestroyString_141514610(pThis->p38);
     DestroyString_141514610(pThis->p40);
     DestroyString_141514610(pThis->p48);
-    if (pThis != reinterpret_cast<Message_141514610*>(g_0000000141E11300))
+    if (pThis != reinterpret_cast<Message_141514610*>(Context_ProgramInfo_default_instance_))
     {
         if (pThis->p50)
             pThis->p50->Destroy(1);

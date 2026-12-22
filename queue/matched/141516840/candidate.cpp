@@ -47,7 +47,7 @@ struct Deletable_00000001415115F0
     virtual ~Deletable_00000001415115F0();
 };
 // the default instance
-extern Deletable_00000001415115F0* g_0000000141E112F8;   // 0x0000000141E112F8
+extern Deletable_00000001415115F0* Context_default_instance_;   // 0x0000000141E112F8
 
 // A generated message with 2 string fields and 7 submessages.
 struct Message_141516840
@@ -80,7 +80,7 @@ Message_141516840::~Message_141516840()
         delete pString60;
     if (pString78 != g_0000000141DEAF58)
         delete pString78;
-    if (reinterpret_cast<void*>(this) != g_0000000141E112F8)
+    if (reinterpret_cast<void*>(this) != Context_default_instance_)
     {
         delete pMessage38;
         delete pMessage50;

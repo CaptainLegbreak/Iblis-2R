@@ -22,7 +22,7 @@ void sub_0000000140BC7C80(sub_0000000140BC7BB0_Object* pObject);   // 0x00000001
 struct CRITICAL_SECTION { char aData[0x28]; };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION* lpCriticalSection);   // 0x00000001415DCA58
 void sub_000000014064F090(void* pObject);   // 0x000000014064F090
-void sub_0000000140085E30(void* pObject);   // 0x0000000140085E30
+void Member_140079D20(void* pObject);   // 0x0000000140085E30
 // iblis: differs only the object in rcx is passed here; the other unit gives it four parameters
 void sub_00000001407BB5A0(void* pObject);   // 0x00000001407BB5A0
 extern sub_0000000140BC7BB0_Object g_0000000142067BD0;   // 0x0000000142067BD0
@@ -45,6 +45,6 @@ void sub_00000001415B9960()
     g_0000000142067BD0.nCount = 0;
     DeleteCriticalSection(&g_0000000142067B50);
     sub_000000014064F090(g_0000000142067BA8);
-    sub_0000000140085E30(g_0000000142067B88);
+    Member_140079D20(g_0000000142067B88);
     sub_00000001407BB5A0(g_0000000142067B30);
 }

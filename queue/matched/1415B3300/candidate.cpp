@@ -9,15 +9,15 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern unsigned long long g_0000000141E15560;   // 0x0000000141E15560
-extern void* g_0000000141E15550;   // 0x0000000141E15550
+extern void* g_array;   // 0x0000000141E15550
 
 // 0x00000001415B3300
 void sub_00000001415B3300()
 {
     if (!(g_0000000141E15560 & 0x8000000000000000ull))
     {
-        void* pMemory = g_0000000141E15550;
+        void* pMemory = g_array;
         sub_0000000140BB4BD0()->Free(pMemory);
-        g_0000000141E15550 = nullptr;
+        g_array = nullptr;
     }
 }

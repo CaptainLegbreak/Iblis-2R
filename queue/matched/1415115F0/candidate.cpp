@@ -4,10 +4,10 @@ struct Deletable_00000001415115F0
     virtual ~Deletable_00000001415115F0();
 };
 
-extern Deletable_00000001415115F0* g_0000000141E112F8;   // 0x0000000141E112F8
+extern Deletable_00000001415115F0* Context_default_instance_;   // 0x0000000141E112F8
 extern Deletable_00000001415115F0* g_0000000141E11340;   // 0x0000000141E11340
-extern Deletable_00000001415115F0* g_0000000141E11300;   // 0x0000000141E11300
-extern Deletable_00000001415115F0* g_0000000141E11310;   // 0x0000000141E11310
+extern Deletable_00000001415115F0* Context_ProgramInfo_default_instance_;   // 0x0000000141E11300
+extern Deletable_00000001415115F0* Context_ProgramInfo_SdkInfo_default_instance_;   // 0x0000000141E11310
 extern Deletable_00000001415115F0* g_0000000141E11308;   // 0x0000000141E11308
 extern Deletable_00000001415115F0* g_0000000141E11348;   // 0x0000000141E11348
 extern Deletable_00000001415115F0* g_0000000141E11338;   // 0x0000000141E11338
@@ -19,10 +19,10 @@ extern Deletable_00000001415115F0* g_0000000141E11318;   // 0x0000000141E11318
 // 0x00000001415115F0
 void sub_00000001415115F0()
 {
-    delete g_0000000141E112F8;
+    delete Context_default_instance_;
     delete g_0000000141E11340;
-    delete g_0000000141E11300;
-    delete g_0000000141E11310;
+    delete Context_ProgramInfo_default_instance_;
+    delete Context_ProgramInfo_SdkInfo_default_instance_;
     delete g_0000000141E11308;
     delete g_0000000141E11348;
     delete g_0000000141E11338;

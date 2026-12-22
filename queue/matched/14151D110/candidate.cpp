@@ -11,18 +11,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // The inlined operator delete: installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct IAllocator_415AEB00
@@ -59,14 +59,14 @@ struct Object_14151D110
     Buffer_14142B700 tBuffer;   // 0x08
 };
 
-void sub_000000014151D1B0(Object_14151D110* pThis);   // 0x000000014151D1B0
+void SharedDtor(Object_14151D110* pThis);   // 0x000000014151D1B0
 
 // Scalar deleting destructor in the Object_14142B700 family: sets its own vtable, runs its teardown at 0x14151D1B0, frees the owned buffer, restores the base vtable, then frees itself on bit 0.
 // 0x000000014151D110
 Object_14151D110* sub_000000014151D110(Object_14151D110* pThis, unsigned int nFlags)
 {
     pThis->pVtbl = g_0000000141820E88;
-    sub_000000014151D1B0(pThis);
+    SharedDtor(pThis);
     pThis->tBuffer.~Buffer_14142B700();
     pThis->pVtbl = g_000000014176C5F0;
     if (nFlags & 1)

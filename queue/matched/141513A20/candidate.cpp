@@ -216,7 +216,7 @@ struct Message_00000001415143D0
     void MergeFrom(const Message_00000001415143D0& from);   // 0x00000001415143D0
 };
 SubMessage_1414EECD0* sub_00000001414EECD0(Message_1414EECD0* pThis);   // 0x00000001414EECD0
-extern Deletable_00000001415115F0* g_0000000141E11310;   // 0x0000000141E11310
+extern Deletable_00000001415115F0* Context_ProgramInfo_SdkInfo_default_instance_;   // 0x0000000141E11310
 
 struct Message_0000000141513A20
 {
@@ -257,7 +257,7 @@ struct Message_0000000141513A20
             sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
         }
     }
-    const Message_00000001415143D0& get_48() const { return f_48 ? *(const Message_00000001415143D0*)f_48 : *(const Message_00000001415143D0*)((Default_141E11310*)g_0000000141E11310)->f_48; }
+    const Message_00000001415143D0& get_48() const { return f_48 ? *(const Message_00000001415143D0*)f_48 : *(const Message_00000001415143D0*)((Default_141E11310*)Context_ProgramInfo_SdkInfo_default_instance_)->f_48; }
 
     void MergeFrom(const Message_0000000141513A20& from);
 };

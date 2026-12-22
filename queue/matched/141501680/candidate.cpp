@@ -50,7 +50,7 @@ struct Entry_1415017A0
 
 struct Table_1415017A0
 {
-    void Add(Entry_1415017A0* pEntry);   // 0x0000000141500B50
+    void operator=(Entry_1415017A0* pEntry);   // 0x0000000141500B50
 };
 
 struct Parsed_141501680
@@ -87,7 +87,7 @@ bool FlowControl_141501680::sub_0000000141501680(const Json_141501680* pJson)
     if (tParsed.bOk)
     {
         AcquireSRWLockExclusive(&tLock);
-        tTable.Add(&tParsed.tRules);
+        tTable.operator=(&tParsed.tRules);
         ReleaseSRWLockExclusive(&tLock);
         if (sub_00000001414DDBA0())
             sub_00000001414DDBA0();

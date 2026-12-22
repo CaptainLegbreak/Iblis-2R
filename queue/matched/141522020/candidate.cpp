@@ -21,18 +21,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // The inlined operator delete: installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct Element_140724520
@@ -61,14 +61,14 @@ struct Object_141522020
     Array_140724520 tChildren;              // 0x78
 };
 
-void sub_00000001415220C0(Object_141522020* pObject);   // 0x00000001415220C0
+void SharedDtor(Object_141522020* pObject);   // 0x00000001415220C0
 
 // Scalar deleting destructor: releases the children and the owned buffer, then frees the object when asked.
 // 0x0000000141522020
 Object_141522020* sub_0000000141522020(Object_141522020* pObject, unsigned int nFlags)
 {
     pObject->pVtbl = g_0000000141821378;
-    sub_00000001415220C0(pObject);
+    SharedDtor(pObject);
     sub_0000000140724520(&pObject->tChildren);
     if (pObject->nCapacity >= 0)
     {

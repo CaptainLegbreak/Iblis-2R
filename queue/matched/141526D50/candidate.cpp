@@ -54,7 +54,7 @@ struct Owned_141526D50
 {
     virtual void Destroy(unsigned int nFlags);
 };
-extern void* g_0000000141E113A8;   // 0x0000000141E113A8
+extern void* TcpQualitySample_default_instance_;   // 0x0000000141E113A8
 
 struct Message_141526D50
 {
@@ -79,7 +79,7 @@ Message_141526D50* sub_0000000141526D50(Message_141526D50* pThis, unsigned int n
     DestroyString_141526D50(pThis->p38);
     DestroyString_141526D50(pThis->p40);
     DestroyString_141526D50(pThis->p48);
-    if (pThis != reinterpret_cast<Message_141526D50*>(g_0000000141E113A8))
+    if (pThis != reinterpret_cast<Message_141526D50*>(TcpQualitySample_default_instance_))
     {
         if (pThis->p78)
             pThis->p78->Destroy(1);

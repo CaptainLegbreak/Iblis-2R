@@ -156,17 +156,17 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct ProtoString_1413B9650
@@ -242,22 +242,22 @@ struct Message_00000001415163C0
 };
 struct SubMerge_141512F90
 {
-    void sub_0000000141512F90(const void* pFrom);   // 0x0000000141512F90
+    void MergeFrom(const void* pFrom);   // 0x0000000141512F90
     // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
 struct SubMerge_1415151C0
 {
-    void sub_00000001415151C0(const void* pFrom);   // 0x00000001415151C0
+    void MergeFrom(const void* pFrom);   // 0x00000001415151C0
     // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
 struct SubMerge_141519190
 {
-    void sub_0000000141519190(const void* pFrom);   // 0x0000000141519190
+    void MergeFrom(const void* pFrom);   // 0x0000000141519190
     // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
 struct SubMerge_141519AB0
 {
-    void sub_0000000141519AB0(const void* pFrom);   // 0x0000000141519AB0
+    void MergeFrom(const void* pFrom);   // 0x0000000141519AB0
     // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
 void* sub_000000014133AE90(Message_14133AE90* pThis);   // 0x000000014133AE90
@@ -343,7 +343,7 @@ void Message_00000001415180E0::MergeFrom(const Message_00000001415180E0& from)
     {
         if (from.has_38())
         {
-            ((SubMerge_1415151C0*)sub_000000014133AE90((Message_14133AE90*)this))->sub_00000001415151C0(from.get_38());
+            ((SubMerge_1415151C0*)sub_000000014133AE90((Message_14133AE90*)this))->MergeFrom(from.get_38());
         }
         if (from.has_40())
         {
@@ -355,7 +355,7 @@ void Message_00000001415180E0::MergeFrom(const Message_00000001415180E0& from)
         }
         if (from.has_50())
         {
-            ((SubMerge_141512F90*)sub_000000014133AF00((Message_14133AF00*)this))->sub_0000000141512F90(from.get_50());
+            ((SubMerge_141512F90*)sub_000000014133AF00((Message_14133AF00*)this))->MergeFrom(from.get_50());
         }
         if (from.has_58())
         {
@@ -394,11 +394,11 @@ void Message_00000001415180E0::MergeFrom(const Message_00000001415180E0& from)
         }
         if (from.has_90())
         {
-            ((SubMerge_141519190*)sub_00000001414EE090((Owner_1414EE090*)this))->sub_0000000141519190(from.get_90());
+            ((SubMerge_141519190*)sub_00000001414EE090((Owner_1414EE090*)this))->MergeFrom(from.get_90());
         }
         if (from.has_98())
         {
-            ((SubMerge_141519AB0*)sub_0000000141511570((Owner_141511570*)this))->sub_0000000141519AB0(from.get_98());
+            ((SubMerge_141519AB0*)sub_0000000141511570((Owner_141511570*)this))->MergeFrom(from.get_98());
         }
     }
     field_8.Append(from.field_8);

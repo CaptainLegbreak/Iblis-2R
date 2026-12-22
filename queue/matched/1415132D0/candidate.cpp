@@ -40,7 +40,7 @@ struct SubMessage_1415132D0
     virtual void* Delete(unsigned int nFlags);
 };
 struct Deletable_00000001415115F0;
-extern Deletable_00000001415115F0* g_0000000141E11310;   // 0x0000000141E11310
+extern Deletable_00000001415115F0* Context_ProgramInfo_SdkInfo_default_instance_;   // 0x0000000141E11310
 
 // The base message: its destructor leaves the base vtable.
 struct Base_1415132D0
@@ -70,7 +70,7 @@ struct Message_1415132D0 : Base_1415132D0
             delete p38;
         if (p40 != g_0000000141DEAF58)
             delete p40;
-        if ((void*)this != (void*)g_0000000141E11310)
+        if ((void*)this != (void*)Context_ProgramInfo_SdkInfo_default_instance_)
         {
             if (p48)
                 p48->Delete(1);

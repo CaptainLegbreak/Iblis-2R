@@ -75,7 +75,7 @@ struct RefCount_141504290
     }
 };
 struct Object_141504290;
-void sub_00000001415043A0(Object_141504290* pObject);   // 0x00000001415043A0
+void Stop(Object_141504290* pObject);   // 0x00000001415043A0
 
 struct Object_141504290
 {
@@ -95,7 +95,7 @@ Object_141504290* sub_0000000141504290(Object_141504290* pObject, unsigned int n
     {
         auto& nFlags2 = nFlags;
         pObject->pVtbl = g_000000014181FA88;
-        sub_00000001415043A0(pObject);
+        Stop(pObject);
         pObject->tSecond.~Callback_141504290();
         pObject->tFirst.~Callback_141504290();
         if (pObject->pRep)

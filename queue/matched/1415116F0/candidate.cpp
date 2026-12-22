@@ -295,7 +295,7 @@ static struct Deletable_00000001415115F0* default_instance_;   // 0x0000000141E1
 static struct Deletable_00000001415115F0* g_0000000141E11340;   // 0x0000000141E11340
 static struct Deletable_00000001415115F0* g_0000000141E11300;   // 0x0000000141E11300
 // iblis: differs the unit has several default instances
-static struct Deletable_00000001415115F0* g_0000000141E11310;   // 0x0000000141E11310
+static struct Deletable_00000001415115F0* Context_ProgramInfo_SdkInfo_default_instance_;   // 0x0000000141E11310
 static struct Deletable_00000001415115F0* g_0000000141E11308;   // 0x0000000141E11308
 static struct Deletable_00000001415115F0* g_0000000141E11348;   // 0x0000000141E11348
 static struct Deletable_00000001415115F0* g_0000000141E11338;   // 0x0000000141E11338
@@ -342,9 +342,9 @@ struct Links2_1415116F0
         if (g_0000000141E11308 == nullptr)
             protobuf_AddDesc_telemetry_context_2eproto();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141E11308;
-        if (g_0000000141E11310 == nullptr)
+        if (Context_ProgramInfo_SdkInfo_default_instance_ == nullptr)
             protobuf_AddDesc_telemetry_context_2eproto();
-        *(void**)((char*)this + 0x58) = (void*)g_0000000141E11310;
+        *(void**)((char*)this + 0x58) = (void*)Context_ProgramInfo_SdkInfo_default_instance_;
     }
 };
 
@@ -374,7 +374,7 @@ void protobuf_AddDesc_telemetry_context_2eproto()
     default_instance_ = (Deletable_00000001415115F0*)new sub_00000001415167D0_Msg;
     g_0000000141E11340 = (Deletable_00000001415115F0*)new Object_141511DB0;
     g_0000000141E11300 = (Deletable_00000001415115F0*)new Object_1415145A0;
-    g_0000000141E11310 = (Deletable_00000001415115F0*)new Object_141513260;
+    Context_ProgramInfo_SdkInfo_default_instance_ = (Deletable_00000001415115F0*)new Object_141513260;
     g_0000000141E11308 = (Deletable_00000001415115F0*)new Object_141513CF0;
     g_0000000141E11348 = (Deletable_00000001415115F0*)new Object_1415153F0;
     g_0000000141E11338 = (Deletable_00000001415115F0*)new Object_141515980;
@@ -384,6 +384,6 @@ void protobuf_AddDesc_telemetry_context_2eproto()
     g_0000000141E11318 = (Deletable_00000001415115F0*)new Object_141519880;
     ((Links1_1415116F0*)default_instance_)->InitAsDefaultInstance();
     ((Links2_1415116F0*)g_0000000141E11300)->InitAsDefaultInstance();
-    ((Links3_1415116F0*)g_0000000141E11310)->InitAsDefaultInstance();
+    ((Links3_1415116F0*)Context_ProgramInfo_SdkInfo_default_instance_)->InitAsDefaultInstance();
     sub_0000000140A6C280((void (*)())&sub_00000001415115F0);
 }

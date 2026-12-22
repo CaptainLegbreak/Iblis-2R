@@ -10,7 +10,7 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-extern D2DataTablesSlotStrc g_0000000141E14C40[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 // non-original: the compiler's `vector destructor iterator' (??_I), written out so it inlines here as in ??__F
 inline void VectorDestructorIterator(void* pArray, unsigned long long nSize, unsigned long long nCount, void (*pfnDtor)(void*))
@@ -26,5 +26,5 @@ inline void VectorDestructorIterator(void* pArray, unsigned long long nSize, uns
 // 0x00000001415B2B90
 void sub_00000001415B2B90()
 {
-    VectorDestructorIterator(g_0000000141E14C40, 16, 4, sub_00000001401AE0F0);
+    VectorDestructorIterator(g_aDataTables, 16, 4, sub_00000001401AE0F0);
 }
