@@ -2658,3 +2658,25 @@ source over. When the port is a few bytes off, these settled it:
 - **The whole body, its tail or one loop in a lambda** (`return [&]() -> R { ... }();`) gives rbx, rsi and rdi in another order: contrib/automut.py, MSET=9.
 - **Equal only with a dropped argument that nobody has reviewed**: callers of 0x14016F830 (argument 0), 0x14019B180 (argument 0), 0x1401ED710 (argument 1) and 0x140942460.
   Their sources are in `queue/attempted` where I had one (0x1401930A0); a review of those four callees frees them.
+
+## Small source changes that finished near-copies of solved functions (2r-5fe7, 2026-12-22)
+
+- **`lea eax,[r8+r9]` where ours has the two registers the other way round** (size += other size after an append loop): copy the elements with a
+  placement `new` (`inline void* operator new(size_t, void* p) noexcept`, copy constructor) instead of `if (pSlot) *pSlot = *pSource;`. The null test comes
+  from the `noexcept`, and the extra inlined call is what turns the base and index round; no way of writing the addition does it
+  (0x140F07D70, 0x140F07AF0, 0x140F97A70). It did not help 0x140762030, where the first access and the later ones differ.
+- **`cmp reg,[mem]` for ours `cmp [mem],reg`**: `a - b == 0` for `a == b` (0x140227310).
+- **Zeroes stored as immediates after an allocation**, ours through a zeroed register: write one member byte by byte (`unsigned char a18[4]`, `a18[0] = 0; ...`), the
+  stores merge again. **The other way round** (one zeroed register for a qword and dwords): an `int a[2]` given as `{ 0, 0 }`, not `{}`.
+- **A register saved one home slot further on** (`mov [rsp+18h],rbx`, ours `[rsp+10h]`) in a function that returns a struct: the parameter is a one-pointer struct passed by
+  value, and the result is filled member by member (0x14103F390, 0x14103D020). A `[&]` lambda round the body moves the slots too.
+- **The value of a unit's default constructor matters**: `Coord() : nX(0), nY(0) {}` gives `xor eax,eax; mov [rsp+20h],eax`, `Coord t = {};` gives the immediate (0x1400D1B10).
+- **Two branches that set only a text's length and share the pointer store and the call** (`lea rcx,[tName]` before the test): each branch calls the same inline function,
+  `x ? GetText({ "A", 1 }) : GetText({ "BB", 2 })`; filling one variable in both branches and calling once is not it (0x140CB4C00, 0x140CD13C0).
+- **A search that returns "is it this one"** (`return pWidget == Find();`): early returns in `Find` split the tail; nested ifs with one `return nullptr` at the end keep it whole (0x140D30B10).
+- **`mov eax,1BBh; je; mov eax,45Fh` instead of a cmov**: two `return`s of an `unsigned short` (0x14138CF70).
+- **Optional written as "value, then set the flag when it was not set"**: an assignment operator with the value stored in both branches, not `if (!bSet) bSet = true`.
+- **Constructor stores in an odd order**: put the vtable where the image has it (first, after one member, or last in the body); a repeated field's `int` pair at +8/+12 is stored
+  through a register, a `long long` there merges into an xmm store (0x140C92090).
+- **Unwind states without an action** in a function whose EH header has no try blocks (`fh4` type 0) are an LTCG leftover: nobody has found a source for them, so skip those functions.
+  Functions once parked as "uses C++ EH" are otherwise open: `// iblis: eh:sc`.
