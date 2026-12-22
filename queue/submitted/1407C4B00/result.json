@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407C4B00",
+ "target": "sub_00000001407C4B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::_Load_barrier, Pools::Allocate, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, RefCount_1407C4B00::AddUse, RefCount_1407C4B00::Release, Shared_1407C4B00::Shared_1407C4B00, Shared_1407C4B00::Shared_1407C4B00, Shared_1407C4B00::~Shared_1407C4B00, Handler_1407C4B00::~Handler_1407C4B00, Handler_1407C4B00::Handler_1407C4B00, Handler_1407C4B00::Handler_1407C4B00, Lambda_1407C4B00::~Lambda_1407C4B00, Lambda_1407C4B00::Lambda_1407C4B00, Holder_1407C4B00::Holder_1407C4B00, Storage_1407C4B00::Storage_1407C4B00, Storage_1407C4B00::Set, Job_1407C4B00::Job_1407C4B00, JobPointer_1407C4B00::JobPointer_1407C4B00, Submit, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407C4B00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "99ff8cd62a23fe5d9a3df02086146494506ad3c430c03f7003b7e7ce140fb247",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:23:05",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:19:28Z",
+   "released": "2026-12-21 03:27:05Z",
+   "reason": "shared/weak lock + type-erased callable replace + queue; needs hand-written control-block classes, shape in NOTES.md",
+   "compiles": 1,
+   "distance": 1373,
+   "last_problem": "sub_00000001407C4B00: ours is 3 bytes, the original is 376",
+   "best": true
+  },
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:17:51Z",
+   "released": "2026-12-22 09:28:00Z",
+   "reason": "Same size (376), about 18 lines differ, all from two things. Source built from queue/matched/1405ACE30 (job, holder with vtable 1417541D8, Storage::Set, priority 1), with the task by value (its release written through one count pointer) and the job returned by value. Left: (1) the original keeps the return slot in rdi and the task in r14 (ours swaps them) and stores the job into the return slot just before the refcount add; (2) it reloads the job from the return slot after the n2B byte store (mov rax,[rdi]; mov byte [rax+0x2b],1; mov rsi,[rdi]) and again before the queue call, where ours keeps it in a register. Tried: n2B inside Job::Set, n2B through tJob.pShared then Set through it, a pointer local, an operator-> with a copy constructor.",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "sub_00000001407C4B00: ours is 375 bytes, the original is 376",
+   "best": true
+  }
+ ]
+}

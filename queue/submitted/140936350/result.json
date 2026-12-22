@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140936350",
+ "target": "sub_0000000140936350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Accumulate_140936350"
+ ],
+ "functions_verified": [
+  "0x0000000140936350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d0ef5fbe9e77fb5f2bdc78ec72c6efd65697ac1336249cfa1ae61555f239b581",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:23:05",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 13:20:28",
+   "released": "2026-12-14 13:23:44",
+   "reason": "register allocation only: the kind-weight pair lands in edx/ecx and count in eax, original uses edx/r8d with count in ecx. Control flow (bit-mask test 0x2F, kind-4 test, zero default) matches. Tried switch forms, struct return, operator overloads, helper with weight args, unsigned types.",
+   "compiles": 22,
+   "distance": 1004,
+   "last_problem": "sub_0000000140936350: ours is 134 bytes, the original is 142",
+   "best": true
+  }
+ ]
+}
