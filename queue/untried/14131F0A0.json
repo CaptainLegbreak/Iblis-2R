@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:17:16Z",
   "reason": "four open callees; string and allocator heavy body, needs callee layouts first"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-22 09:57:28Z",
+  "reason": "only ran contrib/barriers.py on the best source; no match"
  }
 ]
