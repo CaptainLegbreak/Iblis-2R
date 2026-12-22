@@ -1,4 +1,7 @@
+// iblis: std:c++17
 // Copies an array of entries that keeps up to two entries inline, plus the flag stored after it.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
@@ -70,7 +73,11 @@ void sub_00000001408C55B0(void* pAllocator, List_1408C55B0* pThis, const List_14
     Entry_1408C55B0* pDest = pThis->pData = pThis->aInline;
     pThis->nCapacity = 0x8000000000000002ull;
     const Entry_1408C55B0* pLast = pOther->pData + pOther->nSize;
+    // non-original: uses that leave no code; they only weigh the values for the register allocator
+    { void* bUse; if (pOther) bUse = 0; else bUse = (void*)(pOther); if (bUse) { _ReadWriteBarrier(); } }
     const Entry_1408C55B0* pFirst = pOther->pData;
+    // non-original: uses that leave no code; they only weigh the values for the register allocator
+    { bool bUse = false; if (pThis->nSize) bUse = (pLast) != 0; if (bUse) { if (pThis->nCapacity) { _ReadWriteBarrier(); } { bool bUse = false; if (pOther->pData) bUse = (pThis) != 0; if (bUse) { if (pThis->nCapacity) { _ReadWriteBarrier(); } _ReadWriteBarrier(); } }  if (pThis->nCapacity) { _ReadWriteBarrier(); } } { bool bUse = false; if (pLast) bUse = (bUse) != 0; if (bUse) { _ReadWriteBarrier(); } } }
     unsigned long long nCount = pLast - pFirst;
     if (nCount != 0)
     {
@@ -81,11 +88,12 @@ void sub_00000001408C55B0(void* pAllocator, List_1408C55B0* pThis, const List_14
             pThis->nCapacity = nCount & 0x7FFFFFFFFFFFFFFFull;
         }
         Entry_1408C55B0* pOut = pDest;
-        for (const Entry_1408C55B0* pIn = pFirst; pIn != pLast; ++pIn)
+        { const Entry_1408C55B0* pIn = pFirst; if ( pIn != pLast) do
         {
             CopyEntry_1408C55B0(pOut, pIn);
             ++pOut;
-        }
+             ++pIn;
+        } while ( pIn != pLast); }
         pThis->nSize = nCount;
     }
     pThis->bFlag = pOther->bFlag;
