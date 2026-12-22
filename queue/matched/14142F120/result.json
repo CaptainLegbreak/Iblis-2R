@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014142F120",
+ "target": "sub_000000014142F120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, SecondLogMessage_ProtoMerge::SecondLogMessage_ProtoMerge, SecondLogMessage_ProtoMerge::~SecondLogMessage_ProtoMerge, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Object_14142F3B0::operator new, ?6$0FA, ?6$0FC, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014142F120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d8abded9e26f519cd4016e3b37bdac8a4f624827d491e142999b1d549cb39bb0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:29:37",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:49:39Z",
+   "released": "2026-12-22 04:55:27Z",
+   "reason": "Same protobuf_AddDesc family as 141427E40 (see its NOTES): its best source ported here (line 79, game_site_ping.pb.cc, default instance 0x68 bytes) gives 645 of 646, frame 0x80 vs 0xC0 (two CHECK LogMessage temporaries share one slot). #pragma optimize is forbidden by the matcher.",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "forbidden construct(s): #pragma optimize",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:31:48"
+}
