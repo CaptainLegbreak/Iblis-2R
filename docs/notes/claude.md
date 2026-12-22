@@ -456,3 +456,7 @@ Checked: every submission in the full history, the other branches, and the best 
   (its sibling 0x140183680 has the same entry). That one entry makes 0x1401E6050 EQUAL (source in queue/attempted).
 - 2026-12-22 (chat 2r-9ydx): `mov r9b, 1` against `xor r9d, r9d` for one bool argument means the condition stands directly in the call
   (`f(a, (n & 0x8000) || b)`), not in a named bool (0x1401E6050).
+- 2026-12-22 (chat 2r-fr7q), for build/ltcg_dropped_args.json: 0x14037EBD0, argument 0 (rcx, the game): the callee never reads rcx (its first use
+  of rcx is `mov ecx,[rbx]`), and 0x140416680 calls it a second time with rcx left over from the first call. That entry makes 0x140416680 EQUAL
+  (source passes nullptr; best source released with it). Same chat, earlier asks still open: 0x140D121D0 argument 1 (makes 0x140D12000 EQUAL)
+  and 0x140528700 argument 2 (unblocks 0x141062680), numbered as match.py reported them.
