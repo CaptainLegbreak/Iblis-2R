@@ -26,16 +26,16 @@ typedef unsigned long (*FT_Stream_IoFunc)(FT_StreamRec* stream, unsigned long of
 
 struct FT_StreamRec
 {
-    unsigned char* base;            // 0x00
-    unsigned long size;             // 0x08
-    unsigned long pos;              // 0x0C
-    void* descriptor;               // 0x10
-    void* pathname;                 // 0x18
-    FT_Stream_IoFunc read;          // 0x20
-    void* close;                    // 0x28
-    FT_Memory memory;               // 0x30
-    unsigned char* cursor;          // 0x38
-    unsigned char* limit;           // 0x40
+    unsigned char* base;   // 0x00
+    unsigned long size;   // 0x08
+    unsigned long pos;   // 0x0C
+    void* descriptor;   // 0x10
+    void* pathname;   // 0x18
+    FT_Stream_IoFunc read;   // 0x20
+    void* close;   // 0x28
+    FT_Memory memory;   // 0x30
+    unsigned char* cursor;   // 0x38
+    unsigned char* limit;   // 0x40
 };
 typedef FT_StreamRec* FT_Stream;
 
@@ -139,7 +139,7 @@ static __forceinline FT_UShort FT_Stream_GetUShort(FT_Stream stream)
 }
 
 // 0x0000000140A071D0
-FT_UShort* sub_0000000140A071D0(FT_Stream stream, FT_ULong size, FT_UInt* point_cnt)
+FT_UShort* sub_0000000140A071D0(FT_Stream stream, FT_ULong size, FT_UInt* __restrict point_cnt)
 {
     FT_UShort* points = 0;
     FT_UInt n;

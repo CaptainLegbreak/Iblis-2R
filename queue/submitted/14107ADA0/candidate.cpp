@@ -13,7 +13,7 @@ inline void FreeMemory_14107ADA0(void* pMemory)
 
 struct Entry_14107ADA0
 {
-    void* pData;                            // 0x00
+    void* pData;   // 0x00
     char pad08[0x10];
 };
 
@@ -25,8 +25,8 @@ struct Owner_14107ADA0
 #pragma pack(push, 4)
 struct EntryArray_14107ADA0
 {
-    Entry_14107ADA0* pEntries;              // 0x00
-    unsigned int nCount;                    // 0x08
+    Entry_14107ADA0* pEntries;   // 0x00
+    unsigned int nCount;   // 0x08
 };
 
 inline void FreeEntries_14107ADA0(EntryArray_14107ADA0* pArray)
@@ -52,14 +52,14 @@ inline void FreeEntries_14107ADA0(EntryArray_14107ADA0* pArray)
 
 struct Table_14107ADA0
 {
-    Owner_14107ADA0 tOwner;                 // 0x00
-    void* pData;                            // 0x08
-    int nSize;                              // 0x10
-    int nUsed;                              // 0x14
-    int nCapacity;                          // 0x18
+    Owner_14107ADA0 tOwner;   // 0x00
+    void* pData;   // 0x08
+    int nSize;   // 0x10
+    int nUsed;   // 0x14
+    int nCapacity;   // 0x18
     int pad1C;
-    EntryArray_14107ADA0 tEntries;          // 0x20
-    long long nSpan;                        // 0x2C
+    EntryArray_14107ADA0 tEntries;   // 0x20
+    long long nSpan;   // 0x2C
 };
 #pragma pack(pop)
 
@@ -77,7 +77,7 @@ inline void FreeData_14107ADA0(Table_14107ADA0* pThis)
 
 // Frees the data block, every entry's data and the entry array, and clears the table.
 // 0x000000014107ADA0
-Owner_14107ADA0 sub_000000014107ADA0(Table_14107ADA0* pThis)
+Owner_14107ADA0 sub_000000014107ADA0(Table_14107ADA0* __restrict pThis)
 {
     FreeData_14107ADA0(pThis);
     FreeEntries_14107ADA0(&pThis->tEntries);

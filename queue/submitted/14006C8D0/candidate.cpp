@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Calls the function pointer at +0x08 with the second argument.
 
 struct sub_000000014006C8D0_Object
