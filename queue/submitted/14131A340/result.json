@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014131A340",
+ "target": "sub_000000014131A340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_14131A340::Get, Iterator_14131A340::Iterator_14131A340, Iterator_14131A340::SkipEmpty, Iterator_14131A340::Next, Map_14131A340::First, Map_14131A340::End, Map_14131A340::Begin, OptionMap_14131A340::Find, Settings_14131A340::Notify"
+ ],
+ "functions_verified": [
+  "0x000000014131A340"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xae",
+   "callee": "0x0000000140069FB0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rax",
+   "bytes": "488bc8"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "635daa1671c4ebae093dec1c70a315510cc63bb8bc0a51b738df7004c175f26e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:09:50",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": []
+}
