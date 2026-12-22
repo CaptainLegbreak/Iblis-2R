@@ -1,7 +1,6 @@
 // EnTT: reserves room for 0x2000 components in the pool: the entity array (0x1405A2EB0), then the component array,
 // whose elements are copied one by one into the new block.
 #include <new>
-#include <xmmintrin.h>
 struct IAllocator_14053D7B0
 {
     virtual void Slot0();
@@ -28,22 +27,15 @@ struct Registry_14058DDA0
 
     Pool_14058DDA0& Assure();   // 0x000000014058DDA0
 };
-struct Vector_1405BB780;
 struct Element_1405BB780;
-void sub_00000001405BB780(Vector_1405BB780* pVector, Element_1405BB780* pNew, unsigned long long nSize, unsigned long long nCapacity);   // 0x00000001405BB780
+struct Vector_1405BB780
+{
+    void ChangeArray(Element_1405BB780* pNew, unsigned long long nSize, unsigned long long nCapacity);   // 0x00000001405BB780
+};
 
 struct Component_1408AE700
 {
-    struct Data
-    {
-        __m128 n00;                              // 0x00
-        __m128 n10;                              // 0x10
-        __m128 n20;                              // 0x20
-        __m128 n30;                              // 0x30
-        __m128 n40;                              // 0x40
-        __m128 n50;                              // 0x50
-    } tData;
-    Component_1408AE700(const Component_1408AE700& tOther) : tData(tOther.tData) {}
+    struct alignas(16) V { float a[4]; }; V t[6];
 };
 struct Components_1408AE700
 {
@@ -78,7 +70,7 @@ inline void Reserve_1408AE700(Components_1408AE700* pVector, unsigned long long 
         Component_1408AE700* pLast = pVector->pEnd;
         for (Component_1408AE700* p = pVector->pBegin; p != pLast; ++p, ++pDest)
             new (pDest) Component_1408AE700(*p);
-        sub_00000001405BB780((Vector_1405BB780*)pVector, (Element_1405BB780*)pNew, nSize, nCount);
+        ((Vector_1405BB780*)pVector)->ChangeArray((Element_1405BB780*)pNew, nSize, nCount);
     }
 }
 

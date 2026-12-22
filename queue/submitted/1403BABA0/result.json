@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403BABA0",
+ "target": "sub_00000001403BABA0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403BABA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "90e639fd088c71e985a1b2991cdb5362950edaab6d26d0a181598aab3be665e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:18:58",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:31:42",
+   "released": "2026-12-17 06:35:33",
+   "reason": "Four probes: initial172 vs174 solely null sentinel LEA instead MOV -1. Separate getter/default initializer reaches174 but19/29 other scheduling bytes. Correct48B packet and queue links/lock tailcall. No artificial fix.",
+   "compiles": 4,
+   "distance": 19,
+   "last_problem": "sub_00000001403BABA0: 29 byte(s) differ, first at +0x41: ours b8 ff ff ff ff 0f 11 03 / original 0f 11 03 0f 11 43 10 0f",
+   "best": true
+  }
+ ]
+}
