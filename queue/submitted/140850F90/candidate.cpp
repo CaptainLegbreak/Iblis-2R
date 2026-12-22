@@ -8,9 +8,9 @@ struct Loader_140850F90;
 // The engine's own string helpers (inlined): find a character, and compare at most n characters.
 inline const char* FindChar_140850F90(const char* szText, char cWanted)
 {
-    for (; *szText != cWanted; ++szText)
+    for (char c = *szText; c != cWanted; c = *++szText)
     {
-        if (!*szText)
+        if (!c)
             return nullptr;
     }
     return szText;
@@ -36,8 +36,8 @@ bool sub_0000000140850F90(Loader_140850F90* pLoader, const char* szPath)
     if (FindChar_140850F90(szPath, '$'))
         return false;
     const char* pExtension = nullptr;
-    bool bSegmentStart = true;
     const char* p = szPath;
+    bool bSegmentStart = true;
     for (; *p; ++p)
     {
         char c = *p;
