@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014003E340",
+ "target": "sub_000000014003E340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RuntimeName"
+ ],
+ "functions_verified": [
+  "0x000000014003E340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (175 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "55e720c2511824f65cbfe421802e5efce79a2b4ed9b13c8c9f4ac8949b6e6251",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:07:24",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:43:55Z",
+   "released": "2026-12-22 06:45:15Z",
+   "reason": "reflection field-table local static folds to constant data (same family as 14003E240)",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "no \"// 0x000000014003E340\" line directly above the definition of the function"
+  }
+ ]
+}
