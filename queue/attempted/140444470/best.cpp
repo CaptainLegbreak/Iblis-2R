@@ -1,0 +1,168 @@
+// Source/D2Game/Skills/SkillSor.cpp
+// Server skill do function 20 (Iblis-Codex SKILLS_SrvDo020_StaticField): every unit in the aura range loses a
+// percentage of its life, down to the difficulty's static field floor. Adapted from Iblis-Codex; D2R takes the
+// difficulty from the unit's level settings and lets 0x140432C40 handle the skill first.
+
+#include "D2Assert.h"
+
+struct D2ActiveRoomStrc;
+struct D2AuraCallbackStrc;
+struct D2DifficultyLevelsTxt;
+struct D2GameStrc;
+struct D2MonsterDataStrc;
+struct D2RoomPositionStrc;
+struct D2SkillsTxt;
+struct D2StaticFieldCallbackArgStrc;
+struct D2UnitLevelSettingsStrc;
+struct D2UnitStrc;
+struct D2WarlockDamageContext;
+struct D2WarlockDamagePayload;
+
+typedef int (*DamageFinderCallback)(D2WarlockDamageContext* pContext, D2UnitStrc* pTarget);
+
+struct D2GameStrc
+{
+    char unk0x00[0x101];
+    unsigned char nField101;                // 0x101
+    char unk0x102[0x2];
+    unsigned char nDifficulty;              // 0x104
+    char unk0x105[0x1];
+    unsigned char nDataSet;                 // 0x106
+    char unk0x107[0x1];
+    int nField108;                          // 0x108
+};
+
+struct D2StaticFieldCallbackArgStrc
+{
+    int nMinDamage;                         // 0x00
+    int nDamagePct;                         // 0x04
+    int nStaticFieldMin;                    // 0x08
+    int nElementalLength;                   // 0x0C
+    int nElementalType;                     // 0x10
+};
+
+struct D2SkillsTxt
+{
+    char unk0x00[0x70];
+    unsigned int dwAuraFilter;              // 0x70
+    char unk0x74[0x10];
+    int dwAuraRangeCalc;                    // 0x84
+    char unk0x88[0x108];
+    int dwCalc[2];                          // 0x190
+    char unk0x198[0xEC];
+    unsigned char nEType;                   // 0x284
+};
+
+struct D2DifficultyLevelsTxt
+{
+    char unk0x00[0x68];
+    int dwStaticFieldMin;                   // 0x68
+    char unk0x6C[0x18];
+};
+
+struct D2UnitStrc
+{
+    int dwUnitType;                         // 0x00
+    char unk0x04[0xC];
+    D2MonsterDataStrc* pMonsterData;        // 0x10
+};
+
+struct D2MonsterDataStrc
+{
+    char unk0x00[0x70];
+    unsigned short nFlags;                  // 0x70
+};
+
+struct D2RoomPositionStrc
+{
+    D2ActiveRoomStrc* pRoom;                // 0x00
+    int nX;                                 // 0x08
+    int nY;                                 // 0x0C
+};
+
+const D2SkillsTxt* sub_000000014006CD90(unsigned char nDataSet, int nSkill);   // 0x000000014006CD90
+int sub_00000001402C1610(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nSkillLevel);   // 0x00000001402C1610
+int sub_0000000140293A70(unsigned char nDataSet, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140293A70
+bool sub_00000001403ACF10(D2GameStrc* pGame, D2UnitStrc* pUnit, const D2SkillsTxt* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x00000001403ACF10
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
+void sub_00000001403ACFE0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, DamageFinderCallback pfCallback, const D2WarlockDamagePayload* pArgs, int nFlags, int nUnused9, int nUnused10);   // 0x00000001403ACFE0
+int sub_0000000U1405556A0(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);   // 0x00000001495556A0
+
+struct D2UnitLevelSettingsStrc
+{
+    int nField00;                           // 0x00
+    unsigned char nDifficulty;              // 0x04
+    unsigned char nDataSet;                 // 0x05
+    unsigned char nField06;                 // 0x06
+};
+struct D2DataTables
+{
+    char unk0x00[0x1518];
+    D2DifficultyLevelsTxt* pDifficultyLevelsTxt; // 0x1518
+    unsigned long long nDifficultyLevelsTxtRecordCount; // 0x1520
+};
+struct D2DataTablesSlotStrc
+{
+    D2DataTables* pDataTables;              // 0x00
+    void* pUnused;                          // 0x08
+};
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+D2UnitLevelSettingsStrc sub_0000000140377340(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140377340
+
+inline D2DifficultyLevelsTxt* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char nVersion, int nDifficulty)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    D2DataTables* pDataTables = g_aDataTables[nVersion].pDataTables;
+    nDifficulty = nDifficulty > 0 ? nDifficulty : 0;
+    const int nMax = static_cast<int>(pDataTables->nDifficultyLevelsTxtRecordCount) - 1;
+    nDifficulty = nDifficulty < nMax ? nDifficulty : nMax;
+    return &pDataTables->pDifficultyLevelsTxt[nDifficulty];
+}
+
+inline void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, const int& nX, const int& nY, int nRange, unsigned int nTargetFilter, DamageFinderCallback pCallback, const D2WarlockDamagePayload* pPayload, int nFlags, const char* szFile, int nLine)
+{
+    if (!pUnit)
+        return;
+    D2RoomPositionStrc tPosition;
+    tPosition.pRoom = UNITS_GetRoom(pUnit);
+    tPosition.nX = nX;
+    tPosition.nY = nY;
+    sub_00000001403ACFE0(pGame, pUnit, tPosition, nRange, nTargetFilter, pCallback, pPayload, nFlags, 0, 1);
+}
+
+// 0x0000000140444470
+int SKILLS_SrvDo020_StaticField(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+{
+    const D2SkillsTxt* pSkillsTxtRecord = sub_000000014006CD90(pGame->nDataSet, nSkillId);
+    if (!pSkillsTxtRecord)
+    {
+        return 0;
+    }
+
+    const D2UnitLevelSettingsStrc tSettings = sub_0000000140377340(pGame, pUnit);
+    D2DifficultyLevelsTxt* pDifficultyLevelsTxtRecord = DATATBLS_GetDifficultyLevelsTxtRecord(pGame->nDataSet, tSettings.nDifficulty);
+    if (!pDifficultyLevelsTxtRecord)
+    {
+        return 0;
+    }
+
+    D2StaticFieldCallbackArgStrc staticField;
+    staticField.nMinDamage = sub_00000001402C1610(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwCalc[1], nSkillId, nSkillLevel);
+    staticField.nDamagePct = sub_00000001402C1610(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwCalc[0], nSkillId, nSkillLevel);
+    staticField.nStaticFieldMin = 0;
+    if (tSettings.nDataSet != 1)
+    {
+        staticField.nStaticFieldMin = pDifficultyLevelsTxtRecord->dwStaticFieldMin;
+    }
+
+    staticField.nElementalLength = sub_0000000140293A70(pGame->nDataSet, pUnit, nSkillId, nSkillLevel);
+    staticField.nElementalType = pSkillsTxtRecord->nEType;
+
+    if (!sub_00000001403ACF10(pGame, pUnit, pSkillsTxtRecord, nSkillId, nSkillLevel))
+    {
+        const int nAuraRange = sub_00000001402C1610(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);
+        SKILLS_IterateAuraTargets(pGame, pUnit, 0, 0, nAuraRange, pSkillsTxtRecord->dwAuraFilter, reinterpret_cast<DamageFinderCallback>(sub_0000000U1405556A0), reinterpret_cast<const D2WarlockDamagePayload*>(&staticField), 0, "", 0);
+    }
+
+    return 1;
+}
