@@ -28,6 +28,7 @@ using Callback=int(*)(Game*,Unit*,void*);
 void IterateParty(Game*,unsigned short,Callback,void*); // 0x000000014037E200
 // iblis: differs equivalent typed game/unit pointers and canonical complete party callback contract.
 int PrimaryGoalDone(Game*,Unit*,void*); // 0x0000000140425970
+// iblis: differs the same object under the type this unit uses
 // Actual primary ACT1Q4_UnitIterate_SetPrimaryGoalDone and exact code-address reference from same complete caller; opaque callback unchanged.
 __forceinline unsigned Mode(Unit*u){return u?u->mode:0;}
 __forceinline Quest* GetQuest(Game*g,int id){if(!g->control)return nullptr;for(auto q=g->control->first;q;q=q->next)if(q->id==id)return q;return nullptr;}
