@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140670F90",
+ "target": "sub_0000000140670F90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Initializer_0000000140157A00::Initializer_0000000140157A00, String_140670F90::String_140670F90, String_140670F90::~String_140670F90, Request_140670F90::Request_140670F90, Request_140670F90::~Request_140670F90, H::?$Par_E::?$Par_E"
+ ],
+ "functions_verified": [
+  "0x0000000140670F90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x57",
+  "gave the guard read at +0x66 the registers of the original",
+  "moved the static guard's initialiser inline at +0x81 (54 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a45f3427e822a4665864c8c408b26c9953043230c4ae9746f177b70f6ca8c541",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:49:26",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:05:04Z",
+   "released": "2026-12-22 19:08:59Z",
+   "reason": "everything but the home slot of the first save (rsp+10h in the original, rsp+18h in ours) and rbx/rdi swapped, under a /GS cookie; see NOTES.md",
+   "compiles": 1,
+   "distance": 10,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x57; gave the index register to the guard read at +0x66; moved the static guard's initialiser inline at +0x81 (54 bytes)): sub_0000000140670F90: 10 byte(s) differ, first at +0x4: ours 18 57 48 81 ec 90 00 00 / original 10 57 48 81 ec 90 00 00",
+   "best": true
+  }
+ ]
+}
