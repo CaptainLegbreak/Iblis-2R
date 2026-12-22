@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014099CC70",
+ "target": "sub_000000014099CC70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Context_14099CC70::Context_14099CC70, Callable_14099CC70::Invoke, Callable_14099CC70::Target"
+ ],
+ "functions_verified": [
+  "0x000000014099CC70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6e5976c194798cee7cb03a439fe2fdf605a401f653e7a22cf03efb596e22cf22",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:08:04",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
