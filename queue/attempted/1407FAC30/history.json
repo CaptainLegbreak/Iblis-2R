@@ -9,5 +9,15 @@
   "distance": 40,
   "last_problem": "sub_00000001407FAC30: ours is 102 bytes, the original is 105",
   "best": true
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:53:18Z",
+  "released": "2026-12-22 05:57:40Z",
+  "reason": "one more try: early-return form gives the same body and the same shrink-wrapped rdi; the original saves rbx/rsi in home slots and pushes rdi in the prologue",
+  "compiles": 1,
+  "distance": 40,
+  "last_problem": "sub_00000001407FAC30: 40 byte(s) differ, first at +0x4: ours 10 56 48 83 ec 20 48 8b / original 08 48 89 74 24 10 57 48"
  }
 ]
