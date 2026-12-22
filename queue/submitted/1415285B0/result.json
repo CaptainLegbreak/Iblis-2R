@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415285B0",
+ "target": "sub_00000001415285B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, SecondLogMessage_ProtoMerge::SecondLogMessage_ProtoMerge, SecondLogMessage_ProtoMerge::~SecondLogMessage_ProtoMerge, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Message_141528CA0::Message_141528CA0, Message_141528CA0::operator new, Object2_1415285B0::Object2_1415285B0, Object2_1415285B0::operator new, Links1_1415285B0::InitAsDefaultInstance, ?6$0FA, ?6$0FC, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x00000001415285B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "79c8def09b2de33ceae954df0fc06eed5cc2aa4424dd183ee476b7199b8d1afe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:20:18",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:54:38Z",
+   "released": "2026-12-22 06:56:09Z",
+   "reason": "generated drafts: draft: DIFF protobuf_AddDesc_1415285B0: ours is 893 bytes, the original is 894",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "protobuf_AddDesc_1415285B0: ours is 893 bytes, the original is 894",
+   "best": true
+  }
+ ]
+}
