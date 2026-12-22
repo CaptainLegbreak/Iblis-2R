@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B26D40",
+ "target": "sub_0000000140B26D40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): inflateStateCheck, inflateEnd"
+ ],
+ "functions_verified": [
+  "0x0000000140B26D40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "37700d9b8843792128d9923e1d9bfdc1d5dd54593bb1af1cf13bd1516a5d6cb2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:27:12",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 4,
+ "history": []
+}
