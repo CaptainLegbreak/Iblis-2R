@@ -1,6 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-18 22:08:01
-
-Full source modern unpaired59F050/59F180/5A0A40 + primarya2q3.cpp336/370/410; actual anchoredobjecttable39/40/41. All ordinary gameplay roles corroborated whole currentflow. Selection36BA20 exact, iterator378CE0 known, full7argDrop32CE10 retained (stock legacy constant5/6 normalizer), OpDrop3EECE0 currentcanonicalUnit* fromnewCasket, goldDrop3EEA60 positive role fullsource. Actual quest9 embedded offsets34/38/40/48/49 +prev310; callbackaddresses currentripreferences. Seed helper actualQUESTS.CPP/SEED ordinary RNG, no cryptography. Official pin stocktools; no protected/networkimplementation work.
-
-Two bounded source probes: faithful baseline + actual SeedLimited→ItemsLimited→ObjectsRange signed-result helper chain. Best normalized lengths459/443/475 versus443/427/459 respectively. Own COFF inspection of scroll proves extra RBP home save/restore and zeroRBPlive from fifth full DropItem argument (null pointer) while native uses only RSI index/zero. Stock removes fifth/sixth setup but retains compiler phase/nonvolatile save residue. All seven real formals retained; no omission/normalizer/flags changed. No more source-grounded mechanism in this family presently.
