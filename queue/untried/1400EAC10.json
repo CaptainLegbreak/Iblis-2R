@@ -40,5 +40,11 @@
   "contributor": "claude",
   "time": "2026-12-22 07:04:55Z",
   "reason": "Arxan junk bytes after the call to protected 140105ED0 are in the function body; not compilable"
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 07:26:50Z",
+  "reason": "calls protected code"
  }
 ]
