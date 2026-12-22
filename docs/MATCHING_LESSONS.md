@@ -2538,6 +2538,15 @@ parameter. Label it non-original. Worth trying before any park for "register cho
 - **A callback that keeps copies of a message and of another callback** (0x1410F8900, 0x1410F8BA0): the image places the kept copy lowest in the
   frame and the callable next to the cookie. Give the kept classes no arrays (one plain has-bits word, four pointers for the callback's inline
   storage) and leave `char[32]` in the callable and `unsigned[1]` in the request on the stack.
+- **Several facts at once: `contrib/climb.py`.** A source 10 to 40 instructions away is often three facts away, and each alone only brings it closer.
+  It applies every rewrite (noalias, `__restrict`, file-local globals, inlining, c++17, one volatile access, one barrier, automut's), keeps the
+  closest and goes on from there: 43.5, 41.5 and 79.5 instructions to equal in two steps (0x140C8F380, 0x140B75BD0, 0x140BEFAF0).
+- **A pointer read into a callee-saved register before the allocator call** in a string's or array's destructor, when the move before it is
+  noalias: read it once as volatile, `void* p = *(void* volatile*)&pData;` (0x140835310, 0x14059EF20, 0x14059F200, 0x14091E570).
+- **Held protobuf value in a bound event** (0x14110DA60, 0x14110DD20, 0x14110D290): a volatile store of the value's second zeroed pointer keeps the
+  image's order and, unlike a barrier, leaves the zero register alone.
+- **A null result jumps past a second test of the same local** (0x14068EE90): assign the outer pointer inside the `if`, not after it. In the same way
+  a count of zero that skips the count's store is stored inside the range helper's non-empty branch (0x1405C6B50).
 - **A callee whose argument registers survive the call** has to be in the unit: define its verified body in an anonymous namespace (0x140A364F0
   with 0x140A20FD0). A lock-free push is `for (;;) { pPage->pNext = pOld; if (rHead.compare_exchange_weak(pOld, pPage)) break; }`.
 
