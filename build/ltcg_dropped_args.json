@@ -2494,6 +2494,79 @@
    "sites": 2,
    "manual": true,
    "evidence": "Reviewed by the verifier: none of the 2 call sites sets r9 for the call and the body never reads it."
+  },
+  "0x00000001406FC690": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 5 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x000000014083A080": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x0000000140B1B1B0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x00000001401ED710": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets rdx for the call; the body only stores it to its home slot, which it overwrites before any read."
+  },
+  "0x00000001413200F0": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: the one call site never sets r9 for the call and the body never reads it."
+  },
+  "0x000000014016F830": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 17,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 17 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x00000001407B8C10": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 15,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 15 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x0000000141294720": {
+   "name": "",
+   "dropped": [
+    0,
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets rcx for the call and the body never reads it. Argument 1: Reviewed by the verifier: none of the 2 call sites sets rdx for the call and the body never reads it."
   }
  }
 }
