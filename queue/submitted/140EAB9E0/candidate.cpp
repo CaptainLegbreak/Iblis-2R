@@ -14,7 +14,7 @@ void sub_0000000140EAB9E0(char* pDst, int nDstStride, unsigned int nCount, const
     float* pEnd = (float*)(pDst + (nCount << 2));
     float* p = (float*)pDst;
     const float* s = (const float*)pSrc;
-    for (; p <= pEnd - 4; p += 4, s += 4)
+    for (; p <= (float*)(pDst + (nCount << 2)) - 4; p += 4, s += 4)
         _mm_storeu_ps(p, _mm_xor_ps(tKey, *(const __m128*)s));
 #pragma loop(no_vector)
     for (; p < pEnd; ++p, ++s)

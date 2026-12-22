@@ -58,16 +58,16 @@ static __forceinline void AddArray_140E1DA10(Layout_140E1DA10* pThis, int nCount
     rArray.pTarget = 0;
     rArray.n00 = 0;
     rArray.nOffset = pThis->nOffset;
-    rArray.nCountAt = nCountAt;
     rArray.nIndex = nCount;
+    rArray.nCountAt = nCountAt;
     pThis->nOffset += nCount;
 }
 
 // Records a 0x28-byte header block for pTarget (its offset written to pTarget), then a dependent array of
-// twice the descriptor's count, whose count and data fields live at +0xC and +0x10 of that header.
+// twice the descriptor's count, whose count and data fields live at +0x1C and +0x20 of that header.
 // 0x0000000140E1DA10
 void sub_0000000140E1DA10(Layout_140E1DA10* pThis, Desc_140E1DA10* pDesc, unsigned long long* pTarget)
 {
     AddBlock_140E1DA10(pThis, pTarget);
-    AddArray_140E1DA10(pThis, pDesc->nCount * 2, *pTarget + 0xC, *pTarget + 0x10);
+    AddArray_140E1DA10(pThis, pDesc->nCount * 2, *pTarget + 0x1C, *pTarget + 0x20);
 }

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E17DE0",
+ "target": "sub_0000000140E17DE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AlignUp_140E17DE0"
+ ],
+ "functions_verified": [
+  "0x0000000140E17DE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a5fb9eb6fc3c21ed023d616ebb24d6f4df238495ce9d77ac2dff9bff011fbbb4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:42:33",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:20:23Z",
+   "released": "2026-12-22 06:25:28Z",
+   "reason": "8 bytes: r10/r11 swapped, same as 0x140E13750; see NOTES.md",
+   "compiles": 5,
+   "distance": 8,
+   "last_problem": "sub_0000000140E17DE0: 8 byte(s) differ, first at +0x7f: ours 54 cf 2c 4d 89 10 4c 8b / original 5c cf 2c 4d 89 18 4c 8b",
+   "best": true
+  }
+ ]
+}

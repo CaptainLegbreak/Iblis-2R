@@ -68,7 +68,7 @@ void sub_0000000140E1CF20(Layout_140E1CF20* pThis, const Source_140E1CF20* pSour
     rArray.pTarget = nullptr;
     rArray.n00 = 0;
     rArray.nOffset = pThis->nOffset;
-    rArray.p20 = &pHeader->nCount;
     rArray.nIndex = nElements;
+    rArray.p20 = &pHeader->nCount;
     pThis->nOffset += nElements * 2ull;
 }

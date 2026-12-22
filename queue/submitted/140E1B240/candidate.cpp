@@ -58,8 +58,8 @@ static __forceinline void AddArray_140E1B240(Layout_140E1B240* pThis, int nCount
     rArray.pTarget = 0;
     rArray.n00 = 0;
     rArray.nOffset = pThis->nOffset;
-    rArray.nCountAt = nCountAt;
     rArray.nIndex = nCount;
+    rArray.nCountAt = nCountAt;
     pThis->nOffset += nCount;
 }
 

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140E1DA10",
+ "target": "sub_0000000140E1DA10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AlignUp_140E1DA10, AddBlock_140E1DA10, AddArray_140E1DA10"
+ ],
+ "functions_verified": [
+  "0x0000000140E1DA10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "22fea2e7694f964e51406bea0df0e829d1f4f39221547f5f806585022c9e7f52",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:42:29",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:18:09Z",
+   "released": "2026-12-22 06:21:15Z",
+   "reason": "twin of 140E1B240 with a 0x28-byte header; same r10/r11 swap, notes there.",
+   "compiles": 7,
+   "distance": 10,
+   "last_problem": "sub_0000000140E1DA10: 10 byte(s) differ, first at +0x7f: ours 54 cf 2c 4d 89 10 4c 8b / original 5c cf 2c 4d 89 18 4c 8b",
+   "best": true
+  }
+ ]
+}
