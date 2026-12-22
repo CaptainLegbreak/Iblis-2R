@@ -91,13 +91,13 @@ struct Nearest_14101F3E0
     float fDistanceSquared;                 // 0x00
     Value_14101F3E0 vA;                     // 0x04
     Value_14101F3E0 vB;                     // 0x08
-    float fUnknown;                         // 0x0C
+    float nUnknown;                           // 0x0C
     const Shape_14101F3E0* pShape;              // 0x10
     void* pTransforms;                      // 0x18
     Index_14101F3E0 nIndex;                     // 0x20
 
     Nearest_14101F3E0(const Shape_14101F3E0* p, void* q, Index_14101F3E0 n) : vB(0), pShape(p), pTransforms(q), nIndex(n) {}
-    void Reset(float f) { fDistanceSquared = f; vA = Value_14101F3E0(0); fUnknown = 0; }
+    void Reset(float f) { fDistanceSquared = f; vA = Value_14101F3E0(0); nUnknown = 0.0f; }
 };
 void sub_000000014102C560(const Shape_14101F3E0* pShape, const Position_14101F3E0* pPoint, float fRadius, Nearest_14101F3E0* pNearest);   // 0x000000014102C560
 
