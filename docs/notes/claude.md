@@ -613,3 +613,17 @@ the register up, and submit.py refuses the match.
   0x141101030 EQUAL (source in queue/attempted/141101030/best.cpp).
 - 2026-12-22 (chat 2r-m2zg), for build/ltcg_dropped_args.json: 0x00000001410F3120 and 0x00000001410F32E0, argument 2 (r8) of each: their only caller, 0x1410F3440,
   sets it for neither (at the second call r8 still holds the entity's type), and neither callee reads it. Makes 0x1410F3440 EQUAL (source in queue/attempted).
+
+## 2026-12-22 (chat 2r-5d28): shape first, then contrib/asmclimb.py
+- **A released near miss is worth ten minutes of contrib/asmclimb.py once its shape is right.** `SECS=150 LIM=300 MSET=12345678CFGH python3 contrib/asmclimb.py
+  out.jsonl VA=source.cpp`. It solved 0x140A09AA0 (7 s), 0x140F0C320 (from 24 differing instructions), 0x140C00AB0, 0x140F97C40 and 0x1408C55B0 (nine steps)
+  after thousands of hand-made variants had not. Fix the loop form, the early returns and what is read before a test by hand first; the climb does registers,
+  not structure. Start it from several of your best shapes, not only from the lowest byte count: 0x140F0C320 came from the one that scored worst.
+- **Two loads before two tests** (`mov r12,[p]; mov edi,[p+8]; test r12; je; test edi; je`): the compiler sinks the second load below the first test. Read both into
+  a small struct passed by value to the inline function that tests them (`struct Span { const T* p; unsigned n; }`); then both loads stay on top (0x140F0C320).
+- **A search loop that isn't rotated** (test at the top, `jmp` back): the source has a null test whose exit can't happen:
+  `for (; p; p = p->pNext) { if (p->nKey == nKey) return p->pValue; } __assume(0);` (0x140C00AB0).
+- **Loads scheduled above stores to a local object**: `__declspec(restrict)` on the function that returned the pointer (0x140C00AB0).
+- **A byte reverse the compiler seems to unroll by two** is written two bytes a pass (`for (i = 0; i < 0x20; i += 2, p += 2) { p[0] = q[0x1F - i]; p[1] = q[0x1E - i]; }`,
+  0x1414D06E0).
+- **`while (i < n) { ...; ++i; if (!(i < n)) return r; }`** also keeps `lea rcx,[rbx*4]` with several `[base+rcx]` reads instead of one pointer per array (0x140A09AA0).
