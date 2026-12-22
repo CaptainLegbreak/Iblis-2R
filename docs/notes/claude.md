@@ -588,3 +588,10 @@ the register up, and submit.py refuses the match.
   the saves after following the chains makes it EQUAL. Not on main: it wasn't part of what the owner approved.
 - 2026-12-22 (chat 2r-m14k), for build/ltcg_dropped_args.json: 0x00000001404E3DE0, argument 0 (rcx): the callee never reads rcx and its callers don't set it; it is
   in build/ltcg_proved_args.json already. Makes 0x1404E3670 EQUAL (source in queue/attempted/1404E3670/best.cpp); it waits only for the entry.
+
+## 2026-12-22 (chat 2r-m19c): two dropped stack arguments to review
+- 0x140385130 (StartModeID), argument 6 ([rsp+0x30], 0-based count): none of its 8 call sites stores it (0x14033DCAB, 0x14033E9FA, 0x14033EA51,
+  0x14039A99C, 0x14039A9E9, 0x14039AE39, 0x1403B639F, 0x1403EBFB3); all of them store [rsp+0x20], [rsp+0x28] and [rsp+0x38].
+- 0x14033DA50, argument 4 ([rsp+0x20]): neither of its 2 call sites stores it (0x14033DC74, 0x14033EE92); both store [rsp+0x28] and [rsp+0x30].
+- They free 0x14033DC20 and 0x14033EE50 once tools/stackargs.py also takes argument stores written through r11 (`mov [r11-0x38], rcx`, a frame
+  whose prologue starts with `mov r11, rsp`). Sources in queue/attempted.
