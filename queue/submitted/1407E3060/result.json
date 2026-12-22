@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E3060",
+ "target": "sub_00000001407E3060",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407E3060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f5d245d0d3ba37c7426b845c8410f6f5c00c0c58c104344b9307ddb43260169a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:41:03",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 10:10:33",
+   "released": "2026-12-13 10:18:56",
+   "reason": "Hand-written SSE zero scan (8 words a step: or of two loads, pcmpeqd with zero, xor with all-ones, movmskps), then a word-by-word tail; true when all zero. Best is 5 bytes off: the original folds the low load into orps [rax] and xors into a fresh copy of the all-ones register (movaps xmm0,xmm2; xorps xmm0,xmm1). Folding the load with *(const __m128*) gets the orps form but then the xor still commutes. Tried both operand orders, the constant inside the loop, cmpeq order.",
+   "compiles": 9,
+   "distance": 5,
+   "last_problem": "sub_00000001407E3060: 5 byte(s) differ, first at +0x35: ours 10 00 0f 56 c8 66 0f 76 / original 28 c2 0f 56 08 66 0f 76",
+   "best": true
+  }
+ ]
+}
