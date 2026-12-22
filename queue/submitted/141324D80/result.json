@@ -1,0 +1,45 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141324D80",
+ "target": "sub_0000000141324D80",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141324D80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x33",
+   "callee": "0x0000000140069FB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "714ebff60e3394b4c5456a4110b2b6f80dadc11a4b0bdc6e30986780af7b7ebe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:52:40",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2f3",
+   "contributor": "claude",
+   "claimed": "2026-12-16 14:55:43",
+   "released": "2026-12-16 15:01:49",
+   "reason": "Unlisted LTCG dropped rcx arg on callee 0x140069FB0 (verified across 193 call sites; not in build/ltcg_dropped_args.json); candidate shifts +3 B at +0x40 call",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "HashMap_141324D80::Erase+0x44: HashMap_141324D80::FindPrev is marked 0x140069fb0 but the original uses 0x131bd9ac6"
+  }
+ ]
+}
