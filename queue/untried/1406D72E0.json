@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 10:46:35Z",
+  "reason": "callee 0x1406D90D0 gets no 6th argument ([rsp+0x28] never set) and has no build/ltcg_dropped_args.json entry"
+ }
+]
