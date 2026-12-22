@@ -1,9 +1,6 @@
+#include <atomic>
 // Locks the weak pointer at +0x18/+0x20 and, when the object is still alive, calls its slot 4 (+0x20); then drops
 // the temporary strong reference (destroying the object and the control block when they were the last).
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-extern "C" long _InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand);
-#pragma intrinsic(_InterlockedExchangeAdd)
-#pragma intrinsic(_InterlockedCompareExchange)
 
 struct RefCount_1413962B0
 {
@@ -11,29 +8,29 @@ struct RefCount_1413962B0
     virtual void Slot1();
     virtual void Destroy();                     // 0x10
     virtual void DeleteThis();                  // 0x18
-    long volatile nUses;                        // 0x08
-    long volatile nWeaks;                       // 0x0C
+    std::atomic<int> nUses;                        // 0x08
+    std::atomic<int> nWeaks;                       // 0x0C
 
     bool IncrefNz()
     {
-        for (;;)
+        int nCount;
+        do
         {
-            long nCount = nUses;
+            nCount = nUses.load();
             if (nCount == 0)
                 return false;
-            if (_InterlockedCompareExchange(&nUses, nCount + 1, nCount) == nCount)
-                return true;
-        }
+        } while (!nUses.compare_exchange_strong(nCount, nCount + 1));
+        return true;
     }
     void Decwref()
     {
-        long nWeaksLeft = _InterlockedExchangeAdd(&nWeaks, -1);
+        int nWeaksLeft = nWeaks.fetch_sub(1);
         if (nWeaksLeft - 1 == 0)
             DeleteThis();
     }
     void Decref()
     {
-        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
+        if (nUses.fetch_sub(1) == 1)
         {
             Destroy();
             Decwref();
