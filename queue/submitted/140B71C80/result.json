@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B71C80",
+ "target": "sub_0000000140B71C80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WriteBigEndian40"
+ ],
+ "functions_verified": [
+  "0x0000000140B71C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "953fb85d0d64370b2f07a1acc33e2789bc2e96deb3cf56052638042125c9a3a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:12:21",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 16:49:44",
+   "released": "2026-12-13 17:54:05",
+   "reason": "Commits two 40-bit big-endian values (tables of 1090x5 bytes at 0x20 and 0x156A) then mfence/state=1/mfence. Unrolled byte stores match in order but MSVC folds idx*5 into [idx+base*4+disp] addressing where the original materialises base+idx*4+idx with lea+add and loads the index before the value; tried index loop, setter struct, walking pointer.",
+   "compiles": 4,
+   "distance": 104,
+   "last_problem": "sub_0000000140B71C80: 104 byte(s) differ, first at +0x7: ours 7f 8b 51 08 4c 8b 41 10 / original 7b 8b 51 08 48 8b 41 10",
+   "best": true
+  }
+ ]
+}

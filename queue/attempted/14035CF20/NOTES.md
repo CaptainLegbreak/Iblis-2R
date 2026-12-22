@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 09:42:27
-
-Three scratch compiles. Baseline264; labelled DWORDmemcmp of record-derivedhasInventory forces native zeroR14 before recordnullphi, yielding251B. Ternaryphi+explicitselected=current/ifkind!=4null improves14 differingbytes, same251B. Native recordnull JNE/MOVEAXzero/JMP versus sourceJEskipload; zero/defaulttypecapture/registerphi scheduling differs. NativeCMOVNEselected vscurrentCMOVEmodel andORflags instructionplacement were revised but remaining14bytes persist. ItemLink accessor correctly retains actual LEA+A0 nullguard andnext+10. Falseoriginal27D6D0target insecondprobe was ordinarycandidatecalloffsetshift(+67vsnative68), not established normalizerfailure. Thirdprobe fixesoffsetandshows14bytes. Actual record extent1C0/canonical25BCE0 preserved.
