@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140691850",
+ "target": "sub_0000000140691850",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_140691850"
+ ],
+ "functions_verified": [
+  "0x0000000140691850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8c8f0a4fd03e7b3e639062e757ecb3e01f3979b18dc3f6432393706742515d70",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:51:50",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:36:26Z",
+   "released": "2026-12-22 09:46:53Z",
+   "reason": "same instructions, store order differs (see NOTES)",
+   "compiles": 5,
+   "distance": 54,
+   "last_problem": "sub_0000000140691850: 55 byte(s) differ, first at +0x4e: ours c7 83 70 01 00 00 00 00 / original 48 b9 00 bc a0 65 01 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}

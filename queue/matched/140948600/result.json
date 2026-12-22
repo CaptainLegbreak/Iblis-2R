@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140948600",
+ "target": "Owner_140948600::AddEntries",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, UIntArray_140948600::Add, ConstSpan_140948600::ConstSpan_140948600, ConstSpan_140948600::ConstSpan_140948600, EntryArray_14093F9D0::Back, Array_140948600::ToSpan, Owner_140948600::Fill"
+ ],
+ "functions_verified": [
+  "0x0000000140948600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "61231e1628c01b8b881eef1e2ef9218355ad89ef3673aff7f4eae695388245aa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:50:54",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}

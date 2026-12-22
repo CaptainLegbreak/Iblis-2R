@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C1970",
+ "target": "Vector_1407C1970::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Slot_1407C1970::Slot_1407C1970, Slot_1407C1970::Release, Gate_1407C1970::Gate_1407C1970, Gate_1407C1970::~Gate_1407C1970, Item_1407C1970::Item_1407C1970, Item_1407C1970::~Item_1407C1970, ??_GItem_1407C1970@@QEAAPEAXI@Z, Vector_1407C1970::MoveRange, Vector_1407C1970::DestroyRange, Vector_1407C1970::Reserve"
+ ],
+ "functions_verified": [
+  "0x00000001407C1970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dd06625025fab5c08b6408d7dd741efab372673660826fe7c54177963c69d5e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:05:16",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:04:28Z",
+   "released": "2026-12-22 05:14:19Z",
+   "reason": "tail at +0x185: the two append branches use different registers for the moved pointer (rcx / rax), ours rcx in both, so its store is merged; everything else equal. See NOTES",
+   "compiles": 257,
+   "distance": 1003,
+   "last_problem": "Vector_1407C1970::PushBack: ours is 462 bytes, the original is 465",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}

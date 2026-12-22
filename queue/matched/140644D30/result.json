@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140644D30",
+ "target": "Vector_140644D30::InsertGap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_140644D30::Allocate, Vector_140644D30::CopyRange, Vector_140644D30::MoveBackward"
+ ],
+ "functions_verified": [
+  "0x0000000140644D30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7ebf6d4a66b6c052ab27e6b65183500f5dfb98f89eb35f114364439ace7dd4ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:36:21",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:48:40Z",
+   "released": "2026-12-22 03:51:41Z",
+   "reason": "722 vs 681: all blocks right; retail keeps size, count and mask in saved registers with one shared epilogue. Notes in NOTES.md",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_0000000140644D30: ours is 722 bytes, the original is 681",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}

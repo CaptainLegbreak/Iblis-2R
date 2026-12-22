@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014057EC00",
+ "target": "sub_000000014057EC00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::H$03::?$_Atomic_integral::fetch_add, Element_14057EC00::Element_14057EC00, MoveIterator_14057EC00::MoveIterator_14057EC00, MoveIterator_14057EC00::operator*, MoveIterator_14057EC00::operator++, MoveIterator_14057EC00::operator!=, MoveIterator_14057EC00::operator-, CopyRange, Assign, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014057EC00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dbb3d2dc9c29cddd4cc69d1876c8d3f47745d49aa5654bbef4b5e5f0ed012d80",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:36:50",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:47:09",
+   "released": "2026-12-19 22:05:11",
+   "reason": "18 bytes differ, same length and order: original keeps pThis in rsi and the copy loop's end pointer in rdi, ours swaps them; ref pointer in rax vs rcx in the loop. Tried helper/member/bitfield/mask/loop variants, see NOTES.",
+   "compiles": 16,
+   "distance": 18,
+   "last_problem": "sub_000000014057EC00: 18 byte(s) differ, first at +0x2: ours 7c 24 20 41 56 48 83 ec / original 74 24 20 41 56 48 83 ec",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}

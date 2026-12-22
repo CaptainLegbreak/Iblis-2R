@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406773B0",
+ "target": "sub_00000001406773B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_09636aad7daaa2a657cbe0eee335b0b6>::operator(), <lambda_09636aad7daaa2a657cbe0eee335b0b6>::<lambda_09636aad7daaa2a657cbe0eee335b0b6>"
+ ],
+ "functions_verified": [
+  "0x00000001406773B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "15eb593a5b2359eaaea068328197dc4589e38d8723ef42dcdef4c3dc95e707ad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:56:36",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 04:35:20",
+   "released": "2026-12-17 04:40:39",
+   "reason": "164/164 nine scheduling bytes only: LEA text-subobject RCX before vptr store versus native after. Common initializer conditional plus labelled phase matches remaining body; vptr barrier shifts zero-register phase incorrectly.",
+   "compiles": 6,
+   "distance": 9,
+   "last_problem": "sub_00000001406773B0+0x15: g_000000014173F398 is marked 0x14173f398 but the original uses 0x1c0347956",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}

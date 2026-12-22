@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CA0490",
+ "target": "sub_0000000140CA0490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140069D50::~String_140069D50, Function_140CA0490::Function_140CA0490, Function_140CA0490::~Function_140CA0490, RefCount_0000000140847080::IncrefNz, Handle_140CA0490::Handle_140CA0490, Handle_140CA0490::~Handle_140CA0490, Loaded_1407B9E10::~Loaded_1407B9E10, Loader_1407B9990::LoadNow, GetLoader, Request_140CA0490::Request_140CA0490, Request_140CA0490::~Request_140CA0490, Resource_140CA0490::GetState, Touch, Map_140CA0490::Hash, Map_140CA0490::Link, Map_140CA0490::Find, Map_140CA0490::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000140CA0490",
+  "0x0000000140CA0740",
+  "0x0000000140CA3D00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x133",
+   "callee": "0x0000000140CA0B30",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9",
+   "function": "0x0000000140CA0740"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0afd62f214d0d81e9565d1ddb75a958c16ec2cef1622714e4d083c427e4f90b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:49:53",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl16",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:19:16Z",
+   "released": "2026-12-22 08:20:42Z",
+   "reason": "solved: submitted inside 0x140CA0740's source, which holds both functions (EQUAL there); on its own the helper needs the dropped-argument pass",
+   "compiles": 15,
+   "distance": 1002,
+   "last_problem": "?A0xd4a5b55a::sub_0000000140CA0740: ours is 535 bytes, the original is 545",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140577960",
+ "target": "Owner_140577960::RemoveAt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry_140577960::Entry_140577960"
+ ],
+ "functions_verified": [
+  "0x0000000140577960"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "554664b301096672057df65173ce2c6474e570d6418197324617b34e19feabf7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:00:56",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}

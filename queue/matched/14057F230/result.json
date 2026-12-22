@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014057F230",
+ "target": "sub_000000014057F230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, OwnedPtr_1405B7340::OwnedPtr_1405B7340, Part_1405B7340::Part_1405B7340, Object_1405B7340::Object_1405B7340, MoveIterator_14057F230::MoveIterator_14057F230, MoveIterator_14057F230::operator++, MoveIterator_14057F230::operator!=, MoveIterator_14057F230::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x000000014057F230",
+  "0x00000001405B7340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "984d6d505dcfc01b97465353c1b0f7ef22e9a3f3bd97e5a0dd7b503d0ec2742f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:37:21",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:50:19",
+   "released": "2026-12-20 00:54:25",
+   "reason": "Only rsi/rdi swapped (original rsi=pThis, rdi=end pointer). Everything else equal, including 0x1405B7340 defined noinline in an anonymous namespace so rcx survives the call. See NOTES for variants tried.",
+   "compiles": 11,
+   "distance": 14,
+   "last_problem": "sub_000000014057F230: 14 byte(s) differ, first at +0x5: ours 57 48 83 ec 20 48 83 7a / original 56 48 83 ec 20 48 83 7a",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}

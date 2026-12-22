@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140781520",
+ "target": "Table_140781520::Init",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocMemory_14076D540, Slot_140781520::Init"
+ ],
+ "functions_verified": [
+  "0x0000000140781520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e8b5b2da4f6fe8caedf6d0fc4fa9a36017da62512caafc0bc187c37bdc6c9b82",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:17:13",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:03:16Z",
+   "released": "2026-12-22 04:20:54Z",
+   "reason": "pool Init: 1 byte off; everything matches except the freed (null) old buffer, which the original passes as the zero register (mov ecx,esi / mov rdx,rsi) and ours as xor",
+   "compiles": 6,
+   "distance": 1001,
+   "last_problem": "Table_140781520::Init: ours is 343 bytes, the original is 344",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}

@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014057F120",
+ "target": "sub_000000014057F120",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014057F120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5d3983b3e64bc6703ce8fe4f685fc22041f8e9e69d431404d976c23b217d9238",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:27:44",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-19 21:46:42",
+   "released": "2026-12-19 21:50:36",
+   "reason": "13 bytes: rsi/rdi swap only (see NOTES.md)",
+   "compiles": 7,
+   "distance": 13,
+   "last_problem": "sub_000000014057F120: 13 byte(s) differ, first at +0x2: ours 7c 24 20 41 56 48 83 ec / original 74 24 20 41 56 48 83 ec",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}
