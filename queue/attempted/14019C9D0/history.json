@@ -9,5 +9,15 @@
   "distance": 1011,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x16; moved the static guard's initialiser inline at +0x2e (54 bytes); padded the loop heads again for their new place): sub_000000014019C9D0: ours is 419 bytes, the original is 408",
   "best": true
+ },
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 17:18:42Z",
+  "released": "2026-12-22 17:24:43Z",
+  "reason": "matches except the loop-head padding after the static's initialiser is moved; waits for the matcher's padding case (source in lane13/fix)",
+  "compiles": 2,
+  "distance": 1011,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x16; moved the static guard's initialiser inline at +0x2e (54 bytes); padded the loop heads again for their new place): Widget_14019C9D0::sub_000000014019C9D0: ours is 419 bytes, the original is 408"
  }
 ]
