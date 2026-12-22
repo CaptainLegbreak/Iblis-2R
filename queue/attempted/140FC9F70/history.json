@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "sub_0000000140FC9F70: ours is 129 bytes, the original is 137",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:46:02Z",
+  "released": "2026-12-22 03:47:03Z",
+  "reason": "frame, temp slot and movups copy now right (intrinsic Range copy ctor, see NOTES); 8 bytes left: the 5th-argument reload per branch",
+  "compiles": 5,
+  "distance": 1006,
+  "last_problem": "sub_0000000140FC9F70: ours is 129 bytes, the original is 137"
  }
 ]
