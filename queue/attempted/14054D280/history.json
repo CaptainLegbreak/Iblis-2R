@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_000000014054D280: ours is 262 bytes, the original is 264",
   "best": true
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:09:59Z",
+  "released": "2026-12-22 08:10:30Z",
+  "reason": "2 bytes: one scratch register (rcx vs rax) in the owner copy; notes in NOTES.md",
+  "compiles": 15,
+  "distance": 2,
+  "last_problem": "sub_000000014054D280: 2 byte(s) differ, first at +0x77: ours 06 48 89 44 24 20 48 89 / original 0e 48 89 4c 24 20 48 89",
+  "best": true
  }
 ]

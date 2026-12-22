@@ -23,8 +23,8 @@ struct RefCount_14054D280
     virtual void Reserved1() = 0;
     virtual void Destroy() = 0;
     virtual void DeleteThis() = 0;
-    long nUses;     // 0x08
-    long nWeaks;    // 0x0C
+    long volatile nUses;     // 0x08
+    long volatile nWeaks;    // 0x0C
 };
 
 struct Shared_14054D280
@@ -37,7 +37,7 @@ void sub_0000000140580C10(Shared_14054D280* pOwner, Shared_1415B5120** ppTarget,
 
 inline bool IncrefNz_14054D280(RefCount_14054D280* pRep)
 {
-    long nCount = __iso_volatile_load32(reinterpret_cast<volatile int*>(&pRep->nUses));
+    long nCount = __iso_volatile_load32(reinterpret_cast<volatile int*>(const_cast<long*>(&pRep->nUses)));
     while (nCount != 0)
     {
         const long nOld = _InterlockedCompareExchange(&pRep->nUses, nCount + 1, nCount);
@@ -48,13 +48,15 @@ inline bool IncrefNz_14054D280(RefCount_14054D280* pRep)
     return false;
 }
 
-inline void Decref_14054D280(RefCount_14054D280* pRep)
+inline void Decref_14054D280(Shared_14054D280* pOwner)
 {
-    if (_InterlockedDecrement(&pRep->nUses) == 0)
+    RefCount_14054D280* pCount = pOwner->pRep;
+    if (pCount && _InterlockedExchangeAdd(&pCount->nUses, -1) == 1)
     {
-        pRep->Destroy();
-        if (_InterlockedDecrement(&pRep->nWeaks) == 0)
-            pRep->DeleteThis();
+        pCount->Destroy();
+        long nWeaks = _InterlockedExchangeAdd(&pCount->nWeaks, -1);
+        if (nWeaks - 1 == 0)
+            pCount->DeleteThis();
     }
 }
 
@@ -84,6 +86,5 @@ void sub_000000014054D280(void* pThis, Shared_14054D280* pOwner, D2UnitStrc* pUn
     if (tCopy.pRep && !IncrefNz_14054D280(tCopy.pRep))
         tCopy.pObject = 0;
     sub_0000000140580C10(&tCopy, &g_0000000141E16988, nFlags);
-    if (pOwner->pRep)
-        Decref_14054D280(pOwner->pRep);
+    Decref_14054D280(pOwner);
 }
