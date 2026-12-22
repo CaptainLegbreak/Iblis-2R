@@ -40,7 +40,7 @@ struct Vector_1415C23F0
     unsigned long long nCapacity;           // 0x10
 };
 
-extern Vector_1415C23F0 g_00000001420BDB88;   // 0x00000001420BDB88
+static Vector_1415C23F0 g_00000001420BDB88;   // 0x00000001420BDB88
 
 // Exit-time destructor of a global vector: frees every element's buffer, then the vector's own storage.
 // 0x00000001415C23F0
