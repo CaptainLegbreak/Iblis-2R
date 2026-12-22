@@ -1208,6 +1208,15 @@
    "sites": 1,
    "manual": true,
    "evidence": "its one call site (in 0x14101E930) never sets the eighth argument (stack rsp+0x38); lane 4 found it, the verifier checked the call site, user approved the standing process 2026-12-21"
+  },
+  "0x00000001401B0480": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "both call sites (in 0x1401AE3B0 and 0x1401AF000) leave rcx as scratch; the callee overwrites rcx before reading it; the verifier checked both callers, user approved the standing process 2026-12-21"
   }
  }
 }
