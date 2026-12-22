@@ -1,7 +1,8 @@
 // iblis: std:c++17
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 #include <new>
+
+// Non-original: an argument passed as a class of one member; only the order of the register loads depends on it.
+template<class T> struct Par_E { T n; __forceinline Par_E(T x) : n(x) {} };
 
 struct IAllocator_415AEB00
 {
@@ -37,7 +38,8 @@ struct Element_1405C02D0
     Element_1405C02D0& operator=(Element_1405C02D0&& tOther);   // 0x00000001405BAC00
 };
 Element_1405C02D0* sub_00000001405C0230(Element_1405C02D0* pFirst, Element_1405C02D0* pLast, Element_1405C02D0* pDest);   // 0x00000001405C0230
-void sub_00000001405C02D0(Element_1405C02D0* pFirst, Element_1405C02D0* pLast);   // 0x00000001405C02D0
+void sub_00000001405C02D0(Element_1405C02D0* pFirst, Par_E<Element_1405C02D0*> pLast);   // 0x00000001405C02D0
+// iblis: differs the same object, seen through the types this unit names
 
 // Where new elements go: [pFirst, pAssign) holds old elements to assign over, [pAssign, pLast) is raw memory.
 struct Gap_1405BAFA0
@@ -121,8 +123,8 @@ Gap_1405BAFA0 Vector_1405BAFA0::InsertGap(Element_1405C02D0* pPosition)
     {
         unsigned long long& nWanted = nNew;
         unsigned long long nGrown = pThis->nCapacity + (pThis->nCapacity >> 1);
-    // Non-original, no code: one more use, which settles the order in which the registers are given out.
-    { void* pNone; if (n) pNone = 0; else pNone = (void*)(n); if (pNone) { _ReadWriteBarrier(); } }
+        // non-original, no code: an empty loop; that the function has one more loop changes how the optimizer goes round
+        for (unsigned long long nOnce = 1; nOnce; --nOnce) {}
         unsigned long long nCap = nWanted;
         nCap = BlzMax(nCap, nGrown);
         pThis->nCapacity = nCap;
