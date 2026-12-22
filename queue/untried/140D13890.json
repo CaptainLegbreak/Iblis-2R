@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "time": "2026-12-22 10:49:47Z",
+  "reason": "not attempted: unused remainder of g095-g121 claim block; stopped after g115 showed /O1 shape and all others are 200+ bytes with open inlined callees"
+ }
+]
