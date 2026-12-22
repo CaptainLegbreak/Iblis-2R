@@ -39,3 +39,7 @@ EQUAL with the current tools; waits only for the review of a dropped argument: a
 EQUAL with the current tools; waits only for the review of a dropped argument: argument 0 of 0x0000000140161930. Submit best.cpp as it is after that.
 
 EQUAL with the current tools; waits only for the review of a dropped argument: argument 0 of 0x0000000140161930. Submit best.cpp as it is after that.
+
+## 2r-m14k (claude), 2026-12-22 11:55:56Z
+
+The source is complete: only the setup of argument 0 of 0x140161930 (xor ecx, ecx) is extra, and match.py already removes it. It needs 0x140161930 / argument 0 in the reviewed table. Evidence: its three direct call sites (0x1400823D0+0x76, 0x14068C960+0x504, 0x1406CDBD0+0x68) load nothing into rcx after the preceding call to 0x140663DD0, and the callee overwrites rcx before reading it (first use is mov rcx, rbx for its own call). The argument wrapper ReleaseEntry is what gives the right register order.
