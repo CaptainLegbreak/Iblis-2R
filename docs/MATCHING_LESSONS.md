@@ -1598,3 +1598,21 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
   `total + 2 + (varint + size)` for a sub-message (0x14117DF80) are still open.
 - A message's ByteSize called directly (not virtually) on a field needs the qualified name:
   `field().Message_X::ByteSize()`.
+
+## Protobuf functions the drafting tools leave out (chat 2r-8osc, 2026-12-21)
+
+`tools/pbdecode.py`, `pbserialize.py` and `pbtoarray.py` with `--try` match most open protobuf functions as they stand; try them (plain, `--own`,
+`--ipra`, `--helpers`) before anything by hand, also on functions released before the tools existed. Where they stop:
+
+- **"is not slot 9 of a message vtable"**: a *lite* message. Its unknown fields are a string at +8 (has-bits +0x30, cached size +0x34, first
+  field +0x38), its base is `MessageLite`, it writes sub-messages with the virtual `WriteMessage` (or `WriteMessageMaybeToArray` where slot 0x50
+  is called) and ends with `output->WriteRaw(unknown_fields().data(), (int)unknown_fields().size())`: 0x1413D1650, 0x1413E4800.
+- **"no default instance for the member"** in a ToArray function: a call to 0x140A6C790, `WriteFixed64ToArray`, which the tool does not know.
+  Define it in the unit like the writers in wire_format_lite_array_ltcg.h (0x1411FDC90).
+- **A message with an extension range**: ExtensionSet (0x28 bytes) at +8, unknown fields +0x30, has-bits +0x38, cached size +0x3C. The range is
+  written before the unknown fields by 0x140AACA80 (stream) or 0x140AB2E30 (array): 0x141298810, 0x1412A5320, 0x14129C0B0, 0x14129BD90.
+  A sub-message whose cached size is read at +0x3C is one of these.
+- **A ByteSize that differs only around its repeated fields**: put the repeated blocks in another order; the draft has them by offset, the
+  original by declaration (0x14121E2A0, 0x141220F50).
+- **One byte, the SIB order of a repeated string's element load**: a compiler tie-break, open (0x1413F93C0 lists what has no effect).
+- **An erase's `first != last` that the compiler threads away**: compare the byte distance, `(char*)first - (char*)last` (0x140338B60).
