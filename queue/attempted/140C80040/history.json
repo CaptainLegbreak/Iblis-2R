@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:19:45Z",
+  "released": "2026-12-22 12:29:00Z",
+  "reason": "Logic in best.cpp (FILETIME from 0x141D1CA40 to ns since 1970, cached time zone bias -1 sentinel at 0x141D33450 via GetTimeZoneInformation (daylight -60), 0x140BC83C0 into a temp then copied, 0x140BC87F0(buf,0x100,\"%FT%T%z\",&tm), registry+0x508728 = arg3, 0x140C37900(this+0x60, arg2)). Left: the original computes (filetime + 0xFE624E212AC18000) * 100 (add then imul) where ours folds to filetime*100 + 0x5E6684F4B3960000; it also keeps the cached bias in r8d, the temp tm at rsp+0x30 and the copy at rsp+0x58 (ours swapped), and this/arg2/arg3 in rdi/rsi/ebx.",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_0000000140C80040: ours is 284 bytes, the original is 292",
+  "best": true
+ }
+]
