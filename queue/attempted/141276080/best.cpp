@@ -234,28 +234,28 @@ __declspec(noinline) int MessageSize_14127A080(const Message_14127A080& value)
 class Message_141276080 : public ::google::protobuf::Message
 {
 public:
-    static inline bool has_field_18(::google::protobuf::uint32 has_bits) { return (has_bits & 0x00000001u) != 0; }
+    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
     inline const Message_1411AC8A0& field_18(const Message_141276080* default_instance) const {
       return field_18_ != NULL ? *field_18_ : *default_instance->field_18_;
     }
-    static inline bool has_field_20(::google::protobuf::uint32 has_bits) { return (has_bits & 0x00000002u) != 0; }
+    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
     inline const Message_1411AC8A0& field_20(const Message_141276080* default_instance) const {
       return field_20_ != NULL ? *field_20_ : *default_instance->field_20_;
     }
-    static inline bool has_field_38(::google::protobuf::uint32 has_bits) { return (has_bits & 0x00000004u) != 0; }
+    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000004u) != 0; }
     inline ::google::protobuf::uint32 field_38() const { return field_38_; }
-    static inline bool has_field_28(::google::protobuf::uint32 has_bits) { return (has_bits & 0x00000008u) != 0; }
+    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000008u) != 0; }
     inline const Message_141276080_28& field_28(const Message_141276080* default_instance) const {
       return field_28_ != NULL ? *field_28_ : *default_instance->field_28_;
     }
-    static inline bool has_field_30(::google::protobuf::uint32 has_bits) { return (has_bits & 0x00000010u) != 0; }
+    inline bool has_field_30() const { return (_has_bits_[0] & 0x00000010u) != 0; }
     inline const Message_14127A080& field_30(const Message_141276080* default_instance) const {
       return field_30_ != NULL ? *field_30_ : *default_instance->field_30_;
     }
-    static inline bool has_field_40(::google::protobuf::uint32 has_bits) { return (has_bits & 0x00000020u) != 0; }
+    inline bool has_field_40() const { return (_has_bits_[0] & 0x00000020u) != 0; }
     inline ::google::protobuf::uint64 field_40() const { return field_40_; }
-    static inline bool has_bit6(::google::protobuf::uint32 has_bits) { return (has_bits & 0x00000040u) != 0; }
-    static inline bool has_field_48(::google::protobuf::uint32 has_bits) { return (has_bits & 0x00000080u) != 0; }
+    inline bool has_bit6() const { return (_has_bits_[0] & 0x00000040u) != 0; }
+    inline bool has_field_48() const { return (_has_bits_[0] & 0x00000080u) != 0; }
     inline const Message_14127A080& field_48(const Message_141276080* default_instance) const {
       return field_48_ != NULL ? *field_48_ : *default_instance->field_48_;
     }
@@ -286,63 +286,56 @@ int Message_141276080::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    ::google::protobuf::uint32 has_bits = _has_bits_[0];
     // read once for the group, as the image does (LTCG)
     const Message_141276080* default_instance = default_instance_;
     // optional .Message_1411AC8A0
-    if (has_field_18(has_bits)) {
+    if (has_field_18()) {
       total_size += 1 +
         MessageSize_1411AC8A0(this->field_18(default_instance));
-      has_bits = _has_bits_[0];
     }
 
     // optional .Message_1411AC8A0
-    if (has_field_20(has_bits)) {
+    if (has_field_20()) {
       total_size += 1 +
         MessageSize_1411AC8A0(this->field_20(default_instance));
-      has_bits = _has_bits_[0];
     }
 
     // optional uint32
-    if (has_field_38(has_bits)) {
+    if (has_field_38()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt32Size(
           this->field_38());
     }
 
     // optional .Message_141276080_28
-    if (has_field_28(has_bits)) {
+    if (has_field_28()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::LengthDelimitedSize(
           this->field_28(default_instance).Message_141276080_28::ByteSize());
-      has_bits = _has_bits_[0];
     }
 
     // optional .Message_14127A080
-    if (has_field_30(has_bits)) {
-      const int size = MessageSize_14127A080(this->field_30(default_instance));
-      has_bits = _has_bits_[0];
-      default_instance = default_instance_;   // again, behind this call, as the image does
-      total_size += 1 + size;
+    if (has_field_30()) {
+      total_size += 1 +
+        MessageSize_14127A080(this->field_30(default_instance));
     }
 
     // optional uint64
-    if (has_field_40(has_bits)) {
+    if (has_field_40()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
           this->field_40());
     }
 
     // optional bool
-    if (has_bit6(has_bits)) {
+    if (has_bit6()) {
       total_size += 1 + 1;
     }
 
     // optional .Message_14127A080
-    if (has_field_48(has_bits)) {
+    if (has_field_48()) {
       total_size += 1 +
         MessageSize_14127A080(this->field_48(default_instance));
-      has_bits = _has_bits_[0];
     }
 
   }
