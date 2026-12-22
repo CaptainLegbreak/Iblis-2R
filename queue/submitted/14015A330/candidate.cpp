@@ -64,7 +64,7 @@ struct Store_14015A330
 };
 void* sub_00000001407CA910();   // 0x00000001407CA910
 void sub_0000000140090F10(D2FileTimeStrc tTime, D2LockStrc& tLock);   // 0x0000000140090F10
-Entry_14015A330* sub_00000001407C9B70(Json_14015A330* pContents, const char* szName, int nIndex);   // 0x00000001407C9B70
+Entry_14015A330* sub_00000001407C9B70(Json_14015A330* pContents, const char* szName, bool bQuiet);   // 0x00000001407C9B70
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 
 // Whether the player's settings folder has a key file of its own that isn't empty.
@@ -77,7 +77,7 @@ bool sub_000000014015A330()
     if (tFile.bHasValue)
     {
         sub_0000000140090F10(D2FileTimeStrc(), tFile.Get());
-        Entry_14015A330* pEntry = sub_00000001407C9B70(tFile.Get().pContents, "Custom.key", 0);
+        Entry_14015A330* pEntry = sub_00000001407C9B70(tFile.Get().pContents, "Custom.key", false);
         const bool bFound = pEntry && pEntry->nSize > 0;
         LeaveCriticalSection(tFile.Get().pSection);
         return bFound;
