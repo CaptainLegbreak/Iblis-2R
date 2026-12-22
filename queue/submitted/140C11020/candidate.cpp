@@ -63,6 +63,9 @@ struct Record_140C11020
     Tail_140C11020 tTail;              // 0x78
 };
 
+static __forceinline Record_140C11020* Result(Record_140C11020* pRecord) { return pRecord; }
+
+// Moves a record: the key and type, the two strings, the optional value and the tail.
 // The parameters named u<n>_ are never read: they are inferred from the register choice alone.
 // 0x0000000140C11020
 Record_140C11020* sub_0000000140C11020(Record_140C11020* pThis, Record_140C11020* pOther, long long u2_, long long u3_, long long u4_)
@@ -73,5 +76,5 @@ Record_140C11020* sub_0000000140C11020(Record_140C11020* pThis, Record_140C11020
     ((String_140088E90*)(reinterpret_cast<Inner_1405A26B0*>(l_pThis->tSecond)))->MoveFrom(*(String_140088E90*)(reinterpret_cast<Inner_1405A26B0*>(l_pOther->tSecond)));
     l_pThis->tOptional = l_pOther->tOptional;
     sub_0000000140C17E80((Result_14008DF30*)&l_pThis->tTail, (String_140C17E80*)&l_pOther->tTail);
-    return l_pThis;
+    return Result(l_pThis);
 }
