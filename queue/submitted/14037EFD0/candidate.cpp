@@ -11,7 +11,9 @@ struct Node_14037F410
     unsigned short n4;                  // 0x04
 };
 
-Node_14037F410* sub_000000014037EA50(Unit_14037F410* pUnit, void* pKey);   // 0x000000014037EA50
+struct Node_14037EA50;
+struct D2UnitStrc;
+Node_14037EA50* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther);   // 0x000000014037EA50
 
 struct Unit_14035EB80;
 void sub_000000014035EB80(void* pUnused, Unit_14035EB80* pUnit, const char* szName);   // 0x000000014035EB80
@@ -32,8 +34,8 @@ struct Packet8C_14037EFD0
 static __forceinline int GetUnitId(Unit_14037F410* pUnit)
 {
     int nUnitId = -1;
-    if (pUnit)
-        nUnitId = pUnit->nUnitId;
+    if (!(pUnit)) return nUnitId;
+    nUnitId = pUnit->nUnitId;
     return nUnitId;
 }
 
@@ -41,16 +43,17 @@ static __forceinline int GetUnitId(Unit_14037F410* pUnit)
 // 0x000000014037EFD0
 void sub_000000014037EFD0(void* pGame, Unit_14037F410* pFirst, Unit_14037F410* pSecond)
 {
-    Node_14037F410* pNode = sub_000000014037EA50(pFirst, pSecond);
-    if (!pNode)
-        return;
-    unsigned short nValue = pNode->n4;
-    int nFirstId = GetUnitId(pFirst);
-    int nSecondId = GetUnitId(pSecond);
-    Packet8C_14037EFD0 tPacket;
-    tPacket.nId = 0x8C;
-    tPacket.nFirstId = nFirstId;
-    tPacket.nSecondId = nSecondId;
-    tPacket.nValue = nValue;
-    sub_0000000140378EF0(pGame, sub_000000014035EB80, (const char*)&tPacket);
+    Node_14037F410* pNode = (Node_14037F410*)sub_000000014037EA50((D2UnitStrc*)pFirst, (D2UnitStrc*)pSecond);
+    if (pNode) {
+        unsigned short nValue = pNode->n4;
+        int nSecondId = GetUnitId(pSecond);
+        auto local1 = GetUnitId(pFirst);
+        int nFirstId = local1;
+        Packet8C_14037EFD0 tPacket;
+        tPacket.nId = 0x8C;
+        tPacket.nFirstId = nFirstId;
+        tPacket.nSecondId = nSecondId;
+        tPacket.nValue = nValue;
+        sub_0000000140378EF0(pGame, sub_000000014035EB80, (const char*)&tPacket);
+    } return;
 }
