@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:05:14Z",
+  "released": "2026-12-22 13:16:52Z",
+  "reason": "near miss 418/411: logic complete, key size not kept across the hash call and compare folded to cmp",
+  "compiles": 13,
+  "distance": 1007,
+  "last_problem": "sub_000000014018B130: ours is 418 bytes, the original is 411",
+  "best": true
+ }
+]
