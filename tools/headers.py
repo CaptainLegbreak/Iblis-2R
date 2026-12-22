@@ -19,7 +19,7 @@ from codex_convert import blocks
 
 BUILTIN = {'int', 'unsigned', 'char', 'short', 'long', 'float', 'double', 'bool', 'void', 'signed', '__int64', '__int32',
            'size_t', 'wchar_t', 'uint8_t', 'uint16_t', 'uint32_t', 'uint64_t', 'int8_t', 'int16_t', 'int32_t', 'int64_t',
-           'BYTE', 'WORD', 'DWORD', 'BOOL', 'Size'}
+           'BYTE', 'WORD', 'DWORD', 'BOOL'}
 OUT = os.path.join(ROOT, 'Source', 'Include', 'D2R', 'Structs.h')
 # protobuf's scalar typedefs (google/protobuf/stubs/common.h on MSVC); the header includes no protobuf header
 PB_SCALARS = {'int32': '__int32', 'int64': '__int64', 'uint32': 'unsigned __int32', 'uint64': 'unsigned __int64'}
@@ -28,6 +28,22 @@ PB_SCALARS = {'int32': '__int32', 'int64': '__int64', 'uint32': 'unsigned __int3
 def plain_decl(decl):
     """decl with protobuf's scalar typedefs spelled as built-in types."""
     return re.sub(r'(?:::)?\bgoogle::protobuf::(u?int(?:32|64))\b', lambda m: PB_SCALARS[m.group(1)], decl)
+
+
+SCALAR_WORDS = {'int', 'unsigned', 'char', 'short', 'long', 'float', 'double', 'bool', 'signed', '__int64', '__int32', 'wchar_t'}
+
+
+def scalar_alias(text, name):
+    """The built-in type an alias is another name for ('unsigned long long' for `using Size = unsigned long long;`), or
+    None."""
+    m = (re.match(r'^using\s+%s\s*=\s*([\w\s]+);$' % name, text) or re.match(r'^typedef\s+([\w\s]+?)\s+%s\s*;$' % name, text))
+    words = m.group(1).split() if m else []
+    return ' '.join(words) if words and set(words) <= SCALAR_WORDS else None
+
+
+def spell_out(decl, name, scalar):
+    """decl with the type `name` written as the built-in type it stands for; a member called `name` keeps its name."""
+    return re.sub(r'\b%s\b(?=\s*[*&,)]|\s+\w)' % name, scalar, decl)
 
 
 def opaque(decl):
@@ -145,7 +161,8 @@ def main():
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
     proved = collections.defaultdict(dict)      # struct -> member -> (offset, size, decl, va)
-    conflicts, aliases = [], {}
+    conflicts, aliases, alias_from = [], {}, {}
+    scalars = {}                                # va -> {alias: the built-in type it means in that source}
     mdir = os.path.join(ROOT, 'queue', 'matched')
     tmp = os.path.join('/tmp', 'iblis_headers')
     os.makedirs(tmp, exist_ok=True)
@@ -170,7 +187,16 @@ def main():
             # declares no namespace, so it could not compile it. A member of that type gets a size-only definition below
             if set(re.findall(r'\b([A-Za-z_]\w*)\s*::(?!\s*\*)', t)) - set(structs):
                 continue
-            aliases.setdefault(name, t)
+            # an array of a type the source gets from the C library (0x1409DA9E0's `typedef SETJMP_FLOAT128 jmp_buf[16];`):
+            # the header doesn't include it, so a member of that type gets a size-only definition too
+            arr = re.match(r'^typedef\s+(\w+)\s+\w+\s*\[[^\]]*\]\s*;$', t)
+            if arr and arr.group(1) not in BUILTIN and arr.group(1) not in structs and \
+                    not re.search(r'\b(?:using\s+%s\s*=|typedef\b[^;{]*\b%s\s*;)' % (arr.group(1), arr.group(1)), src):
+                continue
+            if scalar_alias(t, name):
+                scalars.setdefault(d, {})[name] = scalar_alias(t, name)
+            if name not in aliases:
+                aliases[name], alias_from[name] = t, d
         if not structs:
             continue
         found = probe(src)
@@ -191,6 +217,18 @@ def main():
     _flush_cache()
     json.dump({n: {f: [o, sz, decl, va] for f, (o, sz, decl, va) in mem.items()} for n, mem in proved.items()},
               open(os.path.join(ROOT, 'build', 'members.json'), 'w'), indent=0, sort_keys=True)
+    # one source's other name for a built-in type can be another's struct (`Size`: unsigned long long in most, a width and a
+    # height in 0x14031FCB0). The header can only declare the struct, so a member keeps the built-in type its own source means
+    for n, mem in proved.items():
+        for f, (o, sz, decl, va) in list(mem.items()):
+            for name, scalar in scalars.get('%09X' % int(va, 16), {}).items():
+                if name in proved:
+                    mem[f] = (o, sz, spell_out(decl, name, scalar), va)
+                    decl = mem[f][2]
+    for al in aliases:
+        for name, scalar in scalars.get(alias_from[al], {}).items():
+            if name in proved and name != al:
+                aliases[al] = spell_out(aliases[al], name, scalar)
     for c in conflicts:
         print('CONFLICT ' + c)
     if a.check:
@@ -293,11 +331,12 @@ def main():
                  '// the names is wrong. The first one seen is kept below; rename the other candidate\'s member.'] + \
                 ['//   ' + c for c in conflicts] + ['']
     name_set = set(names)
-    alias_roots = sorted(a for a in aliases if a not in name_set and any(re.search(r'\b%s\b' % a, d) for d in defs))
+    words = {w for d in defs for w in re.findall(r'\w+', d)}
+    alias_roots = sorted(a for a in aliases if a not in name_set and a in words)
 
     def alias_deps(a):
-        t = aliases[a]
-        return [b for b in aliases if b != a and b not in name_set and re.search(r'\b%s\b' % re.escape(b), t)]
+        named = set(re.findall(r'\w+', aliases[a]))
+        return [b for b in aliases if b != a and b not in name_set and b in named]
     used_alias, alias_seen = [], set()
 
     def visit_alias(a):

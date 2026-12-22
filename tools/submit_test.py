@@ -55,6 +55,16 @@ def submits(res, state=None, held=MINE):
         shutil.rmtree(wd)
 
 
+# the unit's own view of its callees, whatever has been verified since: the tests are about submit.py, not this unit
+import consistency
+REAL_REGISTRY = consistency.REGISTRY
+reg = json.load(open(REAL_REGISTRY))
+for x in consistency.declarations(cand):
+    if x['va'] in reg['functions']:
+        reg['functions'][x['va']].update(name=x['name'], proto=x['proto'])
+consistency.REGISTRY = os.path.join(tmp, 'registry.json')
+json.dump(reg, open(consistency.REGISTRY, 'w'))
+
 res = M.run(VA, cand, img, log=False)
 if res['status'] != 'EQUAL' or not res['ltcg'] or res.get('ltcg_unreviewed') or any('NOT REVIEWED' in n for n in res['compared']):
     fails.append('1: expected EQUAL on reviewed entries alone, got %s %r %r' % (res['status'], res['problems'], res.get('ltcg_unreviewed')))
@@ -135,7 +145,7 @@ try:
 
     # 6: a registry that changed after the match
     ns['a'].chat = CHAT
-    consistency, real_reg, real_cand = ns['consistency'], ns['consistency'].REGISTRY, open(cand).read()
+    real_reg, real_cand = consistency.REGISTRY, open(cand).read()
     seen = consistency.declarations(cand)
     callee = next(x for x in seen if x['kind'] == 'func' and not x['member'] and not x['differs']
                   and consistency.registry()['functions'].get(x['va'], {}).get('proto'))
@@ -176,6 +186,7 @@ try:
         consistency.placeholder = placeholder
 finally:
     ltcg.TABLE, ltcg.PROVED = saved
+    consistency.REGISTRY = REAL_REGISTRY
     shutil.rmtree(tmp)
 if fails:
     print('\n'.join('FAIL ' + f for f in fails))
