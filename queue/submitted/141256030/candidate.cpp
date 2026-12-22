@@ -1,19 +1,20 @@
+// iblis: std:c++17
 // Asks the service for the reply to a request (its two ids from this object, the request's kind and data) into a
 // local reply message; when the service answers, hands the reply to this object's callback, then destroys it.
-void sub_0000000140A7CCF0(void* p0);   // 0x0000000140A7CCF0
-
-extern const void* g_00000001417DC220[];   // 0x00000001417DC220
+void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
 
 struct Owned_141256030
 {
     virtual void Destroy(unsigned int nFlags);
 };
 
-struct Reply_141256030;
-extern Reply_141256030* g_0000000141E0FE18;   // 0x0000000141E0FE18: the default instance
+extern char g_00000001417DC220[];   // 0x00000001417DC220
+// The message type's default instance, which owns nothing.
+struct Deletable_00000001411FEE30;
+extern Deletable_00000001411FEE30* default_instance_;   // 0x0000000141E0FE18
 
 // The reply message, built empty on the stack.
-struct Reply_141256030
+struct Deletable_00000001411FEE30
 {
     const void* pVtbl;                      // 0x00
     void* pMetadata;                        // 0x08
@@ -23,18 +24,16 @@ struct Reply_141256030
     Owned_141256030* pSecond;               // 0x20
     unsigned long long n28;                 // 0x28
 
-    Reply_141256030() : pVtbl(g_00000001417DC220), pMetadata(nullptr)
+    Deletable_00000001411FEE30() : pVtbl(g_00000001417DC220), pMetadata(nullptr), aHasBits(), nCachedSize(0)
     {
-        aHasBits[0] = 0;
-        nCachedSize = 0;
         pFirst = nullptr;
         pSecond = nullptr;
         n28 = 0;
     }
-    ~Reply_141256030()
+    ~Deletable_00000001411FEE30()
     {
         pVtbl = g_00000001417DC220;
-        if (this != g_0000000141E0FE18)
+        if (this != default_instance_)
         {
             if (pFirst)
                 pFirst->Destroy(1);
@@ -48,7 +47,7 @@ struct Reply_141256030
 struct Service_141256030
 {
     virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
-    virtual bool Request(int nFirst, int nSecond, int nKind, void* pData, Reply_141256030* pReply);   // slot 5
+    virtual bool Request(int nFirst, int nSecond, int nKind, void* pData, Deletable_00000001411FEE30* pReply);   // slot 5
 };
 struct EventSinkHolder
 {
@@ -56,10 +55,12 @@ struct EventSinkHolder
 };
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
 
+inline Service_141256030* GetService() { return g_0000000141EBC5B8.pSink; }
+
 struct ICallable_141256030
 {
     virtual void Slot0();
-    virtual void Invoke(Reply_141256030* pReply);
+    virtual void Invoke(Deletable_00000001411FEE30* pReply);
 };
 
 // A function object: the callable lives inline, or on the heap when the low bit of the first word is set.
@@ -94,7 +95,7 @@ struct Client_141256030
 // 0x0000000141256030
 void Client_141256030::sub_0000000141256030(Request_141256030* pRequest)
 {
-    Reply_141256030 tReply;
-    if (g_0000000141EBC5B8.pSink->Request(nFirst, nSecond, pRequest->nKind, pRequest->pData, &tReply))
+    Deletable_00000001411FEE30 tReply;
+    if (GetService()->Request(nFirst, nSecond, pRequest->nKind, pRequest->pData, &tReply))
         tCallback.Get()->Invoke(&tReply);
 }
