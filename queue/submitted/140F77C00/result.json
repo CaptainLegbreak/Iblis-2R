@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F77C00",
+ "target": "sub_0000000140F77C00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_d81589114a9b7d458633cd765e1f114d>::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000140F77C00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "92b19bedbe2531fe7d78113665840994f052c65e4a33b8b0b9d9b831c0ee8bee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:30:13",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:21:08",
+   "released": "2026-12-13 08:24:14",
+   "reason": "inline constructor: original keeps the +8/+0xC zero stores separate and orders the null return after the body; ours merges them into one qword store (store merging differs, LTCG)",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_0000000140F77C00: ours is 118 bytes, the original is 120",
+   "best": true
+  }
+ ]
+}

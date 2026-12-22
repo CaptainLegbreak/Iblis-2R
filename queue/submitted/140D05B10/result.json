@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D05B10",
+ "target": "sub_0000000140D05B10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_GWidget_14066E3D0@@QEAAPEAXI@Z, Initializer_140D05B10::Initializer_140D05B10"
+ ],
+ "functions_verified": [
+  "0x0000000140D05B10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x28",
+  "moved the static guard's initialiser inline at +0x42 (50 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "832332cfa37a97c009c5cbc2d960ce453e2bc334c2d5d94ce1d347e14923e66c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:30:14",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": []
+}
