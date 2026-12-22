@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:42:00Z",
+  "released": "2026-12-22 08:08:53Z",
+  "reason": "3 bytes: one instruction, end() computed again at the lookup's not-found exit (lea rbx,[r9+rax*8]) where ours copies r8; same wall as 0x1406FB430, new lead in notes",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "View_1406FAFF0::Each+0x176: sub_0000000140592780 is marked 0x140592780 but the original uses 0x129e5c752. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir"
+ }
+]
