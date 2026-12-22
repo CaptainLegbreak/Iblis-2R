@@ -9,7 +9,8 @@ struct Allocator;
 struct AllocatorTable{void(*slot0)();void*(*allocate)(Allocator*,Size,Size);};
 struct Allocator{const AllocatorTable*table;};
 // Value-initialised: zeroed as a whole, then each member by its own initialiser. The link kept both; the barrier (non-original) shows it.
-struct Info_88AEA0{void*a;int b;bool c,d;int e;void*f;Info_88AEA0(){__m128*p=(__m128*)this;_mm_storeu_ps((float*)p,_mm_setzero_ps());_mm_storeu_ps((float*)(p+1),_mm_setzero_ps());_ReadWriteBarrier();a=nullptr;c=false;d=false;e=0;f=nullptr;}};struct Value_88AEA0{Info_88AEA0 info;Size g;Value_88AEA0(){g=0;}};
+struct Info_88AEA0 { void*volatile a;int b;bool c,d;int e;void*volatile f; void Zero(){ const __m128 z=_mm_setzero_ps();_mm_storeu_ps((float*)this,z);_mm_storeu_ps((float*)this+4,z); } };
+struct Value_88AEA0 { Info_88AEA0 info; Size g; Value_88AEA0(){ info.Zero(); ; info.a=nullptr; *(unsigned short *)&info.c=0; info.e=0; info.f=nullptr; g=0; } };
 struct Node_88AEA0{Node_88AEA0*next;int key;Value_88AEA0 value;};
 struct BlzIntHashTable;
 void sub_0000000140097090_Rehash(BlzIntHashTable*,Size); // 0x0000000140097090
@@ -27,8 +28,9 @@ static __forceinline Node_88AEA0* FindOrInsert_88AEA0(Map_88AEA0*self,const int*
  if(!*link){
  auto allocator=reinterpret_cast<Allocator*>(sub_0000000140BB4BD0());
  auto allocate=allocator->table->allocate;
- auto node=static_cast<Node_88AEA0*>(allocate(allocator,sizeof(Node_88AEA0),16));
- node->next=*bucket;node->key=*key;new(&node->value)Value_88AEA0;
+ auto m=static_cast<Node_88AEA0*>(allocate(allocator,sizeof(Node_88AEA0),16)); auto node=reinterpret_cast<Node_88AEA0*>(reinterpret_cast<Size>(m)|0);
+ node->next=*bucket;node->key=*key;
+ new((char*)node+16)Value_88AEA0;
  *bucket=node;++self->count;
  if(float(self->count)/float(self->bucketsCount)>self->maxLoad)Rehash_88AEA0(self,self->bucketsCount*2);
  return node;

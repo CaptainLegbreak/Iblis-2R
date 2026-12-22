@@ -20,5 +20,16 @@
   "distance": 27,
   "last_problem": "sub_0000000140912E60: 27 byte(s) differ, first at +0xc0: ours 0f 57 c0 48 8b f8 48 89 / original 48 8b f8 0f 57 c0 48 89",
   "best": true
+ },
+ {
+  "chat": "2r-m19c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:54:13Z",
+  "released": "2026-12-22 13:07:13Z",
+  "reason": "17 bytes: place of one xor eax,eax, see NOTES.md",
+  "compiles": 10,
+  "distance": 17,
+  "last_problem": "sub_0000000140912E60: 17 byte(s) differ, first at +0xce: ours 0f 11 40 10 0f 11 40 20 / original 33 c0 0f 11 47 10 0f 11",
+  "best": true
  }
 ]
