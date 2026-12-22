@@ -4,5 +4,11 @@
   "contributor": "claude-cloud-l2",
   "time": "2026-12-22 04:28:38Z",
   "reason": "keeps r10 across an open callee (register technique, lane 7 range)"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:48:09Z",
+  "reason": "LTCG: unused saved rdi and result kept in r10 across the call to 0x14107C020 (same class as 0x1410C4CD0)."
  }
 ]
