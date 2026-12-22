@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 12:18:03Z",
+  "reason": "options binder variant: builds three sources through 0x140C02510/0x140CAA0F0 then binds Sets/Uniques/Runewords with precomputed keys; same family as 0x140CC2CB0/0x140D00250 (matched) but needs the 0x140C02510 source type"
+ }
+]
