@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413B72D0",
+ "target": "sub_00000001413B72D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413B72D0::String_1413B72D0, String_1413B72D0::~String_1413B72D0, String_1413B72D0::Compare, operator==, Message_1413B72D0::Message_1413B72D0, Message_1413B72D0::~Message_1413B72D0, Message_1413B72D0::Base, Status_1413B72D0::Status_1413B72D0, Callback_1413B72D0::Get, Callback_1413B72D0::operator(), Callback_1413B72D0::GetSigned, Callback_1413B72D0::Fail, Callback_1413B72D0::IsSet, SameType"
+ ],
+ "functions_verified": [
+  "0x00000001413B72D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ddc9d0b1aeab169f2cf96bf47069386b92589eaf541744607003b9e5c0b73879",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:11:39",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413961B0",
+ "target": "sub_00000001413961B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, RefCount_1413961B0::IncrefNz, RefCount_1413961B0::Decwref, RefCount_1413961B0::Decref, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001413961B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1c59482c3b9e35f9c22692dcf8dbca4fd01fdf0628d2ddf79f49c86e1218751f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:43:37",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:18:31",
+   "released": "2026-12-13 23:24:11",
+   "reason": "weak_ptr lock+call: loop register saved in rdx's home slot ([rsp+0x38]) and lock loop not rotated (owner kept in r8)",
+   "compiles": 2,
+   "distance": 1010,
+   "last_problem": "sub_00000001413961B0: ours is 123 bytes, the original is 113",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
+}

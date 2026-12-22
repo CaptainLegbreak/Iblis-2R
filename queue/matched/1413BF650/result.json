@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413BF650",
+ "target": "Message_1413BF650::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x807b1cae::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0x807b1cae::UnknownFieldSet_field_count, google::protobuf::io::?A0x807b1cae::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x807b1cae::WireFormat_ComputeUnknownFieldsSize, Message_1413BF650_38::has_bit0, Message_1413BF650_38::has_bit1, Message_1413BF650_38::unknown_fields, Message_1413BF650_38::ByteSize, Message_1413BF650_40::has_bit0, Message_1413BF650_40::has_bit1, Message_1413BF650_40::unknown_fields, Message_1413BF650_40::ByteSize, Message_1413BF650_48::has_bit0, Message_1413BF650_48::has_bit1, Message_1413BF650_48::unknown_fields, Message_1413BF650_48::ByteSize, Message_1413BF650::has_field_38, Message_1413BF650::field_38, Message_1413BF650::has_field_40, Message_1413BF650::field_40, Message_1413BF650::has_field_48, Message_1413BF650::field_48, Message_1413BF650::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001413BF650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dfd347d3e30d29b7d32279d7bd757de36d126ec53d4f11a59cf2fe108ea4cdfc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:48:17",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-21 07:23:39Z",
+   "released": "2026-12-21 07:29:45Z",
+   "reason": "413 vs 418: only the third sub-message block differs by register choice (sub pointer in rax and flags in ecx where retail reuses rcx and r9). Source layout, flag reloads and length-delimited helper all match; best candidate kept in work.",
+   "compiles": 12,
+   "distance": 1005,
+   "last_problem": "sub_00000001413BF650: ours is 413 bytes, the original is 418",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014133F590",
+ "target": "Owner_14133F590::sub_000000014133F590",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, RefCount_14133F590::Lock, RefCount_14133F590::Release, StrongPtr_14133F590::StrongPtr_14133F590, StrongPtr_14133F590::~StrongPtr_14133F590, Request_14133F590::Request_14133F590, Request_14133F590::~Request_14133F590, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014133F590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f5d7a98b22bf40fda35bbb3865c128747c974dceadbc71d1191d0b2137b758a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:50:56",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:21:32",
+   "released": "2026-12-20 00:33:46",
+   "reason": "last weak-count release compiles to cmp instead of lea/test; 269 vs 271",
+   "compiles": 17,
+   "distance": 1001,
+   "last_problem": "Owner_14133F590::sub_000000014133F590: ours is 269 bytes, the original is 271",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
+}

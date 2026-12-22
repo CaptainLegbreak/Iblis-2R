@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141368DE0",
+ "target": "Loader_141368DE0::sub_0000000141368DE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callback_141368DE0::Callback_141368DE0, Options_141368DE0::Options_141368DE0, Path_141368DE0::Path_141368DE0, Path_141368DE0::~Path_141368DE0, Guard_141368DE0::Guard_141368DE0, Guard_141368DE0::~Guard_141368DE0"
+ ],
+ "functions_verified": [
+  "0x0000000141368DE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "076cca986e889997f6c8c2d9aad944f65c35256bac1d4d098a5c2f401d42c420",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:13:15",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:28:04Z",
+   "released": "2026-12-22 04:39:17Z",
+   "reason": "first attempt, 354 vs 377: lock vf1(0)/vf2 on [this+8]; busy (+0x50) -> error sink +0x20 vf1(req, 0x50000000E, g_1415F6C40), null name -> 0x500000007; else String_140035890 '/game/'+name built by 14005CDA0/14005F130 in a ctor-less union, callback {vtbl g_1417FED20, this, req} copied from a 16-byte temp, options {0x28 bytes, bool set=false}, busy=1, 141369AB0(this,&path,&opts,true,&cb), free via 140BB4BD0()->Free unless local bit. Left: frame 0xb0 vs 0xd0 (original has 16 more bytes at +0x58 and options below the string), lock kept in rbx not rsi, movaps vs movups on the capture copy, and the local-bit test is test mem,movabs in the original (ours cmp/jl; bitfield and shift forms give the same)",
+   "compiles": 7,
+   "distance": 1015,
+   "last_problem": "Loader_141368DE0::sub_0000000141368DE0: ours is 354 bytes, the original is 377",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
+}

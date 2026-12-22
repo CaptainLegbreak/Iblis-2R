@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141320320",
+ "target": "sub_0000000141320320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_ec9550a88f3baf1fa5387ff0ebbf828a>::operator(), <lambda_ec9550a88f3baf1fa5387ff0ebbf828a>::<lambda_ec9550a88f3baf1fa5387ff0ebbf828a>"
+ ],
+ "functions_verified": [
+  "0x0000000141320320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c264605ed96afaa27b8340de19462cf726c82e85696e1edfc5af1e0bc4431820",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:40:06",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 17:57:39",
+   "released": "2026-12-13 17:59:58",
+   "reason": "Byte-sample twin of 141320860 (same stats fold). /root/b29/141320320.cpp is 10 B off for the same reason: ours stores dAverage after the dMin load/compare; retail stores it first. Solve one and both fall.",
+   "compiles": 1,
+   "distance": 10,
+   "last_problem": "sub_0000000141320320: 10 byte(s) differ, first at +0x2d: ours 10 52 08 66 0f 2f d0 f2 / original 11 0a f2 0f 10 52 08 66",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
+}

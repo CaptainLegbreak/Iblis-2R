@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141396CB0",
+ "target": "Holder_141396CB0::QueryTarget",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, RefCount_141396CB0::Lock, RefCount_141396CB0::Release, StrongPtr_141396CB0::StrongPtr_141396CB0, StrongPtr_141396CB0::~StrongPtr_141396CB0, Owner_141396CB0::Query, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000141396CB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "62a5330db7a1a303f62b002e8eab995a3b4b26188b52bef1b97dfcdd0171721e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:50:22",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-20 00:04:31",
+   "released": "2026-12-20 00:13:04",
+   "reason": "home-slot family: save slot only (14 bytes); see NOTES.md",
+   "compiles": 3,
+   "distance": 14,
+   "last_problem": "Holder_141396CB0::QueryTarget: 14 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 20 48 8b / original 18 57 48 83 ec 20 48 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
+}

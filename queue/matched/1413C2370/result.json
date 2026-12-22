@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413C2370",
+ "target": "Message_1413C2370::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::RepeatedPtrFieldBase::size, UString_140035890::?$RepeatedPtrField::size, UString_140035890::?$RepeatedPtrField::Get, google::protobuf::io::?A0x62f80c08::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0x62f80c08::UnknownFieldSet_field_count, google::protobuf::io::?A0x62f80c08::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x62f80c08::WireFormat_ComputeUnknownFieldsSize, Message_1413C2370_50::has_field_38, Message_1413C2370_50::field_38, Message_1413C2370_50::field_40_size, Message_1413C2370_50::field_40, Message_1413C2370_50::unknown_fields, Message_1413C2370_50::ByteSize, Message_1413C2370::field_38_size, Message_1413C2370::field_38, Message_1413C2370::field_50_size, Message_1413C2370::field_50, Message_1413C2370::unknown_fields, VMessage_1413C2370_50::?$RepeatedPtrField::size, VMessage_1413C2370_50::?$RepeatedPtrField::Get, Get, Get, cast, cast"
+ ],
+ "functions_verified": [
+  "0x00000001413C2370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "67ed483ce185e8a56264dfe57ecfcb562a765d4010e0c54d48c1d55595ebf10f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:48:18",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
+}
