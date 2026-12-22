@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-twin2",
+  "contributor": "claude",
+  "claimed": "2026-12-22T11:03:30Z",
+  "released": "2026-12-22T11:25:00Z",
+  "reason": "g146 family: 4-byte schedule swap after LTCG strips; relocate-helper arg0 drop proved but not reviewed",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_00000001405C6CC0: ours is 390 bytes, the original is 384",
+  "best": true
+ }
+]
