@@ -14,21 +14,22 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 // A blz string: the buffer is owned when nCapacity is not negative.
-struct String_14122FD60
+template <class T> struct One { T v; };
+struct String_14120A9B0
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     long long nCapacity;                    // 0x10
     char aBuffer[16];                       // 0x18
 
-    __forceinline String_14122FD60()
+    __forceinline String_14120A9B0()
     {
         nSize = 0;
         pData = aBuffer;
         nCapacity = 0x800000000000000Fll;
         aBuffer[0] = 0;
     }
-    __forceinline ~String_14122FD60()
+    __forceinline ~String_14120A9B0()
     {
         if (nCapacity >= 0)
         {
@@ -44,9 +45,9 @@ struct StringView_14122FD60
     const char* pData;                      // 0x00
     unsigned long long nSize;               // 0x08
 
-    __forceinline StringView_14122FD60(const String_14122FD60& sOther) : pData(sOther.pData), nSize(sOther.nSize) {}
+    __forceinline StringView_14122FD60(const String_14120A9B0& sOther) : pData(sOther.pData), nSize(sOther.nSize) {}
 };
-__forceinline int Compare_14122FD60(const StringView_14122FD60& sLeft, const String_14122FD60& sRight)
+__forceinline int Compare_14122FD60(const StringView_14122FD60& sLeft, const String_14120A9B0& sRight)
 {
     const unsigned long long nCount = sRight.nSize < sLeft.nSize ? sRight.nSize : sLeft.nSize;
     if (nCount)
@@ -62,7 +63,7 @@ __forceinline int Compare_14122FD60(const StringView_14122FD60& sLeft, const Str
 struct RpcResult_14122FD60
 {
     unsigned int nCode;                     // 0x00
-    String_14122FD60 sMessage;                      // 0x08
+    String_14120A9B0 sMessage;                      // 0x08
 
     __forceinline explicit RpcResult_14122FD60(unsigned int nError) : nCode(nError) {}
 };
@@ -150,7 +151,7 @@ struct ParseCallable_14122FD60
     void** pVtbl;                           // 0x00
     Parse_14122FD60 tParse;                         // 0x08
 
-    __forceinline ParseCallable_14122FD60(const Parse_14122FD60& tOther) : pVtbl(g_00000001417DFBE0), tParse(tOther) {}
+    __forceinline ParseCallable_14122FD60(const Parse_14122FD60& tOther) : tParse(tOther) { pVtbl = g_00000001417DFBE0; }
 };
 
 inline void* AllocPayload_14122FD60(unsigned long long nSize)
@@ -226,13 +227,14 @@ __forceinline Payload_1413832F0::Payload_1413832F0(const Parse_14122FD60& tParse
 }
 __forceinline Payload_1413832F0::Payload_1413832F0(Payload_1413832F0* pMoved)
 {
+    Payload_1413832F0* const& p = pMoved;
     nValue = 1;
-    if (pMoved->Get())
+    if (p->Get())
     {
         void* pWhere = AllocPayload_14122FD60(sizeof(Record_14120A300));
         if (pWhere != this)
             nValue = (unsigned long long)pWhere | 1;
-        new (pWhere) Record_14120A300((Slot_14008F8C0&&)*pMoved);
+        new (pWhere) Record_14120A300((Slot_14008F8C0&&)*p);
     }
 }
 __forceinline Payload_1413832F0 Wrap_14122FD60(Payload_1413832F0 tCallback) { return Payload_1413832F0(&tCallback); }
@@ -247,15 +249,22 @@ struct ResponseHandler_14122FD60
 
     __forceinline ResponseHandler_14122FD60(const Payload_1413832F0& tParse_, const Payload_1413832F0& tDone_)
         : pVtbl(g_00000001417E2490), tDone(tDone_, CopyInline_14122FD60()), tParse(tParse_, CopyInline_14122FD60()) {}
-    static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    static void* operator new(size_t nSize) noexcept
+    {
+        void* pMemory = GetAllocator()->Allocate(nSize, 16);
+        if (!pMemory)
+            return nullptr;
+        return pMemory;
+    }
 };
 
-struct ResponseQueue_14122FD60;
-unsigned int sub_000000014114D710(ResponseQueue_14122FD60* pThis, ResponseHandler_14122FD60* pHandler);   // 0x000000014114D710
+struct ResponseQueue_14120A9B0;
+struct ResponseHandler_14120A9B0;
+unsigned int sub_000000014114D710(ResponseQueue_14120A9B0*, ResponseHandler_14120A9B0*);   // 0x000000014114D710
 
 struct IConnection_14122FD60
 {
-    virtual ResponseQueue_14122FD60* GetResponses();
+    virtual ResponseQueue_14120A9B0* GetResponses();
     virtual bool IsReady();
 };
 struct IMessage_14122FD60;
@@ -295,7 +304,7 @@ struct Message_14126D680
     ~Message_14126D680();   // 0x000000014126D6F0
     __forceinline void SetToken(unsigned int nValue) { aHasBits[0] |= 4; nToken = nValue; }
 };
-void sub_0000000141164D00(Message_14126D680* pThis, const String_14122FD60& sValue);   // 0x0000000141164D00
+void sub_0000000141164D00(Message_14126D680* pThis, const String_14120A9B0& sValue);   // 0x0000000141164D00
 
 struct IRpcClient_14122FD60
 {
@@ -309,21 +318,22 @@ struct EventSinkHolder
     IRpcClient_14122FD60* pSink;
 };
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
-extern String_14122FD60 g_0000000141EBC6B0;   // 0x0000000141EBC6B0
+extern String_14120A9B0 g_0000000141EBC6B0;   // 0x0000000141EBC6B0
 // iblis: differs the static-object constructors see it as bytes
 
 // Calls method 14 of the service: sends the request to nConnection and keeps the callback for the response. Without a
 // ready connection the callback gets the error at once.
 // 0x000000014122FD60
-void sub_000000014122FD60(unsigned int nConnection, const String_14122FD60& sTarget, const IMessage_14122FD60* pRequest, const Payload_1413832F0& tCallback)
+void sub_000000014122FD60(unsigned int nConnection, const String_14120A9B0& sTarget, const IMessage_14122FD60* pRequest, const Payload_1413832F0& tCallback)
 {
-    IConnection_14122FD60* pConnection = g_0000000141EBC5B8.pSink->GetConnection(nConnection);
+    const unsigned int& nTo = nConnection;
+    IConnection_14122FD60* pConnection = g_0000000141EBC5B8.pSink->GetConnection(nTo);
     if (!pConnection)
     {
         tCallback(RpcResult_14122FD60(0xBD3), Response_14122FD60());
         return;
     }
-    ResponseQueue_14122FD60* pResponses = pConnection->GetResponses();
+    ResponseQueue_14120A9B0* pResponses = pConnection->GetResponses();
     if (!pResponses)
     {
         tCallback(RpcResult_14122FD60(0x76C), Response_14122FD60());
@@ -334,11 +344,11 @@ void sub_000000014122FD60(unsigned int nConnection, const String_14122FD60& sTar
         tCallback(RpcResult_14122FD60(0xBCD), Response_14122FD60());
         return;
     }
-    ResponseHandler_14122FD60* pHandler = new ResponseHandler_14122FD60(Payload_1413832F0(Parse_14122FD60(sub_00000001412B1210, nConnection)), Wrap_14122FD60(tCallback));
-    unsigned int nToken = sub_000000014114D710(pResponses, pHandler);
+    ResponseHandler_14122FD60* pHandler = new ResponseHandler_14122FD60(Payload_1413832F0(Parse_14122FD60(sub_00000001412B1210, nTo)), Wrap_14122FD60(tCallback));
+    unsigned int nToken = sub_000000014114D710(pResponses, reinterpret_cast<ResponseHandler_14120A9B0*>(pHandler));
     Message_14126D680 tHeader;
     tHeader.SetToken(nToken);
     if (Compare_14122FD60(sTarget, g_0000000141EBC6B0) != 0)
         sub_0000000141164D00(&tHeader, sTarget);
-    g_0000000141EBC5B8.pSink->Send(0x90F1F83D, 14, nConnection, &tHeader, pRequest);
+    g_0000000141EBC5B8.pSink->Send(0x90F1F83D, 14, nTo, &tHeader, pRequest);
 }

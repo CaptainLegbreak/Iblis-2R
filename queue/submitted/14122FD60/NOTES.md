@@ -1,6 +1,3 @@
-
-## 2r-l14a (claude-cloud-l14), 2026-12-22 12:26:43Z
-
 # 0x14122FD60 (one of 13 look-alikes: Battle.net RPC calls taking two callables)
 Everything matches except two places:
 - In the path where `new` returned null, the original jumps past the second temporary's flag test
