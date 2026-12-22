@@ -170,10 +170,10 @@ struct Owner_140727C00;
 struct Owner_140729470;
 struct Owner_14072CA50;
 struct RepeatedPtrField_140724610;
-struct SubMerge_14072DAC0;
-struct SubMerge_14073E200;
+struct Message_000000014072DAC0;
+struct Message_000000014073E200;
 struct SubMerge_140740E30;
-struct SubMerge_140749830;
+struct Message_0000000140749830;
 struct SubMerge_14075A760;
 struct SubMessage_140727AC0;
 struct SubMessage_140727B60;
@@ -186,24 +186,22 @@ struct RepeatedPtrField_140724610
 {
     void MergeFrom(const RepeatedPtrField_140724610& other);   // 0x0000000140724610
 };
-struct SubMerge_14072DAC0
+struct Message_000000014072DAC0
 {
-    void sub_000000014072DAC0(const void* pFrom);   // 0x000000014072DAC0
+    void MergeFrom(const Message_000000014072DAC0& from);   // 0x000000014072DAC0
 };
-struct SubMerge_14073E200
+struct Message_000000014073E200
 {
-    void sub_000000014073E200(const void* pFrom);   // 0x000000014073E200
-    // iblis: differs called here on the sub-message; the established declaration only takes its address
+    void MergeFrom(const Message_000000014073E200& from);   // 0x000000014073E200
 };
 struct SubMerge_140740E30
 {
     void sub_0000000140740E30(const void* pFrom);   // 0x0000000140740E30
     // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
-struct SubMerge_140749830
+struct Message_0000000140749830
 {
-    void sub_0000000140749830(const void* pFrom);   // 0x0000000140749830
-    // iblis: differs called here on the sub-message; the established declaration only takes its address
+    void MergeFrom(const Message_0000000140749830& from);   // 0x0000000140749830
 };
 struct SubMerge_14075A760
 {
@@ -258,7 +256,7 @@ void Message_000000014072EDD0::MergeFrom(const Message_000000014072EDD0& from)
     {
         if (from.has_18())
         {
-            ((SubMerge_14072DAC0*)sub_000000014072CA50((Owner_14072CA50*)this))->sub_000000014072DAC0(from.get_18());
+            ((Message_000000014072DAC0*)sub_000000014072CA50((Owner_14072CA50*)this))->MergeFrom(*(const Message_000000014072DAC0*)from.get_18());
         }
         if (from.has_38())
         {
@@ -270,7 +268,7 @@ void Message_000000014072EDD0::MergeFrom(const Message_000000014072EDD0& from)
         }
         if (from.has_48())
         {
-            ((SubMerge_14073E200*)sub_0000000140727C00((Owner_140727C00*)this))->sub_000000014073E200(from.get_48());
+            ((Message_000000014073E200*)sub_0000000140727C00((Owner_140727C00*)this))->MergeFrom(*(const Message_000000014073E200*)from.get_48());
         }
         if (from.has_50())
         {
@@ -278,7 +276,7 @@ void Message_000000014072EDD0::MergeFrom(const Message_000000014072EDD0& from)
         }
         if (from.has_58())
         {
-            ((SubMerge_140749830*)sub_0000000140729470((Owner_140729470*)this))->sub_0000000140749830(from.get_58());
+            ((Message_0000000140749830*)sub_0000000140729470((Owner_140729470*)this))->MergeFrom(*(const Message_0000000140749830*)from.get_58());
         }
     }
     sub_0000000140A7CDE0(&internal_metadata, &from.internal_metadata);
