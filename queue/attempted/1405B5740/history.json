@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:58:22Z",
+  "released": "2026-12-22 11:07:18Z",
+  "reason": "Everything matches except two things. (1) Frame: original sub rsp,0x40, ours 0x30, so the shared_ptr temp sits at rsp+0x30 instead of +0x20 (an unused 0x10 below it). (2) Weak-count release: original does lock xadd [rep+0xC],edi then lea eax,[rdi-1]; test eax,eax (decrement result not folded), ours folds it to cmp edi,1 for every spelling tried (_InterlockedDecrement ==0, !, ExchangeAdd-1, std::atomic --, std::shared_ptr). The candidate's hand-written SharedPtr dtor already gets the original's reloads of the rep pointer right; std::shared_ptr does not.",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "Handler_1405B5740::operator(): ours is 289 bytes, the original is 291",
+  "best": true
+ }
+]
