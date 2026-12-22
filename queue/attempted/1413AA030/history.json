@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:40:53Z",
+  "released": "2026-12-22 22:32:44Z",
+  "reason": "Right size (1053); left are operand orders ([r14+rcx] for [rcx+r14] and the like, about ten places) and movzx eax,si / mov [..],al for the low length byte in the two-byte case (ours stores sil). What solved the rest: 0x1401048D0, 0x140104860 and 0x140105660 all defined static in the unit, so the compiler sees that the vector's address does not escape and keeps its members in registers across byte stores; the first push_back with two arms through a pTo, its value held in a one-member struct; the second through a chosen pointer.",
+  "compiles": 23,
+  "distance": 1003,
+  "last_problem": "sub_00000001413AA030+0x17f: Bytes_140105660::InsertGap is marked 0x140105660 but the original uses 0x18e397767. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look the",
+  "best": true
+ }
+]
