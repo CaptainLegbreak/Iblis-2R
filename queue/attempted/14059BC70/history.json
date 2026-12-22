@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_000000014059BC70: ours is 165 bytes, the original is 155",
   "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:39:14Z",
+  "released": "2026-12-22 11:41:46Z",
+  "reason": "2r-c9q2: recipe that matched the sibling 0x14059A7F0 (submitted): member types with their own move ctors in the init list (Owned with move ctor/assign/dtor) and the plain fields copied as a #pragma pack(4) block through a memcpy copy ctor/assign. Here a 12-byte block {8 bytes at +4, int +0xC} gives the movsd + dword (attached, 159 vs 155); left: the original reuses rcx/rdx for the int loads (ecx = +0x10, edx = +0xC) and saves rbx/rsi at [rsp+0x18]/[rsp+0x20]; ours uses r8-r10 and saves at +8/+0x10. All 6 orders of the assignment tried.",
+  "compiles": 34,
+  "distance": 1002,
+  "last_problem": "Owner_14059BC70::RemoveAt: ours is 159 bytes, the original is 155"
  }
 ]
