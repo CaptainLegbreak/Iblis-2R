@@ -2,6 +2,8 @@
 // plus its offset, the value is read through the second object) and hands them to the device's method at +0x160;
 // with no records it passes null.
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Resource_140A34960
 {
     char pad00[0x10];
@@ -83,6 +85,9 @@ struct Context_140A34960
 void Context_140A34960::sub_0000000140A34960(void* pTarget, unsigned int nCount, Counter_140A34960** ppCounters,
     Resource_140A34960** ppResources, unsigned int* pOffsets, unsigned int* pSizes)
 {
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    if (nCount) { _ReadWriteBarrier(); }
+
     Record_140A34960 aRecords[32];
     Record_140A34960* pRecord = aRecords;
     for (unsigned int i = 0; i < nCount; ++i, ++pRecord)
