@@ -1,4 +1,11 @@
-// FreeType 2.9.1 (src/psaux/psintrp.c): cf2_doStems.
+// cf2_doStems from the published source of FreeType 2.9.1 (src/psaux/psintrp.c, src/psaux/psstack.c, src/psaux/pserror.c, src/psaux/psft.c, src/psaux/psarrst.c),
+// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
+// Copyright 2007-2014 Adobe Systems Incorporated.
+// Copyright 2007-2013 Adobe Systems Incorporated.
+// Copyright 2006-2013 Adobe Systems Incorporated.
+// Copyright 2013-2014 Adobe Systems Incorporated.
+// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
+// FreeType project license (NOTICE-FreeType.txt).
 
 extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
 

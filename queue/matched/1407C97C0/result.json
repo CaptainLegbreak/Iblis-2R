@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C97C0",
+ "target": "Reader_1407C97C0::sub_00000001407C97C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0xff69fb1f::Stream_1407C9110::Peek, ?A0xff69fb1f::Stream_1407C9110::Take, ?A0xff69fb1f::Stream_1407C9110::Skip, ?A0xff69fb1f::Stream_1407C9110::Tell, ?A0xff69fb1f::PeekAt_1407C9110, ?A0xff69fb1f::Consume_1407C9110, ?A0xff69fb1f::SkipWhitespace_1407C9110, Reader_1407C97C0::Skip, Reader_1407C97C0::HasParseError, Reader_1407C97C0::SetError, Push_1407C97C0, Take_1407C97C0, Peek_1407C97C0, Tell_1407C97C0, Consume_1407C97C0, EndArray_1407C97C0"
+ ],
+ "functions_verified": [
+  "0x00000001404C5F20",
+  "0x00000001407C9110",
+  "0x00000001407C97C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "362df6dd504ddd9baad3980a64c0f5bbedcd1a4c1c08cc466ef5fdd1d39da8fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:32:42",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:34:36"
+}

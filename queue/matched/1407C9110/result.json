@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C9110",
+ "target": "Reader_1407C9110::SkipWhitespaceAndComments",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Stream_1407C9110::Peek, Stream_1407C9110::Take, Stream_1407C9110::Skip, Stream_1407C9110::Tell, PeekAt_1407C9110, Consume_1407C9110, SkipWhitespace_1407C9110"
+ ],
+ "functions_verified": [
+  "0x00000001404C5F20",
+  "0x00000001407C9110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1387cc5afcf8c821cb377c40050cc5a37c39bd54e385f79a61c5cc8c8740747d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:32:42",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:17:30",
+   "released": "2026-12-19 23:30:36",
+   "reason": "needs whole-program register knowledge of the peek helper (r8-r10 kept across calls); logic complete",
+   "compiles": 1,
+   "distance": 1016,
+   "last_problem": "Reader_1407C9110::SkipWhitespaceAndComments: ours is 364 bytes, the original is 348",
+   "best": true
+  },
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 00:21:37Z",
+   "released": "2026-12-22 00:24:02Z",
+   "reason": "frame fixed with verified peek helper in unit, right size; block-comment loop load placement differs",
+   "compiles": 12,
+   "distance": 1006,
+   "last_problem": "Reader_1407C9110::SkipWhitespaceAndComments+0x8a: ?A0xc1fec348::sub_00000001404C5F20 is marked 0x1404c5f20 but the original uses 0x18a3d169d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:34:36"
+}
