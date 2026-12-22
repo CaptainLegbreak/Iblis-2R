@@ -1,5 +1,3 @@
-// iblis: std:c++17
-#include <string_view>
 #include <string.h>
 
 // A UTF-8 decoder's state between bytes.
@@ -111,47 +109,55 @@ static __declspec(noinline) int sub_0000000140BC9980(unsigned char nByte, unsign
     return 0;
 }
 
-// Decodes the UTF-8 character at the iterator and moves it on; U+FFFD for a byte that can't be part of one, or at the end.
-__forceinline unsigned int NextChar_1406D6C20(std::string_view::iterator& p, std::string_view::iterator pEnd)
+struct View_1406D6C20
 {
+    const char* pText;
+    unsigned long long nLength;
+    View_1406D6C20 Sub(unsigned long long n) const { return View_1406D6C20{ pText + n, nLength - n }; }
+    const char* End() const { return pText + nLength; }
+};
+
+// Takes the next UTF-8 character off the text; U+FFFD for a byte that can't be part of one, or at the end.
+__forceinline unsigned int TakeChar_1406D6C20(View_1406D6C20& tText)
+{
+    const char*& pText = tText.pText;
+    const char* p = pText;
+    unsigned int nResult;
     unsigned int nChar;
     int nState = 0;
     bool bFirst = true;
-    while (p != pEnd)
+    while (p != tText.End())
     {
-        const std::string_view::iterator pByte = p;
+        const char* const pByte = p;
         switch (sub_0000000140BC9980((unsigned char)*p, &nChar, &nState))
         {
         case 0:
             ++p;
-            return nChar;
+            nResult = nChar;
+            goto Done;
         case 1:
             ++p;
             bFirst = false;
             break;
         case 3:
-            if (bFirst)
-                ++p;
-            return 0xFFFD;
+            ++p;
+            p = !bFirst ? pByte : p;
+            nResult = 0xFFFD;
+            goto Done;
         }
     }
-    return 0xFFFD;
-}
-
-__forceinline unsigned int TakeChar_1406D6C20(std::string_view& tText)
-{
-    std::string_view::iterator p = tText.begin();
-    const unsigned int nChar = NextChar_1406D6C20(p, tText.end());
-    const unsigned long long nTaken = p - tText.begin();
-    tText = std::string_view(&*p, tText.size() - nTaken);
-    return nChar;
+    nResult = 0xFFFD;
+Done:
+    const unsigned long long nTaken = p - pText;
+    tText = tText.Sub(nTaken);
+    return nResult;
 }
 
 // Whether the text starts with a color tag: U+E07E and one of the 39 characters from '0' on.
 // 0x00000001406D6C20
 bool sub_00000001406D6C20(const char* pText)
 {
-    std::string_view tText(pText);
+    View_1406D6C20 tText = { pText, strlen(pText) };
     const unsigned int nMark = TakeChar_1406D6C20(tText);
     const unsigned int nColor = TakeChar_1406D6C20(tText);
     return nMark == 0xE07E && nColor >= '0' && nColor <= 'V';
