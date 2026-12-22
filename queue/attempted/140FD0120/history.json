@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 04:37:16Z",
+  "released": "2026-12-22 04:50:34Z",
+  "reason": "rbp frame with no cookie and field-wise copies; logic in candidate, see NOTES.md",
+  "compiles": 1,
+  "distance": 1014,
+  "last_problem": "sub_0000000140FD0120: ours is 199 bytes, the original is 213",
+  "best": true
+ }
+]
