@@ -58,8 +58,6 @@ def apply():
         if last:
             file_submission(va, result=last)
             done.append((va, last))
-    if done:
-        regenerate_grid()
     return done
 
 
@@ -67,7 +65,7 @@ if len(vas) == 1:
     msg = 'submit %s %s' % (vas[0], (check(vas[0])[0] or {}).get('target', ''))
 else:
     msg = 'submit %d functions (%s .. %s)' % (len(vas), vas[0], vas[-1])
-done = commit_and_push(['queue', 'docs', 'README.md'], msg, apply) or []
+done = commit_and_push(['queue'], msg, apply) or []
 for va, last in done:
     print('submitted %s (%s); a verifier will recompile it' % (va, ', '.join(last.get('functions_verified', []))))
 for va in vas:

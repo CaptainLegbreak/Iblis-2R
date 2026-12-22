@@ -63,10 +63,9 @@ def apply():
             out.append((va, None))
         else:
             out.append((va, release(va, reason.strip(), chat=a.chat, who=who)))
-    regenerate_grid()
 
 
-commit_and_push(['queue', 'docs', 'README.md'], 'release %s: %s' % (', '.join(short(v) for v in vas)[:60], reason[:50]),
+commit_and_push(['queue'], 'release %s: %s' % (', '.join(short(v) for v in vas)[:60], reason[:50]),
                 apply)
 for va, e in out:
     if e is None:

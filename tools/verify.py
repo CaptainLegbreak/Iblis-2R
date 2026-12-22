@@ -185,8 +185,6 @@ def apply():
     if imports is not None:
         imports['named'] = dict(sorted(imports['named'].items()))
         json.dump(imports, open(ij, 'w'), indent=1)
-    # the grid (docs/, README) is not regenerated here: every submit and release regenerates it, and rewriting it here
-    # clashes with contributors' pushes on a busy queue
     if ok_any():
         # the tree the next candidates are checked against: members, then names and prototypes
         if not a.skip_headers:
@@ -195,6 +193,9 @@ def apply():
         consistency.build()
     json.dump(dict(verifier=s['name'], time=time.strftime('%Y-%m-%d %H:%M:%S'), files=guarded_hashes()),
               open(STATE, 'w'), indent=1)
+    # only here: claims, submissions and releases leave the grid alone (three generated files that every commit rewrote
+    # made every pair of pushes conflict). A push that meets another rewrite of it keeps the remote's
+    regenerate_grid()
 
 
 def ok_any():
@@ -202,7 +203,7 @@ def ok_any():
 
 
 ok = sum(r['status'] == 'EQUAL' for r in results.values())
-commit_and_push(['queue', 'docs/CONSISTENCY.md', 'build/verified_state.json', 'build/registry.json', 'build/members.json',
+commit_and_push(['queue', 'README.md', *GENERATED, 'docs/CONSISTENCY.md', 'build/verified_state.json', 'build/registry.json', 'build/members.json',
                  'build/imports.json',
                  'Source/Include/D2R/Structs.h'],
                 'verify: %d matched, %d rejected' % (ok, len(results) - ok), apply, tries=40)

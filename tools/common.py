@@ -1003,27 +1003,87 @@ def commit_files(paths, message, tries=40):
     return commit_and_push(paths, message, apply, tries)
 
 
+def _readme_by_hand(c):
+    """Whether commit c changed README.md outside its generated key table."""
+    return len({_strip_key(git('show', x + ':README.md', check=False).stdout) for x in (c + '~1', c)}) != 1
+
+
+def _queue_files(a, b):
+    """The queue files that differ between commits a and b, a moved file under both names."""
+    return set(git('diff-tree', '-r', '--name-only', '--no-renames', a, b, '--', 'queue').stdout.splitlines())
+
+
+def _without_generated(c):
+    """The tree of commit c with the generated files (grid.svg, index.html, the README's key table) as its parent has
+    them, so a replay takes the remote's copy of those. None if c changed anything else in README.md: that is a hand
+    edit, never dropped."""
+    par = c + '~1'
+    names = git('diff', '--name-only', par, c, '--', 'README.md', *GENERATED).stdout.split()
+    if not names or 'README.md' in names and _readme_by_hand(c):
+        return None
+    fd, index = tempfile.mkstemp(prefix='iblis-index-')
+    os.close(fd)
+    os.remove(index)        # git makes it
+    env = dict(os.environ, GIT_INDEX_FILE=index)
+
+    def run(*args, **kw):
+        return subprocess.run(['git', '-C', ROOT] + list(args), env=env, text=True, capture_output=True, **kw)
+    try:
+        if run('read-tree', c).returncode or \
+                run('update-index', '--index-info', input=git('ls-tree', par, '--', *names).stdout).returncode:
+            return None
+        return run('write-tree').stdout.strip() or None
+    finally:
+        if os.path.exists(index):
+            os.remove(index)
+
+
+def _merge_tree(tip, base, c):
+    """The tree of the change from commit base to commit c on top of tip, or None on a conflict."""
+    m = git('merge-tree', '--write-tree', '--merge-base=' + base, tip, c, check=False)
+    return None if m.returncode else m.stdout.split()[0]
+
+
 def _push_replayed(tries=40):
     """Push the unpushed commits on top of whatever the remote has now, without touching the working tree: each is
     replayed with `git merge-tree` in the object store (well under a second; a rebase of 90,000 files takes longer
     than the few seconds between two pushes when many chats work, so it kept losing the race). True once pushed, with
-    the branch and working tree moved to the pushed commit. False on a conflict: the caller falls back to a rebase."""
+    the branch and working tree moved to the pushed commit. Generated files take the remote's copy. False on any other
+    conflict: the caller falls back to a rebase, then to apply() on top of what the remote has.
+
+    A queue file that the remote changed too since our commit was made is a conflict, even where git could merge the two
+    (it also merges into a folder the other side moved the file to): a queue entry has one author at a time.
+
+    All that depends on our commits alone is read before the loop: the fewer git calls between the fetch and the push,
+    the less often someone else gets in between."""
+    base = git('merge-base', 'origin/main', 'HEAD').stdout.strip()
+    ours = []
+    for c in git('rev-list', '--reverse', '--no-merges', base + '..HEAD').stdout.split():
+        name, mail, date, message = git('log', '-1', '--format=%an%n%ae%n%aI%n%B', c).stdout.split('\n', 3)
+        ours.append((c, dict(os.environ, GIT_AUTHOR_NAME=name, GIT_AUTHOR_EMAIL=mail, GIT_AUTHOR_DATE=date),
+                     message.rstrip('\n') + '\n', _queue_files(c + '~1', c)))
+    bare = {}       # commit -> the same without its rewrite of the generated files, made when that clashes
     for k in range(tries):
         if git('fetch', '-q', 'origin', 'main', check=False).returncode:
             time.sleep(1 + random.random())
             continue
         tip = git('rev-parse', 'FETCH_HEAD').stdout.strip()
-        for c in git('rev-list', '--reverse', '--no-merges', tip + '..HEAD').stdout.split():
-            m = git('merge-tree', '--write-tree', '--merge-base=' + c + '~1', tip, c, check=False)
-            if m.returncode:
-                return False    # a conflict, or a git older than 2.40
-            tree = m.stdout.split()[0]
-            if tree == git('rev-parse', tip + '^{tree}').stdout.strip():
+        theirs = _queue_files(base, tip)
+        for c, env, message, touched in ours:
+            tree = _merge_tree(tip, c + '~1', c)
+            if tree is None:
+                # the generated files conflict whenever two sides rewrote them: take the remote's and try once more.
+                # Anything that still conflicts is a real one
+                if c not in bare:
+                    kept = _without_generated(c)
+                    bare[c] = kept and git('commit-tree', kept, '-p', c + '~1', '-m', 'without the generated files').stdout.strip()
+                tree = _merge_tree(tip, c + '~1', bare[c]) if bare[c] else None
+            if tree and tree == git('rev-parse', tip + '^{tree}').stdout.strip():
                 continue        # already there
-            who = git('log', '-1', '--format=%an%n%ae%n%aI', c).stdout.split('\n')
-            env = dict(os.environ, GIT_AUTHOR_NAME=who[0], GIT_AUTHOR_EMAIL=who[1], GIT_AUTHOR_DATE=who[2])
+            if tree is None or theirs & touched:
+                return False    # a conflict, or a git older than 2.40
             r = subprocess.run(['git', '-C', ROOT, 'commit-tree', tree, '-p', tip, '-F', '-'], env=env, text=True,
-                               input=git('log', '-1', '--format=%B', c).stdout.rstrip('\n') + '\n', capture_output=True)
+                               input=message, capture_output=True)
             if r.returncode:
                 return False
             tip = r.stdout.strip()
@@ -1037,15 +1097,23 @@ def _push_replayed(tries=40):
 
 def _replay_on_remote():
     """Rebase the commit just made onto origin/main. Conflicts in the generated files (grid, README key) take the
-    remote's copy: the next command regenerates them. Any other conflict aborts: the caller redoes apply()."""
-    if not git('pull', '--rebase', '--autostash', '-q', 'origin', 'main', check=False).returncode:
+    remote's copy: the verifier regenerates them. Any other conflict aborts: the caller redoes apply()."""
+    if git('fetch', '-q', 'origin', 'main', check=False).returncode:
+        return False
+    tip = git('rev-parse', 'FETCH_HEAD').stdout.strip()
+    new = git('rev-list', '--no-merges', tip + '..HEAD').stdout.split()
+    base = git('merge-base', tip, 'HEAD').stdout.strip()
+    if _queue_files(base, tip) & set().union(*(_queue_files(c + '~1', c) for c in new)):
+        return False
+    by_hand = any(_readme_by_hand(c) for c in new)
+    if not git('rebase', '--autostash', '-q', tip, check=False).returncode:
         return True     # (--autostash: an edit in progress elsewhere in the tree made every replay fail at once)
     for _ in range(10):
         if not os.path.isdir(os.path.join(ROOT, '.git', 'rebase-merge')) and \
                 not os.path.isdir(os.path.join(ROOT, '.git', 'rebase-apply')):
             return True
         bad = git('diff', '--name-only', '--diff-filter=U', check=False).stdout.split()
-        if not bad or set(bad) - set(GENERATED + ['README.md']):
+        if not bad or set(bad) - set(GENERATED + ([] if by_hand else ['README.md'])):
             git('rebase', '--abort', check=False)
             return False
         git('checkout', '-q', '--ours', '--', *bad, check=False)    # during a rebase, ours is the remote
