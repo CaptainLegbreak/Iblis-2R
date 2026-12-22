@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141223260",
+ "target": "Client_141223260::sub_0000000141223260",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reply_141223260::Reply_141223260, Reply_141223260::~Reply_141223260, GetService, Function_141223260::Get"
+ ],
+ "functions_verified": [
+  "0x0000000141223260"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "370774434046c21fda39d7a4e84a8f2040715d2bdbf1f038b1dcb1d3848ebc1f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:34:48",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:51:55Z",
+   "released": "2026-12-22 03:59:16Z",
+   "reason": "reply pointer and vtable store order left; notes in attempted",
+   "compiles": 15,
+   "distance": 1003,
+   "last_problem": "Client_141223260::Run+0x24: g_00000001417F2A48 is marked 0x1417f2a48 but the original uses 0x18ee26630",
+   "best": true
+  }
+ ]
+}

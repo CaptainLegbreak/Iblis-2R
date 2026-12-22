@@ -1,0 +1,91 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412167E0",
+ "target": "Object_1412165E0::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::data, String_140035890::size, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::RepeatedPtrFieldBase::size, UString_140035890::?$RepeatedPtrField::size, ReadPrimitive, google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField, Object_1412165E0::mutable_unknown_fields, Object_1412165E0::add_field2, Object_1412165E0::field2_size, Object_1412165E0::field2_at, Object_1412165E0::set_has_field3, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x00000001412167E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3713470ebb8cb1679dbb73607a8c0b61df30cdcb3de736f813f085c431501bdb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:34:51",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 11:06:37",
+   "released": "2026-12-20 11:06:45",
+   "reason": "pbgen draft (protoc 2.6.1 MergePartialFromCodedStream) DIFF: Object_1412165E0::MergePartialFromCodedStream: ours is 427 bytes, the original is 459 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAl",
+   "compiles": 1,
+   "distance": 1032,
+   "last_problem": "Object_1412165E0::MergePartialFromCodedStream: ours is 427 bytes, the original is 459",
+   "best": true
+  },
+  {
+   "chat": "2r-hard01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 07:14:03Z",
+   "released": "2026-12-21 07:21:53Z",
+   "reason": "24 bytes: prologue frames differ (ours sub rsp,0x20, saves rbx/rsi at rsp+8/+18, uses rsi for this; original sub rsp,0x30, saves at rsp+18/+20, uses rdi for this and local at [rsp+0x20]); all logic matches after frame shift, see brief",
+   "compiles": 3,
+   "distance": 24,
+   "last_problem": "Object_1412165E0::MergePartialFromCodedStream: 24 byte(s) differ, first at +0x4: ours 08 48 89 74 24 18 57 48 / original 18 48 89 74 24 20 57 48",
+   "best": true
+  },
+  {
+   "chat": "2r-lf04",
+   "contributor": "claude",
+   "claimed": "2026-12-21 11:34:23Z",
+   "released": "2026-12-21 11:56:01Z",
+   "reason": "pbgen repeated-string fix applied; remaining 6-byte base-before-size load order at verify (retail LTCG/PGO scheduler); best pbgen source kept",
+   "compiles": 58,
+   "distance": 6,
+   "last_problem": "Object_1412165E0::MergePartialFromCodedStream: 6 byte(s) differ, first at +0xf9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:50:04Z",
+   "released": "2026-12-22 02:50:41Z",
+   "reason": "generator draft only: Message_1412167E0::MergePartialFromCodedStream: ours is 407 bytes, the original is 459",
+   "compiles": 3,
+   "distance": 6,
+   "last_problem": "Message_1412167E0::MergePartialFromCodedStream: ours is 407 bytes, the original is 459"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:15:16Z",
+   "released": "2026-12-22 03:15:31Z",
+   "reason": "protoc-form draft: sub_00000001412167E0: 6 byte(s) differ, first at +0xf9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48",
+   "compiles": 5,
+   "distance": 6,
+   "last_problem": "sub_00000001412167E0: 6 byte(s) differ, first at +0xf9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:55:04Z",
+   "released": "2026-12-22 03:55:26Z",
+   "reason": "protoc-form draft: sub_00000001412167E0: 6 byte(s) differ, first at +0xf9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48",
+   "compiles": 8,
+   "distance": 6,
+   "last_problem": "sub_00000001412167E0: 6 byte(s) differ, first at +0xf9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48"
+  }
+ ]
+}
