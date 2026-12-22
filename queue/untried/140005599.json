@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 07:53:47Z",
+  "reason": "hand-written assembly, not C: rbp frame with no unwind entry, xmm6/7 saved with movdqa before pushes, SSSE3 pmaddubsw 6-tap filter over 16-byte rows (libvpx-style sixtap predict kernel). Mark as middleware/asm."
+ }
+]
