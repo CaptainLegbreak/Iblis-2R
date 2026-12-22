@@ -2286,3 +2286,12 @@ one expression does not. (0x1410C1AD0 and seven siblings.)
 - **A function object's `operator()` takes the first argument by value** (0x1412261B0, 0x14121C3D0): `fnDone(tError, tResponse)` copies
   the error into the slot that the literal `Error(0xBC0)` of the other arm also uses.
 - **A `differs` line belongs on the line after the declaration it is about.** Above it, the check still says INCONSISTENT.
+- **`lea rsi,[rcx-20h]` kept in a register beside `rdi = this`**, where ours recomputes it at each use: a downcast with its null check,
+  `inline Outer* GetOuter(void* p) { return p ? (Outer*)((char*)p - 0x20) : nullptr; }`, called at each use *after* the first read through `this`.
+  The read lets the compiler drop the check, and what is left of it keeps the value in a register (0x140A31410, its copies 0x140A2DFB0 and 0x140A334E0).
+- **One stack slot for an error and the error made from it** (`lea rdx,[rsp+40h]` for both calls, the argument loaded from the slot):
+  construct the second over the first, `new (&tError) ErrorInfo(p->Report(2, szWhere, tError, szWhat));`. An assignment copies through a register.
+- **`lea ecx,[r14+1]` for an id taken with `lock xadd`**, with the object kept out of rcx: the increment is an inline function of its own,
+  `long nOld = _InterlockedExchangeAdd(&g, 1); return nOld + 1;`, used as the default member value (0x140A24FF0, 0x140A24DA0).
+- **A loop pointer that starts at the last field of an array element** (`lea rbx,[rsp+3Ch]`): `View& t = aViews[i];` and then the fields (0x140A2F820).
+- `Min(a, b) { return a < b ? a : b; }` and `Max(a, b) { return a > b ? a : b; }` **by value** are the pm_dx12 helpers, not std::min/std::max (0x140A24510).
