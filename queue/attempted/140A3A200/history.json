@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 05:42:32Z",
+  "released": "2026-12-22 05:49:37Z",
+  "reason": "Near miss 568 vs 576, logic done and every instruction lines up but register choice and spill slots: this in r15 (original r13), index in ebp (original r15), block pointer spilled to a frame local (original: r9's home slot), arena to r9's home (original: rcx's home), rbx saved in the frame. Ring::Fits (page fetched through 0x140A20BA0 on demand) is __forceinline; retry counter as int; context copy is vtable slot 23; owner call through the Slot32 vcall thunk 0x140A3A68C via a member-pointer template. Adding an unused 4th parameter made it worse. Copy 0x140A3A440 has the same code.",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "Blocks_140A3A200::Upload: ours is 568 bytes, the original is 576",
+  "best": true
+ }
+]
