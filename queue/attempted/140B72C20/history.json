@@ -9,5 +9,15 @@
   "distance": 0,
   "last_problem": "bodies not compared (no marker and not used by the target): ErrorText_140B72C20, CopyLiteral_140B72C20, CopyLiteral_140B72C20, CopyLiteral_140B72C20, HexText_140B72C20, StrCopy_140B72C20, StrCat_140B72C20, IsSlash_140B72C20, ResultFromError_140B72C20, File_140B72C20::File_140B72C20, File_140B72C20::",
   "best": true
+ },
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:29:46Z",
+  "released": "2026-12-22 14:30:59Z",
+  "reason": "best.cpp is EQUAL and consistent; waits only for the owner to list the dropped argument 1 of 0x140B722B0",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): ErrorText_140B72C20, CopyLiteral_140B72C20, CopyLiteral_140B72C20, CopyLiteral_140B72C20, HexText_140B72C20, StrCopy_140B72C20, StrCat_140B72C20, IsSlash_140B72C20, ResultFromError_140B72C20, File_140B72C20::File_140B72C20, File_140B72C20::"
  }
 ]
