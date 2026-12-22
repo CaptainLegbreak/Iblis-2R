@@ -4,5 +4,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 07:25:07Z",
   "reason": "Builds three vec4s (a point from two scaled ints, fixed rows) and passes them to open 0x140BCBEF0 with the caller's return pointer; after the call it returns rcx (mov rax, rcx), so LTCG knew 0x140BCBEF0 leaves rcx. Needs that callee matched first (internal-linkage copy)."
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 07:41:36Z",
+  "reason": "lane 2 winding down (replaced by a fresh lane); not started"
  }
 ]
