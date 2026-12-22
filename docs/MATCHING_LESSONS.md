@@ -1797,3 +1797,18 @@ About 200 functions came from solved ones that differ by a member, a size or an 
   past the test; a volatile read keeps it (0x140F62360).
 - **Judged again with the /GL + /LTCG build, no change**: 41 "register choice" and "scheduling" near misses of this chat, among
   them 0x14111C150, 0x1413F3A10, 0x140518940, 0x141170070, 0x140B19190. That mode does not explain these.
+
+## protobuf_AddDesc, the rest of the shape (2r-9zy1, 2026-12-21)
+
+`contrib/families/protobuf_adddesc.py` writes these from the disassembly; 139 of 161 match. What it took, useful elsewhere:
+
+- **Whole-program knowledge of a pointer.** Where the original keeps a global pointer's value across a store through
+  another pointer, or picks another register for it, declare that pointer file-local (`static T* g;   // 0x...`): the link
+  knew nobody takes its address (0x14121D380; the shared empty string, 0x14141E560).
+- **A real constructor returns `this`.** `mov rcx,rax; call X; mov [g],rax` with no saved copy of the pointer is a call to
+  a constructor: declare `X();` with the marker, not a function taking the object (0x1411C99F0).
+- **`new T()` on plain data** gives `xor ecx,ecx; mov [rax],rcx` (or `xorps`/`movups` for 16 bytes); a constructor that
+  zeroes the members does not (0x141173F50).
+- **`*pData = 0` and `aBuffer[0] = 0`** in an inline-buffer string's constructor place the byte store differently
+  (0x14141E560).
+- **An 8-byte zero over two ints** (`nCachedSize` and `aHasBits`): the int first, then `memset(aHasBits, 0, 4)`.
