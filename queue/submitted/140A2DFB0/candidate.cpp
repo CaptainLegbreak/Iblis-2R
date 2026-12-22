@@ -1,4 +1,5 @@
-// pm_dx12::CopyCmdListImpl<pm_dx12::ComputeCmdListTraits>::End: flushes pending barriers, closes the command list; a
+#include <new>
+// pm_dx12::CopyCmdListImpl<pm_dx12::CmdListTraits>::End: flushes pending barriers, closes the command list; a
 // failed Close is reported through the owner's error helper, whose result is returned when it is an error.
 struct ErrorInfo_0000000140A2DFB0
 {
@@ -32,8 +33,10 @@ struct Owner_0000000140A2DFB0
 };
 
 void sub_0000000140A1EBD0(void* pState);   // 0x0000000140A1EBD0
-void sub_0000000140A37810(Owner_0000000140A2DFB0* pOwner);   // 0x0000000140A37810
+void sub_0000000140A37810(char* pOuter);   // 0x0000000140A37810
 
+// The object around an interface pointer (null stays null, as a checked downcast has it).
+inline Owner_0000000140A2DFB0* Outer(void* p) { return p ? (Owner_0000000140A2DFB0*)((char*)p - 0x20) : nullptr; }
 struct CopyCmdListImpl_0000000140A2DFB0
 {
     void* pVtbl;                                        // 0x00
@@ -51,19 +54,18 @@ struct CopyCmdListImpl_0000000140A2DFB0
 // 0x0000000140A2DFB0
 ErrorInfo_0000000140A2DFB0 CopyCmdListImpl_0000000140A2DFB0::End()
 {
-    Owner_0000000140A2DFB0* pOwner = reinterpret_cast<Owner_0000000140A2DFB0*>(reinterpret_cast<char*>(this) - 0x20);
     if (pPending)
-        sub_0000000140A37810(pOwner);
+        sub_0000000140A37810((char*)Outer(this));
     bRecording = false;
     sub_0000000140A1EBD0(pState);
     int hResult = pList->Close();
     if (hResult < 0)
     {
         ErrorInfo_0000000140A2DFB0 tError = pDevice->sub_0000000140A222E0(hResult);
-        ErrorInfo_0000000140A2DFB0 tResult = pOwner->sub_0000000140A15620(2, "pm_dx12::CopyCmdListImpl<struct pm_dx12::ComputeCmdListTraits>::End", tError,
-                                                                          "Close Failed");
-        if (tResult.nKind)
-            return tResult;
+        new (&tError) ErrorInfo_0000000140A2DFB0(Outer(this)->sub_0000000140A15620(2, "pm_dx12::CopyCmdListImpl<struct pm_dx12::ComputeCmdListTraits>::End", tError,
+                                                                          "Close Failed"));
+        if (tError.nKind)
+            return tError;
     }
     return { 0, 0, 0 };
 }

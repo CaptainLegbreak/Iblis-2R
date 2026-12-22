@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A2DFB0",
+ "target": "CopyCmdListImpl_0000000140A2DFB0::End",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Outer"
+ ],
+ "functions_verified": [
+  "0x0000000140A2DFB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d92561ae2cc595d9357f2b16e9cd4a578fe2a96b67cbecd2b62f24263a8c816b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:40:57",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-21 23:13:25Z",
+   "released": "2026-12-21 23:18:04Z",
+   "reason": "4 bytes: owner pointer kept in rsi and the error result slot reused in the original; logic as 0x140A2D530",
+   "compiles": 4,
+   "distance": 1004,
+   "last_problem": "CopyCmdListImpl_0000000140A2DFB0::End: ours is 190 bytes, the original is 194",
+   "best": true
+  },
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:55:28Z",
+   "released": "2026-12-22 05:02:43Z",
+   "reason": "owner pointer rematerialised instead of kept in rsi; override-in-base and owner-side pending test tried",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "CopyCmdListImpl_0000000140A2DFB0::End: ours is 192 bytes, the original is 194",
+   "best": true
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 05:46:45Z",
+   "released": "2026-12-22 05:52:32Z",
+   "reason": "retried the 192-byte best with today's matcher: same 2 bytes (owner pointer kept in rsi in the original)",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "CopyCmdListImpl_0000000140A2DFB0::End: ours is 192 bytes, the original is 194"
+  }
+ ]
+}
