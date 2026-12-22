@@ -5,7 +5,9 @@ struct Stamp_140056B40
     Stamp_140056B40();
 };
 
-Stamp_140056B40 sub_00000001407E6720(void* p2, void* p3);   // 0x00000001407E6720
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) Stamp_140056B40 sub_00000001407E6720(void* p2, void* p3);   // 0x00000001407E6720
+// iblis: differs this unit uses the type it needs of it
 void sub_00000001415D8400();   // 0x00000001415D8400
 
 #pragma pack(push, 4)

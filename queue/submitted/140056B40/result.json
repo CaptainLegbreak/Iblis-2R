@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140056B40",
+ "target": "sub_0000000140056B40",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140056B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "19bcf7c9cde948a4cf09659e9093f4906b1e7fc94773f2866f9ae057ad1ce875",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:56:04",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:36:53",
+   "released": "2026-12-12 23:39:49",
+   "reason": "see NOTES.md",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_0000000140056B40: ours is 72 bytes, the original is 71",
+   "best": true
+  }
+ ]
+}
