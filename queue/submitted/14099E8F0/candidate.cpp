@@ -37,7 +37,8 @@ struct sub_000000014099E8F0_Source
 void sub_000000014099E8F0(sub_000000014099E8F0_Source* pThis, void* pUnused, sub_000000014099E8F0_List* pList)
 {
     void* pHandle = pThis->pMiddle->pInner->pHandle;
-    sub_000000014099E8F0_Entry* pEntry = &pList->aEntries[pList->nCount++];
+    sub_000000014099E8F0_Entry* pEntryLocal = &pList->aEntries[pList->nCount++];
+    sub_000000014099E8F0_Entry*& pEntry = pEntryLocal;
     pEntry->pHandle = pHandle;
     pEntry->bPresent = 1;
     pEntry->nState = pEntry->nState != 2 ? 1 : 3;
