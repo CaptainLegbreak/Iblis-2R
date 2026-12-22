@@ -12,7 +12,7 @@ struct Unit
 struct Record_1401B7560
 {
     char pad[0xa0];
-    short state;
+    short nState;
 };
 struct Record_1401B75D0
 {
@@ -22,14 +22,14 @@ struct Record_1401B75D0
 Record_1401B7560* sub_000000014006CD90(unsigned char, int); // 0x14006CD90
 Record_1401B75D0* sub_00000001401B75D0(unsigned char, int); // 0x1401B75D0
 using Callback = void (*)(Game*, Unit*, int, int);
-struct Tables
+struct Tables_1403B4B00
 {
     char pad[0x2d0];
     int count;
 };
 struct Slot
 {
-    Tables* tables;
+    Tables_1403B4B00* tables;
     void* unused;
 };
 // non-original: typed mapped-data view shares the native image-base anchor for the two observed data tables; no executable bytes modeled.
@@ -58,7 +58,7 @@ void sub_00000001403B4B00(Game* game, Unit* unit, int skill, int level, int nTar
     auto rec = sub_000000014006CD90(game->version, skill);
     if (!rec)
         return;
-    short state = rec->state;
+    short state = rec->nState;
     if (state < 0)
         return;
     unsigned char version = game->version;
