@@ -2963,3 +2963,6 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
 - **A counted block (vtable, two counts, object)**: a base class whose constructor sets the counts, and the derived one the vtable; that gives counts first, then vtable.
 - **Two registers swapped and nothing else**: change the width of a count parameter of a `__forceinline` helper (`unsigned int` to `long long`); operand order and
   register priority both follow it.
+
+- **For the owner of tools/ltcg.py (2r-5fe7, 2026-12-22):** when dropped-argument bytes are removed, a forward `jcc rel32` that fits rel8 only once its own four bytes are gone stays long: `nd = map_new(target) - (slot + 2)` measures the target before the branch itself shrinks. For a forward target it should be `nd -= ins.size - 2`. 0x1403DDDD0 (the `ja` at +0x81: 130 counted, 126 real) is EQUAL with that change and 4 bytes too long without it.
+- **`if (count <= n) return;` that still runs the last call:** the early exit jumps to the second-last call, not to the end, so everything before it is an inline helper with its own `return`, and the outer function adds the last call (then a tail call, which the flat version is not) (0x1403DDDD0).
