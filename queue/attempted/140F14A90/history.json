@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:33:40Z",
+  "released": "2026-12-22 11:36:32Z",
+  "reason": "Near miss (259 vs 262): work/140F14A90/candidate.cpp. Cookie removed by a standalone local class with an empty user ctor (cast to Vec3 for the calls); cached index count gives the countdown loop. Left: the image checks nCount with 'cmp dword [rsi+18h],0' and reloads it for the fill call (mov r8d after mov edx,[rdx]); ours keeps it in r8d. int/unsigned, <=0, block form and a 64-bit fill count did not change it.",
+  "compiles": 10,
+  "distance": 20,
+  "last_problem": "Output_140F14A90::Evaluate+0x63: sub_0000000140805540 is marked 0x140805540 but the original uses 0xcffb93df. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there",
+  "best": true
+ }
+]
