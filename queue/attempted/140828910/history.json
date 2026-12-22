@@ -20,5 +20,15 @@
   "distance": 46,
   "last_problem": "sub_0000000140828910: 46 byte(s) differ, first at +0x1c: ours f2 4c 8b f1 e8 00 00 00 / original fa 4c 8b f1 e8 4b 27 d1",
   "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:17:38Z",
+  "released": "2026-12-22 11:26:50Z",
+  "reason": "0x14053B080 body in the unit fixes the unused r15 save; left: esi/edi swapped and the place of the count add; that callee needs the static-initialiser layout pass itself, which the checker applies to the target only",
+  "compiles": 1,
+  "distance": 46,
+  "last_problem": "sub_0000000140828910: 46 byte(s) differ, first at +0x1c: ours f2 4c 8b f1 e8 00 00 00 / original fa 4c 8b f1 e8 4b 27 d1"
  }
 ]
