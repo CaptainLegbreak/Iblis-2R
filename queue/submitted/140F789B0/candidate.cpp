@@ -3,6 +3,7 @@
 typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlign, int nFlags);
 extern AllocHook_1407E3940 g_0000000141DE7268; // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2F70
+// iblis: differs this unit's own types for the same values
 
 struct Context_140F06F30
 {
@@ -10,6 +11,8 @@ struct Context_140F06F30
     void* pRoot;                    // 0x08
 };
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Link_140F789B0
 {
     void* pNext;                    // 0x00
@@ -67,11 +70,12 @@ inline Node_140F789B0* Construct_140F789B0(Node_140F789B0* pNode, Context_140F06
     pNode->pName = pName;
     void* pRoot = pContext ? pContext->pRoot : nullptr;
     Body_140F789B0* pBody = &pNode->tBody;
-    pBody->pExtra = nullptr;
     pNode->pVtbl = g_0000000141755E98;
+    pBody->pExtra = nullptr;
+    _ReadWriteBarrier();
     pBody->pHead = &pBody->tSentinel;
-    pBody->tSentinel.pNext = nullptr;
-    pBody->tSentinel.pPrev = nullptr;
+    pBody->pHead->pNext = nullptr;
+    pBody->pHead->pPrev = nullptr;
     pNode->pRoot = pRoot;
     pBody->nCount = 0;
     for (int i = 0; i < 8; ++i)
