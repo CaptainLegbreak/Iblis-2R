@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409CBB60",
+ "target": "sub_00000001409CBB60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_00000001409CBAD0, SlotArray_1409CBB60::begin, SlotArray_1409CBB60::end"
+ ],
+ "functions_verified": [
+  "0x00000001409CBAD0",
+  "0x00000001409CBB60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b769ef0e5e527496a759ad612e428ec519569f276b003e58da83ed8b0888e059",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:41:27",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 02:58:49Z",
+   "released": "2026-12-22 03:01:17Z",
+   "reason": "9 bytes: slot loop cursor/end registers swapped (orig cursor in rcx, end rdx); r8-r11 technique and range-for already in place (see NOTES.md)",
+   "compiles": 6,
+   "distance": 9,
+   "last_problem": "sub_00000001409CBB60: 9 byte(s) differ, first at +0x4c: ours 91 80 00 00 00 48 8b 89 / original 89 80 00 00 00 49 8b 93",
+   "best": true
+  }
+ ]
+}

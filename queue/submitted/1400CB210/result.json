@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400CB210",
+ "target": "sub_00000001400CB210",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400CB210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1a7e3c64134d428c74e2b3e5661bd3d769d1c4184364980c6020f0b9449d4524",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:41:24",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:01:32Z",
+   "released": "2026-12-22 10:10:03Z",
+   "reason": "1 byte: owner flag read as byte instead of dword",
+   "compiles": 15,
+   "distance": 1001,
+   "last_problem": "sub_00000001400CB210: ours is 224 bytes, the original is 223",
+   "best": true
+  }
+ ]
+}

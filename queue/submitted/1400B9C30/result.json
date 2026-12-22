@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400B9C30",
+ "target": "sub_00000001400B9C30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_000000014005C850"
+ ],
+ "functions_verified": [
+  "0x00000001400B9C30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c64ca478ebf822a62399d00a1a0cbcf67a13c12ff2bf20f396103df252e6922f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:41:22",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2f4",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:01:02",
+   "released": "2026-12-16 15:08:28",
+   "reason": "7-byte diff only: callee-saved swap, original keeps pContext in rbx and clamped length in rdi (ours reversed); shape (inlined strlcpy 0x14005C850 into char[0x59]) otherwise exact; tried struct ctor, Min templates, if/ternary, forceinline, local copy, C++17",
+   "compiles": 26,
+   "distance": 7,
+   "last_problem": "sub_00000001400B9C30: 7 byte(s) differ, first at +0x2d: ours fa 48 c7 c0 ff ff ff ff / original da 48 c7 c0 ff ff ff ff",
+   "best": true
+  }
+ ]
+}

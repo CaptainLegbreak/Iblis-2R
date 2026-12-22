@@ -55,7 +55,7 @@ bool sub_00000001400CB210(Unit_1400CB210* pUnit)
         if (nMode == 1)
             bResult = true;
         else if (nMode == 2 && pUnit->pLink && pUnit->pLink->pOwner)
-            bResult = pUnit->pLink->pOwner->nFlags & 1;
+            { const unsigned int nFlags = *(unsigned int volatile*)&pUnit->pLink->pOwner->nFlags; bResult = nFlags & 1; }
         return bResult;
     }
     case 1: {

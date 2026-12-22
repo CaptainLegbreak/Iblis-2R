@@ -116,11 +116,14 @@ struct Object_1409CBB60
 };
 #pragma pack(pop)
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param0_1409CBB60 { Object_1409CBB60* value; };
 // Resets the object for reuse: clears its counters, empties every slot's range, clears the pending lists when there
 // are any, and clears each child's counters. Storage is kept.
 // 0x00000001409CBB60
-void sub_00000001409CBB60(Object_1409CBB60* pObject)
+void sub_00000001409CBB60(Param0_1409CBB60 pObject_p)
 {
+    Object_1409CBB60* pObject = pObject_p.value;
     pObject->nB0 = 0;
     pObject->nC0 = 0;
     pObject->nD8 = 0;

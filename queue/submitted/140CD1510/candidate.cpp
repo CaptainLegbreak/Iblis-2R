@@ -41,11 +41,13 @@ extern UI* g_0000000141EF6910;    // 0x0000000141EF6910
 void sub_000000014066D770(Child_140CC74C0* pChild);              // 0x000000014066D770
 void sub_000000014066D850(Child_140CC74C0* pChild, bool bValue); // 0x000000014066D850
 void sub_00000001406B2B60(Panel_140CD1510* pThis, Message_140CD1510* pMessage);   // 0x00000001406B2B60
+// iblis: differs this unit declares it on its own view of the same types
 
 // On a ControllerActionBegin input message with nothing pending, the selected panel activates its current
 // child and marks the UI pending; anything else goes to the base handler.
 // 0x0000000140CD1510
-void sub_0000000140CD1510(Panel_140CD1510* pThis, Message_140CD1510* pMessage)
+// non-original: an unused third parameter, as message handlers take, which gives the original's register choice
+void sub_0000000140CD1510(Panel_140CD1510* pThis, Message_140CD1510* pMessage, void* /*pUnused*/)
 {
     if (pMessage->nTarget == sub_00000001400649B0("nputMessage", 0xaf64044c86023084ull)
         && pMessage->nAction == sub_00000001400649B0("ontrollerActionBegin", 0xaf63fe4c86022652ull))

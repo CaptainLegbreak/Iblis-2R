@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct _RTL_SRWLOCK
 {
     void* Ptr;
@@ -53,15 +55,20 @@ void sub_0000000140161DF0(Set_140161DF0* pSet)
     if (!g_0000000141EBE4B7)
         return;
     AcquireSRWLockExclusive(&g_0000000141E128B0);
-    const unsigned long long nNow = TIME_GetNanoseconds();
+    // non-original: held in a one-member struct, which gives the original's register choice
+    struct Holder_nNow { unsigned long long value; };
+    Holder_nNow t_nNow;
+    t_nNow.value = TIME_GetNanoseconds();
     char* pEnd = pSet->aEntries[8];
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     for (char* pEntry = pSet->aEntries[0]; pEntry != pEnd; pEntry += 0x1C8)
     {
-        reinterpret_cast<Timed_140161DF0*>(pEntry + 0x38)->Update(nNow);
-        reinterpret_cast<Timed_140161DF0*>(pEntry + 0x70)->Update(nNow);
-        reinterpret_cast<Timed_140161DF0*>(pEntry + 0xA0)->Update(nNow);
-        reinterpret_cast<Timed_140161DF0*>(pEntry + 0xD0)->Update(nNow);
-        sub_00000001401E2840(reinterpret_cast<Timer_1401E2840*>(pEntry + 0x100), nNow);
+        reinterpret_cast<Timed_140161DF0*>(pEntry + 0x38)->Update(t_nNow.value);
+        reinterpret_cast<Timed_140161DF0*>(pEntry + 0x70)->Update(t_nNow.value);
+        reinterpret_cast<Timed_140161DF0*>(pEntry + 0xA0)->Update(t_nNow.value);
+        reinterpret_cast<Timed_140161DF0*>(pEntry + 0xD0)->Update(t_nNow.value);
+        sub_00000001401E2840(reinterpret_cast<Timer_1401E2840*>(pEntry + 0x100), t_nNow.value);
     }
     ReleaseSRWLockExclusive(&g_0000000141E128B0);
 }

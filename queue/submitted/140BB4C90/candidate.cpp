@@ -41,8 +41,8 @@ struct WideText_140BB4C90
         {
             unsigned short* pOld = tArray.data;
             sub_0000000140BB4BD0()->Free(pOld);
+            tArray.data = nullptr;
         }
-        tArray.data = nullptr;
     }
     void Assign(const char* szText)
     {
@@ -71,13 +71,16 @@ int sub_0000000140BB4C90(struct Window_140BB4C90* pWindow, void* pUnused, int nS
     WideText_140BB4C90 tText;
     tText.Assign(szText);
     unsigned int nType;
-    switch (nSeverity)
+    switch ((unsigned)nSeverity)
     {
     case 0:
         nType = 0x40;
         break;
     case 1:
         nType = 0x30;
+        break;
+    case 2:
+        nType = 0x10;
         break;
     default:
         nType = 0x10;

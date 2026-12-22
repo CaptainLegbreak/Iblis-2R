@@ -19,9 +19,12 @@ inline unsigned long long sub_000000014005C850(char* szDest, const char* szSourc
 
 void sub_00000001400B98A0(const char* szName, void* pContext, float fValue, int nValue);   // 0x00000001400B98A0
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param1_1400B9C30 { void* value; };
 // 0x00000001400B9C30
-void sub_00000001400B9C30(const char* szName, void* pContext, float fValue, int nValue)
+void sub_00000001400B9C30(const char* szName, Param1_1400B9C30 pContext_p, float fValue, int nValue)
 {
+    void* pContext = pContext_p.value;
     char szBuffer[0x59];
     sub_000000014005C850(szBuffer, szName, sizeof(szBuffer));
     sub_00000001400B98A0(szBuffer, pContext, fValue, nValue);

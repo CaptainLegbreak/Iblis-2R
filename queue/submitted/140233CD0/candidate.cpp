@@ -35,8 +35,11 @@ extern const char g_0000000141722DC8[];   // 0x0000000141722DC8
 
 // Shows the unit in both trade grids: "grid_them" in mode 1, "grid_us" in mode 2.
 // 0x0000000140233CD0
-void sub_0000000140233CD0(Widget* root, Unit* unit)
+void sub_0000000140233CD0(Widget* root_p, Unit* unit)
 {
+    // non-original: read through a reference, which gives the original's register order
+    Widget*& root_r = root_p;
+    Widget* root = root_r;
     Widget* child = static_cast<Widget*>(UI_FindDescendantByName(reinterpret_cast<D2Object140D33A80Strc*>(root), g_0000000141722DD0));
     if (child) {
         WidgetType* expected = sub_000000014021EF60();

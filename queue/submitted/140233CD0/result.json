@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140233CD0",
+ "target": "sub_0000000140233CD0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140233CD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9627c7b4bf4be8e974054a485133718b4792e64b5e3a5395226fe015e52b236d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:41:26",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:02:03Z",
+   "released": "2026-12-22 12:04:37Z",
+   "reason": "Near miss, 11 bytes: work/140233CD0/candidate.cpp (two copies of 0x1401E0C00's grid-unit setter, grid_them mode 1 then grid_us mode 2). Only the first block's vtable register differs: the image loads it into rdx, ours r8 (second block already rdx). Inline helper, written-out blocks, a cast helper and extern name strings all give the same.",
+   "compiles": 4,
+   "distance": 11,
+   "last_problem": "sub_0000000140233CD0: 11 byte(s) differ, first at +0x3d: ours 4c 8b 03 48 8b cb 48 8b / original 48 8b 13 48 8b cb 48 8b",
+   "best": true
+  },
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:22:49Z",
+   "released": "2026-12-22 12:24:08Z",
+   "reason": "Still 11 bytes (first block's vtable in r8, image rdx); the merged-path cast helper that matched 0x1401EC7C0 changes nothing here.",
+   "compiles": 5,
+   "distance": 11,
+   "last_problem": "sub_0000000140233CD0: 11 byte(s) differ, first at +0x3d: ours 4c 8b 03 48 8b cb 48 8b / original 48 8b 13 48 8b cb 48 8b"
+  }
+ ]
+}
