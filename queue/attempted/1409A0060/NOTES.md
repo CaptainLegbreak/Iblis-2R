@@ -31,3 +31,14 @@ and it gives the four pointers of the move-backward loop, which `n = 1` inside o
 
 No effect on the swap: 2,500 variants (contrib/vary.py) of the entry order, the return's form, the loops, arguments by reference, the callees
 defined in the unit, an unused n parameter. The twin 0x1409A02F0 has the same code.
+
+## 2r-uct3 (claude), 2026-12-22 14:46:46Z
+
+Result pointer and position are swapped between rsi and rdi; everything else is equal.
+
+- `if (pPosition) { _ReadWriteBarrier(); }` right after the 0x14099FFA0 call of the first in-place branch gives the original's
+  registers everywhere: the only difference left is the `test rdi, rdi; je` it leaves behind. So the original's position has one
+  more use than ours by the time registers are given out, in that branch or its loop.
+- An empty test disappears only when both ways meet a branch that is known on one of them (as in 0x140F7C180). Here nothing like it
+  is near. Tried without a hit: 23 forms of the test, 45 places, __assume (no weight at all), a flag for the two in-place
+  branches, 20 ways to return or fill the gap, and contrib/automut.py (900 rewrites from each of two sources).

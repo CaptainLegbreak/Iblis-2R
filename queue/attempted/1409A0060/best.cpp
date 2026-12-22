@@ -1,4 +1,6 @@
 // iblis: std:c++17
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern void** g_0000000141D0CEA0;   // 0x0000000141D0CEA0
 
 struct __declspec(align(16)) Block_000000014099FFA0
@@ -75,7 +77,7 @@ __forceinline Gap_1409A0060 Vector_1409A0060::InsertGap(Entry_1409A0060* const& 
         {
             sub_000000014099FFA0(this->pData + (nOldSize - n), this->pData + nOldSize, this->pData + nOldSize);
             MoveBackward_1409A0060(pPosition, this->pData + (nOldSize - n), this->pData + nOldSize);
-            tGap.pFirst = pPosition;
+            tGap.pFirst = pPosition; _ReadWriteBarrier();
             tGap.pAssign = pPosition + n;
             tGap.pLast = pPosition + n;
         }
