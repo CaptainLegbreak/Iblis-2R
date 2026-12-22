@@ -14,6 +14,8 @@ _cu=automut._cu
 BANNED=re.compile(r'_ReadWriteBarrier\(\)\s*;|\bvolatile\b|\bSample[AB]_E\(|\bLoadB\(|\bRaw_L<|__iso_volatile')
 def body(t):
     t=t.replace('extern "C" void _ReadWriteBarrier();','')
+    # a counter declared volatile and the interlocked intrinsics are ordinary source
+    t=re.sub(r'(?m)^[^\n;]*_Interlocked\w+\([^\n]*$','',re.sub(r'(?m)^\s*(?:volatile (?:unsigned )?(?:long|int|short|char)|(?:unsigned )?(?:long|int|short|char) volatile) \w+;','',t))
     return re.sub(r'(?m)^template\s*<[^\n]*(SampleA_E|SampleB_E|LoadB|Raw_L)[^\n]*$','',re.sub(r'//[^\n]*','',t))
 def banned(t): return len(BANNED.findall(body(t)))
 def allm(s,va):

@@ -10,7 +10,7 @@ def variants(s):
     def bar(t,r):
         t=re.sub(r'\{ *void\s*\* *(\w+); if \([^{};]*\) \1 = (?:0|nullptr); else \1 = [^;]*; if \(\1\) (?:\{ *)?'+B+r'(?: *\})? *\}',r,t)
         t=re.sub(r'if \((?:[^(){};]|\([^(){};]*\)|\((?:[^(){};]|\([^(){};]*\))*\))*\) (?:\{ *'+B+r' *\}|'+B+')',r,t)
-        return re.sub(r'(?<!void\) )'+B,r,t)
+        return re.sub(r'(?<!void )'+B,r,t)
     T=r'(?:const )?[\w:]+(?: [\w:]+)*'
     def vol(t):
         t=re.sub(r'if \(VanishingLoop\(\d\)(?: != 1)?\) \*reinterpret_cast<volatile char\*>\(3\) = 0;',ONCE,t)
