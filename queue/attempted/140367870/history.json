@@ -9,5 +9,15 @@
   "distance": 1008,
   "last_problem": "sub_0000000140367870: ours is 640 bytes, the original is 632",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:03:31Z",
+  "released": "2026-12-22 04:06:11Z",
+  "reason": "store-order pass (2r-6yyw): recompiled the best once, unchanged; its remaining difference is not a store-order case, so the barrier/volatile fixes do not apply",
+  "compiles": 1,
+  "distance": 1008,
+  "last_problem": "sub_0000000140367870: ours is 640 bytes, the original is 632"
  }
 ]
