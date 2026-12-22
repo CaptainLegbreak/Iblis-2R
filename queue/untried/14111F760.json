@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:26:05Z",
+  "reason": "builds three protobuf messages per list entry (two stack messages with their metadata destructors, one per-iteration message) around 0x14111F8F0; not attempted in this batch."
+ }
+]

@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:26:05Z",
+  "reason": "merges adjacent render batches with float min/max bounds that the original spills through the home area; not attempted in this batch."
+ }
+]

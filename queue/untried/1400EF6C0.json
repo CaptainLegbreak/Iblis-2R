@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 18:26:05Z",
+  "reason": "unit flag reset with a std::remove-style erase of event entries (memcpy shift) and a duplicated null check; not attempted in this batch."
+ }
+]
