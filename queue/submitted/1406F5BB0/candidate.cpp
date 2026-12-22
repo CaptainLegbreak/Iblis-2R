@@ -16,8 +16,10 @@ struct Element_1406F5AA0
     long long nCapacity;        // 0x10
 };
 
-void sub_00000001406F5FD0(Element_1406F5AA0* pArray);   // 0x00000001406F5FD0
-void sub_00000001406F6070(Element_1406F5AA0*,const Element_1406F5AA0*); // 0x00000001406F6070
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) void sub_00000001406F5FD0(Element_1406F5AA0* pArray);   // 0x00000001406F5FD0
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) void sub_00000001406F6070(Element_1406F5AA0*,const Element_1406F5AA0*); // 0x00000001406F6070
 
 // An entry: its array of items and a weight.
 struct Entry_1406F5BB0

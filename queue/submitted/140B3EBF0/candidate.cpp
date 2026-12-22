@@ -45,7 +45,8 @@ void sub_0000000140B3E000(void* pContext);   // 0x0000000140B3E000
 
 struct Object_140B3EBF0
 {
-    OwnerRef_140B3EBF0 GetOwner();   // 0x0000000140B3DB20
+    // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+    __declspec(noalias) OwnerRef_140B3EBF0 GetOwner();   // 0x0000000140B3DB20
     void Attach();
 };
 

@@ -12,6 +12,7 @@ struct Store_0000000140A43BF0
 };
 
 void sub_0000000140A47090(Store_0000000140A43BF0* pThis);   // 0x0000000140A47090
+// iblis: differs the same function, seen through the types this unit names
 struct Unused_0000000140A43BF0 {};
 void sub_0000000140A193D0(Unused_0000000140A43BF0 tUnused, char* p2, void* p3);   // 0x0000000140A193D0
 // iblis: differs the first and fourth arguments are never read by the callee, and this caller leaves them unset
