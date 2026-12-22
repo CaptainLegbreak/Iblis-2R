@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401F1A30",
+ "target": "sub_00000001401F1A30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BordersPanel_00000001401F1A30::BordersPanel_00000001401F1A30, BordersPanel_00000001401F1A30::~BordersPanel_00000001401F1A30, RuntimeKind"
+ ],
+ "functions_verified": [
+  "0x00000001401F1A30",
+  "0x00000001415B21D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (453 bytes)",
+  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aaf4ab7ad43c9c4ff103a95ac2709190755264622053225ff0d1fb7fb8fb0c1c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:00:45",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}

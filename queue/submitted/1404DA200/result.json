@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404DA200",
+ "target": "sub_00000001404DA200",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GameListPanel_00000001404DA200::GameListPanel_00000001404DA200, GameListPanel_00000001404DA200::~GameListPanel_00000001404DA200, RuntimeKind"
+ ],
+ "functions_verified": [
+  "0x00000001404DA200",
+  "0x00000001415B4090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (627 bytes)",
+  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5524ba0d8693002ea55a7355bdad32d2335f431a75c4154455604d4ae1826c9c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:00:48",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}

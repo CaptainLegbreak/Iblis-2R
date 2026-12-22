@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140225A70",
+ "target": "sub_0000000140225A70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AdvancedStashSlotWidget_0000000140225A70::AdvancedStashSlotWidget_0000000140225A70, AdvancedStashSlotWidget_0000000140225A70::~AdvancedStashSlotWidget_0000000140225A70, RuntimeKind"
+ ],
+ "functions_verified": [
+  "0x0000000140225A70",
+  "0x00000001415B2730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (303 bytes)",
+  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f8636a47b9cf0c88102118f474cfa843be5d02c7321ba5426501959e41912302",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:00:47",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
