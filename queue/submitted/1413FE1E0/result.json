@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413FE1E0",
+ "target": "sub_00000001413FE1E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Block_1413FE1E0::Block_1413FE1E0"
+ ],
+ "functions_verified": [
+  "0x00000001413FE1E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8453b0cc7e1cce948f85219668714eb69eeaafeffc54c0f31e1d97cd9f3ea063",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:53:47",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:01:04Z",
+   "released": "2026-12-21 04:03:35Z",
+   "reason": "make_shared family (control block 0x70, base ctor call 0x1413CF4D0 then derived vtable), same stop as 1414059E0; not attempted past the starter",
+   "compiles": 1,
+   "distance": 1183,
+   "last_problem": "sub_00000001413FE1E0: ours is 3 bytes, the original is 186",
+   "best": true
+  }
+ ]
+}
