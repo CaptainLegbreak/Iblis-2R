@@ -1,212 +1,67 @@
-// Clears the message: its two strings, thirteen child messages, repeated list, presence bits and unknown fields.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
-    }
-};
-
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-struct UnknownField_140D762E0
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields_140D762E0
-{
-    UnknownField_140D762E0* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_140D762E0
-{
-    UnknownFields_140D762E0* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_140748E70
-{
-    void Clear();   // 0x0000000140748E70
-};
-
-struct Message_14073D910
-{
-    void Clear();   // 0x000000014073D910
-};
-
-struct Message_14073F9D0
-{
-    void Clear();   // 0x000000014073F9D0
-};
-
-struct Message_14075A140
-{
-    void Clear();   // 0x000000014075A140
-};
-
-struct Message_14074FF40
-{
-    void Clear();   // 0x000000014074FF40
-};
-
-struct Message_1407564D0
-{
-    void Clear();   // 0x00000001407564D0
-};
-
-struct Message_140754770
-{
-    void Clear();   // 0x0000000140754770
-};
-
-struct Message_1407553C0
-{
-    void Clear();   // 0x00000001407553C0
-};
-
-struct Message_14074A380
-{
-    void Clear();   // 0x000000014074A380
-};
-
-struct Message_1407511C0
-{
-    void Clear();   // 0x00000001407511C0
-};
-
-struct Message_140752410
-{
-    void Clear();   // 0x0000000140752410
-};
-
-struct Message_14074D640
-{
-    void Clear();   // 0x000000014074D640
-};
-
-struct Item_1407245B0;
-struct List_1407245B0
-{
-    Item_1407245B0** ppItems;
-    int nCount;
-};
-
-void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
-
-struct Message_140D762E0
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_140D762E0 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pStr0;           // 0x18
-    ProtoString_1413B9650* pStr1;           // 0x20
-    Message_140748E70* pChild2;             // 0x28
-    Message_14073D910* pChild3;             // 0x30
-    Message_14073F9D0* pChild4;             // 0x38
-    Message_14075A140* pChild5;             // 0x40
-    List_1407245B0 tList48;                 // 0x48
-    char pad58[0x8];                        // 0x58
-    Message_14074FF40* pChild7;             // 0x60
-    Message_1407564D0* pChild8;             // 0x68
-    Message_140754770* pChild9;             // 0x70
-    Message_1407553C0* pChild10;            // 0x78
-    Message_14074A380* pChild11;            // 0x80
-    Message_1407511C0* pChild12;            // 0x88
-    Message_140752410* pChild13;            // 0x90
-    Message_14074D640* pChild14;            // 0x98
-    Message_140752410* pChild15;            // 0xA0
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// Blizzard::Telemetry::Fenway::Client::UserReportV4::Clear, as protoc wrote it in user_report_V4.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_REPEATED_CLEAR __declspec(noinline)
+#define IBLIS_LOCAL
+#include "user_report_V4.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000140D762E0
-void Message_140D762E0::Clear()
-{
-    if (aHasBits[0] & 0xBF)
-    {
-        // non-original: LTCG hoists g_0000000141DEAF58 across string clears
-        auto* pEmpty = g_0000000141DEAF58;
-        if (HasBit(0) && pStr0 != pEmpty)
-            pStr0->Clear();
-        if (HasBit(1) && pStr1 != pEmpty)
-            pStr1->Clear();
-        if (HasBit(2) && pChild2)
-            pChild2->Clear();
-        if (HasBit(3) && pChild3)
-            pChild3->Clear();
-        if (HasBit(4) && pChild4)
-            pChild4->Clear();
-        if (HasBit(5) && pChild5)
-            pChild5->Clear();
-        if (HasBit(7) && pChild7)
-            pChild7->Clear();
+void Blizzard::Telemetry::Fenway::Client::UserReportV4::Clear() {
+  if (_has_bits_[0 / 32] & 191) {
+    if (has_category()) {
+      if (category_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        category_->clear();
+      }
     }
-    if (aHasBits[0] & 0xFF00)
-    {
-        if (HasBit(8) && pChild8)
-            pChild8->Clear();
-        if (HasBit(9) && pChild9)
-            pChild9->Clear();
-        if (HasBit(10) && pChild10)
-            pChild10->Clear();
-        if (HasBit(11) && pChild11)
-            pChild11->Clear();
-        if (HasBit(12) && pChild12)
-            pChild12->Clear();
-        if (HasBit(13) && pChild13)
-            pChild13->Clear();
-        if (HasBit(14) && pChild14)
-            pChild14->Clear();
-        if (HasBit(15) && pChild15)
-            pChild15->Clear();
+    if (has_description()) {
+      if (description_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        description_->clear();
+      }
     }
-    sub_00000001407245B0(&tList48);
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_user_data()) {
+      if (user_data_ != NULL) user_data_->::Blizzard::Telemetry::Fenway::Client::UserData::Clear();
+    }
+    if (has_character_details()) {
+      if (character_details_ != NULL) character_details_->::Blizzard::Telemetry::Fenway::Client::CharacterDetails::Clear();
+    }
+    if (has_game_context()) {
+      if (game_context_ != NULL) game_context_->::Blizzard::Telemetry::Fenway::Client::GameContext::Clear();
+    }
+    if (has_skill_state()) {
+      if (skill_state_ != NULL) skill_state_->::Blizzard::Telemetry::Fenway::Client::SkillState::Clear();
+    }
+    if (has_cpu_details()) {
+      if (cpu_details_ != NULL) cpu_details_->::Blizzard::Telemetry::Fenway::Client::CpuDetails::Clear();
+    }
+  }
+  if (_has_bits_[8 / 32] & 65280) {
+    if (has_gpu_details()) {
+      if (gpu_details_ != NULL) gpu_details_->::Blizzard::Telemetry::Fenway::Client::GpuDetails::Clear();
+    }
+    if (has_memory_details()) {
+      if (memory_details_ != NULL) memory_details_->::Blizzard::Telemetry::Fenway::Client::MemoryDetails::Clear();
+    }
+    if (has_accessibility_settings()) {
+      if (accessibility_settings_ != NULL) accessibility_settings_->::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::Clear();
+    }
+    if (has_audio_settings()) {
+      if (audio_settings_ != NULL) audio_settings_->::Blizzard::Telemetry::Fenway::Client::AudioSettings::Clear();
+    }
+    if (has_automap_settings()) {
+      if (automap_settings_ != NULL) automap_settings_->::Blizzard::Telemetry::Fenway::Client::AutoMapSettings::Clear();
+    }
+    if (has_gameplay_settings()) {
+      if (gameplay_settings_ != NULL) gameplay_settings_->::Blizzard::Telemetry::Fenway::Client::GameplaySettings::Clear();
+    }
+    if (has_graphics_settings()) {
+      if (graphics_settings_ != NULL) graphics_settings_->::Blizzard::Telemetry::Fenway::Client::GraphicsSettings::Clear();
+    }
+    if (has_ui_settings()) {
+      if (ui_settings_ != NULL) ui_settings_->::Blizzard::Telemetry::Fenway::Client::UISettings::Clear();
+    }
+  }
+  stats_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

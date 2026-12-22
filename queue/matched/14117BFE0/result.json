@@ -21,5 +21,17 @@
  "attempts": 5,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 16:21:06"
+ "verified": "2026-12-13 16:21:06",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T20:33:51Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }
