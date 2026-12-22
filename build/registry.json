@@ -128714,6 +128714,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000140650910();"
 },
+"0x0000000140650E60": {
+"name": "Map_140650E60::sub_0000000140650E60",
+"proto": "int&(unsigned int const&)",
+"source": "definition in 0x0000000140650E60",
+"text": "int& Map_140650E60::sub_0000000140650E60(const unsigned int& nKeyRef);"
+},
 "0x00000001406519B0": {
 "name": "sub_00000001406519B0",
 "proto": "bool(Source_1406519B0*,Ref_1406519B0*)",

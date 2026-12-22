@@ -333,6 +333,14 @@
 "0x0000000140535020"
 ]
 },
+"AllocatorVtbl_140650E60": {
+"pfnAlloc": [
+8,
+8,
+"AllocFn_140650E60 pfnAlloc;",
+"0x0000000140650E60"
+]
+},
 "AllocatorVtbl_1407D18B0": {
 "pfnAlloc": [
 8,
@@ -443,6 +451,14 @@
 8,
 "AllocatorVtbl_14053E0A0* pVtbl;",
 "0x000000014053E0A0"
+]
+},
+"Allocator_140650E60": {
+"pVtbl": [
+0,
+8,
+"AllocatorVtbl_140650E60* pVtbl;",
+"0x0000000140650E60"
 ]
 },
 "Allocator_1406C8B70": {
@@ -55537,6 +55553,20 @@
 8,
 "sub_0000000140069E80_Slot tCallback;",
 "0x00000001408530F0"
+]
+},
+"Emplaced_140650E60": {
+"bInserted": [
+8,
+1,
+"bool bInserted;",
+"0x0000000140650E60"
+],
+"pNode": [
+0,
+8,
+"Node_140650E60* pNode;",
+"0x0000000140650E60"
 ]
 },
 "EmptyBox_140766990": {
@@ -119751,6 +119781,26 @@
 8,
 "Node_140650500* pNext;",
 "0x0000000140650500"
+]
+},
+"Node_140650E60": {
+"nKey": [
+8,
+4,
+"unsigned int nKey;",
+"0x0000000140650E60"
+],
+"nValue": [
+12,
+4,
+"int nValue;",
+"0x0000000140650E60"
+],
+"pNext": [
+0,
+8,
+"UIntHashNode_14008B260* pNext;",
+"0x0000000140650E60"
 ]
 },
 "Node_140657730": {

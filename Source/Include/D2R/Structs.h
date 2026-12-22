@@ -207,6 +207,7 @@ struct AllocatorVtbl_140539C10;
 struct AllocatorVtbl_14053E0A0;
 struct AllocatorVtbl_14061CD50;
 struct AllocatorVtbl_14064AB10;
+struct AllocatorVtbl_140650E60;
 struct AllocatorVtbl_1406C8B70;
 struct AllocatorVtbl_1407D18B0;
 struct AllocatorVtbl_1408B6F00;
@@ -229,6 +230,7 @@ struct Allocator_140534FB0;
 struct Allocator_140535020;
 struct Allocator_140539C10;
 struct Allocator_14053E0A0;
+struct Allocator_140650E60;
 struct Allocator_1406C8B70;
 struct Allocator_140851700;
 struct Allocator_14088C930;
@@ -4314,6 +4316,7 @@ struct Element_1415BAEA0;
 struct Element_1415BB7B0;
 struct Element_1415BB930;
 struct Element_1415BDD70;
+struct Emplaced_140650E60;
 struct EmptyBox_140766990;
 struct Encoder_140B7E760;
 struct EntityList_14083E120;
@@ -9136,6 +9139,7 @@ struct Node_14064B310;
 struct Node_14064E750;
 struct Node_14064EF40;
 struct Node_140650500;
+struct Node_140650E60;
 struct Node_140657730;
 struct Node_140661BE0;
 struct Node_1406666D0;
@@ -18224,6 +18228,7 @@ struct z_stream_s;
 typedef void* (*AllocFn14024FC60)(Allocator_14024FC60* pThis, unsigned long long nSize, unsigned long long nAlign);
 typedef void* (*AllocFn_140086020)(Allocator_140086020* pThis, unsigned long long nSize, unsigned long long nAlign);
 typedef void* (*AllocFn_140535020)(Allocator_140535020* pThis, unsigned long long nSize, unsigned long long nAlign);
+typedef void* (*AllocFn_140650E60)(Allocator_140650E60* pThis, unsigned long long nSize, unsigned long long nAlignment);
 typedef void* (*AllocFn_1407D18B0)(IAllocator_415AEB00* pThis, unsigned long long nSize, unsigned long long nAlign);
 typedef void* (*AllocFn_1408B6F00)(Allocator_1408B6F00* pThis, unsigned long long nSize, unsigned long long nAlign);
 typedef void* (*AllocFn_1408D7470)(Allocator_1408D7470* pThis, unsigned long long nSize, unsigned long long nAlign);
@@ -18909,6 +18914,12 @@ struct AllocatorVtbl_140535020
     AllocFn_140535020 pfnAlloc;                      // +0x08  0x0000000140535020
 };
 
+struct AllocatorVtbl_140650E60
+{
+    char _unk0x00[0x8];
+    AllocFn_140650E60 pfnAlloc;                      // +0x08  0x0000000140650E60
+};
+
 struct AllocatorVtbl_1407D18B0
 {
     char _unk0x00[0x8];
@@ -18981,6 +18992,11 @@ struct Allocator_140539C10
 struct Allocator_14053E0A0
 {
     AllocatorVtbl_14053E0A0* pVtbl;                  // +0x00  0x000000014053E0A0
+};
+
+struct Allocator_140650E60
+{
+    AllocatorVtbl_140650E60* pVtbl;                  // +0x00  0x0000000140650E60
 };
 
 struct Allocator_1406C8B70
@@ -47697,6 +47713,12 @@ struct Element_1415BAEA0
 {
     void* pData;                                     // +0x00  0x00000001408530F0
     sub_0000000140069E80_Slot tCallback;             // +0x08  0x00000001408530F0
+};
+
+struct Emplaced_140650E60
+{
+    Node_140650E60* pNode;                           // +0x00  0x0000000140650E60
+    bool bInserted;                                  // +0x08  0x0000000140650E60
 };
 
 struct EmptyBox_140766990
@@ -77755,6 +77777,13 @@ struct Node_140650500
     Node_140650500* pNext;                           // +0x00  0x0000000140650500
     unsigned int nKey;                               // +0x08  0x0000000140650500
     int nValue;                                      // +0x0C  0x0000000140650500
+};
+
+struct Node_140650E60
+{
+    UIntHashNode_14008B260* pNext;                   // +0x00  0x0000000140650E60
+    unsigned int nKey;                               // +0x08  0x0000000140650E60
+    int nValue;                                      // +0x0C  0x0000000140650E60
 };
 
 struct Node_140657730
