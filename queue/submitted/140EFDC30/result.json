@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EFDC30",
+ "target": "CallbackList_140EFDC30::Call",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReadGuard_1407F3760::~ReadGuard_1407F3760, Callback_140EFDC30::Callback_140EFDC30, SmallArray_00000001407ECC80::IsHeap, SmallArray_00000001407ECC80::Data, Clear_140EFDC30, SmallArray_1407F3920::SmallArray_1407F3920, SmallArray_1407F3920::~SmallArray_1407F3920, SmallArray_1407F3920::IsHeap, SmallArray_1407F3920::Capacity, SmallArray_1407F3920::Reserve, Iterator_140EFDC30::Iterator_140EFDC30, Iterator_140EFDC30::~Iterator_140EFDC30"
+ ],
+ "functions_verified": [
+  "0x0000000140EFDC30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2ac2e7064fce0df54942ce8f487d4e739a0f5023ab778740e23fef0f5becab03",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:22:13",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": []
+}
