@@ -811,6 +811,7 @@ def muts12(s,va):
 _LOAD='''
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
+// non-original: an atomic load between the barriers of its header
 template<class T> __forceinline T LoadB(const T& r) { _ReadWriteBarrier(); const T n = r; _ReadWriteBarrier(); return n; }
 '''
 def muts13(s,va):
