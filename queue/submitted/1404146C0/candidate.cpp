@@ -67,8 +67,9 @@ void* sub_00000001404146C0(void* pArg, D2UnitStrc* pUnit, void* pData, ClientCal
         D2ActiveRoomStrc* pNear = *ppRooms;
         D2_ASSERT(pNear);
         ValidateClients(pNear);
-        unsigned long long nClients = pNear->nClients;
-        D2ClientStrc** ppClients = *static_cast<D2ClientStrc** volatile*>(&pNear->ppClients);
+        D2ActiveRoomStrc* const& pCur = pNear;
+        unsigned long long nClients = pCur->nClients;
+        D2ClientStrc** ppClients = pCur->ppClients;
         for (unsigned long long j = 0; j < nClients; ++j)
         {
             D2ClientStrc* pClient = ppClients[j];

@@ -1,3 +1,4 @@
+template <class T> struct OneMember { T v; };
 struct Entry_1409B7610
 {
     unsigned int nKey;      // 0x00
@@ -53,18 +54,19 @@ void sub_00000001409B7610(Obj_1409B7610* pThis, Arg1_1409B7610* pArg1, void* pAr
 {
     sub_00000001409B3B70(pThis, pArg1, pArg2);
     pThis->VFunc38(pArg1, pArg2);
-    unsigned int nKey = g_0000000141E53498;
+    OneMember<unsigned int> nKey = { g_0000000141E53498 };
     Table_1409B7610* pTable = pArg1->pTable;
     Entry_1409B7610* pEntry = nullptr;
     for (unsigned int i = 0; i < pTable->nCount; ++i)
     {
         Entry_1409B7610* pCur = &pTable->pEntries[i];
-        if (nKey == pCur->nKey)
+        if (nKey.v == pCur->nKey)
         {
             pEntry = pCur;
             break;
         }
     }
-    pThis->bFlag94 = (pEntry && pEntry->bFlag != 0);
+    Entry_1409B7610* const& pFound = pEntry;
+    pThis->bFlag94 = (pFound && pFound->bFlag != 0);
     pThis->VFunc20();
 }

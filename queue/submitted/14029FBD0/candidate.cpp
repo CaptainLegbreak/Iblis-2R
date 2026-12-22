@@ -52,7 +52,8 @@ struct D2DataTables{unsigned char before[0x1488];int nLevelsCount;unsigned char 
 struct D2DataTablesSlotStrc{D2DataTables*tables;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
 __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char version){D2_ASSERT(version>=1&&version<=3);return g_aDataTables[version].tables;}
-void sub_00000001402A49F0(D2TxtRowVector*,D2TxtRowVector*); // 0x00000001402A49F0
+struct Array_1402A49F0;
+void sub_00000001402A49F0(Array_1402A49F0*, Array_1402A49F0*); // 0x00000001402A49F0
 __forceinline void FreeVector(D2TxtRowVector*v){if(!(v->nCapacity&0x8000000000000000)){void*memory=v->pData;auto a=FOG_GetAllocator();a->pVtbl->pfFree(a,memory);v->pData=nullptr;}}
 // Labelled Win64 numeric referenceidentity, same alias-safe append as independentlyexact ushorthelpers.
 __forceinline void Append(PortalArray*self,const unsigned&value){
@@ -69,7 +70,8 @@ __forceinline int GetLevelsCount(unsigned char version){return DATATBLS_GetDataT
 __forceinline void InitPortalLevels(LevelDef*records,unsigned char version){
  auto tables=DATATBLS_GetDataTables(version);Size count=0;
  for(int i=0;i<GetLevelsCount(version);++i)if(Portal(records[i]))++count;
- sub_00000001400AD4E0(&tables->portals,count);
+ const Size& portalCount=count;
+ sub_00000001400AD4E0(&tables->portals,portalCount);
  auto record=records;
  for(int i=0;i<GetLevelsCount(version);++record,++i){unsigned value=(unsigned)i;if(record->portal)Append(&tables->portals,value);}
 }
@@ -124,8 +126,8 @@ void DATATBLS_LoadLevelDefsBin(unsigned char version){
  {
  D2TxtRowVector rows;D2TxtRowCallback callback(gpRowFunctorVTable,&rows);
  DATATBLS_CompileTxt(version,"Levels","leveldefs","leveldefs",fields,156,&callback);
- D2TxtRowVector result;sub_00000001402A49F0(&result,&rows);FreeVector(&rows);
- auto target=&tables->levelDefs;if(target!=&result){FreeVector(target);sub_00000001402A49F0(target,&result);}
+ D2TxtRowVector result;sub_00000001402A49F0(reinterpret_cast<Array_1402A49F0*>(&result),reinterpret_cast<Array_1402A49F0*>(&rows));FreeVector(&rows);
+ auto target=&tables->levelDefs;if(target!=&result){FreeVector(target);sub_00000001402A49F0(reinterpret_cast<Array_1402A49F0*>(target),reinterpret_cast<Array_1402A49F0*>(&result));}
  if(!(result.nCapacity&0x8000000000000000)){auto a=FOG_GetAllocator();a->pVtbl->pfFree(a,result.pData);}
  }
  InitPortalLevels((LevelDef*)tables->levelDefs.pData,version);

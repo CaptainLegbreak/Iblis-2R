@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014029FBD0",
+ "target": "DATATBLS_LoadLevelDefsBin",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2TxtRowVector::D2TxtRowVector, D2TxtRowCallback::Functor::Functor, D2TxtRowCallback::D2TxtRowCallback, DATATBLS_GetDataTables, FreeVector, Append, Portal, GetLevelsCount, InitPortalLevels"
+ ],
+ "functions_verified": [
+  "0x000000014029FBD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x94f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9d7c848ed50fa0b7e2967282340b1dd1c36aa637022e6b9561105b09bf09e16b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:51:28",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 18:48:34",
+   "released": "2026-12-11 18:49:26",
+   "reason": "DATATBLS loader frame as 0x140261760; blocked on D2BinFieldStrc init store merging; see NOTES.md",
+   "compiles": 1,
+   "distance": 3403,
+   "last_problem": "DATATBLS_LoadLevelDefsBin: ours is 3 bytes, the original is 2406",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 05:00:45",
+   "released": "2026-12-19 05:17:57",
+   "reason": "FIRST complete LevelDefs156B row/43schema fields; actualInitPortalLevels/countgetter +correctunsignedAppend temporary recovers2406normalized andallopsoutsideportal-countloop. RemainingfirstcountloopGPR/CMOV phase, bounded probes/inertaccessors archived. No EQUAL.",
+   "compiles": 7,
+   "distance": 1007,
+   "last_problem": "DATATBLS_LoadLevelDefsBin: ours is 2413 bytes, the original is 2406",
+   "best": true
+  }
+ ]
+}
