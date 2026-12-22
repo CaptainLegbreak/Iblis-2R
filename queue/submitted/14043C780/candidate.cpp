@@ -7,7 +7,9 @@
 
 struct Unit_14027D6D0;
 void* sub_000000014027D6D0(Unit_14027D6D0* pUnit);   // 0x000000014027D6D0
-void* FindItem(void* pInventory, int dwCode, unsigned char nSlot);   // 0x000000014032D450
+struct Unit;
+struct Inventory;
+Unit* ITEMS_FindQuestItemInInventory(Inventory* pInventory, unsigned int dwCode, unsigned char nDifficulty);   // 0x000000014032D450
 
 struct QuestRecord_14043C780
 {
@@ -64,11 +66,11 @@ bool sub_000000014043C780(QuestState_14043C780* pQuest, Unit_14027D6D0* pPlayer,
 
     *pState = 0;
     unsigned char nDifficulty = pQuest->pGame->nDifficulty;
-    void* pInventory = sub_000000014027D6D0(pPlayer);
-    void* pFirst = FindItem(pInventory, ' 43g', nDifficulty);
+    Inventory* pInventory = static_cast<Inventory*>(sub_000000014027D6D0(pPlayer));
+    Unit* pFirst = ITEMS_FindQuestItemInInventory(pInventory, ' 43g', nDifficulty);
     nDifficulty = pQuest->pGame->nDifficulty;
-    pInventory = sub_000000014027D6D0(pPlayer);
-    void* pSecond = FindItem(pInventory, ' 43j', nDifficulty);
+    pInventory = static_cast<Inventory*>(sub_000000014027D6D0(pPlayer));
+    Unit* pSecond = ITEMS_FindQuestItemInInventory(pInventory, ' 43j', nDifficulty);
     if (pFirst)
         *pState = (pRef->pRecord->nFlags28 & 0x10) ? 4 : 3;
     else if (pSecond)
