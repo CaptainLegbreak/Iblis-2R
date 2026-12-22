@@ -1,8 +1,3 @@
-// The generated registration of one protobuf file: checks that the library is starting up, 
-// builds the default instances and links them. Written by a generator from the disassembly.
-#include "D2R/Allocator.h"
-#include <cstring>
-
 struct CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
@@ -20,6 +15,30 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
+
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
 extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
@@ -140,83 +159,63 @@ inline void LogMessage_ProtoMerge::Finish()
     }
 }
 
-#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
+#include <cstddef>
+#include <cstring>
+
+struct ProtoString_1413B9650;
 #define GOOGLE_CHECK(EXPRESSION) \
     (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
-namespace google { namespace protobuf { namespace internal {
+// Whether the protobuf library has started, and whether its start-up has finished.
 extern bool g_0000000141DEAADA;   // 0x0000000141DEAADA
 extern bool g_0000000141DEAADB;   // 0x0000000141DEAADB
+namespace google { namespace protobuf { namespace internal {
 inline bool IsStartupProtobufLibraryStarted() { return g_0000000141DEAADA; }
 inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
-// IObject::default_instance_, file-local here: the link knew that nobody takes its address
-struct IObject;
-namespace Message_1413E4800_file
-{
-static IObject* default_instance_;   // 0x0000000141E10798
-}
 
-struct IProvider;
-struct IObject;
+void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001413BCB00();   // 0x00000001413BCB00
 void sub_000000014141C670();   // 0x000000014141C670
-extern const char g_0000000141807E30[];   // 0x0000000141807E30
-extern const char g_0000000141807DD0[];   // 0x0000000141807DD0
-// file-local here: the link knew that nobody takes the address of a default instance pointer
-static IProvider* g_0000000141E107A0;   // 0x0000000141E107A0
-static void* g_0000000141E109F0;   // 0x0000000141E109F0
-void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-void sub_00000001413E4010();   // 0x00000001413E4010
-
-// A string with a 16-byte inline buffer.
-struct LiteString_1413E4050
-{
-    char* pData;
-    unsigned long long nSize;
-    unsigned long long nCapacity;
-    char aBuffer[16];
-
-    LiteString_1413E4050()
-        : pData(aBuffer), nSize(0), nCapacity(0x800000000000000Full)
-    {
-        *pData = 0;
-    }
-};
-
 struct Object1_1413E4050
 {
-    const void* pVtbl;
-    LiteString_1413E4050 tText08;
-    unsigned aHasBits[1];
-    int nCachedSize;
-    void* p38;
-    Object1_1413E4050()
-        : pVtbl(g_0000000141807E30)
-    {
-        
-        nCachedSize = 0;
-        p38 = nullptr;
-        memset(aHasBits, 0, sizeof(aHasBits));
-    }
-    static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
-};
+    virtual void* sub_00000001413E4390(unsigned int nFlags);   // 0x00000001413E4390
+    ProtoString_ProtoMerge tUnknownFields;  // 0x08
+    unsigned int nHasBits;                           // 0x30
+    int nCachedSize;                        // 0x34
+    void* p38;                                // 0x38
 
+    Object1_1413E4050()
+    {
+        nCachedSize = 0;
+        p38 = 0;
+        memset(&nHasBits, 0, sizeof(nHasBits));
+    }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+};
 struct Object2_1413E4050
 {
-    const void* pVtbl;
-    LiteString_1413E4050 tText08;
-    unsigned aHasBits[1];
-    int nCachedSize;
+    virtual void* sub_00000001413E4BC0(unsigned int nFlags);   // 0x00000001413E4BC0
+    ProtoString_ProtoMerge tUnknownFields;  // 0x08
+    unsigned int nHasBits;                           // 0x30
+    int nCachedSize;                        // 0x34
+
     Object2_1413E4050()
-        : pVtbl(g_0000000141807DD0)
     {
-        
         nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
+        memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
+void sub_00000001413E4010();   // 0x00000001413E4010
+
+// file-local: the link knew that no pointer reaches a default instance's pointer
+static struct IObject* default_instance_;   // 0x0000000141E10798
+static struct IProvider* g_0000000141E107A0;   // 0x0000000141E107A0
+static struct Deletable_14141C5A0* g_0000000141E109F0;   // 0x0000000141E109F0
+void sub_00000001413E4050();   // 0x00000001413E4050
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_1413E4050
@@ -228,23 +227,23 @@ struct Links1_1413E4050
         *(void**)((char*)this + 0x38) = (void*)g_0000000141E109F0;
     }
 };
+extern bool g_0000000141F71B16;   // 0x0000000141F71B16
 
+// protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001413E4050
-void protobuf_AddDesc_1413E4050()
+void sub_00000001413E4050()
 {
-    static bool already_here = false;
-    if (already_here)
+    if (g_0000000141F71B16)
         return;
-    already_here = true;
-
+    g_0000000141F71B16 = true;
 #line 37 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\limited_time_event.pb.cc"
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 38
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_00000001413BCB00();
     sub_000000014141C670();
-    Message_1413E4800_file::default_instance_ = (IObject*)new Object1_1413E4050;
+    default_instance_ = (IObject*)new Object1_1413E4050;
     g_0000000141E107A0 = (IProvider*)new Object2_1413E4050;
-    ((Links1_1413E4050*)Message_1413E4800_file::default_instance_)->InitAsDefaultInstance();
-    sub_0000000140A6C280(&sub_00000001413E4010);
+    ((Links1_1413E4050*)default_instance_)->InitAsDefaultInstance();
+    sub_0000000140A6C280((void (*)())&sub_00000001413E4010);
 }
