@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_000000014005F070: ours is 185 bytes, the original is 188",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:08:13Z",
+  "released": "2026-12-22 04:08:56Z",
+  "reason": "store-order pass (2r-6yyw): recompiled the best once, unchanged; the remaining difference is register allocation or SIB operand order, not store order",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_000000014005F070: ours is 185 bytes, the original is 188"
  }
 ]
