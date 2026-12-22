@@ -1,11 +1,12 @@
 struct sub_00000001400AB570_State;
 
-extern int g_00000001419E95C0;   // 0x00000001419E95C0
-extern int g_00000001419E95C4;   // 0x00000001419E95C4
-extern unsigned long long g_00000001419E95B8;   // 0x00000001419E95B8
-extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
+static int g_00000001419E95C0;   // 0x00000001419E95C0
+static int g_00000001419E95C4;   // 0x00000001419E95C4
+static unsigned long long g_00000001419E95B8;   // 0x00000001419E95B8
+static char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 
 sub_00000001400AB570_State* sub_00000001400D4F90(void* pContext);   // 0x00000001400D4F90
+// iblis: differs this unit uses the type it needs of it
 void sub_00000001400D7D30(void* pFirst, void* pUnused, void* pSecond);   // 0x00000001400D7D30
 void sub_000000014015EF90();   // 0x000000014015EF90
 
