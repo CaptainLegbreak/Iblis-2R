@@ -92,7 +92,7 @@ struct Allocator_1401D3670
 };
 
 extern unsigned char g_0000000141D67CD0;    // 0x0000000141D67CD0
-extern char allocator[];   // 0x0000000141D0B100
+extern char g_0000000141D0B100[];   // 0x0000000141D0B100
 extern Settings_077F30* g_0000000141E11688;      // 0x0000000141E11688
 extern int g_PlayerIndex;              // 0x0000000141EBE5EC
 
@@ -102,10 +102,11 @@ void sub_000000014026DD00(Unit* pUnit);     // 0x000000014026DD00
 // iblis: differs its own unit has its own view of the unit struct
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-void sub_00000001402537A0(Unit* pUnit, void* pUnused, void* pfnCallback, void* pArg);   // 0x00000001402537A0
+struct Unit_140213940;               // the verified callers' name for Unit
+void sub_00000001402537A0(Unit_140213940* pUnit, void* pUnused, int nCallback, int nArg);   // 0x00000001402537A0
 void sub_000000014032ADE0(unsigned char nVersion, Unit* pUnit, int nUnknown);   // 0x000000014032ADE0
 Unit* sub_0000000140073B10(int nId);        // 0x0000000140073B10
-void sub_00000001402CFDF0(Unit* pOwner, Unit* pItem);   // 0x00000001402CFDF0
+void sub_00000001402CFDF0(void* pOwner, Unit_140213940* pItem);   // 0x00000001402CFDF0
 
 // 0x0000000140273BC0
 static __declspec(noinline) void sub_0000000140273BC0(Unit* item, int fileIndex)
@@ -157,11 +158,11 @@ UnitHolder_1401D3670 sub_00000001401D3670(int nQuality, int nClassId, int nFileI
     if (!pItem->pDynamicPath)
     {
         sub_00000001407D0100();
-        Stats_1401D3670* pStats = (Stats_1401D3670*)((Allocator_1401D3670*)allocator)->Alloc(sizeof(Stats_1401D3670), 16);
+        Stats_1401D3670* pStats = (Stats_1401D3670*)((Allocator_1401D3670*)g_0000000141D0B100)->Alloc(sizeof(Stats_1401D3670), 16);
         memset(pStats, 0, sizeof(Stats_1401D3670));
         pItem->pDynamicPath = pStats;
     }
-    sub_00000001402537A0(pItem, nullptr, nullptr, nullptr);
+    sub_00000001402537A0((Unit_140213940*)pItem, nullptr, 0, 0);
     pItem->classId = nClassId;
     pItem->data->nQuality = nQuality;
     pItem->data->wFormat = IsExpansion() ? 2 : 101;
@@ -172,7 +173,7 @@ UnitHolder_1401D3670 sub_00000001401D3670(int nQuality, int nClassId, int nFileI
     if (bRequirements)
     {
         sub_000000014032ADE0(nVersion, pItem, 0);
-        sub_00000001402CFDF0(sub_0000000140073B10(g_PlayerIndex), pItem);
+        sub_00000001402CFDF0(sub_0000000140073B10(g_PlayerIndex), (Unit_140213940*)pItem);
     }
     return tItem;
 }
