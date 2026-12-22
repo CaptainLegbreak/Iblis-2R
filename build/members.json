@@ -95181,6 +95181,14 @@
 "0x0000000140429F40"
 ]
 },
+"Event_140433B30": {
+"pTarget": [
+16,
+8,
+"Unit_140433B30* pTarget;",
+"0x0000000140433B30"
+]
+},
 "Event_140435B90": {
 "target": [
 16,
@@ -101023,6 +101031,44 @@
 "0x00000001404491E0"
 ]
 },
+"Filter_1404CA160": {
+"nBandStep": [
+268,
+4,
+"int nBandStep;",
+"0x00000001404CA160"
+],
+"nBit2": [
+274,
+1,
+"unsigned char nBit2;",
+"0x00000001404CA160"
+],
+"nBit6": [
+272,
+1,
+"unsigned char nBit6;",
+"0x00000001404CA160"
+],
+"nMaxLevel": [
+264,
+4,
+"int nMaxLevel;",
+"0x00000001404CA160"
+],
+"nMinLevel": [
+260,
+4,
+"int nMinLevel;",
+"0x00000001404CA160"
+],
+"nQuality": [
+273,
+1,
+"unsigned char nQuality;",
+"0x00000001404CA160"
+]
+},
 "Filter_140618BD0": {
 "nAny": [
 0,
@@ -103707,6 +103753,14 @@
 8,
 "Game* game;",
 "0x0000000140413FB0"
+]
+},
+"Game_140433B30": {
+"nField106": [
+262,
+1,
+"unsigned char nField106;",
+"0x0000000140433B30"
 ]
 },
 "Game_14043AAC0": {
@@ -123965,6 +124019,32 @@
 "0x00000001404B7DA0"
 ]
 },
+"Item_1404CA160": {
+"nCode": [
+290,
+2,
+"unsigned short nCode;",
+"0x00000001404CA160"
+],
+"nLevel": [
+289,
+1,
+"unsigned char nLevel;",
+"0x00000001404CA160"
+],
+"nOwner": [
+0,
+4,
+"int nOwner;",
+"0x00000001404CA160"
+],
+"nQuality": [
+292,
+1,
+"unsigned char nQuality;",
+"0x00000001404CA160"
+]
+},
 "Item_1404F0E80": {
 "nOwner": [
 672,
@@ -129864,7 +129944,7 @@
 0,
 8,
 "JsonMember* ptr;",
-"0x0000000140621580"
+"0x0000000140621270"
 ]
 },
 "JsonIterator_1400EDAF0": {
@@ -129935,6 +130015,14 @@
 8,
 "JsonObject* pObject;",
 "0x00000001404E3670"
+]
+},
+"JsonRef_140621270": {
+"pObject": [
+0,
+8,
+"JsonObject* pObject;",
+"0x0000000140621270"
 ]
 },
 "JsonRef_140621580": {
@@ -158887,6 +158975,14 @@
 8,
 "void* pData;",
 "0x00000001404D1030"
+]
+},
+"Message_1404E2940": {
+"nAction": [
+8,
+8,
+"unsigned long long nAction;",
+"0x00000001404E2B70"
 ]
 },
 "Message_1404E5600": {
@@ -234003,6 +234099,20 @@
 "0x000000014015A330"
 ]
 },
+"OptionalFilter_1404CA160": {
+"bHasValue": [
+288,
+1,
+"bool bHasValue;",
+"0x00000001404CA160"
+],
+"tValue": [
+0,
+276,
+"Filter_1404CA160 tValue;",
+"0x00000001404CA160"
+]
+},
 "OptionalHolder": {
 "bEngaged": [
 40,
@@ -256413,6 +256523,20 @@
 "0x00000001404E2840"
 ]
 },
+"Panel_1404E2B70": {
+"b168": [
+360,
+1,
+"bool b168;",
+"0x00000001404E2B70"
+],
+"pBody": [
+368,
+8,
+"Widget* pBody;",
+"0x00000001404E2B70"
+]
+},
 "Panel_1404E5CF0": {
 "pCharacters": [
 376,
@@ -270511,6 +270635,26 @@
 "0x00000001404099D0"
 ]
 },
+"QuestData_140433B30": {
+"bPending": [
+0,
+1,
+"unsigned char bPending;",
+"0x0000000140433B30"
+],
+"nField54": [
+84,
+1,
+"unsigned char nField54;",
+"0x0000000140433B30"
+],
+"nField55": [
+85,
+1,
+"unsigned char nField55;",
+"0x0000000140433B30"
+]
+},
 "QuestDialogChain": {
 "count": [
 128,
@@ -271603,6 +271747,32 @@
 1,
 "bool touched;",
 "0x00000001404275E0"
+]
+},
+"Quest_140433B30": {
+"nFlags": [
+28,
+1,
+"unsigned char nFlags;",
+"0x0000000140433B30"
+],
+"nLastState": [
+19,
+1,
+"unsigned char nLastState;",
+"0x0000000140433B30"
+],
+"pGame": [
+8,
+8,
+"Game_140433B30* pGame;",
+"0x0000000140433B30"
+],
+"tData": [
+32,
+86,
+"QuestData_140433B30 tData;",
+"0x0000000140433B30"
 ]
 },
 "Quest_140435B90": {
@@ -318865,6 +319035,32 @@
 "0x00000001400FE6F0"
 ]
 },
+"Sphere_140621270": {
+"b4F": [
+79,
+1,
+"bool b4F;",
+"0x0000000140621270"
+],
+"fRadius": [
+112,
+4,
+"float fRadius;",
+"0x0000000140621270"
+],
+"n5A": [
+90,
+2,
+"unsigned short n5A;",
+"0x0000000140621270"
+],
+"vCenter": [
+96,
+16,
+"float vCenter[4];",
+"0x0000000140621270"
+]
+},
 "Sphere_140765CF0": {
 "fRadius": [
 16,
@@ -358853,6 +359049,14 @@
 "0x000000014042E600"
 ]
 },
+"Unit_140433B30": {
+"nClassId": [
+4,
+4,
+"int nClassId;",
+"0x0000000140433B30"
+]
+},
 "Unit_140435570": {
 "pData": [
 0,
@@ -366625,6 +366829,14 @@
 "0x00000001400EDAF0"
 ]
 },
+"Vector3_140621270": {
+"a": [
+0,
+12,
+"float a[3];",
+"0x0000000140621270"
+]
+},
 "Vector3_140621580": {
 "a": [
 0,
@@ -373961,6 +374173,12 @@
 16,
 "D2UIRectStrc tRect;",
 "0x0000000140228FB0"
+],
+"tText": [
+136,
+40,
+"String_140035890 tText;",
+"0x00000001404E2B70"
 ],
 "timestamp": [
 328,

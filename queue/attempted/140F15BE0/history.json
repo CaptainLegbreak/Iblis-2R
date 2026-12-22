@@ -1,0 +1,33 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-19 22:45:41",
+  "released": "2026-12-19 22:49:11",
+  "reason": "register split only (original saves an unused r14); notes in NOTES.md",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_0000000140F15BE0: ours is 208 bytes, the original is 207",
+  "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:01:11Z",
+  "released": "2026-12-22 03:01:19Z",
+  "reason": "208 of 207 bytes. The original saves r14 at [rsp+50h] and never uses it (as 0x14093F770 and 0x1413B3570 do), so a value was dropped after register allocation; without it ours puts this in rbp instead of rdi and the index in r14d. The logic and the resize helper are right: SetSize(n) { old = nSize; if (n > old && !Reserve(n)) return false; nSize = n; fill from old }.",
+  "compiles": 13,
+  "distance": 1001,
+  "last_problem": "sub_0000000140F15BE0: ours is 208 bytes, the original is 207"
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-22 23:28:19",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the bytes match, but it has a hand-written volatile write (*reinterpret_cast<volatile char*>(3) = 0 behind VanishingLoop), which the rule covers also when it never runs. The function needs a source without any hand-written volatile access; a loop with nothing volatile in it isn't covered by the rule",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]
