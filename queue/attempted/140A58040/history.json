@@ -9,5 +9,16 @@
   "distance": 1008,
   "last_problem": "StageState_140A58040::Flush: ours is 601 bytes, the original is 609",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:57:09Z",
+  "released": "2026-12-22 05:57:49Z",
+  "reason": "logged match of a drafted family member failed (consistency or a race); source is in best.cpp",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
  }
 ]
