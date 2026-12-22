@@ -9,5 +9,15 @@
   "distance": 1008,
   "last_problem": "sub_000000014016FDA0: ours is 180 bytes, the original is 172",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 05:12:26Z",
+  "released": "2026-12-22 05:18:36Z",
+  "reason": "same 180 vs 172 as before; a local test with a dropped-arg entry for 0x14016F3F0 arg 0 (not committed) did not remove the ecx clears either, so an entry alone won't fix it",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_000000014016FDA0: ours is 180 bytes, the original is 172"
  }
 ]
