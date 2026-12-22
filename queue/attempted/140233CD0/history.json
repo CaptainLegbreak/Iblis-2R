@@ -9,5 +9,15 @@
   "distance": 11,
   "last_problem": "sub_0000000140233CD0: 11 byte(s) differ, first at +0x3d: ours 4c 8b 03 48 8b cb 48 8b / original 48 8b 13 48 8b cb 48 8b",
   "best": true
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:22:49Z",
+  "released": "2026-12-22 12:24:08Z",
+  "reason": "Still 11 bytes (first block's vtable in r8, image rdx); the merged-path cast helper that matched 0x1401EC7C0 changes nothing here.",
+  "compiles": 5,
+  "distance": 11,
+  "last_problem": "sub_0000000140233CD0: 11 byte(s) differ, first at +0x3d: ours 4c 8b 03 48 8b cb 48 8b / original 48 8b 13 48 8b cb 48 8b"
  }
 ]
