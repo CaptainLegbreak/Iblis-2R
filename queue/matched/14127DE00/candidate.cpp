@@ -1,4 +1,5 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it..
+// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it (drafted by
+// tools/pbserialize.py from the tags and writers of the original).
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"
@@ -8,7 +9,7 @@
 #include "google/protobuf/wire_format_lite_ltcg.h"
 #include "google/protobuf/wire_format.h"
 
-class Object_14127DE00 : public ::google::protobuf::Message
+class Object_14127D440 : public ::google::protobuf::Message
 {
 public:
     inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
@@ -41,7 +42,7 @@ private:
 };
 
 // 0x000000014127DE00
-void Object_14127DE00::SerializeWithCachedSizes(
+void Object_14127D440::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
   // optional string field_18 = 1;
   if (has_field_18()) {
