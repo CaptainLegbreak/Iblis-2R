@@ -40,7 +40,8 @@ struct Vector_1415B8F40
     unsigned long long nCapacity;           // 0x10
 };
 
-extern Vector_1415B8F40 g_0000000141E29040;   // 0x0000000141E29040
+// file-local: the link knew that no pointer reaches it
+static Vector_1415B8F40 g_0000000141E29040;   // 0x0000000141E29040
 
 // Exit-time destructor of a global vector: frees every element's buffer, then the vector's own storage.
 // 0x00000001415B8F40
