@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C6EA00",
+ "target": "FriendInfoRequest_140C6EA00::OnResult",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ConvertState_140C6EA00"
+ ],
+ "functions_verified": [
+  "0x0000000140C6EA00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6403c0483adb5206d845c8e13d100fd80871b8ec2f1ba0d19093866ebc06affe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:00:58",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
