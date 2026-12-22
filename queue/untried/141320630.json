@@ -4,5 +4,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:46:40Z",
   "reason": "Reuses a pooled object from a deque when one is free (0x1413226E0, still open), otherwise make_shared through 0x1413251F0 into the out shared_ptr, then posts a callable holding a weak-locked copy through 0x140069B10; needs 0x1413226E0 first."
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:52:39Z",
+  "reason": "Not tried in this pass."
  }
 ]
