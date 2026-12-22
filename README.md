@@ -117,3 +117,6 @@ MIT License for this project's own work. See [LICENSE](LICENSE).
 
 The repository holds no game code and no part of the image: addresses, lengths, names and reconstructed source only.
 Names from D2MOO are used under MIT (see NOTICE-D2MOO.txt).
+
+The game contains FreeType 2.9.1. Functions taken from its published source say so in their first lines and are used under the
+FreeType License (see NOTICE-FreeType.txt); the reconstruction claims above do not cover them.
