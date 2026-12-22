@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 06:36:08Z",
+  "reason": "same code as 0x14003D1E0 with type code 2; that one stops at the LTCG build's indirect _Init_thread calls, see its NOTES.md"
+ }
+]
