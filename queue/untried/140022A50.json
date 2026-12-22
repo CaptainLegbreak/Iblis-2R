@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 19:30:24Z",
+  "reason": "hand-written assembly: rbp frame with no unwind entry, manual stack realign; MSVC can't emit this shape"
+ }
+]
