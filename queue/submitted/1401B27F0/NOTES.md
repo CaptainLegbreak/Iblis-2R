@@ -1,6 +1,3 @@
-
-## 2r-s48u (claude-cloud-l2), 2026-12-22 05:59:22Z
-
 # 0x1401B27F0 (std::vector<meta_any>::resize)
 
 Ready source: /mnt/project-files/d2r/lane2/needs-dropped-args/1401B27F0.cpp (also candidate.cpp). Everything matches
