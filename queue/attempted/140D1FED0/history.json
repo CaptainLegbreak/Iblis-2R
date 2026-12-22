@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:43:26Z",
+  "released": "2026-12-22 12:45:35Z",
+  "reason": "near miss: register assignment and +0x18 store merging, 393 vs 417",
+  "compiles": 6,
+  "distance": 1006,
+  "last_problem": "sub_0000000140D1FED0: ours is 368 bytes, the original is 417",
+  "best": true
+ }
+]
