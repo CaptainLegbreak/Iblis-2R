@@ -1,104 +1,24 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_140752410;
-struct Message_140752410 {
-    static void Clear(Message_140752410* pThis); // 0x0000000140752410
-};
-// Message_140752410::Clear declaration moved to stub struct above
-
-struct Message_14119CD90;
-struct Message_14119CD90 {
-    static void Clear(Message_14119CD90* pThis); // 0x000000014119CD90
-};
-// Message_14119CD90::Clear declaration moved to stub struct above
-
-struct Message_14119E720;
-void sub_000000014119E720(Message_14119E720* pThis);   // 0x000000014119E720
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-
-struct Message_1411F12B0
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int aHasBits[1];
-    int nCachedSize;
-    Message_140752410* pField18;
-    Message_140752410* pField20;
-    Message_14119CD90* pField28;
-    Message_14119E720* pField30;
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// bgs::protocol::channel::v2::MemberAttributeChangedNotification::Clear, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411F12B0
-void Message_1411F12B0::Clear()
-{
-    if (aHasBits[0] & 0xF)
-    {
-        if (HasBit(0) && pField18)
-            Message_140752410::Clear(pField18);
-        if (HasBit(1) && pField20)
-            Message_140752410::Clear(pField20);
-        if (HasBit(2) && pField28)
-            Message_14119CD90::Clear(pField28);
-        if (HasBit(3) && pField30)
-            sub_000000014119E720(pField30);
+void bgs::protocol::channel::v2::MemberAttributeChangedNotification::Clear() {
+  if (_has_bits_[0 / 32] & 15) {
+    if (has_agent_id()) {
+      if (agent_id_ != NULL) agent_id_->::bgs::protocol::account::v1::GameAccountHandle::Clear();
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_subscriber_id()) {
+      if (subscriber_id_ != NULL) subscriber_id_->::bgs::protocol::account::v1::GameAccountHandle::Clear();
+    }
+    if (has_channel_id()) {
+      if (channel_id_ != NULL) channel_id_->::bgs::protocol::channel::v2::ChannelId::Clear();
+    }
+    if (has_assignment()) {
+      if (assignment_ != NULL) assignment_->::bgs::protocol::channel::v2::AttributeAssignment::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

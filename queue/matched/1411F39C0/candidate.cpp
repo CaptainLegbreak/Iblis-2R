@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::channel::v2::PrivacyLevelChangedNotification::GetMetadata, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_00000001411DE450(void* p1, void* p2);   // 0x00000001411DE450
-extern void* g_0000000141F66D18;   // 0x0000000141F66D18
-extern void* g_0000000141F66D10;   // 0x0000000141F66D10
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+extern const ::google::protobuf::Descriptor* PrivacyLevelChangedNotification_descriptor_;   // 0x0000000141F66D18
+extern const ::google::protobuf::internal::GeneratedMessageReflection* PrivacyLevelChangedNotification_reflection_;   // 0x0000000141F66D10
+void protobuf_AssignDescriptorsOnce();   // 0x00000001411DE450
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001411F39C0
-void** sub_00000001411F39C0(void* p1, void** pOut)
-{
-    sub_00000001411DE450(p1, pOut);
-    pOut[0] = g_0000000141F66D18;
-    pOut[1] = g_0000000141F66D10;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::channel::v2::PrivacyLevelChangedNotification::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = PrivacyLevelChangedNotification_descriptor_;
+  metadata.reflection = PrivacyLevelChangedNotification_reflection_;
+  return metadata;
 }

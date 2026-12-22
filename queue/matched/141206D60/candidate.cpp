@@ -1,14 +1,29 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::leaderboard::v1::client::Score::GetMetadata, as protoc wrote it in leaderboard_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v1/leaderboard_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_0000000141206020(void* p1, void* p2);   // 0x0000000141206020
-extern void* g_0000000141F66F68;   // 0x0000000141F66F68
-extern void* g_0000000141F66F70;   // 0x0000000141F66F70
+namespace bgs {
+namespace protocol {
+namespace leaderboard {
+namespace v1 {
+namespace client {
+extern const ::google::protobuf::Descriptor* Score_descriptor_;   // 0x0000000141F66F68
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Score_reflection_;   // 0x0000000141F66F70
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141206020
+}  // namespace client
+}  // namespace v1
+}  // namespace leaderboard
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x0000000141206D60
-void** sub_0000000141206D60(void* p1, void** pOut)
-{
-    sub_0000000141206020(p1, pOut);
-    pOut[0] = g_0000000141F66F68;
-    pOut[1] = g_0000000141F66F70;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::leaderboard::v1::client::Score::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = Score_descriptor_;
+  metadata.reflection = Score_reflection_;
+  return metadata;
 }

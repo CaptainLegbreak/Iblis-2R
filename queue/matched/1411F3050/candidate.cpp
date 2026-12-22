@@ -1,65 +1,26 @@
-typedef unsigned long long size_t;
+// bgs::protocol::channel::v2::PrivacyLevelChangedNotification::New, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-
-// The default allocator, set up on first use.
-inline IAllocator* GetAllocator()
-{
-	if (!g_0000000141F2E780)
-	{
-		g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-		g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-	}
-	return g_0000000141F2E780;
+IBLIS_SHCTOR void bgs::protocol::channel::v2::PrivacyLevelChangedNotification::SharedCtor() {
+  _cached_size_ = 0;
+  agent_id_ = NULL;
+  subscriber_id_ = NULL;
+  channel_id_ = NULL;
+  privacy_level_ = 1;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern void* g_00000001417DA768[];   // 0x00000001417DA768
+IBLIS_CTOR bgs::protocol::channel::v2::PrivacyLevelChangedNotification::PrivacyLevelChangedNotification()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.PrivacyLevelChangedNotification)
+}
 
-struct ObjectStrc_1411F3050
-{
-	const void* pVtbl;                     // +0x00
-	void* pUnk08;                          // +0x08
-	void* pUnk10;                          // +0x10
-	void* pUnk18;                          // +0x18
-	void* pUnk20;                          // +0x20
-	void* pUnk28;                          // +0x28
-	volatile int nUnk30;                            // +0x30
-	unsigned char pad34[0x4];
-
-	ObjectStrc_1411F3050()
-	{
-		pVtbl = g_00000001417DA768;
-		pUnk08 = nullptr;
-		pUnk10 = nullptr;
-		pUnk18 = nullptr;
-		pUnk20 = nullptr;
-		pUnk28 = nullptr;
-		nUnk30 = 0x1;
-	}
-
-	static void* operator new(size_t nSize) noexcept
-	{
-		return GetAllocator()->Allocate(nSize, 16);
-	}
-};
-
-// Allocates and constructs the object; its constructor is inlined.
 // 0x00000001411F3050
-ObjectStrc_1411F3050* sub_00000001411F3050()
-{
-	return new ObjectStrc_1411F3050();
+bgs::protocol::channel::v2::PrivacyLevelChangedNotification* bgs::protocol::channel::v2::PrivacyLevelChangedNotification::New() const {
+  return new PrivacyLevelChangedNotification;
 }

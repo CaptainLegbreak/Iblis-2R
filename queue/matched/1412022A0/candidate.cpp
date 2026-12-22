@@ -1,45 +1,16 @@
-struct SubMessage_1412022A0
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized();
-};
+// bgs::protocol::whisper::v1::AdvanceClearTimeNotification::IsInitialized, as protoc wrote it in whisper_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/whisper_listener.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Message_1412022A0
-{
-    const void* pVtbl;                      // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned int nHasBits;                  // 0x10
-    SubMessage_1412022A0* pFirst;                // 0x18
-    SubMessage_1412022A0* pSecond;               // 0x20
-};
-
-extern Message_1412022A0* g_0000000141E0FE28;   // 0x0000000141E0FE28
-// iblis: differs the default instance of this message; only its sub-message pointers are read here
-
-// IsInitialized of a message with two optional sub-messages: each one that is set (or its default) must be
-// initialized.
 // 0x00000001412022A0
-bool sub_00000001412022A0(const Message_1412022A0* pThis)
-{
-    if (pThis->nHasBits & 1)
-    {
-        SubMessage_1412022A0* pFirst = pThis->pFirst;
-        if (!pFirst)
-            pFirst = g_0000000141E0FE28->pFirst;
-        if (!pFirst->IsInitialized())
-            return false;
-    }
-    bool bHasSecond = (pThis->nHasBits >> 1) & 1;
-    if (bHasSecond)
-    {
-        SubMessage_1412022A0* pSecond = pThis->pSecond;
-        if (!pSecond)
-            pSecond = g_0000000141E0FE28->pSecond;
-        if (!pSecond->IsInitialized())
-            return false;
-    }
-    return true;
+bool bgs::protocol::whisper::v1::AdvanceClearTimeNotification::IsInitialized() const {
+
+  if (has_subscriber_id()) {
+    if (!this->subscriber_id().IsInitialized()) return false;
+  }
+  if (has_sender_id()) {
+    if (!this->sender_id().IsInitialized()) return false;
+  }
+  return true;
 }

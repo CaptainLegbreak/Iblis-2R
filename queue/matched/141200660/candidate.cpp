@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::whisper::v1::WhisperEchoNotification::GetMetadata, as protoc wrote it in whisper_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/whisper_listener.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_00000001411FEC50(void* p1, void* p2);   // 0x00000001411FEC50
-extern void* g_0000000141F66F08;   // 0x0000000141F66F08
-extern void* g_0000000141F66F10;   // 0x0000000141F66F10
+namespace bgs {
+namespace protocol {
+namespace whisper {
+namespace v1 {
+extern const ::google::protobuf::Descriptor* WhisperEchoNotification_descriptor_;   // 0x0000000141F66F08
+extern const ::google::protobuf::internal::GeneratedMessageReflection* WhisperEchoNotification_reflection_;   // 0x0000000141F66F10
+void protobuf_AssignDescriptorsOnce();   // 0x00000001411FEC50
+}  // namespace v1
+}  // namespace whisper
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x0000000141200660
-void** sub_0000000141200660(void* p1, void** pOut)
-{
-    sub_00000001411FEC50(p1, pOut);
-    pOut[0] = g_0000000141F66F08;
-    pOut[1] = g_0000000141F66F10;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::whisper::v1::WhisperEchoNotification::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = WhisperEchoNotification_descriptor_;
+  metadata.reflection = WhisperEchoNotification_reflection_;
+  return metadata;
 }

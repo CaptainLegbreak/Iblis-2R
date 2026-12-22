@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::whisper::v1::SendOptions::GetMetadata, as protoc wrote it in whisper_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/whisper_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_0000000141202990(void* p1, void* p2);   // 0x0000000141202990
-extern void* g_0000000141F66F20;   // 0x0000000141F66F20
-extern void* g_0000000141F66F38;   // 0x0000000141F66F38
+namespace bgs {
+namespace protocol {
+namespace whisper {
+namespace v1 {
+extern const ::google::protobuf::Descriptor* SendOptions_descriptor_;   // 0x0000000141F66F20
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SendOptions_reflection_;   // 0x0000000141F66F38
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141202990
+}  // namespace v1
+}  // namespace whisper
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x0000000141205A60
-void** sub_0000000141205A60(void* p1, void** pOut)
-{
-    sub_0000000141202990(p1, pOut);
-    pOut[0] = g_0000000141F66F20;
-    pOut[1] = g_0000000141F66F38;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::whisper::v1::SendOptions::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = SendOptions_descriptor_;
+  metadata.reflection = SendOptions_reflection_;
+  return metadata;
 }

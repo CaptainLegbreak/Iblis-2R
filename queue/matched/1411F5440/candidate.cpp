@@ -1,103 +1,24 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_140752410
-{
-    void Clear();   // 0x0000000140752410
-};
-
-struct Message_14119CD90
-{
-    void Clear();   // 0x000000014119CD90
-};
-
-struct Message_1411AA1C0
-{
-    void Clear();   // 0x00000001411AA1C0
-};
-
-struct Message_1411F5440
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int aHasBits[1];
-    int nCachedSize;
-    Message_140752410* pField18;
-    Message_140752410* pField20;
-    Message_14119CD90* pField28;
-    Message_1411AA1C0* pField30;
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// bgs::protocol::channel::v2::InvitationAddedNotification::Clear, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411F5440
-void Message_1411F5440::Clear()
-{
-    if (aHasBits[0] & 0xF)
-    {
-        if (HasBit(0) && pField18)
-            pField18->Clear();
-        if (HasBit(1) && pField20)
-            pField20->Clear();
-        if (HasBit(2) && pField28)
-            pField28->Clear();
-        if (HasBit(3) && pField30)
-            pField30->Clear();
+void bgs::protocol::channel::v2::InvitationAddedNotification::Clear() {
+  if (_has_bits_[0 / 32] & 15) {
+    if (has_agent_id()) {
+      if (agent_id_ != NULL) agent_id_->::bgs::protocol::account::v1::GameAccountHandle::Clear();
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_subscriber_id()) {
+      if (subscriber_id_ != NULL) subscriber_id_->::bgs::protocol::account::v1::GameAccountHandle::Clear();
+    }
+    if (has_channel_id()) {
+      if (channel_id_ != NULL) channel_id_->::bgs::protocol::channel::v2::ChannelId::Clear();
+    }
+    if (has_invitation()) {
+      if (invitation_ != NULL) invitation_->::bgs::protocol::channel::v2::ChannelInvitation::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

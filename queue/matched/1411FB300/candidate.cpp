@@ -1,50 +1,28 @@
-// Writes the message's optional sub-message field 1, then any unknown fields it carries.
-struct IMessage;
-
-struct Node_1411FB300
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_1411FB300
-{
-    Node_1411FB300* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
-
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
-
-unsigned char* sub_000000014118E0E0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x000000014118E0E0
-
-struct Message_1411FB300;
-extern Message_1411FB300* g_0000000141E0FDF0;   // 0x0000000141E0FDF0
-// iblis: differs this is the message's default instance; the field reads need its type
-
-struct Message_1411FB300
-{
-    void* pVtbl;                        // 0x00
-    Metadata_1411FB300 tMetadata;      // 0x08
-    unsigned int nHasBits;              // 0x10
-    IMessage* pSub;                     // 0x18
-
-    IMessage* sub() const
-    {
-        return pSub ? pSub : g_0000000141E0FDF0->pSub;
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget);
-};
+// bgs::protocol::channel::v2::membership::GetStateRequest::SerializeWithCachedSizesToArray, as protoc wrote it in channel_membership_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_membership_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/channel_membership_service.ltcg.h"
 
 // 0x00000001411FB300
-unsigned char* Message_1411FB300::Serialize(unsigned char* pTarget)
-{
-    if (nHasBits & 1)
-        pTarget = sub_000000014118E0E0(1, sub(), pTarget);
-    if (tMetadata.HasFields())
-        pTarget = tMetadata.Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* bgs::protocol::channel::v2::membership::GetStateRequest::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.channel.v2.membership.GetStateRequest)
+  // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
+  if (has_agent_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->agent_id(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.channel.v2.membership.GetStateRequest)
+  return target;
 }

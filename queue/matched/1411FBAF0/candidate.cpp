@@ -1,97 +1,21 @@
-// Ported by tools/clone_port.py from the verified 0x0000000140742E00 (Message_140742E00::Clear): the same code once relocations are masked.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void sub_00000001411FBAF0()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_140752410;
-void Clear(Message_140752410* pMessage);   // 0x0000000140752410
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
-
-struct Message_140752410;
-void Clear(Message_140752410* pMessage);   // 0x0000000140752410
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
-
-struct Message_1411A6AE0;
-void sub_00000001411A6AE0(Message_1411A6AE0* pMessage);   // 0x00000001411A6AE0
-
-struct Message_140742E00
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int nHasBits;
-    int nCachedSize;
-    Message_140752410* pChild0;
-    Message_140752410* pChild1;
-    Message_1411A6AE0* pChild2;
-
-    bool HasBit(int nBit) const
-    {
-        return (nHasBits >> nBit) & 1;
-    }
-
-    void sub_00000001411FBAF0();
-};
+// bgs::protocol::channel::v2::membership::ChannelAddedNotification::Clear, as protoc wrote it in channel_membership_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_membership_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411FBAF0
-void Message_140742E00::sub_00000001411FBAF0()
-{
-    if (nHasBits & 7)
-    {
-        if (HasBit(0) && pChild0)
-            Clear(pChild0);
-        if (HasBit(1) && pChild1)
-            Clear(pChild1);
-        if (HasBit(2) && pChild2)
-            sub_00000001411A6AE0(pChild2);
+void bgs::protocol::channel::v2::membership::ChannelAddedNotification::Clear() {
+  if (_has_bits_[0 / 32] & 7) {
+    if (has_agent_id()) {
+      if (agent_id_ != NULL) agent_id_->::bgs::protocol::account::v1::GameAccountHandle::Clear();
     }
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.sub_00000001411FBAF0();
+    if (has_subscriber_id()) {
+      if (subscriber_id_ != NULL) subscriber_id_->::bgs::protocol::account::v1::GameAccountHandle::Clear();
+    }
+    if (has_membership()) {
+      if (membership_ != NULL) membership_->::bgs::protocol::channel::v2::ChannelDescription::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

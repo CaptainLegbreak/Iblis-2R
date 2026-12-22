@@ -1,14 +1,23 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::SemanticVersion::GetMetadata, as protoc wrote it in semantic_version.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/semantic_version.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_0000000141208B20(void* p1, void* p2);   // 0x0000000141208B20
-extern void* g_0000000141F66F88;   // 0x0000000141F66F88
-extern void* g_0000000141F66F80;   // 0x0000000141F66F80
+namespace bgs {
+namespace protocol {
+extern const ::google::protobuf::Descriptor* SemanticVersion_descriptor_;   // 0x0000000141F66F88
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SemanticVersion_reflection_;   // 0x0000000141F66F80
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141208B20
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001412097B0
-void** sub_00000001412097B0(void* p1, void** pOut)
-{
-    sub_0000000141208B20(p1, pOut);
-    pOut[0] = g_0000000141F66F88;
-    pOut[1] = g_0000000141F66F80;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::SemanticVersion::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = SemanticVersion_descriptor_;
+  metadata.reflection = SemanticVersion_reflection_;
+  return metadata;
 }
