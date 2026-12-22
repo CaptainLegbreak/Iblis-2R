@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F8990",
+ "target": "sub_00000001409F8990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): cf2_stack_count, cf2_setError, cf2_stack_getReal, cf2_stack_clear"
+ ],
+ "functions_verified": [
+  "0x00000001409F8990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8145095a9fb404b9bd461ff11e4f87289d0dcd5c9064abd66b24f11c6b7927cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:32:35",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 2,
+ "history": []
+}
