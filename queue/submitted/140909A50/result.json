@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140909A50",
+ "target": "sub_0000000140909A50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EmplaceBack_140909A50"
+ ],
+ "functions_verified": [
+  "0x0000000140909A50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "08a1bde57423f19591488535df94ee18ec7712fea9a2c25cdf7312d36c92d5dd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:06:12",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 2,
+ "history": []
+}
