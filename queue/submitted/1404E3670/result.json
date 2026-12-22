@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404E3670",
+ "target": "sub_00000001404E3670",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::IsString, JsonValue::GetBool, It::It, It::It, It::It, It::operator!=, It::operator->, Find, MemberEnd, Text_1404E3DE0::~Text_1404E3DE0, GetBool, ReadText"
+ ],
+ "functions_verified": [
+  "0x00000001404E3670"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9a",
+   "callee": "0x00000001404E3DE0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aae8f21027b76672e3c5a9b94949fd40bb3530c252440a1e3998767f27ee9a33",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:14:43",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:24:19Z",
+   "released": "2026-12-22 18:49:00Z",
+   "reason": "equal bytes; waits for the review of the dropped argument 0 of 0x1404E3DE0 (proposal in docs/notes/claude.md)",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): JsonValue::IsString, JsonValue::GetBool, It::It, It::It, It::It, It::operator!=, It::operator->, Find, MemberEnd, Text_1404E3DE0::~Text_1404E3DE0, GetBool, ReadText",
+   "best": true
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:43:48Z",
+   "released": "2026-12-22 19:46:24Z",
+   "reason": "Equal only with a dropped argument nobody has reviewed: argument 0 of 0x1404E3DE0. best.cpp is byte-equal.",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): JsonValue::IsString, JsonValue::GetBool, It::It, It::It, It::It, It::operator!=, It::operator->, Find, MemberEnd, Text_1404E3DE0::~Text_1404E3DE0, GetBool, ReadText"
+  }
+ ]
+}

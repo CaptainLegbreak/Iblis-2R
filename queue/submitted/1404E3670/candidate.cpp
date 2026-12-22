@@ -37,6 +37,7 @@ struct JsonObject
     unsigned long long nMembers;            // 0x08
 };
 JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* szName);   // 0x0000000140069470
+// iblis: differs the same object, seen through the types this unit names
 
 struct It
 {
