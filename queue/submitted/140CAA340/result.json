@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CAA340",
+ "target": "sub_0000000140CAA340",
+ "problems": [],
+ "compared": [
+  "  data $LN10 -> 0x140caa340 (235 bytes equal)",
+  "  data $unwind$?sub_0000000140CAA340@@YAPEAUObject_140CAA340@@PEAU1@I@Z -> 0x141830c34 (12 bytes equal)",
+  "  function sub_0000000140CAA340 -> 0x140caa340 (235 bytes equal, 3 unwind entries)"
+ ],
+ "functions_verified": [
+  "0x0000000140CAA340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "811851823e217298e53ec9d1ff064d503ec4678b30a23d1e35717b24b25dacb2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:19:09"
+}
