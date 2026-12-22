@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:12:45Z",
+  "released": "2026-12-22 18:51:52Z",
+  "reason": "7 bytes left: in the last block pData is in rbx in retail, we use the original rdi; scoped lock object and Delete template give the cold block order. automut depth 1 finds nothing.",
+  "compiles": 189,
+  "distance": 1021,
+  "last_problem": "sub_0000000140281800: ours is 505 bytes, the original is 484",
+  "best": true
+ }
+]
