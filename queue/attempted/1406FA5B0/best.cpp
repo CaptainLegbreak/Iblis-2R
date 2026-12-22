@@ -1,199 +1,134 @@
 // iblis: std:c++17
-// EnTT: basic_view<Component>::each with the visitor that copies a component from one registry to another: each entity
-// is looked up in the source-to-target list, starting from the last hit, and its component is added to the target.
-#include <new>
-#include <tuple>
-#include <utility>
+// EnTT 3.6 (MIT) basic_view<Entity, exclude_t<>, Component>::each: calls the visitor for every entity of the pool.
+#include <intrin.h>
+#include <cstdint>
+#include <vector>
+#define ENTT_PAGE_SIZE 1024
+#include "entt/entt.hpp"
 
 struct Component_1406FA5B0
 {
-    unsigned char aData[0x290];
+    alignas(8) char aData[0x290];
+
+    Component_1406FA5B0(const Component_1406FA5B0& t);
 };
 
-struct Component_1406FA5B0;
-void sub_00000001406FC690(Component_1406FA5B0* pTo, const Component_1406FA5B0* pFrom);   // 0x00000001406FC690
-void* sub_00000001406FD390(void* pVector, void* pWhere, const void* pValue);   // 0x00000001406FD390
-struct SparseSet_1405394F0;
-void sub_00000001405394F0(SparseSet_1405394F0* pSet, unsigned int nEntity);   // 0x00000001405394F0
-struct Registry_1405922D0;
-struct Pool_1405922D0;
-Pool_1405922D0& sub_000000014058D580(Registry_1405922D0* pRegistry);   // 0x000000014058D580
+// A vector's way to copy a component into place (its allocator argument is never read), and its growth.
+template<> template<> void std::_Default_allocator_traits<std::allocator<Component_1406FA5B0>>::construct<Component_1406FA5B0, const Component_1406FA5B0&>(std::allocator<Component_1406FA5B0>& tAllocator, Component_1406FA5B0* const pWhere, const Component_1406FA5B0& tValue);   // 0x00000001406FC690
+// iblis: differs the standard library's own name for it
+template<> template<> Component_1406FA5B0* std::vector<Component_1406FA5B0>::_Emplace_reallocate<const Component_1406FA5B0&>(Component_1406FA5B0* const pWhere, const Component_1406FA5B0& tValue);   // 0x00000001406FD390
 
-template <typename T>
-struct Vector_1406FA5B0
+struct Instances_1406FA5B0
 {
-    T* pBegin;                      // 0x00
-    T* pEnd;                        // 0x08
-    T* pCapacity;                   // 0x10
+    Component_1406FA5B0* pFirst;            // 0x00
+    Component_1406FA5B0* pLast;             // 0x08
+    Component_1406FA5B0* pEnd;              // 0x10
 
-    unsigned long long size() const { return (unsigned long long)(pEnd - pBegin); }
-    const T& operator[](unsigned long long nPos) const { return pBegin[nPos]; }
-    T& operator[](unsigned long long nPos) { return pBegin[nPos]; }
-};
-
-template <typename T>
-struct Iterator_1406FA5B0
-{
-    const Vector_1406FA5B0<T>* packed;
-    long long index;
-
-    Iterator_1406FA5B0(const Vector_1406FA5B0<T>& ref, const long long idx) noexcept : packed{ &ref }, index{ idx } {}
-    Iterator_1406FA5B0() noexcept = default;
-
-    Iterator_1406FA5B0& operator++() noexcept { return --index, *this; }
-    bool operator==(const Iterator_1406FA5B0& other) const noexcept { return other.index == index; }
-    const T* operator->() const
+    void push_back(const Component_1406FA5B0& tValue)
     {
-        const auto pos = (unsigned long long)(index - 1u);
-        return &(*packed)[pos];
-    }
-    const T& operator*() const { return *operator->(); }
-};
-
-struct Registry_1406FA5B0;
-struct Delegate_1406FA5B0
-{
-    void (*fn)(void* pData, Registry_1406FA5B0& owner, unsigned int nEntity);   // 0x00
-    void* pData;                                                                // 0x08
-
-    void operator()(Registry_1406FA5B0& owner, unsigned int nEntity) const { return fn(pData, owner, nEntity); }
-};
-
-struct SparseSet_1406FA5B0
-{
-    void* pVtbl;                                    // 0x00
-    void* aSparse[3];                               // 0x08
-    Vector_1406FA5B0<unsigned int> packed;          // 0x20
-
-    unsigned long long size() const { return packed.size(); }
-    Iterator_1406FA5B0<unsigned int> begin() const { return { packed, (long long)packed.size() }; }
-    Iterator_1406FA5B0<unsigned int> end() const { return { packed, 0 }; }
-};
-struct Pool_1406FA5B0 : SparseSet_1406FA5B0
-{
-    Vector_1406FA5B0<Component_1406FA5B0> instances;   // 0x38
-    Vector_1406FA5B0<Delegate_1406FA5B0> construction; // 0x50
-
-    Iterator_1406FA5B0<Component_1406FA5B0> begin() const
-    {
-        const long long pos = SparseSet_1406FA5B0::size();
-        return { instances, pos };
-    }
-    Iterator_1406FA5B0<Component_1406FA5B0> end() const { return { instances, 0 }; }
-
-    void emplace(Registry_1406FA5B0& owner, const unsigned int entity, const Component_1406FA5B0& value)
-    {
-        if (instances.pEnd != instances.pCapacity)
+        if (pLast != pEnd)
         {
-            sub_00000001406FC690(instances.pEnd, &value);
-            ++instances.pEnd;
+            std::_Default_allocator_traits<std::allocator<Component_1406FA5B0>>::construct(*reinterpret_cast<std::allocator<Component_1406FA5B0>*>((char*)this - 0x38), pLast, tValue);
+            ++pLast;
         }
         else
-            sub_00000001406FD390(&instances, instances.pEnd, &value);
-        sub_00000001405394F0(reinterpret_cast<SparseSet_1405394F0*>(this), entity);
-        for (const Delegate_1406FA5B0 *it = construction.pBegin, *pLast = construction.pEnd; it != pLast; ++it)
-            (*it)(owner, entity);
+            reinterpret_cast<std::vector<Component_1406FA5B0>*>(this)->push_back(tValue);
     }
 };
 
-struct Registry_1406FA5B0
+template<> void entt::basic_sparse_set<entt::entity>::emplace(const entt::entity nEntity);   // 0x00000001405394F0
+
+// The component's pool, as EnTT lays it out: the sparse set, the components, and who is told about new ones.
+struct Storage_1406FA5B0 : entt::basic_sparse_set<entt::entity>
 {
-    void emplace(const unsigned int entity, const Component_1406FA5B0& value)
+    Instances_1406FA5B0 tInstances;            // 0x38
+    entt::sigh<void(entt::registry&, const entt::entity)> tConstruction;   // 0x50
+
+    void Emplace(entt::registry& tRegistry, const entt::entity nEntity, const Component_1406FA5B0& tComponent)
     {
-        reinterpret_cast<Pool_1406FA5B0&>(sub_000000014058D580(reinterpret_cast<Registry_1405922D0*>(this))).emplace(*this, entity, value);
+        tInstances.push_back(tComponent);
+        entt::basic_sparse_set<entt::entity>::emplace(nEntity);
+        tConstruction.publish(tRegistry, nEntity);
     }
+};
+
+struct Pool_14058D580;
+struct Registry_14058D580
+{
+    Pool_14058D580& Assure();   // 0x000000014058D580
 };
 
 struct Entry_1406FA5B0
 {
-    unsigned int nSource;           // 0x00
-    unsigned int nTarget;           // 0x04
+    int nKey;                               // 0x00
+    entt::entity nEntity;                   // 0x04
 };
-struct Copier_1406FA5B0
-{
-    void* pSource;                      // 0x00
-    Registry_1406FA5B0* pTarget;        // 0x08
-    Entry_1406FA5B0* pEntries;          // 0x10
-    unsigned long long nEntries;        // 0x18
 
-    Entry_1406FA5B0* begin() { return pEntries; }
-    Entry_1406FA5B0* end() { return pEntries + nEntries; }
-    static Entry_1406FA5B0* Scan(Entry_1406FA5B0* it, Entry_1406FA5B0* pLast, unsigned int nEntity)
-    {
-        for (; it != pLast; ++it)
-            if (it->nSource == nEntity)
-                break;
-        return it;
-    }
-    Entry_1406FA5B0* Find(unsigned int nEntity, Entry_1406FA5B0* pHint)
-    {
-        Entry_1406FA5B0* it = Scan(pHint, end(), nEntity);
-        if (it != end())
-            return it;
-        it = Scan(begin(), pHint, nEntity);
-        return it != pHint ? it : end();
-    }
+struct Table_1406FA5B0
+{
+    void* pUnk00;                           // 0x00
+    Registry_14058D580* pRegistry;          // 0x08
+    Entry_1406FA5B0* pEntries;              // 0x10
+    unsigned long long nEntries;            // 0x18
+
+    Entry_1406FA5B0* End() const { return pEntries + nEntries; }
 };
-struct Visitor_1406FA5B0
-{
-    Copier_1406FA5B0* pCopier;          // 0x00
-    Entry_1406FA5B0*& pHint;            // 0x08
 
-    void operator()(const unsigned int entity, const Component_1406FA5B0& value) const
+struct Span_1406FA5B0
+{
+    Entry_1406FA5B0* pData;
+    unsigned long long nSize;
+    Entry_1406FA5B0* begin() const { return pData; }
+    Entry_1406FA5B0* end() const { return pData + nSize; }
+};
+
+// Looks for the key from the place of the last hit to the end, then from the start up to that place.
+static __forceinline Entry_1406FA5B0* Circular(Entry_1406FA5B0* pBegin, Entry_1406FA5B0* pEnd, Entry_1406FA5B0* pHint, int nKey, const Table_1406FA5B0* pTable)
+{
+    Entry_1406FA5B0* p = pHint;
+    do
     {
-        Entry_1406FA5B0* it = pCopier->Find(entity, pHint);
-        if (it != pCopier->end())
+        if (p == pEnd)
         {
-            pCopier->pTarget->emplace(it->nTarget, value);
-            pHint = it;
+            p = pBegin;
+            while (p != pHint)
+            {
+                if (p->nKey == nKey)
+                    return p;
+                ++p;
+            }
+            return pBegin + pTable->nEntries;
+        }
+        if (p->nKey == nKey)
+            break;
+        ++p;
+    } while (true);
+    return p;
+}
+
+// What each call of the visitor shares: the table, and where its last search ended. It gives the component to the entity
+// the key stands for.
+struct Visit_1406FA5B0
+{
+    Table_1406FA5B0* pTable;                // 0x00
+    Entry_1406FA5B0** ppHint;               // 0x08
+
+     void operator()(entt::entity nKey, const Component_1406FA5B0& tComponent) const
+    {
+        Table_1406FA5B0* p = pTable;
+        const Span_1406FA5B0& t = reinterpret_cast<const Span_1406FA5B0&>(p->pEntries);
+        Entry_1406FA5B0* const pHint = *ppHint;
+        Entry_1406FA5B0* const pFirst = t.begin();
+        Entry_1406FA5B0* pEntry = Circular(pFirst, t.end(), pHint, (int)nKey, p);
+        if (pEntry != t.end())
+        {
+            Registry_14058D580* pRegistry = p->pRegistry;
+            entt::entity nEntity = pEntry->nEntity;
+            reinterpret_cast<Storage_1406FA5B0&>(pRegistry->Assure()).Emplace(reinterpret_cast<entt::registry&>(*pRegistry), nEntity, tComponent);
+            *ppHint = pEntry;
         }
     }
 };
 
-struct IterableIterator_1406FA5B0
-{
-    using Entities = Iterator_1406FA5B0<unsigned int>;
-    using Values = Iterator_1406FA5B0<Component_1406FA5B0>;
-
-    IterableIterator_1406FA5B0() noexcept : IterableIterator_1406FA5B0{ Entities{}, Values{} } {}
-    IterableIterator_1406FA5B0(Entities a, Values b) noexcept : it{ a, b } {}
-
-    IterableIterator_1406FA5B0& operator++() noexcept { return (++std::get<Entities>(it), ++std::get<Values>(it)), *this; }
-    std::tuple<unsigned int, const Component_1406FA5B0&> operator*() const noexcept
-    {
-        return { *std::get<Entities>(it), *std::get<Values>(it) };
-    }
-    bool operator==(const IterableIterator_1406FA5B0& other) const noexcept { return std::get<0>(other.it) == std::get<0>(it); }
-    bool operator!=(const IterableIterator_1406FA5B0& other) const noexcept { return !(*this == other); }
-
-private:
-    std::tuple<Entities, Values> it;
-};
-struct Iterable_1406FA5B0
-{
-    Pool_1406FA5B0* const pool;
-
-    IterableIterator_1406FA5B0 begin() const noexcept
-    {
-        return pool ? IterableIterator_1406FA5B0{ pool->SparseSet_1406FA5B0::begin(), pool->begin() } : IterableIterator_1406FA5B0{};
-    }
-    IterableIterator_1406FA5B0 end() const noexcept
-    {
-        return pool ? IterableIterator_1406FA5B0{ pool->SparseSet_1406FA5B0::end(), pool->end() } : IterableIterator_1406FA5B0{};
-    }
-};
-
-struct View_1406FA5B0
-{
-    Pool_1406FA5B0* const pool;         // 0x00
-
-    Iterable_1406FA5B0 each() const noexcept { return Iterable_1406FA5B0{ pool }; }
-    void Each(Visitor_1406FA5B0 func) const;
-};
-
 // 0x00000001406FA5B0
-void View_1406FA5B0::Each(Visitor_1406FA5B0 func) const
-{
-    for (const auto pack : each())
-        std::apply(func, pack);
-}
+template void entt::basic_view<entt::entity, entt::exclude_t<>, const Component_1406FA5B0>::each<Visit_1406FA5B0>(Visit_1406FA5B0) const;
