@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:48:51Z",
+  "released": "2026-12-22 09:05:07Z",
+  "reason": "layout equal with a two-pointer local copied whole (318 against 325); the pair's registers and store order differ, see NOTES.md",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_000000014104EFF0: ours ends after 322 bytes, but the original continues (next byte b0)"
+ }
+]
