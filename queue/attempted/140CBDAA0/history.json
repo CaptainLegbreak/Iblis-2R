@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:37:58Z",
+  "released": "2026-12-22 13:44:26Z",
+  "reason": "Screen::GetSlotRect(unit): by unit+0x1DC slot (0/1/2) casts root(+0x1A8)->+0xD0 to the panel type (0x140CB42E0, IsA over GetType vfn 0x58) and takes its widget at +0x888/+0x868/+0x878, then the inlined D2UIWidgetStrc::GetRect (0x140667940). 5 bytes off: only the second zero return (widget not found) stores [rbx+8] before [rbx] in the image; ours stores [rbx] first. Both zero returns are D2UIRectStrc(0,0,0,0) in the candidate ({} merges them into one xorps path; NRVO local, field stores, a ternary all worse).",
+  "compiles": 11,
+  "distance": 5,
+  "last_problem": "Screen_140CBDAA0::GetSlotRect: 5 byte(s) differ, first at +0x8c: ours 03 48 89 43 08 48 8b c3 / original 43 08 48 89 03 48 8b c3",
+  "best": true
+ }
+]
