@@ -8,3 +8,13 @@ then: entry->time (+0) must be <= *key; t = (g_141EFA878 - entry+0x20) / const /
 not found: return nDefault.
 Not attempted: the original keeps r11 (the array end) live across the call to 0x1401B1BC0 and passes the key in
 both rcx and rdx with r8 = count*5, which is LTCG interprocedural register allocation; plain /O2 can't reproduce it.
+
+## 2r-s48u (claude-cloud-l2), 2026-12-22 00:15:47Z
+
+## 2r-s48u (lane 2), 2026-12-22
+candidate.cpp now has the full logic, with both 0x1401B1BC0 and 0x1401B0480 as verified bodies in an unnamed
+namespace (the r8-r11 technique). 163 vs 187 bytes. Our compiler now knows too much: it keeps the key in r11
+across the lower_bound call and recomputes the table end after the call, so no callee-saved rdi/rbx frame. The
+original computes the end before the call and keeps it in r11, keeps the key in rbx and the default in edi, and
+passes no first argument to 0x1401B0480 (rcx is left over: a dropped argument, not in ltcg_dropped_args.json).
+With only the erase callee internal it gets worse (218 bytes). Constant: t = (g_141EFA878 - start) / 1e9 / duration.
