@@ -28,7 +28,7 @@ struct RefCount_14090DB20
 
     __forceinline bool TryAddRef()
     {
-        long nCount = nUses;
+        long nCount = *(long*)&nUses;
         while (nCount)
         {
             long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
@@ -69,7 +69,8 @@ struct Work_14090E670
     {
         tTarget.pObject = tRequest.tTarget.pObject;
         tTarget.pCount = tRequest.tTarget.pCount;
-        if (tTarget.pCount && !tTarget.pCount->TryAddRef())
+        RefCount_14090DB20* p = tRequest.tTarget.pCount;
+        if (p && !p->TryAddRef())
             tTarget.pObject = nullptr;
         nValue = tRequest.nValue;
     }
@@ -78,8 +79,10 @@ struct Work_14090E670
 
 // Runs the stored request: starts its job with the target and value (0x14090DB20).
 // 0x000000014090E670
-bool sub_000000014090E670(Request_14090E670* pThis, void* pUnused)
+bool sub_000000014090E670(Request_14090E670* pThis, void* pUnused_p)
 {
+    void* pUnused = pUnused_p;
     Work_14090E670 tWork(*pThis);
-    return sub_000000014090DB20(tWork.tJob, tWork.tTarget, tWork.nValue);
+    const int nValue = tWork.nValue;
+    return sub_000000014090DB20(tWork.tJob, tWork.tTarget, nValue);
 }
