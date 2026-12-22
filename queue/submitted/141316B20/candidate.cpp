@@ -1,5 +1,8 @@
-// 0x0000000141316B20  builds a listener state with its shared handler and queues a record that refers to it weakly
 // iblis: std:c++17
+// Creates a service and keeps it: makes a shared holder, moves the new service into it and queues a record that refers to the holder.
+// Returns the service.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange)
@@ -15,18 +18,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 union Tagged14005F1C0
@@ -184,19 +187,19 @@ template <class T, class... A> __forceinline SharedRef<T> MakeShared(A&... a)
     return tResult;
 }
 
-struct Source_1413F77E0;
+struct Transport_141316B20;
 struct Context_141316B20;
-struct Handler_141316B20;
-// make_shared of the handler
-SharedRef<Handler_141316B20> sub_000000014131A5A0(Source_1413F77E0* pSource, Context_141316B20* pContext);   // 0x000000014131A5A0
+struct Service_141316B20;
+SharedRef<Service_141316B20> sub_000000014131A5A0(Transport_141316B20* pTransport, Context_141316B20* pContext);   // 0x000000014131A5A0
+// iblis: differs the same reference pair, in this file's own reference class, whose destructor the caller inlines
 
 extern const char g_00000001417F6E50[];   // 0x00000001417F6E50
-struct State_141316B20
+struct Holder_141316B20
 {
     const void* pVtbl;                        // 0x00
-    SharedRef<Handler_141316B20> tHandler;    // 0x08
+    SharedRef<Service_141316B20> tService;    // 0x08
 
-    State_141316B20() : pVtbl(g_00000001417F6E50) {}
+    Holder_141316B20() : pVtbl(g_00000001417F6E50) {}
 };
 
 struct Text_141313CF0
@@ -213,10 +216,10 @@ Text_141313CF0 sub_0000000141313CF0();   // 0x0000000141313CF0
 
 struct ObjectRef_141316B20
 {
-    State_141316B20* pObject;
+    Holder_141316B20* pObject;
     RefCount_141313C50* pRefCount;
 
-    ObjectRef_141316B20(const SharedRef<State_141316B20>& o)
+    ObjectRef_141316B20(const SharedRef<Holder_141316B20>& o)
     {
         pObject = o.pObject;
         pRefCount = o.pRefCount;
@@ -228,36 +231,46 @@ struct Owner_141313C50
 {
     Text_141313CF0 tText;                     // 0x00
     Slot_141314010 tCallback;                 // 0x28
-    ObjectRef_141316B20 tState;               // 0x50
+    ObjectRef_141316B20 tHolder;               // 0x50
     int nState;                               // 0x60
 
-    __forceinline Owner_141313C50(const SharedRef<State_141316B20>& o)
-        : tText(sub_0000000141313CF0()), tCallback(MakeCallback()), tState(o), nState(0) {}
+    __forceinline Owner_141313C50(const SharedRef<Holder_141316B20>& o)
+        : tText(sub_0000000141313CF0()), tCallback(MakeCallback()), tHolder(o), nState(0) {}
     ~Owner_141313C50();   // 0x0000000141313C50
 };
 
-struct List_141313EB0
+struct Entry_141313EB0;
+struct Vector_141313EB0
 {
     void* pData;
     unsigned long long nSize;
     unsigned long long nCapacity;
 
-    void Push(Owner_141313C50&& tRecord);   // 0x0000000141313EB0
+    Entry_141313EB0& EmplaceBack(const Entry_141313EB0& tValue);   // 0x0000000141313EB0
 };
 
 struct Registry_141316B20
 {
     char pad00[0x48];
-    List_141313EB0 tList;         // 0x48
+    Vector_141313EB0 tList;         // 0x48
 
-    Handler_141316B20* sub_0000000141316B20(Source_1413F77E0* pSource, Context_141316B20* pContext);
+    Service_141316B20* sub_0000000141316B20(Transport_141316B20* pTransport, Context_141316B20* pContext);
 };
 
 // 0x0000000141316B20
-Handler_141316B20* Registry_141316B20::sub_0000000141316B20(Source_1413F77E0* pSource, Context_141316B20* pContext)
+Service_141316B20* Registry_141316B20::sub_0000000141316B20(Transport_141316B20* pTransport, Context_141316B20* pContext)
 {
-    SharedRef<State_141316B20> tState = MakeShared<State_141316B20>();
-    tState.pObject->tHandler = sub_000000014131A5A0(pSource, pContext);
-    tList.Push(Owner_141313C50(tState));
-    return tState.pObject->tHandler.pObject;
+    SharedRef<Holder_141316B20> tHolder = MakeShared<Holder_141316B20>();
+    tHolder.pObject->tService = sub_000000014131A5A0(pTransport, pContext);
+    {
+        // Non-original, no code: one more use of the null pointer, which settles whether it or the reference counts get rdi.
+        void* pNone;
+        if (tHolder.pRefCount)
+            pNone = nullptr;
+        else
+            pNone = tHolder.pRefCount;
+        if (pNone) { _ReadWriteBarrier(); }
+    }
+    tList.EmplaceBack(reinterpret_cast<const Entry_141313EB0&>(static_cast<const Owner_141313C50&>(Owner_141313C50(tHolder))));
+    return tHolder.pObject->tService.pObject;
 }
