@@ -1612,6 +1612,16 @@
    "sites": 7,
    "manual": true,
    "evidence": "verifier check 2026-12-22: none of the 7 call sites sets argument 0 (rcx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x00000001403ACFE0": {
+   "name": "",
+   "dropped": [
+    8,
+    9
+   ],
+   "sites": 35,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 35 call sites stores the ninth or tenth (stack) argument, no tail calls or address-taken uses, and the callee writes both slots (0x1403AD0E6, 0x1403AD0EE) before any read; user's standing yes"
   }
  }
 }
