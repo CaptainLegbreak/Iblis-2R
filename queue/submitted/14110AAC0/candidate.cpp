@@ -21,6 +21,7 @@ struct IAllocator_14110AAC0
     virtual void Free(void* pMemory);
 };
 IAllocator_14110AAC0* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
@@ -45,21 +46,25 @@ struct Object_14110AAC0
 // 0x000000014110AAC0
 void sub_000000014110AAC0(Object_14110AAC0* pObject)
 {
-    sub_0000000140069E80_Object* pHeld = pObject->tSlot.bHeap
-        ? (sub_0000000140069E80_Object*)(pObject->tSlot.nValue & ~1ull)
-        : (sub_0000000140069E80_Object*)&pObject->tSlot;
-    if (pHeld)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [&]() -> void
     {
-        pHeld->Destroy(0);
-        sub_000000014005F1C0(&pObject->tSlot);
-    }
-    pObject->bSet = false;
-    if (pObject->nCapacity >= 0)
-    {
-        void* pData = pObject->pData;
-        sub_0000000140BB4BD0()->Free(pData);
-    }
-    pObject->pVtbl = (const void*)g_00000001417CBF80;
-    sub_0000000140A7CCF0(&pObject->pMetadata);
-    pObject->pVtbl = g_000000014176C5F0;
+        sub_0000000140069E80_Object* pHeld = pObject->tSlot.bHeap
+            ? (sub_0000000140069E80_Object*)(pObject->tSlot.nValue & ~1ull)
+            : (sub_0000000140069E80_Object*)&pObject->tSlot;
+        if (pHeld)
+        {
+            pHeld->Destroy(0);
+            sub_000000014005F1C0(&pObject->tSlot);
+        }
+        pObject->bSet = false;
+        if (pObject->nCapacity >= 0)
+        {
+            void* pData = pObject->pData;
+            sub_0000000140BB4BD0()->Free(pData);
+        }
+        pObject->pVtbl = (const void*)g_00000001417CBF80;
+        sub_0000000140A7CCF0(&pObject->pMetadata);
+        pObject->pVtbl = g_000000014176C5F0;
+    }();
 }

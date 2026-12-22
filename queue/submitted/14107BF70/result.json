@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014107BF70",
+ "target": "sub_000000014107BF70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_7df501a1b3def9c933b1d1e0b7697c79>::operator(), <lambda_7df501a1b3def9c933b1d1e0b7697c79>::<lambda_7df501a1b3def9c933b1d1e0b7697c79>"
+ ],
+ "functions_verified": [
+  "0x000000014107BF70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "125b754426f1221c8618c483ffb2c416b9fc8b4cd5c7e74bbde281f823094a24",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:38:34",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:05:53",
+   "released": "2026-12-13 00:07:45",
+   "reason": "strided clear: logic matches, but the original loop has no 16-byte alignment padding and re-reads the count after the stride test; ours hoists the count load and pads the loop head (93 vs 77)",
+   "compiles": 5,
+   "distance": 1016,
+   "last_problem": "sub_000000014107BF70: ours is 93 bytes, the original is 77",
+   "best": true
+  }
+ ]
+}

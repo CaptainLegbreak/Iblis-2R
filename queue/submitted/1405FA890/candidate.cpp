@@ -32,26 +32,30 @@ struct Blink_1405FA890
 // 0x00000001405FA890
 void Blink_1405FA890::Update(const bool* pRestart, void* pUnused)
 {
-    if (*pRestart)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [&]() -> void
     {
-        const unsigned long long nNow = TIME_GetNanoseconds();
-        bStopped = false;
-        nStart = nNow;
-        return;
-    }
-    if (bStopped)
-        return;
-    const long long nElapsed = (long long)(TIME_GetNanoseconds() - nStart);
-    const float fSeconds = (float)((double)nElapsed / 1000000000.0);
-    if (0.5f > fSeconds)
-    {
-        if (fValue > 0.0f)
-            fValue = 0.0f;
-        else
+        if (*pRestart)
         {
-            fValue = fShown;
-            if (0.05f >= fShown)
-                fValue = g_0000000141992594;
+            const unsigned long long nNow = TIME_GetNanoseconds();
+            bStopped = false;
+            nStart = nNow;
+            return;
         }
-    }
+        if (bStopped)
+            return;
+        const long long nElapsed = (long long)(TIME_GetNanoseconds() - nStart);
+        const float fSeconds = (float)((double)nElapsed / 1000000000.0);
+        if (0.5f > fSeconds)
+        {
+            if (fValue > 0.0f)
+                fValue = 0.0f;
+            else
+            {
+                fValue = fShown;
+                if (0.05f >= fShown)
+                    fValue = g_0000000141992594;
+            }
+        }
+    }();
 }

@@ -46,25 +46,29 @@ static __forceinline void* GetOwner_140762EE0(Boxes_140762EE0* pBoxes, int nList
 // 0x0000000140762EE0
 void sub_0000000140762EE0(Boxes_140762EE0* pBoxes, Sink_140762EE0* pSink)
 {
-    sub_00000001407819C0(pBoxes);
-    long long nCount = pBoxes->nPairCount;
-    if (nCount <= 0)
-        return;
-    long long i = 0;
-    for (;;)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [=]() mutable -> void
     {
-        const Pair_140762EE0* pPair = &pBoxes->pPairs[i];
-        const int nIndexB = pPair->nSecond >> 2;
-        const int nIndexA = pPair->nFirst >> 2;
-        const int nListA = pPair->nFirst & 3;
-        const int nListB = pPair->nSecond & 3;
-        void* pFirst = GetOwner_140762EE0(pBoxes, nListA, nIndexA);
-        void* pSecond = GetOwner_140762EE0(pBoxes, nListB, nIndexB);
-        sub_000000014076C7A0(pSink, pFirst, pSecond);
-        ++i;
-        while (i < nCount && pBoxes->pPairs[i].nFirst == pPair->nFirst && pBoxes->pPairs[i].nSecond == pPair->nSecond)
-            ++i;
-        if (i >= nCount)
+        sub_00000001407819C0(pBoxes);
+        long long nCount = pBoxes->nPairCount;
+        if (nCount <= 0)
             return;
-    }
+        long long i = 0;
+        for (;;)
+        {
+            const Pair_140762EE0* pPair = &pBoxes->pPairs[i];
+            const int nIndexB = pPair->nSecond >> 2;
+            const int nIndexA = pPair->nFirst >> 2;
+            const int nListA = pPair->nFirst & 3;
+            const int nListB = pPair->nSecond & 3;
+            void* pFirst = GetOwner_140762EE0(pBoxes, nListA, nIndexA);
+            void* pSecond = GetOwner_140762EE0(pBoxes, nListB, nIndexB);
+            sub_000000014076C7A0(pSink, pFirst, pSecond);
+            ++i;
+            while (i < nCount && pBoxes->pPairs[i].nFirst == pPair->nFirst && pBoxes->pPairs[i].nSecond == pPair->nSecond)
+                ++i;
+            if (i >= nCount)
+                return;
+        }
+    }();
 }

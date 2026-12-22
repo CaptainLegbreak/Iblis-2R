@@ -70,6 +70,10 @@ struct OptionalShared_140C202B0
 // 0x0000000140C202B0
 Result_140C202B0 sub_0000000140C202B0(const OptionalShared_140C202B0& tSource)
 {
-    OptionalShared_140C202B0 tCopy(tSource);
-    return tCopy.Resolve();
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    return [&]() -> Result_140C202B0
+    {
+        OptionalShared_140C202B0 tCopy(tSource);
+        return tCopy.Resolve();
+    }();
 }

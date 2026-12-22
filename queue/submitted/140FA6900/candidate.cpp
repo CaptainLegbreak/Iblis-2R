@@ -26,26 +26,31 @@ __declspec(noinline) float sub_00000001400C7050(float f)
 }
 }
 void sub_0000000140FA7D20(sub_0000000140FA6900_Control* pControl);   // 0x0000000140FA7D20
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 // 0x0000000140FA6900
 bool sub_0000000140FA6900(sub_0000000140FA6900_Control* pControl)
 {
-    float fValue = sub_00000001400C7050(pControl->fValue);
-    pControl->fValue = fValue;
-    sub_0000000140FA6900_Target* pTarget = pControl->pTarget;
-    if (pTarget != nullptr)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    return [&]() -> bool
     {
-        switch (pTarget->nType)
+        float fValue = sub_00000001400C7050(pControl->fValue);
+        pControl->fValue = fValue;
+        sub_0000000140FA6900_Target* pTarget = pControl->pTarget;
+        if (pTarget != nullptr)
         {
-        case 3:
-        case 4:
-        case 5:
-            break;
-        default:
-            return true;
+            switch (pTarget->nType)
+            {
+            case 3:
+            case 4:
+            case 5:
+                break;
+            default:
+                return true;
+            }
+            pTarget->fValue = fValue;
         }
-        pTarget->fValue = fValue;
-    }
-    sub_0000000140FA7D20(pControl);
-    return true;
+        sub_0000000140FA7D20(pControl);
+        return true;
+    }();
 }
