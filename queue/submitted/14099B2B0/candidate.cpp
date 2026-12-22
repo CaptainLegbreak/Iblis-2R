@@ -19,7 +19,8 @@ struct Stream_14099B2B0
 
     Vec3_14099B2B0& At(unsigned int i) const { return *reinterpret_cast<Vec3_14099B2B0*>(pData + i * nStride); }
 };
-void sub_00000001408E6770(Vec3_14099B2B0 tVector, Vec3_14099B2B0* pDirection, float* pLength);   // 0x00000001408E6770
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) void sub_00000001408E6770(Vec3_14099B2B0 tVector, Vec3_14099B2B0* pDirection, float* pLength);   // 0x00000001408E6770
 // 0x000000014099B2B0
 void sub_000000014099B2B0(Stream_14099B2B0* pDest, const Stream_14099B2B0* pSource)
 {

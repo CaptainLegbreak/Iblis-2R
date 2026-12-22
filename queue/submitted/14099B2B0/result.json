@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014099B2B0",
+ "target": "sub_000000014099B2B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator*, Stream_14099B2B0::At"
+ ],
+ "functions_verified": [
+  "0x000000014099B2B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fd9f32e2bf465cf83c1acc535cd0a71ac8b445025f436208d7c34efbf7d049c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:08:05",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-21 23:26:29Z",
+   "released": "2026-12-21 23:31:49Z",
+   "reason": "9 bytes: one load scheduled differently; frame and logic match",
+   "compiles": 21,
+   "distance": 9,
+   "last_problem": "sub_000000014099B2B0: 9 byte(s) differ, first at +0x7a: ours f3 0f 10 54 24 54 48 8b / original 48 8b 0e f3 0f 10 54 24",
+   "best": true
+  }
+ ]
+}

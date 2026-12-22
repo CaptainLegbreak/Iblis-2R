@@ -5,7 +5,9 @@ extern "C" void __cdecl __va_start(va_list*, ...);
 
 extern "C" int __stdio_common_vsscanf(unsigned long long nOptions, const char* szBuffer, unsigned long long nBufferCount, const char* szFormat, void* pLocale, va_list pArgs);
 
-unsigned long long* sub_00000001400A3C40();   // 0x00000001400A3C40
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) unsigned long long* sub_00000001400A3C40();   // 0x00000001400A3C40
+// iblis: differs the same function, seen through the types this unit names
 
 inline int VsscanfSL(const char* const szBuffer, const char* const szFormat, void* const pLocale, va_list pArgs)
 {

@@ -45,7 +45,8 @@ int sub_0000000140327950(D2GameStrc*,D2SeedStrc*,int,int,int,int); // 0x14032795
 // Full primary SelectRandomDropItemId role, observed type-1 and all six inputs retained.
 D2ActiveRoomStrc*sub_000000014029DA80(D2ActiveRoomStrc*,int,int); // 0x14029DA80
 // iblis: differs same actual Room identity.
-D2ActiveRoomStrc*FreeCoordinatesImpl(D2ActiveRoomStrc*,Point*,Point*,int,unsigned,unsigned,int,int,int); // 0x1402ACDB0
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) D2ActiveRoomStrc*FreeCoordinatesImpl(D2ActiveRoomStrc*,Point*,Point*,int,unsigned,unsigned,int,int,int); // 0x1402ACDB0
 // iblis: differs equivalent actual Room and eight-byte coordinate identities, all nine physical slots.
 // Complete source FindFreeCoordsWithField role, all current nine inputs preserved.
 D2UnitStrc*sub_000000014032B9C0(D2GameStrc*,D2ItemDropStrc*,int); // 0x14032B9C0

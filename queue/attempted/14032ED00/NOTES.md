@@ -1,7 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-19 14:33:14
-
-## Positive source identity and scope
-Fresh source-led identity from independently exact330B GetItemLevelForNewItem14032D690 incoming callers: full primary ObjMode.cpp1192 DropItemWithIdAndQuality585A80 matches whole current IDnegative guard, positive nullable coordinate getter, room/drop-space helper, C8 descriptor, level, CreateItemEx tail. Independent sibling3B50A0 has exactly same ordinary callee set plus item-code linker, matching primary adjacent CodeAndQuality585970. No network construction in this target. Actual CreateItem32B9C0 remains opaque; no downstream body inspected.
-Modern inputs5/6 are actual item-index and flags; all six inputs preserved. Source labels inferred special-monster391/735 flags1, no originality claim. C8 schema and GetFreeSpace full nine slots from supported inline43FBF0/prior faithful32CE10. Native initial path coords retain x/y in nonvolatiles before opaque GetRoom; ours spills into originalPoint then reloads, changing outer Game/nonvolatile allocation.
-Four substantive compiles: output-coordinate primary577normalized/native581; actual static Point copy576; value-return projection570; complete matched private noinline GetRoom body576 inert. Stock says GetRoom unused/not compared, so no independent helper parity claim. Last private source archived, removed from preferred source. No qualifiers, barriers, fake padding, flags changes, arbitrary carrier or skipped inputs. Rotate rather than grammar.
