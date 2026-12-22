@@ -6,7 +6,7 @@ DEC='''static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0
 '''
 if not g:
     m=re.search(r'\n(?=struct |namespace|class |typedef |extern )',s); g=s[:m.end()]
-C={'a':'if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;','b':'if (VanishingLoop(0)) *reinterpret_cast<volatile char*>(3) = 0;','c':'if (VanishingLoop(2) != 1) *reinterpret_cast<volatile char*>(3) = 0;','d':'for (int nOnce = 1; nOnce; --nOnce) {}'}
+C={'a':'VanishingLoop(1);','b':'for (int nNone = 0; nNone < 0; ++nNone) {}','c':'for (int nTwice = 0; nTwice < 2; ++nTwice) {}','d':'for (int nOnce = 1; nOnce; --nOnce) {}'}   # nothing volatile: the verifier refuses hand-written volatile accesses, dead ones included (2026-12-22)
 if os.environ.get('KINDS'): C={k:v for k,v in C.items() if k in os.environ['KINDS']}
 L=s.split('\n'); V={'base':[]}
 depth=0; infn=False; pos=[]

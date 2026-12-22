@@ -10,7 +10,17 @@ import sdj; sdj.install(automut)
 import common,match,consistency,headers
 from automut import compile_units
 _cu=automut._cu
+# The verifier refuses a target with _ReadWriteBarrier() or a hand-written volatile access in it (2026-12-22), so no rewrite may add one; LEVERS=1 allows them.
+BANNED=re.compile(r'_ReadWriteBarrier\(\)\s*;|\bvolatile\b|\bSample[AB]_E\(|\bLoadB\(|\bRaw_L<|__iso_volatile')
+def body(t):
+    t=t.replace('extern "C" void _ReadWriteBarrier();','')
+    return re.sub(r'(?m)^template\s*<[^\n]*(SampleA_E|SampleB_E|LoadB|Raw_L)[^\n]*$','',re.sub(r'//[^\n]*','',t))
+def banned(t): return len(BANNED.findall(body(t)))
 def allm(s,va):
+    if os.environ.get('LEVERS')!='1':
+        n=banned(s); return [x for x in _allm(s,va) if banned(x[1])<=n]
+    return _allm(s,va)
+def _allm(s,va):
     out=[]
     for tag,f in (('',A0),('E',mutE.mutsE),('V',V0)):
         try: M=f(s,va)
