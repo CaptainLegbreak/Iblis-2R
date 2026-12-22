@@ -12,10 +12,12 @@ struct Level{char prefix[0x204];int coordCount;};
 struct Room{char prefix[0x60];Coord coord;char gap70[0x18];TileGrid*tiles;Level*level;char gap98[0x10];Info*logical;};
 struct Context{Room*room;Grid*index;Grid*types;Grid*walls;Grid*floor;Grid*temporary;int next;unsigned flags;};
 Info* sub_00000001402E64B0(Room*); // 0x00000001402E64B0
+// iblis: differs this unit uses the type it needs of it
 void sub_00000001402E6520(Info*,int); // 0x00000001402E6520
 // iblis: differs Info has the same flags0/count4/list58 as canonical List_1402E6520; same2inputs, no private body model.
 void sub_00000001402E6980(Room*,Grid*); // 0x00000001402E6980
-void sub_00000001402E62A0(Context*,int,int,int); // 0x00000001402E62A0
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) void sub_00000001402E62A0(Context*,int,int,int); // 0x00000001402E62A0
 void sub_00000001402E6B40(Room*,Info*); // 0x00000001402E6B40
 void sub_00000001402E6840(Room*); // 0x00000001402E6840
 void sub_0000000140301540(U64*,U64); // 0x0000000140301540
