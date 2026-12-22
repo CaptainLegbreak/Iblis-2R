@@ -4,5 +4,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:08:50Z",
   "reason": "D3D11 constant-buffer flush over the dirty-slot mask (two paths: Upload+VSSetConstantBuffers / UploadConstants+VSSetConstantBuffers1); not attempted, set aside for a longer pass"
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:16:32Z",
+  "reason": "Not tried: twins (609 B): walk runs of set bits in a 64-bit mask at +0x240 (bsf/bsr), clear 16-byte slots at +0x160+16*i, then per-slot work; GS frame 0x188."
  }
 ]
