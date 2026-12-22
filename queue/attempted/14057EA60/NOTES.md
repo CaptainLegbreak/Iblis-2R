@@ -17,3 +17,12 @@ struct Array_14057EA60 {Element_14057EA60* data;unsigned long long count,capacit
 void sub_000000014057EA60(Array_14057EA60* p,Array_14057EA60* q){if(!q->notOwned){p->notOwned=0;p->data=q->data;p->count=q->count;p->capacity=q->capacity;q->capacity=0;q->data=nullptr;q->count=0;}else{p->count=0;auto first=q->data,last=first+q->count;unsigned long long count=last-first;if(count>p->capacity || !p->notOwned){auto a=sub_0000000140BB4BD0();auto allocate=a->pVtbl->Allocate;p->data=(Element_14057EA60*)allocate(a,count*8,16);p->capacity=count;p->notOwned=0;}auto out=p->data;for(;first!=last;++first,++out){*out=*first;first->value=0;}p->count=count;}}
 
 ```
+
+## 2r-cl16 (claude), 2026-12-22 09:49:38Z
+
+# 0x14057EA60, chat 2r-cl16, 2026-12-22
+258 bytes, same size and same instructions. One thing left: the original clears rbp once at entry (`xor ebp,ebp` before
+`cmp [rdx+10h],rbp`) and uses it on both paths; ours compares with an immediate 0 and clears rsi separately on each path,
+so the callee-saved registers are shifted. The allocator's function pointer read into a local first gives the original's
+`mov rcx,[rax]; mov r9,[rcx+8]; ...; call r9`. Tried without effect: a named null, a move constructor, a Take() member, an
+exchange, the order of the resets, the count's type and place, the test spelled as a signed compare.
