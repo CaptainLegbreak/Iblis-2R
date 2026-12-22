@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EE45E0",
+ "target": "sub_0000000140EE45E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): State_140EE45E0::Reset, Ref_140EEA890::Ref_140EEA890, Ref_140EEA890::~Ref_140EEA890"
+ ],
+ "functions_verified": [
+  "0x0000000140EE45E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "3bc533e6b84803a4412c127af06e750c31e12bf78527d1e3ec1b72376f28adcb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:42:16",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 23:52:47",
+   "released": "2026-12-17 00:03:44",
+   "reason": "218/199B: compiler caches refs field pointer across vcall, extra saved RSI/nullpath pointer8; stdatomic/inc/fetch_sub and direct intrinsics same blocker, six grounded probes.",
+   "compiles": 6,
+   "distance": 1019,
+   "last_problem": "sub_0000000140EE45E0: ours is 218 bytes, the original is 199",
+   "best": true
+  }
+ ]
+}
