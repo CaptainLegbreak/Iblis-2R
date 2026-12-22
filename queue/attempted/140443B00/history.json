@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:38:28Z",
+  "released": "2026-12-22 21:49:41Z",
+  "reason": "register choice for the skill id (r14 for r15) and the cast id's default (r12 for r14), plus arguments 5 and 10 of 0x1403B6D00, which the link dropped (not in ltcg_dropped_args.json yet)",
+  "compiles": 5,
+  "distance": 1015,
+  "last_problem": "SKILLS_SrvDo018_DefensiveBuff: ours is 670 bytes, the original is 646",
+  "best": true
+ }
+]
