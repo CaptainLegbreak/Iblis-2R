@@ -42,6 +42,7 @@ struct FlagTableLock_0000000140F04EE0
         if ((*ppTable)->nThreads > 1)
             ReleaseSRWLockShared(&(*ppTable)->lock);
     }
+    long long aRest[1];                    // the size is inferred from the frame
 };
 
 // 0x0000000140F04EE0
