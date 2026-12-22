@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C12500",
+ "target": "Owner_140C12500::Queue",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Load_barrier, Text_140C12500::Text_140C12500, Text_140C12500::~Text_140C12500, Text_140C12500::Assign, Entry_140C12500::Entry_140C12500, Entry_140C12500::operator=, Entry_140C12500::~Entry_140C12500, Tagged_140C12500::operator==, Load, CompareExchange, Store, Node_140C12500::Value, Queue_140C12500::Link, Queue_140C12500::Push, std::I$03::?$_Atomic_storage::load, Owner_140C12500::IsClosed, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140C12500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b80059baca2623306ec8d4cb672dc3092fcd173120534d3a4120a3fb801239e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 16:44:22",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": []
+}
