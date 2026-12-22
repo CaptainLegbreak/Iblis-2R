@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:49:42Z",
+  "released": "2026-12-22 08:53:23Z",
+  "reason": "bytes EQUAL; blocked only by runtime name: compiler calls _setjmp/_setjmpex, image symbol is __intrinsic_setjmpex and consistency refuses the name. Tool change needed; see NOTES.md",
+  "compiles": 12,
+  "distance": 0,
+  "last_problem": "sub_0000000140BD7BA0: ours is 251 bytes, the original is 242",
+  "best": true
+ }
+]
