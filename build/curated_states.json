@@ -956,6 +956,178 @@
   "0x0000000141592B1C": {
    "state": "middleware",
    "reason": "Microsoft runtime by identity: 26 bytes equal to 2 functions of libucrt.lib (relocations masked), ??$uninitialize_environment_internal@D@@YAXAEAPEAPEAD@Z and its like; which one is not decided by the code alone"
+  },
+  "0x0000000141551480": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ?_Ffmt@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@AEBAPEADPEADDH@Z (libcpmt.lib:locale.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x0000000141564890": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ?do_hash@?$collate@G@std@@MEBAJPEBG0@Z (libcpmt.lib:wlocale.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x0000000141564950": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ?do_is@?$ctype@G@std@@MEBAPEBGPEBG0PEAF@Z (libcpmt.lib:ushcerr.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x000000014156E10C": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to at_quick_exit (libcmt.lib:utility.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x000000014156EFA4": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to __crt_debugger_hook (libcmt.lib:utility_desktop.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x000000014156F468": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to strchr (libvcruntime.lib:strchr.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x000000014156F6E4": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to strrchr (libvcruntime.lib:strrchr.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x000000014156FA50": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to __std_type_info_compare (libvcruntime.lib:std_type_info.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x000000014156FA78": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ??0_Interruption_exception@details@Concurrency@@QEAA@AEBV012@@Z (libcmt.lib:throw_bad_alloc.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x000000014156FAB4": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ??0_Interruption_exception@details@Concurrency@@QEAA@AEBV012@@Z (libcmt.lib:throw_bad_alloc.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x000000014156FFCC": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ??0__non_rtti_object@std@@AEAA@QEBDH@Z (libcmt.lib:throw_bad_alloc.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x000000014156FFE4": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ??0__non_rtti_object@std@@AEAA@QEBDH@Z (libcmt.lib:throw_bad_alloc.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x000000014156FFFC": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ??0__non_rtti_object@std@@AEAA@QEBDH@Z (libcmt.lib:throw_bad_alloc.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+  },
+  "0x0000000141570AD4": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ?setBuffer@TryBlockMap4@FH4@@QEAAXViterator@12@@Z (libvcruntime.lib:risctrnsctrl.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x00000001415710DC": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to wcschr (libvcruntime.lib:wcschr.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x0000000141571158": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to wcsrchr (libvcruntime.lib:wcsrchr.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x0000000141573EE4": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ??0TryBlockMap4@FH4@@QEAA@PEBUFuncInfo4@1@_K@Z (libvcruntime.lib:frame.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x00000001415743F8": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ?DecompHandler@HandlerMap4@FH4@@AEAAXXZ (libvcruntime.lib:frame.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x0000000141574CBC": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ?ReadEntry@UWMap4@FH4@@AEAAXPEAPEAE@Z (libvcruntime.lib:frame.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x0000000141577610": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ?force_decimal_point@__crt_stdio_output@@YAXPEADQEAU__crt_locale_pointers@@@Z (libucrt.lib:cprintf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x00000001415793D8": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ?type_case_Z@?$output_processor@DV?$console_output_adapter@D@__crt_stdio_output@@V?$standard_base@DV?$console_output_adapter@D@__crt_stdio_output@@@2@@__crt_stdio_output@@AEAA_NXZ (libucrt.lib:cprintf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x000000014157F14C": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ?length@?$format_string_parser@D@__crt_stdio_input@@QEBA_KXZ (libucrt.lib:cscanf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x000000014157F6EC": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ?scan_conversion_specifier@?$format_string_parser@D@__crt_stdio_input@@AEAA_NXZ (libucrt.lib:cscanf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x000000014157F938": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ?scan_optional_length_modifier@?$format_string_parser@D@__crt_stdio_input@@AEAAXXZ (libucrt.lib:cscanf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x00000001415801E4": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to strnlen (libucrt.lib:strnlen.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x0000000141580334": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to wcsnlen (libucrt.lib:strnlen.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x0000000141586320": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to modff (libucrt.lib:modff.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x0000000141589558": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ?is_root_unc_name@@YA_NQEB_W@Z (libucrt.lib:stat.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x0000000141598C48": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to _FDint (libcpmt.lib:xfdint.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x000000014159B3D0": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to __acrt_add_locale_ref (libucrt.lib:locale_refcounting.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x000000014159F9CC": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to _decomp (libucrt.lib:util.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x000000014159FB34": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to _sptype (libucrt.lib:util.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x00000001415A3800": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to __acrt_fenv_get_control (libucrt.lib:_fenvutils.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x00000001415A3A9C": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to __acrt_fenv_set_status (libucrt.lib:_fenvutils.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x00000001415A4E70": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ceil (libucrt.lib:ceil.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x00000001415A72F8": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to ceilf (libucrt.lib:ceilf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x00000001415A7FE8": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to floor (libucrt.lib:floor.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x00000001415A8098": {
+   "state": "middleware",
+   "reason": "Microsoft static library: byte-equal (relocations masked) to floorf (libucrt.lib:floorf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+  },
+  "0x0000000141434280": {
+   "state": "middleware",
+   "reason": "ICU (third-party): u_isdigit, a UTrie2 lookup on the table at 0x1416FA0B0, called from ICU code (lane 2, 2026-12-21; verifier confirmed)"
+  },
+  "0x00000001414344E0": {
+   "state": "middleware",
+   "reason": "ICU (third-party): Unicode property lookup through ICU's UTrie2 tables, beside u_isdigit 0x141434280; reached from ICU code (lane 2, 2026-12-21; verifier confirmed)"
+  },
+  "0x0000000141434710": {
+   "state": "middleware",
+   "reason": "ICU (third-party): Unicode property lookup through ICU's UTrie2 tables, beside u_isdigit 0x141434280; reached from ICU code (lane 2, 2026-12-21; verifier confirmed)"
+  },
+  "0x000000014002464A": {
+   "state": "middleware",
+   "reason": "libvpx (third-party): hand-written SSE2 assembly (rbp frame, all four register arguments spilled, xmm6/xmm7 saved by hand), not compiler output, in the libvpx range with 0x140002CB2 and 0x14001EA20 (lane 2, 2026-12-22)"
+  },
+  "0x0000000140024ADA": {
+   "state": "middleware",
+   "reason": "libvpx (third-party): hand-written SSE2 assembly (rbp frame, all four register arguments spilled, xmm6/xmm7 saved by hand), not compiler output, in the libvpx range with 0x140002CB2 and 0x14001EA20 (lane 2, 2026-12-22)"
   }
  }
 }

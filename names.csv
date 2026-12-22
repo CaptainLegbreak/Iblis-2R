@@ -119,13 +119,13 @@ address,name,source,evidence,module,file,note
 0x00000001400241DC,sub_00000001400241DC,placeholder,,,,
 0x00000001400244F0,sub_00000001400244F0,placeholder,,,,
 0x0000000140024591,sub_0000000140024591,placeholder,,,,
-0x000000014002464A,sub_000000014002464A,placeholder,,,,
+0x000000014002464A,sub_000000014002464A,placeholder,,,,"libvpx (third-party): hand-written SSE2 assembly (rbp frame, all four register arguments spilled, xmm6/xmm7 saved by hand), not compiler output, in the libvpx range with 0x140002CB2 and 0x14001EA20 (lane 2, 2026-12-22)"
 0x0000000140024728,sub_0000000140024728,placeholder,,,,
 0x00000001400247D1,sub_00000001400247D1,placeholder,,,,
 0x0000000140024892,sub_0000000140024892,placeholder,,,,
 0x0000000140024978,sub_0000000140024978,placeholder,,,,
 0x0000000140024A1D,sub_0000000140024A1D,placeholder,,,,
-0x0000000140024ADA,sub_0000000140024ADA,placeholder,,,,
+0x0000000140024ADA,sub_0000000140024ADA,placeholder,,,,"libvpx (third-party): hand-written SSE2 assembly (rbp frame, all four register arguments spilled, xmm6/xmm7 saved by hand), not compiler output, in the libvpx range with 0x140002CB2 and 0x14001EA20 (lane 2, 2026-12-22)"
 0x0000000140024BB8,sub_0000000140024BB8,placeholder,,,,
 0x0000000140024C65,sub_0000000140024C65,placeholder,,,,
 0x0000000140024D2A,sub_0000000140024D2A,placeholder,,,,
@@ -50538,11 +50538,11 @@ address,name,source,evidence,module,file,note
 0x00000001414340D0,sub_00000001414340D0,placeholder,,,,
 0x0000000141434100,sub_0000000141434100,placeholder,,,,
 0x00000001414341B0,sub_00000001414341B0,placeholder,,,,
-0x0000000141434280,sub_0000000141434280,placeholder,,,,
+0x0000000141434280,sub_0000000141434280,placeholder,,,,"ICU (third-party): u_isdigit, a UTrie2 lookup on the table at 0x1416FA0B0, called from ICU code (lane 2, 2026-12-21; verifier confirmed)"
 0x0000000141434360,sub_0000000141434360,placeholder,,,,
 0x0000000141434420,sub_0000000141434420,placeholder,,,,
-0x00000001414344E0,sub_00000001414344E0,placeholder,,,,
-0x0000000141434710,sub_0000000141434710,placeholder,,,,
+0x00000001414344E0,sub_00000001414344E0,placeholder,,,,"ICU (third-party): Unicode property lookup through ICU's UTrie2 tables, beside u_isdigit 0x141434280; reached from ICU code (lane 2, 2026-12-21; verifier confirmed)"
+0x0000000141434710,sub_0000000141434710,placeholder,,,,"ICU (third-party): Unicode property lookup through ICU's UTrie2 tables, beside u_isdigit 0x141434280; reached from ICU code (lane 2, 2026-12-21; verifier confirmed)"
 0x00000001414347E0,sub_00000001414347E0,placeholder,,,,
 0x00000001414349E0,sub_00000001414349E0,placeholder,,,,
 0x0000000141434B20,sub_0000000141434B20,placeholder,,,,
@@ -52913,7 +52913,7 @@ address,name,source,evidence,module,file,note
 0x0000000141551320,sub_0000000141551320,placeholder,,,,
 0x000000014155136C,sub_000000014155136C,placeholder,,,,
 0x00000001415513B8,std::G::GU?$char_traits::?$basic_string::_Construct_lv_contents,library,runtime-identity,MSVC runtime,,libcpmt.lib wlocale.obj
-0x0000000141551480,sub_0000000141551480,placeholder,,,,
+0x0000000141551480,sub_0000000141551480,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ?_Ffmt@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@AEBAPEADPEADDH@Z (libcpmt.lib:locale.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
 0x0000000141551514,sub_0000000141551514,placeholder,,,,"Microsoft runtime by identity: 1147 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Fput@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@GU?$c and its like; which one is not decided by the code alone"
 0x0000000141551990,sub_0000000141551990,placeholder,,,,"Microsoft runtime by identity: 1147 bytes equal to 2 functions of libcpmt.lib (relocations masked), ?_Fput@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@GU?$c and its like; which one is not decided by the code alone"
 0x0000000141551E0C,sub_0000000141551E0C,placeholder,,,,Microsoft runtime: owns the funclet GDU_Mbstatet::?$codecvt::?0??_Getcat::dtor$0 (libcpmt.lib ushcerr.obj)
@@ -53020,9 +53020,9 @@ address,name,source,evidence,module,file,note
 0x0000000141564638,sub_0000000141564638,placeholder,,,,"Microsoft runtime by identity: 274 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_year@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
 0x000000014156474C,sub_000000014156474C,placeholder,,,,"Microsoft runtime by identity: 274 bytes equal to 3 functions of libcpmt.lib (relocations masked), ?do_get_year@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterato and its like; which one is not decided by the code alone"
 0x0000000141564860,std::D::?$numpunct::do_grouping,library,runtime-identity,MSVC runtime,,libcpmt.lib special_math.obj
-0x0000000141564890,sub_0000000141564890,placeholder,,,,
+0x0000000141564890,sub_0000000141564890,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ?do_hash@?$collate@G@std@@MEBAJPEBG0@Z (libcpmt.lib:wlocale.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
 0x00000001415648A4,GDU_Mbstatet::?$codecvt::do_in,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
-0x0000000141564950,sub_0000000141564950,placeholder,,,,
+0x0000000141564950,sub_0000000141564950,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ?do_is@?$ctype@G@std@@MEBAPEBGPEBG0PEAF@Z (libcpmt.lib:ushcerr.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
 0x000000014156496C,std::G::?$ctype::do_is,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
 0x0000000141564990,GDU_Mbstatet::?$codecvt::do_length,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
 0x0000000141564A30,std::G::?$ctype::do_narrow,library,runtime-identity,MSVC runtime,,libcpmt.lib ushcerr.obj
@@ -53132,7 +53132,7 @@ address,name,source,evidence,module,file,note
 0x000000014156E080,__scrt_release_startup_lock,library,runtime-identity,MSVC runtime,,libcmt.lib utility.obj
 0x000000014156E0A4,__scrt_uninitialize_crt,library,runtime-identity,MSVC runtime,,libcmt.lib utility.obj
 0x000000014156E0D0,_onexit,library,runtime-identity,MSVC runtime,,libcmt.lib utility.obj
-0x000000014156E10C,sub_000000014156E10C,placeholder,,,,
+0x000000014156E10C,sub_000000014156E10C,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to at_quick_exit (libcmt.lib:utility.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
 0x000000014156E12C,atexit,library,runtime-identity,MSVC runtime,,libcmt.lib utility.obj
 0x000000014156E144,__scrt_initialize_thread_safe_statics,library,runtime-identity,MSVC runtime,,libcmt.lib thread_safe_statics.obj
 0x000000014156E214,__scrt_uninitialize_thread_safe_statics,library,runtime-identity,MSVC runtime,,libcmt.lib thread_safe_statics.obj
@@ -53168,7 +53168,7 @@ address,name,source,evidence,module,file,note
 0x000000014156ED74,sub_000000014156ED74,placeholder,,,,"Microsoft runtime by identity: 127 bytes equal to 2 functions of libcmt.lib (relocations masked), __GSHandlerCheck_EH and its like; which one is not decided by the code alone"
 0x000000014156EDF4,__isa_available_init,library,runtime-identity,MSVC runtime,,libcmt.lib cpu_disp.obj
 0x000000014156EF98,sub_000000014156EF98,placeholder,,,,
-0x000000014156EFA4,sub_000000014156EFA4,placeholder,,,,
+0x000000014156EFA4,sub_000000014156EFA4,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to __crt_debugger_hook (libcmt.lib:utility_desktop.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
 0x000000014156EFAC,__scrt_fastfail,library,runtime-identity,MSVC runtime,,libcmt.lib utility_desktop.obj
 0x000000014156F0F8,__scrt_get_show_window_mode,library,runtime-identity,MSVC runtime,,libcmt.lib utility_desktop.obj
 0x000000014156F134,sub_000000014156F134,placeholder,,,,
@@ -53187,20 +53187,20 @@ address,name,source,evidence,module,file,note
 0x000000014156F43C,sub_000000014156F43C,placeholder,,,,linker import thunk (jmp through an import slot)
 0x000000014156F444,sub_000000014156F444,placeholder,,,,
 0x000000014156F44C,sub_000000014156F44C,placeholder,,,,
-0x000000014156F468,sub_000000014156F468,placeholder,,,,
+0x000000014156F468,sub_000000014156F468,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to strchr (libvcruntime.lib:strchr.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
 0x000000014156F4E8,strstr,library,runtime-identity,MSVC runtime,,libvcruntime.lib strstr.obj
-0x000000014156F6E4,sub_000000014156F6E4,placeholder,,,,
+0x000000014156F6E4,sub_000000014156F6E4,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to strrchr (libvcruntime.lib:strrchr.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
 0x000000014156F810,sub_000000014156F810,placeholder,,,,
 0x000000014156F838,wcsstr,library,runtime-identity,MSVC runtime,,libvcruntime.lib wcsstr.obj
-0x000000014156FA50,sub_000000014156FA50,placeholder,,,,
-0x000000014156FA78,sub_000000014156FA78,placeholder,,,,
-0x000000014156FAB4,sub_000000014156FAB4,placeholder,,,,
+0x000000014156FA50,sub_000000014156FA50,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to __std_type_info_compare (libvcruntime.lib:std_type_info.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+0x000000014156FA78,sub_000000014156FA78,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ??0_Interruption_exception@details@Concurrency@@QEAA@AEBV012@@Z (libcmt.lib:throw_bad_alloc.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+0x000000014156FAB4,sub_000000014156FAB4,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ??0_Interruption_exception@details@Concurrency@@QEAA@AEBV012@@Z (libcmt.lib:throw_bad_alloc.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
 0x000000014156FAF0,FindMITargetTypeInstance,library,runtime-identity,MSVC runtime,,libvcruntime.lib rtti.obj
 0x000000014156FC78,FindSITargetTypeInstance,library,runtime-identity,MSVC runtime,,libvcruntime.lib rtti.obj
 0x000000014156FDB0,FindVITargetTypeInstance,library,runtime-identity,MSVC runtime,,libvcruntime.lib rtti.obj
-0x000000014156FFCC,sub_000000014156FFCC,placeholder,,,,
-0x000000014156FFE4,sub_000000014156FFE4,placeholder,,,,
-0x000000014156FFFC,sub_000000014156FFFC,placeholder,,,,
+0x000000014156FFCC,sub_000000014156FFCC,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ??0__non_rtti_object@std@@AEAA@QEBDH@Z (libcmt.lib:throw_bad_alloc.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+0x000000014156FFE4,sub_000000014156FFE4,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ??0__non_rtti_object@std@@AEAA@QEBDH@Z (libcmt.lib:throw_bad_alloc.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
+0x000000014156FFFC,sub_000000014156FFFC,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ??0__non_rtti_object@std@@AEAA@QEBDH@Z (libcmt.lib:throw_bad_alloc.obj), one of several identical copies, so library_identity.py left it open (verifier run of 0x141550000-0x141570000, 2026-12-21)"
 0x0000000141570014,__RTDynamicCast,library,runtime-identity,MSVC runtime,,libvcruntime.lib rtti.obj
 0x000000014157017C,__RTtypeid,library,runtime-identity,MSVC runtime,,libvcruntime.lib rtti.obj
 0x000000014157022C,sub_000000014157022C,placeholder,,,,Microsoft runtime: owns the funclet V__FrameHandler3::?0???$_CallSETranslator::filt$0 (libvcruntime.lib risctrnsctrl.obj)
@@ -53217,7 +53217,7 @@ address,name,source,evidence,module,file,note
 0x0000000141570748,__FrameHandler4::GetRangeOfTrysToCheck,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
 0x00000001415708B0,__FrameHandler3::UnwindNestedFrames,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
 0x00000001415709B4,__FrameHandler4::UnwindNestedFrames,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
-0x0000000141570AD4,sub_0000000141570AD4,placeholder,,,,
+0x0000000141570AD4,sub_0000000141570AD4,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ?setBuffer@TryBlockMap4@FH4@@QEAAXViterator@12@@Z (libvcruntime.lib:risctrnsctrl.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x0000000141570C94,_CreateFrameInfo,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
 0x0000000141570CD0,_FindAndUnlinkFrame,library,runtime-identity,MSVC runtime,,libvcruntime.lib risctrnsctrl.obj
 0x0000000141570D24,sub_0000000141570D24,placeholder,,,,
@@ -53235,8 +53235,8 @@ address,name,source,evidence,module,file,note
 0x00000001415710A8,sub_00000001415710A8,placeholder,,,,
 0x00000001415710BC,sub_00000001415710BC,placeholder,,,,
 0x00000001415710D0,sub_00000001415710D0,placeholder,,,,
-0x00000001415710DC,sub_00000001415710DC,placeholder,,,,
-0x0000000141571158,sub_0000000141571158,placeholder,,,,
+0x00000001415710DC,sub_00000001415710DC,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to wcschr (libvcruntime.lib:wcschr.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+0x0000000141571158,sub_0000000141571158,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to wcsrchr (libvcruntime.lib:wcsrchr.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x0000000141571220,sub_0000000141571220,placeholder,,,,
 0x0000000141571240,memset,library,runtime-identity,MSVC runtime,,libvcruntime.lib memset.obj
 0x00000001415713E0,memcmp,library,runtime-identity,MSVC runtime,,libvcruntime.lib memcmp.obj
@@ -53278,10 +53278,10 @@ address,name,source,evidence,module,file,note
 0x000000014157399C,__InternalCxxFrameHandler,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
 0x0000000141573BD4,__InternalCxxFrameHandler,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
 0x0000000141573E68,FH4::HandlerMap4::HandlerMap4,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
-0x0000000141573EE4,sub_0000000141573EE4,placeholder,,,,
+0x0000000141573EE4,sub_0000000141573EE4,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ??0TryBlockMap4@FH4@@QEAA@PEBUFuncInfo4@1@_K@Z (libvcruntime.lib:frame.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x0000000141573FBC,__FrameHandler3::CxxCallCatchBlock,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
 0x00000001415741A8,__FrameHandler4::CxxCallCatchBlock,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
-0x00000001415743F8,sub_00000001415743F8,placeholder,,,,
+0x00000001415743F8,sub_00000001415743F8,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ?DecompHandler@HandlerMap4@FH4@@AEAAXXZ (libvcruntime.lib:frame.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x0000000141574580,ExFilterRethrow,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
 0x0000000141574608,ExFilterRethrowFH4,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
 0x0000000141574638,__FrameHandler3::FrameUnwindToState,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
@@ -53289,7 +53289,7 @@ address,name,source,evidence,module,file,note
 0x0000000141574AAC,__FrameHandler3::GetHandlerSearchState,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
 0x0000000141574B44,IsInExceptionSpec,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
 0x0000000141574C34,Is_bad_exception_allowed,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
-0x0000000141574CBC,sub_0000000141574CBC,placeholder,,,,
+0x0000000141574CBC,sub_0000000141574CBC,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ?ReadEntry@UWMap4@FH4@@AEAAXPEAPEAE@Z (libvcruntime.lib:frame.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x0000000141574D5C,FH4::UWMap4::getStartStop,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
 0x0000000141574E2C,FH4::UWMap4::getStateFromIterators,library,runtime-identity,MSVC runtime,,libvcruntime.lib frame.obj
 0x0000000141574EF4,__vcrt_initialize_locks,library,runtime-identity,MSVC runtime,,libvcruntime.lib locks.obj
@@ -53347,7 +53347,7 @@ address,name,source,evidence,module,file,note
 0x0000000141577304,sub_0000000141577304,placeholder,,,,"Microsoft runtime by identity: 301 bytes equal to 2 functions of libucrt.lib (relocations masked), ??R<lambda_36eeb330e99a4f0bf8a7da86d0894cb9>@@QEBAHXZ and its like; which one is not decided by the code alone"
 0x0000000141577434,sub_0000000141577434,placeholder,,,,"Microsoft runtime by identity: 301 bytes equal to 2 functions of libucrt.lib (relocations masked), ??R<lambda_36eeb330e99a4f0bf8a7da86d0894cb9>@@QEBAHXZ and its like; which one is not decided by the code alone"
 0x0000000141577570,sub_0000000141577570,placeholder,,,,
-0x0000000141577610,sub_0000000141577610,placeholder,,,,
+0x0000000141577610,sub_0000000141577610,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ?force_decimal_point@__crt_stdio_output@@YAXPEADQEAU__crt_locale_pointers@@@Z (libucrt.lib:cprintf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x0000000141577688,__crt_stdio_output::D::DV?$string_output_adapter::?$output_processor::parse_int_from_format_string,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x000000014157772C,__crt_stdio_output::_W::_WV?$string_output_adapter::?$output_processor::parse_int_from_format_string,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x00000001415777D0,__crt_stdio_output::D::DV?$stream_output_adapter::?$output_processor::process,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
@@ -53367,7 +53367,7 @@ address,name,source,evidence,module,file,note
 0x0000000141578E30,__crt_stdio_output::D::DV?$string_output_adapter::?$output_processor::state_case_type,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x0000000141579098,__crt_stdio_output::_W::_WV?$string_output_adapter::?$output_processor::state_case_type,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x0000000141579370,sub_0000000141579370,placeholder,,,,
-0x00000001415793D8,sub_00000001415793D8,placeholder,,,,
+0x00000001415793D8,sub_00000001415793D8,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ?type_case_Z@?$output_processor@DV?$console_output_adapter@D@__crt_stdio_output@@V?$standard_base@DV?$console_output_adapter@D@__crt_stdio_output@@@2@@__crt_stdio_output@@AEAA_NXZ (libucrt.lib:cprintf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x000000014157944C,__crt_stdio_output::_W::_WV?$string_output_adapter::?$output_processor::type_case_Z,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x00000001415794C8,__crt_stdio_output::D::DV?$string_output_adapter::?$output_processor::type_case_a,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
 0x0000000141579684,__crt_stdio_output::_W::_WV?$string_output_adapter::?$output_processor::type_case_a,library,runtime-identity,MSVC runtime,,libucrt.lib output.obj
@@ -53422,7 +53422,7 @@ address,name,source,evidence,module,file,note
 0x000000014157CE18,__crt_strtox::convert_decimal_string_to_floating_type_common,library,runtime-identity,MSVC runtime,,libucrt.lib atof.obj
 0x000000014157EC68,__crt_strtox::convert_hexadecimal_string_to_floating_type_common,library,runtime-identity,MSVC runtime,,libucrt.lib atof.obj
 0x000000014157ED20,__crt_strtox::divide,library,runtime-identity,MSVC runtime,,libucrt.lib atof.obj
-0x000000014157F14C,sub_000000014157F14C,placeholder,,,,
+0x000000014157F14C,sub_000000014157F14C,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ?length@?$format_string_parser@D@__crt_stdio_input@@QEBA_KXZ (libucrt.lib:cscanf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x000000014157F1E8,__crt_stdio_input::D::DV?$string_input_adapter::?$input_processor::process,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
 0x000000014157F2DC,__crt_stdio_input::D::DV?$string_input_adapter::?$input_processor::process_conversion_specifier,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
 0x000000014157F3FC,__crt_stdio_input::D::DV?$string_input_adapter::?$input_processor::process_floating_point_specifier,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
@@ -53430,9 +53430,9 @@ address,name,source,evidence,module,file,note
 0x000000014157F524,__crt_stdio_input::D::DV?$string_input_adapter::?$input_processor::process_literal_character_tchar,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
 0x000000014157F5A8,__crt_stdio_input::D::DV?$string_input_adapter::?$input_processor::process_state,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
 0x000000014157F660,__crt_stdio_input::D::DV?$string_input_adapter::?$input_processor::process_string_specifier,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
-0x000000014157F6EC,sub_000000014157F6EC,placeholder,,,,
+0x000000014157F6EC,sub_000000014157F6EC,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ?scan_conversion_specifier@?$format_string_parser@D@__crt_stdio_input@@AEAA_NXZ (libucrt.lib:cscanf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x000000014157F890,__crt_stdio_input::D::?$format_string_parser::scan_optional_field_width,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
-0x000000014157F938,sub_000000014157F938,placeholder,,,,
+0x000000014157F938,sub_000000014157F938,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ?scan_optional_length_modifier@?$format_string_parser@D@__crt_stdio_input@@AEAAXXZ (libucrt.lib:cscanf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x000000014157FA70,__crt_stdio_input::D::?$format_string_parser::scan_scanset_range,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
 0x000000014157FC24,__crt_stdio_input::D::DV?$string_input_adapter::?$input_processor::write_character,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
 0x000000014157FCBC,__crt_stdio_input::D::DV?$string_input_adapter::?$input_processor::write_integer,library,runtime-identity,MSVC runtime,,libucrt.lib input.obj
@@ -53442,8 +53442,8 @@ address,name,source,evidence,module,file,note
 0x000000014157FF34,_strlwr_s_l_stat,library,runtime-identity,MSVC runtime,,libucrt.lib strlwr.obj
 0x0000000141580138,_strlwr,library,runtime-identity,MSVC runtime,,libucrt.lib strlwr.obj
 0x0000000141580198,_strlwr_s_l,library,runtime-identity,MSVC runtime,,libucrt.lib strlwr.obj
-0x00000001415801E4,sub_00000001415801E4,placeholder,,,,
-0x0000000141580334,sub_0000000141580334,placeholder,,,,
+0x00000001415801E4,sub_00000001415801E4,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to strnlen (libucrt.lib:strnlen.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+0x0000000141580334,sub_0000000141580334,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to wcsnlen (libucrt.lib:strnlen.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x000000014158050C,sub_000000014158050C,placeholder,,,,
 0x0000000141580544,lroundf,library,runtime-identity,MSVC runtime,,libucrt.lib lroundf.obj
 0x00000001415805A4,_tolower_l,library,runtime-identity,MSVC runtime,,libucrt.lib tolower_toupper.obj
@@ -53567,7 +53567,7 @@ address,name,source,evidence,module,file,note
 0x0000000141585EC8,common_control87,library,runtime-identity,MSVC runtime,,libucrt.lib ieee.obj
 0x0000000141586188,_fdlog,library,runtime-identity,MSVC runtime,,libucrt.lib log2f.obj
 0x0000000141586318,sub_0000000141586318,placeholder,,,,
-0x0000000141586320,sub_0000000141586320,placeholder,,,,
+0x0000000141586320,sub_0000000141586320,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to modff (libucrt.lib:modff.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x00000001415863C4,_mbstowcs_l_helper,library,runtime-identity,MSVC runtime,,libucrt.lib mbstowcs.obj
 0x00000001415865C4,_mbstowcs_s_l,library,runtime-identity,MSVC runtime,,libucrt.lib mbstowcs.obj
 0x00000001415866F8,sub_00000001415866F8,placeholder,,,,"Microsoft runtime by identity: 30 bytes equal to 4 functions of libucrt.lib (relocations masked), mbstowcs_s and its like; which one is not decided by the code alone"
@@ -53642,7 +53642,7 @@ address,name,source,evidence,module,file,note
 0x0000000141589320,convert_filetime_to_time_t,library,runtime-identity,MSVC runtime,,libucrt.lib stat.obj
 0x00000001415893B8,convert_to_stat_mode,library,runtime-identity,MSVC runtime,,libucrt.lib stat.obj
 0x00000001415894F4,get_drive_number_from_path,library,runtime-identity,MSVC runtime,,libucrt.lib stat.obj
-0x0000000141589558,sub_0000000141589558,placeholder,,,,
+0x0000000141589558,sub_0000000141589558,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ?is_root_unc_name@@YA_NQEB_W@Z (libucrt.lib:stat.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x00000001415895FC,is_usable_drive_or_unc_root,library,runtime-identity,MSVC runtime,,libucrt.lib stat.obj
 0x0000000141589708,_fstat64,library,runtime-identity,MSVC runtime,,libucrt.lib stat.obj
 0x00000001415897F0,_stat64,library,runtime-identity,MSVC runtime,,libucrt.lib stat.obj
@@ -53886,7 +53886,7 @@ address,name,source,evidence,module,file,note
 0x0000000141598B78,ungetc,library,runtime-identity,MSVC runtime,,libucrt.lib ungetc.obj
 0x0000000141598BD0,fegetround,library,runtime-identity,MSVC runtime,,libucrt.lib fegetround.obj
 0x0000000141598BE4,sub_0000000141598BE4,placeholder,,,,
-0x0000000141598C48,sub_0000000141598C48,placeholder,,,,
+0x0000000141598C48,sub_0000000141598C48,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to _FDint (libcpmt.lib:xfdint.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x0000000141598D20,sub_0000000141598D20,placeholder,,,,
 0x0000000141598D6C,_fperrraise,library,runtime-identity,MSVC runtime,,libucrt.lib _test.obj
 0x0000000141598E20,__acrt_LCMapStringA_stat,library,runtime-identity,MSVC runtime,,libucrt.lib lcmapstringa.obj
@@ -53920,7 +53920,7 @@ address,name,source,evidence,module,file,note
 0x000000014159B1A4,sub_000000014159B1A4,placeholder,,,,
 0x000000014159B1E4,__acrt_GetStringTypeA,library,runtime-identity,MSVC runtime,,libucrt.lib getstringtypea.obj
 0x000000014159B374,sub_000000014159B374,placeholder,,,,
-0x000000014159B3D0,sub_000000014159B3D0,placeholder,,,,
+0x000000014159B3D0,sub_000000014159B3D0,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to __acrt_add_locale_ref (libucrt.lib:locale_refcounting.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x000000014159B45C,__acrt_free_locale,library,runtime-identity,MSVC runtime,,libucrt.lib locale_refcounting.obj
 0x000000014159B5FC,__acrt_locale_free_lc_time_if_unreferenced,library,runtime-identity,MSVC runtime,,libucrt.lib locale_refcounting.obj
 0x000000014159B634,sub_000000014159B634,placeholder,,,,
@@ -54002,9 +54002,9 @@ address,name,source,evidence,module,file,note
 0x000000014159F89C,_raise_excf,library,runtime-identity,MSVC runtime,,libucrt.lib fpexcept.obj
 0x000000014159F8C8,_set_errno_from_matherr,library,runtime-identity,MSVC runtime,,libucrt.lib fpexcept.obj
 0x000000014159F8F8,_umatherr,library,runtime-identity,MSVC runtime,,libucrt.lib fpexcept.obj
-0x000000014159F9CC,sub_000000014159F9CC,placeholder,,,,
+0x000000014159F9CC,sub_000000014159F9CC,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to _decomp (libucrt.lib:util.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x000000014159FAFC,sub_000000014159FAFC,placeholder,,,,
-0x000000014159FB34,sub_000000014159FB34,placeholder,,,,
+0x000000014159FB34,sub_000000014159FB34,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to _sptype (libucrt.lib:util.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x000000014159FBA8,_clrfp,library,runtime-identity,MSVC runtime,,libucrt.lib fpctrl.obj
 0x000000014159FBC8,_ctrlfp,library,runtime-identity,MSVC runtime,,libucrt.lib fpctrl.obj
 0x000000014159FC44,_set_statfp,library,runtime-identity,MSVC runtime,,libucrt.lib fpctrl.obj
@@ -54065,11 +54065,11 @@ address,name,source,evidence,module,file,note
 0x00000001415A35E4,__acrt_DownlevelLCIDToLocaleName,library,runtime-identity,MSVC runtime,,libucrt.lib lcidtoname_downlevel.obj
 0x00000001415A36D8,__acrt_DownlevelLocaleNameToLCID,library,runtime-identity,MSVC runtime,,libucrt.lib lcidtoname_downlevel.obj
 0x00000001415A3788,__acrt_stdio_allocate_buffer_nolock,library,runtime-identity,MSVC runtime,,libucrt.lib _getbuf.obj
-0x00000001415A3800,sub_00000001415A3800,placeholder,,,,
+0x00000001415A3800,sub_00000001415A3800,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to __acrt_fenv_get_control (libucrt.lib:_fenvutils.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x00000001415A38F4,sub_00000001415A38F4,placeholder,,,,
 0x00000001415A3900,sub_00000001415A3900,placeholder,,,,
 0x00000001415A3954,__acrt_fenv_set_control,library,runtime-identity,MSVC runtime,,libucrt.lib _fenvutils.obj
-0x00000001415A3A9C,sub_00000001415A3A9C,placeholder,,,,
+0x00000001415A3A9C,sub_00000001415A3A9C,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to __acrt_fenv_set_status (libucrt.lib:_fenvutils.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x00000001415A3B20,fegetexceptflag,library,runtime-identity,MSVC runtime,,libucrt.lib fegetexceptflag.obj
 0x00000001415A3B64,fesetexceptflag,library,runtime-identity,MSVC runtime,,libucrt.lib fesetexceptflag.obj
 0x00000001415A3BD4,_fdnorm,library,runtime-identity,MSVC runtime,,libucrt.lib _norm.obj
@@ -54099,7 +54099,7 @@ address,name,source,evidence,module,file,note
 0x00000001415A4DB4,fegetenv,library,runtime-identity,MSVC runtime,,libucrt.lib fegetenv.obj
 0x00000001415A4DD4,fesetenv,library,runtime-identity,MSVC runtime,,libucrt.lib fesetenv.obj
 0x00000001415A4E20,feholdexcept,library,runtime-identity,MSVC runtime,,libucrt.lib feholdexcept.obj
-0x00000001415A4E70,sub_00000001415A4E70,placeholder,,,,
+0x00000001415A4E70,sub_00000001415A4E70,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ceil (libucrt.lib:ceil.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x00000001415A4F40,log10,library,runtime-identity,MSVC runtime,,libucrt.lib log10.obj
 0x00000001415A54EC,fetestexcept,library,runtime-identity,MSVC runtime,,libucrt.lib fetestexcept.obj
 0x00000001415A5510,_log10_special,library,runtime-identity,MSVC runtime,,libucrt.lib log_special.obj
@@ -54159,13 +54159,13 @@ address,name,source,evidence,module,file,note
 0x00000001415A680C,atan,library,runtime-identity,MSVC runtime,,libucrt.lib atan.obj
 0x00000001415A6A24,atan2,library,runtime-identity,MSVC runtime,,libucrt.lib atan2.obj
 0x00000001415A710C,atanf,library,runtime-identity,MSVC runtime,,libucrt.lib atanf.obj
-0x00000001415A72F8,sub_00000001415A72F8,placeholder,,,,
+0x00000001415A72F8,sub_00000001415A72F8,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to ceilf (libucrt.lib:ceilf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x00000001415A7380,sub_00000001415A7380,placeholder,,,,
 0x00000001415A73C0,cos,library,runtime-identity,MSVC runtime,,libucrt.lib cos.obj
 0x00000001415A7940,exp,library,runtime-identity,MSVC runtime,,libucrt.lib exp.obj
 0x00000001415A7D40,expf,library,runtime-identity,MSVC runtime,,libucrt.lib expf.obj
-0x00000001415A7FE8,sub_00000001415A7FE8,placeholder,,,,
-0x00000001415A8098,sub_00000001415A8098,placeholder,,,,
+0x00000001415A7FE8,sub_00000001415A7FE8,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to floor (libucrt.lib:floor.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
+0x00000001415A8098,sub_00000001415A8098,placeholder,,,,"Microsoft static library: byte-equal (relocations masked) to floorf (libucrt.lib:floorf.obj), a body that occurs more than once in the image, so library_identity.py left it open (lane 2 survey, 2026-12-21; verifier confirmed)"
 0x00000001415A8120,sub_00000001415A8120,placeholder,,,,
 0x00000001415A83F4,fmodf,library,runtime-identity,MSVC runtime,,libucrt.lib fmodf.obj
 0x00000001415A8640,log,library,runtime-identity,MSVC runtime,,libucrt.lib log.obj
