@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014142C2C0",
+ "target": "Object_14142C2C0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::io::?A0xe4a380f8::ReadVarint32FromArray, Object_14142C2C0::has_field1, Object_14142C2C0::field1, Object_14142C2C0::has_field2, Object_14142C2C0::field2, Object_14142C2C0::has_field3, Object_14142C2C0::field3, Object_14142C2C0::has_field4, Object_14142C2C0::field4, Object_14142C2C0::has_field5, Object_14142C2C0::field5, Object_14142C2C0::has_field6, Object_14142C2C0::field6, Object_14142C2C0::has_field7, Object_14142C2C0::field7, Object_14142C2C0::has_field8, Object_14142C2C0::field8, Object_14142C2C0::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x000000014142C2C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a5df6aa643248c5716d314aaa98764f8054aaeb00a34b2e53d9d65efdabf530c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:40:29",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": []
+}
