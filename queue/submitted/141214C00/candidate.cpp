@@ -39,7 +39,7 @@ struct SubMessage_141214C00
 {
     virtual void* Delete(unsigned int nFlags);
 };
-extern void* g_0000000141E0FEF8;   // 0x0000000141E0FEF8
+extern void* default_instance_;   // 0x0000000141E0FEF8
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // The base message: its destructor leaves the base vtable.
@@ -72,7 +72,7 @@ struct Message_141214C00 : Base_141214C00
         }
         else
             pVtbl = g_00000001417DEC38;
-        if ((void*)this != (void*)g_0000000141E0FEF8)
+        if ((void*)this != (void*)default_instance_)
         {
             if (p18)
                 p18->Delete(1);
