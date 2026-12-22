@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C10840",
+ "target": "sub_0000000140C10840",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Localize_140C10840, LocalString_140C10840::LocalString_140C10840, LocalString_140C10840::~LocalString_140C10840, String_000000014005D060::String_000000014005D060, String_000000014005D060::~String_000000014005D060, ChatMessage_140C10840::ChatMessage_140C10840, ChatMessage_140C10840::~ChatMessage_140C10840"
+ ],
+ "functions_verified": [
+  "0x0000000140C10840"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0d8bbb081118d27cd3beb9adbe20bc63ba532d334eb2424f9ace43e2a94a75b1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 13:26:17",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": []
+}
