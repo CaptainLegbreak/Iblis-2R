@@ -1,14 +1,9 @@
-struct PlayerFlags_140993E50
-{
-    unsigned int nLow : 5;
-    bool bFirst : 1;                // bit 5
-    bool bSecond : 1;               // bit 6
-};
-
 struct Player_140993E50
 {
+    bool HasFlag(int nBit) const { return (nFlags >> nBit) & 1; }
+
     char gap0000[0x1AF0];
-    PlayerFlags_140993E50 tFlags;   // 0x1AF0
+    unsigned int nFlags;            // 0x1AF0
     char gap1AF4[0x14];
     bool bActive;                   // 0x1B08
 };
@@ -57,15 +52,15 @@ struct Condition_140993E50
 
     // The level the player's flags give: the base for both flags, one more for 0x20 alone, two more for 0x40 alone,
     // kept within the range; 0 with neither flag.
-    int GetLevel(PlayerFlags_140993E50 tFlags) const
+    int GetLevel(const Player_140993E50* pPlayer) const
     {
         const Range_140993E50* pLevels = pRange;
         int nLevel;
-        if (tFlags.bFirst && tFlags.bSecond)
+        if ((pPlayer->nFlags & 0x60) == 0x60)
             nLevel = pLevels->nBase;
-        else if (tFlags.bFirst)
+        else if (pPlayer->HasFlag(5))
             nLevel = pLevels->nBase + 1;
-        else if (tFlags.bSecond)
+        else if (pPlayer->HasFlag(6))
             nLevel = pLevels->nBase + 2;
         else
             return 0;
@@ -86,7 +81,5 @@ bool Condition_140993E50::sub_0000000140993E50(void* pUnused, Context_140993E50*
         return false;
     if (pUnit->nState > 2 || pUnit->nMode - 6 <= 1 || pUnit->nStage > 1)
         return false;
-    if (nWanted != GetLevel(pHolder->pPlayer->tFlags))
-        return false;
-    return true;
+    return GetLevel(pHolder->pPlayer) == nWanted;
 }
