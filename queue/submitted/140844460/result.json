@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140844460",
+ "target": "sub_0000000140844460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_000000014005D060::~String_000000014005D060, String_140069D50::String_140069D50, String_140069D50::~String_140069D50, ??_GString_140069D50@@QEAAPEAXI@Z, Text_140844460::Text_140844460, Text_140844460::~Text_140844460, JsonValue::IsObject, JsonValue::IsArray, JsonValue::IsString, JsonValue::GetString, JsonValue::Begin, JsonIterator::JsonIterator, JsonIterator::JsonIterator, JsonIterator::Base, JsonIterator::operator->, JsonIterator::operator==, JsonIterator::operator!=, Members, MemberEnd, FindMember, operator new, Scratch_140844460::Scratch_140844460, Scratch_140844460::~Scratch_140844460, GetText, Assign, ReadText, ToLower"
+ ],
+ "functions_verified": [
+  "0x0000000140844460",
+  "0x0000000140BC5FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fd0c7f817f5dce67c100a3a25ab499099da2834bf2e3720d72373abc656bee44",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:25:47",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-l11q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:49:44Z",
+   "released": "2026-12-22 13:07:10Z",
+   "reason": "everything equal but registers: ours gives the path parameter rsi, the original r15 (and rsi, r14 to the string constants). Source is the matched sibling 0x140845700 with the list call changed; about 9,000 variants and forms of the loop, the compare and the text helper tried",
+   "compiles": 3,
+   "distance": 1016,
+   "last_problem": "sub_0000000140844460+0x18: __security_cookie is marked 0x14198b178 but the original uses 0x154f13f81. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+   "best": true
+  },
+  {
+   "chat": "2r-l11q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 16:47:16Z",
+   "released": "2026-12-22 17:17:51Z",
+   "reason": "register choice only: the path parameter gets rsi where the original has r15",
+   "compiles": 6,
+   "distance": 1016,
+   "last_problem": "sub_0000000140844460+0x18: __security_cookie is marked 0x14198b178 but the original uses 0x154f13f81. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+  }
+ ]
+}

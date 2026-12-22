@@ -1,6 +1,7 @@
-// iblis: std:c++17
 #include <string.h>
 
+// A value in a register of its own.
+template<class T> struct Walk { T v; };
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -36,8 +37,8 @@ struct String_000000014005D060
     {
         if (!(nCapacity & 0x8000000000000000ull))
         {
-            char* pOld = pData;
-            sub_0000000140BB4BD0()->Free(pOld);
+            Walk<char*> pOld = { pData };
+            sub_0000000140BB4BD0()->Free(pOld.v);
         }
     }
 };
@@ -62,8 +63,8 @@ struct String_140069D50
     {
         if (!(nCapacity & 0x8000000000000000ull))
         {
-            char* pOld = pData;
-            sub_0000000140BB4BD0()->Free(pOld);
+            Walk<char*> pOld = { pData };
+            sub_0000000140BB4BD0()->Free(pOld.v);
         }
     }
 };
@@ -196,7 +197,7 @@ __forceinline bool ReadText(const JsonValue* pObject, const char* szName, String
 // Compares two strings without regard to the case of A to Z.
 __forceinline char ToLower(int c)
 {
-    if (c >= 'A' && c - 'A' <= 'Z' - 'A') { return static_cast<char>(c + 32); } else { return static_cast<char>(c); }
+    return c >= 'A' && c - 'A' <= 'Z' - 'A' ? static_cast<char>(c + 32) : static_cast<char>(c);
 }
 // 0x0000000140BC5FB0
 static __declspec(noinline) int sub_0000000140BC5FB0(const char* szFirst, const char* szSecond)
@@ -232,20 +233,20 @@ void sub_0000000140844460(const char* szPath, void* pUnused, const JsonRef_14084
     const JsonIterator it(FindMember(tJson.pValue, "models"));
     if (it != JsonIterator(Members(tJson.pValue) + tJson.pValue->nCount) && it->value.IsArray())
     {
-        const JsonValue* p = it->value.Begin();
-        const JsonValue* pEnd = p + it->value.nCount;
-        for (; p != pEnd; ++p)
+        Walk<const JsonValue*> p = { it->value.Begin() };
+        const JsonValue* pEnd = p.v + it->value.nCount;
+        for (; p.v != pEnd; ++p.v)
         {
-            
-            String_140069D50 tPath;
-            if (!ReadText(p, "path", &tPath))
+            if (!p.v->IsObject())
                 continue;
-            if (!IsSame(Text_140844460(szPath).pData, tPath.pData))
+            String_140069D50 tPath;
+            if (!ReadText(p.v, "path", &tPath))
+                continue;
+            const Walk<int> nOrder = { sub_0000000140BC5FB0(Text_140844460(szPath).pData, tPath.pData) };
+            if (nOrder.v)
             {
                 pModels->Add(tPath.pData);
             }
-if (!p->IsObject())
-                continue;
         }
     }
 }
