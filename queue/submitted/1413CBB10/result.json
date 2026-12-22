@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413CBB10",
+ "target": "sub_00000001413CBB10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtoString_1413B9650::Clear, HasBit, RepeatedString_ProtoMerge::Clear, RepeatedMessage_ProtoMerge::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001413CBB10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f9e90026e8d07e4afd262e2a71893d45652911e708b2885c70857b0042b2d7ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:33:09",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
