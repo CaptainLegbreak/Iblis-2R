@@ -48,8 +48,13 @@ struct IdArray_140F50D30
             pDest = pData;
         }
         nSize = nCount;
-        for (unsigned int i = 0; i < nCount; ++i)
+        int i = 0;
+        while (i < nCount)
+        {
             new (&pDest[i]) Id_140F50D30(pSource[i]);
+            ++i;
+            if (!(i < nCount)) return;
+        }
     }
 };
 
@@ -63,8 +68,8 @@ struct ValueArray_140F50D30
     {
         if (&tOther == this)
             return;
-        unsigned int* pDest = pData;
         const unsigned int* pSource = tOther.pData;
+        unsigned int* pDest = pData;
         unsigned int nCount = tOther.nSize;
         if (pSource == pDest)
             return;
@@ -91,15 +96,21 @@ struct Object_140F50D30
     ValueArray_140F50D30 tValues;   // 0x68
 };
 
+struct Guard_140F50D30
+{
+    CRITICAL_SECTION* pLock;
+
+    __forceinline explicit Guard_140F50D30(CRITICAL_SECTION* p) : pLock(p) { EnterCriticalSection(pLock); }
+    __forceinline ~Guard_140F50D30() { LeaveCriticalSection(pLock); }
+};
+
 // Copies the three arrays of pSource into pDest with both objects locked.
 // 0x0000000140F50D30
 void sub_0000000140F50D30(Object_140F50D30* pSource, Object_140F50D30* pDest)
 {
-    EnterCriticalSection(&pDest->tLock);
-    EnterCriticalSection(&pSource->tLock);
+    Guard_140F50D30 tGuardDest(&pDest->tLock);
+    Guard_140F50D30 tGuardSource(&pSource->tLock);
     sub_0000000140F50E70(&pDest->tBuffer, &pSource->tBuffer);
     pDest->tIds.Assign(pSource->tIds);
     pDest->tValues.Assign(pSource->tValues);
-    LeaveCriticalSection(&pSource->tLock);
-    LeaveCriticalSection(&pDest->tLock);
 }
