@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 06:19:27Z",
+  "reason": "pool acquire with an unused saved rbx (see 0x140EDF040); left for owner tooling"
+ }
+]
