@@ -1,0 +1,68 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140131390",
+ "target": "sub_0000000140131390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTarget_140131390, GetRecord"
+ ],
+ "functions_verified": [
+  "0x00000001400DD730",
+  "0x0000000140131390"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001400DD730"
+  },
+  {
+   "at": "+0x10f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b655fbbdf92929607f6af2dad071e372cbcf9c416823daa83940782b6065b719",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:23:28",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:16:16Z",
+   "released": "2026-12-22 07:21:37Z",
+   "reason": "295 vs 294: assert halt loads no message register; everything else matches; notes in NOTES.md",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_0000000140131390: ours is 295 bytes, the original is 294",
+   "best": true
+  },
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:30:47Z",
+   "released": "2026-12-22 07:31:41Z",
+   "reason": "3 bytes: movsx into eax instead of ecx for the sound id; notes in NOTES.md",
+   "compiles": 33,
+   "distance": 1001,
+   "last_problem": "sub_0000000140131390: ours is 301 bytes, the original is 294"
+  }
+ ]
+}
