@@ -2343,3 +2343,24 @@ one expression does not. (0x1410C1AD0 and seven siblings.)
   `mov eax,[x+8]; movsd xmm0,[x]` are a struct of three floats.
 - **A callee-saved register saved and never used around the destruction of a node** (0x1414E3410): a pointer to the node's first member taken before
   the shared pointer behind it is released.
+
+## A saved register nobody uses is an inlined member's `this` (2r-cl12, 2026-12-22)
+
+When the original saves and restores rbx (or rsi, rdi, rbp, r12-r15) and never touches it in between, a member function or
+constructor of a **member at a non-zero offset** was inlined, and a call sits inside it. Its `this` (outer + offset) lives
+across the call and gets the register; afterwards the compiler folds `[this + n]` into `[outer + offset + n]` and only the
+save is left. A flat struct with every field in the outer object never gives this. So group the fields that are touched
+around the call into the sub-object they belong to, and put that code in its own inline method, constructor or destructor:
+
+- Clear/Reset of a record: `tValue.Clear()` for the fields 0x08..0x58, then the outer fields (0x14104EE30, 0x1410C4CD0).
+- A constructor whose member has its own constructor: `Lock() : pSystem(p) {}` with a `Section` member at +8 that calls
+  InitializeCriticalSectionAndSpinCount and clears the slots kept with it (0x1407EBD50).
+- A destructor: the sub-object's destructor holds two or more of the calls (0x1410FA9C0).
+- A callable's constructor, move and copy: interface with pure slots, an abstract `Holder` with the `Bound` captures (its vtable is
+  the interface's, which is why the interface vtable is stored first), and `Impl : Holder`. `Bound` is a real struct with
+  copy/move constructors for its members, so its implicit constructor has `this` = object + 8 (0x14016FD30; also right for
+  0x140C9FE60 and 0x140C9FEC0 but for one register).
+- A pool guarded by a lock: a scoped lock that keeps a pointer to the lock member (`pLock->Enter()` / `pLock->Leave()`).
+
+`python3 contrib/deadsaves.py [max size] [--tried|--new]` lists the open functions with such a save (about a thousand; a quarter were
+given back as "register choice" or "unused rbx").
