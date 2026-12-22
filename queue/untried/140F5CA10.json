@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:49:39Z",
   "reason": "Colour convert (mode 1/2 via F08D70(0, g_141F64F2C, &in, false/true) keeping alpha; else copy) with a /GS temp. The image keeps alpha in xmm3 across the call to F08D70 (LTCG register info: the callee leaves xmm3 alone), which needs F08D70's verified body for the IPRA trick; it is still open. Sibling"
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 07:18:52Z",
+  "reason": "Looked, not tried: colour conversion by mode: 1 or 2 run 0x140F08D70 with tmp, 0, g_141F64F2C, in and an alpha flag for rgb and copy alpha; otherwise a plain copy. The original keeps in->a in xmm3 across the call because LTCG knows the callee leaves xmm3 alone, which a unit compile cannot reproduce "
  }
 ]
