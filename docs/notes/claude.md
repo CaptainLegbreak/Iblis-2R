@@ -436,58 +436,22 @@ Checked: every submission in the full history, the other branches, and the best 
 - **A rejection can be only a name.** Of the 12 submissions rejected and not resubmitted, 7 targets still had equal bytes; most were rejected
   because another chat's declaration got verified first. When a function comes back "could not reproduce the submission", run
   its old source (`git show <commit>^:queue/submitted/<VA>/candidate.cpp`) before writing a new one.
-- **Equal, waiting for the owner's review of a dropped argument 0** (function: callee): 0x1400FFA10: 0x1407C5730;
-  0x1406D3D60: 0x140661910 and 0x14067ACF0; 0x1407E7620: 0x1407E7BC0; 0x140CBBC90 and 0x140CBBD80: 0x140CBBAD0;
-  0x140CD0300: 0x140CCF080; 0x1408D9220: 0x1408DC7E0 and 0x1408DCC00; 0x141501EA0: 0x141501DD0.
-- **Equal, blocked by a runtime name only**: 0x1409DA9E0, 0x140BC72B0, 0x140BD7BA0. The compiler calls `_setjmpex`,
-  build/library_functions.json names 0x1415AAA30 `__intrinsic_setjmpex`; tools/consistency.py should accept both names.
+- **Reviewed and added to build/ltcg_dropped_args.json** (2026-12-22, on the owner's word): 23 callees, among them the nine this list
+  named. The test for each: every path of every caller and callee decoded; no address-taken use; the callee, and whatever it passes the register
+  on to, never reads it before writing it, and it does read a later argument; what the register holds at each call is left over from
+  other work. Not added: 0x1400D4F90, some call sites could not be decoded; 0x140151020 and 0x140090F10, the callee stores the argument.
+- **setjmp**: tools/consistency.py now accepts `_setjmp` and `_setjmpex` for 0x1415AAA30 (`__intrinsic_setjmpex`).
 
-- 2026-12-22 (chat 2r-m19c), for build/ltcg_dropped_args.json: 0x14055CB90, argument 0 (rcx): the callee calls 0x1406DB100, which reads no argument and overwrites rcx, then loads
-  rcx itself; its call in 0x140559CD0 leaves rcx as the lock cmpxchg scratch value. That entry alone makes 0x140559CD0 EQUAL (source in queue/attempted).
+## Vectors of real elements (2r-c104, 2026-12-22)
 
-- 2026-12-22 (chat 2r-m19c), for build/ltcg_dropped_args.json: 0x14056D640, argument 1 (edx): the callee stores it to its home slot and overwrites the slot before any
-  read; 0 of its 4 call sites set it. That one entry makes 0x1405B10E0, 0x1405B12D0, 0x1405B14C0 and 0x1405B16C0 EQUAL (checked locally, sources in queue/attempted).
-
-- 2026-12-22 (chat 2r-m2zg), for build/ltcg_dropped_args.json: 0x14083E220, argument 2 (r8), the first component of an EnTT view functor: the callee
-  writes r8 before any read and none of its 3 call sites sets it. That one entry makes 0x14083E9F0 and 0x14083ED70 EQUAL (checked locally, sources in
-  queue/attempted). 0x14083EBB0 is left with the order of `mov edx` and `mov rcx` before the call (its NOTES.md says EQUAL by mistake).
-
-- 2026-12-22 (chat 2r-9ydx), for build/ltcg_dropped_args.json: 0x140183930, argument 1 (rdx): the callee only parks it in its home slot; 0 of its 10 call sites set it
-  (its sibling 0x140183680 has the same entry). That one entry makes 0x1401E6050 EQUAL (source in queue/attempted).
-- 2026-12-22 (chat 2r-9ydx): `mov r9b, 1` against `xor r9d, r9d` for one bool argument means the condition stands directly in the call
-  (`f(a, (n & 0x8000) || b)`), not in a named bool (0x1401E6050).
-- 2026-12-22 (chat 2r-fr7q), for build/ltcg_dropped_args.json: 0x14037EBD0, argument 0 (rcx, the game): the callee never reads rcx (its first use
-  of rcx is `mov ecx,[rbx]`), and 0x140416680 calls it a second time with rcx left over from the first call. That entry makes 0x140416680 EQUAL
-  (source passes nullptr; best source released with it). Same chat, earlier asks still open: 0x140D121D0 argument 1 (makes 0x140D12000 EQUAL)
-  and 0x140528700 argument 2 (unblocks 0x141062680), numbered as match.py reported them.
-
-## 2026-12-22 — for the owner: the TLS order rule one instruction short (2r-m2zg)
-`tools/tlssched.py` reorders a run only when it holds the `gs:[58h]` read or the read of the epoch. In 0x140650700 the two swapped
-instructions stand between those: `mov ecx, <offset of _Init_thread_epoch>` and `mov rbx, rdx`. If a run may also hold the load of the
-epoch's offset (the field with the SECREL relocation to `_Init_thread_epoch`), the function is equal: work/140650700/candidate.cpp.
-All other conditions of the tool hold for it. 0x140650910 has the same start.
-
-## 0x14131FBD0 (held by 2r-pty9) has a source that compares EQUAL (2r-m19c, 2026-12-22)
-
-2r-m19c wrote it by mistake while the claim was 2r-pty9's, and did not submit it. The recipe, starting from
-`queue/submitted/1413208D0/candidate.cpp` (its twin with the value fixed at 0): a real `unsigned long long value` parameter
-passed to `sub_0000000141321910` and to the block's constructor (0x141326150), vtable 0x1417F77F8, then in the function
-`unsigned long long k_value = value;` first, and the block pointer kept in the parameter's slot:
-`Block*& pBlock = *(Block**)&value; pBlock = !pMemory ? nullptr : new (pMemory) Block(tName, tHelp, k_value, nFlags);`
-
-## 2026-12-22 — a constant loaded one block too early (2r-9ydx)
-0x140578290 swaps two records and ends in two reference releases that share one `mov ebx, -1`. Ours loaded it before the first
-`test`, the original inside the `if`. About 3000 spellings of the releases changed nothing. Moving the three move statements into an
-inline `Swap(tFirst, tSecond)` that the function calls did it: one more level of inlining, and the second null check is threaded
-before the constant is placed. Try that when a shared constant sits in the wrong block.
-
-## 2026-12-22 — for the owner: dropped argument 0 of 0x1414E3740 (2r-9ydx)
-The call in 0x1414E3200 never sets rcx, and 0x1414E3740 doesn't read it. See work/1414E3200/NOTES.md (four more lines are open there).
-- 2026-12-22 (chat 2r-8osc), for build/ltcg_dropped_args.json:
-  - 0x1402CDA70, arguments 10 and 11 (stack, stored at [rsp+0x50] and [rsp+0x58] by a caller): 0 of its 13 direct call sites
-    store them, no address-taken uses or tail calls, the callee never touches either slot, and every caller's frame has room for 12 arguments
-    (0x60 of outgoing area where 10 arguments need 0x50). That entry makes 0x1402CDEE0, 0x1402CDFE0 and 0x1402CEDB0 EQUAL (checked locally with the
-    entry added in memory; their two older attempts stopped at exactly this frame). 0x1402CE030, 0x1402CE2A0 and 0x1402CE8F0 call it too.
-  - 0x1403B6880, argument 3 (r9d, the skill level in 93847): 0 of its 18 direct call sites set it, no address-taken uses; the callee writes r9 before
-    any read (0x1403B694D) and does read arguments 4 to 6. That entry makes 0x1404757E0 EQUAL (source released with it). 17 more callers are open or
-    were stopped by it (0x1403A7170, 0x1403F3540, 0x140446C30, 0x14044CA20, 0x14044CD20, 0x14044EB20, 0x14045EA70, 0x140467800, 0x14047ABD0, ...).
+Solved from one template each: InsertGap 0x14051E800, 0x1408F83A0, 0x1408F4530, 0x140D1BC60; push 0x1410F4210, 0x140D1E860, 0x140A35F40; 0x140536F30, 0x1409CC810.
+- **InsertGap with functions for the element**: `CopyRange` calls the range function (or loops over the move constructor), `MoveBackward` assigns,
+  a destroy-range call comes before the Free. An array member assigned in a loop with its own pointer is a struct holding the array.
+  One operand turned round (`[rsi + rcx]`): spell the old end by bytes at that one place, `pData + nOldSize` at the rest.
+  Registers permuted in the else branch: give that one copy its arguments by const reference.
+- **std::transform and back_inserter**: write the output iterator as a one-pointer struct without a copy constructor, passed and returned by
+  value (0x140536F30); an `operator=` that pushes when a functor's result goes in.
+- **An array of std::unique_ptr**: use the real one with the deleter as a class. The deleter's `this` is then the owner's address, which match.py
+  drops; a temporary deleter costs a stack slot (0x1409CC810).
+- **A parameter stored to its home slot in the middle of the prologue** (`mov [rsp+58h], rdx` after the first moves): a local copy of the parameter is what
+  gets passed by reference. A tail jump to the unlock then needs the other addressed local in an inner scope (0x140A35F40).
