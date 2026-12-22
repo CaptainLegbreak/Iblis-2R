@@ -82,9 +82,10 @@ struct Message_1411CF260 : Base_1411CF260
     ProtoString_1413B9650* pString18;   // 0x18
 };
 
+// The message pointer is __restrict: nothing else in the function may alias the message.
 // The message destructor: deletes the string unless it is the shared empty one, then runs the base destructor.
 // 0x00000001411CF260
-void sub_00000001411CF260(Message_1411CF260* pMessage)
+void sub_00000001411CF260(Message_1411CF260* __restrict pMessage)
 {
     ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
     pMessage->pVtbl = g_00000001417D3FF8;
