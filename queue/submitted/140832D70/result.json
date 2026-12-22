@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140832D70",
+ "target": "sub_0000000140832D70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Contains_140832D70, Get_140832D70"
+ ],
+ "functions_verified": [
+  "0x0000000140832D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "70013d06ad61626775cae8550c1ef2c88e7b76115a7edd4a34aa1949de73c4bd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:06:04",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:33:58Z",
+   "released": "2026-12-22 11:42:21Z",
+   "reason": "sparse-slot double read and entity copy in r8/r13; logic matches (get_or_emplace, same emplace as 0x1405563B0)",
+   "compiles": 8,
+   "distance": 1013,
+   "last_problem": "sub_0000000140832D70: ours is 249 bytes, the original is 264",
+   "best": true
+  }
+ ]
+}

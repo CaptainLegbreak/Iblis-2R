@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140666500",
+ "target": "sub_0000000140666500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_140666500::Iterator_140666500, Iterator_140666500::SkipEmpty, Iterator_140666500::Next"
+ ],
+ "functions_verified": [
+  "0x0000000140666500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f45eef39316d5d28ff5411274d314dc30e8794cb08ad9dd1212242f2702f10eb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:06:01",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 05:47:08",
+   "released": "2026-12-14 05:51:22",
+   "reason": "original keeps a provably-redundant null test in the iterator increment",
+   "compiles": 8,
+   "distance": null,
+   "last_problem": "sub_0000000140666500: ours ends after 117 bytes, but the original continues (next byte ca)"
+  }
+ ]
+}
