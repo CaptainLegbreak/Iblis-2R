@@ -1833,3 +1833,27 @@ About 200 functions came from solved ones that differ by a member, a size or an 
 - **Widgets looked up by name and type** (0x140D0BC50, 0x140189780): the `FindTyped<pfnType>` template of 0x140CB3A40.
 - **A 24-byte record copied `movups` + `movsd`** is a plain struct of 24 bytes; giving it a copy constructor over two parts
   adds biased pointers (0x1402C84B0).
+
+## protobuf_AddDesc, what the last forty needed (2r-8osc, 2026-12-21)
+
+All but 0x14119BDC0 are submitted. The rules that decided them, most useful first:
+
+- **Where the has-bits memset goes.** protoc's SharedCtor ends with `::memset(_has_bits_, 0, ...)`, after every member. Written right after
+  `nCachedSize = 0`, a zero store floats above the vtable's `lea` (0x1413BE720). Read it off the empty string's load: into rcx, the memset is
+  last; into rax, it follows `nCachedSize` (0x141202B70, 0x14124C8F0). Members in the order of their offsets settle the rest (0x140818DA0).
+- **A zero store of 2 or 4 bytes that did not merge with its neighbour, or did, is several bools.** `mov word [rax+38h], r14w` is two bools,
+  a dword that stays alone beside mergeable ints is four (0x14074D230), `mov word [..], imm` is bools with default values (0x1412A0470).
+  Repeated fields are `{pointer, int, int, int}`: a qword zero after the pointer is two ints. The merged stores also count in register allocation:
+  with the wrong member types two constants swap r12 and r15 across the whole function.
+- **r12/r15 swapped and nothing else**: write some of the `new X` as `void* p = Allocate(...); g = p ? new (p) X : nullptr;`. The second null
+  test lowers the weight of what the constructor uses (0x1413C1180: only the objects without strings).
+- **Two CHECK messages with a stack slot each** (frame 0xC0 instead of 0x80): give the second temporary a type of its own with the first one's
+  size as unused room in front (0x141427E40 and the 35 after it).
+- **Oneofs**: the case member is an array (`aOneofCase[0] = 0;`, 0x14128EEF0). `X_default_oneof_instance_` is a plain struct made with
+  `new X()`, parentheses included (the xorps/movups zeroing); its fields are assigned through the global inside InitAsDefaultInstance.
+- **Extensions**: `RegisterMessageExtension` is inlined with its own GOOGLE_CHECK, which folds but leaves its temporary's flag test (`test sil, 4`);
+  the identifier is `new ExtensionIdentifier(number, X::default_instance())` (0x1412BF350, 0x140818DA0).
+- **Message with extensions**: an empty tree at +8 whose two links point at itself, a member with its own inline constructor (0x1412A44F0).
+- **A default string** is `new String("text", length)` (0x141297DF0).
+- **Reading a diff**: match.py leaves the link-time object behind when both builds differ, so a side-by-side of candidate.obj shows other
+  registers than the plain compile it reports on.
