@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411B8980",
+ "target": "Message_00000001411B8980::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, GetAllocator, ProtoString_1413B9650::ProtoString_1413B9650, operator new, Message_00000001411B8980::has_58, Message_00000001411B8980::has_50, Message_00000001411B8980::has_44, Message_00000001411B8980::has_48, Message_00000001411B8980::has_38, Message_00000001411B8980::has_30, Message_00000001411B8980::has_40, Message_00000001411B8980::has_28, Message_00000001411B8980::has_24, Message_00000001411B8980::has_20, Message_00000001411B8980::has_18, Message_00000001411B8980::get_18, Message_00000001411B8980::set_20, Message_00000001411B8980::set_24, Message_00000001411B8980::set_28, Message_00000001411B8980::set_40, Message_00000001411B8980::set_30, Message_00000001411B8980::get_48, Message_00000001411B8980::set_44, Message_00000001411B8980::set_50, Message_00000001411B8980::set_58, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x00000001411B8980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e54b0b364c2deaf397ddf9d059b38444fba9dd1b226a331690221469d7d4c9a7",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 20:01:22",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
