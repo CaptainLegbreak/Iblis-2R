@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401E7E90",
+ "target": "sub_00000001401E7E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CastToggle_1401E7E90, IsTabEmpty_1401E7E90"
+ ],
+ "functions_verified": [
+  "0x00000001401E7E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0a51690087b6e02c74458e35602d6d3343cb6fe5183dda2c264c41d3b6ef6eb3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:54:08",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": []
+}
