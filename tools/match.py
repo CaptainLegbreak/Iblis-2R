@@ -414,6 +414,9 @@ def run(va, src, img, log=True):
     return run_build(va, src, img, log, 'unit')
 
 
+ACCEPTED = {}    # the last EQUAL compare's address, object (with any adjustment applied) and symbol: tools/build.py places it
+
+
 def run_build(va, src, img, log, build):
     va = va_key(va)
     err = dry_check(src, va)
@@ -761,6 +764,8 @@ def run_build(va, src, img, log, build):
             '%s %s (%d B)' % (r['va'], r['kind'], r['length']) for r in restored)))
     if status == 'EQUAL' and unit_opt_label(src):
         c.notes.append('  compiled for size: /O%s from "// iblis: opt:%s" (label opt=O%s)' % (unit_opt_label(src), unit_opt_label(src), unit_opt_label(src)))
+    if status in ('EQUAL', 'INCONSISTENT'):
+        ACCEPTED.update(va=va, obj=obj, sym=obj.symbols[tsym[0]['idx']])
     res = dict(status=status, va=va, target=target, problems=problems, compared=c.notes, functions_verified=verified,
                restored=restored, ltcg=ltcg_removed if status == 'EQUAL' else [], ltcg_unreviewed=ltcg_unreviewed, pgo=pgo_changes if status == 'EQUAL' else [], homeslot=homeslot_changes if status == 'EQUAL' else [],
                imports={k: va_key(v) for k, v in sorted(c.import_bindings.items())} if status == 'EQUAL' else {},
