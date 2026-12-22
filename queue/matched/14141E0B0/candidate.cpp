@@ -1,33 +1,19 @@
-// A protobuf 2.x generated message (only scalar fields): the compiler makes its vtable and deleting
-// destructor from the class, which the judge compares with the image (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
+// classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::~LimitedTimeEventIntegerParam, as protoc wrote it in limited_time_event_common.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "rpc_external/v1/limited_time_event_common.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Object_14141E0B0 : public ::google::protobuf::Message
-{
-public:
-    Object_14141E0B0();
-    virtual ~Object_14141E0B0() {}
+IBLIS_SHDTOR void classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Object_14141E0B0* New() const;   // 0x000000014141E120
-    void Clear();   // 0x0000000141179810
-    bool IsInitialized() const;   // 0x00000001400A8580
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x00000001412C35C0
-    int ByteSize() const;   // 0x000000014123FF50
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014123FE50
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014123FEE0
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014141E190
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014141E440
-
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-};
+IBLIS_DTOR classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::~LimitedTimeEventIntegerParam() {
+  // @@protoc_insertion_point(destructor:classic.protocol.common_client.v1.limited_time_event.LimitedTimeEventIntegerParam)
+  SharedDtor();
+}
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_14141E0B0::Object_14141E0B0() {}
+classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::LimitedTimeEventIntegerParam() {}
 
-// 0x000000014141E0B0 thunk vdtor:Object_14141E0B0
+// 0x000000014141E0B0 thunk vdtor:classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam

@@ -1,33 +1,19 @@
-// A protobuf 2.x generated message (only scalar fields): the compiler makes its vtable and deleting
-// destructor from the class, which the judge compares with the image (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
+// bgs::protocol::session::v2::client::SessionVariables::~SessionVariables, as protoc wrote it in session_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Object_141281D40 : public ::google::protobuf::Message
-{
-public:
-    Object_141281D40();
-    virtual ~Object_141281D40() {}
+IBLIS_SHDTOR void bgs::protocol::session::v2::client::SessionVariables::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Object_141281D40* New() const;   // 0x0000000141281DB0
-    void Clear();   // 0x0000000141193130
-    bool IsInitialized() const;   // 0x00000001400A8580
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x0000000141281E20
-    int ByteSize() const;   // 0x00000001412820D0
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141281F80
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141282040
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412821E0
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141282320
-
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-};
+IBLIS_DTOR bgs::protocol::session::v2::client::SessionVariables::~SessionVariables() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.session.v2.client.SessionVariables)
+  SharedDtor();
+}
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_141281D40::Object_141281D40() {}
+bgs::protocol::session::v2::client::SessionVariables::SessionVariables() {}
 
-// 0x0000000141281D40 thunk vdtor:Object_141281D40
+// 0x0000000141281D40 thunk vdtor:bgs::protocol::session::v2::client::SessionVariables

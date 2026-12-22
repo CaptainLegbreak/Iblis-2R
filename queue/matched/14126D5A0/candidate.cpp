@@ -1,14 +1,11 @@
-// A compiler-made scalar deleting destructor over an out-of-line destructor: the class, a constructor the
-// compiler emits its vtable from, and the deleting destructor the judge compares (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-
-struct Object_14126D5A0
-{
-    Object_14126D5A0();
-    virtual ~Object_14126D5A0();   // 0x000000014126D6F0
-};
+// bgs::protocol::Header::~Header, as protoc wrote it in rpc_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#include "bgs/low/pb/client/rpc_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_14126D5A0::Object_14126D5A0() {}
+bgs::protocol::Header::Header() {}
 
-// 0x000000014126D5A0 thunk vdtor:Object_14126D5A0
+// 0x000000014126D5A0 thunk vdtor:bgs::protocol::Header

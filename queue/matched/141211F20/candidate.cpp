@@ -1,14 +1,11 @@
-// A compiler-made scalar deleting destructor over an out-of-line destructor: the class, a constructor the
-// compiler emits its vtable from, and the deleting destructor the judge compares (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-
-struct Object_141211F20
-{
-    Object_141211F20();
-    virtual ~Object_141211F20();   // 0x0000000141211F80
-};
+// bgs::protocol::account::v1::GetSignedAccountStateResponse::~GetSignedAccountStateResponse, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_141211F20::Object_141211F20() {}
+bgs::protocol::account::v1::GetSignedAccountStateResponse::GetSignedAccountStateResponse() {}
 
-// 0x0000000141211F20 thunk vdtor:Object_141211F20
+// 0x0000000141211F20 thunk vdtor:bgs::protocol::account::v1::GetSignedAccountStateResponse

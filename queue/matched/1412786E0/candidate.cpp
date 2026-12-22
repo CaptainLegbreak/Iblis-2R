@@ -1,14 +1,11 @@
-// A compiler-made scalar deleting destructor over an out-of-line destructor: the class, a constructor the
-// compiler emits its vtable from, and the deleting destructor the judge compares (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-
-struct Object_1412786E0
-{
-    Object_1412786E0();
-    virtual ~Object_1412786E0();   // 0x0000000141278740
-};
+// bgs::protocol::connection::v1::EchoResponse::~EchoResponse, as protoc wrote it in connection_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_1412786E0::Object_1412786E0() {}
+bgs::protocol::connection::v1::EchoResponse::EchoResponse() {}
 
-// 0x00000001412786E0 thunk vdtor:Object_1412786E0
+// 0x00000001412786E0 thunk vdtor:bgs::protocol::connection::v1::EchoResponse

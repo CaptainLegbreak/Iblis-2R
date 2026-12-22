@@ -1,100 +1,70 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_140711E90;
-bool sub_00000001407130C0(::google::protobuf::io::CodedInputStream* input, Message_140711E90* value);   // 0x00000001407130C0
-// iblis: differs Message_140748F50 and Message_140711E90 are one message: the reader reads what mutable_x() returns
-
-// the message whose vtable at slot 0 has 0x00000001407126D0 (its deleting destructor)
-class Object_1407126D0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Message_140711E90* mutable_field4();   // 0x0000000140711E90
-
-    Object_1407126D0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint64 field1_;
-    ::google::protobuf::uint64 field2_;
-    ::google::protobuf::uint64 field3_;
-    Message_140711E90* field4_;
-};
+// Blizzard::Telemetry::Fenway::Client::BGSLoginAttempt::MergePartialFromCodedStream, as protoc wrote it in network_bgs_login_attempt.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "network_bgs_login_attempt.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "network_bgs_login_attempt.ltcg.h"
 
 // 0x0000000140712880
-bool Object_1407126D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool Blizzard::Telemetry::Fenway::Client::BGSLoginAttempt::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Blizzard.Telemetry.Fenway.Client.BGSLoginAttempt)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional uint64 field1 = 1;
+      // optional uint64 attempt_duration_ms = 1;
       case 1: {
         if (tag == 8) {
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field1_)));
-          set_has_field1();
+                 input, &attempt_duration_ms_)));
+          set_has_attempt_duration_ms();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_time_since_last_attempt_ms;
         break;
       }
 
-      // optional uint64 field2 = 2;
+      // optional uint64 time_since_last_attempt_ms = 2;
       case 2: {
         if (tag == 16) {
-         parse_field2:
+         parse_time_since_last_attempt_ms:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field2_)));
-          set_has_field2();
+                 input, &time_since_last_attempt_ms_)));
+          set_has_time_since_last_attempt_ms();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(24)) goto parse_field3;
+        if (input->ExpectTag(24)) goto parse_error;
         break;
       }
 
-      // optional uint64 field3 = 3;
+      // optional uint64 error = 3;
       case 3: {
         if (tag == 24) {
-         parse_field3:
+         parse_error:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field3_)));
-          set_has_field3();
+                 input, &error_)));
+          set_has_error();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(34)) goto parse_field4;
+        if (input->ExpectTag(34)) goto parse_user_data;
         break;
       }
 
-      // optional Message_140711E90 field4 = 4;
+      // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 4;
       case 4: {
         if (tag == 34) {
-         parse_field4:
-          DO_(sub_00000001407130C0(input, mutable_field4()));
+         parse_user_data:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_user_data()));
         } else {
           goto handle_unusual;
         }
@@ -116,8 +86,10 @@ bool Object_1407126D0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:Blizzard.Telemetry.Fenway.Client.BGSLoginAttempt)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:Blizzard.Telemetry.Fenway.Client.BGSLoginAttempt)
   return false;
 #undef DO_
 }

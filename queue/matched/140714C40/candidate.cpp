@@ -1,79 +1,32 @@
-// A protobuf 2.6 generated message: ByteSize as protoc 2.6.1 writes it (drafted by tools/pbsize.py
-// from the class in its parser's unit, 0x1407148D0).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-
-// the message whose vtable at slot 0 has 0x00000001407146B0 (its deleting destructor)
-class Object_1407146B0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field1() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::uint64 field1() const { return field1_; }
-    inline bool has_field2() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::uint64 field2() const { return field2_; }
-    inline bool has_field3() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline const ::google::protobuf::string& field3() const { return *field3_; }
-    inline ::google::protobuf::string* mutable_field3() {
-      set_has_field3();
-      if (field3_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field3_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field3_;
-    }
-
-    Object_1407146B0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x00000001407148D0
-    int ByteSize() const;
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint64 field1_;
-    ::google::protobuf::uint64 field2_;
-    ::google::protobuf::string* field3_;
-};
+// Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::ByteSize, as protoc wrote it in client_game_closed.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "client_game_closed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000140714C40
-int Object_1407146B0::ByteSize() const {
+int Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional uint64 field1 = 1;
-    if (has_field1()) {
+    // optional uint64 closed_at = 1;
+    if (has_closed_at()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field1());
+          this->closed_at());
     }
 
-    // optional uint64 field2 = 2;
-    if (has_field2()) {
+    // optional uint64 duration_open_ms = 2;
+    if (has_duration_open_ms()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field2());
+          this->duration_open_ms());
     }
 
-    // optional string field3 = 3;
-    if (has_field3()) {
+    // optional string location_closed_from = 3;
+    if (has_location_closed_from()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field3());
+          this->location_closed_from());
     }
 
   }

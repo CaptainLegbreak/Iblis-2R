@@ -1,33 +1,19 @@
-// A protobuf 2.x generated message (only scalar fields): the compiler makes its vtable and deleting
-// destructor from the class, which the judge compares with the image (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
+// bgs::protocol::connection::v1::EncryptRequest::~EncryptRequest, as protoc wrote it in connection_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Object_141279360 : public ::google::protobuf::Message
-{
-public:
-    Object_141279360();
-    virtual ~Object_141279360() {}
+IBLIS_SHDTOR void bgs::protocol::connection::v1::EncryptRequest::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Object_141279360* New() const;   // 0x00000001412793D0
-    void Clear();   // 0x000000014122C550
-    bool IsInitialized() const;   // 0x00000001400A8580
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x000000014122C5C0
-    int ByteSize() const;   // 0x000000014122C670
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014122C630
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014122C650
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141279440
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141279580
-
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-};
+IBLIS_DTOR bgs::protocol::connection::v1::EncryptRequest::~EncryptRequest() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.connection.v1.EncryptRequest)
+  SharedDtor();
+}
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_141279360::Object_141279360() {}
+bgs::protocol::connection::v1::EncryptRequest::EncryptRequest() {}
 
-// 0x0000000141279360 thunk vdtor:Object_141279360
+// 0x0000000141279360 thunk vdtor:bgs::protocol::connection::v1::EncryptRequest

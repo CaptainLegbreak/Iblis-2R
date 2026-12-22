@@ -1,14 +1,11 @@
-// A compiler-made scalar deleting destructor over an out-of-line destructor: the class, a constructor the
-// compiler emits its vtable from, and the deleting destructor the judge compares (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-
-struct Object_141238BA0
-{
-    Object_141238BA0();
-    virtual ~Object_141238BA0();   // 0x0000000141238C00
-};
+// bgs::protocol::channel::ChannelRoleSet::~ChannelRoleSet, as protoc wrote it in channel_role_set.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#include "bgs/low/pb/client/channel_role_set.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_141238BA0::Object_141238BA0() {}
+bgs::protocol::channel::ChannelRoleSet::ChannelRoleSet() {}
 
-// 0x0000000141238BA0 thunk vdtor:Object_141238BA0
+// 0x0000000141238BA0 thunk vdtor:bgs::protocol::channel::ChannelRoleSet

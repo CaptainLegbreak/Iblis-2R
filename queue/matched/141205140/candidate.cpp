@@ -1,111 +1,36 @@
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// bgs::protocol::whisper::v1::SendOptions::~SendOptions, as protoc wrote it in whisper_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/whisper_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+namespace whisper {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SendOptions* SendOptions_default_instance_;   // 0x0000000141E0FE30
+}  // namespace v1
+}  // namespace whisper
+}  // namespace protocol
+}  // namespace bgs
 
-inline IAllocator* GetAllocator_141205140()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHDTOR void bgs::protocol::whisper::v1::SendOptions::SharedDtor() {
+  if (content_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete content_;
+  }
+  if (this != SendOptions_default_instance_) {
+    delete target_id_;
+  }
 }
 
-struct ProtoString_1413B9650
-{
-    char* pData;   // 0x00
-    long long nSize;   // 0x08
-    long long nCapacity;   // 0x10
-
-    ~ProtoString_1413B9650()
-    {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        GetAllocator_141205140()->Free(pMemory);
-    }
-};
-
-struct Owned_141205140
-{
-    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-};
-
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417DC538[];   // 0x00000001417DC538
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-struct Deletable_0000000141197260
-{
-    virtual ~Deletable_0000000141197260();
-};
-extern Deletable_0000000141197260* g_0000000141E0FE30;   // 0x0000000141E0FE30
-// iblis: differs the verified tree names this default instance by another message type; the deletable base pointer has the same address
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-
-struct Base_141205140
-{
-    const void* pVtbl;                      // 0x00
-    char aMetadata[0x10];                   // 0x08
-
-    ~Base_141205140()
-    {
-        sub_0000000140A7CCF0(aMetadata);
-        pVtbl = g_000000014176C5F0;
-    }
-};
-
-struct Message_141205140 : Base_141205140
-{
-    Owned_141205140* pOwned18;              // 0x18
-    ProtoString_1413B9650* pString20;       // 0x20
-};
-
-// 0x0000000141205140
-Message_141205140* sub_0000000141205140(Message_141205140* pMessage, unsigned int nFlags)
-{
-    if (pMessage->pString20 != g_0000000141DEAF58)
-    {
-        pMessage->pVtbl = g_00000001417DC538;
-        delete pMessage->pString20;
-    }
-    else
-        pMessage->pVtbl = g_00000001417DC538;
-    if (reinterpret_cast<Deletable_0000000141197260*>(pMessage) != g_0000000141E0FE30)
-    {
-        if (pMessage->pOwned18)
-            pMessage->pOwned18->DeletingDestructor(1);
-    }
-    pMessage->Base_141205140::~Base_141205140();
-    if (nFlags & 1)
-        GetAllocator_141205140()->Free(pMessage);
-    return pMessage;
+IBLIS_DTOR bgs::protocol::whisper::v1::SendOptions::~SendOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.whisper.v1.SendOptions)
+  SharedDtor();
 }
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::whisper::v1::SendOptions::SendOptions() {}
+
+// 0x0000000141205140 thunk vdtor:bgs::protocol::whisper::v1::SendOptions

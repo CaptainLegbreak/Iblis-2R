@@ -1,33 +1,19 @@
-// A protobuf 2.x generated message (only scalar fields): the compiler makes its vtable and deleting
-// destructor from the class, which the judge compares with the image (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
+// bgs::protocol::block_list::v1::client::GetStateRequest::~GetStateRequest, as protoc wrote it in block_list_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v1/block_list_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Object_14122D100 : public ::google::protobuf::Message
-{
-public:
-    Object_14122D100();
-    virtual ~Object_14122D100() {}
+IBLIS_SHDTOR void bgs::protocol::block_list::v1::client::GetStateRequest::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Object_14122D100* New() const;   // 0x000000014122D170
-    void Clear();   // 0x000000014122C550
-    bool IsInitialized() const;   // 0x00000001400A8580
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x000000014122C5C0
-    int ByteSize() const;   // 0x000000014122C670
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014122C630
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014122C650
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014122D1E0
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014122D320
-
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-};
+IBLIS_DTOR bgs::protocol::block_list::v1::client::GetStateRequest::~GetStateRequest() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.block_list.v1.client.GetStateRequest)
+  SharedDtor();
+}
 
 // the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_14122D100::Object_14122D100() {}
+bgs::protocol::block_list::v1::client::GetStateRequest::GetStateRequest() {}
 
-// 0x000000014122D100 thunk vdtor:Object_14122D100
+// 0x000000014122D100 thunk vdtor:bgs::protocol::block_list::v1::client::GetStateRequest
