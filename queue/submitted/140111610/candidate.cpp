@@ -47,6 +47,13 @@ void sub_0000000140111610(PointerVector_140111610* pVector, void* const* pValue)
     if (pVector->nSize == pVector->nCapacity)
         pVector->Reserve(pVector->nCapacity + 1);
     void** pSlot = &pVector->pData[pVector->nSize];
-    *pSlot = nIndex < pVector->nSize ? pVector->pData[nIndex] : *pValue;
+    if (nIndex < pVector->nSize)
+    {
+        *pSlot = pVector->pData[nIndex];
+    }
+    else
+    {
+        *pSlot = *pValue;
+    }
     ++pVector->nSize;
 }

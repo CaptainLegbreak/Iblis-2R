@@ -38,11 +38,18 @@ struct ListNode
 	}
 
 	inline void* Head()
-	{
-		void* pNext = m_link.m_next;
-		int bTerminator = ((__int64)pNext & 1) || !pNext;
-		return bTerminator ? nullptr : pNext;
-	}
+ {
+     void* pNext = m_link.m_next;
+     int bTerminator = ((__int64)pNext & 1) || !pNext;
+     if (bTerminator)
+     {
+         return nullptr;
+     }
+     else
+     {
+         return pNext;
+     }
+ }
 
 	inline void LinkToTail(void* ptr)
 	{
@@ -92,42 +99,49 @@ void sub_000000014023A860(HashTable* pTable, unsigned nSlots);   // 0x0000000140
 // 0x0000000140239E90
 void* HashTable::InternalNewNode(unsigned nHashVal)
 {
-	if (m_slotmask == -1)
-	{
-		m_slotmask = 3;
-		sub_000000014023AAD0(&m_slotlistarray, 4);
-		for (unsigned i = 0; i <= m_slotmask; ++i)
-		{
-			ListNode* pSlot = &m_slotlistarray.m_data[i];
-			if (pSlot->m_linkoffset != 8)
-			{
-				sub_000000014023A3B0(pSlot);
-				pSlot->m_linkoffset = 8;
-				pSlot->m_link.m_prevlink = &pSlot->m_link;
-				pSlot->m_link.m_next = (void*)((__int64)&pSlot->m_link | 1);
-			}
-		}
-	}
+    if (m_slotmask == -1)
+    {
+        m_slotmask = 3;
+        sub_000000014023AAD0(&m_slotlistarray, 4);
+        for (unsigned i = 0; i <= m_slotmask; ++i)
+        {
+            ListNode* pSlot = &m_slotlistarray.m_data[i];
+            if (pSlot->m_linkoffset != 8)
+            {
+                sub_000000014023A3B0(pSlot);
+                pSlot->m_linkoffset = 8;
+                pSlot->m_link.m_prevlink = &pSlot->m_link;
+                pSlot->m_link.m_next = (void*)((__int64)&pSlot->m_link | 1);
+            }
+        }
+    }
 
-	unsigned nSlot = nHashVal & m_slotmask;
-	if (m_slotmask < m_maxslots - 1)
-	{
-		m_fillrate = m_fillrate > 3 ? m_fillrate - 3 : 0;
-		ListNode* pSlot = &m_slotlistarray.m_data[nSlot];
-		void* pNode = pSlot->Head();
-		while (!((__int64)pNode & 1) && pNode)
-		{
-			pNode = ((TSLink*)((char*)pNode + pSlot->m_linkoffset))->m_next;
-			if (++m_fillrate <= 13)
-				continue;
-			m_fillrate = 0;
-			sub_000000014023A860(this, m_slotmask * 2 + 2);
-			nSlot = nHashVal & m_slotmask;
-			break;
-		}
-	}
+    unsigned nSlot = nHashVal & m_slotmask;
+    if (m_slotmask < m_maxslots - 1)
+    {
+        if (m_fillrate > 3)
+        {
+            m_fillrate = m_fillrate - 3;
+        }
+        else
+        {
+            m_fillrate = 0;
+        }
+        ListNode* pSlot = &m_slotlistarray.m_data[nSlot];
+        void* pNode = pSlot->Head();
+        while (!((__int64)pNode & 1) && pNode)
+        {
+            pNode = ((TSLink*)((char*)pNode + pSlot->m_linkoffset))->m_next;
+            if (++m_fillrate <= 13)
+                continue;
+            m_fillrate = 0;
+            sub_000000014023A860(this, m_slotmask * 2 + 2);
+            nSlot = nHashVal & m_slotmask;
+            break;
+        }
+    }
 
-	void* pNode = InternalNew(&m_slotlistarray.m_data[nSlot]);
-	m_fulllist.LinkToTail(pNode);
-	return pNode;
+    void* pNode = InternalNew(&m_slotlistarray.m_data[nSlot]);
+    m_fulllist.LinkToTail(pNode);
+    return pNode;
 }

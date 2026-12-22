@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Sets a node pool up: records its id, owner and size, makes sure the 50 MB heap exists, allocates the nodes from
 // the global allocator, zeroes them, links them into a doubly linked free list and points the free list's head and
 // tail at the first and last nodes.
@@ -49,7 +50,7 @@ void sub_0000000140CA3980(Pool_140CA3980* pPool, int nId, void* pContext, unsign
     pPool->nNodes = nNodes;
     sub_00000001407D0100();
 
-    const unsigned int nCount = pPool->nNodes;
+    const unsigned long long nCount = pPool->nNodes;
     void* pMemory = reinterpret_cast<GlobalAllocator_140CA3980*>(g_0000000141D0B100)->Allocate(nCount * sizeof(PoolNode_140CA3980), 8);
     pPool->pNodes = new (pMemory) PoolNode_140CA3980[nCount]();
 

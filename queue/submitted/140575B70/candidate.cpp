@@ -76,8 +76,10 @@ struct List_140575B70
 void List_140575B70::Swap(unsigned long long nFirst, unsigned long long nSecond)
 {
     Entry_140575B70& tB = pEntries[nSecond];
-    Entry_140575B70& tA = pEntries[nFirst];
-    Entry_140575B70 tTemp(static_cast<Entry_140575B70&&>(tA));
-    tA = static_cast<Entry_140575B70&&>(tB);
-    tB = static_cast<Entry_140575B70&&>(tTemp);
+    {
+        Entry_140575B70& tA = pEntries[nFirst];
+        Entry_140575B70 tTemp(static_cast<Entry_140575B70&&>(tA));
+        tA = static_cast<Entry_140575B70&&>(tB);
+        tB = static_cast<Entry_140575B70&&>(tTemp);
+    }
 }
