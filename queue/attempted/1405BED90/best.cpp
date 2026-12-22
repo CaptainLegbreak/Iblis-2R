@@ -61,7 +61,7 @@ struct Moved_1405BED90
     RefCount_0000000140847080* pRefCount;   // 0x08
 
     template<typename T> static T* Take(T*& p) { T* pOld = p; p = nullptr; return pOld; }
-    Moved_1405BED90(Moved_1405BED90&& t) : pObject(Take(t.pObject)), pRefCount(Take(t.pRefCount)) {}
+    Moved_1405BED90(Moved_1405BED90&& t) : pObject(t.pObject), pRefCount(t.pRefCount) { t.pObject = nullptr; t.pRefCount = nullptr; }
 };
 // A shared reference taken again on copy only while the object is still alive.
 struct Locked_1405BED90
@@ -82,7 +82,7 @@ struct Lambda_1405BED90
     Locked_1405BED90 tSecond;               // 0x10
 
     Lambda_1405BED90(Lambda_1405BED90&& t) : tFirst(static_cast<Moved_1405BED90&&>(t.tFirst)), tSecond(t.tSecond) {}
-    ~Lambda_1405BED90();   // 0x000000014054B4E0
+    __declspec(noalias) ~Lambda_1405BED90();   // 0x000000014054B4E0
 };
 
 struct Callable_1405BED90
@@ -108,8 +108,9 @@ struct Storage_1405BED90
     char aInline[0x10];                     // 0x10
 
     Storage_1405BED90(PoolAllocator* p) : pAllocator(p), pCallable(nullptr) {}
-    void Set(Lambda_1405BED90 t)
+    void operator=(Lambda_1405BED90 t)
     {
+        
         if (pCallable)
         {
             pCallable->Destroy(0);
@@ -118,6 +119,7 @@ struct Storage_1405BED90
             pCallable = nullptr;
         }
         pCallable = (Callable_1405BED90*)new (pAllocator->Allocate(sizeof(Holder_1405BED90), 8)) Holder_1405BED90(static_cast<Lambda_1405BED90&&>(t));
+    
     }
 };
 
@@ -144,7 +146,7 @@ struct Job_1405BED90
     void Set(Lambda_1405BED90&& t)
     {
         n2B = 1;
-        tCallable.Set(static_cast<Lambda_1405BED90&&>(t));
+        tCallable = (static_cast<Lambda_1405BED90&&>(t));
     }
 };
 
@@ -158,6 +160,8 @@ struct SharedPointer_1405BED90
     }
     SharedPointer_1405BED90(const SharedPointer_1405BED90& t);
     ~SharedPointer_1405BED90();
+    Job_1405BED90& Get() const { return *pShared; }
+    Job_1405BED90* operator->() const { return pShared; }
 };
 
 struct Scheduler_1405BED90 : Pools
@@ -170,7 +174,7 @@ SharedPointer_1405BED90 Scheduler_1405BED90::Submit(Lambda_1405BED90&& tLambda)
 {
     SharedPointer_1405BED90 tJob(new (sub_00000001407C14D0()->Allocate(sizeof(Job_1405BED90), 8)) Job_1405BED90(&tAllocator));
     tJob.pShared->n2B = 1;
-    tJob.pShared->tCallable.Set(static_cast<Lambda_1405BED90&&>(tLambda));
+    tJob.pShared->tCallable = static_cast<Lambda_1405BED90&&>(tLambda);
     sub_00000001407C1130(pQueue, (Job_1407C1130*)tJob.pShared, 0);
     return tJob;
 }

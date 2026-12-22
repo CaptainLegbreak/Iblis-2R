@@ -9,5 +9,16 @@
   "distance": 1013,
   "last_problem": "Scheduler_1405BED90::Submit: ours is 420 bytes, the original is 455",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:17:12Z",
+  "released": "2026-12-22 10:23:38Z",
+  "reason": "3 instructions: after the second reference's lock loop the image reloads its count pointer in both exits (first in each block), ours does it once where the exits join (the reloads come out as object, count, so the two exits share the tail). Settled since the last attempt: the argument's destructor 0x14054B4E0 is noalias (keeps rsi and rbx over the virtual calls, joins the two null stores into movdqu), and the callable is stored with operator= taking the lambda by value under c++17 (the job pointer is read after the copy). Tried: atomic and intrinsic lock loops, order and form of the copy constructor, const member, shared class for both members, noalias on the pool, automut depth 1",
+  "compiles": 11,
+  "distance": 1005,
+  "last_problem": "Scheduler_1405BED90::Submit: ours is 450 bytes, the original is 455",
+  "best": true
  }
 ]
