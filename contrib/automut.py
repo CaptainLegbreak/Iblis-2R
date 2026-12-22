@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B|C or any of them together (which sets, 12), JOBS=<processes> (4).
+and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B|C|D or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -808,10 +808,59 @@ def muts12(s,va):
                 for t,c in F: out.append((f'd{t}:{x}@{n}.{j}',s[:i]+H+s[i:at]+c+s[at:]))
         if len(out)>cap: break
     return out
+_LOAD='''
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T LoadB(const T& r) { _ReadWriteBarrier(); const T n = r; _ReadWriteBarrier(); return n; }
+'''
+def muts13(s,va):
+    """A thirteenth set (D): __declspec(noalias) on the callees (LTCG saw that they keep no pointer), restrict on what returns a pointer, atomic loads between barriers."""
+    import itertools
+    out=[]
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    if not mk: return out
+    D=[]; P=[]
+    for m in re.finditer(r'^([ \t]*(?:extern "C" )?(?:static |inline )*)([^\n;{}()/#]*?[\s*&~:])?(~?[\w:]+)\(([^\n;{}]*)\)[^\n;{}]*;[ \t]*//[ \t]*0x[0-9A-Fa-f]{8,}',s,re.M):
+        t=(m.group(2) or '')
+        if re.search(r'\b(virtual|dllimport|noalias|return|friend|typedef|using|new)\b',m.group(0)[:m.start(4)-m.start()]): continue
+        D.append(m.end(1))
+        if t.rstrip().endswith('*'): P.append(m.end(1))
+    D=D[:12]
+    def put(t,ps,w):
+        for a in sorted(ps,reverse=True): t=t[:a]+w+t[a:]
+        return t
+    NA='__declspec(noalias) '; n=len(D)
+    if n<=4: sub=[c for k in range(1,n+1) for c in itertools.combinations(range(n),k)]
+    else: sub=[tuple(range(n))]+[(i,) for i in range(n)]+[tuple(j for j in range(n) if j!=i) for i in range(n)]
+    for c in sub: out.append(('na'+'_'.join(map(str,c)) if len(c)<n else 'naall',put(s,[D[i] for i in c],NA)))
+    for i,a in enumerate(P[:5]): out.append((f'rs{i}',put(s,[a],'__declspec(restrict) ')))
+    if P: out.append(('rsall',put(put(s,P,'__declspec(restrict) '),[],'')))
+    # one-byte or flag members read as atomics, alone and with every callee noalias
+    h=0
+    for m in re.finditer(r'^(#[^\n]*|\s*//[^\n]*|\s*)\n',s,re.M):
+        if m.start()!=h: break
+        h=m.end()
+    for m in re.finditer(r'^#include[^\n]*\n',s,re.M): h=max(h,m.end())
+    b=s.find('{',mk[-1].end()); L=[]
+    for m in re.finditer(r'(?<![\w.>&*])(?:\w+(?:->|\.))+\w+(?= (?:==|!=|<|>|<=|>=) |\)|;| &&| \|\|)',s):
+        ls=s.rfind('\n',0,m.start())+1
+        if m.start()<h or s[ls:m.start()].lstrip().startswith(('//','extern')) or re.match(r'\s*[\w.\->]+;$',s[ls:s.find('\n',m.end())]): continue
+        L.append(m)
+    pre=lambda t:t[:h]+(_LOAD if '_ReadWriteBarrier();' not in t.split('LoadB')[0] else '\n'+_LOAD.split('\n',3)[3])+t[h:]
+    for q,m in enumerate(L[:10]):
+        t=s[:m.start()]+f'LoadB({m.group(0)})'+s[m.end():]
+        out.append((f'ld{q}',pre(t)))
+        if D:
+            E=[a+(7 if a>m.start() else 0) for a in D]
+            out.append((f'ldna{q}',pre(put(t,[a for a in E],NA))))
+    seen=set(); r=[]
+    for k,t in out:
+        if t not in seen: seen.add(t); r.append((k,t))
+    return r
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11),('C',muts12)) if k in m for x in f(s,va)]
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11),('C',muts12),('D',muts13)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):

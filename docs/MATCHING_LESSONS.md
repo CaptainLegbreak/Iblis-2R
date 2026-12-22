@@ -3110,3 +3110,23 @@ Sixteen game functions of 350 to 2,300 bytes (SKILLS_SrvDo*, SrvSt*) that nobody
 - **`if (!p || n <= 0) return 0;` against two separate returns** decides whether the second test jumps on `jg` or `jle` (0x14044EF50).
 - **Signedness of a type or id field decides registers and switch form**: `int dwUnitType` in 0x140459A50, `unsigned int` for the unit id in 0x140470FB0.
 - The sum's order is the call order: `nStat + GetToHit()` calls the stat first; as `nHit = stat; nHit += GetToHit();` it also keeps the register.
+
+
+
+## Callees that keep no pointer, and other forms (2r-w3zu, 2026-12-22)
+
+- **The original keeps values of a struct in memory without testing or reloading them after calls: put `__declspec(noalias)` on the callees'
+  declarations** (label it non-original). LTCG had seen that none of them keeps its argument. Try the sets of callees, not only one: 0x1411168E0
+  needed three of its callees at once, two changed nothing alone. `contrib/automut.py` with MSET=D tries the sets on any released source, and
+  `__declspec(restrict)` on what returns a pointer.
+- **A lookup that returns a counted pointer and a flag** (0x14062B410, 0x14058B720): the hidden return address is in rdx and `this` in rcx, so it is a
+  member function returning a struct by value. Written that way with noalias, the null tests of the copies and of the destructor go away.
+- **A state byte loaded with `movzx` and then compared with `cmp al, 4`** is an atomic load. `_ReadWriteBarrier(); const unsigned char n = nState;
+  _ReadWriteBarrier(); return n == 4;` in an inline function gives it, with the shrink-wrapped register save ahead of it. `volatile`,
+  `__iso_volatile_load8` and `std::atomic` make the pointer reload as well.
+- **Locals in the wrong stack slots around a reference count**: `std::atomic<int> nRefs` with `nRefs-- == 1` and `++nRefs` instead of
+  `_InterlockedExchangeAdd` (0x140EF3770).
+- **A duplicated last block** (the compiler threaded a jump): a `bool bDirect` set in one branch and tested by a second `if`, not an else (0x140A399F0).
+- `Min(const T& a, const T& b)` by reference gives `cmovb` straight into the register of the next value; by value it goes through a copy.
+- **A message class whose verified slot has another name than protobuf's virtual**: a plain struct with its vtable as an `extern void*` array, and
+  constructors that store it (0x1411168E0).
