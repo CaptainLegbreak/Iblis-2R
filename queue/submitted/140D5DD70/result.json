@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D5DD70",
+ "target": "sub_0000000140D5DD70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??B?$Atomic@J@@QEBAJXZ, EntryRef_140D5DD70::IsEmpty, EntryRef_140D5DD70::GetSource"
+ ],
+ "functions_verified": [
+  "0x0000000140D5DD70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ebb6ed7f8a6895bfba4a295f6a089fa7165f2217f5ef2a49a7d730f2edc71bca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:14:48",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:44:18Z",
+   "released": "2026-12-22 08:50:04Z",
+   "reason": "Structure matches (node expired check as a materialised bool 'pRep ? nUses == 0 : true', target at node+0x10, EmplaceBack of the entry into (*ppWatcher)->p0's vector at +0x18 via 0x140D5F5A0, flags |= 0x10000 at +0xA4/+0xA8, 0x1401ADFB0(target+0x70, ppWatcher), tail 0x140D593E0(this, entry, 0)). Left: the bool lands in r9b, the image uses dl (with pEntry kept in rdi and re-read through it, so rdx is set again before EmplaceBack).",
+   "compiles": 7,
+   "distance": 45,
+   "last_problem": "sub_0000000140D5DD70: 46 byte(s) differ, first at +0x2d: ours 0b 8b 40 08 85 c0 41 0f / original 0a 8b 40 08 85 c0 0f 94",
+   "best": true
+  }
+ ]
+}

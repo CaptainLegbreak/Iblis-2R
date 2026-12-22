@@ -80,53 +80,102 @@ struct Vector_140D5F5A0
     Entry_140D5F5A0& EmplaceBack(const Entry_140D5F5A0& tValue);   // 0x0000000140D5F5A0
 };
 
-// A node watched through the entries: its control block and the object it stands for.
-struct Node_140D5DD70
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// std::atomic as the compiler sees it: a plain access and a barrier the compiler may not move memory accesses across.
+template<class T> struct Atomic
 {
-    void* pUnknown00;                       // 0x00
-    RefCount_14027D6D0* pRep;               // 0x08
-    struct Target_140D5DD70* pTarget;       // 0x10
+    T tValue;
 
-    bool Expired() const { return pRep ? pRep->nUses.load() == 0 : true; }
+    __forceinline operator T() const
+    {
+        _ReadWriteBarrier();
+        const T t = tValue;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T operator=(T t)
+    {
+        _ReadWriteBarrier();
+        tValue = t;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T volatile* operator&() { return &tValue; }
+    __forceinline T const volatile* operator&() const { return &tValue; }
+};
+struct Data_140D5DD70
+{
+    char pad0[8];
+    Atomic<long> nCount;                    // 0x08
 };
 
-struct Target_140D5DD70
+// A shared reference: the object and its control block.
+struct Handle_14090FB40
 {
-    char unk0x00[0x70];
-    char tSecond[0xA4 - 0x70];              // 0x70
-    unsigned int nFlagsA4;                  // 0xA4
-    unsigned int nFlagsA8;                  // 0xA8
+    void* pObject;                          // 0x00
+    void* pControl;                         // 0x08
+
+    Handle_14090FB40& operator=(const Handle_14090FB40& tOther);   // 0x00000001401ADFB0
+};
+
+struct Source_140D5DD70
+{
+    char pad00[0x70];
+    Handle_14090FB40 tWatcher;              // 0x70
+    char pad80[0xA4 - 0x80];
+    unsigned int nSet;                      // 0xA4
+    unsigned int nChanged;                  // 0xA8
+};
+
+struct Entry_140D5DD70
+{
+    char pad0[8];
+    Data_140D5DD70* pData;                        // 0x08
+    Source_140D5DD70* pSource;                    // 0x10
+};
+
+// A reference to an entry.
+struct EntryRef_140D5DD70
+{
+    Entry_140D5DD70* pEntry;
+
+    bool IsEmpty() const { return pEntry->pData ? pEntry->pData->nCount == 0 : true; }
+    Source_140D5DD70* GetSource() const { return pEntry->pSource; }
 };
 
 struct Watcher_140D5DD70
 {
-    char unk0x00[0x18];
+    char pad00[0x18];
     Vector_140D5F5A0 tEntries;              // 0x18
 };
 
-void sub_00000001401ADFB0(void* pThis, void* pSource);   // 0x00000001401ADFB0
-struct Context_140D5DD70;
-bool sub_0000000140D593E0(Context_140D5DD70* pThis, Entry_140D5F5A0* pEntry, int nFlags);   // 0x0000000140D593E0
-
-// Hooks the entry's live node up to the watcher: the watcher keeps a weak copy of the entry, the node's target gets
-// bit 16 in both flag words and the source copied in, then the context takes the entry; false when anything is missing.
-// 0x0000000140D5DD70
-bool sub_0000000140D5DD70(Context_140D5DD70* pThis, Entry_140D5F5A0* pEntry, Watcher_140D5DD70** ppWatcher)
+// A shared reference to a watcher's own block.
+struct WatcherRef_140D5DD70
 {
-    Node_140D5DD70* pNode = (Node_140D5DD70*)pEntry->pObject;
-    if (!pNode)
+    Watcher_140D5DD70** ppWatcher;
+};
+
+struct Context_140D5DD70;
+struct EntryRef_140D593E0;
+struct Owner_140D593E0;
+bool sub_0000000140D593E0(Owner_140D593E0* pThis, EntryRef_140D593E0* pEntry, int nFlags);   // 0x0000000140D593E0
+
+// Adds the entry to a watcher's list, keeps the watcher on the entry's source, marks it as set and changed, then has the
+// owner apply it.
+// 0x0000000140D5DD70
+bool sub_0000000140D5DD70(Context_140D5DD70* pOwner, EntryRef_140D5DD70* pRef, WatcherRef_140D5DD70* pWatcher)
+{
+    if (!pRef->pEntry || pRef->IsEmpty())
         return false;
-    if (pNode->Expired())
+    Source_140D5DD70* pSource = pRef->GetSource();
+    if (!pSource)
         return false;
-    Target_140D5DD70* pTarget = ((Node_140D5DD70*)pEntry->pObject)->pTarget;
-    if (!pTarget)
+    if (!pWatcher->ppWatcher || !*pWatcher->ppWatcher)
         return false;
-    Watcher_140D5DD70* pWatcher = *ppWatcher;
-    if (!pWatcher || !*(void**)pWatcher)
-        return false;
-    ((Watcher_140D5DD70*)*(void**)pWatcher)->tEntries.EmplaceBack(*pEntry);
-    pTarget->nFlagsA4 |= 0x10000;
-    pTarget->nFlagsA8 |= 0x10000;
-    sub_00000001401ADFB0(pTarget->tSecond, ppWatcher);
-    return sub_0000000140D593E0(pThis, pEntry, 0);
+    (*pWatcher->ppWatcher)->tEntries.EmplaceBack(*(Entry_140D5F5A0*)pRef);
+    pSource->nSet |= 0x10000;
+    pSource->nChanged |= 0x10000;
+    pSource->tWatcher = *(const Handle_14090FB40*)pWatcher;
+    return sub_0000000140D593E0((Owner_140D593E0*)pOwner, (EntryRef_140D593E0*)((Entry_140D5F5A0*)pRef), 0);
 }
