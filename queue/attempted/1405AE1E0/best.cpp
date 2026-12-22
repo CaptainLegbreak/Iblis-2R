@@ -130,7 +130,10 @@ struct Dispatcher_1405AE1E0
 void sub_00000001405AE1E0(Dispatcher_1405AE1E0* pThis, const SharedPtr_000000014054B4E0& tArgument)
 {
     if (pThis->nMode == 0)
+    {
+        struct T { int a,b,c; } t; void* volatile* q = nullptr; if (q) *q = &t;
         sub_00000001405BEB60(pThis->tTarget, tArgument);
+    }
     else
         sub_00000001407C14D0()->sub_00000001405BED90(Lambda_1405AE1E0(pThis->tTarget, tArgument));
 }
