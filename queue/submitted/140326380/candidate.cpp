@@ -47,6 +47,7 @@ Pos_140326380* sub_0000000140326380(StringBuf_140326380* pThis, Pos_140326380* p
         }
         pThis->pWriteNext = pNew;
     }
-    *pResult = *pPos;
+    auto value = *pPos;
+    *pResult = value;
     return pResult;
 }

@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140475B40",
+ "target": "sub_0000000140475B40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PathX, PathY, X, Y, SetPattern"
+ ],
+ "functions_verified": [
+  "0x0000000140475B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cc8527821eb14ca40d90c2ef1d3e0b9382f5f9f4822a0a801b62cee9dcb37484",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:32:51",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 21:07:13",
+   "released": "2026-12-18 21:09:12",
+   "reason": "Full actual MaggotUp370/native371 notisolated1B: initial Y/X typecacheEDX/R8D reversed andTeleport argument scheduling;4grounded signed/unsigned/PATHgetter probes, collisiontail exact.",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_0000000140475B40: ours is 370 bytes, the original is 371",
+   "best": true
+  }
+ ]
+}

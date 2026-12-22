@@ -2,13 +2,16 @@
 struct StatList;struct StatRecord;struct Record_1400F94C0;
 struct Unit {unsigned type;int cls;unsigned id;char padC[0x7C];StatList*stats;char pad90[0x12D];unsigned char version;};
 Record_1400F94C0*sub_00000001400F94C0(unsigned char,int); // 0x00000001400F94C0
-int sub_0000000140250F10(StatList*,int,StatRecord*); // 0x0000000140250F10
-StatList*sub_0000000140253420(unsigned,unsigned,int,int); // 0x0000000140253420
+int GetTotal(StatList*,int,StatRecord*); // 0x0000000140250F10
+StatList*sub_0000000140253420(unsigned,unsigned,int,unsigned); // 0x0000000140253420
+// iblis: differs the same registers; this unit names the structs it points to after what it reads in them
 void sub_0000000140253E30(Unit*,StatList*,int); // 0x0000000140253E30
+// iblis: differs the same registers; this unit names the structs it points to after what it reads in them
 int sub_0000000140254220(unsigned char,StatList*,int,int,unsigned short); // 0x0000000140254220
 // All ordinary stat APIs remain opaque; no downstream implementation or protected work.
-inline int Stat(Unit*u,int id,unsigned short layer){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=sub_00000001400F94C0(u->version,id);if(!record)return 0;return sub_0000000140250F10(list,(id<<16)+layer,reinterpret_cast<StatRecord*>(record));}
-inline unsigned char Version(Unit*u){if(u)return u->version;return 0;}
+inline int Stat(Unit*u,int id,unsigned short layer){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=sub_00000001400F94C0(u->version,id);if(!record)return 0;return GetTotal(list,(id<<16)+layer,reinterpret_cast<StatRecord*>(record));}
+inline unsigned char Version(Unit*u){if (!(u)) return 0;
+return u->version;}
 inline unsigned Id(Unit*u){if(u)return u->id;return ~0u;}
 inline unsigned Type(Unit*u){if(u)return u->type;return 6;}
 // 0x000000014045C270

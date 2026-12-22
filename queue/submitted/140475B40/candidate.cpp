@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include "D2Assert.h"
 // Actual primary SkillMonst.cpp473 SrvSt44_MaggotUp, anchoredskill-start table ordinal44.
 struct Unit;struct Room;
@@ -7,7 +8,8 @@ struct Grid{int x,y,width,height;char pad10[0x10];unsigned short*mask;};
 struct Room{char pad[0x38];Grid*grid;};
 Room* UNITS_GetRoom(Unit*); // 0x000000014027EBF0
 // iblis: differs actual Unit/Room prefix projections of established ordinary unit room getter.
-int sub_000000014037A5F0(Game*,Unit*,Room*,int,int,int,int); // 0x000000014037A5F0
+int Teleport(Game*,Unit*,Room*,int,int,int,int); // 0x000000014037A5F0
+// iblis: differs this caller tests the result
 void sub_00000001402ACB80(Room*,int,int,unsigned); // 0x00000001402ACB80
 // iblis: differs complete same Room pointer projection of actual cross-mask helper.
 Room* sub_000000014029DA80(Room*,int,int); // 0x000000014029DA80
@@ -19,4 +21,5 @@ __forceinline int Y(Unit*u){switch(static_cast<int>(u->type)){case 2:case 4:case
 // Full primary Collisn.cpp1651 pattern1 plus verified2ACB80 cross and ordinary cell-mask body.
 inline void SetPattern(Room*room,int x,int y){sub_00000001402ACB80(room,x,y,0x1000);room=sub_000000014029DA80(room,x,y);if(room){auto grid=room->grid;if(grid&&grid->mask){x-=grid->x;y-=grid->y;y*=grid->width;grid->mask[static_cast<long long>(y)+x]|=0x1000;}}}
 // 0x0000000140475B40
-int sub_0000000140475B40(Game*g,Unit*u,int skill,int level){if(!sub_000000014037A5F0(g,u,UNITS_GetRoom(u),X(u),Y(u),0,0))return 0;u->flags|=14;SetPattern(UNITS_GetRoom(u),X(u),Y(u));return 1;}
+int sub_0000000140475B40(Game*g,Unit*u,int skill,int level){if(!Teleport(g,u,UNITS_GetRoom(u),X(u),Y(u),0,0))return 0;u->flags|=14;int nY = Y(u);
+SetPattern(UNITS_GetRoom(u),X(u),nY);return 1;}
