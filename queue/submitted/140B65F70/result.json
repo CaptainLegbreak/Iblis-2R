@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B65F70",
+ "target": "sub_0000000140B65F70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ErrorText_140B65F70, CopyLiteral_140B65F70, CopyLiteral_140B65F70, CopyLiteral_140B65F70, String_140BCF100::Text, MappedRegion_140B65F70::MappedRegion_140B65F70, MappedRegion_140B65F70::~MappedRegion_140B65F70, SharedMemory_140B65F70::SharedMemory_140B65F70, SharedMemory_140B65F70::~SharedMemory_140B65F70, IsSlash_140B65F70, IsAbsolute_140B65F70, OpenReadOnly_140B65F70"
+ ],
+ "functions_verified": [
+  "0x0000000140B65F70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "89d6cd3d7a3e2a3d787049f06931184c18a0fcd6363f82f272e1775b3ee34307",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:36:44",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": []
+}
