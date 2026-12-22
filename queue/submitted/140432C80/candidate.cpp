@@ -9,7 +9,7 @@ struct D2GameStrc
     char _unk0x00[0x104];
     unsigned char nDifficulty;                       // +0x104
     char _unk0x105[0x1];
-    unsigned char nDataSet;                          // +0x106
+    unsigned char nItemsTxtVersion;                          // +0x106
 };
 
 struct D2Act4Quest2Strc
@@ -48,15 +48,21 @@ struct D2PlayerDataStrc
 
 typedef int(*QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x0000000140367AF0
+struct Quest;
+struct Game;
+struct Unit;
+struct Quest_140433B30;
+struct QuestData_140433B30;
+struct Event_140433B30;
+struct Owner_14030DF30;
+struct Unit_14030DF30;
+void QUESTS_StateDebug(Quest* pQuestData, int nState);   // 0x0000000140367AF0
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nType, void* pArg, QUESTUNITITERATE pfIterate);   // 0x0000000140378CE0
-int sub_0000000140432A00(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x0000000140432A00
+int sub_0000000140432A00(Game* pGame, Unit* pUnit);   // 0x0000000140432A00
 void sub_000000014036B620(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);   // 0x000000014036B620
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc*,D2UnitStrc*); // 0x000000014030DF30
-// Equivalent known prefix-layout view of canonical owner/player quest-data getter.
-// iblis: differs D2GameStrc/D2UnitStrc model the same owner+104/player ABI; returned pointer is the observed quest bitbuffer.
-void sub_0000000140432AB0(D2QuestDataStrc*,D2Act4Quest2Strc*,D2QuestArgStrc*); // 0x0000000140432AB0
-inline D2BitBufferStrc* QUESTS_GetQuestFlags(D2GameStrc* g,D2UnitStrc* p){return sub_000000014030DF30(g,p);}
+void* sub_000000014030DF30(Owner_14030DF30*, Unit_14030DF30*); // 0x000000014030DF30
+void sub_0000000140432AB0(Quest_140433B30*, QuestData_140433B30*, Event_140433B30*); // 0x0000000140432AB0
+inline D2BitBufferStrc* QUESTS_GetQuestFlags(D2GameStrc* g,D2UnitStrc* p){return static_cast<D2BitBufferStrc*>(sub_000000014030DF30(reinterpret_cast<Owner_14030DF30*>(g), reinterpret_cast<Unit_14030DF30*>(p)));}
 // Non-original compile-time quest/state view of the same ordinary bit helpers.
 template<int Q,int N> inline void ClearState(D2BitBufferStrc* b){D2_ASSERT(b);b->pBuffer[(N+16*Q)>>3]&=(unsigned char)~(1u<<(N&7));}
 template<int Q,int N> inline void SetState(D2BitBufferStrc* b){D2_ASSERT(b);b->pBuffer[(N+16*Q)>>3]|=(unsigned char)(1u<<(N&7));}
@@ -71,8 +77,8 @@ void ACT4Q2_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         if (nMessageIndex == 681)
         {
             pQuestDataEx->bTalkedToTyrael = 1;
-            QUESTS_StateDebug(pQuestData, 2);
-            SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, 0, sub_0000000140432A00);
+            QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 2);
+            SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, 0, reinterpret_cast<QUESTUNITITERATE>(sub_0000000140432A00));
             sub_000000014036B620(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
         }
         else if (nMessageIndex == 684)
@@ -81,14 +87,14 @@ void ACT4Q2_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         }
         else if (nMessageIndex == 20000)
         {
-            if (pQuestData->pGame->nDataSet == 1)
+            if (pQuestData->pGame->nItemsTxtVersion == 1)
             {
                 return;
             }
             SetState<26,9>(QUESTS_GetQuestFlags(pQuestData->pGame, pQuestArg->pPlayer));
             if (!pQuestDataEx->bPortalToAct5Spawned)
             {
-                sub_0000000140432AB0(pQuestData, pQuestDataEx, pQuestArg);
+                sub_0000000140432AB0(reinterpret_cast<Quest_140433B30*>(pQuestData), reinterpret_cast<QuestData_140433B30*>(pQuestDataEx), reinterpret_cast<Event_140433B30*>(pQuestArg));
             }
         }
     }

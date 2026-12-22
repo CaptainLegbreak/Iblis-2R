@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-18 14:46:29
-
-New fullsource ACT4Q2 scroll quest flags/portal state positively corroborated by exact NPC367/246 +message681/684/685/20000/20001 constants and complete native callflow. OrdinaryQuestStateDebug kept canonical2args opaque, native assertion macrosunchanged/reporteropaque. Four official compiles: plaingeneric bytebit helpers573raw545normalized/native506; signedchar view same; real separate ClearBit/SetBit layer same; meaningful compile-time quest/state bit helpers545raw517normalized, restoring4native byteAND/OR memoryops. Remaining maincode includesMOVRCX,RDI before432AB0 portal tailcall while nativepassesRDXextra/R8args withoutRCXsetup; full faithful3formal source kept. Extra setup also widens borderline branch. No argument omission, fakeABI, verifier/tool/settings/flag changes. Actual93847portalbody5E5AE0 absent fromnewunpairedcorpus; cannot establish stronger signature/clobberknowledge. Sources/receipts preserved; no EQUAL.
