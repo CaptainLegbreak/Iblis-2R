@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:44:39Z",
+  "released": "2026-12-22 07:55:42Z",
+  "reason": "near miss, 3 bytes: candidate in work is instruction-for-instruction except the inlined key search keeps the key in r10d (orig eax) and the entry base in rdx (orig r10). Key points: read pOwner->pTable once, call 0x140984890 as a by-value member, explicit if(i<count){locals; do..while} guard, bool flag byte. Sibling 1409844B0 is the same with SlotTable at +0x11180 and 0x140984A00.",
+  "compiles": 14,
+  "distance": 1003,
+  "last_problem": "sub_0000000140983F90: ours is 303 bytes, the original is 306",
+  "best": true
+ }
+]
