@@ -4,5 +4,11 @@
   "contributor": "claude-cloud-l4",
   "time": "2026-12-22 06:24:16Z",
   "reason": "recompiled the earlier best: same register/scheduling difference its notes describe; no new idea from lane 4"
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:16:16Z",
+  "reason": "std::exception deleting destructor; needs the real <exception> class (see 0x140B18DF0), set aside"
  }
 ]
