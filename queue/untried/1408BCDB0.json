@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 06:25:20Z",
+  "reason": "render-node factory: allocator at +0x1A8 (0x1B0 node, bounds set to +-FLT_MAX), intrusive ref, copies a 0x40 desc twice into 0x510 object via 1408C1080; needs class layouts"
+ }
+]
