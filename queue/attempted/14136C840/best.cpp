@@ -1,31 +1,26 @@
+// The visited objects: slot 3 takes the arguments (called through its vcall thunk at 0x140519EAC).
 struct C_140519EAC
 {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4(void* pFirst, void* pSecond);
+    virtual void Slot3(void* pFirst, void* pSecond);
 };
-// iblis: differs slot 4 called through its vcall thunk 0x140519EAC with this function's two arguments
 
 struct Node_14136C840
 {
     Node_14136C840* pNext;                  // 0x00
-    C_140519EAC* pListener;                 // 0x08
+    C_140519EAC* pValue;                    // 0x08
 };
 
+// A bucket iterator: the node, its bucket and the end of the bucket array.
 struct Iterator_14136C840
 {
     Node_14136C840* pNode;
     Node_14136C840** ppBucket;
     Node_14136C840** ppEnd;
 
-    Iterator_14136C840(Node_14136C840** ppBegin, Node_14136C840** ppEndIn) : pNode(*ppBegin), ppBucket(ppBegin), ppEnd(ppEndIn)
-    {
-        if (!pNode)
-            NextBucket();
-    }
-    void NextBucket()
+    void SkipEmpty()
     {
         for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
         {
@@ -34,45 +29,43 @@ struct Iterator_14136C840
                 break;
         }
     }
-    void operator++()
+    Iterator_14136C840& operator++()
     {
-        pNode = pNode->pNext;
         if (pNode)
-            return;
-        NextBucket();
+            pNode = pNode->pNext;
+        if (!pNode)
+            SkipEmpty();
+        return *this;
     }
-    bool operator!=(const Iterator_14136C840& tOther) const { return pNode != tOther.pNode; }
 };
 
-struct Broadcaster_14136C840
+struct Group_14136C840
 {
     void* pVtbl;                            // 0x00
-    C_140519EAC* pOwner;                    // 0x08
-    unsigned long long nBucketCount;        // 0x10
-    Node_14136C840** pBuckets;              // 0x18
-
-    template <void (C_140519EAC::*F)(void*, void*)>
-    void Broadcast(void* pFirst, void* pSecond)
-    {
-        if (pOwner)
-            (pOwner->*F)(pFirst, pSecond);
-        if (!pBuckets)
-            return;
-        Iterator_14136C840 it(pBuckets, pBuckets + nBucketCount);
-        if (!it.pNode)
-            return;
-        do
-        {
-            (it.pNode->pListener->*F)(pFirst, pSecond);
-            ++it;
-        }
-        while (it.pNode);
-    }
+    C_140519EAC* pFirst;                    // 0x08
+    unsigned long long nBuckets;            // 0x10
+    Node_14136C840** ppBuckets;             // 0x18
 };
 
-// Sends slot 4 with the two arguments to the owner and to every listener in the table.
+// Passes the arguments on to the first member and then to every value in the map.
 // 0x000000014136C840
-void sub_000000014136C840(Broadcaster_14136C840* pThis, void* pFirst, void* pSecond)
+void sub_000000014136C840(Group_14136C840* pThis, void* pFirst, void* pSecond)
 {
-    pThis->Broadcast<&C_140519EAC::Slot4>(pFirst, pSecond);
+    void (C_140519EAC::*pfnVisit)(void*, void*) = &C_140519EAC::Slot3;
+    if (pThis->pFirst)
+        (pThis->pFirst->*pfnVisit)(pFirst, pSecond);
+    if (!pThis->ppBuckets)
+        return;
+    Iterator_14136C840 it;
+    it.pNode = *pThis->ppBuckets;
+    it.ppBucket = pThis->ppBuckets;
+    it.ppEnd = pThis->ppBuckets + pThis->nBuckets;
+    // the scan may leave the node null, which the compiler must not see (docs/MATCHING_LESSONS.md, null tests)
+    if (it.pNode <= (Node_14136C840*)0)
+        it.SkipEmpty();
+    while (it.pNode)
+    {
+        (it.pNode->pValue->*pfnVisit)(pFirst, pSecond);
+        ++it;
+    }
 }
