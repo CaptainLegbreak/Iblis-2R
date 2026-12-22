@@ -98,11 +98,10 @@ struct Tracker_140B33DF0
 void Tracker_140B33DF0::CancelAll()
 {
     Lock_140B33DF0 tGuard(tLock);
-    if (tEntries.nCount)
+    if (tEntries.nCount != 0)
     {
-        for (Entry_140B33DF0& tEntry : tEntries)
+        for (Entry_140B33DF0* pEntry = tEntries.pData, *pEnd = tEntries.pData + tEntries.nCount; pEntry != pEnd; ++pEntry)
         {
-            Entry_140B33DF0* pEntry = &tEntry;
             Op_140B33DF0* pOp = pEntry->pOp;
             void** pSlot = sub_0000000140B2C8B0(pOp->tWaiters);
             OpRef_140B33DF0 tRef(pOp);

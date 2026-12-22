@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B33DF0",
+ "target": "Tracker_140B33DF0::CancelAll",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_140B33DF0::Lock_140B33DF0, Lock_140B33DF0::~Lock_140B33DF0, Lock_140B33DF0::Unlock, Lock_140B33DF0::Relock, Op_140B33DF0::AddRef, Op_140B33DF0::Release, OpRef_140B33DF0::OpRef_140B33DF0, OpRef_140B33DF0::~OpRef_140B33DF0"
+ ],
+ "functions_verified": [
+  "0x0000000140B33DF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b7a5b6d060ad1fca249d242940a8d965ef78fc74ae530493ae9c84f461cd7551",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:16:38",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:53:06Z",
+   "released": "2026-12-22 11:04:58Z",
+   "reason": "cancel-all under SRW lock: logic and calls equal. With a lock guard and range-for, registers match but the count is reloaded (cmp [r14+0x3c],0) instead of loaded once into eax; with one load (local count, explicit end), this/iterator swap to rbp/r14 (281 vs 283 bytes). The original also saves rsi without using it",
+   "compiles": 12,
+   "distance": 30,
+   "last_problem": "Tracker_140B33DF0::CancelAll: 30 byte(s) differ, first at +0x16: ours 83 7e 3c 00 0f 84 e9 00 / original 8b 46 3c 85 c0 0f 84 e8",
+   "best": true
+  }
+ ]
+}
