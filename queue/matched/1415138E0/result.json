@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415138E0",
+ "target": "Object_1415138E0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x7a529ba8::ReadVarint32FromArray, Object_1415138E0::has_field1, Object_1415138E0::has_field2, Object_1415138E0::has_field3, Object_1415138E0::field1, Object_1415138E0::field2, Object_1415138E0::field3, Object_1415138E0::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001415138E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "48e98b8e451b22f10cca8c7855679d4f19896c031b7a59fcf2f9c6d979a95df5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:44:44",
+ "contributor": "claude",
+ "chat": "wider3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 22:51:09"
+}
