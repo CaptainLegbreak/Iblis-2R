@@ -1,6 +1,3 @@
-
-## 2r-9zy1 (claude), 2026-12-22 05:24:44Z
-
 # 0x140189130
 
 Draft from the protobuf generators or a port; what each gave:
