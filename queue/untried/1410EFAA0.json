@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 07:49:09Z",
   "reason": "Earlier note: the tail call to Free needs LTCG escape info; not reachable from a /c compile."
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "time": "2026-12-22 11:26:26Z",
+  "reason": "in the PopcornFX range (0x140ED0000-0x1410F0000): probably library code, waits for the verifier's marking"
  }
 ]
