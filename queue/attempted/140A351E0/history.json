@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:56:02Z",
+  "released": "2026-12-22 12:02:28Z",
+  "reason": "Identified: records a top-level D3D12 BuildRaytracingAccelerationStructure (vtable +0x240) with a 0x30-byte D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC (needs the pointer union at +0x18 or /GS adds a cookie); flags bit0->1, bit1->4, bit2->8, bit3->2, +0x20 when a source buffer is given; best.cpp has the full logic and the flag cmoves match. Left: the original loads the four buffer pointers (+0x08,+0x28,+0x38,+0x48) into callee-saved rbx/r11/rbp/r14 and keeps request/context in rsi/rdi (5 saves, 0x50 frame) as if they were read before the 0x140A38BA0 flush and the rest hoisted by LTCG; ours computes it all in volatile regs with only rbx saved.",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "sub_0000000140A351E0: ours is 242 bytes, the original is 277",
+  "best": true
+ }
+]
