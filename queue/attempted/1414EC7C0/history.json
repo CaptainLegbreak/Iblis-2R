@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:18:32Z",
+  "released": "2026-12-22 09:22:29Z",
+  "reason": "1 byte off. Shutdown under the critical section at +0x28: Flush (+0x30) on +0x90, Stop (+0x08) on +0xA0, log (0x1414DDBA0 pairs, arguments dropped) when +0x50->+0x10 is set, then when +0x60's 0x1414FDA90 size is non-zero; +0xD0->+0x10 = 1; 0x1414EB3B0(this); tail virtual +0xA0. Left: the image loads +0x50->+0x10 into rcx and compares +0x60->+0x18 against that register (cmp [rax+0x18], rcx); ours compares with an immediate 0 and lays the branches out differently. || form, goto form and a shared local all give the immediate.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "System_1414EC7C0::Shutdown: ours is 181 bytes, the original is 182",
+  "best": true
+ }
+]
