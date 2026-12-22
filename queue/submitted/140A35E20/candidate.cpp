@@ -2,6 +2,12 @@ struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
+struct Guard_140A35E20
+{
+    _RTL_SRWLOCK& tLock;
+    Guard_140A35E20(_RTL_SRWLOCK& t) : tLock(t) { AcquireSRWLockExclusive((&tLock)); }
+    ~Guard_140A35E20() { ReleaseSRWLockExclusive((&tLock)); }
+};
 struct ID3D12Fence;
 struct ID3D12CommandQueue
 {
@@ -43,7 +49,7 @@ void sub_0000000140A360E0(Submitter_0000000140A360E0* pThis);   // 0x0000000140A
 // 0x0000000140A35E20
 void sub_0000000140A35E20(Submitter_0000000140A360E0* pThis, FenceRef_0000000140A35E20* pFence, unsigned long long nValue)
 {
-    AcquireSRWLockExclusive(&pThis->tLock);
+    Guard_140A35E20 tGuard(pThis->tLock);
     if (pThis->nError >= 0)
     {
         sub_0000000140A360E0(pThis);
@@ -54,5 +60,4 @@ void sub_0000000140A35E20(Submitter_0000000140A360E0* pThis, FenceRef_0000000140
             pThis->szFailedCall = "Wait";
         }
     }
-    ReleaseSRWLockExclusive(&pThis->tLock);
 }
