@@ -258,6 +258,8 @@ has such a compare; a float compare with jp/setnp means the file was precise.
 - Dropped first arguments (rcx) not yet in build/ltcg_dropped_args.json, for the owner: 0x140237550 (0 of 7 call sites set it; its entry alone makes
   0x14060B240 EQUAL). 0x14018B4D0 (0 of 2) and 0x140111770 (rehash of the map at 0x1419E6788) drop it too, but their callers
   0x14018A740 and 0x140111130 still need source work.
+  0x1408DC7E0 and 0x1408DCC00 (rcx is written before it is read in both, and none of their 3 call sites sets it) make 0x1408D9220 EQUAL;
+  its source and the evidence are in queue/attempted/1408D9220 (2r-cl16, 2026-12-22).
 - 2026-12-22 (chat 2r-c104), what matched the last batches:
   - **Home space reserved, saves one slot higher than expected** (`mov [rsp+0x10], rbx` first): an inline helper that
     copies its by-value parameter to a local keeps the slot (`inline int ISSPACE(char c) { unsigned char u = c; ... }`,

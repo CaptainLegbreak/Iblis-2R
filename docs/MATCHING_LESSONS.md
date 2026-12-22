@@ -2150,3 +2150,21 @@ Thirty-three functions, one template (widths 1 to 4 of OR, AND, min, max, flag c
   (unsigned long long)n; if (i < 20) return aTable + i; }` in an inline helper. In one condition the compare is narrowed to 32 bits (0x1402414C0).
 - **A store to an escaped local that ours keeps and the image drops** right before the last call: the last callee is `__declspec(noalias)` (0x140472120).
 - **A weak pointer's lock**: read the control block into a local once, lock that, and store that same local into the result (0x140963B50).
+
+## Atomic loads, C++17, and searches over a copied range (2r-cl16, 2026-12-22)
+
+- **An atomic load that leaves other values in registers** is a plain (not volatile) read followed by
+  `_ReadWriteBarrier()`. A `volatile` read or `__iso_volatile_load32` makes the compiler reload things the original
+  keeps (0x14090D890). In the "take a reference if any are left" loop the barrier stands before the count's first read.
+- **`// iblis: std:c++17` is worth trying on every near miss that is a few bytes off.** Toggling it alone solved more
+  than a dozen; it changes evaluation order and how temporaries are built.
+- **`shl reg, n` computed twice for one end pointer** in a binary search: the array was copied into a small
+  `{ pData, nSize }` struct passed by value, and the search has both `pEnd = &t.pData[t.nSize]` and
+  `pLast = &t.pData[t.nSize]` (0x14083F070, 0x1408D9220). Declaring pEnd before pFirst decides which register each gets.
+- **A map insert into such an array** keeps two pointers: what the search returned and the slot that is written. One
+  variable for both costs a register (0x1408D9220). The gap function returns { first, raw memory, last }; read first and
+  memory into locals before comparing them.
+- **A small result struct returned through a hidden pointer** may need its second member (`{ bool, int }`): its size
+  decides which home slot it gets.
+- **`mov rcx,[rax]; mov r9,[rcx+8]; ...; call/jmp r9`** on an allocator: the function pointer was read into a local before
+  the arguments were built.
