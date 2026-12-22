@@ -18,6 +18,8 @@
   "0x00000001415DC388": "MapViewOfFile",
   "0x00000001415DC390": "SetFilePointer",
   "0x00000001415DC398": "SetEndOfFile",
+  "0x00000001415DC3C0": "GetFullPathNameW",
+  "0x00000001415DC3C8": "GetVolumePathNameW",
   "0x00000001415DC3F0": "CreateIoCompletionPort",
   "0x00000001415DC3F8": "SetLastError",
   "0x00000001415DC400": "VerifyVersionInfoA",
@@ -137,6 +139,7 @@
   "0x00000001415DCA88": "GetCurrentProcess",
   "0x00000001415DCA90": "GetProcAddress",
   "0x00000001415DCA98": "LoadLibraryA",
+  "0x00000001415DCAA0": "GetDriveTypeW",
   "0x00000001415DCAA8": "WideCharToMultiByte",
   "0x00000001415DCAB0": "GetModuleHandleW",
   "0x00000001415DCAB8": "LocalFree",
@@ -153,7 +156,9 @@
   "0x00000001415DCB20": "GetFileSizeEx",
   "0x00000001415DCB30": "ReadFile",
   "0x00000001415DCB50": "ReadDirectoryChangesW",
+  "0x00000001415DCC40": "SHGetKnownFolderPath",
   "0x00000001415DCC48": "SHGetFolderPathW",
+  "0x00000001415DCC50": "ShellExecuteW",
   "0x00000001415DCC80": "PathCanonicalizeW",
   "0x00000001415DCCA8": "GetMonitorInfoW",
   "0x00000001415DCCB8": "ClientToScreen",
@@ -201,7 +206,9 @@
   "0x00000001415DD120": "bind",
   "0x00000001415DD128": "WSAGetLastError",
   "0x00000001415DD208": "CoInitializeEx",
-  "0x00000001415DD210": "CoUninitialize"
+  "0x00000001415DD210": "CoUninitialize",
+  "0x00000001415DD228": "CoTaskMemFree",
+  "0x00000001415DD230": "CoCreateInstance"
  },
  "slots": [
   "0x00000001415DC000",

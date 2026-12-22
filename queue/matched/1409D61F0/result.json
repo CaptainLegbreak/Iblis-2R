@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409D61F0",
+ "target": "sub_00000001409D61F0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409D61F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "de5d1eba2f673975a1c94c6f9c9dbf6cd04f58d2bb91ca1e6184036e5ec6945e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:35:49",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 13:36:36",
+   "released": "2026-12-20 13:43:22",
+   "reason": "vector loop/tail right; original re-reads +0x60 after the +0x1A store (aliasing), ours CSEs it -> register shuffle. See NOTES.",
+   "compiles": 9,
+   "distance": 240,
+   "last_problem": "sub_00000001409D61F0: 242 byte(s) differ, first at +0x4: ours 4c 8b c1 48 85 c9 0f 84 / original 48 8b d1 48 85 c9 0f 84",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25"
+}

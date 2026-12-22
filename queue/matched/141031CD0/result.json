@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141031CD0",
+ "target": "sub_0000000141031CD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Place_141031CD0::GetElement, Place_141031CD0::GetStorage, Handles_141031CD0::Find, Decode, GetStream, UVector_141031CD0::?$View_141031CD0::?$View_141031CD0, UVector_141031CD0::?$View_141031CD0::?$View_141031CD0, UVector_141031CD0::?$View_141031CD0::operator[], As"
+ ],
+ "functions_verified": [
+  "0x0000000141031CD0",
+  "0x0000000141032140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d057aa2d8a8fa32d5c60f5e92e0afaf0a118c88f1266de4a4b52aa7c287c20b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:36:04",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:34:55",
+   "released": "2026-12-16 21:38:30",
+   "reason": "163/157B extra attributeRBX preserve/frame. Original packedR8/attributeECX; scalar/input-ID reuse flat, packed bitfield165B diagnostic rejected. Need true handle/column accessor context.",
+   "compiles": 3,
+   "distance": 1006,
+   "last_problem": "sub_0000000141031CD0: ours is 165 bytes, the original is 157",
+   "best": true
+  },
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:06:43Z",
+   "released": "2026-12-22 05:11:47Z",
+   "reason": "readable rewrite, still 163 vs 157 but the column check and zero-path phi now match (stride read only after the data test, pData/stride kept in rdx/ecx and zeroed on failure). Left: register pressure; the original keeps g_141D38140 in eax and loads ppPages into rdx so nAttribute stays in ecx, ours keeps g in r11d and copies nAttribute to rbx (push rbx). Reusing nId for the packed value does not change it",
+   "compiles": 5,
+   "distance": 1006,
+   "last_problem": "sub_0000000141031CD0: ours is 163 bytes, the original is 157"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25"
+}

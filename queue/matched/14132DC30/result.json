@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014132DC30",
+ "target": "AddApplication_14132DC30::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, std::E$00::?$_Atomic_storage::load, Sink_14132DC30::IsOverride, LogMessage_14132DC30::LogMessage_14132DC30, LogMessage_14132DC30::Stream, MinLevel_14132DC30, IsLogged_14132DC30, Reference_14132DC30::Reference_14132DC30, Reference_14132DC30::~Reference_14132DC30, Reference_14132DC30::operator->, operator<<, ?6$0DD, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014132DC30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "CoCreateInstance": "0x00000001415DD230"
+ },
+ "source_sha256": "356c65ba13d9801a9505040560eae4904393868ca5636285d5aad1b2aae0b2d9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:23:48",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25"
+}

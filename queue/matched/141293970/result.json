@@ -1,0 +1,111 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141293970",
+ "target": "Object_141293790::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::data, String_140035890::size, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::RepeatedPtrFieldBase::size, UString_140035890::?$RepeatedPtrField::size, google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField, Object_141293790::mutable_unknown_fields, Object_141293790::add_field2, Object_141293790::field2_size, Object_141293790::field2_at, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x0000000141293970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fe8afd623b5173e405678cd140c551a08fea05f48f9c5e89179af1dad466126d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:34:51",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 11:18:52",
+   "released": "2026-12-20 11:20:16",
+   "reason": "pbgen draft (protoc 2.6.1 MergePartialFromCodedStream) DIFF: Object_141293790::MergePartialFromCodedStream+0x36: google::protobuf::io::CodedInputStream::ReadTagFallback is marked 0x140a6b080 but the original uses 0x1b7fe2275 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocat",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Object_141293790::MergePartialFromCodedStream+0x36: google::protobuf::io::CodedInputStream::ReadTagFallback is marked 0x140a6b080 but the original uses 0x1b7fe2275"
+  },
+  {
+   "chat": "2r-hard01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 07:14:03Z",
+   "released": "2026-12-21 07:22:56Z",
+   "reason": "relocation at +0x36 resolves to 0x1b7fe2275 (original call is at +0x37): candidate code is one byte shorter before ReadTagFallback; needs byte-level layout fix",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "Object_141293790::MergePartialFromCodedStream+0x36: google::protobuf::io::CodedInputStream::ReadTagFallback is marked 0x140a6b080 but the original uses 0x1b7fe2275"
+  },
+  {
+   "chat": "2r-lf04",
+   "contributor": "claude",
+   "claimed": "2026-12-21 11:34:23Z",
+   "released": "2026-12-21 11:55:17Z",
+   "reason": "pbgen repeated-string fix applied; remaining 6-byte base-before-size load order at verify (retail LTCG/PGO scheduler); best pbgen source kept",
+   "compiles": 7,
+   "distance": 6,
+   "last_problem": "Object_141293790::MergePartialFromCodedStream: 6 byte(s) differ, first at +0xe9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:48:08Z",
+   "released": "2026-12-22 02:49:28Z",
+   "reason": "generator draft only: Message_141293970::MergePartialFromCodedStream: ours is 290 bytes, the original is 327",
+   "compiles": 3,
+   "distance": 6,
+   "last_problem": "Message_141293970::MergePartialFromCodedStream: ours is 290 bytes, the original is 327"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:04:12Z",
+   "released": "2026-12-22 03:04:36Z",
+   "reason": "protoc-form draft: sub_0000000141293970: 6 byte(s) differ, first at +0xe9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48",
+   "compiles": 5,
+   "distance": 6,
+   "last_problem": "sub_0000000141293970: 6 byte(s) differ, first at +0xe9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:06:23Z",
+   "released": "2026-12-22 03:06:40Z",
+   "reason": "protoc-form draft: sub_0000000141293970+0x36: google::protobuf::io::CodedInputStream::ReadTagFallback is marked 0x140a6b080 but the original uses 0x1b7fe2275",
+   "compiles": 7,
+   "distance": 6,
+   "last_problem": "sub_0000000141293970+0x36: google::protobuf::io::CodedInputStream::ReadTagFallback is marked 0x140a6b080 but the original uses 0x1b7fe2275"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:07:29Z",
+   "released": "2026-12-22 03:11:35Z",
+   "reason": "6 bytes: elements-before-size load order in the UTF-8 check of a repeated string; by-reference form fixes the order but moves this to rsi",
+   "compiles": 83,
+   "distance": 6,
+   "last_problem": "sub_0000000141293970: 6 byte(s) differ, first at +0xe9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:13:19Z",
+   "released": "2026-12-22 04:14:58Z",
+   "reason": "same 6 bytes: elements-before-size load order in the UTF-8 check of a repeated string; protoc's double evaluation tried too",
+   "compiles": 92,
+   "distance": 6,
+   "last_problem": "sub_0000000141293970: 6 byte(s) differ, first at +0xe9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25"
+}

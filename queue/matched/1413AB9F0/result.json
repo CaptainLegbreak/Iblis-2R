@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413AB9F0",
+ "target": "Sender_1413AB9F0::Send",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::_Load_barrier, String_140035890::String_140035890, std::E$00::?$_Atomic_storage::load, Sink_1413AB9F0::IsOverride, LogMessage_1413AB9F0::LogMessage_1413AB9F0, LogMessage_1413AB9F0::Stream, MinLevel_1413AB9F0, IsLogged_1413AB9F0, Text_1413AB9F0::~Text_1413AB9F0, operator<<, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, Counts_1413AB9F0::TryAdd, Counts_1413AB9F0::Release, Shared_1413AB9F0::Shared_1413AB9F0, Shared_1413AB9F0::~Shared_1413AB9F0, FunctionImplBase::FunctionImplBase, Impl_1413AB9F0::Impl_1413AB9F0, Slot_1413AB9F0::Get, Slot_1413AB9F0::Clear, ?6$07, ?6$0CG, ?0UBound_1413AB9F0, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001413AB9F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6c2403cbb32790f34262241d2bb0aaa2b2fd6e79a932ee0b51916cd7be6af19c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:34:07",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25"
+}

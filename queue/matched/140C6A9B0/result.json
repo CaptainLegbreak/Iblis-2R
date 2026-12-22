@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C6A9B0",
+ "target": "sub_0000000140C6A9B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_00000001411765B0::Message_00000001411765B0, Element_140C6A9B0::Element_140C6A9B0, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140C6A9B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "08f58928d556e48a416ab01ed97afa6b36493b5119b8315fec960fda4cf0d8c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:31:37",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 06:02:01Z",
+   "released": "2026-12-21 06:05:40Z",
+   "reason": "1 B: reserve for the 0xA0-byte message entries (copy-ctor message, String_1407B9370 move, fields, destroy via 140C1A010); only the message's int at +0x10 is zeroed from its own xor eax in the original, ours reuses r15d",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_0000000140C6A9B0: ours is 418 bytes, the original is 419",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25"
+}

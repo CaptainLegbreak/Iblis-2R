@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410C4A80",
+ "target": "sub_00000001410C4A80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Size_1410C4A80::Product"
+ ],
+ "functions_verified": [
+  "0x00000001410C4A80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "afb8e7706263c2e9532a7c7574a711b825ae50815555c2b37c9fb3e213c5372a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:25:24",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 01:52:19Z",
+   "released": "2026-12-21 02:07:02Z",
+   "reason": "body equal; pixel-count register and lea form differ",
+   "compiles": 9,
+   "distance": 1009,
+   "last_problem": "sub_00000001410C4A80: ours is 214 bytes, the original is 229",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25"
+}
