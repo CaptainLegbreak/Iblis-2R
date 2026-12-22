@@ -28,6 +28,11 @@ def check(va):
     if last.get('status') != 'EQUAL':
         return None, ('the last match.py result for %s is %s; submit only an EQUAL result (or release it: '
                       'tools/release.py)' % (va, last.get('status', 'missing')))
+    if last.get('build') == 'ltcg':
+        # match.py's link-time fallback (a38292f6ba) is not accepted: its do-nothing stubs let the linker drop
+        # arguments nobody has checked (coordinator's decision, 2026-12-22)
+        return None, ('%s matched only through the link-time fallback ("build": "ltcg"), which isn\'t accepted; rework '
+                      'the source until the plain unit build is equal, or release it' % va)
     held = queue_state().get(va, (None, {}))
     if held[0] == 'claimed' and held[1].get('contributor') != settings()['name']:
         return None, '%s is claimed by %s (chat %s): only the holder submits it' % (va, held[1].get('contributor'), held[1].get('chat'))

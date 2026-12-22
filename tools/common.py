@@ -478,6 +478,24 @@ def mangled_spec(raw, qualified=False):
     return None
 
 
+# markers() fills this with the address markers it could not tie to a declaration (match.py reports them)
+MARKER_WARNINGS = []
+
+
+def _joined_declaration(lines, i):
+    """The code of line i, joined with the lines before it while its parentheses close more than they open: a
+    declaration whose parameters run over several lines carries its trailing marker on the last line."""
+    decl = lines[i].split('//')[0]
+    j = i
+    while decl.count(')') > decl.count('(') and j > 0 and i - j < 12:
+        prev = lines[j - 1].split('//')[0].rstrip()
+        if not prev or prev.endswith((';', '{', '}')) or prev.lstrip().startswith('#'):
+            break       # the line before ends a statement: this is no continuation, so it is not tied to it
+        j -= 1
+        decl = prev + ' ' + decl.lstrip()
+    return decl
+
+
 def markers(src_path, _seen=None):
     """(definitions, references): name -> address, following #include "..." into Source/Include and the file's folder.
     A '// 0xVA' line alone marks the next definition; a trailing '// 0xVA' marks a declaration of a callee/global.
@@ -485,6 +503,8 @@ def markers(src_path, _seen=None):
     '// 0xVA thunk vdtor:<Class>' a compiler-made scalar deleting destructor (??_G);
     '// 0xVA instance:any::basic_vtable<void>' the address of a template instance a header makes itself
     ('basic_vtable<*>': of every instance that has no marker of its own)."""
+    if _seen is None:
+        del MARKER_WARNINGS[:]
     _seen = _seen if _seen is not None else set()
     _seen.add(os.path.abspath(src_path))
     lines = open(src_path, errors='replace').read().splitlines()
@@ -520,13 +540,17 @@ def markers(src_path, _seen=None):
             continue
         m = MARK_TRAIL.search(line)
         if m and line.split('//')[0].strip():
-            name = _ident(line)
+            decl = _joined_declaration(lines, i)
+            name = _ident(decl)
+            if not name:
+                MARKER_WARNINGS.append('%s:%d: the marker %s could not be tied to a declaration; a callee marked only this way gets no marker-based passes'
+                                       % (os.path.basename(src_path), i + 1, m.group(1)))
             if name:
                 refs[name] = int(m.group(1), 16)
-                spec = specialization(line.split('//')[0])
+                spec = specialization(decl)
                 if spec:
                     # also under its argument, so two explicit specializations of one template keep their own markers
-                    refs['QUAL:spec:' + spec] = refs['QUAL:spec:' + specialization(line.split('//')[0], True)] = int(m.group(1), 16)
+                    refs['QUAL:spec:' + spec] = refs['QUAL:spec:' + specialization(decl, True)] = int(m.group(1), 16)
                 scope = _scope_at(lines, i)
                 if scope and '::' not in name:
                     # also under its full name, so two classes' members of one name keep their own markers
