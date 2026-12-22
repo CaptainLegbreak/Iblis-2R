@@ -1,3 +1,4 @@
+// iblis: std:c++17
 extern "C" void _mm_mfence(void);
 #pragma intrinsic(_mm_mfence)
 

@@ -3,7 +3,8 @@ using U64=unsigned long long;struct Seed{unsigned low,high;};struct Coord{int x,
 struct Room{Orth*orth;char pad8[0x28];Seed seed;char pad38[8];Preset*preset;Room*next;char pad50[0x10];Coord coord;char pad70[0x20];Level*level;};
 struct Node_1402C9DD0;
 void sub_00000001402C9DD0(Node_1402C9DD0**,char*,int); // 0x00000001402C9DD0
-Room* sub_00000001402EFC30(Room*); // 0x00000001402EFC30
+struct Self_1402EFC30;
+Self_1402EFC30* sub_00000001402EFC30(Self_1402EFC30* p0);   // 0x00000001402EFC30
 // Actual Room begins with link-head pointer. Canonical node-list interface uses that same pointer-prefix.
 inline void AddLinks(Room*a,Room*b,int direction){sub_00000001402C9DD0(reinterpret_cast<Node_1402C9DD0**>(a),reinterpret_cast<char*>(b),direction);sub_00000001402C9DD0(reinterpret_cast<Node_1402C9DD0**>(b),reinterpret_cast<char*>(a),(direction-2)&3);}
 inline int HasMap(Room*r){return !((r->preset->flags>>1)&1);}
@@ -65,7 +66,8 @@ void sub_00000001402EFF20(Room* pDrlgRoom)
     }
 
     // Equivalent same read snapshots: first-room pointer is captured before maze-record pointer, with no intervening effects.
-    Room* const first = pDrlgRoom->level->first;
+    Room* firstLocal = pDrlgRoom->level->first;
+    Room*& first = firstLocal;
     Maze* maze = pDrlgRoom->level->maze;
     for (Room* room = first; room; room = room->next)
     {
@@ -87,7 +89,7 @@ void sub_00000001402EFF20(Room* pDrlgRoom)
                     if (nDirection != -1)
                     {
                         AddLinks(room,pDrlgRoom,nDirection);
-                        sub_00000001402EFC30(room);
+                        ((Room*)sub_00000001402EFC30((Self_1402EFC30*)room));
                     }
                 }
             }
