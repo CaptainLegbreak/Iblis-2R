@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 02:58:16Z",
+  "reason": "inlined layout builder with dead stores to a 3 KB stack array; needs its template source (see NOTES.md)"
+ }
+]
