@@ -8,7 +8,8 @@ struct IAllocator_14053D7B0
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
-void sub_0000000140548190(void* pFirst, void* pLast);   // 0x0000000140548190
+struct SharedPtr_140548190;
+void sub_0000000140548190(SharedPtr_140548190* pFirst, SharedPtr_140548190* pLast);   // 0x0000000140548190
 
 struct Element_140839080
 {
@@ -25,15 +26,15 @@ struct Vector_140839080
 // Destroys and frees the current storage, then adopts pNew holding nSize of nCapacity elements.
 // 0x0000000140839080
 void sub_0000000140839080(Vector_140839080* pThis, Element_140839080* pNew, unsigned long long nSize, unsigned long long nCapacity)
-{
-    if (pThis->pBegin)
+{ Vector_140839080*& l_pThis = pThis;
+    if (l_pThis->pBegin)
     {
-        sub_0000000140548190(pThis->pBegin, pThis->pEnd);
-        Element_140839080* pStorage = pThis->pBegin;
+        sub_0000000140548190((SharedPtr_140548190*)l_pThis->pBegin, (SharedPtr_140548190*)l_pThis->pEnd);
+        Element_140839080* pStorage = l_pThis->pBegin;
         if (pStorage)
             sub_00000001406DC3E0()->Free(pStorage);
     }
-    pThis->pBegin = pNew;
-    pThis->pEnd = pNew + nSize;
-    pThis->pCapacity = pNew + nCapacity;
+    l_pThis->pBegin = pNew;
+    l_pThis->pEnd = pNew + nSize;
+    l_pThis->pCapacity = pNew + nCapacity;
 }
