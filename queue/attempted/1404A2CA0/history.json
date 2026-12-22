@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:58:23Z",
+  "released": "2026-12-22 19:07:08Z",
+  "reason": "Close: 431 vs 434 after dropped args. Spawns random object 725-730 (ids/flag tables on stack), sets flags|0x4000000, EnableState(184) inlined, SEED_RollLimitedRandomNumber(&unit->seed,8). Only diff: original keeps target in r11 (mov r11,r8; cmove r11,rdx; mov rdx,r11), ours cmovne rdx,r9. Tried if/ternary/local at top and after roll.",
+  "compiles": 8,
+  "distance": 1011,
+  "last_problem": "sub_00000001404A2CA0: ours is 445 bytes, the original is 434",
+  "best": true
+ }
+]
