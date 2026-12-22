@@ -58,20 +58,21 @@ void sub_00000001401CD5B0(Unit_1401CD5B0* pUnit)
     if (!pSpot || pSpot->pRecord->wId != 0xA7)
         return;
     int nX = pSpot->nX;
-    int nY = pSpot->nY;
-    if (!nX && !nY)
+    struct { int v; } nYHeld;   // non-original: a one-member struct decides the register
+    nYHeld.v = pSpot->nY;
+    if (!nX && !nYHeld.v)
         return;
     pSpot->nX = 0;
     pSpot->nY = 0;
-    if (!sub_000000014029DA80(UNITS_GetRoom((D2UnitStrc*)pUnit), nX, nY))
+    if (!sub_000000014029DA80(UNITS_GetRoom((D2UnitStrc*)pUnit), nX, nYHeld.v))
         return;
-    D2ActiveRoomStrc* pRoom = sub_000000014029DA80(UNITS_GetRoom((D2UnitStrc*)pUnit), nX, nY);
+    D2ActiveRoomStrc* pRoom = sub_000000014029DA80(UNITS_GetRoom((D2UnitStrc*)pUnit), nX, nYHeld.v);
     if (!pRoom)
         return;
-    sub_00000001402AC920(pRoom, nX, nY, 0x100);
-    Room_1401CD5B0* pAt = (Room_1401CD5B0*)sub_000000014029DA80(pRoom, nX, nY);
+    sub_00000001402AC920(pRoom, nX, nYHeld.v, 0x100);
+    Room_1401CD5B0* pAt = (Room_1401CD5B0*)sub_000000014029DA80(pRoom, nX, nYHeld.v);
     if (!pAt || !pAt->pCollision || !pAt->pCollision->pMask)
         return;
     Collision_1401CD5B0* pCollision = pAt->pCollision;
-    pCollision->pMask[(long long)((nY - pCollision->nY) * pCollision->nWidth) + (nX - pCollision->nX)] &= 0xEFFF;
+    pCollision->pMask[(long long)((nYHeld.v - pCollision->nY) * pCollision->nWidth) + (nX - pCollision->nX)] &= 0xEFFF;
 }

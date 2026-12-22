@@ -14,18 +14,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // The inlined operator delete: installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct D2Object140BBEC50Strc;
@@ -55,7 +55,8 @@ struct Shared_140BBF370
 // 0x0000000140BBF370
 int sub_0000000140BBF370(Shared_140BBF370* pShared)
 {
-    int nLeft = _InterlockedExchangeAdd(&pShared->nRefCount, -1) - 1;
+    int nLeftLocal = _InterlockedExchangeAdd(&pShared->nRefCount, -1) - 1;
+    int& nLeft = nLeftLocal;
     if (nLeft == 0)
         delete pShared;
     return nLeft;
