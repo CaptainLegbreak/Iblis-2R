@@ -282,7 +282,7 @@ struct Reflection_140A71910
 };
 
 // protobuf_AddDesc of the file.
-void protobuf_AddDesc_1411DF310();   // 0x00000001411DF310
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();   // 0x00000001411DF310
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* CreateChannelRequest_descriptor_;   // 0x0000000141F66D20
 struct Message_141E0FCF0
@@ -580,7 +580,7 @@ extern const int g_0000000141749290_15[];   // 0x0000000141749290
 // 0x00000001411DC9B0
 void sub_00000001411DC9B0()
 {
-    protobuf_AddDesc_1411DF310();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_service_2eproto();
     const DescriptorPool_140712050* pool = DescriptorPool_140712050::generated_pool();
     const FileDescriptor_140712050* file = pool->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/channel_service.proto"));
 #line 154 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\channel_service.pb.cc"
