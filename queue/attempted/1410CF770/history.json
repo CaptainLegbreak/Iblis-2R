@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:11:12Z",
+  "released": "2026-12-22 18:24:13Z",
+  "reason": "Reverses runs of 16-bit chars in place; s[i]==s[i+1] && s[i+2]==s[i+3] ends a run (then s[i+1]=s[i], i+=3), the last char ends the final run, and the char before each later run takes the run's new first char. Candidate is instruction-for-instruction except the strength-reduced induction registers: the image keeps i+1 in r12, i+2 in ebp, i+3 in r15, ours i+2 in r15 and i+3 in r12 (28 bytes). Swap written far-pointer first, i declared before nStart; tried compare orders, an if/else swap, while loop.",
+  "compiles": 13,
+  "distance": 28,
+  "last_problem": "sub_00000001410CF770: 28 byte(s) differ, first at +0x35: ours 01 48 89 74 24 40 45 8d / original 02 48 89 74 24 40 45 8d",
+  "best": true
+ }
+]
