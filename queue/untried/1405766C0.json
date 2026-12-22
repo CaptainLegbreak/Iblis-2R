@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 12:42:32Z",
+  "reason": "2r-c9q2: not compiled; same move-ctor scheduling family as 0x14059C0A0 (see its notes: a memcpy-copied pack(4) block gives the movsd)."
+ }
+]
