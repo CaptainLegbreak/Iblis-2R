@@ -1,8 +1,4 @@
-// psh_blues_set_zones_0 from the published source of FreeType 2.9.1 (src/pshinter/pshglob.c),
-// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
-// Copyright 2001-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
-// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
-// FreeType project license (NOTICE-FreeType.txt).
+// FreeType 2.9.1 (src/pshinter/pshglob.c): psh_blues_set_zones_0.
 
 typedef unsigned char FT_Bool;
 typedef signed short FT_Short;

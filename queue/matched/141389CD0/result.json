@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141389CD0",
  "target": "Registry_141389CD0::Remove",
  "problems": [
@@ -23,5 +23,7 @@
  "contributor": "claude",
  "chat": "2r-whbo",
  "attempts": 3,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:35:52"
 }

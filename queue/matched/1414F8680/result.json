@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001414F8680",
  "target": "WideTextStream::WideTextStream",
  "problems": [
@@ -34,5 +34,7 @@
    "distance": null,
    "last_problem": "sub_00000001414F8680: ours ends after 3 bytes, but the original continues (next byte 4c)"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:35:52"
 }

@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-19 21:18:28",
+  "released": "2026-12-19 21:20:41",
+  "reason": "register choice only (frequency in rcx); see NOTES.md",
+  "compiles": 4,
+  "distance": 18,
+  "last_problem": "sub_0000000141507120: 18 byte(s) differ, first at +0x42: ours 4c 8b c0 48 8b c3 48 8b / original 48 8b c8 48 8b c3 48 8b",
+  "best": true
+ },
+ {
+  "chat": "2r-m19c",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-22 18:35:52",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the source has something the original cannot have had: line 18: warning C4702: unreachable code",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]
