@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:56:40Z",
+  "reason": "loop over 64-byte records building small-buffer strings (cap 0x3f) with strlen and appends in a GS frame; needs the string type's inline appends"
+ }
+]
