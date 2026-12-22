@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:05:05Z",
+  "released": "2026-12-22 21:14:28Z",
+  "reason": "only the schedule around the call to 0x140363730 differs (+0xD7..+0xE8): its argument 4 (stack, +0x20) is never stored in the original, and our dead store moves the store of argument 5 beside it",
+  "compiles": 5,
+  "distance": 1014,
+  "last_problem": "PLAYERPETS_AddPet: ours is 441 bytes, the original is 419",
+  "best": true
+ }
+]
