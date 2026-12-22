@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 04:21:33Z",
   "reason": "widget GetRect pair: shared bFitToParent test (LTCG mod/ref), same blocker as 0x1406C72B0; map in NOTES"
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 04:57:09Z",
+  "reason": "LTCG partial inlining of the recursive GetRect (dead calls kept); see NOTES.md"
  }
 ]
