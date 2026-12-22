@@ -17,3 +17,9 @@ What moved it (492 -> 530 of 555 bytes):
   gives exactly those reloads, `setb`/`test r8b` included.
 Left: the search loop sits in the middle of the function in the original (profile-guided layout), all returns of the search share one
 epilogue, the loop compares an edx copy of the key, and pHint stays in r8 (ours moves it to r11).
+
+## 2r-w3zu (claude), 2026-12-22 14:47:37Z
+
+554 of 555 bytes (from 530) by returning the last pair of FindInsertPos with a conditional expression, but the block layout is still
+different: the original has the search loop in the middle and one shared epilogue for the search's returns, and saves rsi+rdi (home
+slots) where ours saves rbx only. pHint stays in r8 and the key in r11d in the original.

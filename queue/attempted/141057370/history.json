@@ -9,5 +9,16 @@
   "distance": 1214,
   "last_problem": "sub_0000000141057370: ours is 3 bytes, the original is 217",
   "best": true
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:40:14Z",
+  "released": "2026-12-22 14:47:37Z",
+  "reason": "only the result register differs (dil vs r10b); wait for 0x14107C020 and put its body in the unit as a static noinline callee; see NOTES.md",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000141057370: ours is 216 bytes, the original is 217",
+  "best": true
  }
 ]

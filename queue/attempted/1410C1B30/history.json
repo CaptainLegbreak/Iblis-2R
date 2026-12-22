@@ -9,5 +9,16 @@
   "distance": 1010,
   "last_problem": "sub_00000001410C1B30: ours is 319 bytes, the original is 329",
   "best": true
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:40:14Z",
+  "released": "2026-12-22 14:47:37Z",
+  "reason": "register choice around the size, fits an argument dropped at the callee; see NOTES.md",
+  "compiles": 13,
+  "distance": 1001,
+  "last_problem": "sub_00000001410C1B30: ours is 330 bytes, the original is 329",
+  "best": true
  }
 ]

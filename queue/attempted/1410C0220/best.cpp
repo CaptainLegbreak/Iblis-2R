@@ -1,3 +1,7 @@
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T LoadB(const T& r) { _ReadWriteBarrier(); const T n = r; _ReadWriteBarrier(); return n; }
 extern "C" long _InterlockedIncrement(long volatile* pAddend);
 #pragma intrinsic(_InterlockedIncrement)
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
@@ -5,11 +9,11 @@ extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 
 typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlign, int nFlags);
 extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
-void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2F70
+__declspec(noalias) void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2F70
 // iblis: differs called the way the allocation hook is called (size, alignment, flags), since it stands in for the hook
 typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
 extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+__declspec(noalias) void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 extern const char g_0000000141756F50[];   // 0x0000000141756F50
@@ -30,7 +34,7 @@ struct Block_1410C0580
 };
 
 struct Ref_1410C0580;
-void sub_000000014061D0E0(Ref_1410C0580* pRef, Block_1410C0580* pShared);   // 0x000000014061D0E0
+__declspec(noalias) void sub_000000014061D0E0(Ref_1410C0580* pRef, Block_1410C0580* pShared);   // 0x000000014061D0E0
 
 struct Ref_1410C0580
 {
@@ -77,9 +81,9 @@ struct Size_1410C0220
     int nZ;
 };
 
-void sub_00000001410DB7C0(const char* pFrom, char* pTo, unsigned int nSize);   // 0x00000001410DB7C0
-unsigned int sub_000000014104E930(int nKind, void* pSource);   // 0x000000014104E930
-void sub_00000001410DB2F0(const char* pFrom, char* pTo, int nKind, void* pSource);   // 0x00000001410DB2F0
+__declspec(noalias) void sub_00000001410DB7C0(const char* pFrom, char* pTo, unsigned int nSize);   // 0x00000001410DB7C0
+__declspec(noalias) unsigned int sub_000000014104E930(int nKind, void* pSource);   // 0x000000014104E930
+__declspec(noalias) void sub_00000001410DB2F0(const char* pFrom, char* pTo, int nKind, void* pSource);   // 0x00000001410DB2F0
 
 static __forceinline Ref_1410C0580 AllocateBlock_1410C0220(unsigned int nSize)
 {
@@ -134,7 +138,7 @@ static __forceinline Ref_1410C0580 AllocateColor_1410C0220(unsigned int nSize)
 
 static __forceinline unsigned int GetSize_1410C0220(const Size_1410C0220* pSize)
 {
-    int nPixels = pSize->nX * (pSize->nZ * pSize->nY);
+    int nPixels = pSize->nX * (pSize->nZ * LoadB(pSize->nY));
     return nPixels * 4;
 }
 

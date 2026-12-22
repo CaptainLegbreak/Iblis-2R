@@ -20,5 +20,16 @@
   "distance": 1025,
   "last_problem": "Tree_140C6A5F0::GetInsertPos: ours is 530 bytes, the original is 555",
   "best": true
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:40:14Z",
+  "released": "2026-12-22 14:47:37Z",
+  "reason": "one byte of size off, the search loop's block layout and registers differ; see NOTES.md",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "Tree_140C6A5F0::GetInsertPos: ours is 554 bytes, the original is 555",
+  "best": true
  }
 ]

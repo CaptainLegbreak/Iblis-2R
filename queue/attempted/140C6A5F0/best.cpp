@@ -107,9 +107,7 @@ struct Tree_140C6A5F0
             return InsertPos_140C6A5F0(pY, &pY->pLeft);
         }
         _ReadWriteBarrier();
-        if (pY->nKey < nValue)
-            return InsertPos_140C6A5F0(pY, &pY->pRight);
-        return InsertPos_140C6A5F0(pY, nullptr);
+        return (pY->nKey < nValue) ? InsertPos_140C6A5F0(pY, &pY->pRight) : InsertPos_140C6A5F0(pY, nullptr);
     }
     InsertPos_140C6A5F0 GetInsertPos(TreeNode_1400B0EC0* pHint, const Key_140C6A5F0& nKey);
 };

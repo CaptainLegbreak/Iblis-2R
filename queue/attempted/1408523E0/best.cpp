@@ -90,6 +90,7 @@ void sub_00000001408523E0(void* pUnused, unsigned long long nMinBuckets)
         for (unsigned long long nBucket = 0; nBucket < g_0000000141D0B610; ++nBucket)
         {
             Node_1408523E0* pNode = ppOld[nBucket];
+            _ReadWriteBarrier();   // non-original: keeps the stores around it apart
             while (pNode)
             {
                 struct W_nLength_7 { unsigned long long v; }; W_nLength_7 w_nLength; w_nLength.v = pNode->nKeyLength; unsigned long long& nLength = w_nLength.v;
