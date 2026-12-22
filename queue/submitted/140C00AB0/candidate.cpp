@@ -2,7 +2,8 @@ extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSiz
 #pragma intrinsic(memset)
 
 struct Registry_140C062C0;
-Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
+// non-original: restrict, for what link-time code generation knew: the message on the stack never overlaps the registry
+__declspec(restrict) Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 struct Owner_1115D70;
 bool sub_0000000141115D70(Owner_1115D70* p, void* arg);   // 0x0000000141115D70
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
@@ -73,12 +74,12 @@ struct Map_140C00AB0
     Owner_1115D70* Get(unsigned long long nKey) const
     {
         Node_140C00AB0* pNode = pBuckets[(nBuckets - 1) & Hash(nKey)];
-        for (;;)
+        for (; pNode; pNode = pNode->pNext)
         {
             if (nKey == pNode->nKey)
                 return pNode->pValue;
-            pNode = pNode->pNext;
         }
+        __assume(0);                            // the service is always registered
     }
 };
 
@@ -89,7 +90,7 @@ bool sub_0000000140C00AB0(long long nValue)
     char* pRegistry = reinterpret_cast<char*>(sub_0000000140C062C0());
     unsigned long long nKey = g_000000014199EB28;
     Message_140C00AB0 tMessage;
-    tMessage.set_value(static_cast<int>(nValue));
     Map_140C00AB0* pMap = *reinterpret_cast<Map_140C00AB0**>(pRegistry + 0x5089B0);
+    tMessage.set_value(static_cast<int>(nValue));
     return sub_0000000141115D70(pMap->Get(nKey), &tMessage);
 }
