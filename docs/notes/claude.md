@@ -509,3 +509,21 @@ the register up, and submit.py refuses the match.
 **Two functions with one name in the tree** (0x140667550 and 0x140667600 are both `UI_FindDescendantByName`): put one declaration in a namespace,
 `namespace Panel { void* UI_FindDescendantByName(...); // 0x140667550 }`. match.py and the consistency check take both (0x140CD63E0, 0x140D099C0).
 - 2026-12-22 (chat 2r-fr7q), for build/ltcg_dropped_args.json: 0x0000000140B69270, arguments 1 (rdx) and 3 (r9): its caller 0x140B5CDE0 sets neither, and the matched source of 0x140B69270 leaves both unnamed and unread; makes 0x140B5CDE0 EQUAL (best source in queue/attempted, it passes nullptr and 0 there).
+
+- 2026-12-22 (chat 2r-m19c), for build/ltcg_dropped_args.json: 0x00000001409C3E50, arguments 3 (r9) and 4 ([rsp+0x20]): its only direct caller, 0x140947BE0, sets neither (its frame keeps the fifth slot); the callee saves r12 in r9's home slot, writes r9 before it reads it, never reads the fifth slot, and passes both on to 0x1409CA5E0, whose arguments 3 and 4 are already in the table. Makes 0x140947BE0 EQUAL (source in queue/attempted, NOTES.md).
+- 2026-12-22 (chat 2r-m14k), for build/ltcg_dropped_args.json: 0x00000001406FC690, argument 0 (rcx): 0 of 5 direct call sites set it, the callee writes rcx before it reads it and reads rdx and r8; frees 0x1406FA5B0 (`queue/attempted/1406FA5B0/best.cpp`)
+
+- 2026-12-22 (chat 2r-8osc), for build/ltcg_dropped_args.json (the first two were filed before the last review and not listed in it):
+  - 0x1402CDA70, arguments 10 and 11 (stack, a caller's [rsp+0x50] and [rsp+0x58]): 0 of its 13 direct call sites store them, no address-taken uses,
+    no tail calls, the callee touches neither slot, and every caller's frame has room for 12 arguments (0x60 of outgoing area where 10 need 0x50).
+    Makes 0x1402CDEE0, 0x1402CDFE0 and 0x1402CEDB0 EQUAL (checked locally; pass 1, 1 / 0, 1 / 1, 1). 0x1402CE030, 0x1402CE2A0, 0x1402CE8F0 call it too.
+  - 0x1403B6880, argument 3 (r9d, the skill level in 93847): 0 of its 18 direct call sites set it, no address-taken uses; the callee writes r9 before
+    any read (0x1403B694D) and reads arguments 4 to 6. Makes 0x1404757E0 EQUAL (source in queue/attempted).
+  - 0x1403B6D00, arguments 5 and 10 (stack, [rsp+0x28] and [rsp+0x50]): 0 of its 13 direct call sites store them, no address-taken uses, the callee
+    touches neither slot; 93847's call passes 1 and 4 there. This build's extra parameter is argument 7, a callback, null in most callers.
+    Needed by 0x140455850 and probably the other 12 callers.
+- 2026-12-22 (chat 2r-8osc), for the owner, a tool limit: **a dropped stack argument moves the instructions around it.** Our unit still schedules the dead
+  store, so after match.py removes it the block holds the same instructions in another order. 0x1404510F0, 0x140450C70, 0x140455850, 0x1403AE2C0 and
+  0x1403AE1C0 differ in nothing else (sources in queue/attempted; the value passed sometimes happens to fit: 0x1404501F0 with 0, 1 and 0x140449930
+  with 0, -1). If the judge compared the basic block that held a removed stack store as a dependence-preserving reorder, the way tools/tlssched.py
+  does for the thread-local reads, these five would be equal, and more callers of 0x1403ACFE0 (35 sites) and 0x1403B6D00 with them.
