@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140173280",
+ "target": "sub_0000000140173280",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClearText"
+ ],
+ "functions_verified": [
+  "0x0000000140173280"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x81",
+   "callee": "0x0000000140183680",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "49f66136ec4737fbbf4f130e2d7ee5dbcb4014f39bd372d59e0b006d693a043f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:46:41",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": []
+}
