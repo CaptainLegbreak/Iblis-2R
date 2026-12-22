@@ -1531,7 +1531,7 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
 - **A cap read twice** (`cmp eax, [r9]` ... `mov eax, [r9]`, 0x14035C2D0, 0x140291B00): a clamp whose second read is volatile. A
   repeated version check there survives as `(unsigned char)(nVersion - 1) <= 2`.
 - **Failure paths that share one block and reload the pointer** (0x140C9C920): nested ifs with one `return false` at the end.
-- **Deleting destructors are quick** (2026-12-21; 53 of the 66 tried that day): write the class with one small member type per
+- **Deleting destructors are quick** (2026-12-21; 54 of the 67 tried that day): write the class with one small member type per
   destroyed member, last member first in the code, and `// 0xVA thunk vdtor:<Class>`; only the virtuals up to the destructor's
   slot need declaring. No vtable store at the start means a class without virtuals: a helper `void Delete(X* p) { delete p; }`
   makes the compiler emit it (0x1414E11E0, 0x140544350, 0x14135A330). Two vtable stores, with an adjustor in slot 0 of the second:
