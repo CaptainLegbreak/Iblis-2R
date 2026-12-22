@@ -1,3 +1,4 @@
+// Ported by tools/clone_port.py from the verified 0x0000000140546750 (sub_0000000140546750): the same code once relocations are masked.
 // iblis: std:c++17
 #include <new>
 extern "C" void _ReadWriteBarrier();
@@ -51,18 +52,25 @@ inline void Swap_140548580(T& a, T& b)
 }
 
 // basic_any: the operation table and 16 bytes of storage.
-struct BasicAny_140582570
+struct BasicAny_140546750
 {
     AnyVtable_140548580 pfnVtable;  // 0x00
     void* pStorage08;               // 0x08
     void* pStorage10;               // 0x10
 
-    __forceinline BasicAny_140582570()
+    struct MoveTag {};
+    __forceinline explicit BasicAny_140546750(MoveTag)
+    {
+        pfnVtable = (AnyVtable_140548580)&sub_0000000140087430;
+        _ReadWriteBarrier();
+        pStorage08 = nullptr;
+    }
+    __forceinline BasicAny_140546750()
     {
         pfnVtable = (AnyVtable_140548580)&sub_0000000140087430;
         pStorage08 = nullptr;
     }
-    __forceinline explicit BasicAny_140582570(const float& tValue)
+    __forceinline explicit BasicAny_140546750(const float& tValue)
         : pStorage08(nullptr)
     {
         _ReadWriteBarrier();
@@ -73,25 +81,24 @@ struct BasicAny_140582570
 };
 
 // meta_any: a basic_any, its own vtable and the meta type node.
-struct MetaAny_140548580 : BasicAny_140582570
+struct MetaAny_140548580 : BasicAny_140546750
 {
     void (*pVtable)();              // 0x18
     TypeNode_140548580* pNode;      // 0x20
 
     __forceinline MetaAny_140548580()
-        : BasicAny_140582570(), pVtable(nullptr), pNode(nullptr)
+        : BasicAny_140546750(), pVtable(nullptr), pNode(nullptr)
     {
     }
     __forceinline explicit MetaAny_140548580(const float& tValue)
-        : BasicAny_140582570(tValue), pVtable(&sub_000000014005F410),
+        : BasicAny_140546750(tValue), pVtable(&sub_000000014005F410),
           pNode((TypeNode_140548580*)sub_00000001405452E0())
     {
     }
     __forceinline MetaAny_140548580(MetaAny_140548580&& other)
-        : MetaAny_140548580()
+        : BasicAny_140546750(BasicAny_140546750::MoveTag()), pVtable(nullptr), pNode(nullptr)
     {
-        Callable_1401AE050* pOther = (Callable_1401AE050*)&other;
-        sub_00000001401AE050((Callable_1401AE050*)this, pOther);
+        sub_00000001401AE050((Callable_1401AE050*)this, (Callable_1401AE050*)&other);
         Swap_140548580(pVtable, other.pVtable);
         Swap_140548580(pNode, other.pNode);
     }
@@ -104,7 +111,7 @@ struct MetaAny_140548580 : BasicAny_140582570
 };
 
 // meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_140582570
+struct MetaHandle_140546750
 {
     MetaAny_140548580 tAny;
 };
@@ -113,15 +120,16 @@ struct Any_1405A4790;
 const void* sub_00000001405A4790(const Any_1405A4790* pAny);   // 0x00000001405A4790
 
 // The class as this getter sees it: the member at 0x10.
-struct Class_140582570
+struct Class_140546750
 {
     char aUnknown00[0x10];
     float tMember;
 };
 
 // 0x0000000140582570
-MetaAny_140548580 sub_0000000140582570(MetaHandle_140582570 tInstance)
+MetaAny_140548580 sub_0000000140582570(MetaHandle_140546750 tInstance)
 {
-    const Class_140582570* pClass = (const Class_140582570*)sub_00000001405A4790(reinterpret_cast<const Any_1405A4790*>(&tInstance.tAny));
+    const Class_140546750* pClass = (const Class_140546750*)sub_00000001405A4790(reinterpret_cast<const Any_1405A4790*>(&tInstance.tAny));
     return pClass ? MetaAny_140548580(pClass->tMember) : MetaAny_140548580();
 }
+
