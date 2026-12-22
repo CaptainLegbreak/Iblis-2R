@@ -32,6 +32,7 @@ static unsigned int FloatBits(float f)
 	return (unsigned int)_mm_cvtsi128_si32(_mm_castps_si128(_mm_set_ss(f)));
 }
 
+namespace {
 // 0x00000001407E8030
 __declspec(noinline) bool sub_00000001407E8030(float fValue)
 {
@@ -48,6 +49,7 @@ __declspec(noinline) bool sub_00000001407E8030(float fValue)
 		return false;
 	}
 	return true;
+}
 }
 
 struct Vector3_140932EE0
