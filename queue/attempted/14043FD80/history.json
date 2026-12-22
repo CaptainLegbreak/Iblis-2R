@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:05:05Z",
+  "released": "2026-12-22 21:14:38Z",
+  "reason": "the state choice after the global state (+0x97..+0xA4: the original has mov edx,2; cmp; je; mov edx,3, ours setne/lea), and quest state 11 kept in eax (ours ecx, which moves the 16-bit constants to r8)",
+  "compiles": 5,
+  "distance": 1016,
+  "last_problem": "ACT3Q6_Callback11_ScrollMessage: ours is 460 bytes, the original is 440",
+  "best": true
+ }
+]
