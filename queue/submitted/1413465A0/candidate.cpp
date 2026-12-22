@@ -1,5 +1,6 @@
 // The host's IPv4 address: the cached one, or, when none is cached and there is a host text, the text parsed as an
 // IPv4 or IPv6 address and normalised; anything else gives the cached value.
+#include <string.h>
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -10,7 +11,9 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-int sub_000000014081C2E0(const char* text, unsigned int* result);   // 0x000000014081C2E0
+// Strict four-component decimal IPv4 parser. Output is published only after all components are valid.
+// 0x000000014081C2E0
+static __declspec(noinline) int sub_000000014081C2E0(const char* text,unsigned int* result){unsigned char bytes[4];int c=(signed char)*text;unsigned char* part=bytes;int count=0;++text;int active=0;*part=(unsigned char)count;if(!c)return 0;do{if((unsigned int)(c-'0')<=9){int value=*part*10+c-'0';if(value>255)return 0;if(!active){++count;if(count>4)return 0;active=1;}*part=(unsigned char)value;}else{if(c!='.'||!active||count==4)return 0;++part;*part=0;active=0;}c=(signed char)*text++;}while(c);if(count<4)return 0;memcpy(result,bytes,4);return 1;}
 int sub_000000014081C380(const char* pText, unsigned char* pResult);   // 0x000000014081C380
 
 struct V6_1413465A0 { unsigned long long nLow, nHigh; };
