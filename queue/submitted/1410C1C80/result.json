@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410C1C80",
+ "target": "sub_00000001410C1C80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Dims_1410C1C80::Count"
+ ],
+ "functions_verified": [
+  "0x00000001410C1C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "094c80fac0565417d6e49dd2a061c4108eceac4b6d2b64f312dbf0a207dbf101",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:44:03",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 09:30:45",
+   "released": "2026-12-13 09:34:24",
+   "reason": "only the byte-size arithmetic differs: original scales with lea r8d,[r8*4] after eax=depth*height; ours imul+shl. Tried 5 size expressions/param types. See NOTES.",
+   "compiles": 7,
+   "distance": 1005,
+   "last_problem": "sub_00000001410C1C80: ours is 96 bytes, the original is 101",
+   "best": true
+  }
+ ]
+}
