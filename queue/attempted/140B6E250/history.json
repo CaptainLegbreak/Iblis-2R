@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:30:53Z",
+  "released": "2026-12-22 10:39:39Z",
+  "reason": "Index lookup: a stack Search {copy of this's allocator and context (member-wise copy ctor), bFound, 16-byte hit, 16 inline 16-byte entries built by 3340B0, pData/nSize/nCapacity=16}; B6FC70(this, key, &search, 0, 0); return found ? (copy hit out, 0) : 2; the dtor frees a heap work list through the allocator (pData-8). The body matches instruction for instruction; only the prologue/epilogue differ: the original saves rbx/rbp in the rdx/r9 home slots and restores through lea r11, MSVC here pushes all five (same as the 0x10-vs-0x20 home-slot choice seen in 1410FB3A0). Tried member and free function.",
+  "compiles": 5,
+  "distance": 1017,
+  "last_problem": "Index_140B6E250::Find: ours is 247 bytes, the original is 264",
+  "best": true
+ }
+]
