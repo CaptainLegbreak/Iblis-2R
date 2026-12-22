@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 11:30:41Z",
+  "reason": "not attempted; reads a thread-local flag at TLS+0x138 (SECREL, likely parked like 0x14123D4B0); job post: SRW +0xC8, alloc from +0x30, then list insert at +0xD0 directly or under SRW +0x10 and notify_all +0x8"
+ }
+]
