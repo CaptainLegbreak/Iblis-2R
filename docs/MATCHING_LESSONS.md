@@ -2624,23 +2624,6 @@ About fifty push / emplace / reserve / resize / gap functions of the engine's ar
   (0x14097A290, 0x1409B3110, 0x1409ABD60).
 - **Resize that returns a flag**: a separate inline `Extend(n)` returning bool and a chain of if / else if in the caller
   give the exit that can never be taken (0x1409C53C0, still 23 bytes off in the copy loop).
-- **A new element whose unset field is cleared before all the others** (`mov [rax+1Ah],r8w` first, then the rest in order, or a
-  second zeroed register just for it): `new (p) T()` on a struct with member initialisers but no written constructor clears the
-  whole element first, and only the fields without an initialiser keep that clear. Leave exactly those fields without one, or write
-  `T() = default;` when another constructor hides it (0x1402BD400, 0x14006ADF0).
-- **The place read through a reference**: one `lea` in a gap opener with base and index swapped, or two registers traded, goes away
-  with `Item*& pAt = pWhere;` (or a reference to a copy of it) used everywhere in the body (0x140535320, 0x140921D20, 0x1409219D0).
-- **The end of the gap worked out twice** (`pFirst + nCount` written both times, no local) fixes a multiply that lands before the
-  address it is added to (0x1407C5FA0).
-- **Two swaps, not one**: `pObject` exchanged whole and then `pCount` (std::swap on each) trades rax and rcx in a shared pointer's
-  move assignment (0x14057EE30).
-- **A shared pointer's destructor reads its count into a local first**; without it the destroy loop counts from +8 (0x140928F30).
-- **A store that has to come before the loads of the next call's arguments**: bind those arguments to references first,
-  `char* const& pAt = pHost; void* const& pItem = pSlot;` (0x1408FE020).
-- **A frame where the returned gap and a temporary share a slot** means the gap opener was not inlined but known: put its body in the
-  unit, noinline (`contrib/vecgen/merge.py`, 0x1409AB8F0).
-- **An inserter passed in a register and returned through a pointer** is a struct with a constructor and no copy constructor of its own
-  (0x140536F30).
 
 ## An allocated object's pointer passed through a struct (2r-m19c, 2026-12-22)
 
@@ -2818,3 +2801,25 @@ Others from the same day:
 - **Zero byte taken from another register, or from the error's own register, after an inlined "Success" copy** (0x140B5A2F0, 0x140B6D7B0): the error code is a one-member struct (`struct SystemError { int nCode; }`), returned, tested and passed by reference. With a plain int the copy uses ecx and the zero comes from eax.
 - **Two locals that share a stack slot** (0x140B72C20): put each in an inline helper or block of its own. A block around the first alone isn't enough, because the second then lives in the enclosing scope. The callees that take the first one's address must be in the unit as `static __declspec(noinline)`.
 - **A caught exception's code in a slot far from the result's** (0x140B51900): write the filter in place, `__except (nException = _exception_code(), 1)`, not through an inline function that takes the address.
+
+## Stores and loads the scheduler may not move, and other small levers (2r-qssz, 2026-12-22)
+
+- **A member store that the original keeps in front of the read-modify-writes after it** (`movss [rcx+28h],xmm2; or [rcx+0A4h],10h; or ...`, ours puts the
+  store last): write that store as an intrinsic, `_mm_store_ss(&p->f, _mm_set_ss(f))` for a float, `__iso_volatile_store32((volatile int*)&p->n, n)` for an
+  int. A volatile store or a barrier doesn't do it. Fifteen setters of 0x140D5xxxx came from this alone. The same for loads: `_mm_load_ss`,
+  `__iso_volatile_load32`. `contrib/automut.py` MSET=B tries it on every member store and load; it also solves functions of other kinds
+  (0x140665A70). MSET=A tries volatile stores, barriers, `noalias` callees and by-value against by-reference helper parameters: about 1 near miss in 70.
+- **min or max chosen between two addresses** (`lea rax,[a]; lea rcx,[b]; cmovbe rax,rcx; movss xmm2,[rax]`): `const volatile float* p = f > 5.0f ? &fHigh : &fKept;`
+  and read `*p`; const-reference helpers fold to `minss` (0x140D5CE50, as in 0x1401B7120, 0x1408E6AD0).
+- **A virtual call through a register** (`mov rcx,[r15]; mov r8,[rcx+1B0h]; mov rcx,r15; call r8`): read the slot into a local function pointer first
+  (0x140D5C0E0, 0x140D5BFE0).
+- **`sub eax`, then `ja` with the short case first**: put the range test in a small inline `IsQuestLevel(n)` (0x140386E50).
+- **The allocator call's size and alignment set up before anything else** although the next callee's first argument is dropped: give that dropped argument the
+  value the alignment has, `(void*)8` (0x1408AE990 and six more).
+- **A zero that stays in a register** for a map's emplace: `*(decltype(p->pNext) volatile*)&p->pNext = nullptr;` (0x14018B2D0, 0x140CB02A0).
+- **neg/sbb/and out of a component's test**: the components in locals (`y, z, w`, then `x`), `Mask(x) & n` with `x ? -1 : 0` (0x14103FC20).
+- **`movzx eax,[flags]; and eax,10h` through a null test**: an accessor that returns the masked int and has the test inside (0x1401FAFF0).
+- **`n % 5` as a multiply by 0x99999999**: `++n; n += n / -5 * 5;` (0x140302760).
+- **The failing exit last**: the working case as a positive block, `return false` at the end of the function (0x1401926F0).
+- **A member read again after an inline bounds check**: `*(const T volatile*)&p->x`, and pass the entry to the search helper, not its name (0x140667730).
+- **Equal, but only with an unreviewed dropped argument**: listed in docs/notes/claude.md, "Dropped arguments waiting for review".

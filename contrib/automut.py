@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9 or any of them together (which sets, 12), JOBS=<processes> (4).
+and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -659,10 +659,106 @@ def muts9(s,va):
     for k,t in out:
         if t not in seen: seen.add(t); z.append((k,t))
     return z
+def muts10(s,va):
+    """A tenth set: stores that must not merge (volatile, a barrier), noalias callees, inline kinds, reference or value helper parameters."""
+    out=[]
+    add=lambda k,t: out.append((k,t)) if t!=s else None
+    ln=list(re.finditer(r'^([ \t]+)([A-Za-z_*(][^=;{}()\n]*(?:\([^()\n]*\)[^=;{}()\n]*)?) = ([^;{}\n]+);([ \t]*//.*)?$',s,re.M))
+    simple=[m for m in ln if re.fullmatch(r'\*?[A-Za-z_]\w*(?:(?:->|\.)\w+|\[\w+\])*',m[2].strip()) and re.search(r'->|\.|\[|^\*',m[2].strip())]
+    zero=[m for m in simple if re.fullmatch(r'0|nullptr|false|0\.0f?|NULL|0u?l?l?',m[3].strip())]
+    NOTE='// non-original: a volatile store, which keeps its place and its register\n'
+    def vol(m): return f'{m[1]}{NOTE}{m[1]}*(std::remove_reference_t<decltype(({m[2].strip()}))> volatile*)&{m[2].strip()} = {m[3]};'
+    INC='#include <type_traits>\n'
+    def put(ms,f):
+        t=s
+        for m in sorted(ms,key=lambda m:-m.start()): t=t[:m.start()]+f(m)+t[m.end():]
+        return t
+    H=lambda t: t if '<type_traits>' in t else (t if not t.startswith('// iblis') else t[:t.index('\n')+1]+INC+t[t.index('\n')+1:]) if t.startswith('// iblis') else INC+t
+    for i,m in enumerate((zero+[m for m in simple if m not in zero])[:40]): add(f'vol{i}',H(put([m],vol)))
+    for i in range(min(len(zero),8)):
+        for j in range(i+1,min(len(zero),8)): add(f'vol{i}_{j}',H(put([zero[i],zero[j]],vol)))
+    if 1<len(zero)<=12: add('volz',H(put(zero,vol)))
+    # a barrier between two stores
+    B='extern "C" void _ReadWriteBarrier(void);\n#pragma intrinsic(_ReadWriteBarrier)\n'
+    def hb(t): return t if '_ReadWriteBarrier(void)' in t or 'intrin.h' in t or '_ReadWriteBarrier();' in s else (B+t if not t.startswith('// iblis') else t[:t.index('\n')+1]+B+t[t.index('\n')+1:])
+    for i,m in enumerate(ln[:40]): add(f'bar{i}',hb(s[:m.end()]+f'\n{m[1]}_ReadWriteBarrier();   // non-original: keeps the stores around it apart'+s[m.end():]))
+    # the declarations of the callees
+    for i,m in enumerate(re.finditer(r'^(?!\s|extern|struct|class|typedef|static|inline|__|using|template|return|//|#)([\w:<>]+[^\n(){}=;]*\([^\n{}]*\);)(?=[ \t]*//\s*0x)',s,re.M)):
+        if i<14: add(f'noal{i}',s[:m.start()]+'__declspec(noalias) '+s[m.start():])
+        if i<8 and '*' in m[1].split('(')[0]: add(f'restr{i}',s[:m.start()]+'__declspec(restrict) '+s[m.start():])
+    # how the helpers are inlined
+    if '__forceinline' in s:
+        add('fi0',s.replace('__forceinline','inline')); 
+        for i,m in enumerate(re.finditer(r'__forceinline',s)):
+            if i<14: add(f'fi{i+1}',s[:m.start()]+'inline'+s[m.end():])
+    for i,m in enumerate(re.finditer(r'^([ \t]*)((?:static )?)inline ',s,re.M)):
+        if i<14: add(f'if{i}',s[:m.start()]+m[1]+m[2]+'__forceinline '+s[m.end():])
+    add('ifa',re.sub(r'^([ \t]*)((?:static )?)inline ',r'\1\2__forceinline ',s,flags=re.M))
+    # helper parameters by value or by reference
+    n=0
+    for m in re.finditer(r'(?<=[(,] )const ('+SCAL+r'|\w+)& (\w+)(?=[,)])|(?<=\()const ('+SCAL+r'|\w+)& (\w+)(?=[,)])',s):
+        if n>=14: break
+        t=m[1] or m[3]; a=m[2] or m[4]
+        e=s.find('\n',m.end())
+        if s[s.rfind('\n',0,m.start())+1:e].rstrip().split('//')[0].rstrip().endswith(';'): continue
+        add(f'byv{n}',s[:m.start()]+f'{t} {a}'+s[m.end():]); n+=1
+    n=0
+    for m in re.finditer(r'(?<=[(, ])('+SCAL+r') (\w+)(?=[,)])',s):
+        if n>=20: break
+        ls=s[s.rfind('\n',0,m.start())+1:s.find('\n',m.end())]
+        if not re.match(r'\s*(?:static |friend )*(?:__forceinline|inline) ',ls): continue
+        t=m[1].strip(); c=f'{t} const& {m[2]}' if t.endswith('*') else f'const {re.sub("^const ","",t)}& {m[2]}'
+        add(f'byr{n}',s[:m.start()]+c+s[m.end():]); n+=1
+    seen=set(); z=[]
+    for k,t in out:
+        if t not in seen: seen.add(t); z.append((k,t))
+    return z
+PUTH='''#include <xmmintrin.h>
+#include <intrin.h>
+// non-original: a store or load written as an intrinsic, which the compiler moves less freely than a plain one
+template<unsigned long long N> struct Raw_L;
+template<> struct Raw_L<1> { typedef char T; static __forceinline void Put(volatile void* p, char v) { __iso_volatile_store8((volatile char*)p, v); } static __forceinline char Get(const volatile void* p) { return __iso_volatile_load8((const volatile char*)p); } };
+template<> struct Raw_L<2> { typedef short T; static __forceinline void Put(volatile void* p, short v) { __iso_volatile_store16((volatile short*)p, v); } static __forceinline short Get(const volatile void* p) { return __iso_volatile_load16((const volatile short*)p); } };
+template<> struct Raw_L<4> { typedef int T; static __forceinline void Put(volatile void* p, int v) { __iso_volatile_store32((volatile int*)p, v); } static __forceinline int Get(const volatile void* p) { return __iso_volatile_load32((const volatile int*)p); } };
+template<> struct Raw_L<8> { typedef __int64 T; static __forceinline void Put(volatile void* p, __int64 v) { __iso_volatile_store64((volatile __int64*)p, v); } static __forceinline __int64 Get(const volatile void* p) { return __iso_volatile_load64((const volatile __int64*)p); } };
+template<class D, class V> __forceinline void Put_L(D& d, V v) { D t = (D)v; Raw_L<sizeof(D)>::Put(&d, *(typename Raw_L<sizeof(D)>::T*)&t); }
+template<class V> __forceinline void Put_L(float& d, V v) { _mm_store_ss(&d, _mm_set_ss((float)v)); }
+template<class D> __forceinline D Get_L(const D& d) { typename Raw_L<sizeof(D)>::T t = Raw_L<sizeof(D)>::Get(&d); return *(D*)&t; }
+__forceinline float Get_L(const float& d) { return _mm_cvtss_f32(_mm_load_ss(&d)); }
+'''
+def muts11(s,va):
+    """An eleventh set: member stores and loads as intrinsics (a store then stays in front of the read-modify-writes after it)."""
+    out=[]
+    add=lambda k,t: out.append((k,t)) if t!=s else None
+    def H(t):
+        i=0
+        while re.match(r'// iblis[^\n]*\n',t[i:]): i+=re.match(r'// iblis[^\n]*\n',t[i:]).end()
+        return t[:i]+PUTH+t[i:]
+    L=r'\*?[A-Za-z_]\w*(?:(?:->|\.)\w+|\[\w+\])*'
+    st=[m for m in re.finditer(r'^([ \t]+)([A-Za-z_*(][^=;{}()\n]*) = ([^;{}\n]+);([ \t]*//.*)?$',s,re.M) if re.fullmatch(L,m[2].strip()) and re.search(r'->|\.|\[|^\*',m[2].strip())]
+    f=lambda m: f'{m[1]}Put_L({m[2].strip()}, {m[3]});'
+    def put(ms):
+        t=s
+        for m in sorted(ms,key=lambda m:-m.start()): t=t[:m.start()]+f(m)+t[m.end():]
+        return H(t)
+    n=len(st)
+    for i in range(min(n,40)): add(f'ps{i}',put([st[i]]))
+    if 1<n<=40: add('psa',put(st))
+    for i in range(min(n,24)):
+        for j in range(i+1,min(n,i+5)):
+            if j-i==1 or n<=10: add(f'ps{i}-{j}',put(st[i:j+1]))
+            if n<=8 and j-i>1: add(f'ps{i}+{j}',put([st[i],st[j]]))
+    # loads: a member read that is a whole initialiser, an argument or one side of a comparison
+    ld=[m for m in re.finditer(r'(?<=[ (=!<>-])([A-Za-z_]\w*(?:->|\.)\w+(?:(?:->|\.)\w+)*)(?=[;,) ])',s) if not re.match(r'\s*(?:=(?!=)|[-+|&^*/]=|\()',s[m.end():]) and s[s.rfind('\n',0,m.start())+1:m.start()].strip()!='' and not s[s.rfind('\n',0,m.start())+1:m.start()].lstrip().startswith(('//','#','*')) and s[m.start()-1]!='&']
+    for i,m in enumerate(ld[:50]): add(f'gl{i}',H(s[:m.start()]+f'Get_L({m[1]})'+s[m.end():]))
+    seen=set(); z=[]
+    for k,t in out:
+        if t not in seen: seen.add(t); z.append((k,t))
+    return z
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9)) if k in m for x in f(s,va)]
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):
@@ -672,7 +768,9 @@ def judge(va,f):
     except Exception as e: return ('EXC',99999,repr(e)[:100])
     if res['status'] in ('EQUAL','INCONSISTENT'): return ('EQUAL',0,'')
     d=match.distance(res)
-    return (res['status'],d if d is not None else 99999,(res['problems'] or [''])[0][:150])
+    p=(res['problems'] or [''])[0]
+    if d is None and 'is marked' in p and 'but the original uses' in p: d=900   # the size is right, an address is not yet
+    return (res['status'],d if d is not None else 99999,p[:150])
 _cu=common.compile_unit
 # the judge reads the function list and the runtime names again for every compare: once a process is enough here
 _fn=functions()
