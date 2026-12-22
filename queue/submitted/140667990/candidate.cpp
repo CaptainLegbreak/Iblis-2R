@@ -84,11 +84,12 @@ D2UIRectStrc D2UIWidgetStrc::GetChildrenRect() const
         const D2UIWidgetStrc* pChild = *ppChild;
         D2UIRectStrc tRect = pChild->GetRect();
         tChildren.tPosition.nY += tRect.tPosition.nY;
-        tChildren.tPosition.nX += tRect.tPosition.nX;
+        auto tPosition = tRect.tPosition;
+        tChildren.tPosition.nX += tPosition.nX;
         const D2UIRectStrc tBounds = Union_140667990(tRect, tChildren);
         const float fScale = pChild->fScale;
         tRect = D2UIRectStrc((int)(tBounds.tPosition.nX * fScale), (int)(tBounds.tPosition.nY * fScale),
-                             (int)(tBounds.tSize.nX * fScale), (int)(tBounds.tSize.nY * fScale));
+            (int)(tBounds.tSize.nX * fScale), (int)(tBounds.tSize.nY * fScale));
         if (bFirst)
         {
             tResult = tRect;

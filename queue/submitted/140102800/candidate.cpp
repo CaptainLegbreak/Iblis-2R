@@ -1,8 +1,8 @@
 struct Unit
 {
-    int nUnitType;                          // 0x000
+    int type;                               // 0x000
     char unk0x004[0x124 - 0x004];
-    unsigned int dwFlags;                   // 0x124
+    unsigned int flags;                     // 0x124
 };
 
 Unit* sub_000000014006DD30(int nUnitId, int nUnitType);   // 0x000000014006DD30
@@ -15,7 +15,7 @@ struct Unit_00000001400E7DA0
 {
     char pad0[0x48];
     int nId;
-    int nLife;                              // 0x4C
+    int nValue;                              // 0x4C
     char pad50[0x78 - 0x50];
     Node_00000001400E7DA0* pNodes;
     char pad80[0x148 - 0x80];
@@ -36,7 +36,7 @@ static bool HasNode(Unit_00000001400E7DA0* pUnit, int nId)
 }
 
 // The party member with this id (inlined 0x1400E7DA0).
-__forceinline Unit_00000001400E7DA0* FindMember_140102800(int nId)
+__forceinline Unit_00000001400E7DA0* FindMember_140102800(const int& nId)
 {
     Unit_00000001400E7DA0* pUnit = g_0000000141ED4900;
     if (nId == -1)
@@ -65,16 +65,16 @@ struct Packet_140102800
 void sub_0000000140102800(Packet_140102800* pPacket)
 {
     Unit* pUnit = sub_000000014006DD30(pPacket->nUnitId, pPacket->nUnitType);
-    if (!pUnit || pUnit == sub_0000000140073B10(g_PlayerIndex) || (pUnit->dwFlags & 0x200))
+    if (!pUnit || pUnit == sub_0000000140073B10(g_PlayerIndex) || (pUnit->flags & 0x200))
         return;
     int nLife = pPacket->nLifePercent;
-    if (pUnit->nUnitType == 1)
+    if (pUnit->type == 1)
     {
         SetStat(pUnit, 6, nLife << 8, 0);
         return;
     }
-    int nPercent = nLife * 100 / 128;
+    int nPercent = pPacket->nLifePercent * 100 / 128;
     Unit_00000001400E7DA0* pMember = FindMember_140102800(pPacket->nUnitId);
     if (pMember)
-        pMember->nLife = (unsigned char)nPercent;
+        pMember->nValue = (unsigned char)nPercent;
 }

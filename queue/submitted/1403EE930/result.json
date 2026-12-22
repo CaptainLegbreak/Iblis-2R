@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403EE930",
+ "target": "OBJECTS_OperateFunction48_TrappedSoul",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, Random, ClassId"
+ ],
+ "functions_verified": [
+  "0x00000001403EE930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f463c6a77e15f38a725e74151ca3d550c23235fefe7f3b009a5720acd3ed6609",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:29:57",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 22:01:11",
+   "released": "2026-12-18 22:05:53",
+   "reason": "Wholeprimary+modern source295/native294 after actualnullableClassId boundary;5sourceprobes preserve1RNGdraw. Operandinspection RNG_R8/nativeECX plusreloadphase, nottiny1B. Limitedwrappersworse304; nofakeuse/barrier.",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "OBJECTS_OperateFunction48_TrappedSoul: ours is 295 bytes, the original is 294",
+   "best": true
+  }
+ ]
+}

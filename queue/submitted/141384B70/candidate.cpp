@@ -58,6 +58,7 @@ struct Object_141384B70
 };
 
 void sub_0000000141382790(CountMap_141384B70* pMap);   // 0x0000000141382790
+// iblis: differs the same registers; this unit names the structs it points to after what it reads in them
 int* sub_0000000141382630(CountMap_141384B70* pMap, Key_141384B70* pKey);   // 0x0000000141382630
 
 // Moves the key into a local, optionally runs 0x141382790 on the owner's count map first, then adds one to the
@@ -69,5 +70,6 @@ void sub_0000000141384B70(Object_141384B70* pThis, Key_141384B70* pKey, const bo
     Key_141384B70 tKey(static_cast<Key_141384B70&&>(*pKey));
     if (bFirst)
         sub_0000000141382790(pThis->pOwner->GetMap());
-    ++*sub_0000000141382630(pThis->pOwner->GetMap(), &tKey);
+    auto pOwner = pThis->pOwner;
+    ++*sub_0000000141382630(pOwner->GetMap(), &tKey);
 }
