@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EAB9E0",
+ "target": "sub_0000000140EAB9E0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EAB9E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d51cdc79649948060606e8ec588ec060046231f31879c1bbb8f8778988e84070",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:42:20",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-21 23:12:43Z",
+   "released": "2026-12-21 23:16:28Z",
+   "reason": "18 bytes: end pointer in rdx instead of r8 (register choice)",
+   "compiles": 2,
+   "distance": 18,
+   "last_problem": "sub_0000000140EAB9E0: 18 byte(s) differ, first at +0x1a: ours 42 8d 14 85 00 00 00 00 / original 46 8d 04 85 00 00 00 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

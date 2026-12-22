@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CFC260",
+ "target": "sub_0000000140CFC260",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Init_140CFC260::Init_140CFC260"
+ ],
+ "functions_verified": [
+  "0x0000000140CFC260"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x12",
+  "moved the static guard's initialiser inline at +0x2a (50 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "deed0a853f9a42e647037837f4932c39bc8c5286a5a86a71f0e4a36dcdf1af71",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:15:59",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

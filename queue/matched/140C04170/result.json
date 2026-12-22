@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C04170",
+ "target": "sub_0000000140C04170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140C04170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "04fbc0f0c28b912b9b0bc8dfa72846059501cc2da5705d78333e108f913ef4ad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:26:48",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 13:29:01",
+   "released": "2026-12-13 13:34:03",
+   "reason": "2-byte miss: weak-count test compiles to cmp edi,1 but original has lea eax,[rdi-1]; test eax,eax (unfolded, likely LTCG-inlined _Decwref). Tried _InterlockedDecrement, -1 forms, named local.",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_0000000140C04170: ours is 106 bytes, the original is 108",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

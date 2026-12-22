@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C1B740",
+ "target": "sub_0000000140C1B740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Localize_140C1B740, LocalString_140C1B740::LocalString_140C1B740, LocalString_140C1B740::~LocalString_140C1B740, String_000000014005D060::String_000000014005D060, String_000000014005D060::~String_000000014005D060, ChatMessage_140C1B740::ChatMessage_140C1B740, ChatMessage_140C1B740::~ChatMessage_140C1B740"
+ ],
+ "functions_verified": [
+  "0x0000000140C1B740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ce952ca128c0a0366f5570e42fa15afb9a26dd322bb8856953d8d059f84f518b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:08:40",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:09:18Z",
+   "released": "2026-12-22 05:16:45Z",
+   "reason": "One instruction from EQUAL (same size, only placement differs): formats the localized D2CommandChannelResponseReject{Success,Failed} text (1404C3C50 on a {ptr,len} view) into a 256-byte local string with the two values in reverse order (14005EDE0), then posts it as a type 10 chat message (empty sender string) to registry+0x50BAC0 via 140C12500. Needed: explicit ctor-body store orders (local string: data, capacity 0x80000000000000FF, size, buf[0]; small string as 14005CDA0 does: size, data, cap, buf[0]), the two values loaded into locals before the string is built, and the format result in a local before the 14005EDE0 call. Left: the original hoists lea rcx,[rsp+0x20] (the view address) up to just after the first value load; ours computes it right before the 1404C3C50 call. Tried ternary/template view init, a pointer to the view, and a localize helper.",
+   "compiles": 9,
+   "distance": 1006,
+   "last_problem": "data ??_C@_0CG@CHPCNJAJ@D2CommandChannelResponseRejectS@ would sit at 0xce09ca19, outside the image: the original's instruction there is not ours",
+   "best": true
+  },
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:02:22Z",
+   "released": "2026-12-22 09:04:50Z",
+   "reason": "Still one instruction (lea rcx,[rsp+0x20] hoisted to just after the first value load in the original). The view filled in an if/else (candidate.cpp) is the closest; the inline ternary and a ternary-initialised view give two temporaries (356 B). Also tried with no effect: a member Assign, a pointer to the view, swapped branches, the local string declared after the pointer or after the localize call, the view passed by value (worse frame).",
+   "compiles": 12,
+   "distance": 1004,
+   "last_problem": "data ??_C@_0CG@CHPCNJAJ@D2CommandChannelResponseRejectS@ would sit at 0xce09ca19, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C77FA0",
+ "target": "sub_0000000140C77FA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, RefCount_140C77FA0::Lock, RefCount_140C77FA0::Release, StrongPtr_140C77FA0::StrongPtr_140C77FA0, StrongPtr_140C77FA0::~StrongPtr_140C77FA0, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140C77FA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8dfd2334d012301ad89094eab80395419df7d3f95605e080c63901075f2ad821",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:48:38",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 08:13:42",
+   "released": "2026-12-17 08:19:08",
+   "reason": "Bounded genuine allocation/constructor or strong-promotion lifetime probes documented; remaining zero-publication or nonvolatile-role phase unresolved, clean baseline retained",
+   "compiles": 3,
+   "distance": 1011,
+   "last_problem": "sub_0000000140C77FA0: ours is 178 bytes, the original is 167",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

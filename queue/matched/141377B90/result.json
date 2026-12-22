@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141377B90",
+ "target": "sub_0000000141377B90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, SharedPtr_141377B90::~SharedPtr_141377B90, Object_141377B90::~Object_141377B90, ??_GObject_141377B90@@QEAAPEAXI@Z, <lambda_a8cca3f4ae5b50cb7430bec030ff404f>::operator(), <lambda_a8cca3f4ae5b50cb7430bec030ff404f>::<lambda_a8cca3f4ae5b50cb7430bec030ff404f>"
+ ],
+ "functions_verified": [
+  "0x0000000141377B90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "11bd4d823846ad42a011e7be3fa67ccb1015d1a4476f76cb0b7fcfe9a4151835",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:17:55",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:23:00Z",
+   "released": "2026-12-22 03:32:00Z",
+   "reason": "2 bytes: register naming and the last weak-count test (lea/test vs cmp); see NOTES",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_0000000141377B90: ours is 227 bytes, the original is 229",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

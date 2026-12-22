@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BFC000",
+ "target": "stbi__pic_load",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__refill_buffer, stbi__get8, stbi__at_eof, stbi__get32be, stbi__addsizes_valid, stbi__mul2sizes_valid, stbi__mad3sizes_valid, stbi__malloc_mad3"
+ ],
+ "functions_verified": [
+  "0x0000000140BFC000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3f2261ffc2dd0a18840e92e32abbc4d71aa36e28802107cafdfc7942c3c3af0e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:57:29",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:55:09Z",
+   "released": "2026-12-21 05:00:25Z",
+   "reason": "stb_image stbi__pic_load, 7 bytes off: scheduling of mov edx,4 vs the *px store before the convert_format call; prologue needs internal_comp in a 5th parameter slot; see NOTES",
+   "compiles": 7,
+   "distance": 7,
+   "last_problem": "stbi__pic_load: 7 byte(s) differ, first at +0x1c3: ours 45 89 75 00 ba 04 00 00 / original ba 04 00 00 00 45 89 75",
+   "best": true
+  },
+  {
+   "chat": "2r-l18v",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:14:22Z",
+   "released": "2026-12-22 08:39:09Z",
+   "reason": "byte-equal, but only with __restrict on one pointer parameter, which the image does not show (held under the verifier's rule): the original keeps a value in a register across a store through that parameter",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): stbi__refill_buffer, stbi__get8, stbi__at_eof, stbi__get32be, stbi__addsizes_valid, stbi__mul2sizes_valid, stbi__mad3sizes_valid, stbi__malloc_mad3",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

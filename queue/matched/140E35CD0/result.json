@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E35CD0",
+ "target": "Model_140E35CD0::Rescale",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_2f6c37c399d24f798b0de80d00d889b5>::operator(), <lambda_2f6c37c399d24f798b0de80d00d889b5>::<lambda_2f6c37c399d24f798b0de80d00d889b5>"
+ ],
+ "functions_verified": [
+  "0x0000000140E35CD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dfc12b24f333a669ee7f84f3b156ba70f21417c5d2ff8c9cb180e603d9a31f69",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:39:24",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-20 01:18:32",
+   "released": "2026-12-20 01:22:01",
+   "reason": "tail register/store order after the loop",
+   "compiles": 15,
+   "distance": 49,
+   "last_problem": "Model_140E35CD0::Rescale: 49 byte(s) differ, first at +0x7b: ours 44 0f b7 41 06 0f b7 51 / original 0f b7 51 06 44 0f b7 41",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

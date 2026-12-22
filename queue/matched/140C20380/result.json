@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C20380",
+ "target": "Vector_140C20380::Room",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Box_140C20380::~Box_140C20380, Item_140C20380::~Item_140C20380, ??_GItem_140C20380@@QEAAPEAXI@Z, Vector_140C20380::Allocate, Vector_140C20380::DestroyRange, Vector_140C20380::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140C20380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dfda088d0efd20071b075ef4dfdcf131fbc7976feaa8874e925a65ec6e14ae30",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:59:16",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

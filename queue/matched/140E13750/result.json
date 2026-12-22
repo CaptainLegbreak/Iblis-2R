@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E13750",
+ "target": "sub_0000000140E13750",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AlignUp_140E13750, AddBlock_140E13750, AddArray_140E13750"
+ ],
+ "functions_verified": [
+  "0x0000000140E13750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "47ded8f43e3848add7097f48c9853320d383ce6e71ce93b79d6c2f84ff491b80",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:35:30",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:20:23Z",
+   "released": "2026-12-22 06:24:53Z",
+   "reason": "7 bytes: r10/r11 swapped (header offset vs array count); see NOTES.md",
+   "compiles": 11,
+   "distance": 7,
+   "last_problem": "sub_0000000140E13750: 7 byte(s) differ, first at +0x7f: ours 54 cf 2c 4d 89 10 4c 8b / original 5c cf 2c 4d 89 18 4c 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

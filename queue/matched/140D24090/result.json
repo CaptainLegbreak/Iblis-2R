@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D24090",
+ "target": "Vector_140D24090::InsertGap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BlzMax, Vector_140D24090::AtOffset, Vector_140D24090::CopyRange, Vector_140D24090::MoveBackward"
+ ],
+ "functions_verified": [
+  "0x0000000140D24090",
+  "0x0000000140D24EC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "96e24cc81ec9f1f49d722c32fecc6e216691aa3144df2dc13b66ac080b057a67",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:28:12",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}
