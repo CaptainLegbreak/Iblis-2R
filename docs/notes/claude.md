@@ -527,3 +527,4 @@ the register up, and submit.py refuses the match.
   0x1403AE1C0 differ in nothing else (sources in queue/attempted; the value passed sometimes happens to fit: 0x1404501F0 with 0, 1 and 0x140449930
   with 0, -1). If the judge compared the basic block that held a removed stack store as a dependence-preserving reorder, the way tools/tlssched.py
   does for the thread-local reads, these five would be equal, and more callers of 0x1403ACFE0 (35 sites) and 0x1403B6D00 with them.
+- 2026-12-22 (chat 2r-cl16), for build/ltcg_dropped_args.json: 0x0000000140847210, argument 0 (rcx): its only call site, in 0x140843A60, leaves a compared key in rcx; the callee uses the global 0x141E4B1F8 directly, writes rcx before it reads it, and reads rdx and r8; already in ltcg_proved_args.json. Makes 0x140843A60 EQUAL (source in queue/attempted, NOTES.md).
