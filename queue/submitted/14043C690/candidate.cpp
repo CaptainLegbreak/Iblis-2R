@@ -40,7 +40,10 @@ struct D2QuestArgStrc
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
-int VisitPlayer(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014043C3D0
+int sub_000000014043C3D0(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014043C3D0
+
+// The player visitor sub_000000014043C3D0 is passed to the unit iterator, which calls it with a third argument it
+// does not read.
 
 inline void QUESTS_UnitIterate(D2QuestDataStrc* pQuestData, uint8_t nState, SUNIT_IterateCallback pfCallback)
 {
@@ -57,7 +60,7 @@ void sub_000000014043C690(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
         if (pQuestData->bPending254 == 1)
         {
             pQuestData->nStatusFlags = 0;
-            QUESTS_UnitIterate(pQuestData, 5, VisitPlayer);
+            QUESTS_UnitIterate(pQuestData, 5, reinterpret_cast<SUNIT_IterateCallback>(sub_000000014043C3D0));
             pQuestData->bPending254 = 0;
             pQuestData->bCompleted = 1;
         }
@@ -67,13 +70,13 @@ void sub_000000014043C690(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
         if (pQuestData->bPending245 == 1)
         {
             pQuestData->nStatusFlags = 0;
-            QUESTS_UnitIterate(pQuestData, 2, VisitPlayer);
+            QUESTS_UnitIterate(pQuestData, 2, reinterpret_cast<SUNIT_IterateCallback>(sub_000000014043C3D0));
             pQuestData->bPending245 = 0;
         }
         if (pQuestData->bPending245Second == 1)
         {
             pQuestData->nStatusFlags = 0;
-            QUESTS_UnitIterate(pQuestData, 4, VisitPlayer);
+            QUESTS_UnitIterate(pQuestData, 4, reinterpret_cast<SUNIT_IterateCallback>(sub_000000014043C3D0));
             pQuestData->bPending245Second = 0;
         }
     }
@@ -82,7 +85,7 @@ void sub_000000014043C690(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
         if (pQuestData->opened == 1)
         {
             pQuestData->nStatusFlags = 0;
-            QUESTS_UnitIterate(pQuestData, 3, VisitPlayer);
+            QUESTS_UnitIterate(pQuestData, 3, reinterpret_cast<SUNIT_IterateCallback>(sub_000000014043C3D0));
             pQuestData->opened = 0;
         }
     }
