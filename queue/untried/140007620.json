@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 05:35:06Z",
+  "reason": "hand-written assembler (rbp frame spilling args to home slots); SSE kernel family"
+ }
+]
