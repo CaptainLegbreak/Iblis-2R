@@ -44,9 +44,11 @@ struct SharedRef_00000001414EDAF0
     {
         RefCount_00000001414EDAF0* pRef = tWeak.pRefCount;
         pObject = tWeak.pObject;
-        pRefCount = pRef;
-        if (pRef && !pRef->IncrefNz())
-            pObject = nullptr;
+        pRefCount = tWeak.pRefCount;
+        if (tWeak.pRefCount)
+        {
+            if (!tWeak.pRefCount->IncrefNz()) pObject = nullptr;
+        }
     }
 };
 
