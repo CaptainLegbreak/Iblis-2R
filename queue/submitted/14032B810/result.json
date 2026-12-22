@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014032B810",
+ "target": "sub_000000014032B810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, GetItemData, SetItemFlag"
+ ],
+ "functions_verified": [
+  "0x000000014032B810"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xe4",
+   "callee": "0x0000000140279890",
+   "name": "",
+   "argument": 5,
+   "removed": "mov qword ptr [rsp + 0x20], rbx",
+   "bytes": "48895c2420"
+  },
+  {
+   "at": "+0x190",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3b8ca082c86a2b7833131a368294e987a7e64249d5c20fe95e63087f12c42d8e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:31:55",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": []
+}
