@@ -9,5 +9,15 @@
   "distance": 1,
   "last_problem": "sub_0000000140665A70: 1 byte(s) differ, first at +0xb2: ours 03 48 8b 3d 00 00 00 00 / original 18 48 8b 3d 6e 2c 42 01",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:08:13Z",
+  "released": "2026-12-22 04:09:58Z",
+  "reason": "store-order pass (2r-6yyw): recompiled the best once, unchanged; the remaining difference is register allocation or SIB operand order, not store order",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "sub_0000000140665A70: 1 byte(s) differ, first at +0xb2: ours 03 48 8b 3d 00 00 00 00 / original 18 48 8b 3d 6e 2c 42 01"
  }
 ]
