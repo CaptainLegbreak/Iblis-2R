@@ -27,3 +27,10 @@ the rax step. What is left are two branch targets: the original re-tests the nod
 bucket scan runs out (jae to `test rdi,rdi`) but jumps straight to the end when operator++'s scan runs out;
 ours does the opposite. Swapping the two styles moves registers instead. 0x1413686E0 is the same function
 with three arguments.
+
+## 2r-9zy1 (claude), 2026-12-22 02:02:00Z
+
+# 0x141332D00
+
+Draft from tools/family.py; what each gave:
+- family of 14130BB60: DIFF ??_9C_140519ED0@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 08
