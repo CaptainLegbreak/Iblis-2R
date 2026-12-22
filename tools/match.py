@@ -591,12 +591,12 @@ def run(va, src, img, log=True):
     if restored:
         c.notes.append('  restored %d D2RLoader-patched range(s): %s' % (len(restored), ', '.join(
             '%s %s (%d B)' % (r['va'], r['kind'], r['length']) for r in restored)))
-    if status == 'EQUAL' and unit_opt(src):
-        c.notes.append('  compiled for size: /O%s from "// iblis: opt:%s" (label opt=O%s)' % (unit_opt(src), unit_opt(src), unit_opt(src)))
+    if status == 'EQUAL' and unit_opt_label(src):
+        c.notes.append('  compiled for size: /O%s from "// iblis: opt:%s" (label opt=O%s)' % (unit_opt_label(src), unit_opt_label(src), unit_opt_label(src)))
     res = dict(status=status, va=va, target=target, problems=problems, compared=c.notes, functions_verified=verified,
                restored=restored, ltcg=ltcg_removed if status == 'EQUAL' else [], pgo=pgo_changes if status == 'EQUAL' else [], homeslot=homeslot_changes if status == 'EQUAL' else [],
                imports={k: va_key(v) for k, v in sorted(c.import_bindings.items())} if status == 'EQUAL' else {},
-               source_sha256=sha256(src), cl=CFG['toolchain']['cl_version_used'], std=unit_standard(src) or 'c++14', opt=('O' + unit_opt(src)) if unit_opt(src) else None, time=time.strftime('%Y-%m-%d %H:%M:%S'))
+               source_sha256=sha256(src), cl=CFG['toolchain']['cl_version_used'], std=unit_standard(src) or 'c++14', opt=('O' + unit_opt_label(src)) if unit_opt_label(src) else None, time=time.strftime('%Y-%m-%d %H:%M:%S'))
     if log:
         p = os.path.join(WORK, short(va), 'attempts.json')
         hist = json.load(open(p)) if os.path.exists(p) else []

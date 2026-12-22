@@ -75,7 +75,14 @@
   "opt_levels": [
    "s"
   ],
-  "opt_levels_note": "A unit declaring \"// iblis: opt:s\" is compiled with /Os after the project flags (code favoured for size; /O2's other optimisations stay on). Only for code with evidence that the original was optimised for size (an instruction choice /Os makes and /O2 never does, as lane 7 found for the C++ EH functions 0x141552414 and 0x141552204), never for a near miss alone. Results carry opt=Os. Approved by the owner, 2026-12-21.",
+  "opt_levels_units": [
+   "0x0000000141552414",
+   "0x00000001415524D0",
+   "0x000000014155258C",
+   "0x0000000141552648",
+   "0x00000001415AC441"
+  ],
+  "opt_levels_note": "Closed to new use (owner, 2026-12-22): \"// iblis: opt:s\" (/Os after the project flags) is accepted only in a unit whose every defined function is in opt_levels_units, the four Microsoft libcpmt functions verified with it before it was withdrawn (they are library code built for size, not game code) and the cleanup 0x1415AC441 they verify. Any other unit that declares it fails to compile (COMPILE_ERROR), without stopping the run. Results carry opt=Os.",
   "fp_models_note": "A unit declaring \"// iblis: fp:fast\" is compiled with /fp:fast: 124 functions compare floats for equality without the parity branch /fp:precise always emits, and none of them mixes the two. Decided for the owner, 2026-12-21."
  },
  "known_symbols": {

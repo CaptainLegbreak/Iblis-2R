@@ -633,6 +633,11 @@ OPT_LINE = re.compile(r'^\s*//\s*iblis:\s*opt:(\S+)\s*$', re.M)
 DEFINED_VA_LINE = re.compile(r'^\s*//\s*0x([0-9A-Fa-f]{16})\s*$', re.M)
 
 
+class DirectiveRefused(Exception):
+    """A unit's // iblis: directive is not accepted for it. compile_unit reports it as a failed compile, so match.py
+    records that one unit as COMPILE_ERROR instead of ending the process (a verify worker keeps going)."""
+
+
 def unit_opt(src):
     """The optimisation preference a unit declares with a line  // iblis: opt:s  (compiled with /Os added after the
     project flags), or None: the project flags alone. Closed to new use (owner, 2026-12-22): the directive is accepted
@@ -645,14 +650,23 @@ def unit_opt(src):
         return None
     allowed = CFG['toolchain'].get('opt_levels', [])
     if len(set(m)) > 1 or m[0] not in allowed:
-        die('%s: "// iblis: opt:%s" is not one of the accepted levels (%s)' % (src, '/'.join(sorted(set(m))), ', '.join(allowed) or 'none'))
+        raise DirectiveRefused('%s: "// iblis: opt:%s" is not one of the accepted levels (%s)' % (src, '/'.join(sorted(set(m))), ', '.join(allowed) or 'none'))
     units = {int(v, 16) for v in CFG['toolchain'].get('opt_levels_units', [])}
     defined = {int(v, 16) for v in DEFINED_VA_LINE.findall(text)}
     if not defined or not defined <= units:
-        die('%s: "// iblis: opt:%s" is closed to new use (owner, 2026-12-22); it is kept only for the units already '
+        raise DirectiveRefused('%s: "// iblis: opt:%s" is closed to new use (owner, 2026-12-22); it is kept only for the units already '
             'recorded with it (%s). Remove the line and match the function with the project flags.'
             % (src, m[0], ', '.join('0x%016X' % v for v in sorted(units)) or 'none'))
     return m[0]
+
+
+def unit_opt_label(src):
+    """unit_opt for reporting: the accepted level, or None when the unit declares none or its directive is refused
+    (the compile has already failed for it then)."""
+    try:
+        return unit_opt(src)
+    except DirectiveRefused:
+        return None
 
 
 def system_includes():
@@ -697,7 +711,10 @@ def compile_unit(src, out_obj, extra=()):
     fp = unit_fp(src)
     if fp:
         extra = list(extra) + ['/fp:' + fp]
-    opt = unit_opt(src)
+    try:
+        opt = unit_opt(src)
+    except DirectiveRefused as e:
+        return False, 'error: %s' % e
     if opt:
         extra = list(extra) + ['/O' + opt]
     s = settings()

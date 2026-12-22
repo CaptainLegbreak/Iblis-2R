@@ -468,7 +468,13 @@ def main():
     states = collections.Counter(t[2] for t in table)
     CFG['stats'] = dict(total_functions=len(table), code_bytes=sum(t[1] for t in table), stray_continuations=len(frags),
                         functions_with_source_file=len(srcf), source_files=len(units), states=dict(sorted(states.items())))
-    json.dump(CFG, open(os.path.join(ROOT, 'build', 'config.json'), 'w'), indent=1)
+    # write back only what the survey owns (stats), over the file as it stands now: build/config.json also holds
+    # hand-set settings (toolchain directives, their allow lists and notes) that other commits may have changed
+    # since this run loaded it
+    cfg_path = os.path.join(ROOT, 'build', 'config.json')
+    current = json.load(open(cfg_path))
+    current['stats'] = CFG['stats']
+    json.dump(current, open(cfg_path, 'w'), indent=1)
     print('states:', dict(states))
     if not a.no_stubs:
         write_stubs(units)
