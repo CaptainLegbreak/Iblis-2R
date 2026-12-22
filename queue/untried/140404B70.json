@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 11:19:37Z",
+  "reason": "builds two callable objects (vtables 0x141733938/0x141733998) for 0x1402D8A00; no verified callable layout to start from"
+ }
+]
