@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014090DB20",
+ "target": "sub_000000014090DB20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_14090DB20::TryAddRef, SharedRef_14090DB20::SharedRef_14090DB20, JobRef_14090DB20::~JobRef_14090DB20, JobRef_14090DB20::operator->"
+ ],
+ "functions_verified": [
+  "0x000000014090DB20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "3577f5cc13991f7000354412b6bb0f2baf0cdc6048bb93a7b47326be6e841457",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:25:13",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 5,
+ "history": []
+}
