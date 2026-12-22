@@ -10,3 +10,10 @@ node re-tests. The one difference: after the visit, `pNode = pNode->pNext` goes 
 loop's node test (ours 197 B), where the original loads straight into rdi and branches back to the body (194 B).
 Tried: split assignment, `while (!pNode && ++ppBucket < ppEnd)`, if/else on pNext, a temp, and explicit loops
 without an iterator (189 B). Worth retrying together with 0x141331F60; one fix probably solves both.
+
+## 2r-9zy1 (claude), 2026-12-22 02:08:46Z
+
+# 0x1413686E0
+
+Draft from tools/family.py; what each gave:
+- family of 1413320F0: DIFF ??_9C_140519ED0@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 08

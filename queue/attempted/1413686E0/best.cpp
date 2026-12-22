@@ -1,16 +1,19 @@
-// Visits the root object and then every value stored in the hash map, passing each to the visitor callback with the
-// given arguments.
-struct Object_1413686E0;
-
-void sub_0000000140519ED0(Object_1413686E0* pObject, void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140519ED0
-// iblis: differs the verified declaration is a placeholder void(); called here with the object and the three arguments
+// The visited objects: slot 3 takes the arguments (called through its vcall thunk at 0x140519ED0).
+struct C_140519ED0
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3(void* pFirst, void* pSecond, void* pThird);
+};
 
 struct Node_1413686E0
 {
     Node_1413686E0* pNext;                  // 0x00
-    Object_1413686E0* pValue;               // 0x08
+    C_140519ED0* pValue;                    // 0x08
 };
 
+// A bucket iterator: the node, its bucket and the end of the bucket array.
 struct Iterator_1413686E0
 {
     Node_1413686E0* pNode;
@@ -23,41 +26,46 @@ struct Iterator_1413686E0
         {
             pNode = *ppBucket;
             if (pNode)
-                return;
+                break;
         }
     }
-
-    Iterator_1413686E0(Node_1413686E0** ppFirst, Node_1413686E0** ppLast) : pNode(*ppFirst), ppBucket(ppFirst), ppEnd(ppLast)
+    Iterator_1413686E0& operator++()
     {
+        if (pNode)
+            pNode = pNode->pNext;
         if (!pNode)
             SkipEmpty();
-    }
-
-    void Next()
-    {
-        pNode = pNode->pNext;
-        if (!pNode)
-            SkipEmpty();
+        return *this;
     }
 };
 
-struct Map_1413686E0
+struct Group_1413686E0
 {
-    char unk0x00[8];
-    Object_1413686E0* pRoot;                // 0x08
+    void* pVtbl;                            // 0x00
+    C_140519ED0* pFirst;                    // 0x08
     unsigned long long nBuckets;            // 0x10
     Node_1413686E0** ppBuckets;             // 0x18
-
-    void VisitAll(void* pArg1, void* pArg2, void* pArg3);
 };
 
+// Passes the arguments on to the first member and then to every value in the map.
 // 0x00000001413686E0
-void Map_1413686E0::VisitAll(void* pArg1, void* pArg2, void* pArg3)
+void sub_00000001413686E0(Group_1413686E0* pThis, void* pFirst, void* pSecond, void* pThird)
 {
-    if (pRoot)
-        sub_0000000140519ED0(pRoot, pArg1, pArg2, pArg3);
-    if (!ppBuckets)
+    void (C_140519ED0::*pfnVisit)(void*, void*, void*) = &C_140519ED0::Slot3;
+    if (pThis->pFirst)
+        (pThis->pFirst->*pfnVisit)(pFirst, pSecond, pThird);
+    if (!pThis->ppBuckets)
         return;
-    for (Iterator_1413686E0 it(ppBuckets, ppBuckets + nBuckets); it.pNode; it.Next())
-        sub_0000000140519ED0(it.pNode->pValue, pArg1, pArg2, pArg3);
+    Iterator_1413686E0 it;
+    it.pNode = *pThis->ppBuckets;
+    it.ppBucket = pThis->ppBuckets;
+    it.ppEnd = pThis->ppBuckets + pThis->nBuckets;
+    // the scan may leave the node null, which the compiler must not see (docs/MATCHING_LESSONS.md, null tests)
+    if (it.pNode <= (Node_1413686E0*)0)
+        it.SkipEmpty();
+    while (it.pNode)
+    {
+        (it.pNode->pValue->*pfnVisit)(pFirst, pSecond, pThird);
+        ++it;
+    }
 }
