@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 20:42:17Z",
+  "released": "2026-12-22 21:02:39Z",
+  "reason": "two places: the list search is an unrotated loop in the original (test at the top, jump back at +0xAD) and rotated in ours, and the absolute difference (+0x102..+0x112) has ecx and edx swapped",
+  "compiles": 8,
+  "distance": 1012,
+  "last_problem": "SCMD_ShouldSendPartyLifeUpdate: ours is 402 bytes, the original is 390",
+  "best": true
+ }
+]
