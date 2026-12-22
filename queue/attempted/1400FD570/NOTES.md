@@ -44,3 +44,7 @@ void sub_00000001400FD570(Packet_1400FD570* pPacket)
     }
 }
 ```
+
+## 2r-m14k (claude), 2026-12-22 12:16:47Z
+
+Complete: only the unused fifth argument of 0x14028FEF0 is extra; its entry (argument 4) is proposed in docs/MATCHING_LESSONS.md for the reviewed table.

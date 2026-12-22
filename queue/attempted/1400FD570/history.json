@@ -20,5 +20,15 @@
   "distance": 0,
   "last_problem": "sub_00000001400FD570: ours is 101 bytes, the original is 93",
   "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:11:30Z",
+  "released": "2026-12-22 12:16:47Z",
+  "reason": "complete but for one unused argument the original does not set; needs 0x14028FEF0 argument 4 reviewed",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_00000001400FD570: ours is 101 bytes, the original is 93"
  }
 ]
