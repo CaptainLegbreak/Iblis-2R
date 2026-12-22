@@ -1,5 +1,6 @@
 struct sub_00000001405533A0_Object;
 void sub_0000000140111C30(sub_00000001405533A0_Object* pObject, const sub_00000001405533A0_Object* pSource);   // 0x0000000140111C30
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct sub_00000001405533A0_Object
 {
@@ -22,8 +23,12 @@ struct Element_00000001408B7CD0
 // 0x00000001408B7CD0
 void sub_00000001408B7CD0(void* pUnused, const Element_00000001408B7CD0* pFirst, const Element_00000001408B7CD0* pLast, Element_00000001408B7CD0* pDest)
 {
-    for (; pFirst != pLast; ++pFirst, ++pDest)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [=]() mutable -> void
     {
-        *pDest = *pFirst;
-    }
+        for (; pFirst != pLast; ++pFirst, ++pDest)
+        {
+            *pDest = *pFirst;
+        }
+    }();
 }

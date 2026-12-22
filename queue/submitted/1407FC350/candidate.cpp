@@ -33,8 +33,7 @@ struct StringView_1407FC350
 };
 
 // Points the view at the text and measures it; a null text gives an empty view.
-// 0x00000001407FC350
-StringView_1407FC350* sub_00000001407FC350(StringView_1407FC350* pView, const char* szText)
+inline StringView_1407FC350* Impl_1407FC350(StringView_1407FC350* pView, const char* szText)
 {
     if (!szText)
     {
@@ -46,4 +45,10 @@ StringView_1407FC350* sub_00000001407FC350(StringView_1407FC350* pView, const ch
     pView->pText = szText;
     pView->nLength = nLength;
     return pView;
+}
+
+// 0x00000001407FC350
+StringView_1407FC350* sub_00000001407FC350(StringView_1407FC350* pView, const char* szText)
+{
+    return Impl_1407FC350(pView, szText);
 }
