@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_00000001400E2B10: ours is 188 bytes, the original is 184",
   "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:25:13Z",
+  "released": "2026-12-22 19:32:20Z",
+  "reason": "unchanged best (188 raw / 181 vs 184 after the dropped-arg pass). Two gaps: case 0 down-counter (lea edx,[rax+0x14]; sub rdx,1; jne) and [rax+rcx] vs our [rcx+rax] in all three stores. Tried this time, no luck: 2-byte Cell struct with ++i index (long long, unsigned long long, unsigned int: all unroll to 836 B), do-while with a long long counter (470 B), ClearCell(2*i) with int or long long i (470 B) or unsigned char i (188 B, movzx form), nCell[pCells], loop bounds != 40, <= 38, < 39 (still cmp).",
+  "compiles": 12,
+  "distance": 1004,
+  "last_problem": "sub_00000001400E2B10: ours is 188 bytes, the original is 184"
  }
 ]
