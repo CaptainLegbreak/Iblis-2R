@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:57:47Z",
+  "released": "2026-12-22 12:14:56Z",
+  "reason": "ring buffer erase(first, last); size equal, 16 bytes left: in the second branch nTo is in rbx and the destroy index in rbp in the image, ours has them swapped. Iterators by value with a derived iterator give the copies. 0x140661EE0 and 0x140662520 are the same with other slot counts",
+  "compiles": 1,
+  "distance": 16,
+  "last_problem": "Ring_140662210::sub_0000000140662210: 16 byte(s) differ, first at +0x15e: ours ef 4d 3b f5 74 5a 0f 1f / original df 4d 3b f5 74 5a 0f 1f",
+  "best": true
+ }
+]
