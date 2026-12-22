@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001413F3A10: ours is 177 bytes, the original is 178",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:08:59Z",
+  "released": "2026-12-22 09:11:43Z",
+  "reason": "177 vs 178: tried a _ReadWriteBarrier before or after the message vtable store in a body-only constructor (174 bytes: the barrier also swaps rax/rcx for the control block); the volatile-member trick of 0x1408275C0 is the next thing to try on the vtable/n38 pair",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001413F3A10: ours is 177 bytes, the original is 178"
  }
 ]
