@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "time": "2026-12-22 08:16:13Z",
+  "reason": "table with a constant first offset: the image's .data is all zero, so it cannot compare equal (docs, 2r-m2zg 2026-12-22)"
+ }
+]
