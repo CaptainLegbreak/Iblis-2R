@@ -90,10 +90,12 @@ static __forceinline ipc_msg_hdr* create_hdr(unsigned int op, size_t* len, char*
     hdr->op             = op;
     hdr->client_context = ref->uid;
     hdr->reg_index      = 0;
+    char* q = *data_start;
     if (SeparateReturnSocket)
     {
-        *(*data_start)++ = 0;
-        *(*data_start)++ = 0;
+        *q++ = 0;
+        *q++ = 0;
+        *data_start = q;
     }
     return hdr;
 }
@@ -101,23 +103,26 @@ static __forceinline ipc_msg_hdr* create_hdr(unsigned int op, size_t* len, char*
 int ConnectToServer(DNSServiceOp** ref, unsigned int flags, unsigned int op, ProcessReplyFn ProcessReply, void* AppCallback, void* AppContext);   // 0x00000001413B1140
 int deliver_request(ipc_msg_hdr* hdr, DNSServiceOp* sdr);   // 0x00000001413B1610
 void DNSServiceRefDeallocate(DNSServiceOp* sdRef);   // 0x00000001413B1E00
+// iblis: differs its definition takes the operation itself
 void handle_resolve_response(DNSServiceOp* const sdr, const CallbackHeader* const cbh, const char* data, const char* const end);   // 0x00000001413B1FB0
-void sub_00000001413903B0();   // 0x00000001413903B0
+int sub_00000001413903B0(void* a1, void* a2, void* a3, void* a4, void* p5, void* p6, unsigned short n7, void* a8, void* a9, void* p10);   // 0x00000001413903B0
 
 // The one caller always passes the same flags and the same function, so both are written here.
 #define kDNSServiceFlagsForceMulticast 0x400
 // 0x00000001413B2170
-int DNSServiceResolve(DNSServiceOp** sdRef, unsigned int, unsigned int interfaceIndex, const char* name, const char* regtype, const char* domain, void*, void* context)
+int DNSServiceResolve(DNSServiceOp** sdRef, unsigned int, unsigned int interfaceIndex, const char* name, const char* regtype, const char* domain, void* pfnReply, void* context)
 {
+    void* callBack = pfnReply;
     const unsigned int flags = kDNSServiceFlagsForceMulticast;
     char* ptr;
     size_t len;
     ipc_msg_hdr* hdr;
     int err;
 
-    if (!name || !regtype || !domain) return -65540;
+    callBack = (void*)sub_00000001413903B0;
+    if (!name || !regtype || !domain || !callBack) return -65540;
 
-    err = ConnectToServer(sdRef, flags, 7, handle_resolve_response, (void*)sub_00000001413903B0, context);
+    err = ConnectToServer(sdRef, flags, 7, handle_resolve_response, callBack, context);
     if (err) return err;    // On error ConnectToServer leaves *sdRef set to NULL
 
     // Calculate total message length
