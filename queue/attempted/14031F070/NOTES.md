@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:43:14Z
-
 # 0x14031F070 — player's form-based 24-byte value unless state 186 or state 7 is set
 
 Best source: candidate.cpp (320 vs 326 bytes after the checker strips dropped-argument setups).
