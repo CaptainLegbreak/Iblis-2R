@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014015F290",
+ "target": "sub_000000014015F290",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ScrambledPtr_14015F290::Scramble, ScrambledPtr_14015F290::Unscramble"
+ ],
+ "functions_verified": [
+  "0x000000014015F290"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x74",
+   "callee": "0x00000001400D7D30",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8c41cb030f6ca0358dce8b3a63e345e4d05e722d036ac85b7c519bcf0bdc7402",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:43:43",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 12:03:08",
+   "released": "2026-12-17 12:08:47",
+   "reason": "Wind-down checkpoint:honest167/native171 encoded-state baseline; full guarded D7D30 reference proves ignored RDX before firstwrite, native drops setup, source retains it. Register and false-state branch phases differ. No table or verifier bypass.",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_000000014015F290: ours is 167 bytes, the original is 171",
+   "best": true
+  }
+ ]
+}

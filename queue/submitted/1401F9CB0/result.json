@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401F9CB0",
+ "target": "sub_00000001401F9CB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PathX, PathY, X, Y, Version, Extra, Count"
+ ],
+ "functions_verified": [
+  "0x00000001401F9CB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x135",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "11367fa2ef909d38f3250970090dd1429c380a9f8a97751dcf1086073aef403a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:43:43",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 17:14:59",
+   "released": "2026-12-19 17:18:21",
+   "reason": "Full source3 bodies346/336/322 vs332; explicit ifreturn fixes epilogue but OwnerGUIDR8 vsR11/coordinateX EAX and sharedzero roles remain; genuine request wrapper worse",
+   "compiles": 3,
+   "distance": 1003,
+   "last_problem": "SKILLSEMON_CltMissileRequest: ours is 329 bytes, the original is 332",
+   "best": true
+  }
+ ]
+}
