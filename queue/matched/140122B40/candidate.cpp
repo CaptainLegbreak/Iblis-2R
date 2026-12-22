@@ -68,12 +68,12 @@ static __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
     }
 }
 
-int sub_0000000140122810(D2UnitStrc* pUnit, int nX, int nY, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7);   // 0x0000000140122810
+int MISSILE_CreateBurstAt(D2UnitStrc* pUnit, int nX, int nY, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7);   // 0x0000000140122810
 
 // Passes the unit's position along with the other arguments.
 // 0x0000000140122B40
 int sub_0000000140122B40(D2UnitStrc* pUnit, int nArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
-    return sub_0000000140122810(pUnit, UNITS_GetXPosition(pUnit), UNITS_GetYPosition(pUnit), nArg1, nArg2, nArg3, nArg4,
+    return MISSILE_CreateBurstAt(pUnit, UNITS_GetXPosition(pUnit), UNITS_GetYPosition(pUnit), nArg1, nArg2, nArg3, nArg4,
                                 nArg5, nArg6, nArg7);
 }

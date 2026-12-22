@@ -13,7 +13,7 @@ StatRecord* sub_00000001400F94C0(unsigned char, int); // 0x1400F94C0
 int sub_0000000140250F10(StatList*, int, StatRecord*); // 0x140250F10
 
 struct Game;
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x140353330
 int sub_0000000140353330(Game*, Unit* unit, int, int action)
@@ -36,6 +36,6 @@ int sub_0000000140353330(Game*, Unit* unit, int, int action)
         }
     }
     if (value)
-        sub_000000014027F320(unit, 3);
+        UNITS_ChangeAnimMode(unit, 3);
     return 0;
 }

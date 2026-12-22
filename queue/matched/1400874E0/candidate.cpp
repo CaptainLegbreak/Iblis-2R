@@ -4,7 +4,7 @@
 
 struct Object_1400874E0
 {
-    virtual void Slot0();   // 0x00000001400784A0
+    virtual void Destroy();   // 0x00000001400784A0
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
     virtual void Slot3() = 0;

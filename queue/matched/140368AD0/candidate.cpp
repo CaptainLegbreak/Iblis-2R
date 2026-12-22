@@ -30,7 +30,7 @@ struct Event {
     Game* game;
     Unit* unit;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x140368AD0
 void sub_0000000140368AD0(Event* event)
@@ -45,11 +45,11 @@ void sub_0000000140368AD0(Event* event)
     }
     {
         if (!event->unit || event->unit->mode != 2)
-            sub_000000014027F320(event->unit, 2);
+            UNITS_ChangeAnimMode(event->unit, 2);
         return;
     }
 found:
-    sub_000000014027F320(event->unit, quest->count);
+    UNITS_ChangeAnimMode(event->unit, quest->count);
     quest->placed4 = true;
     quest->guid4 = !event->unit ? -1 : event->unit->id;
 }

@@ -74,7 +74,7 @@ struct SlotArray
 	unsigned pad14;
 };
 
-void sub_000000014023AAD0(SlotArray* pArray, unsigned nCount);   // 0x000000014023AAD0
+void SetCount(SlotArray* pArray, unsigned nCount);   // 0x000000014023AAD0
 
 // Storm TSHashTable
 struct HashTable
@@ -102,7 +102,7 @@ void* HashTable::InternalNewNode(unsigned nHashVal)
     if (m_slotmask == -1)
     {
         m_slotmask = 3;
-        sub_000000014023AAD0(&m_slotlistarray, 4);
+        SetCount(&m_slotlistarray, 4);
         for (unsigned i = 0; i <= m_slotmask; ++i)
         {
             ListNode* pSlot = &m_slotlistarray.m_data[i];

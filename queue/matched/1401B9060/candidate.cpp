@@ -26,7 +26,7 @@ struct Record_1400F94C0;struct StatList;struct StatRecord;
 Record_1400F94C0*sub_00000001400F94C0(unsigned char,int); // 0x00000001400F94C0
 int GetTotal(StatList*,int,StatRecord*); // 0x0000000140250F10
 int sub_0000000140254600(D2UnitStrc*,int,unsigned short); // 0x0000000140254600
-void*sub_00000001402826C0(void*); // 0x00000001402826C0
+void*Weapon(void*); // 0x00000001402826C0
 unsigned short sub_0000000140273EC0(unsigned char,unsigned); // 0x0000000140273EC0
 struct Record_1400DD730;
 Record_1400DD730*sub_00000001400DD730(unsigned char,int); // 0x00000001400DD730
@@ -36,7 +36,7 @@ void sub_00000001401B7840(D2UnitStrc*,int,int,int,int); // 0x00000001401B7840
 // iblis: differs same actual Unit prefix as canonical request helper. Current five-slot request includes real ownerGUID, unchanged opaque body.
 inline int TotalMagic(D2UnitStrc*u){auto stats=u->stats;if(!stats)return 0;auto record=sub_00000001400F94C0(Version(u),157);if(!record)return 0;return GetTotal(reinterpret_cast<StatList*>(stats),157<<16,reinterpret_cast<StatRecord*>(record));}
 // Full primary Common/Skills4224, current class1 uses total magic stat; ordinary other branches use actual Bonus getter. Modern weapon retrieval is known opaque one-input API2826C0, not a fabricated dropped classic flag.
-inline int WeaponMissile(D2UnitStrc*u,int*level){if(!u)return 0;if(u->type!=0){int value=sub_0000000140254600(u,157,0);if(value>0){if(level)*level=value;return 27;}value=sub_0000000140254600(u,158,0);if(value>0){if(level)*level=value;return 41;}return 0;}auto weapon=static_cast<D2UnitStrc*>(sub_00000001402826C0(u));int weaponClass=weapon?sub_0000000140273EC0(Version(weapon),unsigned(weapon->cls)):0;if(weaponClass==1){int value=TotalMagic(u);if(value>0){if(level)*level=value;return 27;}value=sub_0000000140254600(u,158,0);if(value>0){if(level)*level=value;return 41;}return 0;}else if(weaponClass==7){int value=sub_0000000140254600(u,157,0);if(value>0){if(level)*level=value;return 27;}value=sub_0000000140254600(u,158,0);if(value>0){if(level)*level=value;return 41;}return 31;}return -1;}
+inline int WeaponMissile(D2UnitStrc*u,int*level){if(!u)return 0;if(u->type!=0){int value=sub_0000000140254600(u,157,0);if(value>0){if(level)*level=value;return 27;}value=sub_0000000140254600(u,158,0);if(value>0){if(level)*level=value;return 41;}return 0;}auto weapon=static_cast<D2UnitStrc*>(Weapon(u));int weaponClass=weapon?sub_0000000140273EC0(Version(weapon),unsigned(weapon->cls)):0;if(weaponClass==1){int value=TotalMagic(u);if(value>0){if(level)*level=value;return 27;}value=sub_0000000140254600(u,158,0);if(value>0){if(level)*level=value;return 41;}return 0;}else if(weaponClass==7){int value=sub_0000000140254600(u,157,0);if(value>0){if(level)*level=value;return 27;}value=sub_0000000140254600(u,158,0);if(value>0){if(level)*level=value;return 41;}return 31;}return -1;}
 int COMPOSIT_IsWeaponBowOrXBow(D2UnitStrc*); // 0x00000001402D7410
 // iblis: differs same actual Unit prefix as canonical Unit; exact existing Composit predicate remains opaque.
 struct Unit_140076480;struct Room_140076480;

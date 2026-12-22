@@ -2,10 +2,10 @@
 extern "C" void* memset(void*,int,unsigned long long);
 struct Vertex{int x,y;unsigned char direction;char pad9[3];unsigned flags;Vertex*next;};struct Rect{int x,y,width,height;};struct Orth{void*object;int direction,preset,init;Rect*box;Orth*next;};
 struct Allocator{virtual void Slot0();virtual void*Allocate(unsigned long long,unsigned long long);};
-extern char g_0000000141D0B100[]; // 0x0000000141D0B100
+extern char allocator[]; // 0x0000000141D0B100
 void sub_00000001407D0100(); // 0x00000001407D0100
 // iblis: differs this unit declares it on its own view of the same types
-__forceinline Vertex* AllocVertex(){sub_00000001407D0100();auto p=static_cast<Vertex*>(reinterpret_cast<Allocator*>(g_0000000141D0B100)->Allocate(sizeof(Vertex),16));memset(p,0,sizeof(Vertex));return p;}
+__forceinline Vertex* AllocVertex(){sub_00000001407D0100();auto p=static_cast<Vertex*>(reinterpret_cast<Allocator*>(allocator)->Allocate(sizeof(Vertex),16));memset(p,0,sizeof(Vertex));return p;}
 void sub_0000000140301D40(Vertex*,Rect*,unsigned char,Orth*); // 0x0000000140301D40
 inline void MakeRelative(Rect*c,Vertex*first){Vertex*v=first;do{v->x-=c->x;v->y-=c->y;v=v->next;}while(v!=first);}
 // Full primary DrlgVer.cpp205..249 CreateVertices+AllocVertex41/MakeRelative192. COMPLETEowned468B function neverreads orforwardsincomingR8; allfourvertices zero-direction, realOrth staysslotR9. Retainoriginalthirdgapformal unused, not an inventedcarrier/omittedinput. Currentsole sourcecallOutdoor passesreal0. CompleteownedSplit585 likewiseignoresdirection; keepFULLfour-slotcall withreal0, no falsehelperparity/privatebody.

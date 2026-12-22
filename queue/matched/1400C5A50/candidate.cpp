@@ -22,8 +22,8 @@ struct D2UnitStrc
     D2StatListStrc* stats;                  // 0x88
 };
 
-D2StatListStrc* sub_0000000140253420(unsigned nFlags, unsigned nTimeout, int nType, unsigned nId);   // 0x0000000140253420
-void sub_0000000140253E30(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140253E30
+D2StatListStrc* AllocState(unsigned nFlags, unsigned nTimeout, int nType, unsigned nId);   // 0x0000000140253420
+void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140253E30
 void sub_00000001400C5A40(void* p1, void* p2, int n3);   // 0x00000001400C5A40
 void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfRemove)(D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
 
@@ -52,10 +52,10 @@ void sub_00000001400C5A50(D2UnitStrc* pUnit)
         pList->state = 54;
         return;
     }
-    pList = sub_0000000140253420(2, 12, pUnit->dwUnitType, pUnit->id);
+    pList = AllocState(2, 12, pUnit->dwUnitType, pUnit->id);
     if (pList)
         pList->state = 54;
     // The removal callback's verified definition takes (void*, void*, int); the list's callback type is the verified one.
     sub_0000000140255AD0(pList, (void (*)(D2UnitStrc*, int, D2StatListStrc*))sub_00000001400C5A40);
-    sub_0000000140253E30(pUnit, pList, 1);
+    Merge(pUnit, pList, 1);
 }

@@ -12,7 +12,7 @@ struct D2DrlgRoomStrc
 
 void DRLGROOMTILE_LoadDT1FilesForRoom(unsigned char nAct, D2DrlgRoomStrc* pRoomEx);   // 0x00000001402FBA60
 void sub_00000001402E9700(unsigned char nAct, D2DrlgRoomStrc* pRoomEx);   // 0x00000001402E9700
-void sub_00000001402C8F10(unsigned char nAct, D2DrlgRoomStrc* pRoomEx);   // 0x00000001402C8F10
+void DRLGACTIVATE_CreateRoom(unsigned char nAct, D2DrlgRoomStrc* pRoomEx);   // 0x00000001402C8F10
 
 // Makes sure the room's tiles are loaded and set up, then returns the pointer at +0x58.
 // 0x00000001402C9570
@@ -23,6 +23,6 @@ void* sub_00000001402C9570(unsigned char nAct, D2DrlgRoomStrc* pRoomEx)
     if (!(pRoomEx->dwFlags & 0x2000000) && pRoomEx->nRoomType == 2)
         sub_00000001402E9700(nAct, pRoomEx);
     if (!(pRoomEx->dwFlags & 0x100000))
-        sub_00000001402C8F10(nAct, pRoomEx);
+        DRLGACTIVATE_CreateRoom(nAct, pRoomEx);
     return pRoomEx->p58;
 }

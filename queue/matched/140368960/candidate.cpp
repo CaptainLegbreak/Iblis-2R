@@ -38,7 +38,7 @@ struct Event {
     Game* game;
     Unit* unit;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 bool CanStart(Quest*); // 0x14040C6C0
 void SUNIT_IterateUnitsOfType(Game*, int, void*, void (*)()); // 0x140378CE0
@@ -59,7 +59,7 @@ void sub_0000000140368960(Event* event)
 found:
     if (!quest) {
         if (!event->unit || event->unit->mode != 2)
-            sub_000000014027F320(event->unit, 2);
+            UNITS_ChangeAnimMode(event->unit, 2);
         return;
     }
     quest->objectLoaded = true;
@@ -81,5 +81,5 @@ found:
             SUNIT_IterateUnitsOfType(quest->game, 0, nullptr, VisitPlayer);
         }
     }
-    sub_000000014027F320(event->unit, quest->mode28);
+    UNITS_ChangeAnimMode(event->unit, quest->mode28);
 }

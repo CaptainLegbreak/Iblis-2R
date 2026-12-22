@@ -27,10 +27,10 @@ struct Msg_0000000140733420
     virtual void Slot4();   // 0x00000001400A8580
     virtual void Slot5();   // 0x0000000140A698A0
     virtual void Slot6();   // 0x0000000140A69660
-    virtual void Slot7();   // 0x00000001407335A0
-    virtual void Slot8();   // 0x0000000140734E60
-    virtual void Slot9();   // 0x0000000140734380
-    virtual void Slot10();   // 0x0000000140734900
+    virtual void MergePartialFromCodedStream();   // 0x00000001407335A0
+    virtual void ByteSize();   // 0x0000000140734E60
+    virtual void SerializeWithCachedSizes();   // 0x0000000140734380
+    virtual void SerializeWithCachedSizesToArray();   // 0x0000000140734900
     virtual void Slot11();   // 0x0000000140711E80
     virtual void Slot12();   // 0x0000000140713050
     virtual void MergeFrom();   // 0x0000000140735570
@@ -38,7 +38,7 @@ struct Msg_0000000140733420
     virtual void Slot15();   // 0x0000000140A69B70
     virtual void Slot16();   // 0x0000000140712760
     virtual void Slot17();   // 0x0000000140711E60
-    virtual void Slot18();   // 0x0000000140735B40
+    virtual void GetMetadata();   // 0x0000000140735B40
 
     UnknownFieldSet_140172040 tUnknownFields;  // 0x08
     unsigned int aHasBits[1];                  // 0x10

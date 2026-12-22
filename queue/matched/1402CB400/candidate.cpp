@@ -57,7 +57,7 @@ inline Range_1402CB400* UpperBound_1402CB400(Range_1402CB400* pFirst, Range_1402
     return pFirst;
 }
 
-Slot_1402CB720* sub_00000001402CB720(RangeList_1402CB400* pList, Slot_1402CB720* pSlot, Range_1402CB400* pWhere);   // 0x00000001402CB720
+Slot_1402CB720* InsertGap(RangeList_1402CB400* pList, Slot_1402CB720* pSlot, Range_1402CB400* pWhere);   // 0x00000001402CB720
 
 // Adds the range (key, a, b, start..start+count) unless an entry with the same key, a and b already reaches start;
 // returns whether it was added. Entries stay sorted by key.
@@ -80,7 +80,7 @@ int sub_00000001402CB400(RangeList_1402CB400* pList, unsigned int nKey, int nA, 
             return 0;
     }
     Slot_1402CB720 tSlot;
-    sub_00000001402CB720(pList, &tSlot, pLower);
+    InsertGap(pList, &tSlot, pLower);
     if (tSlot.pFirst == tSlot.pNext)
         *tSlot.pNext = tRange;
     else

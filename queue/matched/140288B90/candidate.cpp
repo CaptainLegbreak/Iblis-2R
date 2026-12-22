@@ -1,6 +1,6 @@
 // Appends a node holding nValue to a checked list (magic 0x01020304) and counts it.
 void sub_00000001407D0100();   // 0x00000001407D0100
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 struct Allocator_140288B90
 {
@@ -33,7 +33,7 @@ void sub_0000000140288B90(List_140288B90* pList, int nValue)
 
     Node_140288B90* pTail = pList->pTail;
     sub_00000001407D0100();
-    Node_140288B90* pNode = (Node_140288B90*)reinterpret_cast<Allocator_140288B90*>(g_0000000141D0B100)->Alloc(0x18, 0x10);
+    Node_140288B90* pNode = (Node_140288B90*)reinterpret_cast<Allocator_140288B90*>(allocator)->Alloc(0x18, 0x10);
     pNode->p08 = nullptr;
     pNode->nUsed = 1;
     pNode->nValue = nValue;

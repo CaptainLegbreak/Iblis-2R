@@ -32,7 +32,7 @@ struct Event_140368A40 {
     Game_140368A40* game;
     Unit* unit;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x0000000140368A40
 void sub_0000000140368A40(Event_140368A40* event)
@@ -47,11 +47,11 @@ void sub_0000000140368A40(Event_140368A40* event)
                 _ReadWriteBarrier();
                 if (!quest->active)
                     quest->mode = 2;
-                sub_000000014027F320(event->unit, quest->mode);
+                UNITS_ChangeAnimMode(event->unit, quest->mode);
                 return;
             }
         }
     }
     if (!event->unit || event->unit->mode != 2)
-        sub_000000014027F320(event->unit, 2);
+        UNITS_ChangeAnimMode(event->unit, 2);
 }

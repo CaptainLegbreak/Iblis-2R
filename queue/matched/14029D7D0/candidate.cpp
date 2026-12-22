@@ -17,8 +17,8 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-extern D2DataTablesSlotStrc g_0000000141E14C40[];   // 0x0000000141E14C40
-extern int g_000000014165ABB0[];   // 0x000000014165ABB0
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
+extern int g_dwBitMasks[];   // 0x000000014165ABB0
 
 // Returns the masked bit nIndex of the version's flag bitmap, or 0 when the index is negative or past the end.
 // 0x000000014029D7D0
@@ -27,8 +27,8 @@ uint32_t sub_000000014029D7D0(uint8_t nVersion, int nIndex)
     if (nIndex < 0)
         return 0;
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    D2DataTablesStrc* pDataTables = g_0000000141E14C40[nVersion].pDataTables;
+    D2DataTablesStrc* pDataTables = g_aDataTables[nVersion].pDataTables;
     if (nIndex >= pDataTables->nFlagCount)
         return 0;
-    return pDataTables->pFlagBits[nIndex >> 5] & g_000000014165ABB0[nIndex & 31];
+    return pDataTables->pFlagBits[nIndex >> 5] & g_dwBitMasks[nIndex & 31];
 }

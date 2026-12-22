@@ -2,7 +2,7 @@
 extern void* g_0000000141717A20[];   // 0x0000000141717A20
 extern void* g_0000000141717B00[];   // 0x0000000141717B00
 
-void sub_0000000140064AB0(void* pDest, const void* pSource);   // 0x0000000140064AB0
+void Array_140064AB0(void* pDest, const void* pSource);   // 0x0000000140064AB0
 
 struct sub_000000014006C990_Callable
 {
@@ -16,7 +16,7 @@ sub_000000014006C990_Callable* sub_000000014006C990(const sub_000000014006C990_C
 {
     pWhere->pVtbl = g_0000000141717A20;
     pWhere->pValue = pThis->pValue;
-    sub_0000000140064AB0(pWhere->aMember, pThis->aMember);
+    Array_140064AB0(pWhere->aMember, pThis->aMember);
     pWhere->pVtbl = g_0000000141717B00;
     return pWhere;
 }

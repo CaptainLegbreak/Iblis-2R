@@ -20,7 +20,7 @@ extern "C" long long _InterlockedIncrement64(volatile long long*);
 #pragma intrinsic(_InterlockedIncrement64)
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100(); // 0x00000001407D0100
-extern char g_0000000141D0B100[]; // 0x0000000141D0B100
+extern char allocator[]; // 0x0000000141D0B100
 struct Allocator {virtual void Slot0();virtual void*Allocate(U64,U64);};
 inline Record*GetRecord(unsigned char v,int id){D2_ASSERT(v>=1&&v<=3);if(id>=0){D2DataTablesStrc*t=g_aDataTables[v].pDataTables;if(static_cast<U64>(id)<t->count)return &t->records[id];}return 0;}
 // Literal actual primary Preset.cpp1316 helpers, including unsignedDWORD result and earlyfalse return.
@@ -30,7 +30,7 @@ inline unsigned Limited(Seed*s,int max){if(max<=0)return 0;if((max-1)&max)return
 // 0x00000001402EB300
 Map*sub_00000001402EB300(unsigned char version,Level*level,int definition,const Coord*coords,Seed*seed){
     sub_00000001407D0100();
-    Map*map=new(reinterpret_cast<Allocator*>(g_0000000141D0B100)->Allocate(sizeof(Map),16))Map();
+    Map*map=new(reinterpret_cast<Allocator*>(allocator)->Allocate(sizeof(Map),16))Map();
     map->record=GetRecord(version,definition);map->definition=definition;
     map->picked=Limited(seed,map->record->files);
     map->coords.x=coords->x;map->coords.y=coords->y;

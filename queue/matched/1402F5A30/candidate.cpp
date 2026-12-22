@@ -5,7 +5,7 @@ extern "C" int abs(int);
 // Full primary Outdoors795 with D2MOO's supplied complete biased-index table representation; all actual dataset-prefixed gameplay API slots retained.
 using U64=unsigned long long;using S64=long long;
 struct Grid{char p[8];int width,height,count;U64*cells;int*rows;};struct Vertex{int nPosX,nPosY;unsigned char nDirection;unsigned dwFlags;Vertex*pNext;};struct Outdoor{unsigned flags;Grid pGrid[4];int width,rooms,nGridWidth,nGridHeight;Vertex*pVertex;};struct Level{char p[0x18];Outdoor*pOutdoors;char q[0x1C0];int nLevelType;char r[0x14];int eLevelId;};
-unsigned char ActNo(unsigned char,int); // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char,int); // 0x00000001402593D0
 void sub_00000001402F3BA0(unsigned char,Level*,int,int,int,int,bool); // 0x00000001402F3BA0
 // iblis: differs complete primaryOutdoors146 SpawnOutdoorPresetEx and wholecurrent seven-slot calls prove dataset,Level,x,y,preset,picked,bool; older three-slot Owner callback declarations are partial opaque views, no callee implementation changed or inputs omitted.
 int sub_00000001402F55F0(int,int,int,int,int); // 0x00000001402F55F0
@@ -83,7 +83,7 @@ void sub_00000001402F5A30(unsigned char version,Level* pLevel)
     U64 nPacked; // Actual current grid-mask value, consumed by U64 OR. Only local values1/3.
     unsigned char nDirection;
 
-    unsigned char nAct = ActNo(version,pLevel->eLevelId);
+    unsigned char nAct = DATATBLS_GetActFromLevel(version,pLevel->eLevelId);
     Outdoor* pOutdoors = pLevel->pOutdoors;
     Vertex* pVertex = pOutdoors->pVertex;
     Vertex* pNext = pVertex->pNext;

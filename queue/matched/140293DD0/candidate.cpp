@@ -20,7 +20,7 @@ struct Record_1400DD730
 Record_1400DD730* sub_00000001400DD730(uint8_t nVersion, int nId);   // 0x00000001400DD730
 struct D2UnitStrc;
 int MISSILE_GetMaxElemDamage(uint8_t nVersion, D2UnitStrc* pMissile, D2UnitStrc* pOwner, int nMissileId, int nLevel);   // 0x00000001402DBA80
-int sub_00000001402933C0(D2UnitStrc* pUnit, uint8_t nElemType);   // 0x00000001402933C0
+int MasteryPercent(D2UnitStrc* pUnit, uint8_t nElemType);   // 0x00000001402933C0
 struct Tables{char a[0x1160];int missileCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
 __forceinline Tables*GetTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables;}
@@ -44,7 +44,7 @@ int sub_0000000140293DD0(uint8_t nVersion, D2UnitStrc* pUnit, int nSkillId, int 
     int nDamage = MISSILE_GetMaxElemDamage(nVersion, nullptr, pUnit, nMissile, nLevel);
     if (pUnit)
     {
-        int nMastery = sub_00000001402933C0(pUnit, pMissileTxt->nElemType);
+        int nMastery = MasteryPercent(pUnit, pMissileTxt->nElemType);
         nDamage += ApplyRatio_293A70(nDamage, nMastery, 100);
     }
     return nDamage >> 8;

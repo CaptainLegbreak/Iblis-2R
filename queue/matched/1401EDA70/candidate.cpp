@@ -14,7 +14,7 @@ struct IAllocator_1401EDA70
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_0000000141720ED0[];   // 0x0000000141720ED0
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 
 struct Base_1401EDA70
 {
@@ -23,7 +23,7 @@ struct Base_1401EDA70
     float f168;                             // 0x168
     float f16C;                             // 0x16C
 
-    Base_1401EDA70(void* pFirst, void* pSecond) { sub_000000014066E350(this, pFirst, pSecond); }
+    Base_1401EDA70(void* pFirst, void* pSecond) { Object_14066E350(this, pFirst, pSecond); }
 };
 // The widget's vtable goes in before the rest of its members are set. The barriers here and below are not original: they keep
 // the stores in the order the original has them.

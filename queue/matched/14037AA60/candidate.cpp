@@ -33,7 +33,7 @@ struct Game_14037AA60
 
 D2ActiveRoomStrc* UNITS_GetRoom(Unit_14037AA60* pUnit);   // 0x000000014027EBF0
 // iblis: differs same unit object as D2UnitStrc; local view with the path and list link
-unsigned char ActNo(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
 
 static inline Unit_14037AA60* GetListNext_14037AA60(Unit_14037AA60* pUnit)
 {
@@ -56,7 +56,7 @@ Unit_14037AA60* sub_000000014037AA60(Game_14037AA60* pGame, Unit_14037AA60* pUni
         int nLevel = pRoom->roomEx->level->id;
         if (nLevel)
         {
-            unsigned char nAct = ActNo(pGame->nVersion, nLevel);
+            unsigned char nAct = DATATBLS_GetActFromLevel(pGame->nVersion, nLevel);
             Act_14037AA60* pAct = pGame->ppAct[nAct];
             D2_ASSERT(pAct);
             for (Unit_14037AA60* p = pAct->pFirstUnit; p; p = GetListNext_14037AA60(p))

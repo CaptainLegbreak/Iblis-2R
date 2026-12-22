@@ -86,7 +86,7 @@ Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
 struct Message_140236B00;
 struct Object_140236B00;
-void sub_0000000140C12500(void* pQueue, Message_140236B00* pMessage, Object_140236B00* pObject);   // 0x0000000140C12500
+void Queue(void* pQueue, Message_140236B00* pMessage, Object_140236B00* pObject);   // 0x0000000140C12500
 __forceinline String_140035890::String_140035890(const StringView_1401EB9D0& t) { sub_000000014005CDA0(this, t.pData, t.nSize); }
 // Shows a line in the chat, when there is one.
 __forceinline void PostString_140236C10(const String_140035890& tText)
@@ -95,7 +95,7 @@ __forceinline void PostString_140236C10(const String_140035890& tText)
     {
         Message_140236C10 tMessage;
         tMessage.nKind = 10;
-        sub_0000000140C12500((char*)sub_0000000140C062C0() + 0x50BAC0, (Message_140236B00*)&tMessage, (Object_140236B00*)&tText);
+        Queue((char*)sub_0000000140C062C0() + 0x50BAC0, (Message_140236B00*)&tMessage, (Object_140236B00*)&tText);
     }
 }
 __forceinline const char* Localize_140236C10(const StringView_1401EB9D0& tKey) { return (const char*)sub_00000001404C3C50(&tKey); }

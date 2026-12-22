@@ -8,7 +8,7 @@ struct IAllocator_1402E08A0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 struct Node_1402E08A0
 {
@@ -32,7 +32,7 @@ void sub_00000001402E08A0(List_1402E08A0* pList)
     {
         Node_1402E08A0* pNext = pNode->pNext;
         sub_00000001407D0100();
-        reinterpret_cast<IAllocator_1402E08A0*>(g_0000000141D0B100)->Free(pNode);
+        reinterpret_cast<IAllocator_1402E08A0*>(allocator)->Free(pNode);
         pNode = pNext;
     }
     pList->nCount = 0;

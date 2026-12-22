@@ -16,7 +16,7 @@ struct sub_0000000140C892B0Vector
     sub_0000000140C892B0Entry* pEnd;
 };
 
-void sub_0000000140183050(sub_0000000140C892B0Vector* pVector, int nCount);   // 0x0000000140183050
+void Resize(sub_0000000140C892B0Vector* pVector, int nCount);   // 0x0000000140183050
 
 struct Object_140182E50
 {
@@ -34,7 +34,7 @@ void* sub_0000000140182E50(Object_140182E50* pThis)
 {
     AcquireSRWLockExclusive(&pThis->lock);
     if (!pThis->entries.pEnd)
-        sub_0000000140183050(&pThis->entries, 1);
+        Resize(&pThis->entries, 1);
     sub_0000000140C892B0Entry* pResult;
     if (pThis->bStarted)
     {
@@ -43,7 +43,7 @@ void* sub_0000000140182E50(Object_140182E50* pThis)
     else
     {
         if (!pThis->entries.pEnd)
-            sub_0000000140183050(&pThis->entries, 1);
+            Resize(&pThis->entries, 1);
         pResult = &pThis->entries.pBegin[pThis->nActive];
         pThis->bStarted = true;
         pResult->nState = 1;

@@ -20,7 +20,7 @@ struct List_140285860 {
     int nCount;
 };
 
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 void sub_00000001407D0100();   // 0x00000001407D0100
 
 // 0x0000000140285860
@@ -37,7 +37,7 @@ int sub_0000000140285860(List_140285860* pList, int nId)
             pPrev->pNext = pNode->pNext;
             --pList->nCount;
             sub_00000001407D0100();
-            reinterpret_cast<IAllocator_140285860*>(g_0000000141D0B100)->Free(pNode);
+            reinterpret_cast<IAllocator_140285860*>(allocator)->Free(pNode);
             return 1;
         }
         pPrev = pNode;

@@ -29,7 +29,7 @@ struct Object_14015C1C0
     bool bStarted;                      // 0x78
 };
 
-void sub_000000014015C260(D2Array140C8C770Strc* pArray, long long nSize);   // 0x000000014015C260
+void Resize(D2Array140C8C770Strc* pArray, long long nSize);   // 0x000000014015C260
 
 // 0x000000014015C1C0
 void* sub_000000014015C1C0(void* pEntry)
@@ -37,7 +37,7 @@ void* sub_000000014015C1C0(void* pEntry)
     Object_14015C1C0* pThis = (Object_14015C1C0*)pEntry;
     AcquireSRWLockExclusive(&pThis->tLock);
     if (pThis->tEntries.nSize == 0)
-        sub_000000014015C260(&pThis->tEntries, 1);
+        Resize(&pThis->tEntries, 1);
     D2Entry140C8C770Strc* pResult;
     if (pThis->bStarted)
     {
@@ -46,7 +46,7 @@ void* sub_000000014015C1C0(void* pEntry)
     else
     {
         if (pThis->tEntries.nSize == 0)
-            sub_000000014015C260(&pThis->tEntries, 1);
+            Resize(&pThis->tEntries, 1);
         pResult = &pThis->tEntries.pData[pThis->nActive];
         pThis->bStarted = true;
         pResult->nState = 1;

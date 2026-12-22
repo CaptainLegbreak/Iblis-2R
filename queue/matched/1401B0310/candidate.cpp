@@ -2,7 +2,7 @@
 struct Member20_14057E040;
 struct Inner_1405A26B0;
 Member20_14057E040* sub_0000000140097000(Member20_14057E040* pThis, Member20_14057E040* pRight);   // 0x0000000140097000
-void sub_0000000140088E90(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
+void MoveFrom(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
 
 struct Head_1401B0310
 {
@@ -19,7 +19,7 @@ struct Inner_1401B0310
     long long a[9];
     Inner_1401B0310& operator=(Inner_1401B0310& tRight)
     {
-        sub_0000000140088E90(reinterpret_cast<Inner_1405A26B0*>(this), reinterpret_cast<Inner_1405A26B0*>(&tRight));
+        MoveFrom(reinterpret_cast<Inner_1405A26B0*>(this), reinterpret_cast<Inner_1405A26B0*>(&tRight));
         return *this;
     }
 };

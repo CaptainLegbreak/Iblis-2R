@@ -30,7 +30,7 @@ struct Context_140369620
     Unit* pTarget;                  // 0x08
 };
 
-void sub_000000014027F320(Unit* pUnit, int nMode);   // 0x000000014027F320
+void UNITS_ChangeAnimMode(Unit* pUnit, int nMode);   // 0x000000014027F320
 
 // Finds the game's type-15 entry and passes its value (2 when it has none) on to the target.
 // 0x0000000140369620
@@ -47,5 +47,5 @@ void sub_0000000140369620(Context_140369620* pContext)
     int nValue = 2;
     if (pEntry->bHasValue)
         nValue = pEntry->nValue;
-    sub_000000014027F320(pContext->pTarget, nValue);
+    UNITS_ChangeAnimMode(pContext->pTarget, nValue);
 }

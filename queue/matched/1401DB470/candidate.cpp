@@ -7,7 +7,7 @@ extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_0000000141720118[];   // 0x0000000141720118
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
-void* sub_00000001401F2DD0(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001401F2DD0
+void* Base_140225C50(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001401F2DD0
 
 // A string with a 16-byte inline buffer; the top bit of its capacity says the storage is its own buffer.
 struct String_1401DB470
@@ -58,7 +58,7 @@ struct Object_1401DB470
 
 inline Object_1401DB470* Construct_1401DB470(Object_1401DB470* pThis, void* pFirst, void* pSecond)
 { return [&]() -> Object_1401DB470* {
-    sub_00000001401F2DD0(pThis, pFirst, pSecond);
+    Base_140225C50(pThis, pFirst, pSecond);
     pThis->pVtbl = g_0000000141720118;
     pThis->t5D8.Init();
     pThis->t600.InitDataFirst();

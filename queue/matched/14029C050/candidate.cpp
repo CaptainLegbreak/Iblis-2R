@@ -22,13 +22,13 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-extern D2DataTablesSlotStrc g_0000000141E14C40[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 
 // 0x000000014029C050
 D2TxtRecord_000000014029C050* sub_000000014029C050(uint8_t nVersion, uint32_t nIndex)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    D2DataTablesStrc* pDataTables = g_0000000141E14C40[nVersion].pDataTables;
+    D2DataTablesStrc* pDataTables = g_aDataTables[nVersion].pDataTables;
     D2_ASSERT(nIndex < pDataTables->nRecords);
     return &pDataTables->pRecords[nIndex];
 }

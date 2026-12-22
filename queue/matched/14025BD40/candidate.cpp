@@ -6,7 +6,7 @@ struct D2DataTablesSlotStrc{Tables*tables;void*other;};extern D2DataTablesSlotSt
 // iblis: differs same actual16B dataset slots with partial linker fields corroborated by whole source-known parser.
 int sub_00000001407D3200(void*,const char*); // 0x00000001407D3200
 // iblis: differs existingshort return view only consumes low16 in matched25BE40; this actualsource int GetLinkIndex and current EAX sign-tests preserve the full index. Same two current inputs, no callee body/clobber claim.
-int sub_00000001415762C0(const char*); // 0x00000001415762C0
+int atoi(const char*); // 0x00000001415762C0
 // Actual primary atoi role, opaque runtime implementation; not a matching target here.
 __forceinline Tables*GetTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables;}
 // 0x000000014025BD40
@@ -14,7 +14,7 @@ void sub_000000014025BD40(unsigned char version,const char*text,void*record,int 
  int row=0;
  if(record){auto tables=GetTables(version);int*value=(int*)((char*)record+offset);
   if(text&&*text){
-   if(*text=='-'||(*text>='0'&&*text<='9')){*value=sub_00000001415762C0(text);return;}
+   if(*text=='-'||(*text>='0'&&*text<='9')){*value=atoi(text);return;}
    if(tables->skills){row=sub_00000001407D3200(tables->skills,text);if(row>=0){*value=row;return;}}
    if(tables->monTypes){row=sub_00000001407D3200(tables->monTypes,text);if(row>=0){*value=row;return;}}
    if(!tables->states||(row=sub_00000001407D3200(tables->states,text))<0){*value=0;return;}

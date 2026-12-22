@@ -12,7 +12,7 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-extern D2DataTablesSlotStrc g_0000000141E14C40[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 struct Unit_1402844D0
 {
@@ -31,7 +31,7 @@ bool sub_00000001402844D0(Unit_1402844D0* pUnit)
     if (sub_0000000140284320(pUnit))
     {
         D2_ASSERT(pUnit && pUnit->nTableVersion >= 1 && pUnit->nTableVersion <= 3);
-        if (!sub_000000014029D720(pUnit, g_0000000141E14C40[pUnit->nTableVersion].pDataTables->p390))
+        if (!sub_000000014029D720(pUnit, g_aDataTables[pUnit->nTableVersion].pDataTables->p390))
             return true;
     }
     return false;

@@ -14,7 +14,7 @@ struct Event {
     Game* game;
     Unit* unit;
 };
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x1403700B0
 void sub_00000001403700B0(Event* event)
@@ -24,5 +24,5 @@ void sub_00000001403700B0(Event* event)
     seed.low = static_cast<unsigned int>(value);
     seed.high = static_cast<unsigned int>(value >> 32);
     if (value & 1)
-        sub_000000014027F320(event->unit, 1);
+        UNITS_ChangeAnimMode(event->unit, 1);
 }

@@ -57,7 +57,7 @@ __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char version) {
 }
 
 void* sub_00000001407D2ED0(); // 0x00000001407D2ED0
-void sub_00000001402BCE40(SeqInfo**,Size); // 0x00000001402BCE40
+void Resize(SeqInfo**,Size); // 0x00000001402BCE40
 // Actual ordinary sequence-info array resize, same source-established pointer/count physical view; all current inputs kept.
 // 0x00000001402BA840
 void DATATBLS_LoadMonSeqTxt(unsigned char nDataSet)
@@ -103,7 +103,7 @@ void DATATBLS_LoadMonSeqTxt(unsigned char nDataSet)
         }
  if(pDataTables->tTable.nSize) {
  auto* p=(SeqRow*)pTarget->pData;
- sub_00000001402BCE40(&pDataTables->info,(Size)(int)(p[pTarget->nSize-1].sequence+1));
+ Resize(&pDataTables->info,(Size)(int)(p[pTarget->nSize-1].sequence+1));
  p=(SeqRow*)pTarget->pData;
  auto* end=p+pTarget->nSize;
  for(;p!=end;++p){

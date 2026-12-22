@@ -54,7 +54,7 @@ struct D2AllocatorStrc
 };
 
 void sub_00000001407D0100();   // 0x00000001407D0100
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 // 0x00000001403669E0
 void QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nTicks)
@@ -69,7 +69,7 @@ void QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nT
 
     D2QuestTimerStrc* pPrevious = pQuestControl->pTimer;
     sub_00000001407D0100();
-    D2QuestTimerStrc* pQuestTimer = (D2QuestTimerStrc*)((D2AllocatorStrc*)g_0000000141D0B100)->Alloc(sizeof(D2QuestTimerStrc), 16);
+    D2QuestTimerStrc* pQuestTimer = (D2QuestTimerStrc*)((D2AllocatorStrc*)allocator)->Alloc(sizeof(D2QuestTimerStrc), 16);
     pQuestTimer->qwTicks = 0;
     pQuestTimer->pNext = pPrevious;
     pQuestTimer->pQuest = pQuest;

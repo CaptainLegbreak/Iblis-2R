@@ -4,8 +4,8 @@ struct Seed{unsigned low,high;};struct Build{int id,divisor,random;Build*next;};
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100(); // 0x00000001407D0100
 struct Allocator{virtual void Slot0();virtual void*Allocate(U64,U64);};
-extern char g_0000000141D0B100[]; // 0x0000000141D0B100
-inline Build*AllocateBuild(){sub_00000001407D0100();return static_cast<Build*>(reinterpret_cast<Allocator*>(g_0000000141D0B100)->Allocate(sizeof(Build),16));}
+extern char allocator[]; // 0x0000000141D0B100
+inline Build*AllocateBuild(){sub_00000001407D0100();return static_cast<Build*>(reinterpret_cast<Allocator*>(allocator)->Allocate(sizeof(Build),16));}
 inline unsigned Random(Seed*s){U64 value=static_cast<U64>(s->high)+static_cast<U64>(s->low)*0x6AC690C5;s->high=static_cast<unsigned>(value>>32);s->low=static_cast<unsigned>(value);return static_cast<unsigned>(value);}
 inline unsigned Limited(Seed*s,int max){if(max<=0)return 0;if((max-1)&max)return Random(s)%max;return Random(s)&(max-1);}
 // 0x00000001402F28D0

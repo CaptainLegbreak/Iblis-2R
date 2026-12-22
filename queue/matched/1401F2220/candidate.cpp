@@ -1,6 +1,6 @@
 // Constructor: builds the 0x108-byte base, starts the name string empty in its inline buffer, sets the class's
 // vtable, clears the two pointers after the string, copies a 16-byte default from a global, and sets the flag.
-void* sub_00000001401F2170(void* pMemory, void* pArg1, void* pArg2);   // 0x00000001401F2170
+void* Owner_1401F2170(void* pMemory, void* pArg1, void* pArg2);   // 0x00000001401F2170
 extern const char g_0000000141721528[];   // 0x0000000141721528
 
 struct String_1401F2220
@@ -32,7 +32,7 @@ struct Object_1401F2220
 // 0x00000001401F2220
 Object_1401F2220* sub_00000001401F2220(Object_1401F2220* pThis, void* pArg1, void* pArg2)
 {
-    sub_00000001401F2170(pThis, pArg1, pArg2);
+    Owner_1401F2170(pThis, pArg1, pArg2);
     pThis->tName.pData = pThis->tName.aBuffer;
     pThis->tName.nSize = 0;
     pThis->tName.nCapacity = 0x800000000000000Full;

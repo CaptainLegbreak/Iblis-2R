@@ -13,7 +13,7 @@ struct D2UnitStrc
 };
 
 struct Unit;
-int GetProgress(Unit* pUnit, void* pTarget);   // 0x00000001402CADB0
+int UNITS_GetDistanceToOtherUnit(Unit* pUnit, void* pTarget);   // 0x00000001402CADB0
 Unit* sub_0000000140073B10(int);   // 0x0000000140073B10
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 
@@ -34,10 +34,10 @@ int sub_0000000140134860(D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2UnitStrc** pp
         else if (pTarget->mode != 0xC)
             return 0;
     }
-    int nDistance = GetProgress((Unit*)pUnit, pTarget);
+    int nDistance = UNITS_GetDistanceToOtherUnit((Unit*)pUnit, pTarget);
     if ((unsigned int)(nDistance - 3) > 0x16)
         return 0;
-    if (GetProgress((Unit*)pTarget, sub_0000000140073B10(g_PlayerIndex)) <= 7)
+    if (UNITS_GetDistanceToOtherUnit((Unit*)pTarget, sub_0000000140073B10(g_PlayerIndex)) <= 7)
         return 0;
     D2_ASSERT(pUnit);
     unsigned long long n = 0x6AC690C5ull * pUnit->pSeed.low + pUnit->pSeed.high;

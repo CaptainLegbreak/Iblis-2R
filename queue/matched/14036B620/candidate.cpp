@@ -18,7 +18,7 @@ struct IAllocator_1402E08A0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 // The messages the quests add, as a list.
 struct Node_1402E08A0
@@ -112,7 +112,7 @@ inline int GetUnitType(D2UnitStrc* pUnit)
 inline List_1402E08A0* AllocateList()
 {
     sub_00000001407D0100();
-    List_1402E08A0* pList = (List_1402E08A0*)reinterpret_cast<IAllocator_1402E08A0*>(g_0000000141D0B100)->Allocate(sizeof(List_1402E08A0), 0x10);
+    List_1402E08A0* pList = (List_1402E08A0*)reinterpret_cast<IAllocator_1402E08A0*>(allocator)->Allocate(sizeof(List_1402E08A0), 0x10);
     *pList = {};
     return pList;
 }
@@ -120,7 +120,7 @@ inline void FreeList(List_1402E08A0* pList)
 {
     sub_00000001402E08A0(pList);
     sub_00000001407D0100();
-    reinterpret_cast<IAllocator_1402E08A0*>(g_0000000141D0B100)->Free(pList);
+    reinterpret_cast<IAllocator_1402E08A0*>(allocator)->Free(pList);
 }
 inline void CreateMessageList(const List_1402E08A0* pList, const unsigned char nCount, MessageList_14036B620* pMessages)
 {

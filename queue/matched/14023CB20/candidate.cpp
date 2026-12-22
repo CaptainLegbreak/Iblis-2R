@@ -5,7 +5,7 @@ struct D2AllocatorStrc
 };
 
 void sub_00000001407D0100();   // 0x00000001407D0100
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 struct Node_14023CB20
 {
@@ -36,7 +36,7 @@ void sub_000000014023CB20(Owner_14023CB20* pOwner, int nA, int nB)
         return;
 
     sub_00000001407D0100();
-    Node_14023CB20* pNode = (Node_14023CB20*)((D2AllocatorStrc*)g_0000000141D0B100)->Alloc(0x10, 0x10);
+    Node_14023CB20* pNode = (Node_14023CB20*)((D2AllocatorStrc*)allocator)->Alloc(0x10, 0x10);
     pNode->pNext = nullptr;
     pNode->nA = nA;
     pNode->nB = nB;

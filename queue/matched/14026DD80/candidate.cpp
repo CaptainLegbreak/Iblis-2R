@@ -13,7 +13,7 @@ struct D2AllocatorStrc
 
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 struct ItemExtra_14026DD80
 {
@@ -57,7 +57,7 @@ void sub_000000014026DD80(Unit_14026DD80* pUnit)
     if (pUnit && pUnit->type == 4)
     {
         sub_00000001407D0100();
-        void* pMemory = ((D2AllocatorStrc*)g_0000000141D0B100)->Alloc(sizeof(ItemExtra_14026DD80), 0x10);
+        void* pMemory = ((D2AllocatorStrc*)allocator)->Alloc(sizeof(ItemExtra_14026DD80), 0x10);
         pUnit->data->pExtra = new (pMemory) ItemExtra_14026DD80();
         for (int n = 0; n < 8; ++n) SetSlot_14026DD80(pUnit, n, 0xFFFFFFFF);
         if (auto* p = GetExtra_14026DD80(pUnit)) p->nValue04 = 0;

@@ -32,7 +32,7 @@ struct Game_140378920
 
 void sub_0000000140398E40(Game_140378920* pGame, Unit* pUnit);   // 0x0000000140398E40
 void sub_0000000140254410(Unit*, int, int, int); // 0x140254410
-void sub_000000014027F320(Unit*, int); // 0x14027F320
+void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x0000000140378920
 void sub_0000000140378920(Game_140378920* pGame, Unit* pUnit, int nMode)
@@ -58,5 +58,5 @@ void sub_0000000140378920(Game_140378920* pGame, Unit* pUnit, int nMode)
             sub_0000000140254410(pUnit, 0xB7, pGame->nValue, 0);
     }
 
-    sub_000000014027F320(pUnit, nMode);
+    UNITS_ChangeAnimMode(pUnit, nMode);
 }

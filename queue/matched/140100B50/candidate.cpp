@@ -28,7 +28,7 @@ Unit* sub_0000000140073B10(int nId);   // 0x0000000140073B10
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 extern unsigned char g_0000000141D67CD0;   // 0x0000000141D67CD0
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-unsigned char ActNo(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
 void sub_00000001400E3320(unsigned char nVersion, unsigned char nResult);   // 0x00000001400E3320
 
 // Looks up the local player's table version and the level it stands in, and passes the version and the lookup for that level on.
@@ -54,5 +54,5 @@ void sub_0000000140100B50()
         nLevelId = 0;
     else
         nLevelId = pRoom->data->level->id;
-    sub_00000001400E3320(nVersion, ActNo(nVersion, nLevelId));
+    sub_00000001400E3320(nVersion, DATATBLS_GetActFromLevel(nVersion, nLevelId));
 }

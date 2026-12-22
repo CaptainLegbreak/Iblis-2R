@@ -10,7 +10,7 @@ struct Allocator_14023CBA0
 };
 
 void sub_00000001407D0100();   // 0x00000001407D0100
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 struct Node_14023CBA0
 {
@@ -37,7 +37,7 @@ void sub_000000014023CBA0(Owner_14023CBA0* pOwner)
             Node_14023CBA0* pFree = pNode;
             pNode = pNode->pNext;
             sub_00000001407D0100();
-            reinterpret_cast<Allocator_14023CBA0*>(g_0000000141D0B100)->Free(pFree);
+            reinterpret_cast<Allocator_14023CBA0*>(allocator)->Free(pFree);
         } while (pNode);
         pOwner->pFirst = pNode;
     }

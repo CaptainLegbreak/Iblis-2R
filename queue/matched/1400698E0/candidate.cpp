@@ -17,7 +17,7 @@ struct Array_0000000140C8C600
     unsigned long long nCount;               // +0x08
 };
 
-void Array_0000000140C8C600_Grow(Array_0000000140C8C600* pArray, unsigned long long nCount);   // 0x000000014006ABD0
+void Resize(Array_0000000140C8C600* pArray, unsigned long long nCount);   // 0x000000014006ABD0
 
 struct Owner_1400698E0
 {
@@ -31,7 +31,7 @@ struct Owner_1400698E0
     void EnsureSlots()
     {
         if (!tSlots.nCount)
-            Array_0000000140C8C600_Grow(&tSlots, 8);
+            Resize(&tSlots, 8);
     }
 };
 

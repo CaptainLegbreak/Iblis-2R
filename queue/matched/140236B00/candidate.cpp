@@ -48,7 +48,7 @@ struct Object_140236B00
 
 struct Manager;
 Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
-void sub_0000000140C12500(void* pQueue, Message_140236B00* pMessage, Object_140236B00* pObject);   // 0x0000000140C12500
+void Queue(void* pQueue, Message_140236B00* pMessage, Object_140236B00* pObject);   // 0x0000000140C12500
 
 // Posts a kind-10 message about the object to the queue at +0x50BAC0 of the returned context, when it holds anything.
 // 0x0000000140236B00
@@ -58,6 +58,6 @@ void sub_0000000140236B00(Object_140236B00* pObject)
     {
         Message_140236B00 tMessage;
         tMessage.nKind = 10;
-        sub_0000000140C12500((char*)sub_0000000140C062C0() + 0x50BAC0, &tMessage, pObject);
+        Queue((char*)sub_0000000140C062C0() + 0x50BAC0, &tMessage, pObject);
     }
 }

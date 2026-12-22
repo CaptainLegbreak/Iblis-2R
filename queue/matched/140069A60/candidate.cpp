@@ -17,7 +17,7 @@ struct SlotArray_140069A60
     unsigned long long nCount;               // +0x08
 };
 
-void sub_000000014006B040(SlotArray_140069A60* pSlots, unsigned long long nCount);   // 0x000000014006B040
+void Resize(SlotArray_140069A60* pSlots, unsigned long long nCount);   // 0x000000014006B040
 
 struct Owner_140069A60
 {
@@ -31,7 +31,7 @@ struct Owner_140069A60
     void EnsureSlots()
     {
         if (!tSlots.nCount)
-            sub_000000014006B040(&tSlots, 1);
+            Resize(&tSlots, 1);
     }
 };
 

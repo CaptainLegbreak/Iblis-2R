@@ -14,7 +14,7 @@ struct ByteVector_140104BA0
     unsigned char* pCap;     // 0x10
 };
 
-ByteRange_140104BA0* sub_0000000140105660(ByteVector_140104BA0* pVector, ByteRange_140104BA0* pResult, unsigned char* pWhere, unsigned long long nCount);   // 0x0000000140105660
+ByteRange_140104BA0* InsertGap(ByteVector_140104BA0* pVector, ByteRange_140104BA0* pResult, unsigned char* pWhere, unsigned long long nCount);   // 0x0000000140105660
 
 // Inserts the bytes [pFirst, pLast) before pWhere: opens a gap, copies the first part with memcpy and the rest byte by
 // byte, and returns the position of the first inserted byte.
@@ -23,7 +23,7 @@ unsigned char* sub_0000000140104BA0(ByteVector_140104BA0* pVector, unsigned char
 {
     long long nOffset = pWhere - pVector->pBegin;
     ByteRange_140104BA0 tGap;
-    sub_0000000140105660(pVector, &tGap, pWhere, pLast - pFirst);
+    InsertGap(pVector, &tGap, pWhere, pLast - pFirst);
     unsigned char* pMid = tGap.pEnd;
     unsigned long long nSize = pMid - tGap.pBegin;
     const unsigned char* pSrc = pFirst;

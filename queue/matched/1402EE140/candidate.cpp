@@ -16,7 +16,7 @@ struct D2DataTablesSlotStrc
 
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 
-int sub_00000001415762C0(const char* szText);   // 0x00000001415762C0
+int atoi(const char* szText);   // 0x00000001415762C0
 int sub_00000001407D3200(void* pLookup, const char* szText);   // 0x00000001407D3200
 // iblis: differs complete primary CubeMainParamLinker uses int FOG_GetLinkIndex; current caller tests full EAX after call, with no short extension/truncation. Preserve its full32-bit result rather than inherit unrelated short-return inference; no callee body/clobber claim.
 
@@ -31,7 +31,7 @@ void sub_00000001402EE140(uint8_t nVersion, const char* szText, int* pValue)
 
     if (szText[0] == '-' || (unsigned char)(szText[0] - '0') <= 9)
     {
-        *pValue = sub_00000001415762C0(szText);
+        *pValue = atoi(szText);
         return;
     }
 

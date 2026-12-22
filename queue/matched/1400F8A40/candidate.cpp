@@ -4,8 +4,8 @@ extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void*);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void*);
 struct Element140C89D70{char unknown[0x68];int state;char tail[4];};
 struct Pool140C89D70{Element140C89D70* data;long long count;};
-void sub_00000001400F8B60(void*,unsigned long long); // 0x00000001400F8B60
-struct Owner_1400F8A40{void* unknown;Pool140C89D70 slots;char gap[0x80];unsigned long long next;void* lock;bool active;Element140C89D70* Current(){if(!slots.count)sub_00000001400F8B60(&slots,1);return slots.data+next;}};
+void Resize(void*,unsigned long long); // 0x00000001400F8B60
+struct Owner_1400F8A40{void* unknown;Pool140C89D70 slots;char gap[0x80];unsigned long long next;void* lock;bool active;Element140C89D70* Current(){if(!slots.count)Resize(&slots,1);return slots.data+next;}};
 // Inferred locked lazy slot activation; actual canonical array/record layouts reused, next-slot index follows the checked current-slot field.
 // 0x00000001400F8A40
-Element140C89D70* sub_00000001400F8A40(Owner_1400F8A40* self){AcquireSRWLockExclusive(&self->lock);if(!self->slots.count)sub_00000001400F8B60(&self->slots,1);decltype(self->Current()) slot;if(self->active)slot=self->slots.data+self->next;else{slot=self->Current();_ReadWriteBarrier();self->active=true;slot->state=1;}ReleaseSRWLockExclusive(&self->lock);return slot;}
+Element140C89D70* sub_00000001400F8A40(Owner_1400F8A40* self){AcquireSRWLockExclusive(&self->lock);if(!self->slots.count)Resize(&self->slots,1);decltype(self->Current()) slot;if(self->active)slot=self->slots.data+self->next;else{slot=self->Current();_ReadWriteBarrier();self->active=true;slot->state=1;}ReleaseSRWLockExclusive(&self->lock);return slot;}

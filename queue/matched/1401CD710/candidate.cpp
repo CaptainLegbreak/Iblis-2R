@@ -9,14 +9,14 @@ struct sub_00000001401CD710_Unit
     sub_00000001401CD710_Data* pData;
 };
 
-void sub_00000001400C9BA0(sub_00000001401CD710_Unit* pUnit);   // 0x00000001400C9BA0
+void PARTICLE_ResetGfxMotion(sub_00000001401CD710_Unit* pUnit);   // 0x00000001400C9BA0
 char* Events();   // 0x000000014028B4C0
 void Notify(char* pTarget, const bool* pValue);   // 0x00000001400780C0
 
 // 0x00000001401CD710
 void sub_00000001401CD710(sub_00000001401CD710_Unit* pUnit)
 {
-    sub_00000001400C9BA0(pUnit);
+    PARTICLE_ResetGfxMotion(pUnit);
     if (pUnit && pUnit->pData && pUnit->pData->pFlags)
         *pUnit->pData->pFlags |= 0x10;
     char* pGame = Events();

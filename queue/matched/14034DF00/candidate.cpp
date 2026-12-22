@@ -15,7 +15,7 @@ struct Tables{char u0[0x100];TownRecord*towns;};
 struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc*); // 0x000000014027EBF0
-unsigned char sub_00000001402593D0(unsigned char,int); // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char,int); // 0x00000001402593D0
 void sub_0000000140338100(Game*,D2UnitStrc*,int,int); // 0x0000000140338100
 int sub_00000001403B4430(Game*,D2UnitStrc*,D2ActiveRoomStrc*,int,int,int,D2UnitStrc**,int,int,int); // 0x00000001403B4430
 inline int LevelId(D2ActiveRoomStrc*r){if(!r)return 0;return r->drlg->level->id;}
@@ -24,8 +24,8 @@ inline int X(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->statio
 inline int Y(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->stationary->y;}if(u->path)return u->path->y;return 0;}
 // 0x000000014034DF00
 void sub_000000014034DF00(Game*g,D2UnitStrc*u,int destination,int tile){
- unsigned char destAct=sub_00000001402593D0(g->version,destination);
- auto room=UNITS_GetRoom(u);unsigned char sourceAct=sub_00000001402593D0(g->version,LevelId(room));
+ unsigned char destAct=DATATBLS_GetActFromLevel(g->version,destination);
+ auto room=UNITS_GetRoom(u);unsigned char sourceAct=DATATBLS_GetActFromLevel(g->version,LevelId(room));
  if(!destination){int town=Town(g->version,sourceAct);sub_0000000140338100(g,u,town,tile);return;}
  if(destAct==sourceAct){int x=X(u)-5;int y=Y(u);sub_00000001403B4430(g,u,room,x,y,destination,nullptr,59,0,0);}else sub_0000000140338100(g,u,destination,tile);
 }

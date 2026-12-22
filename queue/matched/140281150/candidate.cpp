@@ -18,12 +18,12 @@ void sub_0000000140280F30(Unit*,int,unsigned); // 0x0000000140280F30
 void sub_000000014029D1C0(void*,int,int); // 0x000000014029D1C0
 void sub_0000000140252850(unsigned char,void*); // 0x0000000140252850
 struct sub_00000001402533C0_Data;
-void sub_0000000140253270(unsigned char,sub_00000001402533C0_Data*); // 0x0000000140253270
+void STATLIST_FreeStatList(unsigned char,sub_00000001402533C0_Data*); // 0x0000000140253270
 #include "D2Assert.h"
 inline void ClearOwner(Unit* p){if(p){p->ownerType=0;p->ownerId=0;}}
 struct Owner {int type;int pad04;unsigned id;};
 // 0x0000000140281150
 void sub_0000000140281150(Unit* p,Owner* owner){
  if(owner){sub_0000000140280F30(p,owner->type,owner->id);return;}
- if(p){ClearOwner(p);if(p->pStatList){sub_000000014029D1C0(p,98,0);auto list=UnitState(p,98);if(list){sub_0000000140252850(p->nVersion,list);if(list->nFlags>=0)sub_0000000140253270(p->nVersion,reinterpret_cast<sub_00000001402533C0_Data*>(list));}}p->flags&=~0x400;}
+ if(p){ClearOwner(p);if(p->pStatList){sub_000000014029D1C0(p,98,0);auto list=UnitState(p,98);if(list){sub_0000000140252850(p->nVersion,list);if(list->nFlags>=0)STATLIST_FreeStatList(p->nVersion,reinterpret_cast<sub_00000001402533C0_Data*>(list));}}p->flags&=~0x400;}
 }

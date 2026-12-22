@@ -13,7 +13,7 @@ struct Game_14041B130;struct Inventory;
 void sub_0000000140392C20(Game_14041B130*,Inventory*); // 0x0000000140392C20
 D2UnitStrc**sub_0000000140377260(int,D2GameStrc*,unsigned); // 0x0000000140377260
 D2UnitStrc*sub_00000001403772D0(D2GameStrc*,int,int); // 0x00000001403772D0
-void sub_0000000140399A60(void*,void*,int,int); // 0x0000000140399A60
+void Kill(void*,void*,int,int); // 0x0000000140399A60
 struct SlotState_1403E5120;
 void sub_00000001403E5120(D2UnitStrc*,int,SlotState_1403E5120*); // 0x00000001403E5120
 int sub_00000001403E4A40(D2GameStrc*,ModeChange*,int); // 0x00000001403E4A40
@@ -30,6 +30,6 @@ void sub_0000000140361FE0(D2GameStrc*g,int id){
  D2UnitStrc*pet=Find(g,id);if(!pet)return;
  void*inventory=sub_000000014027D6D0(reinterpret_cast<Unit_14027D6D0*>(pet));if(inventory)sub_0000000140392C20(reinterpret_cast<Game_14041B130*>(g),static_cast<Inventory*>(inventory));
  D2_ASSERT(!(pet->flagsEx&0x100));pet->flags|=0x4000000;
- if(MonFlag(g->version,pet->cls,15)){sub_0000000140399A60(g,pet,0,0);}else{ModeChange change;sub_00000001403E5120(pet,0,reinterpret_cast<SlotState_1403E5120*>(&change));change.target=Owner(g,pet);sub_00000001403E4A40(g,&change,1);}
+ if(MonFlag(g->version,pet->cls,15)){Kill(g,pet,0,0);}else{ModeChange change;sub_00000001403E5120(pet,0,reinterpret_cast<SlotState_1403E5120*>(&change));change.target=Owner(g,pet);sub_00000001403E4A40(g,&change,1);}
  PetArg arg={};arg.nPetGUID=id;sub_0000000140378EF0(reinterpret_cast<Game_14041B130*>(g),sub_0000000140361F30,reinterpret_cast<Unit_14041B130*>(&arg));
 }

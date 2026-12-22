@@ -8,7 +8,7 @@ struct Allocator_14019C350
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_00000001417208D0[];   // 0x00000001417208D0
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 
 struct InlineString16
 {
@@ -43,7 +43,7 @@ struct Object_1401E79E0
 
 inline Object_1401E79E0* Construct_1401E79E0(Object_1401E79E0* pThis, void* pFirst, void* pSecond)
 {
-    sub_000000014066E350(pThis, pFirst, pSecond);
+    Object_14066E350(pThis, pFirst, pSecond);
     pThis->pVtbl = g_00000001417208D0;
     pThis->p168 = 0;
     pThis->p170 = 0;

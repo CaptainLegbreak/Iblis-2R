@@ -12,7 +12,7 @@ struct Record_2C6DE0
 {
     unsigned char aBytes[0x3E0];
 };
-Record_2C6DE0* sub_00000001402C6DE0(Record_2C6DE0* pThis, const Record_2C6DE0* pSource);   // 0x00000001402C6DE0
+Record_2C6DE0* Object(Record_2C6DE0* pThis, const Record_2C6DE0* pSource);   // 0x00000001402C6DE0
 
 struct Span_1402C4750
 {
@@ -43,7 +43,7 @@ Array_1402C4750* sub_00000001402C4750(Array_1402C4750* pThis, const Span_1402C47
     Record_2C6DE0* pDest = pThis->pData = static_cast<Record_2C6DE0*>(Allocate(pAllocator, nCount * sizeof(Record_2C6DE0), 16));
     pThis->nCapacity = nCount & 0x7FFFFFFFFFFFFFFFull;
     for (Record_2C6DE0* pOut = pDest; pFirst != pLast; ++pOut, ++pFirst)
-        sub_00000001402C6DE0(pOut, pFirst);
+        Object(pOut, pFirst);
     pThis->nSize = nCount;
     return pThis;
 }

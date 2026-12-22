@@ -3,7 +3,7 @@ struct IAllocator
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 void sub_00000001407D0100();   // 0x00000001407D0100
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 
@@ -45,7 +45,7 @@ Node_140339860* sub_0000000140339860(void* pGame, Unit_140339860* pUnit)
     if (!pList)
         return nullptr;
     sub_00000001407D0100();
-    Node_140339860* pNode = (Node_140339860*)reinterpret_cast<IAllocator*>(g_0000000141D0B100)->Alloc(0x28, 0x10);
+    Node_140339860* pNode = (Node_140339860*)reinterpret_cast<IAllocator*>(allocator)->Alloc(0x28, 0x10);
     memset(pNode, 0, sizeof(Node_140339860));
     if (!pList->pCurrent)
     {

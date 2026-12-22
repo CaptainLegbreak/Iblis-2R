@@ -28,13 +28,13 @@ struct JsonObject
     unsigned long long nMembers;        // +0x08: member array in the low 48 bits, flags above
 };
 
-JsonMember** sub_0000000140069470(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140069470
+JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140069470
 
 // 0x00000001402C2B20
 float sub_00000001402C2B20(JsonObject* pObject, const void* pName)
 {
     JsonMember* pIt;
-    JsonMember* pFound = *sub_0000000140069470(pObject, &pIt, pName);
+    JsonMember* pFound = *FindMember(pObject, &pIt, pName);
     JsonMember* pEnd = (JsonMember*)(pObject->nMembers & 0xFFFFFFFFFFFFull) + pObject->nSize;
     if (pFound != pEnd)
         return (float)pFound->value.GetDouble();

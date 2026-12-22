@@ -30,14 +30,14 @@ struct Table_1401B1530
     Slot_1401B1530* pSlots;                     // 0x38
 };
 
-void* sub_00000001401B1320(void* pSource);   // 0x00000001401B1320
+void* Assure(void* pSource);   // 0x00000001401B1320
 void sub_000000014064C150(Slot_1401B1530* pSlot);   // 0x000000014064C150
 
 // Releases the object held in the handle's slot.
 // 0x00000001401B1530
 void sub_00000001401B1530(void* pSource, unsigned int nHandle)
 {
-    Table_1401B1530* pTable = static_cast<Table_1401B1530*>(sub_00000001401B1320(pSource));
+    Table_1401B1530* pTable = static_cast<Table_1401B1530*>(Assure(pSource));
     Slot_1401B1530* pSlot = &pTable->pSlots[pTable->ppPages[(nHandle >> 8) & 0xFFF][nHandle & 0xFF]];
     if (!pSlot->pObject)
         return;

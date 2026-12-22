@@ -34,7 +34,7 @@ struct JsonObject
     unsigned int nCapacity;                 // 0x04
     unsigned long long nMembers;            // 0x08
 };
-JsonMember** sub_0000000140069470(JsonObject* pObject, JsonMember** ppOut, const void* szName);   // 0x0000000140069470
+JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* szName);   // 0x0000000140069470
 
 struct It
 {
@@ -50,7 +50,7 @@ struct It
 __forceinline It FindMember(JsonObject* pObject, const char* szName)
 {
     It tOut;
-    return It(*(It*)sub_0000000140069470(pObject, &tOut.p, szName));
+    return It(*(It*)FindMember(pObject, &tOut.p, szName));
 }
 __forceinline It MemberEnd(JsonObject* pObject) { return It((JsonMember*)(pObject->nMembers & 0xFFFFFFFFFFFFull) + pObject->nSize); }
 

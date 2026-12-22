@@ -8,7 +8,7 @@ struct InsertResult_1401890E0
 
 struct Set_1401890E0
 {
-	InsertResult_1401890E0 Insert(const int& nValue);   // 0x0000000140140430
+	InsertResult_1401890E0 Emplace(const int& nValue);   // 0x0000000140140430
 };
 
 struct Target_1401890E0
@@ -32,6 +32,6 @@ void Owner_1401890E0::Add(const int& nValue)
 	int nCopy = nValue;
 	if (nCopy != 3)
 	{
-		pOwnerTarget->tSet.Insert(nCopy);
+		pOwnerTarget->tSet.Emplace(nCopy);
 	}
 }

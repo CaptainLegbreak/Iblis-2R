@@ -14,7 +14,7 @@ void sub_0000000140136FB0(Object_140136FB0* pObject);   // 0x0000000140136FB0
 void sub_000000014014AE80(int nId, int nMode, unsigned short nValue);   // 0x000000014014AE80
 void sub_00000001402E08A0(List_1402E08A0* pList);   // 0x00000001402E08A0
 void sub_00000001407D0100();   // 0x00000001407D0100
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 extern Object_140136FB0* g_0000000141ED9E20;   // 0x0000000141ED9E20
 extern List_1402E08A0* g_0000000141ED9E28;   // 0x0000000141ED9E28
 extern int g_0000000141ED9DDC;   // 0x0000000141ED9DDC
@@ -39,7 +39,7 @@ void sub_000000014013D6E0()
     {
         sub_00000001402E08A0(pList);
         sub_00000001407D0100();
-        reinterpret_cast<IAllocator*>(g_0000000141D0B100)->Free(pList);
+        reinterpret_cast<IAllocator*>(allocator)->Free(pList);
         g_0000000141ED9E28 = 0;
     }
 }

@@ -28,14 +28,14 @@ struct IAllocator_1401F1CB0
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_0000000141721328[];   // 0x0000000141721328
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 
 struct Base_1401F1CB0
 {
     const void* pVtbl;                      // 0x000
     char aBase[0x168 - 0x8];
 
-    Base_1401F1CB0(void* pFirst, void* pSecond) { sub_000000014066E350(this, pFirst, pSecond); }
+    Base_1401F1CB0(void* pFirst, void* pSecond) { Object_14066E350(this, pFirst, pSecond); }
 };
 // The widget's vtable goes in before its members are set.
 struct Widget_1401F1CB0 : Base_1401F1CB0

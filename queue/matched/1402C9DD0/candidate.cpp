@@ -7,7 +7,7 @@ struct IAllocator
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned int nAlign);
 };
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 struct Node_1402C9DD0
 {
@@ -31,7 +31,7 @@ void sub_00000001402C9DD0(Node_1402C9DD0** ppHead, char* pOwner, int nValue)
             return;
     }
     sub_00000001407D0100();
-    Node_1402C9DD0* pNode = (Node_1402C9DD0*)reinterpret_cast<IAllocator*>(g_0000000141D0B100)->Alloc(0x28, 0x10);
+    Node_1402C9DD0* pNode = (Node_1402C9DD0*)reinterpret_cast<IAllocator*>(allocator)->Alloc(0x28, 0x10);
     memset(pNode, 0, sizeof(*pNode));
     pNode->pNext = *ppHead;
     *ppHead = pNode;

@@ -15,7 +15,7 @@ __forceinline unsigned Range(Seed*s,int min,int max){return Limited(s,max-min)+m
 struct Act{int town;char gap4[0x88];};struct Tables{char gap[0x100];Act*acts;};struct Slot{Tables*t;void*other;};
 extern Slot g_aDataTables[]; // 0x0000000141E14C40
 // iblis: differs same actual sixteen-byte bank slots and Act table pointer100; no flags/settings modifications.
-unsigned char ActNo(unsigned char,int); // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char,int); // 0x00000001402593D0
 void Block(Unit*,Room*,int,int); // 0x000000014027EAC0
 // iblis: differs same ordinary Unit/Room identities and all four real collision slots.
 void Event(Game*,Unit*,int,unsigned,void*,int,int,int); // 0x0000000140336310
@@ -23,4 +23,4 @@ void Event(Game*,Unit*,int,unsigned,void*,int,int,int); // 0x0000000140336310
 __forceinline int Town(unsigned char version,unsigned char act){D2_ASSERT(version>=1&&version<=3);return g_aDataTables[version].t->acts[act].town;}
 // Full primary Objects.cpp1077; source-anchored Init table11 and known ordinary bank/event/collision dependencies.
 // 0x00000001403700F0
-void OBJECTS_InitFunction11_Portal(Op*op){auto act=ActNo(op->game->version,LevelId(op->room));int town=Town(op->game->version,act);D2_ASSERT(town<=255);Data(op->object)->interact=(unsigned char)town;auto object=op->object;if(object&&object->mode==1){Block(op->object,op->room,op->x,op->y);Event(op->game,op->object,1,op->game->frame+(op->record->frames[1]>>8)+1,nullptr,0,0,0);}}
+void OBJECTS_InitFunction11_Portal(Op*op){auto act=DATATBLS_GetActFromLevel(op->game->version,LevelId(op->room));int town=Town(op->game->version,act);D2_ASSERT(town<=255);Data(op->object)->interact=(unsigned char)town;auto object=op->object;if(object&&object->mode==1){Block(op->object,op->room,op->x,op->y);Event(op->game,op->object,1,op->game->frame+(op->record->frames[1]>>8)+1,nullptr,0,0,0);}}

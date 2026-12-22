@@ -33,7 +33,7 @@ extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 // iblis: differs only the skills record count at 0x1160 is declared here
 
 int MISSILE_GetMinElemDamage(uint8_t nVersion, D2UnitStrc* pMissile, D2UnitStrc* pOwner, int nSkillId, int nLevel);   // 0x00000001402DB8F0
-int sub_00000001402933C0(D2UnitStrc* pUnit, uint8_t nParam);   // 0x00000001402933C0
+int MasteryPercent(D2UnitStrc* pUnit, uint8_t nParam);   // 0x00000001402933C0
 
 static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -79,6 +79,6 @@ int sub_0000000140293C10(uint8_t nVersion, D2UnitStrc* pUnit, int nId, int nLeve
 
     int nValue = MISSILE_GetMinElemDamage(nVersion, nullptr, pUnit, nSkillId, nLevel);
     if (pUnit)
-        nValue += DATATBLS_ApplyRatio(nValue, sub_00000001402933C0(pUnit, pSkillsTxt->nParam10C), 100);
+        nValue += DATATBLS_ApplyRatio(nValue, MasteryPercent(pUnit, pSkillsTxt->nParam10C), 100);
     return nValue >> 8;
 }

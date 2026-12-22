@@ -12,7 +12,7 @@ struct D2QuestDataStrc {
     unsigned char reserved[744];
     QuestDialogChain* dialogChains;
 };
-void TEXT_AddQuestDialog(D2TextHeaderStrc*, unsigned short, int); // 0x1402E0910
+void TEXT_AddNodeToTextList(D2TextHeaderStrc*, unsigned short, int); // 0x1402E0910
 
 // 0x140365F90
 void QUESTS_InitScrollTextChain(D2QuestDataStrc* quest, D2TextHeaderStrc* text,
@@ -22,6 +22,6 @@ void QUESTS_InitScrollTextChain(D2QuestDataStrc* quest, D2TextHeaderStrc* text,
     for (int i = 0; i < chain->count; ++i) {
         QuestDialogEntry* entry = &chain->entries[i];
         if (entry->npcId == npcId)
-            TEXT_AddQuestDialog(text, entry->stringId, entry->menu == 1 ? 0 : entry->menu);
+            TEXT_AddNodeToTextList(text, entry->stringId, entry->menu == 1 ? 0 : entry->menu);
     }
 }

@@ -11,7 +11,7 @@ struct TileGrid {Link*links;char pad8[0xC];int floors;char pad18[0x28];Tile*floo
 struct Room {char pad0[0x60];Coord coord;char pad70[0x18];TileGrid*tiles;};
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100(); // 0x00000001407D0100
-extern char g_0000000141D0B100[]; // 0x0000000141D0B100
+extern char allocator[]; // 0x0000000141D0B100
 struct Allocator{virtual void Slot0();virtual void*Allocate(U64,U64);};
 Cache* sub_00000001402F9CB0(Room*,int,U64); // 0x00000001402F9CB0
 Tile* sub_00000001402FA1F0(unsigned char,Room*,Tile**,int,int,U64,Cache*,int); // 0x00000001402FA1F0
@@ -20,7 +20,7 @@ void sub_00000001402FA650(unsigned char,Room*,Tile*,U64,int); // 0x00000001402FA
 int sub_00000001402FA360(unsigned char,Room*,Tile*,int,int,U64,Cache*); // 0x00000001402FA360
 // iblis: differs true packed64 andtypedTile72/Room prefix independentlyproven submitted2FA1F0/2FA400/fullprimary vslegacyopaquevoid* valueview; all7slots/discardedint retained.
 __forceinline int Inside(Coord*c,int x,int y){if(x<c->x)return 0;if(y<c->y)return 0;if(x>=c->width+c->x)return 0;return y<c->height+c->y;}
-__forceinline Link* AllocLink(Room*r,int floor){sub_00000001407D0100();auto memory=reinterpret_cast<Allocator*>(g_0000000141D0B100)->Allocate(sizeof(Link),16);auto link=new(memory)Link();link->floor=floor;link->tile=0;link->next=r->tiles->links;r->tiles->links=link;return link;}
+__forceinline Link* AllocLink(Room*r,int floor){sub_00000001407D0100();auto memory=reinterpret_cast<Allocator*>(allocator)->Allocate(sizeof(Link),16);auto link=new(memory)Link();link->floor=floor;link->tile=0;link->next=r->tiles->links;r->tiles->links=link;return link;}
 __forceinline Tile* Floor(unsigned char v,Room*r,Tile**output,int x,int y,U64 flags,Cache*c){auto grid=r->tiles;Tile*t=&grid->floorData[grid->floors];if(output){t->next=*output;*output=t;}else t->next=0;++grid->floors;sub_00000001402FA360(v,r,t,x,y,flags,c);return t;}
 // 0x00000001402FAA20
 Tile* sub_00000001402FAA20(unsigned char version,Room*room,int type,U64 packed,int x,int y){

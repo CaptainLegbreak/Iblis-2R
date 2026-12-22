@@ -11,7 +11,7 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 
-extern D2DataTablesSlotStrc g_0000000141E14C40[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 // non-original: the compiler's `vector constructor iterator' (??_H), written out so it inlines here as in ??__E
 inline void VectorConstructorIterator(void* pArray, unsigned long long nSize, unsigned long long nCount, void (*pfnCtor)(void*))
@@ -26,6 +26,6 @@ inline void VectorConstructorIterator(void* pArray, unsigned long long nSize, un
 // 0x0000000140033640
 void sub_0000000140033640()
 {
-    VectorConstructorIterator(g_0000000141E14C40, 16, 4, sub_00000001400B0F20);
+    VectorConstructorIterator(g_aDataTables, 16, 4, sub_00000001400B0F20);
     atexit(sub_00000001415B2B90);
 }

@@ -24,7 +24,7 @@ void sub_0000000140361F30(Game_14041B130*,Unit_14041B130*,Unit_14041B130*); // 0
 void sub_0000000140378EF0(Game_14041B130*,void(*)(Game_14041B130*,Unit_14041B130*,Unit_14041B130*),Unit_14041B130*); // 0x0000000140378EF0
 struct HeapInit_1407D0100;
 HeapInit_1407D0100*sub_00000001407D0100(); // 0x00000001407D0100
-extern char g_0000000141D0B100[]; // 0x0000000141D0B100
+extern char allocator[]; // 0x0000000141D0B100
 struct Allocator {virtual void Slot0();virtual void Slot8();virtual void Slot10();virtual void Slot18();virtual void Free(void*);};
 inline PlayerData*GetPlayer(D2UnitStrc*u){D2_ASSERT(u);D2_ASSERT(u->type==0);return u->player;}
 inline void Iterate(D2GameStrc*g,PetArg*a){sub_0000000140378EF0(reinterpret_cast<Game_14041B130*>(g),sub_0000000140361F30,reinterpret_cast<Unit_14041B130*>(a));}
@@ -35,7 +35,7 @@ inline void RemoveList(D2PlayerPetEntryStrc*list,int kill,D2GameStrc*g,int id){
   if(previous)previous->pNext=p->pNext;else list->pPets=p->pNext;
   PetArg arg={};arg.nPetGUID=id;Iterate(g,&arg);
   D2UnitStrc*pet=Find(g,p->nPetId);if(pet){if(kill)sub_0000000140361FE0(g,p->nPetId);else pet->flags&=0x7FFFFFFF;}
-  sub_00000001407D0100();reinterpret_cast<Allocator*>(g_0000000141D0B100)->Free(p);
+  sub_00000001407D0100();reinterpret_cast<Allocator*>(allocator)->Free(p);
   --list->nCount;if(list->pGroup)--list->pGroup->nCount;D2_ASSERT(list->nCount>=0);return;
  }previous=p;}
 }

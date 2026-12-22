@@ -7,7 +7,7 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_0000000141E14C40[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 struct Tables_0000000140280D90
 {
@@ -42,7 +42,7 @@ bool sub_0000000140280D90(Unit_0000000140280D90* pUnit)
 
     unsigned char nSlot = pUnit->nSlot;
     D2_ASSERT(nSlot >= 1 && nSlot <= 3);
-    Tables_0000000140280D90* pTables = (Tables_0000000140280D90*)g_0000000141E14C40[nSlot].pDataTables;
+    Tables_0000000140280D90* pTables = (Tables_0000000140280D90*)g_aDataTables[nSlot].pDataTables;
     if (pTables->nCount <= 0xCF)
         return false;
 

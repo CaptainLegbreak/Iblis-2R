@@ -13,7 +13,7 @@ struct Unit
 };
 
 int sub_0000000140272840(Unit* unit);   // 0x0000000140272840
-void sub_00000001402D04C0(Unit* pItem);   // 0x00000001402D04C0
+void ITEMMODS_ApplyEthereal(Unit* pItem);   // 0x00000001402D04C0
 
 inline unsigned int ITEMS_CheckItemFlag_1402D3540(Unit* pItem, unsigned int dwFlag)
 {
@@ -29,7 +29,7 @@ int sub_00000001402D3540(void* pUnused1, void* pUnused2, void* pUnused3, Unit* p
         return 0;
     if (sub_0000000140272840(pItem) || ITEMS_CheckItemFlag_1402D3540(pItem, 0x80000000))
     {
-        sub_00000001402D04C0(pItem);
+        ITEMMODS_ApplyEthereal(pItem);
         return 1;
     }
     return 0;

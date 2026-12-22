@@ -16,7 +16,7 @@ struct Grow_00000001402BEDA0
     unsigned long long nCapacity : 63;
     unsigned long long bFixed : 1;
 };
-void sub_00000001402BEDA0(Grow_00000001402BEDA0* pThis, unsigned long long nCount);   // 0x00000001402BEDA0
+void Reserve(Grow_00000001402BEDA0* pThis, unsigned long long nCount);   // 0x00000001402BEDA0
 
 inline void Erase_1402C03B0(Grow_00000001402BEDA0* pArray, Element_1402C03B0* pFirst, Element_1402C03B0* pLast)
 {
@@ -35,7 +35,7 @@ inline void Resize_1402C03B0(Grow_00000001402BEDA0* pArray, unsigned long long n
         Erase_1402C03B0(pArray, pArray->pData + nSize, pArray->pData + pArray->nSize);
     else if (nSize > pArray->nSize)
     {
-        sub_00000001402BEDA0(pArray, nSize);
+        Reserve(pArray, nSize);
         auto p = pArray->pData + pArray->nSize;
         auto pEnd = pArray->pData + nSize;
         while (p != pEnd)

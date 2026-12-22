@@ -10,7 +10,7 @@ struct D2UnitStrc
 };
 
 struct Unit;
-int GetProgress(Unit* pUnit, void* pTarget);   // 0x00000001402CADB0
+int UNITS_GetDistanceToOtherUnit(Unit* pUnit, void* pTarget);   // 0x00000001402CADB0
 
 // Unit-search callback: keeps the closest live target (by the distance helper) that is not the searcher.
 // 0x00000001401347A0
@@ -44,7 +44,7 @@ int sub_00000001401347A0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2UnitStrc** pp
     }
     if (bDead)
         return 0;
-    int nDistance = GetProgress((Unit*)pUnit, pTarget);
+    int nDistance = UNITS_GetDistanceToOtherUnit((Unit*)pUnit, pTarget);
     if (nDistance < *pnBest)
     {
         *ppBest = pTarget;

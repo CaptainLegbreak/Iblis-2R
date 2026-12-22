@@ -5,9 +5,9 @@ struct Node{union{unsigned long long a;struct{int x,y;};};union{unsigned long lo
 State* sub_00000001402E64B0(Scene*); // 0x00000001402E64B0
 struct HeapInit_1407D0100;HeapInit_1407D0100* sub_00000001407D0100(); // 0x00000001407D0100
 // iblis: differs actual submitted definition returns this pointer, ignored here.
-extern char g_0000000141D0B100[]; // 0x0000000141D0B100
+extern char allocator[]; // 0x0000000141D0B100
 struct Allocator{virtual void S0();virtual void* Allocate(unsigned long long,unsigned long long);};
 // 0x00000001402E71C0
-void sub_00000001402E71C0(Scene* scene){auto level=scene->level;auto state=sub_00000001402E64B0(scene);state->flags|=1;level->flag=1;auto previous=state->first;state->count=1;sub_00000001407D0100();auto node=new(((Allocator*)g_0000000141D0B100)->Allocate(sizeof(Node),16))Node;state->first=node;node->next=previous;state->first->flag=level->flag;state->first->y=scene->y;state->first->bottom=scene->y+scene->height;state->first->x=scene->x;state->first->right=scene->x+scene->width;state->first->y2=scene->y;state->first->bottom2=scene->y+scene->height;state->first->x2=scene->x;state->first->right2=scene->x+scene->width;}
+void sub_00000001402E71C0(Scene* scene){auto level=scene->level;auto state=sub_00000001402E64B0(scene);state->flags|=1;level->flag=1;auto previous=state->first;state->count=1;sub_00000001407D0100();auto node=new(((Allocator*)allocator)->Allocate(sizeof(Node),16))Node;state->first=node;node->next=previous;state->first->flag=level->flag;state->first->y=scene->y;state->first->bottom=scene->y+scene->height;state->first->x=scene->x;state->first->right=scene->x+scene->width;state->first->y2=scene->y;state->first->bottom2=scene->y+scene->height;state->first->x2=scene->x;state->first->right2=scene->x+scene->width;}
 
 

@@ -8,7 +8,7 @@ struct D2AllocatorStrc
 };
 
 void sub_00000001407D0100();   // 0x00000001407D0100
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 struct ItemData_14026DF10
 {
@@ -38,7 +38,7 @@ void sub_000000014026DF10(Unit* pUnit)
             if (pExtra)
             {
                 sub_00000001407D0100();
-                ((D2AllocatorStrc*)g_0000000141D0B100)->Free(pExtra);
+                ((D2AllocatorStrc*)allocator)->Free(pExtra);
                 pUnit->data->pExtra = nullptr;
             }
         }
@@ -46,7 +46,7 @@ void sub_000000014026DF10(Unit* pUnit)
         if (pData)
         {
             sub_00000001407D0100();
-            ((D2AllocatorStrc*)g_0000000141D0B100)->Free(pData);
+            ((D2AllocatorStrc*)allocator)->Free(pData);
         }
     }
 }

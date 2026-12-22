@@ -1,11 +1,11 @@
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 struct Unit;
 Unit* sub_0000000140073B10(int);   // 0x0000000140073B10
-int GetProgress(Unit*, void*); // 0x1402CADB0
+int UNITS_GetDistanceToOtherUnit(Unit*, void*); // 0x1402CADB0
 void sub_000000014006EEE0(int, int);   // 0x000000014006EEE0
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 
-// Likely the unit itself: the id at +0x08 matches a unit id, and GetProgress takes it first.
+// Likely the unit itself: the id at +0x08 matches a unit id, and UNITS_GetDistanceToOtherUnit takes it first.
 struct Owner_1400E72B0
 {
     char pad00[0x08];
@@ -23,7 +23,7 @@ bool sub_00000001400E72B0(Owner_1400E72B0* pThis)
     {
         if ((long long)(nNow - pThis->nLastTick) <= 1000)
             return true;
-        if (GetProgress((Unit*)pThis, sub_0000000140073B10(g_PlayerIndex)) > 25)
+        if (UNITS_GetDistanceToOtherUnit((Unit*)pThis, sub_0000000140073B10(g_PlayerIndex)) > 25)
         {
             sub_000000014006EEE0(pThis->nId, 2);
             return false;

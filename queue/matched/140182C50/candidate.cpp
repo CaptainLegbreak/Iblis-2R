@@ -29,7 +29,7 @@ struct Item_140182C50
         }
     }
 };
-Item_140182C50* sub_0000000140183E50(Item_140182C50* pTo, const Item_140182C50* pFrom);   // 0x0000000140183E50
+Item_140182C50* Array_140183E50(Item_140182C50* pTo, const Item_140182C50* pFrom);   // 0x0000000140183E50
 
 struct Vector_140182C50
 {
@@ -41,7 +41,7 @@ struct Vector_140182C50
     static __forceinline void MoveRange(Item_140182C50* p, Item_140182C50* pEnd, Item_140182C50* pTo)
     {
         for (; p != pEnd; ++pTo, ++p)
-            sub_0000000140183E50(pTo, p);
+            Array_140183E50(pTo, p);
     }
     static __forceinline void DestroyRange(Item_140182C50* p, Item_140182C50* pEnd)
     {
@@ -82,8 +82,8 @@ void sub_0000000140182C50(void* pThis, const Item_140182C50& tValue)
         Reserve_140182C50(t, g_0000000141E148B0.nCapacity + 1);
     Item_140182C50* const pTo = t.pData + g_0000000141E148B0.nSize;
     if (nIndex < g_0000000141E148B0.nSize)
-        sub_0000000140183E50(pTo, &t.pData[nIndex]);
+        Array_140183E50(pTo, &t.pData[nIndex]);
     else
-        sub_0000000140183E50(pTo, &tValue);
+        Array_140183E50(pTo, &tValue);
     ++g_0000000141E148B0.nSize;
 }

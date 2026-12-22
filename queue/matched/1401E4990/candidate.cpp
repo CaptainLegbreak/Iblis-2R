@@ -5,7 +5,7 @@ struct Allocator_1401E4990
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_0000000141720818[];   // 0x0000000141720818
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 
 // A string with a 16-byte inline buffer; the top bit of its capacity says the storage is its own buffer.
 struct String_1401E4990
@@ -41,7 +41,7 @@ struct Object_1401E4990
 
 inline Object_1401E4990* Construct_1401E4990(Object_1401E4990* pThis, void* pFirst, void* pSecond)
 {
-    sub_000000014066E350(pThis, pFirst, pSecond);
+    Object_14066E350(pThis, pFirst, pSecond);
     pThis->pVtbl = g_0000000141720818;
     pThis->n168 = 0;
     pThis->b16C = false;

@@ -25,7 +25,7 @@ struct SetRecord {
 };
 D2ItemsTxt* sub_000000014025BCE0(unsigned char, int); // 0x14025BCE0
 UniqueRecord* sub_000000014009A910(unsigned char, int); // 0x14009A910
-int sub_0000000140273B40(Unit*); // 0x140273B40
+int ITEMS_GetFileIndex(Unit*); // 0x140273B40
 SetRecord* sub_000000014009A8A0(unsigned char, int); // 0x14009A8A0
 
 // 0x14028AC50
@@ -38,7 +38,7 @@ int sub_000000014028AC50(Unit* item)
         return 0;
     switch (item->data->quality) {
     case 5: {
-        int id = sub_0000000140273B40(item);
+        int id = ITEMS_GetFileIndex(item);
         SetRecord* record = sub_000000014009A8A0(item->tableIndex, id);
         if (record)
             return record->field_1C8;

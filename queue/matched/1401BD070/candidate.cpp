@@ -11,8 +11,8 @@ Record_1401B75D0*sub_00000001401B75D0(unsigned char,int); // 0x00000001401B75D0
 void sub_00000001400E2380(D2UnitStrc*,int,int,int,int,int,int); // 0x00000001400E2380
 // iblis: differs modern seven-slot overlay API independently established by complete current callers; all actual seven retained.
 void sub_000000014010F530(int,void*,void*,void*,bool); // 0x000000014010F530
-D2StatListStrc*sub_0000000140253420(unsigned,unsigned,int,unsigned); // 0x0000000140253420
-void sub_0000000140253E30(D2UnitStrc*,D2StatListStrc*,int); // 0x0000000140253E30
+D2StatListStrc*AllocState(unsigned,unsigned,int,unsigned); // 0x0000000140253420
+void Merge(D2UnitStrc*,D2StatListStrc*,int); // 0x0000000140253E30
 void sub_0000000140255AD0(D2StatListStrc*,void(*)(unsigned char,D2UnitStrc*,int,D2StatListStrc*)); // 0x0000000140255AD0
 // iblis: differs supplied ordinary213000/430240/4509B0 parent typedefs prove leading dataset, unit, state, statlist FOUR callback slots; old three-slot declarations omit leading dataset. Setter remains opaque unchanged.
 void ToggleStateOff(unsigned char,D2UnitStrc*,int,D2StatListStrc*); // 0x00000001401BD060
@@ -35,5 +35,5 @@ inline void Expiry(D2StatListStrc*p,int frame){if(frame>0)p->flags|=2;p->expiry=
 int sub_00000001401BD070(D2UnitStrc*u,int skill,int level){auto version=Version(u);auto row=sub_000000014006CD90(version,skill);if(!row)return 0;
  if(!sub_0000000140076480(reinterpret_cast<Unit_140076480*>(u)))return 0;
  if(!CheckState(u,216)){if(row->overlay>0&&row->overlay<GetTables(version)->overlays)sub_00000001400E2380(u,row->overlay,2,0,0,0,0);if(row->sound>0)sub_000000014010F530(row->sound,0,0,0,0);}
- auto list=GetStateList(u,216);if(!list){list=sub_0000000140253420(2,20,u?u->type:6,u?unsigned(u->id):~0u);if(!list)return 0;sub_0000000140253E30(u,list,1);sub_0000000140255AD0(list,ToggleStateOff);list->state=216;EnableState(u,216);return 1;}
+ auto list=GetStateList(u,216);if(!list){list=AllocState(2,20,u?u->type:6,u?unsigned(u->id):~0u);if(!list)return 0;Merge(u,list,1);sub_0000000140255AD0(list,ToggleStateOff);list->state=216;EnableState(u,216);return 1;}
  AnimationFrame(u,8);u->frameCount=0x700;Expiry(list,7);return 1;}

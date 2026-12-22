@@ -8,7 +8,7 @@ struct D2AllocatorStrc
 };
 
 void sub_00000001407D0100();   // 0x00000001407D0100
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 struct Object_140227350
 {
@@ -31,7 +31,7 @@ void sub_0000000140227350(Object_140227350* pObject)
     if (pBuffer)
     {
         sub_00000001407D0100();
-        ((D2AllocatorStrc*)g_0000000141D0B100)->Free(pBuffer);
+        ((D2AllocatorStrc*)allocator)->Free(pBuffer);
     }
     sub_000000014026DF10(pObject);
     sub_000000014027E2A0(pObject);

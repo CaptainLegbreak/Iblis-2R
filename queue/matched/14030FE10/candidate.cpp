@@ -12,14 +12,14 @@ static D2UnitStrc**Hash(int type,D2GameStrc*g,unsigned id){switch(type){case 0:r
 struct Owner_14023CB20;
 void sub_000000014023CB20(Owner_14023CB20*,int,int); // 0x14023CB20
 void sub_000000014038F010(D2GameStrc*,D2UnitStrc*); // 0x14038F010
-D2UnitStrc*sub_0000000140378B50(D2GameStrc*,D2UnitStrc*); // 0x140378B50
+D2UnitStrc*SUNIT_GetPortalOwner(D2GameStrc*,D2UnitStrc*); // 0x140378B50
 D2ActiveRoomStrc*UNITS_GetRoom(D2UnitStrc*); // 0x14027EBF0
 struct Game_14041B130;
-void sub_00000001403757F0(Game_14041B130*,D2UnitStrc*); // 0x1403757F0
+void Remove(Game_14041B130*,D2UnitStrc*); // 0x1403757F0
 inline PlayerData*Player(D2UnitStrc*u){D2_ASSERT(u);D2_ASSERT(u->type==0);return u->data;}
 inline D2UnitStrc*Server(D2GameStrc*g,int type,int id){D2_ASSERT(g);auto bucket=Hash(type,g,(unsigned)id);if(!bucket)return nullptr;for(auto unit=*bucket;unit;unit=unit->next)if(unit->id==id)return unit;return nullptr;}
 inline void Toggle(D2ActiveRoomStrc*r){if(r)r->extra->flags&=~0x400000u;}
 // FullprimaryPlayer.cpp608 RemoveTownPortal +exact38F2E0 sourcecaller. Actual PlayerDataA0/Unitnext158/RoomExflag50 are establishedcurrentviews. Existing portal/event/delete/remove APIsopaque; no networking/dependencybodywork.
 // 0x14030FE10
-void sub_000000014030FE10(D2GameStrc*g,D2UnitStrc*player){D2_ASSERT(player);auto data=Player(player);D2_ASSERT(data);auto portal=Server(g,2,data->portalId);if(!portal||portal->classId!=59)return;sub_000000014038F010(g,portal);auto owner=sub_0000000140378B50(g,portal);auto room=UNITS_GetRoom(portal);if(room)sub_000000014023CB20(reinterpret_cast<Owner_14023CB20*>(room),2,portal?portal->id:-1);sub_00000001403757F0(reinterpret_cast<Game_14041B130*>(g),portal);Toggle(room);if(!owner)return;sub_000000014038F010(g,owner);auto ownerRoom=UNITS_GetRoom(owner);if(ownerRoom)sub_000000014023CB20(reinterpret_cast<Owner_14023CB20*>(ownerRoom),2,owner?owner->id:-1);sub_00000001403757F0(reinterpret_cast<Game_14041B130*>(g),owner);Toggle(ownerRoom);}
+void sub_000000014030FE10(D2GameStrc*g,D2UnitStrc*player){D2_ASSERT(player);auto data=Player(player);D2_ASSERT(data);auto portal=Server(g,2,data->portalId);if(!portal||portal->classId!=59)return;sub_000000014038F010(g,portal);auto owner=SUNIT_GetPortalOwner(g,portal);auto room=UNITS_GetRoom(portal);if(room)sub_000000014023CB20(reinterpret_cast<Owner_14023CB20*>(room),2,portal?portal->id:-1);Remove(reinterpret_cast<Game_14041B130*>(g),portal);Toggle(room);if(!owner)return;sub_000000014038F010(g,owner);auto ownerRoom=UNITS_GetRoom(owner);if(ownerRoom)sub_000000014023CB20(reinterpret_cast<Owner_14023CB20*>(ownerRoom),2,owner?owner->id:-1);Remove(reinterpret_cast<Game_14041B130*>(g),owner);Toggle(ownerRoom);}
 

@@ -1,5 +1,5 @@
 void sub_00000001407D0100();   // 0x00000001407D0100
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 
 struct Allocator_14037ACD0
 {
@@ -25,7 +25,7 @@ struct Record_14037ACD0
 inline void Free_14037ACD0(void* pMemory)
 {
     sub_00000001407D0100();
-    reinterpret_cast<Allocator_14037ACD0*>(g_0000000141D0B100)->Free(pMemory);
+    reinterpret_cast<Allocator_14037ACD0*>(allocator)->Free(pMemory);
 }
 
 // Frees a record through the global allocator, together with its inner block and that block's buffer.
@@ -37,7 +37,7 @@ void sub_000000014037ACD0(void* pOwner, Record_14037ACD0* pRecord)
     {
         sub_00000001407D0100();
         if (pInner->pBuffer)
-            reinterpret_cast<Allocator_14037ACD0*>(g_0000000141D0B100)->Free(pInner->pBuffer);
+            reinterpret_cast<Allocator_14037ACD0*>(allocator)->Free(pInner->pBuffer);
         Free_14037ACD0(pInner);
     }
     Free_14037ACD0(pRecord);

@@ -18,13 +18,13 @@ struct sub_0000000140190540_Obj
     bool b198;
 };
 
-void sub_000000014066E350(sub_0000000140190540_Obj* pThis);   // 0x000000014066E350
+void Object_14066E350(sub_0000000140190540_Obj* pThis);   // 0x000000014066E350
 // iblis: differs the base constructor, called with this only
 
 // 0x0000000140190540
 sub_0000000140190540_Obj* sub_0000000140190540(sub_0000000140190540_Obj* pThis)
 {
-    sub_000000014066E350(pThis);
+    Object_14066E350(pThis);
     pThis->bA = true;
     pThis->bB = true;
     pThis->pVtbl = g_000000014171E4A0;

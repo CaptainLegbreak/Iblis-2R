@@ -1,6 +1,6 @@
 // A global array's dynamic initializer (stands for the compiler's ??__E symbol, which match.py cannot mark): the
-// compiler's vector constructor iterator, inlined, constructs each of the 5 616-byte elements with sub_000000014085FB50, then registers the array's destructor sub_00000001415BC800 with atexit.
-void sub_000000014085FB50(void* pObject);   // 0x000000014085FB50
+// compiler's vector constructor iterator, inlined, constructs each of the 5 616-byte elements with Object_14085FB50, then registers the array's destructor sub_00000001415BC800 with atexit.
+void Object_14085FB50(void* pObject);   // 0x000000014085FB50
 int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
 void sub_00000001415BC800();   // 0x00000001415BC800
 extern char g_0000000141E4F8F0[3080];   // 0x0000000141E4F8F0
@@ -18,6 +18,6 @@ inline void VectorConstructorIterator(void* pArray, unsigned long long nSize, un
 // 0x0000000140042630
 void sub_0000000140042630()
 {
-    VectorConstructorIterator(g_0000000141E4F8F0, 616, 5, sub_000000014085FB50);
+    VectorConstructorIterator(g_0000000141E4F8F0, 616, 5, Object_14085FB50);
     atexit(sub_00000001415BC800);
 }

@@ -6,12 +6,12 @@ struct D2Object140064CA0Strc
     long long nCount;                   // 0xC0
 };
 
-void sub_0000000140069D50(D2Object140064CA0Strc* pObject);   // 0x0000000140069D50
+void String_140069D50(D2Object140064CA0Strc* pObject);   // 0x0000000140069D50
 
 // 0x0000000140064CA0
 D2Object140064CA0Strc* sub_0000000140064CA0(D2Object140064CA0Strc* pObject)
 {
-    sub_0000000140069D50(pObject);
+    String_140069D50(pObject);
     pObject->nPercent = 100;
     pObject->nCount = 1;
     return pObject;

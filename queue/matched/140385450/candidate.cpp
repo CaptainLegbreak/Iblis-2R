@@ -28,7 +28,7 @@ struct Allocator_140385450
 };
 
 void sub_00000001407D0100();   // 0x00000001407D0100
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
 void sub_0000000140336310(D2GameStrc*, D2UnitStrc*, int, unsigned int, void*, int, int, int);   // 0x0000000140336310
 // iblis: differs the game and unit are D2GameStrc/D2UnitStrc here (Game*/Unit* in the declaring units)
@@ -46,7 +46,7 @@ void sub_0000000140385450(D2GameStrc* pGame, D2UnitStrc* pUnit)
     if (pTimer->nFrame <= pGame->frame)
     {
         sub_00000001407D0100();
-        reinterpret_cast<Allocator_140385450*>(g_0000000141D0B100)->Free(pTimer);
+        reinterpret_cast<Allocator_140385450*>(allocator)->Free(pTimer);
         pUnit->pTimer = nullptr;
         sub_00000001402AA2B0(pUnit);
         pUnit->dwFlagEx |= 0x100;
