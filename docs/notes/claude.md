@@ -447,3 +447,7 @@ Checked: every submission in the full history, the other branches, and the best 
 
 - 2026-12-22 (chat 2r-m19c), for build/ltcg_dropped_args.json: 0x14056D640, argument 1 (edx): the callee stores it to its home slot and overwrites the slot before any
   read; 0 of its 4 call sites set it. That one entry makes 0x1405B10E0, 0x1405B12D0, 0x1405B14C0 and 0x1405B16C0 EQUAL (checked locally, sources in queue/attempted).
+
+- 2026-12-22 (chat 2r-m2zg), for build/ltcg_dropped_args.json: 0x14083E220, argument 2 (r8), the first component of an EnTT view functor: the callee
+  writes r8 before any read and none of its 3 call sites sets it. That one entry makes 0x14083E9F0 and 0x14083ED70 EQUAL (checked locally, sources in
+  queue/attempted). 0x14083EBB0 is left with the order of `mov edx` and `mov rcx` before the call (its NOTES.md says EQUAL by mistake).
