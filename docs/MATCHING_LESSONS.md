@@ -2221,3 +2221,25 @@ One pass over the open functions with a verified neighbour of the same instructi
 `int Count() const { int n = aSize[0]; for (int i = 1; i < 3; ++i) n *= aSize[i]; return n; }` followed by `Count() * 4`
 gives the original's `mov eax,[+8]; imul eax,[+4]; mov r8d,[+0]; imul r8d,eax; lea r8d,[r8*4]`; writing the product as
 one expression does not. (0x1410C1AD0 and seven siblings.)
+
+### Found on 2026-12-22 (chat 2r-iyeu)
+
+- **A slot range recomputed after clearing slots** (0x140A562F0, the pm_dx11 state caches): zero start and count, copy the mask to a
+  const local, then `unsigned long nFirst; if (_BitScanForward64(&nFirst, nMask)) nStart = nFirst;` and
+  `unsigned long nLast; if (_BitScanReverse64(&nLast, nMask)) nCount = nLast - nStart + 1;`. That gives the qword zero store, the reload
+  and the `cmovne`. Scanning straight into the member, a ternary or an aggregate reset does not.
+- **An inlined try_cast that shares a stack slot with the next check** (0x140587720): name the predicate's result as a const local in a
+  block of its own; it then gets its own slot.
+- **An RPC reply's type check** (0x1413ED830 and its copies 0x1413EE150, 0x1413EEA50, 0x1413F18F0):
+  - An 8-byte status passed by value stays in its home slot (`lea rdx,[home]`) only when the struct has a constructor. Without one,
+    /GS copies it to a local first.
+  - `response.GetTypeName() == Default().GetTypeName()` with one `call r8` and one `call [vtable+8]`: call the slot through a declared
+    vtable struct and pass an uninitialised string temporary as the hidden result, `*pfn(&message, &tResult)`. Evaluate both as the
+    arguments of a free compare function. For the `call r8` side, load the vtable and the slot into named locals.
+  - The tag of a function object is `unsigned char bOnHeap : 1` in a union with the tagged word.
+  - The error arm is written with its temporaries inside the call, `(*pCallback)(Status(0, 2), Message())`: that gives the store order.
+  - A generated message's destructor: declare slot 0 as `virtual void* Destroy(unsigned)` with its address, and keep the real
+    destructor inline and non-virtual, so that the deleting destructor is not compared.
+- **A function object's `operator()` takes the first argument by value** (0x1412261B0, 0x14121C3D0): `fnDone(tError, tResponse)` copies
+  the error into the slot that the literal `Error(0xBC0)` of the other arm also uses.
+- **A `differs` line belongs on the line after the declaration it is about.** Above it, the check still says INCONSISTENT.
