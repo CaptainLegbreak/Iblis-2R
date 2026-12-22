@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern int g_0000000141D38140;   // 0x0000000141D38140
 bool sub_0000000140EF09F0(const void* pLeft, const void* pRight);   // 0x0000000140EF09F0
 // iblis: differs here it compares the two entries' keys and its result is returned
@@ -40,17 +42,22 @@ inline bool HasName_140931B20(const Entry_140931B20* pEntry)
     return szName && *szName;
 }
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param3_140931B20 { const Entry_140931B20* value; };
 // Equality of two entries: by key when either has a name, otherwise field by field and pair by pair.
 // 0x0000000140931B20
-bool sub_0000000140931B20(void* pUnused1, void* pUnused2, const Entry_140931B20* pLeft, const Entry_140931B20* pRight)
+bool sub_0000000140931B20(void* pUnused1, void* pUnused2, const Entry_140931B20* pLeft, Param3_140931B20 pRight_p)
 {
+    const Entry_140931B20* pRight = pRight_p.value;
     if (HasName_140931B20(pLeft) || HasName_140931B20(pRight))
         return sub_0000000140EF09F0(pLeft->tKey, pRight->tKey);
     if (pLeft->n38 != pRight->n38)
         return false;
-    bool bLeft = pLeft->n5C != g_0000000141D38140;
     bool bRight = pRight->n5C != g_0000000141D38140;
-    if (bRight != bLeft)
+    bool bLeft = pLeft->n5C != g_0000000141D38140;
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
+    if (bLeft != bRight)
         return false;
     if (pLeft->n58 != pRight->n58)
         return false;

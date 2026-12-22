@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140931B20",
+ "target": "sub_0000000140931B20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_140931B20::Get, HasName_140931B20"
+ ],
+ "functions_verified": [
+  "0x0000000140931B20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "03592b10d253e7b596cd3c69191a74824bdc0a7b9c58c12b3c3d72d1907616a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:23:44",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:15:07Z",
+   "released": "2026-12-22 10:20:03Z",
+   "reason": "8 bytes: entry equality comparator (unused rcx/rdx; by key via 0x140EF09F0 when either has a name, else fields 0x38, 0x5C-vs-0x141D38140 flag, 0x58, then 12-byte pairs). Only register order differs: the original computes the right entry's 0x5C flag first (setne cl from r9) and keeps the right pairs in r11; ours does the left first. Tried bool locals in both orders, casts, a const for the global, swapped operands.",
+   "compiles": 13,
+   "distance": 8,
+   "last_problem": "sub_0000000140931B20: 8 byte(s) differ, first at +0x5f: ours 40 5c 0f 95 c1 41 39 41 / original 41 5c 0f 95 c1 41 39 40",
+   "best": true
+  }
+ ]
+}
