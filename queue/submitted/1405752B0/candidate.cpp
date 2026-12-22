@@ -3,6 +3,7 @@
 struct Record_14057CF50;
 struct sub_0000000140575110_Element;
 void sub_000000014057CEA0(sub_0000000140575110_Element* pElement);   // 0x000000014057CEA0
+// iblis: differs the same object seen through this vector element
 
 struct Block_14057CF50
 {
