@@ -25,8 +25,9 @@ inline IAllocator* GetAllocator()
     return g_0000000141F2E780;
 }
 
-extern void* g_00000001417EF188[];   // 0x00000001417EF188
-void sub_0000000140713320();   // 0x0000000140713320
+extern const char g_00000001417EF188[];   // 0x00000001417EF188
+struct ProtoString_1413B9650;
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
 // A repeated field: element storage plus its counts.
 struct Repeated_141293830
@@ -51,7 +52,7 @@ struct Msg_141293830
     const void* pVtbl;                  // 0x00
     void* pMetadata;                    // 0x08
     unsigned long long nFirst;          // 0x10
-    unsigned long long nSecond;         // 0x18
+    unsigned long long volatile nSecond; // 0x18
     Repeated_141293830 tRepeated;       // 0x20
     CachedSize_141293830 tCachedSize;   // 0x30
 
