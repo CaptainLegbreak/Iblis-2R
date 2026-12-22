@@ -34,5 +34,11 @@
   "contributor": "claude",
   "time": "2026-12-22 08:02:06Z",
   "reason": "particle billboard normals with SSE and an aligned stack buffer (_alloca 0x1410); not started"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 08:57:38Z",
+  "reason": "not attempted by 2r-6yyw: large and its callees are still open"
  }
 ]
