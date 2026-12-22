@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F0C320",
+ "target": "sub_0000000140F0C320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferCopy_140F0C320::operator new, BufferCopy_140F0C320::BufferCopy_140F0C320, BufferCopy_140F0C320::Assign, Held, AssignAll"
+ ],
+ "functions_verified": [
+  "0x0000000140F0C320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "daacfe7fca61407ad4a5337abbd3ec25d1822e67cb61b8376390e1ee53709371",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:33:37",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 00:51:42",
+   "released": "2026-12-21 00:57:51",
+   "reason": "structure right; induction pointer and register assignment differ",
+   "compiles": 7,
+   "distance": 1016,
+   "last_problem": "sub_0000000140F0C320: ours is 254 bytes, the original is 218",
+   "best": true
+  }
+ ]
+}
