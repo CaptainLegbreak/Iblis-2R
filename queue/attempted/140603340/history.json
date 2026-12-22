@@ -9,5 +9,16 @@
   "distance": 1011,
   "last_problem": "sub_0000000140603340: ours is 286 bytes, the original is 301",
   "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:28:20Z",
+  "released": "2026-12-22 19:37:03Z",
+  "reason": "three bytes: the string flag test uses edx in the original, ecx in ours; needs the body of 0x140069470 in the unit, see NOTES.md",
+  "compiles": 1,
+  "distance": 3,
+  "last_problem": "sub_0000000140603340: 3 byte(s) differ, first at +0x62: ours 48 1e 66 c1 e9 0a f6 c1 / original 50 1e 66 c1 ea 0a f6 c2",
+  "best": true
  }
 ]

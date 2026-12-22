@@ -15,3 +15,12 @@ candidate.cpp has the same logic, frame and blocks (286 vs 301 bytes). Still dif
   the string pointer in rdx; ours swaps rax/rcx there.
 Tried: the sibling's FindValue helper (adds a cmove), loading the end before the iterator, and a
 separate reference to the value. None changes the prologue or the registers.
+
+## 2r-m14k (claude), 2026-12-22 19:37:03Z
+
+# 0x140603340 notes (2r-m14k)
+
+Three bytes left: the string flag goes through edx in the original and ecx in ours (`movzx; shr 10; test 1`). The same
+three bytes are left in 0x1405ED770, the only other function with that edx form; twelve functions with the ecx form match.
+What made the rest fall into place: the body of 0x140069470 in the unit (static-like, noinline). With only a prototype our
+build pushes rbx/rsi/rdi; with the body it uses the home slots of rdx and r9 as the original does.
