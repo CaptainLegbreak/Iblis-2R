@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 09:25:01Z",
+  "reason": "pool reserve family: its copy helper 0x14083A080 never gets rcx at the call (LTCG-dropped argument 0, not in build/ltcg_dropped_args.json yet); the generated draft matches the rest of the family"
+ }
+]
