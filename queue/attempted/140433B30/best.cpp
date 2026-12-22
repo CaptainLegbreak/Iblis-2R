@@ -1,64 +1,65 @@
-struct D2GameStrc;
-struct D2UnitStrc;
-
-struct UnitHead_140433B30
-{
-    int dwUnitType;                         // 0x00
-    int dwClassId;                          // 0x04
-};
-
 struct Game_140433B30
 {
-    char unk0x000[0x106];
-    unsigned char nGameType;                // 0x106
+    unsigned char aUnknown00[0x106];
+    unsigned char nField106;            // 0x106
+};
+
+struct Unit_140433B30
+{
+    int nType;                          // 0x00
+    int nClassId;                       // 0x04
+};
+
+struct Event_140433B30
+{
+    void* aUnknown00[2];
+    Unit_140433B30* pTarget;            // 0x10
 };
 
 struct QuestData_140433B30
 {
-    char unk0x00[0x08];
-    D2GameStrc* pGame;                      // 0x08
-    char unk0x10[0x13 - 0x10];
-    unsigned char nState;                   // 0x13
-    char unk0x14[0x1C - 0x14];
-    unsigned char nStatusFlags;             // 0x1C
-    char unk0x1D[0x20 - 0x1D];
-    unsigned char bPending;                 // 0x20
-    char unk0x21[0x74 - 0x21];
-    unsigned char b74;                      // 0x74
-    unsigned char b75;                      // 0x75
+    unsigned char bPending;             // 0x00
+    unsigned char aUnknown01[0x53];
+    unsigned char nField54;             // 0x54
+    unsigned char nField55;             // 0x55
 };
 
-struct QuestArg_140433B30
+struct Quest_140433B30
 {
-    char unk0x00[0x10];
-    UnitHead_140433B30* pTarget;            // 0x10
+    void* pCallbacks;                   // 0x00
+    Game_140433B30* pGame;              // 0x08
+    unsigned char aUnknown10[3];
+    unsigned char nLastState;           // 0x13
+    unsigned char aUnknown14[8];
+    unsigned char nFlags;               // 0x1C
+    unsigned char aUnknown1D[3];
+    QuestData_140433B30 tData;          // 0x20
 };
 
-typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
-void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
-// iblis: differs declared on the quest tree's game and unit types, with the three-argument unit callback it calls
-int sub_00000001404339A0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x00000001404339A0
-// iblis: differs declared with the unused third callback argument so it fits the unit iterator's callback type
-void sub_0000000140432AB0(QuestData_140433B30* pQuestData, unsigned char* pPending, QuestArg_140433B30* pQuestArg);   // 0x0000000140432AB0
+void sub_00000001404339A0();   // 0x00000001404339A0
+// iblis: differs this unit's own view of the types; same registers and sizes
+void sub_0000000140378CE0(Game_140433B30* pGame, int nType, void* pArg, void (*pfnVisit)());   // 0x0000000140378CE0
+// iblis: differs this unit's own view of the types; same registers and sizes
+void sub_0000000140432AB0(Quest_140433B30* pQuest, QuestData_140433B30* pData, Event_140433B30* pEvent);   // 0x0000000140432AB0
 
-// When the target is class 367: runs the pending update on every player first if one is pending, then, unless the
-// game type at 0x106 is 1, hands the event to sub_0000000140432AB0 while flag 0x74 is set and flag 0x75 is clear.
+// On an event whose target is of class 367: resets the pending quest state for all players, then starts the follow-up
+// step when the game's value at 0x106 is 1 and the quest is in the matching state.
 // 0x0000000140433B30
-void sub_0000000140433B30(QuestData_140433B30* pQuestData, QuestArg_140433B30* pQuestArg)
+void sub_0000000140433B30(Quest_140433B30* pQuest, Event_140433B30* pEvent)
 {
-    UnitHead_140433B30* pTarget = pQuestArg->pTarget;
-    int nClassId = pTarget ? pTarget->dwClassId : -1;
-    if ((unsigned short)nClassId != 367)
+    int nClassId = !pEvent->pTarget ? -1 : pEvent->pTarget->nClassId;
+    if (static_cast<unsigned short>(nClassId) != 367)
         return;
-
-    if (pQuestData->bPending == 1)
+    QuestData_140433B30* pData = &pQuest->tData;
+    if (pData->bPending == 1)
     {
-        pQuestData->nStatusFlags = 0;
-        pQuestData->nState = 1;
-        SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_00000001404339A0);
-        pQuestData->bPending = 0;
+        pQuest->nFlags = 0;
+        pQuest->nLastState = 1;
+        sub_0000000140378CE0(pQuest->pGame, 0, nullptr, sub_00000001404339A0);
+        pData->bPending = 0;
     }
-
-    if (((Game_140433B30*)pQuestData->pGame)->nGameType != 1 && pQuestData->b74 && !pQuestData->b75)
-        sub_0000000140432AB0(pQuestData, &pQuestData->bPending, pQuestArg);
+    if (pQuest->pGame->nField106 == 1)
+        return;
+    if (pData->nField54 && !pData->nField55)
+        sub_0000000140432AB0(pQuest, pData, pEvent);
 }
