@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:34:16Z",
+  "released": "2026-12-22 10:27:20Z",
+  "reason": "same 80B but original uses xmm0 min temp, xmm4 zero, xmm2 neg, cmovns edx,eax; ours swaps xmm0/xmm4 and xmm1 neg, cmovs eax,edx",
+  "compiles": 144,
+  "distance": 1,
+  "last_problem": "data __real@3f800000 would sit at 0x150cceddb, outside the image: the original's instruction there is not ours",
+  "best": true
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:34:13Z",
+  "released": "2026-12-22 10:27:20Z",
+  "reason": "original keeps rbp frame (76B) and rbp-relative locals; /O2 omits frame pointer, adds extra lea (84B)",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "setlocale: ours is 84 bytes, the original is 76",
+  "best": true
+ }
+]

@@ -1,6 +1,6 @@
-extern int _raise_exc_ex(void*, void*, void*, void*, void*, void*, char); // 0x000000014159F58C
+int _raise_exc_ex(int, int, int, int, long long, long long, int);
 // 0x000000014159F564
-int _raise_exc(void* a, void* b, void* c, void* d, void* e, void* f)
+int _raise_exc(int a, int b, int c, int d, long long e, long long f)
 {
     return _raise_exc_ex(a, b, c, d, e, f, 0);
 }

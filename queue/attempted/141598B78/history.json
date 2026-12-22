@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:34:17Z",
+  "released": "2026-12-22 10:27:20Z",
+  "reason": "original 88B has unlock inline on normal path and shared finally thunk 0x1415ad228 (scope [0x1598bb8,0x1598bc4), __C_specific_handler 0x14156f43c); ours emits separate fin$0 funclet (108B)",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "ungetc: ours is 108 bytes, the original is 88",
+  "best": true
+ }
+]
