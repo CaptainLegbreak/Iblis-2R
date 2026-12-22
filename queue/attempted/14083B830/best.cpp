@@ -4,8 +4,12 @@ struct Storage_14083C580;
 void* sub_000000014083C580(int nOp, Storage_14083C580* pSrc, void* pDst);   // 0x000000014083C580
 struct Storage_14083C660;
 void* sub_000000014083C660(int nOp, Storage_14083C660* pSrc, void* pDst);   // 0x000000014083C660
-struct String_140035890;
-String_140035890* sub_0000000140111C30(String_140035890* pThis, const String_140035890* pOther);   // 0x0000000140111C30
+struct Payload_1402A5F60
+{
+    Payload_1402A5F60(const Payload_1402A5F60& other);   // 0x0000000140111C30
+};
+void sub_0000000140539A60(Payload_1402A5F60* pThis);   // 0x0000000140539A60
+// iblis: differs the destructor of the held value, called here as a free function with the value as this
 int sub_000000014053D320();   // 0x000000014053D320
 
 struct Name_14083B830
@@ -26,7 +30,7 @@ struct Info_14083B830
 struct HeapStorage_14083B830
 {
     void* pfManager;                        // 0x00
-    String_140035890* pValue;                          // 0x08
+    Payload_1402A5F60* pValue;                          // 0x08
 };
 
 // The manager of a 0xC8-byte value held on the heap: copies it into a new block (0), moves the pointer (1),
@@ -40,7 +44,7 @@ void* sub_000000014083B830(int nOp, HeapStorage_14083B830* pSrc, void* pDst)
     case 0:
     {
         void* pMemory = GetAllocator()->Allocate(0xC8, 16);
-        static_cast<HeapStorage_14083B830*>(pDst)->pValue = pMemory ? sub_0000000140111C30(static_cast<String_140035890*>(pMemory), pSrc->pValue) : nullptr;
+        static_cast<HeapStorage_14083B830*>(pDst)->pValue = pMemory ? new (pMemory) Payload_1402A5F60(*pSrc->pValue) : nullptr;
         return nullptr;
     }
     case 6:
@@ -51,10 +55,12 @@ void* sub_000000014083B830(int nOp, HeapStorage_14083B830* pSrc, void* pDst)
         return nullptr;
     case 2:
     {
-        String_140035890* pValue = pSrc->pValue;
-        IAllocator* pAllocator = GetAllocator();
+        Payload_1402A5F60* pValue = pSrc->pValue;
         if (pValue)
-            pAllocator->Free(pValue);
+        {
+            sub_0000000140539A60(pValue);
+            GetAllocator()->Free(pValue);
+        }
         return nullptr;
     }
     case 3:
