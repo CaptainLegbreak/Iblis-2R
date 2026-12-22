@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:44:25Z",
+  "released": "2026-12-22 03:50:01Z",
+  "reason": "512-byte ring buffer erase(first,last) shifting the shorter side: logic and block layout match; register allocation differs (original keeps tail in rbp, head in rdi, last idx in rbx), 323 vs 332",
+  "compiles": 4,
+  "distance": 1007,
+  "last_problem": "Ring_1405187F0::sub_00000001405187F0: ours is 323 bytes, the original is 332",
+  "best": true
+ }
+]
