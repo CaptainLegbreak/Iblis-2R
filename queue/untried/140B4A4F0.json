@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 10:51:04Z",
+  "reason": "Not attempted (interval coalescing into a range list via 0x140B2EFB0, load-factor style float test)."
+ }
+]
