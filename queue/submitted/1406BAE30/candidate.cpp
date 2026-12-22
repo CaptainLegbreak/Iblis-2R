@@ -41,20 +41,24 @@ struct Widget_1406BAE30
 // 0x00000001406BAE30
 Widget_1406BAE30* sub_00000001406BAE30(void* pOwner, void* pFirst, void* pSecond)
 {
-    void* pMemory = ((Heap_1401906B0*)g_0000000141A87F18)->Alloc(0xD8, 4);
-    if (pMemory)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    return [=]() mutable -> Widget_1406BAE30*
     {
-        sub_0000000140666EE0(pMemory, pFirst, pSecond);
-        Widget_1406BAE30* pWidget = (Widget_1406BAE30*)pMemory;
-        pWidget->pVtbl = g_0000000141745610;
-        memset(pWidget->aSlots, 0, sizeof(pWidget->aSlots));
-        for (int i = 0; i < 4; ++i)
-            sub_00000001406BA0D0(&pWidget->aSlots[i]);
-        pWidget->nBC = 100;
-        pWidget->nB8 = 0;
-        new (&pWidget->tLimits) Limits_1406BAE30();
-        pWidget->bD0 = false;
-        return pWidget;
-    }
-    return 0;
+        void* pMemory = ((Heap_1401906B0*)g_0000000141A87F18)->Alloc(0xD8, 4);
+        if (pMemory)
+        {
+            sub_0000000140666EE0(pMemory, pFirst, pSecond);
+            Widget_1406BAE30* pWidget = (Widget_1406BAE30*)pMemory;
+            pWidget->pVtbl = g_0000000141745610;
+            memset(pWidget->aSlots, 0, sizeof(pWidget->aSlots));
+            for (int i = 0; i < 4; ++i)
+                sub_00000001406BA0D0(&pWidget->aSlots[i]);
+            pWidget->nBC = 100;
+            pWidget->nB8 = 0;
+            new (&pWidget->tLimits) Limits_1406BAE30();
+            pWidget->bD0 = false;
+            return pWidget;
+        }
+        return 0;
+    }();
 }

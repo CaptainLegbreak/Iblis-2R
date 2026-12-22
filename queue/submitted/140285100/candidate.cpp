@@ -11,6 +11,7 @@ struct Allocator_140285100;
 struct AllocatorVTable {void* slot0;void* (*Allocate)(Allocator_140285100*,size_t,size_t);};
 struct Allocator_140285100 {AllocatorVTable* vtable;};
 extern Allocator_140285100 allocator; // 0x0000000141D0B100
+// iblis: differs this unit's own view of the types; same registers and sizes
 __forceinline void Init(Grid* grid,const Info* info){
  grid->width=info->width;grid->height=info->height;
  sub_00000001407D0100();
