@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-n5kt",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:55:34Z",
+  "released": "2026-12-22 08:50:07Z",
+  "reason": "474 of 474 bytes, register permutation: this in r14, image rsi",
+  "compiles": 114,
+  "distance": 1001,
+  "last_problem": "Map_140C03730::Emplace+0x2a: sub_0000000140064860 is marked 0x140064860 but the original uses 0x18dbf7d6f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fi",
+  "best": true
+ }
+]
