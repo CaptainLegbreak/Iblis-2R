@@ -423,7 +423,7 @@ MARK_INSTANCE = re.compile(r'^\s*//\s*(0x[0-9A-Fa-f]{16})\s+instance:(.+?)\s*$')
 SPECIALIZATION = re.compile(r'(\w+)<([^<>]+)>(::\w+)?\s*\(')
 
 
-def specialization(line):
+def specialization(line, qualified=False):
     """'Name<Arg>' or 'Class<Arg>::Name' for a declaration of an explicit specialization, spelled as mangled_spec()
     spells the compiler's symbol; None for anything else."""
     m = SPECIALIZATION.search(line)
@@ -433,7 +433,8 @@ def specialization(line):
     a = re.sub(r'\b(struct|class|enum) ', '', a)
     a = re.sub(r'\s*([*&])\s*', r'\1', a)
     a = re.sub(r'^((?:unsigned )?\w+) const\b', r'const \1', a)
-    return '%s<%s>%s' % (m.group(1), a, m.group(3) or '')
+    owner = re.search(r'(\w+)::$', line[:m.start()]) if qualified else None
+    return ('%s::' % owner.group(1) if owner else '') + '%s<%s>%s' % (m.group(1), a, m.group(3) or '')
 
 
 _MANGLED_BASIC = {'X': 'void', 'H': 'int', 'I': 'unsigned int', '_J': '__int64', '_K': 'unsigned __int64', '_N': 'bool', 'D': 'char',
@@ -480,7 +481,8 @@ def markers(src_path, _seen=None):
     A '// 0xVA' line alone marks the next definition; a trailing '// 0xVA' marks a declaration of a callee/global.
     '// 0xVA thunk vcall:<Class>' or '// 0xVA thunk adjustor:<Class::Method>' marks a compiler-made thunk;
     '// 0xVA thunk vdtor:<Class>' a compiler-made scalar deleting destructor (??_G);
-    '// 0xVA instance:any::basic_vtable<void>' the address of a template instance a header makes itself."""
+    '// 0xVA instance:any::basic_vtable<void>' the address of a template instance a header makes itself
+    ('basic_vtable<*>': of every instance that has no marker of its own)."""
     _seen = _seen if _seen is not None else set()
     _seen.add(os.path.abspath(src_path))
     lines = open(src_path, errors='replace').read().splitlines()
@@ -522,7 +524,7 @@ def markers(src_path, _seen=None):
                 spec = specialization(line.split('//')[0])
                 if spec:
                     # also under its argument, so two explicit specializations of one template keep their own markers
-                    refs['QUAL:spec:' + spec] = int(m.group(1), 16)
+                    refs['QUAL:spec:' + spec] = refs['QUAL:spec:' + specialization(line.split('//')[0], True)] = int(m.group(1), 16)
                 scope = _scope_at(lines, i)
                 if scope and '::' not in name:
                     # also under its full name, so two classes' members of one name keep their own markers
@@ -788,7 +790,7 @@ def commit_and_push(paths, message, apply, tries=12):
                 return result
             # someone pushed first: replay this commit on top of theirs and push again, rather than redoing apply()
             # (a verification's apply takes the better part of an hour, and the remote moves faster than that)
-            for _ in range(3):
+            for _ in range(12):
                 if not _replay_on_remote():
                     break
                 if not git('push', '-q', 'origin', 'HEAD:main', check=False).returncode:
@@ -830,8 +832,8 @@ def commit_files(paths, message, tries=40):
 def _replay_on_remote():
     """Rebase the commit just made onto origin/main. Conflicts in the generated files (grid, README key) take the
     remote's copy: the next command regenerates them. Any other conflict aborts: the caller redoes apply()."""
-    if not git('pull', '--rebase', '-q', 'origin', 'main', check=False).returncode:
-        return True
+    if not git('pull', '--rebase', '--autostash', '-q', 'origin', 'main', check=False).returncode:
+        return True     # (--autostash: an edit in progress elsewhere in the tree made every replay fail at once)
     for _ in range(10):
         if not os.path.isdir(os.path.join(ROOT, '.git', 'rebase-merge')) and \
                 not os.path.isdir(os.path.join(ROOT, '.git', 'rebase-apply')):

@@ -62,7 +62,8 @@ class Comparer:
         if '@@' in raw and len(raw.split('@@', 1)[1]) >= 2 and raw.split('@@', 1)[1][0] in 'WOG':
             return self.known.get(raw)
         base = undecorate_base(raw)
-        for spec in (mangled_spec(raw, True), mangled_spec(raw)):
+        full = mangled_spec(raw, True)
+        for spec in (full, full and re.sub(r'<.*>', '<*>', full), mangled_spec(raw)):
             if spec and 'QUAL:spec:' + spec in self.refs:
                 return self.refs['QUAL:spec:' + spec]   # an explicit specialization: exactly this one
         if 'QUAL:' + base in self.refs:
