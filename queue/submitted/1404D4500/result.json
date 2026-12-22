@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404D4500",
+ "target": "MainMenu_1404D4500::SetMotdTitle",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsA_1404D4500"
+ ],
+ "functions_verified": [
+  "0x00000001404D4500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "69ef6d97bab95f7fc5fb912d150fd5ed2639f07de7d3165fe6343effd41bf077",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:29:29",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": []
+}
