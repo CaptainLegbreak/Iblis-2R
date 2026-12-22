@@ -26,6 +26,7 @@ struct String_14006BE20
     const char* GetData() const { return IsInline() ? aInline : (const char*)(nPointer & 0xFFFFFFFFFFFFull); }
 };
 
+// The verified body of 0x000000014006BE20, here because the caller was compiled knowing it (LTCG).
 // Compares two small-buffer strings for equality: lengths first, then the same buffer, then the bytes.
 // 0x000000014006BE20
 static __declspec(noinline) bool sub_000000014006BE20(const String_14006BE20* pLeft, const String_14006BE20* pRight)
@@ -50,17 +51,26 @@ struct Member_140069470
     String_14006BE20 tValue;    // 0x10
 };
 
+class ConstMemberIterator_140069470;
 class MemberIterator_140069470
 {
 public:
     MemberIterator_140069470() : pMember(0) {}
     explicit MemberIterator_140069470(Member_140069470* p) : pMember(p) {}
+    MemberIterator_140069470(const MemberIterator_140069470& o) : pMember(o.pMember) {}
     MemberIterator_140069470& operator++() { ++pMember; return *this; }
-    bool operator!=(const MemberIterator_140069470& tOther) const { return pMember != tOther.pMember; }
+    bool operator!=(ConstMemberIterator_140069470 tOther) const;
     Member_140069470* operator->() const { return pMember; }
 
     Member_140069470* pMember;
 };
+class ConstMemberIterator_140069470
+{
+public:
+    ConstMemberIterator_140069470(const MemberIterator_140069470& o) : pMember(o.pMember) {}
+    const Member_140069470* pMember;
+};
+inline bool MemberIterator_140069470::operator!=(ConstMemberIterator_140069470 tOther) const { return pMember != tOther.pMember; }
 
 // An object value: its member count and capacity, and a 48-bit pointer to its members.
 struct Object_140069470
@@ -85,7 +95,7 @@ struct Object_140069470
     MemberIterator_140069470 FindMember(const char* pName);
 };
 
-// Finds the member with the given name, or returns the end of the members.
+// GenericValue::FindMember(const Ch*): finds the member with the given name, or returns the end of the members.
 // 0x0000000140069470
 MemberIterator_140069470 Object_140069470::FindMember(const char* pName)
 {

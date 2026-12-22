@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140069470",
+ "target": "Object_140069470::FindMember",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14006BE20::IsInline, String_14006BE20::GetLength, String_14006BE20::GetData, MemberIterator_140069470::MemberIterator_140069470, MemberIterator_140069470::MemberIterator_140069470, MemberIterator_140069470::operator++, MemberIterator_140069470::operator!=, MemberIterator_140069470::operator->, ConstMemberIterator_140069470::ConstMemberIterator_140069470, Object_140069470::GetMembers, Object_140069470::MemberBegin, Object_140069470::MemberEnd, Object_140069470::FindMemberByName"
+ ],
+ "functions_verified": [
+  "0x0000000140069470",
+  "0x000000014006BE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bc347ef25b5bc103c860516abd95535cf72a52f802841855f4fa8a736fdbb4b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:37:51",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-16 20:35:05",
+   "released": "2026-12-16 20:41:28",
+   "reason": "LTCG mod-ref: original keeps the iterator in a register across the 0x14006BE20 compare (our NRVO loop reloads it from the result); a local-pointer version has the right instructions but swaps rsi/rdi and the prologue. See NOTES.md.",
+   "compiles": 15,
+   "distance": 1002,
+   "last_problem": "Object_140069470::FindMember: ours is 240 bytes, the original is 242",
+   "best": true
+  },
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:14:42Z",
+   "released": "2026-12-21 03:18:51Z",
+   "reason": "LTCG callee knowledge, 2 bytes; see NOTES",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "Object_140069470::FindMember: ours is 240 bytes, the original is 242"
+  },
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:17:38Z",
+   "released": "2026-12-22 11:27:52Z",
+   "reason": "with 0x14006BE20's body in the unit 13 bytes are left: the length is stored before the 48-bit mask and eax, not ecx, then takes the member count; tried rapidjson's own StringRef and constructor shapes, loop and end() forms, automatic permutations",
+   "compiles": 2,
+   "distance": 13,
+   "last_problem": "Object_140069470::FindMember: 13 byte(s) differ, first at +0x78: ours 48 23 dd 89 44 24 20 48 / original 89 44 24 20 48 23 dd 48",
+   "best": true
+  }
+ ]
+}
