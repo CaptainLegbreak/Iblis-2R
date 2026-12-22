@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 11:54:00Z",
+  "reason": "every callee is middleware (0x140D81ED0, 0x140D8CE10, 0x140DAB500) and it checks a middleware handle list; likely middleware itself"
+ }
+]
