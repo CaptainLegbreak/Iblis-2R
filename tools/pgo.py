@@ -13,7 +13,8 @@ compiled on its own, and both sit in every function with a thread-safe function-
         cmp  [$TSS0], eax ; jg INIT ; <rest> ... INIT: <initialiser> ; jmp <rest>
     In the retail exe the profile put it inline, on the fall-through:
         cmp  [$TSS0], eax ; jle REST ; <initialiser> ; REST: <rest>
-    tools/match.py cannot run a profile, so it reproduces that layout from the object instead.
+    tools/match.py cannot run a profile, so it reproduces that layout from the object instead. Up to three movs that
+    the scheduler put between the cmp and its branch stay where they are (tools/pgo_guardtest.py).
 
 normalise() makes both changes to a copy of the object: it removes the _tls_index load and rewrites the slot read,
 and moves each guard's initialiser block (from the guard's jg target to the jmp that returns to the fall-through)
@@ -299,7 +300,12 @@ def normalise(obj, fsym):
     for k, ins in enumerate(insns):
         if ins.mnemonic != 'cmp' or k + 1 >= len(insns):
             continue
-        jg = insns[k + 1]
+        # the scheduler may put up to three movs between the compare and its branch (0x14053A910 loads a register there): a mov
+        # changes no flag, and it stays where it is, so it runs on both paths with either layout
+        at = k + 1
+        while at < min(k + 4, len(insns) - 1) and insns[at].mnemonic == 'mov':
+            at += 1
+        jg = insns[at]
         br = _branch(jg)
         if not br or br[0] != 'jcc' or br[1] != 0xF or relocs_in(jg):     # 0xF: jg
             continue
