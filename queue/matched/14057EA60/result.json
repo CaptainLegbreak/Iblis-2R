@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014057EA60",
  "target": "sub_000000014057EA60",
  "problems": [],
@@ -43,5 +43,7 @@
    "last_problem": "Array_14057EA60::sub_000000014057EA60+0x9a: sub_0000000140BB4BD0 is marked 0x140bb4bd0 but the original uses 0x14058e012",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:28:49"
 }

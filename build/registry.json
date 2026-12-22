@@ -798,6 +798,18 @@
 "source": "declarations in 2 unit(s)",
 "text": "extern const int g_0000000141647B20[];"
 },
+"0x0000000141647E98": {
+"name": "gnObjectSpawnOffsetsX",
+"proto": "int[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern int gnObjectSpawnOffsetsX[8];"
+},
+"0x0000000141647EB8": {
+"name": "gnObjectSpawnOffsetsY",
+"proto": "int[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern int gnObjectSpawnOffsetsY[8];"
+},
 "0x000000014164C220": {
 "name": "g_000000014164C220",
 "proto": "int(*)(Game*,Unit*,int,int)[]",
@@ -1455,7 +1467,7 @@
 "0x00000001416A9258": {
 "name": "g_00000001416A9258",
 "proto": "char[]",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "extern const char g_00000001416A9258[];"
 },
 "0x00000001416A9500": {
@@ -1815,7 +1827,7 @@
 "0x0000000141716D48": {
 "name": "g_0000000141716D48",
 "proto": "unsigned long long",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const unsigned long long g_0000000141716D48;"
 },
 "0x0000000141716DC0": {
@@ -9159,7 +9171,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 2130 unit(s)",
+"source": "declarations in 2131 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BA8": {
@@ -27189,7 +27201,7 @@
 "0x0000000141A87F18": {
 "name": "g_0000000141A87F18",
 "proto": "char[]",
-"source": "declarations in 544 unit(s)",
+"source": "declarations in 545 unit(s)",
 "text": "extern char g_0000000141A87F18[];"
 },
 "0x0000000141A87F40": {
@@ -36849,7 +36861,7 @@
 "0x0000000141D6826A": {
 "name": "g_0000000141D6826A",
 "proto": "char",
-"source": "declarations in 12 unit(s)",
+"source": "declarations in 13 unit(s)",
 "text": "extern char g_0000000141D6826A;"
 },
 "0x0000000141D6826D": {
@@ -37953,7 +37965,7 @@
 "0x0000000141DEA290": {
 "name": "g_0000000141DEA290",
 "proto": "Network_1407C0350*",
-"source": "declarations in 10 unit(s)",
+"source": "declarations in 11 unit(s)",
 "text": "extern Network_1407C0350* g_0000000141DEA290;"
 },
 "0x0000000141DEA2A0": {
@@ -42957,7 +42969,7 @@
 "0x0000000141E11688": {
 "name": "g_0000000141E11688",
 "proto": "Settings_077F30*",
-"source": "declarations in 31 unit(s)",
+"source": "declarations in 32 unit(s)",
 "text": "extern Settings_077F30* g_0000000141E11688;"
 },
 "0x0000000141E11690": {
@@ -43245,19 +43257,19 @@
 "0x0000000141E12221": {
 "name": "g_0000000141E12221",
 "proto": "SlotFlag_0000000141E12221[]",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "extern SlotFlag_0000000141E12221 g_0000000141E12221[];"
 },
 "0x0000000141E122A0": {
 "name": "g_0000000141E122A0",
 "proto": "Entry_140610610**",
-"source": "declarations in 14 unit(s)",
+"source": "declarations in 15 unit(s)",
 "text": "extern Entry_140610610** g_0000000141E122A0;"
 },
 "0x0000000141E122A8": {
 "name": "g_0000000141E122A8",
 "proto": "unsigned long long",
-"source": "declarations in 13 unit(s)",
+"source": "declarations in 14 unit(s)",
 "text": "extern unsigned long long g_0000000141E122A8;"
 },
 "0x0000000141E122B0": {
@@ -43611,13 +43623,13 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 312 unit(s)",
+"source": "declarations in 313 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_0000000141E14C40[4];"
 },
 "0x0000000141E14C70": {
 "name": "g_0000000141E14C70",
 "proto": "DataTables_1400AB780*",
-"source": "declarations in 16 unit(s)",
+"source": "declarations in 17 unit(s)",
 "text": "extern DataTables_1400AB780* g_0000000141E14C70;"
 },
 "0x0000000141E14C80": {
@@ -45879,7 +45891,7 @@
 "0x0000000141E4AFC8": {
 "name": "g_0000000141E4AFC8",
 "proto": "long",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern volatile long g_0000000141E4AFC8;"
 },
 "0x0000000141E4AFCC": {
@@ -60675,7 +60687,7 @@
 "0x0000000141EBE4B7": {
 "name": "g_0000000141EBE4B7",
 "proto": "char",
-"source": "declarations in 84 unit(s)",
+"source": "declarations in 86 unit(s)",
 "text": "extern char g_0000000141EBE4B7;"
 },
 "0x0000000141EBE4B8": {
@@ -60807,7 +60819,7 @@
 "0x0000000141EBE5EC": {
 "name": "g_PlayerIndex",
 "proto": "int",
-"source": "declarations in 134 unit(s)",
+"source": "declarations in 136 unit(s)",
 "text": "extern int g_PlayerIndex;"
 },
 "0x0000000141EC15F0": {
@@ -60969,7 +60981,7 @@
 "0x0000000141ECE2D8": {
 "name": "g_0000000141ECE2D8",
 "proto": "bool[]",
-"source": "declarations in 17 unit(s)",
+"source": "declarations in 18 unit(s)",
 "text": "extern bool g_0000000141ECE2D8[];"
 },
 "0x0000000141ECE418": {
@@ -61227,13 +61239,13 @@
 "0x0000000141EDADCC": {
 "name": "g_0000000141EDADCC",
 "proto": "bool",
-"source": "declarations in 11 unit(s)",
+"source": "declarations in 12 unit(s)",
 "text": "extern bool g_0000000141EDADCC;"
 },
 "0x0000000141EDADCD": {
 "name": "g_0000000141EDADCD",
 "proto": "unsigned char",
-"source": "declarations in 9 unit(s)",
+"source": "declarations in 10 unit(s)",
 "text": "extern unsigned char g_0000000141EDADCD;"
 },
 "0x0000000141EDADCF": {
@@ -61677,7 +61689,7 @@
 "0x0000000141EF6910": {
 "name": "g_0000000141EF6910",
 "proto": "UI*",
-"source": "declarations in 266 unit(s)",
+"source": "declarations in 268 unit(s)",
 "text": "extern UI* g_0000000141EF6910;"
 },
 "0x0000000141EF6918": {
@@ -61809,7 +61821,7 @@
 "0x0000000141EF7168": {
 "name": "g_0000000141EF7168",
 "proto": "Glyph_1406D73C0*(*)(unsigned int)",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern GlyphGetter_1406D73C0 g_0000000141EF7168;"
 },
 "0x0000000141EF7170": {
@@ -63525,13 +63537,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_DefaultAllocator",
 "proto": "DefaultAllocator",
-"source": "declarations in 2156 unit(s)",
+"source": "declarations in 2157 unit(s)",
 "text": "extern DefaultAllocator g_0000000141F2E6B8;"
 },
 "0x0000000141F2E780": {
 "name": "g_pAllocator",
 "proto": "IAllocator*",
-"source": "declarations in 2156 unit(s)",
+"source": "declarations in 2157 unit(s)",
 "text": "extern IAllocator* g_0000000141F2E780;"
 },
 "0x0000000141F2E788": {
@@ -72033,7 +72045,7 @@
 "0x0000000141F8A0E0": {
 "name": "g_0000000141F8A0E0",
 "proto": "Slot_00000001415B0A60[]",
-"source": "declarations in 21 unit(s)",
+"source": "declarations in 22 unit(s)",
 "text": "extern Slot_00000001415B0A60 g_0000000141F8A0E0[];"
 },
 "0x0000000141F8A0E8": {
@@ -95789,7 +95801,7 @@
 "0x0000000140073B10": {
 "name": "sub_0000000140073B10",
 "proto": "Unit*(int)",
-"source": "declarations in 123 unit(s)",
+"source": "declarations in 124 unit(s)",
 "text": "Unit* sub_0000000140073B10(int nId);"
 },
 "0x0000000140074DD0": {
@@ -97043,7 +97055,7 @@
 "0x000000014008F9E0": {
 "name": "sub_000000014008F9E0",
 "proto": "void(int)",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "void sub_000000014008F9E0(int nValue);"
 },
 "0x0000000140090F10": {
@@ -97427,43 +97439,43 @@
 "0x000000014009FEC0": {
 "name": "sub_000000014009FEC0",
 "proto": "void(int)",
-"source": "declarations in 17 unit(s)",
+"source": "declarations in 18 unit(s)",
 "text": "void sub_000000014009FEC0(int nPanel);"
 },
 "0x00000001400A01D0": {
 "name": "sub_00000001400A01D0",
 "proto": "void(int)",
-"source": "declarations in 17 unit(s)",
+"source": "declarations in 18 unit(s)",
 "text": "void sub_00000001400A01D0(int nPanel);"
 },
 "0x00000001400A03E0": {
 "name": "sub_00000001400A03E0",
 "proto": "bool(int)",
-"source": "declarations in 37 unit(s)",
+"source": "declarations in 38 unit(s)",
 "text": "bool sub_00000001400A03E0(int nId);"
 },
 "0x00000001400A0460": {
 "name": "sub_00000001400A0460",
 "proto": "bool(int,int,bool)",
-"source": "declarations in 17 unit(s)",
+"source": "declarations in 18 unit(s)",
 "text": "bool sub_00000001400A0460(int nPanel, int nMode, bool bNotify);"
 },
 "0x00000001400A0720": {
 "name": "sub_00000001400A0720",
 "proto": "char const*(int)",
-"source": "declarations in 23 unit(s)",
+"source": "declarations in 24 unit(s)",
 "text": "const char* sub_00000001400A0720(int);"
 },
 "0x00000001400A0A80": {
 "name": "sub_00000001400A0A80",
 "proto": "void(bool,bool)",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "void sub_00000001400A0A80(bool bOpen, bool bNotify);"
 },
 "0x00000001400A0CA0": {
 "name": "sub_00000001400A0CA0",
 "proto": "void(bool,bool)",
-"source": "declarations in 6 unit(s)",
+"source": "declarations in 7 unit(s)",
 "text": "void sub_00000001400A0CA0(bool bOpen, bool bNotify);"
 },
 "0x00000001400A0E00": {
@@ -100928,6 +100940,12 @@
 "source": "definition in 0x000000014010D990",
 "text": "void* sub_000000014010D990();"
 },
+"0x000000014010DA40": {
+"name": "sub_000000014010DA40",
+"proto": "Entry_140610610*(void*,Entry_140610610*)",
+"source": "definition in 0x000000014010DA40",
+"text": "Entry_140610610* sub_000000014010DA40(void* pKey, Entry_140610610* pExclude);"
+},
 "0x000000014010DEA0": {
 "name": "sub_000000014010DEA0",
 "proto": "float(Unit*,int)",
@@ -102359,7 +102377,7 @@
 "0x000000014015BEE0": {
 "name": "sub_000000014015BEE0",
 "proto": "void(int,bool)",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "void sub_000000014015BEE0(int nMode, bool bFlag);"
 },
 "0x000000014015C0B0": {
@@ -102503,7 +102521,7 @@
 "0x00000001401619A0": {
 "name": "sub_00000001401619A0",
 "proto": "void()",
-"source": "declarations in 26 unit(s)",
+"source": "declarations in 27 unit(s)",
 "text": "void sub_00000001401619A0();"
 },
 "0x0000000140161DA0": {
@@ -110597,7 +110615,7 @@
 "0x000000014027F320": {
 "name": "UNITS_ChangeAnimMode",
 "proto": "void(Unit*,int)",
-"source": "declarations in 75 unit(s)",
+"source": "declarations in 76 unit(s)",
 "text": "void UNITS_ChangeAnimMode(Unit*, int);"
 },
 "0x000000014027F4D0": {
@@ -116991,10 +117009,10 @@
 "text": "void sub_0000000140363BB0(Unit* unit,void*,int id,const Info* info);"
 },
 "0x0000000140363C70": {
-"name": "PetType",
+"name": "sub_0000000140363C70",
 "proto": "int(D2UnitStrc*,int)",
-"source": "declarations in 2 unit(s)",
-"text": "int sub_0000000140363C70(D2UnitStrc*,int);"
+"source": "definition in 0x0000000140363C70",
+"text": "int sub_0000000140363C70(D2UnitStrc* player, int guid);"
 },
 "0x0000000140363FA0": {
 "name": "sub_0000000140363FA0",
@@ -117410,6 +117428,12 @@
 "source": "definition in 0x00000001403702D0",
 "text": "int sub_00000001403702D0(D2ActiveRoomStrc* room,Bounds_1403702D0* bounds,Point_1403702D0* point,int sx,int sy);"
 },
+"0x00000001403705B0": {
+"name": "OBJECTS_CreateObject",
+"proto": "Unit*(Game*,int,int,int,Room*)",
+"source": "definition in 0x00000001403705B0",
+"text": "Unit* OBJECTS_CreateObject(Game* g, int classId, int sx, int sy, Room* r);"
+},
 "0x0000000140371E30": {
 "name": "OBJECTS_SpawnFliesOnCorpse",
 "proto": "void(Game*,Unit*)",
@@ -117515,8 +117539,8 @@
 "0x00000001403767C0": {
 "name": "AllocUnit",
 "proto": "void*(int,int,int,int,Game*,Room*,unsigned short,int,int,void*)",
-"source": "declarations in 2 unit(s)",
-"text": "void* AllocUnit(int,int,int,int,Game*,Room*,unsigned short,int,int,void*);"
+"source": "declarations in 3 unit(s)",
+"text": "void* AllocUnit(int p0, int p1, int p2, int p3, Game* p4, Room* p5, unsigned short p6, int p7, int p8, void* p9);"
 },
 "0x0000000140376960": {
 "name": "sub_0000000140376960",
@@ -122871,10 +122895,10 @@
 "text": "void sub_000000014042E600(Unit_14042E600* unit, Unit_14042E600* target, Damage* damage);"
 },
 "0x000000014042FF30": {
-"name": "sub_000000014042FF30",
+"name": "Spawn",
 "proto": "void*(SpawnArgs_140430680*)",
-"source": "declarations in 3 unit(s)",
-"text": "void* sub_000000014042FF30(SpawnArgs_140430680* pArgs);"
+"source": "declarations in 4 unit(s)",
+"text": "void* Spawn(SpawnArgs_140430680* p0);"
 },
 "0x0000000140430680": {
 "name": "sub_0000000140430680",
@@ -131374,9 +131398,9 @@
 },
 "0x000000014057EA60": {
 "name": "sub_000000014057EA60",
-"proto": "void(SmallArray_140839220*,SmallArray_140839220 const*)",
-"source": "declarations in 9 unit(s)",
-"text": "void sub_000000014057EA60(SmallArray_140839220* pThis, const SmallArray_140839220* pOther);"
+"proto": "void(Array_14057EA60*,Array_14057EA60*)",
+"source": "definition in 0x000000014057EA60",
+"text": "void sub_000000014057EA60(Array_14057EA60* pThis, Array_14057EA60* pOther);"
 },
 "0x000000014057EB70": {
 "name": "sub_000000014057EB70",
@@ -145931,7 +145955,7 @@
 "0x000000014065CCD0": {
 "name": "sub_000000014065CCD0",
 "proto": "void(void*,bool)",
-"source": "declarations in 23 unit(s)",
+"source": "declarations in 24 unit(s)",
 "text": "void sub_000000014065CCD0(void*, bool);"
 },
 "0x000000014065D120": {
@@ -146351,7 +146375,7 @@
 "0x0000000140667550": {
 "name": "UI_FindDescendantByName",
 "proto": "void*(D2Object140D33A80Strc*,char const*)",
-"source": "declarations in 43 unit(s)",
+"source": "declarations in 44 unit(s)",
 "text": "void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*);"
 },
 "0x00000001406675E0": {
@@ -146693,7 +146717,7 @@
 "0x000000014066DD50": {
 "name": "sub_000000014066DD50",
 "proto": "void(Object*,int,int,OptionalInt_140CD1830 const&,OptionalInt_140CD1830 const&)",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "void sub_000000014066DD50(Object* pObject, int nFirst, int nSecond, const OptionalInt_140CD1830& tThird, const OptionalInt_140CD1830& tFourth);"
 },
 "0x000000014066DE50": {
@@ -148307,7 +148331,7 @@
 "0x000000014068FC60": {
 "name": "sub_000000014068FC60",
 "proto": "Widget*(UI*,char const*)",
-"source": "declarations in 53 unit(s)",
+"source": "declarations in 54 unit(s)",
 "text": "Widget* sub_000000014068FC60(UI* pUI, const char* szName);"
 },
 "0x000000014068FDA0": {
@@ -151826,6 +151850,12 @@
 "source": "definition in 0x00000001406D73C0",
 "text": "unsigned long long sub_00000001406D73C0(const char* psz, unsigned long long nMax, int nMode);"
 },
+"0x00000001406D74E0": {
+"name": "sub_00000001406D74E0",
+"proto": "int(char const*)",
+"source": "definition in 0x00000001406D74E0",
+"text": "int sub_00000001406D74E0(const char* pText);"
+},
 "0x00000001406D75E0": {
 "name": "sub_00000001406D75E0",
 "proto": "int(char const*)",
@@ -151949,7 +151979,7 @@
 "0x00000001406DC3E0": {
 "name": "sub_00000001406DC3E0",
 "proto": "IAllocator_14053D7B0*()",
-"source": "declarations in 406 unit(s)",
+"source": "declarations in 407 unit(s)",
 "text": "IAllocator_14053D7B0* sub_00000001406DC3E0();"
 },
 "0x00000001406DC480": {
@@ -156321,7 +156351,7 @@
 "text": "void sub_0000000140722390();"
 },
 "0x00000001407227B0": {
-"name": "sub_00000001407227B0",
+"name": "Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -156381,7 +156411,7 @@
 "text": "::google::protobuf::Metadata Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::GetMetadata() const;"
 },
 "0x0000000140723290": {
-"name": "sub_0000000140723290",
+"name": "Blizzard::Telemetry::Fenway::Client::QuestUpdate::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -157449,7 +157479,7 @@
 "text": "void sub_0000000140732F70();"
 },
 "0x0000000140733250": {
-"name": "Slot0",
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -157473,7 +157503,7 @@
 "text": "void Blizzard::Telemetry::Fenway::Client::ItemDetails::Clear();"
 },
 "0x00000001407335A0": {
-"name": "Slot7",
+"name": "Blizzard::Telemetry::Fenway::Client::ItemDetails::MergePartialFromCodedStream",
 "proto": "bool(Message_1407335A0*,CodedInput_14122C5C0*)",
 "source": "declarations in 1 unit(s)",
 "text": "bool sub_00000001407335A0(Message_1407335A0* pThis, CodedInput_14122C5C0* pInput);"
@@ -158157,7 +158187,7 @@
 "text": "void sub_000000014073EA70();"
 },
 "0x000000014073EDB0": {
-"name": "sub_000000014073EDB0",
+"name": "Blizzard::Telemetry::Fenway::Client::Level::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -159081,7 +159111,7 @@
 "text": "void sub_000000014074D230();"
 },
 "0x000000014074D530": {
-"name": "sub_000000014074D530",
+"name": "Blizzard::Telemetry::Fenway::Client::GraphicsSettings::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -160257,7 +160287,7 @@
 "text": "void sub_000000014075D930();"
 },
 "0x000000014075DCA0": {
-"name": "sub_000000014075DCA0",
+"name": "Blizzard::Telemetry::Fenway::Client::UniqueBonusState::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -165399,7 +165429,7 @@
 "text": "void sub_0000000140818DA0();"
 },
 "0x00000001408196A0": {
-"name": "sub_00000001408196A0",
+"name": "Blizzard::Telemetry::FileOptions::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -165423,7 +165453,7 @@
 "text": "::google::protobuf::Metadata Blizzard::Telemetry::FileOptions::GetMetadata() const;"
 },
 "0x0000000140819980": {
-"name": "sub_0000000140819980",
+"name": "Blizzard::Telemetry::MessageOptions::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -165477,7 +165507,7 @@
 "text": "::google::protobuf::Metadata Blizzard::Telemetry::MessageOptions::GetMetadata() const;"
 },
 "0x000000014081A750": {
-"name": "sub_000000014081A750",
+"name": "Blizzard::Telemetry::LogMessageOptions::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -165531,7 +165561,7 @@
 "text": "::google::protobuf::Metadata Blizzard::Telemetry::LogMessageOptions::GetMetadata() const;"
 },
 "0x000000014081AE50": {
-"name": "sub_000000014081AE50",
+"name": "Blizzard::Telemetry::FieldOptions::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -165585,7 +165615,7 @@
 "text": "::google::protobuf::Metadata Blizzard::Telemetry::FieldOptions::GetMetadata() const;"
 },
 "0x000000014081BAF0": {
-"name": "sub_000000014081BAF0",
+"name": "Blizzard::Telemetry::LogFieldOptions::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -165827,7 +165857,7 @@
 "0x0000000140821320": {
 "name": "sub_0000000140821320",
 "proto": "void()",
-"source": "declarations in 3 unit(s)",
+"source": "definition in 0x0000000140821320",
 "text": "void sub_0000000140821320();"
 },
 "0x0000000140821460": {
@@ -165835,6 +165865,12 @@
 "proto": "void(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000140821460(void* p);"
+},
+"0x0000000140821730": {
+"name": "sub_0000000140821730",
+"proto": "void(Worker_140821320*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_0000000140821730(Worker_140821320* pWorker);"
 },
 "0x0000000140821800": {
 "name": "sub_0000000140821800",
@@ -171854,6 +171890,12 @@
 "source": "definition in 0x00000001408AF950",
 "text": "void sub_00000001408AF950(Registry_140548960* pRegistry);"
 },
+"0x00000001408AFA50": {
+"name": "sub_00000001408AFA50",
+"proto": "void(Registry_14058F9C0*)",
+"source": "definition in 0x00000001408AFA50",
+"text": "void sub_00000001408AFA50(Registry_14058F9C0* pRegistry);"
+},
 "0x00000001408AFB60": {
 "name": "sub_00000001408AFB60",
 "proto": "void(void*)",
@@ -171973,6 +172015,12 @@
 "proto": "View_1408B1150() const",
 "source": "definition in 0x00000001408B1150",
 "text": "View_1408B1150 Registry_1408B1150::View() const;"
+},
+"0x00000001408B12F0": {
+"name": "sub_00000001408B12F0",
+"proto": "void(entt const :: basic_view<entt :: entity,entt :: exclude_t<>,Component_1408B12F0>&,Array_1408B12F0*)",
+"source": "definition in 0x00000001408B12F0",
+"text": "void sub_00000001408B12F0(const View_1408B12F0& tView, Array_1408B12F0* pArray);"
 },
 "0x00000001408B1470": {
 "name": "sub_00000001408B1470",
@@ -193550,6 +193598,12 @@
 "source": "definition in 0x0000000140B26B80",
 "text": "void Arena_140B26B80::sub_0000000140B26B80(void* pMemory);"
 },
+"0x0000000140B26D40": {
+"name": "sub_0000000140B26D40",
+"proto": "int(unsigned char*,unsigned long*,unsigned char const*,unsigned long)",
+"source": "definition in 0x0000000140B26D40",
+"text": "int sub_0000000140B26D40(unsigned char* dest, unsigned long* destLen, const unsigned char* source, unsigned long sourceLen);"
+},
 "0x0000000140B27240": {
 "name": "sub_0000000140B27240",
 "proto": "int(unsigned char*,unsigned int*,unsigned char const*,unsigned int)",
@@ -195602,6 +195656,12 @@
 "source": "declarations in 2 unit(s)",
 "text": "int sub_0000000140B5C9D0(void* h, unsigned char b, const PortId* pId, PortEntry* pEntries, unsigned int nCount, unsigned int* pnGot, PortRange* pRange);"
 },
+"0x0000000140B5CCD0": {
+"name": "sub_0000000140B5CCD0",
+"proto": "void(Storage_140B5CCD0*,Key_140B5CCD0 const*,Request_140B5CCD0 const&,unsigned int)",
+"source": "definition in 0x0000000140B5CCD0",
+"text": "void sub_0000000140B5CCD0(Storage_140B5CCD0* pStore, const Key_140B5CCD0* pKey, const Request_140B5CCD0& tRequest, unsigned int nRead);"
+},
 "0x0000000140B5E010": {
 "name": "~Member_140B5E010",
 "proto": null,
@@ -195755,7 +195815,7 @@
 "0x0000000140B66AD0": {
 "name": "sub_0000000140B66AD0",
 "proto": "int(Files_140B66AD0*,Key_140B4DE70 const*,unsigned long long,Span_140B4DE70 const*,bool)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "int sub_0000000140B66AD0(Files_140B66AD0* pFiles, const Key_140B4DE70* pKey, unsigned long long nOffset, const Span_140B4DE70* pSpan, bool bFlag);"
 },
 "0x0000000140B66F00": {
@@ -198274,9 +198334,9 @@
 },
 "0x0000000140BC60B0": {
 "name": "sub_0000000140BC60B0",
-"proto": "void(void*,void*,void*,int)",
-"source": "declarations in 7 unit(s)",
-"text": "void sub_0000000140BC60B0(void* a0, void* a1, void* a2, int a3);"
+"proto": "long long(char*,unsigned long long,unsigned char const*,unsigned long long)",
+"source": "definition in 0x0000000140BC60B0",
+"text": "long long sub_0000000140BC60B0(char* szOut, unsigned long long nCapacity, const unsigned char* pSource, unsigned long long nSize);"
 },
 "0x0000000140BC6160": {
 "name": "sub_0000000140BC6160",
@@ -198803,7 +198863,7 @@
 "0x0000000140BD1C10": {
 "name": "sub_0000000140BD1C10",
 "proto": "void(char const*,int,char const*,int,char const*,...)",
-"source": "declarations in 107 unit(s)",
+"source": "declarations in 108 unit(s)",
 "text": "void sub_0000000140BD1C10(const char*,int,const char*,int,const char*,...);"
 },
 "0x0000000140BD1C80": {
@@ -199021,6 +199081,12 @@
 "proto": "int(z_stream_s*,unsigned char const*,unsigned int)",
 "source": "definition in 0x0000000140BD8210",
 "text": "int sub_0000000140BD8210(z_stream_s* strm, const unsigned char* end, unsigned copy);"
+},
+"0x0000000140BD8320": {
+"name": "inflate",
+"proto": "int(z_stream_s*,int)",
+"source": "declarations in 1 unit(s)",
+"text": "extern \"C\" int inflate(z_stream_s* strm, int flush);"
 },
 "0x0000000140BD9B20": {
 "name": "sub_0000000140BD9B20",
@@ -208382,6 +208448,12 @@
 "source": "definition in 0x0000000140CBAC30",
 "text": "void* sub_0000000140CBAC30(void* pOwner, void* pFirst, void* pSecond);"
 },
+"0x0000000140CBAD30": {
+"name": "sub_0000000140CBAD30",
+"proto": "void(Screen_140CBAD30*)",
+"source": "definition in 0x0000000140CBAD30",
+"text": "void sub_0000000140CBAD30(Screen_140CBAD30* pScreen);"
+},
 "0x0000000140CBB970": {
 "name": "Source_140CBB970::sub_0000000140CBB970",
 "proto": "OptionalShared_140CBB970()",
@@ -208597,6 +208669,12 @@
 "proto": "void(Label_140CBECD0*,int)",
 "source": "definition in 0x0000000140CBECD0",
 "text": "void sub_0000000140CBECD0(Label_140CBECD0* pLabel, int nState);"
+},
+"0x0000000140CBEDA0": {
+"name": "sub_0000000140CBEDA0",
+"proto": "void(Widget_140CC6490*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_0000000140CBEDA0(Widget_140CC6490* pThis);"
 },
 "0x0000000140CBEF80": {
 "name": "Button_140CBEF80::sub_0000000140CBEF80",
@@ -208981,6 +209059,12 @@
 "proto": "void(Object_140CC6230*)",
 "source": "definition in 0x0000000140CC6230",
 "text": "void sub_0000000140CC6230(Object_140CC6230* pThis);"
+},
+"0x0000000140CC6490": {
+"name": "sub_0000000140CC6490",
+"proto": "void(Widget_140CC6490*)",
+"source": "definition in 0x0000000140CC6490",
+"text": "void sub_0000000140CC6490(Widget_140CC6490* pThis);"
 },
 "0x0000000140CC66D0": {
 "name": "sub_0000000140CC66D0",
@@ -209533,6 +209617,12 @@
 "proto": "void*(void*,unsigned long long*)",
 "source": "definition in 0x0000000140CD1FC0",
 "text": "void* sub_0000000140CD1FC0(void* pThis, unsigned __int64* pTypeId);"
+},
+"0x0000000140CD25B0": {
+"name": "sub_0000000140CD25B0",
+"proto": "void(Widget*,int)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_0000000140CD25B0(Widget* pWidget, int nMode);"
 },
 "0x0000000140CD2790": {
 "name": "sub_0000000140CD2790",
@@ -215673,7 +215763,7 @@
 "text": "void sub_0000000140D715C0();"
 },
 "0x0000000140D719F0": {
-"name": "sub_0000000140D719F0",
+"name": "Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -215733,7 +215823,7 @@
 "text": "::google::protobuf::Metadata Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails::GetMetadata() const;"
 },
 "0x0000000140D72120": {
-"name": "sub_0000000140D72120",
+"name": "Blizzard::Telemetry::Fenway::Client::SkillPointUsed::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -215835,7 +215925,7 @@
 "text": "void sub_0000000140D73940();"
 },
 "0x0000000140D73C30": {
-"name": "sub_0000000140D73C30",
+"name": "Blizzard::Telemetry::Fenway::Client::LobbyActivityChanged::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -215925,7 +216015,7 @@
 "text": "void sub_0000000140D74790();"
 },
 "0x0000000140D74B20": {
-"name": "sub_0000000140D74B20",
+"name": "Blizzard::Telemetry::Fenway::Client::LevelLandmarkReached::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -216105,7 +216195,7 @@
 "text": "void sub_0000000140D78730();"
 },
 "0x0000000140D78B60": {
-"name": "sub_0000000140D78B60",
+"name": "Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -216165,7 +216255,7 @@
 "text": "::google::protobuf::Metadata Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::GetMetadata() const;"
 },
 "0x0000000140D79880": {
-"name": "sub_0000000140D79880",
+"name": "Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -216261,7 +216351,7 @@
 "text": "void sub_0000000140D7AF80();"
 },
 "0x0000000140D7B350": {
-"name": "sub_0000000140D7B350",
+"name": "Blizzard::Telemetry::Fenway::Client::PerformanceDecreaseUpdate::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -241487,7 +241577,7 @@
 "0x000000014114CFE0": {
 "name": "sub_000000014114CFE0",
 "proto": "sub_0000000140326C60_Stream*(sub_0000000140326C60_Stream*,long)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "sub_0000000140326C60_Stream* sub_000000014114CFE0(sub_0000000140326C60_Stream* pStream, long nValue);"
 },
 "0x000000014114D080": {
@@ -242619,7 +242709,7 @@
 "text": "::google::protobuf::uint8* bgs::protocol::account::v1::SubscriberReference::SerializeWithCachedSizesToArray( ::google::protobuf::uint8* target) const;"
 },
 "0x000000014117BC20": {
-"name": "ByteSize",
+"name": "bgs::protocol::account::v1::SubscriberReference::ByteSize",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -242727,7 +242817,7 @@
 "text": "void* sub_000000014117C9D0();"
 },
 "0x000000014117CA30": {
-"name": "sub_000000014117CA30",
+"name": "bgs::protocol::account::v1::AccountLevelInfo::Clear",
 "proto": "void(Message_14117CA30*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_000000014117CA30(Message_14117CA30* pThis);"
@@ -242751,7 +242841,7 @@
 "text": "::google::protobuf::uint8* Message_14117DF80::SerializeWithCachedSizesToArray( ::google::protobuf::uint8* target) const;"
 },
 "0x000000014117DF80": {
-"name": "ByteSize",
+"name": "bgs::protocol::account::v1::AccountLevelInfo::ByteSize",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -242841,7 +242931,7 @@
 "text": "void bgs::protocol::account::v1::ParentalControlInfo::Clear();"
 },
 "0x000000014117F6F0": {
-"name": "sub_000000014117F6F0",
+"name": "bgs::protocol::account::v1::ParentalControlInfo::MergePartialFromCodedStream",
 "proto": null,
 "source": "declarations in 1 unit(s)",
 "text": null
@@ -243453,7 +243543,7 @@
 "text": "void bgs::protocol::account::v1::AccountState::SerializeWithCachedSizes( ::google::protobuf::io::CodedOutputStream* output) const;"
 },
 "0x0000000141186C30": {
-"name": "SerializeWithCachedSizesToArray",
+"name": "bgs::protocol::account::v1::AccountState::SerializeWithCachedSizesToArray",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -243663,7 +243753,7 @@
 "text": "void Message_141189620::Clear();"
 },
 "0x00000001411896B0": {
-"name": "sub_00000001411896B0",
+"name": "bgs::protocol::account::v1::AuthorizedData::MergePartialFromCodedStream",
 "proto": "bool(Sub_141216F30_1*,CodedInput_14122C5C0*)",
 "source": "declarations in 1 unit(s)",
 "text": "bool sub_00000001411896B0(Sub_141216F30_1* pThis, CodedInput_14122C5C0* pInput);"
@@ -244335,7 +244425,7 @@
 "text": "void sub_0000000141192A20();"
 },
 "0x0000000141193050": {
-"name": "sub_0000000141193050",
+"name": "bgs::protocol::presence::v1::RichPresenceLocalizationKey::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -244371,7 +244461,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::presence::v1::RichPresenceLocalizationKey::GetMetadata() const;"
 },
 "0x00000001411933B0": {
-"name": "sub_00000001411933B0",
+"name": "bgs::protocol::presence::v1::FieldKey::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -244431,7 +244521,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::presence::v1::FieldKey::GetMetadata() const;"
 },
 "0x0000000141193C60": {
-"name": "sub_0000000141193C60",
+"name": "bgs::protocol::presence::v1::Field::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -244503,7 +244593,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::presence::v1::Field::GetMetadata() const;"
 },
 "0x0000000141194620": {
-"name": "sub_0000000141194620",
+"name": "bgs::protocol::presence::v1::FieldOperation::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -245031,7 +245121,7 @@
 "text": "void* sub_000000014119B4F0(void* p1, void* p2);"
 },
 "0x000000014119BDC0": {
-"name": "sub_000000014119BDC0",
+"name": "protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto",
 "proto": "void()",
 "source": "declarations in 7 unit(s)",
 "text": "void sub_000000014119BDC0();"
@@ -245895,7 +245985,7 @@
 "text": "Object_1411A68D0::Object_1411A68D0();"
 },
 "0x00000001411A6930": {
-"name": "sub_00000001411A6930",
+"name": "bgs::protocol::channel::v2::ChannelDescription::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -246765,7 +246855,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::leaderboard::v1::client::GetRanksByPositionResponse::GetMetadata() const;"
 },
 "0x00000001411B1AB0": {
-"name": "sub_00000001411B1AB0",
+"name": "bgs::protocol::leaderboard::v1::client::GetRanksByPositionRangeRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -246891,7 +246981,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::leaderboard::v1::client::GetRanksByPositionRangeResponse::GetMetadata() const;"
 },
 "0x00000001411B2B40": {
-"name": "sub_00000001411B2B40",
+"name": "bgs::protocol::leaderboard::v1::client::GetRanksByEntityRangeRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -247263,7 +247353,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::CreateSessionRequest::GetMetadata() const;"
 },
 "0x00000001411B8E40": {
-"name": "sub_00000001411B8E40",
+"name": "bgs::protocol::session::v1::CreateSessionResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -247293,7 +247383,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::CreateSessionResponse::GetMetadata() const;"
 },
 "0x00000001411B9140": {
-"name": "sub_00000001411B9140",
+"name": "bgs::protocol::session::v1::UpdateSessionRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -247353,7 +247443,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::UpdateSessionRequest::GetMetadata() const;"
 },
 "0x00000001411B9A60": {
-"name": "sub_00000001411B9A60",
+"name": "bgs::protocol::session::v1::DestroySessionRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -247425,7 +247515,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::DestroySessionRequest::GetMetadata() const;"
 },
 "0x00000001411BA3C0": {
-"name": "sub_00000001411BA3C0",
+"name": "bgs::protocol::session::v1::GetSessionStateByBenefactorRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -247605,7 +247695,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::MarkSessionsAliveResponse::GetMetadata() const;"
 },
 "0x00000001411BBC40": {
-"name": "sub_00000001411BBC40",
+"name": "bgs::protocol::session::v1::GetSessionStateRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -247665,7 +247755,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::GetSessionStateRequest::GetMetadata() const;"
 },
 "0x00000001411BC2A0": {
-"name": "sub_00000001411BC2A0",
+"name": "bgs::protocol::session::v1::GetSessionStateResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -247731,7 +247821,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::GetSessionStateResponse::GetMetadata() const;"
 },
 "0x00000001411BCA30": {
-"name": "sub_00000001411BCA30",
+"name": "bgs::protocol::session::v1::GetSignedSessionStateRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -247791,7 +247881,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::GetSignedSessionStateRequest::GetMetadata() const;"
 },
 "0x00000001411BCFC0": {
-"name": "sub_00000001411BCFC0",
+"name": "bgs::protocol::session::v1::GetSignedSessionStateResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -247821,7 +247911,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::GetSignedSessionStateResponse::GetMetadata() const;"
 },
 "0x00000001411BD2B0": {
-"name": "sub_00000001411BD2B0",
+"name": "bgs::protocol::session::v1::RefreshSessionKeyRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -247875,7 +247965,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::RefreshSessionKeyRequest::GetMetadata() const;"
 },
 "0x00000001411BD9A0": {
-"name": "sub_00000001411BD9A0",
+"name": "bgs::protocol::session::v1::RefreshSessionKeyResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -247905,7 +247995,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::RefreshSessionKeyResponse::GetMetadata() const;"
 },
 "0x00000001411BDC90": {
-"name": "sub_00000001411BDC90",
+"name": "bgs::protocol::session::v1::GetGameSessionInfoRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -247953,7 +248043,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::GetGameSessionInfoRequest::GetMetadata() const;"
 },
 "0x00000001411BE0D0": {
-"name": "sub_00000001411BE0D0",
+"name": "bgs::protocol::session::v1::GetGameSessionInfoResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -248013,7 +248103,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::GetGameSessionInfoResponse::GetMetadata() const;"
 },
 "0x00000001411BE7C0": {
-"name": "sub_00000001411BE7C0",
+"name": "bgs::protocol::session::v1::SessionCreatedNotification::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -248079,7 +248169,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::SessionCreatedNotification::GetMetadata() const;"
 },
 "0x00000001411BF3F0": {
-"name": "sub_00000001411BF3F0",
+"name": "bgs::protocol::session::v1::SessionDestroyedNotification::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -248145,7 +248235,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::SessionDestroyedNotification::GetMetadata() const;"
 },
 "0x00000001411BFD80": {
-"name": "sub_00000001411BFD80",
+"name": "bgs::protocol::session::v1::SessionUpdatedNotification::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -248211,7 +248301,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::SessionUpdatedNotification::GetMetadata() const;"
 },
 "0x00000001411C0640": {
-"name": "sub_00000001411C0640",
+"name": "bgs::protocol::session::v1::SessionGameTimeWarningNotification::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -248277,7 +248367,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::SessionGameTimeWarningNotification::GetMetadata() const;"
 },
 "0x00000001411C0FD0": {
-"name": "sub_00000001411C0FD0",
+"name": "bgs::protocol::session::v1::SessionQueueUpdatedNotification::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -248343,7 +248433,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::SessionQueueUpdatedNotification::GetMetadata() const;"
 },
 "0x00000001411C1A10": {
-"name": "sub_00000001411C1A10",
+"name": "bgs::protocol::session::v1::SessionQueueEndNotification::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -248703,7 +248793,7 @@
 "text": "void sub_00000001411C52E0();"
 },
 "0x00000001411C5620": {
-"name": "sub_00000001411C5620",
+"name": "bgs::protocol::EntityId::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -248763,7 +248853,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::EntityId::GetMetadata() const;"
 },
 "0x00000001411C5C80": {
-"name": "sub_00000001411C5C80",
+"name": "bgs::protocol::Identity::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -248877,7 +248967,7 @@
 "text": "void bgs::protocol::v2::Variant::Clear();"
 },
 "0x00000001411C70E0": {
-"name": "sub_00000001411C70E0",
+"name": "bgs::protocol::v2::Variant::MergePartialFromCodedStream",
 "proto": "bool(Message_1411C70E0*,CodedInput_14122C5C0*)",
 "source": "declarations in 1 unit(s)",
 "text": "bool sub_00000001411C70E0(Message_1411C70E0* pThis, CodedInput_14122C5C0* pInput);"
@@ -249069,7 +249159,7 @@
 "text": "Object_1411CA020::Object_1411CA020();"
 },
 "0x00000001411CA090": {
-"name": "sub_00000001411CA090",
+"name": "bgs::protocol::authentication::v1::LogonRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -249531,7 +249621,7 @@
 "text": "void bgs::protocol::friends::v2::client::SendInvitationTarget::Clear();"
 },
 "0x00000001411D1630": {
-"name": "sub_00000001411D1630",
+"name": "bgs::protocol::friends::v2::client::SendInvitationTarget::MergePartialFromCodedStream",
 "proto": "bool(Message_1411110E0*,CodedInput_14122C5C0*)",
 "source": "declarations in 1 unit(s)",
 "text": "bool sub_00000001411D1630(Message_1411110E0* pThis, CodedInput_14122C5C0* pInput);"
@@ -253791,7 +253881,7 @@
 "text": "::google::protobuf::uint8* Message_141203DE0::SerializeWithCachedSizesToArray( ::google::protobuf::uint8* target) const;"
 },
 "0x0000000141203DE0": {
-"name": "ByteSize",
+"name": "bgs::protocol::whisper::v1::Whisper::ByteSize",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -253821,7 +253911,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::whisper::v1::Whisper::GetMetadata() const;"
 },
 "0x00000001412045D0": {
-"name": "sub_00000001412045D0",
+"name": "bgs::protocol::whisper::v1::WhisperView::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -253881,7 +253971,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::whisper::v1::WhisperView::GetMetadata() const;"
 },
 "0x0000000141205140": {
-"name": "sub_0000000141205140",
+"name": "bgs::protocol::whisper::v1::SendOptions::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -256455,7 +256545,7 @@
 "text": "void sub_0000000141223A30();"
 },
 "0x0000000141223DC0": {
-"name": "sub_0000000141223DC0",
+"name": "bgs::protocol::resources::v1::ContentHandleRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -256515,7 +256605,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::resources::v1::ContentHandleRequest::GetMetadata() const;"
 },
 "0x0000000141224500": {
-"name": "sub_0000000141224500",
+"name": "bgs::protocol::resources::v1::GetTitleIconsRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -257097,7 +257187,7 @@
 "text": "void sub_000000014122BF30();"
 },
 "0x000000014122C470": {
-"name": "sub_000000014122C470",
+"name": "bgs::protocol::block_list::v1::client::SubscribeRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -257157,7 +257247,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::block_list::v1::client::SubscribeRequest::GetMetadata() const;"
 },
 "0x000000014122C960": {
-"name": "sub_000000014122C960",
+"name": "bgs::protocol::block_list::v1::client::SubscribeResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -257211,7 +257301,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::block_list::v1::client::SubscribeResponse::GetMetadata() const;"
 },
 "0x000000014122CEB0": {
-"name": "sub_000000014122CEB0",
+"name": "bgs::protocol::block_list::v1::client::UnsubscribeRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -257235,7 +257325,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::block_list::v1::client::UnsubscribeRequest::GetMetadata() const;"
 },
 "0x000000014122D100": {
-"name": "sub_000000014122D100",
+"name": "bgs::protocol::block_list::v1::client::GetStateRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -257259,7 +257349,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::block_list::v1::client::GetStateRequest::GetMetadata() const;"
 },
 "0x000000014122D350": {
-"name": "sub_000000014122D350",
+"name": "bgs::protocol::block_list::v1::client::GetStateResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -257301,7 +257391,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::block_list::v1::client::GetStateResponse::GetMetadata() const;"
 },
 "0x000000014122D750": {
-"name": "sub_000000014122D750",
+"name": "bgs::protocol::block_list::v1::client::BlockPlayerRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -257361,7 +257451,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::block_list::v1::client::BlockPlayerRequest::GetMetadata() const;"
 },
 "0x000000014122DF20": {
-"name": "sub_000000014122DF20",
+"name": "bgs::protocol::block_list::v1::client::UnblockPlayerRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -259299,7 +259389,7 @@
 "text": "void sub_000000014124C8F0();"
 },
 "0x000000014124CDD0": {
-"name": "sub_000000014124CDD0",
+"name": "bgs::protocol::notification::v2::client::UserDescription::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -259449,7 +259539,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::notification::v2::client::SendNotificationOptions::GetMetadata() const;"
 },
 "0x000000014124E3B0": {
-"name": "sub_000000014124E3B0",
+"name": "bgs::protocol::notification::v2::client::Notification::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -260259,7 +260349,7 @@
 "text": "void sub_0000000141258470();"
 },
 "0x0000000141258BF0": {
-"name": "sub_0000000141258BF0",
+"name": "bgs::protocol::whisper::v1::SubscribeRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -260349,7 +260439,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::whisper::v1::SubscribeResponse::GetMetadata() const;"
 },
 "0x0000000141259720": {
-"name": "sub_0000000141259720",
+"name": "bgs::protocol::whisper::v1::UnsubscribeRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -260397,7 +260487,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::whisper::v1::UnsubscribeRequest::GetMetadata() const;"
 },
 "0x0000000141259B60": {
-"name": "sub_0000000141259B60",
+"name": "bgs::protocol::whisper::v1::SendWhisperRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -260469,7 +260559,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::whisper::v1::SendWhisperRequest::GetMetadata() const;"
 },
 "0x000000014125A720": {
-"name": "sub_000000014125A720",
+"name": "bgs::protocol::whisper::v1::SendWhisperResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -260529,7 +260619,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::whisper::v1::SendWhisperResponse::GetMetadata() const;"
 },
 "0x000000014125AD10": {
-"name": "sub_000000014125AD10",
+"name": "bgs::protocol::whisper::v1::SetTypingIndicatorRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -260583,7 +260673,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::whisper::v1::SetTypingIndicatorRequest::GetMetadata() const;"
 },
 "0x000000014125B360": {
-"name": "sub_000000014125B360",
+"name": "bgs::protocol::whisper::v1::AdvanceViewTimeRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -260649,7 +260739,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::whisper::v1::AdvanceViewTimeRequest::GetMetadata() const;"
 },
 "0x000000014125BA90": {
-"name": "sub_000000014125BA90",
+"name": "bgs::protocol::whisper::v1::AdvanceClearTimeRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -260697,7 +260787,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::whisper::v1::AdvanceClearTimeRequest::GetMetadata() const;"
 },
 "0x000000014125BFF0": {
-"name": "sub_000000014125BFF0",
+"name": "bgs::protocol::whisper::v1::GetWhisperMessagesRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -261525,7 +261615,7 @@
 "text": "Msg_141267130* sub_0000000141267130(Msg_141267130* m);"
 },
 "0x00000001412671A0": {
-"name": "sub_00000001412671A0",
+"name": "bgs::protocol::config::RPCMethodConfig::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -262221,7 +262311,7 @@
 "text": "void sub_0000000141272F40();"
 },
 "0x0000000141273770": {
-"name": "sub_0000000141273770",
+"name": "bgs::protocol::connection::v1::ClientSdkVersionInfo::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -262275,7 +262365,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::connection::v1::ClientSdkVersionInfo::GetMetadata() const;"
 },
 "0x0000000141274030": {
-"name": "sub_0000000141274030",
+"name": "bgs::protocol::connection::v1::ConnectRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -262383,7 +262473,7 @@
 "text": "Object_141275290::Object_141275290();"
 },
 "0x0000000141275300": {
-"name": "sub_0000000141275300",
+"name": "bgs::protocol::connection::v1::ConnectResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -262443,7 +262533,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::connection::v1::ConnectResponse::GetMetadata() const;"
 },
 "0x00000001412765B0": {
-"name": "sub_00000001412765B0",
+"name": "bgs::protocol::connection::v1::BoundService::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -262605,7 +262695,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::connection::v1::BindResponse::GetMetadata() const;"
 },
 "0x0000000141277BC0": {
-"name": "sub_0000000141277BC0",
+"name": "bgs::protocol::connection::v1::EchoRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -262671,7 +262761,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::connection::v1::EchoRequest::GetMetadata() const;"
 },
 "0x00000001412786E0": {
-"name": "sub_00000001412786E0",
+"name": "bgs::protocol::connection::v1::EchoResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -262725,7 +262815,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::connection::v1::EchoResponse::GetMetadata() const;"
 },
 "0x0000000141278D20": {
-"name": "sub_0000000141278D20",
+"name": "bgs::protocol::connection::v1::DisconnectRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -262761,7 +262851,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::connection::v1::DisconnectRequest::GetMetadata() const;"
 },
 "0x0000000141279060": {
-"name": "sub_0000000141279060",
+"name": "bgs::protocol::connection::v1::DisconnectNotification::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -262791,7 +262881,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::connection::v1::DisconnectNotification::GetMetadata() const;"
 },
 "0x0000000141279360": {
-"name": "sub_0000000141279360",
+"name": "bgs::protocol::connection::v1::EncryptRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -263067,7 +263157,7 @@
 "text": "Object_14127D3E0::Object_14127D3E0();"
 },
 "0x000000014127D440": {
-"name": "sub_000000014127D440",
+"name": "bgs::protocol::session::v2::client::RestoreOptions::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -263313,7 +263403,7 @@
 "text": "void bgs::protocol::session::v2::client::BenefactorId::Clear();"
 },
 "0x0000000141280DB0": {
-"name": "sub_0000000141280DB0",
+"name": "bgs::protocol::session::v2::client::BenefactorId::MergePartialFromCodedStream",
 "proto": "bool(Message_14127B6D0*,CodedInput_14122C5C0*)",
 "source": "declarations in 1 unit(s)",
 "text": "bool sub_0000000141280DB0(Message_14127B6D0* pThis, CodedInput_14122C5C0* pInput);"
@@ -263853,7 +263943,7 @@
 "text": "void bgs::protocol::authentication::v2::client::LogonOptions::Clear();"
 },
 "0x0000000141288DF0": {
-"name": "sub_0000000141288DF0",
+"name": "bgs::protocol::authentication::v2::client::LogonOptions::MergePartialFromCodedStream",
 "proto": "bool(Message_14113BA50*,CodedInput_14122C5C0*)",
 "source": "declarations in 1 unit(s)",
 "text": "bool sub_0000000141288DF0(Message_14113BA50* pThis, CodedInput_14122C5C0* pInput);"
@@ -264291,7 +264381,7 @@
 "text": "void sub_000000014128EEF0();"
 },
 "0x000000014128F980": {
-"name": "sub_000000014128F980",
+"name": "bgs::protocol::BGSFieldOptions::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -264465,7 +264555,7 @@
 "text": "void Message_141291FF0::Clear();"
 },
 "0x00000001412920C0": {
-"name": "sub_00000001412920C0",
+"name": "bgs::protocol::SignedFieldRestriction::MergePartialFromCodedStream",
 "proto": "bool(Message_1412920C0*,CodedInput_14122C5C0*)",
 "source": "declarations in 1 unit(s)",
 "text": "bool sub_00000001412920C0(Message_1412920C0* pThis, CodedInput_14122C5C0* pInput);"
@@ -264657,7 +264747,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::StringFieldRestriction::GetMetadata() const;"
 },
 "0x0000000141293EB0": {
-"name": "sub_0000000141293EB0",
+"name": "bgs::protocol::EntityIdRestriction::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -264705,7 +264795,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::EntityIdRestriction::GetMetadata() const;"
 },
 "0x00000001412944D0": {
-"name": "sub_00000001412944D0",
+"name": "bgs::protocol::MessageFieldRestriction::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -264837,7 +264927,7 @@
 "text": "void sub_0000000141296770();"
 },
 "0x0000000141296B20": {
-"name": "sub_0000000141296B20",
+"name": "bgs::protocol::BGSMessageOptions::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -265041,7 +265131,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v1::ListChannelsOptions::GetMetadata() const;"
 },
 "0x0000000141299C10": {
-"name": "sub_0000000141299C10",
+"name": "bgs::protocol::channel::v1::ChannelDescription::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -265179,7 +265269,7 @@
 "text": "void Message_14129B4B0::Clear();"
 },
 "0x000000014129B5F0": {
-"name": "sub_000000014129B5F0",
+"name": "bgs::protocol::channel::v1::ChannelState::MergePartialFromCodedStream",
 "proto": null,
 "source": "declarations in 1 unit(s)",
 "text": null
@@ -265221,7 +265311,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v1::ChannelState::GetMetadata() const;"
 },
 "0x000000014129C7C0": {
-"name": "sub_000000014129C7C0",
+"name": "bgs::protocol::channel::v1::MemberAccountInfo::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -265317,7 +265407,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v1::MemberState::GetMetadata() const;"
 },
 "0x000000014129D810": {
-"name": "sub_000000014129D810",
+"name": "bgs::protocol::channel::v1::Member::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -265377,7 +265467,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v1::Member::GetMetadata() const;"
 },
 "0x000000014129E150": {
-"name": "sub_000000014129E150",
+"name": "bgs::protocol::channel::v1::SubscriberId::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -265551,7 +265641,7 @@
 "text": "void sub_00000001412A0470();"
 },
 "0x00000001412A0A90": {
-"name": "sub_00000001412A0A90",
+"name": "bgs::protocol::session::v1::SessionOptions::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -265587,7 +265677,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::SessionOptions::GetMetadata() const;"
 },
 "0x00000001412A0EC0": {
-"name": "sub_00000001412A0EC0",
+"name": "bgs::protocol::session::v1::SessionState::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -265605,7 +265695,7 @@
 "text": "void bgs::protocol::session::v1::SessionState::Clear();"
 },
 "0x00000001412A1230": {
-"name": "sub_00000001412A1230",
+"name": "bgs::protocol::session::v1::SessionState::MergePartialFromCodedStream",
 "proto": "bool(Message_1412A1230*,CodedInput_14122C5C0*)",
 "source": "declarations in 1 unit(s)",
 "text": "bool sub_00000001412A1230(Message_1412A1230* pThis, CodedInput_14122C5C0* pInput);"
@@ -265647,7 +265737,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::SessionState::GetMetadata() const;"
 },
 "0x00000001412A21F0": {
-"name": "sub_00000001412A21F0",
+"name": "bgs::protocol::session::v1::SessionIdentifier::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -265695,7 +265785,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::SessionIdentifier::GetMetadata() const;"
 },
 "0x00000001412A27C0": {
-"name": "sub_00000001412A27C0",
+"name": "bgs::protocol::session::v1::GameSessionInfo::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -265755,7 +265845,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::GameSessionInfo::GetMetadata() const;"
 },
 "0x00000001412A3940": {
-"name": "sub_00000001412A3940",
+"name": "bgs::protocol::session::v1::GameSessionLocation::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -265779,7 +265869,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::session::v1::GameSessionLocation::GetMetadata() const;"
 },
 "0x00000001412A3C90": {
-"name": "sub_00000001412A3C90",
+"name": "bgs::protocol::session::v1::IgrId::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -266271,7 +266361,7 @@
 "text": "void Message_1412AA220::Clear();"
 },
 "0x00000001412AA480": {
-"name": "sub_00000001412AA480",
+"name": "bgs::protocol::EmbedInfo::MergePartialFromCodedStream",
 "proto": null,
 "source": "declarations in 1 unit(s)",
 "text": null
@@ -267489,7 +267579,7 @@
 "text": "void sub_00000001412BD610();"
 },
 "0x00000001412BDB20": {
-"name": "sub_00000001412BDB20",
+"name": "bgs::protocol::BGSServiceOptions::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -267543,7 +267633,7 @@
 "text": "::google::protobuf::Metadata bgs::protocol::BGSServiceOptions::GetMetadata() const;"
 },
 "0x00000001412BE920": {
-"name": "sub_00000001412BE920",
+"name": "bgs::protocol::SDKServiceOptions::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -273009,7 +273099,7 @@
 "text": "void sub_0000000141360610(Message_141360610* pThis, const ProtoString_1413B9650* pValue);"
 },
 "0x00000001413606C0": {
-"name": "sub_00000001413606C0",
+"name": "classic::protocol::Empty::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -278457,7 +278547,7 @@
 "text": "void* sub_00000001413BA4C0(void* pThis, void* pOut);"
 },
 "0x00000001413BA4F0": {
-"name": "sub_00000001413BA4F0",
+"name": "classic::protocol::v1::leaderboard::GetLeaderboardIdsRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -278571,7 +278661,7 @@
 "text": "void* sub_00000001413BB310(void* pThis, void* pOut);"
 },
 "0x00000001413BB340": {
-"name": "sub_00000001413BB340",
+"name": "classic::protocol::v1::leaderboard::GetServerTimeRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -278625,7 +278715,7 @@
 "text": "void* sub_00000001413BB720(void* pThis, void* pOut);"
 },
 "0x00000001413BB750": {
-"name": "sub_00000001413BB750",
+"name": "classic::protocol::v1::leaderboard::GetServerTimeResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -278739,7 +278829,7 @@
 "text": "void* sub_00000001413BC5A0(void* pThis, void* pOut);"
 },
 "0x00000001413BC5D0": {
-"name": "sub_00000001413BC5D0",
+"name": "classic::protocol::v1::leaderboard::SetSeasonInfoResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -278889,7 +278979,7 @@
 "text": "void* sub_00000001413BD670(void* pThis, void* pOut);"
 },
 "0x00000001413BD6A0": {
-"name": "sub_00000001413BD6A0",
+"name": "classic::protocol::Header::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -279159,7 +279249,7 @@
 "text": "void* sub_00000001413C00E0(void* pThis, void* pOut);"
 },
 "0x00000001413C0110": {
-"name": "sub_00000001413C0110",
+"name": "classic::protocol::external::v1::terror_zones::TerrorZonesMessageRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -279543,7 +279633,7 @@
 "text": "void* sub_00000001413C44C0(void* pThis, void* pOut);"
 },
 "0x00000001413C44F0": {
-"name": "sub_00000001413C44F0",
+"name": "classic::protocol::external::v1::generic_resource::SetAvailableResourcesResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -282333,7 +282423,7 @@
 "text": "void* sub_00000001413E4B90(void* pThis, void* pOut);"
 },
 "0x00000001413E4BC0": {
-"name": "sub_00000001413E4BC0",
+"name": "classic::protocol::external::v1::limited_time_event::SetLimitedTimeEventStatusResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -282441,7 +282531,7 @@
 "text": "void* sub_00000001413E6280(void* pThis, void* pOut);"
 },
 "0x00000001413E62B0": {
-"name": "sub_00000001413E62B0",
+"name": "classic::protocol::external::v1::character::CreateCharacterResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -282477,7 +282567,7 @@
 "text": "void* sub_00000001413E6560(void* pThis, void* pOut);"
 },
 "0x00000001413E6590": {
-"name": "sub_00000001413E6590",
+"name": "classic::protocol::external::v1::character::DeleteCharacterRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -282513,7 +282603,7 @@
 "text": "void* sub_00000001413E6850(void* pThis, void* pOut);"
 },
 "0x00000001413E6880": {
-"name": "sub_00000001413E6880",
+"name": "classic::protocol::external::v1::character::DeleteCharacterResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -282549,7 +282639,7 @@
 "text": "void* sub_00000001413E6B30(void* pThis, void* pOut);"
 },
 "0x00000001413E6B60": {
-"name": "sub_00000001413E6B60",
+"name": "classic::protocol::external::v1::character::ConvertCharacterRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -282585,7 +282675,7 @@
 "text": "void* sub_00000001413E6E10(void* pThis, void* pOut);"
 },
 "0x00000001413E6E40": {
-"name": "sub_00000001413E6E40",
+"name": "classic::protocol::external::v1::character::ConvertCharacterResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -282657,7 +282747,7 @@
 "text": "void* sub_00000001413E7470(void* pThis, void* pOut);"
 },
 "0x00000001413E74A0": {
-"name": "sub_00000001413E74A0",
+"name": "classic::protocol::external::v1::character::SetCharacterNameResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -282693,7 +282783,7 @@
 "text": "void* sub_00000001413E7740(void* pThis, void* pOut);"
 },
 "0x00000001413E7770": {
-"name": "sub_00000001413E7770",
+"name": "classic::protocol::external::v1::character::ReadCharacterListRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -282867,7 +282957,7 @@
 "text": "void* sub_00000001413E8FB0(void* pThis, void* pOut);"
 },
 "0x00000001413E8FE0": {
-"name": "sub_00000001413E8FE0",
+"name": "classic::protocol::external::v1::character::UseCharacterResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -282903,7 +282993,7 @@
 "text": "void* sub_00000001413E9280(void* pThis, void* pOut);"
 },
 "0x00000001413E92B0": {
-"name": "sub_00000001413E92B0",
+"name": "classic::protocol::external::v1::character::ListCharacterTemplatesRequest::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -283131,7 +283221,7 @@
 "text": "void* sub_00000001413EB550(void* pThis, void* pOut);"
 },
 "0x00000001413EB580": {
-"name": "sub_00000001413EB580",
+"name": "classic::protocol::external::v1::character::CreateCharactersFromTemplatesResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -284007,7 +284097,7 @@
 "text": "void sub_00000001413F1C60();"
 },
 "0x00000001413F1CA0": {
-"name": "sub_00000001413F1CA0",
+"name": "protobuf_AddDesc_rpc_external_2fv1_2ffriend_info_2eproto",
 "proto": "void()",
 "source": "declarations in 3 unit(s)",
 "text": "void sub_00000001413F1CA0();"
@@ -288333,7 +288423,7 @@
 "text": "void* sub_0000000141419A80(void* pThis, void* pOut);"
 },
 "0x0000000141419AB0": {
-"name": "sub_0000000141419AB0",
+"name": "classic::protocol::v1::igr::CreateAuroraAccountResponse::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -288717,7 +288807,7 @@
 "text": "void Message_14141D480::Clear();"
 },
 "0x000000014141D510": {
-"name": "sub_000000014141D510",
+"name": "classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::MergePartialFromCodedStream",
 "proto": "bool(Sub_14141CB60_1*,CodedInput_14122C5C0*)",
 "source": "declarations in 1 unit(s)",
 "text": "bool sub_000000014141D510(Sub_14141CB60_1* pThis, CodedInput_14122C5C0* pInput);"
@@ -288753,7 +288843,7 @@
 "text": "::google::protobuf::Metadata classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::GetMetadata() const;"
 },
 "0x000000014141E0B0": {
-"name": "sub_000000014141E0B0",
+"name": "classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventIntegerParam::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -290469,7 +290559,7 @@
 "text": "void sub_0000000141431F70();"
 },
 "0x0000000141432240": {
-"name": "sub_0000000141432240",
+"name": "Blizzard::Telemetry::Fenway::D2RServices::NetworkTrace::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -290905,6 +290995,18 @@
 "proto": "void(void*,void*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000141439D40(void* p1, void* p2);"
+},
+"0x000000014143A750": {
+"name": "Context_14143A750::sub_000000014143A750",
+"proto": "int(Buffers_14143A750&)",
+"source": "definition in 0x000000014143A750",
+"text": "int Context_14143A750::sub_000000014143A750(Buffers_14143A750& tBuffers);"
+},
+"0x000000014143A9E0": {
+"name": "sub_000000014143A9E0",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x000000014143AC00": {
 "name": "sub_000000014143AC00",
@@ -295197,7 +295299,7 @@
 "text": "void* sub_0000000141516740(void* pThis, void* pOut);"
 },
 "0x0000000141516770": {
-"name": "sub_0000000141516770",
+"name": "Blizzard::Telemetry::Context::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -295239,7 +295341,7 @@
 "text": "void Message_1415178D0::SerializeWithCachedSizes( ::google::protobuf::io::CodedOutputStream* output) const;"
 },
 "0x0000000141517C30": {
-"name": "ByteSize",
+"name": "Blizzard::Telemetry::Context::ByteSize",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -295533,7 +295635,7 @@
 "text": "void sub_000000014151B350(Message_000000014151B350* pMessage);"
 },
 "0x000000014151B3C0": {
-"name": "sub_000000014151B3C0",
+"name": "Blizzard::Telemetry::Standard::Metric::MetricSet_Metric::MergePartialFromCodedStream",
 "proto": null,
 "source": "declarations in 1 unit(s)",
 "text": null
@@ -296349,7 +296451,7 @@
 "text": "void* sub_0000000141528C10(void* pThis, void* pOut);"
 },
 "0x0000000141528C40": {
-"name": "sub_0000000141528C40",
+"name": "Blizzard::Telemetry::Standard::Network::UdpQualitySample::`scalar deleting destructor'",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
