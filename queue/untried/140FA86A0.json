@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 12:25:30Z",
   "reason": "uses PopcornFX's allocation hooks (0x141DE7268/78), probably library code"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "time": "2026-12-22 14:29:27Z",
+  "reason": "same blocker as 0x140F3C030: the temporary table's fields live in registers and on the stack; 1,100 variants already tried"
  }
 ]
