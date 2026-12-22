@@ -27,7 +27,8 @@ inline unsigned Mode(D2UnitStrc*u){if(!u)return 0;return u->mode;}
 inline Quest* FindQuest(Game*g,int id){auto c=g->control;if(c)for(auto q=c->last;q;q=q->prev)if(q->id==id)return q;return nullptr;}
 inline void Sound(D2UnitStrc*u,unsigned short id,D2UnitStrc*target){D2_ASSERT(u);u->sound=id;u->soundUnit=target;sub_00000001402AA2B0(u);u->flags|=0x400;}
 inline void PortalFlag(D2ActiveRoomStrc*r,int reset){if(r){if(reset)r->drlg->flags&=~0x400000u;else r->drlg->flags|=0x400000;}}
-inline int GetBit(unsigned char*bits,long long pos){return g_dwBitMasks[pos&7]&bits[pos>>3];}
+inline int GetBit(unsigned char*bits,long long pos){const long long& posRef = pos;
+return g_dwBitMasks[posRef&7]&bits[posRef>>3];}
 inline int State(BitBuffer*b,int quest,int flag){D2_ASSERT(b);return GetBit(b->data,(long long)(quest<<4)+flag)!=0;}
 struct RefusalSound{ObjectOperation*op;bool active;__forceinline ~RefusalSound(){if(active)Sound(op->player,20,op->player);}};
 // 0x000000014038F4C0

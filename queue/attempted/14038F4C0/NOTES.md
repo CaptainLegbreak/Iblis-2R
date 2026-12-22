@@ -1,6 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-18 22:11:51
-
-Source positive: independently anchored objecttable66/71 and complete modern546FE0/549CF0 +primarya5q5.cpp1306/1424. Full realSUNIT_AttachSound SUnit.cpp607, actualQUESTS_GetQuestData lookup, actualDungeon.cpp1300/DRLGActivate584 portalbit. Knownmatched refresh2AA2B0/playerflags30DF30/VisitRoomTiles411E50, mode/record/Event canonicalfullargs. Retail QuestFilter bit indexing longlong physical byteindex model labelled source adaptation, realmaskglobal165ABB0 fromknownpriorgameplay. No directprotected/unknowndependency/networkbody work. Official pin stocktools.
-
-Five bounded probes: rawmask543normalized; actual QuestRecord assert-before-BitManip +32shift/signed64flag add536; actual immutable known mask initializer+bool wrapper530/native532; true BitManip unsignedchar* signature and commutativemaskorder inert530. All downstreammode/event/RefusalSound bytes align by instructionshape; initialbit-query RA/phase differs (native bufferR8/indexRDX preserved for LEA+1, ours bufferRCX/incrementRDX). Two-byte length gap is NOT isolatedtwooperandbytes. No helper/global parity claim while mainlengthdiffers. Correct original operand order restored. No more grounded source mechanism, releasing.

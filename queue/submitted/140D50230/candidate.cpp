@@ -1,5 +1,6 @@
 // Handles an input message: on a KeyDown or KeyUp for key 0x20 (space) with no modifier flag, records whether the key
 // is down and takes the matching value (down or up); then passes the message to the base handler.
+template <class T> struct OneMember { T v; };
 typedef unsigned long long U64;
 U64 sub_00000001400649B0(const char* szText, U64 nSeed);   // 0x00000001400649B0
 
@@ -37,15 +38,16 @@ void sub_0000000140D50230(Panel_140D50230* pThis, Message_140D50230* pMessage)
 {
     if (pMessage->target == sub_00000001400649B0("nputMessage", 0xaf64044c86023084ull))
     {
-        U64 nKeyDown = sub_00000001400649B0("eyDown", 0xaf64064c860233eaull);
+        OneMember<U64> nKeyDown = { sub_00000001400649B0("eyDown", 0xaf64064c860233eaull) };
         U64 nAction = pMessage->action;
-        if (nAction == nKeyDown || nAction == sub_00000001400649B0("eyUp", 0xaf64064c860233eaull))
+        const U64& nActionRef = nAction;
+        if (nActionRef == nKeyDown.v || nActionRef == sub_00000001400649B0("eyUp", 0xaf64064c860233eaull))
         {
             KeyData_140D50230* pData = pMessage->data;
             if (pData->nKey == 0x20 && !pData->bModified)
             {
-                pThis->bKeyDown = nAction == nKeyDown;
-                pThis->fValue = nAction == nKeyDown ? pThis->fDownValue : pThis->fUpValue;
+                pThis->bKeyDown = nActionRef == nKeyDown.v;
+                pThis->fValue = nActionRef == nKeyDown.v ? pThis->fDownValue : pThis->fUpValue;
             }
         }
     }

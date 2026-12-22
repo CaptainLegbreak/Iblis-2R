@@ -1,3 +1,4 @@
+template <class T> struct OneMember { T v; };
 struct Seed_1403DDFF0 { unsigned int nLow; unsigned int nHigh; };
 struct Entry_1403DDFF0
 {
@@ -15,31 +16,34 @@ struct Table_1403DDFF0
     Entry_1403DDFF0* pEntries;
     unsigned long long nCount;
 };
-struct Counter_1403DDFF0;
-int* sub_00000001403DFB20(Counter_1403DDFF0* pCounts, Entry_1403DDFF0* const* ppKey); // 0x1403DFB20
-
-static __forceinline bool IsAvailable(Counter_1403DDFF0* pCounts, Entry_1403DDFF0* pEntry)
+struct Value_1403DFB20;
+struct Map_1403DFB20
 {
-    Entry_1403DDFF0* pKey = pEntry;
-    int* pUsed = sub_00000001403DFB20(pCounts, &pKey);
+    Value_1403DFB20* Get(const unsigned long long& nKey);   // 0x00000001403DFB20
+};
+
+static __forceinline bool IsAvailable(Map_1403DFB20* pCounts, Entry_1403DDFF0* pEntry)
+{
+    int* pUsed = reinterpret_cast<int*>(pCounts->Get(reinterpret_cast<unsigned long long>(pEntry)));
     return pEntry->nMax <= 0 || *pUsed < pEntry->nMax;
 }
 
 static __forceinline unsigned int RollMax(Seed_1403DDFF0* pSeed, int nMax)
 {
-    unsigned long long n = (unsigned long long)pSeed->nLow * 0x6AC690C5ull + pSeed->nHigh;
+    Seed_1403DDFF0* const& rpSeed = pSeed;
+    unsigned long long n = (unsigned long long)rpSeed->nLow * 0x6AC690C5ull + rpSeed->nHigh;
     unsigned int nResult;
     if (nMax & (nMax - 1))
         nResult = (unsigned int)n % (unsigned int)nMax;
     else
         nResult = (unsigned int)n & (nMax - 1);
-    pSeed->nHigh = (unsigned int)(n >> 32);
-    pSeed->nLow = (unsigned int)n;
+    rpSeed->nHigh = (unsigned int)(n >> 32);
+    rpSeed->nLow = (unsigned int)n;
     return nResult;
 }
 
 // 0x00000001403DDFF0
-Entry_1403DDFF0* sub_00000001403DDFF0(Table_1403DDFF0* pTable, Seed_1403DDFF0* pSeed, Counter_1403DDFF0* pCounts)
+Entry_1403DDFF0* sub_00000001403DDFF0(Table_1403DDFF0* pTable, Seed_1403DDFF0* pSeed, Map_1403DFB20* pCounts)
 {
     int nTotal = 0;
     for (unsigned long long i = 0; i < pTable->nCount; ++i)
@@ -57,9 +61,9 @@ Entry_1403DDFF0* sub_00000001403DDFF0(Table_1403DDFF0* pTable, Seed_1403DDFF0* p
 
     unsigned int nRoll = RollMax(pSeed, nTotal);
 
-    for (unsigned long long i = 0; i < pTable->nCount; ++i)
+    for (OneMember<unsigned long long> i = { 0 }; i.v < pTable->nCount; ++i.v)
     {
-        Entry_1403DDFF0* pEntry = &pTable->pEntries[i];
+        Entry_1403DDFF0* pEntry = &pTable->pEntries[i.v];
         if (IsAvailable(pCounts, pEntry))
         {
             if ((int)nRoll < pEntry->nWeight)
