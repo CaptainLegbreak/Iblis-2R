@@ -2901,3 +2901,28 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
   with `begin()` and `end()` (0x140691A60).
 - **A second read of a pointer and its null test that ours joins with the first** (jump to the second read, not past it): one volatile read, labelled
   (0x1401CD760).
+
+### Log messages, atomics, run-time tables and strided copies (2026-12-22, chat 2r-cl12)
+
+- **The log macro of the 0x1413xxxxx network code** (calls 0x141329AE0, 0x141329A30, 0x140C80420, 0x14132B4D0; about 60 functions). The whole
+  thing is `if (IsLogged(4)) LogMessage(category, 4, "", 0).Stream() << "..." << text;`. Copy it from the solved 0x14135F010 (or 0x14136D4D0,
+  0x141343FE0, 0x14138DB40 for numbers, callbacks and strings). The part that was missing: the sink's level at +0x179 is a
+  `std::atomic<unsigned char>` read with `.load()`. That gives the separate `movzx eax, byte [..]; cmp al, 4`; a plain or volatile byte does not.
+- **FILETIME to milliseconds with the 0x5E6684F4B3960000 constant in rcx and the product added to it:** it is `std::chrono`
+  (`nanoseconds t = duration<long long, ratio<1, 10000000>>(ticks); t -= ...; duration_cast<milliseconds>(t)`), as in 0x14138DD20. The other
+  operand order (constant in rax) is the plain expression.
+- **A small struct passed by value that the original keeps in its home slot** (`mov [rsp+0x10], rdx`, then reads both from bl and from memory):
+  give the struct a user-declared copy constructor, `T(const T&) = default;` (0x1413950E0). Without it our compiler splits it into registers.
+- **A by-value string parameter or temporary:** make the string its own struct with its own destructor, inside the struct that is passed. With the
+  destructor on the outer struct the saved registers swap (0x1413776A0).
+- **Weak pointers:** the count is `std::atomic<int>` and the lock loop is `compare_exchange_weak` in a `TryAdd()` (0x1413837D0).
+- **Strided vertex copies** (0x1410877A0, 0x14108B560): the source is a `Span {pData, nCount, nStride}` returned by an inline helper. While it is
+  in scope the last `memset` is a call and not a jump. Copy an element through a local (`const T t = src[i]; dst[i] = t;`) when the load's address is
+  computed first.
+- **Function-local static tables that our compiler folds into constants** (0x14003D300 and its neighbours): wrap the first field's name in a
+  `__forceinline` function that does `_ReadWriteBarrier(); return szName;`. The guard and the run-time stores come back. Two 16-bit members in the
+  field struct stop the 16-byte constant merge.
+- **Float min/max on vectors:** `_mm_cvtss_f32(_mm_min_ss(_mm_load_ss(&a), _mm_set_ss(b)))`, with the result in a `float r[3]` filled by a loop, gives
+  the original's registers (0x140938EA0).
+- **`std::bind` callbacks handed to an executor** (0x1410FB7A0, 0x1410F92A0): the bound arguments are laid out last one first, and in the second form
+  the handler goes to the callable's constructor by value, before the vtable is stored.
