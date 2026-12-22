@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:58:22Z",
+  "released": "2026-12-22 11:08:45Z",
+  "reason": "Body and registers match (template 140941650, Ref gets a releasing dtor that loads p into a local once). Only the save style differs: the original pushes rbx and rdi, saves rbp/rsi in the rdx/r8 home slots and r14 inside a 0x28 frame; ours saves rbx/rbp/rsi/r14 in the four home slots with a 0x20 frame and pushes only rdi. An unused 4th parameter did not change it.",
+  "compiles": 2,
+  "distance": 1011,
+  "last_problem": "Owner_1410E27B0::sub_00000001410E27B0: ours is 302 bytes, the original is 291",
+  "best": true
+ }
+]
