@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:26:28Z",
+  "released": "2026-12-22 11:34:47Z",
+  "reason": "10 bytes short: logic matches (copy the folder's path into a 0x9A-buffer string, append the name with 0x14005F130, return 0x140BC6280's answer, free a heap buffer). The image keeps one zero in rdi for every zero store (the size qword, both terminators) and later puts the result in the same register with setne dil; ours writes immediates and keeps the name pointer in rsi rather than r14. Tried a result variable (bool, int, byte) set before the string, three orders of the string's member setup, and three result forms (vary, 27 variants).",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_0000000140B236A0: ours is 245 bytes, the original is 255",
+  "best": true
+ }
+]
