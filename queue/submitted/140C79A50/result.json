@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C79A50",
+ "target": "Owner_140C79A50::Restart",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, VanishingLoop, String_000000014005D060::String_000000014005D060, String_000000014005D060::~String_000000014005D060, Item_140C79A50::Item_140C79A50, Item_140C79A50::Item_140C79A50, Item_140C79A50::~Item_140C79A50, ??_GItem_140C79A50@@QEAAPEAXI@Z, Vector_140C79A50::Allocate, Vector_140C79A50::MoveRange, Vector_140C79A50::DestroyRange, Vector_140C79A50::Reserve, Vector_140C79A50::Add, KnownList_140C79A50::begin, KnownList_140C79A50::end, Length, Now"
+ ],
+ "functions_verified": [
+  "0x0000000140C79A50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3d93f026b377142d8a9f59291b7a742cd1f7a4f198784931f99b68593b11a937",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:12:40",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": []
+}
