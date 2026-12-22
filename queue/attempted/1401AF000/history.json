@@ -20,5 +20,15 @@
   "distance": 1024,
   "last_problem": "sub_00000001401AF000: ours is 163 bytes, the original is 187",
   "best": true
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 00:41:40Z",
+  "released": "2026-12-22 00:42:23Z",
+  "reason": "retried with the new dropped-args entry for 0x1401B0480 (rcx setup now stripped, 160 vs 187): the remaining difference is the compiler recomputing the table end after the lower_bound call instead of keeping it in r11 (same with only the lower_bound callee internal)",
+  "compiles": 6,
+  "distance": 1024,
+  "last_problem": "sub_00000001401AF000: ours is 163 bytes, the original is 187"
  }
 ]
