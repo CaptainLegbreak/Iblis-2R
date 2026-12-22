@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F07550",
+ "target": "Array_140F07550::Array_140F07550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Array_140F07550::Assign"
+ ],
+ "functions_verified": [
+  "0x0000000140F07550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3bae9e0fd05607f279dae7e94e5a089b6650ce512f79da1eaa059d418692fccd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:06:35",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:08:29",
+   "released": "2026-12-13 23:14:40",
+   "reason": "copy loop shape: original counts up in ebx without retesting the count; ours counts down",
+   "compiles": 6,
+   "distance": 1010,
+   "last_problem": "sub_0000000140F07550: ours is 123 bytes, the original is 113",
+   "best": true
+  }
+ ]
+}

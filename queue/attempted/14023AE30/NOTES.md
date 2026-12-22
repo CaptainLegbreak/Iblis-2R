@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 09:09:40
-
-Three probes205/native205. Actualfloatgrowth1.6f readguarded; swappingmax operandorder to size>grown fixesnativeCMPEDX,EAX/CMOVA EAX,EDX/MOVEDX,EAX Reserve setup, now21differentbytes. NaturalTSLink defaultconstructor setsnulls andElement constructor linksitself; this already produces native seeminglyredundantzero-nextstore beforetaggedself withoutvolatile/atomics/padding. Wholeconstructorloop exactincludingDWORDDD poison andzeroR9. RemainingnewsizeRSI/shrinkcounterRDI vsnativeRDI/RSI plusconditionaltailstore/restoreordering andhomes. Array memberResize boundary inert. NodefirstDWORD view is explicitpartial reconstruction; matched239E30 onlyprovesTSLinkat+8 (itsopaquevoid*field00 isunusedthere). No third-party identity assumed fromStorm first-party library name; no librarybodycopied beyondcurrentverifiedTSLink invariant.
