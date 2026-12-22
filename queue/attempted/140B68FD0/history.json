@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:46:56Z",
+  "released": "2026-12-22 12:03:56Z",
+  "reason": "2r-c9q2: CASC cache destructor: body frees each 0x48 entry's object at +0x28 through 0x140B69160 with the owner's allocator (**this), deletes the two owned objects at +0x40/+0x48 (vtable slot 0 with 0, then allocator Free), CloseHandle(+0x38); then member arrays {allocator, data, u32 count} in reverse: pools +0xD0 (0x140B691F0 then Free), block +0xB8, 0x18-entry array +0xA0, block +0x80, 0x48-entry array +0x68, block +0x50 (tail jmp). Attached is 395 vs 390, logic equal; left is register allocation: the original keeps &apObjects[2] in rbp (saved late at [rsp+0x30]) and the array loops test the 32-bit count in eax before a 64-bit countdown in rsi; ours CSEs that address into r15 (pushed) and reuses it for the block at +0x50.",
+  "compiles": 7,
+  "distance": 1004,
+  "last_problem": "Cache_140B68FD0::~Cache_140B68FD0: ours is 395 bytes, the original is 390",
+  "best": true
+ }
+]
