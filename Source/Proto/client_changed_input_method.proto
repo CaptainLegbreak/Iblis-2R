@@ -1,0 +1,23 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+import "common_game_context.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "ChangedInputMethod";
+
+message ChangedInputMethod {
+  option (Blizzard.Telemetry.TelemetryMessageOptions).realtime = false;
+  message InputMethodUsage {
+    optional string new_input_method = 1;
+    optional string previous_input_method = 2;
+    optional uint64 previous_input_use_duration_ms = 3;
+    repeated string open_ui_panels = 4;
+  }
+
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  optional .Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.InputMethodUsage input_method_usage = 2;
+  optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 3;
+}

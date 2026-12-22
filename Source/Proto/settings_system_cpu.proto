@@ -1,0 +1,11 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message CpuDetails {
+  optional string vendor = 1;
+  optional string brand = 2;
+  optional uint64 frequency = 3;
+  optional uint32 core_count = 4;
+  optional uint32 hardware_thread_count = 5;
+}

@@ -1,0 +1,12 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message UserData {
+  optional uint32 battlenet_id = 1;
+  optional string account_region = 2;
+  optional string country = 3;
+  optional uint32 preferred_region = 4;
+  optional string platform_name = 5;
+  optional uint64 game_account_id = 6;
+}

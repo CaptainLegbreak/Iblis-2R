@@ -1,0 +1,59 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message Item {
+  enum Quality {
+    Any = 0;
+    Low = 1;
+    Normal = 2;
+    High = 3;
+    Magic = 4;
+    Set = 5;
+    Rare = 6;
+    Unique = 7;
+    Crafted = 8;
+    Tempered = 9;
+  }
+
+  enum Container {
+    None = 0;
+    BackPack = 1;
+    Belt = 2;
+    Body = 3;
+    Hireling = 4;
+    PrivateStash = 5;
+    SharedStash = 6;
+    TransmogrifyBox = 7;
+    TradeInteraction = 8;
+  }
+
+  enum EquippedSlot {
+    Empty = 0;
+    Head = 1;
+    Neck = 2;
+    Torso = 3;
+    RightArm = 4;
+    LeftArm = 5;
+    RightHand = 6;
+    LeftHand = 7;
+    Waist = 8;
+    Feet = 9;
+    Gloves = 10;
+    RightArmAlternative = 11;
+    LeftArmAlternative = 12;
+  }
+
+  optional uint32 id = 1;
+  optional string item_code = 2;
+  optional .Blizzard.Telemetry.Fenway.Client.Item.Quality quality = 3;
+  optional .Blizzard.Telemetry.Fenway.Client.Item.Container container = 4;
+  optional .Blizzard.Telemetry.Fenway.Client.Item.EquippedSlot equipped_slot = 5;
+}
+
+message InventoryState {
+  repeated .Blizzard.Telemetry.Fenway.Client.Item items = 1;
+  optional uint64 gold_carried = 2;
+  optional uint64 gold_bank = 3;
+  optional uint32 charm_count = 4;
+}

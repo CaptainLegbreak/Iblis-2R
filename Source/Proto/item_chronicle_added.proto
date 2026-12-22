@@ -1,0 +1,17 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+import "common_game_context.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "ItemChronicleAdded";
+
+message ItemChronicleAdded {
+  option (Blizzard.Telemetry.TelemetryMessageOptions).realtime = true;
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  optional uint32 entry_id = 2;
+  optional string entry_type = 3;
+  optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 4;
+}

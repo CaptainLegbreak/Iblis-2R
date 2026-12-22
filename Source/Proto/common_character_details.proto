@@ -1,0 +1,11 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message CharacterDetails {
+  optional string character_id = 1;
+  optional string character_class = 2;
+  optional bool is_online = 3;
+  optional bool is_hardcore = 4;
+  optional string character_name = 5;
+}

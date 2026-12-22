@@ -1,0 +1,18 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+import "common_item_detailed_state.proto";
+import "common_game_context.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "ItemSold";
+
+message ItemSold {
+  option (Blizzard.Telemetry.TelemetryMessageOptions).realtime = false;
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  optional .Blizzard.Telemetry.Fenway.Client.ItemDetails item_details = 2;
+  optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 3;
+  optional uint64 sell_price = 4;
+}

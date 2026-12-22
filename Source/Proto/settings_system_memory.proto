@@ -1,0 +1,7 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message MemoryDetails {
+  optional float total_memory_gb = 1;
+}

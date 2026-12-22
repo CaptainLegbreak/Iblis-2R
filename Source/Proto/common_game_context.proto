@@ -1,0 +1,25 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message Level {
+  optional uint32 id = 1;
+  optional string name = 2;
+}
+
+message GameContext {
+  optional string game_type = 1;
+  optional string game_difficulty = 2;
+  optional bool is_expansion = 3 [deprecated = true];
+  optional bool is_ladder = 4;
+  optional bool completed_game = 5;
+  optional uint32 completing_act = 6;
+  optional string preset_name = 7;
+  optional bool in_frontend = 8;
+  optional .Blizzard.Telemetry.Fenway.Client.Level current_level = 9;
+  optional uint32 player_x = 10;
+  optional uint32 player_y = 11;
+  optional uint32 game_seed = 12;
+  optional string biome_name = 13;
+  optional uint32 game_version = 14;
+}

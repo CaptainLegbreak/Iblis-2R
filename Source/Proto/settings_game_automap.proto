@@ -1,0 +1,13 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message AutoMapSettings {
+  optional uint32 automap_size = 1;
+  optional uint32 mini_map_location = 2;
+  optional uint32 opacity_fade_mode = 3;
+  optional int32 custom_opacity = 4;
+  optional bool center_when_cleared = 5;
+  optional bool show_party = 6;
+  optional bool show_names = 7;
+}

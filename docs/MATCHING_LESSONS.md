@@ -1932,3 +1932,19 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
   `int Resolve(int n) { int r = n; if (g_pfnHook) r = g_pfnHook(n); return r; }`. A plain `if` or `?:` loads the hook into rax.
 - **A packet copied with movsd into its own frame slot, fields then shifted out of it** (0x1400FEBA0): a `#pragma pack(1)` struct longer than
   the 8 bytes that are used. At exactly 8 bytes the compiler keeps it in a register.
+
+## Real names: the .proto files (2r-9zy1, 2026-12-22)
+
+- **`Source/Proto/` holds Blizzard's own .proto files**, written out of the descriptors in the image by
+  `tools/proto_sources.py`; 131 of 131 compile back to the same descriptor. Generated code (0x1407..., 0x140D6-7...,
+  0x1411...-0x1414...) comes from these: look a message's fields, types and order up there before reading offsets.
+- **`build/proto_names.json`** gives 707 messages their class, default instance and vtable, and 5,494 functions their real
+  name (`bgs::protocol::EntityId::MergeFrom`). names.csv does not use it yet: the switch renames about 5,200 verified
+  functions and is done in one coordinated step.
+
+## A property table whose first property is a string or number (2r-9zy1, 2026-12-22)
+
+- 0x14065B2A0 and 21 more (`contrib/families/near/gen_prop.py` writes them). The property's kind came from a function in
+  another file, which the link inlined after the compiler had moved the constants to static data. A barrier under a test
+  that folds late, on the *next property's name*, gives that order and leaves no code: `if ((unsigned long long)szNext & 3)
+  _ReadWriteBarrier();`. Label it non-original. 25 bigger tables still differ by the place of an `xorps` or a name store.

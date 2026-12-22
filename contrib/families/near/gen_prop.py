@@ -29,7 +29,7 @@ for j,e in enumerate(E[:-1]):
     f=[]
     for o,s in ((0,8),(8,4),(0x10,8),(0x18,8),(0x20,4),(0x24,4),(0x28,8)):
         f.append(val(e[o],s) if o in e else g.get(o,'0') if j==0 else '?%x'%o)
-    if j==0 and 8 in e and 0 not in e: f[1]='KindOf_%X<%s>()'%(va,f[1]); usek=True
+    if j==0 and 8 in e and 0 not in e: f[1]='RuntimeKind(%s, %s)'%(f[1],val(E[1][0],8) if len(E)>1 and 0 in E[1] else '""'); usek=True
     f[3]='nullptr' if f[3]=='0' else f[3]
     rows.append('        { %s, { %s } },\n'%(', '.join(f[:4]),', '.join(f[4:])))
 par=calls[k-1][1]['rcx'] if calls[k-1][0]==0x140665A70 else None
@@ -70,7 +70,19 @@ struct Property_1401F0850
     PropertySize_1401F0850 tSize;           // 0x20
 };
 '''
-if usek: out+='template <int KIND>\ninline int KindOf_%X() { return KIND; }\n'%va
+if usek: out+='''extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+
+// A property's kind (int 0, bool 1, float 2, string 3). In the original this is a per-type function of another file that
+// the link inlined, after the compiler had moved the constant part of the table to static data: everything from here on
+// is stored at run time. non-original: the test on the next name's address stands for that call and leaves no code.
+__forceinline int RuntimeKind(int nKind, const char* szNext)
+{
+    if ((unsigned long long)szNext & 3)
+        _ReadWriteBarrier();
+    return nKind;
+}
+'''
 out+='\n// %s\n// 0x%s\nEnumType_000000014014D5A0* sub_%s()\n{\n    static Property_1401F0850 s_aProperties[] = {\n%s        { nullptr, 0, 0, nullptr, {} },\n    };\n    static %s s_tType(%s, %s, s_aProperties);\n    return &s_tType;\n}\n'%("The first property's name (and what is 0 before its type) is on a zero-filled page of the image, so it isn't known.",V,V,''.join(rows),cl,lit(name),S)
 if I[-1].mnemonic=='ret' and not any(i.mnemonic in('lea','mov') and i.op_str.startswith('rax, ') for i in I[-4:]):
     out=out.replace('EnumType_000000014014D5A0* sub_%s()'%V,'void sub_%s()'%V).replace('    return &s_tType;\n','')

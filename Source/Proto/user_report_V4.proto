@@ -1,0 +1,41 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+import "common_character_details.proto";
+import "common_game_context.proto";
+import "common_skill_state.proto";
+import "common_stat_entry.proto";
+import "settings_game_accessibility.proto";
+import "settings_game_audio.proto";
+import "settings_game_automap.proto";
+import "settings_game_gameplay.proto";
+import "settings_game_graphics.proto";
+import "settings_game_ui.proto";
+import "settings_system_cpu.proto";
+import "settings_system_gpu.proto";
+import "settings_system_memory.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "UserReportV4";
+
+message UserReportV4 {
+  option (Blizzard.Telemetry.TelemetryMessageOptions).realtime = true;
+  optional string category = 1;
+  optional string description = 2;
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 3;
+  optional .Blizzard.Telemetry.Fenway.Client.CharacterDetails character_details = 4;
+  optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 5;
+  optional .Blizzard.Telemetry.Fenway.Client.SkillState skill_state = 6;
+  repeated .Blizzard.Telemetry.Fenway.Client.StatEntry stats = 7;
+  optional .Blizzard.Telemetry.Fenway.Client.CpuDetails cpu_details = 8;
+  optional .Blizzard.Telemetry.Fenway.Client.GpuDetails gpu_details = 9;
+  optional .Blizzard.Telemetry.Fenway.Client.MemoryDetails memory_details = 10;
+  optional .Blizzard.Telemetry.Fenway.Client.AccessibilitySettings accessibility_settings = 11;
+  optional .Blizzard.Telemetry.Fenway.Client.AudioSettings audio_settings = 12;
+  optional .Blizzard.Telemetry.Fenway.Client.AutoMapSettings automap_settings = 13;
+  optional .Blizzard.Telemetry.Fenway.Client.GameplaySettings gameplay_settings = 14;
+  optional .Blizzard.Telemetry.Fenway.Client.GraphicsSettings graphics_settings = 15;
+  optional .Blizzard.Telemetry.Fenway.Client.UISettings ui_settings = 16;
+}

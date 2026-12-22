@@ -1,0 +1,96 @@
+syntax = "proto2";
+
+package bgs.protocol.friends.v2.client;
+
+import public "bgs/low/pb/client/global_extensions/field_options.proto";
+import public "bgs/low/pb/client/api/client/v2/attribute_types.proto";
+import public "bgs/low/pb/client/invitation_types.proto";
+
+enum FriendLevel {
+  FRIEND_LEVEL_BATTLE_TAG = 1;
+  FRIEND_LEVEL_REAL_ID = 2;
+}
+
+message SendInvitationTarget {
+  optional string name = 1 [(bgs.protocol.field_options).log = HIDDEN];
+  oneof type {
+    uint64 account_id = 10;
+    string email = 11 [(bgs.protocol.field_options).log = HIDDEN];
+    string battle_tag = 12 [(bgs.protocol.field_options).log = HIDDEN];
+    string phone_number = 13 [(bgs.protocol.field_options).log = HIDDEN];
+  }
+}
+
+message SendInvitationOptions {
+  optional uint32 level = 1 [(bgs.protocol.field_options).realized_enum = "FriendLevel"];
+  repeated .bgs.protocol.v2.Attribute attributes = 2;
+}
+
+message AcceptInvitationOptions {
+  optional uint32 level = 1 [(bgs.protocol.field_options).realized_enum = "FriendLevel"];
+}
+
+message GetFriendsOptions {
+  optional bool fetch_names = 1;
+}
+
+message UserDescription {
+  optional uint64 account_id = 1;
+  optional string battle_tag = 2 [(bgs.protocol.field_options).log = HIDDEN];
+  optional string full_name = 3 [(bgs.protocol.field_options).log = HIDDEN];
+}
+
+message ReceivedInvitation {
+  optional uint64 id = 1;
+  optional .bgs.protocol.friends.v2.client.UserDescription inviter = 2;
+  optional .bgs.protocol.friends.v2.client.UserDescription invitee = 3 [deprecated = true];
+  optional uint32 level = 4 [(bgs.protocol.field_options).realized_enum = "FriendLevel"];
+  optional fixed32 program = 5;
+  repeated .bgs.protocol.v2.Attribute attributes = 6;
+  optional uint64 creation_time_s = 7;
+  optional uint64 expiration_time_s = 8;
+}
+
+message SentInvitation {
+  optional uint64 id = 1;
+  optional string target_name = 2 [(bgs.protocol.field_options).log = HIDDEN];
+  optional uint32 level = 3 [(bgs.protocol.field_options).realized_enum = "FriendLevel"];
+  optional fixed32 program = 4;
+  repeated .bgs.protocol.v2.Attribute attributes = 5;
+  optional uint64 creation_time_s = 6;
+}
+
+message RemovedInvitationAssignment {
+  optional uint64 invitation_id = 1;
+  optional uint32 reason = 2 [(bgs.protocol.field_options).realized_enum = "InvitationRemovedReason"];
+}
+
+message RemovedFriendAssignment {
+  optional uint64 id = 1;
+}
+
+message UpdateFriendStateOptions {
+  repeated .bgs.protocol.v2.Attribute attributes = 1;
+}
+
+message Friend {
+  optional uint64 id = 1;
+  optional uint32 level = 2 [(bgs.protocol.field_options).realized_enum = "FriendLevel"];
+  optional string battle_tag = 3 [(bgs.protocol.field_options).log = HIDDEN];
+  optional string full_name = 4 [(bgs.protocol.field_options).log = HIDDEN];
+  repeated .bgs.protocol.v2.Attribute attributes = 5;
+  optional uint64 creation_time_s = 6;
+}
+
+message FriendStateAssignment {
+  optional uint64 id = 1;
+  optional uint32 level = 2 [(bgs.protocol.field_options).realized_enum = "FriendLevel"];
+  repeated .bgs.protocol.v2.Attribute attributes = 3;
+}
+
+message FriendOfFriend {
+  optional uint64 id = 1;
+  optional uint32 level = 2 [(bgs.protocol.field_options).realized_enum = "FriendLevel"];
+  optional string full_name = 3 [(bgs.protocol.field_options).log = HIDDEN];
+  optional string battle_tag = 4 [(bgs.protocol.field_options).log = HIDDEN];
+}

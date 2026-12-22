@@ -1,0 +1,12 @@
+syntax = "proto2";
+
+package bgs.protocol.account.v2;
+
+import "bgs/low/pb/client/rpc_types.proto";
+import "bgs/low/pb/client/api/client/v2/game_account_handle.proto";
+
+message Identity {
+  option (bgs.protocol.message_options).custom_validator = true;
+  optional uint64 account = 1 [(bgs.protocol.valid).unsigned.exclude = 0];
+  optional .bgs.protocol.account.v2.GameAccountHandle game_account = 2 [(bgs.protocol.valid).message.needed = true];
+}

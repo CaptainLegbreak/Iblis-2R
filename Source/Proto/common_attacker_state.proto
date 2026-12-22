@@ -1,0 +1,56 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "common_skill_state.proto";
+import "common_stat_entry.proto";
+import "common_inventory_state.proto";
+
+message UniqueBonusState {
+  optional bool aura_enchanted = 1;
+  optional bool cursed = 2;
+  optional bool cold_enchanted = 3;
+  optional bool extra_fast = 4;
+  optional bool fire_enchanted = 5;
+  optional bool lightning_enchanted = 6;
+  optional bool magic_resistant = 7;
+  optional bool mana_burn = 8;
+  optional bool multi_shot = 9;
+  optional bool spectral_hit = 10;
+  optional bool stone_skin = 11;
+  optional bool extra_strong = 12;
+  optional bool teleport = 13;
+}
+
+message AttackerState {
+  enum AttackerType {
+    option allow_alias = true;
+    Standard = 0;
+    Champion = 1;
+    Unique = 2;
+    SuperUnique = 3;
+    SubBoss = 4;
+    Boss = 5;
+    Player = 6;
+    Environment = 7;
+    Self = 8;
+    Unknown = 9;
+  }
+
+  enum ChampionBonus {
+    None = 0;
+    Ghostly = 1;
+    Fanatic = 2;
+    Berseker = 3;
+    Possessed = 4;
+  }
+
+  optional uint32 attacker_id = 1;
+  optional string attacker_name = 2;
+  repeated .Blizzard.Telemetry.Fenway.Client.StatEntry stats = 3;
+  optional .Blizzard.Telemetry.Fenway.Client.SkillState skill_state = 4;
+  optional .Blizzard.Telemetry.Fenway.Client.InventoryState inventory_state = 5;
+  optional .Blizzard.Telemetry.Fenway.Client.AttackerState.AttackerType attacker_type = 6;
+  optional .Blizzard.Telemetry.Fenway.Client.AttackerState.ChampionBonus champion_bonus = 7;
+  optional .Blizzard.Telemetry.Fenway.Client.UniqueBonusState unique_bonuses = 8;
+}

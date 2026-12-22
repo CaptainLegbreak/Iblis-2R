@@ -1,0 +1,32 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+import "common_character_details.proto";
+import "common_game_context.proto";
+import "common_inventory_state.proto";
+import "common_skill_state.proto";
+import "common_stat_entry.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "QuestRewardUpdate";
+
+message QuestRewardUpdate {
+  option (Blizzard.Telemetry.TelemetryMessageOptions).realtime = false;
+  message QuestRewardDetails {
+    optional uint32 quest_id = 1;
+    optional string quest_name = 2;
+    optional string quest_reward = 3;
+    optional uint64 duration_owned_ms = 4;
+    optional bool used = 5;
+  }
+
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  optional .Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails quest_reward_details = 2;
+  repeated .Blizzard.Telemetry.Fenway.Client.StatEntry stats = 3;
+  optional .Blizzard.Telemetry.Fenway.Client.InventoryState inventory_state = 4;
+  optional .Blizzard.Telemetry.Fenway.Client.SkillState skill_state = 5;
+  optional .Blizzard.Telemetry.Fenway.Client.CharacterDetails character_details = 6;
+  optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 7;
+}

@@ -1,0 +1,22 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "MouseClick";
+
+message MouseClick {
+  enum MouseButton {
+    Left = 0;
+    Right = 1;
+  }
+
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  optional int32 mouse_x = 2;
+  optional int32 mouse_y = 3;
+  optional .Blizzard.Telemetry.Fenway.Client.MouseClick.MouseButton mouse_button = 4;
+  optional int32 screen_width = 5;
+  optional int32 screen_height = 6;
+}

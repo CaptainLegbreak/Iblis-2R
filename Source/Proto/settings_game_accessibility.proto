@@ -1,0 +1,11 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message AccessibilitySettings {
+  optional bool low_vision_mode_enabled = 1;
+  optional uint32 color_blind_mode = 2;
+  optional bool subtitles_enabled = 3;
+  optional bool npc_greetings_subtitles_enabled = 4;
+  optional uint32 color_blind_strength = 5;
+}

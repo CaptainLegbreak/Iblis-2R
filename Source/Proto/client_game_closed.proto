@@ -1,0 +1,43 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+import "settings_game_accessibility.proto";
+import "settings_game_audio.proto";
+import "settings_game_automap.proto";
+import "settings_game_gameplay.proto";
+import "settings_game_global_creation.proto";
+import "settings_game_graphics.proto";
+import "settings_game_online_creation.proto";
+import "settings_game_ui.proto";
+import "settings_system_cpu.proto";
+import "settings_system_gpu.proto";
+import "settings_system_memory.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "GameClientClosed";
+
+message GameClientClosed {
+  option (Blizzard.Telemetry.TelemetryMessageOptions).realtime = true;
+  option (Blizzard.Telemetry.TelemetryMessageOptions).longterm = true;
+  message ClosingContext {
+    optional uint64 closed_at = 1;
+    optional uint64 duration_open_ms = 2;
+    optional string location_closed_from = 3;
+  }
+
+  optional .Blizzard.Telemetry.Fenway.Client.GameClientClosed.ClosingContext closing_context = 1;
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 2;
+  optional .Blizzard.Telemetry.Fenway.Client.CpuDetails cpu_details = 3;
+  optional .Blizzard.Telemetry.Fenway.Client.GpuDetails gpu_details = 4;
+  optional .Blizzard.Telemetry.Fenway.Client.MemoryDetails memory_details = 5;
+  optional .Blizzard.Telemetry.Fenway.Client.AccessibilitySettings accessibility_settings = 6;
+  optional .Blizzard.Telemetry.Fenway.Client.AudioSettings audio_settings = 7;
+  optional .Blizzard.Telemetry.Fenway.Client.AutoMapSettings automap_settings = 8;
+  optional .Blizzard.Telemetry.Fenway.Client.GameplaySettings gameplay_settings = 9;
+  optional .Blizzard.Telemetry.Fenway.Client.GlobalGameCreationSettings global_game_creation_settings = 10;
+  optional .Blizzard.Telemetry.Fenway.Client.GraphicsSettings graphics_settings = 11;
+  optional .Blizzard.Telemetry.Fenway.Client.OnlineGameCreationSettings online_game_creation_settings = 12;
+  optional .Blizzard.Telemetry.Fenway.Client.UISettings ui_settings = 13;
+}

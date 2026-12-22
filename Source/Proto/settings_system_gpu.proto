@@ -1,0 +1,11 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message GpuDetails {
+  optional uint32 vendor_id = 1;
+  optional uint32 device_id = 2;
+  optional string device_name = 3;
+  optional uint64 driver_version = 4;
+  optional float video_memory_size_gb = 6;
+}

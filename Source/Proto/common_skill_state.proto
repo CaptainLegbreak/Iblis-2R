@@ -1,0 +1,15 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message Skill {
+  optional int32 skill_type = 1;
+  optional int64 skill_level = 2;
+  optional string skill_name = 3;
+}
+
+message SkillState {
+  optional uint64 skill_points_used = 1;
+  optional uint64 skill_points_available = 2;
+  repeated .Blizzard.Telemetry.Fenway.Client.Skill skills = 3;
+}

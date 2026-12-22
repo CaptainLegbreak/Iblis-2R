@@ -1,0 +1,21 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+import "common_inventory_state.proto";
+import "common_game_context.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "TradeTransactionCompleted";
+
+message TradeTransactionCompleted {
+  option (Blizzard.Telemetry.TelemetryMessageOptions).realtime = true;
+  option (Blizzard.Telemetry.TelemetryMessageOptions).longterm = true;
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  repeated .Blizzard.Telemetry.Fenway.Client.Item current_player_item_offer = 2;
+  repeated .Blizzard.Telemetry.Fenway.Client.Item other_player_offer = 3;
+  optional uint64 current_player_gold_offer = 4;
+  optional uint64 other_player_gold_offer = 5;
+  optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 6;
+}

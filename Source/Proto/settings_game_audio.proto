@@ -1,0 +1,26 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message AudioSettings {
+  optional int32 sound_volume = 1;
+  optional int32 music_volume = 2;
+  optional int32 npc_speech_mode = 3;
+  optional string language = 4;
+  optional uint32 advanced_audio_preset = 5;
+  optional int32 vo_volume = 6;
+  optional int32 sfx_master_volume = 7;
+  optional int32 sfx_ui_volume = 8;
+  optional int32 sfx_items_volume = 9;
+  optional int32 sfx_monster_volume = 10;
+  optional int32 sfx_player_skills_volume = 11;
+  optional int32 sfx_ambient_master_volume = 12;
+  optional int32 sfx_ambient_footsteps_volume = 13;
+  optional int32 sfx_ambient_foley_volume = 14;
+  optional int32 sfx_ambient_objects_volume = 15;
+  optional int32 sfx_ambient_environment_volume = 16;
+  optional int32 sfx_combat_master_volume = 17;
+  optional int32 sfx_combat_impacts_volume = 18;
+  optional int32 sfx_combat_weapon_volume = 19;
+  optional int32 sfx_combat_gore_volume = 20;
+}

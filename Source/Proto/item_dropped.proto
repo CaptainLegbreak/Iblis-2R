@@ -1,0 +1,17 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+import "common_inventory_state.proto";
+import "common_game_context.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "ItemDropped";
+
+message ItemDropped {
+  option (Blizzard.Telemetry.TelemetryMessageOptions).realtime = false;
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  optional .Blizzard.Telemetry.Fenway.Client.Item item = 2;
+  optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 3;
+}

@@ -1,0 +1,29 @@
+syntax = "proto2";
+
+package bgs.protocol.block_list.v1.client;
+
+import "bgs/low/pb/client/api/client/v1/block_list_types.proto";
+import "bgs/low/pb/client/rpc_types.proto";
+
+message BlockedPlayerAddedNotification {
+  optional uint64 agent_account_id = 1;
+  repeated .bgs.protocol.block_list.v1.client.BlockedPlayer player = 2;
+}
+
+message BlockedPlayerRemovedNotification {
+  optional uint64 agent_account_id = 1;
+  repeated .bgs.protocol.block_list.v1.client.UnblockPlayerAssignment player = 2;
+}
+
+service BlockListListener {
+  option (bgs.protocol.service_options).descriptor_name = "bnet.protocol.block_list.v1.client.BlockListListener";
+  option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+  option (bgs.protocol.sdk_service_options).inbound = true;
+  option (bgs.protocol.sdk_service_options).use_client_id = true;
+  rpc OnBlockedPlayerAdded(.bgs.protocol.block_list.v1.client.BlockedPlayerAddedNotification) returns (.bgs.protocol.NO_RESPONSE) {
+    option (bgs.protocol.method_options).id = 1;
+  }
+  rpc OnBlockedPlayerRemoved(.bgs.protocol.block_list.v1.client.BlockedPlayerRemovedNotification) returns (.bgs.protocol.NO_RESPONSE) {
+    option (bgs.protocol.method_options).id = 2;
+  }
+}

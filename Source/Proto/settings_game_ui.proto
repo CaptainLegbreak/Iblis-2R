@@ -1,0 +1,10 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message UISettings {
+  optional bool skill_ammo_feedback_enabled = 1;
+  optional int32 controller_cursor_sensitivity = 2;
+  optional bool secondary_weapons_unique_bindings_enabled = 3;
+  optional uint32 chat_font_size = 5;
+}

@@ -1,0 +1,34 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message GraphicsSettings {
+  optional uint32 screen_resolution_width = 1;
+  optional uint32 screen_resolution_height = 2;
+  optional uint32 game_resolution_width = 3;
+  optional uint32 game_resolution_height = 4;
+  optional uint32 lighting_quality = 5;
+  optional bool legacy_blended_shadows = 6;
+  optional bool legacy_perspective = 7;
+  optional int32 sd_gamma = 8;
+  optional int32 hd_gamma = 9;
+  optional int32 contrast = 10;
+  optional bool vsync_enabled = 11;
+  optional uint32 framerate_cap_mode = 12;
+  optional uint32 window_mode = 13;
+  optional uint32 texture_quality = 14;
+  optional uint32 texture_anisotropy = 15;
+  optional uint32 ambient_occlusion_quality = 16;
+  optional uint32 character_detail_quality = 17;
+  optional uint32 environment_detail_quality = 18;
+  optional uint32 atmospherics_quality = 19;
+  optional uint32 transparency_quality = 20;
+  optional uint32 shadow_quality = 21;
+  optional uint32 anti_aliasing_mode = 22;
+  optional int32 hdr_brightness = 23;
+  optional bool dynamic_resolution_scaling = 24;
+  optional uint32 frame_rate_target = 25;
+  optional uint32 sharpening_weight = 26;
+  optional uint32 hdr_max_luminance = 27;
+  optional uint32 hdr_contrast = 28;
+}

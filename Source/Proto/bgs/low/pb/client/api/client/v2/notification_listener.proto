@@ -1,0 +1,22 @@
+syntax = "proto2";
+
+package bgs.protocol.notification.v2.client;
+
+import "bgs/low/pb/client/rpc_types.proto";
+import "bgs/low/pb/client/api/client/v2/notification_types.proto";
+
+option cc_generic_services = false;
+
+message NotificationReceivedNotification {
+  repeated .bgs.protocol.notification.v2.client.Notification notifications = 1;
+}
+
+service NotificationListener {
+  option (bgs.protocol.service_options).descriptor_name = "bnet.protocol.notification.v2.client.NotificationListener";
+  option (bgs.protocol.service_options).type = SERVICE_TYPE_RPC_DIRECT;
+  option (bgs.protocol.sdk_service_options).inbound = true;
+  option (bgs.protocol.sdk_service_options).use_client_id = true;
+  rpc OnNotificationReceived(.bgs.protocol.notification.v2.client.NotificationReceivedNotification) returns (.bgs.protocol.NO_RESPONSE) {
+    option (bgs.protocol.method_options).id = 1;
+  }
+}

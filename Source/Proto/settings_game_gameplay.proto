@@ -1,0 +1,10 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message GameplaySettings {
+  optional bool auto_collect_gold = 1;
+  optional bool combat_feedback_text = 2;
+  optional uint32 selected_default_key_bindings = 3;
+  optional uint32 item_drop_spacing = 4;
+}

@@ -1,0 +1,12 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message OnlineGameCreationSettings {
+  optional string difficulty = 1;
+  optional uint32 max_number_of_players = 2;
+  optional bool enabled_character_level_restriction = 3;
+  optional uint32 max_character_level_difference = 4;
+  optional bool automatically_invite_players_to_party = 5;
+  optional bool automatically_accept_party_invites = 6;
+}

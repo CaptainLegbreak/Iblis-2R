@@ -1,0 +1,7 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message GlobalGameCreationSettings {
+  optional string item_drop_spacing = 1;
+}

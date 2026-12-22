@@ -1,0 +1,25 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "BGSUtilQueryAttempt";
+
+enum BGSUtilError {
+  Ok = 0;
+  BGSError = 1;
+  ClientResponseTypeMismatch = 2;
+  MissingProtobufResponse = 3;
+  ProtobufParseError = 4;
+}
+
+message BGSUtilQueryAttempt {
+  option (Blizzard.Telemetry.TelemetryMessageOptions).realtime = true;
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  optional uint64 attempt_duration_ms = 2;
+  optional uint64 time_since_last_attempt_ms = 3;
+  optional .Blizzard.Telemetry.Fenway.Client.BGSUtilError error = 4;
+  optional uint64 bgs_error = 5;
+}

@@ -1,0 +1,29 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+import "common_character_details.proto";
+import "common_game_context.proto";
+import "common_inventory_state.proto";
+import "common_skill_state.proto";
+import "common_stat_entry.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "PlayerActivityChanged";
+
+message PlayerActivityChanged {
+  option (Blizzard.Telemetry.TelemetryMessageOptions).realtime = false;
+  message SegmentDetails {
+    optional uint64 duration_ms = 1;
+    optional bool idle = 2;
+  }
+
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  optional .Blizzard.Telemetry.Fenway.Client.PlayerActivityChanged.SegmentDetails segment_details = 2;
+  repeated .Blizzard.Telemetry.Fenway.Client.StatEntry stats = 3;
+  optional .Blizzard.Telemetry.Fenway.Client.InventoryState inventory_state = 4;
+  optional .Blizzard.Telemetry.Fenway.Client.SkillState skill_state = 5;
+  optional .Blizzard.Telemetry.Fenway.Client.CharacterDetails character_details = 6;
+  optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 7;
+}

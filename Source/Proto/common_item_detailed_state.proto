@@ -1,0 +1,45 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+message ItemDetails {
+  enum Container {
+    None = 0;
+    BackPack = 1;
+    PlayerBelt = 2;
+    PlayerBody = 3;
+    Hireling = 4;
+    PrivateStash = 5;
+    SharedStash = 6;
+    TransmogrifyBox = 7;
+    TradeInteraction = 8;
+  }
+
+  optional int32 modifier = 1;
+  optional int32 primary_type = 2;
+  repeated int32 secondary_types = 3;
+  optional .Blizzard.Telemetry.Fenway.Client.ItemDetails.Container container = 4;
+  optional uint32 equipped_slot = 5;
+  optional string code = 6;
+  optional uint32 rare_prefix_name_id = 7;
+  optional uint32 rare_suffix_name_id = 8;
+  optional uint32 bonus_prefix_name_id = 9;
+  repeated uint32 magic_prefix_name_id = 10;
+  repeated uint32 magic_suffix_name_id = 11;
+  optional bool broken = 12;
+  optional bool ethereal = 13;
+  optional bool socketed = 14;
+  optional bool throwable = 15;
+  optional bool durability = 16;
+  optional int32 max_durability = 17;
+  optional bool requires_strength = 18;
+  optional bool requires_dexterity = 19;
+  optional bool requires_level = 20;
+  optional int32 min_level_requirement = 21;
+  optional int32 strength_mod_required = 22;
+  optional int32 dexterity_mod_required = 23;
+  optional uint32 quantity = 24;
+  optional uint32 cost = 25;
+  optional int32 base_max_damage = 26;
+  optional int32 base_min_damage = 27;
+}

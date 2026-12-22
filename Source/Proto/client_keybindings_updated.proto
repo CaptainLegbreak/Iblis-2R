@@ -1,0 +1,22 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "KeybindingsUpdated";
+
+message KeybindingsUpdated {
+  option (Blizzard.Telemetry.TelemetryMessageOptions).realtime = true;
+  option (Blizzard.Telemetry.TelemetryMessageOptions).longterm = true;
+  message KeybindingCommand {
+    optional string command_name = 1;
+    optional string command_type = 2;
+    optional uint32 old_value = 3;
+    optional uint32 new_value = 4;
+  }
+
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  repeated .Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated.KeybindingCommand keybinding_commands = 2;
+}

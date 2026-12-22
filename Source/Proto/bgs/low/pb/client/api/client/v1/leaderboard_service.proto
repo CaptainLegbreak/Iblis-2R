@@ -1,0 +1,96 @@
+syntax = "proto2";
+
+package bgs.protocol.leaderboard.v1.client;
+
+import "bgs/low/pb/client/api/client/v1/leaderboard_types.proto";
+import "bgs/low/pb/client/rpc_types.proto";
+
+option cc_generic_services = false;
+
+message GetRanksRequest {
+  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 2048];
+  optional uint64 continuation = 2;
+  optional uint32 count = 3 [default = 10, (bgs.protocol.valid).unsigned.limits.min = 1, (bgs.protocol.valid).unsigned.limits.max = 200];
+}
+
+message GetRanksResponse {
+  optional uint64 total_count = 1;
+  optional uint64 continuation = 2;
+  repeated .bgs.protocol.leaderboard.v1.client.Rank ranks = 3;
+}
+
+message GetRanksByPositionRequest {
+  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 2048];
+  repeated uint64 positions = 2 [packed = true, (bgs.protocol.valid).repeated.size.min = 1, (bgs.protocol.valid).repeated.size.max = 200];
+}
+
+message GetRanksByPositionResponse {
+  repeated .bgs.protocol.leaderboard.v1.client.Rank ranks = 1;
+}
+
+message GetRanksByPositionRangeRequest {
+  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 2048];
+  optional uint64 start_position = 2;
+  optional uint64 end_position = 3;
+}
+
+message GetRanksByPositionRangeResponse {
+  optional uint64 total_count = 1;
+  repeated .bgs.protocol.leaderboard.v1.client.Rank ranks = 2;
+}
+
+message GetRanksByEntityRangeRequest {
+  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 2048];
+  optional string entity_id = 2 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 100];
+  optional uint32 ranks_above = 3 [(bgs.protocol.valid).unsigned.limits.min = 0, (bgs.protocol.valid).unsigned.limits.max = 100];
+  optional uint32 ranks_below = 4 [(bgs.protocol.valid).unsigned.limits.min = 0, (bgs.protocol.valid).unsigned.limits.max = 100];
+}
+
+message GetRanksByEntityRangeResponse {
+  repeated .bgs.protocol.leaderboard.v1.client.Rank ranks = 1;
+}
+
+message GetRanksByEntityIdsRequest {
+  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 2048];
+  repeated string entity_ids = 2 [(bgs.protocol.valid).repeated.size.min = 1, (bgs.protocol.valid).repeated.size.max = 200];
+}
+
+message GetRanksByEntityIdsResponse {
+  repeated .bgs.protocol.leaderboard.v1.client.Rank ranks = 1;
+}
+
+message GetRanksByClubIdRequest {
+  optional string leaderboard_id = 1 [(bgs.protocol.valid).string.size.min = 1, (bgs.protocol.valid).string.size.max = 2048];
+  optional uint64 club_id = 2 [(bgs.protocol.valid).unsigned.exclude = 0];
+  optional uint64 continuation = 3;
+}
+
+message GetRanksByClubIdResponse {
+  repeated .bgs.protocol.leaderboard.v1.client.Rank ranks = 1;
+  optional uint64 continuation = 2;
+}
+
+service LeaderboardService {
+  option (bgs.protocol.service_options).descriptor_name = "bnet.protocol.leaderboard.v1.client.LeaderboardService";
+  option (bgs.protocol.service_options).shard_name = "leaderboard";
+  option (bgs.protocol.sdk_service_options).outbound = true;
+  option (bgs.protocol.sdk_service_options).use_client_id = true;
+  rpc GetRanks(.bgs.protocol.leaderboard.v1.client.GetRanksRequest) returns (.bgs.protocol.leaderboard.v1.client.GetRanksResponse) {
+    option (bgs.protocol.method_options).id = 11;
+  }
+  rpc GetRanksByPosition(.bgs.protocol.leaderboard.v1.client.GetRanksByPositionRequest) returns (.bgs.protocol.leaderboard.v1.client.GetRanksByPositionResponse) {
+    option (bgs.protocol.method_options).id = 12;
+  }
+  rpc GetRanksByPositionRange(.bgs.protocol.leaderboard.v1.client.GetRanksByPositionRangeRequest) returns (.bgs.protocol.leaderboard.v1.client.GetRanksByPositionRangeResponse) {
+    option (bgs.protocol.method_options).id = 13;
+  }
+  rpc GetRanksByEntityRange(.bgs.protocol.leaderboard.v1.client.GetRanksByEntityRangeRequest) returns (.bgs.protocol.leaderboard.v1.client.GetRanksByEntityRangeResponse) {
+    option (bgs.protocol.method_options).id = 14;
+  }
+  rpc GetRanksByEntityIds(.bgs.protocol.leaderboard.v1.client.GetRanksByEntityIdsRequest) returns (.bgs.protocol.leaderboard.v1.client.GetRanksByEntityIdsResponse) {
+    option (bgs.protocol.method_options).id = 15;
+  }
+  rpc GetRanksByClubId(.bgs.protocol.leaderboard.v1.client.GetRanksByClubIdRequest) returns (.bgs.protocol.leaderboard.v1.client.GetRanksByClubIdResponse) {
+    option (bgs.protocol.method_options).id = 16;
+  }
+}

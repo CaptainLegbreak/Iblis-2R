@@ -1,0 +1,20 @@
+syntax = "proto2";
+
+package Blizzard.Telemetry.Fenway.Client;
+
+import "telemetry_extensions.proto";
+import "common_user_data.proto";
+import "common_character_details.proto";
+import "common_game_context.proto";
+
+option (Blizzard.Telemetry.TelemetryFileOptions).telemetry_message = "CharacterCreated";
+
+message CharacterCreated {
+  option (Blizzard.Telemetry.TelemetryMessageOptions).realtime = true;
+  option (Blizzard.Telemetry.TelemetryMessageOptions).longterm = true;
+  optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+  optional .Blizzard.Telemetry.Fenway.Client.CharacterDetails character_details = 2;
+  optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 3;
+  optional uint32 total_offline_characters = 4;
+  optional uint32 total_online_characters = 5;
+}
