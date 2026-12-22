@@ -9,5 +9,16 @@
   "distance": 35,
   "last_problem": "sub_00000001407BB2F0: 35 byte(s) differ, first at +0x7: ours 6c 24 10 48 89 74 24 18 / original 74 24 10 48 89 7c 24 18",
   "best": true
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:40:40Z",
+  "released": "2026-12-22 10:47:13Z",
+  "reason": "9 bytes: three registers; see NOTES.md",
+  "compiles": 1,
+  "distance": 9,
+  "last_problem": "sub_00000001407BB2F0: 9 byte(s) differ, first at +0x1b: ours 3a 48 8b f1 48 83 c1 48 / original 1a 48 8b f1 48 83 c1 48",
+  "best": true
  }
 ]

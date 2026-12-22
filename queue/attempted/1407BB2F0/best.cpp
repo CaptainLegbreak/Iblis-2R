@@ -1,3 +1,4 @@
+// iblis: std:c++17
 struct CRITICAL_SECTION { char aData[0x28]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* pSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* pSection);
@@ -19,6 +20,36 @@ struct Map_140518110
     unsigned long long nCount;                  // 0x10
 
     Iterator_140518110 Erase(Iterator_140518110 tWhere);   // 0x0000000140518110
+
+    Iterator_140518110 Find(unsigned int nKey)
+    {
+        unsigned long long nHeld = nBuckets;
+        unsigned long long& nB = nHeld;
+        Node_140518110** ppB = ppBuckets;
+        Iterator_140518110 tFound;
+        if (ppB)
+        {
+            Node_140518110** ppBucket = &ppB[(nB - 1) & nKey];
+            Node_140518110** ppLink = ppBucket;
+            for (Node_140518110* p = *ppBucket; p; p = p->pNext)
+            {
+                if (nKey == ((const unsigned int*)p)[2])
+                    break;
+                ppLink = &p->pNext;
+            }
+            if (Node_140518110* pNode = *ppLink)
+            {
+                tFound.pNode = pNode;
+                tFound.ppBucket = ppBucket;
+                tFound.ppEnd = ppB + nB;
+                return tFound;
+            }
+        }
+        tFound.pNode = nullptr;
+        tFound.ppBucket = ppB + nB;
+        tFound.ppEnd = ppB + nB;
+        return tFound;
+    }
 };
 
 struct Node_1407BBEB0;
@@ -32,55 +63,51 @@ struct Entry_1407BB2F0 : Node_140518110
     Node_1407BBEB0* pListed;                    // 0x10
 };
 
+struct Guard_1407BB2F0
+{
+    CRITICAL_SECTION* p;
+    Guard_1407BB2F0(CRITICAL_SECTION* q) : p(q) { EnterCriticalSection(p); }
+    ~Guard_1407BB2F0() { LeaveCriticalSection(p); }
+};
+
+struct Order_1407BB2F0
+{
+    CRITICAL_SECTION tLock;                     // 0x00
+    char aUnknown28[0x38 - 0x28];
+    Map_140518110 tMap;                         // 0x38
+    char aUnknown50[0x58 - 0x50];
+    Node_1407BBEB0* pListHead;                  // 0x58
+    void Remove(unsigned int nKey)
+    {
+        Guard_1407BB2F0 tGuard(&tLock);
+        Iterator_140518110 tFound = tMap.Find(nKey);
+        if (tFound.pNode)
+        {
+            sub_000000014064F130(&pListHead, ((Entry_1407BB2F0*)tFound.pNode)->pListed);
+            tMap.Erase(tFound);
+        }
+    }
+};
+
+struct Values_1407BB2F0
+{
+    CRITICAL_SECTION tLock;                     // 0x00
+    char aTable[0x20];                          // 0x28
+};
+
 struct Cache_1407BB2F0
 {
-    CRITICAL_SECTION tValueLock;                // 0x00
-    char aValues[0x20];                         // 0x28
-    CRITICAL_SECTION tOrderLock;                // 0x48
-    char aUnknown70[0x80 - 0x70];
-    Map_140518110 tOrder;                       // 0x80
-    char aUnknown98[0xA0 - 0x98];
-    Node_1407BBEB0* pListHead;                  // 0xA0
-
-    bool Find(unsigned int nKey, Iterator_140518110& tFound)
-    {
-        Node_140518110** const ppBuckets = tOrder.ppBuckets;
-        unsigned long long o_nBuckets = tOrder.nBuckets;
-        unsigned long long& nBuckets = o_nBuckets;
-        if (!ppBuckets)
-            return false;
-        Node_140518110** ppBucket = &ppBuckets[(nBuckets - 1) & nKey];
-        Node_140518110** ppLink = ppBucket;
-        for (Node_140518110* pNode = *ppBucket; pNode; pNode = pNode->pNext)
-        {
-            if (nKey == ((Entry_1407BB2F0*)pNode)->nKey)
-                break;
-            ppLink = &pNode->pNext;
-        }
-        Node_140518110* pNode = *ppLink;
-        if (!pNode)
-            return false;
-        tFound.pNode = pNode;
-        tFound.ppBucket = ppBucket;
-        tFound.ppEnd = ppBuckets + nBuckets;
-        return true;
-    }
+    Values_1407BB2F0 tValues;                   // 0x00
+    Order_1407BB2F0 tOrder;                     // 0x48
 };
 
 // Drops the entry for *pKey: from the order list and its map under one lock, from the values under the other.
 // 0x00000001407BB2F0
 void sub_00000001407BB2F0(Cache_1407BB2F0* pCache, const unsigned int* pKey)
 {
-    const unsigned int nKey = *pKey;
-    EnterCriticalSection(&pCache->tOrderLock);
-    Iterator_140518110 tFound;
-    if (pCache->Find(nKey, tFound))
+    pCache->tOrder.Remove(*pKey);
     {
-        sub_000000014064F130(&pCache->pListHead, ((Entry_1407BB2F0*)tFound.pNode)->pListed);
-        pCache->tOrder.Erase(tFound);
+        Guard_1407BB2F0 tGuard(&pCache->tValues.tLock);
+        sub_00000001407BB4E0((HashTable_1407BB4E0*)pCache->tValues.aTable, pKey);
     }
-    LeaveCriticalSection(&pCache->tOrderLock);
-    EnterCriticalSection(&pCache->tValueLock);
-    sub_00000001407BB4E0((HashTable_1407BB4E0*)pCache->aValues, pKey);
-    LeaveCriticalSection(&pCache->tValueLock);
 }
