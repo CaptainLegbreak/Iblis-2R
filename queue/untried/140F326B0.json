@@ -16,5 +16,11 @@
   "contributor": "claude-cloud7",
   "time": "2026-12-22 05:21:05Z",
   "reason": "large blz::function/shared-pointer builder; left for a dedicated attempt"
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 05:53:39Z",
+  "reason": "lane 4 moved to the vector reserve family that its new dropped-args entries unblock; not started"
  }
 ]
