@@ -23,3 +23,6 @@ Matched with it: 0x14009ABA0, 0x140655E30, 0x1400AB450, 0x1400AB650, 0x1402C2AC0
 - **Number in a value**: put `nInt`/`nUint` in a nested union `n`, or the name clashes with JsonValue's `nCount` in the verified tree.
 - **Home slots under a /GS cookie** (0x140C80570, 0x1405ED770, 0x1404E3AB0, open): our build keeps the home slots of all used parameters for their copies, the original saves rbx and
   rsi there. No parameter type changed it.
+- **`if (!(tMember == MemberEnd(p)))` against `!=`** (0x1407C8C20): the two give the end pointer different registers when the member comes back through the returned pointer. Try both for
+  each lookup.
+- **A reader of "parameterName" and "value" that makes a shared parameter** (0x14097DBA0, 0x14097E0D0): the value's reader is the only part that changes.

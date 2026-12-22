@@ -137,7 +137,10 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   the original has them (`mov edx, 18h ; mov rcx, [rax]` where ours comes out as ecx and rdx, or the epoch in edx), only where each register is free there
   (0x1407CCD80, 0x14002DDD0, the typed lookup 0x140FC6D30 and seven copies); (3) `jg INIT ; jmp L ; C:` as `jle L ; INIT ; C:` (0x1407CCEB0); (4)
   tools/tlssched.py also puts saved parameters that stand between the TLS read and the epoch load in the image's order (0x140B58480, 0x140650700). The
-  profile build of the sources (tools/pgodiag.py) shows the same shapes. If your note says "waits for pgo.py", judge your source again.
+  profile build of the sources (tools/pgodiag.py) shows the same shapes. An initialiser also shares the unwind entry around it when both restore the same
+  registers, however their chains are cut (0x1401562B0). If your note says "waits for pgo.py", judge your source again.
+- **`lea rdi, [__ImageBase]` shared by two table reads** (0x1401645A0): write the element's address at each use (`f(&g_aTable[n]); g(&g_aTable[n]);`). A local pointer to
+  the element gives `imul ; lea rax, [table] ; add` and no image base.
 - **Counted references are `std::atomic<int>`, not `volatile long` with `_Interlocked...`** (0x140FC3560, 0x140EFFB80): `++p->nRefs` and
   `p->nRefs-- == 1` give the same `lock inc` and `lock xadd`, but the operands own home slots, so the register saves and locals move to
   where the image has them (pushes instead of home-slot saves, a larger frame). Try it wherever only saves and home slots differ
