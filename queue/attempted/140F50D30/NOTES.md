@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:31:13Z
-
 # 0x140F50D30 — copy three arrays from one locked object to another
 
 Best source: candidate.cpp (303 of 311 bytes; logic agrees).
