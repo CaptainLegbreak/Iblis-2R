@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
 #pragma intrinsic(memcpy)
 
@@ -82,6 +84,7 @@ void sub_00000001408523E0(void* pUnused, unsigned long long nMinBuckets)
         ppNew[i] = nullptr;
 
     Node_1408523E0** ppOld = g_0000000141D0B618;
+    _ReadWriteBarrier();
     if (ppOld)
     {
         for (unsigned long long nBucket = 0; nBucket < g_0000000141D0B610; ++nBucket)
@@ -89,7 +92,7 @@ void sub_00000001408523E0(void* pUnused, unsigned long long nMinBuckets)
             Node_1408523E0* pNode = ppOld[nBucket];
             while (pNode)
             {
-                unsigned long long nLength = pNode->nKeyLength;
+                struct W_nLength_7 { unsigned long long v; }; W_nLength_7 w_nLength; w_nLength.v = pNode->nKeyLength; unsigned long long& nLength = w_nLength.v;
                 const char* pKey = pNode->pKey;
 
                 Path_1408523E0 tPath;
@@ -111,7 +114,7 @@ void sub_00000001408523E0(void* pUnused, unsigned long long nMinBuckets)
                     *p = cLower == '\\' ? '/' : cLower;
                 }
 
-                unsigned int nHash = Hash_1408523E0(tPath.pData, (unsigned int)tPath.nSize);
+                unsigned long long nHash = Hash_1408523E0(tPath.pData, (unsigned int)tPath.nSize);
 
                 if (!(tPath.nCapacity & 0x8000000000000000ULL))
                 {
@@ -119,11 +122,11 @@ void sub_00000001408523E0(void* pUnused, unsigned long long nMinBuckets)
                     sub_0000000140BB4BD0()->Free(pData);
                 }
 
-                Node_1408523E0* pNext = pNode->pNext;
+                struct W_pNext_13 { Node_1408523E0* v; }; W_pNext_13 w_pNext; w_pNext.v = pNode->pNext;
                 unsigned long long nSlot = (nBuckets - 1) & nHash;
                 pNode->pNext = ppNew[nSlot];
                 ppNew[nSlot] = pNode;
-                pNode = pNext;
+                pNode = w_pNext.v;
             }
             ppOld = g_0000000141D0B618;
         }

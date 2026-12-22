@@ -9,5 +9,16 @@
   "distance": 1006,
   "last_problem": "sub_00000001408523E0: ours is 892 bytes, the original is 885",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:25:38Z",
+  "released": "2026-12-22 11:36:57Z",
+  "reason": "same 885 bytes except the entry: the image homes rcx (mov [rsp+8],rcx, never read again: 'this', folded to the global by the link after it was spilled), and that shifts the three home slots. An access that keeps the store, (void)*(void* volatile*)&pUnused, puts every slot right but adds one load. Besides that: the chain swap's rcx/rdx roles (13 instructions with the volatile read). What got it here: a barrier after the old table's load, the text pointer copied before the hash and used by Free, the hash helper noalias, a named slot index",
+  "compiles": 9,
+  "distance": 1004,
+  "last_problem": "sub_00000001408523E0+0xc: g_0000000141D0B620 has no address marker, and the original's field here gives 0xcbcd23f0. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look",
+  "best": true
  }
 ]
