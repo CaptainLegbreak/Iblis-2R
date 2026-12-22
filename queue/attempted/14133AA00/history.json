@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:06:39Z",
+  "released": "2026-12-22 21:35:16Z",
+  "reason": "One instruction differs: after the name compare of the not-less branch the original sets the found node (mov rax,rbx) before the test and jumps straight to the common 'not inserted' exit; ours sets it in each arm. Everything else is equal. Needed: 0x1400BD060 defined static and noinline in the unit (r11 is kept across the call), the allocator called through its table entry in a local, and the found node in a union { Node* p; unsigned long long n; } (gives rax). In the less branch the found node is the previous node that the call returned. Tried: bool/int results, switch, one assignment (hoisted above the compare), struct and array holders.",
+  "compiles": 15,
+  "distance": 1001,
+  "last_problem": "Tree_14133AA00::Insert+0xc0: sub_00000001400B0EC0 is marked 0x1400b0ec0 but the original uses 0x18b328227. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fi",
+  "best": true
+ }
+]
