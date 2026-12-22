@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:19:21Z",
+  "released": "2026-12-22 18:26:38Z",
+  "reason": "factory (0x2E8 object, 8 handles, two 60-char local strings): same size and registers as the original; only store scheduling differs (vtable store after the first two zero stores in ours, and the 0x1C8/0x1CC stores)",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_00000001404CE180+0x6d: g_00000001417364B0 is marked 0x1417364b0 but the original uses 0x1b0fb6b39. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]
