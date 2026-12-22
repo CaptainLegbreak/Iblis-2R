@@ -12,8 +12,8 @@ struct RefCount_1414E2860
     virtual void Slot1();
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long nUses;    // 0x08
-    volatile long nWeaks;   // 0x0C
+    volatile long nUses;  // 0x08
+    volatile long nWeaks; // 0x0C
 };
 
 struct Target_1414E2860
@@ -56,9 +56,9 @@ struct Strong_1414E2860
 
 struct Entry_1414E2860
 {
-    Target_1414E2860* pObject;          // 0x00
-    RefCount_1414E2860* pRep;           // 0x08, weak reference
-    bool bEnabled;                      // 0x10
+    Target_1414E2860* pObject; // 0x00
+    RefCount_1414E2860* pRep;  // 0x08, weak reference
+    bool bEnabled;             // 0x10
 };
 
 // 0x00000001414E2860
@@ -69,7 +69,7 @@ bool sub_00000001414E2860(void* pThis, const Entry_1414E2860* pEntry, float fVal
     Strong_1414E2860 tStrong;
     tStrong.pObject = nullptr;
     tStrong.pRep = pEntry->pRep;
-    if (tStrong.pRep && IncrementIfNonZero_1414E2860(tStrong.pRep))
+    if (tStrong.pRep) if (IncrementIfNonZero_1414E2860(tStrong.pRep))
         tStrong.pObject = pEntry->pObject;
     else
         tStrong.pRep = nullptr;

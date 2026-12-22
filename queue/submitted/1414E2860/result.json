@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414E2860",
+ "target": "sub_00000001414E2860",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IncrementIfNonZero_1414E2860, Strong_1414E2860::~Strong_1414E2860"
+ ],
+ "functions_verified": [
+  "0x00000001414E2860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rsi home +0x10 -> +0x18; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "c22a661ab011632bd5a9182b668cee1d7d3c94a66289b7040c52f6bc1b49f4a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:48:58",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 01:32:52",
+   "released": "2026-12-21 01:37:04",
+   "reason": "3 bytes: rsi saved in a different home slot",
+   "compiles": 10,
+   "distance": 3,
+   "last_problem": "sub_00000001414E2860: 3 byte(s) differ, first at +0x1e: ours 38 48 85 db 74 27 8b 43 / original 40 48 85 db 74 29 8b 43",
+   "best": true
+  }
+ ]
+}

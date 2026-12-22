@@ -1,24 +1,31 @@
-struct IAllocator_415AEB00{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void*);
+};
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 
 struct Node_1404F1270
 {
-    Node_1404F1270* next;   // 0x00
-    unsigned int key;       // 0x08
+    Node_1404F1270* next; // 0x00
+    unsigned int key;     // 0x08
 };
 
 struct Table_1404F1270
 {
-    unsigned long long count;       // 0x00 bucket count (a power of two)
-    Node_1404F1270** buckets;       // 0x08
-    unsigned long long size;        // 0x10
+    unsigned long long count; // 0x00 bucket count (a power of two)
+    Node_1404F1270** buckets; // 0x08
+    unsigned long long size;  // 0x10
 };
 
 // The owner of a large state block; only its id set at +0x403C0 is used here.
 struct Owner_1404F1270
 {
     char gap0[0x403C0];
-    Table_1404F1270 tIds;   // 0x403C0
+    Table_1404F1270 tIds; // 0x403C0
 };
 
 // The lookup and unlink once the buckets exist.
@@ -56,7 +63,5 @@ bool sub_00000001404F1270(Owner_1404F1270* pOwner, unsigned int nKey)
 {
     Table_1404F1270* p = &pOwner->tIds;
     Node_1404F1270** buckets = p->buckets;
-    if (!buckets)
-        return false;
-    return EraseFound_1404F1270(p, buckets, nKey);
+    return (!buckets) ? false : EraseFound_1404F1270(p, buckets, nKey);
 }
