@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406CA7F0",
+ "target": "FriendsPanel_1406CA7F0::OnEvent",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Send_1406CA7F0"
+ ],
+ "functions_verified": [
+  "0x00000001406CA7F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a8a9f33eed6c8e1af4539cb585cf7a5503af1e80bd0886a85c761e16b92b5edc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:03:01",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": []
+}
