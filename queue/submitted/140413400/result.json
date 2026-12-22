@@ -1,0 +1,72 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140413400",
+ "target": "sub_0000000140413400",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140413400"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x85",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xab",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b8fa432b1f3ae0e734a1a7993ec46f4e3e11ae12b16d56e876c403e7e1c392da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:37:18",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ij91",
+   "contributor": "Codex",
+   "claimed": "2026-12-13 22:13:47",
+   "released": "2026-12-13 22:16:09",
+   "reason": "Quest distance arithmetic and assert sites align. After three dropped argument setups, the compiler retains a longer conditional branch, leaving four extra bytes.",
+   "compiles": 5,
+   "distance": 1025,
+   "last_problem": "sub_0000000140413400: ours is 201 bytes, the original is 176",
+   "best": true
+  },
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:41:08Z",
+   "released": "2026-12-21 04:42:13Z",
+   "reason": "unit-to-point distance: body now byte-identical (if dx>dy return (dy+2dx)/2 form); 4 bytes left because the je to the third assert block is encoded long (rel32) in our object, and ltcg.py's removal of the three dropped FOG_DisplayHalt setups does not relax it to the original's short je. Owner item: ltcg.strip branch relaxation",
+   "compiles": 2,
+   "distance": 1025,
+   "last_problem": "sub_0000000140413400: ours is 201 bytes, the original is 176"
+  }
+ ]
+}
