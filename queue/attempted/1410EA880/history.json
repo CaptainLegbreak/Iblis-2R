@@ -9,5 +9,16 @@
   "distance": 105,
   "last_problem": "HashSet_1410EA880::sub_00000001410EA880: ours is 498 bytes, the original is 496",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:51:14Z",
+  "released": "2026-12-22 09:00:14Z",
+  "reason": "4 bytes, one register: the node's zero is in r8 in the image and r9 in ours, all else equal. The source is now the unsigned twin of verified 0x140166E00 (Emplace with the node built first). 2,500 variants (hash and key forms, FindLink forms, how the zero is written and linked in, load factor) without effect; automut depth 2 too",
+  "compiles": 9,
+  "distance": 4,
+  "last_problem": "IntObjectMap_1410EA880::Emplace: 4 byte(s) differ, first at +0x59: ours c9 49 bc 53 ec 85 1a fe / original c0 49 bc 53 ec 85 1a fe",
+  "best": true
  }
 ]

@@ -1,3 +1,5 @@
+// blz chained hash map from unsigned int to an owned object: emplace(key, std::move(value)). The node is built first; if the
+// key is already there, the new node and the object it took are destroyed again. Returns {iterator, inserted}.
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -7,110 +9,125 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct Allocator_1410EA880;
-typedef void* (*AllocFn_1410EA880)(Allocator_1410EA880* pThis, unsigned long long nSize, unsigned long long nAlignment);
-struct AllocatorVtbl_1410EA880
+struct VTable_1410EA880
 {
-    void* pfnSlot0;                         // 0x00
-    AllocFn_1410EA880 pfnAlloc;             // 0x08
-};
-struct Allocator_1410EA880
-{
-    AllocatorVtbl_1410EA880* pVtbl;         // 0x00
+    void* unused;
+    void* (*Allocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long);
 };
 
-struct UIntHashNode_14008B260
+struct Object_1410EA5B0;
+void sub_00000001410EA5B0(Object_1410EA5B0** ppMessage);   // 0x00000001410EA5B0
+
+struct Owner_1410EA880
 {
-    UIntHashNode_14008B260* pNext;                  // +0x00
-    unsigned int nKey;                              // +0x08
-};
-struct UIntHashTable_14008B260
-{
-    unsigned long long nBucketCount;                // +0x00
-    UIntHashNode_14008B260** ppBuckets;             // +0x08
-    unsigned long long nSize;                       // +0x10
-    float fMaxLoadFactor;                           // +0x18
-};
-struct Value_1410EA7D0;
-void sub_00000001410EA5B0(Value_1410EA7D0* pThis);   // 0x00000001410EA5B0
-// an owning pointer: moving it clears the source; 0x1410EA5B0 destroys it
-struct Value_1410EA880
-{
-    void* pObject;                          // 0x00
-};
-struct Node_1410EA880 : UIntHashNode_14008B260
-{
-    Value_1410EA880 tValue;                 // 0x10
-};
-struct HashSet_1410EA880 : UIntHashTable_14008B260
-{
-    struct InsertResult_1410EA880 sub_00000001410EA880(const unsigned int& nKey, Value_1410EA880& tValue);
-};
-struct Iterator_1410EA880
-{
-    Iterator_1410EA880(UIntHashNode_14008B260* pN, UIntHashNode_14008B260** ppB, UIntHashNode_14008B260** ppE) : pNode(pN), ppBucket(ppB), ppEnd(ppE) {}
-    UIntHashNode_14008B260* pNode;                  // 0x00
-    UIntHashNode_14008B260** ppBucket;              // 0x08
-    UIntHashNode_14008B260** ppEnd;                 // 0x10
-};
-struct InsertResult_1410EA880
-{
-    InsertResult_1410EA880(const Iterator_1410EA880& it, bool b) : tIt(it), bInserted(b) {}
-    Iterator_1410EA880 tIt;                 // 0x00
-    bool bInserted;                         // 0x18
+    Object_1410EA5B0* p;
+
+    __forceinline Object_1410EA5B0* Release()
+    {
+        Object_1410EA5B0* pOld = p;
+        p = nullptr;
+        return pOld;
+    }
+
+    __forceinline ~Owner_1410EA880()
+    {
+        sub_00000001410EA5B0(&p);
+    }
 };
 
+struct Node_1410EA880
+{
+    Node_1410EA880* pNext;                      // 0x00
+    unsigned int nKey;                                   // 0x08
+    Owner_1410EA880 tValue;                     // 0x10
+};
+
+struct BlzIntHashTable
+{
+    unsigned long long nBucketCount;            // 0x00
+    Node_1410EA880** ppBuckets;                 // 0x08
+    unsigned long long nSize;                   // 0x10
+    float fMaxLoadFactor;                       // 0x18
+};
+struct UIntHashTable_14008B260;
 void sub_0000000140097280(UIntHashTable_14008B260* pTable, unsigned long long nBucketCount);   // 0x0000000140097280
 
-static inline unsigned long long Hash_1410EA880(unsigned int nKey)
+inline unsigned long long Hash(const unsigned int& key)
 {
-    unsigned long long nHash = nKey;
-    nHash *= 0xff51afd7ed558ccdull;
-    nHash ^= nHash >> 33;
-    nHash *= 0xc4ceb9fe1a85ec53ull;
-    nHash ^= nHash >> 33;
-    return nHash;
+    unsigned long long x = key;
+    x *= 0xff51afd7ed558ccdULL;
+    x ^= x >> 33;
+    x *= 0xc4ceb9fe1a85ec53ULL;
+    x ^= x >> 33;
+    return x;
 }
 
-// Copies the entry (a key and a type-erased callback) into the hash map if its key isn't there, allocating the buckets on first use and doubling them
-// when the map gets too full; returns where the key is and whether it was inserted.
-// Builds a node from the key and the moved value, then links it in if the key isn't there yet, allocating the
-// buckets on first use and doubling them when the map gets too full; when the key is there, the new node is
-// destroyed again. Returns where the key is and whether it was inserted.
+inline Node_1410EA880** FindLink(Node_1410EA880** link, unsigned int key)
+{
+    auto node = *link;
+    while (node)
+    {
+        if (key == node->nKey)
+            break;
+        link = &node->pNext;
+        node = *link;
+    }
+    return link;
+}
+
+struct Iterator_1410EA880
+{
+    Node_1410EA880* pNode;                      // 0x00
+    Node_1410EA880** ppBucket;                  // 0x08
+    Node_1410EA880** ppEnd;                     // 0x10
+
+    Iterator_1410EA880(Node_1410EA880* node, Node_1410EA880** bucket, Node_1410EA880** end)
+        : pNode(node), ppBucket(bucket), ppEnd(end)
+    {
+    }
+};
+
+struct InsertResult_1410EA880
+{
+    Iterator_1410EA880 it;                      // 0x00
+    bool bInserted;                             // 0x18
+
+    InsertResult_1410EA880(const Iterator_1410EA880& i, bool b) : it(i), bInserted(b) {}
+};
+
+struct IntObjectMap_1410EA880 : BlzIntHashTable
+{
+    InsertResult_1410EA880 Emplace(const unsigned int& key, Owner_1410EA880& value);
+};
+
 // 0x00000001410EA880
-InsertResult_1410EA880 HashSet_1410EA880::sub_00000001410EA880(const unsigned int& nKey, Value_1410EA880& tValue)
+InsertResult_1410EA880 IntObjectMap_1410EA880::Emplace(const unsigned int& key, Owner_1410EA880& value)
 {
     if (!ppBuckets)
-        sub_0000000140097280(this, nBucketCount);
-    Allocator_1410EA880* pAllocator = (Allocator_1410EA880*)sub_0000000140BB4BD0();
-    AllocFn_1410EA880 pfnAlloc = pAllocator->pVtbl->pfnAlloc;
-    Node_1410EA880* pNode = (Node_1410EA880*)pfnAlloc(pAllocator, sizeof(Node_1410EA880), 0x10);
-    pNode->pNext = nullptr;
-    pNode->nKey = nKey;
-    pNode->tValue.pObject = tValue.pObject;
-    tValue.pObject = nullptr;
-    unsigned int nNodeKey = pNode->nKey;
-    UIntHashNode_14008B260** ppBucket = &ppBuckets[Hash_1410EA880(nNodeKey) & (nBucketCount - 1)];
-    UIntHashNode_14008B260** ppSlot = ppBucket;
-    for (UIntHashNode_14008B260* pFound = *ppSlot; pFound; pFound = *ppSlot)
+        sub_0000000140097280((UIntHashTable_14008B260*)this, nBucketCount);
+    auto allocator = sub_0000000140BB4BD0();
+    auto allocate = (*reinterpret_cast<VTable_1410EA880**>(allocator))->Allocate;
+    auto node = static_cast<Node_1410EA880*>(allocate(allocator, sizeof(Node_1410EA880), 16));
+    node->pNext = nullptr;
+    node->nKey = key;
+    node->tValue.p = value.Release();
+    const unsigned int& nodeKey = node->nKey;
+    auto bucket = &ppBuckets[Hash(nodeKey) & (nBucketCount - 1)];
+    auto link = FindLink(bucket, nodeKey);
+    if (auto existing = *link)
     {
-        if (nNodeKey == pFound->nKey)
-            break;
-        ppSlot = &pFound->pNext;
+        node->tValue.~Owner_1410EA880();
+        sub_0000000140BB4BD0()->Free(node);
+        return InsertResult_1410EA880(Iterator_1410EA880(existing, bucket, ppBuckets + nBucketCount), false);
     }
-    if (UIntHashNode_14008B260* pFound = *ppSlot)
-    {
-        sub_00000001410EA5B0((Value_1410EA7D0*)&pNode->tValue);
-        sub_0000000140BB4BD0()->Free(pNode);
-        return InsertResult_1410EA880(Iterator_1410EA880(pFound, ppBucket, ppBuckets + nBucketCount), false);
-    }
-    pNode->pNext = *ppSlot;
-    *ppSlot = pNode;
+
+    node->pNext = nullptr;
+    *link = node;
     ++nSize;
-    if (static_cast<float>(nSize) / static_cast<float>(nBucketCount) > fMaxLoadFactor)
+    if ((float)nSize / (float)nBucketCount > fMaxLoadFactor)
     {
-        sub_0000000140097280(this, nBucketCount * 2);
-        ppBucket = &ppBuckets[Hash_1410EA880(pNode->nKey) & (nBucketCount - 1)];
+        sub_0000000140097280((UIntHashTable_14008B260*)this, nBucketCount * 2);
+        bucket = &ppBuckets[Hash(node->nKey) & (nBucketCount - 1)];
     }
-    return InsertResult_1410EA880(Iterator_1410EA880(pNode, ppBucket, ppBuckets + nBucketCount), true);
+    return InsertResult_1410EA880(Iterator_1410EA880(node, bucket, ppBuckets + nBucketCount), true);
 }
