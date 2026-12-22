@@ -2005,6 +2005,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): neither of the 2 call sites sets rcx or rdx for the call, no tail calls or address-taken uses; the callee, and what it passes on, never reads them before writing them, and it does read r8 and r9; owner told the chat to go ahead"
+  },
+  "0x00000001405BAE20": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: all 4 call sites leave rcx unset. The body overwrites rcx before any read; its first call hands rcx on to 0x1405BC140, whose first argument is unused too (its home slot is overwritten before it is read)."
   }
  }
 }
