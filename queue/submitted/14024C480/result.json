@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014024C480",
+ "target": "sub_000000014024C480",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014024C480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a1082567da16418b616b08bf830163eabedc94f6f07ad2735a1d307d85ecdb5e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:34:20",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:33:04",
+   "released": "2026-12-17 10:42:02",
+   "reason": "304B move-array19 register bytes: self/end/destination roles; rawtag and actualAllocate table fixed other phases.9 scratches.",
+   "compiles": 9,
+   "distance": 19,
+   "last_problem": "Array::sub_000000014024C480: 19 byte(s) differ, first at +0x5: ours 57 48 83 ec 20 48 83 7a / original 56 48 83 ec 20 48 83 7a",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C71E0",
+ "target": "sub_00000001402C71E0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402C71E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "58ceecde9fdfa2792cf68f3764e7ab216dd1b6ceebfab4d35a5b8e37093bebb8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:34:21",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 22:51:21",
+   "released": "2026-12-16 22:54:37",
+   "reason": "283B35 operandbytes: self/count/end RDI/RSI/RBP vs nativeRSI/RBP/RDI; pointer cache+placementcopy correctownedbranch; std uninitialized_copy bulk240 rejected",
+   "compiles": 5,
+   "distance": 35,
+   "last_problem": "Array::sub_00000001402C71E0: ours is 240 bytes, the original is 283",
+   "best": true
+  }
+ ]
+}

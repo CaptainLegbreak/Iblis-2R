@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-16 22:54:37
-
-64B record array move helper, initialized empty destination. Owned source transfersdata/size/cap63 then clears source; nonowned source resets destsize, copies source range, allocates if count>destcap OR destowned, then sets size. Bitfield model299B vs283 produces extra highbit-preservation algebra. Raw signedtag explicit observed mask assignments283B42diff, mainly selfRDI/countRSI/endRBP versus native selfRSI/countRBP/endRDI. Real member+rvalue source interface inert. Caching transferredpointer before tagclear and placement-copy of uninitialized record storage fixes ownedbranch ordering,283B35diff. Genuine std::uninitialized_copy optimizes to bulkmemmove240B, rejected. Five grounded source families, no register steering. Best source283/35 retained.
