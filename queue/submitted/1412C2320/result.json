@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412C2320",
+ "target": "sub_00000001412C2320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_1412C2320, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z, Base_1412C2320::~Base_1412C2320"
+ ],
+ "functions_verified": [
+  "0x00000001412C2320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b4117cac43964b773bb71b9302eef524902ba7f4c15e1950f5442d4e1695ce36",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:48:38",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:48:43",
+   "released": "2026-12-19 21:50:56",
+   "reason": "vtable store scheduling vs register choice; see NOTES.md",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Message_1412C2320::~Message_1412C2320+0x1e: g_0000000141DEAF58 is marked 0x141deaf58 but the original uses 0x142b56c33"
+  }
+ ]
+}
