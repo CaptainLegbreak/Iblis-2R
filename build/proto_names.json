@@ -21978,7 +21978,7 @@
 },
 "0x00000001415116F0": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fpackage_cache_2ftelemetry_2dstandard_2dmessages_2dblizzard_2f1_2e0_2e1_2fsrc_2ftelemetry_context_2eproto"
+"name": "protobuf_AddDesc_telemetry_context_2eproto"
 },
 "0x0000000141511DB0": {
 "message": "Blizzard.Telemetry.Context.HostInfo",
@@ -22313,7 +22313,7 @@
 },
 "0x000000014151AE10": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fpackage_cache_2ftelemetry_2dstandard_2dmessages_2dblizzard_2f1_2e0_2e1_2fsrc_2fstandard_2fmetric_2fmetric_set_2eproto"
+"name": "protobuf_AddDesc_standard_2fmetric_2fmetric_set_2eproto"
 },
 "0x000000014151B160": {
 "message": "Blizzard.Telemetry.Standard.Metric.MetricSet.Metric",
@@ -22408,7 +22408,7 @@
 },
 "0x000000014151F740": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fpackage_cache_2ftelemetry_2dstandard_2dmessages_2dblizzard_2f1_2e0_2e1_2fsrc_2fstandard_2fprocess_2ffinish_2eproto"
+"name": "protobuf_AddDesc_standard_2fprocess_2ffinish_2eproto"
 },
 "0x000000014151F9F0": {
 "cls": "Blizzard::Telemetry::Standard::Process::Finish",
@@ -22429,7 +22429,7 @@
 },
 "0x0000000141521430": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fpackage_cache_2ftelemetry_2dstandard_2dmessages_2dblizzard_2f1_2e0_2e1_2fsrc_2fstandard_2fattribution_2fpurchase_2eproto"
+"name": "protobuf_AddDesc_standard_2fattribution_2fpurchase_2eproto"
 },
 "0x0000000141521740": {
 "cls": "Blizzard::Telemetry::Standard::Attribution::Purchase_PaymentInfo",
@@ -22503,7 +22503,7 @@
 },
 "0x0000000141526360": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fpackage_cache_2ftelemetry_2dstandard_2dmessages_2dblizzard_2f1_2e0_2e1_2fsrc_2fstandard_2fnetwork_2ftcp_quality_sample_2eproto"
+"name": "protobuf_AddDesc_standard_2fnetwork_2ftcp_quality_sample_2eproto"
 },
 "0x0000000141526690": {
 "cls": "Blizzard::Telemetry::Standard::Network::TcpQualitySample_Metric",
@@ -22561,7 +22561,7 @@
 },
 "0x00000001415285B0": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fpackage_cache_2ftelemetry_2dstandard_2dmessages_2dblizzard_2f1_2e0_2e1_2fsrc_2fstandard_2fnetwork_2fudp_quality_sample_2eproto"
+"name": "protobuf_AddDesc_standard_2fnetwork_2fudp_quality_sample_2eproto"
 },
 "0x0000000141528930": {
 "cls": "Blizzard::Telemetry::Standard::Network::UdpQualitySample_Metric",
@@ -22615,7 +22615,7 @@
 },
 "0x000000014152C090": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fpackage_cache_2ftelemetry_2dstandard_2dmessages_2dblizzard_2f1_2e0_2e1_2fsrc_2ftelemetry_envelope_2eproto"
+"name": "protobuf_AddDesc_telemetry_envelope_2eproto"
 },
 "0x000000014152C3D0": {
 "cls": "Blizzard::Telemetry::Envelope_FlowInfo",
@@ -22689,7 +22689,7 @@
 "adddesc": "0x00000001415116F0",
 "cls": "Blizzard::Telemetry::Context",
 "default_instance": "0x0000000141E112F8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_context.proto",
+"file": "telemetry_context.proto",
 "lite": true,
 "size": 168,
 "vtable": "0x0000000141820868"
@@ -22698,7 +22698,7 @@
 "adddesc": "0x00000001415116F0",
 "cls": "Blizzard::Telemetry::Context_HostInfo",
 "default_instance": "0x0000000141E11340",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_context.proto",
+"file": "telemetry_context.proto",
 "lite": true,
 "size": 144,
 "vtable": "0x0000000141820928"
@@ -22707,7 +22707,7 @@
 "adddesc": "0x00000001415116F0",
 "cls": "Blizzard::Telemetry::Context_LocationInfo",
 "default_instance": "0x0000000141E11338",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_context.proto",
+"file": "telemetry_context.proto",
 "lite": true,
 "size": 96,
 "vtable": "0x0000000141820808"
@@ -22716,7 +22716,7 @@
 "adddesc": "0x00000001415116F0",
 "cls": "Blizzard::Telemetry::Context_ProgramInfo",
 "default_instance": "0x0000000141E11300",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_context.proto",
+"file": "telemetry_context.proto",
 "lite": true,
 "size": 96,
 "vtable": "0x0000000141820988"
@@ -22725,7 +22725,7 @@
 "adddesc": "0x00000001415116F0",
 "cls": "Blizzard::Telemetry::Context_ProgramInfo_SdkInfo",
 "default_instance": "0x0000000141E11310",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_context.proto",
+"file": "telemetry_context.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x0000000141820628"
@@ -22734,7 +22734,7 @@
 "adddesc": "0x00000001415116F0",
 "cls": "Blizzard::Telemetry::Context_ProgramInfo_VersionInfo",
 "default_instance": "0x0000000141E11308",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_context.proto",
+"file": "telemetry_context.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x0000000141820748"
@@ -22743,7 +22743,7 @@
 "adddesc": "0x00000001415116F0",
 "cls": "Blizzard::Telemetry::Context_TraceInfo",
 "default_instance": "0x0000000141E11348",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_context.proto",
+"file": "telemetry_context.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x00000001418208C8"
@@ -22752,7 +22752,7 @@
 "adddesc": "0x00000001415116F0",
 "cls": "Blizzard::Telemetry::CrmContextExtensions",
 "default_instance": "0x0000000141E11320",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_context.proto",
+"file": "telemetry_context.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x00000001418207A8"
@@ -22761,7 +22761,7 @@
 "adddesc": "0x00000001415116F0",
 "cls": "Blizzard::Telemetry::CrmContextExtensions_CrmInfo",
 "default_instance": "0x0000000141E11318",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_context.proto",
+"file": "telemetry_context.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x00000001418206E8"
@@ -22770,7 +22770,7 @@
 "adddesc": "0x000000014152C090",
 "cls": "Blizzard::Telemetry::Envelope",
 "default_instance": "0x0000000141E113D8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_envelope.proto",
+"file": "telemetry_envelope.proto",
 "lite": true,
 "size": 96,
 "vtable": "0x0000000141821B70"
@@ -22779,7 +22779,7 @@
 "adddesc": "0x000000014152C090",
 "cls": "Blizzard::Telemetry::Envelope_FlowInfo",
 "default_instance": "0x0000000141E113D0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_envelope.proto",
+"file": "telemetry_envelope.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141821B10"
@@ -23580,7 +23580,7 @@
 "adddesc": "0x00000001415116F0",
 "cls": "Blizzard::Telemetry::IdentityContextExtensions",
 "default_instance": "0x0000000141E11330",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_context.proto",
+"file": "telemetry_context.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x00000001418209E8"
@@ -23589,7 +23589,7 @@
 "adddesc": "0x00000001415116F0",
 "cls": "Blizzard::Telemetry::IdentityContextExtensions_IdentityInfo",
 "default_instance": "0x0000000141E11328",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/telemetry_context.proto",
+"file": "telemetry_context.proto",
 "lite": true,
 "size": 112,
 "vtable": "0x0000000141820688"
@@ -23625,7 +23625,7 @@
 "adddesc": "0x0000000141521430",
 "cls": "Blizzard::Telemetry::Standard::Attribution::Purchase",
 "default_instance": "0x0000000141E11398",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/standard/attribution/purchase.proto",
+"file": "standard/attribution/purchase.proto",
 "lite": true,
 "size": 152,
 "vtable": "0x0000000141821378"
@@ -23634,7 +23634,7 @@
 "adddesc": "0x0000000141521430",
 "cls": "Blizzard::Telemetry::Standard::Attribution::Purchase_PaymentInfo",
 "default_instance": "0x0000000141E11390",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/standard/attribution/purchase.proto",
+"file": "standard/attribution/purchase.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x00000001418213D8"
@@ -23643,7 +23643,7 @@
 "adddesc": "0x000000014151AE10",
 "cls": "Blizzard::Telemetry::Standard::Metric::MetricSet",
 "default_instance": "0x0000000141E11358",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/standard/metric/metric_set.proto",
+"file": "standard/metric/metric_set.proto",
 "lite": true,
 "size": 120,
 "vtable": "0x0000000141820CA0"
@@ -23652,7 +23652,7 @@
 "adddesc": "0x000000014151AE10",
 "cls": "Blizzard::Telemetry::Standard::Metric::MetricSet_Metric",
 "default_instance": "0x0000000141E11368",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/standard/metric/metric_set.proto",
+"file": "standard/metric/metric_set.proto",
 "lite": true,
 "size": 112,
 "vtable": "0x0000000141820D00"
@@ -23661,7 +23661,7 @@
 "adddesc": "0x000000014151AE10",
 "cls": "Blizzard::Telemetry::Standard::Metric::MetricSet_Tag",
 "default_instance": "0x0000000141E11360",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/standard/metric/metric_set.proto",
+"file": "standard/metric/metric_set.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141820D60"
@@ -23670,7 +23670,7 @@
 "adddesc": "0x0000000141526360",
 "cls": "Blizzard::Telemetry::Standard::Network::TcpQualitySample",
 "default_instance": "0x0000000141E113A8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/standard/network/tcp_quality_sample.proto",
+"file": "standard/network/tcp_quality_sample.proto",
 "lite": true,
 "size": 136,
 "vtable": "0x0000000141821668"
@@ -23679,7 +23679,7 @@
 "adddesc": "0x0000000141526360",
 "cls": "Blizzard::Telemetry::Standard::Network::TcpQualitySample_Metric",
 "default_instance": "0x0000000141E113B0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/standard/network/tcp_quality_sample.proto",
+"file": "standard/network/tcp_quality_sample.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x00000001418216C8"
@@ -23688,7 +23688,7 @@
 "adddesc": "0x00000001415285B0",
 "cls": "Blizzard::Telemetry::Standard::Network::UdpQualitySample",
 "default_instance": "0x0000000141E113C0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/standard/network/udp_quality_sample.proto",
+"file": "standard/network/udp_quality_sample.proto",
 "lite": true,
 "size": 184,
 "vtable": "0x00000001418218A8"
@@ -23697,7 +23697,7 @@
 "adddesc": "0x00000001415285B0",
 "cls": "Blizzard::Telemetry::Standard::Network::UdpQualitySample_Metric",
 "default_instance": "0x0000000141E113B8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/standard/network/udp_quality_sample.proto",
+"file": "standard/network/udp_quality_sample.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141821848"
@@ -23706,7 +23706,7 @@
 "adddesc": "0x000000014151F740",
 "cls": "Blizzard::Telemetry::Standard::Process::Finish",
 "default_instance": "0x0000000141E11380",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/package_cache/telemetry-standard-messages-blizzard/1.0.1/src/standard/process/finish.proto",
+"file": "standard/process/finish.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x00000001418210E0"
