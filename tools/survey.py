@@ -64,6 +64,24 @@ LIBS = [  # (marker in the path, library name)
 FILL_GAP = 48       # at most this many functions between two of the same file to fill the run between them
 
 
+def proto_function_names():
+    """va -> names.csv fields of every function the generated protobuf sources name."""
+    p = os.path.join(ROOT, 'build', 'proto_names.json')
+    if not os.path.exists(p):
+        return {}
+    d = json.load(open(p))
+    out = {}
+    for va, e in d['functions'].items():
+        m = d['messages'].get(e.get('message') or '')
+        name = e.get('name') or (e['cls'] + "::`scalar deleting destructor'" if e.get('cls') else None)
+        if name:
+            row = dict(name=name, source='blizzard', evidence='generated-source')
+            if m and m.get('file', '').endswith('.proto'):
+                row['note'] = 'Source/Proto/%s.pb.cc' % m['file'][:-6]
+            out[va_key(va)] = row
+    return out
+
+
 def roots(img):
     img.unwind(0)
     P, S = img._pdata, img._pstarts
@@ -381,6 +399,8 @@ def main():
         for q in json.load(open(bp))['pairs']:
             if q['confidence'] in ('exact', 'high'):
                 b93847[q['va']] = q
+    # Blizzard's own names, from the generated protobuf sources (Source/Proto/README.md, build/proto_names.json)
+    generated = proto_function_names()
     rows, table, units = [], [], collections.defaultdict(list)
     for s, n, nchain in fns:
         va = va_key(s + BASE)
@@ -399,6 +419,8 @@ def main():
             o = dict(name=q['name'], source=q.get('name_source') or 'inferred',
                      evidence='d2r93847-' + q['method'].replace(' ', '-'), module=q.get('module', ''),
                      file=q.get('file', ''), note=keep or 'D2R 93847 %s' % q['va93847'])
+        if va in generated and va not in curated and o.get('source') != 'library':
+            o = dict(o, **generated[va])
         if va in b93847 and not o.get('file') and b93847[va].get('file'):
             o = dict(o, file=b93847[va]['file'], module=o.get('module') or b93847[va].get('module', ''))
         name = o.get('name') or 'sub_' + va[2:]

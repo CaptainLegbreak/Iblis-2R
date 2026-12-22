@@ -86,6 +86,10 @@ inline BOOL GetMessage(
 
 #include "D2R/BlzString.h"   // D2R: the string type protobuf was built with (end of file)
 
+struct _RTL_CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(struct _RTL_CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(struct _RTL_CRITICAL_SECTION* lpCriticalSection);
+
 namespace std {}
 
 namespace google {
@@ -119,7 +123,7 @@ namespace internal {
 
 // The current version, represented as a single integer to make comparison
 // easier:  major * 10^6 + minor * 10^3 + micro
-#define GOOGLE_PROTOBUF_VERSION 2006001
+#define GOOGLE_PROTOBUF_VERSION 2006000
 
 // The minimum library version which works with the current version of the
 // headers.
@@ -650,6 +654,7 @@ namespace internal {
 
 class LogFinisher;
 
+#ifndef IBLIS_GENERATED
 class LIBPROTOBUF_EXPORT LogMessage {
  public:
   LogMessage(LogLevel level, const char* filename, int line);
@@ -680,6 +685,41 @@ class LIBPROTOBUF_EXPORT LogFinisher {
  public:
   void operator=(LogMessage& other);
 };
+
+#else   // common.cc's bodies, which LTCG inlined into every GOOGLE_CHECK of a generated file
+class LIBPROTOBUF_EXPORT LogMessage {
+ public:
+  LogMessage(LogLevel level, const char* filename, int line)
+    : level_(level), filename_(filename), line_(line) {}
+  ~LogMessage() {}
+
+  LogMessage& operator<<(const ::String_140035890& value);
+  inline LogMessage& operator<<(const char* value) { message_.append(value, strlen(value)); return *this; }
+  LogMessage& operator<<(char value);
+  LogMessage& operator<<(int value);
+  LogMessage& operator<<(uint value);
+  LogMessage& operator<<(long value);
+  LogMessage& operator<<(unsigned long value);
+  LogMessage& operator<<(double value);
+
+ private:
+  friend class LogFinisher;
+  void Finish();
+
+  LogLevel level_;
+  const char* filename_;
+  int line_;
+  ::String_140035890 message_;
+};
+
+// Used to make the entire "LOG(BLAH) << etc." expression have a void return
+// type and print a newline after each message.
+class LIBPROTOBUF_EXPORT LogFinisher {
+ public:
+  inline void operator=(LogMessage& other) { other.Finish(); }
+};
+
+#endif
 
 }  // namespace internal
 
@@ -1102,6 +1142,7 @@ namespace internal {
 // A Mutex is a non-reentrant (aka non-recursive) mutex.  At most one thread T
 // may hold a mutex at a given time.  If T attempts to Lock() the same Mutex
 // while holding it, T will deadlock.
+#ifndef IBLIS_GENERATED
 class LIBPROTOBUF_EXPORT Mutex {
  public:
   // Create a Mutex that is not held by anybody.
@@ -1127,6 +1168,33 @@ class LIBPROTOBUF_EXPORT Mutex {
   GOOGLE_DISALLOW_EVIL_CONSTRUCTORS(Mutex);
 };
 
+#else
+class LIBPROTOBUF_EXPORT Mutex {
+ public:
+  // Create a Mutex that is not held by anybody.
+  Mutex();
+
+  // Destructor
+  ~Mutex();
+
+  // Block if necessary until this Mutex is free, then acquire it exclusively.
+  void Lock() { EnterCriticalSection(mInternal); }
+
+  // Release this Mutex.  Caller must hold it exclusively.
+  void Unlock() { LeaveCriticalSection(mInternal); }
+
+  // Crash if this Mutex is not held exclusively by this thread.
+  // May fail to crash when it should; will never crash when it should not.
+  void AssertHeld();
+
+ private:
+  ::_RTL_CRITICAL_SECTION* mInternal;
+
+  GOOGLE_DISALLOW_EVIL_CONSTRUCTORS(Mutex);
+};
+
+#endif
+
 // MutexLock(mu) acquires mu when constructed and releases it when destroyed.
 class LIBPROTOBUF_EXPORT MutexLock {
  public:
@@ -1151,6 +1219,33 @@ class LIBPROTOBUF_EXPORT MutexLockMaybe {
   Mutex *const mu_;
   GOOGLE_DISALLOW_EVIL_CONSTRUCTORS(MutexLockMaybe);
 };
+
+#ifdef IBLIS_GENERATED
+// log_handler_, the silencer's count and the mutex of common.cc
+typedef void LogHandlerInternal(LogLevel level, const char* filename, int line, const ::String_140035890& message);
+extern LogHandlerInternal* log_handler_;   // 0x0000000141D0CF58
+extern int log_silencer_count_;   // 0x0000000141DEAF70
+extern Mutex* log_silencer_count_mutex_;   // 0x0000000141F25B98
+void InitLogSilencerCountOnce();   // 0x0000000140A6BF50
+
+inline void LogMessage::Finish() {
+  bool suppress = false;
+
+  if (level_ != LOGLEVEL_FATAL) {
+    InitLogSilencerCountOnce();
+    MutexLock lock(log_silencer_count_mutex_);
+    suppress = log_silencer_count_ > 0;
+  }
+
+  if (!suppress) {
+    log_handler_(level_, filename_, line_, message_);
+  }
+
+  if (level_ == LOGLEVEL_FATAL) {
+    abort();
+  }
+}
+#endif  // IBLIS_GENERATED
 
 }  // namespace internal
 
@@ -1218,7 +1313,7 @@ class FatalException : public std::exception {
  private:
   const char* filename_;
   const int line_;
-  const std::string message_;
+  const ::String_140035890 message_;
 };
 #endif
 

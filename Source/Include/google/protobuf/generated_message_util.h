@@ -44,6 +44,16 @@
 #include "google/protobuf/stubs/once.h"
 
 #include "google/protobuf/stubs/common.h"
+#ifdef IBLIS_CONST
+#define IBLIS_DEFAULT(T) extern T* const
+#else
+#define IBLIS_DEFAULT(T) static T*
+#endif
+#ifdef IBLIS_LOCAL
+#define IBLIS_EMPTY_STRING static
+#else
+#define IBLIS_EMPTY_STRING extern
+#endif
 namespace google {
 
 namespace protobuf {
@@ -71,10 +81,16 @@ LIBPROTOBUF_EXPORT double NaN();
 
 // Default empty string object. Don't use the pointer directly. Instead, call
 // GetEmptyString() to get the reference.
-LIBPROTOBUF_EXPORT extern const string* empty_string_;   // 0x0000000141DEAF58
+IBLIS_EMPTY_STRING const string* empty_string_;   // 0x0000000141DEAF58
 LIBPROTOBUF_EXPORT extern ProtobufOnceType empty_string_once_init_;
 LIBPROTOBUF_EXPORT void InitEmptyString();
 
+
+// Blizzard's build: a new string from the game's allocator, null if that fails
+inline string* NewString() {
+  void* memory = GetAllocator()->Allocate(sizeof(string), 16);
+  return memory == NULL ? NULL : new (memory) string;
+}
 
 LIBPROTOBUF_EXPORT inline const string& GetEmptyStringAlreadyInited() {
   assert(empty_string_ != NULL);

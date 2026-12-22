@@ -49,6 +49,15 @@
 #include "google/protobuf/io/coded_stream.h"
 
 
+#ifndef IBLIS_MSG_READ
+#define IBLIS_MSG_READ inline
+#endif
+#ifndef IBLIS_MSG_SIZE
+#define IBLIS_MSG_SIZE inline
+#endif
+#ifndef IBLIS_MSG_TOARRAY
+#define IBLIS_MSG_TOARRAY inline
+#endif
 namespace google {
 namespace protobuf {
 namespace internal {
@@ -479,7 +488,7 @@ inline bool WireFormatLite::ReadGroupNoVirtual(
   return true;
 }
 template<typename MessageType_WorkAroundCppLookupDefect>
-inline bool WireFormatLite::ReadMessageNoVirtual(
+IBLIS_MSG_READ bool WireFormatLite::ReadMessageNoVirtual(
     io::CodedInputStream* input, MessageType_WorkAroundCppLookupDefect* value) {
   uint32 length;
   if (!input->ReadVarint32(&length)) return false;
@@ -784,7 +793,7 @@ inline uint8* WireFormatLite::WriteGroupNoVirtualToArray(
   return WriteTagToArray(field_number, WIRETYPE_END_GROUP, target);
 }
 template<typename MessageType_WorkAroundCppLookupDefect>
-inline uint8* WireFormatLite::WriteMessageNoVirtualToArray(
+IBLIS_MSG_TOARRAY uint8* WireFormatLite::WriteMessageNoVirtualToArray(
     int field_number, const MessageType_WorkAroundCppLookupDefect& value,
     uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
@@ -843,7 +852,7 @@ inline int WireFormatLite::GroupSizeNoVirtual(
   return value.MessageType_WorkAroundCppLookupDefect::ByteSize();
 }
 template<typename MessageType_WorkAroundCppLookupDefect>
-inline int WireFormatLite::MessageSizeNoVirtual(
+IBLIS_MSG_SIZE int WireFormatLite::MessageSizeNoVirtual(
     const MessageType_WorkAroundCppLookupDefect& value) {
   return LengthDelimitedSize(
       value.MessageType_WorkAroundCppLookupDefect::ByteSize());

@@ -1,0 +1,88 @@
+--- a/src/google/protobuf/compiler/cpp/cpp_string_field.cc	2014-08-25 12:52:38.000000000 -0700
++++ b/src/google/protobuf/compiler/cpp/cpp_string_field.cc	2026-12-22 00:52:48.145756825 -0800
+@@ -279,23 +279,13 @@
+   if (HasUtf8Verification(descriptor_->file()) &&
+       descriptor_->type() == FieldDescriptor::TYPE_STRING) {
+     printer->Print(variables_,
+-      "::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(\n"
+-      "  this->$name$().data(), this->$name$().length(),\n"
+-      "  ::google::protobuf::internal::WireFormat::PARSE,\n"
+-      "  \"$name$\");\n");
++      "DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(\n"
++      "  this->$name$(), ::google::protobuf::internal::WireFormat::PARSE, \"$name$\"));\n");
+   }
+ }
+ 
+ void StringFieldGenerator::
+ GenerateSerializeWithCachedSizes(io::Printer* printer) const {
+-  if (HasUtf8Verification(descriptor_->file()) &&
+-      descriptor_->type() == FieldDescriptor::TYPE_STRING) {
+-    printer->Print(variables_,
+-      "::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(\n"
+-      "  this->$name$().data(), this->$name$().length(),\n"
+-      "  ::google::protobuf::internal::WireFormat::SERIALIZE,\n"
+-      "  \"$name$\");\n");
+-  }
+   printer->Print(variables_,
+     "::google::protobuf::internal::WireFormatLite::Write$declared_type$MaybeAliased(\n"
+     "  $number$, this->$name$(), output);\n");
+@@ -303,14 +293,6 @@
+ 
+ void StringFieldGenerator::
+ GenerateSerializeWithCachedSizesToArray(io::Printer* printer) const {
+-  if (HasUtf8Verification(descriptor_->file()) &&
+-      descriptor_->type() == FieldDescriptor::TYPE_STRING) {
+-    printer->Print(variables_,
+-      "::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(\n"
+-      "  this->$name$().data(), this->$name$().length(),\n"
+-      "  ::google::protobuf::internal::WireFormat::SERIALIZE,\n"
+-      "  \"$name$\");\n");
+-  }
+   printer->Print(variables_,
+     "target =\n"
+     "  ::google::protobuf::internal::WireFormatLite::Write$declared_type$ToArray(\n"
+@@ -582,11 +564,9 @@
+   if (HasUtf8Verification(descriptor_->file()) &&
+       descriptor_->type() == FieldDescriptor::TYPE_STRING) {
+     printer->Print(variables_,
+-      "::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(\n"
+-      "  this->$name$(this->$name$_size() - 1).data(),\n"
+-      "  this->$name$(this->$name$_size() - 1).length(),\n"
+-      "  ::google::protobuf::internal::WireFormat::PARSE,\n"
+-      "  \"$name$\");\n");
++      "DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(\n"
++      "  this->$name$(this->$name$_size() - 1),\n"
++      "  ::google::protobuf::internal::WireFormat::PARSE, \"$name$\"));\n");
+   }
+ }
+ 
+@@ -594,14 +574,6 @@
+ GenerateSerializeWithCachedSizes(io::Printer* printer) const {
+   printer->Print(variables_,
+     "for (int i = 0; i < this->$name$_size(); i++) {\n");
+-  if (HasUtf8Verification(descriptor_->file()) &&
+-      descriptor_->type() == FieldDescriptor::TYPE_STRING) {
+-    printer->Print(variables_,
+-      "::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(\n"
+-      "  this->$name$(i).data(), this->$name$(i).length(),\n"
+-      "  ::google::protobuf::internal::WireFormat::SERIALIZE,\n"
+-      "  \"$name$\");\n");
+-  }
+   printer->Print(variables_,
+     "  ::google::protobuf::internal::WireFormatLite::Write$declared_type$(\n"
+     "    $number$, this->$name$(i), output);\n"
+@@ -612,14 +584,6 @@
+ GenerateSerializeWithCachedSizesToArray(io::Printer* printer) const {
+   printer->Print(variables_,
+     "for (int i = 0; i < this->$name$_size(); i++) {\n");
+-  if (HasUtf8Verification(descriptor_->file()) &&
+-      descriptor_->type() == FieldDescriptor::TYPE_STRING) {
+-    printer->Print(variables_,
+-      "  ::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(\n"
+-      "    this->$name$(i).data(), this->$name$(i).length(),\n"
+-      "    ::google::protobuf::internal::WireFormat::SERIALIZE,\n"
+-      "    \"$name$\");\n");
+-  }
+   printer->Print(variables_,
+     "  target = ::google::protobuf::internal::WireFormatLite::\n"
+     "    Write$declared_type$ToArray($number$, this->$name$(i), target);\n"

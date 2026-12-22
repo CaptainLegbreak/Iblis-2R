@@ -2333,6 +2333,24 @@ one expression does not. (0x1410C1AD0 and seven siblings.)
 - **SSE operand order that no rewording changes** (0x140F326B0): the compiler treats all plain expressions alike, but reference parameters and struct
   members differ. Write the helpers as inline functions that take `const __m128&` and fill a `struct { __m128 x, y, z; }`, and name the first estimate of a
   reciprocal through a reference, `const __m128& vEstimate = vFirst;`. Repeating `_mm_load_ps(p)` in each subtraction gives memory operands.
+
+## Protobuf: the original source is in the tree (2026-12-22)
+
+Source/Proto has Blizzard's generated `.pb.h` and `.pb.cc` files (its README has the proof and how to use them). Source text
+is settled there; what differs from one function to the next is only what link-time code generation inlined:
+
+- **Message helpers per type.** `MessageSizeNoVirtual`, `WriteMessageNoVirtualToArray` and `ReadMessageNoVirtual` are out of
+  line for some message types and inlined for others. `x.ltcg.h` declares the ones with an address; the rest inline.
+- **`mutable_x()` accessors** with an address in the `.pb.h` are calls; the others inline.
+- **Constructors and destructors**: `SharedCtor`/`SharedDtor` inlined or not, the destructor out of line or folded into the
+  deleting one (`IBLIS_CTOR`, `IBLIS_DTOR`, `IBLIS_SHCTOR`, `IBLIS_SHDTOR`).
+- **`default_instance_` and `empty_string_`** are read before stores through other pointers because the whole program
+  showed nobody else writes them: declare them file-local (`static X* X_default_instance_;   // 0x...`).
+- Still open: a `ByteSize` that reads `default_instance_` once for several fields, `RepeatedPtrField<T>::Clear` out of line,
+  and calls to a sub-message's `Clear` that retail inlined.
+- **Two overloads can each carry a marker** when both are declared in their class (`MergeFrom(const Message&)` and
+  `MergeFrom(const X&)`): match.py picks by the first parameter's type.
+
 - **`Clear()` of a lite message**: `ProtoString* pEmpty = <file-local empty string>` read once at the top; where a sub-message's Clear is called first,
   compare with the global each time instead (0x14152CD50). `HasBit` returns `(unsigned char)(nBits >> n) & 1`. All open ones are done (0x1415223D0,
   0x1413CBB10, 0x141524520 and four more, first compile).

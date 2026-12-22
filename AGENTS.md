@@ -54,6 +54,9 @@ Do it, and run grind again. It claims the next batch when you hold nothing.
    `python tools/codex_convert.py <VA>` converts it and tries it (`work/<VA>/codex_draft.cpp`). It writes a draft and
    nothing else; you still read it, copy it to `candidate.cpp`, match and submit it. Otherwise look the function up in
    D2MOO (github.com/ThePhrozenKeep/D2MOO, MIT) for names and shapes.
+   **A protobuf message's function** (`build/proto_names.json` names 5,494): Blizzard's own generated source is in
+   Source/Proto. `python tools/protogen.py <VA>` cuts the function out and tries the variants link-time inlining gives;
+   work from that text, not from a stand-in class.
 4. Write `work/<VA>/candidate.cpp`.
 5. `python tools/match.py <VA> --dry` checks markers and forbidden constructs without compiling.
 6. `python tools/match.py <VA> --scratch` compiles and compares without logging an attempt. Read the status and the

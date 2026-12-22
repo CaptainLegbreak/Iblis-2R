@@ -380,6 +380,31 @@ LIBRARY_TYPES = {
 }
 
 
+_BLIZZARD = None
+
+
+def blizzard_names():
+    """address -> the names Blizzard's own generated sources give it (build/proto_names.json: messages, functions and the
+    files' own variables). They outrank what verified units guessed: a declaration by one of them is right as it is."""
+    global _BLIZZARD
+    if _BLIZZARD is None:
+        _BLIZZARD = collections.defaultdict(set)
+        try:
+            d = json.load(open(os.path.join(ROOT, 'build', 'proto_names.json')))
+        except (OSError, ValueError):
+            return _BLIZZARD
+        for va, e in d.get('functions', {}).items():
+            if e.get('name'):
+                _BLIZZARD[va_key(va)].add(e['name'].split('::')[-1])
+        for m in d.get('messages', {}).values():
+            if m.get('default_instance'):
+                _BLIZZARD[va_key(m['default_instance'])] |= {'default_instance_', m['cls'].split('::')[-1] + '_default_instance_'}
+        for names in d.get('file_symbols', {}).values():
+            for n, va in names.items():
+                _BLIZZARD[va_key(va)].add(n)
+    return _BLIZZARD
+
+
 def check(src_path, target_va=None, reg=None, probed=None):
     """Problems (strings) that keep a candidate from joining the verified tree. probed: headers.probe() output."""
     reg = reg or registry()
@@ -401,7 +426,7 @@ def check(src_path, target_va=None, reg=None, probed=None):
                 problems.append('%s: %s is already the name of %s; a second definition by that name would not link'
                                 % (where, name, ', '.join(sorted(other))))
             continue
-        if va in defined_here:
+        if va in defined_here or name.split('::')[-1] in blizzard_names().get(va, ()):
             continue
         want = e['name'] if e else (csv_name if csv_name and not placeholder(csv_name) and IDENT_NAME.match(csv_name) else None)
         local_ctor = x['member'] and x['proto'].startswith('(')      # a constructor is named by its own class

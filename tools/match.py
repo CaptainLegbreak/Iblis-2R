@@ -66,6 +66,9 @@ class Comparer:
         for spec in (full, full and re.sub(r'<.*>', '<*>', full), mangled_spec(raw)):
             if spec and 'QUAL:spec:' + spec in self.refs:
                 return self.refs['QUAL:spec:' + spec]   # an explicit specialization: exactly this one
+        over = overload_marker(raw, base)
+        if over is not None:
+            return over                          # one of several overloads marked in the class: exactly this one
         if 'QUAL:' + base in self.refs:
             return self.refs['QUAL:' + base]     # a member marked inside its class: exactly this one
         for table in (self.defs, self.refs):

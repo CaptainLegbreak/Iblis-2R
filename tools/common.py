@@ -415,6 +415,8 @@ def _ident(decl):
 
 
 INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"')
+# where a unit's own #include "..." is looked up: the shared headers, then protoc's (Source/Proto/README.md)
+INCLUDE_DIRS = [os.path.join(ROOT, 'Source', 'Include'), os.path.join(ROOT, 'Source', 'Proto')]
 
 
 MARK_INSTANCE = re.compile(r'^\s*//\s*(0x[0-9A-Fa-f]{16})\s+instance:(.+?)\s*$')
@@ -431,6 +433,7 @@ def specialization(line, qualified=False):
         return None
     a = re.sub(r'\s+', ' ', m.group(2).strip())
     a = re.sub(r'\b(struct|class|enum) ', '', a)
+    a = re.sub(r'(?<![\w:])::(?=\w)', '', a)          # '::bgs::protocol::Identity' is spelled 'bgs::protocol::Identity'
     a = re.sub(r'\s*([*&])\s*', r'\1', a)
     a = re.sub(r'^((?:unsigned )?\w+) const\b', r'const \1', a)
     owner = re.search(r'(\w+)::$', line[:m.start()]) if qualified else None
@@ -452,9 +455,10 @@ def _mangled_type(s):
     if m:
         r = _mangled_type(s[m.end():])
         return r and (('const ' if m.group(2) == 'B' else '') + r[0] + {'PE': '*', 'QE': '*const', 'AE': '&', '$$QE': '&&'}[m.group(1)], r[1])
-    m = re.match(r'(?:[TUV]|W4)(\w+)@@', s)
+    m = re.match(r'(?:[TUV]|W4)((?:[A-Za-z_]\w*@)+)@', s)
     if m:
-        return m.group(1), s[m.end():]
+        # 'VIdentity@v1@account@protocol@bgs@@': innermost first
+        return '::'.join(reversed(m.group(1)[:-1].split('@'))), s[m.end():]
     for n in (2, 1):
         if s[:n] in _MANGLED_BASIC:
             return _MANGLED_BASIC[s[:n]], s[n:]
@@ -476,6 +480,35 @@ def mangled_spec(raw, qualified=False):
     if r and r[1].startswith('@'):
         return '%s<%s>::%s' % (m.group(2), r[0], m.group(1))
     return None
+
+
+# markers() fills this: 'ns::Class::Member' -> {first parameter's type name: address} for members marked in their class,
+# so two marked overloads (a message's MergeFrom(const Message&) and MergeFrom(const Itself&)) keep their own markers
+OVERLOADS = {}
+
+
+def first_parameter(decl):
+    """The name of the type of a declaration's first parameter, without its scope ('' when there is none)."""
+    m = re.search(r'\(([^,)]*)', decl)
+    words = [w for w in re.findall(r'[A-Za-z_]\w*', m.group(1) if m else '') if w not in ('const', 'struct', 'class', 'void')]
+    if not words:
+        return ''
+    scoped = re.search(r'((?:\w+\s*::\s*)+)(\w+)', m.group(1))
+    return scoped.group(2) if scoped else words[0]
+
+
+def overload_marker(raw, base):
+    """The marker of the overload a decorated member name is, when its class marks more than one; else None."""
+    marked = OVERLOADS.get(base, {})
+    if len(marked) < 2 or '@@' not in raw:
+        return None
+    # a constructor's or a void member's parameters; other returns are left to the class's one marker
+    m = re.match(r'[A-Z]E[AB][A-Z](?:X|@)(?:XZ$|[AP]E[AB][UV](?:(\d)|(\w+)@))', raw.split('@@', 1)[1])
+    if not m:
+        return None
+    if m.group(1):
+        return marked.get(base.split('::')[-2])      # a digit refers back to a name already spelled: the class itself
+    return marked.get(m.group(2) or '')
 
 
 # markers() fills this with the address markers it could not tie to a declaration (match.py reports them)
@@ -505,6 +538,7 @@ def markers(src_path, _seen=None):
     ('basic_vtable<*>': of every instance that has no marker of its own)."""
     if _seen is None:
         del MARKER_WARNINGS[:]
+        OVERLOADS.clear()
     _seen = _seen if _seen is not None else set()
     _seen.add(os.path.abspath(src_path))
     lines = open(src_path, errors='replace').read().splitlines()
@@ -513,14 +547,17 @@ def markers(src_path, _seen=None):
         m = INCLUDE.match(line)
         if not m:
             continue
-        for d in (os.path.dirname(os.path.abspath(src_path)), os.path.join(ROOT, 'Source', 'Include')):
+        for d in [os.path.dirname(os.path.abspath(src_path))] + INCLUDE_DIRS:
             h = os.path.join(d, m.group(1))
             if os.path.exists(h) and os.path.abspath(h) not in _seen:
                 hd, hr = markers(h, _seen)
                 refs.update(hr)
                 refs.update(hd)   # a definition in a header is a reference from this file's point of view
                 break
+    scopes = None
     for i, line in enumerate(lines):
+        if '0x' not in line:
+            continue
         m = MARK_THUNK.match(line)
         if m:
             defs['thunk:%s:%s' % (m.group(2), m.group(3))] = int(m.group(1), 16)
@@ -551,8 +588,11 @@ def markers(src_path, _seen=None):
                 if spec:
                     # also under its argument, so two explicit specializations of one template keep their own markers
                     refs['QUAL:spec:' + spec] = refs['QUAL:spec:' + specialization(decl, True)] = int(m.group(1), 16)
-                scope = _scope_at(lines, i)
+                if scopes is None:
+                    scopes = _scopes(lines)
+                scope = scopes[i]
                 if scope and '::' not in name:
+                    OVERLOADS.setdefault(scope + '::' + name, {})[first_parameter(decl)] = int(m.group(1), 16)
                     # also under its full name, so two classes' members of one name keep their own markers
                     refs['QUAL:' + scope + '::' + name] = int(m.group(1), 16)
     return defs, refs
@@ -561,10 +601,12 @@ def markers(src_path, _seen=None):
 SCOPE_OPEN = re.compile(r'^\s*(?:namespace\s+(\w+)|(?:class|struct)\s+(?:__declspec\([^)]*\)\s+)?(\w+)\b[^;]*)\s*\{?\s*$')
 
 
-def _scope_at(lines, i):
-    """The namespaces and classes enclosing line i ('google::protobuf::MessageLite'), from the braces before it."""
-    stack, pending = [], None
-    for line in lines[:i]:
+def _scopes(lines):
+    """For each line, the namespaces and classes enclosing it ('google::protobuf::MessageLite'), from the braces before
+    it. One pass: a generated header has hundreds of markers in thousands of lines."""
+    out, stack, pending = [], [], None
+    for line in lines:
+        out.append('::'.join(x for x in stack if x))
         code = line.split('//')[0]
         m = SCOPE_OPEN.match(code)
         if m:
@@ -577,7 +619,7 @@ def _scope_at(lines, i):
                 stack.pop()
         if ';' in code and '{' not in code:
             pending = None
-    return '::'.join(x for x in stack if x)
+    return out
 
 
 # ---------------------------------------------------------------- compiling
@@ -749,10 +791,9 @@ def run_cl(srcs, out, extra):
     wine = s.get('runner') == 'wine'
     # under wine, cl reads '/home/...' as a switch: pass absolute paths through wine's Z: drive
     p = (lambda x: 'Z:' + os.path.abspath(x).replace('/', '\\')) if wine else os.path.abspath
-    inc = os.path.join(ROOT, 'Source', 'Include')
     srcdir = os.path.dirname(os.path.abspath(srcs[0]))
     fo = p(out) + (('\\' if wine else os.sep) if os.path.isdir(out) else '')
-    args = flags() + list(extra) + ['/I' + p(inc), '/Fo' + fo] + [p(x) for x in srcs]
+    args = flags() + list(extra) + ['/I' + p(d) for d in INCLUDE_DIRS] + ['/Fo' + fo] + [p(x) for x in srcs]
     if wine:
         env = {'HOME': os.path.expanduser('~'), 'PATH': '/usr/bin:/bin', 'WINEDEBUG': '-all',
                'WINEPREFIX': s.get('wineprefix', os.path.expanduser('~/.wine'))}

@@ -2,7 +2,10 @@
 // with the top bit set while the text is in the string's own 16-byte buffer, then that buffer. Blizzard built
 // protobuf with it in place of std::string (Source/Include/google/protobuf/stubs/common.h).
 #pragma once
+#include <string.h>
 #include "D2R/Allocator.h"
+
+IAllocator* D2_GetAllocator();   // 0x0000000140BB4BD0
 
 struct String_140035890
 {
@@ -21,9 +24,19 @@ struct String_140035890
     bool empty() const { return nSize == 0; }
 
     // used by protobuf's inline code; their bodies are Blizzard's string library, not reproduced yet
+#ifdef IBLIS_GENERATED
+    void clear() { pData[0] = 0; nSize = 0; }
+#else
     void clear();
+#endif
     void resize(unsigned long long nSize);
-    String_140035890& assign(const char* pText, unsigned long long nLength);
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+    String_140035890& assign(const char* pText) { return assign(pText, strlen(pText)); }
+    String_140035890& assign(const String_140035890& t) { return *this = t; }
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+    String_140035890(const char* pText) { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000Full; *pData = 0; assign(pText, strlen(pText)); }
+    String_140035890(const char* pText, unsigned long long nLength) { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000Full; *pData = 0; assign(pText, nLength); }
+    ~String_140035890() { if ((long long)nCapacity >= 0) { char* pText = pData; D2_GetAllocator()->Free(pText); } }
     String_140035890& operator=(const String_140035890& tOther);
     void swap(String_140035890& tOther);
 };
