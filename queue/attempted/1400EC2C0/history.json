@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 07:24:46Z",
+  "released": "2026-12-22 07:32:07Z",
+  "reason": "needs a reviewed drop for 0x1400EC670 arg 0 (proved file only) and the size branches are still off; see NOTES.md",
+  "compiles": 2,
+  "distance": 1026,
+  "last_problem": "sub_00000001400EC2C0: ours is 284 bytes, the original is 258",
+  "best": true
+ }
+]
