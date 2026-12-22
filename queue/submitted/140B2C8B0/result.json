@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B2C8B0",
+ "target": "sub_0000000140B2C8B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TryAcquire"
+ ],
+ "functions_verified": [
+  "0x0000000140B2C8B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rsi home +0x10 -> +0x18; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "e94d1078b752a22afae73cee9a3b9f566d3b53fa115ca0a2487c5cffce378c63",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:52:34",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 12:20:27",
+   "released": "2026-12-13 12:55:59",
+   "reason": "spin loop rotated in our build plus the home-slot pattern (120 vs 116)",
+   "compiles": 4,
+   "distance": 1004,
+   "last_problem": "sub_0000000140B2C8B0: ours is 120 bytes, the original is 116",
+   "best": true
+  },
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:39:32Z",
+   "released": "2026-12-21 03:43:49Z",
+   "reason": "spin loop rotation; see NOTES",
+   "compiles": 5,
+   "distance": 1004,
+   "last_problem": "sub_0000000140B2C8B0: ours is 120 bytes, the original is 116"
+  }
+ ]
+}

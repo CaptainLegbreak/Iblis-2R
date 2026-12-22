@@ -10,6 +10,14 @@ struct ThreadLock_140B2C8B0
     __int64 volatile nOwner;                // 0x00: owning thread id + 1, 0 when free
 };
 
+// Takes the lock if it is free.
+inline bool TryAcquire(ThreadLock_140B2C8B0* pLock, __int64 nId)
+{
+    if (_InterlockedCompareExchange64(&pLock->nOwner, nId, 0) == 0)
+        return true;
+    return false;
+}
+
 // Takes the lock for this thread, spinning (and sleeping every so often) while another thread holds it.
 // Returns the lock, or null when this thread already holds it.
 // 0x0000000140B2C8B0
@@ -22,7 +30,7 @@ ThreadLock_140B2C8B0* sub_0000000140B2C8B0(ThreadLock_140B2C8B0* pLock)
         if (nPrevious == nId)
             return 0;
         int nSpins = 1000;
-        while (_InterlockedCompareExchange64(&pLock->nOwner, nId, 0) != 0)
+        while (!TryAcquire(pLock, nId))
         {
             if (--nSpins <= 0)
             {
