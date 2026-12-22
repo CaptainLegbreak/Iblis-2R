@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B36E40",
+ "target": "sub_0000000140B36E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): List_140B36E40::Free"
+ ],
+ "functions_verified": [
+  "0x0000000140B36E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "26257fe656e82898ea9843b27cfc596eb672ec4f4ef74b1452feab9ffaad5633",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:13:17",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:40:35",
+   "released": "2026-12-13 00:43:25",
+   "reason": "9 bytes: argument setup order for 0x140BC8180 (original mov rdx,rsi before lea rcx,[rdi+0xA10]); scoped lock guard fixes registers; tried member fns, inline AddEntry, locals, casts",
+   "compiles": 10,
+   "distance": 9,
+   "last_problem": "sub_0000000140B36E40: 9 byte(s) differ, first at +0x29: ours 8d 8f 10 0a 00 00 48 8b / original 8b d6 48 8d 8f 10 0a 00",
+   "best": true
+  }
+ ]
+}
