@@ -41031,7 +41031,7 @@
 "0x0000000141E0FE98": {
 "name": "g_0000000141E0FE98",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E0FE98;"
 },
 "0x0000000141E0FEA0": {
@@ -41067,13 +41067,13 @@
 "0x0000000141E0FEC8": {
 "name": "g_0000000141E0FEC8",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E0FEC8;"
 },
 "0x0000000141E0FED0": {
 "name": "g_0000000141E0FED0",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E0FED0;"
 },
 "0x0000000141E0FED8": {
@@ -41085,7 +41085,7 @@
 "0x0000000141E0FEE0": {
 "name": "g_0000000141E0FEE0",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E0FEE0;"
 },
 "0x0000000141E0FEE8": {
@@ -41109,7 +41109,7 @@
 "0x0000000141E0FF00": {
 "name": "g_0000000141E0FF00",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E0FF00;"
 },
 "0x0000000141E0FF08": {
@@ -41349,73 +41349,73 @@
 "0x0000000141E10040": {
 "name": "g_0000000141E10040",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E10040;"
 },
 "0x0000000141E10048": {
 "name": "g_0000000141E10048",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E10048;"
 },
 "0x0000000141E10050": {
 "name": "g_0000000141E10050",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E10050;"
 },
 "0x0000000141E10058": {
 "name": "g_0000000141E10058",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E10058;"
 },
 "0x0000000141E10060": {
 "name": "g_0000000141E10060",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E10060;"
 },
 "0x0000000141E10068": {
 "name": "g_0000000141E10068",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E10068;"
 },
 "0x0000000141E10070": {
 "name": "g_0000000141E10070",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E10070;"
 },
 "0x0000000141E10078": {
 "name": "g_0000000141E10078",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E10078;"
 },
 "0x0000000141E10080": {
 "name": "g_0000000141E10080",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E10080;"
 },
 "0x0000000141E10088": {
 "name": "g_0000000141E10088",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E10088;"
 },
 "0x0000000141E10090": {
 "name": "g_0000000141E10090",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E10090;"
 },
 "0x0000000141E10098": {
 "name": "g_0000000141E10098",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E10098;"
 },
 "0x0000000141E100A0": {
@@ -41433,19 +41433,19 @@
 "0x0000000141E100B0": {
 "name": "g_0000000141E100B0",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E100B0;"
 },
 "0x0000000141E100B8": {
 "name": "g_0000000141E100B8",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E100B8;"
 },
 "0x0000000141E100C0": {
 "name": "g_0000000141E100C0",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* g_0000000141E100C0;"
 },
 "0x0000000141E100C8": {
@@ -61545,7 +61545,7 @@
 "0x0000000141EBE5EC": {
 "name": "g_PlayerIndex",
 "proto": "int",
-"source": "declarations in 154 unit(s)",
+"source": "declarations in 155 unit(s)",
 "text": "extern int g_PlayerIndex;"
 },
 "0x0000000141EC15F0": {
@@ -67587,13 +67587,13 @@
 "0x0000000141F66F90": {
 "name": "GetAuthorizedDataResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F66F90;"
 },
 "0x0000000141F66F98": {
 "name": "GetAccountInfoRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F66F98;"
 },
 "0x0000000141F66FA0": {
@@ -67623,7 +67623,7 @@
 "0x0000000141F66FC0": {
 "name": "GetAccountInfoResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F66FC0;"
 },
 "0x0000000141F66FC8": {
@@ -67641,7 +67641,7 @@
 "0x0000000141F66FD8": {
 "name": "GetGameAccountStateRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F66FD8;"
 },
 "0x0000000141F66FE0": {
@@ -67653,13 +67653,13 @@
 "0x0000000141F66FE8": {
 "name": "GetGameSessionInfoRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F66FE8;"
 },
 "0x0000000141F66FF0": {
 "name": "SubscriptionUpdateRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F66FF0;"
 },
 "0x0000000141F66FF8": {
@@ -67677,19 +67677,19 @@
 "0x0000000141F67008": {
 "name": "GetCAISInfoRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67008;"
 },
 "0x0000000141F67010": {
 "name": "ResolveAccountResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67010;"
 },
 "0x0000000141F67018": {
 "name": "GameAccountSessionNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67018;"
 },
 "0x0000000141F67020": {
@@ -67707,19 +67707,19 @@
 "0x0000000141F67030": {
 "name": "SubscriptionUpdateResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67030;"
 },
 "0x0000000141F67038": {
 "name": "ResolveAccountRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67038;"
 },
 "0x0000000141F67040": {
 "name": "GetAccountStateRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67040;"
 },
 "0x0000000141F67048": {
@@ -67731,13 +67731,13 @@
 "0x0000000141F67050": {
 "name": "GetGameTimeRemainingInfoResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67050;"
 },
 "0x0000000141F67058": {
 "name": "GetGameSessionInfoResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67058;"
 },
 "0x0000000141F67060": {
@@ -67755,13 +67755,13 @@
 "0x0000000141F67070": {
 "name": "GetAuthorizedDataRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67070;"
 },
 "0x0000000141F67078": {
 "name": "GetCAISInfoResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67078;"
 },
 "0x0000000141F67080": {
@@ -67773,7 +67773,7 @@
 "0x0000000141F67088": {
 "name": "GetAccountPlatformRestrictionsResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67088;"
 },
 "0x0000000141F67090": {
@@ -67785,37 +67785,37 @@
 "0x0000000141F67098": {
 "name": "AccountStateNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67098;"
 },
 "0x0000000141F670A0": {
 "name": "GetSignedAccountStateRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F670A0;"
 },
 "0x0000000141F670A8": {
 "name": "GameAccountStateNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F670A8;"
 },
 "0x0000000141F670B0": {
 "name": "GetGameAccountStateResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F670B0;"
 },
 "0x0000000141F670B8": {
 "name": "GetAccountPlatformRestrictionsRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F670B8;"
 },
 "0x0000000141F670C0": {
 "name": "GetGameTimeRemainingInfoRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F670C0;"
 },
 "0x0000000141F670C8": {
@@ -67851,7 +67851,7 @@
 "0x0000000141F670F0": {
 "name": "GetLicensesResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F670F0;"
 },
 "0x0000000141F670F8": {
@@ -67863,13 +67863,13 @@
 "0x0000000141F67100": {
 "name": "GetSignedAccountStateResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67100;"
 },
 "0x0000000141F67108": {
 "name": "GameAccountFlagUpdateRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67108;"
 },
 "0x0000000141F67110": {
@@ -67887,7 +67887,7 @@
 "0x0000000141F67120": {
 "name": "GetAccountStateResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67120;"
 },
 "0x0000000141F67128": {
@@ -67899,7 +67899,7 @@
 "0x0000000141F67130": {
 "name": "GameAccountNotification_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67130;"
 },
 "0x0000000141F67138": {
@@ -67917,7 +67917,7 @@
 "0x0000000141F67148": {
 "name": "GetLicensesRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67148;"
 },
 "0x0000000141F67150": {
@@ -68337,19 +68337,19 @@
 "0x0000000141F67378": {
 "name": "UnsubscribeRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67378;"
 },
 "0x0000000141F67380": {
 "name": "GetFriendsRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67380;"
 },
 "0x0000000141F67388": {
 "name": "GetFriendsResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67388;"
 },
 "0x0000000141F67390": {
@@ -68373,7 +68373,7 @@
 "0x0000000141F673A8": {
 "name": "RemoveFriendRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F673A8;"
 },
 "0x0000000141F673B0": {
@@ -68385,7 +68385,7 @@
 "0x0000000141F673B8": {
 "name": "IsFriendRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F673B8;"
 },
 "0x0000000141F673C0": {
@@ -68397,13 +68397,13 @@
 "0x0000000141F673C8": {
 "name": "GetReceivedInvitationsRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F673C8;"
 },
 "0x0000000141F673D0": {
 "name": "AcceptInvitationRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F673D0;"
 },
 "0x0000000141F673D8": {
@@ -68433,7 +68433,7 @@
 "0x0000000141F673F8": {
 "name": "IsFriendResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F673F8;"
 },
 "0x0000000141F67400": {
@@ -68445,13 +68445,13 @@
 "0x0000000141F67408": {
 "name": "GetReceivedInvitationsResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67408;"
 },
 "0x0000000141F67410": {
 "name": "GetSentInvitationsRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67410;"
 },
 "0x0000000141F67418": {
@@ -68463,13 +68463,13 @@
 "0x0000000141F67420": {
 "name": "ViewFriendsResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67420;"
 },
 "0x0000000141F67428": {
 "name": "GetSentInvitationsResponse_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67428;"
 },
 "0x0000000141F67430": {
@@ -68481,19 +68481,19 @@
 "0x0000000141F67438": {
 "name": "RevokeInvitationRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67438;"
 },
 "0x0000000141F67440": {
 "name": "SendInvitationRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67440;"
 },
 "0x0000000141F67448": {
 "name": "RevokeAllInvitationsRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67448;"
 },
 "0x0000000141F67450": {
@@ -68517,7 +68517,7 @@
 "0x0000000141F67468": {
 "name": "SubscribeRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67468;"
 },
 "0x0000000141F67470": {
@@ -68541,19 +68541,19 @@
 "0x0000000141F67488": {
 "name": "UpdateFriendStateRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67488;"
 },
 "0x0000000141F67490": {
 "name": "IgnoreInvitationRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67490;"
 },
 "0x0000000141F67498": {
 "name": "ViewFriendsRequest_descriptor_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141F67498;"
 },
 "0x0000000141F674A0": {
@@ -96641,7 +96641,7 @@
 "0x0000000140073B10": {
 "name": "sub_0000000140073B10",
 "proto": "Unit*(int)",
-"source": "declarations in 138 unit(s)",
+"source": "declarations in 139 unit(s)",
 "text": "Unit* sub_0000000140073B10(int nId);"
 },
 "0x0000000140074DD0": {
@@ -96725,7 +96725,7 @@
 "0x0000000140076D10": {
 "name": "sub_0000000140076D10",
 "proto": "int(D2UnitStrc*,D2UnitStrc*,int)",
-"source": "declarations in 5 unit(s)",
+"source": "declarations in 6 unit(s)",
 "text": "int sub_0000000140076D10(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nValue);"
 },
 "0x0000000140077B70": {
@@ -143855,7 +143855,7 @@
 "0x0000000140609940": {
 "name": "sub_0000000140609940",
 "proto": "bool(D2UnitStrc*,D2UnitStrc*,bool)",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x0000000140609940",
 "text": "bool sub_0000000140609940(D2UnitStrc* pUnit, D2UnitStrc* pTarget, bool bFlag);"
 },
 "0x0000000140609BC0": {
@@ -193241,7 +193241,7 @@
 "0x0000000140A69D80": {
 "name": "sub_0000000140A69D80",
 "proto": "void*()",
-"source": "declarations in 376 unit(s)",
+"source": "declarations in 378 unit(s)",
 "text": "void* sub_0000000140A69D80();"
 },
 "0x0000000140A69E20": {
@@ -193253,7 +193253,7 @@
 "0x0000000140A6A0B0": {
 "name": "sub_0000000140A6A0B0",
 "proto": "void*(void*,void*,Owned_140718EE0*)",
-"source": "declarations in 126 unit(s)",
+"source": "declarations in 128 unit(s)",
 "text": "void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);"
 },
 "0x0000000140A6AE90": {
@@ -259654,9 +259654,9 @@
 },
 "0x000000014120CE00": {
 "name": "sub_000000014120CE00",
-"proto": "void(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_000000014120CE00(void* p1, void* p2);"
+"proto": "void*(void*,void*)",
+"source": "definition in 0x000000014120CE00",
+"text": "void* sub_000000014120CE00(void* p1, void* p2);"
 },
 "0x000000014120D3D0": {
 "name": "sub_000000014120D3D0",
@@ -263344,9 +263344,9 @@
 },
 "0x000000014123BF90": {
 "name": "sub_000000014123BF90",
-"proto": "void(void*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_000000014123BF90(void* p1, void* p2);"
+"proto": "void*(void*,void*)",
+"source": "definition in 0x000000014123BF90",
+"text": "void* sub_000000014123BF90(void* p1, void* p2);"
 },
 "0x000000014123C360": {
 "name": "sub_000000014123C360",
