@@ -1,6 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-19 14:17:44
-
-# Gem192B row MoveFrom,2r-lanes0406-esk
-Positive ordinary helper identity from full primaryLoadGems1115 +current complete compile/parse factory/publication callers. All192B Row fields reproduced from primary; actual24B destination can reuse borrowed storage, so NOT a move constructor/unconditionalallocate. Current source borrows-owned transitions and destinationcapacity/ownership retained. Only matchedallocatorBB4BD0 dependency. Exact93847 code pair metadata exists but no supplied CPP found.
-Three substantive current bodies: real typedRow/trivial copy construction plus bitfield63/ownership428/native412. Actual tagged64 storage assignment (same logical capacity/ownership, no accessor aliases) removes redundant RMW and reaches412/native412 with66 operand/home differences. Meaningful Array::CopyRange inline member is inert412/66. Native selfRSI vs sourceRBX, source/end/count cycle and publication/restore ordering; all copy operations use actual192B row size. Standard supported <vcruntime_new.h> and documentedC++17 realvirtual allocator, no externalSDK dependency. No fakepadding/uses, qualifiers, clobberclaims, flags/checker/settings changes. Besttagged412 restored; variants retained. No helper parity/EQUAL claim. Avoid register grammar.
