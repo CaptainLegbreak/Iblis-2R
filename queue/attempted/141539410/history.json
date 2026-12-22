@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:16:24Z",
+  "released": "2026-12-22 08:28:23Z",
+  "reason": "wcslen starts with or rax,-1 (size-optimised library code, opt:s is closed); also szResult and the function pointer have each other's register",
+  "compiles": 8,
+  "distance": 1004,
+  "last_problem": "sub_0000000141539410: ours is 339 bytes, the original is 335",
+  "best": true
+ }
+]
