@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:20:55Z",
+  "released": "2026-12-22 11:23:12Z",
+  "reason": "waits only for the owner's review of a dropped argument (0x14083E220, r8); byte-equal otherwise",
+  "compiles": 4,
+  "distance": 0,
+  "last_problem": "traverse: ours is 463 bytes, the original is 460",
+  "best": true
+ }
+]
