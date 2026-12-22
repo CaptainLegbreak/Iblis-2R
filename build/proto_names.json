@@ -17900,7 +17900,7 @@
 },
 "0x00000001413B7E30": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fleaderboard_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fleaderboard_2eproto"
 },
 "0x00000001413B8410": {
 "message": "classic.protocol.v1.leaderboard.LeaderboardPayload",
@@ -18117,7 +18117,7 @@
 },
 "0x00000001413BCB00": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fheader_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fheader_2eproto"
 },
 "0x00000001413BCEF0": {
 "cls": "classic::protocol::ErrorInfo",
@@ -18200,7 +18200,7 @@
 },
 "0x00000001413BE720": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fterror_zones_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fterror_zones_2eproto"
 },
 "0x00000001413BEBC0": {
 "cls": "classic::protocol::external::v1::terror_zones::TerrorZonesEnabled",
@@ -18336,7 +18336,7 @@
 },
 "0x00000001413C1180": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fgeneric_resource_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fgeneric_resource_2eproto"
 },
 "0x00000001413C16B0": {
 "cls": "classic::protocol::external::v1::generic_resource::SourceData",
@@ -18502,7 +18502,7 @@
 },
 "0x00000001413C5290": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fd2r_connection_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fd2r_connection_2eproto"
 },
 "0x00000001413C5CE0": {
 "cls": "classic::protocol::v1::d2r_connection::OfflineCookie",
@@ -19069,7 +19069,7 @@
 },
 "0x00000001413D20D0": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fgame_management_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fgame_management_2eproto"
 },
 "0x00000001413D2990": {
 "cls": "classic::protocol::external::v1::game_management::GameAttribute",
@@ -19611,7 +19611,7 @@
 },
 "0x00000001413E4050": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2flimited_time_event_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_2eproto"
 },
 "0x00000001413E4390": {
 "cls": "classic::protocol::external::v1::limited_time_event::SetLimitedTimeEventStatusRequest",
@@ -19665,7 +19665,7 @@
 },
 "0x00000001413E5040": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fcharacter_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fcharacter_2eproto"
 },
 "0x00000001413E59F0": {
 "message": "classic.protocol.external.v1.character.CreateCharacterRequest",
@@ -20100,7 +20100,7 @@
 },
 "0x00000001413F1CA0": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2ffriend_info_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2ffriend_info_2eproto"
 },
 "0x00000001413F1FF0": {
 "message": "classic.protocol.external.v1.friend_info.FriendInfoRequest",
@@ -20153,7 +20153,7 @@
 },
 "0x00000001413F3CE0": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fgem_ticket_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fgem_ticket_2eproto"
 },
 "0x00000001413F4060": {
 "message": "classic.protocol.external.v1.gem_ticket.GemTicketRequest",
@@ -20186,7 +20186,7 @@
 },
 "0x00000001413F4FA0": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fhttp_proxy_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fhttp_proxy_2eproto"
 },
 "0x00000001413F52F0": {
 "cls": "classic::protocol::external::v1::http_proxy::Header",
@@ -20291,7 +20291,7 @@
 },
 "0x00000001413FEA80": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fgame_version_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fgame_version_2eproto"
 },
 "0x00000001413FED80": {
 "cls": "classic::protocol::v1::game_version::SetGameVersionRequest",
@@ -20341,7 +20341,7 @@
 },
 "0x0000000141406AB0": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2flobby_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2flobby_2eproto"
 },
 "0x00000001414073F0": {
 "cls": "classic::protocol::v1::lobby::LobbyAttribute",
@@ -20762,7 +20762,7 @@
 },
 "0x000000014140FBA0": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fnetwork_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fnetwork_2eproto"
 },
 "0x0000000141410070": {
 "message": "classic.protocol.v1.network.UDPTestRequest",
@@ -20895,7 +20895,7 @@
 },
 "0x00000001414127B0": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fgame_proxy_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fgame_proxy_2eproto"
 },
 "0x0000000141412D50": {
 "cls": "classic::protocol::v1::game_proxy::EchoPacket",
@@ -21107,7 +21107,7 @@
 },
 "0x0000000141416750": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fweb_api_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fweb_api_2eproto"
 },
 "0x0000000141416AA0": {
 "cls": "classic::protocol::v1::webapi::Attribute",
@@ -21201,7 +21201,7 @@
 },
 "0x0000000141419340": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2figr_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2figr_2eproto"
 },
 "0x0000000141419640": {
 "message": "classic.protocol.v1.igr.CreateAuroraAccountRequest",
@@ -21243,7 +21243,7 @@
 },
 "0x000000014141AE30": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fdiablo_clone_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fdiablo_clone_2eproto"
 },
 "0x000000014141B150": {
 "cls": "classic::protocol::external::v1::diablo_clone::DiabloCloneMessageTier",
@@ -21376,7 +21376,7 @@
 },
 "0x000000014141E560": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fcharlist_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fcharlist_2eproto"
 },
 "0x000000014141E880": {
 "cls": "classic::protocol::external::v1::charlist::UpdateCharacterRequest",
@@ -21450,7 +21450,7 @@
 },
 "0x0000000141420410": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_external_2frpc_external_2fv1_2fstats_2eproto"
+"name": "protobuf_AddDesc_rpc_external_2fv1_2fstats_2eproto"
 },
 "0x0000000141420760": {
 "message": "classic.protocol.v1.stats.GetAuroraProfileByToonRequest",
@@ -21503,7 +21503,7 @@
 },
 "0x0000000141421420": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_local_2frpc_local_2fv1_2fplayer_2eproto"
+"name": "protobuf_AddDesc_rpc_local_2fv1_2fplayer_2eproto"
 },
 "0x0000000141421850": {
 "cls": "classic::protocol::local::v1::player::Attribute",
@@ -21664,7 +21664,7 @@
 },
 "0x0000000141424650": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_local_2frpc_local_2fheader_2eproto"
+"name": "protobuf_AddDesc_rpc_local_2fheader_2eproto"
 },
 "0x0000000141424940": {
 "message": "classic.protocol.local.Header",
@@ -21714,7 +21714,7 @@
 },
 "0x0000000141426B80": {
 "message": "",
-"name": "protobuf_AddDesc_D_3a_2fjenkins_2fworkspace_2fdiablo2_pipeline_2fbuild_2f3_4_0_2fwindows_2fgenerated_2fpb_rpc_local_2frpc_local_2fv1_2fupnp_2eproto"
+"name": "protobuf_AddDesc_rpc_local_2fv1_2fupnp_2eproto"
 },
 "0x0000000141426E80": {
 "cls": "classic::protocol::local::v1::upnp::UPNPAttribute",
@@ -27540,7 +27540,7 @@
 "adddesc": "0x00000001413BCB00",
 "cls": "classic::protocol::Empty",
 "default_instance": "0x0000000141E10608",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/header.proto",
+"file": "rpc_external/header.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x00000001417FB418"
@@ -27549,7 +27549,7 @@
 "adddesc": "0x00000001413BCB00",
 "cls": "classic::protocol::ErrorInfo",
 "default_instance": "0x0000000141E105F8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/header.proto",
+"file": "rpc_external/header.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141805510"
@@ -27558,7 +27558,7 @@
 "adddesc": "0x00000001413BCB00",
 "cls": "classic::protocol::Header",
 "default_instance": "0x0000000141E10600",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/header.proto",
+"file": "rpc_external/header.proto",
 "lite": true,
 "size": 96,
 "vtable": "0x00000001418054B0"
@@ -27567,7 +27567,7 @@
 "adddesc": "0x00000001413BCB00",
 "cls": "classic::protocol::ProcessId",
 "default_instance": "0x0000000141E10610",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/header.proto",
+"file": "rpc_external/header.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141805570"
@@ -27603,7 +27603,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::CharacterSummary",
 "default_instance": "0x0000000141E107C0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x00000001418086A8"
@@ -27612,7 +27612,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::CharacterTemplateRequest",
 "default_instance": "0x0000000141E107F0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141808468"
@@ -27621,7 +27621,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::CharacterTemplateSpec",
 "default_instance": "0x0000000141E10818",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 104,
 "vtable": "0x0000000141808A08"
@@ -27630,7 +27630,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::ConvertCharacterRequest",
 "default_instance": "0x0000000141E107D0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141808948"
@@ -27639,7 +27639,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::ConvertCharacterResponse",
 "default_instance": "0x0000000141E107A8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141808648"
@@ -27648,7 +27648,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::CreateCharacterRequest",
 "default_instance": "0x0000000141E107C8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x00000001418085E8"
@@ -27657,7 +27657,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::CreateCharacterResponse",
 "default_instance": "0x0000000141E107F8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x00000001418087C8"
@@ -27666,7 +27666,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::CreateCharactersFromTemplatesRequest",
 "default_instance": "0x0000000141E10800",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x0000000141808588"
@@ -27675,7 +27675,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::CreateCharactersFromTemplatesResponse",
 "default_instance": "0x0000000141E107B0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141808828"
@@ -27684,7 +27684,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::DeleteCharacterRequest",
 "default_instance": "0x0000000141E107D8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141808768"
@@ -27693,7 +27693,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::DeleteCharacterResponse",
 "default_instance": "0x0000000141E10810",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141808408"
@@ -27702,7 +27702,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::ListCharacterTemplatesRequest",
 "default_instance": "0x0000000141E107B8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141808A68"
@@ -27711,7 +27711,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::ListCharacterTemplatesResponse",
 "default_instance": "0x0000000141E10828",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x00000001418089A8"
@@ -27720,7 +27720,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::ReadCharacterListRequest",
 "default_instance": "0x0000000141E10838",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x00000001418084C8"
@@ -27729,7 +27729,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::ReadCharacterListResponse",
 "default_instance": "0x0000000141E107E0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x0000000141808708"
@@ -27738,7 +27738,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::SetCharacterNameRequest",
 "default_instance": "0x0000000141E10830",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141808888"
@@ -27747,7 +27747,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::SetCharacterNameResponse",
 "default_instance": "0x0000000141E107E8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141808AC8"
@@ -27756,7 +27756,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::UseCharacterRequest",
 "default_instance": "0x0000000141E10820",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x00000001418088E8"
@@ -27765,7 +27765,7 @@
 "adddesc": "0x00000001413E5040",
 "cls": "classic::protocol::external::v1::character::UseCharacterResponse",
 "default_instance": "0x0000000141E10808",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/character.proto",
+"file": "rpc_external/v1/character.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141808528"
@@ -27774,7 +27774,7 @@
 "adddesc": "0x000000014141E560",
 "cls": "classic::protocol::external::v1::charlist::BatchUpdateCharactersRequest",
 "default_instance": "0x0000000141E10A08",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/charlist.proto",
+"file": "rpc_external/v1/charlist.proto",
 "lite": true,
 "size": 152,
 "vtable": "0x00000001418103D8"
@@ -27783,7 +27783,7 @@
 "adddesc": "0x000000014141E560",
 "cls": "classic::protocol::external::v1::charlist::UpdateCharacterRequest",
 "default_instance": "0x0000000141E10A00",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/charlist.proto",
+"file": "rpc_external/v1/charlist.proto",
 "lite": true,
 "size": 112,
 "vtable": "0x0000000141810438"
@@ -27792,7 +27792,7 @@
 "adddesc": "0x000000014141AE30",
 "cls": "classic::protocol::external::v1::diablo_clone::DiabloCloneMessageTier",
 "default_instance": "0x0000000141E109D8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/diablo_clone.proto",
+"file": "rpc_external/v1/diablo_clone.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x000000014180D168"
@@ -27801,7 +27801,7 @@
 "adddesc": "0x000000014141AE30",
 "cls": "classic::protocol::external::v1::diablo_clone::DiabloCloneMessageTierRequest",
 "default_instance": "0x0000000141E109E0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/diablo_clone.proto",
+"file": "rpc_external/v1/diablo_clone.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x000000014180D1C8"
@@ -27810,7 +27810,7 @@
 "adddesc": "0x00000001413F1CA0",
 "cls": "classic::protocol::external::v1::friend_info::FriendInfoRequest",
 "default_instance": "0x0000000141E10848",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/friend_info.proto",
+"file": "rpc_external/v1/friend_info.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141791380"
@@ -27819,7 +27819,7 @@
 "adddesc": "0x00000001413F1CA0",
 "cls": "classic::protocol::external::v1::friend_info::FriendInfoResponse",
 "default_instance": "0x0000000141E10850",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/friend_info.proto",
+"file": "rpc_external/v1/friend_info.proto",
 "lite": true,
 "size": 112,
 "vtable": "0x0000000141809628"
@@ -27828,7 +27828,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameAttribute",
 "default_instance": "0x0000000141E10738",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x00000001418074D0"
@@ -27837,7 +27837,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameCreateQueueTimeRequest",
 "default_instance": "0x0000000141E10770",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141806F90"
@@ -27846,7 +27846,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameCreateQueueTimeResponse",
 "default_instance": "0x0000000141E10750",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141807050"
@@ -27855,7 +27855,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameCreateRequest",
 "default_instance": "0x0000000141E10748",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 168,
 "vtable": "0x00000001418071D0"
@@ -27864,7 +27864,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameCreateResponse",
 "default_instance": "0x0000000141E10780",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141806ED0"
@@ -27873,7 +27873,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameDetailPlayer",
 "default_instance": "0x0000000141E10758",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 96,
 "vtable": "0x0000000141807110"
@@ -27882,7 +27882,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameDetailRequest",
 "default_instance": "0x0000000141E10788",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141807230"
@@ -27891,7 +27891,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameDetailResponse",
 "default_instance": "0x0000000141E10718",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 128,
 "vtable": "0x00000001418073B0"
@@ -27900,7 +27900,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameJoinRequest",
 "default_instance": "0x0000000141E10768",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 104,
 "vtable": "0x0000000141807410"
@@ -27909,7 +27909,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameJoinResponse",
 "default_instance": "0x0000000141E10710",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 136,
 "vtable": "0x0000000141806F30"
@@ -27918,7 +27918,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameListInfo",
 "default_instance": "0x0000000141E10728",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 136,
 "vtable": "0x0000000141807170"
@@ -27927,7 +27927,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameListRequest",
 "default_instance": "0x0000000141E10740",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 152,
 "vtable": "0x0000000141806FF0"
@@ -27936,7 +27936,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameListResponse",
 "default_instance": "0x0000000141E10778",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x00000001418070B0"
@@ -27945,7 +27945,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameMatchmakeRequest",
 "default_instance": "0x0000000141E10720",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 128,
 "vtable": "0x0000000141807530"
@@ -27954,7 +27954,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameMatchmakeResponse",
 "default_instance": "0x0000000141E10708",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141807290"
@@ -27963,7 +27963,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameSiteLatency",
 "default_instance": "0x0000000141E10760",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141807350"
@@ -27972,7 +27972,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::GameSitePingListResponse",
 "default_instance": "0x0000000141E10730",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 104,
 "vtable": "0x00000001418072F0"
@@ -27981,7 +27981,7 @@
 "adddesc": "0x00000001413D20D0",
 "cls": "classic::protocol::external::v1::game_management::PingTargetRecord",
 "default_instance": "0x0000000141E10790",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_management.proto",
+"file": "rpc_external/v1/game_management.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141807470"
@@ -27990,7 +27990,7 @@
 "adddesc": "0x00000001413F3CE0",
 "cls": "classic::protocol::external::v1::gem_ticket::GemTicketRequest",
 "default_instance": "0x0000000141E10858",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/gem_ticket.proto",
+"file": "rpc_external/v1/gem_ticket.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141791508"
@@ -27999,7 +27999,7 @@
 "adddesc": "0x00000001413F3CE0",
 "cls": "classic::protocol::external::v1::gem_ticket::GemTicketResponse",
 "default_instance": "0x0000000141E10860",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/gem_ticket.proto",
+"file": "rpc_external/v1/gem_ticket.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x00000001418098C8"
@@ -28008,7 +28008,7 @@
 "adddesc": "0x00000001413C1180",
 "cls": "classic::protocol::external::v1::generic_resource::GenericResourceRequest",
 "default_instance": "0x0000000141E10648",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/generic_resource.proto",
+"file": "rpc_external/v1/generic_resource.proto",
 "lite": true,
 "size": 104,
 "vtable": "0x000000014178E200"
@@ -28017,7 +28017,7 @@
 "adddesc": "0x00000001413C1180",
 "cls": "classic::protocol::external::v1::generic_resource::GenericResourceResponse",
 "default_instance": "0x0000000141E10658",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/generic_resource.proto",
+"file": "rpc_external/v1/generic_resource.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x0000000141805B80"
@@ -28026,7 +28026,7 @@
 "adddesc": "0x00000001413C1180",
 "cls": "classic::protocol::external::v1::generic_resource::LocaleData",
 "default_instance": "0x0000000141E10650",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/generic_resource.proto",
+"file": "rpc_external/v1/generic_resource.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x0000000141805CA0"
@@ -28035,7 +28035,7 @@
 "adddesc": "0x00000001413C1180",
 "cls": "classic::protocol::external::v1::generic_resource::ResourceData",
 "default_instance": "0x0000000141E10640",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/generic_resource.proto",
+"file": "rpc_external/v1/generic_resource.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x0000000141805D60"
@@ -28044,7 +28044,7 @@
 "adddesc": "0x00000001413C1180",
 "cls": "classic::protocol::external::v1::generic_resource::SetAvailableResourcesRequest",
 "default_instance": "0x0000000141E10660",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/generic_resource.proto",
+"file": "rpc_external/v1/generic_resource.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x0000000141805D00"
@@ -28053,7 +28053,7 @@
 "adddesc": "0x00000001413C1180",
 "cls": "classic::protocol::external::v1::generic_resource::SetAvailableResourcesResponse",
 "default_instance": "0x0000000141E10668",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/generic_resource.proto",
+"file": "rpc_external/v1/generic_resource.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141805C40"
@@ -28062,7 +28062,7 @@
 "adddesc": "0x00000001413C1180",
 "cls": "classic::protocol::external::v1::generic_resource::SourceData",
 "default_instance": "0x0000000141E10638",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/generic_resource.proto",
+"file": "rpc_external/v1/generic_resource.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x0000000141805BE0"
@@ -28071,7 +28071,7 @@
 "adddesc": "0x00000001413F4FA0",
 "cls": "classic::protocol::external::v1::http_proxy::Header",
 "default_instance": "0x0000000141E10870",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/http_proxy.proto",
+"file": "rpc_external/v1/http_proxy.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141809C48"
@@ -28080,7 +28080,7 @@
 "adddesc": "0x00000001413F4FA0",
 "cls": "classic::protocol::external::v1::http_proxy::PerformRequest",
 "default_instance": "0x0000000141E10878",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/http_proxy.proto",
+"file": "rpc_external/v1/http_proxy.proto",
 "lite": true,
 "size": 104,
 "vtable": "0x0000000141809B88"
@@ -28089,7 +28089,7 @@
 "adddesc": "0x00000001413F4FA0",
 "cls": "classic::protocol::external::v1::http_proxy::PerformResponse",
 "default_instance": "0x0000000141E10868",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/http_proxy.proto",
+"file": "rpc_external/v1/http_proxy.proto",
 "lite": true,
 "size": 96,
 "vtable": "0x0000000141809BE8"
@@ -28098,7 +28098,7 @@
 "adddesc": "0x00000001413E4050",
 "cls": "classic::protocol::external::v1::limited_time_event::SetLimitedTimeEventStatusRequest",
 "default_instance": "0x0000000141E10798",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/limited_time_event.proto",
+"file": "rpc_external/v1/limited_time_event.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141807E30"
@@ -28107,7 +28107,7 @@
 "adddesc": "0x00000001413E4050",
 "cls": "classic::protocol::external::v1::limited_time_event::SetLimitedTimeEventStatusResponse",
 "default_instance": "0x0000000141E107A0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/limited_time_event.proto",
+"file": "rpc_external/v1/limited_time_event.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141807DD0"
@@ -28116,7 +28116,7 @@
 "adddesc": "0x00000001413BE720",
 "cls": "classic::protocol::external::v1::terror_zones::TerrorZonesEnabled",
 "default_instance": "0x0000000141E10630",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/terror_zones.proto",
+"file": "rpc_external/v1/terror_zones.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141805838"
@@ -28125,7 +28125,7 @@
 "adddesc": "0x00000001413BE720",
 "cls": "classic::protocol::external::v1::terror_zones::TerrorZonesEnabledPerDifficulty",
 "default_instance": "0x0000000141E10628",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/terror_zones.proto",
+"file": "rpc_external/v1/terror_zones.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x00000001418057D8"
@@ -28134,7 +28134,7 @@
 "adddesc": "0x00000001413BE720",
 "cls": "classic::protocol::external::v1::terror_zones::TerrorZonesEnabledPerGameMode",
 "default_instance": "0x0000000141E10618",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/terror_zones.proto",
+"file": "rpc_external/v1/terror_zones.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141805898"
@@ -28143,7 +28143,7 @@
 "adddesc": "0x00000001413BE720",
 "cls": "classic::protocol::external::v1::terror_zones::TerrorZonesMessageRequest",
 "default_instance": "0x0000000141E10620",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/terror_zones.proto",
+"file": "rpc_external/v1/terror_zones.proto",
 "lite": true,
 "size": 112,
 "vtable": "0x0000000141805778"
@@ -28152,7 +28152,7 @@
 "adddesc": "0x0000000141424650",
 "cls": "classic::protocol::local::Empty",
 "default_instance": "0x0000000141E10A50",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_local/rpc_local/header.proto",
+"file": "rpc_local/header.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x00000001418109F8"
@@ -28161,7 +28161,7 @@
 "adddesc": "0x0000000141424650",
 "cls": "classic::protocol::local::Header",
 "default_instance": "0x0000000141E10A58",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_local/rpc_local/header.proto",
+"file": "rpc_local/header.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141810A58"
@@ -28170,7 +28170,7 @@
 "adddesc": "0x0000000141421420",
 "cls": "classic::protocol::local::v1::player::Attribute",
 "default_instance": "0x0000000141E10A30",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_local/rpc_local/v1/player.proto",
+"file": "rpc_local/v1/player.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141810770"
@@ -28179,7 +28179,7 @@
 "adddesc": "0x0000000141421420",
 "cls": "classic::protocol::local::v1::player::Attributes",
 "default_instance": "0x0000000141E10A48",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_local/rpc_local/v1/player.proto",
+"file": "rpc_local/v1/player.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x0000000141810890"
@@ -28188,7 +28188,7 @@
 "adddesc": "0x0000000141421420",
 "cls": "classic::protocol::local::v1::player::GameInfo",
 "default_instance": "0x0000000141E10A40",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_local/rpc_local/v1/player.proto",
+"file": "rpc_local/v1/player.proto",
 "lite": true,
 "size": 112,
 "vtable": "0x00000001418107D0"
@@ -28197,7 +28197,7 @@
 "adddesc": "0x0000000141421420",
 "cls": "classic::protocol::local::v1::player::LobbyInfo",
 "default_instance": "0x0000000141E10A38",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_local/rpc_local/v1/player.proto",
+"file": "rpc_local/v1/player.proto",
 "lite": true,
 "size": 136,
 "vtable": "0x0000000141810830"
@@ -28206,7 +28206,7 @@
 "adddesc": "0x0000000141421420",
 "cls": "classic::protocol::local::v1::player::PlayerInfo",
 "default_instance": "0x0000000141E10A28",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_local/rpc_local/v1/player.proto",
+"file": "rpc_local/v1/player.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x00000001418108F0"
@@ -28215,7 +28215,7 @@
 "adddesc": "0x0000000141426B80",
 "cls": "classic::protocol::local::v1::upnp::UPNPAttribute",
 "default_instance": "0x0000000141E10A70",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_local/rpc_local/v1/upnp.proto",
+"file": "rpc_local/v1/upnp.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141810D60"
@@ -28224,7 +28224,7 @@
 "adddesc": "0x0000000141426B80",
 "cls": "classic::protocol::local::v1::upnp::UPNPService",
 "default_instance": "0x0000000141E10A68",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_local/rpc_local/v1/upnp.proto",
+"file": "rpc_local/v1/upnp.proto",
 "lite": true,
 "size": 96,
 "vtable": "0x0000000141810DC0"
@@ -28233,7 +28233,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::AuroraAccountInfo",
 "default_instance": "0x0000000141E106A8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x00000001418064A0"
@@ -28242,7 +28242,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::AuthSessionRequest",
 "default_instance": "0x0000000141E106C0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 160,
 "vtable": "0x0000000141806320"
@@ -28251,7 +28251,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::AuthSessionResponse",
 "default_instance": "0x0000000141E106B0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 200,
 "vtable": "0x00000001418065C0"
@@ -28260,7 +28260,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::ClientPing",
 "default_instance": "0x0000000141E10690",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141806260"
@@ -28269,7 +28269,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::ConsoleEntitlementRequest",
 "default_instance": "0x0000000141E10688",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 96,
 "vtable": "0x0000000141806680"
@@ -28278,7 +28278,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::ConsoleEntitlementResponse",
 "default_instance": "0x0000000141E10700",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x0000000141806920"
@@ -28287,7 +28287,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::CookieUpdateRequest",
 "default_instance": "0x0000000141E10670",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x00000001418063E0"
@@ -28296,7 +28296,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::FlagInfo",
 "default_instance": "0x0000000141E106F8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141806740"
@@ -28305,7 +28305,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::LoginRequest",
 "default_instance": "0x0000000141E106A0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 96,
 "vtable": "0x0000000141806380"
@@ -28314,7 +28314,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::LoginResponse",
 "default_instance": "0x0000000141E106E0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x0000000141806560"
@@ -28323,7 +28323,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::OfflineCookie",
 "default_instance": "0x0000000141E10680",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x0000000141806440"
@@ -28332,7 +28332,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::OfflineCookies",
 "default_instance": "0x0000000141E106E8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x0000000141806860"
@@ -28341,7 +28341,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::OnlineStats",
 "default_instance": "0x0000000141E10698",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x00000001418066E0"
@@ -28350,7 +28350,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::ServerPingRequest",
 "default_instance": "0x0000000141E106C8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141806800"
@@ -28359,7 +28359,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::ServerPingResponse",
 "default_instance": "0x0000000141E106D8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141806500"
@@ -28368,7 +28368,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::SessionDestroyedRequest",
 "default_instance": "0x0000000141E106F0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x00000001418068C0"
@@ -28377,7 +28377,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::SessionInfo",
 "default_instance": "0x0000000141E106B8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 104,
 "vtable": "0x00000001418062C0"
@@ -28386,7 +28386,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::SessionUpdateRequest",
 "default_instance": "0x0000000141E10678",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x00000001418067A0"
@@ -28395,7 +28395,7 @@
 "adddesc": "0x00000001413C5290",
 "cls": "classic::protocol::v1::d2r_connection::UnackedConsumable",
 "default_instance": "0x0000000141E106D0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/d2r_connection.proto",
+"file": "rpc_external/v1/d2r_connection.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141806620"
@@ -28404,7 +28404,7 @@
 "adddesc": "0x00000001414127B0",
 "cls": "classic::protocol::v1::game_proxy::AddressInfo",
 "default_instance": "0x0000000141E10980",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_proxy.proto",
+"file": "rpc_external/v1/game_proxy.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x000000014180C688"
@@ -28413,7 +28413,7 @@
 "adddesc": "0x00000001414127B0",
 "cls": "classic::protocol::v1::game_proxy::DelClientRequest",
 "default_instance": "0x0000000141E10988",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_proxy.proto",
+"file": "rpc_external/v1/game_proxy.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x000000014180C868"
@@ -28422,7 +28422,7 @@
 "adddesc": "0x00000001414127B0",
 "cls": "classic::protocol::v1::game_proxy::DisconnectClientRequest",
 "default_instance": "0x0000000141E10990",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_proxy.proto",
+"file": "rpc_external/v1/game_proxy.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x000000014180C6E8"
@@ -28431,7 +28431,7 @@
 "adddesc": "0x00000001414127B0",
 "cls": "classic::protocol::v1::game_proxy::EchoPacket",
 "default_instance": "0x0000000141E10970",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_proxy.proto",
+"file": "rpc_external/v1/game_proxy.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x000000014180C7A8"
@@ -28440,7 +28440,7 @@
 "adddesc": "0x00000001414127B0",
 "cls": "classic::protocol::v1::game_proxy::NatPacket",
 "default_instance": "0x0000000141E10978",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_proxy.proto",
+"file": "rpc_external/v1/game_proxy.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x000000014180C8C8"
@@ -28449,7 +28449,7 @@
 "adddesc": "0x00000001414127B0",
 "cls": "classic::protocol::v1::game_proxy::NewClientRequest",
 "default_instance": "0x0000000141E10998",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_proxy.proto",
+"file": "rpc_external/v1/game_proxy.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x000000014180C628"
@@ -28458,7 +28458,7 @@
 "adddesc": "0x00000001414127B0",
 "cls": "classic::protocol::v1::game_proxy::Packet",
 "default_instance": "0x0000000141E109A0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_proxy.proto",
+"file": "rpc_external/v1/game_proxy.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180C808"
@@ -28467,7 +28467,7 @@
 "adddesc": "0x00000001414127B0",
 "cls": "classic::protocol::v1::game_proxy::UDPPacket",
 "default_instance": "0x0000000141E10968",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_proxy.proto",
+"file": "rpc_external/v1/game_proxy.proto",
 "lite": true,
 "size": 104,
 "vtable": "0x000000014180C748"
@@ -28476,7 +28476,7 @@
 "adddesc": "0x00000001413FEA80",
 "cls": "classic::protocol::v1::game_version::GameUpdateRequest",
 "default_instance": "0x0000000141E108A0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_version.proto",
+"file": "rpc_external/v1/game_version.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x00000001417FEFD0"
@@ -28485,7 +28485,7 @@
 "adddesc": "0x00000001413FEA80",
 "cls": "classic::protocol::v1::game_version::SetGameVersionRequest",
 "default_instance": "0x0000000141E10898",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/game_version.proto",
+"file": "rpc_external/v1/game_version.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x000000014180AC58"
@@ -28494,7 +28494,7 @@
 "adddesc": "0x0000000141419340",
 "cls": "classic::protocol::v1::igr::CreateAuroraAccountRequest",
 "default_instance": "0x0000000141E109C8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/igr.proto",
+"file": "rpc_external/v1/igr.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x000000014180CD90"
@@ -28503,7 +28503,7 @@
 "adddesc": "0x0000000141419340",
 "cls": "classic::protocol::v1::igr::CreateAuroraAccountResponse",
 "default_instance": "0x0000000141E109C0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/igr.proto",
+"file": "rpc_external/v1/igr.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x000000014180CD30"
@@ -28512,7 +28512,7 @@
 "adddesc": "0x00000001413B7E30",
 "cls": "classic::protocol::v1::leaderboard::GetLeaderboardIdsRequest",
 "default_instance": "0x0000000141E105C8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/leaderboard.proto",
+"file": "rpc_external/v1/leaderboard.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x0000000141805248"
@@ -28521,7 +28521,7 @@
 "adddesc": "0x00000001413B7E30",
 "cls": "classic::protocol::v1::leaderboard::GetLeaderboardIdsResponse",
 "default_instance": "0x0000000141E105C0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/leaderboard.proto",
+"file": "rpc_external/v1/leaderboard.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x00000001418051E8"
@@ -28530,7 +28530,7 @@
 "adddesc": "0x00000001413B7E30",
 "cls": "classic::protocol::v1::leaderboard::GetServerTimeRequest",
 "default_instance": "0x0000000141E105F0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/leaderboard.proto",
+"file": "rpc_external/v1/leaderboard.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141805128"
@@ -28539,7 +28539,7 @@
 "adddesc": "0x00000001413B7E30",
 "cls": "classic::protocol::v1::leaderboard::GetServerTimeResponse",
 "default_instance": "0x0000000141E105B0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/leaderboard.proto",
+"file": "rpc_external/v1/leaderboard.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x0000000141805188"
@@ -28548,7 +28548,7 @@
 "adddesc": "0x00000001413B7E30",
 "cls": "classic::protocol::v1::leaderboard::LeaderboardId",
 "default_instance": "0x0000000141E105D8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/leaderboard.proto",
+"file": "rpc_external/v1/leaderboard.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x00000001418050C8"
@@ -28557,7 +28557,7 @@
 "adddesc": "0x00000001413B7E30",
 "cls": "classic::protocol::v1::leaderboard::LeaderboardPayload",
 "default_instance": "0x0000000141E105E8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/leaderboard.proto",
+"file": "rpc_external/v1/leaderboard.proto",
 "lite": true,
 "size": 144,
 "vtable": "0x0000000141805308"
@@ -28566,7 +28566,7 @@
 "adddesc": "0x00000001413B7E30",
 "cls": "classic::protocol::v1::leaderboard::SeasonInfo",
 "default_instance": "0x0000000141E105E0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/leaderboard.proto",
+"file": "rpc_external/v1/leaderboard.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x0000000141805368"
@@ -28575,7 +28575,7 @@
 "adddesc": "0x00000001413B7E30",
 "cls": "classic::protocol::v1::leaderboard::SetSeasonInfoRequest",
 "default_instance": "0x0000000141E105D0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/leaderboard.proto",
+"file": "rpc_external/v1/leaderboard.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x00000001418052A8"
@@ -28584,7 +28584,7 @@
 "adddesc": "0x00000001413B7E30",
 "cls": "classic::protocol::v1::leaderboard::SetSeasonInfoResponse",
 "default_instance": "0x0000000141E105B8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/leaderboard.proto",
+"file": "rpc_external/v1/leaderboard.proto",
 "lite": true,
 "size": 56,
 "vtable": "0x0000000141805068"
@@ -28593,7 +28593,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::ChatMessageRecvRequest",
 "default_instance": "0x0000000141E108E0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x000000014180BA58"
@@ -28602,7 +28602,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::CreateRequest",
 "default_instance": "0x0000000141E108B8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x00000001417FF2E0"
@@ -28611,7 +28611,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::CreateResponse",
 "default_instance": "0x0000000141E108B0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x000000014180BBD8"
@@ -28620,7 +28620,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::GenericRequest",
 "default_instance": "0x0000000141E108F0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x00000001417FF078"
@@ -28629,7 +28629,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::InviteRequest",
 "default_instance": "0x0000000141E108E8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x00000001417FF3B0"
@@ -28638,7 +28638,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::InviteResponse",
 "default_instance": "0x0000000141E10918",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x000000014180B9F8"
@@ -28647,7 +28647,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::KickFromLobbyRequest",
 "default_instance": "0x0000000141E10930",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180BD58"
@@ -28656,7 +28656,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::LobbyAttribute",
 "default_instance": "0x0000000141E108C8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180BC98"
@@ -28665,7 +28665,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::LobbyInfo",
 "default_instance": "0x0000000141E108F8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 120,
 "vtable": "0x000000014180AFF0"
@@ -28674,7 +28674,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::LobbyMember",
 "default_instance": "0x0000000141E10908",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 136,
 "vtable": "0x000000014180BAB8"
@@ -28683,7 +28683,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::NewInviteRequest",
 "default_instance": "0x0000000141E108A8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 80,
 "vtable": "0x000000014180BB18"
@@ -28692,7 +28692,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::PromoteToLeaderRequest",
 "default_instance": "0x0000000141E108D0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180BB78"
@@ -28701,7 +28701,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::PromotedToLeaderRequest",
 "default_instance": "0x0000000141E10910",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180BC38"
@@ -28710,7 +28710,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::RejectInviteRequest",
 "default_instance": "0x0000000141E10900",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x00000001417FF1F0"
@@ -28719,7 +28719,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::SendChatMessageRequest",
 "default_instance": "0x0000000141E108C0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180BE18"
@@ -28728,7 +28728,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::SetLobbyMetaRequest",
 "default_instance": "0x0000000141E10920",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x000000014180BDB8"
@@ -28737,7 +28737,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::SetSelfMetaRequest",
 "default_instance": "0x0000000141E10928",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x000000014180BCF8"
@@ -28746,7 +28746,7 @@
 "adddesc": "0x0000000141406AB0",
 "cls": "classic::protocol::v1::lobby::ToonInfo",
 "default_instance": "0x0000000141E108D8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/lobby.proto",
+"file": "rpc_external/v1/lobby.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180BE78"
@@ -28755,7 +28755,7 @@
 "adddesc": "0x000000014140FBA0",
 "cls": "classic::protocol::v1::network::EchoServerInfo",
 "default_instance": "0x0000000141E10960",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/network.proto",
+"file": "rpc_external/v1/network.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180C250"
@@ -28764,7 +28764,7 @@
 "adddesc": "0x000000014140FBA0",
 "cls": "classic::protocol::v1::network::EchoServerListResponse",
 "default_instance": "0x0000000141E10948",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/network.proto",
+"file": "rpc_external/v1/network.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x000000014180C370"
@@ -28773,7 +28773,7 @@
 "adddesc": "0x000000014140FBA0",
 "cls": "classic::protocol::v1::network::SendUDPRequest",
 "default_instance": "0x0000000141E10950",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/network.proto",
+"file": "rpc_external/v1/network.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180C3D0"
@@ -28782,7 +28782,7 @@
 "adddesc": "0x000000014140FBA0",
 "cls": "classic::protocol::v1::network::SendUDPResponse",
 "default_instance": "0x0000000141E10938",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/network.proto",
+"file": "rpc_external/v1/network.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x000000014180C310"
@@ -28791,7 +28791,7 @@
 "adddesc": "0x000000014140FBA0",
 "cls": "classic::protocol::v1::network::UDPTestRequest",
 "default_instance": "0x0000000141E10958",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/network.proto",
+"file": "rpc_external/v1/network.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x00000001418000F0"
@@ -28800,7 +28800,7 @@
 "adddesc": "0x000000014140FBA0",
 "cls": "classic::protocol::v1::network::UDPTestResponse",
 "default_instance": "0x0000000141E10940",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/network.proto",
+"file": "rpc_external/v1/network.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180C2B0"
@@ -28809,7 +28809,7 @@
 "adddesc": "0x0000000141420410",
 "cls": "classic::protocol::v1::stats::GetAuroraProfileByToonRequest",
 "default_instance": "0x0000000141E10A10",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/stats.proto",
+"file": "rpc_external/v1/stats.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180A0A8"
@@ -28818,7 +28818,7 @@
 "adddesc": "0x0000000141420410",
 "cls": "classic::protocol::v1::stats::GetStatResponse",
 "default_instance": "0x0000000141E10A18",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/stats.proto",
+"file": "rpc_external/v1/stats.proto",
 "lite": true,
 "size": 64,
 "vtable": "0x00000001418105A8"
@@ -28827,7 +28827,7 @@
 "adddesc": "0x0000000141420410",
 "cls": "classic::protocol::v1::stats::PushStatRequest",
 "default_instance": "0x0000000141E10A20",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/stats.proto",
+"file": "rpc_external/v1/stats.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180A138"
@@ -28836,7 +28836,7 @@
 "adddesc": "0x0000000141416750",
 "cls": "classic::protocol::v1::webapi::Attribute",
 "default_instance": "0x0000000141E109B0",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/web_api.proto",
+"file": "rpc_external/v1/web_api.proto",
 "lite": true,
 "size": 72,
 "vtable": "0x000000014180CA90"
@@ -28845,7 +28845,7 @@
 "adddesc": "0x0000000141416750",
 "cls": "classic::protocol::v1::webapi::WebApiRequest",
 "default_instance": "0x0000000141E109A8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/web_api.proto",
+"file": "rpc_external/v1/web_api.proto",
 "lite": true,
 "size": 120,
 "vtable": "0x0000000141802038"
@@ -28854,7 +28854,7 @@
 "adddesc": "0x0000000141416750",
 "cls": "classic::protocol::v1::webapi::WebApiResponse",
 "default_instance": "0x0000000141E109B8",
-"file": "D:/jenkins/workspace/diablo2_pipeline/build/3_4_0/windows/generated/pb_rpc_external/rpc_external/v1/web_api.proto",
+"file": "rpc_external/v1/web_api.proto",
 "lite": true,
 "size": 88,
 "vtable": "0x000000014180CA30"
