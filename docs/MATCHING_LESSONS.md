@@ -1903,3 +1903,14 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
   the last statements (0x140C2E800, 0x1404D5FF0), a condition or a dereferenced argument read into a local first (0x140C535A0, 0x1408C63E0),
   a member read again where a local had been used (0x1414EDAF0), one store moved up two lines (0x141342E60), C++17 (0x1403264B0). None of
   them is exotic; try these before writing "register choice".
+
+### More on map loops, small shapes (2r-5fe7, 2026-12-22)
+
+- `mov rbx,[this+buckets]; test rbx,rbx` (the bucket pointer loaded once) comes from a loop over `Begin()` with a full `End()`.
+  `cmp qword ptr [..],0` followed by a reload comes from `if (ppBuckets) for (it = First(); ...)`. (1413A5F10, 141388550, 14131A340)
+- A callee-saved register pushed but hardly used in a map loop: name the pair by reference, `Entry& tEntry = it.pNode->tEntry;`,
+  and pass `tEntry.tKey` on; in the inlined `Find`, take `ppBuckets` in a local first. (14131A340)
+- Only jump targets or alignment nops differ: try the ordered tests, `it.pNode > (Node*)0` for `it.pNode`, `<=` for `!`. (1414E2280, 1407C5B00)
+- `lea eax,[r-1]; test eax,eax` after a `lock xadd`: `long n = _InterlockedExchangeAdd(&nWeaks, -1); if (n - 1 == 0)`.
+- Two temporaries sharing one stack slot: put each in its own braces. (141393BE0)
+- The result pointer read back through rax: declare the function as `T* f(T* pResult, ...)` with a `// iblis: differs` note. (1413A3200)
