@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 05:34:53Z",
+  "released": "2026-12-22 05:42:59Z",
+  "reason": "register allocation in the set lookup; see NOTES.md",
+  "compiles": 5,
+  "distance": 1006,
+  "last_problem": "Screen_140D25A50::Attach+0xcb: g_000000014179D040 is marked 0x14179d040 but the original uses 0x15edfe867",
+  "best": true
+ }
+]
