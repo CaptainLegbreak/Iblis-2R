@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405CFAF0",
+ "target": "Tuple138::Tuple138",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ExactArgs::ExactArgs, Tuple137::Tuple137"
+ ],
+ "functions_verified": [
+  "0x00000001405CFAF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "92db42f1185a1388bdce746eaa62c39456c5d7bb531a237a663e8cb812f109db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:47:35",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": []
+}
