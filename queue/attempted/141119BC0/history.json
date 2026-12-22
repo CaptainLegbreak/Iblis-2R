@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:03:16Z",
+  "released": "2026-12-22 04:22:48Z",
+  "reason": "Reserve of the 0x60-byte message vector (clone of 0x141119D50 with Second_141119900): identical except the loop's base register, which the original anchors at element+0x44 and ours at +0x48 (every displacement shifts by 4), plus one nop",
+  "compiles": 10,
+  "distance": null,
+  "last_problem": "Vector_141119BC0::Reserve+0xf6: Second_141119900::MergeFrom is marked 0x1411d4940 but the original uses 0x14cbe22a2"
+ }
+]
