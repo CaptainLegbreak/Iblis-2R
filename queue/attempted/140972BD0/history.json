@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m19c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:10:00Z",
+  "released": "2026-12-22 18:27:51Z",
+  "reason": "2 bytes, xmm0 against xmm1; NOTES.md",
+  "compiles": 8,
+  "distance": 2,
+  "last_problem": "AddElement_140972BD0::operator(): 2 byte(s) differ, first at +0xec: ours 0c 24 89 85 0c 01 00 00 / original 04 24 89 85 0c 01 00 00",
+  "best": true
+ }
+]
