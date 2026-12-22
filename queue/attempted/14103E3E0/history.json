@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:36:36Z",
+  "released": "2026-12-22 08:47:51Z",
+  "reason": "integer min over a value stream: shape right, register choice of the running values and the mask differs (402 of 419 bytes on 0x14103E990); see NOTES.md",
+  "compiles": 1,
+  "distance": 1005,
+  "last_problem": "sub_000000014103E3E0: ours is 472 bytes, the original is 477",
+  "best": true
+ }
+]
