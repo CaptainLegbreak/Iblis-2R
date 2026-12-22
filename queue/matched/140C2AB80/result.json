@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C2AB80",
+ "target": "Vector_140C2AB80::Reserve",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Entry_140C2AB80::~Entry_140C2AB80, ??_GEntry_140C2AB80@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140C2AB80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6e7ea94d5436eba7aedeffb76eaed5834de1a40c35c84e2fa80a1328e1fe6a4c",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:58:43",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31"
+}

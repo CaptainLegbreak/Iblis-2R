@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A57460",
+ "target": "CmdQueue_140A57460::UploadConstants",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey, FindLink_140A5BBC0, FindOrInsert, SetError_140A57460"
+ ],
+ "functions_verified": [
+  "0x0000000140A57460",
+  "0x0000000140A5BBC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7fe582a8efc74cfc5b8289220f186095ffd25e4633a22777cfceaa524a42c988",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:49:08",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31"
+}

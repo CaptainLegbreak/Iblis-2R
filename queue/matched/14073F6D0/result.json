@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014073F6D0",
+ "target": "sub_000000014073F6D0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014073F6D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6aa9044a8f2a41ee54878d92c13ad99d2eb4540f9a7ac711b98296e1ec5aeeaa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:41:00",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:58:42",
+   "released": "2026-12-13 07:04:31",
+   "reason": "store order: original writes +0x10 before the four empty-string stores, ours after; tried local, volatile, split ints; see NOTES.md",
+   "compiles": 5,
+   "distance": 10,
+   "last_problem": "sub_000000014073F6D0: 10 byte(s) differ, first at +0x2b: ours 43 18 48 89 43 20 48 89 / original 7b 10 48 89 43 18 48 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31"
+}

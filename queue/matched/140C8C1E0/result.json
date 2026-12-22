@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C8C1E0",
+ "target": "sub_0000000140C8C1E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SlotArray_140C8C1E0::begin, SlotArray_140C8C1E0::end"
+ ],
+ "functions_verified": [
+  "0x0000000140C8C1E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "60c2dfa9f1b7a0f8421748f8fa4ad779dcbac835b866b950dc31858d0ae2f5dc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:41:41",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 10:18:20",
+   "released": "2026-12-14 10:20:54",
+   "reason": "store scheduling: loads hoisted above clearing stores (PGO ordering)",
+   "compiles": 6,
+   "distance": 28,
+   "last_problem": "sub_140C8C1E0: 28 byte(s) differ, first at +0x24: ours 48 8b 47 10 33 ed 48 8b / original 33 ed 48 89 6f 68 48 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31"
+}

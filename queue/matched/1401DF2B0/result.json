@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401DF2B0",
+ "target": "sub_00000001401DF2B0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001401DF2B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "603bbe7defbbc82626969a713f20d32ccaf4eb6e9d4b83fafb27425d808f8a23",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:13:37",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-21 23:36:01Z",
+   "released": "2026-12-21 23:40:45Z",
+   "reason": "right size; the vtable lea is scheduled after the +0x168 store in ours, before it in the original",
+   "compiles": 7,
+   "distance": 1020,
+   "last_problem": "sub_00000001401DF2B0+0x58: g_00000001417205A8 is marked 0x1417205a8 but the original uses 0x1401df30c",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31"
+}

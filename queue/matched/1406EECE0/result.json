@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406EECE0",
+ "target": "sub_00000001406EECE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MetaAny_140548580::~MetaAny_140548580, MetaHandle_1406EECE0::~MetaHandle_1406EECE0"
+ ],
+ "functions_verified": [
+  "0x00000001406EECE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6d91c120618633f3b4b208b37531d4cef2f9a94b18566010c841abc9a8d7b834",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:42:41",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 14:06:26",
+   "released": "2026-12-20 14:07:33",
+   "reason": "meta_setter generator (chat 2r-cx7a) did not match: DIFF   sub_00000001406EECE0: ours is 316 bytes, the original is 321",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_00000001406EECE0: ours is 316 bytes, the original is 321",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31"
+}

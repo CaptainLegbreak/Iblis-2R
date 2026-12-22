@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408C9850",
+ "target": "sub_00000001408C9850_MoveRange",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408C9850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "37df0f9734fb040d95713f6bb80b391d9b299d49ca0ef38e84092842b2039dcc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:03:54",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fresh1",
+   "contributor": "claude",
+   "claimed": "2026-12-21 10:08:44Z",
+   "released": "2026-12-21 10:39:42Z",
+   "reason": "162 vs 161 bytes: original strength-reduces the source pointer (delta+dest) and increments only dest; our compiler keeps both pFirst and pOut as induction variables. Tried for/while/do-while/local-pointer forms.",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "sub_00000001408C9850: ours is 162 bytes, the original is 161",
+   "best": true
+  },
+  {
+   "chat": "2r-cm01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 12:51:24Z",
+   "released": "2026-12-21 13:07:47Z",
+   "reason": "close-miss sweep: tried 20 forms for pointer induction; stays 162 B vs 161 (pFirst and pOut kept as two IVs, original uses pFirst-pOut delta). See work/scan/close_miss_forms.md",
+   "compiles": 23,
+   "distance": 1001,
+   "last_problem": "sub_00000001408C9850: ours is 162 bytes, the original is 161"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31"
+}

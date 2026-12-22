@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C69F90",
+ "target": "sub_0000000140C69F90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Minimum_140C69F90, Maximum_140C69F90"
+ ],
+ "functions_verified": [
+  "0x0000000140C69F90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x193",
+   "callee": "0x0000000140C18100",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2ea9c04875002ab5460a8015eb740199e41effea19b1cacb314e5e2a3eaab693",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:57:35",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31"
+}

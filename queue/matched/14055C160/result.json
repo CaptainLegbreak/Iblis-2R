@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014055C160",
+ "target": "sub_000000014055C160",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): W4Entity::?$basic_sparse_set::page, W4Entity::?$basic_sparse_set::offset, W4Entity::?$basic_sparse_set::contains, W4Entity::?$basic_sparse_set::index, W4Entity::$$BY0A::V?$unique_ptr::?$vector::size, W4Entity::$$BY0A::V?$unique_ptr::?$vector::operator[], W4Entity::?$basic_storage::get, W4Entity::?$basic_storage::get, UComponent_14055C160::?$vector::operator[], as_const, to_integral, W4Entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4Entity@@U?$default_delete@$$BY0A@W4Entity@@@std@@@std@@QEBA_NXZ, ?9W4Entity, ?8W4Entity, ?BW4Entity"
+ ],
+ "functions_verified": [
+  "0x000000014055C160"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "831fde3d3fbba6e3702a6a2d51cddb67dc9a24460b7460c062f2b80ec65180b7",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 20:50:27",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 16:48:26",
+   "released": "2026-12-13 17:56:45",
+   "reason": "handle lookup: original reads the slot twice via a byte offset; ours differs in reg alloc",
+   "compiles": 1,
+   "distance": 1006,
+   "last_problem": "sub_000000014055C160: ours is 118 bytes, the original is 112",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31"
+}
