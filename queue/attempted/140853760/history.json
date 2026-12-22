@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:51:14Z",
+  "released": "2026-12-22 09:09:15Z",
+  "reason": "one spot left: in the loop's second lookup the bucket index is built in rcx in the image (lea rcx,[rbx-1]; and rcx,rax) and in rax in ours, because ours still has the dropped first argument of 0x140539BB0 holding rcx there; everything else is equal once match.py takes the 4 dropped-argument setups out. The source is a counted-reference lookup with two finds, the second with the path constructor inlined. 1,900 spellings of the hash, mask, bucket and dropped argument tried, automut depth 1 too. A hash that is an unsigned int gives the right register but adds two mov eax,eax. Twin: 0x140853A50",
+  "compiles": 48,
+  "distance": 1001,
+  "last_problem": "Lookup_140853760::Get: ours is 745 bytes, the original is 738",
+  "best": true
+ }
+]
