@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:07:18Z",
+  "released": "2026-12-22 09:09:37Z",
+  "reason": "Near miss in work/140C69740/candidate.cpp (251 vs 253): message-entry ctor (vtable 1417CBF80, zeroed fields, 0x32-buffer string via an Init() on the member, name assign via 140069E00 with self check, Clear+MergeFrom 1411765B0 unless self, TIME_GetNanoseconds stamps). Left: the original zeroes the dword at +0x10 from its own 'xor eax,eax' where ours reuses esi (tried int, a has-bits struct, volatile, std::atomic relaxed), which shifts the schedule by 2 bytes.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_0000000140C69740: ours is 251 bytes, the original is 253",
+  "best": true
+ }
+]
