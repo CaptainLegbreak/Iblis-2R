@@ -30,5 +30,15 @@
   "compiles": 1,
   "distance": 2,
   "last_problem": "sub_0000000140C9FE60: 2 byte(s) differ, first at +0x46: ours 05 00 00 00 00 48 89 06 / original 15 f5 37 af 00 48 89 16"
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:59:18Z",
+  "released": "2026-12-22 10:02:47Z",
+  "reason": "2 bytes, rdx vs rax for the last vtable load. best.cpp is now the real class shape (interface, abstract Holder with the captures, Impl; that is what makes the unused rbx save); 24 forms of the member's constructor and of the return tried",
+  "compiles": 4,
+  "distance": 2,
+  "last_problem": "Impl_140C9FE60::MoveTo: 2 byte(s) differ, first at +0x46: ours 05 00 00 00 00 48 89 06 / original 15 f5 37 af 00 48 89 16"
  }
 ]
