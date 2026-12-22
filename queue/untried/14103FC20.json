@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:38:37Z",
   "reason": "SSE2 reduction kernel, same family as 0x14103F890; see NOTES.md"
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 06:45:33Z",
+  "reason": "SSE2 count of set lanes over an array of 16-byte mask vectors (psrad/psubd, three accumulators, tail masked through the table at 0x1416D1CF0) with a scalar path for a single vector; no matched source uses that table yet, so the vector type and loop are unknown"
  }
 ]
