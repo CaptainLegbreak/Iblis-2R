@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409E08D0",
+ "target": "sub_00000001409E08D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ft_mem_free, ft_mem_qrealloc, ft_mem_realloc, FT_DivFix, cff_parse_num, cplusplus_typeof"
+ ],
+ "functions_verified": [
+  "0x00000001409DD440",
+  "0x00000001409DD4F0",
+  "0x00000001409E08D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "784c16f10e6b3586aa0ee9003a39e5216685e7c76cb4b6ebfae988085280905d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:37:38",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:36:01Z",
+   "released": "2026-12-21 03:38:04Z",
+   "reason": "FreeType cff_blend_doBlend (2.10 source, cff_parse_num and ft_mem_realloc inlined). Logic and layout equal; only register allocation differs (original keeps subFont in rbx and reloads numBlends from its home slot in the loop). 1003 vs 995.",
+   "compiles": 5,
+   "distance": 1008,
+   "last_problem": "sub_00000001409E08D0: ours is 1003 bytes, the original is 995",
+   "best": true
+  }
+ ]
+}
