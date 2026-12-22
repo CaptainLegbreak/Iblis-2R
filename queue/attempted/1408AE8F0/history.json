@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_00000001408AE8F0: ours is 156 bytes, the original is 154",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:06:08Z",
+  "released": "2026-12-22 12:08:50Z",
+  "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140710190 (an uninitialized-move helper; the copy range starts in rdx). One barrier gives the image's order (submit this best source unchanged once the entry exists)",
+  "compiles": 7,
+  "distance": 0,
+  "last_problem": "EQUAL",
+  "best": true
  }
 ]
