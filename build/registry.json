@@ -18552,6 +18552,12 @@
 "source": "declarations in 4 unit(s)",
 "text": "extern const char g_00000001417F6060[];"
 },
+"0x00000001417F6128": {
+"name": "g_00000001417F6128",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char g_00000001417F6128[53];"
+},
 "0x00000001417F6160": {
 "name": "g_00000001417F6160",
 "proto": "char[]",
@@ -60111,7 +60117,7 @@
 "0x0000000141EBC5B8": {
 "name": "g_0000000141EBC5B8",
 "proto": "EventSinkHolder",
-"source": "declarations in 141 unit(s)",
+"source": "declarations in 142 unit(s)",
 "text": "extern EventSinkHolder g_0000000141EBC5B8;"
 },
 "0x0000000141EBC5C0": {
@@ -275449,6 +275455,12 @@
 "proto": ":: google :: protobuf :: Metadata() const",
 "source": "definition in 0x00000001412C2620",
 "text": "::google::protobuf::Metadata bgs::protocol::challenge::v1::ChallengeExternalResult::GetMetadata() const;"
+},
+"0x00000001412C2650": {
+"name": "sub_00000001412C2650",
+"proto": "void(unsigned int)",
+"source": "definition in 0x00000001412C2650",
+"text": "void sub_00000001412C2650(unsigned int nChannel);"
 },
 "0x00000001412C28F0": {
 "name": "sub_00000001412C28F0",
