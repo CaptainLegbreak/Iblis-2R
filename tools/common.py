@@ -860,6 +860,8 @@ def commit_and_push(paths, message, apply, tries=12):
                 return result
             # someone pushed first: replay this commit on top of theirs and push again, rather than redoing apply()
             # (a verification's apply takes the better part of an hour, and the remote moves faster than that)
+            if _push_replayed():
+                return result
             for _ in range(12):
                 if not _replay_on_remote():
                     break
@@ -897,6 +899,38 @@ def commit_files(paths, message, tries=40):
             os.makedirs(os.path.dirname(full), exist_ok=True)
             open(full, 'wb').write(data)
     return commit_and_push(paths, message, apply, tries)
+
+
+def _push_replayed(tries=40):
+    """Push the unpushed commits on top of whatever the remote has now, without touching the working tree: each is
+    replayed with `git merge-tree` in the object store (well under a second; a rebase of 90,000 files takes longer
+    than the few seconds between two pushes when many chats work, so it kept losing the race). True once pushed, with
+    the branch and working tree moved to the pushed commit. False on a conflict: the caller falls back to a rebase."""
+    for k in range(tries):
+        if git('fetch', '-q', 'origin', 'main', check=False).returncode:
+            time.sleep(1 + random.random())
+            continue
+        tip = git('rev-parse', 'FETCH_HEAD').stdout.strip()
+        for c in git('rev-list', '--reverse', '--no-merges', tip + '..HEAD').stdout.split():
+            m = git('merge-tree', '--write-tree', '--merge-base=' + c + '~1', tip, c, check=False)
+            if m.returncode:
+                return False    # a conflict, or a git older than 2.40
+            tree = m.stdout.split()[0]
+            if tree == git('rev-parse', tip + '^{tree}').stdout.strip():
+                continue        # already there
+            who = git('log', '-1', '--format=%an%n%ae%n%aI', c).stdout.split('\n')
+            env = dict(os.environ, GIT_AUTHOR_NAME=who[0], GIT_AUTHOR_EMAIL=who[1], GIT_AUTHOR_DATE=who[2])
+            r = subprocess.run(['git', '-C', ROOT, 'commit-tree', tree, '-p', tip, '-F', '-'], env=env, text=True,
+                               input=git('log', '-1', '--format=%B', c).stdout.rstrip('\n') + '\n', capture_output=True)
+            if r.returncode:
+                return False
+            tip = r.stdout.strip()
+        if not git('push', '-q', 'origin', tip + ':main', check=False).returncode:
+            if git('reset', '-q', '--keep', tip, check=False).returncode:       # an edit in progress is in the way
+                git('pull', '--rebase', '--autostash', '-q', 'origin', 'main', check=False)     # drops the pushed copy
+            return True
+        time.sleep(random.random() * min(k, 4))
+    return False
 
 
 def _replay_on_remote():
