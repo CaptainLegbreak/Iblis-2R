@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include <string.h>
 
 void sub_0000000140BD1C10(const char* szChannel, int nLevel, const char* szFile, int nLine, const char* szFormat, ...);   // 0x0000000140BD1C10
@@ -155,6 +157,9 @@ bool sub_0000000140B64D80(const char* szFolder, void* pUnused, bool* pPresent, u
         {
             pPresent[nNumber] = true;
             ++*pCount;
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    if (bOverflow) { _ReadWriteBarrier(); }
+
         }
     }
     return true;

@@ -1,4 +1,6 @@
 // iblis: std:c++17
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include <new>
 
 struct IAllocator_415AEB00
@@ -130,6 +132,9 @@ Gap_140920ED0 Vector_140920ED0::InsertGap(Entry_140920ED0* pPosition)
         unsigned long long nGrown = nCapacity + (nCapacity >> 1);
         unsigned long long nCap = nWanted;
         nCap = BlzMax(nCap, nGrown);
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    { void* pNone; if (n) pNone = 0; else pNone = (void*)(n); if (pNone) { _ReadWriteBarrier(); } }
+
         nCapacity = nCap;
         Entry_140920ED0* pNew = (Entry_140920ED0*)sub_0000000140BB4BD0()->Allocate(nCap * sizeof(Entry_140920ED0), 0x10);
         Entry_140920ED0* pFirst = CopyRange(pData, pPosition, pNew);

@@ -1,5 +1,7 @@
 // A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it (drafted by
 // tools/pbserialize.py from the tags and writers of the original).
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"
@@ -41,6 +43,9 @@ void Message_14129D110::SerializeWithCachedSizes(
   for (int i = 0; i < this->field_18_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
       1, this->field_18(i), output);
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    if (output) { _ReadWriteBarrier(); }
+
   }
 
   // repeated uint32 field_30 = 2 [packed = true];
