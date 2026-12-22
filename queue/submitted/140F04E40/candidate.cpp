@@ -29,6 +29,7 @@ struct SharedLock_140F04E40
         if ((*ppShared)->nThreads > 1)
             ReleaseSRWLockShared(&(*ppShared)->tLock);
     }
+    long long aRest[1];                    // the size is inferred from the frame
 };
 
 struct World_140F04E40
