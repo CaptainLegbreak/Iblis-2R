@@ -61,19 +61,22 @@ struct Allocator_140EDE3D0
 // 0x0000000140EDE3D0
 SlotRef_140EDE3D0 Allocator_140EDE3D0::Acquire(Block_140EDE3D0* pFirst)
 {
-    for (Block_140EDE3D0* pBlock = pFirst; pBlock; pBlock = pBlock->pNext)
+    Block_140EDE3D0* pBlock = pFirst;
+    int nIndex;
+    do
     {
-        int nIndex = pBlock->Pop();
+        nIndex = pBlock->Pop();
         if (nIndex != g_0000000141D38140)
             return SlotRef_140EDE3D0(&pBlock->aSlots[nIndex]);
-    }
+        pBlock = pBlock->pNext;
+    } while (pBlock);
     void* pMemory = g_0000000141DE7268 ? g_0000000141DE7268(sizeof(Block_140EDE3D0), 0x80, 0) : sub_00000001407E2F70(sizeof(Block_140EDE3D0), 0x80, 0);
-    Block_140EDE3D0* pBlock = pMemory ? (Block_140EDE3D0*)sub_0000000140EDE4E0((Pool_140EDE4E0*)pMemory) : nullptr;
+    pBlock = pMemory ? (Block_140EDE3D0*)sub_0000000140EDE4E0((Pool_140EDE4E0*)pMemory) : nullptr;
     if (pBlock)
     {
         pBlock->pNext = pFirst->pNext;
         pFirst->pNext = pBlock;
-        int nIndex = pBlock->Pop();
+        nIndex = pBlock->Pop();
         if (nIndex != g_0000000141D38140)
             return SlotRef_140EDE3D0(&pBlock->aSlots[nIndex]);
     }
