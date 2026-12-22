@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140591520",
+ "target": "sub_0000000140591520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Pools::Allocate, RefCount_140591520::AddUse, Shared_140591520::Shared_140591520, Captures_140591520::Captures_140591520, Captures_140591520::~Captures_140591520, Lambda_140591520::Lambda_140591520, Lambda_140591520::~Lambda_140591520, Holder_140591520::Holder_140591520, move, Storage_140591520::Storage_140591520, Storage_140591520::Set, Job_140591520::Job_140591520, Job_140591520::Set, JobPointer_140591520::JobPointer_140591520, JobPointer_140591520::~JobPointer_140591520, Submit"
+ ],
+ "functions_verified": [
+  "0x0000000140591520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "88aa000dea8959e5512335301b646e38686ffd2704bb80e1a85f57f0c08febf2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:51:23",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": []
+}
