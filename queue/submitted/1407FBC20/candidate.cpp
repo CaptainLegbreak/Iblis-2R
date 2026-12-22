@@ -27,6 +27,7 @@ struct Array_1407FBBB0
 };
 
 bool sub_00000001407FC2B0(Array_1407FBBB0* pArray, unsigned int nNewCapacity);   // 0x00000001407FC2B0
+// iblis: differs the array is this unit's Array_1407FBBB0, same layout
 
 inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
 
@@ -74,32 +75,39 @@ struct Map_1407FBC20
 
 };
 
+struct Guard_1407FBC20
+{
+    _RTL_CRITICAL_SECTION& tLock;
+    Guard_1407FBC20(_RTL_CRITICAL_SECTION& t) : tLock(t) { EnterCriticalSection(&tLock); }
+    ~Guard_1407FBC20() { LeaveCriticalSection(&tLock); }
+};
+
 // Under the map's lock, appends a reference to every value in the map to the array.
 // 0x00000001407FBC20
 void sub_00000001407FBC20(Map_1407FBC20* pMap, Array_1407FBBB0* pArray)
 {
-    EnterCriticalSection(&pMap->tLock);
-    unsigned int nBucket = pMap->nFirst;
-    unsigned int nBuckets = pMap->nBuckets;
-    if (nBucket != nBuckets)
     {
-        Node_1407FBC20** ppBuckets = pMap->ppBuckets;
-        Node_1407FBC20* pNode = ppBuckets[nBucket];
-        while (pNode)
+        Guard_1407FBC20 tGuard(pMap->tLock);
+        unsigned int nBucket = pMap->nFirst;
+        unsigned int nBuckets = pMap->nBuckets;
+        if (nBucket != nBuckets)
         {
-            if (sub_00000001407FBBB0(pArray, &pNode->tValue, pNode))
-                break;
-            pNode = pNode->pNext;
-            while (!pNode)
+            Node_1407FBC20** ppBuckets = pMap->ppBuckets;
+            Node_1407FBC20* pNode = ppBuckets[nBucket];
+            while (pNode)
             {
-                if (++nBucket >= nBuckets)
+                if (sub_00000001407FBBB0(pArray, &pNode->tValue, pNode)) break;
+                Node_1407FBC20* pNext = pNode->pNext;
+                pNode = pNext;
+                if (pNext <= (Node_1407FBC20*)0)
                 {
-                    nBucket = nBuckets;
-                    break;
+                    do
+                    {
+                        if (++nBucket >= nBuckets) { nBucket = nBuckets; break; }
+                        pNode = ppBuckets[nBucket];
+                    } while (!pNode);
                 }
-                pNode = ppBuckets[nBucket];
             }
         }
     }
-    LeaveCriticalSection(&pMap->tLock);
 }

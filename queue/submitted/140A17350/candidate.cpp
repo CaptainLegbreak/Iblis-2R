@@ -54,9 +54,17 @@ struct Pool_140A17350
 };
 
 void sub_0000000140A17470(Pool_140A17350* pPool, Chunk_140A17350* pChunk);   // 0x0000000140A17470
+// iblis: differs the pool and chunk types are known here
 
 #define BLOCK_LIVE 0xC001C0DEu
 #define BLOCK_DEAD 0xDEADDEADu
+
+struct Guard_140A17350
+{
+    CRITICAL_SECTION& tLock;
+    Guard_140A17350(CRITICAL_SECTION& t) : tLock(t) { EnterCriticalSection(&tLock); }
+    ~Guard_140A17350() { LeaveCriticalSection(&tLock); }
+};
 
 // Frees a block back to its pool: unlinks it from its chunk, parks it on the pool's free list, then releases
 // the chunk once it is empty or remembers it as the emptiest chunk.
@@ -66,44 +74,44 @@ void sub_0000000140A17350(Pool_140A17350* pPool, Block_140A17350* pBlock)
     if (!pBlock)
         return;
 
-    EnterCriticalSection(&pPool->tLock);
-    if (pBlock->nMagic != BLOCK_LIVE)
     {
-        ++pPool->nBadFrees;
-    }
-    else
-    {
-        Chunk_140A17350* pChunk = pBlock->pChunk;
-        pPool->nBytesUsed -= pBlock->nSize;
-        pChunk->nUsed -= pBlock->nSize;
-        pBlock->nMagic = BLOCK_DEAD;
-
-        if (pBlock->pPrev)
-            pBlock->pPrev->pNext = pBlock->pNext;
-        if (pBlock->pNext)
-            pBlock->pNext->pPrev = pBlock->pPrev;
-        if (!pBlock->pNext)
-            pChunk->pBlocks = pBlock->pPrev;
-        pBlock->pPrev = nullptr;
-
-        if (pPool->pFreeTail)
-            pPool->pFreeTail->pPrev = pBlock;
-        pPool->pFreeTail = pBlock;
-        if (!pPool->pFreeHead)
-            pPool->pFreeHead = pBlock;
-        pPool->nOverhead -= sizeof(Block_140A17350);
-
-        if (!pChunk->pBlocks && !pPool->bKeepEmpty)
+        Guard_140A17350 tGuard(pPool->tLock);
+        if (pBlock->nMagic != BLOCK_LIVE)
         {
-            sub_0000000140A17470(pPool, pChunk);
+            ++pPool->nBadFrees;
         }
-        else if (Chunk_140A17350* pBest = pPool->pBestChunk)
+        else
         {
-            long long nBestFree = pBest->nCapacity - pBest->nUsed;
-            long long nFree = pChunk->nCapacity - pChunk->nUsed;
-            if (nFree > nBestFree || (nFree == nBestFree && pChunk < pBest))
-                pPool->pBestChunk = pChunk;
+            Chunk_140A17350* pChunk = pBlock->pChunk;
+            pPool->nBytesUsed -= pBlock->nSize;
+            pChunk->nUsed -= pBlock->nSize;
+            pBlock->nMagic = BLOCK_DEAD;
+
+            if (pBlock->pPrev)
+                pBlock->pPrev->pNext = pBlock->pNext;
+            if (pBlock->pNext)
+                pBlock->pNext->pPrev = pBlock->pPrev;
+            if (!pBlock->pNext)
+                pChunk->pBlocks = pBlock->pPrev;
+            pBlock->pPrev = nullptr;
+
+            Block_140A17350*& pHead = pPool->pFreeHead; Block_140A17350*& pTail = pPool->pFreeTail;
+            if (pTail) pTail->pPrev = pBlock;
+            pTail = pBlock;
+            if (!pHead) pHead = pBlock;
+            pPool->nOverhead -= sizeof(Block_140A17350);
+
+            if (!pChunk->pBlocks && !pPool->bKeepEmpty)
+            {
+                sub_0000000140A17470(pPool, pChunk);
+            }
+            else if (Chunk_140A17350* pBest = pPool->pBestChunk)
+            {
+                long long nBestFree = pBest->nCapacity - pBest->nUsed;
+                long long nFree = pChunk->nCapacity - pChunk->nUsed;
+                if (nFree > nBestFree || (nFree == nBestFree && pChunk < pBest))
+                    pPool->pBestChunk = pChunk;
+            }
         }
     }
-    LeaveCriticalSection(&pPool->tLock);
 }
