@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "time": "2026-12-22 02:20:36Z",
+  "reason": "its 32-byte twin is only its first part: the function runs on past the twin's end"
+ }
+]
