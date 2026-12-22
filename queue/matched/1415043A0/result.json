@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001415043A0",
  "target": "Worker_1415043A0::Stop",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "Worker_1415043A0::Stop: ours is 190 bytes, the original is 188",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:25:51"
 }
