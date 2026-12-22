@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "time": "2026-12-22 02:14:55Z",
+  "reason": "tools/pbserialize.py gives no draft: ValueError: has-bit 0 reads [18, 24]"
+ }
+]
