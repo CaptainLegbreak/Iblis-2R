@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include "D2Assert.h"
 
 typedef unsigned char uint8_t;
@@ -89,8 +91,10 @@ void sub_000000014043E270(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     {
         if (QUESTRECORD_GetQuestState(pQuestFlags, 21, 3))
         {
-            pQuestData->nState = 3;
             pQuestData->nInitNo = pQuestData->bQuest17Done ? 4 : 5;
+            // non-original: compiler barrier, keeps the original order of the statements around it
+            _ReadWriteBarrier();
+            pQuestData->nState = 3;
             return;
         }
         else

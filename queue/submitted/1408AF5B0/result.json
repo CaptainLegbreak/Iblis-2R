@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408AF5B0",
+ "target": "sub_00000001408AF5B0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001408AF5B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "088fe15d5fca0324881927381adfc5e64deeee022169384b2c0eda44716959f7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:39:25",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 08:49:46",
+   "released": "2026-12-14 08:54:37",
+   "reason": "vector reserve (3-argument move helper, no dropped arg): 20 bytes are the allocator vcall schedule; ours loads the vtable through rdx before mov edx, the original sets edx and r8d first and loads the vtable into rcx; slot-local, direct, helper, inline-reserve and argument-type variants all give the same order",
+   "compiles": 14,
+   "distance": 20,
+   "last_problem": "sub_00000001408AF5B0: 20 byte(s) differ, first at +0x7a: ours 41 b8 08 00 00 00 48 8b / original ba 00 40 09 00 41 b8 08",
+   "best": true
+  },
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 05:57:49Z",
+   "released": "2026-12-22 06:12:31Z",
+   "reason": "vector reserve, right size with the new entries; 20 bytes: allocator call setup order",
+   "compiles": 1,
+   "distance": 20,
+   "last_problem": "sub_00000001408AF5B0: 20 byte(s) differ, first at +0x7a: ours 41 b8 08 00 00 00 48 8b / original ba 00 40 09 00 41 b8 08"
+  }
+ ]
+}
