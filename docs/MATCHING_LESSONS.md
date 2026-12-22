@@ -3157,3 +3157,22 @@ Sixteen game functions of 350 to 2,300 bytes (SKILLS_SrvDo*, SrvSt*) that nobody
 - **`[rdx+rbx]` against `[rbx+rdx]`, one byte off and nothing else**: the operand order hangs on things far away. A class copy or an inline
   accessor around an argument of another call turned it round in 0x140737610, where no change to the expression itself did.
 - **contrib/vary.py**: a choice that ends in `}` needs a space before `}}`; for `||` inside a choice use `#define OR CAT(|,|)`.
+- **Same instructions, same block order, other registers, one value more or less in memory: look at the small classes the source leaves out.**
+  0x1406E5560 (2,786 bytes, an EnTT meta loader over RapidJSON) resisted a few hundred spellings of its loop until three facts were in:
+  - RapidJSON's `begin()`/`end()` return its iterator class (`GenericMemberIterator`, one pointer, `operator!=` taking it by value), not raw
+    pointers. With raw pointers our compiler spills the loop's end; with the class it keeps the end and spills the induction variable, as the
+    image does, and the size is right at once.
+  - The calls `data.set(instance, v)` go through a local lambda that captures by reference (`const auto set = [&](auto&& v) { ... }`). The local
+    `data` then counts as reachable, so loads through it stay behind the stores to the other locals; without it ours hoists each load two stores up.
+    By-value capture gives the right loads and the wrong stack slots.
+  - When all but one jump's target agree and that jump lands on another block with the same instructions, change the order of the `case`s: it
+    decides which of the equal tails the jump takes, and nothing else moves.
+- **When MSVC pads a loop head to 16 bytes.** Take the loop's first whole instructions, five at most, that fit in 16 bytes, up to and including the
+  first jump, call or return. If at least 8 bytes, and all of these, fit before the next 16-byte line, the loop is not padded; otherwise it is.
+  It held for 2,912 loops compiled for the test and for every padded loop head in verified functions. So a missing or extra pad says where the
+  loop started or what its first instructions were, never that the source must differ in some other way.
+- **Item setters in a row** load the item's type into a register or compare it in memory depending on the setter's inline shape: `inline bool
+  IsPlayer(Unit* p) { if (!p) return false; return p->type == 0; }` for players, `if (!pItem) return 0; return pItem->x;` (not `?:`) for the class id
+  and version (0x1401D3670, 0x14032B810, 0x14027C790).
+- **A zero argument as `xor ecx, ecx` or as `mov ecx, r13d` / `xor cl, cl`**: an int parameter copies a live zero register, an unsigned char one
+  clears its own byte register. Look at other callers before choosing the caller's view (0x14026E130 has the note to copy).
