@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 02:55:57Z",
+  "released": "2026-12-22 02:56:51Z",
+  "reason": "generator draft only: Z:\\home\\claude\\iblis-2r\\work\\1413CD9C0\\candidate.cpp(325): error C2660: 'sub_00000001413CB7D0': function does not take 1 arguments",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1413CD9C0\\candidate.cpp(325): error C2660: 'sub_00000001413CB7D0': function does not take 1 arguments"
+ }
+]
