@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:04:08Z",
+  "released": "2026-12-22 10:13:52Z",
+  "reason": "EnTT registry clear<C>: Assure() (1401B2F60), on_destroy delegates at pool+0x50/0x58 called per entity last-first, then SparseSet Erase(begin,end) (1405F7A50). Same code and loop; inner end captured once per entity. Only the prologue scheduling differs: original computes the size from the pool ([rax+0x28]-[rax+0x20]) before lea &packed and stores the end iterator's 0 last; MSVC here hoists the zero store and subtracts through &packed. Tried locals in both orders, iterator ctor (init list and body), separate Size().",
+  "compiles": 8,
+  "distance": 113,
+  "last_problem": "sub_00000001404E1E80: 113 byte(s) differ, first at +0x1d: ours 4c 8b f8 48 c7 44 24 38 / original 48 8b 50 28 4c 8b f8 48",
+  "best": true
+ }
+]
