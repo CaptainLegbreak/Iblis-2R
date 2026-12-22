@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A09DF0",
+ "target": "sub_0000000140A09DF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_MulFix"
+ ],
+ "functions_verified": [
+  "0x00000001409D57E0",
+  "0x0000000140A09DF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c40ba0d0c9fa531857bc53fb73c7e5d7123df9bf6be6a6a2bc9e53bfd569a984",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:56:04",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": []
+}
