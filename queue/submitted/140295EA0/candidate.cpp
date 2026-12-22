@@ -40,17 +40,17 @@ void sub_0000000140295EA0(int nX0, int nY0, int nX1, int nY1, int nSteps, Array_
     }
     int nStepX = nLength < 16 ? nDY * 2 : nDY;
     int nStepY = -(nLength < 16 ? nDX * 2 : nDX);
-    while (nStepY * nStepY + nStepX * nStepX > 3)
+    [&]() { while (nStepY * nStepY + nStepX * nStepX > 3)
     {
-        nStepX /= 2;
-        nStepY /= 2;
-    }
+            nStepX /= 2;
+            nStepY /= 2;
+        } }();
 
-    for (int i = 1; i <= nSteps; ++i)
-    {
-        Point_140295EA0 tPositive = { nStepX * i, nStepY * i };
-        Append_140295EA0(pOut, tPositive);
-        Point_140295EA0 tNegative = { -nStepX * i, -nStepY * i };
-        Append_140295EA0(pOut, tNegative);
+        for (int i = 1; i <= nSteps; ++i)
+        {
+            Point_140295EA0 tPositive = { nStepX * i, nStepY * i };
+            Append_140295EA0(pOut, tPositive);
+            Point_140295EA0 tNegative = { -nStepX * i, -nStepY * i };
+            Append_140295EA0(pOut, tNegative);
+        }
     }
-}

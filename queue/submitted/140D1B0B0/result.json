@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D1B0B0",
+ "target": "Grow_0000000140D1B220::Append",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Grow_0000000140D1B220::End, Grow_0000000140D1B220::IndexOf, <lambda_ca5c06b0ec656aa18b5cb0b269069f15>::operator(), <lambda_ca5c06b0ec656aa18b5cb0b269069f15>::<lambda_ca5c06b0ec656aa18b5cb0b269069f15>"
+ ],
+ "functions_verified": [
+  "0x0000000140D1B0B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b4f115932c9de2cd306b078eff302a208a1673b6fd05758b6d05ac943dc14a06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:14:47",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:14:17",
+   "released": "2026-12-17 03:17:21",
+   "reason": "155/162B register setup/base-count-dest allocation differs; signed index division488, capacitymask/grow/rebase/copy all preserved. Explicit mask and true End/IndexOf/member Append inert across3compiles. Source/NOTES retained.",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "Grow_0000000140D1B220::Append: ours is 155 bytes, the original is 162",
+   "best": true
+  }
+ ]
+}

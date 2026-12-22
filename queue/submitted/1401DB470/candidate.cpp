@@ -57,7 +57,7 @@ struct Object_1401DB470
 #pragma pack(pop)
 
 inline Object_1401DB470* Construct_1401DB470(Object_1401DB470* pThis, void* pFirst, void* pSecond)
-{
+{ return [&]() -> Object_1401DB470* {
     sub_00000001401F2DD0(pThis, pFirst, pSecond);
     pThis->pVtbl = g_0000000141720118;
     pThis->t5D8.Init();
@@ -73,7 +73,7 @@ inline Object_1401DB470* Construct_1401DB470(Object_1401DB470* pThis, void* pFir
     pThis->n6A4 = 0;
     pThis->f6A8 = 0.5f;
     return pThis;
-}
+}(); }
 
 // Allocates the 0x6B0-byte object from the shared allocator, runs the base constructor with the two arguments, then sets
 // the derived class's vtable and members. Null when the allocation fails.

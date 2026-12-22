@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401DB470",
+ "target": "sub_00000001401DB470",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1401DB470::Init, String_1401DB470::InitDataFirst, Construct_1401DB470, <lambda_adb5be56f4481a855b51d9b81b93d3b3>::operator(), <lambda_adb5be56f4481a855b51d9b81b93d3b3>::<lambda_adb5be56f4481a855b51d9b81b93d3b3>"
+ ],
+ "functions_verified": [
+  "0x00000001401DB470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a7915ec9dacda97b25e3ba3a3af1b3cd573655df0467c97549a0f02289f2e7f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:14:48",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:44:44Z",
+   "released": "2026-12-22 06:44:53Z",
+   "reason": "42 bytes, same length, from +0x56: where the first string (+0x5D8) stores its size and pointer around lea; block-zero members form (m2) of contrib/families/near/fmake.py; all 36 string member orders tried.",
+   "compiles": 245,
+   "distance": 42,
+   "last_problem": "sub_00000001401DB470: 42 byte(s) differ, first at +0x56: ours 93 e0 05 00 00 48 8d 8b / original 03 48 8d 8b f0 05 00 00",
+   "best": true
+  }
+ ]
+}

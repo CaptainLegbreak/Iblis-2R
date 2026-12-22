@@ -22,6 +22,7 @@ struct Holder_0000000140B7F540
 
 void sub_0000000140B7F4D0(Object_140B7F4D0* pThis);   // 0x0000000140B7F4D0
 void sub_0000000140B7F610(Entry_0000000140B7F540* pEntry);   // 0x0000000140B7F610
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 static inline void Unbind_0000000140B7F540(Holder_0000000140B7F540* pHolder)
 {
@@ -51,5 +52,8 @@ void sub_0000000140B7F540(Holder_0000000140B7F540* pHolder)
         sub_0000000140B7F610(pEntry);
         gpfn_0000000141997548(pEntry);
     }
-    gpfn_0000000141997548(pHolder);
+    [&]() -> void
+    {
+        gpfn_0000000141997548(pHolder);
+    }();
 }
