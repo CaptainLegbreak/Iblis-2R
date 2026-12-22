@@ -1,346 +1,312 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/wire_format.h"
-
-bool sub_000000014071FC60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::int32* value);   // 0x000000014071FC60
-bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-
-// the message whose vtable at slot 0 has 0x000000014074A230 (its deleting destructor)
-class Object_14074A230 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline const ::google::protobuf::string& field4() const { return *field4_; }
-    inline ::google::protobuf::string* mutable_field4() {
-      set_has_field4();
-      if (field4_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field4_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field4_;
-    }
-
-    Object_14074A230();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-    inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
-    inline void set_has_field5() { _has_bits_[0] |= 0x00000010u; }
-    inline void set_has_field6() { _has_bits_[0] |= 0x00000020u; }
-    inline void set_has_field7() { _has_bits_[0] |= 0x00000040u; }
-    inline void set_has_field8() { _has_bits_[0] |= 0x00000080u; }
-    inline void set_has_field9() { _has_bits_[0] |= 0x00000100u; }
-    inline void set_has_field10() { _has_bits_[0] |= 0x00000200u; }
-    inline void set_has_field11() { _has_bits_[0] |= 0x00000400u; }
-    inline void set_has_field12() { _has_bits_[0] |= 0x00000800u; }
-    inline void set_has_field13() { _has_bits_[0] |= 0x00001000u; }
-    inline void set_has_field14() { _has_bits_[0] |= 0x00002000u; }
-    inline void set_has_field15() { _has_bits_[0] |= 0x00004000u; }
-    inline void set_has_field16() { _has_bits_[0] |= 0x00008000u; }
-    inline void set_has_field17() { _has_bits_[0] |= 0x00010000u; }
-    inline void set_has_field18() { _has_bits_[0] |= 0x00020000u; }
-    inline void set_has_field19() { _has_bits_[0] |= 0x00040000u; }
-    inline void set_has_field20() { _has_bits_[0] |= 0x00080000u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::int32 field1_;
-    ::google::protobuf::int32 field2_;
-    ::google::protobuf::string* field4_;
-    ::google::protobuf::int32 field3_;
-    ::google::protobuf::uint32 field5_;
-    ::google::protobuf::int32 field6_;
-    ::google::protobuf::int32 field7_;
-    ::google::protobuf::int32 field8_;
-    ::google::protobuf::int32 field9_;
-    ::google::protobuf::int32 field10_;
-    ::google::protobuf::int32 field11_;
-    ::google::protobuf::int32 field12_;
-    ::google::protobuf::int32 field13_;
-    ::google::protobuf::int32 field14_;
-    ::google::protobuf::int32 field15_;
-    ::google::protobuf::int32 field16_;
-    ::google::protobuf::int32 field17_;
-    ::google::protobuf::int32 field18_;
-    ::google::protobuf::int32 field19_;
-    ::google::protobuf::int32 field20_;
-};
+// Blizzard::Telemetry::Fenway::Client::AudioSettings::MergePartialFromCodedStream, as protoc wrote it in settings_game_audio.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "settings_game_audio.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "settings_game_audio.ltcg.h"
 
 // 0x000000014074A440
-bool Object_14074A230::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool Blizzard::Telemetry::Fenway::Client::AudioSettings::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Blizzard.Telemetry.Fenway.Client.AudioSettings)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(16383);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional int32 field1 = 1;
+      // optional int32 sound_volume = 1;
       case 1: {
         if (tag == 8) {
-          DO_((sub_000000014071FC60(input, &field1_)));
-          set_has_field1();
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sound_volume_)));
+          set_has_sound_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_music_volume;
         break;
       }
 
-      // optional int32 field2 = 2;
+      // optional int32 music_volume = 2;
       case 2: {
         if (tag == 16) {
-         parse_field2:
-          DO_((sub_000000014071FC60(input, &field2_)));
-          set_has_field2();
+         parse_music_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &music_volume_)));
+          set_has_music_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(24)) goto parse_field3;
+        if (input->ExpectTag(24)) goto parse_npc_speech_mode;
         break;
       }
 
-      // optional int32 field3 = 3;
+      // optional int32 npc_speech_mode = 3;
       case 3: {
         if (tag == 24) {
-         parse_field3:
-          DO_((sub_000000014071FC60(input, &field3_)));
-          set_has_field3();
+         parse_npc_speech_mode:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &npc_speech_mode_)));
+          set_has_npc_speech_mode();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(34)) goto parse_field4;
+        if (input->ExpectTag(34)) goto parse_language;
         break;
       }
 
-      // optional string field4 = 4;
+      // optional string language = 4;
       case 4: {
         if (tag == 34) {
-         parse_field4:
+         parse_language:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                input, this->mutable_field4()));
+                input, this->mutable_language()));
           DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->field4(), ::google::protobuf::internal::WireFormat::PARSE, "field4"));
+            this->language(), ::google::protobuf::internal::WireFormat::PARSE, "language"));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(40)) goto parse_field5;
+        if (input->ExpectTag(40)) goto parse_advanced_audio_preset;
         break;
       }
 
-      // optional uint32 field5 = 5;
+      // optional uint32 advanced_audio_preset = 5;
       case 5: {
         if (tag == 40) {
-         parse_field5:
-          DO_((sub_0000000140711F50(input, &field5_)));
-          set_has_field5();
+         parse_advanced_audio_preset:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &advanced_audio_preset_)));
+          set_has_advanced_audio_preset();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(48)) goto parse_field6;
+        if (input->ExpectTag(48)) goto parse_vo_volume;
         break;
       }
 
-      // optional int32 field6 = 6;
+      // optional int32 vo_volume = 6;
       case 6: {
         if (tag == 48) {
-         parse_field6:
-          DO_((sub_000000014071FC60(input, &field6_)));
-          set_has_field6();
+         parse_vo_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &vo_volume_)));
+          set_has_vo_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(56)) goto parse_field7;
+        if (input->ExpectTag(56)) goto parse_sfx_master_volume;
         break;
       }
 
-      // optional int32 field7 = 7;
+      // optional int32 sfx_master_volume = 7;
       case 7: {
         if (tag == 56) {
-         parse_field7:
-          DO_((sub_000000014071FC60(input, &field7_)));
-          set_has_field7();
+         parse_sfx_master_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_master_volume_)));
+          set_has_sfx_master_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(64)) goto parse_field8;
+        if (input->ExpectTag(64)) goto parse_sfx_ui_volume;
         break;
       }
 
-      // optional int32 field8 = 8;
+      // optional int32 sfx_ui_volume = 8;
       case 8: {
         if (tag == 64) {
-         parse_field8:
-          DO_((sub_000000014071FC60(input, &field8_)));
-          set_has_field8();
+         parse_sfx_ui_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_ui_volume_)));
+          set_has_sfx_ui_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(72)) goto parse_field9;
+        if (input->ExpectTag(72)) goto parse_sfx_items_volume;
         break;
       }
 
-      // optional int32 field9 = 9;
+      // optional int32 sfx_items_volume = 9;
       case 9: {
         if (tag == 72) {
-         parse_field9:
-          DO_((sub_000000014071FC60(input, &field9_)));
-          set_has_field9();
+         parse_sfx_items_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_items_volume_)));
+          set_has_sfx_items_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(80)) goto parse_field10;
+        if (input->ExpectTag(80)) goto parse_sfx_monster_volume;
         break;
       }
 
-      // optional int32 field10 = 10;
+      // optional int32 sfx_monster_volume = 10;
       case 10: {
         if (tag == 80) {
-         parse_field10:
-          DO_((sub_000000014071FC60(input, &field10_)));
-          set_has_field10();
+         parse_sfx_monster_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_monster_volume_)));
+          set_has_sfx_monster_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(88)) goto parse_field11;
+        if (input->ExpectTag(88)) goto parse_sfx_player_skills_volume;
         break;
       }
 
-      // optional int32 field11 = 11;
+      // optional int32 sfx_player_skills_volume = 11;
       case 11: {
         if (tag == 88) {
-         parse_field11:
-          DO_((sub_000000014071FC60(input, &field11_)));
-          set_has_field11();
+         parse_sfx_player_skills_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_player_skills_volume_)));
+          set_has_sfx_player_skills_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(96)) goto parse_field12;
+        if (input->ExpectTag(96)) goto parse_sfx_ambient_master_volume;
         break;
       }
 
-      // optional int32 field12 = 12;
+      // optional int32 sfx_ambient_master_volume = 12;
       case 12: {
         if (tag == 96) {
-         parse_field12:
-          DO_((sub_000000014071FC60(input, &field12_)));
-          set_has_field12();
+         parse_sfx_ambient_master_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_ambient_master_volume_)));
+          set_has_sfx_ambient_master_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(104)) goto parse_field13;
+        if (input->ExpectTag(104)) goto parse_sfx_ambient_footsteps_volume;
         break;
       }
 
-      // optional int32 field13 = 13;
+      // optional int32 sfx_ambient_footsteps_volume = 13;
       case 13: {
         if (tag == 104) {
-         parse_field13:
-          DO_((sub_000000014071FC60(input, &field13_)));
-          set_has_field13();
+         parse_sfx_ambient_footsteps_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_ambient_footsteps_volume_)));
+          set_has_sfx_ambient_footsteps_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(112)) goto parse_field14;
+        if (input->ExpectTag(112)) goto parse_sfx_ambient_foley_volume;
         break;
       }
 
-      // optional int32 field14 = 14;
+      // optional int32 sfx_ambient_foley_volume = 14;
       case 14: {
         if (tag == 112) {
-         parse_field14:
-          DO_((sub_000000014071FC60(input, &field14_)));
-          set_has_field14();
+         parse_sfx_ambient_foley_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_ambient_foley_volume_)));
+          set_has_sfx_ambient_foley_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(120)) goto parse_field15;
+        if (input->ExpectTag(120)) goto parse_sfx_ambient_objects_volume;
         break;
       }
 
-      // optional int32 field15 = 15;
+      // optional int32 sfx_ambient_objects_volume = 15;
       case 15: {
         if (tag == 120) {
-         parse_field15:
-          DO_((sub_000000014071FC60(input, &field15_)));
-          set_has_field15();
+         parse_sfx_ambient_objects_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_ambient_objects_volume_)));
+          set_has_sfx_ambient_objects_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(128)) goto parse_field16;
+        if (input->ExpectTag(128)) goto parse_sfx_ambient_environment_volume;
         break;
       }
 
-      // optional int32 field16 = 16;
+      // optional int32 sfx_ambient_environment_volume = 16;
       case 16: {
         if (tag == 128) {
-         parse_field16:
-          DO_((sub_000000014071FC60(input, &field16_)));
-          set_has_field16();
+         parse_sfx_ambient_environment_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_ambient_environment_volume_)));
+          set_has_sfx_ambient_environment_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(136)) goto parse_field17;
+        if (input->ExpectTag(136)) goto parse_sfx_combat_master_volume;
         break;
       }
 
-      // optional int32 field17 = 17;
+      // optional int32 sfx_combat_master_volume = 17;
       case 17: {
         if (tag == 136) {
-         parse_field17:
-          DO_((sub_000000014071FC60(input, &field17_)));
-          set_has_field17();
+         parse_sfx_combat_master_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_combat_master_volume_)));
+          set_has_sfx_combat_master_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(144)) goto parse_field18;
+        if (input->ExpectTag(144)) goto parse_sfx_combat_impacts_volume;
         break;
       }
 
-      // optional int32 field18 = 18;
+      // optional int32 sfx_combat_impacts_volume = 18;
       case 18: {
         if (tag == 144) {
-         parse_field18:
-          DO_((sub_000000014071FC60(input, &field18_)));
-          set_has_field18();
+         parse_sfx_combat_impacts_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_combat_impacts_volume_)));
+          set_has_sfx_combat_impacts_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(152)) goto parse_field19;
+        if (input->ExpectTag(152)) goto parse_sfx_combat_weapon_volume;
         break;
       }
 
-      // optional int32 field19 = 19;
+      // optional int32 sfx_combat_weapon_volume = 19;
       case 19: {
         if (tag == 152) {
-         parse_field19:
-          DO_((sub_000000014071FC60(input, &field19_)));
-          set_has_field19();
+         parse_sfx_combat_weapon_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_combat_weapon_volume_)));
+          set_has_sfx_combat_weapon_volume();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(160)) goto parse_field20;
+        if (input->ExpectTag(160)) goto parse_sfx_combat_gore_volume;
         break;
       }
 
-      // optional int32 field20 = 20;
+      // optional int32 sfx_combat_gore_volume = 20;
       case 20: {
         if (tag == 160) {
-         parse_field20:
-          DO_((sub_000000014071FC60(input, &field20_)));
-          set_has_field20();
+         parse_sfx_combat_gore_volume:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::int32, ::google::protobuf::internal::WireFormatLite::TYPE_INT32>(
+                 input, &sfx_combat_gore_volume_)));
+          set_has_sfx_combat_gore_volume();
         } else {
           goto handle_unusual;
         }
@@ -362,8 +328,10 @@ bool Object_14074A230::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:Blizzard.Telemetry.Fenway.Client.AudioSettings)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:Blizzard.Telemetry.Fenway.Client.AudioSettings)
   return false;
 #undef DO_
 }
