@@ -46461,7 +46461,7 @@
 "0x0000000141E2A180": {
 "name": "g_0000000141E53888",
 "proto": "_RTL_SRWLOCK_STUB",
-"source": "declarations in 6 unit(s)",
+"source": "declarations in 7 unit(s)",
 "text": "extern _RTL_SRWLOCK_STUB g_0000000141E53888;"
 },
 "0x0000000141E2A188": {
@@ -62673,7 +62673,7 @@
 "0x0000000141EF7037": {
 "name": "g_0000000141EF7037",
 "proto": "bool",
-"source": "declarations in 5 unit(s)",
+"source": "declarations in 6 unit(s)",
 "text": "extern bool g_0000000141EF7037;"
 },
 "0x0000000141EF7038": {
@@ -96143,7 +96143,7 @@
 "0x0000000140069470": {
 "name": "FindMember",
 "proto": "JsonMember**(JsonObject*,JsonMember**,void const*)",
-"source": "declarations in 22 unit(s)",
+"source": "declarations in 23 unit(s)",
 "text": "JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* szName);"
 },
 "0x0000000140069570": {
@@ -97711,6 +97711,18 @@
 "proto": "void()",
 "source": "definition in 0x000000014008D2C0",
 "text": "void Result_14008D2C0::Reset();"
+},
+"0x000000014008D360": {
+"name": "Result_14008D2C0::GetText",
+"proto": "Text_14008DF30*(Text_14008DF30*)",
+"source": "definition in 0x000000014008D360",
+"text": "Text_14008DF30* Result_14008D2C0::GetText(Text_14008DF30* pOut);"
+},
+"0x000000014008D4B0": {
+"name": "sub_000000014008D4B0",
+"proto": "void(Result_14008D2C0*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014008D4B0(Result_14008D2C0* pResult);"
 },
 "0x000000014008D6F0": {
 "name": "Payload_1413832F0::Payload_1413832F0",
@@ -100699,6 +100711,12 @@
 "proto": "void(JsonObject*,char const*,Vibration_1400DBA60*)",
 "source": "definition in 0x00000001400DBA60",
 "text": "void sub_00000001400DBA60(JsonObject* pObject, const char* szName, Vibration_1400DBA60* pVibration);"
+},
+"0x00000001400DBC50": {
+"name": "sub_00000001400DBC50",
+"proto": "void(JsonObject*,JsonMember*,TriggerParams_1400DBC50*)",
+"source": "definition in 0x00000001400DBC50",
+"text": "void sub_00000001400DBC50(JsonObject* pObject, JsonMember* pMember, TriggerParams_1400DBC50* pParams);"
 },
 "0x00000001400DC530": {
 "name": "JsonValue::GetDouble",
@@ -109406,6 +109424,12 @@
 "source": "definition in 0x0000000140238780",
 "text": "void sub_0000000140238780(char* pThis, int nValue);"
 },
+"0x0000000140238B10": {
+"name": "Log_1402391C0::sub_0000000140238B10",
+"proto": "int(char const*)",
+"source": "definition in 0x0000000140238B10",
+"text": "int Log_1402391C0::sub_0000000140238B10(const char* pszName);"
+},
 "0x0000000140238C50": {
 "name": "sub_0000000140238C50",
 "proto": "int(Object_140238C50*,char const*)",
@@ -109445,7 +109469,7 @@
 "0x00000001402395A0": {
 "name": "sub_00000001402395A0",
 "proto": "Entry_140238ED0*(void*,void*)",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "Entry_140238ED0* sub_00000001402395A0(void* pTable, void* pKey);"
 },
 "0x0000000140239660": {
@@ -165034,9 +165058,9 @@
 },
 "0x00000001407CC970": {
 "name": "sub_00000001407CC970",
-"proto": "void(void*,void*,int)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_00000001407CC970(void* pTarget, void* pData, int nSize);"
+"proto": "bool(char const*,char*,unsigned int)",
+"source": "definition in 0x00000001407CC970",
+"text": "bool sub_00000001407CC970(const char* szName, char* szBuffer, unsigned int nBufferSize);"
 },
 "0x00000001407CCD80": {
 "name": "sub_00000001407CCD80",
@@ -203917,6 +203941,12 @@
 "proto": "void(bool)",
 "source": "definition in 0x0000000140C02A10",
 "text": "void sub_0000000140C02A10(bool bSend);"
+},
+"0x0000000140C02AF0": {
+"name": "sub_0000000140C02AF0",
+"proto": null,
+"source": "declarations in 1 unit(s)",
+"text": null
 },
 "0x0000000140C02D80": {
 "name": "sub_0000000140C02D80",
