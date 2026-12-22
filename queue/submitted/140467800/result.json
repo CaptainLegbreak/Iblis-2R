@@ -1,0 +1,82 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140467800",
+ "target": "sub_0000000140467800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2SummonArgStrc::D2SummonArgStrc, GetTables, GetNode"
+ ],
+ "functions_verified": [
+  "0x0000000140467800"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x68",
+   "callee": "0x00000001403B6880",
+   "name": "",
+   "argument": 4,
+   "removed": "lea r9, [r13 - 1]",
+   "bytes": "4d8d4dff"
+  },
+  {
+   "at": "+0x179",
+   "callee": "0x00000001404367B0",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x219",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x23f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6b63afb5ebf1efc9f69a9d2c173a57a68218bf63f768a48328e2d33f1a4d2793",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:49:48",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 19:49:12",
+   "released": "2026-12-18 19:58:46",
+   "reason": "Complete real PetCount force-inlined:590 normalized/native584; full GetSummon fourth-level and UpdateAI zero argument setups differ plus R12/R15 roles. Private complete GetSkill body inert, no parity claim; full source formals retained.",
+   "compiles": 3,
+   "distance": 1020,
+   "last_problem": "SKILLS_SrvDo119_DruidSummon: ours is 604 bytes, the original is 584",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 20:57:09",
+   "released": "2026-12-18 20:58:49",
+   "reason": "New full private297F40+3B6880 chain unchanged590normalized/native584; all7formals retained. Helperraw assertion gaps not parity; UpdateAI primary thirdarg actuallyused. One grounded source-chain probe.",
+   "compiles": 4,
+   "distance": 1020,
+   "last_problem": "SKILLS_SrvDo119_DruidSummon: ours is 604 bytes, the original is 584"
+  }
+ ]
+}
