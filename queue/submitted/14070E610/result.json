@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014070E610",
+ "target": "sub_000000014070E610",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_any::operator=, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, Array_14070E610::Array_14070E610, Array_14070E610::Array_14070E610, Array_14070E610::~Array_14070E610, Component_14070E610::~Component_14070E610, Component_14070E610::Component_14070E610, UComponent_14070E610::?$vector::push_back, UComponent_14070E610::?$vector::operator[], UComponent_14070E610::?$vector::back, UComponent_14070E610::?$vector::_Orphan_range, UComponent_14070E610::?$vector::_Getal, UComponent_14070E610::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], JsonObject_1406E5560::JsonObject_1406E5560, emplace, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, emplace, emplace, emplace, ?0UComponent_14070E610, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, move, forward, forward, _Unfancy, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], vtable_of, move, move, move, UComponent_14070E610::?$reference_wrapper::get, ?0AEAUComponent_14070E610, ?0UComponent_14070E610, emplace_back, forward, _Emplace_back_with_unused_capacity, construct, addressof, ?0AEAUComponent_14070E610, forward, ?0AEAUComponent_14070E610, vtable_of"
+ ],
+ "functions_verified": [
+  "0x00000001401AE050",
+  "0x000000014070E610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "72598ddc0bc24ce435a650a30457532969c5057a94a415e45542e925dae109ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:30:22",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-m19c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:31:38Z",
+   "released": "2026-12-22 11:37:55Z",
+   "reason": "same size, 6 bytes: a constant in r8 instead of rdx, see NOTES",
+   "compiles": 5,
+   "distance": 6,
+   "last_problem": "sub_000000014070E610: 6 byte(s) differ, first at +0x50: ours 49 b8 10 00 00 00 00 00 / original 48 ba 10 00 00 00 00 00",
+   "best": true
+  },
+  {
+   "chat": "2r-n5kt",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:28:12Z",
+   "released": "2026-12-22 22:19:38Z",
+   "reason": "equal with meta_any::operator= forced inline in the EnTT header (one word, waits for the go-ahead); source and explanation in NOTES.md, lane 15 submits it then",
+   "compiles": 1,
+   "distance": 1094,
+   "last_problem": "sub_000000014070E610: ours is 463 bytes, the original is 557"
+  }
+ ]
+}

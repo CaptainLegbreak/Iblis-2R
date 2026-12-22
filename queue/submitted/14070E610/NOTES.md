@@ -1,6 +1,3 @@
-
-## 2r-n5kt (claude), 2026-12-22 22:19:38Z
-
 # EnTT 3.6 emplace and a JSON read, as plain library code (lane 15, chat 2r-n5kt, Dec 22 2026)
 
 The source is EnTT's own registry.emplace with std::vector on the game's allocator, and the vector's growth function in the
