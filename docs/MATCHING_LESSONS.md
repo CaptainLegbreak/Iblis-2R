@@ -3557,3 +3557,12 @@ fallback constant is loaded tells which source form to write:
 - **Two early nulls before the zero register is set** in the skill lookup (0x140475170): return for a missing list, return for an empty
   list, then `pBest = nullptr` and a do/while. When the zero comes first, the loop is a plain `for` inside `if (pUnit->pSkills)`.
 - **Squared distances** (0x14045D8B0): fetch y, then x, then take the differences x first; compare as `radius < distance`.
+- **A default put back into the parameter**: `if (!nSteps) nSteps = 1;` gives the original's `cmove eax, one`; `nSteps ? nSteps : 1`
+  overwrites the register that holds the constant and shifts the register choice of the whole function (0x1403D2A50).
+- **An argument register the original never sets may still hold a parameter.** In 0x1403D2A50 r8 is the function's own third parameter,
+  passed on: check that before filing it as an argument the link dropped.
+- **A stack structure with an array of 8 bytes or more brings a /GS cookie.** When the original has none, declare the unknown part as
+  separate members (0x1404B6F40, 0x1403D2A50).
+- **`test byte ptr [..], 80h`** for a bool-like flag helper: a signed char field with `(nFlags & 0x80) != 0` returned as int
+  (0x140396CA0); an unsigned char gives `cmp ..., 0` with `jge`.
+- **The seed's two stores**: high half first in the source when the original shifts a copy in rcx after storing the low half (0x1403D2A50).
