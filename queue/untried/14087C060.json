@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 18:34:45Z",
+  "reason": "Analysis only. Resource refcounted at +0xC4 (fetch_add(1) = lock xadd with ebp=1; Release 0x14090D6F0, see Ref_140902010). Shape: Ref f(this, key, Ref param-by-value in r8, callee-destroyed at the end): local copy of the param (addref); 0x1405AD0C0(this+0x164C8, &out, key); null out -> release copy,"
+ }
+]
