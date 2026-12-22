@@ -33,7 +33,7 @@ struct Node_140CC8590
 
 struct WidgetEvent
 {
-    unsigned long long nType;               // 0x00
+    unsigned long long id;                  // 0x00
     unsigned long long nId;                 // 0x08
 };
 
@@ -98,9 +98,10 @@ struct Panel_140CC8590
 // 0x0000000140CC8590
 void Panel_140CC8590::sub_0000000140CC8590(WidgetEvent* pEvent)
 {
-    if (pEvent->nType == sub_00000001400649B0(g_0000000141741FC9, 0xaf64014c86022b6bull))
+    if (pEvent->id == sub_00000001400649B0(g_0000000141741FC9, 0xaf64014c86022b6bull))
     {
-        auto it = tCallbacks.find(pEvent->nId);
+        auto nId = pEvent->nId;
+        auto it = tCallbacks.find(nId);
         if (it != tCallbacks.end())
             it.pNode->tCallback.Get()->Invoke(pEvent);
         return;

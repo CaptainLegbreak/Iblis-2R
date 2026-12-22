@@ -23,7 +23,8 @@ struct SharedPtr_1405D07A0
         RefCount_1405D07A0* pCount = pRep;
         if (pCount)
         {
-            if (_InterlockedExchangeAdd(&pCount->nUses, -1) == 1)
+            const long nUses = _InterlockedExchangeAdd(&pCount->nUses, -1);
+            if (nUses == 1)
             {
                 pCount->Destroy();
                 long nWeaks = _InterlockedExchangeAdd(&pCount->nWeaks, -1);

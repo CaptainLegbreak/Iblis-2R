@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FCA8F0",
+ "target": "sub_0000000140FCA8F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Span_140FCA8F0::End"
+ ],
+ "functions_verified": [
+  "0x0000000140FCA8F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7a1428b161f07c6df4b865919f64ade99d62af38532950dd0ce39568c60e49df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:43:23",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 09:06:36",
+   "released": "2026-12-13 09:13:12",
+   "reason": "register allocation only (12 bytes): original holds pOut->pData in rax and nCount in ecx, ours swaps them (rcx/eax) through the loop; logic, frame and 32-bit count*stride end computation identical. Tried: locals for data/count, nested positive ifs, span copy, begin()/end() range-for, inline Fill template, index loop (strength-reduced differently), char* stepping. Sibling 0x140FCA8F0 is the same body with nType 0.",
+   "compiles": 1,
+   "distance": 12,
+   "last_problem": "sub_0000000140FCA8F0: 12 byte(s) differ, first at +0x12: ours 0a 48 85 c9 74 45 8b 42 / original 02 48 85 c0 74 45 8b 4a",
+   "best": true
+  }
+ ]
+}

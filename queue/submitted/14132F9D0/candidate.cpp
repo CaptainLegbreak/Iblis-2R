@@ -17,7 +17,10 @@ struct StreamBuf_14132F9D0
     {
         if (pCur == pEnd)
             return Uflow();
-        return *pCur++;
+        {
+            const auto c = *pCur++;
+            return c;
+        }
     }
 };
 

@@ -5,5 +5,5 @@ struct Box_141071D00 { char pad[0x60]; Vec3_141071D00 vSize; float GetSurfaceAre
 float Box_141071D00::GetSurfaceArea() const
 {
     const Vec3_141071D00& v = vSize;
-    float fYZ = v.y * v.z; float fSum = v.y + v.z; return fSum * v.x * 2.0f + fYZ * 2.0f;
+    float fYZ = v.y * v.z; float fSum = v.y + v.z; float fXSum2 = fSum * v.x * 2.0f; return fXSum2 + fYZ * 2.0f;
 }

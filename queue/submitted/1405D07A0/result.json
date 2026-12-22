@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405D07A0",
+ "target": "sub_00000001405D07A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_1405D07A0::Release, Object_1405D07A0::Destroy"
+ ],
+ "functions_verified": [
+  "0x00000001405D07A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "61ce26cfb5c5cb63a80faef82882a71ec5d87fabfc6d3a3edd20a48afd5ffe7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:43:22",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 09:59:58",
+   "released": "2026-12-13 10:08:04",
+   "reason": "99 vs 101 B: std::shared_ptr release, registers and the weak-count test differ (open shape, lessons line 880); see NOTES.md",
+   "compiles": 8,
+   "distance": 1002,
+   "last_problem": "sub_00000001405D07A0: ours is 99 bytes, the original is 101",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:39:25Z",
+   "released": "2026-12-22 05:39:41Z",
+   "reason": "Destructor of the object at +8: release the shared reference at +0x110, then call 0x140066270. Only rdi and rsi are swapped: the original keeps the object in rdi and the constant -1 in rsi (11 bytes from +0x5). It is 0x140C27750 without the member at +0x58. Tried a member function on a wrapper struct and a cast from char*.",
+   "compiles": 6,
+   "distance": 11,
+   "last_problem": "sub_00000001405D07A0: 11 byte(s) differ, first at +0x5: ours 56 48 83 ec 20 48 8d 71 / original 57 48 83 ec 20 48 8d 79",
+   "best": true
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 07:20:24Z",
+   "released": "2026-12-22 07:20:46Z",
+   "reason": "ported from look-alike 1414E99A0; differs (draft kept)",
+   "compiles": 3,
+   "distance": 65,
+   "last_problem": "Object_00000001405D07A0::~Object_00000001405D07A0: 65 byte(s) differ, first at +0xb: ours 8b 59 40 48 8d 79 10 48 / original 8d 79 08 48 8b 9f 10 01"
+  }
+ ]
+}

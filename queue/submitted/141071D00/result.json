@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141071D00",
+ "target": "Box_141071D00::GetSurfaceArea",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141071D00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b55d0da282adaf271b9b1f1521ab60abd78aa577450d9e03c70291b39a0a68ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:43:22",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:08:21",
+   "released": "2026-12-12 07:10:30",
+   "reason": "float register swap (xmm0/xmm2) not reachable from source; candidate and NOTES kept",
+   "compiles": 11,
+   "distance": 7,
+   "last_problem": "Box_141071D00::GetSurfaceArea: 7 byte(s) differ, first at +0x3: ours 41 64 0f 28 d0 f3 0f 59 / original 51 64 0f 28 c2 f3 0f 59",
+   "best": true
+  }
+ ]
+}

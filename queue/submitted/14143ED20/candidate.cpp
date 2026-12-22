@@ -25,6 +25,8 @@ struct WideBuffer_14143ED20
     long long Write(const wchar_t* pText, long long nCount);
 };
 
+inline long long Smaller(long long nLeft, long long nRight) { return (unsigned long long)nLeft <= (unsigned long long)nRight ? nLeft : nRight; }
+
 // Copies as much as fits, flushing through Overflow one character at a time when full; returns how many were
 // written.
 // 0x000000014143ED20
@@ -40,13 +42,12 @@ long long WideBuffer_14143ED20::Write(const wchar_t* pText, long long nCount)
             if (Overflow(*pText) == 0xFFFF)
                 break;
             ++pText;
-            --nCount;
             nAvail = pWriteEnd - pWrite;
+            --nCount;
         }
-        long long nSize = (unsigned long long)nCount <= (unsigned long long)nAvail ? nCount : nAvail;
-        memcpy(pWrite, pText, nSize * sizeof(wchar_t));
-        pWrite += nSize;
-        pText += nSize;
+        memcpy(pWrite, pText, Smaller(nCount, nAvail) * sizeof(wchar_t));
+        pWrite += Smaller(nCount, nAvail);
+        pText += Smaller(nCount, nAvail);
         nCount = pEnd - pText;
     }
     return pText - pStart;

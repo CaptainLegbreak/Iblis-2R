@@ -5,6 +5,8 @@ struct Span_140FCA8F0
     Vec3_140FCA8F0* pData;
     unsigned nCount;
     unsigned nStride;
+
+    Vec3_140FCA8F0* End() const { return (Vec3_140FCA8F0*)((char*)pData + nCount * nStride); }
 };
 struct Source_140FCA8F0
 {
@@ -27,8 +29,15 @@ bool sub_0000000140FCA8F0(Object_140FCA8F0* pThis, Span_140FCA8F0* pOut)
         return false;
     if (!pOut->pData || !pOut->nCount || pOut->nStride != sizeof(Vec3_140FCA8F0))
         return false;
-    Vec3_140FCA8F0* pEnd = (Vec3_140FCA8F0*)((char*)pOut->pData + pOut->nCount * pOut->nStride);
-    for (Vec3_140FCA8F0* p = pOut->pData; p < pEnd; ++p)
-        *p = pSource->vValue;
+    Vec3_140FCA8F0* pEnd = pOut->End();
+    Vec3_140FCA8F0* p = pOut->pData;
+    if (p < pOut->End())
+    {
+        do
+        {
+            *p = pSource->vValue;
+            ++p;
+        } while (p < pEnd);
+    }
     return true;
 }
