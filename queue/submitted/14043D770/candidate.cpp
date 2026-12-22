@@ -4,7 +4,7 @@ struct D2GameStrc;
 struct D2UnitStrc
 {
     char unk0x00[0x118];
-    int dwDropCode;                         // 0x118
+    int dwDropItemCode;                         // 0x118
 };
 struct D2ItemStrc;
 struct D2BitBufferStrc
@@ -18,6 +18,12 @@ struct D2QuestArgStrc
     D2UnitStrc* pTarget;                    // 0x10
     D2UnitStrc* pPlayer;                    // 0x18
 };
+struct D2Act3Quest1Strc
+{
+    bool bDropPending;                      // 0x00
+    int nDrops;                             // 0x04
+    bool bDropped;                          // 0x08
+};
 struct D2QuestDataStrc
 {
     char unk0x00[0x08];
@@ -28,29 +34,27 @@ struct D2QuestDataStrc
     uint8_t nState;                         // 0x13
     uint8_t nInitNo;                        // 0x14
     char unk0x15[0x21 - 0x15];
-    bool bDropFailed;                       // 0x21
+    bool b21;                       // 0x21
     bool bBossKilled;                       // 0x22
     char unk0x23[0x2C - 0x23];
-    bool bDropPending;                      // 0x2C
-    char unk0x2D[0x30 - 0x2D];
-    int nDrops;                             // 0x30
-    bool bDropped;                          // 0x34
-    char unk0x35[0x2B0 - 0x35];
+    D2Act3Quest1Strc ex;                    // 0x2C
+    char unk0x38[0x2B0 - 0x38];
     void* p2B0;                             // 0x2B0
     char unk0x2B8[0x2F0 - 0x2B8];
     int nQuest;                             // 0x2F0
 };
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
-void sub_000000014033F500(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014033F500
-extern int g_0000000141D70684;   // 0x0000000141D70684
+void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014033F500
+extern int questDebug;   // 0x0000000141D70684
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-D2ItemStrc* D2GAME_DropItemAtUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nQuality, int* pItemLevel, void* pItemDropDesc, int nMinLevel, int nFlags);   // 0x000000014032CE10
+D2ItemStrc* DropItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nQuality, int* pItemLevel, void* pItemDropDesc, int nMinLevel, int nFlags);   // 0x000000014032CE10
+// iblis: differs it returns the item, which the callers test; the third argument is a quality (2 or 7), not a unit
 void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x0000000140367AF0
 // iblis: differs takes the quest tree's D2QuestDataStrc, the record its definition calls Quest
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
 // iblis: differs declared on the quest tree's game and unit types, with the three-argument unit callback it calls
-int sub_000000014043C3D0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014043C3D0
+int sub_000000014043C3D0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014043C3D0
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -65,9 +69,11 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
 // 0x000000014043D770
 void sub_000000014043D770(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-    if (g_0000000141D70684)
-        sub_000000014033F500(pQuestData->pGame, "killed boss for quest", 21, 4);
-    if (!pQuestData->bNotIntro || !pQuestData->bBossKilled || !pQuestData->bDropPending)
+    D2Act3Quest1Strc* pQuestDataEx = &pQuestData->ex;
+
+    if (questDebug)
+        LogQuest(pQuestData->pGame, "killed boss for quest", 21, 4);
+    if (!pQuestData->bNotIntro || !pQuestData->bBossKilled || !pQuestDataEx->bDropPending)
         return;
     if (pQuestArg->pPlayer)
     {
@@ -78,25 +84,25 @@ void sub_000000014043D770(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
             return;
     }
     D2_ASSERT(pQuestArg->pTarget);
-    pQuestArg->pTarget->dwDropCode = ' 43j';
+    pQuestArg->pTarget->dwDropItemCode = 0x2034336A;
     int nItemLevel;
-    if (D2GAME_DropItemAtUnit(pQuestData->pGame, pQuestArg->pTarget, 2, &nItemLevel, nullptr, -1, 0))
+    if (DropItem(pQuestData->pGame, pQuestArg->pTarget, 2, &nItemLevel, nullptr, -1, 0))
     {
         pQuestData->p2B0 = nullptr;
-        ++pQuestData->nDrops;
-        pQuestData->bDropPending = 0;
-        pQuestData->bDropped = 1;
+        ++pQuestDataEx->nDrops;
+        pQuestDataEx->bDropPending = 0;
+        pQuestDataEx->bDropped = 1;
         if (pQuestData->nInitNo < 1)
             QUESTS_StateDebug(pQuestData, 1);
         if (pQuestData->nState == 0)
         {
             pQuestData->nState = 1;
-            SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_000000014043C3D0);
+            SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<SUNIT_IterateCallback>(sub_000000014043C3D0));
         }
     }
     else
     {
-        pQuestData->bDropFailed = 1;
+        pQuestData->b21 = 1;
     }
     pQuestData->bBossKilled = 0;
 }
