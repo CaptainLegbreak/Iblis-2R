@@ -151,25 +151,25 @@ inline bool IsStartupProtobufLibraryStarted() { return g_0000000141DEAADA; }
 inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
-struct sub_0000000140732F30_Object;
-struct Message_14073BBC0;
+struct sub_000000014073B180_Object;
 struct Deletable_000000014073EA00;
-struct Message_14073BBC0
+struct sub_000000014073B180_Object
 {
-    static Message_14073BBC0* default_instance_;   // 0x0000000141DDCDF8
+    static sub_000000014073B180_Object* default_instance_;   // 0x0000000141DDCDF8
 };
 struct Deletable_000000014073EA00
 {
     static Deletable_000000014073EA00* default_instance_;   // 0x0000000141DDCE18
 };
 void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
+void protobuf_AddDesc_140748950();   // 0x0000000140748950
 void sub_0000000140732F70();   // 0x0000000140732F70
 void sub_000000014073EA70();   // 0x000000014073EA70
 extern const char g_000000014174DF90[];   // 0x000000014174DF90
-void sub_000000014073B130(void* p1, void* p2);   // 0x000000014073B130
+void sub_000000014073B130(void* pFirst, void* pSecond);   // 0x000000014073B130
 extern const char g_000000014174E148[];   // 0x000000014174E148
 extern void* g_0000000141DDCE50;   // 0x0000000141DDCE50
+struct sub_0000000140732F30_Object;
 extern sub_0000000140732F30_Object* g_0000000141DDCDD0;   // 0x0000000141DDCDD0
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_000000014073B180();   // 0x000000014073B180
@@ -195,7 +195,8 @@ struct Object1_14073B1C0
 {
     const void* pVtbl;
     void* p08;
-    void* p10;
+    unsigned aHasBits[1];
+    int nCachedSize;
     void* p18;
     void* p20;
     void* p28;
@@ -204,7 +205,8 @@ struct Object1_14073B1C0
     {
         pVtbl = g_000000014174E148;
         p08 = nullptr;
-        p10 = nullptr;
+        nCachedSize = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
         p18 = nullptr;
         p20 = nullptr;
         p28 = nullptr;
@@ -218,7 +220,7 @@ struct Links1_14073B1C0
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &sub_0000000140748950);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &protobuf_AddDesc_140748950);
         *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCDD0, &sub_0000000140732F70);
         *(void**)((char*)this + 0x28) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &sub_000000014073EA70);
     }
@@ -237,12 +239,12 @@ void protobuf_AddDesc_14073B1C0()
 #line 91
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140818DA0();
-    sub_0000000140748950();
+    protobuf_AddDesc_140748950();
     sub_0000000140732F70();
     sub_000000014073EA70();
     sub_0000000140A808C0(g_000000014174DF90, 436);
     InternalRegisterGeneratedFile("item_repaired.proto", (void (*)(void*, void*))&sub_000000014073B130);
-    Message_14073BBC0::default_instance_ = (Message_14073BBC0*)new Object1_14073B1C0;
-    ((Links1_14073B1C0*)Message_14073BBC0::default_instance_)->InitAsDefaultInstance();
+    sub_000000014073B180_Object::default_instance_ = (sub_000000014073B180_Object*)new Object1_14073B1C0;
+    ((Links1_14073B1C0*)sub_000000014073B180_Object::default_instance_)->InitAsDefaultInstance();
     sub_0000000140A6C280(&sub_000000014073B180);
 }
