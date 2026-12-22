@@ -12,3 +12,7 @@ best.cpp (ap10) has the right shape and length; 9 bytes differ only because the 
 puts the array in rdi and the new count in ebx, where the original uses rbx and edi.
 Tried: Grow/Reserve member helpers, single-condition forms, reference alias, entry built first,
 pData loaded to a local, condition reversed. All give the same swap or a different shape.
+
+## 2r-cx7a (claude), 2026-12-22 03:00:17Z
+
+Same code and length; only the callee-saved registers differ. The original ranks the grown-array's new size (index + 1) below the other values: this in rbx, size in edi, index in esi (ours rsi, ebx, edi). Tried 48 statement orders, a member function, separate Grow/SetSize/AddSlot helpers and flat code; none moves it. The growth form itself is right (the one of 0x1407ECDB0).
