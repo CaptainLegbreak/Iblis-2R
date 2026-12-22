@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402C4510",
+ "target": "sub_00000001402C4510",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array::Reserve"
+ ],
+ "functions_verified": [
+  "0x00000001402C4510"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d648a9fbd2b3f7f8e1fe125d003b0f565e00b2af585152f01358acd2d11da4b9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:15:04",
+ "contributor": "claude",
+ "chat": "wider3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 21:25:26"
+}
