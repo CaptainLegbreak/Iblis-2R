@@ -3033,3 +3033,19 @@ From the regex/address/certificate helpers (0x1403235E0, 0x140323950, 0x14143C4B
 - `int n = (int)(long long)p; if (p) n = p->x;` when a null pointer is reused as the zero with a `cdqe` where the two ways meet (0x1403D33F0).
 - `for (...; ++nIndex, ++i, ++p)`: the order of the increments in the image is the order they are written in (0x14018A2F0).
 
+
+### Matched callees put into the unit, and what spoils them (2r-9ydx, 2026-12-22)
+
+- The image's link step knew each callee's code: which volatile registers it leaves alone, what it writes. A unit gets the same knowledge
+  when the callee's matched source stands in it as `static __declspec(noinline)`. With 0x140BC60B0 (hex text) in the unit, 0x140B5CCD0
+  went from three moves out of order to equal at once.
+- **Never take that function's address, not even in `decltype(&f)` or through a cast function pointer** (`((void(*)(…))f)(x)`):
+  the compiler then drops the knowledge and the call looks external again. Call it by name and cast the arguments.
+- To avoid clashes of type names put the whole matched unit in `namespace Known_<VA> { … }` (includes outside) and call
+  `Known_<VA>::sub_…((Known_<VA>::Type*)p)`. A callee that itself calls unknown functions tells the compiler little, so put its
+  matched callees in as well.
+- **`x--` on an `unsigned int` followed by a test gives `add [m],-1`; on an `int` it gives `sub [m],1`.** The same for ranges:
+  `add edx,-4 / cmp edx,1` is `n != 4 && n != 5` on an unsigned parameter of an inline function, `sub edx,4` is the signed or in-place form.
+  0x140B325F0 needed `p->nRefs--; if (p->nRefs == 0)` with an unsigned count.
+- A header whose fields are cleared in an order that no plain list of assignments gives: try members with constructors, an array of
+  one-member structs with a constructor among them (0x140B6B3D0: `struct K1 { unsigned long long n; K1() : n(0) {} }; K1 a[2];`).
