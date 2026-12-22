@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:35:13Z",
+  "released": "2026-12-22 18:37:25Z",
+  "reason": "D2Sound destroy: shared_ptr<Sound>* p; if p && p->ptr: 0x14064C150(p), lock g_141EF68F8, find p->ptr in the vector {data 0x141E28FA0, size 0x141E28FA8} of shared_ptrs, move the last into its place (swap form), --size, destroy the last, p->reset(), unlock. Candidate is instruction-for-instruction except: (1) the find keeps end in rax and key in rcx (image rcx/rax), (2) in the move-assign and the reset our build loads the old rep before storing the new ptr, the image stores ptr first. 351 vs 353.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_000000014064C440: ours is 351 bytes, the original is 353",
+  "best": true
+ }
+]
