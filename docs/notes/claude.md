@@ -569,3 +569,14 @@ the register up, and submit.py refuses the match.
   direct caller, 0x140A01950 (psh_blues_set_zones), sets rcx before neither of its two calls (the first passes the entry's rcx through, the second
   nothing); the callee writes ecx before it reads it and FreeType 2.9.1 ignores `target` there (`(void)target`). Makes 0x140A01950 EQUAL
   (source in work/140A01950/candidate.cpp of chat 2r-6yyw, passes nullptr for target); it waits only for the entry.
+
+- 2026-12-22 (chat 2r-5fe7), for the owner, two limits of tools/pgo.py, both tried in a private copy (nothing in tools/ was changed). With both, 0x14019C9D0,
+  0x140691980, 0x140527E20, 0x1401E7830 and 0x14002DDD0 come out byte for byte (sources in queue/attempted), and every matched function I re-judged that has a
+  local static still matches:
+  - **Loop heads after the static guard's initialiser moves inline.** pgo.py pads every head that had padding in the unit build to 16 bytes. ltcg.py already
+    has the compiler's rule (`_pad_bytes`: a head stays where it is when at least 8 bytes and all of its `_lead()` bytes fit before the next line). In `normalise`,
+    work out `pad_lead[first] = _lead(the instructions at the head)` for each run in `pad_first` whose head is the target of a backward branch, and use
+    `pad_size[a] = _pad_bytes(at, 16, pad_lead.get(a, 0))` in place of `(-at) % 16`. A cap at 11 bytes is not enough: 0x14019C9D0 needs none at 11.
+  - **The guard read's registers.** `_reallocate` always moves the TLS offset into B. Where the offset's own register A comes before B in rax, rcx, rdx, r8...
+    the original leaves it in A and only the slot goes to X (0x14002DDD0: ours has the offset in eax and the slot in r8; the original eax and rdx). One line before
+    `nb, nx, d = ...` does it: `if REG64[A] < REG64[B]: B = A`.

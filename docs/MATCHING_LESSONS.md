@@ -3268,3 +3268,19 @@ lock, copy the callable in, unlock, wake. What decided the matches (0x140C1CFE0 
 - **`test qword [cap], 0x8000...`** is a string with `nCapacity : 63, bNotOwned : 1`.
 - **A type-key lookup with no loop rotation**: `while (p) { if (n == p->nKey) return p->pService; p = p->pNext; }
   __assume(0);`. About 50 open functions between 0x140C00AB0 and 0x140C6CAF0 have it inlined.
+
+- 2026-12-22 (chat 2r-5fe7), more ways to move a register, a store or a stack slot; each line solved the functions named:
+  - **Unused trailing parameters** (`long long nUnused1, ...`) take up home slots. When a local sits in the wrong home slot, or in one where the original keeps it
+    in the frame, add one to three of them (0x140855390, 0x140855420, 0x14043D940). Dropping an unused parameter works the other way (0x140F77810).
+  - **A parameter or member in a one-field struct** (`struct Arg { int v; }`) changes its register priority and when it is loaded: 0x1402DCDD0, 0x140B3FB40
+    (parameter), 0x1408F85B0 (member `Key tKey` in place of `int nKey`).
+  - **`struct { T v; } t = {expr}; T& r = t.v;`** keeps `expr` apart: a separate `mov` and `add`, or an earlier load (0x14021EEC0, 0x140F0BFA0, 0x1405284E0).
+  - **A small struct by value into an inline helper** delays the store of one member (0x140FD99A0).
+  - **The order of the two steps in a copy loop**, `++pDest, ++pFirst` against `++pFirst, ++pDest`, sets the order of the adds (0x140A5BF00).
+  - **A callee defined in the unit** as `static __declspec(noinline)` with its address marker gives link-time knowledge of its registers: values stay in r8, r10 or
+    r11 across the call (0x14111BBC0, 0x140155690).
+  - **`*const_cast<const volatile int*>(&nCount)`** for a count the original reads twice (0x140FDA0C0).
+  - **A bare `cmp` with no use** is a branch whose two arms were merged: write both arms out, even when they are the same (0x141328D90).
+  - **`>= 0` in place of `< 0`** with the arms swapped turned `cmovns` into the original's `cmovs` in a binary search (0x1407D9060).
+  - **The byte of an empty lambda** is copied: give the empty capture a `char` member (0x14064BD60).
+  - contrib/automut.py is worth running on your own near miss, with every rewrite set and a long limit: it finished 11 of about 60 that were a few bytes off.
