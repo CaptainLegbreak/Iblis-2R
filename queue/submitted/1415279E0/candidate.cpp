@@ -1,4 +1,4 @@
-// out-of-line MessageSizeNoVirtual 0x1415281F0 is defined here as submitted, so the compiler knows the registers it
+// out-of-line MessageSizeNoVirtual 0x1415281F0 is defined here as verified, so the compiler knows the registers it
 // leaves alone (MATCHING_LESSONS "A value kept in r8-r11 across a call").
 // A protobuf 2.6.1 lite message's ByteSize, as protoc writes it (unknown fields kept as a string): two optional
 // uint64 fields. VarintSize64 stays out of line (wire_format_ltcg.h), and LTCG knew it
