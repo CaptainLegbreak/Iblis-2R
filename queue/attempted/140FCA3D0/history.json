@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_0000000140FCA3D0: ours is 86 bytes, the original is 78",
   "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 00:16:23Z",
+  "released": "2026-12-22 00:17:22Z",
+  "reason": "callee-in-unit doesn't change it: pTarget in r10 and switch temp r9d vs original r9/edx",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_0000000140FCA3D0: ours is 81 bytes, the original is 78"
  }
 ]
