@@ -4,5 +4,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:41:49Z",
   "reason": "548-byte string compare with SSO strings built on the stack and two virtual name getters; set aside for smaller items this round."
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:52:06Z",
+  "reason": "Not tried in this pass."
  }
 ]
