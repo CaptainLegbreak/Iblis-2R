@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:35:13Z",
+  "released": "2026-12-22 18:45:54Z",
+  "reason": "Near miss, 346 vs 347 after dropped-arg removal. Everything matches up to the level clamp: assert pUnit; right skill = pUnit->pSkills(+0x100)->+0x18; id = movsx word of its txt; pPlayer = sub_140073B10(g_PlayerIndex); bool bOther = pUnit != pPlayer && (!(dwFlagEx(+0x124) & 0x200) || owner != pPlayer), owner inline (type==1 && pData(+0x10) && pData->n54 != -1 ? sub_14006DD30(n54, 0) : nullptr) matches; level = skill+0x38, += sub_140292180(pUnit, pSkill, bOther) when skill+0x44 == -1; D2_ASSERT(tableIndex(+0x1BD) in 1..3); then n = max(level,0) clamped to *g_aDataTables[idx]->pLimit(+0x1500) and return sub_1401BA2A0(pUnit, id, n, 0, true). Left: original clamps with cmovg then a BRANCH (cmp n,[p]; jl; mov n,[p]) and stores [rsp+20]=1 after; every form tried (if/ternary, std::min/max in both orders, std::clamp, const& limit) gives cmovl or load-to-r8d; also rsi/rbp swap (original keeps the 0 in esi, player in rbp). std::clamp gets the branch and call order right but adds 6 bytes. sub_140292180's registry prototype differs (Game*,Entry*,int): needs a differs note. Last candidate in work/1401BA680.",
+  "compiles": 16,
+  "distance": 1017,
+  "last_problem": "sub_00000001401BA680: ours is 369 bytes, the original is 347",
+  "best": true
+ }
+]
