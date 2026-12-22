@@ -1992,3 +1992,18 @@ Twelve functions matched from one template: 0x1410E81C0, 0x1410EC550, 0x1410EC78
 - `for (int n : tArray)` and a pointer loop differ in the registers of the loop; the range-based form was the original here.
 - Listener arguments taken by value are copied to a stack slot at the call: the callable's `operator()(int n)` passes `n` to a virtual
   `Invoke(const int&)`; reference arguments go through as they are.
+
+## A search loop the original leaves unrotated, and a list reference that stays in a register (2r-l11q, 2026-12-22)
+
+- **`cmp key,[rax+8]; je found; mov rax,[rax]; jmp back`** (test at the top, no copy at the bottom) with nothing after
+  the loop: the source tests the node for null and says that running out cannot happen:
+  `while (p) { if (nKey == p->nKey) return p->pValue; p = p->pNext; } __assume(0);`, in C++14 (C++17 drops 3 bytes).
+  `while (nKey != p->nKey)`, `for (;;)` and goto all rotate. Solved 0x140C0FD50 and eight copies that differ in the
+  key's global; about 50 open functions between 0x140C00AB0 and 0x140C6CAF0 have the same lookup inlined.
+- **`mov r10,rcx; lea rbx,[rcx+0x28]`, `this` dying before the last use of a member's address** (0x1410FA190,
+  0x1410EF090, 0x1410F8230): a reference to the member taken first (`List& t = tList;`), plus a placement new that tests
+  its pointer (`if (pWhere) ::new (pWhere) Impl(...)`). Without the test the address is folded back into `this`.
+  Where the reference stands (before or after the getter call) moves the lea.
+- **Callables built from a member function and its owner** (`{vtable, function, 8 unset bytes, owner}`, 0x20 bytes): the
+  unset 8 bytes are the empty placeholder a std::tuple puts in front of the owner. Give the bound object a move
+  constructor that moves its two members one by one, so the function pointer goes straight to its place (0x141104340).
