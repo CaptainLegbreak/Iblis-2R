@@ -10,12 +10,13 @@ unsigned long long sub_0000000140BC5F20(char* szDest, unsigned long long nSize, 
     unsigned long long nDestLength = strlen(szDest);
     unsigned long long nRoom = nSize > nDestLength ? nSize - nDestLength : 0;
     char* pEnd = szDest + nDestLength;
-    unsigned long long nSourceLength = strlen(szSource);
+    struct { unsigned long long v; } nSourceLengthHeld;   // non-original: a one-member struct decides the register
+    nSourceLengthHeld.v = strlen(szSource);
     if (nRoom)
     {
-        unsigned long long nCopy = nSourceLength < nRoom - 1 ? nSourceLength : nRoom - 1;
+        unsigned long long nCopy = nSourceLengthHeld.v < nRoom - 1 ? nSourceLengthHeld.v : nRoom - 1;
         memcpy(pEnd, szSource, nCopy);
         pEnd[nCopy] = 0;
     }
-    return nSourceLength + nDestLength;
+    return nSourceLengthHeld.v + nDestLength;
 }

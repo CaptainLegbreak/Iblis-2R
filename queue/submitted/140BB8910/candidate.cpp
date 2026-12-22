@@ -24,16 +24,17 @@ int sub_0000000140BB8910(CpuInfo_140BB8910* pInfo)
     memset(pInfo, 0, sizeof(*pInfo));
     int aRegs[4];
     __cpuid(aRegs, 0);
-    unsigned int nMaxLeaf = aRegs[0];
-    if (!nMaxLeaf)
+    struct { unsigned int v; } nMaxLeafHeld;   // non-original: a one-member struct decides the register
+    nMaxLeafHeld.v = aRegs[0];
+    if (!nMaxLeafHeld.v)
         return 0;
     pInfo->aVendor[2] = aRegs[2];
     pInfo->aVendor[0] = aRegs[1];
     pInfo->aVendor[1] = aRegs[3];
-    pInfo->nMaxLeaf = nMaxLeaf;
+    pInfo->nMaxLeaf = nMaxLeafHeld.v;
     __cpuid(aRegs, 1);
     memcpy(pInfo->aLeaf1, aRegs, sizeof(aRegs));
-    if (nMaxLeaf >= 4)
+    if (nMaxLeafHeld.v >= 4)
     {
         __cpuid(aRegs, 4);
         memcpy(pInfo->aLeaf4, aRegs, sizeof(aRegs));
