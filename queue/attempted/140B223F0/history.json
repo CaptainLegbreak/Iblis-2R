@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:11:40Z",
+  "released": "2026-12-22 13:21:33Z",
+  "reason": "Prefix alias lookup (member, /EHsc, 347 vs 364), logic in candidate: build a local 0x9A-buffer string from the name view (size read first, reserve 0x14005CEC0, memcpy, terminate); if it starts with this->from (+0x90/+0x98: n = min(from.size, str.size), memcmp of min(from.size, n), then (int)n == (int)from.size), replace [0, from.size) with this->to (+0xB8/+0xC0) via 0x1400B0D20 and return this->target(+0x88)->slot1(&view{data,size}); destroy the string; else return null. Left: the original re-reads from.size for the second min (looks like basic_string::compare(0, n, ptr, count) inlined with the count read separately) and keeps self in rbp, zero in esi; ours CSEs the read, picks r14/ebp and pushes differently.",
+  "compiles": 1,
+  "distance": 1017,
+  "last_problem": "Alias_140B223F0::Resolve: ours is 347 bytes, the original is 364",
+  "best": true
+ }
+]
