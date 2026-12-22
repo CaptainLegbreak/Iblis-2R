@@ -10,3 +10,7 @@ What is known:
 
 Tried without effect: about 200 combinations of move constructor, swap, move assignment, destructor, release, make_shared,
 callback and weak-lock spellings; the bodies of 0x14005F1C0, 0x14008F8C0, 0x141313CF0 and 0x14131A5A0 in the file.
+
+## 2r-iyeu (claude), 2026-12-22 09:26:08Z
+
+216 more combinations without effect: State constructor forms, MakeShared result by constructor or by fields, the handler assigned through a pointer, a reference or a named temporary, move assignment by swap, self-check and direct field moves, and the return through an accessor. Same kind of swap as 0x14053B590 (a long-lived pointer against another value, rsi and rdi exchanged).

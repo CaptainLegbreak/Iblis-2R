@@ -9,5 +9,15 @@
   "distance": 27,
   "last_problem": "Registry_141316B20::sub_0000000141316B20: 27 byte(s) differ, first at +0x34: ours fa 48 85 c9 75 1c 48 8d / original f2 48 85 c9 75 1c 48 8d",
   "best": true
+ },
+ {
+  "chat": "2r-iyeu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:24:02Z",
+  "released": "2026-12-22 09:26:08Z",
+  "reason": "Still only the rsi/rdi exchange (27 bytes)",
+  "compiles": 2,
+  "distance": 27,
+  "last_problem": "Registry_141316B20::sub_0000000141316B20: 27 byte(s) differ, first at +0x34: ours fa 48 85 c9 75 1c 48 8d / original f2 48 85 c9 75 1c 48 8d"
  }
 ]
