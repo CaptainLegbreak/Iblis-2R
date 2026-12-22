@@ -1649,6 +1649,51 @@
    "sites": 2,
    "manual": true,
    "evidence": "verifier check 2026-12-22: neither of the 2 call sites loads rdx for the call, no tail calls or address-taken uses, and the callee writes rdx first; user's standing yes"
+  },
+  "0x0000000140B2CA70": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 13,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 13 call sites sets r8 or xmm2, no tail calls or address-taken uses, and the callee writes r8 before any read; user's standing yes"
+  },
+  "0x00000001400EC670": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 6 call sites loads rcx for the call (the sixth, 0x140109D9F, is inside the protected 0x140109450), and the callee writes rcx on every path before any read or call; user's standing yes"
+  },
+  "0x0000000140086090": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 39,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: at each of the 39 call sites the last write to rcx is a hash-table temp (bucket count minus 1), not set for the call, no tail calls or address-taken uses, and the callee writes rcx before its one call and never reads it; user's standing yes"
+  },
+  "0x0000000140F5D490": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: the one call site, in 0x140F5CDC0, leaves its own rdx untouched, no tail calls or address-taken uses, and the callee never reads rdx or xmm1; user's standing yes"
+  },
+  "0x0000000140F54A60": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: the one call site, in 0x140F548E0, leaves its own rdx untouched, no tail calls or address-taken uses, and the callee writes edx before its only call and never reads xmm1; user's standing yes"
   }
  }
 }
