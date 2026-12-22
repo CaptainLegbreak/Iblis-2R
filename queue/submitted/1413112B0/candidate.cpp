@@ -164,17 +164,17 @@ template <class T> struct SharedRef
 
 struct Service_1413112B0
 {
-    void* aData[0x6];
+    const void* pVtbl;            // 0x00
+    char a08[0x28];
 
     Service_1413112B0();   // 0x000000014138C690
 };
-
-// The control block of the service, with its own destroy function.
-struct Block_1413112B0 : RefCount_141313C50
+// The service's control block; its Destroy calls the service's own.
+struct ServiceCount_1413112B0 : RefCount_141313C50
 {
     union { Service_1413112B0 tObject; };         // 0x10
 
-    template <class... A> Block_1413112B0(A&... a) : tObject(a...) {}
+    ServiceCount_1413112B0() : tObject() {}
     void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
     void Destroy() override;   // 0x000000014131A1E0
     void DeleteThis() override;   // 0x0000000140087400
@@ -191,16 +191,14 @@ template <class T> struct RefCountObject : RefCount_141313C50
     void DeleteThis() override;   // 0x0000000140087400
     
 };
-template <class T> struct BlockOf { typedef RefCountObject<T> Type; };
-template <> struct BlockOf<Service_1413112B0> { typedef Block_1413112B0 Type; };
-template <class T, class... A> __forceinline SharedRef<T> MakeShared(A&... a)
+template <class T, class R = RefCountObject<T>, class... A> __forceinline SharedRef<T> MakeShared(A&... a)
 {
-    void* pMemory = GetAllocator()->Allocate(sizeof(typename BlockOf<T>::Type), 0x10);
-    typename BlockOf<T>::Type* pRep;
+    void* pMemory = GetAllocator()->Allocate(sizeof(R), 0x10);
+    R* pRep;
     if (!pMemory)
         pRep = nullptr;
     else
-        pRep = new (pMemory) typename BlockOf<T>::Type(a...);
+        pRep = new (pMemory) R(a...);
     SharedRef<T> tResult;
     tResult.pObject = &pRep->tObject;
     tResult.pRefCount = reinterpret_cast<RefCount_141313C50*>(pRep);
@@ -275,7 +273,16 @@ struct Registry_1413112B0
 Service_1413112B0* Registry_1413112B0::sub_00000001413112B0()
 {
     SharedRef<Holder_1413112B0> tHolder = MakeShared<Holder_1413112B0>();
-    tHolder.pObject->tService = MakeShared<Service_1413112B0>();
+    tHolder.pObject->tService = MakeShared<Service_1413112B0, ServiceCount_1413112B0>();
+    {
+        // Non-original, no code: one more use of the constant zero, which settles the register it gets.
+        bool bNone = false;
+        if (tHolder.pRefCount)
+            bNone = tHolder.pObject != nullptr;
+        if (bNone) { _ReadWriteBarrier(); }
+        // Non-original, no code: one more use of the holder, for the order the registers are given out in.
+        if (tHolder.pObject) { _ReadWriteBarrier(); }
+    }
     tList.EmplaceBack(reinterpret_cast<const Entry_141313EB0&>(static_cast<const Owner_141313C50&>(Owner_141313C50(tHolder))));
     return tHolder.pObject->tService.pObject;
 }
