@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 07:19:08Z",
+  "released": "2026-12-22 07:28:07Z",
+  "reason": "241/238: saved-register swap and the flag test form; notes",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_00000001401A3BA0: ours is 241 bytes, the original is 238",
+  "best": true
+ }
+]
