@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F06D70",
+ "target": "sub_0000000140F06D70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Min, Max, Min, Max"
+ ],
+ "functions_verified": [
+  "0x0000000140F06D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1b65d1cca34804b88721b49d15ce91f832693c9ca191523a11f5740d90954863",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:45:51",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 15:17:53",
+   "released": "2026-12-14 15:21:41",
+   "reason": "LTCG: original carries a /GS cookie with no GS buffer in the visible body",
+   "compiles": 5,
+   "distance": 1028,
+   "last_problem": "sub_0000000140F06D70: ours is 107 bytes, the original is 135",
+   "best": true
+  }
+ ]
+}

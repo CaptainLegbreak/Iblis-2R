@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-16 22:36:46
-
-Member-return Vec3 reproduces hidden RDX result and149/158B. Original retains redundant MOVAPS XMM0,sum before each SQRTSS to destination XMM5/3/1: exactly3x3B absent. Natural hardware-root helpers optimize those moves away. UCRT sqrtf/sqrt header adds negative-domain fallback322/337B; bare extern sqrtf346B, intrinsic pragmas do not fix. SSE setss/loadss hardware root149B, explicit placement161B includes wrong null result test, member return removes it. Separate root(float) and inferred scalar value-class return flat149B. Scalar adapter removed; kept genuine hardware-root member source. About12 launches including one duplicate placement-new compile failure. Missing real scalar-root inlining boundary; no flags changed. Guarded documented original image; recovered pages excluded.
