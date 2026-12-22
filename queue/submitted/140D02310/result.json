@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D02310",
+ "target": "sub_0000000140D02310",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Press"
+ ],
+ "functions_verified": [
+  "0x0000000140D02310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "21fe5d7c57fccd6391088aad1b70110c1e77735a63c663a9bac57f3c6711f3f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:50:06",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": []
+}
