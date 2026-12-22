@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 11:43:28Z",
+  "reason": "1269-byte monster health widget updater (unique/normal backgrounds, name, health, affix text by event hash); too large for one pass, its caller 0x14019F980 is matched"
+ }
+]
