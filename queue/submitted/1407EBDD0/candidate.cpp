@@ -16,28 +16,39 @@ inline void FreeMemory(void* pMemory)
         sub_00000001407E3030(pMemory, 0);
 }
 
-struct State_1407EBDD0
+// A critical section and the buffer kept with it.
+struct Section_1407EBDD0
 {
-    char pad00[0x08];
-    CRITICAL_SECTION tLock;                 // 0x08
-    void* pBuffer;                          // 0x30
+    CRITICAL_SECTION tSection;              // 0x00
+    void* pBuffer;                          // 0x28
+
+    __forceinline ~Section_1407EBDD0()
+    {
+        if (pBuffer)
+        {
+            FreeMemory(pBuffer);
+            pBuffer = nullptr;
+        }
+        DeleteCriticalSection(&tSection);
+    }
 };
 
-extern State_1407EBDD0* g_0000000141DEA0C0;   // 0x0000000141DEA0C0
+struct Registry_140F799B0
+{
+    void* p00;                              // 0x00
+    Section_1407EBDD0 tSection;             // 0x08
+};
+
+extern Registry_140F799B0* g_0000000141DEA0C0;   // 0x0000000141DEA0C0
 extern int g_0000000141DEA0C8;   // 0x0000000141DEA0C8
 
 // 0x00000001407EBDD0
 void sub_00000001407EBDD0()
 {
-    State_1407EBDD0* pState = g_0000000141DEA0C0;
+    Registry_140F799B0* pState = g_0000000141DEA0C0;
     if (pState)
     {
-        if (pState->pBuffer)
-        {
-            FreeMemory(pState->pBuffer);
-            pState->pBuffer = nullptr;
-        }
-        DeleteCriticalSection(&pState->tLock);
+        pState->~Registry_140F799B0();
         FreeMemory(pState);
     }
     g_0000000141DEA0C0 = nullptr;
