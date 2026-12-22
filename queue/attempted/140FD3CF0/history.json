@@ -9,5 +9,15 @@
   "distance": 17,
   "last_problem": "sub_0000000140FD3CF0: 17 byte(s) differ, first at +0x9: ours 10 48 89 74 24 18 57 48 / original 18 48 89 74 24 20 57 48",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 04:53:08Z",
+  "released": "2026-12-22 04:56:21Z",
+  "reason": "retried the best source with the current matcher (home-slot, PGO and dropped-args passes): same difference as the notes describe",
+  "compiles": 2,
+  "distance": 17,
+  "last_problem": "sub_0000000140FD3CF0: 17 byte(s) differ, first at +0x9: ours 10 48 89 74 24 18 57 48 / original 18 48 89 74 24 20 57 48"
  }
 ]
