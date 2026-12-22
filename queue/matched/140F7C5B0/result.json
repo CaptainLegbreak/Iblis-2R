@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F7C5B0",
+ "target": "sub_0000000140F7C5B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_94868cd627c86f97e6db6df5d4122ea1>::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000140F7C5B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x21",
+  "moved the static guard's initialiser inline at +0x3e (69 bytes)",
+  "the initialiser at +0x3d shares the unwind entry around it"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "98333fb0d0e3317ecffda138e41626443a01673fa9fbf0395463255942e2630a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:30:00",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:23:17Z",
+   "released": "2026-12-22 09:28:36Z",
+   "reason": "same as 0x140F7EE30: all but the final tail call to 0x1407EC940, which needs the open 0x1407F65C0 known; see NOTES",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x21; moved the static guard's initialiser inline at +0x3e (69 bytes); the initialiser at +0x3d shares the unwind entry around it): sub_0000000140F7C5B0: ours is 185 bytes, the original is 184",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:32:21"
+}

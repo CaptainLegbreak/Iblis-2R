@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141324C40",
+ "target": "Map_141324C40::operator[]",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140035890::String_140035890, Value_141324C40::Value_141324C40, Pair_141324C40::CopyFrom"
+ ],
+ "functions_verified": [
+  "0x0000000141324C40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x48",
+   "callee": "0x0000000140069FB0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rax",
+   "bytes": "488bc8"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1acba1d9caa303f05e32435bdda78738291cba712ca2242768d27e1f42a41f62",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:28:36",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:51:14Z",
+   "released": "2026-12-22 05:53:25Z",
+   "reason": "string-keyed hash map operator[] (template of matched 140095090, with the load-factor growth inline: (float)size/(float)buckets > maxload -> 140086D30(map, buckets*2)). Ours is 10 bytes short: the original keeps the new node in r14 saved lazily inside the insert path (5 non-volatiles: rbx/rsi/rdi home slots, push r15, r14 shrink-wrapped); ours reuses rbx. An inline NewNode helper taking *ppBucket gets the lazy save but reads the bucket too early; taking ppBucket loses it again.",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "sub_0000000141324C40: ours is 301 bytes, the original is 310",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:32:21"
+}

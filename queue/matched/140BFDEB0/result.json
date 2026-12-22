@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BFDEB0",
+ "target": "stbi__hdr_load",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__refill_buffer, stbi__get8, stbi__addsizes_valid, stbi__mul2sizes_valid, stbi__mad2sizes_valid, stbi__mad4sizes_valid, stbi__malloc_mad2, stbi__malloc_mad4"
+ ],
+ "functions_verified": [
+  "0x0000000140BFDEB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9a0be9ed906bff691c3df99bd5b5c15cf76fdf4aff17a3402cfd7f15948f6ff4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:29:53",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:24:26Z",
+   "released": "2026-12-21 05:26:08Z",
+   "reason": "stb_image stbi__hdr_load (req_comp folded), 16 bytes short: CSE of width*height*3 inside the inlined mad4sizes_valid differs; see NOTES",
+   "compiles": 3,
+   "distance": 1016,
+   "last_problem": "stbi__hdr_load: ours is 2286 bytes, the original is 2302",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:32:21"
+}

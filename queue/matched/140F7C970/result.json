@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F7C970",
+ "target": "sub_0000000140F7C970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefArray_1407E9A20::RefArray_1407E9A20, RefArray_1407E9A20::~RefArray_1407E9A20, <lambda_0d23c358eec5e105f2ce159d89fa7aac>::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000140F7C970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x4e",
+  "moved the static guard's initialiser inline at +0x70 (73 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5149dd6dfc2ba300b43e08ad088adb694def8fa600b01cfb2e1039f83f0bf1fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:29:57",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:34:46Z",
+   "released": "2026-12-22 12:38:09Z",
+   "reason": "3 bytes off after the PGO layout (best.cpp): everything matches except the stack slot of the {+0x150,+0x158} key passed to 0x140F80270: the original puts it at rsp+0x30 (later reused by the empty RefArray), ours shares rsp+0x40 with the \"Annotations\" view. Keys: View fields stored n then p, s_nIndex read into a local before the GetClass vcall, the release loop as if(count){p=data; do..while(--n)}. Tried the key as a named local in and out of a block, as a temporary by pointer and by const reference, and the view at function scope.",
+   "compiles": 9,
+   "distance": 3,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x4e; moved the static guard's initialiser inline at +0x70 (73 bytes)): sub_0000000140F7C970: 3 byte(s) differ, first at +0x1f: ours 40 48 89 44 24 40 48 8d / original 30 48 89 44 24 30 48 8d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:32:21"
+}

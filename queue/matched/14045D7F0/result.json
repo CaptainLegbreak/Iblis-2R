@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014045D7F0",
+ "target": "sub_000000014045D7F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SUNIT_GetTargetUnit, UNITS_SetFlag"
+ ],
+ "functions_verified": [
+  "0x000000014045D7F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xa5",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d8facdf1591098139112ca910721be0e6e2af97861e45634b15d76c0e16d98ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:29:15",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 19:42:54",
+   "released": "2026-12-18 19:48:25",
+   "reason": "2 groundedsourceprobes194raw/180norm native181; solePathTarget cmoveR8loaded vsnativecmovneR8zero+RAXload region. Bothactualasserts/currentdrain5argsretained. NoRAgrammar/padding/argsomission; bestnotes.",
+   "compiles": 2,
+   "distance": 1013,
+   "last_problem": "sub_000000014045D7F0: ours is 194 bytes, the original is 181",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:32:21"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FE4D90",
+ "target": "sub_0000000140FE4D90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Add, View_140FE4D90::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000140FE4D90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4d507bb5a3026db138679cc6b06f32f7911343d0e78caf8da35f6f290c620a62",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 13:30:02",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-15 18:35:58",
+   "released": "2026-12-15 18:49:05",
+   "reason": "strided vec3 add: an out-pointer inline Add into a named local gives the /GS cookie and the movsd+dword copy; only rcx/rdx swap for the two element pointers is left (10 bytes); operand order, local order and += forms did not move it",
+   "compiles": 39,
+   "distance": 10,
+   "last_problem": "sub_0000000140FE4D90: 10 byte(s) differ, first at +0x24: ours c9 41 8b d1 41 0f af 4b / original d1 41 8b c9 41 0f af 53",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:32:21"
+}
