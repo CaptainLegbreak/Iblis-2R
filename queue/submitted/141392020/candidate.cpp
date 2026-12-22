@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
@@ -36,6 +38,9 @@ struct Function_141392020
         Callable_141392020* pTarget = ((Tagged14005F1C0*)this)->bHeap ? (Callable_141392020*)(nWord & ~1ull) : (Callable_141392020*)this;
         if (pTarget)
         {
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    if (nWord) { _ReadWriteBarrier(); }
+
             pTarget->Destroy(false);
             sub_000000014005F1C0((Tagged14005F1C0*)this);
         }
@@ -60,7 +65,8 @@ struct SharedPtr_141392020
     RefCount_141392020* pRefCount;       // 0x08
 };
 
-void sub_000000014084BAD0(void* pMember);   // 0x000000014084BAD0
+struct Table_14084BAD0;
+void sub_000000014084BAD0(Table_14084BAD0* pMember);   // 0x000000014084BAD0
 
 struct Value_141392020
 {
@@ -69,7 +75,7 @@ struct Value_141392020
     char tMember[0x10];                         // 0x38
     ~Value_141392020()
     {
-        sub_000000014084BAD0(tMember);
+        sub_000000014084BAD0(reinterpret_cast<Table_14084BAD0*>(tMember));
     }
 };
 

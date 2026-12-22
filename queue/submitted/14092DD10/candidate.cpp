@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK* SRWLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK* SRWLock);
@@ -49,6 +51,9 @@ inline void Erase_14092DD10(Table_14092DD10* pThis, Entry_14092DD10* pWhere)
 // 0x000000014092DD10
 void sub_000000014092DD10(Table_14092DD10* pThis, unsigned int nKey)
 {
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    { void* pNone; if (pThis) pNone = 0; else pNone = (void*)(pThis); if (pNone) { _ReadWriteBarrier(); } }
+
     AcquireSRWLockExclusive(&pThis->tLock);
     Entry_14092DD10* pEnd = pThis->pEntries + pThis->nCount;
     Entry_14092DD10* pFound = LowerBound_14092DD10(pThis->pEntries, pEnd, nKey);

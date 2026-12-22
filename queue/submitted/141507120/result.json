@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141507120",
+ "target": "sub_0000000141507120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TIME_GetNanoseconds"
+ ],
+ "functions_verified": [
+  "0x0000000141507120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5a61667deb9e6f507537fdd3b137600267f29f1bcfa9a5975ce45f351fee68b0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:28:41",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-19 21:18:28",
+   "released": "2026-12-19 21:20:41",
+   "reason": "register choice only (frequency in rcx); see NOTES.md",
+   "compiles": 4,
+   "distance": 18,
+   "last_problem": "sub_0000000141507120: 18 byte(s) differ, first at +0x42: ours 4c 8b c0 48 8b c3 48 8b / original 48 8b c8 48 8b c3 48 8b",
+   "best": true
+  }
+ ]
+}
