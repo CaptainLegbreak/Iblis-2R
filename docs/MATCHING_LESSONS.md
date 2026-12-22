@@ -3245,3 +3245,26 @@ Each of these finished at least one function that had only registers or a few mo
 - **Constructor of a shared pointer's block** (0x1413253D0 and seven more): arguments that are small classes with a copy constructor of their own, passed by value
   into the inlined constructor, put the first stores ahead of the copy of `this`. Two byte members stored the other way round wanted placement new for each.
 - **Weak-pointer lock loop** and more: see the section by the same chat above.
+
+### Queued jobs: blz::function and what it keeps (2r-m2zg, 2026-12-22)
+
+About 40 functions call 0x14009A6D0 (the job queue's emplace) and all have one shape: build a callable, take the queue's
+lock, copy the callable in, unlock, wake. What decided the matches (0x140C1CFE0 is a small complete example):
+
+- **Captures** are a flat struct with a constructor, a move constructor and an out-of-line destructor. A `std::bind`
+  keeps the function pointer first and its values as nested bases, last argument first.
+- **The function object** has `unsigned long long aInline[4]`; the captured copy of a callback has four separate words
+  instead. An array member makes a struct a /GS buffer, and that moves it up the frame.
+- **Order of the frame slots.** Three handles, in the order to try them: (1) an array or a scalar for a local's `has_bits`
+  or inline buffer (a local message or string above the captures is an array one); (2) bind the local as
+  `const T& t = Make();`, which sorts it with the temporaries (0x140C1CFE0); (3) move a branch into a `__forceinline`
+  helper that takes its arguments by value, so its temporaries become parameters.
+- **A callback called at once** (the error path): `Call(callback, 1, Answer())` with `int nError` by value stores the
+  number after the answer is built; `const int&` stores it before.
+- **The owner is loaded before the base's vtable store**: the implementation's constructor delegates,
+  `Impl(Obj&& t) : Impl(t.pOwner, t)`. The owner read again at the capture: the bind helper takes `Owner* const&`.
+- **A message's zero stores stay in 8-byte pairs** when its fields are zeroed out of address order.
+- **A store at the very end of the function** (`bSet = 0`) is the destructor of a by-value optional parameter.
+- **`test qword [cap], 0x8000...`** is a string with `nCapacity : 63, bNotOwned : 1`.
+- **A type-key lookup with no loop rotation**: `while (p) { if (n == p->nKey) return p->pService; p = p->pNext; }
+  __assume(0);`. About 50 open functions between 0x140C00AB0 and 0x140C6CAF0 have it inlined.
