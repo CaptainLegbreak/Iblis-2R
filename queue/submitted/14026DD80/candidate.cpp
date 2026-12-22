@@ -11,7 +11,8 @@ struct D2AllocatorStrc
     virtual void Free(void* pMemory);
 };
 
-void sub_00000001407D0100();   // 0x00000001407D0100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 extern char g_0000000141D0B100[];   // 0x0000000141D0B100
 
 struct ItemExtra_14026DD80
@@ -34,9 +35,10 @@ struct Unit_14026DD80
     ItemData_14026DD80* data;               // 0x10
 };
 
+static __forceinline int IsItem(Unit_14026DD80* u) { return (u ? u->type : 6) == 4; }
 static __forceinline ItemExtra_14026DD80* GetExtra_14026DD80(Unit_14026DD80* pUnit)
 {
-    if (pUnit && pUnit->type == 4)
+    if (IsItem(pUnit))
         return pUnit->data->pExtra;
     return nullptr;
 }
@@ -48,6 +50,7 @@ static __forceinline void SetSlot_14026DD80(Unit_14026DD80* pUnit, int nSlot, un
         pExtra->aSlots[nSlot] = nValue;
 }
 
+
 // 0x000000014026DD80
 void sub_000000014026DD80(Unit_14026DD80* pUnit)
 {
@@ -56,13 +59,8 @@ void sub_000000014026DD80(Unit_14026DD80* pUnit)
         sub_00000001407D0100();
         void* pMemory = ((D2AllocatorStrc*)g_0000000141D0B100)->Alloc(sizeof(ItemExtra_14026DD80), 0x10);
         pUnit->data->pExtra = new (pMemory) ItemExtra_14026DD80();
-    }
-    {
-        for (int nSlot = 0; nSlot < 8; ++nSlot)
-            SetSlot_14026DD80(pUnit, nSlot, 0xFFFFFFFF);
-        if (ItemExtra_14026DD80* pExtra = GetExtra_14026DD80(pUnit))
-            pExtra->nValue04 = 0;
-        if (ItemExtra_14026DD80* pExtra = GetExtra_14026DD80(pUnit))
-            pExtra->nValue00 = 0;
+        for (int n = 0; n < 8; ++n) SetSlot_14026DD80(pUnit, n, 0xFFFFFFFF);
+        if (auto* p = GetExtra_14026DD80(pUnit)) p->nValue04 = 0;
+        if (auto* p = GetExtra_14026DD80(pUnit)) p->nValue00 = 0;
     }
 }
