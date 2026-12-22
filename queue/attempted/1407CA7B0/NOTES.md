@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:44:27Z
-
 # 0x1407CA7B0 — erase every object whose name equals the key's name from a pointer array; returns the count
 
 Best source: candidate.cpp (325 vs 326 bytes; logic equal).
