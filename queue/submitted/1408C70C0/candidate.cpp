@@ -4,8 +4,42 @@ struct Storage_1408C9B90;
 void* sub_00000001408C9B90(int nOp, Storage_1408C9B90* pSrc, void* pDst);   // 0x00000001408C9B90
 struct Storage_1408C9C70;
 void* sub_00000001408C9C70(int nOp, Storage_1408C9C70* pSrc, void* pDst);   // 0x00000001408C9C70
-struct String_140237810;
-String_140237810* sub_0000000140237810(String_140237810* pThis, const String_140237810* pOther);   // 0x0000000140237810
+extern "C" int __cdecl memcmp(const void* a, const void* b, unsigned long long n);
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+
+// String with a 16-byte inline buffer; the capacity's top bit marks storage it does not own.
+struct String_140237810
+{
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bNotOwned : 1;
+    char aBuffer[0x10];                     // 0x18
+
+    int Compare(const String_140237810& o) const
+    {
+        unsigned long long n = o.nSize < nSize ? o.nSize : nSize;
+        int r = n ? memcmp(pData, o.pData, n) : 0;
+        if (!r)
+            r = (int)nSize - (int)o.nSize;
+        return r;
+    }
+    bool operator==(const String_140237810& o) const { return Compare(o) == 0; }
+};
+struct StringView_140237810
+{
+    const char* pData;                      // 0x00
+    unsigned long long nSize;               // 0x08
+};
+String_140237810* sub_0000000140237810(String_140237810* pString, const StringView_140237810* pSource);   // 0x0000000140237810
 int sub_00000001405BA4D0();   // 0x00000001405BA4D0
 
 struct Name_1408C70C0
@@ -40,7 +74,8 @@ void* sub_00000001408C70C0(int nOp, HeapStorage_1408C70C0* pSrc, void* pDst)
     case 0:
     {
         void* pMemory = GetAllocator()->Allocate(0x58, 16);
-        static_cast<HeapStorage_1408C70C0*>(pDst)->pValue = pMemory ? sub_0000000140237810(static_cast<String_140237810*>(pMemory), pSrc->pValue) : nullptr;
+        String_140237810* pValue = static_cast<String_140237810*>(pMemory);
+        static_cast<HeapStorage_1408C70C0*>(pDst)->pValue = pValue ? (sub_0000000140237810(pValue, reinterpret_cast<const StringView_140237810*>(pSrc->pValue)), pValue) : nullptr;
         return nullptr;
     }
     case 6:
@@ -52,9 +87,15 @@ void* sub_00000001408C70C0(int nOp, HeapStorage_1408C70C0* pSrc, void* pDst)
     case 2:
     {
         String_140237810* pValue = pSrc->pValue;
-        IAllocator* pAllocator = GetAllocator();
         if (pValue)
-            pAllocator->Free(pValue);
+        {
+            if (!pValue->bNotOwned)
+            {
+                char* pData = pValue->pData;
+                sub_0000000140BB4BD0()->Free(pData);
+            }
+            GetAllocator()->Free(pValue);
+        }
         return nullptr;
     }
     case 3:
