@@ -2835,14 +2835,28 @@ Others from the same day:
 - **`add eax,-2; cmp eax,1; ja`** is `n >= 2 && n <= 3` (0x140B4DE70). There, too, an argument register that seems unset is the caller's own parameter.
 - **A cookie the original lacks** often comes from a char array in a local struct: use integer fields for the padding (0x140496850).
 - **A member array taken as a nested struct** (`pShapes->tShapes`, a range-for over it, then `tShapes.Clear()`) lets `add rbp,[rax+38h]` fold (0x140621150).
-- **0x140069E00 reads INCONSISTENT ("is operator= in the verified tree") since the 12:45Z verify of 2026-12-22**: the name comes from a wrong address
-  comment on an unused declaration (queue/matched/140C46120, line 27; that member is 0x140C50C50). Keep the usual `void sub_0000000140069E00(void*, const char*,
-  unsigned long long);` with a `// iblis: differs` line under it until the verifier has corrected that comment and rebuilt the registry.
+- **0x140069E00 (the string assign) has a recorded definition since the 13:05Z verify of 2026-12-22; it returns the string** (the wrong `operator=` name is
+  gone: comment fixed in 140C46120). The old `void sub_0000000140069E00(void*, const char*, unsigned long long);` alone reads INCONSISTENT and is rejected
+  (that is all that stopped 0x141148A00: its bytes are equal). Two forms pass, both checked on 0x140C99EB0:
+  1. the tree's prototype: `struct String_140035890; struct Param2_140069E00 { unsigned long long value; };`
+     `String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);`, called as
+     `sub_0000000140069E00((String_140035890*)&t, pText, { nLength })`. `unsigned long long` as the third parameter is not enough;
+  2. the old void declaration with `// iblis: differs <why>` on the next line, when the first form changes the bytes.
+  Run match.py again before you submit a unit written before this verify.
 - **A scoped lock that keeps its pointer, and returns inside its scope**, gave a 1005-byte allocator its frame, its unused rbx and its spilled mask at once
   (0x140A16F60, two registers left); a search loop whose end case (append after the last block) sits inside the loop is not rotated.
 - **A float kept in a register but with a stack slot reserved**: look at the reference count beside it; `(*(std::atomic<int>*)&nRefs)--` in place of the
   intrinsic gave the slot and the registers (0x140EDBCA0). There, reading the item's limit into a local fixed the order of the loads above the loop.
 - **A bounded copy into a local array without a range check**: do it in an inline function that takes the destination as a pointer (0x14010E3D0).
+- **`mov rax,[rsp]` of a slot nothing wrote** is a copy-assigned optional: the copy constructor sets `bHasValue(tOther.bHasValue)` and constructs only when set;
+  `operator=(const&)` makes a temporary and moves it with `if (tOther.b && b) assign; else if (tOther.b) construct and set; else Reset();` (0x140C52E10).
+- **The shared "none" index 0x141D38140 as an object** (`struct Index { int nValue; }`, returned by the finder) instead of an int fixed the registers (0x140EF1AD0).
+- **Null stores that come after the next field's load**: read each next pointer into a local before clearing the last one, with the allocator pointer static (0x1407DC460).
+- **movups load, movaps store without an align attribute**: a local struct of 0x34 bytes or more is 16-aligned by itself (0x140C99EB0). There, reading the vtable
+  slot into a local first gives `mov r8,[rdx+68h]; mov rdx,rax; call r8`.
+- **A callee whose clobbered registers the original knew**: put its verified body into the unit as a noinline static (0x1411285E0 for 0x141128880).
+  `do { if (!(e)) return false; } while (g_flag)` gives the assertion's `test r11b,r11b; jne` self-loops.
+- **A packet passed on by copy in an inline Send** gives the 8-aligned slot for its range (0x1403BA6F0).
 
 ## Stores and loads the scheduler may not move, and other small levers (2r-qssz, 2026-12-22)
 
