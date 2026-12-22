@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "time": "2026-12-22 19:09:32Z",
+  "reason": "same body as 0x14093EA90 (see its NOTES.md in queue/attempted): conditional RefPtr temporary inside an && expression, two open callees; left for a fresh look"
+ }
+]
