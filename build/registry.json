@@ -7263,7 +7263,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 1927 unit(s)",
+"source": "declarations in 1928 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BA8": {
@@ -10109,6 +10109,18 @@
 "proto": "void*[]",
 "source": "declarations in 1 unit(s)",
 "text": "extern void* g_00000001417AFD20[];"
+},
+"0x00000001417AFDD0": {
+"name": "g_00000001417AFDD0",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char g_00000001417AFDD0[];"
+},
+"0x00000001417AFE28": {
+"name": "g_00000001417AFE28",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char g_00000001417AFE28[];"
 },
 "0x00000001417B0018": {
 "name": "g_00000001417B0018",
@@ -32619,7 +32631,7 @@
 "0x0000000141DE7278": {
 "name": "g_0000000141DE7278",
 "proto": "void(*)(void*,int)",
-"source": "declarations in 260 unit(s)",
+"source": "declarations in 261 unit(s)",
 "text": "extern Free_0000000140614050 g_0000000141DE7278;"
 },
 "0x0000000141DE7528": {
@@ -56721,13 +56733,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_0000000141F2E6B8",
 "proto": "DefaultAllocator",
-"source": "declarations in 1927 unit(s)",
+"source": "declarations in 1928 unit(s)",
 "text": "extern DefaultAllocator g_0000000141F2E6B8;"
 },
 "0x0000000141F2E780": {
 "name": "g_0000000141F2E780",
 "proto": "IAllocator*",
-"source": "declarations in 1927 unit(s)",
+"source": "declarations in 1928 unit(s)",
 "text": "extern IAllocator* g_0000000141F2E780;"
 },
 "0x0000000141F2E788": {
@@ -142526,6 +142538,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "bool sub_00000001407FD2C0(void* pMatch, void* pKey);"
 },
+"0x00000001407FD730": {
+"name": "sub_00000001407FD730",
+"proto": "void(void*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_00000001407FD730(void* pThis);"
+},
 "0x00000001407FDDC0": {
 "name": "Array_1407FDDC0::Erase",
 "proto": "void(unsigned int,unsigned int)",
@@ -186061,6 +186079,12 @@
 "proto": "Service_140F799B0*(void*)",
 "source": "declarations in 1 unit(s)",
 "text": "Service_140F799B0* sub_0000000140F3C030(void* pMemory);"
+},
+"0x0000000140F3C1A0": {
+"name": "sub_0000000140F3C1A0",
+"proto": "Node_140F3C1A0*(Node_140F3C1A0*,unsigned int)",
+"source": "definition in 0x0000000140F3C1A0",
+"text": "Node_140F3C1A0* sub_0000000140F3C1A0(Node_140F3C1A0* pThis, unsigned int nFlags);"
 },
 "0x0000000140F3DCC0": {
 "name": "sub_0000000140F3DCC0",
