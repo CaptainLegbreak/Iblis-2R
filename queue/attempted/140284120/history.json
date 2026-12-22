@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140284120: ours is 498 bytes, the original is 499",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:26:33Z",
+  "released": "2026-12-22 13:34:36Z",
+  "reason": "the type is known to be 1 after the first test, yet the original still runs the state check's switch on it (test ecx, ecx / sub ecx, ecx / cmp ecx, 2 at +0x3A); ours folds the switch away. The rest is equal but for registers",
+  "compiles": 4,
+  "distance": 1013,
+  "last_problem": "sub_0000000140284120: ours is 512 bytes, the original is 499"
  }
 ]
