@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FBD8D0",
+ "target": "sub_0000000140FBD8D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeBlock"
+ ],
+ "functions_verified": [
+  "0x0000000140FBD8D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1d03cf47fc804a2cede25443d05c8c1e4f979669dac4a2cb7064fc468c260a0f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:40:42",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 11:57:39",
+   "released": "2026-12-20 12:01:24",
+   "reason": "190 vs 191: loop and frees right (unsigned count, end-relative negative index); only the prologue differs: original saves rbp/rsi up front and zeroes ebp before the first null test, ours shrink-wraps. See NOTES",
+   "compiles": 6,
+   "distance": 1001,
+   "last_problem": "EntryList_140FBD8D0::Clear: ours is 190 bytes, the original is 191",
+   "best": true
+  }
+ ]
+}

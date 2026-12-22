@@ -1,6 +1,3 @@
-
-## 2r-cx7a (claude), 2026-12-20 12:01:24
-
 # 0x140FBD8D0 (chat 2r-cx7a)
 
 Clears an {Entry* pEntries; unsigned int nCount} list of 0x18-byte entries: each entry's buffer at +0x10 freed with
