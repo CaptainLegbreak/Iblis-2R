@@ -31,5 +31,15 @@
   "distance": 6,
   "last_problem": "Object_1412165E0::MergePartialFromCodedStream: 6 byte(s) differ, first at +0xf9: ours 63 4f 28 48 8b 47 20 48 / original 8b 47 20 48 63 4f 28 48",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 02:50:04Z",
+  "released": "2026-12-22 02:50:41Z",
+  "reason": "generator draft only: Message_1412167E0::MergePartialFromCodedStream: ours is 407 bytes, the original is 459",
+  "compiles": 3,
+  "distance": 6,
+  "last_problem": "Message_1412167E0::MergePartialFromCodedStream: ours is 407 bytes, the original is 459"
  }
 ]
