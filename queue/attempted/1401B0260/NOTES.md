@@ -1,5 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-17 00:09:55
-
-Five grounded probes, all174B versus176B. Embedded strings release in reverse order atB8/70/28, signed-capacity C8/80/38 guards, actual allocatorBB4BD0 virtualFree20. This entire prefix matches original byteforbyte. Control blockstrong oldXADD-1 compare1, dispose slot10, weak oldXADD-1, deleteslot18. Sole residue: nativeweak result computes LEA EAX,[EDI-1] and TEST EAX,EAX (fiveB); compiler simplifies to CMP EDI,1 (threeB), shortening every exitbranch by2B. DirectExchangeAdd-minus1, actual stdatomic++/fetch_sub, InterlockedDecrement, sequencingbarrier and __forceinline memberReleaseWeak all same174B. stdatomic variants removed; barrier removed. Labelled non-original member prefix views, no claimed trueclassidentity. Pinned std::shared_ptr _Ref_count_base has Destroy slots0/8 so cannot substitute its class over demonstrated native10/18slots without inventingtype.
-Original-image compatibility: mandatory iblis_original_image.py authorized originalSHA25688ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered/missing pages excluded; no executable run/flagchanges.
