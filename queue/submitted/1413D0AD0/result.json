@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413D0AD0",
+ "target": "Object_1413D0AD0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::RepeatedPtrFieldBase::size, UString_140035890::?$RepeatedPtrField::size, UString_140035890::?$RepeatedPtrField::Get, google::protobuf::io::?A0x3a063c3d::ReadVarint32FromArray, Object_1413D0AD0::has_field2, Object_1413D0AD0::has_field3, Object_1413D0AD0::has_field4, Object_1413D0AD0::field2, Object_1413D0AD0::field3, Object_1413D0AD0::field4, Object_1413D0AD0::field1_size, Object_1413D0AD0::field1, Object_1413D0AD0::unknown_fields, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001413D0AD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "40985f7506fb722ae0785b99c1aadd5c462de21bc5151ef8b9e516c42950bb7f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:44:14",
+ "contributor": "claude",
+ "chat": "wider3",
+ "attempts": 1,
+ "history": []
+}
