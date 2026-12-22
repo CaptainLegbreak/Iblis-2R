@@ -2949,3 +2949,17 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
 - 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x0000000140432AB0, argument 0 (rcx): the callee only stores rcx in its home slot, which is overwritten before it is read; 0x140433B30 leaves rcx holding whatever the call before it left. Makes 0x140433B30 EQUAL (source in its NOTES.md).
 - 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x000000014010CF60, argument 1 (rdx): its only caller passes the key 0xAE27289007417BE3, which the link put into the callee (`movabs r8, 0xAE27...` at +0x15). 0x14010B950 is then exactly the 10 bytes of one `movabs rdx, imm64` too long; tools/ltcg.py does not list `movabs` among the setups it can remove, so that needs both the entry and a look at SETUP.
 - **Tricks (2r-5fe7, 2026-12-22):** a one-member struct around a local (`struct { unsigned long long v; } t`) changes which register it gets, and doing it to both the counter and the pointer of a constructor loop swaps the pair (0x14092A390, 0x1402330C0). `return (unsigned char)c` from an inline that reads the byte into an `unsigned char` first keeps `movzx ecx,[..]; mov eax,ecx` (0x1403266F0). A value the original computes before the branch that uses it: read it through a reference (`auto& t = now.n;`), which stops the compiler sinking it (0x140C856E0). `or byte ptr [mem], imm` next to a cached byte: write `*p |= m` through a pointer local (0x14040D650).
+
+### Float kernels of one lane, shared-pointer counts, load order (2026-12-22, chat 2r-m19c)
+
+- **The one-float strided kernels (0x140EABB50..0x140EAE960, stride 4) all match now**; copy 0x140EAD9B0 (compares) or 0x140EABB50 (arithmetic) and
+  change the operator and the two helpers. What the one-float form needs over the two-float form: both reads in the scalar loop `volatile`;
+  `Body` takes the count as `long long` (this alone puts the bool in the original's register); compares: the end pointer sits in a one-member struct
+  used through a reference; arithmetic: plain `float x, y` and `x + y`, not `_mm_add_ss`, and the destination offset
+  `(unsigned int)(td.s * i)` with a 64-bit `s` decides the order of the last `imul`.
+- **A load that ours sinks to its use, or a copy the original keeps in its own register**: `_ReadWriteBarrier()` straight after the load. If only the
+  test of a flag is written twice in the original: `if (n) { _ReadWriteBarrier(); } if (n != 0) ...`.
+- **A run of zero stores that ours merges with the next store**: make the last one of the group `volatile`.
+- **A counted block (vtable, two counts, object)**: a base class whose constructor sets the counts, and the derived one the vtable; that gives counts first, then vtable.
+- **Two registers swapped and nothing else**: change the width of a count parameter of a `__forceinline` helper (`unsigned int` to `long long`); operand order and
+  register priority both follow it.
