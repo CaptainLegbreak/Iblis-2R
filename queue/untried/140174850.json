@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 19:28:21Z",
+  "reason": "game-side hireling menu close with unit list walks, a D2_ASSERT and several unverified callees (0x140073B10, 0x140183680, 0x1401744A0); left for a lane with those types"
+ }
+]
