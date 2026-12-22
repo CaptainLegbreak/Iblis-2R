@@ -20,5 +20,15 @@
   "distance": 1016,
   "last_problem": "Message_140D776F0::ByteSize: ours is 1261 bytes, the original is 1277",
   "best": true
+ },
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-22 02:49:54Z",
+  "released": "2026-12-22 02:50:32Z",
+  "reason": "generated drafts: array: NODRAFT no caller of 0x140D776F0 shows what its message is; plain: DIFF Message_140D776F0::ByteSize: ours is 1229 bytes, the original is 1277 ; array-helpers: NODRAFT no caller of 0x140D776F0 shows what its message is; array-ipra: NODRAFT no caller of 0x140D776F0 shows what its message is; array-own: NODRAFT no caller of 0x140D776F0 shows what its message is; array-own-helpers: NODRAFT no caller of 0x140D776F0 shows what its message is; ipra: DIFF Message_140D776F0::ByteSize: ours is 1261 bytes, the original is 1277 ; helpers: DIFF Message_140D776F0::ByteSize: ours is",
+  "compiles": 10,
+  "distance": 1016,
+  "last_problem": "Object_140D75FF0::ByteSize: ours is 1248 bytes, the original is 1277"
  }
 ]
