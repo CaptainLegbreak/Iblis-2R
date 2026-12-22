@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C8ECE0",
+ "target": "Ring_140C8ECE0::sub_0000000140C8ECE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Msg_140C8ECE0::SharedCtor, Msg_140C8ECE0::MergeFrom, Msg_140C8ECE0::Msg_140C8ECE0, Msg_140C8ECE0::operator=, Msg_140C8ECE0::~Msg_140C8ECE0, Element_140C8ECE0::~Element_140C8ECE0, Element_140C8ECE0::Element_140C8ECE0, Element_140C8ECE0::operator=, Vector_140C8ECE0::begin, Vector_140C8ECE0::end, Vector_140C8ECE0::resize, Swap, Rotate, Ring_140C8ECE0::Next"
+ ],
+ "functions_verified": [
+  "0x0000000140C8ECE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "24d0be1bde4dcbbddd4da7a7538f4d5f9a3b351c0a64d767cb9d38a84de5bb50",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:39:07",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": []
+}
