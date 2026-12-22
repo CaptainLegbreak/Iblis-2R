@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406B9CE0",
+ "target": "sub_00000001406B9CE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Scaled_1406B9CE0::Scaled_1406B9CE0, Object_1406B9CE0::operator new, Object_1406B9CE0::Object_1406B9CE0"
+ ],
+ "functions_verified": [
+  "0x00000001406B9CE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4e15ff60c925b1e6b6ca947950bc06b9cf69e2cc321135f71d0f4df8c7195b0a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:58:58",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
