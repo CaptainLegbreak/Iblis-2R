@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 02:53:32Z",
   "reason": "Microsoft UCRT code (floating point to decimal: fegetenv/feholdexcept, _controlfp_s, strcpy_s of the special names, 4676 bytes): __acrt_fltout family, not a game function"
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 03:17:53Z",
+  "reason": "4.6 KB UCRT internals (calls __crt_strtox::divide, memcpy_s, strcpy_s, _errno): looks like the UCRT floating-point conversion (__crt_strtox big-integer/decimal code); needs the exact UCRT source version, not attempted in this batch."
  }
 ]
