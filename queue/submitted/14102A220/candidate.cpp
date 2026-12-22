@@ -1,12 +1,13 @@
+struct Slot_14102A220
+{
+    void* pObject;
+
+    Slot_14102A220() : pObject(nullptr) {}
+};
+
 struct Block_14102A220
 {
-    void* p0;
-    void* p1;
-    void* p2;
-    void* p3;
-    void* p4;
-
-    Block_14102A220() : p0(nullptr), p1(nullptr), p2(nullptr), p3(nullptr), p4(nullptr) {}
+    Slot_14102A220 aSlots[5];
 };
 
 struct Object_14102A220

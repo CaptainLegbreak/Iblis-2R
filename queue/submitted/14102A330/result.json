@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014102A330",
+ "target": "Spring_14102A330::Reset",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Scalar_14102A330::Scalar_14102A330, Target_14102A330::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014102A330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4ca5e6501534dc0146d11fa2c5387e44db292d78161901e0e930d2c352cef5d6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:23:58",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 21:51:48",
+   "released": "2026-12-12 21:54:20",
+   "reason": "schedule: original stores the float zero at +8 from xorps xmm0 after storing +0 and +4, ours from the integer zero shared with the +0x10 pointer store; square/inverse order also differs; tried member stores in several orders, ctor temporary, locals",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "Light_14102A330::Set: ours ends after 42 bytes, but the original continues (next byte 0f)"
+  }
+ ]
+}
