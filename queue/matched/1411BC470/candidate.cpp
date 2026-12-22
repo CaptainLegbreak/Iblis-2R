@@ -1,71 +1,40 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it, two optional
-// message fields (the shape of the verified 0x14125B530).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format.h"
-
-class Helper_0000000140C60AA0;
-class Owner_0000000140C60AA0;
-Helper_0000000140C60AA0* sub_0000000140C60AA0(Owner_0000000140C60AA0* pThis);   // 0x0000000140C60AA0
-
-class CodedInput_14122C5C0;
-class Helper_0000000140C60AA0;
-bool sub_000000014118DE90(CodedInput_14122C5C0* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
-
-class Message_1411B4C50;
-class Owner_1411B4C50;
-Message_1411B4C50* sub_00000001411B4C50(Owner_1411B4C50* pThis);   // 0x00000001411B4C50
-
-class CodedInput_14122C5C0;
-class Message_1412A1230;
-bool sub_00000001411C26B0(CodedInput_14122C5C0* input, Message_1412A1230* value);   // 0x00000001411C26B0
-
-class Object_1411BC470 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-
-    Object_1411BC470();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    void* field1_;
-    void* field2_;
-};
+// bgs::protocol::session::v1::GetSessionStateResponse::MergePartialFromCodedStream, as protoc wrote it in session_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#include "bgs/low/pb/client/session_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/session_service.ltcg.h"
 
 // 0x00000001411BC470
-bool Object_1411BC470::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::session::v1::GetSessionStateResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.session.v1.GetSessionStateResponse)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional message field1 = 1;
+      // optional .bgs.protocol.account.v1.GameAccountHandle handle = 1 [deprecated = true];
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118DE90(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Helper_0000000140C60AA0*>(sub_0000000140C60AA0(reinterpret_cast<Owner_0000000140C60AA0*>(this)))));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_handle()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_session;
         break;
       }
 
-      // optional message field2 = 2;
+      // optional .bgs.protocol.session.v1.SessionState session = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_00000001411C26B0(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Message_1412A1230*>(sub_00000001411B4C50(reinterpret_cast<Owner_1411B4C50*>(this)))));
+         parse_session:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_session()));
         } else {
           goto handle_unusual;
         }
@@ -87,8 +56,10 @@ bool Object_1411BC470::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.session.v1.GetSessionStateResponse)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.session.v1.GetSessionStateResponse)
   return false;
 #undef DO_
 }

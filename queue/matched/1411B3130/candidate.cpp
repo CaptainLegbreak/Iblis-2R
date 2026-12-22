@@ -1,50 +1,30 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern const char g_00000001417CFE50[];   // 0x00000001417CFE50
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+// bgs::protocol::leaderboard::v1::client::GetRanksByEntityRangeResponse::New, as protoc wrote it in leaderboard_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v1/leaderboard_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+IBLIS_SHCTOR void bgs::protocol::leaderboard::v1::client::GetRanksByEntityRangeResponse::SharedCtor() {
+  _cached_size_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
-struct Object_1411B3130
-{
-    const void* pVtbl;   // 0x00
-    void* pOwner;   // 0x08
-    void* pMetadata;   // 0x10
-    void* pFirst;   // 0x18
-    void* pSecond;   // 0x20
-    int nCachedSize;   // 0x28
-    Object_1411B3130()
-    {
-        pVtbl = g_00000001417CFE50;
-        pOwner = 0;
-        pFirst = 0;
-        pSecond = 0;
-        nCachedSize = 0;
-        pMetadata = 0;
-    }
-};
+
+IBLIS_CTOR bgs::protocol::leaderboard::v1::client::GetRanksByEntityRangeResponse::GetRanksByEntityRangeResponse()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.leaderboard.v1.client.GetRanksByEntityRangeResponse)
+}
+
+IBLIS_SHDTOR void bgs::protocol::leaderboard::v1::client::GetRanksByEntityRangeResponse::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+IBLIS_DTOR bgs::protocol::leaderboard::v1::client::GetRanksByEntityRangeResponse::~GetRanksByEntityRangeResponse() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.leaderboard.v1.client.GetRanksByEntityRangeResponse)
+  SharedDtor();
+}
+
 // 0x00000001411B3130
-Object_1411B3130* sub_00000001411B3130()
-{
-    void* pMemory = GetAllocator()->Alloc(0x30, 16);
-    return pMemory ? new (pMemory) Object_1411B3130() : 0;
+bgs::protocol::leaderboard::v1::client::GetRanksByEntityRangeResponse* bgs::protocol::leaderboard::v1::client::GetRanksByEntityRangeResponse::New() const {
+  return new GetRanksByEntityRangeResponse;
 }

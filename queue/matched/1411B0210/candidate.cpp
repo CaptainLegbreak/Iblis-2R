@@ -1,93 +1,57 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-
-bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-
-// the message whose vtable at slot 0 has 0x00000001411AFFF0 (its deleting destructor)
-class Object_1411AFFF0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline const ::google::protobuf::string& field1() const { return *field1_; }
-    inline ::google::protobuf::string* mutable_field1() {
-      set_has_field1();
-      if (field1_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field1_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field1_;
-    }
-
-    Object_1411AFFF0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::string* field1_;
-    ::google::protobuf::uint64 field2_;
-    ::google::protobuf::uint32 field3_;
-};
+// bgs::protocol::leaderboard::v1::client::GetRanksRequest::MergePartialFromCodedStream, as protoc wrote it in leaderboard_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v1/leaderboard_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v1/leaderboard_service.ltcg.h"
 
 // 0x00000001411B0210
-bool Object_1411AFFF0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::leaderboard::v1::client::GetRanksRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.leaderboard.v1.client.GetRanksRequest)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional string field1 = 1;
+      // optional string leaderboard_id = 1;
       case 1: {
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                input, this->mutable_field1()));
+                input, this->mutable_leaderboard_id()));
           DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->field1(), ::google::protobuf::internal::WireFormat::PARSE, "field1"));
+            this->leaderboard_id(), ::google::protobuf::internal::WireFormat::PARSE, "leaderboard_id"));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_continuation;
         break;
       }
 
-      // optional uint64 field2 = 2;
+      // optional uint64 continuation = 2;
       case 2: {
         if (tag == 16) {
-         parse_field2:
+         parse_continuation:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field2_)));
-          set_has_field2();
+                 input, &continuation_)));
+          set_has_continuation();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(24)) goto parse_field3;
+        if (input->ExpectTag(24)) goto parse_count;
         break;
       }
 
-      // optional uint32 field3 = 3;
+      // optional uint32 count = 3 [default = 10];
       case 3: {
         if (tag == 24) {
-         parse_field3:
-          DO_((sub_0000000140711F50(input, &field3_)));
-          set_has_field3();
+         parse_count:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &count_)));
+          set_has_count();
         } else {
           goto handle_unusual;
         }
@@ -109,8 +73,10 @@ bool Object_1411AFFF0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.leaderboard.v1.client.GetRanksRequest)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.leaderboard.v1.client.GetRanksRequest)
   return false;
 #undef DO_
 }

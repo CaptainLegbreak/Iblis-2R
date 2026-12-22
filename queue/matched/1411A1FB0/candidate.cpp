@@ -1,52 +1,27 @@
-// Ported by tools/clone_port.py from the verified 0x0000000141211B10 (Object_1411A1FB0::MergePartialFromCodedStream): the same code once relocations are masked.
-// A protobuf 2.6 generated message: sub_00000001411A1FB0 as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format.h"
-
-class CodedInput_14122C5C0;
-class Message_14119D6C0;
-bool sub_00000001411ACDC0(CodedInput_14122C5C0* input, Message_14119D6C0* value);   // 0x00000001411ACDC0
-
-class Message_140C60B30;
-class Owner_140C60B30;
-Message_140C60B30* sub_0000000140C60B30(Owner_140C60B30* pThis);   // 0x0000000140C60B30
-
-// the message whose vtable at slot 0 has 0x0000000141211A10 (its deleting destructor)
-class Object_1411A1FB0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-
-    Object_1411A1FB0();
-
-    bool sub_00000001411A1FB0(::google::protobuf::io::CodedInputStream* input);
-
-private:
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    void* field1_;
-};
+// bgs::protocol::channel::v2::GetPublicChannelTypesOptions::MergePartialFromCodedStream, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.ltcg.h"
 
 // 0x00000001411A1FB0
-bool Object_1411A1FB0::sub_00000001411A1FB0(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::channel::v2::GetPublicChannelTypesOptions::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.channel.v2.GetPublicChannelTypesOptions)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_1411ACDC0 field1 = 1;
+      // optional .bgs.protocol.channel.v2.UniqueChannelType type = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_00000001411ACDC0(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Message_14119D6C0*>(sub_0000000140C60B30(reinterpret_cast<Owner_140C60B30*>(this)))));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_type()));
         } else {
           goto handle_unusual;
         }
@@ -68,8 +43,10 @@ bool Object_1411A1FB0::sub_00000001411A1FB0(::google::protobuf::io::CodedInputSt
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.channel.v2.GetPublicChannelTypesOptions)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.channel.v2.GetPublicChannelTypesOptions)
   return false;
 #undef DO_
 }

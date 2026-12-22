@@ -1,51 +1,31 @@
-extern const char g_00000001417E3BB0[];   // 0x00000001417CFB58
+// bgs::protocol::leaderboard::v1::client::GetRanksByClubIdResponse::New, as protoc wrote it in leaderboard_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v1/leaderboard_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Allocates a message object from the default allocator and constructs it empty.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
-struct Object_14123D900
-{
-    Object_14123D900() : pVtbl(g_00000001417E3BB0), p08(0)
-    {
-        p18 = 0;
-        p20 = 0;
-        n28 = 0;
-        p10 = 0;
-        p30 = 0;
-    }
+IBLIS_SHCTOR void bgs::protocol::leaderboard::v1::client::GetRanksByClubIdResponse::SharedCtor() {
+  _cached_size_ = 0;
+  continuation_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-    const void* pVtbl;                      // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    int n28;                                // 0x28
-    void* p30;                              // 0x30
-};
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
+IBLIS_CTOR bgs::protocol::leaderboard::v1::client::GetRanksByClubIdResponse::GetRanksByClubIdResponse()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.leaderboard.v1.client.GetRanksByClubIdResponse)
+}
+
+IBLIS_SHDTOR void bgs::protocol::leaderboard::v1::client::GetRanksByClubIdResponse::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+IBLIS_DTOR bgs::protocol::leaderboard::v1::client::GetRanksByClubIdResponse::~GetRanksByClubIdResponse() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.leaderboard.v1.client.GetRanksByClubIdResponse)
+  SharedDtor();
+}
 
 // 0x00000001411B42A0
-Object_14123D900* sub_00000001411B42A0()
-{
-    IAllocator* pAllocator = g_0000000141F2E780;
-    if (!pAllocator)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_0000000141F2E6B8;
-        g_0000000141F2E780 = pAllocator;
-    }
-    return new (pAllocator->Alloc(0x38, 0x10)) Object_14123D900();
+bgs::protocol::leaderboard::v1::client::GetRanksByClubIdResponse* bgs::protocol::leaderboard::v1::client::GetRanksByClubIdResponse::New() const {
+  return new GetRanksByClubIdResponse;
 }
