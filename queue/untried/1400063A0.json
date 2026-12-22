@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 19:35:25Z",
+  "reason": "hand-written assembly (MMX/SSE kernel with no unwind entry); MSVC can't emit it"
+ }
+]
