@@ -2926,3 +2926,6 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
   the original's registers (0x140938EA0).
 - **`std::bind` callbacks handed to an executor** (0x1410FB7A0, 0x1410F92A0): the bound arguments are laid out last one first, and in the second form
   the handler goes to the callable's constructor by value, before the vtable is stored.
+
+- 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x0000000140C0BEC0, arguments 3 and 4 (r9 and [rsp+0x20]): all ten call sites keep the fifth argument's slot (every frame is 0x10 larger than its locals) and store nothing in it; none sets r9; the callee writes the constants 0x80 (block count) and 0x10 (alignment) into the pool where it takes the block size from r8, so the link put the two constants every caller passes into it; agrees with the proposal for 0x140C18C40. Makes 0x141346670, 0x1413415F0, 0x141346AC0, 0x140C18220 EQUAL (sources in
+  queue/attempted, NOTES.md).
