@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B722B0",
+ "target": "sub_0000000140B722B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HexText_140B722B0"
+ ],
+ "functions_verified": [
+  "0x0000000140B722B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "563386f5e5c62b66f476c281fd9741129931ad74851e122cc23b9a02f2c6906b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:07:56",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:36:02",
+   "released": "2026-12-17 00:43:17",
+   "reason": "182B/2bytes: native remainingbudget ADDR9,-2 vsoursSUBR9,2. Other180B exact. Sixboundedprobes forscope/arms/unsigned/pointerdifference/for-update inert; filename .idx no vendorassertion.",
+   "compiles": 6,
+   "distance": 2,
+   "last_problem": "sub_0000000140B722B0: 2 byte(s) differ, first at +0x64: ours e9 02 8b c1 49 ff c0 48 / original c1 fe 8b c1 49 ff c0 48",
+   "best": true
+  }
+ ]
+}
