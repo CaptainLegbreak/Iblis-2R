@@ -74,11 +74,18 @@ struct Document_140907E00
     JsonObject* pObject;
 };
 
+// The parameter is a small class of its own: that decides which register it is kept in.
+struct Name_140907E00
+{
+    const void* pName;
+    Name_140907E00(const void* pNameIn) : pName(pNameIn) {}
+};
+
 // 0x0000000140907E00
-bool sub_0000000140907E00(Document_140907E00* pDocument, const void* pName, String_140088E90* pOut)
+bool sub_0000000140907E00(Document_140907E00* pDocument, Name_140907E00 tName, String_140088E90* pOut)
 {
     JsonMember* pIt;
-    JsonMember* pFound = *sub_0000000140069470(pDocument->pObject, &pIt, pName);
+    JsonMember* pFound = *sub_0000000140069470(pDocument->pObject, &pIt, tName.pName);
     JsonMember* pEnd = (JsonMember*)(pDocument->pObject->nMembers & 0xFFFFFFFFFFFFull) + pDocument->pObject->nSize;
     if (pFound == pEnd || !pFound->value.IsString())
         return false;
