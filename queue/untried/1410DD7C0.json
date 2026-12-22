@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 13:17:36Z",
+  "reason": "SSE2 gradient/LUT sampler (4-wide cvttps2dq, lane extraction via pshuflw 0xd8/pshufhw+pshufd 0x4e/movd, then table[r11 + idx>>shift] stores), sibling of 0x1410DE900; no matched SIMD source in the tree to model the lane-extraction pattern on, so I left it for someone who takes the SIMD family togethe"
+ }
+]
