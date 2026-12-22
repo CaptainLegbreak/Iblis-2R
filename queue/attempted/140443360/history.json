@@ -9,5 +9,15 @@
   "distance": 1009,
   "last_problem": "SKILLS_SrvSt11_Inferno_ArcticBlast: ours is 407 bytes, the original is 398",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:26:33Z",
+  "released": "2026-12-22 13:33:01Z",
+  "reason": "EQUAL once 0x140443020's argument 4 (stack, the missile id) is in build/ltcg_dropped_args.json (its one call site doesn't store it but keeps the room, the callee never reads it; request in docs/notes/claude.md)",
+  "compiles": 5,
+  "distance": 1022,
+  "last_problem": "sub_0000000140443360: ours is 420 bytes, the original is 398"
  }
 ]
