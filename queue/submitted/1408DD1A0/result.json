@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408DD1A0",
+ "target": "sub_00000001408DD1A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AtK"
+ ],
+ "functions_verified": [
+  "0x00000001408DD1A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6721661ac8cf2f1930967b01af0f2b1df2467322c1233c21110d646c1c57e20b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:20:38",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:59:36",
+   "released": "2026-12-12 06:01:38",
+   "reason": "forwards &pEntries[nIndex] (0xB0-byte entries), the passed arg and char 9: original parks this in r8 before computing the entry and sets r8b last; ours sets r8b first and uses r9. Tried index/pointer forms and char/uchar; best 9",
+   "compiles": 5,
+   "distance": 9,
+   "last_problem": "sub_00000001408DD1A0: 9 byte(s) differ, first at +0x3: ours 41 b0 09 4c 69 c8 b0 00 / original 4c 8b c1 48 69 c8 b0 00",
+   "best": true
+  }
+ ]
+}
