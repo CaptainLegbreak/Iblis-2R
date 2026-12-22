@@ -1,12 +1,12 @@
 {
- "status": "EQUAL",
- "va": "0x00000001400DBA60",
- "target": "sub_00000001400DBA60",
+ "status": "MATCHED",
+ "va": "0x00000001400DB870",
+ "target": "sub_00000001400DB870",
  "problems": [
   "bodies not compared (no marker and not used by the target): JsonValue::IsInt, It::It, It::It, It::operator!=, It::operator->, Find, MemberEnd, EntryRef::EntryRef"
  ],
  "functions_verified": [
-  "0x00000001400DBA60"
+  "0x00000001400DB870"
  ],
  "restored": [],
  "ltcg": [],
@@ -14,14 +14,16 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "0d63f35f30fa856804e82fcb66c701c4fd2786f00fb9a776cb7517e1f62cdacd",
+ "source_sha256": "f1fc0c9269850a2d3c02681f8d134522103e33a5e0c0cbd587ff163ea4eddec1",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-22 18:55:36",
+ "time": "2026-12-22 18:55:14",
  "contributor": "claude",
  "chat": "2r-m14k",
  "attempts": 3,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:57:22"
 }

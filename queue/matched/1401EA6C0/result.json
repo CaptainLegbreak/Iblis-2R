@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001401EA6C0",
  "target": "sub_00000001401EA6C0",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "data ??_C@_0BC@NHMBIPBA@horadriccube_grid@ would sit at 0xcd66d704, outside the image: the original's instruction there is not ours",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:57:22"
 }
