@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:19:52Z",
+  "released": "2026-12-22 04:29:23Z",
+  "reason": "looks up {RefPtr<Unit>, bool} via 1406395C0 (open); unless unit state(+0xC8)==4 or the flag is set, schedules a job (140574160 template: pooled Job with g_141717C38, 16-bit refs, inline holder g_14173C658 capturing the unit ref) on pools->pQueue priority 0, then returns a copy of the ref. Ref release is 140642DF0 (open). Not attempted: the two increfs before the job allocation and the single release need the exact lambda/by-value-param shape, and both lookups are open",
+  "compiles": 1,
+  "distance": 1393,
+  "last_problem": "sub_000000014062B410: ours is 3 bytes, the original is 396",
+  "best": true
+ }
+]
