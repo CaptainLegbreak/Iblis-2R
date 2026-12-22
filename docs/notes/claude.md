@@ -341,5 +341,17 @@ Port the nearest one and describe the element.
   with its marker. An `extern const` is reloaded in every loop pass; a defined one is hoisted.
 - **A RapidJSON lookup** (0x1402C5040): iterators as a small class, `if (it == MemberEnd()) return 0; return it->value.IsInt() ? ... : 0;`,
   with IsInt as `(nFlags >> 5) & 1`. Raw pointers give other registers.
-- **Not solved**: 0x140D50620, 0x141128310, 0x141127140 (12 bytes: the capacity bit field's merge starts from the old value), 0x1406E8080,
-  0x1406D8D40, 0x1406C1EC0 (index and data pointer registers), 0x1403395C0 (copy loop's base pointers), 0x1407C1970.
+- **How an element's members are grouped into sub-objects decides registers and the copy loop's base pointers.** When a vector
+  function has the right instructions but other registers, a loop base at another offset, or the capacity merge starting from
+  the other value (`mov rax, r10; ...; xor rax, rbx`), try every way of grouping neighbouring members into small structs, each
+  with its own copy and move constructor (generate them; four members have 11 groupings). Solved 0x140D50620 `{int, {int, u64}, u64}`,
+  0x1403395C0 `{16 bytes, {object, bool, int}, int}` and 0x14061B3D0 `{{u64, u64}, part, part}` after dozens of other tries had failed.
+- **A method on a global array** (0x1409836C0, 0x1406DC120): nSize and nCapacity (or nCapacity alone, or neither) named directly, pData and the
+  flag through a reference local. Try the 16 combinations. If the entry stores an unused rcx in its home slot, assign the
+  global's address to a pointer made from that parameter (0x1407C0AC0).
+- **A string with inline storage** is built as a 15-character one and then given its capacity: nSize, pData, capacity 15, flag,
+  `*pData = 0`, capacity N (0x14060AD90; this also moved the saved registers to the right home slots). 0x140C76720 sets N directly.
+- **Resize to a constant** (0x1403C3E40, 0x14095C590, 0x1409CC660): the ordinary Resize forced inline with the number.
+- **Members copied last to first** in the loop but stored first to last at the append (0x140358070): two different constructors.
+- **Not solved**: 0x14139ABB0 (the order of two lea), 0x1408FD270 (zero stores through rcx), 0x140111A40 (loop base), 0x141128310,
+  0x141127140, 0x1406E8080, 0x1406D8D40, 0x1406C1EC0, 0x1407C1970.
