@@ -14,3 +14,10 @@ through rax. Registers otherwise match.
 
 Draft from tools/family.py; what each gave:
 - family of 14130BB60: DIFF ??_9C_140519EA4@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 10
+
+## 2r-9zy1 (claude), 2026-12-22 03:59:46Z
+
+# 0x141332020
+
+Draft from tools/family.py; what each gave:
+- family of 14130BB60: DIFF ??_9C_140519EA4@@$BBI@AA: 1 byte(s) differ, first at +0x5: ours 18 / original 10
