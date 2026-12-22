@@ -3493,3 +3493,17 @@ it reads it). The sources kept in queue/attempted match as they stand once the e
 - 0x0000000140998000, argument 1 (rdx): its two call sites, in 0x140994D00 (a tail call) and 0x140995A00, set rcx and r8, never rdx.
 - 0x000000014143E820, argument 0 (rcx): its three call sites, in 0x14143E200 (twice) and 0x14143E4C0, set rdx, never rcx.
 - 0x0000000141148CC0, argument 0 (rcx): its two call sites, both in 0x141148B70, set rdx, never rcx.
+
+### Exception state tables: what each entry says about the source (2r-9ydx, 2026-12-22)
+
+About 55 open functions of the storage library (0x140B19000 to 0x140B2C000) have `__CxxFrameHandler4` tables. They match with `// iblis: eh:sc` once the classes are right:
+
+- **An unwind action that is `__std_terminate` (0x1415710D0)** is a noexcept function inlined there, usually a destructor, around a call that may throw. Declare the callee `noexcept(false)` (also imports such as ReleaseSRWLockExclusive) and leave the destructor plain or `noexcept`. Where the whole state covers an array's destructor, put the noexcept destructor one class further in than the function you match (`Owner { Table tTable; ~Owner(); }`, `~Table() noexcept {}`): 0x140B276B0, 0x140B25150.
+- **The noexcept bit of the header (0x40)** on a function that frees or destroys: write `noexcept` on it. It also stops the last call from becoming a tail call and leaves the `nop` behind it (0x140B25150).
+- **A state whose action is a small funclet calling 0x1405B4DA0 with a size** is `new T(...)` with the class's own operators: `static void* operator new(size)` over the inlined allocator, with `if (!p) return nullptr; return p;` and not noexcept, and `static void operator delete(void*, size)` declared with that address (0x140B22B00).
+- **A second parameter or hidden result stored to its home slot at entry and never read** is something the unwinder needs: a returned class with a destructor does it (0x140B22B00).
+- **An empty destructor on a base class** (`~IFile() {}`) reserves a stack slot for `this` and moves every saved register up by 8, with no other trace (0x140B292F0).
+- The first `ip` entry is the first call that may throw. A call before it cannot: declare it noexcept.
+- 0x140B1BF20 (handle to object, under the global lock) is matched; its callers read the result straight from the stack because they know its body, so put that body into the unit as a `static __declspec(noinline)` function.
+
+For the owner of the judge, two gaps seen on the way: (1) when match.py removes a dropped argument's setup, or moves a static's initialiser inline, it does not move the offsets in `$ip2state$`, so 0x140B19B40 and 0x140B2B9C0 stay DIFF although their code is equal; (2) pgo.py takes the exception `nop` behind a call for loop padding when a forward jump lands right after it (0x140B2B9C0).
