@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:55:47Z",
+  "reason": "prebuilt third-party code: FreeType psnames ps_unicode_value (uniXXXX / uXXXX[XX] glyph names, variant bit 0x80000000); should be marked middleware, not a target"
+ }
+]
