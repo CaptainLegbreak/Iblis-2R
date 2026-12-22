@@ -152,19 +152,19 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
 struct Deletable_000000014075B2E0;
-struct Object_140D65820;
+struct Object_140D6F430;
 struct Deletable_000000014073EA00;
-struct Object_140D65820
+struct Object_140D6F430
 {
-    static Object_140D65820* default_instance_;   // 0x0000000141DEB8B0
+    static Object_140D6F430* default_instance_;   // 0x0000000141DEB8B0
 };
 struct Deletable_000000014073EA00
 {
     static Deletable_000000014073EA00* default_instance_;   // 0x0000000141DDCE18
 };
 void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
-void sub_000000014075B350();   // 0x000000014075B350
+void protobuf_AddDesc_140748950();   // 0x0000000140748950
+void protobuf_AddDesc_14075B350();   // 0x000000014075B350
 void sub_000000014073EA70();   // 0x000000014073EA70
 extern const char g_00000001417A4C00[];   // 0x00000001417A4C00
 void sub_0000000140D6F3E0(void* p1, void* p2);   // 0x0000000140D6F3E0
@@ -218,8 +218,8 @@ struct Links1_140D6F470
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &sub_0000000140748950);
-        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCEC8, &sub_000000014075B350);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &protobuf_AddDesc_140748950);
+        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCEC8, &protobuf_AddDesc_14075B350);
         *(void**)((char*)this + 0x28) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &sub_000000014073EA70);
     }
 };
@@ -237,12 +237,12 @@ void protobuf_AddDesc_140D6F470()
 #line 90
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140818DA0();
-    sub_0000000140748950();
-    sub_000000014075B350();
+    protobuf_AddDesc_140748950();
+    protobuf_AddDesc_14075B350();
     sub_000000014073EA70();
     sub_0000000140A808C0(g_00000001417A4C00, 402);
     InternalRegisterGeneratedFile("item_identified.proto", (void (*)(void*, void*))&sub_0000000140D6F3E0);
-    Object_140D65820::default_instance_ = (Object_140D65820*)new Object1_140D6F470;
-    ((Links1_140D6F470*)Object_140D65820::default_instance_)->InitAsDefaultInstance();
+    Object_140D6F430::default_instance_ = (Object_140D6F430*)new Object1_140D6F470;
+    ((Links1_140D6F470*)Object_140D6F430::default_instance_)->InitAsDefaultInstance();
     sub_0000000140A6C280(&sub_0000000140D6F430);
 }
