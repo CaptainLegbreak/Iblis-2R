@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014061B030",
+ "target": "Map_14061B030::operator[]",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Node_14061B030::Node_14061B030, Map_14061B030::Insert, EqualText, Allocate, FindLink"
+ ],
+ "functions_verified": [
+  "0x000000014061B030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2540e0995308d8391c09be5c79154d03041341004bb44f58ed6c5607f69fd448",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:32:28",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:17:38Z",
+   "released": "2026-12-22 12:24:25Z",
+   "reason": "3 bytes: operand order of the bucket mask (and rcx,rax vs and rax,rcx); see NOTES.md",
+   "compiles": 8,
+   "distance": 3,
+   "last_problem": "sub_000000014061B030: 3 byte(s) differ, first at +0x52: ours c8 4c 8d 2c cb 48 8b 1c / original c1 4c 8d 2c c3 48 8b 1c",
+   "best": true
+  }
+ ]
+}
