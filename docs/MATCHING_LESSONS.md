@@ -3168,8 +3168,9 @@ Sixteen game functions of 350 to 2,300 bytes (SKILLS_SrvDo*, SrvSt*) that nobody
   - When all but one jump's target agree and that jump lands on another block with the same instructions, change the order of the `case`s: it
     decides which of the equal tails the jump takes, and nothing else moves.
 - **When MSVC pads a loop head to 16 bytes.** Take the loop's first whole instructions, five at most, that fit in 16 bytes, up to and including the
-  first jump, call or return. If at least 8 bytes, and all of these, fit before the next 16-byte line, the loop is not padded; otherwise it is.
-  It held for 2,912 loops compiled for the test and for every padded loop head in verified functions. So a missing or extra pad says where the
+  first jump, call or return. If at least 8 bytes, and all of these, fit before the next 16-byte line, the loop is not padded; otherwise it is, except
+  for some loops the compiler never pads, mainly the leftover loops after vectorised ones.
+  No padded loop head in a verified function contradicts it. So a missing or extra pad says where the
   loop started or what its first instructions were, never that the source must differ in some other way.
 - **Item setters in a row** load the item's type into a register or compare it in memory depending on the setter's inline shape: `inline bool
   IsPlayer(Unit* p) { if (!p) return false; return p->type == 0; }` for players, `if (!pItem) return 0; return pItem->x;` (not `?:`) for the class id
