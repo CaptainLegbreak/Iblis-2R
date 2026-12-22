@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:47:32Z",
+  "released": "2026-12-22 10:50:59Z",
+  "reason": "Near miss (360 vs 375, register allocation). Record move ctor: u16/int copied, pointer pair at +8 moved and cleared, inline move of a 16-byte-element blz array at +0x18 (steal if owned, else allocate and copy), fields +0x30..+0x38, arrays at +0x40/+0x58 zeroed then moved via 0x1402670A0 / 0x14024D5D0, +0x70 copied. Orig keeps this in r14, other in rsi, zero in r15, end pointer in rdi and count in rbp, and re-reads this->pData after storing the capacity word before the copy loop; ours keeps this in rsi. Same family as 1402C8DA0 (also a regalloc-only miss). Candidate in work/140375670.",
+  "compiles": 1,
+  "distance": 1015,
+  "last_problem": "Record_140375670::Record_140375670: ours is 360 bytes, the original is 375",
+  "best": true
+ }
+]
