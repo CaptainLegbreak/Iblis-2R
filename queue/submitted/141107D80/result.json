@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141107D80",
+ "target": "sub_0000000141107D80",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141107D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "47471126cae16c8dd6f8289a07244ce6c1d2ccbf9fec691324308d2b3eece313",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:44:38",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 11:57:01",
+   "released": "2026-12-13 11:59:59",
+   "reason": "two-message holder dtor: everything matches except the original compares this+0x30 with the default-instance global before storing the vtable (scheduler knows the vptr store cannot alias); explicit vtable stores force the load after it. Tried local copy, const global, real member dtors",
+   "compiles": 8,
+   "distance": 1003,
+   "last_problem": "sub_0000000141107D80+0x19: g_00000001417CE390 is marked 0x1417ce390 but the original uses 0x141e0f9b8",
+   "best": true
+  }
+ ]
+}

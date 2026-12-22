@@ -27,9 +27,10 @@ struct Holder_141107D80
     MessageB_141107D80 tB;                  // 0x30
 };
 
-extern Message* g_0000000141E0F9B8;   // 0x0000000141E0F9B8
+static Message* default_instance_;   // 0x0000000141E0F9B8
 extern const char g_00000001417CE390[];   // 0x00000001417CE390
 extern const char g_00000001417CBF80[];   // 0x00000001417CBF80
+// iblis: differs this unit uses the type it needs of it
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
@@ -38,7 +39,7 @@ void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 void sub_0000000141107D80(Holder_141107D80* pThis)
 {
     MessageB_141107D80* pB = &pThis->tB;
-    Message* pDefault = g_0000000141E0F9B8;
+    Message* pDefault = default_instance_;
     pB->pVtbl = g_00000001417CE390;
     if ((void*)pB != (void*)pDefault && pB->pSub)
         pB->pSub->DeletingDtor(1);
