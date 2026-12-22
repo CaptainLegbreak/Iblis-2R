@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 03:17:28Z",
+  "reason": "after the call to the protected 0x140105ED0 the body runs into inline anti-tamper junk (opaque predicates, rdtsc, junk calls); protected code, not a target"
+ }
+]
