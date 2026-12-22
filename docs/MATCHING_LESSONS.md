@@ -2835,28 +2835,6 @@ Others from the same day:
 - **`add eax,-2; cmp eax,1; ja`** is `n >= 2 && n <= 3` (0x140B4DE70). There, too, an argument register that seems unset is the caller's own parameter.
 - **A cookie the original lacks** often comes from a char array in a local struct: use integer fields for the padding (0x140496850).
 - **A member array taken as a nested struct** (`pShapes->tShapes`, a range-for over it, then `tShapes.Clear()`) lets `add rbp,[rax+38h]` fold (0x140621150).
-- **0x140069E00 (the string assign) has a recorded definition since the 13:05Z verify of 2026-12-22; it returns the string** (the wrong `operator=` name is
-  gone: comment fixed in 140C46120). The old `void sub_0000000140069E00(void*, const char*, unsigned long long);` alone reads INCONSISTENT and is rejected
-  (that is all that stopped 0x141148A00: its bytes are equal). Two forms pass, both checked on 0x140C99EB0:
-  1. the tree's prototype: `struct String_140035890; struct Param2_140069E00 { unsigned long long value; };`
-     `String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);`, called as
-     `sub_0000000140069E00((String_140035890*)&t, pText, { nLength })`. `unsigned long long` as the third parameter is not enough;
-  2. the old void declaration with `// iblis: differs <why>` on the next line, when the first form changes the bytes.
-  Run match.py again before you submit a unit written before this verify.
-- **A scoped lock that keeps its pointer, and returns inside its scope**, gave a 1005-byte allocator its frame, its unused rbx and its spilled mask at once
-  (0x140A16F60, two registers left); a search loop whose end case (append after the last block) sits inside the loop is not rotated.
-- **A float kept in a register but with a stack slot reserved**: look at the reference count beside it; `(*(std::atomic<int>*)&nRefs)--` in place of the
-  intrinsic gave the slot and the registers (0x140EDBCA0). There, reading the item's limit into a local fixed the order of the loads above the loop.
-- **A bounded copy into a local array without a range check**: do it in an inline function that takes the destination as a pointer (0x14010E3D0).
-- **`mov rax,[rsp]` of a slot nothing wrote** is a copy-assigned optional: the copy constructor sets `bHasValue(tOther.bHasValue)` and constructs only when set;
-  `operator=(const&)` makes a temporary and moves it with `if (tOther.b && b) assign; else if (tOther.b) construct and set; else Reset();` (0x140C52E10).
-- **The shared "none" index 0x141D38140 as an object** (`struct Index { int nValue; }`, returned by the finder) instead of an int fixed the registers (0x140EF1AD0).
-- **Null stores that come after the next field's load**: read each next pointer into a local before clearing the last one, with the allocator pointer static (0x1407DC460).
-- **movups load, movaps store without an align attribute**: a local struct of 0x34 bytes or more is 16-aligned by itself (0x140C99EB0). There, reading the vtable
-  slot into a local first gives `mov r8,[rdx+68h]; mov rdx,rax; call r8`.
-- **A callee whose clobbered registers the original knew**: put its verified body into the unit as a noinline static (0x1411285E0 for 0x141128880).
-  `do { if (!(e)) return false; } while (g_flag)` gives the assertion's `test r11b,r11b; jne` self-loops.
-- **A packet passed on by copy in an inline Send** gives the 8-aligned slot for its range (0x1403BA6F0).
 
 ## Stores and loads the scheduler may not move, and other small levers (2r-qssz, 2026-12-22)
 
@@ -2972,102 +2950,31 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
 - 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x000000014010CF60, argument 1 (rdx): its only caller passes the key 0xAE27289007417BE3, which the link put into the callee (`movabs r8, 0xAE27...` at +0x15). 0x14010B950 is then exactly the 10 bytes of one `movabs rdx, imm64` too long; tools/ltcg.py does not list `movabs` among the setups it can remove, so that needs both the entry and a look at SETUP.
 - **Tricks (2r-5fe7, 2026-12-22):** a one-member struct around a local (`struct { unsigned long long v; } t`) changes which register it gets, and doing it to both the counter and the pointer of a constructor loop swaps the pair (0x14092A390, 0x1402330C0). `return (unsigned char)c` from an inline that reads the byte into an `unsigned char` first keeps `movzx ecx,[..]; mov eax,ecx` (0x1403266F0). A value the original computes before the branch that uses it: read it through a reference (`auto& t = now.n;`), which stops the compiler sinking it (0x140C856E0). `or byte ptr [mem], imm` next to a cached byte: write `*p |= m` through a pointer local (0x14040D650).
 
-### Float kernels of one lane, shared-pointer counts, load order (2026-12-22, chat 2r-m19c)
+### Hash map inserts, EnTT views written out, and class order in memory (2026-12-22, chat 2r-qssz)
 
-- **The one-float strided kernels (0x140EABB50..0x140EAE960, stride 4) all match now**; copy 0x140EAD9B0 (compares) or 0x140EABB50 (arithmetic) and
-  change the operator and the two helpers. What the one-float form needs over the two-float form: both reads in the scalar loop `volatile`;
-  `Body` takes the count as `long long` (this alone puts the bool in the original's register); compares: the end pointer sits in a one-member struct
-  used through a reference; arithmetic: plain `float x, y` and `x + y`, not `_mm_add_ss`, and the destination offset
-  `(unsigned int)(td.s * i)` with a 64-bit `s` decides the order of the last `imul`.
-- **A load that ours sinks to its use, or a copy the original keeps in its own register**: `_ReadWriteBarrier()` straight after the load. If only the
-  test of a flag is written twice in the original: `if (n) { _ReadWriteBarrier(); } if (n != 0) ...`.
-- **A run of zero stores that ours merges with the next store**: make the last one of the group `volatile`.
-- **A counted block (vtable, two counts, object)**: a base class whose constructor sets the counts, and the derived one the vtable; that gives counts first, then vtable.
-- **Two registers swapped and nothing else**: change the width of a count parameter of a `__forceinline` helper (`unsigned int` to `long long`); operand order and
-  register priority both follow it.
-
-- **For the owner of tools/ltcg.py (2r-5fe7, 2026-12-22):** when dropped-argument bytes are removed, a forward `jcc rel32` that fits rel8 only once its own four bytes are gone stays long: `nd = map_new(target) - (slot + 2)` measures the target before the branch itself shrinks. For a forward target it should be `nd -= ins.size - 2`. 0x1403DDDD0 (the `ja` at +0x81: 130 counted, 126 real) is EQUAL with that change and 4 bytes too long without it.
-- **`if (count <= n) return;` that still runs the last call:** the early exit jumps to the second-last call, not to the end, so everything before it is an inline helper with its own `return`, and the outer function adds the last call (then a tail call, which the flat version is not) (0x1403DDDD0).
-
-## Guarded calls, noalias and wrapped values (2r-9ydx, 2026-12-22)
-
-- **`__try` retry loops whose `__except` block reloads rbx (the object) before r9, r8, rdx**: the function is a member function, written with
-  `this` everywhere, not a free function with a pointer parameter and not `T* p = this`. It settles the whole family 0x140B6DA80 to 0x140B6DFA0.
-  The filter is `__except ((pInfo = (_EXCEPTION_POINTERS*)_exception_info(), Filter(pInfo, ...)))`.
-- **A local's fields loaded ahead of stores through another pointer** (0x140B2F3C0): the image knows the callees that got the local's address keep no
-  pointer to it. `__declspec(noalias)` on those declarations says the same without their bodies; it also lets a handle stay in its register after
-  `Open(&h, ..)` (0x140B512D0).
-- **Two locals in one 8-byte stack slot** (0x140B2F2C0, 0x140B51060): needs the body of the callee that takes the first one's address in the unit
-  (`static __declspec(noinline)`, marked, equal), and each local in an inline helper of its own.
-- **Register swaps in long functions** (0x140BC66E0, 0x140B56700): put single values into one-member structs and try *sets* of them, not one at a
-  time; the access, disposition and path of the CreateFileW call needed three.
-- **Buffers that share a slot crosswise** (0x140B5C390): `if (failed) { char a[..]; } else { char b[..]; { char c[..]; } { char d[..]; } }`; a buffer declared
-  after the failed branch at function level shares nothing with it.
-- **`Later(a, b)` of two wrapping numbers with `cmp; mov; cmovns`**: a small class, passed and returned by const reference, with the zero test outside.
-- **An array's `Resize` with three copies of `size = n`** (0x1400E4020): `if (n >= size) Reserve(n); for (i = size; i < n; ++i) {} size = n;` (the empty loop
-  constructs the new characters).
-
-## Streams, settings, atomic loads and argument order (2026-12-22, chat 2r-cl12)
-
-- **An atomic load is a plain load between two `_ReadWriteBarrier()`s** (0x1413425F0): `_ReadWriteBarrier(); T t = *p; _ReadWriteBarrier();`. It
-  gives the same `mov rcx,[g]; test rcx,rcx` as `volatile`, `std::atomic` or `__iso_volatile_load64`, but those three stop two locals from sharing
-  a stack slot when the load stands between a local's constructor and its destructor. Sign: the frame is 0x28, 0x100 or another whole object too
-  large and everything else is equal. It is the read of 0x141EBD620 before `GetCurrentThreadId()`, the sink's level at +0x179 and the like.
-- **`lea rdx, "text"` before `mov r8d, N` right after a call**: the compiler knew which registers the called function leaves alone (0x140326780, the
-  text stream's constructor, does not touch r8). Put that function in the file in an unnamed namespace as `__declspec(noinline)` with its marker.
-- **The text streams.** 0x140326780 is the constructor of the read-write string stream, and its verified file has the classes: IosBase (vtable
-  0x1417320E0) as a virtual base, InStream (0x141732030), OutStream (0x141732110), InOutStream (0x1417320B8), StringInOutStream (0x1417320E8)
-  over a StringBuffer (0x141732118). 0x1414397E0 and 0x14143F280 show a use: a wrapper `struct TextStream { StringInOutStream tStream; TextStream(); }`
-  drops the hidden "most derived" argument and keeps the last vtable stores of the inlined destructors. The write-only one (vtable 0x141792910,
-  constructor inlined) is in 0x141343C90. `~IosBase() {}` is needed when the last store, of 0x1417320E0, is there (0x14143E820). About 40 open functions
-  call 0x140326780 or 0x1403265B0.
-- **An empty string's constructor** comes in a few forms that differ only in the order of the stores; the right one depends on what stands around it.
-  Try `: pData(aBuffer), nSize(0), nCapacity(C) { pData[0] = 0; }` (through the pointer, not `aBuffer[0]`), then `: pData(aBuffer), nCapacity(C) { nSize = 0; pData[0] = 0; }`
-  (stops size and capacity from becoming one 16-byte constant), then the capacity last.
-- **Settings** (0x14131BF80 and the calls after it): `ConfigVar(name, default, description, flags)` with the arguments in that order, the default by
-  value for text (its destructor then runs first) and by `const&` for numbers, and the registry call `Register(name, description, default, flags, this)`
-  in the constructor's body. 0x14138C690 (text), 0x141352AB0 (bool), 0x14135E760 (double), 0x14138D070 (a name joined from parts, a time) and
-  0x1413A0190 are examples.
-- **`mov r9, rbx` with rbx zero, not `xor r9d, r9d`**: the zero is a one-member struct passed by value (a time), not a number.
-- **The last element of a deque**: `[(n >> 3) & (nBlocks - 1)][n & 7]` with the mask computed first is an iterator object (`{queue, position}`) and its
-  `operator*`, not an index function (0x141343C90).
-- **A default text with its length as `cmp byte [text],0; ...`** (`neg al; sbb r8,r8; and r8d,N`): the text is a constant in another file:
-  `extern const char g_...[N + 1];` and `szText[0] ? N : 0`.
-- **An argument that the callee ignores**: where the setup must cost nothing, pass a value that the register already holds (0x14143E820).
-
-### Uses that leave no code: the answer to many "only two registers swapped" cases (2026-12-22, chat 2r-m19c)
-
-- **`if (x) { _ReadWriteBarrier(); }` compiles to nothing, but only after the registers have been given out.** It counts as one more use of `x`, so `x` moves
-  up in the order in which the compiler hands out registers. A swapped pair (rsi/rdi, r14/r15, rbx/rdi) with everything else equal is usually this order.
-  0x14096E680 (r14/r15): one such test in the shared reference's destructor.
-- **The same for the constant zero**, which has no name to test: a null pointer chosen by a test of something the function already has in a register,
-  `void* q; if (p) q = nullptr; else q = p; if (q) { _ReadWriteBarrier(); }`. This settles the shared-holder functions that keep the zero in rdi and the
-  reference counts in rsi (0x141316B20, tried before with several hundred spellings; its copies 0x141316DE0, 0x1413173D0 and 0x1413185E0 are equal
-  with the same source and their own creator, 0x14131A7F0, 0x14131AA40, 0x14131AC90). Which value is tested matters: `tHolder.pRefCount` leaves nothing,
-  `tHolder.pObject` leaves a `cmov`.
-- **`contrib/automut.py` tries both forms on every variable at every statement: `MSET=C`** (`LIM=500`; about 40 seconds a function). It finds
-  0x14096E680 from the old source by itself. Label the line non-original in the source you submit.
-
-## Text compares, JSON lists and loops with shrink-wrapped saves (2r-l11q, 2026-12-22)
-
-- **The case-insensitive compares 0x140BC5FB0 and 0x140BC6020 are solved.** Their callers often need the body in the unit (`static
-  __declspec(noinline)`, with the address marker): with it the compiler knows that the call changes no memory, so a text pointer loaded
-  before the call is used again after it (0x140845700, 0x140C5DB00).
-- **`add r9d,-0x41; cmp r9d,0x19` instead of `sub`** in a lower-case helper: take the character as `int` and test
-  `c >= 'A' && c - 'A' <= 'Z' - 'A'`. The usual `c >= 'A' && c <= 'Z'` gives `lea; cmp r9b`, and the unsigned form gives `sub`.
-- **Two string pointers folded into one and a difference**: step each one in a statement of its own (`n = Lower(*p); p++;`).
-- **An early exit with its own `xor eax,eax; jmp` at the end and the registers saved after the test** (0x140C5DB00, 0x140C5DC50): put
-  the loop in an inline helper and write `return begin != end ? Find(...) : false;`. An `if` with two returns merges the exits. A
-  range-for over a small iterator class puts the loop's registers right.
-- **A rapidjson member iterator** whose comparison picks other registers: `operator!=` takes the iterator by value, the class has its own
-  copy constructor, and both sides go through `Base()`. `==` may need the plain member (0x140845700 uses both).
-- **Has-bits cleared with `memset(aHasBits, 0, sizeof(aHasBits))`** give the loop's zero its own register; an assignment does not
-  (0x140C5DC50).
-- **`mov [rax+rbx],0` against `[rbx+rax]`** for a terminator: `char* pEnd = pData + nLength; *pEnd = 0;` (0x140845700).
-- **Two temporaries that must not share a slot**: room in front of one of them, as for the CHECK messages above (0x140845700 and its
-  siblings). Written plainly they share whatever the scopes, types and helpers.
-- **{pointer, count} loaded as a pair and then stored**: build one small struct and convert it to a second one whose constructor copies
-  both members (0x140940BD0, 0x140945330 and four more).
-- **A tree or list lookup that returns its position**: return a one-member struct by value, not the pointer. That gives the result and
-  the loop their registers.
-- **bc::function's storage** is cleared by the default constructor with a loop over `int aStorage[8]`; the move constructor doesn't clear it.
+- **`contrib/know.py <VA>`** prints a function with what the solved sources know about each callee: declaration, small types, dropped arguments
+  (reviewed or only proved), strings and vtable slots. Most functions of 40 to 100 instructions can be written straight from it.
+- **blz hash map `operator[]`** (rehash call, hash, chain walk, 0x10-aligned node, `divss; comiss [map+0x18]`, rehash again; 94 were open):
+  `contrib/families/hashmap/gen_map.py` writes the variants. The part that was missing in the near misses is a saved register that is never used, or
+  the node one register later: fill the node's pair through a `__forceinline` member, or by placement new with a constructor (0x140C2D3C0,
+  0x141324C40, 0x141168140, 0x1413A7FB0, 0x1411351C0). A value with default member initialisers made with `T()` clears its last 8 bytes first.
+- **Inserts that return {iterator, inserted}**: 0x14116CD30 (integer key, copied or moved pair) and 0x140CAA0F0 (string key) are the patterns.
+- **A `basic_view::traverse` or `each` is an explicit instantiation** of the EnTT header in Source/Include: `template void
+  entt::basic_view<...>::traverse<Comp, Visit>(Visit) const;` and `::each(Visit) const;` (no template argument on `each`). The last component of the
+  view is the first pointer in memory. A driver component that is `const` reads its value through the page table, one that is not reads it
+  from the array directly, so that load tells which it was (0x1405B12D0, 0x140914090).
+- **`for (auto t : view.each())` with `std::get<0>(t)`** and not a structured binding (0x1408B12F0).
+- **An array's push of a value that may be its own element**: compute the new slot first, then `if (nIndex < nCount) *pWhere = pData[nIndex]; else
+  *pWhere = nValue;` gives two stores and a jump; the conditional expression gives one store (0x1408B12F0).
+- **A shared pointer parameter's destructor**: copy the count to a const local first, or every use loads it again (0x140D2DEF0). A message helper that
+  takes the event and reads the text from it, not the text itself, loads the text after the hashes.
+- **A stack object whose two pointers are copied as 16 bytes afterwards**: an array of two pointers with alignas(16) read back with `_mm_load_ps`
+  (0x14053ACD0, all but the order of two stack slots).
+- **Text of the last element of a repeated string, for the UTF-8 check** where the original loads the elements pointer before the size: an accessor
+  `field_at(int i) const { GOOGLE_DCHECK_GE(i, 0); return *(*(const T* const* const volatile*)&field_)[i]; }`. The dead check stays in: it
+  decides the frame size (0x1412167E0, 0x141293970, 0x1411B35F0, 0x140745690).
+- **Lite SerializeWithCachedSizes that tools/pbserialize.py refuses** ("not slot 9 of a message vtable") are written from tags and offsets the same way
+  (0x1414319E0, 0x1413D1650, 0x141413120).
+- **Functions that build a reply on the stack and hand it to a client** ("Client::Run" shape): the order of the constructor's zeroing statements is the
+  only thing left; try the permutations (0x141284880, 0x141223350, 0x141256210).
+- **`movzx ecx, r8w` made twice for one mode test**: write the test with `goto` out of both arms (0x140A0D7A0).
