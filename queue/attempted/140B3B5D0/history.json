@@ -20,5 +20,15 @@
   "distance": 2,
   "last_problem": "data $ip2state$?sub_0000000140B3B5D0@@YAPEAUObject_140B3B5D0@@PEAU1@I@Z: 2 byte(s) differ, first at +0x1: ours 94 00 48 02 4c 00 / original 00 00 dc 02 4c 00",
   "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:56:37Z",
+  "released": "2026-12-22 12:00:41Z",
+  "reason": "all code bytes equal; only the exception table's model differs (ip2state starts at 0 in the image, at the first throwing call in ours), as the earlier notes say; not possible from one unit",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "data $ip2state$?sub_0000000140B3B5D0@@YAPEAUObject_140B3B5D0@@PEAU1@I@Z: 2 byte(s) differ, first at +0x1: ours 94 00 48 02 4c 00 / original 00 00 dc 02 4c 00"
  }
 ]
