@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413918B0",
+ "target": "Owner_1413918B0::Remove",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_1413918B0::~SharedPtr_1413918B0, Node_1413918B0::~Node_1413918B0, ??_GNode_1413918B0@@QEAAPEAXI@Z, HashKey_1413918B0, HashMap_1413918B0::Erase"
+ ],
+ "functions_verified": [
+  "0x00000001413918B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9ab99a389da7c17a52a10ca07a4874b8c8eeddd2e45064f2b93b4f584809d4a2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:19:06",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": []
+}
