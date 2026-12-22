@@ -132,19 +132,6 @@
     19
    ]
   },
-  "0x0000000140F6BC30": {
-   "name": "",
-   "dropped": [
-    2
-   ],
-   "sites": 30,
-   "set_counts": [
-    30,
-    30,
-    0,
-    29
-   ]
-  },
   "0x000000014114D8B0": {
    "name": "",
    "dropped": [
@@ -509,15 +496,6 @@
    "sites": 3,
    "manual": true,
    "evidence": "none of its 3 call sites (sljit emit_cmov; 0x1412F373F, 0x1412F398A, 0x1412F39BE) stores the 5th argument ([rsp+20h]): the callee never reads srcw"
-  },
-  "0x00000001412E92D0": {
-   "name": "",
-   "dropped": [
-    2
-   ],
-   "sites": 11,
-   "manual": true,
-   "evidence": "all 11 call sites (sljit emit_fast_enter) set rcx and rdx but never r8: the callee writes r8 before reading it, so dstw is unused"
   },
   "0x00000001412EC870": {
    "name": "",
@@ -1345,42 +1323,38 @@
   "0x0000000140374940": {
    "name": "",
    "dropped": [
-    0,
-    2
+    0
    ],
    "sites": 3,
    "manual": true,
-   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets arguments 0 and 2, and nothing else refers to the function"
+   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets arguments 0 and 2, and nothing else refers to the function; argument 2 taken out 2026-12-22: the verified definition does not declare it"
   },
   "0x0000000140CA0B30": {
    "name": "",
    "dropped": [
-    0,
-    2
+    0
    ],
    "sites": 2,
    "manual": true,
-   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets arguments 0 and 2, and nothing else refers to the function"
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets arguments 0 and 2, and nothing else refers to the function; argument 2 taken out 2026-12-22: the verified definition does not declare it"
   },
   "0x000000014130EB70": {
    "name": "",
    "dropped": [
-    0,
-    2
+    0
    ],
    "sites": 3,
    "manual": true,
-   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets arguments 0 and 2, and nothing else refers to the function"
+   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets arguments 0 and 2, and nothing else refers to the function; argument 2 taken out 2026-12-22: the verified definition does not declare it"
   },
   "0x00000001413ADCC0": {
    "name": "",
    "dropped": [
-    0,
-    2
+    0
    ],
    "sites": 3,
    "manual": true,
-   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets arguments 0 and 2, and nothing else refers to the function"
+   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets arguments 0 and 2, and nothing else refers to the function; argument 2 taken out 2026-12-22: the verified definition does not declare it"
   },
   "0x00000001408523E0": {
    "name": "",
@@ -1748,6 +1722,15 @@
    "sites": 41,
    "manual": true,
    "evidence": "verifier check 2026-12-22: of the 41 sites (35 calls, 6 tail calls) 30 write nothing to rdx, 5 use rdx up before the call, and the 6 tail calls are switch cases in 0x1400D7F50 where rdx holds the jump address; the callee never reads rdx before writing it; no verified definition yet; user's standing yes"
+  },
+  "0x00000001407C1C10": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets rcx, no tail calls or address-taken uses; verified as a member function, so arg 0 is this, and the body never reads rcx before writing it; user's standing yes"
   }
  }
 }
