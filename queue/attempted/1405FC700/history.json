@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:19:09Z",
+  "released": "2026-12-22 08:33:17Z",
+  "reason": "Near miss in work/1405FC700/candidate.cpp (EnTT registry valid + Assure().get, command holder with vtable 14173AF38 and held flag at +0x40). Everything matches except scheduling: the original zeroes the 0x40-byte payload (4 movups) before the component store and the held qword at +0x40 after it; ours zeroes all after. Splitting Assure()/get, zeroing payload and state separately (temp assign gives movaps, memset gives movdqa) moved other code. Likely the original builds the holder from a real polymorphic class (optional-like), whose vtable isn't modelled here.",
+  "compiles": 9,
+  "distance": 77,
+  "last_problem": "sub_00000001405FC700+0xac: g_000000014173AF38 is marked 0x14173af38 but the original uses 0x143a819bc. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]
