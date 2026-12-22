@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:16:33Z",
+  "released": "2026-12-22 10:21:03Z",
+  "reason": "sprite draw: matrix copy placement and registers",
+  "compiles": 10,
+  "distance": 1019,
+  "last_problem": "Draw_140FEFE90::Submit: ours is 265 bytes, the original is 246",
+  "best": true
+ }
+]
