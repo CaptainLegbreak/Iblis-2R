@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:26:02Z",
+  "released": "2026-12-22 21:36:28Z",
+  "reason": "the difficulty index and the owner's x have rdi and rbp swapped over the whole function; every instruction is otherwise the same",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_0000000140489520: ours is 628 bytes, the original is 621",
+  "best": true
+ }
+]
