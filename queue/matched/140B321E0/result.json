@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B321E0",
+ "target": "sub_0000000140B321E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reallocate"
+ ],
+ "functions_verified": [
+  "0x0000000140B321E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5d65b49164b73e9a4dfa31bcd1b3137384816041e75ade7899930215e7d4a73d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:08:53",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 10:21:01",
+   "released": "2026-12-14 10:25:49",
+   "reason": "array grow for 0x2C items: logic matches, but MSVC keeps the new capacity in edi instead of r8d then esi, and loads the allocator early; 133 vs 140 bytes after nine variants",
+   "compiles": 12,
+   "distance": 1007,
+   "last_problem": "sub_0000000140B321E0: ours is 133 bytes, the original is 140",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

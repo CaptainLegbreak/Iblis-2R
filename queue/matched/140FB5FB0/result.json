@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FB5FB0",
+ "target": "sub_0000000140FB5FB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard_0000000140FA82B0::Guard_0000000140FA82B0, Guard_0000000140FA82B0::~Guard_0000000140FA82B0, Registry_0000000140FA82B0::Find"
+ ],
+ "functions_verified": [
+  "0x0000000140FB5FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "474327f73bb2c53fc1fb775ba51998f2110fe977375b48b4007a65d048bb4ab0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:05:36",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:07:51Z",
+   "released": "2026-12-21 04:10:00Z",
+   "reason": "logic right; original saves rdi/r14/r15 by push with pThis in rdi, ours rbx/r14 push + r15 home slot (LTCG register choice), 3 bytes off",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "sub_0000000140FB5FB0: ours is 240 bytes, the original is 237",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

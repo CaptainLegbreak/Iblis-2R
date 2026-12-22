@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141102990",
+ "target": "Impl_141102990::Impl_141102990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FunctionImplBase::FunctionImplBase, Part_141102990::Part_141102990, Record_141102990::Record_141102990, Bound_141102990::Bound_141102990, Holder_141102990::Holder_141102990"
+ ],
+ "functions_verified": [
+  "0x0000000141102990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "72534e24ba80b07938d482b6e67954c27e4605c4fd343949785dd087851458c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:17:37",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 13:30:55",
+   "released": "2026-12-13 13:33:48",
+   "reason": "body matches; retail prologue saves unused rbx/rbp/rdi + r14 (PGO/LTCG leftover?)",
+   "compiles": 2,
+   "distance": 1023,
+   "last_problem": "sub_0000000141102990: ours is 167 bytes, the original is 190",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CEC580",
+ "target": "DownloadPanel_140CEC580::Close",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CEC580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "86bc0c4c3cd771c6bf2c32458654bc87fffd1e6e5443ed66c55037c84f675449",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:28:07",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

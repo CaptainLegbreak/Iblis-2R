@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413843A0",
+ "target": "Impl_1413843A0::Impl_1413843A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FunctionImplBase::FunctionImplBase, std::_Check_memory_order, std::_Load_barrier, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H::?$atomic::compare_exchange_weak, Counts_1413843A0::TryAdd, Ref_1413843A0::Ref_1413843A0, Bound_1413843A0::Bound_1413843A0, Holder_1413843A0::Holder_1413843A0, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x00000001413843A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a1397d54642f5e1549baa0434c048533eaf2f57ab891572c5beeb6b9b476c745",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:27:54",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:09:06",
+   "released": "2026-12-13 07:10:08",
+   "reason": "blz::function copy: none of my generated capture layouts (memberwise 4/8/16-byte copies, weak/strong pointer pair) matched; the rest of this family matched with them",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1413843A0\\candidate.cpp(66): error C2039: 'pObject': is not a member of 'Callable_00000001413843A0'"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

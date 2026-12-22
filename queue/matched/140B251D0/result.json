@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B251D0",
+ "target": "sub_0000000140B251D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Allocate_140B251D0"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140B251D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e1656a2ca2b022ef2fc20b1170de830559a878e6e1588795f02c427f1782161d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:17:14",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:41:15Z",
+   "released": "2026-12-21 04:47:42Z",
+   "reason": "12 bytes: SHA-1 context create (0x78 block via GetAllocator with the size-0 -> 1 helper, buffer nBlockSize+4 zeroed, state 67452301...). Only the store of *ppContext is scheduled one slot later than the original; tried placement-new ctor, size local, store orders",
+   "compiles": 15,
+   "distance": 12,
+   "last_problem": "sub_0000000140B251D0: 12 byte(s) differ, first at +0x56: ours 8b d1 89 18 48 89 07 89 / original 48 89 07 8b d1 89 18 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EAD330",
+ "target": "sub_0000000140EAD330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): F4::F4, O1, O2, Loop, Body"
+ ],
+ "functions_verified": [
+  "0x0000000140EAD330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7ad774fde71ea56cb566252223dc0a70b35e3f5d0e0ec0d8c5492e43b49c7d45",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:17:35",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9ydx",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:09:19Z",
+   "released": "2026-12-22 08:25:32Z",
+   "reason": "Same size (323): variadic declaration solves the push-only prologue and tail calls of the whole family; left are a pA/pDst register swap and operand order of the destination offset, see NOTES.md",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_0000000140EAD330: ours is 318 bytes, the original is 323",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

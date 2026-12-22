@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D09760",
+ "target": "sub_0000000140D09760",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140D09760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "55d2b342cd5cbab3d5513bfaa1d209629d962c28a482c330c93667685c221a36",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:10:19",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:25:02",
+   "released": "2026-12-14 00:31:31",
+   "reason": "epilogue scheduling: rbx restored before the two zero stores, 20 bytes",
+   "compiles": 7,
+   "distance": 20,
+   "last_problem": "Object_140D09760::Flush: 20 byte(s) differ, first at +0x55: ours 48 8b 5c 24 30 33 c0 48 / original 33 c0 48 89 86 88 00 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

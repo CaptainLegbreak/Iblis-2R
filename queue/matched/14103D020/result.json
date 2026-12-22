@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014103D020",
+ "target": "sub_000000014103D020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec3_14103D020::Vec3_14103D020"
+ ],
+ "functions_verified": [
+  "0x000000014103D020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "da5fda029bb56d7839e0f56641bc12d16cfb0ebd4640fef670f05979720bd28f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:24:50",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 19:05:06",
+   "released": "2026-12-14 19:10:26",
+   "reason": "register allocation: rbx save slot and scale register differ (LTCG)",
+   "compiles": 6,
+   "distance": 20,
+   "last_problem": "sub_000000014103D020: 20 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 40 48 8b / original 18 57 48 83 ec 40 48 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

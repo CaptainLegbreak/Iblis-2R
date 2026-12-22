@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141269330",
+ "target": "Message_0000000141269330::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, RepeatedField_141269330_18::Get, RepeatedField_141269330_18::MergeFrom, ?6$0CD, Message_0000000141269330::has_30, Message_0000000141269330::has_34, Message_0000000141269330::has_38, Message_0000000141269330::has_3C, Message_0000000141269330::set_30, Message_0000000141269330::set_34, Message_0000000141269330::set_38, Message_0000000141269330::set_3C, ?6$0CC, <lambda_e76b53ce80e2e1bcee6a0060f4b2771d>::operator(), <lambda_e76b53ce80e2e1bcee6a0060f4b2771d>::<lambda_e76b53ce80e2e1bcee6a0060f4b2771d>"
+ ],
+ "functions_verified": [
+  "0x0000000141269330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8e02fc46473bd10dd6a60a135d21cf410f8dcfb030260dbbaf1d8f99150f8496",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:05:41",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

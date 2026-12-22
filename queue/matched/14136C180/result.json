@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014136C180",
+ "target": "Request_14136C180::OnResponse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Request_14136C180::ReadLocales"
+ ],
+ "functions_verified": [
+  "0x000000014136C180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ed21423e23cfabb3f68a70626114864341b8e7789e54b4300a3aa647c381e291",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:14:38",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

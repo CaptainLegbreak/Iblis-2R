@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B6D080",
+ "target": "sub_0000000140B6D080",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B6D080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "94518e1c8daa5c30eaf8dbf402aa8b7414b92aaa75f52d4f521fb21a96670c4b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:16:50",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:15:35",
+   "released": "2026-12-13 07:20:21",
+   "reason": "our compiler hoists the loop-invariant key id into rbx (needs a frame); the original reloads the key each iteration as a frameless leaf",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "sub_0000000140B6D080: ours ends after 99 bytes, but the original continues (next byte 24)"
+  },
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:46:40Z",
+   "released": "2026-12-21 03:49:59Z",
+   "reason": "looked at only; see earlier NOTES",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140B6D080: ours ends after 3 bytes, but the original continues (next byte 4c)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}

@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D273D0",
+ "target": "sub_0000000140D273D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new"
+ ],
+ "functions_verified": [
+  "0x00000001400B0EC0",
+  "0x0000000140D273D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d51cf5801ba021474e63844a919ace723790597e07f3d922ac35b3be2363085a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:04:24",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:03:16Z",
+   "released": "2026-12-22 04:21:29Z",
+   "reason": "byte-keyed RB map emplace (node built first, torn down on a duplicate): all instructions match; only registers differ because the original keeps the parent node in r8 across the call to 0x1400B0EC0 (LTCG knows that callee leaves r8 alone), ours uses rbx",
+   "compiles": 4,
+   "distance": 30,
+   "last_problem": "MapOwner_140D273D0::Emplace: 30 byte(s) differ, first at +0x58: ours 49 8b de 48 85 c9 74 31 / original 4d 8b c6 48 85 c9 74 31",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15"
+}
