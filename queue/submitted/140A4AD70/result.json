@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A4AD70",
+ "target": "sub_0000000140A4AD70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Record_140A4AD70"
+ ],
+ "functions_verified": [
+  "0x0000000140A4AD70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9a1413d0219a4bfc785e8f2eb75c24c507a618f10b89ecdd317458e936319a2d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:52:56",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:33:10Z",
+   "released": "2026-12-21 22:45:07Z",
+   "reason": "470 vs 471 B; range field reload and store scheduling, see NOTES",
+   "compiles": 6,
+   "distance": 1001,
+   "last_problem": "sub_0000000140A4AD70: ours is 470 bytes, the original is 471",
+   "best": true
+  },
+  {
+   "chat": "2r-iyeu",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:22:50Z",
+   "released": "2026-12-22 09:23:23Z",
+   "reason": "Three instructions out of order after the first record; everything else equal",
+   "compiles": 27,
+   "distance": 12,
+   "last_problem": "sub_0000000140A4AD70: ours is 472 bytes, the original is 471",
+   "best": true
+  }
+ ]
+}

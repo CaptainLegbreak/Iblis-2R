@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 // Flushes the queued 128-slot bindings: records each in the slot table and its bit in the bound mask, hands
 // each run of consecutive slots to the command list in one call, then recomputes the bound range and swaps the queue.
 extern "C" unsigned char _BitScanForward64(unsigned long* pIndex, unsigned long long nMask);
@@ -52,12 +54,7 @@ void sub_0000000140A4AD70(Binder_140A4AD70* pThis, void* pTarget)
     while (pBinding != pThis->pPending + pThis->nPending)
     {
         Record_140A4AD70(pThis, pBinding);
-        void* pBuffer = pBinding->tState.pBuffer;
-        unsigned nLast = pBinding->nSlot;
-        unsigned nStart = nLast;
-        aBuffers[0] = pBuffer;
-        ++pBinding;
-        unsigned nCount = 1;
+unsigned nCount = 1; void* p = pBinding->tState.pBuffer; _ReadWriteBarrier(); unsigned nLast = pBinding->nSlot; unsigned nStart = nLast; _ReadWriteBarrier(); ++pBinding; aBuffers[0] = p; 
         while (pBinding != pThis->pPending + pThis->nPending && nLast + 1 == pBinding->nSlot)
         {
             Record_140A4AD70(pThis, pBinding);
