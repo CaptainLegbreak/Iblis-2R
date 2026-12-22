@@ -28,7 +28,8 @@ struct Argv_140064140
             GetAllocator()->Free(ppArgs);
     }
 };
-Argv_140064140 sub_0000000140064140(int nArgs, wchar_t** ppArgs);   // 0x0000000140064140
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) Argv_140064140 sub_0000000140064140(int nArgs, wchar_t** ppArgs);   // 0x0000000140064140
 void sub_0000000140063EC0(int nArgs, char** ppArgs);   // 0x0000000140063EC0
 // 0x00000001400642B0
 void sub_00000001400642B0(unsigned long nArgs, wchar_t** ppArgs)
