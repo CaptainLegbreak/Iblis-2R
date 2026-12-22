@@ -2708,3 +2708,24 @@ Others from the same day:
 - **`bt eax,0Fh` after `GetKeyState`**: `(unsigned int)GetKeyState(k) >> 15 & 1`; with `& 0x8000` it is `bt ax` (0x1406CE3C0).
 - **Standard library templates the game compiled itself** (`std::stringbuf`, `std::filebuf` members): include the header and instantiate the
   member explicitly under the marker, `template std::streambuf::int_type std::stringbuf::overflow(...)`.
+
+## EnTT views, key-table visitors and queued jobs (2r-m2zg, 2026-12-22)
+
+- **Try `// iblis: std:c++17` before anything else**: by itself it fixed an rax/rcx swap (0x1406D5380).
+- **`t.begin(), t.end()` as call arguments**: hold `begin()` in a local first (`E* const pFirst = t.begin();`) when the original has the first
+  pointer in the higher register and the end in the lower one (0x1406F9C50).
+- **Constant-size `memmove` from an initializer list**: it stays a call from 16 bytes up and is inlined at 8 (audio groups, 0x140030480).
+- **Range-for over a `const Map&`** puts a saved register in rdx's home slot where a loop over a pointer parameter uses r9's (0x1400B6130).
+- **`basic_view::traverse<Comp, Func>`**: explicit instantiation from the published header with `#define ENTT_PAGE_SIZE 1024`. The pools tuple
+  lies last component first, component sizes come from the index strides, empty components are left out of the call, and a functor over
+  8 bytes goes by address. `view.begin()` can't be marked, so write view and iterator as plain classes with the library's bodies (0x1408B56A0).
+- **Emplace in another unit**: `template<> void entt::basic_sparse_set<entt::entity>::emplace(const entt::entity nEntity);   // 0x00000001405394F0`,
+  and for vector growth `template<> template<> C* std::vector<C>::_Emplace_reallocate<C>(C* const pWhere, C&& tValue);   // 0x...`.
+- **A temporary's fields stay in registers although its address went to a callee**: `__declspec(noalias)` on that callee (0x140839390, 0x1405F7800).
+- **A copy and a move constructor of one class can't both be marked** (same first parameter type): put the move constructor in another class
+  with the verified name and placement-new it (0x1408C2CE0).
+- **Shared-pointer add-use that reloads the control block on each path**: `_InterlockedCompareExchange` with a plain first read, not
+  `std::atomic` (0x1405F7800, 0x14090DBE0).
+- **Circular search one byte off in a jump**: write the first loop as `do { if (p == pEnd) { second loop; return; } if (match) break; ++p; } while (true)`.
+- **Protobuf constructors**: `memset(has_bits, 0, sizeof has_bits)` between `cached_size = 0` and the first string pointer gives the merged
+  8-byte zero store (0x141125B10).
