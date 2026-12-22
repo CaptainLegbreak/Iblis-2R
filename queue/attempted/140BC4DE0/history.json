@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_0000000140BC4DE0: ours is 218 bytes, the original is 206",
   "best": true
+ },
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 17:13:37Z",
+  "released": "2026-12-22 17:18:31Z",
+  "reason": "5 bytes: the original branches where ours uses setne/cmove for clearing the overflow flag",
+  "compiles": 5,
+  "distance": 28,
+  "last_problem": "sub_0000000140BC4DE0: 28 byte(s) differ, first at +0x9a: ours 80 fb 2d b8 00 00 00 80 / original 8b c1 41 80 fb 2d 41 b9",
+  "best": true
  }
 ]

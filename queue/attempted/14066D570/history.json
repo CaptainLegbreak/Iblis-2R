@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_000000014066D570: ours is 201 bytes, the original is 198",
   "best": true
+ },
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 17:13:37Z",
+  "released": "2026-12-22 17:18:31Z",
+  "reason": "registers of the sum differ (ours loads x and y before the compare); best is within a few instructions",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_000000014066D570: ours is 195 bytes, the original is 198"
  }
 ]
