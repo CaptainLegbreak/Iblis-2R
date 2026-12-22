@@ -1,3 +1,4 @@
+// Source by chat 2r-7a4c (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long nMilliseconds);
 struct _EXCEPTION_POINTERS;
 extern "C" void* __cdecl _exception_info();

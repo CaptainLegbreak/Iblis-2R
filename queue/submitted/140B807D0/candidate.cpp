@@ -1,3 +1,4 @@
+// Source by chat 2r-fla4 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // iblis: lang:c
 #include <string.h>
 // libcurl's Curl_load_library (lib/system_win32.c), ANSI build.

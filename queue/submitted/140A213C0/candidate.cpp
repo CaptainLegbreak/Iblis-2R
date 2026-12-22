@@ -26,7 +26,7 @@ struct Iterator_140A213C0
     Iterator_140A213C0(Node_140A213C0** ppBegin, Node_140A213C0** ppEndIn)
         : pNode(*ppBegin), ppBucket(ppBegin), ppEnd(ppEndIn)
     {
-        if (!pNode)
+        if ((unsigned long long)pNode <= 0)
             SkipEmpty();
     }
 
@@ -42,7 +42,8 @@ struct Iterator_140A213C0
 
     void Next()
     {
-        pNode = pNode->pNext;
+        if (pNode)
+            pNode = pNode->pNext;
         if (!pNode)
             SkipEmpty();
     }
