@@ -1,3 +1,4 @@
+// Source by chat 2r-8hy5 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // Writes a block to the object's file and returns the byte count; a short write fetches the last error as a shared error object and drops it.
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)

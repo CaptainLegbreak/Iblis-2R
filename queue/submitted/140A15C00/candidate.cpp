@@ -1,3 +1,4 @@
+// Source by chat 2r-l9k4 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 struct Range_140A15C00
 {
     void* p00;                      // 0x00
