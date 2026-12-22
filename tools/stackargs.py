@@ -15,17 +15,22 @@ Narrow on purpose. The pass refuses unless all of this holds:
 - the argument in the source is a constant or a plain variable, so nothing it would do is lost;
 - for every call of that callee in the function, each later stack argument is one store in the same block, and moving
   it up by 8 keeps its encoding's length.
-Nothing else is changed: the frame, the registers and every other instruction are the compiler's own for that copy.
+The original also keeps the stack room of all the arguments, unused ones included, where our copy only makes room for the
+arguments it passes. The compiler rounds that room up to 16 bytes and puts everything else of the frame above it, so when
+the count crosses such a step the copy's frame is 0x10 (or more) smaller and every local sits that much lower. room() then
+moves the copy's frame up by that much, in place. How much isn't read from the original: it is how much smaller the copy's
+frame is than the unit's own, which passes all the arguments, and only where the two argument counts explain it.
+Nothing else is changed: the registers and every other instruction are the compiler's own for that copy.
 
-variant() edits the source, shift() moves the stores; match.py runs both as its last attempt and labels the result.
+variant() edits the source, room() gives the frame its room back, shift() moves the stores; match.py runs them as its last attempt and labels the result.
 Tests: tools/stackargs_test.py.
 """
-import copy, os, re, sys
+import copy, os, re, struct, sys
 import capstone
 from capstone import x86
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
-import ltcg
+import homeslot, ltcg
 
 # match.py runs this pass while this is True. The verifier reviewed it, and the owner left the decision to the coordinator, who
 # accepted it on Dec 22, 2026.
@@ -118,6 +123,160 @@ def variant(text, name, params):
     return text, counts.pop()
 
 
+UW_SLOTS = {0: 1, 2: 1, 3: 1, 4: 2, 8: 2, 10: 1}
+
+
+def _span(obj, fsym):
+    later = [s['value'] for s in obj.symbols.values() if s['sec'] == fsym['sec'] and s['type'] == 0x20 and s['value'] > fsym['value']]
+    return fsym['value'], min(later) if later else len(obj.sections[fsym['sec'] - 1]['data'])
+
+
+def _frame(obj, fsym):
+    """([instructions], [stack depth before each], the registers pushed, the bytes `sub rsp` takes) of a function whose
+    frame is pushes and one `sub rsp, constant`, with nothing below rsp and no frame register."""
+    start, end = _span(obj, fsym)
+    insns = list(ltcg._md().disasm(bytes(obj.sections[fsym['sec'] - 1]['data'][start:end]), start))
+    if not insns or insns[-1].address + insns[-1].size != end:
+        raise Refused('the function does not disassemble')
+    depths, frame = homeslot._depths(insns)
+    subs = [(k, i) for k, i in enumerate(insns) if i.id == x86.X86_INS_SUB and i.operands[0].type == x86.X86_OP_REG
+            and i.operands[0].reg == x86.X86_REG_RSP]
+    if len(subs) != 1 or subs[0][1].operands[1].type != x86.X86_OP_IMM:
+        raise Refused('no single fixed frame')
+    k, sub = subs[0]
+    pushed = [i.op_str for i in insns[:k] if i.id == x86.X86_INS_PUSH]
+    if any(i.id == x86.X86_INS_PUSH for i in insns[k:]):
+        raise Refused('a push after the frame is made')
+    return insns, depths, pushed, sub.operands[1].imm
+
+
+def _up16(n):
+    return (n + 15) & ~15
+
+
+def room(unit, usym, new, nsym, most, fewest):
+    """(a copy of `new`, bytes) with the frame of `nsym` made larger by the stack room of the arguments left out, or
+    (new, 0) where they take none. `unit` is the object that passes every argument; `most` and `fewest` are the largest
+    argument counts of the edited callees with and without the parameters left out."""
+    _, _, upush, uframe = _frame(unit, usym)
+    insns, depths, pushed, frame = _frame(new, nsym)
+    delta = uframe - frame
+    if not delta:
+        return new, 0
+    if pushed != upush:
+        raise Refused('the copy pushes other registers')
+    had, least = _up16(8 * max(most, 4)), _up16(8 * max(fewest, 4))
+    area = had - delta                                  # the copy's room for arguments; its locals start here
+    if delta < 0 or delta % 16 or area < least:
+        raise Refused('the copy\'s frame is %#x bytes smaller, its arguments explain at most %#x' % (delta, had - least))
+    full = frame + 8 * len(pushed)
+    start, end = _span(new, nsym)
+    data = bytearray(new.sections[nsym['sec'] - 1]['data'])
+    top = 0x20
+
+    def put(ins, off, size, old):
+        v = old + delta
+        if size not in (1, 4) or (size == 1) != (v <= 0x7F) or int.from_bytes(data[ins.address + off:ins.address + off + size], 'little') != old:
+            raise Refused('the instruction at +%#x cannot hold %#x in place' % (ins.address - start, v))
+        data[ins.address + off:ins.address + off + size] = v.to_bytes(size, 'little')
+
+    for ins, depth in zip(insns, depths):
+        ops = ins.operands
+        mem = [o for o in ops if o.type == x86.X86_OP_MEM and (o.mem.base in homeslot.RSP or o.mem.index in homeslot.RSP)]
+        reg = [o for o in ops if o.type == x86.X86_OP_REG and o.reg in homeslot.RSP]
+        where = '+%#x' % (ins.address - start)
+        if ins.id in (x86.X86_INS_SUB, x86.X86_INS_ADD) and reg:
+            if ops[1].type != x86.X86_OP_IMM or ops[1].imm != frame or depth != (full if ins.id == x86.X86_INS_ADD else full - frame):
+                raise Refused('another change of rsp at %s' % where)
+            put(ins, ins.imm_offset, ins.imm_size, frame)
+            continue
+        if any(o.type == x86.X86_OP_REG and o.reg == x86.X86_REG_RBP for o in ops[:1]) and (reg or mem) and ins.id in (x86.X86_INS_LEA, x86.X86_INS_MOV) \
+                and not (ins.id == x86.X86_INS_MOV and mem):
+            raise Refused('a frame register')
+        if depth != full:
+            continue                                    # before the frame is made or after it is gone: unchanged
+        if reg and not (ins.id == x86.X86_INS_XOR and ops[0].reg not in homeslot.RSP) \
+                and not (ins.id == x86.X86_INS_MOV and ops[0].reg == x86.X86_REG_RSP and ops[1].type == x86.X86_OP_REG and ops[1].reg == x86.X86_REG_R11):
+            raise Refused('rsp is copied at %s' % where)
+        for o in mem:
+            if o.mem.base != x86.X86_REG_RSP or o.mem.index in homeslot.RSP:
+                raise Refused('an address from rsp at %s' % where)
+            at = o.mem.disp
+            if at >= area:
+                put(ins, ins.disp_offset, ins.disp_size, at)
+            elif at < 0x20 or o.mem.index or at + o.size > area or ins.id == x86.X86_INS_LEA or o is not ops[0] or not o.access & capstone.CS_AC_WRITE:
+                raise Refused('the access at %s is not a plain store of an argument' % where)
+            else:
+                top = max(top, at + 8)
+    if _up16(top) != area:
+        raise Refused('the arguments of the copy fill %#x bytes, not %#x' % (_up16(top), area))
+    out = copy.copy(new)
+    out.sections = [dict(s) for s in new.sections]
+    out.sections[nsym['sec'] - 1]['data'] = bytes(data)
+    _unwind_room(out, nsym, start, end, frame, area, delta)
+    return out, delta
+
+
+def _unwind_room(obj, fsym, start, end, frame, area, delta):
+    """The unwind records of the function, for a frame `delta` bytes larger: the allocation and the offsets above `area`."""
+    seen, made = set(), 0
+    for s in obj.sections:
+        if s['name'] != '.pdata':
+            continue
+        for off, idx, kind in s['relocs']:
+            t = obj.symbols[idx]
+            if off % 12 or t['sec'] != fsym['sec'] or not start <= t['value'] + struct.unpack_from('<i', s['data'], off)[0] < end:
+                continue
+            xr = [r for r in s['relocs'] if r[0] == off + 8]
+            if len(xr) != 1:
+                raise Refused('an unwind entry without its record')
+            xsym = obj.symbols[xr[0][1]]
+            xs = obj.sections[xsym['sec'] - 1]
+            p = xsym['value'] + struct.unpack_from('<i', s['data'], off + 8)[0]
+            if (xsym['sec'], p) in seen:
+                raise Refused('two unwind entries share a record')
+            seen.add((xsym['sec'], p))
+            d = bytearray(xs['data'])
+            flags, count, i = d[p] >> 3, d[p + 2], 0
+            if d[p + 3]:
+                raise Refused('a frame register')
+            while i < count:
+                at = p + 4 + 2 * i
+                op, info = d[at + 1] & 15, d[at + 1] >> 4
+                if op == 2:                             # a small allocation: 8 * info + 8
+                    if 8 * info + 8 != frame or frame + delta > 128:
+                        raise Refused('the unwind record allocates something else')
+                    d[at + 1] = (frame + delta - 8) // 8 << 4 | 2
+                    made += 1
+                elif op == 1:
+                    if info or 8 * struct.unpack_from('<H', d, at + 2)[0] != frame:
+                        raise Refused('the unwind record allocates something else')
+                    struct.pack_into('<H', d, at + 2, (frame + delta) // 8)
+                    made += 1
+                elif op in (4, 8):                      # a register saved at an offset
+                    unit = 8 if op == 4 else 16
+                    v = unit * struct.unpack_from('<H', d, at + 2)[0]
+                    if v < area:
+                        raise Refused('a register saved among the arguments')
+                    struct.pack_into('<H', d, at + 2, (v + delta) // unit)
+                elif op != 0:
+                    raise Refused('an unwind code of kind %d' % op)
+                i += 2 if op == 1 else UW_SLOTS[op]
+            if flags != 4 and flags:                    # 4: a chained record, for registers saved further on
+                # only the stack cookie's handler, whose data is the cookie's offset
+                q = p + 4 + 2 * (count + count % 2)
+                h = [obj.symbols[r[1]]['name'] for r in xs['relocs'] if r[0] == q]
+                if h != ['__GSHandlerCheck'] or len(d) != q + 8:
+                    raise Refused('an exception handler other than the cookie\'s')
+                v = struct.unpack_from('<I', d, q + 4)[0]
+                if v & 7 or v < area:
+                    raise Refused('the cookie\'s record is of another kind')
+                struct.pack_into('<I', d, q + 4, v + delta)
+            xs['data'] = bytes(d)
+    if made != 1:
+        raise Refused('%d unwind codes for the frame' % made)
+
+
 def shift(obj, fsym, marker_for, callee, params, count):
     """(a copy of obj, notes): in the function `fsym` of the edited copy, the stack arguments of every call of `callee`
     that stood after a parameter left out go back to the slot they have in the original. `count` is the number of
@@ -208,9 +367,14 @@ def attempt(src, obj, fsym, marker_for):
     fs = [s for s in new.functions() if s['name'] == fsym['name']]
     if len(fs) != 1:
         raise Refused('the function has another name in the copy')
-    recs = []
+    recs, larger = [], 0
+    try:
+        new, larger = room(obj, fsym, new, fs[0], max(counts.values()), max(counts[c] - len(p) for c, (_, p) in todo.items()))
+    except Refused:
+        pass                                            # compared with the frame the compiler gave the copy
+    kept = '; its frame keeps the room of the arguments left out (%#x bytes)' % larger if larger else ''
     for callee, (name, params) in todo.items():
         new, calls = shift(new, new.symbols[fs[0]['idx']], marker_for, callee, params, counts[callee])
         recs += [dict(at=', '.join(calls), callee=va_key(callee), name=name, argument=p + 1, stack=True,
-                      removed='nothing: the call was compiled without this stack argument', bytes='') for p in params]
+                      removed='nothing: the call was compiled without this stack argument' + kept, bytes='') for p in params]
     return new, new.symbols[fs[0]['idx']], recs

@@ -11,6 +11,14 @@
    taken, a default argument, a template list, calls inside one another. A plain edit keeps every line where it was.
 5. Refused: a callee whose list in the source doesn't count its arguments (one that returns a struct, const or not, or a
    member) or doesn't say (extern "C").
+6. 0x1404B8AF0 calls 0x1404B8A40 with seven arguments and the fifth unused: the original's frame has room for all seven.
+   EQUAL, and the result says so. Must fail: with another constant or an argument less in the source, without room(), and
+   with a frame 0x10 too large.
+7. room() against the compiler: for functions where only the unused argument's own setup differs, the unit without that
+   setup (ltcg.strip) and the copy after room() and shift() are the same bytes, unwind records included. Among them saves
+   that come later (chained records), a stack cookie, 16-byte locals, a loop, and arguments that don't change the room.
+8. room() refuses: an offset that needs a longer instruction, a frame register, an exception handler, other pushes, and a
+   difference its arguments don't explain.
 """
 import os, sys, tempfile, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -112,9 +120,107 @@ try:
             got = None
         if bool(got) != taken:
             fails.append('5: %s: %s' % (what, got))
+    VA6, FIFTH = '0x1404B8AF0', open(os.path.join(HERE, 'ltcg_tests', 'stack_1404B8AF0.cpp')).read()
+
+    def run6(text):
+        p = os.path.join(tmp, 'candidate.cpp')
+        open(p, 'w').write(text)
+        return match.run_build(VA6, p, img, False, 'unit')
+    res = run6(FIFTH)
+    if res['status'] != 'EQUAL' or not all('keeps the room of the arguments left out (0x10 bytes)' in r['removed'] for r in res['ltcg']):
+        fails.append('6: %s: %s' % (res['status'], res['problems'][-1:]))
+    for what, a, b in (('another constant', '100, 15)', '100, 14)'), ('two modes swapped', '100, 15)', '15, 100)'),
+                       ('the argument missing', 'int query, int, ', 'int query, '), ('one call less', ', 100, 1)', ', 100, 15)')):
+        assert a in FIFTH
+        text = FIFTH.replace(a, b)
+        if what == 'the argument missing':
+            text = text.replace(' (int)(long long)pGame,', '')
+        r = run6(text)
+        if r['status'] == 'EQUAL':
+            fails.append('6: EQUAL with %s' % what)
+    real_room = stackargs.room
+    for what, other in (('without room()', lambda u, us, new, *a: (new, 0)),
+                        ('with room() twice', lambda u, us, new, ns, m, f: _twice(u, us, new, ns, m, f))):
+        def _twice(u, us, new, ns, m, f):
+            one, d = real_room(u, us, new, ns, m, f)
+            keep, stackargs._frame = stackargs._frame, lambda o, s, real=stackargs._frame: (real(o, s) if o is not u else real(u, s)[:3] + (real(u, s)[3] + 0x10,))
+            try:
+                return real_room(u, us, one, one.symbols[ns['idx']], m + 2, f + 2)
+            finally:
+                stackargs._frame = keep
+        stackargs.room = other
+        r = run6(FIFTH)
+        stackargs.room = real_room
+        if r['status'] != 'DIFF':
+            fails.append('6: %s %s' % (r['status'], what))
+    # 7 and 8: h() calls f(), whose arguments `drop` (counted from 0) are unused
+    HEAD = '#include <xmmintrin.h>\nvoid use(void*); long long k(long long, long long); void six(%s);\n' % ', '.join(['long long'] * 6)
+
+    def pair(body, args, drop, params='long long a, long long b, long long c, long long d'):
+        """(unit, its h, copy, its h, number of arguments) for h with `f(...)` written as CALL in the body."""
+        out = []
+        for left in (range(len(args)), [i for i in range(len(args)) if i not in drop]):
+            p = os.path.join(tmp, 'room.cpp')
+            open(p, 'w').write(HEAD + 'void f(%s);\nlong long h(%s)\n{\n    long long r = 0;\n    %s\n    return r;\n}\n' % (
+                ', '.join(['long long'] * len(left)), params, body.replace('CALL', 'f(%s)' % ', '.join(args[i] for i in left))))
+            ok, said = compile_unit(p, p[:-4] + '.obj')
+            assert ok, said
+            o = Obj(p[:-4] + '.obj')
+            out += [o, next(s for s in o.functions() if undecorate_base(s['name']) == 'h')]
+        return out + [len(args)]
+
+    def bytes_of(o, s):
+        a, b = stackargs._span(o, s)
+        recs = [bytes(o.sections[o.symbols[r[1]]['sec'] - 1]['data']) for t in o.sections if t['name'] == '.pdata'
+                for r in t['relocs'] if r[0] % 12 == 8 and o.symbols[t['relocs'][0][1]]['sec'] == s['sec']]
+        return bytes(o.sections[s['sec'] - 1]['data'][a:b]), sorted(recs)
+    F = 0x140001000
+    mark = lambda sym: F if undecorate_base(sym['name']) == 'f' else None
+    SAME = {
+        'no locals': (0x10, 'CALL; if (b) r += k(1, 2);', ['0', '-1', '1', '0', '0'], [4]),
+        'two of seven': (0x10, 'CALL; if (b) r += k(1, 2);', ['-1', '1', '1', '-1', '0', 'a', '-1'], [4, 5]),
+        'a local': (0x10, 'int x; if (b) r += k(1, 2); CALL; r += k(c, 4); use(&x);', ['0', 'c', '1', 'c', '0'], [4]),
+        'a 16-byte local and more room': (0x20, 'int x[40]; __m128 y; if (b) r += k(1, 2); CALL; use(&x); use(&y); r += k(a, 0);',
+                                          ['0', '-1', '1', 'c', '0', '0', 'a'], [4, 5, 6]),
+        'a loop and later saves': (0x10, 'long long x; double y; int z[40]; for (int i = 0; i < (int)d; i++) r += k(i, r); CALL; use(&z); use(&y); use(&x);',
+                                   ['1', '0', '0', '-1', '1', '1', 'a', '-1', '1', 'a', '0'], [6]),
+        'a buffer with a cookie': (0x10, 'int x[40]; double y; int z; char w[24]; if (b) r += k(1, 2); use(&y); use(&z); CALL; use(&x); r += k((long long)c, 5); use(&w);',
+                                   ['-1', '-1', '1', '-1', '0', '0', '(long long)b', '0'], [4, 7], 'long long a, int b, void* c, int d, long long e, int g'),
+        'another call needs the room': (0, 'six(1, d, 0, 1, 0, -1); CALL; if (b) r += k(1, 2); r += k(b, 3);', ['a', '0', 'd', '1', 'a'], [4]),
+    }
+    for what, (larger, body, args, drop, *params) in SAME.items():
+        u, us, c, cs, n = pair(body, args, drop, *params)
+        try:
+            got, d = stackargs.room(u, us, c, cs, n, n - len(drop))
+            got, _ = stackargs.shift(got, got.symbols[cs['idx']], mark, F, drop, n)
+        except stackargs.Refused as e:
+            fails.append('7: %s: refused, %s' % (what, e))
+            continue
+        want, _ = ltcg.strip(u, us, mark, {F: {'dropped': drop}})
+        if d != larger or want is None or bytes_of(want, want.symbols[us['idx']]) != bytes_of(got, got.symbols[cs['idx']]):
+            fails.append('7: %s: %#x bytes more, %s' % (what, d, 'nothing taken out of the unit' if want is None else 'not the same function'))
+    REFUSED = {
+        'cannot hold': ('int x[17]; use(&x); CALL; use(&x[16]);', ['0', '1', '1', '0', '0'], [4]),
+        'handler': ('__try { CALL; } __except (1) { r = 1; }', ['0', '1', '1', '0', '0'], [4]),
+        'pushes other registers': ('__m128 x; use(&x); if (b) r += k(1, 2); if (b) r += k(1, 2); CALL;', ['-1', '-1', '1', 'c', '0', '0', 'a', '0', '0', 'a'], [4, 6, 9]),
+    }
+    for why, (body, args, drop) in REFUSED.items():
+        u, us, c, cs, n = pair(body, args, drop)
+        try:
+            d = stackargs.room(u, us, c, cs, n, n - len(drop))[1]
+            fails.append('8: %s: accepted, %#x' % (why, d))
+        except stackargs.Refused as e:
+            if why not in str(e):
+                fails.append('8: %s: refused for another reason: %s' % (why, e))
+    u, us, c, cs, n = pair('CALL; if (b) r += k(1, 2);', ['0', '-1', '1', '0', '0'], [4])
+    for most, fewest in ((4, 4), (5, 5), (3, 2)):
+        try:
+            fails.append('8: %d and %d arguments accepted: %#x' % (most, fewest, stackargs.room(u, us, c, cs, most, fewest)[1]))
+        except stackargs.Refused:
+            pass
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 if fails:
     print('\n'.join('FAIL ' + f for f in fails))
     sys.exit(1)
-print('ok: a dropped stack argument matches with the right source only, and nothing but a plain edit is made')
+print('ok: a dropped stack argument matches with the right source only, nothing but a plain edit is made, and the frame keeps\n    the room of the arguments left out')
