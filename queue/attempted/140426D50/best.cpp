@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include "D2Assert.h"
 typedef unsigned char uint8_t;
 
@@ -7,7 +8,7 @@ typedef bool (*QUESTCALLBACK_140426D50)(D2QuestDataStrc* pQuest, int nQuestId);
 
 struct D2QuestDataStrc
 {
-    int nQuestNo;                           // 0x00
+    int id;                           // 0x00
     D2GameStrc* pGame;                      // 0x08
     char unk0x10[0x11 - 0x10];
     bool bNotIntro;                         // 0x11
@@ -17,7 +18,7 @@ struct D2QuestDataStrc
     int nLinkedQuest;                       // 0x18
     char unk0x1C[0x308 - 0x1C];
     QUESTCALLBACK_140426D50 pfCallback;     // 0x308
-    D2QuestDataStrc* pNext;                 // 0x310
+    D2QuestDataStrc* next;                 // 0x310
 };
 
 struct D2QuestInfoStrc
@@ -42,9 +43,9 @@ inline D2QuestDataStrc* QUESTS_GetQuest_140426D50(int nQuest, D2GameStrc* pGame)
     D2_ASSERT(nQuest >= 0);
     if (!pControl)
         return nullptr;
-    for (D2QuestDataStrc* pOther = pControl->pLastQuest; pOther; pOther = pOther->pNext)
+    for (D2QuestDataStrc* pOther = pControl->pLastQuest; pOther; pOther = pOther->next)
     {
-        if (pOther->nQuestNo == nQuest)
+        if (pOther->id == nQuest)
             return pOther;
     }
     return nullptr;
