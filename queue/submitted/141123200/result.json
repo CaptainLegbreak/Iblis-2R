@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141123200",
+ "target": "Session_141123200::Subscribe",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Slot_14008F8C0::Get, Slot_14008F8C0::Clear, Binder_141123200::Binder_141123200, Binder_141123200::Binder_141123200, CallableBase_141123200::CallableBase_141123200, Payload_141123200::Payload_141123200, Payload_141123200::~Payload_141123200, Element_1410F41A0::Element_1410F41A0, Element_1410F41A0::~Element_1410F41A0, Callable_141124440::Callable_141124440, Callable_1411247B0::Callable_1411247B0, Callable_141124B10::Callable_141124B10, UCallable_141124440::?$Handler_141123200::?$Handler_141123200, UCallable_141124440::?$Handler_141123200::~?$Handler_141123200, UCallable_1411247B0::?$Handler_141123200::?$Handler_141123200, UCallable_1411247B0::?$Handler_141123200::~?$Handler_141123200, UCallable_141124B10::?$Handler_141123200::?$Handler_141123200, UCallable_141124B10::?$Handler_141123200::~?$Handler_141123200"
+ ],
+ "functions_verified": [
+  "0x0000000141123200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "db92cb8df47ee84968198795551bf21ceed438204243b42c1ec007508dd843fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:08:12",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": []
+}
