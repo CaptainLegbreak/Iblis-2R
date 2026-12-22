@@ -5,6 +5,7 @@ struct Item258290;
 struct Owner258290{char p0[0x868];Item258290* first;};
 struct Item258290{char p0[0xC];int value;char p10[0x1A8];Item258290* next;char p1C0[8];Owner258290* owner;char p1D0[0x28];int id,cooldown;};
 Item258290* sub_0000000140258560(unsigned char,Owner258290*,int); // 0x0000000140258560
+// iblis: differs the same object under the type this unit uses
 inline void Add(Item258290* p,int delta){int value=p->value+delta;if (value>0)
 {
     p->value=value;
