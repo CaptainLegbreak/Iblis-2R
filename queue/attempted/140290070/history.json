@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:37:31Z",
+  "released": "2026-12-22 18:12:45Z",
+  "reason": "2r-c9q2: right size, ~35 diff lines, all in two spots. (1) The new node's 0x48 bytes after pNext: the original zeroes them with nine qword stores from rdi (the zero it already holds for pLast); memset gives movups but keeps every register right, while nine separate stores (array view, U64 words, forceinline Clear) flip nValue/pRecord to ebp/rsi and pNew to rcx (64 lines). (2) The two calls with (0, -1): ours lea r8d,[rdx-1], the original mov r8d,-1. Keys: mode as a switch over 7, 8, 10, 11, 18 (default 10) gives the sub/je chain; field +0x100 is pHolder in the tree; remove path frees the node through 0x140BC8180 under g_141E15358.",
+  "compiles": 19,
+  "distance": 1015,
+  "last_problem": "sub_0000000140290070: ours is 522 bytes, the original is 537",
+  "best": true
+ }
+]
