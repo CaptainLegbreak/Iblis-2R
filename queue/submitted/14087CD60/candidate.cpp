@@ -42,18 +42,6 @@ struct Vector_14087CD60
     Inner_14051EDB0* pCapacity;
 
     Inner_14051EDB0* EmplaceReallocate(Inner_14051EDB0* pWhere, Inner_14051EDB0&& tValue);   // 0x00000001408BF550
-
-    Inner_14051EDB0& EmplaceBack(Inner_14051EDB0&& tValue)
-    {
-        Inner_14051EDB0* pWhere = pEnd;
-        if (pWhere != pCapacity)
-        {
-            new (pWhere) Inner_14051EDB0(static_cast<Inner_14051EDB0&&>(tValue));
-            ++pEnd;
-            return *pWhere;
-        }
-        return *EmplaceReallocate(pWhere, static_cast<Inner_14051EDB0&&>(tValue));
-    }
 };
 
 struct Registry_14087CD60;
@@ -84,7 +72,17 @@ void sub_00000001405394F0(Pool_14087CD60* pPool, int nEntity);   // 0x0000000140
 // 0x000000014087CD60
 Inner_14051EDB0* Pool_14087CD60::Emplace(Registry_14087CD60* pRegistry, unsigned int nEntity)
 {
-    tValues.EmplaceBack(Inner_14051EDB0());
+    {
+        Inner_14051EDB0 tNew;
+        Vector_14087CD60* v = &tValues;
+        if (tValues.pEnd != v->pCapacity)
+        {
+            ::new ((void*)tValues.pEnd) Inner_14051EDB0(static_cast<Inner_14051EDB0&&>(tNew));
+            ++v->pEnd;
+        }
+        else
+            v->EmplaceReallocate(tValues.pEnd, static_cast<Inner_14051EDB0&&>(tNew));
+    }
     sub_00000001405394F0(this, nEntity);
     Delegate_14087CD60* pDelegateEnd = pEnd;
     for (Delegate_14087CD60* pDelegate = pBegin; pDelegate != pDelegateEnd; ++pDelegate)

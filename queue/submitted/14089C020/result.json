@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014089C020",
+ "target": "sub_000000014089C020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Inner_14051EDB0::Inner_14051EDB0, Inner_14051EDB0::~Inner_14051EDB0, Pool_1408BAB20::Emplace, BasicAny_14089C020::BasicAny_14089C020, BasicAny_14089C020::BasicAny_14089C020, MetaAny_14089C020::MetaAny_14089C020, MetaAny_14089C020::MetaAny_14089C020, MetaAny_14089C020::operator=, MetaAny_14089C020::~MetaAny_14089C020, Swap_14089C020, Swap_14089C020, MetaHandle_1406EF1C0::MetaHandle_1406EF1C0, MetaHandle_1406EF1C0::~MetaHandle_1406EF1C0, Reader_1406EF1C0::~Reader_1406EF1C0, Registry_14089C020::Emplace"
+ ],
+ "functions_verified": [
+  "0x000000014089C020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "929a15b6543ce886132996fc5c61a1f0a7dd8774cbf80b44bcbb42a8513c0ee8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:33:56",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": []
+}
