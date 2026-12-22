@@ -9,5 +9,16 @@
   "distance": 1029,
   "last_problem": "Object_140D75FF0::ByteSize: ours is 1248 bytes, the original is 1277",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 02:30:38Z",
+  "released": "2026-12-22 02:31:03Z",
+  "reason": "tools/pbdecode.py draft, no mode EQUAL, nothing tried by hand: Message_140D776F0::ByteSize: ours is 1261 bytes, the original is 1277",
+  "compiles": 10,
+  "distance": 1016,
+  "last_problem": "Message_140D776F0::ByteSize: ours is 1261 bytes, the original is 1277",
+  "best": true
  }
 ]
