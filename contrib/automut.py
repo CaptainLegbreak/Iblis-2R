@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. Settings: LIM=<rewrites a function> (170), MSET=1|2|12 (which set), JOBS=<processes> (4).
+and submit.py as usual. Settings: LIM=<rewrites a function> (170), MSET=1|2|3 or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -160,10 +160,107 @@ def muts2(s,va):
     for k,t in out:
         if t not in seen: seen.add(t); r.append((k,t))
     return r
+def muts3(s,va):
+    """A third set: comparison forms, if/return shapes, statements moved further, conditional expressions, compound assignments."""
+    out=[]
+    add=lambda k,t: out.append((k,t)) if t!=s else None
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    i0=mk[-1].end() if mk else 0
+    OP=r'((?:\*|!|-)?[\w.\->\[\]]+(?:\([^()]*\))?)'
+    # unsigned tests against zero and one side of an equality already excluded
+    for x in re.finditer(OP+r' (==|!=) '+OP+r'(?=[;)\s,?])',s):
+        a,o,c=x.groups()
+        if a in('return',) : continue
+        for t in ({'==':('<=','>='),'!=':('>','<')}[o]): add('ne%s%d'%(t,x.start()), s[:x.start()]+f'{a} {t} {c}'+s[x.end():])
+        if o=='==': add('nlt%d'%x.start(), s[:x.start()]+f'!({c} < {a})'+s[x.end():])
+    for x in re.finditer(r'(?<=[(&|] )?\bif \((!?)([\w.\->\[\]]+)\)',s):
+        add('ifz%d'%x.start(), s[:x.start()]+f'if ({x.group(2)} {"<=" if x.group(1) else ">"} 0)'+s[x.end():])
+        add('ifv%d'%x.start(), s[:x.start()]+f'if (auto c_ = {x.group(2)}; {x.group(1)}c_)'+s[x.end():])
+    for x in re.finditer(r'\bif \(([^\n]+)\)$',s,re.M):
+        if x.group(1).count('(')==x.group(1).count(')'):
+            add('ifb%d'%x.start(), s[:x.start()]+f'if (const bool c_ = ({x.group(1)}); c_)'+s[x.end():])
+            add('ifi%d'%x.start(), s[:x.start()]+f'if (const int c_ = ({x.group(1)}); c_)'+s[x.end():])
+    # < n against <= n-1
+    for x in re.finditer(r'(<=|>=|<|>) (0x[0-9a-fA-F]+|\d+)(u?)(?=[;)\s])',s):
+        if x.start()<i0: continue
+        n=int(x.group(2),0); o,d={'<':('<=',-1),'<=':('<',1),'>':('>=',1),'>=':('>',-1)}[x.group(1)]
+        if n+d>=0: add('lim%d'%x.start(), s[:x.start()]+f'{o} {n+d}{x.group(3)}'+s[x.end():])
+    # a = c ? x : y  against if/else;  return c ? x : y
+    for m in re.finditer(r'^([ \t]*)([^=\n?]*?)\b([\w.\->\[\]]+) = ([^=\n?][^\n?]*?) \? ([^\n?]*?) : ([^\n?]*?);[ \t]*$',s,re.M):
+        i,ty,nm,c,p,q=m.groups()
+        if 'const ' in ty: ty=ty.replace('const ','') if '*' not in ty else ty
+        decl=f'{i}{ty}{nm}; ' if ty.strip() else i
+        add('tern%d'%m.start(), s[:m.start()]+f'{decl}if ({c}) {nm} = {p}; else {nm} = {q};'+s[m.end():])
+        add('ternd%d'%m.start(), s[:m.start()]+f'{i}{ty}{nm} = {q}; if ({c}) {nm} = {p};'+s[m.end():])
+        add('ternx%d'%m.start(), s[:m.start()]+f'{i}{ty}{nm} = !({c}) ? {q} : {p};'+s[m.end():])
+    for m in re.finditer(r'^([ \t]*)return ([^;\n?]+?) \? ([^\n?]*?) : ([^\n?]*?);[ \t]*$',s,re.M):
+        i,c,p,q=m.groups()
+        add('rt%d'%m.start(), s[:m.start()]+f'{i}{{ if ({c}) return {p}; return {q}; }}'+s[m.end():])
+        add('rtx%d'%m.start(), s[:m.start()]+f'{i}{{ if (!({c})) return {q}; return {p}; }}'+s[m.end():])
+    for m in re.finditer(r'^([ \t]*)if \(([^\n]+)\)\n[ \t]+return ([^;\n]+);\n(?:\1else\n[ \t]*)?\s*return ([^;\n]+);',s,re.M):
+        i,c,p,q=m.groups()
+        add('ter%d'%m.start(), s[:m.start()]+f'{i}return ({c}) ? {p} : {q};'+s[m.end():])
+        add('terx%d'%m.start(), s[:m.start()]+f'{i}{{ if (!({c})) return {q}; return {p}; }}'+s[m.end():])
+    for m in re.finditer(r'^([ \t]*)return ([^;\n?]*(?: && | \|\| | == | != | < | > )[^;\n?]*);[ \t]*$',s,re.M):
+        i,c=m.groups()
+        add('rb%d'%m.start(), s[:m.start()]+f'{i}{{ if ({c}) return true; return false; }}'+s[m.end():])
+        add('rbx%d'%m.start(), s[:m.start()]+f'{i}{{ if (!({c})) return false; return true; }}'+s[m.end():])
+        add('rbt%d'%m.start(), s[:m.start()]+f'{i}return ({c}) ? 1 : 0;'+s[m.end():])
+        if c.count(' && ')==1 and '||' not in c:
+            a_,b_=c.split(' && '); add('rba%d'%m.start(), s[:m.start()]+f'{i}{{ if (!({a_})) return false; return {b_}; }}'+s[m.end():])
+        if c.count(' || ')==1 and '&&' not in c:
+            a_,b_=c.split(' || '); add('rbo%d'%m.start(), s[:m.start()]+f'{i}{{ if ({a_}) return true; return {b_}; }}'+s[m.end():])
+    # if (a && b) against nested ifs
+    for m in re.finditer(r'^([ \t]*)if \(([^\n|]+?) && ([^\n|]+)\)\n',s,re.M):
+        a_,b_=m.group(2),m.group(3)
+        if a_.count('(')==a_.count(')') and b_.count('(')==b_.count(')'):
+            add('nest%d'%m.start(), s[:m.start()]+f'{m.group(1)}if ({a_}) if ({b_})\n'+s[m.end():])
+            add('swand%d'%m.start(), s[:m.start()]+f'{m.group(1)}if ({b_} && {a_})\n'+s[m.end():])
+    # guard returns against a block
+    if mk:
+        b=s.find('{',i0); e=scope_end(s,b+1)
+        L=s[b+1:e].split('\n')
+        st=[i for i,x in enumerate(L) if re.fullmatch(r'\s+[^{}]*;\s*(//.*)?',x) and not re.match(r'\s*(return|break|continue|goto|case|else|for|if|while|do)\b',x)
+            and not (i and re.match(r'\s*(else|for|if|while)\b[^;]*$',L[i-1]))]
+        ind=lambda x:len(x)-len(x.lstrip())
+        S=set(st)
+        for i in st:
+            for d in (2,3,4,-2,-3,-4):
+                j=i+d; r_=range(min(i,j),max(i,j)+1)
+                if all(k in S and ind(L[k])==ind(L[i]) for k in r_):
+                    M=L[:]; x=M.pop(i); M.insert(j,x); add('mv%d_%d'%(i,d), s[:b+1]+'\n'.join(M)+s[e:])
+        # a statement moved over a whole if / loop block below or above it
+        for i in st:
+            for j in range(i+1,min(i+2,len(L))):
+                if re.match(r'\s*(if|for|while)\b[^;]*$',L[j]) and ind(L[j])==ind(L[i]):
+                    k=j+1
+                    if k<len(L) and L[k].strip()=='{':
+                        while k<len(L) and not (L[k].strip()=='}' and ind(L[k])==ind(L[i])): k+=1
+                    if k<len(L):
+                        M=L[:]; x=M.pop(i); M.insert(k,x); add('dn%d'%i, s[:b+1]+'\n'.join(M)+s[e:])
+    for m in re.finditer(r'^([ \t]*)([\w.\->\[\]]+) ([+\-|&*])= ([^;\n]+);',s,re.M):
+        if m.start()<i0: continue
+        i,l,o,r_=m.groups()
+        add('ca%d'%m.start(), s[:m.start()]+f'{i}{l} = {l} {o} ({r_});'+s[m.end():])
+        if o in '+|&*': add('cb%d'%m.start(), s[:m.start()]+f'{i}{l} = ({r_}) {o} {l};'+s[m.end():])
+    for m in re.finditer(r'^([ \t]*)([\w.\->\[\]]+) = \2 ([+\-|&]) ([^;\n]+);',s,re.M):
+        add('cc%d'%m.start(), s[:m.start()]+f'{m.group(1)}{m.group(2)} {m.group(3)}= {m.group(4)};'+s[m.end():])
+    for m in re.finditer(r'&([\w.\->]+)\[([^\[\]]+)\]',s):
+        if m.start()>i0: add('ix%d'%m.start(), s[:m.start()]+f'({m.group(1)} + {m.group(2)})'+s[m.end():]); add('iy%d'%m.start(), s[:m.start()]+f'({m.group(2)} + {m.group(1)})'+s[m.end():])
+    for m in re.finditer(r'(?<![\w&.>])([\w.\->]+)\[([^\[\]]+)\]',s):
+        if m.start()>i0: add('iz%d'%m.start(), s[:m.start()]+f'(*({m.group(1)} + {m.group(2)}))'+s[m.end():])
+    # directives
+    for k,d in (('eh','eh:sc'),('fp','fp:fast')):
+        t=f'// iblis: {d}\n'
+        add('d'+k, s.replace(t,'') if t in s else t+s)
+    seen=set(); r=[]
+    for k,t in out:
+        if t not in seen: seen.add(t); r.append((k,t))
+    return r
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return _muts1(s,va) if m=='1' else muts2(s,va) if m=='2' else _muts1(s,va)+muts2(s,va)
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):
@@ -192,8 +289,13 @@ class _Sub:
         try: return subprocess.run(cmd,timeout=60,**k)
         except subprocess.TimeoutExpired: return subprocess.CompletedProcess(cmd,1)
 common.subprocess=_Sub()
+def layout(s):
+    """one statement a line, as the rewrites expect it (FMT=1; needs clang-format)"""
+    r=subprocess.run(['clang-format','--style={BasedOnStyle: LLVM, IndentWidth: 4, BreakBeforeBraces: Allman, ColumnLimit: 0, SortIncludes: Never, PointerAlignment: Left, AllowShortFunctionsOnASingleLine: None, AllowShortIfStatementsOnASingleLine: Never, AllowShortLoopsOnASingleLine: false, AllowShortBlocksOnASingleLine: Never, ReflowComments: false}'],input=s,capture_output=True,text=True)
+    return r.stdout if r.returncode==0 and r.stdout.strip() else s
 def one(a):
     va,src,limit,depth=a; t0=time.time()
+    if os.environ.get('FMT'): src=layout(src)
     D=tempfile.mkdtemp(prefix='mut_%s_'%va[-9:],dir=TMP)
     consistency.check=lambda *x,**k: []; headers.probe=lambda *x,**k: []
     pre={}
