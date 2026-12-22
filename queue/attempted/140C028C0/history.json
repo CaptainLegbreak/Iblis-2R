@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:11:19Z",
+  "released": "2026-12-22 09:36:52Z",
+  "reason": "same size; only the hash registers differ (bucket array r9 against r8, second step r8 against rax). See NOTES.",
+  "compiles": 8,
+  "distance": 53,
+  "last_problem": "sub_0000000140C028C0: 53 byte(s) differ, first at +0x15: ours 88 90 43 55 00 4d 85 c9 / original 80 90 43 55 00 4d 85 c0",
+  "best": true
+ }
+]
