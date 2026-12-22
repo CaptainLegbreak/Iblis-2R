@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 05:00:39Z",
+  "released": "2026-12-22 05:09:32Z",
+  "reason": "first draft 492 vs 555 bytes: control flow written from the image (hint at begin/end, before/after hint, fallback unique search); return tails are merged in ours",
+  "compiles": 2,
+  "distance": 1063,
+  "last_problem": "Tree_140C6A5F0::GetInsertPos: ours is 492 bytes, the original is 555",
+  "best": true
+ }
+]
