@@ -54,8 +54,14 @@ struct Object_140A23FE0
 
     void sub_0000000140A38210(Factory_140A23FE0* pFactory);   // 0x0000000140A38210
     ErrorInfo_0000000140A31210 sub_0000000140A330F0();   // 0x0000000140A330F0
+    ErrorInfo_0000000140A31210 Init(const unsigned long long& tValue)
+    {
+        nValue = tValue;
+        return sub_0000000140A330F0();
+    }
 };
-void sub_0000000140A312B0(void* pItem);   // 0x0000000140A312B0
+struct Object_140A312B0;
+void sub_0000000140A312B0(Object_140A312B0* pThis);   // 0x0000000140A312B0
 
 struct Factory_140A23FE0
 {
@@ -63,6 +69,21 @@ struct Factory_140A23FE0
     IAllocator_140A23FE0* pAllocator;       // 0x10
 
     ErrorInfo_0000000140A31210 Create(const unsigned long long* pValue, Object_140A23FE0** ppOut);
+};
+
+// Calls back when the scope is left, unless dismissed.
+template <class F> struct Guard_140A23FE0
+{
+    F tFunc;
+    bool bActive;
+
+    Guard_140A23FE0(F f) : tFunc(f), bActive(true) {}
+    ~Guard_140A23FE0()
+    {
+        if (bActive)
+            tFunc();
+    }
+    void Dismiss() { bActive = false; }
 };
 
 // 0x0000000140A23FE0
@@ -73,33 +94,32 @@ ErrorInfo_0000000140A31210 Factory_140A23FE0::Create(const unsigned long long* p
     pObject->pVtbl = g_0000000141766248;
     pObject->nValue = 0;
     pObject->pVtbl2 = g_0000000141767AE8;
-    pObject->nValue = *pValue;
-    ErrorInfo_0000000140A31210 tRet;
-    ErrorInfo_0000000140A31210 tInit = pObject->sub_0000000140A330F0();
-    if (tInit.nKind)
+    auto tClean = [&]
     {
-        tRet = tInit;
         if (pObject)
         {
             IAllocator_140A23FE0* pFree = pAllocator;
-            sub_0000000140A312B0(pObject);
+            sub_0000000140A312B0((Object_140A312B0*)pObject);
             pFree->Free(pObject);
         }
-        return tRet;
+    };
+    Guard_140A23FE0<decltype(tClean)> tGuard(tClean);
+    ErrorInfo_0000000140A31210 tInit = pObject->Init(*pValue);
+    if (!tInit.nKind)
+    {
+        Device_140A23FE0* pDevice = pObject->pDevice;
+        IAllocator_140A23FE0* pDeviceAllocator = pDevice->pAllocator;
+        Tracker_140A23FE0* pTracker = static_cast<Tracker_140A23FE0*>(pDeviceAllocator->Allocate(0x30, 8));
+        pTracker->nIndex = -1;
+        pTracker->n08 = 0;
+        pTracker->n10 = 0;
+        pTracker->w18 = 0;
+        pTracker->pAllocator = pDeviceAllocator;
+        pTracker->pList = pDevice->tList;
+        pObject->pTracker = pTracker;
+        *ppOut = pObject;
+        tGuard.Dismiss();
+        return { 0, 0, 0 };
     }
-    Device_140A23FE0* pDevice = pObject->pDevice;
-    IAllocator_140A23FE0* pDeviceAllocator = pDevice->pAllocator;
-    Tracker_140A23FE0* pTracker = static_cast<Tracker_140A23FE0*>(pDeviceAllocator->Allocate(0x30, 8));
-    pTracker->nIndex = -1;
-    pTracker->n08 = 0;
-    pTracker->n10 = 0;
-    pTracker->w18 = 0;
-    pTracker->pAllocator = pDeviceAllocator;
-    pTracker->pList = pDevice->tList;
-    pObject->pTracker = pTracker;
-    *ppOut = pObject;
-    tRet.nKind = 0;
-    tRet.nFlag = 0;
-    tRet.nValue = 0;
-    return tRet;
+    return tInit;
 }

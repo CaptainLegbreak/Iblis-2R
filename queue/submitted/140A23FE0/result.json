@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A23FE0",
+ "target": "Factory_140A23FE0::Create",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Object_140A23FE0::Init, <lambda_6d69110f0f0b53e00407cb71c8efe56f>::operator(), <lambda_6d69110f0f0b53e00407cb71c8efe56f>::<lambda_6d69110f0f0b53e00407cb71c8efe56f>, V<lambda_6d69110f0f0b53e00407cb71c8efe56f>::?$Guard_140A23FE0::?$Guard_140A23FE0, V<lambda_6d69110f0f0b53e00407cb71c8efe56f>::?$Guard_140A23FE0::~?$Guard_140A23FE0, V<lambda_6d69110f0f0b53e00407cb71c8efe56f>::?$Guard_140A23FE0::Dismiss"
+ ],
+ "functions_verified": [
+  "0x0000000140A23FE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cd746e3a438eadca7a081ca5eeb902f20171e0d198327b2696198855f71f94cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:09:24",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:38:32Z",
+   "released": "2026-12-22 04:45:22Z",
+   "reason": "push vs home-slot saves only; map in NOTES",
+   "compiles": 6,
+   "distance": 1013,
+   "last_problem": "Factory_140A23FE0::Create: ours is 267 bytes, the original is 254",
+   "best": true
+  }
+ ]
+}
