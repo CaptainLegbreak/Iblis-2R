@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 04:04:35Z",
+  "reason": "printf-format scanner: copies the format (max 0x3FF) into g_141EF6970 and walks it with %-state and conversion-letter bitmasks (0x94E17D00800075 / 0x680900000000 / 0x2490A80000009), calling 0x1400E7CB0. Not attempted in this batch."
+ }
+]
