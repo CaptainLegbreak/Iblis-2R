@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:05:14Z",
+  "released": "2026-12-22 13:21:12Z",
+  "reason": "near miss 419/411: twin of 14018B130, plus a placement-new null test",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "sub_00000001407D34A0: ours is 425 bytes, the original is 411",
+  "best": true
+ }
+]
