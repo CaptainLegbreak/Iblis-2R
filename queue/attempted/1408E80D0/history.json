@@ -9,5 +9,15 @@
   "distance": 0,
   "last_problem": "bodies not compared (no marker and not used by the target): RotateLeft_1408E80D0, RotateRight_1408E80D0",
   "best": true
+ },
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:43:48Z",
+  "released": "2026-12-22 19:45:39Z",
+  "reason": "Equal only with dropped arguments nobody has reviewed: argument 0 of 0x1408E82C0 and argument 0 of 0x1408E8320. best.cpp is byte-equal.",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): RotateLeft_1408E80D0, RotateRight_1408E80D0"
  }
 ]
