@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413AE8A0",
+ "target": "Getter_1413AE8A0::sub_00000001413AE8A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, RefCount_1413AE8A0::Lock, RefCount_1413AE8A0::Release, StrongPtr_1413AE8A0::StrongPtr_1413AE8A0, StrongPtr_1413AE8A0::~StrongPtr_1413AE8A0, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001413AE8A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2fd2ddff5d7cd8c3c5c7c2461d6fae163deb374b6cf1620f18c26e4420c74304",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:52:06",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:38:04Z",
+   "released": "2026-12-22 05:41:11Z",
+   "reason": "11 bytes: register choice in the lock loop plus home slots; see NOTES (best source kept)",
+   "compiles": 12,
+   "distance": 11,
+   "last_problem": "Getter_1413AE8A0::sub_00000001413AE8A0: 11 byte(s) differ, first at +0x4: ours 08 48 89 6c 24 10 48 89 / original 10 48 89 6c 24 18 48 89",
+   "best": true
+  },
+  {
+   "chat": "2r-l18v",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:43:20Z",
+   "released": "2026-12-22 08:45:10Z",
+   "reason": "byte-equal or close, needs settling: new compiler warnings: ['C4701'] (before: [])",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Release_1413AE8A0",
+   "best": true
+  }
+ ]
+}
