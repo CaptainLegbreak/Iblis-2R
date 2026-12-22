@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141005940",
+ "target": "sub_0000000141005940",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141005940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "126658470f5af14ac20de6681e33e15dc3bf154cfffd75347f1b0edb10077436",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:38:50",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:42:03",
+   "released": "2026-12-13 00:43:47",
+   "reason": "row copy goes through a frame slot in the original; ours uses a home slot",
+   "compiles": 9,
+   "distance": 1007,
+   "last_problem": "sub_0000000141005940: ours is 77 bytes, the original is 84",
+   "best": true
+  }
+ ]
+}
