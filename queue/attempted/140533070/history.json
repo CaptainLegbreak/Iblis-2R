@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:17:58Z",
+  "released": "2026-12-22 13:44:57Z",
+  "reason": "Sorted-set insert of a 0xB8-byte text: every instruction and its order match; only three callee-saved registers are dealt differently (original: item r14, middle r15, result rdi; ours rdi, r14, r15), 2 bytes longer from that. Key steps: the end pointer read through a reference (Item*& pEnd = o_pEnd) and the binary search written out in the function; InsertGap declared without its unused count. Tried result forms, key/middle wrappers, compare forms, automut depth 1.",
+  "compiles": 255,
+  "distance": 1001,
+  "last_problem": "Set_140533070::sub_0000000140533070: ours is 433 bytes, the original is 431",
+  "best": true
+ }
+]
