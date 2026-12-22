@@ -19,25 +19,29 @@ struct Optional_140C1A430
     T tValue;
     bool bHasValue;
 
+    void Construct(const T& v)
+    {
+        tValue = v;
+        bHasValue = true;
+    }
     Optional_140C1A430& operator=(const Optional_140C1A430& tOther)
     {
+        union { char cDummy; T v; } u;
         if (tOther.bHasValue)
         {
             if (bHasValue)
-                tValue = tOther.tValue;
-            else
             {
-                new (&tValue) T(tOther.tValue);
-                bHasValue = true;
+                tValue = tOther.tValue;
+                return *this;
             }
+            u.v = tOther.tValue;
         }
+        if (tOther.bHasValue)
+            Construct(u.v);
         else if (bHasValue)
-        {
             bHasValue = false;
-        }
         return *this;
-    }
-};
+    }};
 
 // A string assigned through 0x140069E00.
 struct String_140C1A430
