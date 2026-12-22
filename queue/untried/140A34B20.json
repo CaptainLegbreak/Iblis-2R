@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 13:12:44Z",
+  "reason": "2r-fr7q: not retried; twin of 0x140A2FB40, whose best (2r-cl08/2r-l4k9: callee 0x140A205A0 in an anonymous namespace) is 1 byte off in the combiner loop; port that once it matches"
+ }
+]
