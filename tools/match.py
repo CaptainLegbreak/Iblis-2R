@@ -48,6 +48,7 @@ class Comparer:
             self.known.setdefault('_tls_index', index)
         self._names = None     # undecorated names of the unit's symbols, once asked for
         self.done = {}         # (symbol idx, address) -> True
+        self.places = collections.defaultdict(dict)     # variable the unit defines -> {its address: where that was read}
         self.import_bindings = {}   # import name -> slot VA, for slots build/imports.json does not name yet
         self.notes = []        # human-readable lines for the report
         self.problems = []
@@ -234,6 +235,7 @@ class Comparer:
         if mark is not None and mark != S:
             raise Mismatch('%s: %s is marked %#x but the original uses %#x%s'
                                % (where, undecorate_base(name), mark, S, self.misread(S)))
+        self.place(sym, S, addend, where)
         key = (sym['idx'], S + (addend if self.is_section_sym(sym) else 0))
         if key in self.done:
             return
@@ -242,6 +244,27 @@ class Comparer:
             self.function(sym, S)
         else:
             self.data(sym, S, addend)
+
+    def place(self, sym, S, addend, where):
+        """Note the address a reference gives for a variable the unit defines itself."""
+        if sym['type'] == 0x20 or self.obj.sections[sym['sec'] - 1]['name'].startswith('.text'):
+            return
+        # a reference to an anonymous section names no variable: only the same byte of it is the same thing
+        spot, at = ((sym['idx'], addend), S + addend) if self.is_section_sym(sym) else ((sym['idx'], None), S)
+        self.places[spot].setdefault(at, where)
+
+    def torn(self):
+        """One line per variable of the unit that would start at more than one address. A marker settles this for what is
+        declared elsewhere; a variable defined here has none, and each reference alone looks right: a member that
+        only the destructor touches can be at a wrong offset, or a type have a wrong size, with every byte equal."""
+        out = []
+        for (idx, _), at in self.places.items():
+            if len(at) > 1:
+                near = min(b - a for a, b in zip(sorted(at), sorted(at)[1:]))
+                out.append('%s would start at %s. One variable has one address: a member\'s offset or a type\'s size is %#x '
+                           'bytes off, or these are two variables' % (undecorate_base(self.obj.symbols[idx]['name']),
+                           ' and at '.join('%#x (%s)' % (a, w) for a, w in sorted(at.items())), near))
+        return out
 
     def is_section_sym(self, sym):
         return sym['cls'] == 3 and sym['value'] == 0 and sym['name'].startswith('.')
@@ -711,6 +734,10 @@ def run_build(va, src, img, log, build):
             except Mismatch as e:
                 problems.append('helper ' + str(e))
                 status = 'DIFF'
+    # equal bytes, but a variable of the unit in two places
+    if status == 'EQUAL' and c.torn():
+        status = 'DIFF'
+        problems = ['the bytes are equal, but ' + '; '.join(c.torn())] + problems
     # a function D2RLoader overwrote more than half of cannot be proven by the bytes that are left
     tsize = functions().get(va, {}).get('size', 0)
     # only the ranges this compare restored: a suspected width patch your source did not take is still compared
