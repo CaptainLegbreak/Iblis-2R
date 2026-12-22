@@ -28,7 +28,7 @@ inline IAllocator* GetAllocator()
 }
 
 struct Handle_1406CEB50;
-void sub_00000001405EA580(Handle_1406CEB50* pHandle);   // 0x00000001405EA580
+void AddItemUnlessNull(Handle_1406CEB50* pHandle);   // 0x00000001405EA580
 
 struct GlyphSet_1406CEB50
 {
@@ -103,7 +103,7 @@ void sub_00000001406CEB50()
         Handle_1406CEB50*& pHandle = ((Handle_1406CEB50**)ppMemory)[-1];
         if (pHandle)
         {
-            sub_00000001405EA580(pHandle);
+            AddItemUnlessNull(pHandle);
             pHandle = nullptr;
         }
         void* pMemory = *ppMemory;

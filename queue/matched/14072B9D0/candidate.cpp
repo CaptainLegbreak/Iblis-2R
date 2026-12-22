@@ -170,7 +170,7 @@ extern const char g_000000014174BF60[];   // 0x000000014174BF60
 void* sub_000000014072B940(void* p1, void* p2);   // 0x000000014072B940
 extern const char g_000000014174C1A0[];   // 0x000000014174C1A0
 extern void* g_0000000141DDCE70;   // 0x0000000141DDCE70
-extern void* g_0000000141DDCEA0;   // 0x0000000141DDCEA0
+extern void* GpuDetails_default_instance_;   // 0x0000000141DDCEA0
 extern void* g_0000000141DDCE90;   // 0x0000000141DDCE90
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_000000014072B990();   // 0x000000014072B990
@@ -225,7 +225,7 @@ struct Links1_14072B9D0
     {
         *(void**)((char*)this + 0x18) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &protobuf_AddDesc_common_game_context_2eproto);
         *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCE70, &protobuf_AddDesc_settings_system_cpu_2eproto);
-        *(void**)((char*)this + 0x28) = DefaultInstance((void*&)g_0000000141DDCEA0, &protobuf_AddDesc_settings_system_gpu_2eproto);
+        *(void**)((char*)this + 0x28) = DefaultInstance((void*&)GpuDetails_default_instance_, &protobuf_AddDesc_settings_system_gpu_2eproto);
         *(void**)((char*)this + 0x30) = DefaultInstance((void*&)g_0000000141DDCE90, &protobuf_AddDesc_settings_system_memory_2eproto);
     }
 };

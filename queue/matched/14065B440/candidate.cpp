@@ -9,7 +9,7 @@ struct Allocator_14065B440
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_000000014173D6F8[];   // 0x000000014173D6F8
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 // iblis: differs the caller passes the constructor its two arguments, which its body may never read
 
 #pragma pack(push, 4)
@@ -18,7 +18,7 @@ struct Base_14065B440
     const void* pVtbl;                      // 0x000
     char unk0x008[0x168 - 0x8];
 
-    Base_14065B440(void* pFirst, void* pSecond) { sub_000000014066E350(this, pFirst, pSecond); }
+    Base_14065B440(void* pFirst, void* pSecond) { Object_14066E350(this, pFirst, pSecond); }
 };
 // The object's vtable goes in before its members are set.
 struct Derived_14065B440 : Base_14065B440

@@ -13,7 +13,7 @@ struct String_140088E90
 };
 
 struct Buffer_1405BAC00;
-void sub_00000001405BC490(Buffer_1405BAC00* pTo, const Buffer_1405BAC00* pFrom);   // 0x00000001405BC490
+void Array_1405BC490(Buffer_1405BAC00* pTo, const Buffer_1405BAC00* pFrom);   // 0x00000001405BC490
 
 struct Buffer_1405BAC00
 {
@@ -29,7 +29,7 @@ struct Buffer_1405BAC00
             sub_0000000140BB4BD0()->Free(pMemory);
             pData = nullptr;
         }
-        sub_00000001405BC490(this, &other);
+        Array_1405BC490(this, &other);
         return *this;
     }
 };

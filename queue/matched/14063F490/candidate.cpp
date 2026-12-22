@@ -11,7 +11,7 @@ struct Shared_000000014063F490
 };
 
 void sub_0000000140642980(Shared_000000014063F490* pShared);   // 0x0000000140642980
-void sub_0000000140642DF0(Shared_000000014063F490* pShared);   // 0x0000000140642DF0
+void Release(Shared_000000014063F490* pShared);   // 0x0000000140642DF0
 // iblis: differs its body reads the shared object from rcx (mov r14, rcx), so it takes it as a parameter; the other units only forward to it with no arguments
 struct Ref_000000014063F490
 {
@@ -28,7 +28,7 @@ struct Ref_000000014063F490
     ~Ref_000000014063F490()
     {
         if (pShared)
-            sub_0000000140642DF0(pShared);
+            Release(pShared);
     }
     Shared_000000014063F490* pShared;
 };

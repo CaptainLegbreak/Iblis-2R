@@ -75,7 +75,7 @@ struct World_1405EB7E0
 struct Registry_14028B4C0;
 Registry_14028B4C0* sub_000000014028B4C0();   // 0x000000014028B4C0
 struct Thing_14091C340;
-void sub_000000014091C340(Thing_14091C340* p);   // 0x000000014091C340
+void Release(Thing_14091C340* p);   // 0x000000014091C340
 // iblis: differs this caller passes the object at +0x128 in rcx (mov rcx,[rsi+0x128] before the call), which the callee releases
 
 struct Owner_1405EB7E0
@@ -101,6 +101,6 @@ void sub_00000001405EB7E0(Owner_1405EB7E0* pOwner)
         sub_000000014008F610(&pWorld->t128, pOwner->p140);
     }
     if (pOwner->p128)
-        sub_000000014091C340(pOwner->p128);
+        Release(pOwner->p128);
     pOwner->p128 = 0;
 }

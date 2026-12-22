@@ -163,16 +163,16 @@ struct sub_0000000140731C40_Object;
 Message_140718AE0* sub_0000000140718AE0(Owner_140718AE0* pThis);   // 0x0000000140718AE0
 struct SubMerge_140749830
 {
-    void sub_0000000140749830(const void* pFrom);   // 0x0000000140749830
+    void MergeFrom(const void* pFrom);   // 0x0000000140749830
 };
 void sub_00000001400F9410(Message_1400F9410* pThis, const ProtoString_1413B9650* pValue);   // 0x00000001400F9410
 sub_000000014073F6D0_Object* sub_0000000140731890(Message_140731890* pThis);   // 0x0000000140731890
 struct SubMerge_140740E30
 {
-    void sub_0000000140740E30(const void* pFrom);   // 0x0000000140740E30
+    void MergeFrom(const void* pFrom);   // 0x0000000140740E30
 };
 
-extern sub_0000000140731C40_Object* g_0000000141DDCDC8;   // 0x0000000141DDCDC8
+extern sub_0000000140731C40_Object* ItemChronicleAdded_default_instance_;   // 0x0000000141DDCDC8
 
 struct Default_141DDCDC8
 {
@@ -209,7 +209,7 @@ void Message_00000001407329D0::MergeFrom(const Message_00000001407329D0& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<SubMerge_140749830*>(sub_0000000140718AE0(reinterpret_cast<Owner_140718AE0*>(this)))->sub_0000000140749830(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DDCDC8*>(g_0000000141DDCDC8)->f_18);
+            reinterpret_cast<SubMerge_140749830*>(sub_0000000140718AE0(reinterpret_cast<Owner_140718AE0*>(this)))->MergeFrom(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DDCDC8*>(ItemChronicleAdded_default_instance_)->f_18);
         }
         if (from.has_30())
         {
@@ -221,7 +221,7 @@ void Message_00000001407329D0::MergeFrom(const Message_00000001407329D0& from)
         }
         if (from.has_28())
         {
-            reinterpret_cast<SubMerge_140740E30*>(sub_0000000140731890(reinterpret_cast<Message_140731890*>(this)))->sub_0000000140740E30(from.f_28 ? from.f_28 : reinterpret_cast<Default_141DDCDC8*>(g_0000000141DDCDC8)->f_28);
+            reinterpret_cast<SubMerge_140740E30*>(sub_0000000140731890(reinterpret_cast<Message_140731890*>(this)))->MergeFrom(from.f_28 ? from.f_28 : reinterpret_cast<Default_141DDCDC8*>(ItemChronicleAdded_default_instance_)->f_28);
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

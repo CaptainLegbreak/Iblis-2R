@@ -7,7 +7,7 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014091C340(void* pItem);   // 0x000000014091C340
+void Release(void* pItem);   // 0x000000014091C340
 // iblis: differs the call passes the item to free in rcx, so it takes one pointer argument
 
 struct Buffer_1405B71B0
@@ -29,7 +29,7 @@ struct Buffer_1405B71B0
 struct OwnedPtr_1405B71B0
 {
     void* pItem;
-    ~OwnedPtr_1405B71B0() { if (pItem) sub_000000014091C340(pItem); }
+    ~OwnedPtr_1405B71B0() { if (pItem) Release(pItem); }
 };
 
 struct Entry_1405B71B0

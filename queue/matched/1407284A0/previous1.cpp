@@ -1,0 +1,89 @@
+// A submessage reached through its scalar deleting destructor in slot 0.
+struct Owned_1407284A0
+{
+    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
+};
+
+struct Owned_140728070;
+extern const char g_000000014174B8E8[];   // 0x000000014174B8E8
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern Owned_140728070* g_0000000141DDCD88;   // 0x0000000141DDCD88
+void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
+struct Array_140724520;
+void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
+
+// A member with an out-of-line destructor.
+struct Member08_1407284A0
+{
+    unsigned long long nFirst;
+
+    ~Member08_1407284A0()
+    {
+        sub_0000000140A7CCF0((void*)this);
+    }
+};
+
+// A member with an out-of-line destructor.
+struct Member20_1407284A0
+{
+    unsigned long long nFirst;
+
+    ~Member20_1407284A0()
+    {
+        sub_0000000140724520((Array_140724520*)this);
+    }
+};
+
+// The base message: its destructor leaves the base vtable.
+struct Base_1407284A0
+{
+    const void* pVtbl;   // 0x00
+
+    ~Base_1407284A0()
+    {
+        pVtbl = g_000000014176C5F0;
+    }
+};
+
+// A generated message with 5 owned submessage(s).
+struct Message_1407284A0 : Base_1407284A0
+{
+    Member08_1407284A0 tMember08;   // 0x8
+    char aPad10[0x8];
+    Owned_1407284A0* pOwned18;   // 0x18
+    Member20_1407284A0 tMember20;   // 0x20
+    char aPad28[0x10];
+    Owned_1407284A0* pOwned38;   // 0x38
+    Owned_1407284A0* pOwned40;   // 0x40
+    Owned_1407284A0* pOwned48;   // 0x48
+    Owned_1407284A0* pOwned50;   // 0x50
+
+    // Deletes the submessages unless this is the default instance; the members and the base follow.
+    ~Message_1407284A0()
+    {
+        // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
+        if ((void*)this != (void*)g_0000000141DDCD88)
+        {
+            pVtbl = g_000000014174B8E8;
+            if (pOwned18)
+                pOwned18->DeletingDestructor(1);
+            if (pOwned38)
+                pOwned38->DeletingDestructor(1);
+            if (pOwned40)
+                pOwned40->DeletingDestructor(1);
+            if (pOwned48)
+                pOwned48->DeletingDestructor(1);
+            if (pOwned50)
+                pOwned50->DeletingDestructor(1);
+        }
+        else
+            pVtbl = g_000000014174B8E8;
+    }
+};
+
+// The complete destructor.
+// 0x00000001407284A0
+void sub_00000001407284A0(Message_1407284A0* pMessage)
+{
+    pMessage->~Message_1407284A0();
+}

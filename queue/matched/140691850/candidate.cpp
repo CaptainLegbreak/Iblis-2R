@@ -5,7 +5,7 @@ struct Allocator_140691850
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_0000000141741278[];   // 0x0000000141741278
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 // iblis: differs the caller passes the constructor its two arguments, which its body may never read
 
 struct Tail_140691850 { float f0; float f4; int n8; };
@@ -28,7 +28,7 @@ struct Object_140691850
 
 inline Object_140691850* Construct_140691850(Object_140691850* pThis, void* pFirst, void* pSecond)
 {
-    sub_000000014066E350(pThis, pFirst, pSecond);
+    Object_14066E350(pThis, pFirst, pSecond);
     pThis->pVtbl = g_0000000141741278;
     pThis->p168 = 0;
     pThis->p180 = 0;

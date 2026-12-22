@@ -7,7 +7,7 @@ struct Owned_14072DD50
 struct Deletable_000000014072CF60;
 extern char g_000000014174C638[];   // 0x000000014174C638
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Deletable_000000014072CF60* g_0000000141DDCDA8;   // 0x0000000141DDCDA8
+extern Deletable_000000014072CF60* BossKilled_default_instance_;   // 0x0000000141DDCDA8
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
@@ -63,7 +63,7 @@ struct Message_14072DD50 : Base_14072DD50
     ~Message_14072DD50()
     {
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if ((void*)this != (void*)g_0000000141DDCDA8)
+        if ((void*)this != (void*)BossKilled_default_instance_)
         {
             pVtbl = g_000000014174C638;
             if (pOwned18)

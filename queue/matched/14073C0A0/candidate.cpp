@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -256,8 +256,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_item_sold_2eproto();   // 0x000000014073C420
 // the message's descriptor, reflection, default instance and field offsets
-extern void* g_0000000141EF8408;   // 0x0000000141EF8408
-extern void* g_0000000141EF8418;   // 0x0000000141EF8418
+extern void* ItemSold_descriptor_;   // 0x0000000141EF8408
+extern void* ItemSold_reflection_;   // 0x0000000141EF8418
 struct sub_000000014073C3E0_Object;
 extern sub_000000014073C3E0_Object* default_instance_;   // 0x0000000141DDCE00
 extern int g_0000000141748AB8[];   // 0x0000000141748AB8
@@ -270,8 +270,8 @@ void sub_000000014073C0A0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("item_sold.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\item_sold.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141EF8408 = (void*)file->message_type(0);
-    g_0000000141EF8418 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF8408, (Message_140712050* const&)default_instance_, (const int*)g_0000000141748AB8, 0x10, 0x8, -1,
+    ItemSold_descriptor_ = (void*)file->message_type(0);
+    ItemSold_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)ItemSold_descriptor_, (Message_140712050* const&)default_instance_, (const int*)g_0000000141748AB8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
 }

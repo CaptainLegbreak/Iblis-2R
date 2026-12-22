@@ -17,7 +17,7 @@ struct Shared_000000014063F490
     char ab00[0xC4];                        // 0x00
     std::atomic<long> nRefs;                // 0xC4
 };
-void sub_0000000140642DF0(Shared_000000014063F490* pShared);   // 0x0000000140642DF0
+void Release(Shared_000000014063F490* pShared);   // 0x0000000140642DF0
 // iblis: differs it takes the object to release (rcx is set for the call here)
 extern const void* const g_0000000141658B80;   // 0x0000000141658B80
 
@@ -34,7 +34,7 @@ struct Owner
     void Clear()
     {
         if (pOwner)
-            sub_0000000140642DF0(pOwner);
+            Release(pOwner);
         pOwner = nullptr;
     }
     ~Owner() { Clear(); }

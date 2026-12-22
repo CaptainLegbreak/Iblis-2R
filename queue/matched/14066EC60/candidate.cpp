@@ -37,7 +37,7 @@ struct Source_14066EC60
     char pad5[3];
     char tText[0x28];                       // 0x08
 };
-Key_140670B30* sub_00000001406707C0(Key_140670B30* pKey, int nId, unsigned char nKind, void* pText);   // 0x00000001406707C0
+Key_140670B30* Request_1406707C0(Key_140670B30* pKey, int nId, unsigned char nKind, void* pText);   // 0x00000001406707C0
 
 struct Owner_140670EA0
 {
@@ -58,7 +58,7 @@ void Owner_140670EA0::sub_000000014066EC60()
 {
     for (int i = 0; i < nSources; ++i) {
         Key_140670B30 tKey;
-        sub_00000001406707C0(&tKey, aSources[i].nId, aSources[i].nKind, aSources[i].tText);
+        Request_1406707C0(&tKey, aSources[i].nId, aSources[i].nKind, aSources[i].tText);
         sub_0000000140670EA0(reinterpret_cast<const Update_140670EA0*>(&tKey));
     }
     nInterval = (unsigned long long)(fInterval * 1000000000.0);

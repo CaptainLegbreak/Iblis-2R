@@ -185,22 +185,22 @@ struct Deletable_0000000140714120;
 Message_1407133C0* sub_00000001407133C0(Owner_1407133C0* pThis);   // 0x00000001407133C0
 struct SubMerge_140714E30
 {
-    void sub_0000000140714E30(const void* pFrom);   // 0x0000000140714E30
+    void MergeFrom(const void* pFrom);   // 0x0000000140714E30
 };
 Message_140713480* sub_0000000140713480(Owner_140713480* pThis);   // 0x0000000140713480
 struct SubMerge_140749830
 {
-    void sub_0000000140749830(const void* pFrom);   // 0x0000000140749830
+    void MergeFrom(const void* pFrom);   // 0x0000000140749830
 };
 Message_140713540* sub_0000000140713540(Owner_140713540* pThis);   // 0x0000000140713540
 struct SubMerge_140750790
 {
-    void sub_0000000140750790(const void* pFrom);   // 0x0000000140750790
+    void MergeFrom(const void* pFrom);   // 0x0000000140750790
 };
 Message_1407135F0* sub_00000001407135F0(Owner_1407135F0* pThis);   // 0x00000001407135F0
 struct SubMerge_140756C60
 {
-    void sub_0000000140756C60(const void* pFrom);   // 0x0000000140756C60
+    void MergeFrom(const void* pFrom);   // 0x0000000140756C60
 };
 Sub_1407136B0* sub_00000001407136B0(Message_1407136B0* pThis);   // 0x00000001407136B0
 struct Message_0000000140754B00
@@ -217,7 +217,7 @@ static const char* const s_marker_0000000140755AE0 = "Message_0000000140755AE0::
 sub_000000014074A1C0_Msg* sub_00000001407137D0(Owner_1407137D0* pOwner);   // 0x00000001407137D0
 struct SubMerge_14074BC50
 {
-    void sub_000000014074BC50(const void* pFrom);   // 0x000000014074BC50
+    void MergeFrom(const void* pFrom);   // 0x000000014074BC50
 };
 Data_140713840* sub_0000000140713840(Owner_140713840* pOwner);   // 0x0000000140713840
 struct Message_0000000140751AC0
@@ -234,9 +234,9 @@ static const char* const s_marker_0000000140757BE0 = "Message_0000000140757BE0::
 Message_140713970* sub_0000000140713970(Owner_140713970* pThis);   // 0x0000000140713970
 struct SubMerge_14074CC90
 {
-    void sub_000000014074CC90(const void* pFrom);   // 0x000000014074CC90
+    void MergeFrom(const void* pFrom);   // 0x000000014074CC90
 };
-void* sub_0000000140713A20(void* pThis);   // 0x0000000140713A20
+void* MutableChild(void* pThis);   // 0x0000000140713A20
 struct Message_000000014074F2A0
 {
     void MergeFrom(const Message_000000014074F2A0& from);
@@ -245,7 +245,7 @@ static const char* const s_marker_000000014074F2A0 = "Message_000000014074F2A0::
 void* sub_0000000140713AE0(void* pThis);   // 0x0000000140713AE0
 struct SubMerge_140753CD0
 {
-    void sub_0000000140753CD0(const void* pFrom);   // 0x0000000140753CD0
+    void MergeFrom(const void* pFrom);   // 0x0000000140753CD0
 };
 Object_140713BB0* sub_0000000140713BB0(Owner_140713BB0* pOwner);   // 0x0000000140713BB0
 struct Message_0000000140752A70
@@ -254,7 +254,7 @@ struct Message_0000000140752A70
 };
 static const char* const s_marker_0000000140752A70 = "Message_0000000140752A70::MergeFrom(";   // 0x0000000140752A70
 
-extern Deletable_0000000140714120* g_0000000141DDCD18;   // 0x0000000141DDCD18
+extern Deletable_0000000140714120* GameClientClosed_default_instance_;   // 0x0000000141DDCD18
 
 struct Default_141DDCD18
 {
@@ -318,58 +318,58 @@ void Message_0000000140716A00::MergeFrom(const Message_0000000140716A00& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<SubMerge_140714E30*>(sub_00000001407133C0(reinterpret_cast<Owner_1407133C0*>(this)))->sub_0000000140714E30(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_18);
+            reinterpret_cast<SubMerge_140714E30*>(sub_00000001407133C0(reinterpret_cast<Owner_1407133C0*>(this)))->MergeFrom(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_18);
         }
         if (from.has_20())
         {
-            reinterpret_cast<SubMerge_140749830*>(sub_0000000140713480(reinterpret_cast<Owner_140713480*>(this)))->sub_0000000140749830(from.f_20 ? from.f_20 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_20);
+            reinterpret_cast<SubMerge_140749830*>(sub_0000000140713480(reinterpret_cast<Owner_140713480*>(this)))->MergeFrom(from.f_20 ? from.f_20 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_20);
         }
         if (from.has_28())
         {
-            reinterpret_cast<SubMerge_140750790*>(sub_0000000140713540(reinterpret_cast<Owner_140713540*>(this)))->sub_0000000140750790(from.f_28 ? from.f_28 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_28);
+            reinterpret_cast<SubMerge_140750790*>(sub_0000000140713540(reinterpret_cast<Owner_140713540*>(this)))->MergeFrom(from.f_28 ? from.f_28 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_28);
         }
         if (from.has_30())
         {
-            reinterpret_cast<SubMerge_140756C60*>(sub_00000001407135F0(reinterpret_cast<Owner_1407135F0*>(this)))->sub_0000000140756C60(from.f_30 ? from.f_30 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_30);
+            reinterpret_cast<SubMerge_140756C60*>(sub_00000001407135F0(reinterpret_cast<Owner_1407135F0*>(this)))->MergeFrom(from.f_30 ? from.f_30 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_30);
         }
         if (from.has_38())
         {
-            reinterpret_cast<Message_0000000140754B00*>(sub_00000001407136B0(reinterpret_cast<Message_1407136B0*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000140754B00*>(from.f_38 ? from.f_38 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_38));
+            reinterpret_cast<Message_0000000140754B00*>(sub_00000001407136B0(reinterpret_cast<Message_1407136B0*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000140754B00*>(from.f_38 ? from.f_38 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_38));
         }
         if (from.has_40())
         {
-            reinterpret_cast<Message_0000000140755AE0*>(sub_0000000140713740(reinterpret_cast<Owner_140713740*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000140755AE0*>(from.f_40 ? from.f_40 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_40));
+            reinterpret_cast<Message_0000000140755AE0*>(sub_0000000140713740(reinterpret_cast<Owner_140713740*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000140755AE0*>(from.f_40 ? from.f_40 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_40));
         }
         if (from.has_48())
         {
-            reinterpret_cast<SubMerge_14074BC50*>(sub_00000001407137D0(reinterpret_cast<Owner_1407137D0*>(this)))->sub_000000014074BC50(from.f_48 ? from.f_48 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_48);
+            reinterpret_cast<SubMerge_14074BC50*>(sub_00000001407137D0(reinterpret_cast<Owner_1407137D0*>(this)))->MergeFrom(from.f_48 ? from.f_48 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_48);
         }
         if (from.has_50())
         {
-            reinterpret_cast<Message_0000000140751AC0*>(sub_0000000140713840(reinterpret_cast<Owner_140713840*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000140751AC0*>(from.f_50 ? from.f_50 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_50));
+            reinterpret_cast<Message_0000000140751AC0*>(sub_0000000140713840(reinterpret_cast<Owner_140713840*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000140751AC0*>(from.f_50 ? from.f_50 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_50));
         }
     }
     if (from.has_bits & 0xff00u)
     {
         if (from.has_58())
         {
-            reinterpret_cast<Message_0000000140757BE0*>(sub_00000001407138E0(reinterpret_cast<Message_1407138E0*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000140757BE0*>(from.f_58 ? from.f_58 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_58));
+            reinterpret_cast<Message_0000000140757BE0*>(sub_00000001407138E0(reinterpret_cast<Message_1407138E0*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000140757BE0*>(from.f_58 ? from.f_58 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_58));
         }
         if (from.has_60())
         {
-            reinterpret_cast<SubMerge_14074CC90*>(sub_0000000140713970(reinterpret_cast<Owner_140713970*>(this)))->sub_000000014074CC90(from.f_60 ? from.f_60 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_60);
+            reinterpret_cast<SubMerge_14074CC90*>(sub_0000000140713970(reinterpret_cast<Owner_140713970*>(this)))->MergeFrom(from.f_60 ? from.f_60 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_60);
         }
         if (from.has_68())
         {
-            reinterpret_cast<Message_000000014074F2A0*>(sub_0000000140713A20(this))->MergeFrom(*reinterpret_cast<Message_000000014074F2A0*>(from.f_68 ? from.f_68 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_68));
+            reinterpret_cast<Message_000000014074F2A0*>(MutableChild(this))->MergeFrom(*reinterpret_cast<Message_000000014074F2A0*>(from.f_68 ? from.f_68 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_68));
         }
         if (from.has_70())
         {
-            reinterpret_cast<SubMerge_140753CD0*>(sub_0000000140713AE0(this))->sub_0000000140753CD0(from.f_70 ? from.f_70 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_70);
+            reinterpret_cast<SubMerge_140753CD0*>(sub_0000000140713AE0(this))->MergeFrom(from.f_70 ? from.f_70 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_70);
         }
         if (from.has_78())
         {
-            reinterpret_cast<Message_0000000140752A70*>(sub_0000000140713BB0(reinterpret_cast<Owner_140713BB0*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000140752A70*>(from.f_78 ? from.f_78 : reinterpret_cast<Default_141DDCD18*>(g_0000000141DDCD18)->f_78));
+            reinterpret_cast<Message_0000000140752A70*>(sub_0000000140713BB0(reinterpret_cast<Owner_140713BB0*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000140752A70*>(from.f_78 ? from.f_78 : reinterpret_cast<Default_141DDCD18*>(GameClientClosed_default_instance_)->f_78));
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

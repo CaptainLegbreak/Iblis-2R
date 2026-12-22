@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,17 +260,17 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_game_boss_killed_2eproto();   // 0x000000014072CFD0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141EF8338;   // 0x0000000141EF8338
-extern void* g_0000000141EF8328;   // 0x0000000141EF8328
+extern void* BossKilled_descriptor_;   // 0x0000000141EF8338
+extern void* BossKilled_reflection_;   // 0x0000000141EF8328
 struct Deletable_000000014072CF60;
 struct Message_141DDCDA8
 {
     static Deletable_000000014072CF60* default_instance_;   // 0x0000000141DDCDA8
 };
 extern const int g_000000014174BE98[];   // 0x000000014174BE98
-extern void* g_0000000141EF8320;   // 0x0000000141EF8320
-extern void* g_0000000141EF8330;   // 0x0000000141EF8330
-extern Deletable_000000014072CF60* g_0000000141DDCDB0;   // 0x0000000141DDCDB0
+extern void* BossKilled_BossDetails_descriptor_;   // 0x0000000141EF8320
+extern void* BossKilled_BossDetails_reflection_;   // 0x0000000141EF8330
+extern Deletable_000000014072CF60* BossKilled_BossDetails_default_instance_;   // 0x0000000141DDCDB0
 extern const int g_000000014174A138[];   // 0x000000014174A138
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
@@ -281,12 +281,12 @@ void sub_000000014072CB10()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_boss_killed.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_boss_killed.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141EF8338 = (void*)file->message_type(0);
-    g_0000000141EF8328 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF8338, (Message_140712050* const&)Message_141DDCDA8::default_instance_, (const int*)g_000000014174BE98, 0x10, 0x8, -1,
+    BossKilled_descriptor_ = (void*)file->message_type(0);
+    BossKilled_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)BossKilled_descriptor_, (Message_140712050* const&)Message_141DDCDA8::default_instance_, (const int*)g_000000014174BE98, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
-    g_0000000141EF8320 = (void*)((const Descriptor_140712050*)g_0000000141EF8338)->nested_type(0);
-    g_0000000141EF8330 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF8320, (Message_140712050* const&)g_0000000141DDCDB0, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+    BossKilled_BossDetails_descriptor_ = (void*)((const Descriptor_140712050*)BossKilled_descriptor_)->nested_type(0);
+    BossKilled_BossDetails_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)BossKilled_BossDetails_descriptor_, (Message_140712050* const&)BossKilled_BossDetails_default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
 }

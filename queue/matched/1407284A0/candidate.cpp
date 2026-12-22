@@ -7,7 +7,7 @@ struct Owned_1407284A0
 struct Owned_140728070;
 extern const char g_000000014174B8E8[];   // 0x000000014174B8E8
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Owned_140728070* g_0000000141DDCD88;   // 0x0000000141DDCD88
+extern Owned_140728070* GameStarted_default_instance_;   // 0x0000000141DDCD88
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
@@ -62,7 +62,7 @@ struct Message_1407284A0 : Base_1407284A0
     ~Message_1407284A0()
     {
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if ((void*)this != (void*)g_0000000141DDCD88)
+        if ((void*)this != (void*)GameStarted_default_instance_)
         {
             pVtbl = g_000000014174B8E8;
             if (pOwned18)

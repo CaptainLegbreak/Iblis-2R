@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,13 +260,13 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141EF8438;   // 0x0000000141EF8438
+extern void* Level_descriptor_;   // 0x0000000141EF8438
 struct Deletable_000000014073EA00;
-extern Deletable_000000014073EA00* g_0000000141DDCE10;   // 0x0000000141DDCE10
+extern Deletable_000000014073EA00* Level_default_instance_;   // 0x0000000141DDCE10
 extern const int g_000000014174E950[];   // 0x000000014174E950
-extern void* g_0000000141EF8448;   // 0x0000000141EF8448
-extern void* g_0000000141EF8458;   // 0x0000000141EF8458
-extern void* g_0000000141EF8450;   // 0x0000000141EF8450
+extern void* Level_reflection_;   // 0x0000000141EF8448
+extern void* GameContext_descriptor_;   // 0x0000000141EF8458
+extern void* GameContext_reflection_;   // 0x0000000141EF8450
 struct Message_141DDCE18
 {
     static Deletable_000000014073EA00* default_instance_;   // 0x0000000141DDCE18
@@ -281,14 +281,14 @@ void sub_000000014073E5A0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("common_game_context.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\common_game_context.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141EF8438 = (void*)file->message_type(0);
+    Level_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF8438, (Message_140712050* const&)g_0000000141DDCE10, (const int*)g_000000014174E950, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)Level_descriptor_, (Message_140712050* const&)Level_default_instance_, (const int*)g_000000014174E950, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    g_0000000141EF8448 = pReflection1;
-    g_0000000141EF8458 = pDescriptor1;
-    g_0000000141EF8450 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF8458, (Message_140712050* const&)Message_141DDCE18::default_instance_, (const int*)g_000000014174E918, 0x10, 0x8, -1,
+    Level_reflection_ = pReflection1;
+    GameContext_descriptor_ = pDescriptor1;
+    GameContext_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)GameContext_descriptor_, (Message_140712050* const&)Message_141DDCE18::default_instance_, (const int*)g_000000014174E918, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x58);
 }

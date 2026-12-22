@@ -159,10 +159,10 @@ struct Owned_140721270;
 Message_140718AE0* sub_0000000140718AE0(Owner_140718AE0* pThis);   // 0x0000000140718AE0
 struct SubMerge_140749830
 {
-    void sub_0000000140749830(const void* pFrom);   // 0x0000000140749830
+    void MergeFrom(const void* pFrom);   // 0x0000000140749830
 };
 
-extern Owned_140721270* g_0000000141DDCD60;   // 0x0000000141DDCD60
+extern Owned_140721270* BGSDisconnect_default_instance_;   // 0x0000000141DDCD60
 
 struct Default_141DDCD60
 {
@@ -196,7 +196,7 @@ void Message_0000000140721A80::MergeFrom(const Message_0000000140721A80& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<SubMerge_140749830*>(sub_0000000140718AE0(reinterpret_cast<Owner_140718AE0*>(this)))->sub_0000000140749830(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DDCD60*>(g_0000000141DDCD60)->f_18);
+            reinterpret_cast<SubMerge_140749830*>(sub_0000000140718AE0(reinterpret_cast<Owner_140718AE0*>(this)))->MergeFrom(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DDCD60*>(BGSDisconnect_default_instance_)->f_18);
         }
         if (from.has_20())
         {

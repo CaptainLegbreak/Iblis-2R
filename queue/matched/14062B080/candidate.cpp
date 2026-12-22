@@ -29,14 +29,14 @@ struct Storage_1408342B0
     Listener_1408342B0* pListenersEnd;          // 0x70
 };
 
-Storage_1408342B0* sub_0000000140593AE0(Registry_1408342B0* pRegistry);   // 0x0000000140593AE0
+Storage_1408342B0* Assure(Registry_1408342B0* pRegistry);   // 0x0000000140593AE0
 // iblis: differs same accessor call with opaque pointer view; the verified prototype names the registry type.
 
 // Removes the entity's component: tells the listeners, swap-removes it from the sparse set, then lets the storage drop it.
 // 0x000000014062B080
 void sub_000000014062B080(Registry_1408342B0* pRegistry, unsigned int nEntity)
 {
-    Storage_1408342B0* pStorage = sub_0000000140593AE0(pRegistry);
+    Storage_1408342B0* pStorage = Assure(pRegistry);
     Listener_1408342B0* pEnd = pStorage->pListenersEnd;
     for (Listener_1408342B0* p = pStorage->pListenersBegin; p != pEnd; ++p)
         p->pfnCall(p->pContext, pRegistry, nEntity);

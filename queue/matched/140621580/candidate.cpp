@@ -39,7 +39,7 @@ struct JsonIterator
     bool operator!=(const JsonIterator& that) const { return ptr != that.ptr; }
     JsonMember* operator->() const { return ptr; }
 };
-JsonMember** sub_0000000140069470(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140069470
+JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140069470
 struct JsonRef_140621580
 {
     JsonObject* pObject;
@@ -50,7 +50,7 @@ struct JsonRef_140621580
 inline void ReadFloat_140621580(const JsonRef_140621580& tJson, const void* pName, float* pOut)
 {
     JsonIterator tOut;
-    JsonIterator it(*reinterpret_cast<JsonIterator*>(sub_0000000140069470(tJson.pObject, &tOut.ptr, pName)));
+    JsonIterator it(*reinterpret_cast<JsonIterator*>(FindMember(tJson.pObject, &tOut.ptr, pName)));
     if (it != tJson.End())
         *pOut = (float)it->value.GetDouble();
     else

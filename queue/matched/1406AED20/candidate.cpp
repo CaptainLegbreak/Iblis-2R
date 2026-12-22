@@ -3,7 +3,7 @@ struct Inner_1405A26B0
     void* pData[0x5];
 };
 
-void sub_0000000140088E90(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc); // 0x0000000140088E90
+void MoveFrom(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc); // 0x0000000140088E90
 
 struct OptionalByte_1406AED20
 {
@@ -45,12 +45,12 @@ inline void AssignOptional_1406AED20(OptionalByte_1406AED20* pDst, const Optiona
 // 0x00000001406AED20
 Record_1406AED20* sub_00000001406AED20(Record_1406AED20* pThis, Record_1406AED20* pOther)
 {
-    sub_0000000140088E90(&pThis->tFirst, &pOther->tFirst);
+    MoveFrom(&pThis->tFirst, &pOther->tFirst);
     pThis->n28 = pOther->n28;
     pThis->n2C = pOther->n2C;
     pThis->n2E = pOther->n2E;
     AssignOptional_1406AED20(&pThis->tOptional, &pOther->tOptional);
-    sub_0000000140088E90(&pThis->tSecond, &pOther->tSecond);
+    MoveFrom(&pThis->tSecond, &pOther->tSecond);
     pThis->p60 = pOther->p60;
     pThis->p68 = pOther->p68;
     pThis->n70 = pOther->n70;

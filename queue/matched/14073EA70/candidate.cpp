@@ -220,7 +220,7 @@ void sub_000000014073EA00();   // 0x000000014073EA00
 
 // file-local: the link knew that no pointer reaches a default instance's pointer
 extern const char g_000000014174E750[];   // 0x000000014174E750
-static struct Deletable_000000014073EA00* g_0000000141DDCE10;   // 0x0000000141DDCE10
+static struct Deletable_000000014073EA00* Level_default_instance_;   // 0x0000000141DDCE10
 static struct Deletable_000000014073EA00* default_instance_;   // 0x0000000141DDCE18
 void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
 
@@ -229,9 +229,9 @@ struct Links1_14073EA70
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141DDCE10 == nullptr)
+        if (Level_default_instance_ == nullptr)
             protobuf_AddDesc_common_game_context_2eproto();
-        *(void**)((char*)this + 0x38) = (void*)g_0000000141DDCE10;
+        *(void**)((char*)this + 0x38) = (void*)Level_default_instance_;
     }
 };
 extern bool g_0000000141F6FE27;   // 0x0000000141F6FE27
@@ -249,7 +249,7 @@ void protobuf_AddDesc_common_game_context_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_000000014174E750, 452);
     InternalRegisterGeneratedFile("common_game_context.proto", (void (*)(void*, void*))&sub_000000014073E980);
-    g_0000000141DDCE10 = (Deletable_000000014073EA00*)new Object1_14073EA70;
+    Level_default_instance_ = (Deletable_000000014073EA00*)new Object1_14073EA70;
     default_instance_ = (Deletable_000000014073EA00*)new Object_14073F6D0;
     ((Links1_14073EA70*)default_instance_)->InitAsDefaultInstance();
     sub_0000000140A6C280((void (*)())&sub_000000014073EA00);

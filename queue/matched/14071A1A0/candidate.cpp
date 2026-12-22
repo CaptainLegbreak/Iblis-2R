@@ -179,15 +179,15 @@ extern const char g_0000000141749D18[];   // 0x0000000141749D18
 static Deletable_000000014071A130* g_0000000141DDCD30;   // 0x0000000141DDCD30
 static void* g_0000000141DDCE50;   // 0x0000000141DDCE50
 static void* g_0000000141DDCE70;   // 0x0000000141DDCE70
-static void* g_0000000141DDCEA0;   // 0x0000000141DDCEA0
+static void* GpuDetails_default_instance_;   // 0x0000000141DDCEA0
 static void* g_0000000141DDCE90;   // 0x0000000141DDCE90
 static void* g_0000000141DDCE98;   // 0x0000000141DDCE98
-static void* g_0000000141DDCE58;   // 0x0000000141DDCE58
+static void* AudioSettings_default_instance_;   // 0x0000000141DDCE58
 static void* g_0000000141DDCE78;   // 0x0000000141DDCE78
 static void* g_0000000141DDCEA8;   // 0x0000000141DDCEA8
-static void* g_0000000141DDCE60;   // 0x0000000141DDCE60
+static void* GlobalGameCreationSettings_default_instance_;   // 0x0000000141DDCE60
 static void* g_0000000141DDCE68;   // 0x0000000141DDCE68
-static void* g_0000000141DDCE88;   // 0x0000000141DDCE88
+static void* OnlineGameCreationSettings_default_instance_;   // 0x0000000141DDCE88
 static void* g_0000000141DDCE80;   // 0x0000000141DDCE80
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_000000014071A130();   // 0x000000014071A130
@@ -279,33 +279,33 @@ struct Links1_14071A1A0
         if (g_0000000141DDCE70 == nullptr)
             protobuf_AddDesc_settings_system_cpu_2eproto();
         *(void**)((char*)this + 0x28) = (void*)g_0000000141DDCE70;
-        if (g_0000000141DDCEA0 == nullptr)
+        if (GpuDetails_default_instance_ == nullptr)
             protobuf_AddDesc_settings_system_gpu_2eproto();
-        *(void**)((char*)this + 0x30) = (void*)g_0000000141DDCEA0;
+        *(void**)((char*)this + 0x30) = (void*)GpuDetails_default_instance_;
         if (g_0000000141DDCE90 == nullptr)
             protobuf_AddDesc_settings_system_memory_2eproto();
         *(void**)((char*)this + 0x38) = (void*)g_0000000141DDCE90;
         if (g_0000000141DDCE98 == nullptr)
             protobuf_AddDesc_settings_game_accessibility_2eproto();
         *(void**)((char*)this + 0x40) = (void*)g_0000000141DDCE98;
-        if (g_0000000141DDCE58 == nullptr)
+        if (AudioSettings_default_instance_ == nullptr)
             protobuf_AddDesc_settings_game_audio_2eproto();
-        *(void**)((char*)this + 0x48) = (void*)g_0000000141DDCE58;
+        *(void**)((char*)this + 0x48) = (void*)AudioSettings_default_instance_;
         if (g_0000000141DDCE78 == nullptr)
             protobuf_AddDesc_settings_game_automap_2eproto();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141DDCE78;
         if (g_0000000141DDCEA8 == nullptr)
             protobuf_AddDesc_settings_game_gameplay_2eproto();
         *(void**)((char*)this + 0x58) = (void*)g_0000000141DDCEA8;
-        if (g_0000000141DDCE60 == nullptr)
+        if (GlobalGameCreationSettings_default_instance_ == nullptr)
             protobuf_AddDesc_settings_game_global_creation_2eproto();
-        *(void**)((char*)this + 0x60) = (void*)g_0000000141DDCE60;
+        *(void**)((char*)this + 0x60) = (void*)GlobalGameCreationSettings_default_instance_;
         if (g_0000000141DDCE68 == nullptr)
             protobuf_AddDesc_settings_game_graphics_2eproto();
         *(void**)((char*)this + 0x68) = (void*)g_0000000141DDCE68;
-        if (g_0000000141DDCE88 == nullptr)
+        if (OnlineGameCreationSettings_default_instance_ == nullptr)
             protobuf_AddDesc_settings_game_online_creation_2eproto();
-        *(void**)((char*)this + 0x70) = (void*)g_0000000141DDCE88;
+        *(void**)((char*)this + 0x70) = (void*)OnlineGameCreationSettings_default_instance_;
         if (g_0000000141DDCE80 == nullptr)
             protobuf_AddDesc_settings_game_ui_2eproto();
         *(void**)((char*)this + 0x78) = (void*)g_0000000141DDCE80;

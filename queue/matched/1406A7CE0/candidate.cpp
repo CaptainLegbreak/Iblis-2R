@@ -6,7 +6,7 @@ struct KeyEntry
     const char* szName;     // 0x08
 };
 
-void sub_00000001406655A0(KeyEntry* pEntry, const char* szName, void* pFirst, void* pSecond);   // 0x00000001406655A0
+void EnumType_000000014014D5A0(KeyEntry* pEntry, const char* szName, void* pFirst, void* pSecond);   // 0x00000001406655A0
 extern const void* const g_0000000141743CD0[];   // 0x0000000141743CD0
 extern KeyEntry g_0000000142060440;   // 0x0000000142060440
 // iblis: differs the object is a key entry whose vtable this function stores; the char[] declaration is the generated destructor's untyped one
@@ -14,7 +14,7 @@ extern KeyEntry g_0000000142060440;   // 0x0000000142060440
 // 0x00000001406A7CE0
 KeyEntry* sub_00000001406A7CE0()
 {
-    sub_00000001406655A0(&g_0000000142060440, "CONTROLLERKEY", nullptr, nullptr);
+    EnumType_000000014014D5A0(&g_0000000142060440, "CONTROLLERKEY", nullptr, nullptr);
     g_0000000142060440.pVTable = g_0000000141743CD0;
     return &g_0000000142060440;
 }

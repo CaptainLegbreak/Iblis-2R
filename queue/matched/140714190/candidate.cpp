@@ -179,18 +179,18 @@ extern const char g_00000001417491C0[];   // 0x00000001417491C0
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-static Deletable_0000000140714120* g_0000000141DDCD20;   // 0x0000000141DDCD20
+static Deletable_0000000140714120* GameClientClosed_ClosingContext_default_instance_;   // 0x0000000141DDCD20
 static void* g_0000000141DDCE50;   // 0x0000000141DDCE50
 static void* g_0000000141DDCE70;   // 0x0000000141DDCE70
-static void* g_0000000141DDCEA0;   // 0x0000000141DDCEA0
+static void* GpuDetails_default_instance_;   // 0x0000000141DDCEA0
 static void* g_0000000141DDCE90;   // 0x0000000141DDCE90
 static void* g_0000000141DDCE98;   // 0x0000000141DDCE98
-static void* g_0000000141DDCE58;   // 0x0000000141DDCE58
+static void* AudioSettings_default_instance_;   // 0x0000000141DDCE58
 static void* g_0000000141DDCE78;   // 0x0000000141DDCE78
 static void* g_0000000141DDCEA8;   // 0x0000000141DDCEA8
-static void* g_0000000141DDCE60;   // 0x0000000141DDCE60
+static void* GlobalGameCreationSettings_default_instance_;   // 0x0000000141DDCE60
 static void* g_0000000141DDCE68;   // 0x0000000141DDCE68
-static void* g_0000000141DDCE88;   // 0x0000000141DDCE88
+static void* OnlineGameCreationSettings_default_instance_;   // 0x0000000141DDCE88
 static void* g_0000000141DDCE80;   // 0x0000000141DDCE80
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000140714120();   // 0x0000000140714120
@@ -277,42 +277,42 @@ struct Links1_140714190
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141DDCD20 == nullptr)
+        if (GameClientClosed_ClosingContext_default_instance_ == nullptr)
             protobuf_AddDesc_client_game_closed_2eproto();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCD20;
+        *(void**)((char*)this + 0x18) = (void*)GameClientClosed_ClosingContext_default_instance_;
         if (g_0000000141DDCE50 == nullptr)
             protobuf_AddDesc_common_user_data_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141DDCE50;
         if (g_0000000141DDCE70 == nullptr)
             protobuf_AddDesc_settings_system_cpu_2eproto();
         *(void**)((char*)this + 0x28) = (void*)g_0000000141DDCE70;
-        if (g_0000000141DDCEA0 == nullptr)
+        if (GpuDetails_default_instance_ == nullptr)
             protobuf_AddDesc_settings_system_gpu_2eproto();
-        *(void**)((char*)this + 0x30) = (void*)g_0000000141DDCEA0;
+        *(void**)((char*)this + 0x30) = (void*)GpuDetails_default_instance_;
         if (g_0000000141DDCE90 == nullptr)
             protobuf_AddDesc_settings_system_memory_2eproto();
         *(void**)((char*)this + 0x38) = (void*)g_0000000141DDCE90;
         if (g_0000000141DDCE98 == nullptr)
             protobuf_AddDesc_settings_game_accessibility_2eproto();
         *(void**)((char*)this + 0x40) = (void*)g_0000000141DDCE98;
-        if (g_0000000141DDCE58 == nullptr)
+        if (AudioSettings_default_instance_ == nullptr)
             protobuf_AddDesc_settings_game_audio_2eproto();
-        *(void**)((char*)this + 0x48) = (void*)g_0000000141DDCE58;
+        *(void**)((char*)this + 0x48) = (void*)AudioSettings_default_instance_;
         if (g_0000000141DDCE78 == nullptr)
             protobuf_AddDesc_settings_game_automap_2eproto();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141DDCE78;
         if (g_0000000141DDCEA8 == nullptr)
             protobuf_AddDesc_settings_game_gameplay_2eproto();
         *(void**)((char*)this + 0x58) = (void*)g_0000000141DDCEA8;
-        if (g_0000000141DDCE60 == nullptr)
+        if (GlobalGameCreationSettings_default_instance_ == nullptr)
             protobuf_AddDesc_settings_game_global_creation_2eproto();
-        *(void**)((char*)this + 0x60) = (void*)g_0000000141DDCE60;
+        *(void**)((char*)this + 0x60) = (void*)GlobalGameCreationSettings_default_instance_;
         if (g_0000000141DDCE68 == nullptr)
             protobuf_AddDesc_settings_game_graphics_2eproto();
         *(void**)((char*)this + 0x68) = (void*)g_0000000141DDCE68;
-        if (g_0000000141DDCE88 == nullptr)
+        if (OnlineGameCreationSettings_default_instance_ == nullptr)
             protobuf_AddDesc_settings_game_online_creation_2eproto();
-        *(void**)((char*)this + 0x70) = (void*)g_0000000141DDCE88;
+        *(void**)((char*)this + 0x70) = (void*)OnlineGameCreationSettings_default_instance_;
         if (g_0000000141DDCE80 == nullptr)
             protobuf_AddDesc_settings_game_ui_2eproto();
         *(void**)((char*)this + 0x78) = (void*)g_0000000141DDCE80;
@@ -347,7 +347,7 @@ void protobuf_AddDesc_client_game_closed_2eproto()
     sub_0000000140A808C0(g_0000000141748B60, 1627);
     InternalRegisterGeneratedFile("client_game_closed.proto", (void (*)(void*, void*))&sub_00000001407140A0);
     Deletable_0000000140714120_file::default_instance_ = (Deletable_0000000140714120*)new Object1_140714190;
-    g_0000000141DDCD20 = (Deletable_0000000140714120*)new Object2_140714190;
+    GameClientClosed_ClosingContext_default_instance_ = (Deletable_0000000140714120*)new Object2_140714190;
     ((Links1_140714190*)Deletable_0000000140714120_file::default_instance_)->InitAsDefaultInstance();
     sub_0000000140A6C280(&sub_0000000140714120);
 }

@@ -14,7 +14,7 @@ struct Range_140628350
     void sub_000000014063B410(Visitor_140628350 tVisitor);   // 0x000000014063B410
 };
 
-Range_140628350 sub_000000014063B630(void* pSource);   // 0x000000014063B630
+Range_140628350 Assure(void* pSource);   // 0x000000014063B630
 
 class Owner_140628350
 {
@@ -32,7 +32,7 @@ void Owner_140628350::sub_0000000140628350()
 {
     void* pListCopy = pList;
     Owner_140628350* pSelf = this;
-    Range_140628350 tRange = sub_000000014063B630(pSource);
+    Range_140628350 tRange = Assure(pSource);
     Visitor_140628350 tVisitor;
     tVisitor.pOwner = this;
     tVisitor.ppList = &pListCopy;

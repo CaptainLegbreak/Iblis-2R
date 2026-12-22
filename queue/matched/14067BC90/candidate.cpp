@@ -1,6 +1,6 @@
 // Constructor: builds the 0x108-byte base, starts the name string empty in its inline buffer, sets the class's
 // vtable, clears the two pointers after the string and sets the counters and flags.
-void* sub_00000001401F2170(void* pMemory, void* pArg1, void* pArg2);   // 0x00000001401F2170
+void* Owner_1401F2170(void* pMemory, void* pArg1, void* pArg2);   // 0x00000001401F2170
 extern const char g_000000014173F810[];   // 0x000000014173F810
 
 struct String_14067BC90
@@ -29,7 +29,7 @@ struct Object_14067BC90
 // 0x000000014067BC90
 Object_14067BC90* sub_000000014067BC90(Object_14067BC90* pThis, void* pArg1, void* pArg2)
 {
-    sub_00000001401F2170(pThis, pArg1, pArg2);
+    Owner_1401F2170(pThis, pArg1, pArg2);
     pThis->tName.pData = pThis->tName.aBuffer;
     pThis->tName.nSize = 0;
     pThis->tName.nCapacity = 0x800000000000000Full;

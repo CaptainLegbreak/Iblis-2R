@@ -55,7 +55,7 @@ struct Owned_14073F790
     virtual void Destroy(unsigned int nFlags);
 };
 struct Deletable_000000014073EA00;
-extern Deletable_000000014073EA00* g_0000000141DDCE18;   // 0x0000000141DDCE18
+extern Deletable_000000014073EA00* GameContext_default_instance_;   // 0x0000000141DDCE18
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 struct Object_14073F730
@@ -80,7 +80,7 @@ Object_14073F730::~Object_14073F730()
     DestroyString_14073F790(p20);
     DestroyString_14073F790(p30);
     DestroyString_14073F790(p48);
-    if (this != reinterpret_cast<Object_14073F730*>(g_0000000141DDCE18))
+    if (this != reinterpret_cast<Object_14073F730*>(GameContext_default_instance_))
     {
         if (p38)
             p38->Destroy(1);

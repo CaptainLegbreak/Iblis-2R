@@ -7,13 +7,13 @@ struct sub_00000001406B9660_Heap
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 
 struct sub_00000001406B8CB0_Object;
-sub_00000001406B8CB0_Object* sub_00000001406B8CB0(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001406B8CB0
+sub_00000001406B8CB0_Object* Object_1406B8CB0(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001406B8CB0
 
 // 0x00000001406B9660
 sub_00000001406B8CB0_Object* sub_00000001406B9660(void* pUnused, void* pFirst, void* pSecond)
 {
     void* pMemory = reinterpret_cast<sub_00000001406B9660_Heap*>(g_0000000141A87F18)->Alloc(0xBD0, 4);
     if (pMemory)
-        return sub_00000001406B8CB0(pMemory, pFirst, pSecond);
+        return Object_1406B8CB0(pMemory, pFirst, pSecond);
     return nullptr;
 }

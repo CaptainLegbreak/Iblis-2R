@@ -51,7 +51,7 @@ struct EntryVector_140670EA0
 };
 
 struct Owner_140670EA0;
-void sub_0000000140671B30(EntryVector_140670EA0* pVector, const Update_140670EA0* pUpdate);   // 0x0000000140671B30
+void PushBack(EntryVector_140670EA0* pVector, const Update_140670EA0* pUpdate);   // 0x0000000140671B30
 void sub_00000001406720D0(Entry_140670EA0* pBegin, Entry_140670EA0* pEnd, long long nCount, Owner_140670EA0* pOwner);   // 0x00000001406720D0
 
 struct Owner_140670EA0
@@ -81,7 +81,7 @@ void Owner_140670EA0::sub_0000000140670EA0(const Update_140670EA0* pUpdate)
     }
     else
     {
-        sub_0000000140671B30(pEntries, pUpdate);
+        PushBack(pEntries, pUpdate);
         Entry_140670EA0* pBeginLocal = pEntries->pData;
     Entry_140670EA0*& pBegin = pBeginLocal;
         long long nBytes = (long long)(pEntries->nCount << 6);

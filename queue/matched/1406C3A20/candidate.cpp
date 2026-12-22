@@ -7,7 +7,7 @@ extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern void* g_0000000141746540[];   // 0x0000000141746540
 struct Object_140666EE0;
 Object_140666EE0* sub_0000000140666EE0(Object_140666EE0* pThis, const char* szName, void* pOwner);   // 0x0000000140666EE0
-void* sub_00000001402256E0(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001402256E0
+void* Control_1406B9CE0(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001402256E0
 struct Object_1406C3A20
 {
     const void* pVtbl;                      // 0x000
@@ -57,8 +57,8 @@ inline Object_1406C3A20* Construct_1406C3A20(Object_1406C3A20* pThis, void* pFir
     pThis->bF0 = true;
     pThis->nF8 = 0;
     pThis->nFC = 5000;
-    sub_00000001402256E0(pThis->tSubtitle, (void*)"Subtitle", pThis);
-    sub_00000001402256E0(pThis->tHoldToSkip, (void*)"HoldToSkip", pThis);
+    Control_1406B9CE0(pThis->tSubtitle, (void*)"Subtitle", pThis);
+    Control_1406B9CE0(pThis->tHoldToSkip, (void*)"HoldToSkip", pThis);
     pThis->b560 = false;
     pThis->b561 = false;
     pThis->b562 = false;

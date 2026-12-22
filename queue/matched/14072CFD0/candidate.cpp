@@ -182,7 +182,7 @@ extern const char g_000000014174C6D0[];   // 0x000000014174C6D0
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-static Deletable_000000014072CF60* g_0000000141DDCDB0;   // 0x0000000141DDCDB0
+static Deletable_000000014072CF60* BossKilled_BossDetails_default_instance_;   // 0x0000000141DDCDB0
 static Deletable_000000014075B2E0* g_0000000141DDCED0;   // 0x0000000141DDCED0
 static Deletable_0000000140759270* g_0000000141DDCEC0;   // 0x0000000141DDCEC0
 static void* g_0000000141DDCE08;   // 0x0000000141DDCE08
@@ -263,9 +263,9 @@ struct Links1_14072CFD0
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141DDCDB0 == nullptr)
+        if (BossKilled_BossDetails_default_instance_ == nullptr)
             protobuf_AddDesc_game_boss_killed_2eproto();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCDB0;
+        *(void**)((char*)this + 0x18) = (void*)BossKilled_BossDetails_default_instance_;
         if (g_0000000141DDCED0 == nullptr)
             protobuf_AddDesc_common_inventory_state_2eproto();
         *(void**)((char*)this + 0x38) = (void*)g_0000000141DDCED0;
@@ -306,7 +306,7 @@ void protobuf_AddDesc_game_boss_killed_2eproto()
     sub_0000000140A808C0(g_000000014174C2E0, 853);
     InternalRegisterGeneratedFile("game_boss_killed.proto", (void (*)(void*, void*))&sub_000000014072CEE0);
     Deletable_000000014072CF60_file::default_instance_ = (Deletable_000000014072CF60*)new Object1_14072CFD0;
-    g_0000000141DDCDB0 = (Deletable_000000014072CF60*)new Object2_14072CFD0;
+    BossKilled_BossDetails_default_instance_ = (Deletable_000000014072CF60*)new Object2_14072CFD0;
     ((Links1_14072CFD0*)Deletable_000000014072CF60_file::default_instance_)->InitAsDefaultInstance();
     sub_0000000140A6C280(&sub_000000014072CF60);
 }

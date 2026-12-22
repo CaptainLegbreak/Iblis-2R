@@ -9,7 +9,7 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Element_140704110 { char _unk0x00[0xD8]; };
-void sub_0000000140704D10(Element_140704110* pElement);   // 0x0000000140704D10
+void Clear(Element_140704110* pElement);   // 0x0000000140704D10
 
 struct Array_140704110
 {
@@ -25,7 +25,7 @@ void sub_0000000140704110(Array_140704110* pArray)
     Element_140704110* pElement = pArray->pData;
     Element_140704110* pEnd = pElement + pArray->nCount;
     for (; pElement != pEnd; ++pElement)
-        sub_0000000140704D10(pElement);
+        Clear(pElement);
 
     if (pArray->nCapacity >= 0)
     {

@@ -40,7 +40,7 @@ struct String_1402A5050
     }
     String_1402A5050(String_1402A5050&& other);   // 0x00000001402A5050
 };
-void sub_0000000140704D10(void* pItem);   // 0x0000000140704D10
+void Clear(void* pItem);   // 0x0000000140704D10
 // iblis: differs the same function, seen through the types this unit names
 struct Part1_140705590
 {
@@ -55,7 +55,7 @@ struct Item_140705590
     Part1_140705590 tB8;                            // 0xB8
 
     Item_140705590(Item_140705590&& t) = default;
-    __forceinline ~Item_140705590() { sub_0000000140704D10(reinterpret_cast<void**>(this) + 0); }
+    __forceinline ~Item_140705590() { Clear(reinterpret_cast<void**>(this) + 0); }
 };
 Item_140705590* sub_0000000140705EF0(const Item_140705590* pFirst, const Item_140705590* pLast, Item_140705590* pTo);   // 0x0000000140705EF0
 void sub_0000000140705110(Item_140705590* pTo, Item_140705590* pFrom);   // 0x0000000140705110

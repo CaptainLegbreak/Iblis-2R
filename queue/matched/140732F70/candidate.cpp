@@ -224,7 +224,7 @@ void sub_0000000140732F30();   // 0x0000000140732F30
 
 // file-local: the link knew that no pointer reaches a default instance's pointer
 extern const char g_000000014174D060[];   // 0x000000014174D060
-static struct sub_0000000140732F30_Object* g_0000000141DDCDD0;   // 0x0000000141DDCDD0
+static struct sub_0000000140732F30_Object* ItemDetails_default_instance_;   // 0x0000000141DDCDD0
 extern bool g_0000000141F6FE20;   // 0x0000000141F6FE20
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
@@ -240,6 +240,6 @@ void protobuf_AddDesc_common_item_detailed_state_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_000000014174D060, 942);
     InternalRegisterGeneratedFile("common_item_detailed_state.proto", (void (*)(void*, void*))&sub_0000000140732EE0);
-    g_0000000141DDCDD0 = (sub_0000000140732F30_Object*)new Msg_0000000140733420;
+    ItemDetails_default_instance_ = (sub_0000000140732F30_Object*)new Msg_0000000140733420;
     sub_0000000140A6C280((void (*)())&sub_0000000140732F30);
 }

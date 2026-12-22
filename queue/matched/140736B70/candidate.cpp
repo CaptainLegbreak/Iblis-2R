@@ -7,7 +7,7 @@ struct Owned_140736B70
 struct sub_0000000140736790_Object;
 extern void* g_000000014174D7C8[];   // 0x000000014174D7C8
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern sub_0000000140736790_Object* g_0000000141DDCDD8;   // 0x0000000141DDCDD8
+extern sub_0000000140736790_Object* ItemTransmogrified_default_instance_;   // 0x0000000141DDCDD8
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
@@ -60,7 +60,7 @@ struct Message_140736B70 : Base_140736B70
     ~Message_140736B70()
     {
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if ((void*)this != (void*)g_0000000141DDCDD8)
+        if ((void*)this != (void*)ItemTransmogrified_default_instance_)
         {
             pVtbl = g_000000014174D7C8;
             if (pOwned18)

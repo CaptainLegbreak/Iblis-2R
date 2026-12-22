@@ -7,7 +7,7 @@ struct Owned_1407232F0
 struct Deletable_0000000140722320;
 extern char g_000000014174AF18[];   // 0x000000014174AF18
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Deletable_0000000140722320* g_0000000141DDCD68;   // 0x0000000141DDCD68
+extern Deletable_0000000140722320* QuestUpdate_default_instance_;   // 0x0000000141DDCD68
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
@@ -63,7 +63,7 @@ struct Message_1407232F0 : Base_1407232F0
     ~Message_1407232F0()
     {
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if ((void*)this != (void*)g_0000000141DDCD68)
+        if ((void*)this != (void*)QuestUpdate_default_instance_)
         {
             pVtbl = g_000000014174AF18;
             if (pOwned18)

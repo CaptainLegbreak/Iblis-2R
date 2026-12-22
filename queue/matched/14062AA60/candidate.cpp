@@ -1,4 +1,4 @@
-void sub_00000001406435A0(void* pHandle);   // 0x00000001406435A0
+void Release(void* pHandle);   // 0x00000001406435A0
 // iblis: differs the handle is passed in rcx
 
 struct Element_14062AA60
@@ -24,7 +24,7 @@ void sub_000000014062AA60(Owner_14062AA60* pOwner)
     {
         if (pIt->pHandle)
         {
-            sub_00000001406435A0(pIt->pHandle);
+            Release(pIt->pHandle);
         }
     }
     pOwner->pEnd = pOwner->pBegin;

@@ -23,7 +23,7 @@ struct Pool_1405F4690
     Delegate_1405F4690* pEnd;           // 0x58
 };
 
-Pool_1405F4690* sub_0000000140590370(void* pOwner);   // 0x0000000140590370
+Pool_1405F4690* Assure(void* pOwner);   // 0x0000000140590370
 void sub_00000001405F6B30(Pool_1405F4690* pStorage, unsigned int nKey);   // 0x00000001405F6B30
 
 static __forceinline bool Contains_1405F45B0(Pool_1405F4690* pStorage, unsigned int nKey)
@@ -43,7 +43,7 @@ static __forceinline Instance_1405F4690* Get_1405F45B0(Pool_1405F4690* pStorage,
 // 0x00000001405F45B0
 Instance_1405F4690* sub_00000001405F45B0(void* pOwner, unsigned int nKey)
 {
-    Pool_1405F4690* pStorage = sub_0000000140590370(pOwner);
+    Pool_1405F4690* pStorage = Assure(pOwner);
     if (Contains_1405F45B0(pStorage, nKey))
         return Get_1405F45B0(pStorage, nKey);
     sub_00000001405F6B30(pStorage, nKey);

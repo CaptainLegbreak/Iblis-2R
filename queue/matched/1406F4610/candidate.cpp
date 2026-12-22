@@ -11,7 +11,7 @@ struct Visit_1406F4610
     void** ppKey;           // 0x08
 };
 
-void* sub_0000000140594EF0(void* pSource);   // 0x0000000140594EF0
+void* Assure(void* pSource);   // 0x0000000140594EF0
 void sub_00000001406FB680(void** ppFound, Visit_1406F4610* pVisit);   // 0x00000001406FB680
 
 // Looks the source up, then visits the result with the request and its key.
@@ -19,7 +19,7 @@ void sub_00000001406FB680(void** ppFound, Visit_1406F4610* pVisit);   // 0x00000
 void sub_00000001406F4610(Request_1406F4610* pRequest)
 {
     void* pKey = pRequest->pKey;
-    void* pFound = sub_0000000140594EF0(pRequest->pSource);
+    void* pFound = Assure(pRequest->pSource);
     Visit_1406F4610 tVisit = { pRequest, &pKey };
     sub_00000001406FB680(&pFound, &tVisit);
 }

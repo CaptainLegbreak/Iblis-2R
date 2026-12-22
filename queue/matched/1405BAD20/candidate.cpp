@@ -7,7 +7,7 @@ struct IAllocator_14053D7B0
     virtual void Free(void* pMemory);
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
-void sub_000000014090D6F0(void* pItem);   // 0x000000014090D6F0
+void Release(void* pItem);   // 0x000000014090D6F0
 // iblis: differs the item is passed in rcx
 
 struct Element_1405BAD20
@@ -39,7 +39,7 @@ void sub_00000001405BAD20(Vector_1405BAD20* pVector)
         for (Element_1405BAD20* pElement = pVector->pBegin; pElement != pEnd; ++pElement)
         {
             if (pElement->pItem)
-                sub_000000014090D6F0(pElement->pItem);
+                Release(pElement->pItem);
         }
         Free_1405BAD20(pVector->pBegin);
         pVector->pBegin = nullptr;

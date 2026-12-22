@@ -13,12 +13,12 @@ struct Widget {
 };
 
 extern void* g_0000000141D709B8; // 0x141D709B8
-void sub_00000001406AB240(Widget*, void*); // 0x1406AB240
+void SetCount(Widget*, void*); // 0x1406AB240
 
 // 0x1406AB1E0
 void sub_00000001406AB1E0(Widget* panel)
 {
-    sub_00000001406AB240(panel, g_0000000141D709B8);
+    SetCount(panel, g_0000000141D709B8);
     for (Widget** it = panel->begin, **last = panel->begin + panel->count; it != last; ++it) {
         Widget* child = *it;
         if (child->active)

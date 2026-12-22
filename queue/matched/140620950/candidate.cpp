@@ -13,18 +13,18 @@ struct Table_140620950
     Entry_140620950* pEntries;              // 0x38
 };
 
-Table_140620950* sub_000000014062AE70(void* pThis);   // 0x000000014062AE70
-void sub_00000001406435A0();   // 0x00000001406435A0
+Table_140620950* Assure(void* pThis);   // 0x000000014062AE70
+void Release();   // 0x00000001406435A0
 // iblis: differs releases the resource passed to it
 
 // 0x0000000140620950
 void sub_0000000140620950(void* pThis, unsigned int nHandle)
 {
-    Table_140620950* pTable = sub_000000014062AE70(pThis);
+    Table_140620950* pTable = Assure(pThis);
     Entry_140620950* pEntry = &pTable->pEntries[pTable->ppPages[(nHandle >> 8) & 0xFFF][nHandle & 0xFF]];
     if (pEntry->pResource)
     {
-        reinterpret_cast<void (*)(void*)>(sub_00000001406435A0)(pEntry->pResource);
+        reinterpret_cast<void (*)(void*)>(Release)(pEntry->pResource);
     }
     pEntry->pResource = nullptr;
 }

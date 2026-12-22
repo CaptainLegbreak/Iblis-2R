@@ -4,15 +4,15 @@ struct sub_000000014073B180_Object
     virtual void* Destroy(unsigned int nFlags);
 };
 
-extern sub_000000014073B180_Object* g_0000000141DDCDF8;   // 0x0000000141DDCDF8
-extern void* g_0000000141EF8400;   // 0x0000000141EF8400
+extern sub_000000014073B180_Object* ItemRepaired_default_instance_;   // 0x0000000141DDCDF8
+extern void* ItemRepaired_reflection_;   // 0x0000000141EF8400
 
 // 0x000000014073B180
 void sub_000000014073B180()
 {
-    if (g_0000000141DDCDF8)
-        g_0000000141DDCDF8->Destroy(1);
-    sub_000000014073B180_Object* pObject = (sub_000000014073B180_Object*)g_0000000141EF8400;
+    if (ItemRepaired_default_instance_)
+        ItemRepaired_default_instance_->Destroy(1);
+    sub_000000014073B180_Object* pObject = (sub_000000014073B180_Object*)ItemRepaired_reflection_;
     if (pObject)
         pObject->Destroy(1);
 }

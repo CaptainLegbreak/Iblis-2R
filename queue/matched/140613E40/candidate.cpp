@@ -8,7 +8,7 @@ struct IAllocator_14053D7B0
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 struct Entry_140613E40 { void* pOwned; char opaque[16]; };
-void sub_0000000140950CC0(void* pOwned); // 0x0000000140950CC0
+void Release(void* pOwned); // 0x0000000140950CC0
 // iblis: differs the entry owner pointer is passed in rcx here.
 
 struct Vector_140613E40
@@ -21,7 +21,7 @@ struct Vector_140613E40
 inline void DestroyRange_140613E40(Entry_140613E40* pFirst, Entry_140613E40* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
-        if(pFirst->pOwned)sub_0000000140950CC0(pFirst->pOwned);
+        if(pFirst->pOwned)Release(pFirst->pOwned);
 }
 inline void Deallocate_140613E40(Entry_140613E40* pMemory)
 {

@@ -12,7 +12,7 @@ struct Owner_140610610
 	void* pKey;   // +0x18
 };
 
-void sub_000000014010D5D0(Entry_140610610* pEntry);   // 0x000000014010D5D0
+void StopEntry(Entry_140610610* pEntry);   // 0x000000014010D5D0
 
 extern Entry_140610610** g_0000000141E122A0;   // 0x0000000141E122A0
 extern unsigned long long g_0000000141E122A8;  // 0x0000000141E122A8
@@ -28,7 +28,7 @@ void sub_0000000140610610(Owner_140610610* pOwner)
 	{
 		if ((*pEntry)->pKey == pKey)
 		{
-			sub_000000014010D5D0(*pEntry);
+			StopEntry(*pEntry);
 			return;
 		}
 	}

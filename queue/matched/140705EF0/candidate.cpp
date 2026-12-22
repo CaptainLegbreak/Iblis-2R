@@ -5,7 +5,7 @@ struct String_1402A5050
 
     String_1402A5050(String_1402A5050&& other);   // 0x00000001402A5050
 };
-void sub_0000000140705870(void* pDest, const void* pSource);   // 0x0000000140705870
+void Part_140705590(void* pDest, const void* pSource);   // 0x0000000140705870
 
 struct Second_140705EF0
 {
@@ -14,7 +14,7 @@ struct Second_140705EF0
 
     __forceinline Second_140705EF0& operator=(const Second_140705EF0& other)
     {
-        sub_0000000140705870(aData, other.aData);
+        Part_140705590(aData, other.aData);
         nFlag = other.nFlag;
         return *this;
     }

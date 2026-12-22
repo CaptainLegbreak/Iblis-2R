@@ -18,7 +18,7 @@ struct Part_14061B3D0
 
     Part_14061B3D0(const Part_14061B3D0& tOther);   // 0x000000014061DC10
 };
-Part_14061B3D0* sub_000000014061DB10(Part_14061B3D0* pTo, Part_14061B3D0* pFrom);   // 0x000000014061DB10
+Part_14061B3D0* Array_14061DB10(Part_14061B3D0* pTo, Part_14061B3D0* pFrom);   // 0x000000014061DB10
 
 struct Entry_14061D1E0
 {
@@ -28,8 +28,8 @@ struct Entry_14061D1E0
 
     __forceinline Entry_14061D1E0(Entry_14061D1E0&& o) : t00(o.t00)
     {
-        sub_000000014061DB10(&t10, &o.t10);
-        sub_000000014061DB10(&t28, &o.t28);
+        Array_14061DB10(&t10, &o.t10);
+        Array_14061DB10(&t28, &o.t28);
     }
     __forceinline Entry_14061D1E0(const Entry_14061D1E0& o) : t00(o.t00), t10(o.t10), t28(o.t28) {}
 };

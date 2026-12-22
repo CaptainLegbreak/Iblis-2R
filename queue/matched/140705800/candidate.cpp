@@ -1,5 +1,5 @@
 struct Inner_1405A26B0;
-void sub_0000000140088E90(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc); // 0x0000000140088E90
+void MoveFrom(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc); // 0x0000000140088E90
 
 struct Pair_140705800
 {
@@ -21,8 +21,8 @@ struct Object_140705800
 // 0x0000000140705800
 Object_140705800* sub_0000000140705800(Object_140705800* pThis, const Object_140705800* pOther)
 {
-    sub_0000000140088E90(reinterpret_cast<Inner_1405A26B0*>(pThis->inner00), reinterpret_cast<Inner_1405A26B0*>(const_cast<char*>(pOther->inner00)));
-    sub_0000000140088E90(reinterpret_cast<Inner_1405A26B0*>(pThis->innerB8), reinterpret_cast<Inner_1405A26B0*>(const_cast<char*>(pOther->innerB8)));
+    MoveFrom(reinterpret_cast<Inner_1405A26B0*>(pThis->inner00), reinterpret_cast<Inner_1405A26B0*>(const_cast<char*>(pOther->inner00)));
+    MoveFrom(reinterpret_cast<Inner_1405A26B0*>(pThis->innerB8), reinterpret_cast<Inner_1405A26B0*>(const_cast<char*>(pOther->innerB8)));
     pThis->pair110 = pOther->pair110;
     pThis->n118 = pOther->n118;
     pThis->n11C = pOther->n11C;

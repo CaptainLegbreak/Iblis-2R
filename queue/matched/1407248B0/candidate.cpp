@@ -23,7 +23,7 @@ struct CodedInput_14122C5C0
 
 typedef CodedInput_14122C5C0 CodedInputStream;
 
-const uint8* sub_0000000140A6AFF0(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
+const uint8* ReadVarint32FromArray(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
 bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
 int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
 
@@ -97,7 +97,7 @@ static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
     if (BufferSize(input) >= 10 ||
         (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
     {
-        const uint8* end = sub_0000000140A6AFF0(input->pCur, &temp);
+        const uint8* end = ReadVarint32FromArray(input->pCur, &temp);
         if (end == nullptr)
             return false;
         *value = (uint32)temp;
@@ -167,7 +167,7 @@ static inline void PopLimit(CodedInputStream* input, int limit)
 }
 
 struct Message_14075C6F0;
-bool sub_000000014075C6F0(Message_14075C6F0* pThis, CodedInput_14122C5C0* pInput);   // 0x000000014075C6F0
+bool MergePartialFromCodedStream(Message_14075C6F0* pThis, CodedInput_14122C5C0* pInput);   // 0x000000014075C6F0
 
 // 0x00000001407248B0
 bool sub_00000001407248B0(CodedInput_14122C5C0* input, Message_14075C6F0* value)
@@ -178,7 +178,7 @@ bool sub_00000001407248B0(CodedInput_14122C5C0* input, Message_14075C6F0* value)
     if (!IncrementRecursionDepth(input))
         return false;
     int limit = sub_0000000140A6AE90(input, length);
-    if (!sub_000000014075C6F0(value, input))
+    if (!MergePartialFromCodedStream(value, input))
         return false;
     if (!ConsumedEntireMessage(input))
         return false;

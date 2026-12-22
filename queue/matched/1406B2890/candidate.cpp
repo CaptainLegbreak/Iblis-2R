@@ -2,7 +2,7 @@ struct Point_1406B2890 { int x, y; };
 struct Rect_1406B2890 { union { void* origin; Point_1406B2890 pos; }; Point_1406B2890 size; };
 struct Bounds_1406B2890
 {
-    Rect_1406B2890 sub_0000000140667990(); // 0x140667990
+    Rect_1406B2890 GetChildrenRect(); // 0x140667990
 };
 struct Layout_1406B2890
 {
@@ -38,7 +38,7 @@ static D2_NOINLINE Rect_1406B2890* sub_0000000140667940(Layout_1406B2890* p, Rec
 // 0x00000001406B2890
 Point_1406B2890* sub_00000001406B2890(Layout_1406B2890* p, Point_1406B2890* out)
 {
-    const auto& size = p->child->sub_0000000140667990().size;
+    const auto& size = p->child->GetChildrenRect().size;
     int width = size.x;
     int height = size.y;
     Rect_1406B2890 rect;

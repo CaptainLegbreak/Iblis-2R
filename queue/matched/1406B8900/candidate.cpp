@@ -15,7 +15,7 @@ struct sub_0000000140C867C0Vector
     sub_0000000140C867C0Entry* pEnd;
 };
 
-void sub_00000001406B89A0(sub_0000000140C867C0Vector* pVector, int nCount);   // 0x00000001406B89A0
+void Resize(sub_0000000140C867C0Vector* pVector, int nCount);   // 0x00000001406B89A0
 
 struct Pool_1406B8900
 {
@@ -29,7 +29,7 @@ struct Pool_1406B8900
     sub_0000000140C867C0Entry* Current()
     {
         if (!entries.pEnd)
-            sub_00000001406B89A0(&entries, 1);
+            Resize(&entries, 1);
         return &entries.pBegin[nIndex];
     }
 };

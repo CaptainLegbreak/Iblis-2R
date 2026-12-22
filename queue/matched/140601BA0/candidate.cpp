@@ -35,12 +35,12 @@ struct Switch_140601BA0
     int nId;                                // 0x04
 };
 
-bool sub_00000001405FD4E0(Switch_140601BA0* pSwitch);   // 0x00000001405FD4E0
+bool IsAlive(Switch_140601BA0* pSwitch);   // 0x00000001405FD4E0
 
 // 0x0000000140601BA0
 void sub_0000000140601BA0(Switch_140601BA0* pSwitch, bool bOn, Target_140601BA0** ppTarget, float fDuration)
 {
-    if (!sub_00000001405FD4E0(pSwitch))
+    if (!IsAlive(pSwitch))
         return;
 
     const float fValue = bOn ? 1.0f : 0.0f;

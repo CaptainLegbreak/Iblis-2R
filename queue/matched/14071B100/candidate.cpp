@@ -49,7 +49,7 @@ public:
     Message_140751240* mutable_field8();   // 0x0000000140713840
     Message_140757610* mutable_field9();   // 0x00000001407138E0
     Message_1407176B0* mutable_field10();   // 0x0000000140713970
-    Message_14074D700* mutable_field11();   // 0x0000000140713A20
+    Message_14074D700* MutableChild();   // 0x0000000140713A20
     Message_1407534C0* mutable_field12();   // 0x0000000140713AE0
     Message_140752480* mutable_field13();   // 0x0000000140713BB0
 
@@ -214,7 +214,7 @@ bool Object_14071ACB0::MergePartialFromCodedStream(::google::protobuf::io::Coded
       case 11: {
         if (tag == 90) {
          parse_field11:
-          DO_(sub_0000000140717910(input, mutable_field11()));
+          DO_(sub_0000000140717910(input, MutableChild()));
         } else {
           goto handle_unusual;
         }

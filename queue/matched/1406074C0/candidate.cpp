@@ -23,7 +23,7 @@ struct Table_140605B00
     Callback_140605B00* pCallbacksEnd;           // 0x58
 };
 
-Table_140605B00* sub_00000001405A58B0(void* pOwner);   // 0x00000001405A58B0
+Table_140605B00* Assure(void* pOwner);   // 0x00000001405A58B0
 void sub_0000000140609F60(Table_140605B00* pStorage, unsigned int nKey);   // 0x0000000140609F60
 
 static __forceinline bool Contains_1406074C0(Table_140605B00* pStorage, unsigned int nKey)
@@ -43,7 +43,7 @@ static __forceinline Record_140605B00* Get_1406074C0(Table_140605B00* pStorage, 
 // 0x00000001406074C0
 Record_140605B00* sub_00000001406074C0(void* pOwner, unsigned int nKey)
 {
-    Table_140605B00* pStorage = sub_00000001405A58B0(pOwner);
+    Table_140605B00* pStorage = Assure(pOwner);
     if (Contains_1406074C0(pStorage, nKey))
         return Get_1406074C0(pStorage, nKey);
     sub_0000000140609F60(pStorage, nKey);

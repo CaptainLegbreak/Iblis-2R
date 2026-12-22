@@ -8,7 +8,7 @@ public:
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern void* const g_000000014173F520[];   // 0x000000014173F520
 
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 
 
 struct Base_1406792A0
@@ -16,7 +16,7 @@ struct Base_1406792A0
     void* const* pVtbl;                     // 0x000
     char aUnknown008[0x168 - 0x008];
 
-    Base_1406792A0(void* pFirst, void* pSecond) { sub_000000014066E350(this, pFirst, pSecond); }
+    Base_1406792A0(void* pFirst, void* pSecond) { Object_14066E350(this, pFirst, pSecond); }
 };
 struct Typed_1406792A0 : Base_1406792A0
 {

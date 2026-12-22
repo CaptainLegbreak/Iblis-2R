@@ -9,14 +9,14 @@ struct Owner_1406456A0
     Owned_1406456A0* pOwned;                    // 0x08
 };
 
-void sub_00000001406435A0(Owned_1406456A0* pOwned);   // 0x00000001406435A0
+void Release(Owned_1406456A0* pOwned);   // 0x00000001406435A0
 // iblis: differs takes the owned object to release; the other units declare it bare because their call needs no argument or casts one in
 
 // 0x00000001406456A0
 Owner_1406456A0* sub_00000001406456A0(Owner_1406456A0* pObject, unsigned int nFlags)
 {
     if (pObject->pOwned)
-        sub_00000001406435A0(pObject->pOwned);
+        Release(pObject->pOwned);
     if (nFlags & 1)
     {
         IAllocator* pAllocator = GetAllocator();

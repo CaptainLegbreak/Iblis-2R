@@ -28,7 +28,7 @@ struct FloatPool_1405F5360
     }
 };
 
-FloatPool_1405F5360* sub_000000014058CF20(void* pRegistry);   // 0x000000014058CF20
+FloatPool_1405F5360* Assure(void* pRegistry);   // 0x000000014058CF20
 
 struct EntityList_1405F5360
 {
@@ -60,7 +60,7 @@ void sub_00000001405F5360(unsigned int nGroup, float fValue)
     for (; p != pEnd; ++p)
     {
         unsigned int nEntity = *p;
-        float* pTarget = sub_000000014058CF20(pRegistry)->TryGet(nEntity);
+        float* pTarget = Assure(pRegistry)->TryGet(nEntity);
         if (pTarget)
             *pTarget = fValue;
     }

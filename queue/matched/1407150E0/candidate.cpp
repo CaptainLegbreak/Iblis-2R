@@ -7,7 +7,7 @@ struct Owned_1407150E0
 struct Deletable_0000000140714120;
 extern char g_00000001417492A0[];   // 0x00000001417492A0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Deletable_0000000140714120* g_0000000141DDCD18;   // 0x0000000141DDCD18
+extern Deletable_0000000140714120* GameClientClosed_default_instance_;   // 0x0000000141DDCD18
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // A member with an out-of-line destructor.
@@ -59,7 +59,7 @@ struct Message_1407150E0 : Base_1407150E0
 void sub_00000001407150E0(Message_1407150E0* pMessage)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if ((void*)pMessage != (void*)g_0000000141DDCD18)
+    if ((void*)pMessage != (void*)GameClientClosed_default_instance_)
     {
         pMessage->pVtbl = g_00000001417492A0;
         if (pMessage->pOwned18)

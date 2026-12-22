@@ -6,7 +6,7 @@ struct sub_00000001406B1F40_Heap
 
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 
-void* sub_000000014066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 extern const char g_000000014173D998[];   // 0x000000014173D998
 
 struct Object_14065BEF0
@@ -36,7 +36,7 @@ Object_14065BEF0* sub_000000014065BEF0(void* pUnused, void* pFirst, void* pSecon
     if (pMemory)
     {
         Object_14065BEF0* pObject = (Object_14065BEF0*)pMemory;
-        sub_000000014066E350(pMemory, pFirst, pSecond);
+        Object_14066E350(pMemory, pFirst, pSecond);
         pObject->pVtbl = g_000000014173D998;
         pObject->b50 = true;
         pObject->b51 = true;

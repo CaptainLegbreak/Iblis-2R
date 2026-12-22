@@ -8,7 +8,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_000000014094EC60(void* pHandle);   // 0x000000014094EC60
+void Release(void* pHandle);   // 0x000000014094EC60
 // iblis: differs the handle is passed in rcx
 
 struct Object_1405B6F60
@@ -29,7 +29,7 @@ void sub_00000001405B6F60(Object_1405B6F60* pFirst, Object_1405B6F60* pLast)
     {
         if (pFirst->pHandle)
         {
-            sub_000000014094EC60(pFirst->pHandle);
+            Release(pFirst->pHandle);
         }
         if (pFirst->nCapacity >= 0)
         {

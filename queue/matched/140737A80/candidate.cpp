@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,16 +260,16 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_client_keybindings_updated_2eproto();   // 0x0000000140737F40
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141EF83D0;   // 0x0000000141EF83D0
-extern void* g_0000000141EF83B0;   // 0x0000000141EF83B0
+extern void* KeybindingsUpdated_descriptor_;   // 0x0000000141EF83D0
+extern void* KeybindingsUpdated_reflection_;   // 0x0000000141EF83B0
 struct Deletable_0000000140737ED0;
 struct Message_141DDCDE0
 {
     static Deletable_0000000140737ED0* default_instance_;   // 0x0000000141DDCDE0
 };
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* g_0000000141EF83C0;   // 0x0000000141EF83C0
-extern void* g_0000000141EF83C8;   // 0x0000000141EF83C8
+extern void* KeybindingsUpdated_KeybindingCommand_descriptor_;   // 0x0000000141EF83C0
+extern void* KeybindingsUpdated_KeybindingCommand_reflection_;   // 0x0000000141EF83C8
 extern Deletable_0000000140737ED0* g_0000000141DDCDE8;   // 0x0000000141DDCDE8
 extern const int g_000000014174DB70[];   // 0x000000014174DB70
 
@@ -281,12 +281,12 @@ void sub_0000000140737A80()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("client_keybindings_updated.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\client_keybindings_updated.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141EF83D0 = (void*)file->message_type(0);
-    g_0000000141EF83B0 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF83D0, (Message_140712050* const&)Message_141DDCDE0::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+    KeybindingsUpdated_descriptor_ = (void*)file->message_type(0);
+    KeybindingsUpdated_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)KeybindingsUpdated_descriptor_, (Message_140712050* const&)Message_141DDCDE0::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
-    g_0000000141EF83C0 = (void*)((const Descriptor_140712050*)g_0000000141EF83D0)->nested_type(0);
-    g_0000000141EF83C8 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF83C0, (Message_140712050* const&)g_0000000141DDCDE8, (const int*)g_000000014174DB70, 0x10, 0x8, -1,
+    KeybindingsUpdated_KeybindingCommand_descriptor_ = (void*)((const Descriptor_140712050*)KeybindingsUpdated_descriptor_)->nested_type(0);
+    KeybindingsUpdated_KeybindingCommand_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)KeybindingsUpdated_KeybindingCommand_descriptor_, (Message_140712050* const&)g_0000000141DDCDE8, (const int*)g_000000014174DB70, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
 }

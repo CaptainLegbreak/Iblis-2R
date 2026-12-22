@@ -166,17 +166,17 @@ struct sub_000000014072B990_Object;
 sub_000000014073F6D0_Object* sub_000000014072B3E0(Message_14072B3E0* pThis);   // 0x000000014072B3E0
 struct SubMerge_140740E30
 {
-    void sub_0000000140740E30(const void* pFrom);   // 0x0000000140740E30
+    void MergeFrom(const void* pFrom);   // 0x0000000140740E30
 };
 Message_14072B450* sub_000000014072B450(Owner_14072B450* pThis);   // 0x000000014072B450
 struct SubMerge_140750790
 {
-    void sub_0000000140750790(const void* pFrom);   // 0x0000000140750790
+    void MergeFrom(const void* pFrom);   // 0x0000000140750790
 };
 Message_14072B500* sub_000000014072B500(Owner_14072B500* pThis);   // 0x000000014072B500
 struct SubMerge_140756C60
 {
-    void sub_0000000140756C60(const void* pFrom);   // 0x0000000140756C60
+    void MergeFrom(const void* pFrom);   // 0x0000000140756C60
 };
 Sub_14072B5C0* sub_000000014072B5C0(Message_14072B5C0* pThis);   // 0x000000014072B5C0
 struct Message_0000000140754B00
@@ -185,7 +185,7 @@ struct Message_0000000140754B00
 };
 static const char* const s_marker_0000000140754B00 = "Message_0000000140754B00::MergeFrom(";   // 0x0000000140754B00
 
-extern sub_000000014072B990_Object* g_0000000141DDCDA0;   // 0x0000000141DDCDA0
+extern sub_000000014072B990_Object* LoadingScreenUpdated_default_instance_;   // 0x0000000141DDCDA0
 
 struct Default_141DDCDA0
 {
@@ -225,19 +225,19 @@ void Message_000000014072C800::MergeFrom(const Message_000000014072C800& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<SubMerge_140740E30*>(sub_000000014072B3E0(reinterpret_cast<Message_14072B3E0*>(this)))->sub_0000000140740E30(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DDCDA0*>(g_0000000141DDCDA0)->f_18);
+            reinterpret_cast<SubMerge_140740E30*>(sub_000000014072B3E0(reinterpret_cast<Message_14072B3E0*>(this)))->MergeFrom(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DDCDA0*>(LoadingScreenUpdated_default_instance_)->f_18);
         }
         if (from.has_20())
         {
-            reinterpret_cast<SubMerge_140750790*>(sub_000000014072B450(reinterpret_cast<Owner_14072B450*>(this)))->sub_0000000140750790(from.f_20 ? from.f_20 : reinterpret_cast<Default_141DDCDA0*>(g_0000000141DDCDA0)->f_20);
+            reinterpret_cast<SubMerge_140750790*>(sub_000000014072B450(reinterpret_cast<Owner_14072B450*>(this)))->MergeFrom(from.f_20 ? from.f_20 : reinterpret_cast<Default_141DDCDA0*>(LoadingScreenUpdated_default_instance_)->f_20);
         }
         if (from.has_28())
         {
-            reinterpret_cast<SubMerge_140756C60*>(sub_000000014072B500(reinterpret_cast<Owner_14072B500*>(this)))->sub_0000000140756C60(from.f_28 ? from.f_28 : reinterpret_cast<Default_141DDCDA0*>(g_0000000141DDCDA0)->f_28);
+            reinterpret_cast<SubMerge_140756C60*>(sub_000000014072B500(reinterpret_cast<Owner_14072B500*>(this)))->MergeFrom(from.f_28 ? from.f_28 : reinterpret_cast<Default_141DDCDA0*>(LoadingScreenUpdated_default_instance_)->f_28);
         }
         if (from.has_30())
         {
-            reinterpret_cast<Message_0000000140754B00*>(sub_000000014072B5C0(reinterpret_cast<Message_14072B5C0*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000140754B00*>(from.f_30 ? from.f_30 : reinterpret_cast<Default_141DDCDA0*>(g_0000000141DDCDA0)->f_30));
+            reinterpret_cast<Message_0000000140754B00*>(sub_000000014072B5C0(reinterpret_cast<Message_14072B5C0*>(this)))->MergeFrom(*reinterpret_cast<Message_0000000140754B00*>(from.f_30 ? from.f_30 : reinterpret_cast<Default_141DDCDA0*>(LoadingScreenUpdated_default_instance_)->f_30));
         }
         if (from.has_38())
         {

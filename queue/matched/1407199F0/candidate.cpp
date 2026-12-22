@@ -159,10 +159,10 @@ struct Owned_140718EE0;
 Message_140718AE0* sub_0000000140718AE0(Owner_140718AE0* pThis);   // 0x0000000140718AE0
 struct SubMerge_140749830
 {
-    void sub_0000000140749830(const void* pFrom);   // 0x0000000140749830
+    void MergeFrom(const void* pFrom);   // 0x0000000140749830
 };
 
-extern Owned_140718EE0* g_0000000141DDCD28;   // 0x0000000141DDCD28
+extern Owned_140718EE0* D2RServicesLoginAttempt_default_instance_;   // 0x0000000141DDCD28
 
 struct Default_141DDCD28
 {
@@ -199,7 +199,7 @@ void Message_00000001407199F0::MergeFrom(const Message_00000001407199F0& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<SubMerge_140749830*>(sub_0000000140718AE0(reinterpret_cast<Owner_140718AE0*>(this)))->sub_0000000140749830(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DDCD28*>(g_0000000141DDCD28)->f_18);
+            reinterpret_cast<SubMerge_140749830*>(sub_0000000140718AE0(reinterpret_cast<Owner_140718AE0*>(this)))->MergeFrom(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DDCD28*>(D2RServicesLoginAttempt_default_instance_)->f_18);
         }
         if (from.has_20())
         {

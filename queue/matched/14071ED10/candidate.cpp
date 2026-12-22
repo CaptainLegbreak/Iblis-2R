@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -256,8 +256,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_network_d2rservices_disconnect_2eproto();   // 0x000000014071F090
 // the message's descriptor, reflection, default instance and field offsets
-extern void* g_0000000141EF8238;   // 0x0000000141EF8238
-extern void* g_0000000141EF8230;   // 0x0000000141EF8230
+extern void* D2RServiceDisconnect_descriptor_;   // 0x0000000141EF8238
+extern void* D2RServiceDisconnect_reflection_;   // 0x0000000141EF8230
 struct Owned_14071F050;
 extern Owned_14071F050* default_instance_;   // 0x0000000141DDCD50
 extern const int g_0000000141749290[];   // 0x0000000141749290
@@ -270,8 +270,8 @@ void sub_000000014071ED10()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("network_d2rservices_disconnect.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\network_d2rservices_disconnect.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141EF8238 = (void*)file->message_type(0);
-    g_0000000141EF8230 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF8238, (Message_140712050* const&)default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
+    D2RServiceDisconnect_descriptor_ = (void*)file->message_type(0);
+    D2RServiceDisconnect_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)D2RServiceDisconnect_descriptor_, (Message_140712050* const&)default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
 }

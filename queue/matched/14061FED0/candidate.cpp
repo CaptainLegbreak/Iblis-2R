@@ -1,6 +1,6 @@
 unsigned int sub_00000001400DD590(const char* szText, unsigned int nHash);   // 0x00000001400DD590
 struct D2Object140064CA0Strc;
-void sub_0000000140069D50(D2Object140064CA0Strc* pObject);   // 0x0000000140069D50
+void String_140069D50(D2Object140064CA0Strc* pObject);   // 0x0000000140069D50
 extern const char g_000000014173C700[];   // 0x000000014173C700
 
 static inline unsigned int HashText(const char* szText, unsigned int nHash)
@@ -31,7 +31,7 @@ struct Named_14061FED0
 Named_14061FED0::Named_14061FED0()
 {
     pVtbl = g_000000014173C700;
-    sub_0000000140069D50(reinterpret_cast<D2Object140064CA0Strc*>(&szName));
+    String_140069D50(reinterpret_cast<D2Object140064CA0Strc*>(&szName));
     nHash = HashText(szName, 0x811C9DC5);
     nC4 = 0;
     bC8 = false;

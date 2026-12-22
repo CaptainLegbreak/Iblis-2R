@@ -27,18 +27,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -260,16 +260,16 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_client_game_opened_2eproto();   // 0x000000014071A1A0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* g_0000000141EF81F8;   // 0x0000000141EF81F8
-extern void* g_0000000141EF81F0;   // 0x0000000141EF81F0
+extern void* GameClientOpened_descriptor_;   // 0x0000000141EF81F8
+extern void* GameClientOpened_reflection_;   // 0x0000000141EF81F0
 struct Deletable_000000014071A130;
 struct Message_141DDCD38
 {
     static Deletable_000000014071A130* default_instance_;   // 0x0000000141DDCD38
 };
 extern const int g_0000000141749CD8[];   // 0x0000000141749CD8
-extern void* g_0000000141EF81E8;   // 0x0000000141EF81E8
-extern void* g_0000000141EF81E0;   // 0x0000000141EF81E0
+extern void* GameClientOpened_OpeningContext_descriptor_;   // 0x0000000141EF81E8
+extern void* GameClientOpened_OpeningContext_reflection_;   // 0x0000000141EF81E0
 extern Deletable_000000014071A130* g_0000000141DDCD30;   // 0x0000000141DDCD30
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
 
@@ -281,12 +281,12 @@ void sub_0000000140719CE0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("client_game_opened.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\client_game_opened.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    g_0000000141EF81F8 = (void*)file->message_type(0);
-    g_0000000141EF81F0 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF81F8, (Message_140712050* const&)Message_141DDCD38::default_instance_, (const int*)g_0000000141749CD8, 0x10, 0x8, -1,
+    GameClientOpened_descriptor_ = (void*)file->message_type(0);
+    GameClientOpened_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)GameClientOpened_descriptor_, (Message_140712050* const&)Message_141DDCD38::default_instance_, (const int*)g_0000000141749CD8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x88);
-    g_0000000141EF81E8 = (void*)((const Descriptor_140712050*)g_0000000141EF81F8)->nested_type(0);
-    g_0000000141EF81E0 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)g_0000000141EF81E8, (Message_140712050* const&)g_0000000141DDCD30, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
+    GameClientOpened_OpeningContext_descriptor_ = (void*)((const Descriptor_140712050*)GameClientOpened_descriptor_)->nested_type(0);
+    GameClientOpened_OpeningContext_reflection_ = new GeneratedMessageReflection_140712050(
+        (const Descriptor_140712050* const&)GameClientOpened_OpeningContext_descriptor_, (Message_140712050* const&)g_0000000141DDCD30, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
 }

@@ -12,7 +12,7 @@ struct Widget {
     unsigned char padding[8];
     Widget* parent;
 };
-Point* sub_0000000140663EB0(Widget*, Point*, int); // 0x140663EB0
+Point* GetFrameSize(Widget*, Point*, int); // 0x140663EB0
 
 // 0x14066BC50
 void sub_000000014066BC50(Widget* panel, WidgetEvent* event)
@@ -20,7 +20,7 @@ void sub_000000014066BC50(Widget* panel, WidgetEvent* event)
     if (event->id == sub_00000001400649B0(g_00000001417177B1, 12638242176137052546ULL) &&
         event->target == sub_00000001400649B0(g_0000000141720D29, 12638243275648680757ULL) && panel->parent) {
         Point temp;
-        Point pos = *sub_0000000140663EB0(panel->parent, &temp, 0);
+        Point pos = *GetFrameSize(panel->parent, &temp, 0);
         panel->x = pos.x;
         panel->y = pos.y;
     }

@@ -38,7 +38,7 @@ extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 struct sub_0000000140731C40_Object;
-extern sub_0000000140731C40_Object* g_0000000141DDCDC8;   // 0x0000000141DDCDC8
+extern sub_0000000140731C40_Object* ItemChronicleAdded_default_instance_;   // 0x0000000141DDCDC8
 
 // The base message: its destructor leaves the base vtable.
 struct Base_140732010
@@ -76,7 +76,7 @@ struct Message_140732010 : Base_140732010
         }
         else
             pVtbl = g_000000014174CF38;
-        if (reinterpret_cast<sub_0000000140731C40_Object*>(this) != g_0000000141DDCDC8)
+        if (reinterpret_cast<sub_0000000140731C40_Object*>(this) != ItemChronicleAdded_default_instance_)
         {
             delete pFirst;
             delete pSecond;

@@ -15,7 +15,7 @@ struct sub_000000014067E100_Object
     virtual void Virtual00();   // 0x000000014067E360
     virtual void Virtual01();   // 0x000000014067E720
     virtual void Virtual02();   // 0x000000014067E7B0
-    virtual void Virtual03();   // 0x00000001406B2E40
+    virtual void Update();   // 0x00000001406B2E40
     virtual void Virtual04();   // 0x00000001406B2B60
     virtual void Virtual05();   // 0x000000014005F410
     virtual void Virtual06();   // 0x00000001406677F0

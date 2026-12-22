@@ -7,7 +7,7 @@ struct IAllocator_14053D7B0
     virtual void Free(void* pMemory);
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
-void sub_00000001406435A0(void* pHandle);   // 0x00000001406435A0
+void Release(void* pHandle);   // 0x00000001406435A0
 // iblis: differs the handle is passed in rcx (the caller loads it there and tests it before the call); the void() declarations elsewhere leave it out
 
 struct Element_140638E90
@@ -19,7 +19,7 @@ struct Element_140638E90
     ~Element_140638E90()
     {
         if (pHandle)
-            sub_00000001406435A0(pHandle);
+            Release(pHandle);
     }
 };
 

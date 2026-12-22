@@ -161,20 +161,20 @@ struct sub_0000000140739E40_Object;
 Message_140718AE0* sub_0000000140718AE0(Owner_140718AE0* pThis);   // 0x0000000140718AE0
 struct SubMerge_140749830
 {
-    void sub_0000000140749830(const void* pFrom);   // 0x0000000140749830
+    void MergeFrom(const void* pFrom);   // 0x0000000140749830
 };
 void* sub_0000000140172040(void* pThis);   // 0x0000000140172040
 struct SubMerge_1407356B0
 {
-    void sub_00000001407356B0(const void* pFrom);   // 0x00000001407356B0
+    void MergeFrom(const void* pFrom);   // 0x00000001407356B0
 };
 sub_000000014073F6D0_Object* sub_00000001404E5770(Message_1404E5770* pThis);   // 0x00000001404E5770
 struct SubMerge_140740E30
 {
-    void sub_0000000140740E30(const void* pFrom);   // 0x0000000140740E30
+    void MergeFrom(const void* pFrom);   // 0x0000000140740E30
 };
 
-extern sub_0000000140739E40_Object* g_0000000141DDCDF0;   // 0x0000000141DDCDF0
+extern sub_0000000140739E40_Object* ItemBought_default_instance_;   // 0x0000000141DDCDF0
 
 struct Default_141DDCDF0
 {
@@ -214,15 +214,15 @@ void Message_000000014073AC00::MergeFrom(const Message_000000014073AC00& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<SubMerge_140749830*>(sub_0000000140718AE0(reinterpret_cast<Owner_140718AE0*>(this)))->sub_0000000140749830(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DDCDF0*>(g_0000000141DDCDF0)->f_18);
+            reinterpret_cast<SubMerge_140749830*>(sub_0000000140718AE0(reinterpret_cast<Owner_140718AE0*>(this)))->MergeFrom(from.f_18 ? from.f_18 : reinterpret_cast<Default_141DDCDF0*>(ItemBought_default_instance_)->f_18);
         }
         if (from.has_20())
         {
-            reinterpret_cast<SubMerge_1407356B0*>(sub_0000000140172040(this))->sub_00000001407356B0(from.f_20 ? from.f_20 : reinterpret_cast<Default_141DDCDF0*>(g_0000000141DDCDF0)->f_20);
+            reinterpret_cast<SubMerge_1407356B0*>(sub_0000000140172040(this))->MergeFrom(from.f_20 ? from.f_20 : reinterpret_cast<Default_141DDCDF0*>(ItemBought_default_instance_)->f_20);
         }
         if (from.has_28())
         {
-            reinterpret_cast<SubMerge_140740E30*>(sub_00000001404E5770(reinterpret_cast<Message_1404E5770*>(this)))->sub_0000000140740E30(from.f_28 ? from.f_28 : reinterpret_cast<Default_141DDCDF0*>(g_0000000141DDCDF0)->f_28);
+            reinterpret_cast<SubMerge_140740E30*>(sub_00000001404E5770(reinterpret_cast<Message_1404E5770*>(this)))->MergeFrom(from.f_28 ? from.f_28 : reinterpret_cast<Default_141DDCDF0*>(ItemBought_default_instance_)->f_28);
         }
         if (from.has_30())
         {

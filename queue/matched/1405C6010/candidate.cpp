@@ -4,7 +4,7 @@ extern void* g_00000001417394C8[];   // 0x00000001417394C8
 
 struct Capture_1405C6010
 {
-	void Payload_140847CA0(Capture_1405C6010* pSource);   // 0x0000000140591720
+	void Copy_140591720(Capture_1405C6010* pSource);   // 0x0000000140591720
 };
 
 struct Callable_1405C6010
@@ -20,7 +20,7 @@ Callable_1405C6010* sub_00000001405C6010(Callable_1405C6010* pThis, Callable_140
 {
 	pWhere->pVtbl = g_0000000141717548;
 	pWhere->nId = pThis->nId;
-	pWhere->tCapture.Payload_140847CA0(&pThis->tCapture);
+	pWhere->tCapture.Copy_140591720(&pThis->tCapture);
 	pWhere->pVtbl = g_00000001417394C8;
 	return pWhere;
 }

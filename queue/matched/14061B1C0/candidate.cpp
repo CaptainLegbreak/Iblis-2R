@@ -13,7 +13,7 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Part_14061B1C0;
-Part_14061B1C0* sub_000000014061DB10(Part_14061B1C0* pTo, Part_14061B1C0* pFrom);   // 0x000000014061DB10
+Part_14061B1C0* Array_14061DB10(Part_14061B1C0* pTo, Part_14061B1C0* pFrom);   // 0x000000014061DB10
 // iblis: differs the same object seen through this vector element
 void* Array_14061DC10(void* pTo, const void* pFrom);   // 0x000000014061DC10
 // iblis: differs the same object seen through this vector element
@@ -21,7 +21,7 @@ struct Part_14061B1C0
 {
     unsigned long long an00[3];             // 0x00
 
-    __forceinline Part_14061B1C0(Part_14061B1C0&& o) { sub_000000014061DB10(this, &o); }
+    __forceinline Part_14061B1C0(Part_14061B1C0&& o) { Array_14061DB10(this, &o); }
     __forceinline Part_14061B1C0(const Part_14061B1C0& o) { Array_14061DC10(this, &o); }
 };
 struct Part00_1_14061B1C0
