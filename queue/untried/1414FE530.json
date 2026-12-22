@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 12:24:19Z",
+  "reason": "Known wall: the inlined shared_ptr release ends with the weak-count form lock xadd [rbx+0xc],esi; lea eax,[rsi-1]; test eax,eax, which our compiler always folds. Rest: protobuf-style ByteSize: temp shared_ptr from 0x1414FDFA0 released, then if bit 3 of (+0xF0)->+0x30 is clear: varint size of +0x88 ("
+ }
+]
