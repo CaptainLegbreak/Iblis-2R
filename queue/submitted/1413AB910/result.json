@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413AB910",
+ "target": "Stream_1413AB910::sub_00000001413AB910",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, RefCount_1413AB910::Lock, RefCount_1413AB910::Release, StrongPtr_1413AB910::StrongPtr_1413AB910, StrongPtr_1413AB910::~StrongPtr_1413AB910, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001413AB910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ca08303ee081f1c1e4922463fde7404f967dd75996ff6b075bab0591caa792e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:53:23",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:27:08Z",
+   "released": "2026-12-22 07:29:40Z",
+   "reason": "weak_ptr<Sink>::lock at +0x80/+0x88, restart host timer (p148+0x40, null-checked), Advance(p148+0x50, &len copy), sink->Write(ptr,len) vtbl+0x10, then _Decref with _InterlockedDecrement. Logic and loop shape match (do { n = uses; if (!n) return false; } while (cmpxchg != n)). Left: prologue. Original pushes rbx,rdi,r14 and saves rsi in the rdx home slot, with the length temp in the r8 home slot (looks PGO/shrink-wrap); ours saves rbx/rdi to home slots. Taking the text by value gives the pushes but then CSEs the length into a register, and the original reloads [r14+8], so const& is right. Same body fits 1413AB800 (const char* + inline strlen, plus a vtbl+0 'IsOpen' check).",
+   "compiles": 5,
+   "distance": 1007,
+   "last_problem": "Stream_1413AB910::sub_00000001413AB910: ours is 249 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}
