@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 00:14:52Z",
+  "reason": "callee-in-unit technique leaves the same r8/rax vtable register residue; not an r8-r11 case"
+ }
+]
