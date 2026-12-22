@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:58:54Z",
+  "released": "2026-12-22 04:11:39Z",
+  "reason": "loop pointer bias and bit-set codegen differ",
+  "compiles": 18,
+  "distance": 73,
+  "last_problem": "sub_00000001408D1460+0x29: g_000000014206DA90 is marked 0x14206da90 but the original uses 0x14206da80",
+  "best": true
+ }
+]
