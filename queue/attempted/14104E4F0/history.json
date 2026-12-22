@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:59:26Z",
+  "released": "2026-12-22 04:03:21Z",
+  "reason": "quat(x,y,z,w) to euler: atan2(2(zy+xw), -xx-yy+zz+ww), asin(clamp(-2(zx-yw))) with Min(1,Max(-1,s)) a>b?a:b helpers (that clamp direction is the one that matches), atan2(2(yx+zw), xx-yy-zz+ww). Semantics and clamp shape right; xmm register allocation in the first block differs (original loads z,x,w,y into xmm6,7,10,11), 345 vs 340",
+  "compiles": 23,
+  "distance": 1001,
+  "last_problem": "sub_000000014104E4F0: ours is 345 bytes, the original is 340",
+  "best": true
+ }
+]
