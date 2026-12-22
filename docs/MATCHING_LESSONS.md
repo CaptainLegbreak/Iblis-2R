@@ -1748,18 +1748,19 @@ About 200 functions came from solved ones that differ by a member, a size or an 
   and prints the code. It is a diagnostic: when a difference looks like scheduling, it tells whether the source or the
   build is to blame. Plain /LTCG puts a thread-safe static's initialiser out of line, the profile build puts it inline
   as the image does.
-- **protobuf_AddDesc_*** (161 functions, 700 to 7,000 bytes, none solved before): `tools/pgoflag.py` accepts the
-  run-once test before the temporaries' flag, the one thing no source gives. The shape: a local `static bool
-  already_here`; two GOOGLE_CHECKs with the .pb.cc's `#line`; `InternalRegisterGeneratedFile` as an inline with the
-  factory in a local; `new X` with the constructor inline (`nCachedSize = 0; memset(aHasBits, 0, sizeof(aHasBits));`,
-  the empty string read into a local right after its initialiser); `InitAsDefaultInstance` as an inline method; the
-  linked default instances file-local (`static`), because the link knew nobody takes their address (0x14121D380).
+- **protobuf_AddDesc_*** (161 functions, 700 to 7,000 bytes). The shape: a local `static bool already_here`; two
+  GOOGLE_CHECKs with the .pb.cc's `#line`; `InternalRegisterGeneratedFile` as an inline with the factory in a local;
+  `new X` with the constructor inline (`nCachedSize = 0; memset(aHasBits, 0, sizeof(aHasBits));`, the empty string read
+  into a local right after its initialiser); `InitAsDefaultInstance` as an inline method; the default instance pointers
+  file-local (`static`), because the link knew nobody takes their address (0x14121D380). **Corrected 2026-12-21:** an
+  earlier version of this note said no source gives the run-once test before the temporaries' flag, and match.py had a
+  pass for it (pgoflag.py). The file-local pointers give it; the pass is gone.
 - **A link-time build of one unit gives no gains (lane 1, 2026-12-22, tried and dropped).** A prototype mode compiled
   the unit with /GL, linked it /LTCG into a DLL against neutral stubs (one zero data block per external, no profile),
   read the target's code back with its relocations and unwind data, and judged it with the normal comparer. On 10
   protobuf AddDesc functions and the parked register-choice functions (0x140F06740, 0x140C70490, 0x140D28830,
-  0x14099C760, 0x1404C52A0, 0x1408AE990) it gave the per-unit code or worse, never a match. The two AddDesc functions
-  that need tools/pgoflag.py (0x14071A1A0, 0x1407299F0) keep the per-unit order under plain /LTCG; only a real
+  0x14099C760, 0x1404C52A0, 0x1408AE990) it gave the per-unit code or worse, never a match. Two AddDesc functions
+  in an earlier form (0x14071A1A0, 0x1407299F0; both match on their own now) keep the per-unit order under plain /LTCG; only a real
   profile-guided build (tools/pgodiag.py, with a merged profile) gives the image's order, and then with other
   registers. The prototype is kept outside the repo: /mnt/project-files/d2r/lane1-ltcgbuild.py and
   lane1-ltcg-mode-match.patch. (pgodiag.py's VA mode can find a declaration's marker instead of the definition's; its
@@ -1767,16 +1768,14 @@ About 200 functions came from solved ones that differ by a member, a size or an 
 - **An unreachable register restore after a tail call** (0x140064A00, 0x1401EF550) stays a difference: the image keeps
   such restores in 877 other functions, so removing ours would not be a rule.
 
-## match.py builds a differing unit the way retail was built (2r-9zy1, 2026-12-21)
+## match.py --ltcg: what the linker's code generation makes of a unit (2r-9zy1, 2026-12-21)
 
 - `/LTCGOUT` makes the toolset's linker write the code it generates as an ordinary object, so a unit can be compiled with
-  /GL, linked with /LTCG against stubs for its callees (`common.stub_object`), and compared like any other. match.py does
-  this whenever the plain compile differs; nothing about the compare is relaxed, and the result records `build: ltcg`.
-- What it gives that a plain compile does not: two temporaries kept in separate stack slots (0x141526360: frame 0xC0,
-  0x80 on its own), some home slots, some registers. What it does not give: effects of the callees' bodies (dropped
-  arguments, tools/ltcg.py) and of the profile (tools/pgo.py, tools/pgoflag.py; look with tools/pgodiag.py).
-- A file-local (`static`) global that the unit only writes loses its stores under LTCG: keep such a one `extern`.
-- Sources released for "register choice only" or "frame size" are worth another judge run before another idea.
+  /GL, linked with /LTCG against stubs for its callees, and compared. **A diagnostic only** (coordinator, 2026-12-22): the
+  stubs do nothing, so the linker may drop arguments nobody has checked, and a match found this way is not accepted.
+- Worth a look for one thing: two temporaries kept in separate stack slots (0x141526360: frame 0xC0, 0x80 on its own) are
+  the link's doing. 2r-8osc's padded second LogMessage gives the same frame in a plain compile.
+- About 1,600 released sources judged again this way: some 20 near misses equal, nothing beyond a distance of 15.
 
 ## UI factories and other member-store constructors (2r-cx7a, 2026-12-21)
 

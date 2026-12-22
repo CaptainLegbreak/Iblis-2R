@@ -8,8 +8,8 @@
 
 It compiles the source with /GL, links a small exe with stub callees of its own, runs the instrumented exe under wine for
 the counts, links again with /USEPROFILE and prints the function's code. Use it when a difference looks like the
-scheduler's: if this shows the image's order, the source is right and the build is what differs (tools/pgoflag.py was
-found that way); if it shows ours, look at the source again. The profile build is confirmed for retail: only it puts a
+scheduler's; if it shows our order too, look at the source again. When it shows the image's, still look for a source
+that gives it on its own: protobuf's AddDesc functions had one (docs/MATCHING_LESSONS.md). The profile build is confirmed for retail: only it puts a
 thread-safe static's initialiser inline (`jle`), plain LTCG keeps it out of line (`jg`). Submissions are judged by
 match.py only. Needs link.exe, pgort.lib and the CRT libraries of the toolset, and wine; about 15 seconds a run."""
 import sys,os,subprocess,re,struct,shutil,glob; 
