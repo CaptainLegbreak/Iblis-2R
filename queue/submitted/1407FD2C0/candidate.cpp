@@ -73,10 +73,6 @@ struct Entry_1407FD2C0
 
 // A growable array that keeps its first element inside itself.
 __forceinline bool SameKind(const int& a, const int& b) { return a == b; }
-__forceinline bool SameKindV(int a, int b) { return a == b; }
-__forceinline bool SameName(const Text_1407FCAD0& a, const Text_1407FCAD0& b) { return sub_00000001407FCAD0(a, b); }
-__forceinline bool SameNameR(const Text_1407FCAD0& b, const Text_1407FCAD0& a) { return sub_00000001407FCAD0(a, b); }
-__forceinline bool SameNameP(const Text_1407FCAD0* a, const Text_1407FCAD0* b) { return sub_00000001407FCAD0(*a, *b); }
 struct SmallArray_1407FD2C0
 {
     unsigned int nCountAndFlag;             // 0x00: the top bit is set while the elements are on the heap
@@ -98,13 +94,13 @@ struct SmallArray_1407FD2C0
 };
 
 // 0x00000001407FD2C0
-bool sub_00000001407FD2C0(const SmallArray_1407FD2C0* pLeft, const SmallArray_1407FD2C0* pRight)
+bool sub_00000001407FD2C0(const SmallArray_1407FD2C0* pLeft, const SmallArray_1407FD2C0* pOther)
 {
-    unsigned int nL = pLeft->Count();
+    const SmallArray_1407FD2C0* pRight = pOther;
     unsigned int nR = pRight->Count();
-    if (nR != nL)
+    if (pLeft->Count() != nR)
         return false;
-    for (unsigned int i = 0; i < pRight->Count(); ++i)
+    for (unsigned int i = 0; i < pLeft->Count(); ++i)
     {
         if (!SameKind(pLeft->Elements()[i].nKind, pRight->Elements()[i].nKind))
             return false;

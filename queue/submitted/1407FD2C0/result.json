@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FD2C0",
+ "target": "sub_00000001407FD2C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TextBlock_1407FCAD0::GetLength, TextBlock_1407FCAD0::GetData, Text_1407FCAD0::GetText, SameKind, SmallArray_1407FD2C0::Elements, SmallArray_1407FD2C0::Count"
+ ],
+ "functions_verified": [
+  "0x00000001407FC7D0",
+  "0x00000001407FCAD0",
+  "0x00000001407FD2C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1bf47739f35bd9d627c2a9b819513622cf333fe232dc54def09b974e85e8681e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:35:37",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-22 06:40:59Z",
+   "released": "2026-12-22 06:42:40Z",
+   "reason": "Small-array equality; layout as 0x1407FAA60. The image keeps the second array in r11 across the call to open 0x1407FCAD0 (LTCG knew the callee leaves r11), so it needs that callee matched first (register technique). Source at d2r/lane1-near/1407FD2C0.cpp: 232 vs 211, rest of the shape close.",
+   "compiles": 2,
+   "distance": 1014,
+   "last_problem": "sub_00000001407FD2C0: ours is 232 bytes, the original is 211",
+   "best": true
+  },
+  {
+   "chat": "2r-l16f",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:07:29Z",
+   "released": "2026-12-22 12:28:48Z",
+   "reason": "same code but the two arrays' count words sit in each other's register (esi/ebp), 6 bytes; the static wide compare 0x1407FCAD0 gives everything else",
+   "compiles": 22,
+   "distance": 6,
+   "last_problem": "sub_00000001407FD2C0: 6 byte(s) differ, first at +0x1b: ours 31 4c 8b da 8b 2a 8b c6 / original 32 4c 8b da 8b 29 8b c6",
+   "best": true
+  }
+ ]
+}
