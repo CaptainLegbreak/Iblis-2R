@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "time": "2026-12-22 10:59:07Z",
+  "reason": "uses the PopcornFX allocation hook (0x141DE7268): probably library code"
+ }
+]
