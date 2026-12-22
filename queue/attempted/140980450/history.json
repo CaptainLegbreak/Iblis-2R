@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:19:09Z",
+  "released": "2026-12-22 08:36:34Z",
+  "reason": "Near miss in work/140980450/candidate.cpp (300 vs 299 bytes): prologue, format query (pack 4, byte fields 0x1F/0 and 9/0x88 give the immediate word stores), level clamp, frame layout and registers (with a View ctor) all match. Left: the loop's store schedule. The original zeroes View+0x10 with r13 first and View's first 16 bytes with movdqu sharing the desc's xorps zero; ours uses xor eax for +0x10 and movups. _mm_storeu_si128 in the View ctor gives the original's store order and movdqu but LICM hoists the zero into xmm6; a __m128i member gives separate zero regs and swaps rsi/rdi. Callees 140980860/140980A30 still open.",
+  "compiles": 12,
+  "distance": 1001,
+  "last_problem": "sub_0000000140980450: ours is 300 bytes, the original is 299",
+  "best": true
+ }
+]
