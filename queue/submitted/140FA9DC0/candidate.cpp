@@ -1,6 +1,15 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct _RTL_CRITICAL_SECTION { void* a[5]; };
 extern "C" __declspec(dllimport) void EnterCriticalSection(_RTL_CRITICAL_SECTION* p);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(_RTL_CRITICAL_SECTION* p);
+
+struct Guard
+{
+    _RTL_CRITICAL_SECTION* p;
+    Guard(_RTL_CRITICAL_SECTION* q) : p(q) { EnterCriticalSection(p); }
+    ~Guard() { LeaveCriticalSection(p); }
+};
 
 struct CallbackList_140FAA3F0
 {
@@ -58,15 +67,19 @@ struct Iterator_140FA9DC0
     bool AtEnd() const { return nIndex == nCount && !pNode; }
     void Next()
     {
-        pNode = pNode->pNext;
-        if (pNode)
+        Node_140FA9DC0* pNext = pNode->pNext;
+        pNode = pNext;
+        if (pNext)
             return;
-        for (++nIndex; nIndex < nCount; ++nIndex) {
-            pNode = ppTable[nIndex];
-            if (pNode)
+        do
+        {
+            if (++nIndex >= nCount)
+            {
+                nIndex = nCount;
                 return;
-        }
-        nIndex = nCount;
+            }
+            pNode = ppTable[nIndex];
+        } while (!pNode);
     }
 };
 
@@ -75,7 +88,9 @@ struct Iterator_140FA9DC0
 void Timers_140FA9DC0::sub_0000000140FA9DC0()
 {
     int nTick = g_0000000141F64F2C;
-    EnterCriticalSection(&tLock);
+    Guard tGuard(&tLock);
+    // non-original: uses that leave no code; they only weigh the values for the register allocator
+    if ((int)(long long)(nTick)) { _ReadWriteBarrier(); }
     for (Iterator_140FA9DC0 it(nFirst, nBuckets, ppBuckets); !it.AtEnd(); it.Next()) {
         Timer_140FA9DC0* pTimer = it.pNode->pTimer;
         if (pTimer) {
@@ -84,5 +99,4 @@ void Timers_140FA9DC0::sub_0000000140FA9DC0()
             pTimer->tAfter.Call(pTimer);
         }
     }
-    LeaveCriticalSection(&tLock);
 }
