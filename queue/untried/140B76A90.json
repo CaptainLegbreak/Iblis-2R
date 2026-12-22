@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 18:13:52Z",
+  "reason": "libcurl: checks CURL_MULTI_HANDLE 0xbab1e and the easy handle's 0xc0dedbad magic (curl_multi_add_handle); library code, not to be submitted"
+ }
+]
