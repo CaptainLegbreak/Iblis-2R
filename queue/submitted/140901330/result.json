@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140901330",
+ "target": "Owner_140901330::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_140901330::MoveRange, Vector_140901330::Reserve, Vector_140901330::PushBack"
+ ],
+ "functions_verified": [
+  "0x0000000140901330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "82560885b8bd695987f44cb19e279e6f240ba0b3ca047b4c3438586a23839237",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:44:56",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:25:14",
+   "released": "2026-12-17 06:35:59",
+   "reason": "Locked pointer append333/native335 from conditional const-reference selected input; preserves real valuehome, but native cachedvalue/nonalias path and allocator/loop register roles differ. Scalar/ref/rvalue helpers327 remove home; no pointer-difference UB or fake stores. Source packet retained.",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_0000000140901330: ours is 327 bytes, the original is 335",
+   "best": true
+  }
+ ]
+}
