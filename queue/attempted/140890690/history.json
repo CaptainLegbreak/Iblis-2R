@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:58:00Z",
+  "released": "2026-12-22 08:14:31Z",
+  "reason": "C++14 hand-written getter, right size, 28 bytes differ: the two meta_any temporaries have swapped stack slots, and mov rdx,rbx is one store late; real entt.hpp in C++17 differs only in the any-op 8 call (see NOTES.md)",
+  "compiles": 72,
+  "distance": 28,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x82; moved the static guard's initialiser inline at +0x9a (57 bytes)): sub_0000000140890690: 28 byte(s) differ, first at +0x139: ours cf 88 45 cf 48 8d 05 00 / original f7 88 45 f7 48 8d 05 3c",
+  "best": true
+ }
+]
