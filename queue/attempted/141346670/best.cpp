@@ -1,4 +1,5 @@
 #include <intrin.h>
+#include <new>
 
 struct Node_141346670;
 
@@ -14,6 +15,15 @@ struct Node_141346670
     Head_141346670 tNext;
 };
 
+// A {pointer, tag} value built in place in raw storage, as an atomic of a struct keeps it; its slot stays in the frame.
+struct Raw_141346670
+{
+    alignas(16) char aData[16];
+
+    Raw_141346670(Node_141346670* pTop, long long nTag) { new (aData) Head_141346670{ pTop, nTag }; }
+    const Head_141346670& Get() const { return *reinterpret_cast<const Head_141346670*>(aData); }
+};
+
 inline void Store_141346670(Head_141346670* pHead, const Head_141346670& tNew)
 {
     Head_141346670 tOld = *pHead;
@@ -23,7 +33,8 @@ inline void Store_141346670(Head_141346670* pHead, const Head_141346670& tNew)
 }
 
 struct Pool_140C0BEC0;
-Pool_140C0BEC0* sub_0000000140C0BEC0(Pool_140C0BEC0* pThis, void* pUnused, unsigned long long nBlockSize);   // 0x0000000140C0BEC0
+Pool_140C0BEC0* sub_0000000140C0BEC0(Pool_140C0BEC0* pThis, void* pUnused, unsigned long long nBlockSize, unsigned long long nAlignment, unsigned long long nBlockCount);   // 0x0000000140C0BEC0
+// iblis: differs the alignment and the block count: link-time code generation put the two constants every caller passes into the callee and dropped both arguments, but the last one's slot is still in every caller's frame
 struct Pool_140C1A7F0;
 void* sub_0000000140C0BF80(Pool_140C1A7F0* pPool);   // 0x0000000140C0BF80
 
@@ -39,11 +50,10 @@ struct Queue_141346670
 // 0x0000000141346670
 Queue_141346670* sub_0000000141346670(Queue_141346670* pThis, void* pUnused)
 {
-    sub_0000000140C0BEC0((Pool_140C0BEC0*)pThis->tPool, pUnused, 0x20);
+    sub_0000000140C0BEC0((Pool_140C0BEC0*)pThis->tPool, nullptr, 0x20, 0x10, 0x80);
     Node_141346670* pDummy = (Node_141346670*)sub_0000000140C0BF80((Pool_140C1A7F0*)pThis->tPool);
     Store_141346670(&pDummy->tNext, Head_141346670{ nullptr, 0 });
-    Head_141346670 tDummy = { pDummy, 0 };
-    Store_141346670(&pThis->tTail, tDummy);
-    Store_141346670(&pThis->tHead, tDummy);
+    Store_141346670(&pThis->tTail, Head_141346670{ pDummy, 0 });
+    Store_141346670(&pThis->tHead, Head_141346670{ pDummy, 0 });
     return pThis;
 }

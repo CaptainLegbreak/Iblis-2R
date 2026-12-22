@@ -9,5 +9,16 @@
   "distance": 18,
   "last_problem": "sub_0000000141346670: 18 byte(s) differ, first at +0x9: ours 50 41 b8 20 00 00 00 48 / original 60 41 b8 20 00 00 00 48",
   "best": true
+ },
+ {
+  "chat": "2r-5fe7",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:31:13Z",
+  "released": "2026-12-22 12:31:31Z",
+  "reason": "EQUAL with arguments 3 and 4 (counted from 0, r9 and [rsp+0x20]) of 0x0000000140C0BEC0 dropped, which is not reviewed yet: all ten call sites keep the fifth argument's slot (every frame is 0x10 larger than its locals) and store nothing in it; none sets r9; the callee writes the constants 0x80 (block count) and 0x10 (alignment) into the pool where it takes the block size from r8, so the link put the two constants every caller passes into it; agrees with the proposal for 0x140C18C40; source in NOTES.md, submit it once the entry is in build/ltcg_dropped_args.json",
+  "compiles": 56,
+  "distance": 0,
+  "last_problem": "sub_0000000141346670: ours is 212 bytes, the original is 196",
+  "best": true
  }
 ]
