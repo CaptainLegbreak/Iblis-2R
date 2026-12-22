@@ -20,5 +20,15 @@
   "distance": 1002,
   "last_problem": "CopyCmdListImpl_0000000140A2DFB0::End: ours is 192 bytes, the original is 194",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 05:46:45Z",
+  "released": "2026-12-22 05:52:32Z",
+  "reason": "retried the 192-byte best with today's matcher: same 2 bytes (owner pointer kept in rsi in the original)",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "CopyCmdListImpl_0000000140A2DFB0::End: ours is 192 bytes, the original is 194"
  }
 ]
