@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410F32E0",
+ "target": "sub_00000001410F32E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_0000000141175800::Message_0000000141175800, Message_0000000141175800::~Message_0000000141175800, Message_00000001411765B0::Message_00000001411765B0, Message_00000001411765B0::~Message_00000001411765B0, Key_00000001410F32E0::Key_00000001410F32E0, Key_00000001410F32E0::~Key_00000001410F32E0, Map_00000001410F32E0::FindValue"
+ ],
+ "functions_verified": [
+  "0x00000001410F32E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5e5df3d3cfd341c656a5be5a3a71b5f16a99f0be8cbab5dc4c3a61933e552ea4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:18:39",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
