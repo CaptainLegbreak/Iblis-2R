@@ -6,7 +6,8 @@ inline void* __cdecl operator new(unsigned long long, void* pWhere) noexcept { r
 
 struct Pool_140C0BEC0;
 struct Pool_140C1A7F0;
-Pool_140C0BEC0* sub_0000000140C0BEC0(Pool_140C0BEC0* pThis, void* pUnused, unsigned long long nBlockSize);   // 0x0000000140C0BEC0
+Pool_140C0BEC0* sub_0000000140C0BEC0(Pool_140C0BEC0* pThis, void* pUnused, unsigned long long nBlockSize, unsigned long long nAlignment, unsigned long long nBlockCount);   // 0x0000000140C0BEC0
+// iblis: differs the alignment and the block count: link-time code generation put the two constants every caller passes into the callee and dropped both arguments, but the last one's slot is still in every caller's frame
 void* sub_0000000140C0BF80(Pool_140C1A7F0* pPool);   // 0x0000000140C0BF80
 
 struct Node_1413415F0;
@@ -53,7 +54,8 @@ struct Queue_1413415F0
 // 0x00000001413415F0
 Queue_1413415F0::Queue_1413415F0(void* pArgument)
 {
-    sub_0000000140C0BEC0((Pool_140C0BEC0*)&tPool, pArgument, 0x30);
+    // non-original: the last two values. The link dropped both arguments, so the calls do not show them; these give the original order.
+    sub_0000000140C0BEC0((Pool_140C0BEC0*)&tPool, nullptr, 0x30, 0x1000, (unsigned long long)pArgument);
     Node_1413415F0* pNode = new (sub_0000000140C0BF80((Pool_140C1A7F0*)&tPool)) Node_1413415F0;
     Store_1413415F0(&pNode->tNext, nullptr, 0);
     Store_1413415F0(&tTail, pNode, 0);
