@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "time": "2026-12-22 03:39:38Z",
+  "reason": "Lazy creation of the console-command registry (g_141EFA888): builds a two-entry command array (reset_cvars, print_cvars; 0xA0-byte entries: two strings, a function object with vtable g_1417189B8, tagged slot at +0x78 set to 1), installs the default allocator (same inline as 0x1411224F0), allocates a"
+ }
+]
