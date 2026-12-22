@@ -1,108 +1,78 @@
-// 0x0000000140617620  get the cached entry for a cell, creating and placing it on first use
-#include <cstring>
-// The unsigned-keyed hash map's operator[] for 64-byte values: finds the key's node, or adds one with a zeroed value
-// at the head of its bucket (doubling the buckets when the map gets too full), and returns the value's address.
-struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct Allocator_1410ECA30;
-typedef void* (*AllocFn_1410ECA30)(Allocator_1410ECA30* pThis, unsigned long long nSize, unsigned long long nAlignment);
-struct AllocatorVtbl_1410ECA30
+// Looks up a two-short key in a hash map; inserts a new entry and sets its transform parameters on a miss.
+
+struct Key_140617620
 {
-    void* pfnSlot0;                         // 0x00
-    AllocFn_1410ECA30 pfnAlloc;             // 0x08
-};
-struct Allocator_1410ECA30
-{
-    AllocatorVtbl_1410ECA30* pVtbl;         // 0x00
+    unsigned short nA;
+    unsigned short nB;
 };
 
-struct UIntHashNode_14008B260
+struct Node_140617620
 {
-    UIntHashNode_14008B260* pNext;                  // +0x00
-    unsigned int nKey;                              // +0x08
-};
-struct UIntHashTable_14008B260
-{
-    unsigned long long nBucketCount;                // +0x00
-    UIntHashNode_14008B260** ppBuckets;             // +0x08
-    unsigned long long nSize;                       // +0x10
-    float fMaxLoadFactor;                           // +0x18
-};
-void sub_0000000140097280(UIntHashTable_14008B260* pTable, unsigned long long nBucketCount);   // 0x0000000140097280
-
-struct Value64_14061B950
-{
-    unsigned long long a[8];
-};
-struct Node_14061B950 : UIntHashNode_14008B260
-{
-    Value64_14061B950 tValue;               // +0x10
+    Node_140617620* pNext;                  // 0x00
+    unsigned int nKey;                      // 0x08
+    char pad0C[4];                          // 0x0C
+    char tValue;                            // 0x10
 };
 
-static inline unsigned long long Hash_1410ECA30(unsigned int nKey)
+struct Map_140617620
 {
-    unsigned long long nHash = nKey;
-    nHash *= 0xff51afd7ed558ccdull;
-    nHash ^= nHash >> 33;
-    nHash *= 0xc4ceb9fe1a85ec53ull;
-    nHash ^= nHash >> 33;
-    return nHash;
-}
-
-struct Map_14061B950 : UIntHashTable_14008B260
-{
-    Value64_14061B950* sub_000000014061B950(const unsigned int& nKey);   // 0x000000014061B950
+    unsigned long long nBuckets;            // 0x00
+    Node_140617620** ppBuckets;             // 0x08
+    unsigned long long nSize;               // 0x10
 };
 
-struct Vec4_0000000140617620
+struct Owner_140617620
 {
-    float x, y, z, w;
-};
-void sub_000000014076EC10(Value64_14061B950* pValue, const Vec4_0000000140617620* pPos);   // 0x000000014076EC10
-
-union CellKey_0000000140617620
-{
-    struct
-    {
-        unsigned short nX;
-        unsigned short nY;
-    };
-    unsigned int nKey;
+    char pad00[0xA0];
+    Map_140617620 tMapA0;                   // 0xA0
 };
 
-struct Owner_0000000140617620
+struct Params_140617620
 {
-    unsigned char pad0[0xA0];
-    Map_14061B950 tCells;
-    Value64_14061B950* sub_0000000140617620(unsigned short nX, unsigned short nY);
+    float f0;
+    float f1;
+    float f2;
+    float f3;
 };
+
+void* sub_000000014061B950(Map_140617620* pMap, const Key_140617620* pKey);   // 0x000000014061B950
+void sub_000000014076EC10(void* pValue, float fY, Params_140617620 tParams);   // 0x000000014076EC10
 
 // 0x0000000140617620
-Value64_14061B950* Owner_0000000140617620::sub_0000000140617620(unsigned short nX, unsigned short nY)
+void* sub_0000000140617620(Owner_140617620* pThis, unsigned short nA, unsigned short nB)
 {
-    CellKey_0000000140617620 tKey;
-    tKey.nX = nX;
-    tKey.nY = nY;
-    const unsigned int& nKey = tKey.nKey;
-    if (tCells.ppBuckets)
+    Key_140617620 tKey;
+    tKey.nA = nA;
+    tKey.nB = nB;
+    Map_140617620* pMap = &pThis->tMapA0;
+    Node_140617620** ppBuckets = pMap->ppBuckets;
+    if (ppBuckets)
     {
-        UIntHashNode_14008B260** ppSlot = &tCells.ppBuckets[Hash_1410ECA30(nKey) & (tCells.nBucketCount - 1)];
-        for (UIntHashNode_14008B260* pNode = *ppSlot; pNode; pNode = *ppSlot)
+        unsigned int nKey = *reinterpret_cast<unsigned int*>(&tKey);
+        unsigned long long nHash = nKey;
+        nHash *= 0xff51afd7ed558ccdull;
+        nHash ^= nHash >> 33;
+        nHash *= 0xc4ceb9fe1a85ec53ull;
+        nHash ^= nHash >> 33;
+        Node_140617620** ppSlot = &ppBuckets[nHash & (pMap->nBuckets - 1)];
+        for (Node_140617620* pNode = *ppSlot; pNode; pNode = pNode->pNext)
         {
             if (nKey == pNode->nKey)
                 break;
             ppSlot = &pNode->pNext;
         }
-        Node_14061B950* pNode = (Node_14061B950*)*ppSlot;
-        if (pNode)
-            return &pNode->tValue;
+        if (*ppSlot)
+            return &(*ppSlot)->tValue;
     }
-    Value64_14061B950* pValue = tCells.sub_000000014061B950(nKey);
-    Vec4_0000000140617620 tPos;
-    tPos.x = (float)nX * 10.0f * 0.5f * 1.3f;
-    tPos.y = 10.0f;
-    tPos.z = (float)nY * 10.0f * 0.5f * 1.3f;
-    tPos.w = 0.0f;
-    sub_000000014076EC10(pValue, &tPos);
+
+    void* pValue = sub_000000014061B950(pMap, &tKey);
+    float fX = (float)(int)nA * 10.0f * 0.5f * 1.3f;
+    float fY = (float)(int)nB * 10.0f * 0.5f * 1.3f;
+    Params_140617620 tParams;
+    tParams.f1 = 10.0f;
+    tParams.f0 = fX;
+    tParams.f3 = 0.0f;
+    tParams.f2 = fY;
+    sub_000000014076EC10(pValue, fY, tParams);
     return pValue;
 }
