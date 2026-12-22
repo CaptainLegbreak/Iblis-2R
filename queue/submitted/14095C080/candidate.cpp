@@ -25,7 +25,7 @@ struct Registry_14095C080
 // 0x000000014095C080
 bool sub_000000014095C080(Registry_14095C080* pRegistry, unsigned int nEntity, unsigned int* pCount)
 {
-    unsigned long long nKey = nEntity;
+
     static unsigned int s_nId = g_0000000141F6C978++;
     unsigned long long nId = s_nId;
     if (nId < static_cast<unsigned long long>(pRegistry->pEnd - pRegistry->pBegin))
@@ -33,11 +33,11 @@ bool sub_000000014095C080(Registry_14095C080* pRegistry, unsigned int nEntity, u
         Pool_14095C080* pPool = pRegistry->pBegin[nId].pPool;
         if (pPool)
         {
-            unsigned long long nPage = (nKey >> 8) & 0xFFF;
+            unsigned long long nPage = ((nEntity) >> 8) & 0xFFF;
             if (nPage < static_cast<unsigned long long>(pPool->ppPagesEnd - pPool->ppPagesBegin))
             {
                 unsigned int* pPage = pPool->ppPagesBegin[nPage];
-                if (pPage && (pPage[nKey & 0xFF] & 0xFFFFF) != 0xFFFFF)
+                if (pPage && (pPage[(nEntity) & 0xFF] & 0xFFFFF) != 0xFFFFF)
                 {
                     if (++*pCount > 8)
                         return false;

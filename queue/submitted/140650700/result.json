@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140650700",
+ "target": "sub_0000000140650700",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Pools::Allocate, Holder_140650700::Holder_140650700, move, launder, Storage_140650700::Storage_140650700, Storage_140650700::Set, Job_140650700::Job_140650700, Job_140650700::Set, JobPointer_140650700::JobPointer_140650700, JobPointer_140650700::~JobPointer_140650700, Submit, Initializer_140650700::Initializer_140650700"
+ ],
+ "functions_verified": [
+  "0x0000000140650700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x2d",
+  "moved the static guard's initialiser inline at +0x4a (89 bytes)",
+  "the instructions around the TLS read put in the image's order (2 instructions at +0x2d): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2b0983d03a43086c802fa6a5ca3ce629b53b85008c0d4c1b10936b27ddc1dae1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:09:56",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2zg",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:40:25Z",
+   "released": "2026-12-22 11:47:34Z",
+   "reason": "waits for the owner: tools/tlssched.py doesn't take the swap of the epoch's offset load with mov rbx,rdx (NOTES.md); everything else is equal",
+   "compiles": 24,
+   "distance": 0,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x2d; moved the static guard's initialiser inline at +0x4a (89 bytes)): sub_0000000140650700+0x31: _Init_thread_epoch is marked 0x14182cc88 but the original uses 0x21c0e1470. That is outside the image: not a real target, but other bytes read at our off",
+   "best": true
+  }
+ ]
+}

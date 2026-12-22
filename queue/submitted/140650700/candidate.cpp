@@ -36,7 +36,7 @@ void sub_00000001407C1130(Queue_1407C1130* pQueue, Job_1407C1130* pJob, int nPri
 
 extern void* g_0000000141717C38[];   // 0x0000000141717C38
 extern const char g_0000000141717B20[];   // 0x0000000141717B20
-extern const void* g_000000014173CD70[];   // 0x000000014173CD70
+extern void* g_000000014173CD70[];   // 0x000000014173CD70
 
 struct Part_140650700
 {

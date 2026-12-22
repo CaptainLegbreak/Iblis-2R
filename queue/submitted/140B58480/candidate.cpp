@@ -9,7 +9,7 @@ void sub_0000000140BD1C10(const char* szChannel, int nLevel, const char* szFile,
 void sub_0000000140BCEFA0(char* pBuffer, unsigned long long nSize, unsigned int nError);   // 0x0000000140BCEFA0
 
 // An operating-system error code.
-struct SystemError_140B58480
+struct SystemError_140BC66E0
 {
     unsigned int nCode;
 };
@@ -22,7 +22,7 @@ template <unsigned long long N> inline void CopyLiteral_140B58480(char* pDest, c
 }
 
 // The system's text for an error code; a few common codes have fixed texts.
-inline void ErrorText_140B58480(char* szMessage, unsigned long long nSize, const SystemError_140B58480& tError)
+inline void ErrorText_140B58480(char* szMessage, unsigned long long nSize, const SystemError_140BC66E0& tError)
 {
     if (tError.nCode == 0)
     {
@@ -113,7 +113,7 @@ static __declspec(noinline) void sub_0000000140BC6E70(char* szOut, unsigned long
     sub_0000000140BC6CC0(szOut, nSize, szOut);
 }
 int sub_00000001407B85E0(char* szBuffer, const char* szFormat, ...);   // 0x00000001407B85E0
-SystemError_140B58480 sub_0000000140BC66E0(void* pFile, const char* szPath, int nMode, int nFlags);   // 0x0000000140BC66E0
+SystemError_140BC66E0 sub_0000000140BC66E0(void** phFile, const char* szPath, unsigned int nMode, unsigned int nFlags);   // 0x0000000140BC66E0
 
 struct Counter_140B58480
 {
@@ -131,7 +131,7 @@ inline Counter_140B58480& IndexCounter_140B58480()
 
 // Opens a new temporary index file, "<directory>/index_group.<process>.<number>", and returns its path.
 // 0x0000000140B58480
-unsigned char sub_0000000140B58480(const char* szDirectory, void* pUnused1, void* pUnused2, void* pFile, char* szPath)
+unsigned char sub_0000000140B58480(const char* szDirectory, void* pUnused1, void* pUnused2, void** phFile, char* szPath)
 {
     Counter_140B58480& nIndex = IndexCounter_140B58480();
     char szName[0x80];
@@ -143,7 +143,7 @@ unsigned char sub_0000000140B58480(const char* szDirectory, void* pUnused1, void
         return 3;
     }
     sub_0000000140BC6E70(szPath, 0x30C, szDirectory, szName);
-    const SystemError_140B58480 tError = sub_0000000140BC66E0(pFile, szPath, 4, 0);
+    const SystemError_140BC66E0 tError = sub_0000000140BC66E0(phFile, szPath, 4, 0);
     if (tError.nCode != 0)
     {
         char szMessage[0x100];

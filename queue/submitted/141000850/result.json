@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141000850",
+ "target": "sub_0000000141000850",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141000850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x28",
+  "gave the guard read at +0x38 the registers of the original",
+  "moved the static guard's initialiser inline at +0x4b (52 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1ff6bc27ae7d479275af9a3a986afcbdea9178a5bc445fc06a14e2e4a0cc81e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:09:56",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:22:41",
+   "released": "2026-12-17 07:24:20",
+   "reason": "Onebaseline same typedlookup PGO166B2TLS epoch scratchECX vsnativeEDX; established8-target family. No repeated scopes/toolpatch.",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x28; moved the static guard's initialiser inline at +0x4b (52 bytes)): sub_0000000141000850: 2 byte(s) differ, first at +0x3b: ours 0c 00 39 0d 00 00 00 00 / original 14 00 39 15 31 11 f7 00",
+   "best": true
+  }
+ ]
+}
