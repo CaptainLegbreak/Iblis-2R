@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FA710",
+ "target": "thunk:vdtor:Object_1407FA710",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001407FA710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x10 -> +0x18, rsi home +0x18 -> +0x20; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "e425f360bf133e125bdf36f4989ea9e630bdc911e7476c929ff34fd198db8c73",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:13:39",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
