@@ -23,7 +23,8 @@ struct PoolData_1406DC2F0
 
     void Remove(Registry_1406DC2F0* pRegistry, const unsigned int* pFirst, const unsigned int* pLast)
     {
-        pOps->pfRemove(this, pRegistry, pFirst, pLast);
+        const unsigned int* const& rLast = pLast;
+        pOps->pfRemove(this, pRegistry, pFirst, rLast);
     }
 };
 
