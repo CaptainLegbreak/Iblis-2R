@@ -33,8 +33,10 @@ struct String_140088E90
 };
 struct Object_00000001405A2640;
 Object_00000001405A2640* sub_00000001405A2640(Object_00000001405A2640* pThis, Object_00000001405A2640* pOther);   // 0x00000001405A2640
-void sub_000000014094EC60(void* pOwned);   // 0x000000014094EC60
-// iblis: differs it is passed the owned pointer it deletes; the other units forward without naming the argument
+struct Resource_14094EC60
+{
+    void Release();   // 0x000000014094EC60
+};
 
 struct Owned_14059F850
 {
@@ -44,7 +46,7 @@ struct Owned_14059F850
     __forceinline Owned_14059F850& operator=(Owned_14059F850&& other)
     {
         if (p)
-            sub_000000014094EC60(p);
+            ((Resource_14094EC60*)p)->Release();
         p = other.p;
         *static_cast<void* volatile*>(&other.p) = 0;
         return *this;
