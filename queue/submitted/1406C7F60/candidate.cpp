@@ -1,5 +1,4 @@
 
-static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 extern "C" float roundf(float fValue);
 extern "C" int memcmp(const void* pLeft, const void* pRight, unsigned long long nSize);
 
@@ -35,8 +34,8 @@ struct String_1406C7F60
         if (nCount)
         {
             int nResult = memcmp(pData, pOther, (nOther < nSize ? nOther : nSize));
-            // non-original: a loop that vanishes; it only changes how the optimizer orders what is around it
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
+            // non-original, no code: an empty loop; that the function has one more loop changes how the optimizer goes round
+            for (int nOnce = 1; nOnce; --nOnce) {}
             if (nResult)
                 return nResult;
         }
