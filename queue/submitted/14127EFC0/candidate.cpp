@@ -11,14 +11,9 @@
 #include "google/protobuf/wire_format.h"
 #include <assert.h>
 
-bool sub_0000000141281490(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141281490
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-struct Msg_141281490
+struct Message_141281490
 {
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-    {
-        return sub_0000000141281490(this, input);
-    }
+    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x0000000141281490
 };
 void* sub_000000014127B470(void* pMessage);   // 0x000000014127B470
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
@@ -30,7 +25,7 @@ struct Message_14127EFC0
     ::google::protobuf::UnknownFieldSet _unknown_fields_;   // 0x08
     ::google::protobuf::uint32 _has_bits_[1];   // 0x10
     int _cached_size_;
-    Msg_141281490* field1_;   // 0x18
+    Message_141281490* field1_;   // 0x18
     bool field2_;   // 0x20
     bool field3_;   // 0x21
     bool field4_;   // 0x22
@@ -38,7 +33,7 @@ struct Message_14127EFC0
     ::google::protobuf::uint32 field6_;   // 0x24
     ::google::protobuf::uint64 field7_;   // 0x28
 
-    inline Msg_141281490* mutable_field1() { return static_cast<Msg_141281490*>(sub_000000014127B470(this)); }
+    inline Message_141281490* mutable_field1() { return static_cast<Message_141281490*>(sub_000000014127B470(this)); }
     inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
     inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
     inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
