@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 05:34:53Z",
+  "released": "2026-12-22 05:37:41Z",
+  "reason": "weak-lock loop not rotated in the image (PGO layout); see NOTES.md",
+  "compiles": 2,
+  "distance": 1009,
+  "last_problem": "sub_0000000140C6FF40: ours is 269 bytes, the original is 260",
+  "best": true
+ }
+]
