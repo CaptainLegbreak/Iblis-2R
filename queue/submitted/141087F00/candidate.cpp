@@ -1,5 +1,9 @@
 // Accessor shape read from the disassembly.
 
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T LoadB(const T& r) { _ReadWriteBarrier(); const T n = r; _ReadWriteBarrier(); return n; }
 struct Vector3_141087F00
 {
     float x;
@@ -92,7 +96,7 @@ void sub_0000000141087F00(Span_14100D120* pOut, unsigned int nIndex, Mesh_141087
             if (nAttribute != g_0000000141D38140 && pLayout->pAttributes[nAttribute].nType == 0x21)
             {
                 Stream_141087F00* pStream = (Stream_141087F00*)(pVertices->pStreams + nAttribute * pVertices->nStreamStride);
-                unsigned int nStride = pStream->nStride;
+                unsigned int nStride = LoadB(pStream->nStride);
                 if (!nStride || nStride >= sizeof(Vector3_141087F00))
                 {
                     char* pSource = pStream->pData + nStride * pVertices->nFirst;

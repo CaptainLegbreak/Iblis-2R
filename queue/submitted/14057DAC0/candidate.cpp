@@ -1,3 +1,7 @@
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T LoadB(const T& r) { _ReadWriteBarrier(); const T n = r; _ReadWriteBarrier(); return n; }
 extern "C" long _InterlockedExchangeAdd(long volatile* pTarget, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
@@ -41,7 +45,7 @@ Entry_14057DAC0& Entry_14057DAC0::operator=(Entry_14057DAC0&& tOther)
     pRep = pNewRep;
     if (pOld && _InterlockedExchangeAdd(&pOld->nWeaks, -1) == 1)
         pOld->DeleteThis();
-    f18 = tOther.f18;
+    f18 = LoadB(tOther.f18);
     n20 = tOther.n20;
     t24 = tOther.t24;
     return *this;

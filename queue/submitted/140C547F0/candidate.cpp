@@ -45,10 +45,10 @@ struct Array_140C38D90
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
 
-    void Reserve(unsigned long long nRequired);   // 0x0000000140C38D90
+    __declspec(noalias) void Reserve(unsigned long long nRequired);   // 0x0000000140C38D90
 };
 
-void sub_0000000140C47BA0(void* pObject, Array_140C38D90* pArray);   // 0x0000000140C47BA0
+__declspec(noalias) void sub_0000000140C47BA0(void* pObject, Array_140C38D90* pArray);   // 0x0000000140C47BA0
 // iblis: differs this call site passes the array of messages to queue
 
 struct Client_140C547F0
