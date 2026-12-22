@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400E6F50",
+ "target": "sub_00000001400E6F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, SEED_RollLimitedRandomNumber, SEED_RollRangedRandomNumber"
+ ],
+ "functions_verified": [
+  "0x00000001400E6F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bd26d61546858877afc5f07d29043765feb8859e40bc3fa10ed618ffa34c9814",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:10:47",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:24:17Z",
+   "released": "2026-12-22 11:26:46Z",
+   "reason": "1 byte off. Sibling of 1400E7130; the ranged roll here stores the seed's high half first (written out in the candidate's SEED_RollRangedRandomNumber). Only difference left: the original sign-extends the delay with movsxd rcx,eax and loads +0x10 into rax before storing +0x138; ours uses cdqe and loads +0x10 after the store. Tried int locals, reading the settings first, operand order, unsigned tick.",
+   "compiles": 11,
+   "distance": 1001,
+   "last_problem": "sub_00000001400E6F50: ours is 251 bytes, the original is 252",
+   "best": true
+  }
+ ]
+}

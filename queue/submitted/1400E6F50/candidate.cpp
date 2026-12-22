@@ -4,8 +4,8 @@
 extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
 struct D2SeedStrc
 {
-    unsigned int nLowSeed;      // 0x00
-    unsigned int nHighSeed;     // 0x04
+    unsigned int nLowSeed;  // 0x00
+    unsigned int nHighSeed; // 0x04
 };
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -23,7 +23,7 @@ inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
     return SEED_RollRandomNumber(pSeed) & (nMax - 1);
 }
 // The ranged roll as this caller has it: the new seed's high half is stored first.
-inline int SEED_RollRangedRandomNumber(D2SeedStrc* pSeed, int nMin, int nMax)
+inline int SEED_RollRangedRandomNumber(D2SeedStrc* pSeed, const int& nMin, int nMax)
 {
     if (nMin >= nMax)
         return nMin;
@@ -35,28 +35,28 @@ inline int SEED_RollRangedRandomNumber(D2SeedStrc* pSeed, int nMin, int nMax)
 struct Settings_1400E6F50
 {
     char aUnk00[0x98];
-    int aThresholds[0x14];                  // 0x98
+    int aThresholds[0x14]; // 0x98
     char aUnkE8[1];
-    unsigned char nReset;                   // 0xE9
+    unsigned char nReset; // 0xE9
     char aUnkEA[4];
-    unsigned char nValue;                   // 0xEE
+    unsigned char nValue; // 0xEE
 };
 struct D2UnitStrc;
 struct sub_00000001400E7A30_Object;
-int sub_0000000140075CF0(D2UnitStrc* pUnit, int bIdle);              // 0x0000000140075CF0
-void sub_00000001400E2A20(sub_00000001400E7A30_Object* pObject);     // 0x00000001400E2A20
-void sub_00000001401425C0(void* pObject);                            // 0x00000001401425C0
+int sub_0000000140075CF0(D2UnitStrc* pUnit, int bIdle);          // 0x0000000140075CF0
+void sub_00000001400E2A20(sub_00000001400E7A30_Object* pObject); // 0x00000001400E2A20
+void sub_00000001401425C0(void* pObject);                        // 0x00000001401425C0
 struct Timer_1400E6F50
 {
     char aUnk00[0xC];
-    unsigned int nState;                    // 0x0C
-    Settings_1400E6F50** ppSettings;        // 0x10
+    unsigned int nState;             // 0x0C
+    Settings_1400E6F50** ppSettings; // 0x10
     char aUnk18[0x10];
-    D2SeedStrc tSeed;                       // 0x28
+    D2SeedStrc tSeed; // 0x28
     char aUnk30[0x2C];
-    int nFlag;                              // 0x5C
+    int nFlag; // 0x5C
     char aUnk60[0xD8];
-    long long nNextTick;                    // 0x138
+    long long nNextTick; // 0x138
 };
 // 0x00000001400E6F50
 bool sub_00000001400E6F50(Timer_1400E6F50* pThis)

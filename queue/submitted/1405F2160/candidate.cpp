@@ -1,15 +1,17 @@
+#include <atomic>
+#include <intrin.h>
 #include <intrin.h>
 
 class RefCount_1405F2160
 {
-public:
+  public:
     virtual void Slot0();
     virtual void Slot1();
     virtual void Destroy();
     virtual void DeleteThis();
 
-    long volatile nUses;    // 0x08
-    long volatile nWeaks;   // 0x0C
+    long volatile nUses;  // 0x08
+    long volatile nWeaks; // 0x0C
 };
 
 struct Object_1405F2160;
@@ -22,12 +24,13 @@ struct SharedPtr_1405F2160
 
     ~SharedPtr_1405F2160()
     {
-        RefCount_1405F2160* pCount = pRefCount;
-        if (pCount && _InterlockedExchangeAdd(&pCount->nUses, -1) == 1)
+        RefCount_1405F2160* pCountLocal = pRefCount;
+    RefCount_1405F2160*& pCount = pCountLocal;
+        if (pCount && (*(std::atomic<int>*)(&pCount->nUses)).fetch_sub(1) == 1)
         {
             pCount->Destroy();
-            long nWeaks = _InterlockedExchangeAdd(&pCount->nWeaks, -1);
-            if (nWeaks - 1 == 0)
+
+            if (((*(std::atomic<int>*)(&pCount->nWeaks)).fetch_sub(1)) - 1 == 0)
                 pCount->DeleteThis();
         }
     }
@@ -42,10 +45,10 @@ struct SharedRef_1405F2160
     ~SharedRef_1405F2160()
     {
         RefCount_1405F2160* pCount = pRefCount;
-        if (pCount && _InterlockedExchangeAdd(&pCount->nUses, -1) == 1)
+        if (pCount && (*(std::atomic<int>*)(&pCount->nUses)).fetch_sub(1) == 1)
         {
             pCount->Destroy();
-            if (_InterlockedExchangeAdd(&pCount->nWeaks, -1) == 1)
+            if ((*(std::atomic<int>*)(&pCount->nWeaks)).fetch_sub(1) == 1)
                 pCount->DeleteThis();
         }
     }
@@ -60,14 +63,14 @@ struct WeakRef_1405F2160
     {
         if (RefCount_1405F2160* pCount = pRefCount)
         {
-            if (_InterlockedExchangeAdd(&pCount->nWeaks, -1) == 1)
+            if ((*(std::atomic<int>*)(&pCount->nWeaks)).fetch_sub(1) == 1)
                 pCount->DeleteThis();
         }
     }
 };
 
 struct Inventory;
-void sub_0000000140284FD0(Inventory* self);   // 0x0000000140284FD0
+void sub_0000000140284FD0(Inventory* self); // 0x0000000140284FD0
 
 struct InventoryRef_1405F2160
 {
@@ -81,11 +84,11 @@ struct InventoryRef_1405F2160
 
 struct Holder_1405F2160
 {
-    SharedPtr_1405F2160 tFirst;         // 0x00
-    SharedRef_1405F2160 tSecond;        // 0x10
+    SharedPtr_1405F2160 tFirst;  // 0x00
+    SharedRef_1405F2160 tSecond; // 0x10
     char _unk0x20[0xB0 - 0x20];
-    InventoryRef_1405F2160 tInventory;  // 0xB0
-    WeakRef_1405F2160 tOwner;           // 0xB8
+    InventoryRef_1405F2160 tInventory; // 0xB0
+    WeakRef_1405F2160 tOwner;          // 0xB8
 
     ~Holder_1405F2160();
 };
