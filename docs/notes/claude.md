@@ -633,3 +633,4 @@ the register up, and submit.py refuses the match.
   `return cmpxchg(...) == 0;` is rotated). `std::atomic::compare_exchange_strong` has this shape by itself.
 - `long volatile` count with `_InterlockedExchangeAdd(&n, 1)` for the add but `std::atomic<int>` `n-- == 1` for the release: only
   the frame's save slots change (0x140B3EC70).
+- (2r-8osc, 2026-12-22) Dropped arguments: `0x1403DB9C0` args 5, 6, 7 (stack slots +0x28, +0x30, +0x38): none of its 5 call sites stores them and the callee never reads them. Needed by 0x1403EB260, which also meets the schedule limit around removed dead stores.
