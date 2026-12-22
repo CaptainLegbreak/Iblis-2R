@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 01:59:05Z",
+  "released": "2026-12-22 01:59:17Z",
+  "reason": "tools/pbserialize.py draft, no mode EQUAL, nothing tried by hand: Message_14121DF20::SerializeWithCachedSizes: 2 byte(s) differ, first at +0x10c: ours 41 8b 14 06 e8 00 00 00 / original 42 8b 14 30 e8 5b e4 85",
+  "compiles": 4,
+  "distance": 2,
+  "last_problem": "Message_14121DF20::SerializeWithCachedSizes: 2 byte(s) differ, first at +0x10c: ours 41 8b 14 06 e8 00 00 00 / original 42 8b 14 30 e8 5b e4 85",
+  "best": true
+ }
+]
