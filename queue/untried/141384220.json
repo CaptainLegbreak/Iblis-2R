@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 08:11:02Z",
   "reason": "Weak-lock clone of the 141383BF0 kind (rdx/r8/r9 role swap); five variants there did not move it."
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 09:19:16Z",
+  "reason": "not attempted by 2r-6yyw: register-choice or dropped-argument blocker as noted"
  }
 ]
