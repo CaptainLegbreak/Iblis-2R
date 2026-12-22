@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D02A10",
+ "target": "sub_0000000140D02A10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_140D02A10::Destroy"
+ ],
+ "functions_verified": [
+  "0x0000000140D02A10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d341f808b72b20b7cffaf824ca7e2e69e2dc80abc94057be9a5d34c762aeb9da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:41:54",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": []
+}
