@@ -60336,6 +60336,12 @@
 "unsigned int dwFlags30;",
 "0x00000001403D33F0"
 ],
+"nOwnerId": [
+84,
+4,
+"int nOwnerId;",
+"0x00000001401BA680"
+],
 "nOwnerIndex": [
 116,
 4,
@@ -64921,8 +64927,8 @@
 "pUsedSkill": [
 24,
 8,
-"D2UsedSkillStrc* pUsedSkill;",
-"0x00000001401FA950"
+"D2SkillStrc* pUsedSkill;",
+"0x00000001401BA680"
 ]
 },
 "D2SkillRecordStrc": {
@@ -64968,7 +64974,7 @@
 68,
 4,
 "int nOwnerGUID;",
-"0x0000000140478CE0"
+"0x00000001401BA680"
 ],
 "nOwnerGuid": [
 68,
@@ -64992,7 +64998,7 @@
 56,
 4,
 "int nSkillLevel;",
-"0x0000000140478CE0"
+"0x00000001401BA680"
 ],
 "nTargetGUID": [
 48,
@@ -65021,8 +65027,8 @@
 "pSkillsTxt": [
 0,
 8,
-"D2SkillRecordStrc* pSkillsTxt;",
-"0x00000001402012A0"
+"D2SkillsTxt* pSkillsTxt;",
+"0x00000001401BA680"
 ]
 },
 "D2SkillsTxt": {
@@ -65138,7 +65144,7 @@
 0,
 2,
 "short nSkillId;",
-"0x0000000140471F30"
+"0x00000001401BA680"
 ],
 "wAuraTargetState": [
 162,
@@ -239361,6 +239367,20 @@
 "0x0000000140C73170"
 ]
 },
+"Owner_140C73660": {
+"pSettings": [
+8,
+8,
+"Settings_140C73660* pSettings;",
+"0x0000000140C73660"
+],
+"pState": [
+64,
+8,
+"IState_140C73660* pState;",
+"0x0000000140C73660"
+]
+},
 "Owner_140C73930": {
 "nHasBits": [
 48,
@@ -268310,7 +268330,7 @@
 175,
 1,
 "unsigned char nFlags;",
-"0x000000014010FE30"
+"0x000000014010FC70"
 ],
 "nLinked": [
 187,
@@ -279773,6 +279793,20 @@
 8,
 "void* pData;",
 "0x00000001414229D0"
+]
+},
+"RepeatedField_140735B70": {
+"current_size_": [
+8,
+4,
+"int current_size_;",
+"0x0000000140735B70"
+],
+"elements_": [
+0,
+8,
+"int* elements_;",
+"0x0000000140735B70"
 ]
 },
 "RepeatedField_141244620": {
@@ -295139,6 +295173,20 @@
 48,
 "Text_140C1A430 tSecondText;",
 "0x0000000140C1A430"
+]
+},
+"Settings_140C73660": {
+"p60": [
+96,
+8,
+"void* p60;",
+"0x0000000140C73660"
+],
+"tRecord": [
+64,
+24,
+"Record_140C1D290 tRecord;",
+"0x0000000140C73660"
 ]
 },
 "Settings_140C84E20": {
@@ -313547,6 +313595,14 @@
 8,
 "const void* pVtbl;",
 "0x0000000140C713E0"
+]
+},
+"State_140C73660": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000140C73660"
 ]
 },
 "State_140C81C30": {
@@ -347063,8 +347119,8 @@
 "pMonsterData": [
 16,
 8,
-"MonsterData_140414560* pMonsterData;",
-"0x0000000140414560"
+"D2MonsterDataStrc* pMonsterData;",
+"0x00000001401BA680"
 ],
 "pOwner": [
 120,
@@ -347075,8 +347131,8 @@
 "pPath": [
 256,
 8,
-"Holder* pPath;",
-"0x000000014030E7E0"
+"D2SkillListStrc* pPath;",
+"0x00000001401BA680"
 ],
 "pPlayerData": [
 16,
