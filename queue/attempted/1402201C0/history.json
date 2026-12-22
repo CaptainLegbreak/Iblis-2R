@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:23:48Z",
+  "released": "2026-12-22 12:34:04Z",
+  "reason": "LTCG: dropped this for 0x140223650 and result read via rax",
+  "compiles": 20,
+  "distance": 1003,
+  "last_problem": "Widget_1402201C0::sub_00000001402201C0+0x78: Area_1402202F0::sub_0000000140223650 is marked 0x140223650 but the original uses 0x1ae31683c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction",
+  "best": true
+ }
+]
