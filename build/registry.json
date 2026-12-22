@@ -27453,13 +27453,13 @@
 "0x00000001419F95B0": {
 "name": "g_00000001419F95B0",
 "proto": "sub_00000001404C3BF0_Table",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern sub_00000001404C3BF0_Table g_00000001419F95B0;"
 },
 "0x00000001419F95D0": {
 "name": "g_00000001419F95D0",
 "proto": "sub_00000001404C3BF0_Table",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern sub_00000001404C3BF0_Table g_00000001419F95D0;"
 },
 "0x00000001419F95F0": {
@@ -62577,7 +62577,7 @@
 "0x0000000141EDB11E": {
 "name": "g_0000000141EDB11E",
 "proto": "bool",
-"source": "declarations in 5 unit(s)",
+"source": "declarations in 6 unit(s)",
 "text": "extern bool g_0000000141EDB11E;"
 },
 "0x0000000141EDB11F": {
@@ -105833,8 +105833,8 @@
 "0x00000001401AB580": {
 "name": "sub_00000001401AB580",
 "proto": "unsigned short(int)",
-"source": "declarations in 1 unit(s)",
-"text": "unsigned short sub_00000001401AB580(int nValue);"
+"source": "definition in 0x00000001401AB580",
+"text": "unsigned short sub_00000001401AB580(int nHerald);"
 },
 "0x00000001401AB6F0": {
 "name": "sub_1401AB6F0",
@@ -190575,7 +190575,7 @@
 "text": "void sub_0000000140A2B2D0(void* pUnused, sub_0000000140A2B2D0_Object* pObject);"
 },
 "0x0000000140A2B2E0": {
-"name": "sub_0000000140A2B2E0",
+"name": "PageAllocator_140A36140::sub_0000000140A2B2E0",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -191835,10 +191835,10 @@
 "text": "void sub_0000000140A360E0(Submitter_0000000140A360E0* pThis);"
 },
 "0x0000000140A36140": {
-"name": "GetUnlocked",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "CmdQueue_140A36140::FlushInternal",
+"proto": "ErrorInfo_0000000140A2C2B0()",
+"source": "definition in 0x0000000140A36140",
+"text": "ErrorInfo_0000000140A2C2B0 CmdQueue_140A36140::FlushInternal();"
 },
 "0x0000000140A362A0": {
 "name": "CmdQueueImpl_140A362A0::sub_0000000140A362A0",
@@ -304562,6 +304562,18 @@
 "source": "definition in 0x000000014153FB90",
 "text": "bool sub_000000014153FB90(unsigned short nVendorId, unsigned short nProductId, int nVersion);"
 },
+"0x000000014153FBD0": {
+"name": "sub_000000014153FBD0",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
+"0x000000014153FC30": {
+"name": "Tree141540970::InsertAt",
+"proto": "Iterator_14153FC30(bool,TreeNode141540970*,void*)",
+"source": "definition in 0x000000014153FC30",
+"text": "Iterator_14153FC30 Tree141540970::InsertAt(bool bAddLeft, TreeNode141540970* pWhere, void* pValue);"
+},
 "0x0000000141540910": {
 "name": "sub_0000000141540910",
 "proto": "void(Tree_141540910*,Node_141540910*)",
@@ -304763,7 +304775,7 @@
 "0x00000001415473C8": {
 "name": "_Xlength_error",
 "proto": "[[noreturn]void(char const*)",
-"source": "declarations in 5 unit(s)",
+"source": "declarations in 6 unit(s)",
 "text": "[[noreturn]] void _Xlength_error(const char* szMessage);"
 },
 "0x00000001415473EC": {
