@@ -41,5 +41,6 @@ struct Object_1401EDBE0
 void sub_00000001401EDBE0(Object_1401EDBE0* pThis)
 {
     pThis->nNanoseconds = (long long)(pThis->fSeconds * 1000000000.0f);
-    pThis->nHighPart = pThis->GetValue().nWord1;
+    // non-original: volatile store, keeps the original order of the statements around it
+    *(decltype(pThis->nHighPart) volatile*)&pThis->nHighPart = pThis->GetValue().nWord1;
 }

@@ -65,7 +65,7 @@ inline int LOGMANAGER_GetTimeZoneBias()
         D2TimeZoneInfoStrc tTimeZoneInfo;
         memset(&tTimeZoneInfo, 0, sizeof(tTimeZoneInfo));
         const unsigned long dwZoneId = GetTimeZoneInformation(&tTimeZoneInfo);
-        int nBias = tTimeZoneInfo.nBias;
+        int nBias = *(int volatile*)&tTimeZoneInfo.nBias;
         if (dwZoneId == 2)
             nBias -= 60;
         gnTimeZoneBias = -nBias;

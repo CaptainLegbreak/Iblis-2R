@@ -1,3 +1,4 @@
+// iblis: std:c++17
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -23,7 +24,7 @@ static inline void FreeMemory_140791B70(void* pMemory)
         sub_0000000140BB4BD0()->Free(pMemory);
 }
 
-static inline void* AllocMemory_140791B70(int nSize)
+static __forceinline void* AllocMemory_140791B70(int nSize)
 {
     if (g_0000000141EF8698)
         return g_0000000141EF8698(nSize, 16, g_00000001415F6C40, 0, g_00000001415F6C40);
@@ -51,7 +52,8 @@ void* sub_0000000140791B70(Pool_140791B70* pPool)
     {
         if (pPool->nBlockCount == pPool->nBlockCapacity)
         {
-            int nCapacity = (pPool->nBlockCapacity >> 1) + pPool->nBlockCapacity;
+            int nGrown = (pPool->nBlockCapacity >> 1) + pPool->nBlockCapacity;
+            int& nCapacity = nGrown;
             if (nCapacity < 8)
                 nCapacity = 8;
             void** ppNew = (void**)AllocMemory_140791B70(nCapacity * 8);

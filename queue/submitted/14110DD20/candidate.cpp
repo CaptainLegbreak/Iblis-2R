@@ -1,6 +1,7 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 extern void* g_00000001417CE390[];   // 0x00000001417CE390
+// iblis: differs this unit declares it on its own view of the same types
 extern void* g_00000001417BEF58[];   // 0x00000001417BEF58
 
 extern "C" void* memset(void*, int, unsigned long long);
@@ -19,35 +20,36 @@ inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
     return pWhere;
 }
 
-struct Message_1411765B0
+struct Message_00000001411765B0
 {
+    void MergeFrom(const Message_00000001411765B0& from);   // 0x00000001411765B0
+
     void** pVtbl;                           // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned aHasBits[1];                   // 0x10
+    void* internal_metadata;                        // 0x08
+    unsigned has_bits[1];                   // 0x10
     int nCachedSize;                        // 0x14
-    int n18;                                // 0x18
+    int f_18;                                // 0x18
     int n1C;                                // 0x1C
-    int n20;                                // 0x20
+    int f_20;                                // 0x20
 };
 
-void sub_00000001411765B0(Message_1411765B0* pThis, const Message_1411765B0* pOther);   // 0x00000001411765B0
 
-struct Value_14119D330
+struct Message_000000014119D330
 {
-    void Assign(const Value_14119D330* pOther);   // 0x000000014119D330
+    void MergeFrom(const Message_000000014119D330& from);   // 0x000000014119D330
 
     void** pVtable;                         // 0x00
-    void* p08;                              // 0x08
+    void* internal_metadata;                              // 0x08
     void* p10;                              // 0x10
-    void* p18;                              // 0x18
+    void* f_18;                              // 0x18
     void* p20;                              // 0x20
 };
 
 struct Bound_14110DD20
 {
     unsigned long long nId;                 // 0x00
-    Message_1411765B0 tObject;              // 0x08
-    Value_14119D330 tValue;                 // 0x30
+    Message_00000001411765B0 tObject;              // 0x08
+    Message_000000014119D330 tValue;                 // 0x30
     Payload_1413832F0 tPayload;             // 0x58
 };
 struct Event14110DD20
@@ -59,22 +61,23 @@ struct Event14110DD20
 __forceinline void CopyBound_14110DD20(Bound_14110DD20* pTo, const Bound_14110DD20* pFrom)
 {
     pTo->nId = pFrom->nId;
-    Message_1411765B0* pMessage = &pTo->tObject;
+    Message_00000001411765B0* pMessage = &pTo->tObject;
     pMessage->pVtbl = g_00000001417CBF80;
-    pMessage->pMetadata = nullptr;
+    pMessage->internal_metadata = nullptr;
     pMessage->nCachedSize = 0;
-    pMessage->n18 = 0;
+    pMessage->f_18 = 0;
     pMessage->n1C = 0;
-    pMessage->n20 = 0;
-    memset(pMessage->aHasBits, 0, sizeof(pMessage->aHasBits));
-    sub_00000001411765B0(pMessage, &pFrom->tObject);
-    Value_14119D330* pValue = &pTo->tValue;
+    pMessage->f_20 = 0;
+    memset(pMessage->has_bits, 0, sizeof(pMessage->has_bits));
+    pMessage->MergeFrom(pFrom->tObject);
+    Message_000000014119D330* pValue = &pTo->tValue;
     pValue->pVtable = g_00000001417CE390;
-    pValue->p08 = nullptr;
-    pValue->p10 = nullptr;
-    pValue->p18 = nullptr;
+    pValue->internal_metadata = nullptr;
+    // non-original: volatile store, keeps the original order of the statements around it
+    *(decltype(pValue->p10) volatile*)&pValue->p10 = nullptr;
+    pValue->f_18 = nullptr;
     pValue->p20 = nullptr;
-    pValue->Assign(&pFrom->tValue);
+    pValue->MergeFrom(pFrom->tValue);
     new (&pTo->tPayload) Payload_1413832F0(pFrom->tPayload);
 }
 

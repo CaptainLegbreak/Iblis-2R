@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014110DA60",
+ "target": "sub_000000014110DA60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyBound_14110DA60"
+ ],
+ "functions_verified": [
+  "0x000000014110DA60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a5286e181e5bd6ab36edcc01f8ff163dc50d31aab178ac82835a0fd11a4e2f8c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:13:53",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 13:03:50",
+   "released": "2026-12-13 13:05:33",
+   "reason": "same nCount zero-register difference as 14110F5E0; see NOTES.md",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_000000014110DA60: ours is 147 bytes, the original is 149",
+   "best": true
+  },
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 08:16:18",
+   "released": "2026-12-14 08:16:49",
+   "reason": "store scheduling after the nCount fix (memset gives the fresh zero)",
+   "compiles": 4,
+   "distance": 6,
+   "last_problem": "sub_000000014110DA60: 6 byte(s) differ, first at +0x61: ours 8d 53 38 48 89 01 48 89 / original 89 01 48 8d 53 38 48 89",
+   "best": true
+  }
+ ]
+}

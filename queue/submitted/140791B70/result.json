@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140791B70",
+ "target": "sub_0000000140791B70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_140791B70, AllocMemory_140791B70"
+ ],
+ "functions_verified": [
+  "0x0000000140791B70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e7bcc3330c4bedb3c319f01c8d73cf631b19cef089cc3b98c99ca7dbe5fb521a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:13:50",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-21 12:30:14Z",
+   "released": "2026-12-21 12:36:19Z",
+   "reason": "pool allocate; register allocation only in the grow step",
+   "compiles": 8,
+   "distance": 1064,
+   "last_problem": "sub_0000000140791B70+0xa1: memcpy is marked 0x1415714e0 but the original uses 0x18879fa0d",
+   "best": true
+  }
+ ]
+}
