@@ -9,5 +9,15 @@
   "distance": 1012,
   "last_problem": "sub_000000014016D0C0: ours is 174 bytes, the original is 186",
   "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:59:12Z",
+  "released": "2026-12-22 08:00:03Z",
+  "reason": "Second try, same stop (12 bytes: the movaps/movdqa self-copy of the 16-byte request). Lead for a next agent: in 0x1410D7800 a braced aggregate with padding passed by value to a callee taking it by value produced exactly this self-copy; here aggregate braced/by-value params, an inline by-value wrapper and a local copied into a by-value param all build the request straight in place.",
+  "compiles": 13,
+  "distance": 1012,
+  "last_problem": "sub_000000014016D0C0: ours is 174 bytes, the original is 186"
  }
 ]
