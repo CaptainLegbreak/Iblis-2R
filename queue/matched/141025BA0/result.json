@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141025BA0",
  "target": "sub_0000000141025BA0",
  "problems": [
@@ -37,5 +37,7 @@
    "distance": null,
    "last_problem": ""
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:20:32"
 }
