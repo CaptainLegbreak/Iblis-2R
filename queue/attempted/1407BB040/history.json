@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:32:04Z",
+  "released": "2026-12-22 10:42:35Z",
+  "reason": "register sharing only (job and value in rbx, held and pools in rdi)",
+  "compiles": 6,
+  "distance": 52,
+  "last_problem": "sub_00000001407BB040: 52 byte(s) differ, first at +0x16: ours 5a 10 33 ed 48 8b fa 8b / original 7a 10 33 ed 48 8b f2 8b",
+  "best": true
+ }
+]
