@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405A1DF0",
+ "target": "Object_1405A1DF0::Object_1405A1DF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedRef_1405A1DF0::SharedRef_1405A1DF0, LinkedRef_1405A1DF0::LinkedRef_1405A1DF0"
+ ],
+ "functions_verified": [
+  "0x00000001405A1DF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e2e8293f4e69c42173d8feec0b7dfd64123e6c41536bcbeaceafe2ca72290097",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:41:49",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-20 03:01:20",
+   "released": "2026-12-20 03:08:06",
+   "reason": "lane stopped; see NOTES.md",
+   "compiles": 1,
+   "distance": 1644,
+   "last_problem": "sub_00000001405A1DF0: ours is 3 bytes, the original is 647",
+   "best": true
+  }
+ ]
+}
