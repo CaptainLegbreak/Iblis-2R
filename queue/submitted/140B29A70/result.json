@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B29A70",
+ "target": "sub_0000000140B29A70",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B29A70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fc58c2b20e8cf58d640b808107884c5c2eb474c6259c9a04018474a5e2b442dd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:16:25",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:27:04",
+   "released": "2026-12-12 07:28:44",
+   "reason": "calls the unnamed import slot 0x1415DCB20 as BOOL f(handle at +0x138, &out) and returns out on success or null; the slot's function is not proven yet, so I left it unnamed (shape: void* r; return Slot(p->h138, &r) ? r : nullptr)",
+   "compiles": 2,
+   "distance": 1040,
+   "last_problem": "sub_0000000140B29A70: ours is 3 bytes, the original is 43",
+   "best": true
+  }
+ ]
+}
