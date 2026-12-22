@@ -2835,6 +2835,14 @@ Others from the same day:
 - **`add eax,-2; cmp eax,1; ja`** is `n >= 2 && n <= 3` (0x140B4DE70). There, too, an argument register that seems unset is the caller's own parameter.
 - **A cookie the original lacks** often comes from a char array in a local struct: use integer fields for the padding (0x140496850).
 - **A member array taken as a nested struct** (`pShapes->tShapes`, a range-for over it, then `tShapes.Clear()`) lets `add rbp,[rax+38h]` fold (0x140621150).
+- **0x140069E00 reads INCONSISTENT ("is operator= in the verified tree") since the 12:45Z verify of 2026-12-22**: the name comes from a wrong address
+  comment on an unused declaration (queue/matched/140C46120, line 27; that member is 0x140C50C50). Keep the usual `void sub_0000000140069E00(void*, const char*,
+  unsigned long long);` with a `// iblis: differs` line under it until the verifier has corrected that comment and rebuilt the registry.
+- **A scoped lock that keeps its pointer, and returns inside its scope**, gave a 1005-byte allocator its frame, its unused rbx and its spilled mask at once
+  (0x140A16F60, two registers left); a search loop whose end case (append after the last block) sits inside the loop is not rotated.
+- **A float kept in a register but with a stack slot reserved**: look at the reference count beside it; `(*(std::atomic<int>*)&nRefs)--` in place of the
+  intrinsic gave the slot and the registers (0x140EDBCA0). There, reading the item's limit into a local fixed the order of the loads above the loop.
+- **A bounded copy into a local array without a range check**: do it in an inline function that takes the destination as a pointer (0x14010E3D0).
 
 ## Stores and loads the scheduler may not move, and other small levers (2r-qssz, 2026-12-22)
 
