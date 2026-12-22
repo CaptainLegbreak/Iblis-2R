@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:51:20Z",
   "reason": "hand-written MMX kernel (rbp frame, movq mm regs)"
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 06:52:22Z",
+  "reason": "assembly-language routine (push rbp/mov rbp,rsp with args spilled above the frame, MMX movq mm registers, no unwind entry), like 0x140007620; inline asm is forbidden, needs the owner's call"
  }
 ]
