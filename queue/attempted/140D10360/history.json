@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 05:52:24Z",
+  "released": "2026-12-22 05:55:22Z",
+  "reason": "vtable address rematerialised per member; registers; see NOTES.md",
+  "compiles": 4,
+  "distance": 1007,
+  "last_problem": "sub_0000000140D10360: ours is 200 bytes, the original is 207",
+  "best": true
+ }
+]
