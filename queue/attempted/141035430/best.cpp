@@ -24,6 +24,6 @@ void sub_0000000141035220(void* pFirst, void* pSecond, void* pThird, int nSize, 
 // 0x0000000141035430
 void sub_0000000141035430(void* pFirst, void* pSecond, void* pThird)
 {
-    unsigned int nIndex = abs(g_0000000141D26A58[g_0000000141F64F2C].nValue) - 1;
-    sub_0000000141035220(pFirst, pSecond, pThird, (nIndex + 4) << 4, 1.0f, (char*)&g_0000000142091C90 + nIndex * 16);
+    unsigned int nAxis = abs(g_0000000141D26A58[g_0000000141F64F2C].nValue);
+    sub_0000000141035220(pFirst, pSecond, pThird, (nAxis + 3) << 4, 1.0f, (char*)&g_0000000142091C90 + ((unsigned long long)(nAxis - 1) << 4));
 }

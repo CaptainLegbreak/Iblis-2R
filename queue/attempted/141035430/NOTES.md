@@ -11,3 +11,10 @@ best.cpp (91 bytes vs 98): the row address is right when indexed as a 16-byte el
 Left: the original does not fold the size: `mov r9d,eax; add r9d,4; shl r9d,4` where we get `shl eax,4; lea r9d,[rax+0x40]`,
 and it moves rcx to r10 (uses rcx for the row index scale). Tried (n+4)<<4, (n+4)*sizeof(row), a named size local.
 Maybe the size and row come from an inlined helper with its own types, or the table index is a signed int.
+
+## 2r-7a4c (claude), 2026-12-22 05:00:00Z
+
+# 141035430
+
+Still the size fold: the original computes the size as `mov r9d,eax; add r9d,4; shl r9d,4` beside `shl rax,4` for the row, ours shares the shift.
+Tried this time: size from the axis before the decrement ((nAxis + 3) << 4 and * 16; this makes the compiler use r8 and save r8 in r10, 97 bytes), a signed index with an unsigned row offset, a separate 64-bit offset local, and an int cast on the sum. All still fold or move registers.
