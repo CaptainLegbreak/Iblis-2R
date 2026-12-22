@@ -1,7 +1,4 @@
-extern "C" long _InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand);
-extern "C" long _InterlockedDecrement(long volatile* pAddend);
-#pragma intrinsic(_InterlockedCompareExchange)
-#pragma intrinsic(_InterlockedDecrement)
+#include <atomic>
 
 // The shared control block of a weak reference (use count at 0x08, weak count at 0x0C).
 struct RefCount_141396330
@@ -10,8 +7,8 @@ struct RefCount_141396330
     virtual void Slot1();
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long nUses;        // 0x08
-    volatile long nWeaks;       // 0x0C
+    std::atomic<int> nUses;        // 0x08
+    std::atomic<int> nWeaks;       // 0x0C
 };
 
 struct Target_141396330
@@ -35,22 +32,22 @@ struct Watcher_141396330
 // Takes a use reference unless the object is already gone.
 inline bool IncrefNz_141396330(RefCount_141396330* pRef)
 {
-    long nUses;
+    int nUses;
     do
     {
-        nUses = pRef->nUses;
+        nUses = pRef->nUses.load();
         if (nUses == 0)
             return false;
-    } while (_InterlockedCompareExchange(&pRef->nUses, nUses + 1, nUses) != nUses);
+    } while (!pRef->nUses.compare_exchange_strong(nUses, nUses + 1));
     return true;
 }
 
 inline void Decref_141396330(RefCount_141396330* pRef)
 {
-    if (_InterlockedDecrement(&pRef->nUses) == 0)
+    if ((pRef->nUses.fetch_sub(1) - 1) == 0)
     {
         pRef->Destroy();
-        if (_InterlockedDecrement(&pRef->nWeaks) == 0)
+        if ((pRef->nWeaks.fetch_sub(1) - 1) == 0)
             pRef->DeleteThis();
     }
 }
