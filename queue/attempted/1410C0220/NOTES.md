@@ -1,0 +1,21 @@
+
+## 2r-oahk (claude), 2026-12-22 07:51:10Z
+
+# 0x1410C0220 (2r-oahk, 2026-12-22)
+
+Copy-on-write of a pixel block: copy the source reference; when the block is shared (nUses != 1) allocate a new one of
+nX*nY*nZ*4 bytes (null result when that fails); 0x1410DB7C0 converts from the source into it; the result is
+0x1410C0150(ref, size, unused, kind). The whole control flow and every call line up in candidate.cpp (421 of 426 bytes).
+
+What was needed: a real Ref class (RAII) returned by value; 0x1410C0150 defined static noinline in the unit with its
+verified body, written with the same Ref class (it still compares equal), so the reference's pointer stays in a register
+across it and the last destructor has no null test; move assignment through a separate tOld that is Reset() by
+0x14061D0E0 and then destroyed; store order nUses, nWeaks, vtable, size, payload with one inc inside the same if.
+
+Left, all of it from arguments LTCG dropped:
+- `lea r13d,[rdx*4]` beside a separate pixel count: 0x1410DB7C0 took a fourth argument (the pixel count) that LTCG
+  removed. Passing it reproduces the lea and the 4-byte slot order, but our copy then keeps the count in rsi and moves it to r9.
+- Both saved registers (rbx, rdi) sit in the frame ([rsp+0x38], [rsp+0x30]), not in home slots, and nKind goes through
+  r10d: the unused 4th parameter was passed on to 0x1410C0150 (its r9 home is reserved). Passing pUnused gives the
+  frame saves, but also a spill and a reload of r9.
+Forms that change nothing: how the product is written, a separate long for nUses, inline wrappers that swallow the extra argument.
