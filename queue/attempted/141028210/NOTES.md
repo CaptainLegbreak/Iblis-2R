@@ -1,0 +1,1 @@
+register allocation only: original keeps the clamped min in xmm0 and copies it with movaps xmm1,xmm0 (and advances pFrom via r9d); ours allocates the min directly in xmm1 and the stride in eax (ours 433 bytes, original 437; first diff movss xmm1,[r15] vs movss xmm0,[r15]).
