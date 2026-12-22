@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014075DD10",
+ "target": "sub_000000014075DD10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_14075DD10::Object_14075DD10, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014075DD10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7eebe2ce8026f9968a5ec56d37feb661336e70c3f30b33db6961835544ce08f7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:51:17",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 01:31:17",
+   "released": "2026-12-14 01:36:50",
+   "reason": "immediate zero stores (PGO-cold/size codegen); ours uses xor-edx zero register",
+   "compiles": 10,
+   "distance": 1011,
+   "last_problem": "sub_000000014075DD10: ours is 104 bytes, the original is 119",
+   "best": true
+  },
+  {
+   "chat": "2r-gA01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 08:04:12Z",
+   "released": "2026-12-21 08:27:15Z",
+   "reason": "group A immediate-zero store family: all source forms tested on 14075DD10 (memset local/fields, aggregate init/assign, small struct assign, base/derived, wrapper ctors, forceinline helpers, c++17) still coalesce zeros to one register or SSE; needs LTCG/PGO or cl 19.28.29914; see work/scan/zero_store_notes.md",
+   "compiles": 17,
+   "distance": 1007,
+   "last_problem": "sub_000000014075DD10: ours is 104 bytes, the original is 119",
+   "best": true
+  }
+ ]
+}
