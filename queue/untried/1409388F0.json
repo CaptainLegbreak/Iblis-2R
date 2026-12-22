@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 10:38:24Z",
+  "reason": "Third clone of 140937BD0 (batch add at +0x410/+0x420/+0x4D0); same register-allocation gap, see 140937BD0's notes."
+ }
+]
