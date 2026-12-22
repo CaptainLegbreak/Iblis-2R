@@ -151,26 +151,28 @@ inline bool IsStartupProtobufLibraryStarted() { return g_0000000141DEAADA; }
 inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
-struct Message_140D7E670;
+struct Deletable_000000014075B2E0;
+struct Object_140D70390;
 struct Deletable_000000014073EA00;
-struct Message_140D7E670
+struct Object_140D70390
 {
-    static Message_140D7E670* default_instance_;   // 0x0000000141DEB900
+    static Object_140D70390* default_instance_;   // 0x0000000141DEB8B8
 };
 struct Deletable_000000014073EA00
 {
     static Deletable_000000014073EA00* default_instance_;   // 0x0000000141DDCE18
 };
 void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
-void sub_000000014075B350();   // 0x000000014075B350
+void protobuf_AddDesc_140748950();   // 0x0000000140748950
+void protobuf_AddDesc_14075B350();   // 0x000000014075B350
 void sub_000000014073EA70();   // 0x000000014073EA70
-extern const char g_00000001417A7070[];   // 0x00000001417A7070
-void sub_0000000140D7D940();   // 0x0000000140D7D940
-extern const void* const g_00000001417A7340[];   // 0x00000001417A7340
+extern const char g_00000001417A4EC0[];   // 0x00000001417A4EC0
+void sub_0000000140D70340(void* p1, void* p2);   // 0x0000000140D70340
+extern const char g_00000001417A5050[];   // 0x00000001417A5050
 extern void* g_0000000141DDCE50;   // 0x0000000141DDCE50
+extern Deletable_000000014075B2E0* g_0000000141DDCEC8;   // 0x0000000141DDCEC8
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-void sub_0000000140D7D990();   // 0x0000000140D7D990
+void sub_0000000140D70390();   // 0x0000000140D70390
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
@@ -198,31 +200,15 @@ struct Object1_140D7D9D0
     void* p18;
     void* p20;
     void* p28;
-    int n30;
-    char pad34[0x4];
-    void* p38;
-    void* p40;
-    int n48;
-    char pad4C[0x4];
-    void* p50;
-    void* p58;
-    void* p60;
     Object1_140D7D9D0()
     {
-        pVtbl = g_00000001417A7340;
+        pVtbl = g_00000001417A5050;
         p08 = nullptr;
-        p20 = nullptr;
-        p28 = nullptr;
-        n30 = 0;
-        p38 = nullptr;
-        p40 = nullptr;
-        n48 = 0;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
         p18 = nullptr;
-        p50 = nullptr;
-        p58 = nullptr;
-        p60 = nullptr;
+        p20 = nullptr;
+        p28 = nullptr;
     }
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
 };
@@ -232,8 +218,9 @@ struct Links1_140D7D9D0
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &sub_0000000140748950);
-        *(void**)((char*)this + 0x60) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &sub_000000014073EA70);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &protobuf_AddDesc_140748950);
+        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCEC8, &protobuf_AddDesc_14075B350);
+        *(void**)((char*)this + 0x28) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &sub_000000014073EA70);
     }
 };
 
@@ -245,17 +232,17 @@ void protobuf_AddDesc_140D7D9D0()
         return;
     already_here = true;
 
-#line 92 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\item_trade_completed.pb.cc"
+#line 89 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\item_socketed.pb.cc"
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
-#line 93
+#line 90
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140818DA0();
-    sub_0000000140748950();
-    sub_000000014075B350();
+    protobuf_AddDesc_140748950();
+    protobuf_AddDesc_14075B350();
     sub_000000014073EA70();
-    sub_0000000140A808C0(g_00000001417A7070, 593);
-    InternalRegisterGeneratedFile("item_trade_completed.proto", (void (*)(void*, void*))&sub_0000000140D7D940);
-    Message_140D7E670::default_instance_ = (Message_140D7E670*)new Object1_140D7D9D0;
-    ((Links1_140D7D9D0*)Message_140D7E670::default_instance_)->InitAsDefaultInstance();
-    sub_0000000140A6C280(&sub_0000000140D7D990);
+    sub_0000000140A808C0(g_00000001417A4EC0, 396);
+    InternalRegisterGeneratedFile("item_socketed.proto", (void (*)(void*, void*))&sub_0000000140D70340);
+    Object_140D70390::default_instance_ = (Object_140D70390*)new Object1_140D7D9D0;
+    ((Links1_140D7D9D0*)Object_140D70390::default_instance_)->InitAsDefaultInstance();
+    sub_0000000140A6C280(&sub_0000000140D70390);
 }
