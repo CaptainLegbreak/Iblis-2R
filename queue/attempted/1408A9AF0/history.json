@@ -9,5 +9,16 @@
   "distance": 1117,
   "last_problem": "sub_00000001408A9AF0: ours is 3 bytes, the original is 120",
   "best": true
+ },
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:36:58Z",
+  "released": "2026-12-22 07:41:33Z",
+  "reason": "115 vs 120: ours computes pEnd-nCount*16 with shl+sub (orig imul -0x10 + add) and stores the returned {pfn,0,storage} directly; orig builds the method pair in a stack temp and copies it with movups. Tried pEnd+nCount*-1 and reusing tFirst; no change.",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "Ring_1408A9AF0::sub_00000001408A9AF0: ours is 115 bytes, the original is 120",
+  "best": true
  }
 ]
