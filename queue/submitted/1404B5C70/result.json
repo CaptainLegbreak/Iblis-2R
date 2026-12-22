@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B5C70",
+ "target": "sub_00000001404B5C70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasFlag_1404B5C70"
+ ],
+ "functions_verified": [
+  "0x00000001404B5C70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x59",
+   "callee": "0x0000000140339B40",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0xbc",
+   "callee": "0x0000000140339B40",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2494726cc38b139ca9e2563a5b5da1b6e2680850aaa84e33e6073ed8336d55e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:10:52",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": []
+}
