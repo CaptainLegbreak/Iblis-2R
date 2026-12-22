@@ -132,6 +132,7 @@ __forceinline void SwapIn_1413B3570(Payload_1413832F0* pSlot, void** pVtbl)
 }
 
 __declspec(noreturn) void sub_00000001413995E0(const char* szExpression, const char* szFile, int nLine);   // 0x00000001413995E0
+// iblis: differs the definition reads its three arguments through registers it never names; every caller passes them
 #define RPC_ASSERT(expr, line) \
     if (!(expr)) \
         sub_00000001413995E0("ASSERT(" #expr ")", "D:\\jenkins\\workspace\\diablo2_pipeline\\src\\lib\\Rpc\\include\\Rpc\\Transport.h", line)
@@ -159,8 +160,9 @@ void Object_1413B3570::Start(ITransport_1413B3570* transport, Payload_1413832F0&
     if (transport)
     {
     Handler_1413B3570 tHandler(tCallback, transport);
+    Payload_1413832F0* p58 = &tCallback58;
     tCallback30.Assign(g_00000001418044D8);
-    tCallback58.Assign(g_0000000141804498);
+    p58->Assign(g_0000000141804498);
     tCallback80 = tHandler;
     SwapIn_1413B3570(&tCallbackD0, g_0000000141804508);
     SwapIn_1413B3570(&tCallbackF8, g_00000001418045C8);
