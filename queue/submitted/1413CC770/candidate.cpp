@@ -29,7 +29,7 @@ class Message_1413CC770 : public ::google::protobuf::MessageLite
 {
 public:
     inline int field1_size() const { return field1_.size(); }
-    inline const ::google::protobuf::string& field1(int index) const { return field1_.Get(index); }
+    inline const ::google::protobuf::string& field1(int index) const { return *field1_.data()[index]; }
     inline bool has_field3() const { return (_has_bits_[0] & 0x00000002u) != 0; }
     inline const ::google::protobuf::string& field3() const { return *field3_; }
     inline bool has_field4() const { return (_has_bits_[0] & 0x00000004u) != 0; }

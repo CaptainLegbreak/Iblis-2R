@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413CC770",
+ "target": "Message_1413CC770::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::data, String_140035890::size, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteUInt32NoTag, google::protobuf::internal::WireFormatLite::WriteUInt64NoTag, google::protobuf::internal::WireFormatLite::WriteUInt32, google::protobuf::internal::WireFormatLite::WriteUInt64, google::protobuf::internal::WireFormatLite::WriteMessage, google::protobuf::internal::RepeatedPtrFieldBase::size, UString_140035890::?$RepeatedPtrField::size, UString_140035890::?$RepeatedPtrField::data, Message_1413CC770::field1_size, Message_1413CC770::field1, Message_1413CC770::has_field3, Message_1413CC770::field3, Message_1413CC770::has_field4, Message_1413CC770::field4, Message_1413CC770::has_field5, Message_1413CC770::field5, Message_1413CC770::has_field6, Message_1413CC770::field6, Message_1413CC770::has_field7, Message_1413CC770::field7, Message_1413CC770::has_field8, Message_1413CC770::field8, Message_1413CC770::has_field9, Message_1413CC770::field9, Message_1413CC770::has_field10, Message_1413CC770::field10, Message_1413CC770::has_field11, Message_1413CC770::field11, Message_1413CC770::field12_size, Message_1413CC770::field12, Message_1413CC770::field13_size, Message_1413CC770::field13, Message_1413CC770::has_field14, Message_1413CC770::field14, Message_1413CC770::has_field15, Message_1413CC770::field15, Message_1413CC770::unknown_fields, google::protobuf::VMessageLite::?$RepeatedPtrField::size, google::protobuf::VMessageLite::?$RepeatedPtrField::Get, data, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001413CC770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "92a121433e373ee00f4d675ffcba5bc91e93d91a173ec64aa5aafebcbda26895",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:10:44",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:50:39Z",
+   "released": "2026-12-22 01:51:36Z",
+   "reason": "tools/pblite.py draft, no mode EQUAL, nothing tried by hand: Message_1413CC770::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x3f: ours 3a e8 00 00 00 00 ff c5 / original 17 e8 0b fe 6a ff ff c5",
+   "compiles": 4,
+   "distance": 1,
+   "last_problem": "Message_1413CC770::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x3f: ours 3a e8 00 00 00 00 ff c5 / original 17 e8 0b fe 6a ff ff c5",
+   "best": true
+  }
+ ]
+}
