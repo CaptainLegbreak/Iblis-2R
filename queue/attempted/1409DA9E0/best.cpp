@@ -1,6 +1,7 @@
 typedef struct __declspec(align(16)) _SETJMP_FLOAT128 { unsigned long long Part[2]; } SETJMP_FLOAT128;
 typedef SETJMP_FLOAT128 jmp_buf[16];
-extern "C" int __cdecl _setjmp(jmp_buf _Buf);
+extern "C" int __cdecl _setjmp(jmp_buf _Buf);   // 0x00000001415AAA30
+// iblis: differs the CRT names this routine __intrinsic_setjmpex; the compiler emits this call only for _setjmp declared as an intrinsic
 #pragma intrinsic(_setjmp)
 
 struct Decoder_00000001409DA9E0
@@ -14,6 +15,7 @@ struct Decoder_00000001409DA9E0
 
 int sub_00000001409D8FD0(void* pState, void* pUnused, Decoder_00000001409DA9E0* pDecoder);   // 0x00000001409D8FD0
 void sub_00000001409D9C90(Decoder_00000001409DA9E0* pDecoder);   // 0x00000001409D9C90
+// iblis: differs takes the whole decoder; its definition declares only the fields it uses (Table_1409D9C90)
 
 // Runs one step under the decoder's error jump: returns 0x40 if an error jumped back.
 // 0x00000001409DA9E0
