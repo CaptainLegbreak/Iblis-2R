@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:22:08Z",
+  "released": "2026-12-22 12:22:19Z",
+  "reason": "Equal but for one stack slot: the handle local of the open helper has its own slot ([rsp+48h]), the image shares it with the file size ([rsp+40h]). LTCG knew the body of 0x140BC66E0, which is still open; copy that body as static __declspec(noinline) once it matches",
+  "compiles": 3,
+  "distance": 8,
+  "last_problem": "sub_0000000140B51060: 8 byte(s) differ, first at +0x48: ours 48 4d 89 73 e8 48 c7 44 / original 40 4d 89 73 e8 48 c7 44",
+  "best": true
+ }
+]
