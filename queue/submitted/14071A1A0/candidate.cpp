@@ -150,21 +150,20 @@ extern bool g_0000000141DEAADB;   // 0x0000000141DEAADB
 inline bool IsStartupProtobufLibraryStarted() { return g_0000000141DEAADA; }
 inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
-// Deletable_0000000140714120::default_instance_, file-local here: the link knew that nobody takes its address
-struct Deletable_0000000140714120;
-namespace Deletable_0000000140714120_file
+// Deletable_000000014071A130::default_instance_, file-local here: the link knew that nobody takes its address
+struct Deletable_000000014071A130;
+namespace Instance_141DDCD38
 {
-static Deletable_0000000140714120* default_instance_;   // 0x0000000141DDCD18
+static Deletable_000000014071A130* default_instance_;   // 0x0000000141DDCD38
 }
 
-struct ProtoString_1413B9650;
-struct Deletable_0000000140714120;
+struct Deletable_000000014071A130;
 void sub_0000000140818DA0();   // 0x0000000140818DA0
 void protobuf_AddDesc_140748950();   // 0x0000000140748950
 void protobuf_AddDesc_140755010();   // 0x0000000140755010
 void sub_0000000140749F00();   // 0x0000000140749F00
-void sub_0000000140750DF0();   // 0x0000000140750DF0
-void sub_0000000140757260();   // 0x0000000140757260
+void protobuf_AddDesc_140750DF0();   // 0x0000000140750DF0
+void protobuf_AddDesc_140757260();   // 0x0000000140757260
 void protobuf_AddDesc_14074C3D0();   // 0x000000014074C3D0
 void sub_000000014074D230();   // 0x000000014074D230
 void protobuf_AddDesc_140752FC0();   // 0x0000000140752FC0
@@ -172,14 +171,12 @@ void protobuf_AddDesc_140752060();   // 0x0000000140752060
 void protobuf_AddDesc_14074FA70();   // 0x000000014074FA70
 void protobuf_AddDesc_140756050();   // 0x0000000140756050
 void protobuf_AddDesc_1407543C0();   // 0x00000001407543C0
-extern const char g_0000000141748B60[];   // 0x0000000141748B60
-void* sub_00000001407140A0(void* p1, void* p2);   // 0x00000001407140A0
-extern const char g_00000001417492A0[];   // 0x00000001417492A0
-extern const char g_00000001417491C0[];   // 0x00000001417491C0
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+extern const char g_0000000141749660[];   // 0x0000000141749660
+void* sub_000000014071A0B0(void* p1, void* p2);   // 0x000000014071A0B0
+extern char g_0000000141749DB0[];   // 0x0000000141749DB0
+extern const char g_0000000141749D18[];   // 0x0000000141749D18
 // file-local here: the link knew that nobody takes the address of a default instance pointer
-static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-static Deletable_0000000140714120* g_0000000141DDCD20;   // 0x0000000141DDCD20
+static Deletable_000000014071A130* g_0000000141DDCD30;   // 0x0000000141DDCD30
 static void* g_0000000141DDCE50;   // 0x0000000141DDCE50
 static void* g_0000000141DDCE70;   // 0x0000000141DDCE70
 static void* g_0000000141DDCEA0;   // 0x0000000141DDCEA0
@@ -193,7 +190,7 @@ static void* g_0000000141DDCE68;   // 0x0000000141DDCE68
 static void* g_0000000141DDCE88;   // 0x0000000141DDCE88
 static void* g_0000000141DDCE80;   // 0x0000000141DDCE80
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-void sub_0000000140714120();   // 0x0000000140714120
+void sub_000000014071A130();   // 0x000000014071A130
 void protobuf_AddDesc_14071A1A0();   // 0x000000014071A1A0
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
@@ -225,9 +222,10 @@ struct Object1_14071A1A0
     void* p68;
     void* p70;
     void* p78;
+    void* p80;
     Object1_14071A1A0()
     {
-        pVtbl = g_00000001417492A0;
+        pVtbl = g_0000000141749DB0;
         p08 = nullptr;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -244,6 +242,7 @@ struct Object1_14071A1A0
         p68 = nullptr;
         p70 = nullptr;
         p78 = nullptr;
+        p80 = nullptr;
     }
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
 };
@@ -255,19 +254,13 @@ struct Object2_14071A1A0
     unsigned aHasBits[1];
     int nCachedSize;
     void* p18;
-    void* p20;
-    void* p28;
     Object2_14071A1A0()
     {
-        pVtbl = g_00000001417491C0;
+        pVtbl = g_0000000141749D18;
         p08 = nullptr;
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
-        p28 = (void*)pEmpty;
         p18 = nullptr;
-        p20 = nullptr;
     }
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
 };
@@ -277,9 +270,9 @@ struct Links1_14071A1A0
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141DDCD20 == nullptr)
+        if (g_0000000141DDCD30 == nullptr)
             protobuf_AddDesc_14071A1A0();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCD20;
+        *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCD30;
         if (g_0000000141DDCE50 == nullptr)
             protobuf_AddDesc_140748950();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141DDCE50;
@@ -299,10 +292,10 @@ struct Links1_14071A1A0
             sub_0000000140749F00();
         *(void**)((char*)this + 0x48) = (void*)g_0000000141DDCE58;
         if (g_0000000141DDCE78 == nullptr)
-            sub_0000000140750DF0();
+            protobuf_AddDesc_140750DF0();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141DDCE78;
         if (g_0000000141DDCEA8 == nullptr)
-            sub_0000000140757260();
+            protobuf_AddDesc_140757260();
         *(void**)((char*)this + 0x58) = (void*)g_0000000141DDCEA8;
         if (g_0000000141DDCE60 == nullptr)
             protobuf_AddDesc_14074C3D0();
@@ -335,8 +328,8 @@ void protobuf_AddDesc_14071A1A0()
     protobuf_AddDesc_140748950();
     protobuf_AddDesc_140755010();
     sub_0000000140749F00();
-    sub_0000000140750DF0();
-    sub_0000000140757260();
+    protobuf_AddDesc_140750DF0();
+    protobuf_AddDesc_140757260();
     protobuf_AddDesc_14074C3D0();
     sub_000000014074D230();
     protobuf_AddDesc_140752FC0();
@@ -344,10 +337,10 @@ void protobuf_AddDesc_14071A1A0()
     protobuf_AddDesc_14074FA70();
     protobuf_AddDesc_140756050();
     protobuf_AddDesc_1407543C0();
-    sub_0000000140A808C0(g_0000000141748B60, 1648);
-    InternalRegisterGeneratedFile("client_game_opened.proto", (void (*)(void*, void*))&sub_00000001407140A0);
-    Deletable_0000000140714120_file::default_instance_ = (Deletable_0000000140714120*)new Object1_14071A1A0;
-    g_0000000141DDCD20 = (Deletable_0000000140714120*)new Object2_14071A1A0;
-    ((Links1_14071A1A0*)Deletable_0000000140714120_file::default_instance_)->InitAsDefaultInstance();
-    sub_0000000140A6C280(&sub_0000000140714120);
+    sub_0000000140A808C0(g_0000000141749660, 1648);
+    InternalRegisterGeneratedFile("client_game_opened.proto", (void (*)(void*, void*))&sub_000000014071A0B0);
+    Instance_141DDCD38::default_instance_ = (Deletable_000000014071A130*)new Object1_14071A1A0;
+    g_0000000141DDCD30 = (Deletable_000000014071A130*)new Object2_14071A1A0;
+    ((Links1_14071A1A0*)Instance_141DDCD38::default_instance_)->InitAsDefaultInstance();
+    sub_0000000140A6C280(&sub_000000014071A130);
 }
