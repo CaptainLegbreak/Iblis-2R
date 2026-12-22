@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141389CD0",
+ "target": "Registry_141389CD0::Remove",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard_141389CD0::Guard_141389CD0, Guard_141389CD0::~Guard_141389CD0"
+ ],
+ "functions_verified": [
+  "0x0000000141389CD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "155a9683e8c0244bdf27a0d3fbfc46a1f668a27bc931e40402c71ebf1780e781",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:32:13",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 3,
+ "history": []
+}
