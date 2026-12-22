@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F776D0",
+ "target": "sub_0000000140F776D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_a42adba93db5ddfad167c42abf553d73>::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000140F776D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "215d4403373495afdadb5ae1b975b6eee3c5e09417803bd5410c2b54a0e86c8f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:34:16",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 13:48:25",
+   "released": "2026-12-13 13:52:04",
+   "reason": "store merging/scheduling: our compiler merges the zero stores at +8 and +0xC into one qword (original: two dwords) and loads the vtable after the field stores (original: lea rcx before them). Volatile at +0xC splits the stores but is not justified and still leaves the vtable lea late; tried float, wrapped members, four store orders, vtable store first",
+   "compiles": 11,
+   "distance": 1002,
+   "last_problem": "sub_0000000140F776D0: ours is 126 bytes, the original is 128",
+   "best": true
+  }
+ ]
+}
