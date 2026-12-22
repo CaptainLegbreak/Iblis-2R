@@ -1,3 +1,7 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// non-original: a load that keeps its place, as an atomic load does.
+template<class T> __forceinline T Load_140226130(const T& value) { const T n = value; _ReadWriteBarrier(); return n; }
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -29,7 +33,7 @@ struct String_140BC5040
 };
 String_140BC5040 sub_0000000140BC5040(int nValue);   // 0x0000000140BC5040
 
-struct ItemLink
+struct ItemLink_140226130
 {
     char pad00[0x10];
     struct Unit* pNext;                     // 0x10
@@ -37,13 +41,13 @@ struct ItemLink
 struct ItemData
 {
     char pad00[0xA0];
-    ItemLink tLink;                         // 0xA0
+    ItemLink_140226130 tLink;                         // 0xA0
 };
 struct Unit
 {
     int type;                               // 0x00
-    int nClassId;                           // 0x04
-    int nUnitId;                            // 0x08
+    int classId;                            // 0x04
+    int id;                                 // 0x08
     char pad0C[4];
     ItemData* pItemData;                    // 0x10
 };
@@ -66,7 +70,7 @@ inline Unit* GetNextItem(Unit* pItem)
 {
     if (pItem->type != 4 || !pItem->pItemData)
         return nullptr;
-    ItemLink* pLink = &pItem->pItemData->tLink;
+    ItemLink_140226130* pLink = &pItem->pItemData->tLink;
     if (!pLink)
         return nullptr;
     return pLink->pNext;
@@ -78,7 +82,7 @@ inline Unit* FindItem_140226130(Inventory_140226130* pInventory, int nClassId)
         return nullptr;
     for (Unit* pItem = pInventory->pFirstItem; pItem; pItem = GetNextItem(pItem))
     {
-        if (nClassId == pItem->nClassId)
+        if (nClassId == pItem->classId)
             return pItem;
     }
     return nullptr;
@@ -134,8 +138,8 @@ struct Panel_140226130
 
 inline void Refresh_140226130(Panel_140226130* self, Unit* pUnit)
 {
-    self->nUnitId = pUnit->nUnitId;
-    self->nUnitType = pUnit->type;
+    self->nUnitId = pUnit->id;
+    self->nUnitType = Load_140226130(pUnit->type);
     int nClassId = sub_0000000140226550((Object*)self);
     Inventory_140226130* pInventory = (Inventory_140226130*)sub_000000014027D6D0((Unit_14027D6D0*)pUnit);
     self->pItem = FindItem_140226130(pInventory, nClassId);

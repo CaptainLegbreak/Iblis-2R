@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140226130",
+ "target": "sub_0000000140226130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140BC5040::~String_140BC5040, GetNextItem, FindItem_140226130, Label_140226130::SetText, Refresh_140226130, Load_140226130"
+ ],
+ "functions_verified": [
+  "0x0000000140226130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cede9d8db9e9fa3ef4725eb2122fc5e35f581d0b613c9b2ff43e50c1bbc7263b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 14:54:52",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:55:42Z",
+   "released": "2026-12-22 13:09:57Z",
+   "reason": "5 lines off, all one shrink-wrap detail: the original saves rbx (mov [rsp+0x68],rbx) between loading pUnit->type and storing it to +0x5C8; ours saves it after the store and 'mov rcx,rdi'. Everything else matches: unit = 0x1402264B0(); +0x5C4 = unit id(+8), +0x5C8 = type(+0); class = 0x140226550(self); item = inline FindItem (inventory 0x14027D6D0 with 0x1020304, walk GetNextItem, return on class match, else nullptr) stored to +0x610; node = item ? item : +0x608; set = !node ? 0 : node->+0x10->+0x9C (unsigned char); label(+0x620)->slot10(bool); label->SetText(sub_140BC5040(set)) as an inline member taking const String& (that is what makes the original read the result through rax); label->slot2(); 0x1401F2EE0(self). Tried: static noinline copies of 0x140226550 and 0x1402264B0 (both EQUAL, no change), swapping/temp-locals for the two stores, an inline helper for the body after the null check.",
+   "compiles": 4,
+   "distance": 14,
+   "last_problem": "sub_0000000140226130: 14 byte(s) differ, first at +0x38: ours 89 8f c8 05 00 00 48 8b / original 48 89 5c 24 68 89 8f c8",
+   "best": true
+  }
+ ]
+}
