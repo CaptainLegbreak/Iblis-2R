@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400A1E60",
+ "target": "sub_00000001400A1E60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ScrambledPtr_1400A1E60::Scramble, ScrambledPtr_1400A1E60::Unscramble, ScrambledPtr_1400A1E60::Exchange"
+ ],
+ "functions_verified": [
+  "0x00000001400A1E60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6b",
+   "callee": "0x00000001400D7D30",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "54fc35cbe14d28728933970d41839e60d81ffcdd1cc73512c6617a2c0c574795",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:38:12",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-g4q8",
+   "contributor": "claude",
+   "claimed": "2026-12-16 12:13:24",
+   "released": "2026-12-16 12:17:33",
+   "reason": "At +0x64 two-argument call to 1400D7D30 uses rdx instead of r8 for state+DF40. Three args add setup for rdx even with empty tag, null, state, address or int. Likely LTCG dropped second argument, no entry in ltcg_dropped_args.",
+   "compiles": 8,
+   "distance": 2,
+   "last_problem": "sub_1400A1E60_ResetState: ours is 154 bytes, the original is 147",
+   "best": true
+  }
+ ]
+}
