@@ -44,7 +44,7 @@ extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 // The text element the countdown writes into (0x1406770C0 rebuilds its text).
 struct Panel_1406770C0
 {
-    void sub_00000001406770C0();
+    void sub_00000001406770C0();   // 0x00000001406770C0
 };
 
 struct IWidget_1406B9F20
@@ -75,17 +75,20 @@ struct Countdown_1406B9F20 : Widget_1406B9F20
     char tEvent[8];                         // 0x2C8
 
     void Update() override;
+    void SetText(const String_140BC5040& tNew)
+    {
+        sub_0000000140069E00(tText, tNew.pData, tNew.nSize);
+        ((Panel_1406770C0*)&tLabel)->sub_00000001406770C0();
+    }
 };
 
 // 0x00000001406B9F20
 void Countdown_1406B9F20::Update()
 {
     unsigned int nNow = GetTickCount();
-    {
-        const String_140BC5040& tText = sub_0000000140BC5040((int)(fDuration - (float)(nNow - nStartTick) / 1000.0f));
-        sub_0000000140069E00(this->tText, tText.pData, tText.nSize);
-        ((Panel_1406770C0*)&tLabel)->sub_00000001406770C0();
-    }
+    float fTotal = fDuration;
+    unsigned int nElapsed = nNow - nStartTick;
+    SetText(sub_0000000140BC5040((int)(fTotal - (float)nElapsed / 1000.0f)));
     if ((float)(nNow - nStartTick) / 1000.0f > fDuration && g_0000000141EF6910)
         g_0000000141EF6910->Notify(tEvent);
     tLabel.Update();

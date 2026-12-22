@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406B9F20",
+ "target": "Countdown_1406B9F20::Update",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140BC5040::~String_140BC5040, Countdown_1406B9F20::SetText"
+ ],
+ "functions_verified": [
+  "0x00000001406B9F20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0a30806322850b063657aee84926fb99cd423d3245815399dab27c9ff45d932a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:11:01",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:55:42Z",
+   "released": "2026-12-22 13:03:02Z",
+   "reason": "Countdown widget Update (vtable slot 2), 326 vs 323, logic complete in candidate: text = sub_140BC5040((int)(duration(+0x88) - (float)(GetTickCount()-start(+0x8C))/1000)) assigned to +0x118 via 0x140069E00, label at +0x90 rebuilt (0x1406770C0); string temp freed if not inline (bit 63); if elapsed > duration, g_141EF6910 slot 4 (+0x20) with this+0x2C8; label->Update(); then if active (+0x50) each child (+0x58/+0x60) that is active gets Update. Left: original reads the returned string through rax ([rax],[rax+8]) where ours reads the stack temp, and swaps xmm0/xmm1 in the float expression (original loads duration into xmm1 first). Neither a const& temp, a helper returning by value, a pointer, a member Elapsed() nor -x+d changed it.",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "Countdown_1406B9F20::Update: ours is 326 bytes, the original is 323",
+   "best": true
+  }
+ ]
+}
