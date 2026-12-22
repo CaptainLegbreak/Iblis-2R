@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:24:28Z",
+  "released": "2026-12-22 18:33:59Z",
+  "reason": "Queue::Push(const string&, const Key24&, u64) -> false: builds an Entry {24-byte key, engine-allocator std::string (assign 0x1407C3660 behind the self check), u64} on the stack and push_backs it into a deque at +0x28 (one element per block: Growmap 0x141535E20, block from the inline GetAllocator Allocate(0x40,0x10), string copy 0x140BC12E0). Candidate (Entry ctor taking the key by value) has frame and slots right except the image initialises the string before copying the key and keeps the by-value key copy at 0x40/0x50 with the entry's key at 0x20/0x28 (ours the other way round); 388 vs 395 after the dropped-argument tolerance.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "Queue_1415352B0::Push: ours is 414 bytes, the original is 395",
+  "best": true
+ }
+]
