@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:03:52Z",
+  "released": "2026-12-22 08:15:48Z",
+  "reason": "optional<Record> Records::Find(const string_view& name) (member; hidden return in rdx): fill a local 0x228-byte-entry array via 140C00960(&array) (zeroed first), walk [first, first+count): compare = min len (written 'nB >= nA ? nA : nB'), memcmp when non-zero, else '(int)nA - (int)nB' (gives the original's cmp edi,esi); on a hit copy the entry's optional<Record> at +0xF8 (flag +0x218, copy ctor 1406AE850) and goto the cleanup; else flag = 0; cleanup is manual with the saved first/last: 1406AEC90(first, last), free first unless the capacity top bit is set. NRVO needs a no-op ctor on the result and a single return. Body matches; prologue doesn't: original home-saves rbx/rbp/rsi/rdi and pushes r12/r14/r15 (sub rsp,0x40); ours pushes r14/r15, uses only rcx/r8 homes and keeps rsi/rdi/r12 in a 0x58 frame.",
+  "compiles": 8,
+  "distance": 1009,
+  "last_problem": "Records_1406AD3C0::sub_00000001406AD3C0: ours is 276 bytes, the original is 267",
+  "best": true
+ }
+]
