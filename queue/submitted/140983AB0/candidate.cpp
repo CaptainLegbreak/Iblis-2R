@@ -1,5 +1,3 @@
-#include <xmmintrin.h>
-
 struct Range_14097F5C0
 {
     float fMin;     // 0x00
@@ -24,19 +22,15 @@ struct Axis_140983AB0
 };
 
 // The chart's plain settings.
-struct Settings_140983AB0
+struct alignas(16) Settings_140983AB0
 {
+    // Written through a member: the copy is then known to be 16-byte aligned.
+    Settings_140983AB0& Ref() { return *this; }
+
     char pad00[0x5C];
     int nSelected;                          // 0x5C
     Axis_140983AB0 tFirstAxis;              // 0x60
     Axis_140983AB0 tSecondAxis;             // 0x70
-};
-
-// The caller's copy of the settings, kept 16-byte aligned.
-union Output_140983AB0
-{
-    __m128 aVectors[8];
-    Settings_140983AB0 tSettings;
 };
 
 struct Chart_140983AB0
@@ -58,17 +52,15 @@ struct Closure_140983AB0
 
 // Copies the chart's settings out, with the selection and the two axes taken from the chosen series.
 // 0x0000000140983AB0
-void sub_0000000140983AB0(Closure_140983AB0* pClosure, Output_140983AB0** ppOutput)
+void sub_0000000140983AB0(Closure_140983AB0* pClosure, Settings_140983AB0** ppOutput)
 {
-    Output_140983AB0* pOutput = *ppOutput;
-    const float* pSource = (const float*)&pClosure->pChart->tSettings;
-    for (int i = 0; i < 8; ++i)
-        pOutput->aVectors[i] = _mm_loadu_ps(pSource + i * 4);
-    pOutput->tSettings.nSelected = (int)*pClosure->pSelected;
+    Settings_140983AB0* pOutput = *ppOutput;
+    pOutput->Ref() = pClosure->pChart->tSettings;
+    pOutput->nSelected = (int)*pClosure->pSelected;
     const Series_14097F5C0& tFirst = pClosure->pChart->aSeries[*pClosure->pFirstSeries];
-    pOutput->tSettings.tFirstAxis.tRange = tFirst.tRange;
-    pOutput->tSettings.tFirstAxis.nCount = tFirst.nCount;
+    pOutput->tFirstAxis.tRange = tFirst.tRange;
+    pOutput->tFirstAxis.nCount = tFirst.nCount;
     const Series_14097F5C0& tSecond = pClosure->pChart->aSeries[*pClosure->pSelected];
-    pOutput->tSettings.tSecondAxis.tRange = tSecond.tRange;
-    pOutput->tSettings.tSecondAxis.nCount = tSecond.nCount;
+    pOutput->tSecondAxis.tRange = tSecond.tRange;
+    pOutput->tSecondAxis.nCount = tSecond.nCount;
 }
