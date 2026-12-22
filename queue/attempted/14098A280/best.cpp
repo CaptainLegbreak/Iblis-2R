@@ -56,12 +56,17 @@ void sub_000000014098A280(Pass_14098A280* pPass, Owner_14098A280* pOwner)
         return;
     Game_140527EC0* pGame = sub_000000014085BA30();
     void* pTarget20 = pPass->pTarget20;
-    void* pTarget28 = pPass->pTarget28;
-    Link_140527EC0* pLink = pGame->pLink;
-    void* aHandles[2] = { pGame->pHandle120B8, pGame->pHandle120C0 };
-    void* pHandle = pGame->pHandle15E60;
-    pLink->pCommands->Bind(pTarget20, 0, 0, 2, aHandles);
-    pGame->pLink->pCommands->Bind(pTarget28, 0, 0, 1, &pHandle);
-    void* pShared = g_0000000141F17F38;
-    pOwner->pCommands->Bind(pPass->pTarget20, 0, 3, 1, &pShared);
+    {
+        void* aHandles[2] =
+        {
+            pGame->pHandle120B8, pGame->pHandle120C0 };
+        void* pTarget28 = pPass->pTarget28;
+        void* pHandle = pGame->pHandle15E60;
+
+        Link_140527EC0* pLink = pGame->pLink;
+        pLink->pCommands->Bind(pTarget20, 0, 0, 2, aHandles);
+        pGame->pLink->pCommands->Bind(pTarget28, 0, 0, 1, &pHandle);
+        void* pShared = g_0000000141F17F38;
+        pOwner->pCommands->Bind(pPass->pTarget20, 0, 3, 1, &pShared);
+    }
 }
