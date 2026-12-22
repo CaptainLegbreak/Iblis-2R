@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:13:41Z",
+  "reason": "Not tried: entt (3.6) registry code: walks a pool's packed entities from the back while a second set (paged sparse, page = (e>>8)&0xFFF, 20-bit entity) contains each, then assure<T>() via 1406F6F60 and fires its on_destroy delegates (+0x68..+0x70) with (registry, entity); probably a registry remove/"
+ }
+]
