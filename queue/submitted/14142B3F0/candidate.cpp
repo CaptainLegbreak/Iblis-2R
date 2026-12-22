@@ -1,4 +1,3 @@
-// iblis: std:c++17
 struct CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
@@ -16,6 +15,31 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
+
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
 extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
 
@@ -135,62 +159,44 @@ inline void LogMessage_ProtoMerge::Finish()
     }
 }
 
-#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
-#define GOOGLE_CHECK(EXPRESSION) \
-    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct IAllocator
+#include <cstddef>
+// non-original: in the image each CHECK's message has a stack slot of its own, where this compiler lets the two
+// temporaries share one. The second one's type leaves room for the first in front, which gives the image's frame.
+struct SecondLogMessage_ProtoMerge
 {
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    void* aUnused[sizeof(LogMessage_ProtoMerge) / sizeof(void*)];
+    LogMessage_ProtoMerge tMessage;
+
+    __forceinline SecondLogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine) : tMessage(nLevel, szFile, nLine) {}
+
+    template <unsigned int N>
+    __forceinline LogMessage_ProtoMerge& operator<<(const char (&szText)[N]) { return tMessage << szText; }
 };
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+#define GOOGLE_CHECK_MESSAGE(MESSAGE, EXPRESSION) \
+    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = MESSAGE(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
-}
-
-
+// Whether the protobuf library has started, and whether its start-up has finished.
 extern bool g_0000000141DEAADA;   // 0x0000000141DEAADA
 extern bool g_0000000141DEAADB;   // 0x0000000141DEAADB
-
-namespace google {
-namespace protobuf {
-namespace internal {
+namespace google { namespace protobuf { namespace internal {
 inline bool IsStartupProtobufLibraryStarted() { return g_0000000141DEAADA; }
 inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
+} } }
 
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-// iblis: differs protobuf's OnShutdown, outside the targets
-
-struct Message_14142B680;
-Message_14142B680* sub_000000014142B680(Message_14142B680* pThis);   // 0x000000014142B680
-
-struct D2UnknownIface
+struct Object_14142B680
 {
-    virtual ~D2UnknownIface();
+    char aData[0x78];
+
+    Object_14142B680();   // 0x000000014142B680
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
 };
-extern D2UnknownIface* g_0000000141E10A98;          // 0x0000000141E10A98
 void sub_000000014142B3D0();   // 0x000000014142B3D0
 
+extern struct D2UnknownIface* g_0000000141E10A98;   // 0x0000000141E10A98
 extern bool g_0000000141F71B31;   // 0x0000000141F71B31
 
-// telemetry/rpc_request.pb.cc: protobuf_AddDesc, which makes the default instance once and registers its shutdown.
+// protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x000000014142B3F0
 void sub_000000014142B3F0()
 {
@@ -198,9 +204,9 @@ void sub_000000014142B3F0()
         return;
     g_0000000141F71B31 = true;
 #line 35 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\pb_telemetry\\telemetry\\rpc_request.pb.cc"
-    GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
-    GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    void* pMemory = GetAllocator()->Allocate(0x78, 0x10);
-    g_0000000141E10A98 = pMemory ? (D2UnknownIface*)sub_000000014142B680((Message_14142B680*)pMemory) : nullptr;
-    sub_0000000140A6C280(sub_000000014142B3D0);
+    GOOGLE_CHECK_MESSAGE(LogMessage_ProtoMerge, ::google::protobuf::internal::IsStartupProtobufLibraryStarted());
+#line 36
+    GOOGLE_CHECK_MESSAGE(SecondLogMessage_ProtoMerge, !::google::protobuf::internal::IsStartupProtobufLibraryComplete());
+    g_0000000141E10A98 = (D2UnknownIface*)new Object_14142B680;
+    sub_0000000140A6C280(&sub_000000014142B3D0);
 }
