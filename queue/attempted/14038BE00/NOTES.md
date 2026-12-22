@@ -1,7 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-18 21:51:05
-
-# Frozen Anya operation source
-Positive identity: high93847 pair547D40 +independent Codex object-operation table67; complete primary a5q3.cpp519 read. Paired93847 source file not present (both current andold-named locations checked once), so primary/current ordinary flow used. Source-known item/quest/room direct dependencies retained opaque. Actual unified quest prefix and handled-return1/timer/object guards reflect newer ordinary operation; explicitly non-original physicalviews, not original hierarchy. Current deletion fourth opaque pointer context exposes ONLY initialized secondbytefalse; no semantic field claim beyond that. Whole primary QUESTS_TriggerFX wrapper only sets quest control eventbyte16 and invokes opaque iterator; FX callback/packet implementation NOT reconstructed.
-
-Two compile launches: first syntax-error stray quote corrected, then697raw/690normalized/native690. NOT EQUAL: Scroll relocation phase at+9C vsnative+98. Native sets playerRDX/objectR8/messageR9 but omits firstRCX setup; source retains full four-argument gameplay Scroll declaration game/player/object/message. Cannot infer omission or fabricate clobbers; its message implementation is outside allowed networking scope, so no helper-body/private-chain route. Other phases unproved; do not call this isolated4B or exact690. Keep all source/asserts and no tools/dropmap changes. No submission.
