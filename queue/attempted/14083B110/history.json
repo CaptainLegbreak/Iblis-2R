@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_000000014083B110: ours is 118 bytes, the original is 119",
   "best": true
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:13:22Z",
+  "released": "2026-12-22 13:18:51Z",
+  "reason": "late ++pOut gives 112B; original stores p00 via pOut then the rest via dest-first delta (r9)",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_000000014083B110: ours is 112 bytes, the original is 119"
  }
 ]
