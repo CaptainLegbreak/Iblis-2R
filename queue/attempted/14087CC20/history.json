@@ -9,5 +9,15 @@
   "distance": 14,
   "last_problem": "sub_000000014087CC20: 14 byte(s) differ, first at +0x67: ours 48 8b c8 44 8b c6 48 8b / original 44 8b c6 48 8b d5 48 8b",
   "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:17:38Z",
+  "released": "2026-12-22 11:27:03Z",
+  "reason": "needs the bodies of 0x1401B2D50 and 0x1405922D0 in the unit (8 to 4 lines); both hold a thread-safe static the checker lays out only for the target",
+  "compiles": 1,
+  "distance": 14,
+  "last_problem": "sub_000000014087CC20: 14 byte(s) differ, first at +0x67: ours 48 8b c8 44 8b c6 48 8b / original 44 8b c6 48 8b d5 48 8b"
  }
 ]
