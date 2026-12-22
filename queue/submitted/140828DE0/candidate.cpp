@@ -21,7 +21,8 @@ struct SharedRef_140828DE0
     RefCount_140828DE0* pRefCount;          // 0x08
 
     SharedRef_140828DE0() : pObject(0), pRefCount(0) {}
-    SharedRef_140828DE0(SharedRef_140828DE0&& o) : pObject(o.pObject), pRefCount(o.pRefCount)
+    SharedRef_140828DE0(void* p, RefCount_140828DE0* r) : pObject(p), pRefCount(r) {}
+    SharedRef_140828DE0(SharedRef_140828DE0&& o)  : SharedRef_140828DE0(o.pObject, o.pRefCount)
     {
         o.pObject = 0;
         o.pRefCount = 0;
@@ -78,16 +79,14 @@ SharedRef_140828DE0* sub_0000000140828DE0(Registry_1405805A0* pRegistry, unsigne
     Pool_140828DE0* pPool = &pRegistry->Assure();
     {
         SharedRef_140828DE0 tValue;
-        Vector_140828DE0& tValues = pPool->tValues;
-        if (tValues.pLast != tValues.pEnd)
+        Vector_140828DE0* v = &pPool->tValues;
+        if (v->pLast != v->pEnd)
         {
-            new (tValues.pLast) SharedRef_140828DE0();
-            ++tValues.pLast;
+            ::new ((void*)pPool->tValues.pLast) SharedRef_140828DE0(static_cast<SharedRef_140828DE0&&>(tValue));
+            ++v->pLast;
         }
         else
-        {
-            sub_00000001408384D0(&tValues, tValues.pLast, &tValue);
-        }
+            sub_00000001408384D0(v, pPool->tValues.pLast, &tValue);
     }
     sub_00000001405394F0(reinterpret_cast<Notifier_140554A70*>(pPool), nEntity);
     Delegate_140828DE0* pEnd = pPool->pEnd;
