@@ -201037,6 +201037,26 @@
 "0x00000001406FD0E0"
 ]
 },
+"Storage_1406FD1C0": {
+"nValue": [
+8,
+8,
+"unsigned long long nValue;",
+"0x00000001406FD1C0"
+],
+"pFunctor": [
+8,
+8,
+"void* pFunctor;",
+"0x00000001406FD1C0"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001406FD1C0"
+]
+},
 "Storage_1406FD2B0": {
 "nValue": [
 8,
@@ -201095,6 +201115,26 @@
 8,
 "void* pfManager;",
 "0x00000001406FD7A0"
+]
+},
+"Storage_1406FDFF0": {
+"nValue": [
+8,
+8,
+"unsigned long long nValue;",
+"0x00000001406FDFF0"
+],
+"pFunctor": [
+8,
+8,
+"void* pFunctor;",
+"0x00000001406FDFF0"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x00000001406FDFF0"
 ]
 },
 "Storage_1406FF1E0": {

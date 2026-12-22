@@ -14392,9 +14392,11 @@ struct Storage_140641A80;
 struct Storage_1406FCAB0;
 struct Storage_1406FCB90;
 struct Storage_1406FD0E0;
+struct Storage_1406FD1C0;
 struct Storage_1406FD2B0;
 struct Storage_1406FD610;
 struct Storage_1406FD7A0;
+struct Storage_1406FDFF0;
 struct Storage_1406FF1E0;
 struct Storage_1406FF2C0;
 struct Storage_1406FF5C0;
@@ -114606,6 +114608,16 @@ struct Storage_1406FD0E0
     };
 };
 
+struct Storage_1406FD1C0
+{
+    void* pfManager;                                 // +0x00  0x00000001406FD1C0
+    union
+    {
+        unsigned long long nValue;                   // +0x08  0x00000001406FD1C0
+        void* pFunctor;                              // +0x08  0x00000001406FD1C0
+    };
+};
+
 struct Storage_1406FD2B0
 {
     void* pfManager;                                 // +0x00  0x00000001406FD2B0
@@ -114633,6 +114645,16 @@ struct Storage_1406FD7A0
     {
         int nValue;                                  // +0x08  0x00000001406FD7A0
         void* pFunctor;                              // +0x08  0x00000001406FD7A0
+    };
+};
+
+struct Storage_1406FDFF0
+{
+    void* pfManager;                                 // +0x00  0x00000001406FDFF0
+    union
+    {
+        unsigned long long nValue;                   // +0x08  0x00000001406FDFF0
+        void* pFunctor;                              // +0x08  0x00000001406FDFF0
     };
 };
 
