@@ -3463,3 +3463,33 @@ the local copy of the capacity word (section above) it covers every operand orde
   into it. Declare them and file them for build/ltcg_dropped_args.json (0x141101030 and 0x141133390).
 - **`std::bind` with placeholders**: `tuple<Function, _1, _2, Owner*>` from last argument to first, each empty placeholder taking a slot of its own; pass the
   placeholders as references to constants, and take the functor by value in the `blz::function` constructor (0x141100D60).
+
+## A reference to a parameter, literals, temporaries of one element, and more dropped arguments (chat 2r-cl12, 2026-12-22)
+- **Read a parameter through a local reference when a whole function is one register off**: `Handle*& pResult = pOut;` and every use through
+  `pResult` made the compiler keep the object a by-value parameter came in through its own register, and stopped it threading the null test
+  of that object (0x14110B920). `contrib/climb.py` tries it (`pref:`); start climb.py from the source with the dropped buffer when that is closer.
+- **The answer a hit gives may be simpler than the hit**: a barrier or a noalias that climb.py finds often marks a wrong branch or a wrong
+  order nearby. In 0x140817BB0 it pointed at a failing test that returns 0 directly and does not reach the error report; with that fixed the
+  barrier is not needed.
+- **A frame 0x10 too small with one descriptor local on it**: give the descriptor the member nothing fills, not `alignas(16)` (0x140A42910).
+- **A digit table is an array, `static const char aDigits[] = "0123..."`**, not `const char* p = "..."`: only then the second digit's load moves up.
+  Copying the result parameter to a local settles the base and index registers after it (0x1407B6C40).
+- **`xor ecx, ecx` or `xor cl, cl` for a version read through a pointer that may be null**: `!p ? (unsigned char)0 : p->nVersion` inside the argument, or an
+  inline helper with two returns; which of the two depends on the order of the blocks (0x14016B530, 0x14022EC70, 0x1400F34E0, 0x14011EEE0).
+- **Separate dword stores in a move constructor**: take and clear each member in turn in the body (`nCount = o.nCount; o.nCount = 0;`), not in
+  the initialiser list, or the zeros are joined (0x140F6A190).
+- **Swap-and-pop on a pool**: an owned-pointer member with its own move constructor, and a vector copied by a `memcpy` copy constructor and
+  assignment, with the dropped buffer in the function (0x140576160).
+- **A temporary list of one message** is `ValueVector tList(&(const T&)T(*pMessage), 1)`: the copy and the iterator result share one slot (0x1410F1980).
+- **An array destructor that clears its pointer** does so inside the `if (!bBorrowed)`; `optional`'s assignment stores the value and
+  then runs `if (!bHas) bHas = true;` (0x141126070).
+- **A `char` array in the function itself blocks tail calls and tail merging**, one in an inline helper does not: put the dropped buffer in a helper.
+
+Requests for build/ltcg_dropped_args.json (arguments counted from 0; every direct call site was decoded, and each callee writes the register before
+it reads it). The sources kept in queue/attempted match as they stand once the entry is there:
+- 0x000000014134DB80, argument 3 (r9): its two call sites, in 0x14134E3E0 and 0x14134E580, set rcx, rdx, r8 and two stack arguments, never r9. Solves both.
+- 0x00000001402C95D0, argument 0 (rcx): its one call site, in 0x1402C9820, sets rdx, r8 and r9, never rcx. Solves 0x1402C9820.
+- 0x00000001414E9FC0, argument 1 (rdx): its one call site, in 0x1414E9B70, sets rcx, r8 and r9, never rdx. Solves 0x1414E9B70.
+- 0x0000000140998000, argument 1 (rdx): its two call sites, in 0x140994D00 (a tail call) and 0x140995A00, set rcx and r8, never rdx.
+- 0x000000014143E820, argument 0 (rcx): its three call sites, in 0x14143E200 (twice) and 0x14143E4C0, set rdx, never rcx.
+- 0x0000000141148CC0, argument 0 (rcx): its two call sites, both in 0x141148B70, set rdx, never rcx.
