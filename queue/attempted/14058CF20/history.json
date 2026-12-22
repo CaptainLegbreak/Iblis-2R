@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:12:23Z",
+  "released": "2026-12-22 09:15:48Z",
+  "reason": "1 byte short (574 vs 573 after the PGO layout pass). Built from queue/matched/1401B1320 (EnTT assure) with the type index as an inline function-local static (static int s_nId = g_0000000141F6C978++), pool vtable slots 14054AE80/14054AE60/1401B2250/1401B3F00, poly_storage any-vtable 1405CCBB0 and static pair {1405C2430, 1405C2410}. The one difference: the allocation. The original does mov rcx,rax; mov edx,0x98; mov r8d,1; mov rax,[rax]; call [rax+8]; ours puts the vtable in r9 (call [r9+8], one byte longer). Tried: the sibling's function-pointer local (577), a plain virtual call, a local allocator, __forceinline, a vtable-struct local, an inline expression, a class operator new taking the allocator (580). The six 573-byte functions in this batch look like the same template.",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x1f; added the TLS slot to the epoch's offset at +0x25; moved the static guard's initialiser inline at +0x3a (57 bytes); moved the static guard's initialiser inline at +0x179 (61 bytes)): Registry_14058CF20::Assure: ours is 574 bytes, the original is ",
+  "best": true
+ }
+]
