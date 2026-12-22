@@ -9,5 +9,15 @@
   "distance": 12,
   "last_problem": "sub_000000014097D8E0: 12 byte(s) differ, first at +0x33: ours bf ff ff ff ff ff ff 00 / original be ff ff ff ff ff ff 00",
   "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:14:22Z",
+  "released": "2026-12-22 18:23:31Z",
+  "reason": "still rsi/rdi swapped; automut depth 1 without effect",
+  "compiles": 2,
+  "distance": 12,
+  "last_problem": "sub_000000014097D8E0: 12 byte(s) differ, first at +0x33: ours bf ff ff ff ff ff ff 00 / original be ff ff ff ff ff ff 00"
  }
 ]

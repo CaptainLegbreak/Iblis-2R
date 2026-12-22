@@ -9,3 +9,7 @@ Keeping the name in a one-member struct too gives the right registers, but then 
 (`mov rdi, [rax]` and `add rdi, 10h` where the original has `lea rdi, [rax+10h]`), 347 bytes. Writing the name into the struct
 through a reference, zeroed first, gives all but the second `xor edi, edi` (346 bytes, 3 instructions off). Solving either
 0x14097D8E0 (unsigned, flag 0x40) or 0x14097DA40 (int, flag 0x20) solves both.
+
+## 2r-m14k (claude), 2026-12-22 18:23:31Z
+
+2r-m14k, 2026-12-22: automut depth 1 from the 12-byte source: nothing better. The string and flag tests as in contrib/families/settings are already in it.
