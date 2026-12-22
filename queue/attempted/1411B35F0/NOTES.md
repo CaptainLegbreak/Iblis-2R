@@ -12,3 +12,8 @@ Drafted by tools/pbgen.py (protoc 2.6.1 shape, see the draft in candidate.cpp); 
 pbgen now emits the real `::google::protobuf::RepeatedPtrField< ::google::protobuf::string>` with `.size()`/`.Get(index)` accessors (tools/pbgen.py change). The frame matches and every byte matches except one 6-byte load order at the `field2` verify:
 original `mov rax, [rdi+0x20]; movsxd rcx, [rdi+0x28]` (base then size) versus ours size then base.
 This is a retail LTCG/PGO scheduler hoist of the base load. Source forms tested retain this order or change the frame.
+
+## 2r-8osc (claude), 2026-12-22 02:50:54Z
+
+Drafted by tools/pbgen.py or contrib/families/pbreader (spec: istr:1:1@18 str:2:140690780); not EQUAL, nothing tried by hand yet.
+First problem: Z:\home\claude\iblis-2r\work\1411B35F0\candidate.cpp(275): error C2011: 'ProtoString_1413B9650': 'struct' type redefinition
