@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400A4E60",
+ "target": "sub_00000001400A4E60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_00000001400A4E60::Function_00000001400A4E60, Function_00000001400A4E60::~Function_00000001400A4E60, BlendedShadowsSetting_1400A4E60::BlendedShadowsSetting_1400A4E60, BlendedShadowsSetting_1400A4E60::~BlendedShadowsSetting_1400A4E60"
+ ],
+ "functions_verified": [
+  "0x00000001400A4E60",
+  "0x00000001415AE2F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (118 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cf42e166a3f917d75d744754990003760bcf9b12ef4e642812c91acd1f91b3b7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 23:03:13",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:30:52",
+   "released": "2026-12-17 06:34:22",
+   "reason": "PGO2ndsource all operational bytes exact; only3 frame immediates30vs50. Callback observed16B, no independent larger extent proof, did not addpadding.",
+   "compiles": 2,
+   "distance": 3,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xf; moved the static guard's initialiser inline at +0x27 (118 bytes)): sub_00000001400A4E60: 3 byte(s) differ, first at +0x5: ours 30 65 48 8b 04 25 58 00 / original 50 65 48 8b 04 25 58 00",
+   "best": true
+  }
+ ]
+}

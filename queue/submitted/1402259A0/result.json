@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402259A0",
+ "target": "sub_00000001402259A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_1402259A0::Free"
+ ],
+ "functions_verified": [
+  "0x00000001402259A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "976930ec9be514608a50c34d39546aabefe37704d8cae703425d60d900a66cfe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:03:15",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 13:10:01",
+   "released": "2026-12-17 13:11:58",
+   "reason": "Handoff park after1baseline. Destructor/base cleanup physical model, compare stops at+81 callee relocation offset because instruction alignment differs; not false original target evidence. Preserved source for fresh body analysis.",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001402259A0+0x81: sub_000000014005F410 is marked 0x14005f410 but the original uses 0xc6474c32"
+  }
+ ]
+}
