@@ -459,8 +459,8 @@ def run_build(va, src, img, log, build):
         # the retail build's home slots (below) in the other marked bodies of the unit, each against its own address: a
         # helper defined here so its registers are known gets the tolerance it would get as a target
         if len(tsym) == 1:
-            import homeslot
-            o4, moved = obj, []
+            import homeslot, ltcg
+            o4, moved, helper_drops = obj, [], []
             for k, v in {**refs, **defs}.items():
                 f = [x for x in funcs if undecorate_base(x['name']).split('::')[-1] == k.split('::')[-1]]
                 if va_key(v) == va or k.startswith(('thunk:', 'QUAL:')) or len(f) != 1:
@@ -469,12 +469,31 @@ def run_build(va, src, img, log, build):
                 if o5 is not None:
                     o4 = o5
                     moved.append('%s: %s' % (k.split('::')[-1], '; '.join(hnotes)))
-            if moved:
+                    continue
+                # likewise the setups of arguments LTCG dropped (reviewed table only), when that makes the body equal
+                try:
+                    Comparer(img, o4, defs, refs).reference(o4.symbols[f[0]['idx']], v, 0, 'target')
+                    continue
+                except Mismatch:
+                    pass
+                o5, recs = ltcg.strip(o4, o4.symbols[f[0]['idx']], Comparer(img, o4, defs, refs).marker_for, ltcg.table(False))
+                if o5 is None:
+                    continue
+                try:
+                    Comparer(img, o5, defs, refs).reference(o5.symbols[f[0]['idx']], v, 0, 'target')
+                    o4 = o5
+                    helper_drops += [dict(r, function=va_key(v)) for r in recs]
+                except Mismatch:
+                    pass
+            if moved or helper_drops:
                 obj, c = o4, Comparer(img, o4, defs, refs)
                 funcs = obj.functions()
                 tsym = [obj.symbols[tsym[0]['idx']]]
                 homeslot_both = list(moved)
-                c.notes.append('  home slots: ' + ' | '.join(moved))
+                if moved:
+                    c.notes.append('  home slots: ' + ' | '.join(moved))
+                if helper_drops:
+                    ltcg_removed = list(helper_drops)
                 try:
                     c.reference(tsym[0], int(va, 16), 0, 'target')
                     status, problems = 'EQUAL', []
@@ -496,7 +515,7 @@ def run_build(va, src, img, log, build):
                 c2 = Comparer(img, o2, defs, refs)
                 try:
                     c2.reference(o2.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
-                    obj, c, ltcg_removed = o2, c2, recs
+                    obj, c, ltcg_removed = o2, c2, ltcg_removed + recs
                     funcs = obj.functions()
                     tsym = [obj.symbols[tsym[0]['idx']]]
                     status, problems = 'EQUAL', []
@@ -513,7 +532,7 @@ def run_build(va, src, img, log, build):
                         c3 = Comparer(img, o3, defs, refs)
                         try:
                             c3.reference(o3.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
-                            obj, c, ltcg_removed, homeslot_both = o3, c3, recs, homeslot_both + hnotes
+                            obj, c, ltcg_removed, homeslot_both = o3, c3, ltcg_removed + recs, homeslot_both + hnotes
                             funcs = obj.functions()
                             tsym = [obj.symbols[tsym[0]['idx']]]
                             status, problems = 'EQUAL', []
@@ -626,6 +645,10 @@ def run_build(va, src, img, log, build):
     ltcg_unreviewed = []
     if ltcg_removed:
         import ltcg
+        other = [r for r in ltcg_removed if r.get('function')]
+        if other:
+            c.notes.append("  LTCG: removed %d dropped-argument setup(s) in the unit's other bodies: %s" % (len(other), ', '.join(
+                '%s%s %s (arg %d of %s)' % (r['function'], r['at'], r['removed'], r['argument'], r['name'] or r['callee']) for r in other)))
         ltcg_unreviewed = [dict(callee=k, argument0=p, status='not reviewed') for k, p in ltcg.unreviewed(ltcg_removed)]
         for u in ltcg_unreviewed:
             c.notes.append('  NOT REVIEWED: this match drops argument %d (counted from 0) of %s, which is not in '

@@ -1445,6 +1445,14 @@ disassembly (none from Iblis-Resurrected), each compared by `match.py`:
 - **Other callees too.** SErrReportNamedResourceLeak (0x140BD3C20) calls SRegLoadValue (0x140BD4180) with only `rdx`
   and `r9` set: the key name and the default were dropped. Its error-mode branch is gone too, folded away by
   propagating a constant.
+- **The same tolerance covers the unit's other marked bodies** (approved 2026-12-22; first used on 0x140131390). When a
+  callee's body stands in the unit as `static __declspec(noinline)` so that its registers are known, `match.py` removes
+  dropped-argument setups from that body too. What it forgives, exactly: the load of an argument that LTCG dropped, for a
+  callee and argument in the reviewed table (`build/ltcg_dropped_args.json`; every entry there, not only the assert's
+  message), and only when that body is then equal to its own address. Nothing else: any other difference, an argument
+  outside the table, or a body that also needs the static-initialiser layout still reads DIFF. The note names each
+  removal and the function it is in. Checked on 120 matched functions: the same results with and without the change, no
+  byte mismatches; three altered copies of 0x140131390 were refused.
 - **The matcher tolerates this now** (owner's call, 2026-12-11): `build/ltcg_dropped_args.json` lists the callees
   and parameters LTCG proved dropped, with the evidence (`tools/ltcg.py --scan`: a parameter whose register is set
   at <= 2% of a callee's call sites while every other parameter is set at >= 90%; never rcx; 13 callees so far,
