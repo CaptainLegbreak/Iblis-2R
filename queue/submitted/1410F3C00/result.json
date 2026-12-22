@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410F3C00",
+ "target": "Table_1410F3C00::Destroy",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_1410F3C00, MessageBase_1410F3C00::~MessageBase_1410F3C00, Metadata_1410F3C00::~Metadata_1410F3C00, Message_1410F3C00::~Message_1410F3C00, Value_1410F3C00::~Value_1410F3C00, ??_GValue_1410F3C00@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001410F3C00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "16a333766ac039165a7849f3ff3513b0b09dd8fa2658e60e380ad815f7bc6f77",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:52:24",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:28:10Z",
+   "released": "2026-12-21 05:33:00Z",
+   "reason": "register allocation of the cached bucket pointer; notes in NOTES.md",
+   "compiles": 6,
+   "distance": 1005,
+   "last_problem": "sub_00000001410F3C00: ours is 192 bytes, the original is 198",
+   "best": true
+  }
+ ]
+}
