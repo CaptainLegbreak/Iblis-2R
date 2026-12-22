@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:18:11Z",
+  "released": "2026-12-22 12:45:37Z",
+  "reason": "1.7 KB, all but ~30 of 510 instructions equal: the original loads the stat id (ebx) before the unit test in the first loop and saves rbx in its home slot, with the loop counter spilled to the fifth parameter's slot; ours sinks the load and pushes rbx",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "SKILLDESC_GetElementalDamage: ours is 1749 bytes, the original is 1735",
+  "best": true
+ }
+]
