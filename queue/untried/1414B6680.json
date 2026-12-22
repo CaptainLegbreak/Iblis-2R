@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 08:26:24Z",
+  "reason": "calls 0x141441940 (Arxan-protected, opaque-predicate junk) and middleware 0x141441890; protected-call wrapper, leave for the Arxan pass."
+ }
+]
