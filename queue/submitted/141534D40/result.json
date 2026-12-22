@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141534D40",
+ "target": "Reader::decodeString",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): _Convert_size, std::_Container_base0::_Orphan_all, std::_Fake_proxy_ptr_impl::_Fake_proxy_ptr_impl, std::_Fake_proxy_ptr_impl::_Release, std::DH::?$_Narrow_char_traits::length, std::DH::?$_Narrow_char_traits::assign, std::D::?$allocator::?$allocator, std::D::?$allocator::deallocate, std::D::U?$_Simple_types::?$_String_val::?$_String_val, std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Bxty::_Bxty, std::D::U?$_Simple_types::?$_String_val::_Bxty::~_Bxty, std::D::U?$_Simple_types::?$_String_val::~?$_String_val, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::operator+=, std::D::DU?$char_traits::?$basic_string::operator+=, std::D::DU?$char_traits::?$basic_string::append, std::D::DU?$char_traits::?$basic_string::assign, std::D::DU?$char_traits::?$basic_string::_Tidy_init, std::D::DU?$char_traits::?$basic_string::_Tidy_deallocate, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::~?$_Compressed_pair, ?0$$V, _Destroy_in_place, _Unfancy, Reader::?0??decodeString::dtor$0, Reader::?0??decodeString::dtor$1, Reader::?0??decodeString::dtor$2"
+ ],
+ "functions_verified": [
+  "0x00000001407C3540",
+  "0x0000000141534D40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0b0946e542429a1baa52c25000efe857fabfc4287bd46db69b957add42aea2a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:52:32",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": []
+}
