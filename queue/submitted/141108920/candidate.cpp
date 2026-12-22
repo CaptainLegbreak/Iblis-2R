@@ -31,41 +31,44 @@ unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned
 
 struct Message_00000001411765B0
 {
-    void** pVtbl;                           // 0x00
-    void* internal_metadata;                // 0x08
-    unsigned int has_bits;                  // 0x10
-    int nCachedSize;                        // 0x14
-    int f_18;                               // 0x18
-    int f_1C;                               // 0x1C
-    int f_20;                               // 0x20
+    void** pVtbl;                               // 0x00
+    void* pMetadata;                            // 0x08
+    unsigned aHasBits;                          // 0x10
+    int nCachedSize;                            // 0x14
+    int n18;                                    // 0x18
+    int n1C;                                    // 0x1C
+    int n20;                                    // 0x20
 
-    __forceinline Message_00000001411765B0(const Message_00000001411765B0& from) : pVtbl(g_00000001417CBF80), internal_metadata(nullptr)
+    __forceinline Message_00000001411765B0(const Message_00000001411765B0& tOther) : pVtbl(g_00000001417CBF80), pMetadata(nullptr)
     {
         nCachedSize = 0;
-        f_18 = 0;
-        f_1C = 0;
-        f_20 = 0;
-        memset(&has_bits, 0, sizeof(has_bits));
-        MergeFrom(from);
+        n18 = 0;
+        n20 = 0;
+        n1C = 0;
+        memset(&aHasBits, 0, sizeof(aHasBits));
+        MergeFrom(tOther);
     }
-    void MergeFrom(const Message_00000001411765B0& from);   // 0x00000001411765B0
+    void MergeFrom(const Message_00000001411765B0& tFrom);   // 0x00000001411765B0
 };
 
 struct Message_000000014119D330
 {
-    void** pVtbl;                           // 0x00
-    void* internal_metadata;                // 0x08
-    // Volatile stands in for the real type: it keeps the vtable store ahead of the call's arguments.
-    void* volatile p10;                     // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
+    void** pVtable;                             // 0x00
+    void* internal_metadata;                    // 0x08
+    unsigned has_bits;                          // 0x10
+    int nCachedSize;                            // 0x14
+    void* f_18;                                 // 0x18
+    int f_20;                                   // 0x20
+    int f_24;                                   // 0x24
 
-    __forceinline Message_000000014119D330(const Message_000000014119D330& from) : pVtbl((void**)g_00000001417CE390), internal_metadata(nullptr)
+    __forceinline Message_000000014119D330(const Message_000000014119D330& tOther) : pVtable((void**)g_00000001417CE390), internal_metadata(nullptr)
     {
-        p10 = nullptr;
-        p18 = nullptr;
-        p20 = nullptr;
-        MergeFrom(from);
+        nCachedSize = 0;
+        f_18 = nullptr;
+        f_20 = 0;
+        f_24 = 0;
+        memset(&has_bits, 0, sizeof(has_bits));
+        MergeFrom(tOther);
     }
     void MergeFrom(const Message_000000014119D330& from);   // 0x000000014119D330
 };
@@ -78,6 +81,8 @@ struct Payload_1413832F0
 };
 
 struct Sender_141108920;
+struct Object_141108AB0;
+void sub_0000000141108AB0(Object_141108AB0* pObject);   // 0x0000000141108AB0
 
 // The call's captures: the sender, copies of the three messages and the moved payload.
 struct Bound_14110F7C0
@@ -91,9 +96,8 @@ struct Bound_14110F7C0
     __forceinline Bound_14110F7C0(Sender_141108920* pNewSender, const Message_00000001411765B0& tNewFirst, const Message_000000014119D330& tNewSecond,
         const Message_00000001411765B0& tNewThird, Payload_1413832F0&& tNewPayload)
         : pSender(pNewSender), tFirst(tNewFirst), tSecond(tNewSecond), tThird(tNewThird), tPayload(static_cast<Payload_1413832F0&&>(tNewPayload)) {}
+    __forceinline ~Bound_14110F7C0() { sub_0000000141108AB0((Object_141108AB0*)this); }
 };
-struct Object_141108AB0;
-void sub_0000000141108AB0(Object_141108AB0* pObject);   // 0x0000000141108AB0
 
 struct Impl_14110F7C0
 {
@@ -113,19 +117,19 @@ struct Held_141108920
 struct Function_141108920
 {
     unsigned long long nValue;
-    unsigned long long aInline[1];
-    unsigned long long aMore1, aMore2, aMore3;
+    unsigned long long aInline[4];
 
     Held_141108920* Get()
     {
         return (*(unsigned char*)&nValue & 1) ? (Held_141108920*)(nValue & ~1ull) : (Held_141108920*)this;
     }
-    __forceinline Function_141108920(Bound_14110F7C0&& tBound) : nValue(1)
+    template <class Impl, class Callable>
+    Function_141108920(Impl*, Callable&& tCallable) : nValue(1)
     {
-        void* pWhere = sub_0000000140BB4BD0()->Allocate(sizeof(Impl_14110F7C0), 0x10);
+        void* pWhere = (sizeof(Impl) <= 0x28 && alignof(Impl) <= 8) ? (void*)this : sub_0000000140BB4BD0()->Allocate(sizeof(Impl), 0x10);
         if (pWhere != this)
             nValue = (unsigned long long)pWhere | 1;
-        new (pWhere) Impl_14110F7C0(static_cast<Bound_14110F7C0&&>(tBound));
+        ::new (pWhere) Impl(static_cast<Callable&&>(tCallable));
     }
     ~Function_141108920()
     {
@@ -164,9 +168,7 @@ struct Sender_141108920
 void Sender_141108920::Post(const Message_00000001411765B0& tFirst, const Message_000000014119D330& tSecond, const Message_00000001411765B0& tThird,
     Payload_1413832F0&& tPayload)
 {
-    Bound_14110F7C0 tBound(this, tFirst, tSecond, tThird, static_cast<Payload_1413832F0&&>(tPayload));
-    Function_141108920 tJob(static_cast<Bound_14110F7C0&&>(tBound));
-    sub_0000000141108AB0((Object_141108AB0*)&tBound);
+    Function_141108920 tJob((Impl_14110F7C0*)nullptr, Bound_14110F7C0(this, tFirst, tSecond, tThird, static_cast<Payload_1413832F0&&>(tPayload)));
     Queue_141108920* pQueue = this->pQueue;
     AcquireSRWLockExclusive(&pQueue->tLock);
     void* pSlot = sub_000000014009A6D0((Deque_000000014009A570*)pQueue->tJobs);

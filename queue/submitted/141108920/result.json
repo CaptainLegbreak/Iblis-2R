@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141108920",
+ "target": "Sender_141108920::Post",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Message_00000001411765B0::Message_00000001411765B0, Message_000000014119D330::Message_000000014119D330, Bound_14110F7C0::Bound_14110F7C0, Bound_14110F7C0::~Bound_14110F7C0, Function_141108920::Get, Function_141108920::~Function_141108920, ?0UImpl_14110F7C0"
+ ],
+ "functions_verified": [
+  "0x0000000141108920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f55e586b2e94be752cf0fd90f1c0e1b69015d329a2f3f9f3890640dc769ea3b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 13:44:42",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:26:24Z",
+   "released": "2026-12-22 12:43:04Z",
+   "reason": "near miss: frame layout only (function slot 16-aligned), same size",
+   "compiles": 15,
+   "distance": 21,
+   "last_problem": "Sender_141108920::Post: ours is 400 bytes, the original is 397",
+   "best": true
+  }
+ ]
+}
