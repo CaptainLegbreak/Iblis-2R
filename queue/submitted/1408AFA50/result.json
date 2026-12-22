@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408AFA50",
+ "target": "sub_00000001408AFA50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Component_1408AFA50::Component_1408AFA50, Allocate_1408AFA50, Reserve_1408AFA50"
+ ],
+ "functions_verified": [
+  "0x00000001408AFA50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d69efc46734e30534462deb727c6bd7ed6fc0e631c05e5491f9220116e0669b8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:26:54",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": []
+}

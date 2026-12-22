@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403705B0",
+ "target": "OBJECTS_CreateObject",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2BoundingBoxStrc::D2BoundingBoxStrc, DUNGEON_GetRoomCoordinates, OBJRGN_GetObjectControlFromGame, COLLISION_CheckMaskWithSizeXY, OBJECTS_RollSeed_Inline, OBJECTS_RollLimited_Inline"
+ ],
+ "functions_verified": [
+  "0x00000001403705B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2da",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x300",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bcc17dc86dd662d7456f665fc4167f1b435fa18a2052c7b467e9455d6623b72a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:26:58",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 22:46:34",
+   "released": "2026-12-18 22:49:36",
+   "reason": "Source784normalized/native784 only14ESI/EBP Xrange/Xcoordinate operands; meaningful bboxvaluector resolved GS40B, bounded further genuine probes no gain.",
+   "compiles": 8,
+   "distance": 1014,
+   "last_problem": "OBJECTS_CreateObject: ours is 798 bytes, the original is 784",
+   "best": true
+  }
+ ]
+}
