@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141350B30",
+ "target": "Client_141350B30::Shutdown",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClosableRef_141350B30::Close, SessionRef_141350B30::Reset, Function_141350B30::Reset"
+ ],
+ "functions_verified": [
+  "0x0000000141350B30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "83c9174c88be4aa7573c4840d6e96a977b3ae6aeb85ccbd8a85d7a54e12971a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:22:05",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:54:07Z",
+   "released": "2026-12-22 07:59:17Z",
+   "reason": "One address folded: original keeps lea rdi,[rax+0B0h] for the session's socket (used for the load and the call), ours folds +0B0h into the load; 1 byte longer. Tried locals, helpers, barrier, __assume, null-preserving conversion; see NOTES",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "Client_141350B30::Shutdown: ours is 262 bytes, the original is 260",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:25:02"
+}
