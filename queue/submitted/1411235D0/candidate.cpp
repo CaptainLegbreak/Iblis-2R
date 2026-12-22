@@ -1,3 +1,4 @@
+// iblis: std:c++17
 struct Target_00000001411235D0;
 
 struct Channel_00000001411235D0
@@ -23,6 +24,7 @@ struct Key_00000001411235D0
     unsigned long long nValue;
 };
 void sub_000000014114DC20(Target_00000001411235D0* pTarget, const Key_00000001411235D0* pKey);   // 0x000000014114DC20
+// iblis: differs the same object under the type this unit uses
 
 struct Array_1410F41A0;
 void sub_00000001410F41A0(Array_1410F41A0* pArray);   // 0x00000001410F41A0

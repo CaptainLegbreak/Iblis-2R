@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411235D0",
+ "target": "sub_00000001411235D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Object_00000001411235D0::Notify"
+ ],
+ "functions_verified": [
+  "0x00000001411235D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ce3253c82e95abc21cbe2f3eaeac6b93114b860a1f847b0ed94ee6330a6370a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 00:37:28",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:01:04Z",
+   "released": "2026-12-21 04:02:33Z",
+   "reason": "two channel notices + pending clear: logic equal, 188 vs 186; the original loads the channel id chain before the service vtable (ours hoists the sink load)",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001411235D0: ours is 194 bytes, the original is 186",
+   "best": true
+  }
+ ]
+}
