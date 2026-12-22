@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:40:47Z
-
 # 0x140B3B9B0 — find an entry (0xB0 bytes each) by name in a table (+0x20 entries, +0x28 count)
 
 Best source: candidate.cpp (logic agrees; 340 vs 325 bytes).
