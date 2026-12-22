@@ -11,18 +11,18 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // The inlined operator delete: installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct IAllocator_415AEB00
@@ -53,7 +53,7 @@ struct Buffer_14142B700
     }
 };
 
-void sub_000000014142B7A0(struct Object_14142B700* pThis);   // 0x000000014142B7A0
+void SharedDtor(struct Object_14142B700* pThis);   // 0x000000014142B7A0
 
 struct Object_14142B700
 {
@@ -66,7 +66,7 @@ struct Object_14142B700
 Object_14142B700* sub_000000014142B700(Object_14142B700* pThis, unsigned int nFlags)
 {
     pThis->pVtbl = g_00000001418112D8;
-    sub_000000014142B7A0(pThis);
+    SharedDtor(pThis);
     pThis->tBuffer.~Buffer_14142B700();
     pThis->pVtbl = g_000000014176C5F0;
     if (nFlags & 1)

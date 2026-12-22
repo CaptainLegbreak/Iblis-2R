@@ -2,7 +2,7 @@
 extern void* g_0000000141813648[];   // 0x0000000141813648
 extern void* g_0000000141813720[];   // 0x0000000141813720
 
-void sub_0000000140BC12E0(void* pMember);   // 0x0000000140BC12E0
+void String_140BC0FF0(void* pMember);   // 0x0000000140BC12E0
 
 struct sub_00000001414475A0_Object
 {
@@ -16,7 +16,7 @@ sub_00000001414475A0_Object* sub_00000001414475A0(sub_00000001414475A0_Object* p
 {
     pThis->szName = "unknown";
     pThis->pVtbl = g_0000000141813648;
-    sub_0000000140BC12E0(pThis->aMember);
+    String_140BC0FF0(pThis->aMember);
     pThis->pVtbl = g_0000000141813720;
     return pThis;
 }

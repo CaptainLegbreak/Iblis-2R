@@ -100,7 +100,7 @@ struct ITransport_1413B3EE0
     virtual void AddRequest(Owner_1413B3150& tMessage);
     virtual void AddHandler(Owner_1413B3150& tMessage);
 };
-void sub_0000000141425E80(Owner_1413B3150* pMessage, ITransport_1413B3EE0* pTransport, Callback_1414255E0* pCallback);   // 0x0000000141425E80
+void Start(Owner_1413B3150* pMessage, ITransport_1413B3EE0* pTransport, Callback_1414255E0* pCallback);   // 0x0000000141425E80
 extern char g_0000000141809EE0[];   // 0x0000000141809EE0
 
 // What every service has: its id and transport, and the call that announces its names.
@@ -133,13 +133,13 @@ Service_1414255E0::Service_1414255E0(ITransport_1413B3EE0* p) : ServiceBase_1414
     {
         unsigned int nService = nId;
         Owner_1413B3150 tMessage(nService, 0xA7C3387C, (const Slice_1413B3150*)&(const String_140035890&)String_140035890("ChannelMessage", 14));
-        sub_0000000141425E80(&tMessage, pTransport, &(Callback_1414255E0&)Callback_1414255E0(g_0000000141804538, this));
+        Start(&tMessage, pTransport, &(Callback_1414255E0&)Callback_1414255E0(g_0000000141804538, this));
         pTransport->AddHandler(tMessage);
     }
     {
         unsigned int nService = nId;
         Owner_1413B3150 tMessage(nService, 0x4414B87D, (const Slice_1413B3150*)&(const String_140035890&)String_140035890("WhisperMessage", 14));
-        sub_0000000141425E80(&tMessage, pTransport, &(Callback_1414255E0&)Callback_1414255E0(g_0000000141809EB0, this));
+        Start(&tMessage, pTransport, &(Callback_1414255E0&)Callback_1414255E0(g_0000000141809EB0, this));
         pTransport->AddHandler(tMessage);
     }
 }

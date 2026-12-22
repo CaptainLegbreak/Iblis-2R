@@ -3,14 +3,14 @@
 
 struct MessageBase_141426180
 {
-    virtual void Slot0() = 0;
+    virtual void Destroy() = 0;
     MessageBase_141426180();   // 0x0000000141426720
     // iblis: differs the entry is the base constructor called on the in-place message.
 };
 
 struct Message_141426180 : MessageBase_141426180
 {
-    void Slot0() override;   // 0x0000000141386840
+    void Destroy() override;   // 0x0000000141386840
     virtual void Slot1();   // 0x0000000141426B10
     virtual void Slot2();   // 0x00000001414268A0
     virtual void Slot3();   // 0x00000001413D2B90
@@ -18,7 +18,7 @@ struct Message_141426180 : MessageBase_141426180
     virtual void Slot5();   // 0x0000000140A7D8C0
     virtual void Slot6();   // 0x0000000141426900
     virtual void Slot7();   // 0x00000001413D2BF0
-    virtual void Slot8();   // 0x00000001413D2EC0
+    virtual void ByteSize();   // 0x00000001413D2EC0
     virtual void Slot9();   // 0x00000001413D2E60
     virtual void Slot10();   // 0x0000000140A7DFF0
     virtual void Slot11();   // 0x0000000140C2B570
@@ -27,7 +27,7 @@ struct Message_141426180 : MessageBase_141426180
 
 struct __declspec(novtable) RefBase_141426180
 {
-    virtual void Slot0() = 0;
+    virtual void Destroy() = 0;
     volatile long nUses;
     volatile long nWeaks;
 
@@ -36,7 +36,7 @@ struct __declspec(novtable) RefBase_141426180
 
 struct RefCount_141426180 : RefBase_141426180
 {
-    virtual void Slot0();   // 0x00000001400784A0
+    virtual void Destroy();   // 0x00000001400784A0
     virtual void Slot1();   // 0x0000000140087430
     virtual void Slot2();   // 0x0000000140087420
     virtual void Slot3();   // 0x0000000140087400

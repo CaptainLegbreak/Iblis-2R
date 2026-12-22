@@ -225,7 +225,7 @@ struct Repeated_14141CB60_1
     void* aWords[3];
 };
 Sub_14141CB60_1* sub_000000014141E470(Repeated_14141CB60_1* pThis);   // 0x000000014141E470
-bool sub_000000014141D510(Sub_14141CB60_1* pThis, CodedInput_14122C5C0* pInput);   // 0x000000014141D510
+bool MergePartialFromCodedStream(Sub_14141CB60_1* pThis, CodedInput_14122C5C0* pInput);   // 0x000000014141D510
 const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
 // iblis: differs ReadVarint32FromArray, declared here with the uint32 result it has in protobuf's source
 static inline bool ReadVarint32SlowClean(CodedInputStream* input, uint32* value)
@@ -272,7 +272,7 @@ static inline bool ReadMessage_14141D510(CodedInputStream* input, Sub_14141CB60_
     if (!IncrementRecursionDepth(input))
         return false;
     int limit = sub_0000000140A6AE90(input, length);
-    if (!sub_000000014141D510(value, input))
+    if (!MergePartialFromCodedStream(value, input))
         return false;
     if (!ConsumedEntireMessage(input))
         return false;

@@ -26,7 +26,7 @@ struct D2Message141411C30Strc
     int n50;                                // 0x50
 };
 
-void sub_00000001414122B0(D2Message141411C30Strc* pThis, const D2Message141411C30Strc* pFrom);   // 0x00000001414122B0
+void MergeFrom(D2Message141411C30Strc* pThis, const D2Message141411C30Strc* pFrom);   // 0x00000001414122B0
 // iblis: differs the other unit declares it void() and leaves its arguments out; here it is called with the new object and the source to copy (rcx, rdx)
 
 // 0x0000000141411C30
@@ -46,6 +46,6 @@ D2Message141411C30Strc* sub_0000000141411C30(D2Message141411C30Strc* pObject, co
     _ReadWriteBarrier();
     pObject->n30 = 0;
     pObject->p38 = pDefault;
-    sub_00000001414122B0(pObject, pFrom);
+    MergeFrom(pObject, pFrom);
     return pObject;
 }

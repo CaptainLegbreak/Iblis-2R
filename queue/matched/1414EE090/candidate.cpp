@@ -11,21 +11,21 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct Object_141518620;
-Object_141518620* sub_0000000141518510(void* pMemory);   // 0x0000000141518510
+Object_141518620* Object_141518510(void* pMemory);   // 0x0000000141518510
 
 struct Owner_1414EE090
 {
@@ -43,7 +43,7 @@ Object_141518620* sub_00000001414EE090(Owner_1414EE090* pOwner)
     if (!pOwner->pObject)
     {
         void* pMemory = GetAllocator()->Alloc(0x70, 0x10);
-        pOwner->pObject = pMemory ? sub_0000000141518510(pMemory) : nullptr;
+        pOwner->pObject = pMemory ? Object_141518510(pMemory) : nullptr;
     }
     return pOwner->pObject;
 }

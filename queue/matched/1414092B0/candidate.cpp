@@ -41,20 +41,20 @@ struct Object_00000001414092B0
     void* p30;                                      // 0x30
     void* p38;                                      // 0x38
 };
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 
 // Allocates an object with an empty name from the default allocator.
 // 0x00000001414092B0
 Object_00000001414092B0* sub_00000001414092B0()
 {
-    IAllocator* pAllocator = g_0000000141F2E780;
+    IAllocator* pAllocator = g_pAllocator;
     if (!pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_0000000141F2E6B8;
-        g_0000000141F2E780 = pAllocator;
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        pAllocator = (IAllocator*)&g_DefaultAllocator;
+        g_pAllocator = pAllocator;
     }
     return new (pAllocator->Alloc(0x40, 0x10)) Object_00000001414092B0();
 }

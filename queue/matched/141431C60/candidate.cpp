@@ -173,7 +173,7 @@ struct Array_140A692E0
 };
 struct SubMerge_141430FD0
 {
-    void sub_0000000141430FD0(const void* pFrom);   // 0x0000000141430FD0
+    void MergeFrom(const void* pFrom);   // 0x0000000141430FD0
     // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
 void sub_0000000140C2B580(Message_140C2B580* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000140C2B580
@@ -197,7 +197,7 @@ struct RepeatedField_141431C60_48
         ((Array_140A692E0*)this)->Reserve((int)current_size_ + other.current_size_);
         for (int i = 0; i < other.current_size_; i++)
         {
-            ((SubMerge_141430FD0*)sub_0000000141382D70((RepeatedPtrField_141382D70*)this))->sub_0000000141430FD0(other.Get(i));
+            ((SubMerge_141430FD0*)sub_0000000141382D70((RepeatedPtrField_141382D70*)this))->MergeFrom(other.Get(i));
         }
     }
 };

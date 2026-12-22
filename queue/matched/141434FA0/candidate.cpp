@@ -26,7 +26,7 @@ struct Element_140ADC9A0
 
 Element_140ADC9A0* sub_0000000141434DA0(HashTable_140ADC9A0* pTable, const void* pKey, int nHashCode);   // 0x0000000141434DA0
 HashToken_140ADC9A0 sub_0000000141434B20(HashTable_140ADC9A0* pTable, Element_140ADC9A0* pElement, int nHashCode, HashToken_140ADC9A0 tKey, HashToken_140ADC9A0 tValue);   // 0x0000000141434B20
-void sub_0000000141434EA0(HashTable_140ADC9A0* pTable, int* pStatus);   // 0x0000000141434EA0
+void _uhash_rehash(HashTable_140ADC9A0* pTable, int* pStatus);   // 0x0000000141434EA0
 
 static inline HashToken_140ADC9A0 RemoveElement_141434FA0(HashTable_140ADC9A0* pTable, Element_140ADC9A0* pElement)
 {
@@ -50,7 +50,7 @@ void* sub_0000000141434FA0(void* pOut, void* pKey)
         if (pTable->nCount < pTable->nLowWaterMark)
         {
             int nStatus = 0;
-            sub_0000000141434EA0(pTable, &nStatus);
+            _uhash_rehash(pTable, &nStatus);
         }
     }
     return tResult.pPointer;

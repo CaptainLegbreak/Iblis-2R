@@ -11,20 +11,20 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
-void* sub_000000014142E890(void* pMemory);   // 0x000000014142E890
+void* Object_14142E890(void* pMemory);   // 0x000000014142E890
 
 // Allocates a 0x50-byte object from the engine allocator and constructs it.
 // 0x000000014142EA10
@@ -32,6 +32,6 @@ void* sub_000000014142EA10()
 {
     void* pMemory = GetAllocator()->Alloc(0x50, 0x10);
     if (pMemory)
-        return sub_000000014142E890(pMemory);
+        return Object_14142E890(pMemory);
     return nullptr;
 }
