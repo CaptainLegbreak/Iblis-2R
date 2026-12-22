@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:22:12Z",
+  "released": "2026-12-22 09:37:05Z",
+  "reason": "exact size; 15 bytes differ, all register names in the element-by-element branch (count/from/end); see NOTES",
+  "compiles": 44,
+  "distance": 15,
+  "last_problem": "Array_140843330::operator=: 15 byte(s) differ, first at +0xc5: ours 5f 08 49 23 c6 48 8b 3f / original 6f 08 49 23 c6 48 8b 1f",
+  "best": true
+ }
+]
