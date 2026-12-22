@@ -533,3 +533,27 @@ the register up, and submit.py refuses the match.
   doesn't store it but keeps the room, the callee never touches the slot. Makes 0x140443360 EQUAL (source in queue/attempted).
 - 2026-12-22 (chat 2r-8osc), for the owner, a second tool limit: 0x140466220, 0x14038EB80 and 0x1413A8110 differ only in a near jump where the original's
   is short, because the argument setups match.py strips had pushed the target past 127 bytes. Shortening such a jump after the strip would settle them.
+
+- 2026-12-22 (chat 2r-5d28), loops and register order; each line solved the functions named:
+  - **A loop the original keeps rolled, or counts up, where ours unrolls or turns it into a down-counter**: give it a second exit,
+    `int i = 0; while (i < nCount) { ...; ++i; if (!(i < nCount)) return; }` (or leave an inlined helper there), with a signed index against an
+    unsigned bound; or guard on one index and run `do ... while` on a second (0x1414D0B70, 0x1412C4760, 0x140F50D30).
+  - **A three-trip loop kept rolled around unrolled vector code** is two nested loops: the inner component loops
+    (`for j < 3: t[j] = s * m[i][j]; for j < 3: r[j] += t[j];`) get unrolled and the outer one then stays (0x140F06E00).
+    The scalar pointer stepped at the end of the body (`++pV;`) gives the original's down-counter; `Vec3 a = Row(3); Vec3 r = a;`
+    (two copies) loads both halves before it stores either.
+  - **Two arrays walked from different starts** (0x140B2A0B0): start the index at 0 and add each array's first index in the accessor
+    (`Get(n) { return At(nFirst + n); }`, `At(n)` does the bound check). The compiler then keeps `first + i` and the difference of the two starts
+    by itself; written by hand as `i = first` plus a shift it never lined up.
+  - **Lock pairs as guard objects** (constructor enters, destructor leaves) set the registers of the whole function (0x140F50D30); after that only
+    the order of the local loads mattered.
+  - **Vector element copies**: `const T& s = pSource[i]; new (&pDest[i]) T(s);` walks the source and keeps the destination as a delta; without the
+    reference it walks the destination. A member with its own copy constructor gives the +8 bias (0x140F69890, one register swap left).
+  - An adjusted pointer in its own local (`const unsigned char* pB = pData;`) leaves the parameter's register as the walker.
+  - `(unsigned int)p->nBits >> 3`, then `p->nBits += n`, gives a 32-bit load and `add [mem]`; a 64-bit shift merges the two.
+  - `Payload* p = &tCallback; p->Assign(...)` lowers the register priority of `this` and costs no bytes (0x1413B3570).
+  - EnTT meta_any: the store order in its constructors decides the schedule (`nStorage10 = 0; pfnVtable = ...; pStorage08 = nullptr;`), and a
+    one-pointer handle passed by value as a struct changes which callee-saved register it gets (0x1406EF1C0).
+  - Lock-free queue heads {node, tag}: leave the struct unaligned (movups for some locals, movaps for others) and copy right after each `Load()`,
+    which returns by value (0x140C18770).
+  - `v * f` with the float splatted inside each call folds the memory operand; one shared `__m128` local loads the points into registers instead.
