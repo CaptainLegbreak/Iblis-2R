@@ -1,3 +1,10 @@
+union __declspec(intrin_type) __declspec(align(16)) __m128
+{
+    float m128_f32[4];
+};
+extern "C" __m128 _mm_loadu_ps(const float* p);
+extern "C" void _mm_storeu_ps(float* p, __m128 v);
+
 struct Slice_140984890
 {
     char* pData;
@@ -6,6 +13,11 @@ struct Slice_140984890
 
     Slice_140984890() : pData(nullptr), nCount(0), nStride(0) {}
     Slice_140984890(char* pInData, unsigned int nInCount, unsigned int nInStride) : pData(pInData), nCount(nInCount), nStride(nInStride) {}
+    Slice_140984890(const Slice_140984890& tOther) = default;
+    __forceinline void Assign(const Slice_140984890& tOther)
+    {
+        _mm_storeu_ps((float*)this, _mm_loadu_ps((const float*)&tOther));
+    }
 };
 
 struct Entry_140984890
@@ -29,7 +41,7 @@ struct Table_140984890
     unsigned int nCount;
 };
 
-extern unsigned int g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 
 static inline Slice_140984890 GetEntry_140984890(Base_140984890* pBase, unsigned int nIndex)
 {
@@ -50,9 +62,10 @@ static inline Slice_140984890 Offset_140984890(const Slice_140984890& tSlice, co
 Slice_140984890* sub_0000000140984890(Table_140984890* pTable, Slice_140984890* pOut, unsigned int nIndex)
 {
     *pOut = Slice_140984890();
-    if (!pTable->pBase || nIndex == g_0000000141D38140 || !pTable->nCount)
+    if (!pTable->pBase || nIndex == (unsigned int)g_0000000141D38140 || !pTable->nCount)
         return pOut;
-    *pOut = GetEntry_140984890(pTable->pBase, nIndex);
-    *pOut = Offset_140984890(*pOut, pTable);
+    pOut->Assign(GetEntry_140984890(pTable->pBase, nIndex));
+    if (pOut->pData && pOut->nCount)
+        pOut->Assign(Slice_140984890(pOut->pData + pOut->nStride * pTable->nElemSize, pTable->nCount, pOut->nStride));
     return pOut;
 }

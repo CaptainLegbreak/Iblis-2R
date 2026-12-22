@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140984890",
+ "target": "sub_0000000140984890",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slice_140984890::Slice_140984890, Slice_140984890::Slice_140984890, Slice_140984890::Assign, GetEntry_140984890"
+ ],
+ "functions_verified": [
+  "0x0000000140984890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5f13ae53c4a19cc40774f31d042206178f9b57941493e3975d97740fd71ef670",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:43:45",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 02:24:33",
+   "released": "2026-12-17 06:07:49",
+   "reason": "4 bytes: both stack-temp loads are movaps in ours vs movups in original; pack(4), nested/array members, pointer helper all same",
+   "compiles": 23,
+   "distance": 4,
+   "last_problem": "sub_0000000140984890: 4 byte(s) differ, first at +0x75: ours 28 04 24 41 0f 11 01 4d / original 10 04 24 41 0f 11 01 4d",
+   "best": true
+  }
+ ]
+}
