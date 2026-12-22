@@ -1494,6 +1494,123 @@
    "sites": 4,
    "manual": true,
    "evidence": "verifier check 2026-12-22: none of the 4 call sites sets argument 0, the callee writes rcx before reading it, and nothing else refers to the function"
+  },
+  "0x00000001402D1180": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 18,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 18 call sites sets argument 1 (rdx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x000000014104EAC0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets argument 1 (rdx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x00000001405BB6A0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 10,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 10 call sites sets argument 0 (rcx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x0000000140661C50": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets argument 0 (rcx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x000000014067B0A0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets argument 0 (rcx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x00000001406FDD20": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 4 call sites sets argument 0 (rcx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x00000001406FDE10": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 4 call sites sets argument 0 (rcx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x0000000140933210": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets argument 0 (rcx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x00000001409D50B0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 2 call sites sets argument 0 (rcx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x0000000140C3B5D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets argument 0 (rcx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x0000000141103B90": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 3 call sites sets argument 0 (rcx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x0000000141145B90": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 8,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 8 call sites sets argument 0 (rcx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
+  },
+  "0x0000000141379330": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 7,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 7 call sites sets argument 0 (rcx), the callee neither reads it before writing it nor saves it to its home slot, and nothing else refers to the function"
   }
  }
 }
