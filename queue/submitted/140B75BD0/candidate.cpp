@@ -1,3 +1,4 @@
+// iblis: std:c++17
 struct Allocator_140B2E440
 {
     virtual void Slot0();
@@ -82,7 +83,8 @@ inline void Index_140B2E440::Grow(unsigned int nNewCapacity)
 // Stores the value under the key; the result says where and whether the key is new. The bucket count doubles when the
 // entries outnumber it.
 // 0x0000000140B75BD0
-InsertResult_140B75BD0* Index_140B2E440::InsertOrAssign(InsertResult_140B75BD0* pResult, const unsigned long long& rKey, void* const& rValue)
+// non-original: __restrict, gives the original's order of loads and stores
+InsertResult_140B75BD0* Index_140B2E440::InsertOrAssign(InsertResult_140B75BD0* __restrict pResult, const unsigned long long& rKey, void* const& rValue)
 {
     unsigned int nSlot = (unsigned int)Hash_140B2E440(rKey) & (nBuckets - 1);
     if (pBuckets)

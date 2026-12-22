@@ -1,3 +1,4 @@
+// iblis: std:c++17
 struct Instance_1415BB0D0
 {
     char _unk0x00[0x1E0];
@@ -58,14 +59,13 @@ void sub_00000001409C4A90(Pools_1409C4A90* pPools, Context_1409C4A90* pContext)
 {
     for (int i = 0; (unsigned int)i < 3; ++i)
     {
-        Slot_1409C4A90* pList = &pPools->aPools[i];
         for (int j = 0; j < 4; ++j)
         {
             Device_1409C4A90* pDevice = pContext->pDevice;
             void* pResult;
             Entry_1402C9FC0* pEntry;
             pDevice->Create(&pResult, sub_000000014085BA30()->tTemplate, &pEntry);
-            sub_00000001402CA6E0((List_1402C9FC0*)pList, &pEntry);
+            sub_00000001402CA6E0((List_1402C9FC0*)&pPools->aPools[i], &pEntry);
         }
     }
 }

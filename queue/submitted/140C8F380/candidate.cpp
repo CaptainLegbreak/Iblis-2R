@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // Moves the ring's write position on; when the next slot is still in use (or the ring is empty) the ring is full: it
 // rotates the slots so the oldest comes first, starts the read position at 0 and the write position at the old size,
 // and doubles the slot vector (to 1 when empty).
@@ -9,10 +10,11 @@ struct Owned_140C8F380
 {
     virtual void* DeletingDestructor(unsigned int nFlags);
 };
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 struct Msg_140C8F380;
-extern Msg_140C8F380* g_0000000141DDCDF8;   // 0x0000000141DDCDF8
+extern Msg_140C8F380* default_instance_;   // 0x0000000141DDCDF8
 
 // The generated protobuf message each slot starts with (vtable 0x14174E148).
 struct Msg_140C8F380
@@ -54,7 +56,7 @@ struct Msg_140C8F380
     }
     void SharedDtor()
     {
-        if (this != g_0000000141DDCDF8)
+        if (this != default_instance_)
         {
             if (field1_)
                 field1_->DeletingDestructor(1);
@@ -75,7 +77,8 @@ struct Msg_140C8F380
     {
         ((void (**)(Msg_140C8F380*))pVtbl)[3](this);
     }
-    void MergeFrom(const Msg_140C8F380& from);   // 0x000000014073BE80
+    // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+    __declspec(noalias) void MergeFrom(const Msg_140C8F380& from);   // 0x000000014073BE80
 };
 
 // A ring slot: the message and its status.
@@ -91,7 +94,8 @@ struct SlotVector_140183050
     unsigned long long nSize;                   // 0x08
     unsigned long long nCapacity;               // 0x10
 
-    void Resize(unsigned long long nNewSize);   // 0x0000000140183050
+    // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+    __declspec(noalias) void Resize(unsigned long long nNewSize);   // 0x0000000140183050
 
     static __forceinline void Swap(Slot_140C8F380& a, Slot_140C8F380& b)
     {

@@ -1,3 +1,4 @@
+// iblis: std:c++17
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
@@ -22,7 +23,8 @@ typedef struct
 
 // stb_image: stbi__build_huffman, builds a JPEG huffman table and its fast lookup from the per-length code counts.
 // 0x0000000140BEFAF0
-int stbi__build_huffman(stbi__huffman* h, int* count)
+// non-original: __restrict, gives the original's order of loads and stores
+int stbi__build_huffman(stbi__huffman* __restrict h, int* count)
 {
     int i, j, k = 0;
     unsigned int code;

@@ -10,7 +10,8 @@ inline void Accumulate_140936CE0(Tracker_140936CE0* pTracker, int nWeightB, int 
 }
 
 // 0x0000000140936CE0
-bool sub_0000000140936CE0(Tracker_140936CE0* pTracker, Event_140936CE0* pEvent)
+// non-original: __restrict, gives the original's order of loads and stores
+bool sub_0000000140936CE0(Tracker_140936CE0* __restrict pTracker, Event_140936CE0* pEvent)
 {
     pTracker->bOtherKind |= pEvent->nKind != 5;
     if (!sub_00000001409381E0(pTracker, pEvent))
@@ -21,13 +22,13 @@ bool sub_0000000140936CE0(Tracker_140936CE0* pTracker, Event_140936CE0* pEvent)
         int nWeightA;
         if ((1 << pEvent->nKind) & 0x2F)
         {
-            nWeightB = 6;
             nWeightA = 4;
+            nWeightB = 6;
         }
         else if (pEvent->nKind - 4 == 0)
         {
-            nWeightB = 12;
             nWeightA = 6;
+            nWeightB = 12;
         }
         else
         {

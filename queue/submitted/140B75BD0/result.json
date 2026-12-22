@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B75BD0",
+ "target": "Index_140B2E440::InsertOrAssign",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hash_140B2E440, Index_140B2E440::Grow"
+ ],
+ "functions_verified": [
+  "0x0000000140B75BD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "600fe7ef42236db523bde8938dfe7407679848d40de70b3eadb67903fff6e3f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:06:36",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-21 23:12:49Z",
+   "released": "2026-12-21 23:59:27Z",
+   "reason": "registers only: original has slot in rbp, index in r12, new entries in r15; ours r12/r15/rbp, plus a stack temporary for the early {entry,false} return",
+   "compiles": 166,
+   "distance": 1002,
+   "last_problem": "Index_140B2E440::InsertOrAssign: ours is 531 bytes, the original is 545",
+   "best": true
+  }
+ ]
+}
