@@ -1,0 +1,64 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407B9510",
+ "target": "sub_00000001407B9510",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001407B9510"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x47",
+   "callee": "0x00000001407B8C10",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0xca",
+   "callee": "0x00000001407B8C10",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "51800347a2a184ec1115aad5e5d9371ba7557f18a8c3ea580d745bc0ed61e12a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:53:19",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:58:22Z",
+   "released": "2026-12-22 11:09:37Z",
+   "reason": "This is std::_Pop_heap_hole_by_index (VS2017 form: Idx=2*Hole+2 loop, then Idx==Bottom, then the push-up loop) over 0x258-byte elements; candidate in work/ has it. Blocked by LTCG: the original never sets rcx for the comparator 0x1407B8C10 (an empty lambda's operator(), this dropped), so it needs an ltcg_dropped_args entry for 0x1407B8C10's this; without it ours emits lea rcx,[rsp+..] and the register choice shifts (r12 for bottom in the original).",
+   "compiles": 1,
+   "distance": 1006,
+   "last_problem": "sub_00000001407B9510: ours is 298 bytes, the original is 292",
+   "best": true
+  },
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:29:36Z",
+   "released": "2026-12-22 19:33:34Z",
+   "reason": "Retried now that 0x1407B8C10 arg 0 is in ltcg_dropped_args: 277 vs 292 after the dropped setups. Original picks the child with lea/cmove into a new register and keeps the bottom in a lazily saved r12; ours decs in place (ternary pick and the while-loop template give the same). Probably needs LTCG register knowledge of 1407B8C10 (open, so no in-unit copy yet) and 1407B9060.",
+   "compiles": 3,
+   "distance": 1006,
+   "last_problem": "sub_00000001407B9510: ours is 298 bytes, the original is 292"
+  }
+ ]
+}
