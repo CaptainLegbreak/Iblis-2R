@@ -48,9 +48,18 @@ void* sub_00000001400DEFC0(sub_00000001400DEFC0_Unit* pUnit, unsigned int nKey)
     if (!pUnit || !pUnit->pTable)
         return nullptr;
     sub_00000001400DEFC0_Table* pTable = pUnit->pTable;
-    sub_00000001400DEFC0_Entry* pBegin = pTable->pData;
-    sub_00000001400DEFC0_Entry* pFound = sub_00000001400DEFC0_LowerBound(pBegin, pBegin + pTable->nCount, nKey);
-    if (pFound == pBegin + pTable->nCount || pFound->nKey != nKey)
+    sub_00000001400DEFC0_Entry* pFirst = pTable->pData;
+    sub_00000001400DEFC0_Entry* const pBegin = pFirst;
+    sub_00000001400DEFC0_Entry* pLast = pFirst + pTable->nCount;
+    while (pFirst != pLast)
+    {
+        sub_00000001400DEFC0_Entry* pMiddle = pFirst + (pLast - pFirst) / 2;
+        if (pMiddle->nKey < nKey)
+            pFirst = pMiddle + 1;
+        else
+            pLast = pMiddle;
+    }
+    if (pFirst == pBegin + pTable->nCount || pFirst->nKey != nKey)
         return nullptr;
-    return pFound->pValue->pResult;
+    return pFirst->pValue->pResult;
 }
