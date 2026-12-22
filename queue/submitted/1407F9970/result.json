@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407F9970",
+ "target": "sub_00000001407F9970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_1407ED9C0::Buffer_1407ED9C0, Buffer_1407ED9C0::~Buffer_1407ED9C0, Buffer_1407ED9C0::Assign, Buffer_1407ED9C0::CopyFrom, Hold3, Z::P6A_NPEAX::?$Callback_1407F9970::IsSet, P6A_NPEAXPEBUBuffer_1407ED9C0::?$Callback_1407F9970::IsSet, P6A_NPEAXPEBUBuffer_1407ED9C0::?$Callback_1407F9970::IsSet, Desc_1407F9970::IsAllowed, Validate, ?RPEBUBuffer_1407ED9C0, ?RPEBUBuffer_1407ED9C0, ?R$$V"
+ ],
+ "functions_verified": [
+  "0x00000001407F9970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "200de0cd92bb35fad741f1e9619858c72de23080c93634d9504ba369327273da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:24:42",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
