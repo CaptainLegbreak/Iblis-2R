@@ -1,5 +1,31 @@
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// std::atomic as the compiler sees it: a plain access and a barrier the compiler may not move memory accesses across.
+template<class T> struct Atomic
+{
+    T tValue;
+
+    __forceinline operator T() const
+    {
+        _ReadWriteBarrier();
+        const T t = tValue;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T operator=(T t)
+    {
+        _ReadWriteBarrier();
+        tValue = t;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T volatile* operator&() { return &tValue; }
+    __forceinline T const volatile* operator&() const { return &tValue; }
+};
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
+extern Atomic<long long> g_0000000141EBD620;   // 0x0000000141EBD620
+// iblis: differs the same global, seen through the types this unit names
 
 struct IAllocator_415AEB00
 {

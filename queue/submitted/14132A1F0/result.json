@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014132A1F0",
+ "target": "Map_14132A1F0::sub_000000014132A1F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Map_14132A1F0::Hash, ??B?$Atomic@_J@@QEBA_JXZ"
+ ],
+ "functions_verified": [
+  "0x000000014132A1F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "31930a0f86561e45f8f4a28618d4e4d2bb534341782bdfbf46e9845812b7cb3b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:03:25",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 00:52:04Z",
+   "released": "2026-12-22 00:57:54Z",
+   "reason": "every byte right but the order of the first load: original moves the arguments to rbx/rbp before reading g_141EBD620, ours reads it first. NOTES.md lists forms tried",
+   "compiles": 10,
+   "distance": 1001,
+   "last_problem": "Map_14132A1F0::sub_000000014132A1F0+0xd: g_0000000141EBD620 is marked 0x141ebd620 but the original uses 0x18a1c2d49",
+   "best": true
+  }
+ ]
+}
