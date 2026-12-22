@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 01:04:08Z",
+  "released": "2026-12-22 01:04:15Z",
+  "reason": "378 of 385 bytes: original computes this+0x298 into r8 in both arms of the bStarted test and keeps pContext in rdi, ours uses r14 and an extra push; 11 forms tried, NOTES.md",
+  "compiles": 13,
+  "distance": 1003,
+  "last_problem": "Object_140937A30::Start: ours is 378 bytes, the original is 385",
+  "best": true
+ }
+]
