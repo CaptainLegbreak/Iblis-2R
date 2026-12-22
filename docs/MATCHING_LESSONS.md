@@ -131,6 +131,13 @@ that showed it. Add yours through your submission's or release's NOTES.md.
   the plain layout differs. (2) An initialiser that had its own `.pdata` entry only because it stood away from the code whose saves it
   shares loses that entry when it lands inside a region with the same saved registers. Code and padding bytes are still all
   compared, and so are the remaining unwind entries. 0x1406CFBD0, 0x140656060.
+- **More shapes of the static guard** (owner-approved matcher change, 2026-12-22, chat 2r-m14k; the first two were also worked out by chat 2r-5fe7): after the
+  plain PGO layout differs, match.py also tries (1) loop heads padded by the compiler's own rule (`_pad_bytes` in tools/ltcg.py: a head stays when at least 8
+  bytes and its first instructions fit before the next line; 0x14019C9D0, 0x140691980, 0x140527E20, 0x1401E7830); (2) the guard read's scratch registers as
+  the original has them (`mov edx, 18h ; mov rcx, [rax]` where ours comes out as ecx and rdx, or the epoch in edx), only where each register is free there
+  (0x1407CCD80, 0x14002DDD0, the typed lookup 0x140FC6D30 and seven copies); (3) `jg INIT ; jmp L ; C:` as `jle L ; INIT ; C:` (0x1407CCEB0); (4)
+  tools/tlssched.py also puts saved parameters that stand between the TLS read and the epoch load in the image's order (0x140B58480, 0x140650700). The
+  profile build of the sources (tools/pgodiag.py) shows the same shapes. If your note says "waits for pgo.py", judge your source again.
 - **Counted references are `std::atomic<int>`, not `volatile long` with `_Interlocked...`** (0x140FC3560, 0x140EFFB80): `++p->nRefs` and
   `p->nRefs-- == 1` give the same `lock inc` and `lock xadd`, but the operands own home slots, so the register saves and locals move to
   where the image has them (pushes instead of home-slot saves, a larger frame). Try it wherever only saves and home slots differ

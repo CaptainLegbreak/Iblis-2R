@@ -17,6 +17,9 @@ Matched with it: 0x14009ABA0, 0x140655E30, 0x1400AB450, 0x1400AB650, 0x1402C2AC0
   the lock (0x14009ABA0).
 - **rcx stored in its home slot and never read** (setting handlers, 0x1400AB450): the first parameter is an 8-byte object passed by value and handed on. The same by-value wrapper without
   the copy moves the iterator to the first home slot (0x1405FD570).
-
-Still open for the checker, both with a source that is right otherwise: 0x1401562B0 (an unwind entry written in two ways) and 0x1407CCD80 (edx and rcx of the guard read; the image has them in that
-order in 1,220 of 1,300 guard reads).
+- **One stack slot for every lookup in a function, and `add rbx, 10h` kept in rbx** (0x1400DB870, 0x1400DBA60, 0x1400DBC50, 0x1404E3670): one iterator variable passed by reference to a
+  free `Find(object, name, it)`, and the found value held in a one-member struct (`EntryRef`). An iterator per lookup or an inline `Read` helper gives a slot each.
+- **An unused parameter stored in its home slot, which is also the lookups' slot** (0x1400DBC50): the member pointer the lookups fill is that parameter itself.
+- **Number in a value**: put `nInt`/`nUint` in a nested union `n`, or the name clashes with JsonValue's `nCount` in the verified tree.
+- **Home slots under a /GS cookie** (0x140C80570, 0x1405ED770, 0x1404E3AB0, open): our build keeps the home slots of all used parameters for their copies, the original saves rbx and
+  rsi there. No parameter type changed it.

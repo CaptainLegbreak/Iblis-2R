@@ -580,3 +580,11 @@ the register up, and submit.py refuses the match.
   - **The guard read's registers.** `_reallocate` always moves the TLS offset into B. Where the offset's own register A comes before B in rax, rcx, rdx, r8...
     the original leaves it in A and only the slot goes to X (0x14002DDD0: ours has the offset in eax and the slot in r8; the original eax and rdx). One line before
     `nb, nx, d = ...` does it: `if REG64[A] < REG64[B]: B = A`.
+
+- 2026-12-22 (chat 2r-m14k): both limits of tools/pgo.py that chat 2r-5fe7 notes above are lifted on main, with two more shapes (docs/MATCHING_LESSONS.md,
+  "More shapes of the static guard"). I am submitting the sources that waited for them.
+- 2026-12-22 (chat 2r-m14k), for the owner: 0x1401562B0 is equal in its bytes and waits for one more thing in tools/pgo.py. `_merge_unwind` compares the entry of the
+  moved initialiser with the entry around it as they are written; here both restore the same registers from the same places, one through one chain link more. Comparing
+  the saves after following the chains makes it EQUAL. Not on main: it wasn't part of what the owner approved.
+- 2026-12-22 (chat 2r-m14k), for build/ltcg_dropped_args.json: 0x00000001404E3DE0, argument 0 (rcx): the callee never reads rcx and its callers don't set it; it is
+  in build/ltcg_proved_args.json already. Makes 0x1404E3670 EQUAL (source in queue/attempted/1404E3670/best.cpp); it waits only for the entry.
