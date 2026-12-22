@@ -474,3 +474,12 @@ All other conditions of the tool hold for it. 0x140650910 has the same start.
 passed to `sub_0000000141321910` and to the block's constructor (0x141326150), vtable 0x1417F77F8, then in the function
 `unsigned long long k_value = value;` first, and the block pointer kept in the parameter's slot:
 `Block*& pBlock = *(Block**)&value; pBlock = !pMemory ? nullptr : new (pMemory) Block(tName, tHelp, k_value, nFlags);`
+
+## 2026-12-22 — a constant loaded one block too early (2r-9ydx)
+0x140578290 swaps two records and ends in two reference releases that share one `mov ebx, -1`. Ours loaded it before the first
+`test`, the original inside the `if`. About 3000 spellings of the releases changed nothing. Moving the three move statements into an
+inline `Swap(tFirst, tSecond)` that the function calls did it: one more level of inlining, and the second null check is threaded
+before the constant is placed. Try that when a shared constant sits in the wrong block.
+
+## 2026-12-22 — for the owner: dropped argument 0 of 0x1414E3740 (2r-9ydx)
+The call in 0x1414E3200 never sets rcx, and 0x1414E3740 doesn't read it. See work/1414E3200/NOTES.md (four more lines are open there).
