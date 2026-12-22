@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406C4D80",
+ "target": "sub_00000001406C4D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, OptionalTime_1406C4D80::Get, OptionalTime_1406C4D80::Get, OptionalTime_1406C4D80::OptionalTime_1406C4D80, OptionalTime_1406C4D80::operator=, GetTime_1406C4D80"
+ ],
+ "functions_verified": [
+  "0x00000001406C4D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "582879c1b8eb769c44fbf94c54142486c59bd0b483a6b99bc0222152e9dd24b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:04:03",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2f6",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:07:33",
+   "released": "2026-12-16 15:16:45",
+   "reason": "8-byte frame-slot diff: QPC counter lands in rcx home slot (sub rsp 0x20) vs original frame local (sub rsp 0x30) with rbx in rdx home; all instructions/regs/offsets match with OptionalTime",
+   "compiles": 15,
+   "distance": 8,
+   "last_problem": "sub_00000001406C4D80: 8 byte(s) differ, first at +0x5: ours 20 80 b9 91 00 00 00 00 / original 30 80 b9 91 00 00 00 00",
+   "best": true
+  }
+ ]
+}
