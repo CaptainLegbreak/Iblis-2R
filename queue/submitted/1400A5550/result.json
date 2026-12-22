@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400A5550",
+ "target": "sub_00000001400A5550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetData_1400A5550, GetMode_1400A5550"
+ ],
+ "functions_verified": [
+  "0x00000001400A5550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2a3e0189d3e15fe47fbbe754a56d3c48c8c787f72dd73c59cd2ca08e22f35042",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:40:33",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 17:34:53",
+   "released": "2026-12-14 17:36:44",
+   "reason": "register allocation: rbx/rdi swapped, 6 bytes",
+   "compiles": 5,
+   "distance": 6,
+   "last_problem": "sub_00000001400A5550: 6 byte(s) differ, first at +0xc: ours 1d 00 00 00 00 8b f9 48 / original 3d 37 10 e8 01 8b d9 48",
+   "best": true
+  }
+ ]
+}
