@@ -2549,3 +2549,35 @@ one only needs the element's size or constructor.
   changes the scheduling and registers around it (0x1409AB770, 0x1405A3000).
 - **Two equal local saves in each other's home slot, with a local in the next one**: bind the parameter to a reference
   (`Array*& pOther = pParameter;`); its home slot is then taken and the local moves on (0x14030D9A0).
+
+## Growing arrays: the element's nesting, and other levers (2r-cl16, 2026-12-22)
+
+About fifty push / emplace / reserve / resize / gap functions of the engine's array, all built by `contrib/vecgen`
+(README.md there). Many had been parked for a register swap or a few bytes.
+
+- **The loop's base offset tells how the element's members nest.** In the inlined move loop the original walks source or
+  destination from some offset inside the element (`lea rdi, [rax+0xA8]`). A flat struct gives one base, a member struct
+  (with its own inline move constructor) another, and registers and even spills follow. Do not guess: try every way to
+  nest the members (`tgrp` in `contrib/vecgen/trees.py`; five members give 90 forms). 0x1406AE670 (pair first),
+  0x140705590 (text, then {part, flag}: 27 bytes of difference went at once), 0x14053DAC0, 0x140C20940, 0x1406030C0's kin.
+- **The same for a class whose members start at zero**: nested groups of zeroed ints decide the base and which stores are
+  merged into eight bytes (0x1410F4660, 0x140C6A9B0 come down to a scheduling difference with it).
+- **A four-byte zero through a register** (`xor eax,eax; mov [r+54h],eax`) after a `memset` of the element is a `float`
+  member's `= 0.0f`; an `int`'s zero is dropped as already there (0x140C57D30).
+- **Bind a value to a reference**: `const unsigned long long nWas = nSize; const unsigned long long& nOld = nWas;` turned
+  the last registers of the gap function 0x14053DAC0; `Item* pAt = pData + nSize; Item*& pTo = pAt;` those of an appended
+  element (`mov rcx,[count]; mov rax,[data]; shl rcx,5; add rax,rcx`, 0x140A5A260, parked by two chats).
+- **A count parameter the original saves to its home slot and never reads** is one LTCG knew to be 1: take the parameter,
+  use a local 1, and tell the compiler: `if (nWanted != nCount) __assume(0);` (0x14053DAC0, 0x140705590).
+- **push_back that picks the source first** (`cmp; jae; lea r14,[..]` and one copy after it) is
+  `const T* pFrom = nIndex < nSize ? pData + nIndex : &tValue;`; two copies are an if/else (0x1409878A0, 0x1405BBF10).
+- **`Release()` in a member's move constructor** (`p(t.Release())`) reads and clears in the original's order where
+  initialiser plus body does not (0x1406AE670).
+- **Which allocator call it is**: `call r9` reads the function pointer into a local first, `call [rax+8]` / `call [r9+8]`
+  is a plain virtual call. Both occur; the rest of the function does not say which.
+- **A sorted table's lookup** (halving loop, then insert): write the search inline from cached pointers, `pLower = pData;
+  pEnd = pData + nSize; pLast = pLower + nSize; while (pLower != pLast)` (0x1409790C0, 0x1409B29A0).
+- **A gap opener** is one inline `OpenGap(pWhere, nCount)` called with a plain, non-const local `unsigned long long n = 1;`
+  (0x14097A290, 0x1409B3110, 0x1409ABD60).
+- **Resize that returns a flag**: a separate inline `Extend(n)` returning bool and a chain of if / else if in the caller
+  give the exit that can never be taken (0x1409C53C0, still 23 bytes off in the copy loop).
