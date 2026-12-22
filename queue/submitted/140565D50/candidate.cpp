@@ -33,7 +33,9 @@ struct Dispatcher_140565D50
     char aQueue[0x8];   // +0x1010
 };
 
-void sub_000000014057BDF0(void* pQueue, sub_0000000140565F30_Event* pEvent);   // 0x000000014057BDF0
+struct Array_14057BEF0;
+struct Entry_14057BEF0;
+void sub_000000014057BDF0(Array_14057BEF0* pQueue, const Entry_14057BEF0* pEvent);   // 0x000000014057BDF0
 
 struct Record_1400DD730
 {
@@ -62,14 +64,16 @@ struct Source_140565D50
     sub_0000000140565F30_Unit* pTarget;   // +0x08
 };
 
-inline unsigned char GetMissileFlags_140565D50(Missile_140565D50* pMissile)
+static __forceinline Record_1400DD730* GetMissileRecord(unsigned char nVersion, int nClassId) { return sub_00000001400DD730(nVersion, nClassId); }
+inline int GetMissileFlags_140565D50(Missile_140565D50* pMissile)
 {
-    if (!pMissile || pMissile->nType != 3)
-        return 0;
-    Record_1400DD730* pRecord = sub_00000001400DD730(pMissile->nVersion, pMissile->nClassId);
-    if (!pRecord)
-        return 0;
-    return pRecord->nFlags;
+    if (pMissile && pMissile->nType == 3)
+    {
+        Record_1400DD730* pRecord = GetMissileRecord(pMissile->nVersion, pMissile->nClassId);
+        if (pRecord)
+            return pRecord->nFlags;
+    }
+    return 0;
 }
 
 // Queues event 9 for a missile and its target: the target's data, the missile's data and owner, and the missile
@@ -82,9 +86,9 @@ void sub_0000000140565D50(Dispatcher_140565D50* pDispatcher, Source_140565D50* p
     tEvent.nType = 9;
     tEvent.pData = pSource->pTarget->pData;
     *(void**)&tEvent.nIndex = pSource->pMissile->pData;
-    unsigned int nFlags = GetMissileFlags_140565D50(pSource->pMissile);
-    ((int*)&tEvent.unk0x28)[1] = nFlags & 0xF0;
+    int nFlags = GetMissileFlags_140565D50(pSource->pMissile);
     ((int*)&tEvent.unk0x28)[0] = nFlags & 0xF;
+    ((int*)&tEvent.unk0x28)[1] = nFlags & 0xF0;
     tEvent.unk0x20 = (long long)sub_000000014006EC60((Unit_14006EC60*)pSource->pMissile);
-    sub_000000014057BDF0(pDispatcher->aQueue, &tEvent);
+    sub_000000014057BDF0(reinterpret_cast<Array_14057BEF0*>(pDispatcher->aQueue), reinterpret_cast<const Entry_14057BEF0*>(&tEvent));
 }
