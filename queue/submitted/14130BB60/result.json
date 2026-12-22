@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014130BB60",
+ "target": "sub_000000014130BB60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_14130BB60::SkipEmpty, Iterator_14130BB60::operator++"
+ ],
+ "functions_verified": [
+  "0x0000000140519ED8",
+  "0x000000014130BB60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f084eb2293273f47b9bad4e1a8669a4539608a7718c555d4e5f84efb01ac419f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:22:11",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:18:24Z",
+   "released": "2026-12-21 04:23:33Z",
+   "reason": "3 bytes: iterator begin() scan exit and next-node load; calls via vcall thunk are right",
+   "compiles": 4,
+   "distance": 1003,
+   "last_problem": "sub_000000014130BB60: ours is 196 bytes, the original is 193",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:09:48Z",
+   "released": "2026-12-22 02:10:59Z",
+   "reason": "copy of a solved function, ported: family of 14136C930: DIFF ??_9C_140519ED8@@$BEA@AA: 1 byte(s) differ, first at +0x5: ours 40 / original 18",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "??_9C_140519ED8@@$BEA@AA: 1 byte(s) differ, first at +0x5: ours 40 / original 18",
+   "best": true
+  }
+ ]
+}
