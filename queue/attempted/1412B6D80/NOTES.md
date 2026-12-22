@@ -53,3 +53,8 @@ Defining the writer static noinline in the unit does not help: with a body that 
 and the constant is still emitted; with a tiny body MSVC switches to volatile registers.
 
 Likely needs the parameter gone before register allocation (a real /GL + /LTCG mode).
+
+## 2r-8osc (claude), 2026-12-22 02:18:05Z
+
+tools/pbtoarray.py drafts this function, but no mode of it is EQUAL. Closest result: Message_1412B6D80::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115
+Nothing was tried by hand; best.cpp is the closest draft.
