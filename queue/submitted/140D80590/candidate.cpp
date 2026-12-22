@@ -1,20 +1,33 @@
-// Turns on the sync callback of the slot a handle names (same handle lookup as 0x140D81810): resolves a handle
-// (type in the top 4 bits, slot index in bits 16-27, serial in the low 16) to its system's slot and validates it;
-// returns an error code when the handle is stale, unknown or the slot has no channel.
-
-typedef void (*SyncCallback_140D80590)(int nId, int nType, unsigned int nIndex, void* pData);
-void sub_0000000140D58440(int nId, int nType, unsigned int nIndex, void* pData);   // 0x0000000140D58440
-
-struct Channel_140D80590;
+struct Real_140D80590
+{
+    // 0x48: capability flags (0x10: has a low-pass gain), 0x4C: mode flags (0x20: needs the DSP update)
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual int IsPlaying(bool* pPlaying);  // +0x78
+};
 
 struct Entry_140D80590
 {
     char pad0x000[0x90];
-    Channel_140D80590* pChannel;    // 0x90
+    Real_140D80590* pReal;          // 0x90
     char pad0x098[0x78];
     unsigned int nHandle;           // 0x110
-    char pad0x114[0x184];
-    SyncCallback_140D80590 pfnSyncCallback; // 0x298
+    unsigned int dwFlags;           // 0x114
+    char pad0x118[0x298 - 0x118];
+    void (*pfnHook)();              // 0x298
 };
 
 struct System_140D80590
@@ -40,8 +53,9 @@ inline System_140D80590* NextSystem_140D80590(System_140D80590* pSystem)
     return pLink ? (System_140D80590*)((char*)pLink - 8) : nullptr;
 }
 
-inline int FindEntry_140D80590(unsigned int nHandle, unsigned int* pIndex, Entry_140D80590** ppEntries)
+inline int FindEntry_140D80590(unsigned long long nHandle64, Entry_140D80590** ppEntry)
 {
+    unsigned int nHandle = (unsigned int)nHandle64;
     unsigned int nSerial = nHandle & 0xFFFF;
     unsigned int nIndex = (nHandle >> 16) & 0xFFF;
     unsigned int nType = nHandle >> 28;
@@ -60,8 +74,7 @@ inline int FindEntry_140D80590(unsigned int nHandle, unsigned int* pIndex, Entry
                 Entry_140D80590* pEntry = &pEntries[nIndex];
                 if (nSerial != 0xFFFF && pEntry->nHandle != nHandle)
                     return (unsigned int)((pEntry->nHandle & 0xFFFF) - nSerial) >= 2 ? 0xB : 0x24;
-                *pIndex = nIndex;
-                *ppEntries = pEntries;
+                *ppEntry = pEntry;
                 return 0;
             }
         }
@@ -69,18 +82,23 @@ inline int FindEntry_140D80590(unsigned int nHandle, unsigned int* pIndex, Entry
     return 0x24;
 }
 
+void sub_0000000140D58440();   // 0x0000000140D58440
+
+static inline int SetHook_140D80590(Entry_140D80590* pEntry)
+{
+    if (!pEntry->pReal)
+        return 0x24;
+    pEntry->pfnHook = &sub_0000000140D58440;
+    return 0;
+}
+
+// Installs a fixed callback on the channel behind a handle (FMOD-style result codes: 0x24 bad handle).
 // 0x0000000140D80590
 int sub_0000000140D80590(unsigned long long nHandle)
 {
-    unsigned int nIndex;
-    Entry_140D80590* pEntries;
-    int nError = FindEntry_140D80590((unsigned int)nHandle, &nIndex, &pEntries);
-    if (nError == 0)
-    {
-        if (pEntries[nIndex].pChannel == nullptr)
-            nError = 0x24;
-        else
-            pEntries[nIndex].pfnSyncCallback = sub_0000000140D58440;
-    }
-    return nError;
+    Entry_140D80590* pEntry;
+    int nResult = FindEntry_140D80590(nHandle, &pEntry);
+    if (nResult != 0)
+        return nResult;
+    return SetHook_140D80590(pEntry);
 }

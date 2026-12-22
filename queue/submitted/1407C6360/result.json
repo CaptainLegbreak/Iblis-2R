@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407C6360",
+ "target": "sub_00000001407C6360",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, RefCount_1407C6360::IncrefNz, SharedRef_1407C6360::LockFrom, Lease_1407C6360::~Lease_1407C6360, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407C6360"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5c313d3a60c8d3a3536ebe5ba47a047d8568a18143d9907083562ecdf1035b27",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:07:42",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:11:17Z",
+   "released": "2026-12-22 10:17:58Z",
+   "reason": "2 bytes off: everything matches (custom weak lock from 0x1414EDAF0, lease dtor reading the rep from the member, then a local copy for Destroy and the weak decrement written as 14057DF90's ExchangeAdd(-1); nOld-1==0, DeleteThis through the member) except the vtable register for the Destroy call: the image loads it into rax (mov rax,[rbx]; call [rax+0x10]), ours into rdx. Tried Destroy through the member and pure noexcept virtuals.",
+   "compiles": 10,
+   "distance": 2,
+   "last_problem": "sub_00000001407C6360: 2 byte(s) differ, first at +0x8c: ours 13 ff 52 10 f0 0f c1 73 / original 03 ff 50 10 f0 0f c1 73",
+   "best": true
+  }
+ ]
+}

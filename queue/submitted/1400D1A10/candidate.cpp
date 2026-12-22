@@ -3,28 +3,32 @@
 struct Path_1400CA430
 {
     char pad00[0xA0];
-    int nStepState;                         // 0xA0
+    int nStepState; // 0xA0
 };
 struct Unit_1400CA430
 {
-    int dwType;                             // 0x00
+    int dwType; // 0x00
     char pad04[0x38 - 0x04];
-    Path_1400CA430* pPath;                  // 0x38
+    Path_1400CA430* pPath; // 0x38
 };
 
 struct Coord_1400D18B0
 {
-    unsigned short nX;                      // 0x00
-    unsigned short nY;                      // 0x02
+    unsigned short nX; // 0x00
+    unsigned short nY; // 0x02
 };
-void sub_00000001400D18B0(Unit_1400CA430* pUnit, void* pContext, Coord_1400D18B0* pCoord);   // 0x00000001400D18B0
-int sub_00000001400CA430(Unit_1400CA430* pUnit, int nX, int nY);   // 0x00000001400CA430
+void sub_00000001400D18B0(Unit_1400CA430* pUnit, void* pContext, Coord_1400D18B0* pCoord); // 0x00000001400D18B0
+int sub_00000001400CA430(Unit_1400CA430* pUnit, int nX, int nY);                           // 0x00000001400CA430
 
 // 0x00000001400D1A10
 bool sub_00000001400D1A10(Unit_1400CA430* pUnit, void* pContext, int bAdjust, unsigned short nX, unsigned short nY)
 {
+    // non-original: a lambda around the code; the original probably inlined a helper here
+    return [&]() -> bool
+    {
     bool bResult = false;
-    if (bAdjust) {
+    if (bAdjust)
+    {
         Coord_1400D18B0 tCoord;
         tCoord.nX = nX;
         tCoord.nY = nY;
@@ -40,4 +44,5 @@ bool sub_00000001400D1A10(Unit_1400CA430* pUnit, void* pContext, int bAdjust, un
     if (!bResult)
         bResult = sub_00000001400CA430(pUnit, nX, nY) != 0;
     return bResult;
+    }();
 }
