@@ -1,116 +1,111 @@
-struct RefCount_140D5BFE0
-{
-    void* pVtbl;
-    volatile long nUses;                    // 0x08
-    volatile long nWeaks;                   // 0x0C
+#include <intrin.h>
 
-    long UseCount() const { return nUses; }
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// std::atomic as the compiler sees it: a plain access and a barrier the compiler may not move memory accesses across.
+template<class T> struct Atomic
+{
+    T tValue;
+
+    __forceinline operator T() const
+    {
+        _ReadWriteBarrier();
+        const T t = tValue;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T operator=(T t)
+    {
+        _ReadWriteBarrier();
+        tValue = t;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T volatile* operator&() { return &tValue; }
+    __forceinline T const volatile* operator&() const { return &tValue; }
+};
+struct Data_140D5BFE0
+{
+    char pad0[8];
+    Atomic<long> nCount;                    // 0x08
 };
 
-template <typename T>
-struct WeakPtr_140D5BFE0
+struct ResourceVtbl_140D5BFE0
 {
-    T* pPtr;
-    RefCount_140D5BFE0* pRep;
-
-    long use_count() const { return pRep ? pRep->UseCount() : 0; }
-    bool expired() const { return pRep ? pRep->nUses == 0 : true; }
+    void* apSlots00[24];
+    int (*pfnGetLength)(struct Resource_140D5BFE0* pResource, unsigned int* pLength, int nUnit);   // 0xC0
 };
 
-struct SoundNative_140D5BFE0
+struct Resource_140D5BFE0
 {
-    char pad00[0x10];
-    int nTime;                              // 0x10
-    unsigned int nValue;                    // 0x14
-    char pad18[0xA4 - 0x18];
-    unsigned int dwDirty;                   // 0xA4
-    unsigned int dwPending;                 // 0xA8
-};
-
-struct SoundSource_140D5BFE0;
-
-struct SoundSourceHolder_140D5BFE0
-{
-    char pad00[0x10];
-    SoundSource_140D5BFE0* pSource;         // 0x10
-};
-
-struct SoundSource_140D5BFE0
-{
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual int GetLength(unsigned int* pLength, int nTimeUnit);   // 0xC0
-
+    ResourceVtbl_140D5BFE0* pVtbl;                // 0x00
     char pad08[0x1C0 - 0x08];
     int nState;                             // 0x1C0
+
+    bool IsReady() const { return nState == 0 || nState == 7; }
 };
 
-struct SoundData_140D5BFE0
+struct Holder_140D5BFE0
 {
-    WeakPtr_140D5BFE0<void> tOwner;             // 0x00
-    SoundNative_140D5BFE0* pNative;         // 0x10
-    char pad18[0x20 - 0x18];
-    SoundSourceHolder_140D5BFE0* pHolder;   // 0x20
+    char pad00[0x10];
+    Resource_140D5BFE0* pResource;                // 0x10
 };
 
-struct SoundHandle_140D5BFE0
+struct Source_140D5BFE0
 {
-    SoundData_140D5BFE0* pData;
+    char pad00[0x10];
+    int nUnit;                              // 0x10
+    unsigned int nPosition;                 // 0x14
+    char pad18[0xA4 - 0x18];
+    unsigned int nSet;                      // 0xA4
+    unsigned int nChanged;                  // 0xA8
 };
 
-struct SoundOwner_140D5BFE0;
+struct Entry_140D5BFE0
+{
+    char pad0[8];
+    Data_140D5BFE0* pData;                        // 0x08
+    Source_140D5BFE0* pSource;                    // 0x10
+    char pad18[8];
+    Holder_140D5BFE0* pHolder;                    // 0x20
+};
 
+// A reference to an entry.
+struct EntryRef_140D5BFE0
+{
+    Entry_140D5BFE0* pEntry;
+
+    bool IsEmpty() const { return pEntry->pData ? pEntry->pData->nCount == 0 : true; }
+    Source_140D5BFE0* GetSource() const { return pEntry->pSource; }
+};
+
+struct Owner_140D593E0;
+struct EntryRef_140D593E0;
+bool sub_0000000140D593E0(Owner_140D593E0* pOwner, EntryRef_140D593E0* pRef, int nMode);   // 0x0000000140D593E0
 int sub_0000000140D59830(void* pUnused, int nTimeUnit);   // 0x0000000140D59830
-bool sub_0000000140D593E0(SoundOwner_140D5BFE0* pOwner, SoundHandle_140D5BFE0* pHandle, int nArg3);   // 0x0000000140D593E0
 
-// Sets a sound's position (in the given time unit) when it is within the source's length, marking it for update.
+// Sets the position of the entry's source, in the given time unit, when it lies within the length of its resource.
 // 0x0000000140D5BFE0
-bool sub_0000000140D5BFE0(SoundOwner_140D5BFE0* pOwner, SoundHandle_140D5BFE0* pHandle, unsigned int nPosition, int nTimeUnit)
+bool sub_0000000140D5BFE0(Owner_140D593E0* pOwner, EntryRef_140D5BFE0* pRef, unsigned int nPosition, int nTimeUnit)
 {
-    if (!pHandle->pData || pHandle->pData->tOwner.expired())
+    if (!pRef->pEntry || pRef->IsEmpty())
         return false;
-    SoundNative_140D5BFE0* pNative = pHandle->pData->pNative;
-    if (!pNative)
+    Source_140D5BFE0* pSource = pRef->GetSource();
+    if (!pSource || !pRef->pEntry->pHolder)
         return false;
-    SoundSourceHolder_140D5BFE0* pHolder = pHandle->pData->pHolder;
-    if (!pHolder)
+    Resource_140D5BFE0* pResource = pRef->pEntry->pHolder->pResource;
+    if (!pResource)
         return false;
-    SoundSource_140D5BFE0* pSource = pHolder->pSource;
-    if (!pSource)
-        return false;
-    int nUnit = sub_0000000140D59830(pOwner, nTimeUnit);
+    const int nUnit = sub_0000000140D59830(pOwner, nTimeUnit);
     unsigned int nLength = 0;
-    if (pSource->nState != 0 && pSource->nState != 7)
+    if (!pResource->IsReady())
         return false;
-    if (pSource->GetLength(&nLength, nUnit))
+    auto pfnGetLength = pResource->pVtbl->pfnGetLength;
+    if (pfnGetLength(pResource, &nLength, nUnit) != 0 || nPosition > nLength)
         return false;
-    if (nPosition > nLength)
-        return false;
-    pNative->nValue = nPosition;
-    pNative->nTime = nUnit;
-    pNative->dwDirty |= 0x200;
-    pNative->dwPending |= 0x200;
-    return sub_0000000140D593E0(pOwner, pHandle, 0);
+    __iso_volatile_store32((volatile int*)&pSource->nPosition, nPosition);
+    __iso_volatile_store32((volatile int*)&pSource->nUnit, nUnit);
+    pSource->nSet |= 0x200;
+    pSource->nChanged |= 0x200;
+    return sub_0000000140D593E0(pOwner, (EntryRef_140D593E0*)pRef, 0);
 }
