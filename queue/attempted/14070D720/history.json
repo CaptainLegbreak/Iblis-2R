@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:40:43Z",
+  "released": "2026-12-22 12:50:20Z",
+  "reason": "pointer reload after GetDouble/store differs (LTCG side-effect info); shape matches",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_000000014070D720: ours is 308 bytes, the original is 303",
+  "best": true
+ }
+]
