@@ -15,8 +15,8 @@ struct Guard_141388740
 struct Node_141388740
 {
     Node_141388740* pNext;      // 0x00
-    void* p08;                  // 0x08
-    void* pValue;               // 0x10
+    char aKey[0x28];            // 0x08
+    void* pValue;               // 0x30
 };
 
 // A hash map iterator: the node, its bucket and the end of the buckets.
@@ -26,15 +26,26 @@ struct Iterator_141388740
     Node_141388740** ppBucket;
     Node_141388740** ppEnd;
 
-    void Next()
+    Iterator_141388740(Node_141388740* p, Node_141388740** ppFirst, Node_141388740** ppLast)
+        : pNode(p), ppBucket(ppFirst), ppEnd(ppLast)
     {
-        if (pNode && (pNode = pNode->pNext) != nullptr)
-            return;
-        while (++ppBucket < ppEnd)
+    }
+
+    void SkipEmpty()
+    {
+        for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
         {
-            if ((pNode = *ppBucket) != nullptr)
+            pNode = *ppBucket;
+            if (pNode)
                 return;
         }
+    }
+    void Next()
+    {
+        if (pNode)
+            pNode = pNode->pNext;
+        if (!pNode)
+            SkipEmpty();
     }
 };
 
@@ -45,33 +56,20 @@ struct Map_141388740
     Node_141388740** ppBuckets;     // 0xB8
     unsigned long long nSize;       // 0xC0
 
+    Iterator_141388740 End()
+    {
+        return Iterator_141388740(nullptr, ppBuckets + nBuckets, ppBuckets + nBuckets);
+    }
     Iterator_141388740 Begin()
     {
-        Iterator_141388740 it;
-        if (Node_141388740** ppFirst = ppBuckets)
+        if (ppBuckets)
         {
-            Node_141388740** ppEnd = ppFirst + nBuckets;
-            Node_141388740* pNode = *ppFirst;
-            Node_141388740** ppBucket = ppFirst;
-            if (!pNode)
-            {
-                while (++ppBucket < ppEnd)
-                {
-                    if ((pNode = *ppBucket) != nullptr)
-                        break;
-                }
-            }
-            it.pNode = pNode;
-            it.ppBucket = ppBucket;
-            it.ppEnd = ppEnd;
+            Iterator_141388740 it(*ppBuckets, ppBuckets, ppBuckets + nBuckets);
+            if (!it.pNode)
+                it.SkipEmpty();
+            return it;
         }
-        else
-        {
-            it.pNode = nullptr;
-            it.ppBucket = ppBuckets + nBuckets;
-            it.ppEnd = it.ppBucket;
-        }
-        return it;
+        return End();
     }
 };
 
@@ -79,7 +77,7 @@ struct Object_141388740
 {
     char gap00[8];
     Lock_141388740* pLock;          // 0x08
-    Map_141388740* pMap;            // 0x10
+    Map_141388740* pMap;            // 0x30
 };
 
 // Under the lock, returns the value of the map's nIndex-th entry in iteration order (null when out of range).
