@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141027E30",
+ "target": "sub_0000000141027E30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Place_141031CD0::GetElement, Place_141031CD0::GetStorage, Handles_141031CD0::Find, Decode, Read, GetStream, UOne::?$View_141031CD0::?$View_141031CD0, UOne::?$View_141031CD0::?$View_141031CD0, UOne::?$View_141031CD0::operator[], FindId, Min, Max, UOne::?$Span_141027E30::GetSize, UOne::?$Span_141027E30::GetEnd, Advance, Advance, As"
+ ],
+ "functions_verified": [
+  "0x0000000141027E30",
+  "0x000000014102A460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c9f5f0d13f10b7b067e7389e923f03a760f7942766268028de7b34a71eb533ff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:44:23",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:39"
+}

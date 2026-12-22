@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141033940",
+ "target": "sub_0000000141033940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Scalar_141033940::Scalar_141033940, Max"
+ ],
+ "functions_verified": [
+  "0x0000000141033940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "962ee57fe59d18b8eb258dc90dc174dc25a867302e3b57eb8a468a90797f19cf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:42:19",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:41:11",
+   "released": "2026-12-12 05:42:26",
+   "reason": "float min/max into result: only the register differs (orig xmm2, ours xmm0); tried out-pointer and non-POD by-value return; see NOTES",
+   "compiles": 2,
+   "distance": 3,
+   "last_problem": "sub_0000000141033940: 3 byte(s) differ, first at +0x3: ours 02 48 8b c1 f3 41 0f 5f / original 12 48 8b c1 f3 41 0f 5f",
+   "best": true
+  },
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:38:56",
+   "released": "2026-12-12 06:41:08",
+   "reason": "same as 0x141033920 (xmm2 register choice); no new idea beyond the earlier attempts",
+   "compiles": 1,
+   "distance": 3,
+   "last_problem": "sub_0000000141033940: 3 byte(s) differ, first at +0x3: ours 02 48 8b c1 f3 41 0f 5f / original 12 48 8b c1 f3 41 0f 5f"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:39"
+}

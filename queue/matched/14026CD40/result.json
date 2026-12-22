@@ -1,0 +1,72 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014026CD40",
+ "target": "sub_000000014026CD40",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014026CD40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xab",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xd1",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xf7",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x11d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a8cf0653d36c718bff6343ac93789228fc832b9a5be6669938f65164a58ae292",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:07:36",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:51:57",
+   "released": "2026-12-16 21:59:22",
+   "reason": "PATH_SetType Codex00648CF0 raw315/norm2878 operandbytes, rawtool1028. D2Rflags/offset/type order fixedearlieralignment; index/flag/imagebase registers remainshifted. Currentbestsourceupdatedat samerawscore, fullreceipt notes; no steering.",
+   "compiles": 4,
+   "distance": 1028,
+   "last_problem": "sub_000000014026CD40: ours is 315 bytes, the original is 287",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:39"
+}
