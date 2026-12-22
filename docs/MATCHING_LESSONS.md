@@ -3404,3 +3404,21 @@ About 220 near misses set a `g_` vtable by hand. Rewriting one as the real class
 - **Two times compared, registers swapped**: a comparison helper that takes the values by value (0x1412C7720).
 - `test byte ptr [slot], 1` before `mov rcx, [slot]` in a callable's destructor: an `if (bit) return a; return b;` getter;
   the conditional operator loads the word first.
+
+### A member as a struct of one, uses the compiler can't fold early, and real destructors (chat 2r-m19c, 2026-12-22)
+- **Real member destructors instead of written-out release calls** (0x140855AE0): with the releases written as calls, `this` and the loop pointer
+  swapped registers whatever else changed. As members with `~T()` (shared pointers, owned blocks, an array of six) and a destructor body that holds
+  only its own code, it was equal at once. `mov ebx, 6; add rdi, 0x438; sub rdi, 0xB0; mov rcx, rdi; call` is the compiler's own array destructor.
+- **A member taken as a struct of one member** (0x1402C4830: `struct Key { int nValue; }` in place of `int nKey`): its copy is a struct copy, and
+  the store then stays in front of the `lea`s and stores that follow it. Look here when a function differs only in `mov eax,[a]; mov [b],eax`
+  sinking below the next `lea`. `contrib/automut.py` set H tries every member and pairs of them.
+- **`{ nSize = 0; pData = aInline; nCapacity = ...; }` in the constructor's body, size first** (0x1402C4830, 0x14091A6D0): the inline-buffer
+  strings and vectors store the size first; an initializer list in member order moves the `lea` of the buffer.
+- **A use without code on a pointer that was already read through**: the compiler knows it isn't null, so `if (p) { barrier }` goes away before
+  registers are given out and changes nothing. `if ((int)(long long)p) { _ReadWriteBarrier(); }` lasts long enough (0x141100D60: rbx/rdi settled).
+  `contrib/automut.py` set G. Never put such a use behind a `return`: the bytes may agree, but the compiler warns C4702 and the verifier rejects it.
+- **Two move iterators taken by reference, the end made from the member read again** (`Assign(It(pItems), It(other.pData + other.nSize))`,
+  0x14091A6D0) gives `lea rdi, [rbx + rbp]` with the start as the base; a value parameter or the local pointer gives `[r15 + rbx]`.
+  For the siblings of the move-into-array family the null-pointer use on `tOther.pData` at the start of the body did it (0x14053A110).
+- **A 24-byte struct** is copied as `movups` and `movsd`; a 16-byte member and a double beside it give `movups` and `mov rax`.
+- **ID3D11DeviceContext slot 34 (+0x110)** is OMSetRenderTargetsAndUnorderedAccessViews: -1 targets, two nulls, first, count, views, null (0x140A493F0).
