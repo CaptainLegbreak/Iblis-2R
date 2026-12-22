@@ -16,14 +16,9 @@ bool sub_00000001407130C0(::google::protobuf::io::CodedInputStream* input, Msg_1
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
 void* sub_0000000140718AE0(void* pMessage);   // 0x0000000140718AE0
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-bool sub_0000000140726200(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140726200
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-struct Msg_140726200
+struct Object_1407260B0
 {
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-    {
-        return sub_0000000140726200(this, input);
-    }
+    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x0000000140726200
 };
 void* sub_0000000140078720(void* pMessage);   // 0x0000000140078720
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
@@ -60,7 +55,7 @@ struct Message_140726AA0
     ::google::protobuf::uint32 _has_bits_[1];   // 0x10
     int _cached_size_;
     Msg_1407130C0* field1_;   // 0x18
-    Msg_140726200* field2_;   // 0x20
+    Object_1407260B0* field2_;   // 0x20
     ::google::protobuf::RepeatedPtrField< Msg_140724790> field3_;   // 0x28
     Msg_1407248B0* field4_;   // 0x40
     Msg_1407249D0* field5_;   // 0x48
@@ -68,7 +63,7 @@ struct Message_140726AA0
     Msg_140724C10* field7_;   // 0x58
 
     inline Msg_1407130C0* mutable_field1() { return static_cast<Msg_1407130C0*>(sub_0000000140718AE0(this)); }
-    inline Msg_140726200* mutable_field2() { return static_cast<Msg_140726200*>(sub_0000000140078720(this)); }
+    inline Object_1407260B0* mutable_field2() { return static_cast<Object_1407260B0*>(sub_0000000140078720(this)); }
     inline Msg_140724790* add_field3() { return static_cast<Msg_140724790*>(sub_0000000140725700(&field3_)); }
     inline Msg_1407248B0* mutable_field4() { return static_cast<Msg_1407248B0*>(sub_0000000140721C60(this)); }
     inline Msg_1407249D0* mutable_field5() { return static_cast<Msg_1407249D0*>(sub_0000000140721D00(this)); }
