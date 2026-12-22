@@ -11,7 +11,8 @@ struct Array_00000001407FD010
     }
 };
 
-void sub_00000001407EE620(void* pData, int nFirst, unsigned int nCount);   // 0x00000001407EE620
+struct Slot_1407EE620;
+void sub_00000001407EE620(Slot_1407EE620* pData, int nFirst, int nCount);   // 0x00000001407EE620
 void sub_00000001407ECC80(Array_00000001407FD010* pArray);   // 0x00000001407ECC80
 // iblis: differs the verified callers 0x1407FD010 and 0x1415BA540 pass the same array type to it
 
@@ -29,7 +30,7 @@ struct OwnedArray_140F5CDC0
         if (Data())
         {
             unsigned int nCount = tArray.nHeader & 0x7FFFFFFF;
-            sub_00000001407EE620(Data(), 0, nCount);
+            sub_00000001407EE620((Slot_1407EE620*)Data(), 0, nCount);
         }
         sub_00000001407ECC80(&tArray);
     }

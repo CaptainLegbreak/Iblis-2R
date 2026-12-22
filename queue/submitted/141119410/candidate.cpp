@@ -21,18 +21,18 @@ struct DefaultAllocator
     const void* pVtbl;                      // 0x00
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct ProtoString_1413B9650;
@@ -103,8 +103,8 @@ struct Message_00000001411D5680
     void Destroy() { (*(void (***)(Message_00000001411D5680*, unsigned int))this)[0](this, 0); }
 };
 
-struct sub_000000014098D230_Object;
-void sub_00000001400F9220(sub_000000014098D230_Object* pObject, unsigned long long nValue);   // 0x00000001400F9220
+struct U64HashTable_1400F9220;
+void sub_00000001400F9220(U64HashTable_1400F9220* pObject, unsigned long long nValue);   // 0x00000001400F9220
 
 struct Node_0000000141119410
 {
@@ -144,7 +144,7 @@ struct Map_0000000141119410
     __forceinline Message_00000001411D5680*& operator[](unsigned long long nKey)
     {
         if (!ppBuckets)
-            sub_00000001400F9220((sub_000000014098D230_Object*)this, nBuckets);
+            sub_00000001400F9220((U64HashTable_1400F9220*)this, nBuckets);
         Node_0000000141119410** ppBucket = &ppBuckets[HashKey(nKey) & (nBuckets - 1)];
         Node_0000000141119410* pNode = *FindLink(ppBucket, nKey);
         if (!pNode)
@@ -159,7 +159,7 @@ struct Map_0000000141119410
             *ppBucket = pNode;
             ++nSize;
             if ((float)nSize / (float)nBuckets > fMaxLoadFactor)
-                sub_00000001400F9220((sub_000000014098D230_Object*)this, nBuckets * 2);
+                sub_00000001400F9220((U64HashTable_1400F9220*)this, nBuckets * 2);
         }
         return pNode->pMessage;
     }

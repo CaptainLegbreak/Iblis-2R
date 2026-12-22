@@ -12,7 +12,7 @@ struct Shared_140F548E0
     volatile long nRefs;                    // 0x08
 };
 
-struct Slot_140F548E0
+struct Slot_140F54A60
 {
     char unk0x00[8];
     char unk0x08[0x10];
@@ -32,7 +32,7 @@ __forceinline void Release_140F548E0(Shared_140F548E0* pShared)
     }
 }
 
-void sub_0000000140F54A60(Slot_140F548E0* pSlots, void* pUnused, int nCount);   // 0x0000000140F54A60
+void sub_0000000140F54A60(Slot_140F54A60* pSlots, void* pUnused, int nCount);   // 0x0000000140F54A60
 
 inline void Free_140F548E0(void* pMemory)
 {
@@ -50,7 +50,7 @@ struct Owner_140F548E0
     char unk0x18[8];
     void* pSecond;                          // 0x20
     char unk0x28[8];
-    Slot_140F548E0* pSlots;                 // 0x30
+    Slot_140F54A60* pSlots;                 // 0x30
     int nSlots;                             // 0x38
 };
 
