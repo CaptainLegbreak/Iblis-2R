@@ -349,6 +349,7 @@ struct Args14092B780;
 struct Args_0170F0;
 struct Args_1402CDF30;
 struct Args_1404AA380;
+struct Args_1407CF1B0;
 struct Args_140D59B90;
 struct Args_140FD36D0;
 struct Args_140FD3810;
@@ -1105,6 +1106,7 @@ struct Box_1406B4EB0;
 struct Box_140766990;
 struct Box_140D4F390;
 struct Box_140D56720;
+struct Box_140E1C4A0;
 struct Box_140F141E0;
 struct Box_1410D3C90;
 struct Boxes_140766990;
@@ -1385,6 +1387,7 @@ struct CRITICAL_SECTION_14081DC00;
 struct CRITICAL_SECTION_14081DCB0;
 struct CRITICAL_SECTION_14081F400;
 struct CRITICAL_SECTION_140822BE0;
+struct CVar_1407CF1B0;
 struct CacheEntry_140B60720;
 struct CacheVtbl_140A43480;
 struct Cache_140A43480;
@@ -2073,6 +2076,7 @@ struct Class_1405478F0;
 struct Class_140547AA0;
 struct Class_140547BE0;
 struct Class_140547D90;
+struct Class_140581030;
 struct Class_1405813D0;
 struct Class_140581510;
 struct Class_1405816C0;
@@ -2130,6 +2134,7 @@ struct Class_140586DA0;
 struct Class_140586EE0;
 struct Class_140587090;
 struct Class_1405871D0;
+struct Class_140587E50;
 struct Class_1405881F0;
 struct Class_140588340;
 struct Class_140588C80;
@@ -2139,8 +2144,11 @@ struct Class_140589120;
 struct Class_140589260;
 struct Class_140589410;
 struct Class_140589550;
+struct Class_1405EC910;
 struct Class_1405ECE30;
+struct Class_1405ED030;
 struct Class_1405ED1D0;
+struct Class_1405ED3D0;
 struct Class_1405ED570;
 struct Class_14062B5A0;
 struct Class_14062B6E0;
@@ -2306,6 +2314,7 @@ struct Class_1406ED540;
 struct Class_1406ED6F0;
 struct Class_1406ED830;
 struct Class_1406ED9E0;
+struct Class_1406EDB20;
 struct Class_1406EDCC0;
 struct Class_1406EDE00;
 struct Class_1406EDFB0;
@@ -2318,10 +2327,12 @@ struct Class_1406F14C0;
 struct Class_1406F1600;
 struct Class_1406F1990;
 struct Class_1406F1D20;
+struct Class_1406F1F20;
 struct Class_1406F20C0;
 struct Class_1406F22C0;
 struct Class_1406F25B0;
 struct Class_1406F26F0;
+struct Class_1406F28F0;
 struct Class_1406F2C80;
 struct Class_1406F2DD0;
 struct Class_1406F2F80;
@@ -2331,10 +2342,12 @@ struct Class_1406F3B60;
 struct Class_1406F3CA0;
 struct Class_1406F47A0;
 struct Class_1406F4950;
+struct Class_1406F4A90;
 struct Class_14082D860;
 struct Class_14082D9A0;
 struct Class_14082DB50;
 struct Class_14082DC90;
+struct Class_14082E1F0;
 struct Class_14082E390;
 struct Class_14082E590;
 struct Class_14082E6D0;
@@ -2347,11 +2360,15 @@ struct Class_14082EFA0;
 struct Class_14082F150;
 struct Class_14082F290;
 struct Class_14082F930;
+struct Class_14082FAE0;
 struct Class_14082FC80;
+struct Class_14082FFE0;
 struct Class_140830180;
 struct Class_140830380;
 struct Class_1408304C0;
+struct Class_140831280;
 struct Class_140831420;
+struct Class_140831620;
 struct Class_1408317C0;
 struct Class_1408319C0;
 struct Class_140831B10;
@@ -2365,9 +2382,11 @@ struct Class_140832BB0;
 struct Class_14088CF50;
 struct Class_14088D250;
 struct Class_14088D3A0;
+struct Class_14088D550;
 struct Class_14088D6F0;
 struct Class_14088D8F0;
 struct Class_14088DA30;
+struct Class_14088DBE0;
 struct Class_14088DD80;
 struct Class_14088DF80;
 struct Class_14088E0C0;
@@ -2385,8 +2404,11 @@ struct Class_14088FE20;
 struct Class_14088FF60;
 struct Class_140890110;
 struct Class_140890250;
+struct Class_140890A80;
 struct Class_140890C20;
+struct Class_140890E20;
 struct Class_140890FC0;
+struct Class_1408911C0;
 struct Class_140891360;
 struct Class_140891560;
 struct Class_1408916A0;
@@ -2414,9 +2436,13 @@ struct Class_1408935B0;
 struct Class_1408936F0;
 struct Class_1408938A0;
 struct Class_1408939E0;
+struct Class_140893FC0;
 struct Class_140894160;
+struct Class_140894360;
 struct Class_140894500;
+struct Class_140894700;
 struct Class_1408948A0;
+struct Class_140894AA0;
 struct Class_140894E40;
 struct Class_140894F80;
 struct Class_140895130;
@@ -2425,7 +2451,9 @@ struct Class_140895420;
 struct Class_140895560;
 struct Class_140895710;
 struct Class_140895850;
+struct Class_140895E90;
 struct Class_140896030;
+struct Class_140896230;
 struct Class_1408965D0;
 struct Class_140896710;
 struct Class_1408968C0;
@@ -2440,6 +2468,7 @@ struct Class_140897480;
 struct Class_1408975C0;
 struct Class_140897770;
 struct Class_1408978B0;
+struct Class_140897E50;
 struct Class_140897FF0;
 struct Class_1408981F0;
 struct Class_140898330;
@@ -2456,9 +2485,13 @@ struct Class_140899800;
 struct Class_1408999B0;
 struct Class_140899B00;
 struct Class_14089AA10;
+struct Class_14089AB50;
 struct Class_14089ACF0;
+struct Class_14089AE30;
 struct Class_14089AFD0;
+struct Class_14089B110;
 struct Class_14089B2B0;
+struct Class_14089B3F0;
 struct Class_14089B590;
 struct Class_14089B6D0;
 struct Class_14089B870;
@@ -2586,6 +2619,7 @@ struct Class_1408A8400;
 struct Class_1408A8540;
 struct Class_1408A86F0;
 struct Class_1408A8830;
+struct Class_1408A89E0;
 struct Class_1408A8B80;
 struct Class_1408A8D80;
 struct Class_1408A8EC0;
@@ -2639,6 +2673,7 @@ struct Class_1408ADED0;
 struct Class_1408AE010;
 struct Class_1408AE1C0;
 struct Class_1408AE300;
+struct Class_1408E87F0;
 struct Class_1408E8990;
 struct Class_1408E8D30;
 struct Class_1408E90D0;
@@ -2721,6 +2756,7 @@ struct Class_1408F1030;
 struct Class_1408F13E0;
 struct Class_1408F1590;
 struct Class_1408F16D0;
+struct Class_1408F1880;
 struct Class_1408F1A20;
 struct Class_1408F1C20;
 struct Class_1408F1D60;
@@ -2736,6 +2772,7 @@ struct Class_1408F2C20;
 struct Class_1408F2DD0;
 struct Class_1408F2F10;
 struct Class_1408F30C0;
+struct Class_1408F3200;
 struct Class_1408F33A0;
 struct Class_1408F34E0;
 struct Class_1408F3680;
@@ -2860,6 +2897,7 @@ struct Connection_140822BE0;
 struct Connection_140B88000;
 struct Connection_140B8F1A0;
 struct Connection_141340650;
+struct Connection_14137FBB0;
 struct ConstIterator_140518380;
 struct Container;
 struct Container_0000000140B2D210;
@@ -5491,6 +5529,7 @@ struct Holder_14064AD60;
 struct Holder_140680AD0;
 struct Holder_1406D5320;
 struct Holder_1406D6BE0;
+struct Holder_1407D64A0;
 struct Holder_1407E7240;
 struct Holder_14082DFB0;
 struct Holder_14084B4A0;
@@ -6122,6 +6161,7 @@ struct Iterator_0000000140B11140;
 struct Iterator_14013FFA0;
 struct Iterator_140518110;
 struct Iterator_140539170;
+struct Iterator_1407D64A0;
 struct Iterator_1409B27B0;
 struct Iterator_1409B7940;
 struct Iterator_1409C0F80;
@@ -6579,6 +6619,7 @@ struct Map_1406A8820;
 struct Map_1406A8900;
 struct Map_1406ABC20;
 struct Map_1406D4E10;
+struct Map_1407D64A0;
 struct Map_1407D7EF0;
 struct Map_1408518C0;
 struct Map_140851CD0;
@@ -7935,6 +7976,7 @@ struct Message_141526D50;
 struct Message_141528270;
 struct Message_141528CA0;
 struct Message_14152B170;
+struct Message_14152C520;
 struct Message_14152C800;
 struct Message_14152CB10;
 struct Message_14152CE30;
@@ -7988,6 +8030,7 @@ struct MetaHandle_1405478F0;
 struct MetaHandle_140547AA0;
 struct MetaHandle_140547BE0;
 struct MetaHandle_140547D90;
+struct MetaHandle_140581030;
 struct MetaHandle_1405813D0;
 struct MetaHandle_140581510;
 struct MetaHandle_1405816C0;
@@ -8045,6 +8088,7 @@ struct MetaHandle_140586DA0;
 struct MetaHandle_140586EE0;
 struct MetaHandle_140587090;
 struct MetaHandle_1405871D0;
+struct MetaHandle_140587E50;
 struct MetaHandle_1405881F0;
 struct MetaHandle_140588340;
 struct MetaHandle_140588C80;
@@ -8054,8 +8098,11 @@ struct MetaHandle_140589120;
 struct MetaHandle_140589260;
 struct MetaHandle_140589410;
 struct MetaHandle_140589550;
+struct MetaHandle_1405EC910;
 struct MetaHandle_1405ECE30;
+struct MetaHandle_1405ED030;
 struct MetaHandle_1405ED1D0;
+struct MetaHandle_1405ED3D0;
 struct MetaHandle_1405ED570;
 struct MetaHandle_14062B5A0;
 struct MetaHandle_14062B6E0;
@@ -8221,6 +8268,7 @@ struct MetaHandle_1406ED540;
 struct MetaHandle_1406ED6F0;
 struct MetaHandle_1406ED830;
 struct MetaHandle_1406ED9E0;
+struct MetaHandle_1406EDB20;
 struct MetaHandle_1406EDCC0;
 struct MetaHandle_1406EDE00;
 struct MetaHandle_1406EDFB0;
@@ -8233,10 +8281,12 @@ struct MetaHandle_1406F14C0;
 struct MetaHandle_1406F1600;
 struct MetaHandle_1406F1990;
 struct MetaHandle_1406F1D20;
+struct MetaHandle_1406F1F20;
 struct MetaHandle_1406F20C0;
 struct MetaHandle_1406F22C0;
 struct MetaHandle_1406F25B0;
 struct MetaHandle_1406F26F0;
+struct MetaHandle_1406F28F0;
 struct MetaHandle_1406F2C80;
 struct MetaHandle_1406F2DD0;
 struct MetaHandle_1406F2F80;
@@ -8246,10 +8296,12 @@ struct MetaHandle_1406F3B60;
 struct MetaHandle_1406F3CA0;
 struct MetaHandle_1406F47A0;
 struct MetaHandle_1406F4950;
+struct MetaHandle_1406F4A90;
 struct MetaHandle_14082D860;
 struct MetaHandle_14082D9A0;
 struct MetaHandle_14082DB50;
 struct MetaHandle_14082DC90;
+struct MetaHandle_14082E1F0;
 struct MetaHandle_14082E390;
 struct MetaHandle_14082E590;
 struct MetaHandle_14082E6D0;
@@ -8262,11 +8314,15 @@ struct MetaHandle_14082EFA0;
 struct MetaHandle_14082F150;
 struct MetaHandle_14082F290;
 struct MetaHandle_14082F930;
+struct MetaHandle_14082FAE0;
 struct MetaHandle_14082FC80;
+struct MetaHandle_14082FFE0;
 struct MetaHandle_140830180;
 struct MetaHandle_140830380;
 struct MetaHandle_1408304C0;
+struct MetaHandle_140831280;
 struct MetaHandle_140831420;
+struct MetaHandle_140831620;
 struct MetaHandle_1408317C0;
 struct MetaHandle_1408319C0;
 struct MetaHandle_140831B10;
@@ -8280,9 +8336,11 @@ struct MetaHandle_140832BB0;
 struct MetaHandle_14088CF50;
 struct MetaHandle_14088D250;
 struct MetaHandle_14088D3A0;
+struct MetaHandle_14088D550;
 struct MetaHandle_14088D6F0;
 struct MetaHandle_14088D8F0;
 struct MetaHandle_14088DA30;
+struct MetaHandle_14088DBE0;
 struct MetaHandle_14088DD80;
 struct MetaHandle_14088DF80;
 struct MetaHandle_14088E0C0;
@@ -8300,8 +8358,11 @@ struct MetaHandle_14088FE20;
 struct MetaHandle_14088FF60;
 struct MetaHandle_140890110;
 struct MetaHandle_140890250;
+struct MetaHandle_140890A80;
 struct MetaHandle_140890C20;
+struct MetaHandle_140890E20;
 struct MetaHandle_140890FC0;
+struct MetaHandle_1408911C0;
 struct MetaHandle_140891360;
 struct MetaHandle_140891560;
 struct MetaHandle_1408916A0;
@@ -8329,9 +8390,13 @@ struct MetaHandle_1408935B0;
 struct MetaHandle_1408936F0;
 struct MetaHandle_1408938A0;
 struct MetaHandle_1408939E0;
+struct MetaHandle_140893FC0;
 struct MetaHandle_140894160;
+struct MetaHandle_140894360;
 struct MetaHandle_140894500;
+struct MetaHandle_140894700;
 struct MetaHandle_1408948A0;
+struct MetaHandle_140894AA0;
 struct MetaHandle_140894E40;
 struct MetaHandle_140894F80;
 struct MetaHandle_140895130;
@@ -8340,7 +8405,9 @@ struct MetaHandle_140895420;
 struct MetaHandle_140895560;
 struct MetaHandle_140895710;
 struct MetaHandle_140895850;
+struct MetaHandle_140895E90;
 struct MetaHandle_140896030;
+struct MetaHandle_140896230;
 struct MetaHandle_1408965D0;
 struct MetaHandle_140896710;
 struct MetaHandle_1408968C0;
@@ -8355,6 +8422,7 @@ struct MetaHandle_140897480;
 struct MetaHandle_1408975C0;
 struct MetaHandle_140897770;
 struct MetaHandle_1408978B0;
+struct MetaHandle_140897E50;
 struct MetaHandle_140897FF0;
 struct MetaHandle_1408981F0;
 struct MetaHandle_140898330;
@@ -8371,9 +8439,13 @@ struct MetaHandle_140899800;
 struct MetaHandle_1408999B0;
 struct MetaHandle_140899B00;
 struct MetaHandle_14089AA10;
+struct MetaHandle_14089AB50;
 struct MetaHandle_14089ACF0;
+struct MetaHandle_14089AE30;
 struct MetaHandle_14089AFD0;
+struct MetaHandle_14089B110;
 struct MetaHandle_14089B2B0;
+struct MetaHandle_14089B3F0;
 struct MetaHandle_14089B590;
 struct MetaHandle_14089B6D0;
 struct MetaHandle_14089B870;
@@ -8501,6 +8573,7 @@ struct MetaHandle_1408A8400;
 struct MetaHandle_1408A8540;
 struct MetaHandle_1408A86F0;
 struct MetaHandle_1408A8830;
+struct MetaHandle_1408A89E0;
 struct MetaHandle_1408A8B80;
 struct MetaHandle_1408A8D80;
 struct MetaHandle_1408A8EC0;
@@ -8554,6 +8627,7 @@ struct MetaHandle_1408ADED0;
 struct MetaHandle_1408AE010;
 struct MetaHandle_1408AE1C0;
 struct MetaHandle_1408AE300;
+struct MetaHandle_1408E87F0;
 struct MetaHandle_1408E8990;
 struct MetaHandle_1408E8D30;
 struct MetaHandle_1408E90D0;
@@ -8636,6 +8710,7 @@ struct MetaHandle_1408F1030;
 struct MetaHandle_1408F13E0;
 struct MetaHandle_1408F1590;
 struct MetaHandle_1408F16D0;
+struct MetaHandle_1408F1880;
 struct MetaHandle_1408F1A20;
 struct MetaHandle_1408F1C20;
 struct MetaHandle_1408F1D60;
@@ -8651,6 +8726,7 @@ struct MetaHandle_1408F2C20;
 struct MetaHandle_1408F2DD0;
 struct MetaHandle_1408F2F10;
 struct MetaHandle_1408F30C0;
+struct MetaHandle_1408F3200;
 struct MetaHandle_1408F33A0;
 struct MetaHandle_1408F34E0;
 struct MetaHandle_1408F3680;
@@ -8951,6 +9027,7 @@ struct Node_1407BB5A0;
 struct Node_1407BBEB0;
 struct Node_1407C35C0;
 struct Node_1407D3200;
+struct Node_1407D64A0;
 struct Node_1407D6A40;
 struct Node_1407D7C40;
 struct Node_1407D7CE0;
@@ -12779,6 +12856,7 @@ struct Session_140C7B740;
 struct Session_14138CFE0;
 struct SetIterator_0000000140EE9210;
 struct SetIterator_0000000140EF7EF0;
+struct SetIterator_0000000140EF8030;
 struct SetIterator_0000000140EF8640;
 struct SetIterator_0000000140EF8AF0;
 struct SetIterator_0000000140EF8ED0;
@@ -15424,6 +15502,12 @@ struct Value1407FFFA0;
 struct Value16;
 struct Value16_1401F2220;
 struct Value16_1406EB6F0;
+struct Value16_1406EDB20;
+struct Value16_14089AB50;
+struct Value16_14089AE30;
+struct Value16_14089B110;
+struct Value16_14089B3F0;
+struct Value16_1408F3200;
 struct ValueList_1400EBDF0;
 struct ValueNode_1404C3B50;
 struct ValueSpan_1410EE5F0;
@@ -15637,6 +15721,7 @@ struct Vector3_140854F20;
 struct Vector3_140932EE0;
 struct Vector3_1409BADD0;
 struct Vector3_140E13B60;
+struct Vector3_140E1C4A0;
 struct Vector3_140EDB450;
 struct Vector3_140EFEFE0;
 struct Vector3_140F6BF30;
@@ -18110,7 +18195,6 @@ typedef int (*curl_closesocket_callback)(void* clientp, curl_socket_t item);
 typedef long long curl_off_t;
 typedef void (*free_func)(voidpf opaque, voidpf address);
 typedef size_t (*hash_function)(void* key, size_t key_length, size_t slots_num);
-typedef long long int64;
 typedef int pcre_int32;
 typedef unsigned char pcre_uchar;
 typedef unsigned char pcre_uint8;
@@ -18323,9 +18407,7 @@ typedef void (*sub_00000001410FB9D0Fn)(void* pContext, void* pArg1, void* pArg2,
 typedef void (*sub_0000000141102670Fn)(void* pContext, void* pData);
 typedef void (*sub_0000000141103400Fn)(void* pContext, void* pArg1, void* pArg2, void* pState, void* pData);
 typedef unsigned short uint16_t;
-typedef unsigned int uint32;
 typedef unsigned int uint32_t;
-typedef unsigned long long uint64;
 typedef unsigned long long uint64_t;
 typedef unsigned char uint8;
 
@@ -19215,6 +19297,12 @@ struct Args_1404AA380
     Target_1404AA380* pTarget;                       // +0x00  0x00000001404AA380
     char _unk0x08[0x20];
     Source_1404AA380* pSource;                       // +0x28  0x00000001404AA380
+};
+
+struct Args_1407CF1B0
+{
+    const String_140035890* pData;                   // +0x00  0x00000001407CF1B0
+    unsigned long long nCount;                       // +0x08  0x00000001407CF1B0
 };
 
 struct Args_140D59B90
@@ -25213,6 +25301,18 @@ struct Box_140D56720
     char _unk0x00[0x20];                           // size only, from 0x000000014087DE20
 };
 
+struct Vector3_140E1C4A0
+{
+    float a[3];                                      // +0x00  0x0000000140E1C4A0
+};
+
+struct Box_140E1C4A0
+{
+    char _unk0x00[0x4];
+    Vector3_140E1C4A0 tMin;                          // +0x04  0x0000000140E1C4A0
+    Vector3_140E1C4A0 tMax;                          // +0x10  0x0000000140E1C4A0
+};
+
 struct Box_140F141E0
 {
     float afMin[3];                                  // +0x00  0x0000000140F141E0
@@ -27313,6 +27413,18 @@ struct CRITICAL_SECTION_14081F400
 struct CRITICAL_SECTION_140822BE0
 {
     char _unk0x00[0x28];                           // size only, from 0x0000000140822BE0
+};
+
+struct CVar_1407CF1B0
+{
+    const char* szName;                              // +0x00  0x00000001407CF1B0
+    char _unk0x08[0x74];
+    int nRevision;                                   // +0x7C  0x00000001407CF1B0
+    char _unk0x80[0x8];
+    char* szValue;                                   // +0x88  0x00000001407CF1B0
+    char _unk0x90[0x20];
+    float fValue;                                    // +0xB0  0x00000001407CF1B0
+    int nValue;                                      // +0xB4  0x00000001407CF1B0
 };
 
 struct CacheEntry_140B60720
@@ -32209,6 +32321,11 @@ struct Class_140547D90
     String_140088E90 tMember;                        // +0x30  0x0000000140547D90
 };
 
+struct Class_140581030
+{
+    String_140088E90 tMember;                        // +0x00  0x0000000140581030
+};
+
 struct Class_1405813D0
 {
     char _unk0x00[0x68];
@@ -32561,6 +32678,11 @@ struct Class_1405871D0
     float tMember;                                   // +0x58  0x00000001405871D0
 };
 
+struct Class_140587E50
+{
+    String_140088E90 tMember;                        // +0x00  0x0000000140587E50
+};
+
 struct Class_1405881F0
 {
     char _unk0x00[0x5C];
@@ -32619,6 +32741,11 @@ struct Class_140589550
     float tMember;                                   // +0x0C  0x0000000140589550
 };
 
+struct Class_1405EC910
+{
+    String_140088E90 tMember;                        // +0x00  0x00000001405EC910
+};
+
 struct FixedString_1405ECE30
 {
     char _unk0x00[0x48];                           // size only, from 0x00000001405ECE30
@@ -32630,6 +32757,12 @@ struct Class_1405ECE30
     FixedString_1405ECE30 tMember;                   // +0x48  0x00000001405ECE30
 };
 
+struct Class_1405ED030
+{
+    char _unk0x00[0x90];
+    String_140088E90 tMember;                        // +0x90  0x00000001405ED030
+};
+
 struct FixedString_1405ED1D0
 {
     char _unk0x00[0x48];                           // size only, from 0x00000001405ED1D0
@@ -32639,6 +32772,12 @@ struct Class_1405ED1D0
 {
     char _unk0x00[0x90];
     FixedString_1405ED1D0 tMember;                   // +0x90  0x00000001405ED1D0
+};
+
+struct Class_1405ED3D0
+{
+    char _unk0x00[0xD8];
+    String_140088E90 tMember;                        // +0xD8  0x00000001405ED3D0
 };
 
 struct FixedString_1405ED570
@@ -33679,6 +33818,17 @@ struct Class_1406ED9E0
     Value16 tMember;                                 // +0x24  0x00000001406ED9E0
 };
 
+struct Value16_1406EDB20
+{
+    char _unk0x00[0x10];                           // size only, from 0x00000001406EDB20
+};
+
+struct Class_1406EDB20
+{
+    char _unk0x00[0x24];
+    Value16_1406EDB20 tMember;                       // +0x24  0x00000001406EDB20
+};
+
 struct Class_1406EDCC0
 {
     char _unk0x00[0x21];
@@ -33771,6 +33921,12 @@ struct Class_1406F1D20
     FixedString_1406F1D20 tMember;                   // +0x70  0x00000001406F1D20
 };
 
+struct Class_1406F1F20
+{
+    char _unk0x00[0xB8];
+    String_140088E90 tMember;                        // +0xB8  0x00000001406F1F20
+};
+
 struct FixedString_1406F20C0
 {
     char _unk0x00[0x48];                           // size only, from 0x00000001406F20C0
@@ -33798,6 +33954,11 @@ struct Class_1406F26F0
 {
     char _unk0x00[0x108];
     bool tMember;                                    // +0x108  0x00000001406F26F0
+};
+
+struct Class_1406F28F0
+{
+    String_140088E90 tMember;                        // +0x00  0x00000001406F28F0
 };
 
 struct Class_1406F2C80
@@ -33862,6 +34023,12 @@ struct Class_1406F4950
     long long tMember;                               // +0x04  0x00000001406F4950
 };
 
+struct Class_1406F4A90
+{
+    char _unk0x00[0x4];
+    void* tMember;                                   // +0x04  0x00000001406F4A90
+};
+
 struct Class_14082D860
 {
     unsigned char tMember;                           // +0x00  0x000000014082D860
@@ -33882,6 +34049,11 @@ struct Class_14082DC90
 {
     char _unk0x00[0x1];
     bool tMember;                                    // +0x01  0x000000014082DC90
+};
+
+struct Class_14082E1F0
+{
+    String_140088E90 tMember;                        // +0x00  0x000000014082E1F0
 };
 
 struct FixedString_14082E390
@@ -33959,6 +34131,12 @@ struct Class_14082F930
     int tMember;                                     // +0x00  0x000000014082F930
 };
 
+struct Class_14082FAE0
+{
+    char _unk0x00[0x8];
+    String_140088E90 tMember;                        // +0x08  0x000000014082FAE0
+};
+
 struct FixedString_14082FC80
 {
     char _unk0x00[0xB8];                           // size only, from 0x000000014082FC80
@@ -33968,6 +34146,11 @@ struct Class_14082FC80
 {
     char _unk0x00[0x8];
     FixedString_14082FC80 tMember;                   // +0x08  0x000000014082FC80
+};
+
+struct Class_14082FFE0
+{
+    String_140088E90 tMember;                        // +0x00  0x000000014082FFE0
 };
 
 struct FixedString_140830180
@@ -33992,6 +34175,11 @@ struct Class_1408304C0
     bool tMember;                                    // +0xBC  0x00000001408304C0
 };
 
+struct Class_140831280
+{
+    String_140088E90 tMember;                        // +0x00  0x0000000140831280
+};
+
 struct FixedString_140831420
 {
     char _unk0x00[0xB8];                           // size only, from 0x0000000140831420
@@ -34000,6 +34188,12 @@ struct FixedString_140831420
 struct Class_140831420
 {
     FixedString_140831420 tMember;                   // +0x00  0x0000000140831420
+};
+
+struct Class_140831620
+{
+    char _unk0x00[0xB8];
+    String_140088E90 tMember;                        // +0xB8  0x0000000140831620
 };
 
 struct FixedString_1408317C0
@@ -34094,6 +34288,12 @@ struct Class_14088D3A0
     Value12_14088D3A0 tMember;                       // +0x0C  0x000000014088D3A0
 };
 
+struct Class_14088D550
+{
+    char _unk0x00[0x18];
+    String_140088E90 tMember;                        // +0x18  0x000000014088D550
+};
+
 struct FixedString_14088D6F0
 {
     char _unk0x00[0xB8];                           // size only, from 0x000000014088D6F0
@@ -34115,6 +34315,12 @@ struct Class_14088DA30
 {
     char _unk0x00[0xD0];
     int tMember;                                     // +0xD0  0x000000014088DA30
+};
+
+struct Class_14088DBE0
+{
+    char _unk0x00[0xE8];
+    String_140088E90 tMember;                        // +0xE8  0x000000014088DBE0
 };
 
 struct FixedString_14088DD80
@@ -34222,6 +34428,11 @@ struct Class_140890250
     bool tMember;                                    // +0x09  0x0000000140890250
 };
 
+struct Class_140890A80
+{
+    String_140088E90 tMember;                        // +0x00  0x0000000140890A80
+};
+
 struct FixedString_140890C20
 {
     char _unk0x00[0xB8];                           // size only, from 0x0000000140890C20
@@ -34230,6 +34441,12 @@ struct FixedString_140890C20
 struct Class_140890C20
 {
     FixedString_140890C20 tMember;                   // +0x00  0x0000000140890C20
+};
+
+struct Class_140890E20
+{
+    char _unk0x00[0xB8];
+    String_140088E90 tMember;                        // +0xB8  0x0000000140890E20
 };
 
 struct FixedString_140890FC0
@@ -34241,6 +34458,12 @@ struct Class_140890FC0
 {
     char _unk0x00[0xB8];
     FixedString_140890FC0 tMember;                   // +0xB8  0x0000000140890FC0
+};
+
+struct Class_1408911C0
+{
+    char _unk0x00[0x170];
+    String_140088E90 tMember;                        // +0x170  0x00000001408911C0
 };
 
 struct FixedString_140891360
@@ -34410,6 +34633,11 @@ struct Class_1408939E0
     int tMember;                                     // +0x244  0x00000001408939E0
 };
 
+struct Class_140893FC0
+{
+    String_140088E90 tMember;                        // +0x00  0x0000000140893FC0
+};
+
 struct FixedString_140894160
 {
     char _unk0x00[0xB8];                           // size only, from 0x0000000140894160
@@ -34418,6 +34646,12 @@ struct FixedString_140894160
 struct Class_140894160
 {
     FixedString_140894160 tMember;                   // +0x00  0x0000000140894160
+};
+
+struct Class_140894360
+{
+    char _unk0x00[0xB8];
+    String_140088E90 tMember;                        // +0xB8  0x0000000140894360
 };
 
 struct FixedString_140894500
@@ -34431,6 +34665,12 @@ struct Class_140894500
     FixedString_140894500 tMember;                   // +0xB8  0x0000000140894500
 };
 
+struct Class_140894700
+{
+    char _unk0x00[0x170];
+    String_140088E90 tMember;                        // +0x170  0x0000000140894700
+};
+
 struct FixedString_1408948A0
 {
     char _unk0x00[0xB8];                           // size only, from 0x00000001408948A0
@@ -34440,6 +34680,12 @@ struct Class_1408948A0
 {
     char _unk0x00[0x170];
     FixedString_1408948A0 tMember;                   // +0x170  0x00000001408948A0
+};
+
+struct Class_140894AA0
+{
+    char _unk0x00[0x228];
+    String_140088E90 tMember;                        // +0x228  0x0000000140894AA0
 };
 
 struct Class_140894E40
@@ -34490,6 +34736,11 @@ struct Class_140895850
     float tMember;                                   // +0x2CC  0x0000000140895850
 };
 
+struct Class_140895E90
+{
+    String_140088E90 tMember;                        // +0x00  0x0000000140895E90
+};
+
 struct FixedString_140896030
 {
     char _unk0x00[0xB8];                           // size only, from 0x0000000140896030
@@ -34498,6 +34749,12 @@ struct FixedString_140896030
 struct Class_140896030
 {
     FixedString_140896030 tMember;                   // +0x00  0x0000000140896030
+};
+
+struct Class_140896230
+{
+    char _unk0x00[0xB8];
+    String_140088E90 tMember;                        // +0xB8  0x0000000140896230
 };
 
 struct Class_1408965D0
@@ -34582,6 +34839,11 @@ struct Class_1408978B0
 {
     char _unk0x00[0x168];
     int tMember;                                     // +0x168  0x00000001408978B0
+};
+
+struct Class_140897E50
+{
+    String_140088E90 tMember;                        // +0x00  0x0000000140897E50
 };
 
 struct FixedString_140897FF0
@@ -34684,10 +34946,31 @@ struct Class_14089AA10
     Value16 tMember;                                 // +0x00  0x000000014089AA10
 };
 
+struct Value16_14089AB50
+{
+    char _unk0x00[0x10];                           // size only, from 0x000000014089AB50
+};
+
+struct Class_14089AB50
+{
+    Value16_14089AB50 tMember;                       // +0x00  0x000000014089AB50
+};
+
 struct Class_14089ACF0
 {
     char _unk0x00[0x10];
     Value16 tMember;                                 // +0x10  0x000000014089ACF0
+};
+
+struct Value16_14089AE30
+{
+    char _unk0x00[0x10];                           // size only, from 0x000000014089AE30
+};
+
+struct Class_14089AE30
+{
+    char _unk0x00[0x10];
+    Value16_14089AE30 tMember;                       // +0x10  0x000000014089AE30
 };
 
 struct Class_14089AFD0
@@ -34696,10 +34979,32 @@ struct Class_14089AFD0
     Value16 tMember;                                 // +0x20  0x000000014089AFD0
 };
 
+struct Value16_14089B110
+{
+    char _unk0x00[0x10];                           // size only, from 0x000000014089B110
+};
+
+struct Class_14089B110
+{
+    char _unk0x00[0x20];
+    Value16_14089B110 tMember;                       // +0x20  0x000000014089B110
+};
+
 struct Class_14089B2B0
 {
     char _unk0x00[0x30];
     Value16 tMember;                                 // +0x30  0x000000014089B2B0
+};
+
+struct Value16_14089B3F0
+{
+    char _unk0x00[0x10];                           // size only, from 0x000000014089B3F0
+};
+
+struct Class_14089B3F0
+{
+    char _unk0x00[0x30];
+    Value16_14089B3F0 tMember;                       // +0x30  0x000000014089B3F0
 };
 
 struct Class_14089B590
@@ -35499,6 +35804,12 @@ struct Class_1408A8830
     float tMember;                                   // +0x10C  0x00000001408A8830
 };
 
+struct Class_1408A89E0
+{
+    char _unk0x00[0x110];
+    String_140088E90 tMember;                        // +0x110  0x00000001408A89E0
+};
+
 struct FixedString_1408A8B80
 {
     char _unk0x00[0xB8];                           // size only, from 0x00000001408A8B80
@@ -35828,6 +36139,11 @@ struct Class_1408AE300
 {
     char _unk0x00[0x8];
     int tMember;                                     // +0x08  0x00000001408AE300
+};
+
+struct Class_1408E87F0
+{
+    String_140088E90 tMember;                        // +0x00  0x00000001408E87F0
 };
 
 struct FixedString_1408E8990
@@ -36386,6 +36702,11 @@ struct Class_1408F16D0
     float tMember;                                   // +0x1924  0x00000001408F16D0
 };
 
+struct Class_1408F1880
+{
+    String_140088E90 tMember;                        // +0x00  0x00000001408F1880
+};
+
 struct FixedString_1408F1A20
 {
     char _unk0x00[0xB8];                           // size only, from 0x00000001408F1A20
@@ -36476,6 +36797,16 @@ struct Class_1408F2F10
 struct Class_1408F30C0
 {
     Value16 tMember;                                 // +0x00  0x00000001408F30C0
+};
+
+struct Value16_1408F3200
+{
+    char _unk0x00[0x10];                           // size only, from 0x00000001408F3200
+};
+
+struct Class_1408F3200
+{
+    Value16_1408F3200 tMember;                       // +0x00  0x00000001408F3200
 };
 
 struct Class_1408F33A0
@@ -37579,6 +37910,12 @@ struct Connection_141340650
     volatile long nRefs;                             // +0x08  0x0000000141340650
     char _unk0x0C[0x14];
     volatile int nState;                             // +0x20  0x0000000141340650
+};
+
+struct Connection_14137FBB0
+{
+    char _unk0x00[0x80];
+    String_140088E90 tError;                         // +0x80  0x000000014137FBB0
 };
 
 struct ConstIterator_140518380
@@ -54328,6 +54665,11 @@ struct Holder_1406D6BE0
     void* pMemory;                                   // +0x08  0x00000001406D6BE0
 };
 
+struct Holder_1407D64A0
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001407D64A0
+};
+
 struct Holder_1407E7240
 {
     const void* pVtbl;                               // +0x00  0x00000001407E7240
@@ -56965,6 +57307,12 @@ struct Iterator_140539170
     Node_140539170* pNode;                           // +0x00  0x0000000140539170
     Node_140539170** ppBucket;                       // +0x08  0x0000000140539170
     Node_140539170** ppEnd;                          // +0x10  0x0000000140539170
+};
+
+struct Iterator_1407D64A0
+{
+    Node_1407D64A0* pNode;                           // +0x00  0x00000001407D64A0
+    Node_1407D64A0** pBucket;                        // +0x08  0x00000001407D64A0
 };
 
 struct Iterator_1409B27B0
@@ -59756,6 +60104,12 @@ struct Map_1406D4E10
 {
     unsigned long long nBuckets;                     // +0x00  0x00000001406D4E10
     Node_1406D4E10** ppBuckets;                      // +0x08  0x00000001406D4E10
+};
+
+struct Map_1407D64A0
+{
+    unsigned long long nBuckets;                     // +0x00  0x00000001407D64A0
+    Node_1407D64A0** pBuckets;                       // +0x08  0x00000001407D64A0
 };
 
 struct Map_1407D7EF0
@@ -68105,7 +68459,7 @@ struct Message_1413B8870
     const void* pVtbl;                               // +0x00  0x00000001413B8870
     void* pMetadata;                                 // +0x08  0x00000001413B8870
     char _unk0x10[0x40];
-    ::google::protobuf::uint64 field4_;              // +0x50  0x00000001413B8870
+    unsigned __int64 field4_;                        // +0x50  0x00000001413B8870
 };
 
 struct Message_1413B95A0
@@ -68132,9 +68486,9 @@ struct Message_1413B96A0
     const void* pVtbl;                               // +0x00  0x00000001413B96A0
     void* pMetadata;                                 // +0x08  0x00000001413B96A0
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x00000001413B96A0
-    ::google::protobuf::uint64 field2_;              // +0x40  0x00000001413B96A0
-    ::google::protobuf::uint64 field3_;              // +0x48  0x00000001413B96A0
+    unsigned __int64 field1_;                        // +0x38  0x00000001413B96A0
+    unsigned __int64 field2_;                        // +0x40  0x00000001413B96A0
+    unsigned __int64 field3_;                        // +0x48  0x00000001413B96A0
 };
 
 struct Message_1413B9EA0
@@ -68159,7 +68513,7 @@ struct Message_1413B9F80
     const void* pVtbl;                               // +0x00  0x00000001413B9F80
     void* pMetadata;                                 // +0x08  0x00000001413B9F80
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x00000001413B9F80
+    unsigned __int64 field1_;                        // +0x38  0x00000001413B9F80
 };
 
 struct Message_1413BA1B0
@@ -68187,8 +68541,8 @@ struct Message_1413BA650
     const void* pVtbl;                               // +0x00  0x00000001413BA650
     void* pMetadata;                                 // +0x08  0x00000001413BA650
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x00000001413BA650
-    ::google::protobuf::uint32 field2_;              // +0x40  0x00000001413BA650
+    unsigned __int64 field1_;                        // +0x38  0x00000001413BA650
+    unsigned __int32 field2_;                        // +0x40  0x00000001413BA650
 };
 
 struct Message_1413BA880
@@ -68228,7 +68582,7 @@ struct Message_1413BB8B0
     const void* pVtbl;                               // +0x00  0x00000001413BB8B0
     void* pMetadata;                                 // +0x08  0x00000001413BB8B0
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x00000001413BB8B0
+    unsigned __int64 field1_;                        // +0x38  0x00000001413BB8B0
 };
 
 struct Message_1413BBA20
@@ -68252,7 +68606,7 @@ struct Message_1413BBE10
     const void* pVtbl;                               // +0x00  0x00000001413BBE10
     void* pMetadata;                                 // +0x08  0x00000001413BBE10
     char _unk0x10[0x40];
-    ::google::protobuf::uint64 field2_;              // +0x50  0x00000001413BBE10
+    unsigned __int64 field2_;                        // +0x50  0x00000001413BBE10
 };
 
 struct Message_1413BC8A0
@@ -68270,12 +68624,12 @@ struct Message_1413BD8D0
     const void* pVtbl;                               // +0x00  0x00000001413BD8D0
     void* pMetadata;                                 // +0x08  0x00000001413BD8D0
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x00000001413BD8D0
-    ::google::protobuf::uint32 field2_;              // +0x3C  0x00000001413BD8D0
-    ::google::protobuf::uint32 field3_;              // +0x40  0x00000001413BD8D0
-    ::google::protobuf::uint32 field4_;              // +0x44  0x00000001413BD8D0
-    ::google::protobuf::uint64 field6_;              // +0x48  0x00000001413BD8D0
-    ::google::protobuf::uint32 field5_;              // +0x50  0x00000001413BD8D0
+    unsigned __int32 field1_;                        // +0x38  0x00000001413BD8D0
+    unsigned __int32 field2_;                        // +0x3C  0x00000001413BD8D0
+    unsigned __int32 field3_;                        // +0x40  0x00000001413BD8D0
+    unsigned __int32 field4_;                        // +0x44  0x00000001413BD8D0
+    unsigned __int64 field6_;                        // +0x48  0x00000001413BD8D0
+    unsigned __int32 field5_;                        // +0x50  0x00000001413BD8D0
     bool field9_;                                    // +0x54  0x00000001413BD8D0
 };
 
@@ -68485,7 +68839,7 @@ struct Message_1413C5FF0
     const void* pVtbl;                               // +0x00  0x00000001413C5FF0
     void* pMetadata;                                 // +0x08  0x00000001413C5FF0
     char _unk0x10[0x40];
-    ::google::protobuf::uint32 field4_;              // +0x50  0x00000001413C5FF0
+    unsigned __int32 field4_;                        // +0x50  0x00000001413C5FF0
 };
 
 struct Message_1413C6350
@@ -68522,10 +68876,10 @@ struct Message_1413C7130
     const void* pVtbl;                               // +0x00  0x00000001413C7130
     void* pMetadata;                                 // +0x08  0x00000001413C7130
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x00000001413C7130
-    ::google::protobuf::uint64 field2_;              // +0x40  0x00000001413C7130
-    ::google::protobuf::uint64 field3_;              // +0x48  0x00000001413C7130
-    ::google::protobuf::uint64 field4_;              // +0x50  0x00000001413C7130
+    unsigned __int64 field1_;                        // +0x38  0x00000001413C7130
+    unsigned __int64 field2_;                        // +0x40  0x00000001413C7130
+    unsigned __int64 field3_;                        // +0x48  0x00000001413C7130
+    unsigned __int64 field4_;                        // +0x50  0x00000001413C7130
 };
 
 struct Message_1413C73C0
@@ -68550,13 +68904,13 @@ struct Message_1413C7A00
     const void* pVtbl;                               // +0x00  0x00000001413C7A00
     void* pMetadata;                                 // +0x08  0x00000001413C7A00
     char _unk0x10[0x30];
-    ::google::protobuf::uint32 field2_;              // +0x40  0x00000001413C7A00
-    ::google::protobuf::uint32 field3_;              // +0x44  0x00000001413C7A00
+    unsigned __int32 field2_;                        // +0x40  0x00000001413C7A00
+    unsigned __int32 field3_;                        // +0x44  0x00000001413C7A00
     char _unk0x48[0x8];
-    ::google::protobuf::uint32 field4_;              // +0x50  0x00000001413C7A00
-    ::google::protobuf::int32 field7_;               // +0x54  0x00000001413C7A00
+    unsigned __int32 field4_;                        // +0x50  0x00000001413C7A00
+    __int32 field7_;                                 // +0x54  0x00000001413C7A00
     char _unk0x58[0x8];
-    ::google::protobuf::int32 field8_;               // +0x60  0x00000001413C7A00
+    __int32 field8_;                                 // +0x60  0x00000001413C7A00
 };
 
 struct Message_1413C8E00
@@ -68564,10 +68918,10 @@ struct Message_1413C8E00
     const void* pVtbl;                               // +0x00  0x00000001413C8E00
     void* pMetadata;                                 // +0x08  0x00000001413C8E00
     char _unk0x10[0x40];
-    ::google::protobuf::uint32 field3_;              // +0x50  0x00000001413C8E00
-    ::google::protobuf::uint32 field6_;              // +0x54  0x00000001413C8E00
+    unsigned __int32 field3_;                        // +0x50  0x00000001413C8E00
+    unsigned __int32 field6_;                        // +0x54  0x00000001413C8E00
     char _unk0x58[0x8];
-    ::google::protobuf::uint32 field7_;              // +0x60  0x00000001413C8E00
+    unsigned __int32 field7_;                        // +0x60  0x00000001413C8E00
     bool field8_;                                    // +0x64  0x00000001413C8E00
 };
 
@@ -68576,9 +68930,9 @@ struct Message_1413CA3C0
     const void* pVtbl;                               // +0x00  0x00000001413CA3C0
     void* pMetadata;                                 // +0x08  0x00000001413CA3C0
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x00000001413CA3C0
-    ::google::protobuf::uint32 field2_;              // +0x3C  0x00000001413CA3C0
-    ::google::protobuf::uint64 field3_;              // +0x40  0x00000001413CA3C0
+    unsigned __int32 field1_;                        // +0x38  0x00000001413CA3C0
+    unsigned __int32 field2_;                        // +0x3C  0x00000001413CA3C0
+    unsigned __int64 field3_;                        // +0x40  0x00000001413CA3C0
 };
 
 struct Message_1413CA5B0
@@ -68614,7 +68968,7 @@ struct Message_1413CAAC0
     const void* pVtbl;                               // +0x00  0x00000001413CAAC0
     void* pMetadata;                                 // +0x08  0x00000001413CAAC0
     char _unk0x10[0x30];
-    ::google::protobuf::int32 field1_;               // +0x40  0x00000001413CAAC0
+    __int32 field1_;                                 // +0x40  0x00000001413CAAC0
 };
 
 struct Message_1413CACE0
@@ -68637,7 +68991,7 @@ struct Message_1413CB260
     const void* pVtbl;                               // +0x00  0x00000001413CB260
     void* pMetadata;                                 // +0x08  0x00000001413CB260
     char _unk0x10[0x30];
-    ::google::protobuf::uint64 field2_;              // +0x40  0x00000001413CB260
+    unsigned __int64 field2_;                        // +0x40  0x00000001413CB260
 };
 
 struct Message_1413CB8F0
@@ -68688,7 +69042,7 @@ struct Message_1413CE8A0
     const void* pVtbl;                               // +0x00  0x00000001413CE8A0
     void* pMetadata;                                 // +0x08  0x00000001413CE8A0
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x00000001413CE8A0
+    unsigned __int32 field1_;                        // +0x38  0x00000001413CE8A0
 };
 
 struct Message_1413CEA50
@@ -68756,8 +69110,8 @@ struct Message_1413D0730
     const void* pVtbl;                               // +0x00  0x00000001413D0730
     void* pMetadata;                                 // +0x08  0x00000001413D0730
     char _unk0x10[0x48];
-    ::google::protobuf::uint32 field2_;              // +0x58  0x00000001413D0730
-    ::google::protobuf::uint32 field4_;              // +0x5C  0x00000001413D0730
+    unsigned __int32 field2_;                        // +0x58  0x00000001413D0730
+    unsigned __int32 field4_;                        // +0x5C  0x00000001413D0730
 };
 
 struct Message_1413D1D50
@@ -68813,7 +69167,7 @@ struct Message_1413D3450
     const void* pVtbl;                               // +0x00  0x00000001413D3450
     void* pMetadata;                                 // +0x08  0x00000001413D3450
     char _unk0x10[0x30];
-    ::google::protobuf::uint32 field2_;              // +0x40  0x00000001413D3450
+    unsigned __int32 field2_;                        // +0x40  0x00000001413D3450
 };
 
 struct Repeated_1413D3950
@@ -68839,13 +69193,13 @@ struct Message_1413D3E60
     const void* pVtbl;                               // +0x00  0x00000001413D3E60
     void* pMetadata;                                 // +0x08  0x00000001413D3E60
     char _unk0x10[0x70];
-    ::google::protobuf::uint32 field9_;              // +0x80  0x00000001413D3E60
-    ::google::protobuf::uint32 field10_;             // +0x84  0x00000001413D3E60
+    unsigned __int32 field9_;                        // +0x80  0x00000001413D3E60
+    unsigned __int32 field10_;                       // +0x84  0x00000001413D3E60
     char _unk0x88[0x8];
-    ::google::protobuf::uint32 field11_;             // +0x90  0x00000001413D3E60
+    unsigned __int32 field11_;                       // +0x90  0x00000001413D3E60
     bool field14_;                                   // +0x94  0x00000001413D3E60
     char _unk0x95[0xB];
-    ::google::protobuf::uint32 field15_;             // +0xA0  0x00000001413D3E60
+    unsigned __int32 field15_;                       // +0xA0  0x00000001413D3E60
 };
 
 struct Message_1413D53C0
@@ -68853,8 +69207,8 @@ struct Message_1413D53C0
     const void* pVtbl;                               // +0x00  0x00000001413D53C0
     void* pMetadata;                                 // +0x08  0x00000001413D53C0
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x00000001413D53C0
-    ::google::protobuf::uint32 field2_;              // +0x3C  0x00000001413D53C0
+    unsigned __int32 field1_;                        // +0x38  0x00000001413D53C0
+    unsigned __int32 field2_;                        // +0x3C  0x00000001413D53C0
 };
 
 struct Message_1413D5620
@@ -68873,14 +69227,14 @@ struct Message_1413D5D70
     const void* pVtbl;                               // +0x00  0x00000001413D5D70
     void* pMetadata;                                 // +0x08  0x00000001413D5D70
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x00000001413D5D70
+    unsigned __int64 field1_;                        // +0x38  0x00000001413D5D70
     char _unk0x40[0x18];
-    ::google::protobuf::uint32 field5_;              // +0x58  0x00000001413D5D70
+    unsigned __int32 field5_;                        // +0x58  0x00000001413D5D70
     bool field6_;                                    // +0x5C  0x00000001413D5D70
     bool field7_;                                    // +0x5D  0x00000001413D5D70
     char _unk0x5E[0x2];
-    ::google::protobuf::uint32 field8_;              // +0x60  0x00000001413D5D70
-    ::google::protobuf::uint32 field9_;              // +0x64  0x00000001413D5D70
+    unsigned __int32 field8_;                        // +0x60  0x00000001413D5D70
+    unsigned __int32 field9_;                        // +0x64  0x00000001413D5D70
 };
 
 struct Message_1413D6CD0
@@ -68888,19 +69242,19 @@ struct Message_1413D6CD0
     const void* pVtbl;                               // +0x00  0x00000001413D6CD0
     void* pMetadata;                                 // +0x08  0x00000001413D6CD0
     char _unk0x10[0x38];
-    ::google::protobuf::uint32 field2_;              // +0x48  0x00000001413D6CD0
-    ::google::protobuf::uint32 field4_;              // +0x4C  0x00000001413D6CD0
+    unsigned __int32 field2_;                        // +0x48  0x00000001413D6CD0
+    unsigned __int32 field4_;                        // +0x4C  0x00000001413D6CD0
     char _unk0x50[0x8];
-    ::google::protobuf::uint32 field7_;              // +0x58  0x00000001413D6CD0
-    ::google::protobuf::uint32 field8_;              // +0x5C  0x00000001413D6CD0
+    unsigned __int32 field7_;                        // +0x58  0x00000001413D6CD0
+    unsigned __int32 field8_;                        // +0x5C  0x00000001413D6CD0
     bool field6_;                                    // +0x60  0x00000001413D6CD0
     bool field11_;                                   // +0x61  0x00000001413D6CD0
     char _unk0x62[0x2];
-    ::google::protobuf::uint32 field9_;              // +0x64  0x00000001413D6CD0
+    unsigned __int32 field9_;                        // +0x64  0x00000001413D6CD0
     char _unk0x68[0x8];
-    ::google::protobuf::uint64 field13_;             // +0x70  0x00000001413D6CD0
-    ::google::protobuf::uint64 field14_;             // +0x78  0x00000001413D6CD0
-    ::google::protobuf::uint32 field12_;             // +0x80  0x00000001413D6CD0
+    unsigned __int64 field13_;                       // +0x70  0x00000001413D6CD0
+    unsigned __int64 field14_;                       // +0x78  0x00000001413D6CD0
+    unsigned __int32 field12_;                       // +0x80  0x00000001413D6CD0
 };
 
 struct Message_1413D9120
@@ -68921,15 +69275,15 @@ struct Message_1413D9460
     const void* pVtbl;                               // +0x00  0x00000001413D9460
     void* pMetadata;                                 // +0x08  0x00000001413D9460
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x00000001413D9460
-    ::google::protobuf::uint32 field2_;              // +0x3C  0x00000001413D9460
-    ::google::protobuf::uint32 field3_;              // +0x40  0x00000001413D9460
-    ::google::protobuf::uint32 field4_;              // +0x44  0x00000001413D9460
+    unsigned __int32 field1_;                        // +0x38  0x00000001413D9460
+    unsigned __int32 field2_;                        // +0x3C  0x00000001413D9460
+    unsigned __int32 field3_;                        // +0x40  0x00000001413D9460
+    unsigned __int32 field4_;                        // +0x44  0x00000001413D9460
     char _unk0x48[0x20];
-    ::google::protobuf::uint64 field10_;             // +0x68  0x00000001413D9460
-    ::google::protobuf::uint32 field9_;              // +0x70  0x00000001413D9460
-    ::google::protobuf::uint32 field11_;             // +0x74  0x00000001413D9460
-    ::google::protobuf::uint64 field12_;             // +0x78  0x00000001413D9460
+    unsigned __int64 field10_;                       // +0x68  0x00000001413D9460
+    unsigned __int32 field9_;                        // +0x70  0x00000001413D9460
+    unsigned __int32 field11_;                       // +0x74  0x00000001413D9460
+    unsigned __int64 field12_;                       // +0x78  0x00000001413D9460
     bool field13_;                                   // +0x80  0x00000001413D9460
 };
 
@@ -68983,11 +69337,11 @@ struct Message_1413DB410
     const void* pVtbl;                               // +0x00  0x00000001413DB410
     void* pMetadata;                                 // +0x08  0x00000001413DB410
     char _unk0x10[0x30];
-    ::google::protobuf::uint32 field2_;              // +0x40  0x00000001413DB410
-    ::google::protobuf::uint32 field3_;              // +0x44  0x00000001413DB410
-    ::google::protobuf::uint64 field4_;              // +0x48  0x00000001413DB410
-    ::google::protobuf::uint64 field6_;              // +0x50  0x00000001413DB410
-    ::google::protobuf::uint32 field5_;              // +0x58  0x00000001413DB410
+    unsigned __int32 field2_;                        // +0x40  0x00000001413DB410
+    unsigned __int32 field3_;                        // +0x44  0x00000001413DB410
+    unsigned __int64 field4_;                        // +0x48  0x00000001413DB410
+    unsigned __int64 field6_;                        // +0x50  0x00000001413DB410
+    unsigned __int32 field5_;                        // +0x58  0x00000001413DB410
 };
 
 struct Message_1413DBD90
@@ -69003,13 +69357,13 @@ struct Message_1413DC050
     const void* pVtbl;                               // +0x00  0x00000001413DC050
     void* pMetadata;                                 // +0x08  0x00000001413DC050
     char _unk0x10[0x38];
-    ::google::protobuf::uint32 field3_;              // +0x48  0x00000001413DC050
-    ::google::protobuf::uint32 field4_;              // +0x4C  0x00000001413DC050
+    unsigned __int32 field3_;                        // +0x48  0x00000001413DC050
+    unsigned __int32 field4_;                        // +0x4C  0x00000001413DC050
     char _unk0x50[0x8];
-    ::google::protobuf::uint32 field6_;              // +0x58  0x00000001413DC050
-    ::google::protobuf::uint32 field7_;              // +0x5C  0x00000001413DC050
+    unsigned __int32 field6_;                        // +0x58  0x00000001413DC050
+    unsigned __int32 field7_;                        // +0x5C  0x00000001413DC050
     char _unk0x60[0x18];
-    ::google::protobuf::uint32 field8_;              // +0x78  0x00000001413DC050
+    unsigned __int32 field8_;                        // +0x78  0x00000001413DC050
 };
 
 struct Message_1413DD730
@@ -69032,17 +69386,17 @@ struct Message_1413DD7A0
     const void* pVtbl;                               // +0x00  0x00000001413DD7A0
     void* pMetadata;                                 // +0x08  0x00000001413DD7A0
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x00000001413DD7A0
-    ::google::protobuf::uint32 field2_;              // +0x40  0x00000001413DD7A0
-    ::google::protobuf::uint32 field3_;              // +0x44  0x00000001413DD7A0
+    unsigned __int64 field1_;                        // +0x38  0x00000001413DD7A0
+    unsigned __int32 field2_;                        // +0x40  0x00000001413DD7A0
+    unsigned __int32 field3_;                        // +0x44  0x00000001413DD7A0
     char _unk0x48[0x8];
-    ::google::protobuf::uint32 field4_;              // +0x50  0x00000001413DD7A0
-    ::google::protobuf::uint32 field6_;              // +0x54  0x00000001413DD7A0
-    ::google::protobuf::uint32 field7_;              // +0x58  0x00000001413DD7A0
-    ::google::protobuf::uint32 field8_;              // +0x5C  0x00000001413DD7A0
+    unsigned __int32 field4_;                        // +0x50  0x00000001413DD7A0
+    unsigned __int32 field6_;                        // +0x54  0x00000001413DD7A0
+    unsigned __int32 field7_;                        // +0x58  0x00000001413DD7A0
+    unsigned __int32 field8_;                        // +0x5C  0x00000001413DD7A0
     char _unk0x60[0x18];
-    ::google::protobuf::uint32 field9_;              // +0x78  0x00000001413DD7A0
-    ::google::protobuf::uint32 field11_;             // +0x7C  0x00000001413DD7A0
+    unsigned __int32 field9_;                        // +0x78  0x00000001413DD7A0
+    unsigned __int32 field11_;                       // +0x7C  0x00000001413DD7A0
 };
 
 struct Message_1413DECC0
@@ -69128,9 +69482,9 @@ struct Message_1413E5C10
     const void* pVtbl;                               // +0x00  0x00000001413E5C10
     void* pMetadata;                                 // +0x08  0x00000001413E5C10
     char _unk0x10[0x30];
-    ::google::protobuf::uint32 field2_;              // +0x40  0x00000001413E5C10
-    ::google::protobuf::uint32 field3_;              // +0x44  0x00000001413E5C10
-    ::google::protobuf::uint32 field4_;              // +0x48  0x00000001413E5C10
+    unsigned __int32 field2_;                        // +0x40  0x00000001413E5C10
+    unsigned __int32 field3_;                        // +0x44  0x00000001413E5C10
+    unsigned __int32 field4_;                        // +0x48  0x00000001413E5C10
 };
 
 struct Message_1413E5EC0
@@ -69155,7 +69509,7 @@ struct Message_1413E7CC0
     const void* pVtbl;                               // +0x00  0x00000001413E7CC0
     void* pMetadata;                                 // +0x08  0x00000001413E7CC0
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x00000001413E7CC0
+    unsigned __int64 field1_;                        // +0x38  0x00000001413E7CC0
 };
 
 struct Message_1413E7F90
@@ -69174,7 +69528,7 @@ struct Message_1413E8560
     const void* pVtbl;                               // +0x00  0x00000001413E8560
     void* pMetadata;                                 // +0x08  0x00000001413E8560
     char _unk0x10[0x40];
-    ::google::protobuf::uint32 field1_;              // +0x50  0x00000001413E8560
+    unsigned __int32 field1_;                        // +0x50  0x00000001413E8560
 };
 
 struct Message_1413E96F0
@@ -69202,7 +69556,7 @@ struct Message_1413E9850
     const void* pVtbl;                               // +0x00  0x00000001413E9850
     void* pMetadata;                                 // +0x08  0x00000001413E9850
     char _unk0x10[0x50];
-    ::google::protobuf::uint32 field4_;              // +0x60  0x00000001413E9850
+    unsigned __int32 field4_;                        // +0x60  0x00000001413E9850
 };
 
 struct Message_1413EA090
@@ -69345,16 +69699,16 @@ struct Message_1413F2570
     const void* pVtbl;                               // +0x00  0x00000001413F2570
     void* pMetadata;                                 // +0x08  0x00000001413F2570
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x00000001413F2570
+    unsigned __int64 field1_;                        // +0x38  0x00000001413F2570
     char _unk0x40[0x10];
-    ::google::protobuf::uint32 field4_;              // +0x50  0x00000001413F2570
-    ::google::protobuf::uint32 field5_;              // +0x54  0x00000001413F2570
-    ::google::protobuf::uint32 field7_;              // +0x58  0x00000001413F2570
+    unsigned __int32 field4_;                        // +0x50  0x00000001413F2570
+    unsigned __int32 field5_;                        // +0x54  0x00000001413F2570
+    unsigned __int32 field7_;                        // +0x58  0x00000001413F2570
     bool field6_;                                    // +0x5C  0x00000001413F2570
     bool field8_;                                    // +0x5D  0x00000001413F2570
     bool field10_;                                   // +0x5E  0x00000001413F2570
     char _unk0x5F[0x9];
-    ::google::protobuf::uint32 field9_;              // +0x68  0x00000001413F2570
+    unsigned __int32 field9_;                        // +0x68  0x00000001413F2570
 };
 
 struct Message_1413F4390
@@ -69405,7 +69759,7 @@ struct Message_1413F6540
     const void* pVtbl;                               // +0x00  0x00000001413F6540
     void* pMetadata;                                 // +0x08  0x00000001413F6540
     char _unk0x10[0x48];
-    ::google::protobuf::int32 field1_;               // +0x58  0x00000001413F6540
+    __int32 field1_;                                 // +0x58  0x00000001413F6540
 };
 
 struct Message_1413F8B90
@@ -69434,7 +69788,7 @@ struct Message_1413FF260
     const void* pVtbl;                               // +0x00  0x00000001413FF260
     void* pMetadata;                                 // +0x08  0x00000001413FF260
     char _unk0x10[0x30];
-    ::google::protobuf::uint64 field5_;              // +0x40  0x00000001413FF260
+    unsigned __int64 field5_;                        // +0x40  0x00000001413FF260
 };
 
 struct Message_141400550
@@ -69488,16 +69842,16 @@ struct Message_141407C00
     const void* pVtbl;                               // +0x00  0x0000000141407C00
     void* pMetadata;                                 // +0x08  0x0000000141407C00
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x0000000141407C00
+    unsigned __int64 field1_;                        // +0x38  0x0000000141407C00
     char _unk0x40[0x8];
-    ::google::protobuf::uint64 field3_;              // +0x48  0x0000000141407C00
+    unsigned __int64 field3_;                        // +0x48  0x0000000141407C00
     char _unk0x50[0x20];
     bool field5_;                                    // +0x70  0x0000000141407C00
     bool field8_;                                    // +0x71  0x0000000141407C00
     char _unk0x72[0x2];
-    ::google::protobuf::uint32 field7_;              // +0x74  0x0000000141407C00
+    unsigned __int32 field7_;                        // +0x74  0x0000000141407C00
     char _unk0x78[0x8];
-    ::google::protobuf::uint32 field9_;              // +0x80  0x0000000141407C00
+    unsigned __int32 field9_;                        // +0x80  0x0000000141407C00
 };
 
 struct Message_141408A90
@@ -69505,7 +69859,7 @@ struct Message_141408A90
     const void* pVtbl;                               // +0x00  0x0000000141408A90
     void* pMetadata;                                 // +0x08  0x0000000141408A90
     char _unk0x10[0x40];
-    ::google::protobuf::uint32 field2_;              // +0x50  0x0000000141408A90
+    unsigned __int32 field2_;                        // +0x50  0x0000000141408A90
 };
 
 struct Message_1414099E0
@@ -69513,8 +69867,8 @@ struct Message_1414099E0
     const void* pVtbl;                               // +0x00  0x00000001414099E0
     void* pMetadata;                                 // +0x08  0x00000001414099E0
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x00000001414099E0
-    ::google::protobuf::uint64 field2_;              // +0x40  0x00000001414099E0
+    unsigned __int64 field1_;                        // +0x38  0x00000001414099E0
+    unsigned __int64 field2_;                        // +0x40  0x00000001414099E0
 };
 
 struct Message_14140A500
@@ -69527,9 +69881,9 @@ struct Message_14140AA10
     const void* pVtbl;                               // +0x00  0x000000014140AA10
     void* pMetadata;                                 // +0x08  0x000000014140AA10
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x000000014140AA10
+    unsigned __int64 field1_;                        // +0x38  0x000000014140AA10
     char _unk0x40[0x10];
-    ::google::protobuf::uint32 field2_;              // +0x50  0x000000014140AA10
+    unsigned __int32 field2_;                        // +0x50  0x000000014140AA10
 };
 
 struct String_14140B4F0
@@ -69553,7 +69907,7 @@ struct Message_14140B540
     const void* pVtbl;                               // +0x00  0x000000014140B540
     void* pMetadata;                                 // +0x08  0x000000014140B540
     char _unk0x10[0x30];
-    ::google::protobuf::uint64 field3_;              // +0x40  0x000000014140B540
+    unsigned __int64 field3_;                        // +0x40  0x000000014140B540
     bool field1_;                                    // +0x48  0x000000014140B540
 };
 
@@ -69584,9 +69938,9 @@ struct Message_14140BD80
     const void* pVtbl;                               // +0x00  0x000000014140BD80
     void* pMetadata;                                 // +0x08  0x000000014140BD80
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x000000014140BD80
+    unsigned __int64 field1_;                        // +0x38  0x000000014140BD80
     char _unk0x40[0x8];
-    ::google::protobuf::uint32 field3_;              // +0x48  0x000000014140BD80
+    unsigned __int32 field3_;                        // +0x48  0x000000014140BD80
 };
 
 struct Message_14140C090
@@ -69616,11 +69970,11 @@ struct Message_14140C5C0
     const void* pVtbl;                               // +0x00  0x000000014140C5C0
     void* pMetadata;                                 // +0x08  0x000000014140C5C0
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x000000014140C5C0
+    unsigned __int64 field1_;                        // +0x38  0x000000014140C5C0
     char _unk0x40[0x30];
     bool field4_;                                    // +0x70  0x000000014140C5C0
     char _unk0x71[0x3];
-    ::google::protobuf::uint32 field5_;              // +0x74  0x000000014140C5C0
+    unsigned __int32 field5_;                        // +0x74  0x000000014140C5C0
 };
 
 struct Message_14140CFE0
@@ -69633,7 +69987,7 @@ struct Message_14140D0B0
     const void* pVtbl;                               // +0x00  0x000000014140D0B0
     void* pMetadata;                                 // +0x08  0x000000014140D0B0
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x000000014140D0B0
+    unsigned __int64 field1_;                        // +0x38  0x000000014140D0B0
 };
 
 struct Message_14140D5F0
@@ -69646,8 +70000,8 @@ struct Message_14140DE60
     const void* pVtbl;                               // +0x00  0x000000014140DE60
     void* pMetadata;                                 // +0x08  0x000000014140DE60
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x000000014140DE60
-    ::google::protobuf::uint64 field2_;              // +0x40  0x000000014140DE60
+    unsigned __int64 field1_;                        // +0x38  0x000000014140DE60
+    unsigned __int64 field2_;                        // +0x40  0x000000014140DE60
 };
 
 struct Message_14140E0F0
@@ -69666,9 +70020,9 @@ struct Message_141410100
     const void* pVtbl;                               // +0x00  0x0000000141410100
     void* pMetadata;                                 // +0x08  0x0000000141410100
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x0000000141410100
-    ::google::protobuf::uint32 field2_;              // +0x3C  0x0000000141410100
-    ::google::protobuf::uint32 field3_;              // +0x40  0x0000000141410100
+    unsigned __int32 field1_;                        // +0x38  0x0000000141410100
+    unsigned __int32 field2_;                        // +0x3C  0x0000000141410100
+    unsigned __int32 field3_;                        // +0x40  0x0000000141410100
 };
 
 struct Message_1414102E0
@@ -69708,11 +70062,11 @@ struct Message_141412EA0
     const void* pVtbl;                               // +0x00  0x0000000141412EA0
     void* pMetadata;                                 // +0x08  0x0000000141412EA0
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x0000000141412EA0
-    ::google::protobuf::uint32 field2_;              // +0x40  0x0000000141412EA0
-    ::google::protobuf::uint32 field3_;              // +0x44  0x0000000141412EA0
-    ::google::protobuf::uint32 field4_;              // +0x48  0x0000000141412EA0
-    ::google::protobuf::uint32 field5_;              // +0x4C  0x0000000141412EA0
+    unsigned __int64 field1_;                        // +0x38  0x0000000141412EA0
+    unsigned __int32 field2_;                        // +0x40  0x0000000141412EA0
+    unsigned __int32 field3_;                        // +0x44  0x0000000141412EA0
+    unsigned __int32 field4_;                        // +0x48  0x0000000141412EA0
+    unsigned __int32 field5_;                        // +0x4C  0x0000000141412EA0
 };
 
 struct Message_1414136D0
@@ -69731,10 +70085,10 @@ struct Message_1414136F0
     const void* pVtbl;                               // +0x00  0x00000001414136F0
     void* pMetadata;                                 // +0x08  0x00000001414136F0
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x00000001414136F0
-    ::google::protobuf::uint64 field2_;              // +0x40  0x00000001414136F0
-    ::google::protobuf::uint32 field3_;              // +0x48  0x00000001414136F0
-    ::google::protobuf::uint32 field4_;              // +0x4C  0x00000001414136F0
+    unsigned __int64 field1_;                        // +0x38  0x00000001414136F0
+    unsigned __int64 field2_;                        // +0x40  0x00000001414136F0
+    unsigned __int32 field3_;                        // +0x48  0x00000001414136F0
+    unsigned __int32 field4_;                        // +0x4C  0x00000001414136F0
 };
 
 struct Message_141413950
@@ -69767,14 +70121,14 @@ struct Message_141413E60
     const void* pVtbl;                               // +0x00  0x0000000141413E60
     void* pMetadata;                                 // +0x08  0x0000000141413E60
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x0000000141413E60
-    ::google::protobuf::uint32 field2_;              // +0x3C  0x0000000141413E60
-    ::google::protobuf::uint32 field3_;              // +0x40  0x0000000141413E60
-    ::google::protobuf::uint32 field4_;              // +0x44  0x0000000141413E60
+    unsigned __int32 field1_;                        // +0x38  0x0000000141413E60
+    unsigned __int32 field2_;                        // +0x3C  0x0000000141413E60
+    unsigned __int32 field3_;                        // +0x40  0x0000000141413E60
+    unsigned __int32 field4_;                        // +0x44  0x0000000141413E60
     bool field5_;                                    // +0x48  0x0000000141413E60
     char _unk0x49[0x3];
-    ::google::protobuf::uint32 field6_;              // +0x4C  0x0000000141413E60
-    ::google::protobuf::uint32 field7_;              // +0x50  0x0000000141413E60
+    unsigned __int32 field6_;                        // +0x4C  0x0000000141413E60
+    unsigned __int32 field7_;                        // +0x50  0x0000000141413E60
 };
 
 struct Message_1414146F0
@@ -69899,8 +70253,8 @@ struct Message_14141B290
     const void* pVtbl;                               // +0x00  0x000000014141B290
     void* pMetadata;                                 // +0x08  0x000000014141B290
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x000000014141B290
-    ::google::protobuf::uint32 field2_;              // +0x3C  0x000000014141B290
+    unsigned __int32 field1_;                        // +0x38  0x000000014141B290
+    unsigned __int32 field2_;                        // +0x3C  0x000000014141B290
 };
 
 struct Message_14141B420
@@ -69965,10 +70319,10 @@ struct Message_14141EB80
     const void* pVtbl;                               // +0x00  0x000000014141EB80
     void* pMetadata;                                 // +0x08  0x000000014141EB80
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field1_;              // +0x38  0x000000014141EB80
-    ::google::protobuf::uint64 field2_;              // +0x40  0x000000014141EB80
-    ::google::protobuf::uint64 field3_;              // +0x48  0x000000014141EB80
-    ::google::protobuf::uint64 field4_;              // +0x50  0x000000014141EB80
+    unsigned __int64 field1_;                        // +0x38  0x000000014141EB80
+    unsigned __int64 field2_;                        // +0x40  0x000000014141EB80
+    unsigned __int64 field3_;                        // +0x48  0x000000014141EB80
+    unsigned __int64 field4_;                        // +0x50  0x000000014141EB80
 };
 
 struct Message_14141F930
@@ -70014,8 +70368,8 @@ struct Message_141422CF0
     const void* pVtbl;                               // +0x00  0x0000000141422CF0
     void* pMetadata;                                 // +0x08  0x0000000141422CF0
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x0000000141422CF0
-    ::google::protobuf::uint32 field2_;              // +0x3C  0x0000000141422CF0
+    unsigned __int32 field1_;                        // +0x38  0x0000000141422CF0
+    unsigned __int32 field2_;                        // +0x3C  0x0000000141422CF0
     char _unk0x40[0x40];
     bool field4_;                                    // +0x80  0x0000000141422CF0
 };
@@ -70048,8 +70402,8 @@ struct Message_141424B20
     const void* pVtbl;                               // +0x00  0x0000000141424B20
     void* pMetadata;                                 // +0x08  0x0000000141424B20
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x0000000141424B20
-    ::google::protobuf::uint32 field2_;              // +0x3C  0x0000000141424B20
+    unsigned __int32 field1_;                        // +0x38  0x0000000141424B20
+    unsigned __int32 field2_;                        // +0x3C  0x0000000141424B20
 };
 
 struct Message_141426240
@@ -70090,7 +70444,7 @@ struct Message_1414274C0
     const void* pVtbl;                               // +0x00  0x00000001414274C0
     void* pMetadata;                                 // +0x08  0x00000001414274C0
     char _unk0x10[0x48];
-    ::google::protobuf::uint32 field2_;              // +0x58  0x00000001414274C0
+    unsigned __int32 field2_;                        // +0x58  0x00000001414274C0
 };
 
 struct Message_141428440
@@ -70098,7 +70452,7 @@ struct Message_141428440
     const void* pVtbl;                               // +0x00  0x0000000141428440
     void* pMetadata;                                 // +0x08  0x0000000141428440
     char _unk0x10[0x58];
-    ::google::protobuf::uint32 field4_;              // +0x68  0x0000000141428440
+    unsigned __int32 field4_;                        // +0x68  0x0000000141428440
 };
 
 struct Message_141429220
@@ -70126,10 +70480,10 @@ struct Message_141429D70
     const void* pVtbl;                               // +0x00  0x0000000141429D70
     void* pMetadata;                                 // +0x08  0x0000000141429D70
     char _unk0x10[0x30];
-    ::google::protobuf::uint64 field3_;              // +0x40  0x0000000141429D70
-    ::google::protobuf::uint64 field4_;              // +0x48  0x0000000141429D70
-    ::google::protobuf::uint64 field5_;              // +0x50  0x0000000141429D70
-    ::google::protobuf::int32 field2_;               // +0x58  0x0000000141429D70
+    unsigned __int64 field3_;                        // +0x40  0x0000000141429D70
+    unsigned __int64 field4_;                        // +0x48  0x0000000141429D70
+    unsigned __int64 field5_;                        // +0x50  0x0000000141429D70
+    __int32 field2_;                                 // +0x58  0x0000000141429D70
 };
 
 struct Message_14142AA30
@@ -70137,10 +70491,10 @@ struct Message_14142AA30
     const void* pVtbl;                               // +0x00  0x000000014142AA30
     void* pMetadata;                                 // +0x08  0x000000014142AA30
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x000000014142AA30
-    ::google::protobuf::uint32 field2_;              // +0x3C  0x000000014142AA30
-    ::google::protobuf::uint32 field3_;              // +0x40  0x000000014142AA30
-    ::google::protobuf::uint32 field4_;              // +0x44  0x000000014142AA30
+    unsigned __int32 field1_;                        // +0x38  0x000000014142AA30
+    unsigned __int32 field2_;                        // +0x3C  0x000000014142AA30
+    unsigned __int32 field3_;                        // +0x40  0x000000014142AA30
+    unsigned __int32 field4_;                        // +0x44  0x000000014142AA30
 };
 
 struct Message_14142B680
@@ -70160,7 +70514,7 @@ struct Message_14142BBB0
     const void* pVtbl;                               // +0x00  0x000000014142BBB0
     void* pMetadata;                                 // +0x08  0x000000014142BBB0
     char _unk0x10[0x60];
-    ::google::protobuf::uint32 field6_;              // +0x70  0x000000014142BBB0
+    unsigned __int32 field6_;                        // +0x70  0x000000014142BBB0
 };
 
 struct Message_14142CC80
@@ -70189,11 +70543,11 @@ struct Message_14142CD80
     const void* pVtbl;                               // +0x00  0x000000014142CD80
     void* pMetadata;                                 // +0x08  0x000000014142CD80
     char _unk0x10[0x30];
-    ::google::protobuf::uint32 field2_;              // +0x40  0x000000014142CD80
-    ::google::protobuf::uint32 field3_;              // +0x44  0x000000014142CD80
-    ::google::protobuf::uint32 field4_;              // +0x48  0x000000014142CD80
-    ::google::protobuf::uint32 field5_;              // +0x4C  0x000000014142CD80
-    ::google::protobuf::uint32 field6_;              // +0x50  0x000000014142CD80
+    unsigned __int32 field2_;                        // +0x40  0x000000014142CD80
+    unsigned __int32 field3_;                        // +0x44  0x000000014142CD80
+    unsigned __int32 field4_;                        // +0x48  0x000000014142CD80
+    unsigned __int32 field5_;                        // +0x4C  0x000000014142CD80
+    unsigned __int32 field6_;                        // +0x50  0x000000014142CD80
 };
 
 struct Message_14142D910
@@ -70201,13 +70555,13 @@ struct Message_14142D910
     const void* pVtbl;                               // +0x00  0x000000014142D910
     void* pMetadata;                                 // +0x08  0x000000014142D910
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x000000014142D910
-    ::google::protobuf::uint32 field2_;              // +0x3C  0x000000014142D910
+    unsigned __int32 field1_;                        // +0x38  0x000000014142D910
+    unsigned __int32 field2_;                        // +0x3C  0x000000014142D910
     bool field3_;                                    // +0x40  0x000000014142D910
     char _unk0x41[0x3];
-    ::google::protobuf::uint32 field4_;              // +0x44  0x000000014142D910
-    ::google::protobuf::uint32 field5_;              // +0x48  0x000000014142D910
-    ::google::protobuf::uint32 field6_;              // +0x4C  0x000000014142D910
+    unsigned __int32 field4_;                        // +0x44  0x000000014142D910
+    unsigned __int32 field5_;                        // +0x48  0x000000014142D910
+    unsigned __int32 field6_;                        // +0x4C  0x000000014142D910
 };
 
 struct Message_14142EAC0
@@ -70215,9 +70569,9 @@ struct Message_14142EAC0
     const void* pVtbl;                               // +0x00  0x000000014142EAC0
     void* pMetadata;                                 // +0x08  0x000000014142EAC0
     char _unk0x10[0x28];
-    ::google::protobuf::uint64 field2_;              // +0x38  0x000000014142EAC0
+    unsigned __int64 field2_;                        // +0x38  0x000000014142EAC0
     char _unk0x40[0x8];
-    ::google::protobuf::uint32 field1_;              // +0x48  0x000000014142EAC0
+    unsigned __int32 field1_;                        // +0x48  0x000000014142EAC0
 };
 
 struct Message_14142ED30
@@ -70263,7 +70617,7 @@ struct Message_1414315D0
     const void* pVtbl;                               // +0x00  0x00000001414315D0
     void* pMetadata;                                 // +0x08  0x00000001414315D0
     char _unk0x10[0x50];
-    ::google::protobuf::uint32 field3_;              // +0x60  0x00000001414315D0
+    unsigned __int32 field3_;                        // +0x60  0x00000001414315D0
 };
 
 struct Message_141432480
@@ -70276,8 +70630,8 @@ struct Message_1414325D0
     const void* pVtbl;                               // +0x00  0x00000001414325D0
     void* pMetadata;                                 // +0x08  0x00000001414325D0
     char _unk0x10[0x48];
-    ::google::protobuf::uint32 field5_;              // +0x58  0x00000001414325D0
-    ::google::protobuf::uint32 field6_;              // +0x5C  0x00000001414325D0
+    unsigned __int32 field5_;                        // +0x58  0x00000001414325D0
+    unsigned __int32 field6_;                        // +0x5C  0x00000001414325D0
 };
 
 struct Message_1414332D0
@@ -70314,10 +70668,10 @@ struct Message_1414335E0
     const void* pVtbl;                               // +0x00  0x00000001414335E0
     void* pMetadata;                                 // +0x08  0x00000001414335E0
     char _unk0x10[0x48];
-    ::google::protobuf::uint32 field4_;              // +0x58  0x00000001414335E0
+    unsigned __int32 field4_;                        // +0x58  0x00000001414335E0
     bool field6_;                                    // +0x5C  0x00000001414335E0
     char _unk0x5D[0x3];
-    ::google::protobuf::uint64 field7_;              // +0x60  0x00000001414335E0
+    unsigned __int64 field7_;                        // +0x60  0x00000001414335E0
 };
 
 struct Message_1414DDB30
@@ -70411,7 +70765,7 @@ struct Message_141510B80
     const void* pVtbl;                               // +0x00  0x0000000141510B80
     void* pMetadata;                                 // +0x08  0x0000000141510B80
     char _unk0x10[0x30];
-    ::google::protobuf::uint64 field2_;              // +0x40  0x0000000141510B80
+    unsigned __int64 field2_;                        // +0x40  0x0000000141510B80
 };
 
 struct Message_141510F40
@@ -70479,10 +70833,10 @@ struct Message_141513F10
     const void* pVtbl;                               // +0x00  0x0000000141513F10
     void* pMetadata;                                 // +0x08  0x0000000141513F10
     char _unk0x10[0x28];
-    ::google::protobuf::uint32 field1_;              // +0x38  0x0000000141513F10
-    ::google::protobuf::uint32 field2_;              // +0x3C  0x0000000141513F10
+    unsigned __int32 field1_;                        // +0x38  0x0000000141513F10
+    unsigned __int32 field2_;                        // +0x3C  0x0000000141513F10
     char _unk0x40[0x8];
-    ::google::protobuf::uint32 field3_;              // +0x48  0x0000000141513F10
+    unsigned __int32 field3_;                        // +0x48  0x0000000141513F10
 };
 
 struct Message_1415141B0
@@ -70562,7 +70916,7 @@ struct Message_141515D00
     const void* pVtbl;                               // +0x00  0x0000000141515D00
     void* pMetadata;                                 // +0x08  0x0000000141515D00
     char _unk0x10[0x48];
-    ::google::protobuf::int32 field5_;               // +0x58  0x0000000141515D00
+    __int32 field5_;                                 // +0x58  0x0000000141515D00
 };
 
 struct Message_141516CA0
@@ -70570,13 +70924,13 @@ struct Message_141516CA0
     const void* pVtbl;                               // +0x00  0x0000000141516CA0
     void* pMetadata;                                 // +0x08  0x0000000141516CA0
     char _unk0x10[0x30];
-    ::google::protobuf::uint64 field2_;              // +0x40  0x0000000141516CA0
-    ::google::protobuf::int64 field3_;               // +0x48  0x0000000141516CA0
+    unsigned __int64 field2_;                        // +0x40  0x0000000141516CA0
+    __int64 field3_;                                 // +0x48  0x0000000141516CA0
     char _unk0x50[0x18];
-    ::google::protobuf::uint64 field8_;              // +0x68  0x0000000141516CA0
-    ::google::protobuf::uint64 field9_;              // +0x70  0x0000000141516CA0
+    unsigned __int64 field8_;                        // +0x68  0x0000000141516CA0
+    unsigned __int64 field9_;                        // +0x70  0x0000000141516CA0
     char _unk0x78[0x28];
-    ::google::protobuf::uint32 field7_;              // +0xA0  0x0000000141516CA0
+    unsigned __int32 field7_;                        // +0xA0  0x0000000141516CA0
 };
 
 struct Message_141518780
@@ -70590,7 +70944,7 @@ struct Message_14151A820
     const void* pVtbl;                               // +0x00  0x000000014151A820
     void* pMetadata;                                 // +0x08  0x000000014151A820
     char _unk0x10[0x30];
-    ::google::protobuf::uint32 field3_;              // +0x40  0x000000014151A820
+    unsigned __int32 field3_;                        // +0x40  0x000000014151A820
 };
 
 struct Message_14151AA40
@@ -70643,9 +70997,9 @@ struct Message_14151EB60
     const void* pVtbl;                               // +0x00  0x000000014151EB60
     void* pMetadata;                                 // +0x08  0x000000014151EB60
     char _unk0x10[0x48];
-    ::google::protobuf::uint32 field3_;              // +0x58  0x000000014151EB60
-    ::google::protobuf::uint32 field4_;              // +0x5C  0x000000014151EB60
-    ::google::protobuf::uint64 field6_;              // +0x60  0x000000014151EB60
+    unsigned __int32 field3_;                        // +0x58  0x000000014151EB60
+    unsigned __int32 field4_;                        // +0x5C  0x000000014151EB60
+    unsigned __int64 field6_;                        // +0x60  0x000000014151EB60
 };
 
 struct Message_141520420
@@ -70653,9 +71007,9 @@ struct Message_141520420
     const void* pVtbl;                               // +0x00  0x0000000141520420
     void* pMetadata;                                 // +0x08  0x0000000141520420
     char _unk0x10[0x38];
-    ::google::protobuf::uint64 field30_;             // +0x48  0x0000000141520420
+    unsigned __int64 field30_;                       // +0x48  0x0000000141520420
     char _unk0x50[0x20];
-    ::google::protobuf::int32 field201_;             // +0x70  0x0000000141520420
+    __int32 field201_;                               // +0x70  0x0000000141520420
 };
 
 struct Message_141521840
@@ -70690,10 +71044,10 @@ struct Message_141522540
     const void* pVtbl;                               // +0x00  0x0000000141522540
     void* pMetadata;                                 // +0x08  0x0000000141522540
     char _unk0x10[0x38];
-    ::google::protobuf::uint64 field30_;             // +0x48  0x0000000141522540
+    unsigned __int64 field30_;                       // +0x48  0x0000000141522540
     char _unk0x50[0x10];
-    ::google::protobuf::int32 field40_;              // +0x60  0x0000000141522540
-    ::google::protobuf::int32 field110_;             // +0x64  0x0000000141522540
+    __int32 field40_;                                // +0x60  0x0000000141522540
+    __int32 field110_;                               // +0x64  0x0000000141522540
 };
 
 struct Message_141523C30
@@ -70706,10 +71060,10 @@ struct Message_1415247E0
     const void* pVtbl;                               // +0x00  0x00000001415247E0
     void* pMetadata;                                 // +0x08  0x00000001415247E0
     char _unk0x10[0x48];
-    ::google::protobuf::uint64 field5_;              // +0x58  0x00000001415247E0
+    unsigned __int64 field5_;                        // +0x58  0x00000001415247E0
     char _unk0x60[0x40];
-    ::google::protobuf::uint32 field6_;              // +0xA0  0x00000001415247E0
-    ::google::protobuf::uint32 field15_;             // +0xA4  0x00000001415247E0
+    unsigned __int32 field6_;                        // +0xA0  0x00000001415247E0
+    unsigned __int32 field15_;                       // +0xA4  0x00000001415247E0
 };
 
 struct Message_141526260
@@ -70766,11 +71120,19 @@ struct Message_14152B170
     const void* pVtbl;                               // +0x00  0x000000014152B170
     void* pMetadata;                                 // +0x08  0x000000014152B170
     char _unk0x10[0x48];
-    ::google::protobuf::uint32 field3_;              // +0x58  0x000000014152B170
-    ::google::protobuf::uint32 field4_;              // +0x5C  0x000000014152B170
+    unsigned __int32 field3_;                        // +0x58  0x000000014152B170
+    unsigned __int32 field4_;                        // +0x5C  0x000000014152B170
     char _unk0x60[0x8];
-    ::google::protobuf::uint64 field7_;              // +0x68  0x000000014152B170
-    ::google::protobuf::int64 field8_;               // +0x70  0x000000014152B170
+    unsigned __int64 field7_;                        // +0x68  0x000000014152B170
+    __int64 field8_;                                 // +0x70  0x000000014152B170
+};
+
+struct Message_14152C520
+{
+    const void* pVtbl;                               // +0x00  0x000000014152C520
+    void* pMetadata;                                 // +0x08  0x000000014152C520
+    char _unk0x10[0x2C];
+    float field2_;                                   // +0x3C  0x000000014152C520
 };
 
 struct Message_14152C800
@@ -71089,6 +71451,11 @@ struct MetaHandle_140547D90
     MetaAny_140548580 tAny;                          // +0x00  0x0000000140547D90
 };
 
+struct MetaHandle_140581030
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140581030
+};
+
 struct MetaHandle_1405813D0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001405813D0
@@ -71374,6 +71741,11 @@ struct MetaHandle_1405871D0
     MetaAny_140548580 tAny;                          // +0x00  0x00000001405871D0
 };
 
+struct MetaHandle_140587E50
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140587E50
+};
+
 struct MetaHandle_1405881F0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001405881F0
@@ -71419,14 +71791,29 @@ struct MetaHandle_140589550
     MetaAny_140548580 tAny;                          // +0x00  0x0000000140589550
 };
 
+struct MetaHandle_1405EC910
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x00000001405EC910
+};
+
 struct MetaHandle_1405ECE30
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001405ECE30
 };
 
+struct MetaHandle_1405ED030
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x00000001405ED030
+};
+
 struct MetaHandle_1405ED1D0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001405ED1D0
+};
+
+struct MetaHandle_1405ED3D0
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x00000001405ED3D0
 };
 
 struct MetaHandle_1405ED570
@@ -72254,6 +72641,11 @@ struct MetaHandle_1406ED9E0
     MetaAny_140548580 tAny;                          // +0x00  0x00000001406ED9E0
 };
 
+struct MetaHandle_1406EDB20
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x00000001406EDB20
+};
+
 struct MetaHandle_1406EDCC0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001406EDCC0
@@ -72314,6 +72706,11 @@ struct MetaHandle_1406F1D20
     MetaAny_140548580 tAny;                          // +0x00  0x00000001406F1D20
 };
 
+struct MetaHandle_1406F1F20
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x00000001406F1F20
+};
+
 struct MetaHandle_1406F20C0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001406F20C0
@@ -72332,6 +72729,11 @@ struct MetaHandle_1406F25B0
 struct MetaHandle_1406F26F0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001406F26F0
+};
+
+struct MetaHandle_1406F28F0
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x00000001406F28F0
 };
 
 struct MetaHandle_1406F2C80
@@ -72379,6 +72781,11 @@ struct MetaHandle_1406F4950
     MetaAny_140548580 tAny;                          // +0x00  0x00000001406F4950
 };
 
+struct MetaHandle_1406F4A90
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x00000001406F4A90
+};
+
 struct MetaHandle_14082D860
 {
     MetaAny_140548580 tAny;                          // +0x00  0x000000014082D860
@@ -72397,6 +72804,11 @@ struct MetaHandle_14082DB50
 struct MetaHandle_14082DC90
 {
     MetaAny_140548580 tAny;                          // +0x00  0x000000014082DC90
+};
+
+struct MetaHandle_14082E1F0
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x000000014082E1F0
 };
 
 struct MetaHandle_14082E390
@@ -72459,9 +72871,19 @@ struct MetaHandle_14082F930
     MetaAny_140548580 tAny;                          // +0x00  0x000000014082F930
 };
 
+struct MetaHandle_14082FAE0
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x000000014082FAE0
+};
+
 struct MetaHandle_14082FC80
 {
     MetaAny_140548580 tAny;                          // +0x00  0x000000014082FC80
+};
+
+struct MetaHandle_14082FFE0
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x000000014082FFE0
 };
 
 struct MetaHandle_140830180
@@ -72479,9 +72901,19 @@ struct MetaHandle_1408304C0
     MetaAny_140548580 tAny;                          // +0x00  0x00000001408304C0
 };
 
+struct MetaHandle_140831280
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140831280
+};
+
 struct MetaHandle_140831420
 {
     MetaAny_140548580 tAny;                          // +0x00  0x0000000140831420
+};
+
+struct MetaHandle_140831620
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140831620
 };
 
 struct MetaHandle_1408317C0
@@ -72549,6 +72981,11 @@ struct MetaHandle_14088D3A0
     MetaAny_140548580 tAny;                          // +0x00  0x000000014088D3A0
 };
 
+struct MetaHandle_14088D550
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x000000014088D550
+};
+
 struct MetaHandle_14088D6F0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x000000014088D6F0
@@ -72562,6 +72999,11 @@ struct MetaHandle_14088D8F0
 struct MetaHandle_14088DA30
 {
     MetaAny_140548580 tAny;                          // +0x00  0x000000014088DA30
+};
+
+struct MetaHandle_14088DBE0
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x000000014088DBE0
 };
 
 struct MetaHandle_14088DD80
@@ -72649,14 +73091,29 @@ struct MetaHandle_140890250
     MetaAny_140548580 tAny;                          // +0x00  0x0000000140890250
 };
 
+struct MetaHandle_140890A80
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140890A80
+};
+
 struct MetaHandle_140890C20
 {
     MetaAny_140548580 tAny;                          // +0x00  0x0000000140890C20
 };
 
+struct MetaHandle_140890E20
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140890E20
+};
+
 struct MetaHandle_140890FC0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x0000000140890FC0
+};
+
+struct MetaHandle_1408911C0
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x00000001408911C0
 };
 
 struct MetaHandle_140891360
@@ -72794,9 +73251,19 @@ struct MetaHandle_1408939E0
     MetaAny_140548580 tAny;                          // +0x00  0x00000001408939E0
 };
 
+struct MetaHandle_140893FC0
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140893FC0
+};
+
 struct MetaHandle_140894160
 {
     MetaAny_140548580 tAny;                          // +0x00  0x0000000140894160
+};
+
+struct MetaHandle_140894360
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140894360
 };
 
 struct MetaHandle_140894500
@@ -72804,9 +73271,19 @@ struct MetaHandle_140894500
     MetaAny_140548580 tAny;                          // +0x00  0x0000000140894500
 };
 
+struct MetaHandle_140894700
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140894700
+};
+
 struct MetaHandle_1408948A0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001408948A0
+};
+
+struct MetaHandle_140894AA0
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140894AA0
 };
 
 struct MetaHandle_140894E40
@@ -72849,9 +73326,19 @@ struct MetaHandle_140895850
     MetaAny_140548580 tAny;                          // +0x00  0x0000000140895850
 };
 
+struct MetaHandle_140895E90
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140895E90
+};
+
 struct MetaHandle_140896030
 {
     MetaAny_140548580 tAny;                          // +0x00  0x0000000140896030
+};
+
+struct MetaHandle_140896230
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140896230
 };
 
 struct MetaHandle_1408965D0
@@ -72922,6 +73409,11 @@ struct MetaHandle_140897770
 struct MetaHandle_1408978B0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001408978B0
+};
+
+struct MetaHandle_140897E50
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x0000000140897E50
 };
 
 struct MetaHandle_140897FF0
@@ -73004,9 +73496,19 @@ struct MetaHandle_14089AA10
     MetaAny_140548580 tAny;                          // +0x00  0x000000014089AA10
 };
 
+struct MetaHandle_14089AB50
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x000000014089AB50
+};
+
 struct MetaHandle_14089ACF0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x000000014089ACF0
+};
+
+struct MetaHandle_14089AE30
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x000000014089AE30
 };
 
 struct MetaHandle_14089AFD0
@@ -73014,9 +73516,19 @@ struct MetaHandle_14089AFD0
     MetaAny_140548580 tAny;                          // +0x00  0x000000014089AFD0
 };
 
+struct MetaHandle_14089B110
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x000000014089B110
+};
+
 struct MetaHandle_14089B2B0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x000000014089B2B0
+};
+
+struct MetaHandle_14089B3F0
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x000000014089B3F0
 };
 
 struct MetaHandle_14089B590
@@ -73654,6 +74166,11 @@ struct MetaHandle_1408A8830
     MetaAny_140548580 tAny;                          // +0x00  0x00000001408A8830
 };
 
+struct MetaHandle_1408A89E0
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x00000001408A89E0
+};
+
 struct MetaHandle_1408A8B80
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001408A8B80
@@ -73917,6 +74434,11 @@ struct MetaHandle_1408AE1C0
 struct MetaHandle_1408AE300
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001408AE300
+};
+
+struct MetaHandle_1408E87F0
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x00000001408E87F0
 };
 
 struct MetaHandle_1408E8990
@@ -74329,6 +74851,11 @@ struct MetaHandle_1408F16D0
     MetaAny_140548580 tAny;                          // +0x00  0x00000001408F16D0
 };
 
+struct MetaHandle_1408F1880
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x00000001408F1880
+};
+
 struct MetaHandle_1408F1A20
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001408F1A20
@@ -74402,6 +74929,11 @@ struct MetaHandle_1408F2F10
 struct MetaHandle_1408F30C0
 {
     MetaAny_140548580 tAny;                          // +0x00  0x00000001408F30C0
+};
+
+struct MetaHandle_1408F3200
+{
+    MetaAny_140548580 tAny;                          // +0x00  0x00000001408F3200
 };
 
 struct MetaHandle_1408F33A0
@@ -76282,6 +76814,13 @@ struct Node_1407D3200
 {
     char _unk0x00[0x30];
     int nValue;                                      // +0x30  0x00000001407D3200
+};
+
+struct Node_1407D64A0
+{
+    Node_1407D64A0* pNext;                           // +0x00  0x00000001407D64A0
+    char _unk0x08[0xD0];
+    Holder_1407D64A0 tListener;                      // +0xD8  0x00000001407D64A0
 };
 
 struct Node_1407D6A40
@@ -104283,6 +104822,17 @@ struct SetIterator_0000000140EF7EF0
     unsigned int nEnd;                               // +0x12C  0x0000000140EF7EF0
 };
 
+struct SetIterator_0000000140EF8030
+{
+    Set_0000000140EE9210* pSet;                      // +0x00  0x0000000140EF8030
+    unsigned int nHeader;                            // +0x08  0x0000000140EF8030
+    char _unk0x0C[0x10C];
+    void* pContext;                                  // +0x118  0x0000000140EF8030
+    char _unk0x120[0x8];
+    unsigned int nIndex;                             // +0x128  0x0000000140EF8030
+    unsigned int nEnd;                               // +0x12C  0x0000000140EF8030
+};
+
 struct SetIterator_0000000140EF8640
 {
     Set_0000000140EE9210* pSet;                      // +0x00  0x0000000140EF8640
@@ -121864,9 +122414,9 @@ struct curl_mimepart_140B7F7D0
 struct deflate_state_140BDD060
 {
     char _unk0x00[0xBC];
-    ct_data_140BDD060 dyn_ltree[HEAP_SIZE];          // +0xBC  0x0000000140BDD060
-    ct_data_140BDD060 dyn_dtree[2 * D_CODES + 1];    // +0x9B0  0x0000000140BDD060
-    ct_data_140BDD060 bl_tree[2 * BL_CODES + 1];     // +0xAA4  0x0000000140BDD060
+    char dyn_ltree[0x8F4];                           // +0xBC  0x0000000140BDD060: ct_data_140BDD060 dyn_ltree[HEAP_SIZE];
+    char dyn_dtree[0xF4];                            // +0x9B0  0x0000000140BDD060: ct_data_140BDD060 dyn_dtree[2 * D_CODES + 1];
+    char bl_tree[0x9C];                              // +0xAA4  0x0000000140BDD060: ct_data_140BDD060 bl_tree[2 * BL_CODES + 1];
     char _unk0xB40[0xBB4];
     unsigned int last_lit;                           // +0x16F4  0x0000000140BDD060
     char _unk0x16F8[0x8];

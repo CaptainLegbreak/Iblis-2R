@@ -1345,6 +1345,20 @@
 "0x00000001404AA380"
 ]
 },
+"Args_1407CF1B0": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x00000001407CF1B0"
+],
+"pData": [
+0,
+8,
+"const String_140035890* pData;",
+"0x00000001407CF1B0"
+]
+},
 "Args_140D59B90": {
 "nCapacity": [
 16,
@@ -13529,6 +13543,20 @@
 "0x0000000140766990"
 ]
 },
+"Box_140E1C4A0": {
+"tMax": [
+16,
+12,
+"Vector3_140E1C4A0 tMax;",
+"0x0000000140E1C4A0"
+],
+"tMin": [
+4,
+12,
+"Vector3_140E1C4A0 tMin;",
+"0x0000000140E1C4A0"
+]
+},
 "Box_140F141E0": {
 "afMax": [
 12,
@@ -17767,6 +17795,38 @@
 40,
 "char aData[0x28];",
 "0x0000000140F0A5F0"
+]
+},
+"CVar_1407CF1B0": {
+"fValue": [
+176,
+4,
+"float fValue;",
+"0x00000001407CF1B0"
+],
+"nRevision": [
+124,
+4,
+"int nRevision;",
+"0x00000001407CF1B0"
+],
+"nValue": [
+180,
+4,
+"int nValue;",
+"0x00000001407CF1B0"
+],
+"szName": [
+0,
+8,
+"const char* szName;",
+"0x00000001407CF1B0"
+],
+"szValue": [
+136,
+8,
+"char* szValue;",
+"0x00000001407CF1B0"
 ]
 },
 "CacheEntry_140B60720": {
@@ -27801,6 +27861,14 @@
 "0x0000000140547D90"
 ]
 },
+"Class_140581030": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x0000000140581030"
+]
+},
 "Class_1405813D0": {
 "tMember": [
 104,
@@ -28257,6 +28325,14 @@
 "0x00000001405871D0"
 ]
 },
+"Class_140587E50": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x0000000140587E50"
+]
+},
 "Class_1405881F0": {
 "tMember": [
 92,
@@ -28329,6 +28405,14 @@
 "0x0000000140589550"
 ]
 },
+"Class_1405EC910": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x00000001405EC910"
+]
+},
 "Class_1405ECE30": {
 "tMember": [
 72,
@@ -28337,12 +28421,28 @@
 "0x00000001405ECE30"
 ]
 },
+"Class_1405ED030": {
+"tMember": [
+144,
+24,
+"String_140088E90 tMember;",
+"0x00000001405ED030"
+]
+},
 "Class_1405ED1D0": {
 "tMember": [
 144,
 72,
 "FixedString_1405ED1D0 tMember;",
 "0x00000001405ED1D0"
+]
+},
+"Class_1405ED3D0": {
+"tMember": [
+216,
+24,
+"String_140088E90 tMember;",
+"0x00000001405ED3D0"
 ]
 },
 "Class_1405ED570": {
@@ -29665,6 +29765,14 @@
 "0x00000001406ED9E0"
 ]
 },
+"Class_1406EDB20": {
+"tMember": [
+36,
+16,
+"Value16_1406EDB20 tMember;",
+"0x00000001406EDB20"
+]
+},
 "Class_1406EDCC0": {
 "tMember": [
 33,
@@ -29761,6 +29869,14 @@
 "0x00000001406F1D20"
 ]
 },
+"Class_1406F1F20": {
+"tMember": [
+184,
+24,
+"String_140088E90 tMember;",
+"0x00000001406F1F20"
+]
+},
 "Class_1406F20C0": {
 "tMember": [
 184,
@@ -29791,6 +29907,14 @@
 1,
 "bool tMember;",
 "0x00000001406F26F0"
+]
+},
+"Class_1406F28F0": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x00000001406F28F0"
 ]
 },
 "Class_1406F2C80": {
@@ -29865,6 +29989,14 @@
 "0x00000001406F4950"
 ]
 },
+"Class_1406F4A90": {
+"tMember": [
+4,
+8,
+"void* tMember;",
+"0x00000001406F4A90"
+]
+},
 "Class_14082D860": {
 "tMember": [
 0,
@@ -29895,6 +30027,14 @@
 1,
 "bool tMember;",
 "0x000000014082DC90"
+]
+},
+"Class_14082E1F0": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x000000014082E1F0"
 ]
 },
 "Class_14082E390": {
@@ -29993,12 +30133,28 @@
 "0x000000014082F930"
 ]
 },
+"Class_14082FAE0": {
+"tMember": [
+8,
+24,
+"String_140088E90 tMember;",
+"0x000000014082FAE0"
+]
+},
 "Class_14082FC80": {
 "tMember": [
 8,
 184,
 "FixedString_14082FC80 tMember;",
 "0x000000014082FC80"
+]
+},
+"Class_14082FFE0": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x000000014082FFE0"
 ]
 },
 "Class_140830180": {
@@ -30025,12 +30181,28 @@
 "0x00000001408304C0"
 ]
 },
+"Class_140831280": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x0000000140831280"
+]
+},
 "Class_140831420": {
 "tMember": [
 0,
 184,
 "FixedString_140831420 tMember;",
 "0x0000000140831420"
+]
+},
+"Class_140831620": {
+"tMember": [
+184,
+24,
+"String_140088E90 tMember;",
+"0x0000000140831620"
 ]
 },
 "Class_1408317C0": {
@@ -30137,6 +30309,14 @@
 "0x000000014088D3A0"
 ]
 },
+"Class_14088D550": {
+"tMember": [
+24,
+24,
+"String_140088E90 tMember;",
+"0x000000014088D550"
+]
+},
 "Class_14088D6F0": {
 "tMember": [
 24,
@@ -30159,6 +30339,14 @@
 4,
 "int tMember;",
 "0x000000014088DA30"
+]
+},
+"Class_14088DBE0": {
+"tMember": [
+232,
+24,
+"String_140088E90 tMember;",
+"0x000000014088DBE0"
 ]
 },
 "Class_14088DD80": {
@@ -30297,6 +30485,14 @@
 "0x0000000140890250"
 ]
 },
+"Class_140890A80": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x0000000140890A80"
+]
+},
 "Class_140890C20": {
 "tMember": [
 0,
@@ -30305,12 +30501,28 @@
 "0x0000000140890C20"
 ]
 },
+"Class_140890E20": {
+"tMember": [
+184,
+24,
+"String_140088E90 tMember;",
+"0x0000000140890E20"
+]
+},
 "Class_140890FC0": {
 "tMember": [
 184,
 184,
 "FixedString_140890FC0 tMember;",
 "0x0000000140890FC0"
+]
+},
+"Class_1408911C0": {
+"tMember": [
+368,
+24,
+"String_140088E90 tMember;",
+"0x00000001408911C0"
 ]
 },
 "Class_140891360": {
@@ -30529,12 +30741,28 @@
 "0x00000001408939E0"
 ]
 },
+"Class_140893FC0": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x0000000140893FC0"
+]
+},
 "Class_140894160": {
 "tMember": [
 0,
 184,
 "FixedString_140894160 tMember;",
 "0x0000000140894160"
+]
+},
+"Class_140894360": {
+"tMember": [
+184,
+24,
+"String_140088E90 tMember;",
+"0x0000000140894360"
 ]
 },
 "Class_140894500": {
@@ -30545,12 +30773,28 @@
 "0x0000000140894500"
 ]
 },
+"Class_140894700": {
+"tMember": [
+368,
+24,
+"String_140088E90 tMember;",
+"0x0000000140894700"
+]
+},
 "Class_1408948A0": {
 "tMember": [
 368,
 184,
 "FixedString_1408948A0 tMember;",
 "0x00000001408948A0"
+]
+},
+"Class_140894AA0": {
+"tMember": [
+552,
+24,
+"String_140088E90 tMember;",
+"0x0000000140894AA0"
 ]
 },
 "Class_140894E40": {
@@ -30617,12 +30861,28 @@
 "0x0000000140895850"
 ]
 },
+"Class_140895E90": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x0000000140895E90"
+]
+},
 "Class_140896030": {
 "tMember": [
 0,
 184,
 "FixedString_140896030 tMember;",
 "0x0000000140896030"
+]
+},
+"Class_140896230": {
+"tMember": [
+184,
+24,
+"String_140088E90 tMember;",
+"0x0000000140896230"
 ]
 },
 "Class_1408965D0": {
@@ -30735,6 +30995,14 @@
 4,
 "int tMember;",
 "0x00000001408978B0"
+]
+},
+"Class_140897E50": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x0000000140897E50"
 ]
 },
 "Class_140897FF0": {
@@ -30865,12 +31133,28 @@
 "0x000000014089AA10"
 ]
 },
+"Class_14089AB50": {
+"tMember": [
+0,
+16,
+"Value16_14089AB50 tMember;",
+"0x000000014089AB50"
+]
+},
 "Class_14089ACF0": {
 "tMember": [
 16,
 16,
 "Value16 tMember;",
 "0x000000014089ACF0"
+]
+},
+"Class_14089AE30": {
+"tMember": [
+16,
+16,
+"Value16_14089AE30 tMember;",
+"0x000000014089AE30"
 ]
 },
 "Class_14089AFD0": {
@@ -30881,12 +31165,28 @@
 "0x000000014089AFD0"
 ]
 },
+"Class_14089B110": {
+"tMember": [
+32,
+16,
+"Value16_14089B110 tMember;",
+"0x000000014089B110"
+]
+},
 "Class_14089B2B0": {
 "tMember": [
 48,
 16,
 "Value16 tMember;",
 "0x000000014089B2B0"
+]
+},
+"Class_14089B3F0": {
+"tMember": [
+48,
+16,
+"Value16_14089B3F0 tMember;",
+"0x000000014089B3F0"
 ]
 },
 "Class_14089B590": {
@@ -31905,6 +32205,14 @@
 "0x00000001408A8830"
 ]
 },
+"Class_1408A89E0": {
+"tMember": [
+272,
+24,
+"String_140088E90 tMember;",
+"0x00000001408A89E0"
+]
+},
 "Class_1408A8B80": {
 "tMember": [
 272,
@@ -32327,6 +32635,14 @@
 4,
 "int tMember;",
 "0x00000001408AE300"
+]
+},
+"Class_1408E87F0": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x00000001408E87F0"
 ]
 },
 "Class_1408E8990": {
@@ -32985,6 +33301,14 @@
 "0x00000001408F16D0"
 ]
 },
+"Class_1408F1880": {
+"tMember": [
+0,
+24,
+"String_140088E90 tMember;",
+"0x00000001408F1880"
+]
+},
 "Class_1408F1A20": {
 "tMember": [
 0,
@@ -33103,6 +33427,14 @@
 16,
 "Value16 tMember;",
 "0x00000001408F30C0"
+]
+},
+"Class_1408F3200": {
+"tMember": [
+0,
+16,
+"Value16_1408F3200 tMember;",
+"0x00000001408F3200"
 ]
 },
 "Class_1408F33A0": {
@@ -35487,6 +35819,14 @@
 4,
 "volatile int nState;",
 "0x0000000141340650"
+]
+},
+"Connection_14137FBB0": {
+"tError": [
+128,
+40,
+"String_140088E90 tError;",
+"0x000000014137FBB0"
 ]
 },
 "ConstIterator_140518380": {
@@ -75741,6 +76081,20 @@
 "0x0000000140539170"
 ]
 },
+"Iterator_1407D64A0": {
+"pBucket": [
+8,
+8,
+"Node_1407D64A0** pBucket;",
+"0x00000001407D64A0"
+],
+"pNode": [
+0,
+8,
+"Node_1407D64A0* pNode;",
+"0x00000001407D64A0"
+]
+},
 "Iterator_1409B27B0": {
 "pNode": [
 0,
@@ -81329,6 +81683,20 @@
 8,
 "Node_1406D4E10** ppBuckets;",
 "0x00000001406D4E10"
+]
+},
+"Map_1407D64A0": {
+"nBuckets": [
+0,
+8,
+"unsigned long long nBuckets;",
+"0x00000001407D64A0"
+],
+"pBuckets": [
+8,
+8,
+"Node_1407D64A0** pBuckets;",
+"0x00000001407D64A0"
 ]
 },
 "Map_1407D7EF0": {
@@ -100741,7 +101109,7 @@
 "field4_": [
 80,
 8,
-"::google::protobuf::uint64 field4_;",
+"unsigned __int64 field4_;",
 "0x00000001413B8870"
 ],
 "pMetadata": [
@@ -100807,19 +101175,19 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x00000001413B96A0"
 ],
 "field2_": [
 64,
 8,
-"::google::protobuf::uint64 field2_;",
+"unsigned __int64 field2_;",
 "0x00000001413B96A0"
 ],
 "field3_": [
 72,
 8,
-"::google::protobuf::uint64 field3_;",
+"unsigned __int64 field3_;",
 "0x00000001413B96A0"
 ],
 "pMetadata": [
@@ -100879,7 +101247,7 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x00000001413B9F80"
 ],
 "pMetadata": [
@@ -100951,13 +101319,13 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x00000001413BA650"
 ],
 "field2_": [
 64,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001413BA650"
 ],
 "pMetadata": [
@@ -101057,7 +101425,7 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x00000001413BB8B0"
 ],
 "pMetadata": [
@@ -101111,7 +101479,7 @@
 "field2_": [
 80,
 8,
-"::google::protobuf::uint64 field2_;",
+"unsigned __int64 field2_;",
 "0x00000001413BBE10"
 ],
 "pMetadata": [
@@ -101147,37 +101515,37 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x00000001413BD8D0"
 ],
 "field2_": [
 60,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001413BD8D0"
 ],
 "field3_": [
 64,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x00000001413BD8D0"
 ],
 "field4_": [
 68,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001413BD8D0"
 ],
 "field5_": [
 80,
 4,
-"::google::protobuf::uint32 field5_;",
+"unsigned __int32 field5_;",
 "0x00000001413BD8D0"
 ],
 "field6_": [
 72,
 8,
-"::google::protobuf::uint64 field6_;",
+"unsigned __int64 field6_;",
 "0x00000001413BD8D0"
 ],
 "field9_": [
@@ -101637,7 +102005,7 @@
 "field4_": [
 80,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001413C5FF0"
 ],
 "pMetadata": [
@@ -101735,25 +102103,25 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x00000001413C7130"
 ],
 "field2_": [
 64,
 8,
-"::google::protobuf::uint64 field2_;",
+"unsigned __int64 field2_;",
 "0x00000001413C7130"
 ],
 "field3_": [
 72,
 8,
-"::google::protobuf::uint64 field3_;",
+"unsigned __int64 field3_;",
 "0x00000001413C7130"
 ],
 "field4_": [
 80,
 8,
-"::google::protobuf::uint64 field4_;",
+"unsigned __int64 field4_;",
 "0x00000001413C7130"
 ],
 "pMetadata": [
@@ -101819,31 +102187,31 @@
 "field2_": [
 64,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001413C7A00"
 ],
 "field3_": [
 68,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x00000001413C7A00"
 ],
 "field4_": [
 80,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001413C7A00"
 ],
 "field7_": [
 84,
 4,
-"::google::protobuf::int32 field7_;",
+"__int32 field7_;",
 "0x00000001413C7A00"
 ],
 "field8_": [
 96,
 4,
-"::google::protobuf::int32 field8_;",
+"__int32 field8_;",
 "0x00000001413C7A00"
 ],
 "pMetadata": [
@@ -101863,19 +102231,19 @@
 "field3_": [
 80,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x00000001413C8E00"
 ],
 "field6_": [
 84,
 4,
-"::google::protobuf::uint32 field6_;",
+"unsigned __int32 field6_;",
 "0x00000001413C8E00"
 ],
 "field7_": [
 96,
 4,
-"::google::protobuf::uint32 field7_;",
+"unsigned __int32 field7_;",
 "0x00000001413C8E00"
 ],
 "field8_": [
@@ -101901,19 +102269,19 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x00000001413CA3C0"
 ],
 "field2_": [
 60,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001413CA3C0"
 ],
 "field3_": [
 64,
 8,
-"::google::protobuf::uint64 field3_;",
+"unsigned __int64 field3_;",
 "0x00000001413CA3C0"
 ],
 "pMetadata": [
@@ -102005,7 +102373,7 @@
 "field1_": [
 64,
 4,
-"::google::protobuf::int32 field1_;",
+"__int32 field1_;",
 "0x00000001413CAAC0"
 ],
 "pMetadata": [
@@ -102059,7 +102427,7 @@
 "field2_": [
 64,
 8,
-"::google::protobuf::uint64 field2_;",
+"unsigned __int64 field2_;",
 "0x00000001413CB260"
 ],
 "pMetadata": [
@@ -102189,7 +102557,7 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x00000001413CE8A0"
 ],
 "pMetadata": [
@@ -102365,13 +102733,13 @@
 "field2_": [
 88,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001413D0730"
 ],
 "field4_": [
 92,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001413D0730"
 ],
 "pMetadata": [
@@ -102481,7 +102849,7 @@
 "field2_": [
 64,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001413D3450"
 ],
 "pMetadata": [
@@ -102527,13 +102895,13 @@
 "field10_": [
 132,
 4,
-"::google::protobuf::uint32 field10_;",
+"unsigned __int32 field10_;",
 "0x00000001413D3E60"
 ],
 "field11_": [
 144,
 4,
-"::google::protobuf::uint32 field11_;",
+"unsigned __int32 field11_;",
 "0x00000001413D3E60"
 ],
 "field14_": [
@@ -102545,13 +102913,13 @@
 "field15_": [
 160,
 4,
-"::google::protobuf::uint32 field15_;",
+"unsigned __int32 field15_;",
 "0x00000001413D3E60"
 ],
 "field9_": [
 128,
 4,
-"::google::protobuf::uint32 field9_;",
+"unsigned __int32 field9_;",
 "0x00000001413D3E60"
 ],
 "pMetadata": [
@@ -102571,13 +102939,13 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x00000001413D53C0"
 ],
 "field2_": [
 60,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001413D53C0"
 ],
 "pMetadata": [
@@ -102629,13 +102997,13 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x00000001413D5D70"
 ],
 "field5_": [
 88,
 4,
-"::google::protobuf::uint32 field5_;",
+"unsigned __int32 field5_;",
 "0x00000001413D5D70"
 ],
 "field6_": [
@@ -102653,13 +103021,13 @@
 "field8_": [
 96,
 4,
-"::google::protobuf::uint32 field8_;",
+"unsigned __int32 field8_;",
 "0x00000001413D5D70"
 ],
 "field9_": [
 100,
 4,
-"::google::protobuf::uint32 field9_;",
+"unsigned __int32 field9_;",
 "0x00000001413D5D70"
 ],
 "pMetadata": [
@@ -102685,31 +103053,31 @@
 "field12_": [
 128,
 4,
-"::google::protobuf::uint32 field12_;",
+"unsigned __int32 field12_;",
 "0x00000001413D6CD0"
 ],
 "field13_": [
 112,
 8,
-"::google::protobuf::uint64 field13_;",
+"unsigned __int64 field13_;",
 "0x00000001413D6CD0"
 ],
 "field14_": [
 120,
 8,
-"::google::protobuf::uint64 field14_;",
+"unsigned __int64 field14_;",
 "0x00000001413D6CD0"
 ],
 "field2_": [
 72,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001413D6CD0"
 ],
 "field4_": [
 76,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001413D6CD0"
 ],
 "field6_": [
@@ -102721,19 +103089,19 @@
 "field7_": [
 88,
 4,
-"::google::protobuf::uint32 field7_;",
+"unsigned __int32 field7_;",
 "0x00000001413D6CD0"
 ],
 "field8_": [
 92,
 4,
-"::google::protobuf::uint32 field8_;",
+"unsigned __int32 field8_;",
 "0x00000001413D6CD0"
 ],
 "field9_": [
 100,
 4,
-"::google::protobuf::uint32 field9_;",
+"unsigned __int32 field9_;",
 "0x00000001413D6CD0"
 ],
 "pMetadata": [
@@ -102797,19 +103165,19 @@
 "field10_": [
 104,
 8,
-"::google::protobuf::uint64 field10_;",
+"unsigned __int64 field10_;",
 "0x00000001413D9460"
 ],
 "field11_": [
 116,
 4,
-"::google::protobuf::uint32 field11_;",
+"unsigned __int32 field11_;",
 "0x00000001413D9460"
 ],
 "field12_": [
 120,
 8,
-"::google::protobuf::uint64 field12_;",
+"unsigned __int64 field12_;",
 "0x00000001413D9460"
 ],
 "field13_": [
@@ -102821,31 +103189,31 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x00000001413D9460"
 ],
 "field2_": [
 60,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001413D9460"
 ],
 "field3_": [
 64,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x00000001413D9460"
 ],
 "field4_": [
 68,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001413D9460"
 ],
 "field9_": [
 112,
 4,
-"::google::protobuf::uint32 field9_;",
+"unsigned __int32 field9_;",
 "0x00000001413D9460"
 ],
 "pMetadata": [
@@ -102967,31 +103335,31 @@
 "field2_": [
 64,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001413DB410"
 ],
 "field3_": [
 68,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x00000001413DB410"
 ],
 "field4_": [
 72,
 8,
-"::google::protobuf::uint64 field4_;",
+"unsigned __int64 field4_;",
 "0x00000001413DB410"
 ],
 "field5_": [
 88,
 4,
-"::google::protobuf::uint32 field5_;",
+"unsigned __int32 field5_;",
 "0x00000001413DB410"
 ],
 "field6_": [
 80,
 8,
-"::google::protobuf::uint64 field6_;",
+"unsigned __int64 field6_;",
 "0x00000001413DB410"
 ],
 "pMetadata": [
@@ -103025,31 +103393,31 @@
 "field3_": [
 72,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x00000001413DC050"
 ],
 "field4_": [
 76,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001413DC050"
 ],
 "field6_": [
 88,
 4,
-"::google::protobuf::uint32 field6_;",
+"unsigned __int32 field6_;",
 "0x00000001413DC050"
 ],
 "field7_": [
 92,
 4,
-"::google::protobuf::uint32 field7_;",
+"unsigned __int32 field7_;",
 "0x00000001413DC050"
 ],
 "field8_": [
 120,
 4,
-"::google::protobuf::uint32 field8_;",
+"unsigned __int32 field8_;",
 "0x00000001413DC050"
 ],
 "pMetadata": [
@@ -103113,55 +103481,55 @@
 "field11_": [
 124,
 4,
-"::google::protobuf::uint32 field11_;",
+"unsigned __int32 field11_;",
 "0x00000001413DD7A0"
 ],
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x00000001413DD7A0"
 ],
 "field2_": [
 64,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001413DD7A0"
 ],
 "field3_": [
 68,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x00000001413DD7A0"
 ],
 "field4_": [
 80,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001413DD7A0"
 ],
 "field6_": [
 84,
 4,
-"::google::protobuf::uint32 field6_;",
+"unsigned __int32 field6_;",
 "0x00000001413DD7A0"
 ],
 "field7_": [
 88,
 4,
-"::google::protobuf::uint32 field7_;",
+"unsigned __int32 field7_;",
 "0x00000001413DD7A0"
 ],
 "field8_": [
 92,
 4,
-"::google::protobuf::uint32 field8_;",
+"unsigned __int32 field8_;",
 "0x00000001413DD7A0"
 ],
 "field9_": [
 120,
 4,
-"::google::protobuf::uint32 field9_;",
+"unsigned __int32 field9_;",
 "0x00000001413DD7A0"
 ],
 "pMetadata": [
@@ -103325,19 +103693,19 @@
 "field2_": [
 64,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001413E5C10"
 ],
 "field3_": [
 68,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x00000001413E5C10"
 ],
 "field4_": [
 72,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001413E5C10"
 ],
 "pMetadata": [
@@ -103403,7 +103771,7 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x00000001413E7CC0"
 ],
 "pMetadata": [
@@ -103455,7 +103823,7 @@
 "field1_": [
 80,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x00000001413E8560"
 ],
 "pMetadata": [
@@ -103527,7 +103895,7 @@
 "field4_": [
 96,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001413E9850"
 ],
 "pMetadata": [
@@ -103853,19 +104221,19 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x00000001413F2570"
 ],
 "field4_": [
 80,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001413F2570"
 ],
 "field5_": [
 84,
 4,
-"::google::protobuf::uint32 field5_;",
+"unsigned __int32 field5_;",
 "0x00000001413F2570"
 ],
 "field6_": [
@@ -103877,7 +104245,7 @@
 "field7_": [
 88,
 4,
-"::google::protobuf::uint32 field7_;",
+"unsigned __int32 field7_;",
 "0x00000001413F2570"
 ],
 "field8_": [
@@ -103889,7 +104257,7 @@
 "field9_": [
 104,
 4,
-"::google::protobuf::uint32 field9_;",
+"unsigned __int32 field9_;",
 "0x00000001413F2570"
 ],
 "pMetadata": [
@@ -104021,7 +104389,7 @@
 "field1_": [
 88,
 4,
-"::google::protobuf::int32 field1_;",
+"__int32 field1_;",
 "0x00000001413F6540"
 ],
 "pMetadata": [
@@ -104079,7 +104447,7 @@
 "field5_": [
 64,
 8,
-"::google::protobuf::uint64 field5_;",
+"unsigned __int64 field5_;",
 "0x00000001413FF260"
 ],
 "pMetadata": [
@@ -104191,13 +104559,13 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x0000000141407C00"
 ],
 "field3_": [
 72,
 8,
-"::google::protobuf::uint64 field3_;",
+"unsigned __int64 field3_;",
 "0x0000000141407C00"
 ],
 "field5_": [
@@ -104209,7 +104577,7 @@
 "field7_": [
 116,
 4,
-"::google::protobuf::uint32 field7_;",
+"unsigned __int32 field7_;",
 "0x0000000141407C00"
 ],
 "field8_": [
@@ -104221,7 +104589,7 @@
 "field9_": [
 128,
 4,
-"::google::protobuf::uint32 field9_;",
+"unsigned __int32 field9_;",
 "0x0000000141407C00"
 ],
 "pMetadata": [
@@ -104241,7 +104609,7 @@
 "field2_": [
 80,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x0000000141408A90"
 ],
 "pMetadata": [
@@ -104261,13 +104629,13 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x00000001414099E0"
 ],
 "field2_": [
 64,
 8,
-"::google::protobuf::uint64 field2_;",
+"unsigned __int64 field2_;",
 "0x00000001414099E0"
 ],
 "pMetadata": [
@@ -104295,13 +104663,13 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x000000014140AA10"
 ],
 "field2_": [
 80,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x000000014140AA10"
 ],
 "pMetadata": [
@@ -104353,7 +104721,7 @@
 "field3_": [
 64,
 8,
-"::google::protobuf::uint64 field3_;",
+"unsigned __int64 field3_;",
 "0x000000014140B540"
 ],
 "pMetadata": [
@@ -104431,13 +104799,13 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x000000014140BD80"
 ],
 "field3_": [
 72,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x000000014140BD80"
 ],
 "pMetadata": [
@@ -104515,7 +104883,7 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x000000014140C5C0"
 ],
 "field4_": [
@@ -104527,7 +104895,7 @@
 "field5_": [
 116,
 4,
-"::google::protobuf::uint32 field5_;",
+"unsigned __int32 field5_;",
 "0x000000014140C5C0"
 ],
 "pMetadata": [
@@ -104555,7 +104923,7 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x000000014140D0B0"
 ],
 "pMetadata": [
@@ -104583,13 +104951,13 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x000000014140DE60"
 ],
 "field2_": [
 64,
 8,
-"::google::protobuf::uint64 field2_;",
+"unsigned __int64 field2_;",
 "0x000000014140DE60"
 ],
 "pMetadata": [
@@ -104641,19 +105009,19 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x0000000141410100"
 ],
 "field2_": [
 60,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x0000000141410100"
 ],
 "field3_": [
 64,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x0000000141410100"
 ],
 "pMetadata": [
@@ -104743,31 +105111,31 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x0000000141412EA0"
 ],
 "field2_": [
 64,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x0000000141412EA0"
 ],
 "field3_": [
 68,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x0000000141412EA0"
 ],
 "field4_": [
 72,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x0000000141412EA0"
 ],
 "field5_": [
 76,
 4,
-"::google::protobuf::uint32 field5_;",
+"unsigned __int32 field5_;",
 "0x0000000141412EA0"
 ],
 "pMetadata": [
@@ -104813,25 +105181,25 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x00000001414136F0"
 ],
 "field2_": [
 64,
 8,
-"::google::protobuf::uint64 field2_;",
+"unsigned __int64 field2_;",
 "0x00000001414136F0"
 ],
 "field3_": [
 72,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x00000001414136F0"
 ],
 "field4_": [
 76,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001414136F0"
 ],
 "pMetadata": [
@@ -104921,25 +105289,25 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x0000000141413E60"
 ],
 "field2_": [
 60,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x0000000141413E60"
 ],
 "field3_": [
 64,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x0000000141413E60"
 ],
 "field4_": [
 68,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x0000000141413E60"
 ],
 "field5_": [
@@ -104951,13 +105319,13 @@
 "field6_": [
 76,
 4,
-"::google::protobuf::uint32 field6_;",
+"unsigned __int32 field6_;",
 "0x0000000141413E60"
 ],
 "field7_": [
 80,
 4,
-"::google::protobuf::uint32 field7_;",
+"unsigned __int32 field7_;",
 "0x0000000141413E60"
 ],
 "pMetadata": [
@@ -105297,13 +105665,13 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x000000014141B290"
 ],
 "field2_": [
 60,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x000000014141B290"
 ],
 "pMetadata": [
@@ -105463,25 +105831,25 @@
 "field1_": [
 56,
 8,
-"::google::protobuf::uint64 field1_;",
+"unsigned __int64 field1_;",
 "0x000000014141EB80"
 ],
 "field2_": [
 64,
 8,
-"::google::protobuf::uint64 field2_;",
+"unsigned __int64 field2_;",
 "0x000000014141EB80"
 ],
 "field3_": [
 72,
 8,
-"::google::protobuf::uint64 field3_;",
+"unsigned __int64 field3_;",
 "0x000000014141EB80"
 ],
 "field4_": [
 80,
 8,
-"::google::protobuf::uint64 field4_;",
+"unsigned __int64 field4_;",
 "0x000000014141EB80"
 ],
 "pMetadata": [
@@ -105575,13 +105943,13 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x0000000141422CF0"
 ],
 "field2_": [
 60,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x0000000141422CF0"
 ],
 "field4_": [
@@ -105653,13 +106021,13 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x0000000141424B20"
 ],
 "field2_": [
 60,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x0000000141424B20"
 ],
 "pMetadata": [
@@ -105753,7 +106121,7 @@
 "field2_": [
 88,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x00000001414274C0"
 ],
 "pMetadata": [
@@ -105773,7 +106141,7 @@
 "field4_": [
 104,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x0000000141428440"
 ],
 "pMetadata": [
@@ -105845,25 +106213,25 @@
 "field2_": [
 88,
 4,
-"::google::protobuf::int32 field2_;",
+"__int32 field2_;",
 "0x0000000141429D70"
 ],
 "field3_": [
 64,
 8,
-"::google::protobuf::uint64 field3_;",
+"unsigned __int64 field3_;",
 "0x0000000141429D70"
 ],
 "field4_": [
 72,
 8,
-"::google::protobuf::uint64 field4_;",
+"unsigned __int64 field4_;",
 "0x0000000141429D70"
 ],
 "field5_": [
 80,
 8,
-"::google::protobuf::uint64 field5_;",
+"unsigned __int64 field5_;",
 "0x0000000141429D70"
 ],
 "pMetadata": [
@@ -105883,25 +106251,25 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x000000014142AA30"
 ],
 "field2_": [
 60,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x000000014142AA30"
 ],
 "field3_": [
 64,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x000000014142AA30"
 ],
 "field4_": [
 68,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x000000014142AA30"
 ],
 "pMetadata": [
@@ -105971,7 +106339,7 @@
 "field6_": [
 112,
 4,
-"::google::protobuf::uint32 field6_;",
+"unsigned __int32 field6_;",
 "0x000000014142BBB0"
 ],
 "pMetadata": [
@@ -106025,31 +106393,31 @@
 "field2_": [
 64,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x000000014142CD80"
 ],
 "field3_": [
 68,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x000000014142CD80"
 ],
 "field4_": [
 72,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x000000014142CD80"
 ],
 "field5_": [
 76,
 4,
-"::google::protobuf::uint32 field5_;",
+"unsigned __int32 field5_;",
 "0x000000014142CD80"
 ],
 "field6_": [
 80,
 4,
-"::google::protobuf::uint32 field6_;",
+"unsigned __int32 field6_;",
 "0x000000014142CD80"
 ],
 "pMetadata": [
@@ -106069,13 +106437,13 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x000000014142D910"
 ],
 "field2_": [
 60,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x000000014142D910"
 ],
 "field3_": [
@@ -106087,19 +106455,19 @@
 "field4_": [
 68,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x000000014142D910"
 ],
 "field5_": [
 72,
 4,
-"::google::protobuf::uint32 field5_;",
+"unsigned __int32 field5_;",
 "0x000000014142D910"
 ],
 "field6_": [
 76,
 4,
-"::google::protobuf::uint32 field6_;",
+"unsigned __int32 field6_;",
 "0x000000014142D910"
 ],
 "pMetadata": [
@@ -106119,13 +106487,13 @@
 "field1_": [
 72,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x000000014142EAC0"
 ],
 "field2_": [
 56,
 8,
-"::google::protobuf::uint64 field2_;",
+"unsigned __int64 field2_;",
 "0x000000014142EAC0"
 ],
 "pMetadata": [
@@ -106243,7 +106611,7 @@
 "field3_": [
 96,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x00000001414315D0"
 ],
 "pMetadata": [
@@ -106271,13 +106639,13 @@
 "field5_": [
 88,
 4,
-"::google::protobuf::uint32 field5_;",
+"unsigned __int32 field5_;",
 "0x00000001414325D0"
 ],
 "field6_": [
 92,
 4,
-"::google::protobuf::uint32 field6_;",
+"unsigned __int32 field6_;",
 "0x00000001414325D0"
 ],
 "pMetadata": [
@@ -106391,7 +106759,7 @@
 "field4_": [
 88,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x00000001414335E0"
 ],
 "field6_": [
@@ -106403,7 +106771,7 @@
 "field7_": [
 96,
 8,
-"::google::protobuf::uint64 field7_;",
+"unsigned __int64 field7_;",
 "0x00000001414335E0"
 ],
 "pMetadata": [
@@ -106593,7 +106961,7 @@
 "field2_": [
 64,
 8,
-"::google::protobuf::uint64 field2_;",
+"unsigned __int64 field2_;",
 "0x0000000141510B80"
 ],
 "pMetadata": [
@@ -106757,19 +107125,19 @@
 "field1_": [
 56,
 4,
-"::google::protobuf::uint32 field1_;",
+"unsigned __int32 field1_;",
 "0x0000000141513F10"
 ],
 "field2_": [
 60,
 4,
-"::google::protobuf::uint32 field2_;",
+"unsigned __int32 field2_;",
 "0x0000000141513F10"
 ],
 "field3_": [
 72,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x0000000141513F10"
 ],
 "pMetadata": [
@@ -107023,7 +107391,7 @@
 "field5_": [
 88,
 4,
-"::google::protobuf::int32 field5_;",
+"__int32 field5_;",
 "0x0000000141515D00"
 ],
 "pMetadata": [
@@ -107043,31 +107411,31 @@
 "field2_": [
 64,
 8,
-"::google::protobuf::uint64 field2_;",
+"unsigned __int64 field2_;",
 "0x0000000141516CA0"
 ],
 "field3_": [
 72,
 8,
-"::google::protobuf::int64 field3_;",
+"__int64 field3_;",
 "0x0000000141516CA0"
 ],
 "field7_": [
 160,
 4,
-"::google::protobuf::uint32 field7_;",
+"unsigned __int32 field7_;",
 "0x0000000141516CA0"
 ],
 "field8_": [
 104,
 8,
-"::google::protobuf::uint64 field8_;",
+"unsigned __int64 field8_;",
 "0x0000000141516CA0"
 ],
 "field9_": [
 112,
 8,
-"::google::protobuf::uint64 field9_;",
+"unsigned __int64 field9_;",
 "0x0000000141516CA0"
 ],
 "pMetadata": [
@@ -107101,7 +107469,7 @@
 "field3_": [
 64,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x000000014151A820"
 ],
 "pMetadata": [
@@ -107235,19 +107603,19 @@
 "field3_": [
 88,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x000000014151EB60"
 ],
 "field4_": [
 92,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x000000014151EB60"
 ],
 "field6_": [
 96,
 8,
-"::google::protobuf::uint64 field6_;",
+"unsigned __int64 field6_;",
 "0x000000014151EB60"
 ],
 "pMetadata": [
@@ -107267,13 +107635,13 @@
 "field201_": [
 112,
 4,
-"::google::protobuf::int32 field201_;",
+"__int32 field201_;",
 "0x0000000141520420"
 ],
 "field30_": [
 72,
 8,
-"::google::protobuf::uint64 field30_;",
+"unsigned __int64 field30_;",
 "0x0000000141520420"
 ],
 "pMetadata": [
@@ -107359,19 +107727,19 @@
 "field110_": [
 100,
 4,
-"::google::protobuf::int32 field110_;",
+"__int32 field110_;",
 "0x0000000141522540"
 ],
 "field30_": [
 72,
 8,
-"::google::protobuf::uint64 field30_;",
+"unsigned __int64 field30_;",
 "0x0000000141522540"
 ],
 "field40_": [
 96,
 4,
-"::google::protobuf::int32 field40_;",
+"__int32 field40_;",
 "0x0000000141522540"
 ],
 "pMetadata": [
@@ -107399,19 +107767,19 @@
 "field15_": [
 164,
 4,
-"::google::protobuf::uint32 field15_;",
+"unsigned __int32 field15_;",
 "0x00000001415247E0"
 ],
 "field5_": [
 88,
 8,
-"::google::protobuf::uint64 field5_;",
+"unsigned __int64 field5_;",
 "0x00000001415247E0"
 ],
 "field6_": [
 160,
 4,
-"::google::protobuf::uint32 field6_;",
+"unsigned __int32 field6_;",
 "0x00000001415247E0"
 ],
 "pMetadata": [
@@ -107579,25 +107947,25 @@
 "field3_": [
 88,
 4,
-"::google::protobuf::uint32 field3_;",
+"unsigned __int32 field3_;",
 "0x000000014152B170"
 ],
 "field4_": [
 92,
 4,
-"::google::protobuf::uint32 field4_;",
+"unsigned __int32 field4_;",
 "0x000000014152B170"
 ],
 "field7_": [
 104,
 8,
-"::google::protobuf::uint64 field7_;",
+"unsigned __int64 field7_;",
 "0x000000014152B170"
 ],
 "field8_": [
 112,
 8,
-"::google::protobuf::int64 field8_;",
+"__int64 field8_;",
 "0x000000014152B170"
 ],
 "pMetadata": [
@@ -107611,6 +107979,26 @@
 8,
 "const void* pVtbl;",
 "0x000000014152B170"
+]
+},
+"Message_14152C520": {
+"field2_": [
+60,
+4,
+"float field2_;",
+"0x000000014152C520"
+],
+"pMetadata": [
+8,
+8,
+"void* pMetadata;",
+"0x000000014152C520"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x000000014152C520"
 ]
 },
 "Message_14152C800": {
@@ -108225,6 +108613,14 @@
 "0x0000000140547D90"
 ]
 },
+"MetaHandle_140581030": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140581030"
+]
+},
 "MetaHandle_1405813D0": {
 "tAny": [
 0,
@@ -108681,6 +109077,14 @@
 "0x00000001405871D0"
 ]
 },
+"MetaHandle_140587E50": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140587E50"
+]
+},
 "MetaHandle_1405881F0": {
 "tAny": [
 0,
@@ -108753,6 +109157,14 @@
 "0x0000000140589550"
 ]
 },
+"MetaHandle_1405EC910": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x00000001405EC910"
+]
+},
 "MetaHandle_1405ECE30": {
 "tAny": [
 0,
@@ -108761,12 +109173,28 @@
 "0x00000001405ECE30"
 ]
 },
+"MetaHandle_1405ED030": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x00000001405ED030"
+]
+},
 "MetaHandle_1405ED1D0": {
 "tAny": [
 0,
 40,
 "MetaAny_140548580 tAny;",
 "0x00000001405ED1D0"
+]
+},
+"MetaHandle_1405ED3D0": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x00000001405ED3D0"
 ]
 },
 "MetaHandle_1405ED570": {
@@ -110089,6 +110517,14 @@
 "0x00000001406ED9E0"
 ]
 },
+"MetaHandle_1406EDB20": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x00000001406EDB20"
+]
+},
 "MetaHandle_1406EDCC0": {
 "tAny": [
 0,
@@ -110185,6 +110621,14 @@
 "0x00000001406F1D20"
 ]
 },
+"MetaHandle_1406F1F20": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x00000001406F1F20"
+]
+},
 "MetaHandle_1406F20C0": {
 "tAny": [
 0,
@@ -110215,6 +110659,14 @@
 40,
 "MetaAny_140548580 tAny;",
 "0x00000001406F26F0"
+]
+},
+"MetaHandle_1406F28F0": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x00000001406F28F0"
 ]
 },
 "MetaHandle_1406F2C80": {
@@ -110289,6 +110741,14 @@
 "0x00000001406F4950"
 ]
 },
+"MetaHandle_1406F4A90": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x00000001406F4A90"
+]
+},
 "MetaHandle_14082D860": {
 "tAny": [
 0,
@@ -110319,6 +110779,14 @@
 40,
 "MetaAny_140548580 tAny;",
 "0x000000014082DC90"
+]
+},
+"MetaHandle_14082E1F0": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x000000014082E1F0"
 ]
 },
 "MetaHandle_14082E390": {
@@ -110417,12 +110885,28 @@
 "0x000000014082F930"
 ]
 },
+"MetaHandle_14082FAE0": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x000000014082FAE0"
+]
+},
 "MetaHandle_14082FC80": {
 "tAny": [
 0,
 40,
 "MetaAny_140548580 tAny;",
 "0x000000014082FC80"
+]
+},
+"MetaHandle_14082FFE0": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x000000014082FFE0"
 ]
 },
 "MetaHandle_140830180": {
@@ -110449,12 +110933,28 @@
 "0x00000001408304C0"
 ]
 },
+"MetaHandle_140831280": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140831280"
+]
+},
 "MetaHandle_140831420": {
 "tAny": [
 0,
 40,
 "MetaAny_140548580 tAny;",
 "0x0000000140831420"
+]
+},
+"MetaHandle_140831620": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140831620"
 ]
 },
 "MetaHandle_1408317C0": {
@@ -110561,6 +111061,14 @@
 "0x000000014088D3A0"
 ]
 },
+"MetaHandle_14088D550": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x000000014088D550"
+]
+},
 "MetaHandle_14088D6F0": {
 "tAny": [
 0,
@@ -110583,6 +111091,14 @@
 40,
 "MetaAny_140548580 tAny;",
 "0x000000014088DA30"
+]
+},
+"MetaHandle_14088DBE0": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x000000014088DBE0"
 ]
 },
 "MetaHandle_14088DD80": {
@@ -110721,6 +111237,14 @@
 "0x0000000140890250"
 ]
 },
+"MetaHandle_140890A80": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140890A80"
+]
+},
 "MetaHandle_140890C20": {
 "tAny": [
 0,
@@ -110729,12 +111253,28 @@
 "0x0000000140890C20"
 ]
 },
+"MetaHandle_140890E20": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140890E20"
+]
+},
 "MetaHandle_140890FC0": {
 "tAny": [
 0,
 40,
 "MetaAny_140548580 tAny;",
 "0x0000000140890FC0"
+]
+},
+"MetaHandle_1408911C0": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x00000001408911C0"
 ]
 },
 "MetaHandle_140891360": {
@@ -110953,12 +111493,28 @@
 "0x00000001408939E0"
 ]
 },
+"MetaHandle_140893FC0": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140893FC0"
+]
+},
 "MetaHandle_140894160": {
 "tAny": [
 0,
 40,
 "MetaAny_140548580 tAny;",
 "0x0000000140894160"
+]
+},
+"MetaHandle_140894360": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140894360"
 ]
 },
 "MetaHandle_140894500": {
@@ -110969,12 +111525,28 @@
 "0x0000000140894500"
 ]
 },
+"MetaHandle_140894700": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140894700"
+]
+},
 "MetaHandle_1408948A0": {
 "tAny": [
 0,
 40,
 "MetaAny_140548580 tAny;",
 "0x00000001408948A0"
+]
+},
+"MetaHandle_140894AA0": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140894AA0"
 ]
 },
 "MetaHandle_140894E40": {
@@ -111041,12 +111613,28 @@
 "0x0000000140895850"
 ]
 },
+"MetaHandle_140895E90": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140895E90"
+]
+},
 "MetaHandle_140896030": {
 "tAny": [
 0,
 40,
 "MetaAny_140548580 tAny;",
 "0x0000000140896030"
+]
+},
+"MetaHandle_140896230": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140896230"
 ]
 },
 "MetaHandle_1408965D0": {
@@ -111159,6 +111747,14 @@
 40,
 "MetaAny_140548580 tAny;",
 "0x00000001408978B0"
+]
+},
+"MetaHandle_140897E50": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x0000000140897E50"
 ]
 },
 "MetaHandle_140897FF0": {
@@ -111289,12 +111885,28 @@
 "0x000000014089AA10"
 ]
 },
+"MetaHandle_14089AB50": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x000000014089AB50"
+]
+},
 "MetaHandle_14089ACF0": {
 "tAny": [
 0,
 40,
 "MetaAny_140548580 tAny;",
 "0x000000014089ACF0"
+]
+},
+"MetaHandle_14089AE30": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x000000014089AE30"
 ]
 },
 "MetaHandle_14089AFD0": {
@@ -111305,12 +111917,28 @@
 "0x000000014089AFD0"
 ]
 },
+"MetaHandle_14089B110": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x000000014089B110"
+]
+},
 "MetaHandle_14089B2B0": {
 "tAny": [
 0,
 40,
 "MetaAny_140548580 tAny;",
 "0x000000014089B2B0"
+]
+},
+"MetaHandle_14089B3F0": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x000000014089B3F0"
 ]
 },
 "MetaHandle_14089B590": {
@@ -112329,6 +112957,14 @@
 "0x00000001408A8830"
 ]
 },
+"MetaHandle_1408A89E0": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x00000001408A89E0"
+]
+},
 "MetaHandle_1408A8B80": {
 "tAny": [
 0,
@@ -112751,6 +113387,14 @@
 40,
 "MetaAny_140548580 tAny;",
 "0x00000001408AE300"
+]
+},
+"MetaHandle_1408E87F0": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x00000001408E87F0"
 ]
 },
 "MetaHandle_1408E8990": {
@@ -113409,6 +114053,14 @@
 "0x00000001408F16D0"
 ]
 },
+"MetaHandle_1408F1880": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x00000001408F1880"
+]
+},
 "MetaHandle_1408F1A20": {
 "tAny": [
 0,
@@ -113527,6 +114179,14 @@
 40,
 "MetaAny_140548580 tAny;",
 "0x00000001408F30C0"
+]
+},
+"MetaHandle_1408F3200": {
+"tAny": [
+0,
+40,
+"MetaAny_140548580 tAny;",
+"0x00000001408F3200"
 ]
 },
 "MetaHandle_1408F33A0": {
@@ -117603,6 +118263,20 @@
 4,
 "int nValue;",
 "0x00000001407D3200"
+]
+},
+"Node_1407D64A0": {
+"pNext": [
+0,
+8,
+"Node_1407D64A0* pNext;",
+"0x00000001407D64A0"
+],
+"tListener": [
+216,
+8,
+"Holder_1407D64A0 tListener;",
+"0x00000001407D64A0"
 ]
 },
 "Node_1407D6A40": {
@@ -178571,6 +179245,38 @@
 "0x0000000140EF7EF0"
 ]
 },
+"SetIterator_0000000140EF8030": {
+"nEnd": [
+300,
+4,
+"unsigned int nEnd;",
+"0x0000000140EF8030"
+],
+"nHeader": [
+8,
+4,
+"unsigned int nHeader;",
+"0x0000000140EF8030"
+],
+"nIndex": [
+296,
+4,
+"unsigned int nIndex;",
+"0x0000000140EF8030"
+],
+"pContext": [
+280,
+8,
+"void* pContext;",
+"0x0000000140EF8030"
+],
+"pSet": [
+0,
+8,
+"Set_0000000140EE9210* pSet;",
+"0x0000000140EF8030"
+]
+},
 "SetIterator_0000000140EF8640": {
 "nEnd": [
 300,
@@ -217983,6 +218689,14 @@
 12,
 "float a[3];",
 "0x0000000140E13B60"
+]
+},
+"Vector3_140E1C4A0": {
+"a": [
+0,
+12,
+"float a[3];",
+"0x0000000140E1C4A0"
 ]
 },
 "Vector3_140EDB450": {
