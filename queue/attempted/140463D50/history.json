@@ -9,5 +9,15 @@
   "distance": 1008,
   "last_problem": "OverseerWhip: ours is 848 bytes, the original is 840",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:26:33Z",
+  "released": "2026-12-22 13:41:00Z",
+  "reason": "840 bytes, all equal but the order of 3 instructions at +0x1D0: the original loads dwAuraLenCalc (r8d) before the version byte and the zeroed members of the state parameters, ours after",
+  "compiles": 5,
+  "distance": 1028,
+  "last_problem": "SKILLS_SrvDo131_OverseerWhip: ours is 868 bytes, the original is 840"
  }
 ]
