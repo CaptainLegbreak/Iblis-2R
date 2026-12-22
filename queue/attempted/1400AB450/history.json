@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:38:32Z",
+  "released": "2026-12-22 04:40:38Z",
+  "reason": "rcx home spill and the int-flag test form; map in NOTES",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x30; gave the index register to the guard read at +0x36; moved the static guard's initialiser inline at +0x4a (61 bytes)): sub_00000001400AB450: ours is 247 bytes, the original is 257",
+  "best": true
+ }
+]
