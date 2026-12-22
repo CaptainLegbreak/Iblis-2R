@@ -8,21 +8,21 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Device_0000000140162150
+struct Device_00000001401643F0
 {
     long long nId;                          // 0x00
     char pad0x08[0xA0];
 };
 
-struct Channel_0000000140162150
+struct Channel_00000001401643F0
 {
     bool bActive;                           // 0x00
     char pad0x01[0x0F];
     long long nDeviceId;                    // 0x10
 };
 
-extern Device_0000000140162150 g_0000000141E29D10[4];   // 0x0000000141E29D10
-extern Channel_0000000140162150 g_0000000141D1C820[8];   // 0x0000000141D1C820
+extern Device_00000001401643F0 g_0000000141E29D10[4];   // 0x0000000141E29D10
+extern Channel_00000001401643F0 g_0000000141D1C820[8];   // 0x0000000141D1C820
 
 // A growable byte list; the capacity's top bit marks storage it doesn't own.
 struct ByteList_0000000140162150
@@ -38,7 +38,9 @@ struct ByteList_0000000140162150
     }
 };
 
-void sub_0000000140BB91D0(Channel_0000000140162150* pChannels, ByteList_0000000140162150* pList);   // 0x0000000140BB91D0
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) void sub_0000000140BB91D0(Channel_00000001401643F0* pChannels, ByteList_0000000140162150* pList);   // 0x0000000140BB91D0
+// iblis: differs this unit uses the type it needs of it
 
 static inline long long ChannelDevice_0000000140162150(char nChannel)
 {
