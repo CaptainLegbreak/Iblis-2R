@@ -23,7 +23,8 @@ namespace internal {
 
 
 struct ENTT_API type_seq final {
-    [[nodiscard]] static id_type next() ENTT_NOEXCEPT {
+    // D2R: inlined everywhere by link-time code generation, like value() below
+    [[nodiscard]] static __forceinline id_type next() ENTT_NOEXCEPT {
         static ENTT_MAYBE_ATOMIC(id_type) value{};
         return value++;
     }
@@ -93,7 +94,7 @@ struct ENTT_API type_seq final {
      * @brief Returns the sequential identifier of a given type.
      * @return The sequential identifier of a given type.
      */
-    [[nodiscard]] static id_type value() ENTT_NOEXCEPT {
+    [[nodiscard]] static __forceinline id_type value() ENTT_NOEXCEPT {
         static const id_type value = internal::type_seq::next();
         return value;
     }

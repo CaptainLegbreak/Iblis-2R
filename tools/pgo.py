@@ -129,9 +129,10 @@ def _epoch_pointer(insns, k, j, B, base, rel, replaced, removed, shift, notes, s
         ours  mov A32, SECREL ; mov B, [base+X*8] ; add B, A
         LTCG  mov B32, SECREL ; add B, [base]
     Only where A is not used again before it is written, and nothing between the two touches B."""
-    if j + 1 >= len(insns):
+    at = next((q for q in range(j + 1, min(j + 4, len(insns))) if insns[q].mnemonic == 'add'), None)
+    if at is None:
         return False
-    add = insns[j + 1]
+    add = insns[at]
     sec = [q for q in range(max(0, k - 3), j) if any(rel.get(o, (0, ''))[1] == 'SECREL'
                                                     for o in range(insns[q].address, insns[q].address + insns[q].size))]
     if len(sec) != 1 or insns[sec[0]].mnemonic != 'mov' or insns[sec[0]].operands[0].type != x86.X86_OP_REG \
@@ -143,17 +144,41 @@ def _epoch_pointer(insns, k, j, B, base, rel, replaced, removed, shift, notes, s
     if add.mnemonic != 'add' or len(add.operands) != 2 or any(o.type != x86.X86_OP_REG for o in add.operands) \
             or add.operands[0].reg != B or add.operands[1].reg != A or A == B or B == base:
         return False
-    for n in insns[j + 2:j + 14]:           # A is dead: written before it is read
+    # A is dead after the add: on every path it is written before it is read, or the function returns (A is not rax)
+    where = {n.address: q for q, n in enumerate(insns)}
+    todo, seen = [at + 1], set()
+    while todo:
+        q = todo.pop()
+        if q in seen:
+            continue
+        seen.add(q)
+        if q >= len(insns):
+            return False
+        n = insns[q]
         r, w = n.regs_access()
         if A in r or A32 in r:
             return False
-        if A in w or A32 in w or n.mnemonic == 'call':
-            break
-    else:
-        return False
-    for n in insns[sec[0] + 1:j]:
+        if A in w or A32 in w:
+            continue
+        if n.mnemonic == 'call':
+            if REG64[A] in (0, 10, 11):
+                continue        # clobbered
+            return False        # an argument register may be the call's argument
+        if n.mnemonic == 'ret':
+            if REG64[A] not in (1, 2, 8, 9, 10, 11):
+                return False
+            continue
+        br = _branch(n)
+        if br:
+            if n.operands[0].imm not in where:
+                return False
+            todo.append(where[n.operands[0].imm])
+            if br[0] == 'jmp':
+                continue
+        todo.append(q + 1)
+    for n in insns[sec[0] + 1:j] + insns[j + 1:at]:
         r, w = n.regs_access()
-        if B in r or B in w:
+        if B in r or B in w or (n.address > insns[j].address and (A in r or A32 in r or A in w or A32 in w or _branch(n) or n.mnemonic == 'call')):
             return False
     nb, ns = REG64[B], REG64[base]
     if ns & 7 in (4, 5):
@@ -255,12 +280,19 @@ def normalise(obj, fsym):
     dropped = {}      # a dropped jmp's address -> where it went
     synth = {}        # an instruction made here (a copied epilogue) -> its bytes
     for k, ins in enumerate(insns):
-        if ins.mnemonic != 'cmp' or not (sym_name(ins) or '').count('$TSS') or k + 1 >= len(insns):
+        if ins.mnemonic != 'cmp' or k + 1 >= len(insns):
             continue
         jg = insns[k + 1]
         br = _branch(jg)
         if not br or br[0] != 'jcc' or br[1] != 0xF or relocs_in(jg):     # 0xF: jg
             continue
+        if not (sym_name(ins) or '').count('$TSS'):
+            # the guard's value was already in a register (two guards on one static): known by where the jg goes,
+            #     lea rcx, [$TSS] ; call _Init_thread_header
+            q = idx_of.get(target[jg.address])
+            if q is None or q + 1 >= len(insns) or '$TSS' not in (sym_name(insns[q]) or '') or insns[q].mnemonic != 'lea' \
+                    or not (sym_name(insns[q + 1]) or '').startswith('_Init_thread_header'):
+                continue
         B = jg.address + jg.size
         T = target[jg.address]
         if T <= B or T not in by_addr:
