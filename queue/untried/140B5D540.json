@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 19:06:25Z",
+  "reason": "CASC storage write (this, key, data, arg4, arg5, bool bSkipResidency): if data->n8 == 0 return 0; err = sub_140B64990(this->pA28, arg5, arg4, data->n8); if err, hex-format the 16-byte key with sub_140BC60B0(buf, 0x21, key, 0x10) and log via sub_140BD1C10(\"casc\", 4, \"<>\", 0, \"Failed to write file dat"
+ }
+]
