@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:49:08Z
-
 # 0x1403DDFF0 — weighted random pick from a table of 24-byte entries
 
 Best source: candidate.cpp (310 bytes, same length; only rbx/rdi swapped).
