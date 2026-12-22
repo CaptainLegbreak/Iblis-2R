@@ -30,5 +30,16 @@
   "compiles": 18,
   "distance": 3,
   "last_problem": "data $LN11: 3 byte(s) differ, first at +0x2: ours 4f 08 49 8b 78 08 48 89 / original 47 08 49 8b 78 08 48 89"
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 04:55:46Z",
+  "released": "2026-12-22 04:58:32Z",
+  "reason": "lane 1 short try on the rax/rcx compare register (3 B): no source fix found. Tried: two-step min with locals (worse, 13 B), if(n) memcmp form, void* pValue + static_cast, data()/size() accessors, compare against a pointer/size view, forceinline Instance() helper, functor Equal, template compare<T>, bool local; instance hoisted before the switch in case 3 only (528 B) or in every case (488 B: load moves to the top); EnTT 3.6 case order with REF/CREF after ADDR (still rcx, block order moves). The verified reference manager 0x1405499A0 uses rcx with this same compare, so the difference comes from this function's heap storage, not from the string compare",
+  "compiles": 15,
+  "distance": 2,
+  "last_problem": "data $LN11: 3 byte(s) differ, first at +0x2: ours 4f 08 49 8b 78 08 48 89 / original 47 08 49 8b 78 08 48 89",
+  "best": true
  }
 ]

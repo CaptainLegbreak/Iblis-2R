@@ -77,9 +77,6 @@ void* sub_0000000140549230(int nOp, HeapStorage_140549230* pSrc, void* pDst)
         static_cast<HeapStorage_140549230*>(pDst)->pValue = pMemory ? sub_0000000140548BD0(static_cast<String_140548BD0*>(pMemory), reinterpret_cast<const StringView_140548BD0*>(pSrc->pValue)) : nullptr;
         return nullptr;
     }
-    case 6:
-    case 7:
-        static_cast<HeapStorage_140549230*>(pDst)->pfManager = nOp == 6 ? (void*)&sub_00000001405499A0 : (void*)&sub_0000000140549AB0;
     case 1:
         static_cast<HeapStorage_140549230*>(pDst)->pValue = pSrc->pValue;
         return nullptr;
@@ -102,6 +99,11 @@ void* sub_0000000140549230(int nOp, HeapStorage_140549230* pSrc, void* pDst)
     case 4:
     case 5:
         return pSrc->pValue;
+    case 6:
+    case 7:
+        static_cast<HeapStorage_140549230*>(pDst)->pfManager = nOp == 6 ? (void*)&sub_00000001405499A0 : (void*)&sub_0000000140549AB0;
+        static_cast<HeapStorage_140549230*>(pDst)->pValue = pSrc->pValue;
+        return nullptr;
     case 8:
     {
 
