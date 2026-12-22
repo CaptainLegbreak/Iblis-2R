@@ -40,7 +40,11 @@ struct Object_141071D30
 // 0x0000000141071D30
 void Object_141071D30::GetBounds(Box_141071D30* pBox) const
 {
-    Vector3_141071D30 tHalf = tExtents * 0.5f;
-    Vector3_141071D30 tMin = -tHalf;
-    *pBox = Box_141071D30(tMin, tHalf);
+    Vector3_141071D30 tHalf, tMin;
+    for (int i = 0; i < 3; ++i)
+        tHalf.v[i] = tExtents.v[i] * 0.5f;
+    for (int i = 0; i < 3; ++i)
+        tMin.v[i] = -tHalf.v[i];
+    pBox->tMin = tMin;
+    pBox->tMax = tHalf;
 }

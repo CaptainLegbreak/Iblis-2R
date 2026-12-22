@@ -20,8 +20,10 @@ struct Vec3_1400356B0
 struct Corner_140056820
 {
     float v[3];
+    Corner_140056820(float f) { for (int i = 0; i < 3; ++i) v[i] = f; }
 };
 
+inline Corner_140056820 operator-(const Corner_140056820& o) { Corner_140056820 r(0.0f); for (int i = 0; i < 3; ++i) r.v[i] = -o.v[i]; return r; }
 struct Box_140056820
 {
     Vec3_1400356B0 aCorner[2];              // 0x00
@@ -37,8 +39,8 @@ extern Box_140056820 g_0000000142621B10;   // 0x0000000142621B10
 // 0x0000000140056820
 void sub_0000000140056820()
 {
-    Corner_140056820 tMin = { -1.0f, -1.0f, -1.0f };
-    Corner_140056820 tMax = { 1.0f, 1.0f, 1.0f };
+    Corner_140056820 tMax(1.0f);
+    Corner_140056820 tMin = -tMax;
     new (&g_0000000142621B10) Box_140056820(tMin, tMax);
     atexit(sub_00000001415D8170);
 }

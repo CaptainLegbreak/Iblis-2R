@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141071D30",
+ "target": "Object_141071D30::GetBounds",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141071D30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "87646348b0923f4122bff390d4b639bd7072f5b260c8ebffdd5a8f1b54ec153f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:30:02",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 13:52:34",
+   "released": "2026-12-14 13:57:08",
+   "reason": "/GS cookie: the original protects two 12-byte float[3] locals (half extents and its negation, copied out as movsd+dword through the stack); no form tried (operators, loops, out-param helpers, ctor-built vectors, Box temp) keeps the locals address-taken enough to draw the cookie. Best (d) gets the 0x38 frame and load/mul order",
+   "compiles": 15,
+   "distance": 1010,
+   "last_problem": "Object_141071D30::GetBounds: ours is 132 bytes, the original is 142",
+   "best": true
+  }
+ ]
+}
