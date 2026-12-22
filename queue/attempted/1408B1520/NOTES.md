@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:57:12Z
-
 # 0x1408B1520 — two-storage view "each": copy the 16-byte value at +0x70 of the second storage's record to *out
 
 Best source: candidate.cpp (335 bytes, same length; register assignment).
