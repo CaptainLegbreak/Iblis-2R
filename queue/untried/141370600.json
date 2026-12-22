@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 19:09:08Z",
+  "reason": "analysis only: callable and request objects on the stack, see NOTES"
+ }
+]
