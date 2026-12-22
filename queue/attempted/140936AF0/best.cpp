@@ -18,8 +18,9 @@ struct Compare_140936AF0
 };
 
 // 0x0000000140936AF0
-bool Compare_140936AF0::Equal(void* pUnused, const List_140936AF0* pLeft, const List_140936AF0* pRight)
+bool Compare_140936AF0::Equal(void* pUnused, const List_140936AF0* pLeft, const List_140936AF0* pRight_p)
 {
+    const List_140936AF0* pRight = pRight_p;
     unsigned int nCount = pLeft->nCount;
     if (nCount == pRight->nCount)
     {

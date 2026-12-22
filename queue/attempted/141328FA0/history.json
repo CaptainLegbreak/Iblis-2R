@@ -9,5 +9,16 @@
   "distance": 34,
   "last_problem": "sub_0000000141328FA0: 34 byte(s) differ, first at +0xa: ours c7 44 24 30 00 00 00 00 / original 8b d9 48 8d 54 24 30 48",
   "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-22 23:27:44Z",
+  "released": "2026-12-22 23:37:18Z",
+  "reason": "one store sits two instructions early; draft in d2r/lane12/wip",
+  "compiles": 3,
+  "distance": 19,
+  "last_problem": "sub_0000000141328FA0: 19 byte(s) differ, first at +0xa: ours c7 44 24 30 00 00 00 00 / original 8b d9 48 8d 54 24 30 48",
+  "best": true
  }
 ]

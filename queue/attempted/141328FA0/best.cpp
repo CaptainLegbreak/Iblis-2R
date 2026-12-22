@@ -24,7 +24,44 @@ struct Owner_141328FA0
 };
 
 void sub_0000000141326770(void* pSource, unsigned long long* pValue);   // 0x0000000141326770
-void sub_000000014131FEE0(std::atomic<unsigned long long>* pValue, void* pBuffer, int nCount);   // 0x000000014131FEE0
+// iblis: differs this unit's own view of the types; same registers and sizes
+// 0x14131FEE0, in the unit because link-time code generation knew which registers it leaves alone
+namespace callee_14131FEE0
+{
+// Folds one sample into a running record: a halving average, the smallest and largest non-zero sample, and a total
+// that adds the sample itself in mode 1 and a count of one otherwise.
+struct Stats_14131FEE0
+{
+    double dAverage;                    // 0x00
+    double dMin;                        // 0x08
+    double dMax;                        // 0x10
+    double dTotal;                      // 0x18
+};
+
+// The fold itself, over the record's four values.
+inline void Accumulate(double* pAverage, double* pMin, double* pMax, double* pTotal, double dValue, int nMode)
+{
+    if (*pAverage == 0.0)
+        *pAverage = dValue;
+    else
+        *pAverage = (*pAverage + dValue) * 0.5;
+    if (*pMin > dValue || *pMin == 0.0)
+        *pMin = dValue;
+    if (dValue > *pMax)
+        *pMax = dValue;
+    double dTotal = *pTotal;
+    if (nMode != 1)
+        dValue = 1.0;
+    *pTotal = dTotal + dValue;
+}
+
+// 0x000000014131FEE0
+static __declspec(noinline) void sub_000000014131FEE0(const unsigned long long* pSample, Stats_14131FEE0* pStats, int nMode)
+{
+    Accumulate(&pStats->dAverage, &pStats->dMin, &pStats->dMax, &pStats->dTotal, (double)*pSample, nMode);
+}
+}
+
 
 // FILETIME to unix seconds, as in verified 14139F5E0 (milliseconds there).
 __forceinline int NowSeconds_141328FA0()
@@ -50,7 +87,7 @@ void sub_0000000141328FA0(Owner_141328FA0* pOwner, void* pSource)
 {
     pOwner->pState->nValue.store(ReadValue_141328FA0(pSource));
     State_141328FA0* pState = pOwner->pState;
-    sub_000000014131FEE0(&pState->nValue, pState->aBuffer, pState->nCount);
+    callee_14131FEE0::sub_000000014131FEE0((const unsigned long long*)&pState->nValue, (callee_14131FEE0::Stats_14131FEE0*)pState->aBuffer, pState->nCount);
     pOwner->pState->nIndex.store(-1, std::memory_order_relaxed);
     pOwner->pState->nTimestamp = NowSeconds_141328FA0();
 }
