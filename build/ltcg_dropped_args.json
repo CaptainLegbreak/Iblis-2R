@@ -2928,6 +2928,25 @@
    "sites": 3,
    "manual": true,
    "evidence": "verifier check 2026-12-22: none of the 3 call sites sets r8 for the call, the body writes r8 before reading it, and the verified definition declares an unnamed third parameter; user's standing yes"
+  },
+  "0x0000000140998000": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: neither the call nor the tail jump sets rdx after the call before it, and the body writes rdx before reading it; user's standing yes"
+  },
+  "0x000000014107D8C0": {
+   "name": "",
+   "dropped": [
+    1,
+    3
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: neither call site sets rdx or r9, and the body writes both before reading them on every path; user's standing yes"
   }
  }
 }
