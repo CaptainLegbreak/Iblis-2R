@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014092DDE0",
+ "target": "sub_000000014092DDE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Pools::Allocate, Holder_14092DDE0::Holder_14092DDE0, Storage_14092DDE0::Storage_14092DDE0, Storage_14092DDE0::Set, Job_14092DDE0::Job_14092DDE0, Job_14092DDE0::Set, SharedPointer_14092DDE0::SharedPointer_14092DDE0, SharedPointer_14092DDE0::~SharedPointer_14092DDE0"
+ ],
+ "functions_verified": [
+  "0x000000014092DDE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f7b87c862f5ca87d9a4b9341f76dc6fe3e8c10a4fcc9c7538998aa2638d9abee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:00:58",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 2,
+ "history": []
+}
