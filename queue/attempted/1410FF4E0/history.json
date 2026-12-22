@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:09:39Z",
+  "released": "2026-12-22 19:16:35Z",
+  "reason": "equal but for argument 2 of 0x141141520, dropped at link time; waits for the entry in build/ltcg_dropped_args.json",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
+ }
+]
