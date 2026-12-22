@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 10:49:38Z",
+  "reason": "callee 140EEC710's dropped rcx is proved-only; family base/index swap open"
+ }
+]
