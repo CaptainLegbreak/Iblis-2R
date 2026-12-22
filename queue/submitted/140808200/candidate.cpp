@@ -90,12 +90,12 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 extern unsigned int g_0000000141DEA100;   // 0x0000000141DEA100
 extern int g_0000000141D38140;   // 0x0000000141D38140
 
-struct ThreadSlot_140808200
+struct ThreadSlot_140EDE1C0
 {
     unsigned int nThreadId;                 // 0x00
     char aPad04[0x14];
 };
-extern ThreadSlot_140808200* g_0000000141E2A280;   // 0x0000000141E2A280
+extern ThreadSlot_140EDE1C0* g_0000000141E2A280;   // 0x0000000141E2A280
 extern bool g_0000000141D70762;   // 0x0000000141D70762
 
 __forceinline unsigned int GetThreadIndex_140808200()
@@ -103,7 +103,7 @@ __forceinline unsigned int GetThreadIndex_140808200()
     unsigned int nThreadId = GetCurrentThreadId();
     if (g_0000000141D70762 & (nThreadId != 0))
     {
-        ThreadSlot_140808200* pSlots = g_0000000141E2A280;
+        ThreadSlot_140EDE1C0* pSlots = g_0000000141E2A280;
         unsigned int i = 0;
         do
         {
