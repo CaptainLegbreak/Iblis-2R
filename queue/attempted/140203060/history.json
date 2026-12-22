@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:49:14Z",
+  "released": "2026-12-22 09:51:13Z",
+  "reason": "Same shape as 0x140291880 (released today): instructions agree, registers differ the same way (the original keeps the version in ebp; ours in esi, and the slot and counters rotate). Player via 0x140073B10(g_141EBE5EC); per skill with stat 350 (skill id, below the 0x11F0 count) and 351 (level > 0) and record kind (+0x64) 1: value of the record's stat (+0x74) times (base +0x1B8 + (level-1) * per-level +0x1BC). Solving the register choice in one should solve both.",
+  "compiles": 2,
+  "distance": 1031,
+  "last_problem": "sub_0000000140203060: ours is 562 bytes, the original is 531",
+  "best": true
+ }
+]
