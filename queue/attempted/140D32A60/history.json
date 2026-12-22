@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:40:36Z",
+  "released": "2026-12-22 06:49:55Z",
+  "reason": "184/187, logic exact (number to string 0x140BC5040, find by name 0x1406C60D0 through a 16-byte view, free, switch with 0x1406C6170). Only gap: the image copies BC5040's returned pointer to rdx and stores the view's text before loading its length; through the hidden-result pointer, a by-value return, a view ctor or a by-value view param ours loads both first (3 bytes).",
+  "compiles": 8,
+  "distance": 19,
+  "last_problem": "sub_0000000140D32A60: ours is 184 bytes, the original is 187",
+  "best": true
+ }
+]
