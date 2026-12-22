@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 19:02:13Z",
+  "reason": "it calls 0x1407C1620 without setting rcx, so that callee's first argument is dropped but not listed in ltcg_dropped_args.json"
+ }
+]
