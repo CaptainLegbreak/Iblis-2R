@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:18:32Z",
+  "released": "2026-12-22 09:24:22Z",
+  "reason": "1 byte off (paired exact with 93847 0x140D85730). Request {id, locked Handle_14064AE30 copy of the holder's weak ref at +0x10} passed to open 0x14083F340 as (&request, &request.handle), then the handle is released. The image keeps the control-block pointer in rbx across that call and tests the register afterwards, as if LTCG knew 0x14083F340 leaves the handle alone; ours re-reads it from the stack. Needs 0x14083F340 matched first.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000140847BA0: ours is 184 bytes, the original is 183",
+  "best": true
+ }
+]
