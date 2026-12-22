@@ -1,3 +1,4 @@
+// Source by chat 2r-fr7q (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // 0x0000000140F6A260  changes a pool's per-entry multiplier: under the pool lock it recomputes the 16-byte-aligned
 // total of every entry, and when that passes 1 MB lowers the multiplier to the largest power of two that fits; then it
 // counts the items whose multiplier no longer matches.

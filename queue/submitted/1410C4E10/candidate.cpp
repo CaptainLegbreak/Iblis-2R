@@ -1,3 +1,4 @@
+// Source by chat 2r-8hy5 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 typedef void (*Fn_1410C4E10)();
 void sub_00000001410DE020();   // 0x00000001410DE020
 void sub_00000001410DDA80();   // 0x00000001410DDA80

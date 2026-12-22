@@ -1,3 +1,4 @@
+// Source by chat 2r-7a4c (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // Sets the mixer's buffer multiplier: clamps the request to the configured range (1024..2048 until configured),
 // resizes the main pool and, when its multiplier really changed, the two channel pools and the two extra pools.
 // Returns whether anything changed.

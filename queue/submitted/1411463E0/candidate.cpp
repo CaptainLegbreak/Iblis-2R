@@ -1,3 +1,4 @@
+// Source by chat 2r-cl07 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedCompareExchange, _InterlockedExchangeAdd)

@@ -1,3 +1,4 @@
+// Source by chat 2r-7a4c (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // Multiplies every float of an array by a scale: four at a time with SSE while the data is 16-byte aligned, then
 // one at a time for the rest.
 #include <xmmintrin.h>

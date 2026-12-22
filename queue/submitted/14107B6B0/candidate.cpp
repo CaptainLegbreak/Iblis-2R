@@ -1,3 +1,4 @@
+// Source by chat 2r-fr7q (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // 0x000000014107B6B0  sets the count of an array of 0x58-byte entries: shrinking frees each dropped entry's buffer,
 // growing reserves first (the requested count when empty, else count + count/2 + 8) and value-initialises the new
 // entries. Returns false when the reservation fails or would overflow.
