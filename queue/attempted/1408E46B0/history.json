@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:21:52Z",
+  "released": "2026-12-22 13:34:18Z",
+  "reason": "EnTT meta_factory conv<String_1408E7980> lambda (const char* -> meta_any), written as a free fn in work/1408E46B0. Structure matches (stack temp string from strlen, Allocate(0x30,16), move ctor 0x1408E7980, any vtable 0x1408F5DF0, meta_any vtable folded to 0x14005F410, resolve 0x1408E7130). Ours 393 vs 372: rsi/rdi swapped (orig keeps text in rsi, return in rdi) and our build hoists lea g_DefaultAllocator/vtable into regs before the GetAllocator null test where the original loads mov rcx,[0x141F2E780] inline after the stores.",
+  "compiles": 2,
+  "distance": 1019,
+  "last_problem": "sub_00000001408E46B0: ours is 393 bytes, the original is 372",
+  "best": true
+ }
+]
