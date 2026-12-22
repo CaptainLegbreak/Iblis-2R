@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:46:56Z",
+  "released": "2026-12-22 11:53:55Z",
+  "reason": "2r-c9q2: pairs two units: D2_ASSERT both, each unit's data (+0x10) gets the other's UNITS_GetX/YPosition at +0x2C/+0x30 and the other's room's +0x90/+0x94 (from UNITS_GetRoom) at +0x24/+0x28. Attached source is equal except the two room-coordinate copies: the original loads the 16 bytes at room+0x90 into xmm1 after loading the unit data pointer and stores them with movd / psrldq 4 / movd; ours (struct local of 4 ints, also unsigned, nested D2CoordStrc, float, memcpy copy) gives movups xmm0 + movq rcx / shr 32. 405 vs 391.",
+  "compiles": 7,
+  "distance": 1014,
+  "last_problem": "sub_00000001403789C0: ours is 405 bytes, the original is 391",
+  "best": true
+ }
+]
