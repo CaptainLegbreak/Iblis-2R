@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB07E0",
+ "target": "sub_0000000140CB07E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindTyped_140CB07E0"
+ ],
+ "functions_verified": [
+  "0x0000000140CB07E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "79a6e4bcb99409c64f7032202c5b26c8f729e2e7ba2b0bad5607dedd4d1d3e93",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:17:38",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
