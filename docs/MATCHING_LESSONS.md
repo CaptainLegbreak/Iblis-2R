@@ -3643,3 +3643,17 @@ and no code (label it non-original). A scoped or moved-from handle with one way 
 `contrib/permute/walk.py` with another `SEED` and 30 seconds a function still finds matches among functions 5 to 10 steps away, about one in eight there;
 the ones at 1 or 2 are worn out. `contrib/permute/score_all.py` first: it also finds sources that became equal because the judge or the dropped-argument
 table changed (ten that day), which nobody had submitted.
+
+## A local object's members stay in registers across calls: define every callee that gets its address (2r-cx7a, 2026-12-22)
+
+- **Signs**: the original keeps a local vector's data pointer in a register after stores through it and after calls that take the
+  vector's address, stores a temporary's byte although nobody reads it, or knows that an array is still empty after a call; ours reloads.
+  The link saw that none of the callees keeps the address. In one unit the compiler sees it too, but only when **all** functions that
+  get the address, the destructor included, are defined there (`static __declspec(noinline)`, or a noinline member function, each with its marker
+  and verified source). With one of them only declared nothing changes. 0x1413AA030 (1,053 bytes) went from 73 to 29 on one score with this and lost all
+  hand-held copies. `__restrict` on the pointer or the callee's result does not do it.
+- `push_back(const T&)` of bytes: a pointer to the slot and two arms when the original has two stores; a chosen source pointer
+  (`pFrom = nIndex < nSize ? pData + nIndex : &tValue`) when it has one store. Both occur in one function (0x1413AA030).
+- `mov [rsp+18h],rbx; push rbp; push rsi; ...` was the dropped byte buffer once more (0x1403CF320): see "The original keeps a temporary in
+  its own frame". The buffer also corrected every register there.
+- `if (c == '\\') c = '/'; *p = c;` and `*p = c == '\\' ? '/' : c;` give different registers in a lower-casing loop (0x1408523E0).
