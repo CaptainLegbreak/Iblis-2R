@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EFF590",
+ "target": "sub_0000000140EFF590",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Array_1407E47E0::SetCapacity, Array_1407E47E0::Add"
+ ],
+ "functions_verified": [
+  "0x0000000140EFF590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "06beeeef7be192ada72b25a804b8db7290e0f0a549ad3d4bdeee5b6e7314c7b9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:44:54",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 01:40:45",
+   "released": "2026-12-17 01:43:24",
+   "reason": "146/160B: native unused fifth nonvolatile save plus LEA EDX,[zero-next+8]; ordinary append uses four saves and MOV EDX8. Growth spelling inert; actual paged24B record and allocator call faithful.",
+   "compiles": 2,
+   "distance": 1014,
+   "last_problem": "sub_0000000140EFF590: ours is 146 bytes, the original is 160",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:00:45Z",
+   "released": "2026-12-22 03:00:50Z",
+   "reason": "Same code and length; only the callee-saved registers differ. The original ranks the grown-array's new size (index + 1) below the other values: index argument in ebx, size in esi, old size in ebp (ours ebp, ebx, esi). Tried a member function, separate Grow helper and flat code. 0x140EFF310 is the same function with 512-entry blocks and 0x14061D0E0 as the reset.",
+   "compiles": 10,
+   "distance": 14,
+   "last_problem": "sub_0000000140EFF590: 14 byte(s) differ, first at +0x1b: ours 71 28 4c 8b f1 8b ea 8d / original 69 28 4c 8b f1 8b da 8d",
+   "best": true
+  }
+ ]
+}

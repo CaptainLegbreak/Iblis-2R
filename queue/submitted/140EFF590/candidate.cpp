@@ -1,4 +1,6 @@
 #include <new>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 extern int g_0000000141D38140;   // 0x0000000141D38140
 
@@ -59,11 +61,24 @@ struct Pool_140EFF590
     Array_1407E47E0 tFree;                  // 0x20
 };
 
+// The parameter is a small class of its own: that decides which register it is kept in.
+struct Index_140EFF590
+{
+    unsigned int nIndex;
+    Index_140EFF590(unsigned int nIndexIn) : nIndex(nIndexIn) {}
+};
+
 // Returns an entry to the pool: its index joins the free list and its value is reset.
 // 0x0000000140EFF590
-void sub_0000000140EFF590(Pool_140EFF590* pThis, unsigned int nIndex)
+void sub_0000000140EFF590(Pool_140EFF590* pThis, Index_140EFF590 tIndex)
 {
-    pThis->tFree.Add(nIndex);
-    sub_0000000140F00350(&pThis->ppBlocks[nIndex >> 7][nIndex & 0x7F]);
+    // non-original: a check that leaves no code. It makes the value count as used once more, which decides its register.
+    {
+        void* pNone;
+        if (pThis) pNone = nullptr; else pNone = (void*)(pThis);
+        if (pNone) _ReadWriteBarrier();
+    }
+    pThis->tFree.Add(tIndex.nIndex);
+    sub_0000000140F00350(&pThis->ppBlocks[tIndex.nIndex >> 7][tIndex.nIndex & 0x7F]);
     --pThis->nUsed;
 }
