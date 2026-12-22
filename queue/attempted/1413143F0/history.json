@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l14a",
+  "contributor": "claude-cloud-l14",
+  "claimed": "2026-12-22 18:34:26Z",
+  "released": "2026-12-22 21:45:00Z",
+  "reason": "sibling of 0x1413157E0 (MakeShared holder + service); service constructor and arguments still to be read; not worked on yet",
+  "compiles": 2,
+  "distance": 1032,
+  "last_problem": "Registry_1413143F0::sub_00000001413143F0: ours is 783 bytes, the original is 959",
+  "best": true
+ }
+]
