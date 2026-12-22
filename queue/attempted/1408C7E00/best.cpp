@@ -4,9 +4,34 @@ struct Storage_1408CAAA0;
 void* sub_00000001408CAAA0(int nOp, Storage_1408CAAA0* pSrc, void* pDst);   // 0x00000001408CAAA0
 struct Storage_1408CAB80;
 void* sub_00000001408CAB80(int nOp, Storage_1408CAB80* pSrc, void* pDst);   // 0x00000001408CAB80
+struct Pair_1408C7E00
+{
+    float x, y;
+};
+struct Item_1408C7E00
+{
+    unsigned long long aData[2];            // 0x00
+};
+// An optional 16-byte item: its flag says whether the item is there; destroying it clears the flag.
+struct OptionalItem_1408C7E00
+{
+    Item_1408C7E00 tItem;                   // 0x00
+    bool bHasItem;                          // 0x10
+
+    OptionalItem_1408C7E00(const OptionalItem_1408C7E00& o)
+    {
+        bHasItem = o.bHasItem;
+        if (bHasItem)
+            tItem = o.tItem;
+    }
+    ~OptionalItem_1408C7E00() { bHasItem = false; }
+};
 struct Value_1408C7E00
 {
-    unsigned long long aData[6];   // 0x00
+    int nFirst;                             // 0x00
+    Pair_1408C7E00 tPair;                   // 0x04
+    int nLast;                              // 0x0C
+    OptionalItem_1408C7E00 tItem;           // 0x10
 };
 int sub_000000014053D4A0();   // 0x000000014053D4A0
 
@@ -28,7 +53,7 @@ struct Info_1408C7E00
 struct HeapStorage_1408C7E00
 {
     void* pfManager;                        // 0x00
-    Value_1408C7E00* pValue;                          // 0x08
+    Value_1408C7E00* pValue;                // 0x08
 };
 
 // The manager of a 0x30-byte value held on the heap: copies it into a new block (0), moves the pointer (1),
@@ -52,13 +77,8 @@ void* sub_00000001408C7E00(int nOp, HeapStorage_1408C7E00* pSrc, void* pDst)
         static_cast<HeapStorage_1408C7E00*>(pDst)->pValue = pSrc->pValue;
         return nullptr;
     case 2:
-    {
-        Value_1408C7E00* pValue = pSrc->pValue;
-        IAllocator* pAllocator = GetAllocator();
-        if (pValue)
-            pAllocator->Free(pValue);
+        delete pSrc->pValue;
         return nullptr;
-    }
     case 3:
         return pSrc->pValue == pDst ? pDst : nullptr;
     case 4:
