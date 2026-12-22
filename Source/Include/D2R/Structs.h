@@ -804,6 +804,7 @@ struct Array_1402EF5D0;
 struct Array_14030D9A0;
 struct Array_14030DBB0;
 struct Array_14041ECA0;
+struct Array_14041F1B0;
 struct Array_1404B83C0;
 struct Array_1404BE120;
 struct Array_1404BE1C0;
@@ -6062,6 +6063,7 @@ struct Element_14030D9A0;
 struct Element_14030DBB0;
 struct Element_14033A970;
 struct Element_1403DFCA0;
+struct Element_14041F1B0;
 struct Element_1404BE120;
 struct Element_1404BE1C0;
 struct Element_1404C4370;
@@ -23351,6 +23353,7 @@ struct StaticPath_1400C3870;
 struct StaticPath_1401093C0;
 struct StaticPath_140284760;
 struct StaticPath_1402CAF80;
+struct StaticPath_140475F50;
 struct StaticPath_1404B3110;
 struct Statistic_14135E760;
 struct Stats;
@@ -33545,6 +33548,12 @@ struct Array_14030DBB0
 struct Array_14041ECA0
 {
     Entry_14041ECA0* pData;                          // +0x00  0x000000014041ECA0
+};
+
+struct Array_14041F1B0
+{
+    Element_14041F1B0* pData;                        // +0x00  0x000000014041F1B0
+    unsigned long long nSize;                        // +0x08  0x000000014041F1B0
 };
 
 struct Array_1404BE120
@@ -186328,6 +186337,13 @@ struct StaticPath_1402CAF80
     char _unk0x00[0x10];
     int nX;                                          // +0x10  0x00000001402CAF80
     int nY;                                          // +0x14  0x00000001402CAF80
+};
+
+struct StaticPath_140475F50
+{
+    char _unk0x00[0x10];
+    int nX;                                          // +0x10  0x0000000140475F50
+    int nY;                                          // +0x14  0x0000000140475F50
 };
 
 struct StaticPath_1404B3110

@@ -3729,19 +3729,19 @@
 "0x0000000141728C60": {
 "name": "g_0000000141728C60",
 "proto": "signed char[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern const signed char g_0000000141728C60[];"
 },
 "0x0000000141728C80": {
 "name": "g_0000000141728C80",
 "proto": "unsigned char[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern const unsigned char g_0000000141728C80[];"
 },
 "0x0000000141728CC0": {
 "name": "g_0000000141728CC0",
 "proto": "signed char[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern const signed char g_0000000141728CC0[];"
 },
 "0x0000000141728CE0": {
@@ -4349,6 +4349,12 @@
 "proto": "void*[]",
 "source": "declarations in 1 unit(s)",
 "text": "extern void* g_0000000141733ED0[];"
+},
+"0x0000000141733FF8": {
+"name": "g_0000000141733FF8",
+"proto": "unsigned char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const unsigned char g_0000000141733FF8[8];"
 },
 "0x0000000141734000": {
 "name": "gaMonCurseIds",
@@ -125738,6 +125744,12 @@
 "source": "definition in 0x000000014041F0B0",
 "text": "void sub_000000014041F0B0(Array* self, unsigned long long required);"
 },
+"0x000000014041F1B0": {
+"name": "sub_000000014041F1B0",
+"proto": "void(Array_14041F1B0*,Array_14041F1B0*)",
+"source": "definition in 0x000000014041F1B0",
+"text": "void sub_000000014041F1B0(Array_14041F1B0* pThis, Array_14041F1B0* pOther);"
+},
 "0x000000014041F960": {
 "name": "sub_000000014041F960",
 "proto": "Entry_14041F960*(Entry_14041F960*,Entry_14041F960*)",
@@ -126737,7 +126749,7 @@
 "0x000000014042FF30": {
 "name": "Spawn",
 "proto": "void*(SpawnArgs_140430680*)",
-"source": "declarations in 6 unit(s)",
+"source": "declarations in 7 unit(s)",
 "text": "void* Spawn(SpawnArgs_140430680* p0);"
 },
 "0x0000000140430680": {
@@ -128959,6 +128971,12 @@
 "proto": "int(D2GameStrc*,D2UnitStrc*,int,int)",
 "source": "definition in 0x0000000140475D60",
 "text": "int SKILLS_SrvDo086_MaggotDown(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);"
+},
+"0x0000000140475F50": {
+"name": "sub_0000000140475F50",
+"proto": "int(D2GameStrc*,D2UnitStrc*,int)",
+"source": "definition in 0x0000000140475F50",
+"text": "int sub_0000000140475F50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill);"
 },
 "0x00000001404761D0": {
 "name": "sub_00000001404761D0",
