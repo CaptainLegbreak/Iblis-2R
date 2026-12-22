@@ -2,6 +2,14 @@ struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
+struct Guard_140B62170
+{
+    _RTL_SRWLOCK& tLock;
+    explicit Guard_140B62170(_RTL_SRWLOCK& p) : tLock(p) { AcquireSRWLockExclusive(&tLock); }
+    ~Guard_140B62170() { ReleaseSRWLockExclusive(&tLock); }
+    void Lock() { AcquireSRWLockExclusive(&tLock); }
+    void Unlock() { ReleaseSRWLockExclusive(&tLock); }
+};
 struct Entry_140B62170
 {
     char unk0x00[0x30];
@@ -17,6 +25,20 @@ struct Table_140B62170
     _RTL_SRWLOCK tLock;                     // 0x10
     char unk0x18[0x28 - 0x18];
     Entry_140B62170* pEntries;              // 0x28
+
+    Entry_140B62170* At(unsigned int i) { return &pEntries[i]; }
+    Entry_140B62170* Find(const void* pKey)
+    {
+        Entry_140B62170* pFound = nullptr;
+        Guard_140B62170 tGuard(tLock);
+        for (unsigned int i = 0; i < nEntries; ++i)
+            if (At(i)->pKey == pKey)
+                {
+                    pFound = At(i);
+                    break;
+                }
+        return pFound;
+    }
 };
 
 struct Manager_140B62170
@@ -27,29 +49,18 @@ struct Manager_140B62170
     Table_140B62170* pTable;                // 0x30
 };
 
-unsigned char sub_0000000140B75820(void* pSource, void* pKey, int* pValue);   // 0x0000000140B75820
-bool sub_0000000140B61DB0(Manager_140B62170* pThis, Entry_140B62170* pEntry, int nValue, unsigned char nState);   // 0x0000000140B61DB0
+__declspec(noalias) unsigned char sub_0000000140B75820(void* pSource, void* pKey, int* pValue);   // 0x0000000140B75820
+unsigned char sub_0000000140B61DB0(Manager_140B62170* pThis, Entry_140B62170* pEntry, int nValue, unsigned char nState);   // 0x0000000140B61DB0
 
 // Looks the key up in the source, finds its entry in the table under the table's lock and hands both on (state 6 is
 // passed as 0).
 // 0x0000000140B62170
-bool sub_0000000140B62170(Manager_140B62170* pThis, void* pUnused, void* pKey)
+unsigned char sub_0000000140B62170(Manager_140B62170* pThis, void* pUnused, void* pKey)
 {
     int nValue;
-    const unsigned char nResult = sub_0000000140B75820(pThis->pSource, pKey, &nValue);
-    Table_140B62170& tTable = *pThis->pTable;
-    const unsigned char nState = nResult == 6 ? 0 : nResult;
-    Entry_140B62170* pFound = nullptr;
-    AcquireSRWLockExclusive(&tTable.tLock);
-    for (unsigned int i = 0; i < tTable.nEntries; ++i)
-    {
-        Entry_140B62170* pEntry = &tTable.pEntries[i];
-        if (pEntry->pKey == pKey)
-        {
-            pFound = pEntry;
-            break;
-        }
-    }
-    ReleaseSRWLockExclusive(&tTable.tLock);
-    return sub_0000000140B61DB0(pThis, pFound, nValue, nState);
+    unsigned char nState = sub_0000000140B75820(pThis->pSource, pKey, &nValue);
+    if (nState == 6)
+        nState = 0;
+    Entry_140B62170* const pEntry = pThis->pTable->Find(pKey);
+    return sub_0000000140B61DB0(pThis, pEntry, nValue, nState);
 }
