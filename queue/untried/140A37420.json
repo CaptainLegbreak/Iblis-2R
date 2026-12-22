@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:51:02Z",
   "reason": "large constructor: two vtables, many zeroed members, sub-objects pointing into the owner at +0x4D0/+0x7D8/+0x8D8/+0x9D8; needs the class layout"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 09:05:57Z",
+  "reason": "not attempted by 2r-6yyw (large)"
  }
 ]
