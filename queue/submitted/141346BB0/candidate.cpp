@@ -42,7 +42,8 @@ struct SharedPtr_141346BB0
 };
 
 struct Queue_141346BB0;
-bool sub_0000000141346DE0(Queue_141346BB0* pThis, SharedPtr_141346BB0* pOut);   // 0x0000000141346DE0
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) bool sub_0000000141346DE0(Queue_141346BB0* pThis, SharedPtr_141346BB0* pOut);   // 0x0000000141346DE0
 
 // Pops entries until the queue is empty, dropping each one.
 // 0x0000000141346BB0

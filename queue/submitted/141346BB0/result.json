@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141346BB0",
+ "target": "sub_0000000141346BB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_141346BB0::Decwref, RefCount_141346BB0::Decref, SharedPtr_141346BB0::SharedPtr_141346BB0, SharedPtr_141346BB0::~SharedPtr_141346BB0"
+ ],
+ "functions_verified": [
+  "0x0000000141346BB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "95d28d1d8e35764074c6249f420d699b43c377b2566894f2cdca10e9f5022ba3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:29:24",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 12:12:49",
+   "released": "2026-12-13 12:17:57",
+   "reason": "control flow matches; inlined shared pointer release loads differ (108 vs 115)",
+   "compiles": 2,
+   "distance": 1007,
+   "last_problem": "sub_0000000141346BB0: ours is 108 bytes, the original is 115",
+   "best": true
+  }
+ ]
+}
