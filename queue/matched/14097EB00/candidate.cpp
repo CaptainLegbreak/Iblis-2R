@@ -3,7 +3,7 @@ extern "C" unsigned long long __cdecl strlen(const char* szText);
 #pragma intrinsic(memcpy, strlen)
 
 unsigned int sub_00000001402C2400(const char* szText, unsigned int nHash);   // 0x00000001402C2400
-void* sub_000000014097ED20(void* pThis, void* ppOut, const char* szFile);   // 0x000000014097ED20
+void* Open(void* pThis, void* ppOut, const char* szFile);   // 0x000000014097ED20
 void sub_0000000140BC6E70(char* szOut, unsigned long long nSize, const char* szBase, const char* szPath);   // 0x0000000140BC6E70
 void sub_0000000140BC70F0(char* szOut, unsigned long long nSize, const char* szName, unsigned long long nLength, const char* szExtension);   // 0x0000000140BC70F0
 
@@ -113,6 +113,6 @@ void* sub_000000014097EB00(void* pThis, void* ppOut, const char* szPath, void* p
     CopyText(szName, 0x30C, szFile, strlen(szFile));
     RemoveExtension(szName, 0x30C, szName);
     *pNameHash = HashText(szName, NameHash()).nHash;
-    sub_000000014097ED20(pThis, ppOut, szCombined);
+    Open(pThis, ppOut, szCombined);
     return ppOut;
 }

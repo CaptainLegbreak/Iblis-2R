@@ -20,8 +20,8 @@ struct View_1408E7980
     unsigned long long nLength;     // 0x08
 };
 
-String_140035890* Block_140C53180(String_140035890* pString, const View_1404D4C60* pView);   // 0x00000001404D4C60
-String_140035890* sub_00000001408E7980(String_140035890* pString, const View_1408E7980* pView);   // 0x00000001408E7980
+String_140035890* String_1404D4C60(String_140035890* pString, const View_1404D4C60* pView);   // 0x00000001404D4C60
+String_140035890* String_1408E7980(String_140035890* pString, const View_1408E7980* pView);   // 0x00000001408E7980
 
 struct Optional_1406AE850
 {
@@ -63,9 +63,9 @@ inline void CopyOptional_1406AE850(Optional_1406AE850* pThis, const Optional_140
 // 0x0000000140C04D00
 Record_1406AE850* sub_0000000140C04D00(Record_1406AE850* pThis, const Record_1406AE850* pOther)
 {
-    Block_140C53180((String_140035890*)pThis->aName, (const View_1404D4C60*)pOther->aName);
-    Block_140C53180((String_140035890*)pThis->aLabel, (const View_1404D4C60*)pOther->aLabel);
-    sub_00000001408E7980((String_140035890*)pThis->aKey, (const View_1408E7980*)pOther->aKey);
+    String_1404D4C60((String_140035890*)pThis->aName, (const View_1404D4C60*)pOther->aName);
+    String_1404D4C60((String_140035890*)pThis->aLabel, (const View_1404D4C60*)pOther->aLabel);
+    String_1408E7980((String_140035890*)pThis->aKey, (const View_1408E7980*)pOther->aKey);
     CopyOptional_1406AE850(&pThis->tOptionalE0, &pOther->tOptionalE0);
     CopyOptional_1406AE850(&pThis->tOptionalF0, &pOther->tOptionalF0);
     pThis->n100 = pOther->n100;

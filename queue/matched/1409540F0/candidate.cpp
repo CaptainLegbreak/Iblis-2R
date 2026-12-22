@@ -24,7 +24,7 @@ struct ResourceRef_1409540F0
     }
 };
 
-void sub_000000014091C340(void* pItem);   // 0x000000014091C340
+void Release(void* pItem);   // 0x000000014091C340
 // iblis: differs releases the item passed in rcx
 struct Owner_1409540F0
 {
@@ -39,7 +39,7 @@ struct OwnerRef_1409540F0
     ~OwnerRef_1409540F0()
     {
         if (p)
-            sub_000000014091C340(p);
+            Release(p);
     }
 };
 void sub_000000014091B800(Owner_1409540F0* pOwner, ResourceRef_1409540F0 tResource, int nArg2, int nArg3);   // 0x000000014091B800

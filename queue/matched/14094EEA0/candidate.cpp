@@ -40,7 +40,7 @@ struct Vector_14094EEA0
 
 struct Handle_14097E700;
 void sub_000000014097E700(Handle_14097E700* pHandle);   // 0x000000014097E700
-void sub_00000001408F7D90(void* pObject);   // 0x00000001408F7D90
+void Release(void* pObject);   // 0x00000001408F7D90
 // iblis: differs the object is its argument
 
 struct Handle_14094EEA0
@@ -66,7 +66,7 @@ struct Object_14094EEA0
         tItems.nSize = 0;
         sub_000000014097E700((Handle_14097E700*)&tHandle);
         if (pOwned)
-            sub_00000001408F7D90(pOwned);
+            Release(pOwned);
     }
 };
 

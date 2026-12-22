@@ -17,7 +17,7 @@ struct Object_00000001410F4E20
 };
 #pragma pack(pop)
 
-void sub_00000001411765B0(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
+void MergeFrom(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
 
 inline void Object_00000001410F4E20::CopyConstruct(const Object_00000001410F4E20& other)
 {
@@ -26,7 +26,7 @@ inline void Object_00000001410F4E20::CopyConstruct(const Object_00000001410F4E20
     pSecond = 0;
     pThird = 0;
     nCount = 0;
-    sub_00000001411765B0(this, &other);
+    MergeFrom(this, &other);
 }
 
 struct Bound_0000000140C6BB60

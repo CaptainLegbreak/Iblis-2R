@@ -7,7 +7,7 @@ struct Block_14093C0B0
 };
 
 struct State_14093C0B0;
-void sub_00000001409336B0(State_14093C0B0* pState);   // 0x00000001409336B0
+void Clear(State_14093C0B0* pState);   // 0x00000001409336B0
 void sub_00000001409CBB60(char* pBase);   // 0x00000001409CBB60
 
 __declspec(align(16))
@@ -42,7 +42,7 @@ void sub_0000000140936DF0(Owner_140936DF0* pOwner)
     pOwner->nIndex = 0;
     pOwner->tBlock = g_0000000141F96560;
     pOwner->nCount = 0;
-    sub_00000001409336B0(&pOwner->tState);
+    Clear(&pOwner->tState);
     pOwner->bFlagA = false;
     pOwner->bFlagB = false;
 }

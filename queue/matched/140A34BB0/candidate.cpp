@@ -7,7 +7,7 @@ struct ResidencySet_140A34BB0
     void* p00;                                  // 0x00
     unsigned long long nBase;                   // 0x08
 
-    void sub_0000000140A39620(unsigned long long nCount, DescriptorHeap_140A34BB0* const& pHeap);   // 0x0000000140A39620
+    void Resize(unsigned long long nCount, DescriptorHeap_140A34BB0* const& pHeap);   // 0x0000000140A39620
 };
 struct Item_140A34BB0
 {
@@ -117,7 +117,7 @@ void CmdList_140A34BB0::SetRootSignature(const RootSignature_140A34BB0* pRoot)
         {
             const Item_140A34BB0& tItem = tGroup.pItems[j];
             if (tItem.nCount != 0xFFFFFFFF)
-                tSlots.sub_0000000140A39620(tSlots.nBase + tItem.nCount, aHeaps[tItem.nHeap]);
+                tSlots.Resize(tSlots.nBase + tItem.nCount, aHeaps[tItem.nHeap]);
         }
     }
     pD8 = nullptr;

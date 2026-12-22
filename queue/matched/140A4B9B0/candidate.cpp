@@ -20,12 +20,12 @@ struct sub_0000000140A4B9B0_Object
     sub_0000000140A4B9B0_State state;
 };
 
-void* sub_0000000140A3AA20(void* pBuffer, unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
+void* Allocate(void* pBuffer, unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
 
 // 0x0000000140A4B9B0
 void sub_0000000140A4B9B0(sub_0000000140A4B9B0_Object* pObject)
 {
-    sub_0000000140A4B9B0_Command* pCommand = static_cast<sub_0000000140A4B9B0_Command*>(sub_0000000140A3AA20(pObject->aBuffer, 8, 8));
+    sub_0000000140A4B9B0_Command* pCommand = static_cast<sub_0000000140A4B9B0_Command*>(Allocate(pObject->aBuffer, 8, 8));
     pCommand->nType = 0xD;
     pCommand->nSize = 8;
     pObject->state = sub_0000000140A4B9B0_State();

@@ -63,7 +63,7 @@ struct Pool_1409560C0
     Pool_1409560C0();   // 0x00000001409560C0
 };
 
-void sub_000000014099C860(Element_14099CC70* pElement, Context_14099CC70* pContext, Pool_1409560C0* pPool);   // 0x000000014099C860
+void Run(Element_14099CC70* pElement, Context_14099CC70* pContext, Pool_1409560C0* pPool);   // 0x000000014099C860
 
 struct Owner_14099CC70
 {
@@ -82,7 +82,7 @@ void sub_000000014099CC70(Owner_14099CC70* pOwner, Context_14099CC70* pContext)
     for (Element_14099CC70* pElement = pOwner->pData, *pEnd = pElement + pOwner->nCount; pElement != pEnd; ++pElement)
     {
         Pool_1409560C0 tPool;
-        sub_000000014099C860(pElement, pContext, &tPool);
+        Run(pElement, pContext, &tPool);
     }
     if (pOwner->tAfter.Target())
         pOwner->tAfter.Invoke(*pContext);

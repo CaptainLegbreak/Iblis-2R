@@ -50,7 +50,7 @@ struct CmdQueueImpl_140A39500
     void* hEvent;                           // 0x48
     unsigned long long nFenceValue;         // 0x50
 
-    ErrorInfo_0000000140A31210 GetUnlocked();   // 0x0000000140A39340
+    ErrorInfo_0000000140A31210 FlushInternal();   // 0x0000000140A39340
     ErrorInfo_0000000140A31210 sub_0000000140A15620(int nCode, const char* szWhere, ErrorInfo_0000000140A31210 tInfo, const char* szWhat);   // 0x0000000140A15620
     ErrorInfo_0000000140A31210 sub_0000000140A39500();
 };
@@ -59,7 +59,7 @@ struct CmdQueueImpl_140A39500
 ErrorInfo_0000000140A31210 CmdQueueImpl_140A39500::sub_0000000140A39500()
 {
     {
-        ErrorInfo_0000000140A31210 tPending = GetUnlocked();
+        ErrorInfo_0000000140A31210 tPending = FlushInternal();
         if (tPending.nKind)
             return tPending;
     }

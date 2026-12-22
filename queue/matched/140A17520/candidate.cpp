@@ -33,7 +33,7 @@ struct Lock140A17520
     ~Lock140A17520() { LeaveCriticalSection(m_pLock); }
 };
 
-void sub_0000000140A17470(void* pThis, Node140A17520* pNode); // 0x0000000140A17470
+void FreeBlock(void* pThis, Node140A17520* pNode); // 0x0000000140A17470
 
 // 0x0000000140A17520
 void sub_0000000140A17520(char* pThis)
@@ -44,7 +44,7 @@ void sub_0000000140A17520(char* pThis)
     {
         Node140A17520* pNext = pNode->pNext;
         if (!pNode->p30)
-            sub_0000000140A17470(pThis, pNode);
+            FreeBlock(pThis, pNode);
         pNode = pNext;
     }
 }

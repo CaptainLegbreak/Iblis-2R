@@ -12,7 +12,7 @@ struct sub_0000000140A4B400_Command
     int nSize;
 };
 
-void* sub_0000000140A3AA20(void* pBuffer, unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
+void* Allocate(void* pBuffer, unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
 
 struct sub_0000000140A4B400_Object
 {
@@ -28,7 +28,7 @@ struct sub_0000000140A4B400_Object
 // 0x0000000140A4B400
 sub_0000000140A4B400_Result sub_0000000140A4B400_Object::sub_0000000140A4B400()
 {
-    sub_0000000140A4B400_Command* pCommand = static_cast<sub_0000000140A4B400_Command*>(sub_0000000140A3AA20(aBuffer, 8, 8));
+    sub_0000000140A4B400_Command* pCommand = static_cast<sub_0000000140A4B400_Command*>(Allocate(aBuffer, 8, 8));
     sub_0000000140A4B400_Result result;
     pCommand->nType = 0;
     pCommand->nSize = 8;

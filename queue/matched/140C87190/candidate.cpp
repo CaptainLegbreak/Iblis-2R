@@ -28,7 +28,7 @@ struct sub_0000000140C87250_Array
     unsigned long long nCount;
 };
 
-void sub_000000014006A5D0(sub_0000000140C87250_Array* pArray, int nCount);   // 0x000000014006A5D0
+void Resize(sub_0000000140C87250_Array* pArray, int nCount);   // 0x000000014006A5D0
 
 struct Ring_140C87190
 {
@@ -46,7 +46,7 @@ void sub_0000000140C87190(Ring_140C87190* pRing)
 {
     AcquireSRWLockExclusive(&pRing->tLock);
     if (!pRing->tSlots.nCount)
-        sub_000000014006A5D0(&pRing->tSlots, 10);
+        Resize(&pRing->tSlots, 10);
 
     RingSlot_140C87190* pSlot = &pRing->tSlots.pData[pRing->nCurrent];
     sub_0000000140C792A0(reinterpret_cast<char*>(sub_0000000140C062C0()) + 0x5087A8, pSlot);

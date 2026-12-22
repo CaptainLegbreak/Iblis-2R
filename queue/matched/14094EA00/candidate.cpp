@@ -171,7 +171,7 @@ struct Resource_14094EC60
     const char** pszName;                   // 0xE8
     unsigned int nNameHash;                 // 0xF0
 };
-void sub_000000014094EC60(Resource_14094EC60* pResource);   // 0x000000014094EC60
+void Release(Resource_14094EC60* pResource);   // 0x000000014094EC60
 // iblis: differs the resource is passed in rcx
 
 // A counted reference to a resource.
@@ -181,7 +181,7 @@ struct ResourcePtr
 
     __forceinline ResourcePtr() : p(nullptr) {}
     __forceinline ResourcePtr(Resource_14094EC60* pIn) : p(pIn) { if (p) p->nReferences.fetch_add(1); }
-    __forceinline ~ResourcePtr() { if (p) sub_000000014094EC60(p); }
+    __forceinline ~ResourcePtr() { if (p) Release(p); }
     __forceinline void Set(Resource_14094EC60* pIn) { if (pIn) pIn->nReferences.fetch_add(1); p = pIn; }
 };
 

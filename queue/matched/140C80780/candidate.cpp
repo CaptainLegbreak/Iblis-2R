@@ -1,13 +1,13 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_0000000141792918[];   // 0x0000000141792918
-void* sub_0000000140C80D50(void* pTo, const void* pFrom);   // 0x0000000140C80D50
+void* Value_140C80D50(void* pTo, const void* pFrom);   // 0x0000000140C80D50
 
 inline void* operator new(unsigned __int64, void* pWhere) { return pWhere; }
 
 struct Value_140C80780
 {
     void* pad[9];
-    Value_140C80780(const Value_140C80780& other) { sub_0000000140C80D50(this, &other); }
+    Value_140C80780(const Value_140C80780& other) { Value_140C80D50(this, &other); }
 };
 
 struct Data_140C80780

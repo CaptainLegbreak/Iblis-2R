@@ -25,7 +25,7 @@ struct Owner_140C87040
     _RTL_SRWLOCK tLock;                      // +0x260
 };
 
-void sub_000000014006A3D0(SlotArray_140C87040* pSlots, unsigned long long nCount);   // 0x000000014006A3D0
+void Resize(SlotArray_140C87040* pSlots, unsigned long long nCount);   // 0x000000014006A3D0
 
 // Reports whether the current slot has reached state 2, creating the slots on first use.
 // 0x0000000140C87040
@@ -33,7 +33,7 @@ bool sub_0000000140C87040(Owner_140C87040* pOwner)
 {
     AcquireSRWLockExclusive(&pOwner->tLock);
     if (pOwner->tSlots.nCount == 0)
-        sub_000000014006A3D0(&pOwner->tSlots, 10);
+        Resize(&pOwner->tSlots, 10);
     bool bReady = pOwner->tSlots.pSlots[pOwner->nCurrent].nState == 2;
     ReleaseSRWLockExclusive(&pOwner->tLock);
     return bReady;

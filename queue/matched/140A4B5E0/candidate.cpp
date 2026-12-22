@@ -18,12 +18,12 @@ struct sub_0000000140A4B5E0_Object
     unsigned char aBuffer[8];
 };
 
-void* sub_0000000140A3AA20(void* pBuffer, unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
+void* Allocate(void* pBuffer, unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
 
 // 0x0000000140A4B5E0
 void sub_0000000140A4B5E0(sub_0000000140A4B5E0_Object* pObject, void* pTarget, void* pValue, const sub_0000000140A4B5E0_Block* pBlock)
 {
-    sub_0000000140A4B5E0_Command* pCommand = static_cast<sub_0000000140A4B5E0_Command*>(sub_0000000140A3AA20(pObject->aBuffer, 0x50, 8));
+    sub_0000000140A4B5E0_Command* pCommand = static_cast<sub_0000000140A4B5E0_Command*>(Allocate(pObject->aBuffer, 0x50, 8));
     pCommand->nType = 2;
     pCommand->nSize = 0x50;
     pCommand->pTarget = pTarget;

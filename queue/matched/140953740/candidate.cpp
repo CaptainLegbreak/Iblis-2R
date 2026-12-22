@@ -39,14 +39,14 @@ struct Holder_140953740
     SharedRef_0000000140614050 tRef;    // 0x08
 };
 
-void sub_00000001409538C0(Holder_140953740* pThis);   // 0x00000001409538C0
+void Disconnect(Holder_140953740* pThis);   // 0x00000001409538C0
 
 // Constructor: builds the base, takes a reference to the shared object, then drops the reference it was passed
 // (destroying and freeing the object when that was the last one).
 // 0x0000000140953740
 Holder_140953740* sub_0000000140953740(Holder_140953740* pThis, SharedRef_0000000140614050 tSource)
 {
-    sub_00000001409538C0(pThis);
+    Disconnect(pThis);
     sub_000000014061D0E0(&pThis->tRef, tSource.pShared);
     return pThis;
 }

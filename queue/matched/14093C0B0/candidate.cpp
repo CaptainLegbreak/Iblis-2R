@@ -4,7 +4,7 @@ struct Block_14093C0B0
 };
 
 struct State_14093C0B0;
-void sub_00000001409336B0(State_14093C0B0* pState);   // 0x00000001409336B0
+void Clear(State_14093C0B0* pState);   // 0x00000001409336B0
 
 __declspec(align(16))
 extern Block_14093C0B0 g_0000000141F96560;   // 0x0000000141F96560
@@ -34,5 +34,5 @@ void sub_000000014093C0B0(Owner_14093C0B0* pOwner)
     pOwner->nIndex = 0;
     pOwner->tBlock = g_0000000141F96560;
     pOwner->nCount = 0;
-    sub_00000001409336B0(&pOwner->tState);
+    Clear(&pOwner->tState);
 }

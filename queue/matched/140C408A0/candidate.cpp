@@ -143,7 +143,7 @@ void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x0000000140
 void* sub_000000014005EDE0(void* pString, const char* szFormat, ...);   // 0x000000014005EDE0
 struct Message_140236B00;
 struct Object_140236B00;
-void sub_0000000140C12500(void* pQueue, Message_140236B00* pMessage, Object_140236B00* pObject);   // 0x0000000140C12500
+void Queue(void* pQueue, Message_140236B00* pMessage, Object_140236B00* pObject);   // 0x0000000140C12500
 struct Command_140C408A0;
 bool sub_0000000140C81110(Command_140C408A0* pCommand, String_140C408A0* pName, String_140C408A0* pRest, int nUnused);   // 0x0000000140C81110
 bool sub_0000000140C41050(const String_140C408A0* pName, Invite_140C408A0* pInvite);   // 0x0000000140C41050
@@ -162,7 +162,7 @@ __forceinline void PostString_140C408A0(const String_140C408A0& tText)
     {
         Message_140C408A0 tMessage;
         tMessage.nKind = 10;
-        sub_0000000140C12500((char*)sub_0000000140C062C0() + 0x50BAC0, (Message_140236B00*)&tMessage, (Object_140236B00*)&tText);
+        Queue((char*)sub_0000000140C062C0() + 0x50BAC0, (Message_140236B00*)&tMessage, (Object_140236B00*)&tText);
     }
 }
 

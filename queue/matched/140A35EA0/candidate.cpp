@@ -22,7 +22,7 @@ struct sub_0000000140A35EA0_Guarded
     char aUnk00[0x28];
     _RTL_SRWLOCK tLock;                     // 0x28
 
-    sub_0000000140A35EA0_Result GetUnlocked();  // 0x0000000140A36140
+    sub_0000000140A35EA0_Result FlushInternal();  // 0x0000000140A36140
     sub_0000000140A35EA0_Result Get();
 };
 
@@ -30,5 +30,5 @@ struct sub_0000000140A35EA0_Guarded
 sub_0000000140A35EA0_Result sub_0000000140A35EA0_Guarded::Get()
 {
     sub_0000000140A35EA0_LockGuard tGuard(&tLock);
-    return GetUnlocked();
+    return FlushInternal();
 }

@@ -51,7 +51,7 @@ struct Resource_14097ED20
         return n;
     }
 };
-void sub_000000014094F860(void* pMember);   // 0x000000014094F860
+void Release(void* pMember);   // 0x000000014094F860
 // iblis: differs it takes the object to release (rcx is set for the call here)
 
 // A counted reference to a resource.
@@ -69,7 +69,7 @@ struct ResourceRef_14097ED20
     __forceinline ~ResourceRef_14097ED20()
     {
         if (p)
-            sub_000000014094F860(p);
+            Release(p);
     }
 };
 

@@ -39,7 +39,7 @@ struct Client_140A4DE10
 };
 
 void sub_0000000140A46700(System_140A4DE10* pSystem, unsigned char nType, int nId, Client_140A4DE10* pClient, Command_140A4DE10* pCommand);   // 0x0000000140A46700
-void sub_0000000140A50B50(Client_140A4DE10* pClient, Request_140A4DE10* pRequest);   // 0x0000000140A50B50
+void Flush(Client_140A4DE10* pClient, Request_140A4DE10* pRequest);   // 0x0000000140A50B50
 
 // 0x0000000140A4DE10
 void sub_0000000140A4DE10(Client_140A4DE10* pClient, Request_140A4DE10* pRequest)
@@ -55,7 +55,7 @@ void sub_0000000140A4DE10(Client_140A4DE10* pClient, Request_140A4DE10* pRequest
     else
     {
         AcquireSRWLockExclusive(&pSystem->tLock);
-        sub_0000000140A50B50(pClient, pRequest);
+        Flush(pClient, pRequest);
         ReleaseSRWLockExclusive(&pSystem->tLock);
     }
 }

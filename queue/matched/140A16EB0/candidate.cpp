@@ -27,7 +27,7 @@ struct Pool_140A16EB0
     int nFailures;                      // 0xA8
 };
 
-Chunk_140A16EB0* sub_0000000140A17580(Pool_140A16EB0* pPool, Chunk_140A16EB0** ppHead, Chunk_140A16EB0** ppTail, void* pMemory);   // 0x0000000140A17580
+Chunk_140A16EB0* NewNode(Pool_140A16EB0* pPool, Chunk_140A16EB0** ppHead, Chunk_140A16EB0** ppTail, void* pMemory);   // 0x0000000140A17580
 
 // Adds a chunk big enough for nBytes (at least the pool's minimum element count) and returns it, or null when the
 // block could not be had.
@@ -47,7 +47,7 @@ Chunk_140A16EB0* sub_0000000140A16EB0(Pool_140A16EB0* pPool, unsigned long long 
         ++pPool->nFailures;
         return nullptr;
     }
-    Chunk_140A16EB0* pChunk = sub_0000000140A17580(pPool, &pPool->pHead, &pPool->pTail, pMemory);
+    Chunk_140A16EB0* pChunk = NewNode(pPool, &pPool->pHead, &pPool->pTail, pMemory);
     pChunk->p08 = nullptr;
     pChunk->p10 = nullptr;
     pChunk->nElements = nMin;

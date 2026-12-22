@@ -1,4 +1,4 @@
-void sub_0000000140A47F50(void* pObject, void* pValue);   // 0x0000000140A47F50
+void ReleaseResources(void* pObject, void* pValue);   // 0x0000000140A47F50
 
 struct sub_0000000140A5C810_Object
 {
@@ -9,5 +9,5 @@ struct sub_0000000140A5C810_Object
 // 0x0000000140A5C810
 void sub_0000000140A5C810(sub_0000000140A5C810_Object* pObject)
 {
-    sub_0000000140A47F50(pObject, pObject->pValue);
+    ReleaseResources(pObject, pObject->pValue);
 }

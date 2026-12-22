@@ -14,10 +14,10 @@ struct Manager
 };
 
 Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
-void* sub_0000000140C2FD00(void* pQueue);   // 0x0000000140C2FD00
+void* GetResult(void* pQueue);   // 0x0000000140C2FD00
 
 // 0x0000000140C72840
 bool sub_0000000140C72840(sub_0000000140C72840_Object* pObject)
 {
-    return !sub_0000000140C2FD00((char*)sub_0000000140C062C0() + 0x508578) && !pObject->bFlag52 && !pObject->bFlag50;
+    return !GetResult((char*)sub_0000000140C062C0() + 0x508578) && !pObject->bFlag52 && !pObject->bFlag50;
 }

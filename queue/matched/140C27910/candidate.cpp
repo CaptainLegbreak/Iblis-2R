@@ -14,7 +14,7 @@ struct Stack_140C27910
 };
 
 // The Stack<CrtAllocator>::Expand<char> instance.
-void sub_0000000140097640(Stack_140C27910* pStack, size_t nCount);   // 0x0000000140097640
+void Expand(Stack_140C27910* pStack, size_t nCount);   // 0x0000000140097640
 
 struct StringBuffer_140C27910
 {
@@ -24,7 +24,7 @@ struct StringBuffer_140C27910
     __forceinline void Put(char c)
     {
         if ((long long)sizeof(char) > stack_.stackEnd_ - stack_.stackTop_)
-            sub_0000000140097640(&stack_, 1);
+            Expand(&stack_, 1);
         char* ret = stack_.stackTop_;
         stack_.stackTop_ += sizeof(char);
         *ret = c;

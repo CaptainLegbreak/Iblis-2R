@@ -14,7 +14,7 @@ struct Base_1409375F0
 
 struct Child_1409375F0
 {
-    void sub_00000001409336B0();   // 0x00000001409336B0
+    void Clear();   // 0x00000001409336B0
 };
 
 struct Object_1409375F0
@@ -48,7 +48,7 @@ void Object_1409375F0::Reset()
     nState = 0;
     tRange = g_0000000141F96560;
     nCount = 0;
-    tChild.sub_00000001409336B0();
+    tChild.Clear();
     n4DC = 0;
     n4E0 = 0;
     n4D8 = 0;

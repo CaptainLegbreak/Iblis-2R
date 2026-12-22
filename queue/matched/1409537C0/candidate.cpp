@@ -120,7 +120,7 @@ struct Event_1409537C0
 };
 
 struct Holder_140953740;
-void sub_00000001409538C0(Holder_140953740* pThis);   // 0x00000001409538C0
+void Disconnect(Holder_140953740* pThis);   // 0x00000001409538C0
 void sub_0000000140953620(void* pObject);   // 0x0000000140953620
 
 struct Holder_1409537C0
@@ -134,7 +134,7 @@ struct Holder_1409537C0
 // 0x00000001409537C0
 void sub_00000001409537C0(Holder_1409537C0* pThis)
 {
-    sub_00000001409538C0(reinterpret_cast<Holder_140953740*>(pThis));
+    Disconnect(reinterpret_cast<Holder_140953740*>(pThis));
     auto& tHandlerRef = pThis->tHandler;
     tHandlerRef = Delegate_1409537C0(pThis->pOwner, sub_0000000140953620);
     pThis->pEvent->Add(tHandlerRef);

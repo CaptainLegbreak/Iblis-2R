@@ -15,7 +15,7 @@ struct Insert_140C02A10
     unsigned long long nHash;
     bool bInserted;
 };
-Insert_140C02A10* sub_0000000140B1B630(Requests_140C02A10* pRequests, Insert_140C02A10* pResult, const long long* pId);   // 0x0000000140B1B630
+Insert_140C02A10* Insert(Requests_140C02A10* pRequests, Insert_140C02A10* pResult, const long long* pId);   // 0x0000000140B1B630
 
 struct Manager_140C02A10
 {
@@ -51,6 +51,6 @@ void sub_0000000140C02A10(bool bSend)
     if (bSend)
     {
         Insert_140C02A10 tResult;
-        sub_0000000140B1B630((Requests_140C02A10*)pManager->tRequests, &tResult, &nKey);
+        Insert((Requests_140C02A10*)pManager->tRequests, &tResult, &nKey);
     }
 }

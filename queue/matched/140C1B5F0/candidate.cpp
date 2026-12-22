@@ -5,9 +5,9 @@ void sub_0000000140A7CCF0(void*); // 0x0000000140A7CCF0
 extern const char g_000000014176C5F0[]; // 0x000000014176C5F0
 extern const char g_00000001417CE390[]; // 0x00000001417CE390
 struct Message;
-extern Message* g_0000000141E0F9B8; // 0x0000000141E0F9B8
+extern Message* ChannelId_default_instance_; // 0x0000000141E0F9B8
 struct Owned{virtual void Destroy(int);};
-struct Value{const void*vptr;char member[16];Owned*owned;U64 words[2];void*data;U64 count;long long capacity;void Destroy(){if(capacity>=0){auto storage=data;sub_0000000140BB4BD0()->Free(storage);}if(reinterpret_cast<void*>(this)!=g_0000000141E0F9B8){vptr=g_00000001417CE390;if(owned)owned->Destroy(1);}else vptr=g_00000001417CE390;sub_0000000140A7CCF0(member);vptr=g_000000014176C5F0;}};
+struct Value{const void*vptr;char member[16];Owned*owned;U64 words[2];void*data;U64 count;long long capacity;void Destroy(){if(capacity>=0){auto storage=data;sub_0000000140BB4BD0()->Free(storage);}if(reinterpret_cast<void*>(this)!=ChannelId_default_instance_){vptr=g_00000001417CE390;if(owned)owned->Destroy(1);}else vptr=g_00000001417CE390;sub_0000000140A7CCF0(member);vptr=g_000000014176C5F0;}};
 struct Record{U64 prefix[2];Value value;};struct Iterator{Record*data;U64 index;};
 // non-original: vtable publication is duplicated across the real default-instance branch, following verified generated-message destructor shape15C6A0.
 // non-original: explicit observed vtable phase model; physical iterator values and 88-byte records preserved.

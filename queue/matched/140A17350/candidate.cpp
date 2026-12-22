@@ -53,7 +53,7 @@ struct Pool_140A17350
     int nBadFrees;                          // 0xAC
 };
 
-void sub_0000000140A17470(Pool_140A17350* pPool, Chunk_140A17350* pChunk);   // 0x0000000140A17470
+void FreeBlock(Pool_140A17350* pPool, Chunk_140A17350* pChunk);   // 0x0000000140A17470
 // iblis: differs the pool and chunk types are known here
 
 #define BLOCK_LIVE 0xC001C0DEu
@@ -103,7 +103,7 @@ void sub_0000000140A17350(Pool_140A17350* pPool, Block_140A17350* pBlock)
 
             if (!pChunk->pBlocks && !pPool->bKeepEmpty)
             {
-                sub_0000000140A17470(pPool, pChunk);
+                FreeBlock(pPool, pChunk);
             }
             else if (Chunk_140A17350* pBest = pPool->pBestChunk)
             {

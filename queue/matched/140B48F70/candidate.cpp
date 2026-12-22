@@ -16,7 +16,7 @@ struct Entry_140B48F70
 
 void sub_0000000140B492A0(Entry_140B48F70* pEntries, unsigned int nCount);   // 0x0000000140B492A0
 
-Entry_140B48F70* sub_0000000140B494E0(Entry_140B48F70* pThis, Entry_140B48F70* pOther);   // 0x0000000140B494E0
+Entry_140B48F70* Entry_140B494E0(Entry_140B48F70* pThis, Entry_140B48F70* pOther);   // 0x0000000140B494E0
 
 struct Array_140B48F70
 {
@@ -35,9 +35,9 @@ static __forceinline Entry_140B48F70* MoveAll_140B48F70(Entry_140B48F70* pTo, En
     if (nCount == 0)
         return pTo;
     Entry_140B48F70* pEnd = pTo + nCount;
-    Entry_140B48F70* pFirst = sub_0000000140B494E0(pTo, pFrom);
+    Entry_140B48F70* pFirst = Entry_140B494E0(pTo, pFrom);
     for (++pFrom, ++pTo; pTo < pEnd; ++pFrom, ++pTo)
-        sub_0000000140B494E0(pTo, pFrom);
+        Entry_140B494E0(pTo, pFrom);
     return pFirst;
 }
 

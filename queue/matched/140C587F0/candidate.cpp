@@ -25,14 +25,14 @@ struct Message_140C587F0
     int nUnk50;                             // 0x50
 };
 
-void sub_00000001411DB9A0(Message_140C587F0* pThis, const Message_140C587F0* pFrom);   // 0x00000001411DB9A0
+void MergeFrom(Message_140C587F0* pThis, const Message_140C587F0* pFrom);   // 0x00000001411DB9A0
 
 static __forceinline void CopyFrom(Message_140C587F0* pThis, const Message_140C587F0* pFrom)
 {
     if (pFrom == pThis)
         return;
     pThis->pVtbl->Clear(pThis);
-    sub_00000001411DB9A0(pThis, pFrom);
+    MergeFrom(pThis, pFrom);
 }
 
 // Swaps two messages through a temporary copy.
@@ -51,7 +51,7 @@ void sub_0000000140C587F0(Message_140C587F0* pThis, Message_140C587F0* pOther)
     tTemp.nUnk38 = 0;
     tTemp.nUnk40 = 0;
     tTemp.nUnk48 = 0;
-    sub_00000001411DB9A0(&tTemp, pThis);
+    MergeFrom(&tTemp, pThis);
     CopyFrom(pThis, pOther);
     CopyFrom(pOther, &tTemp);
     tTemp.pVtbl = reinterpret_cast<const MessageVtbl_140C587F0*>(g_00000001417D5930);

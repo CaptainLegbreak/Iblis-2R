@@ -11,12 +11,12 @@ struct CommandHeader
     CommandPayload tPayload;
 };
 
-void* sub_0000000140A3AA20(void* pBuffer, unsigned int nSize, unsigned int nAlignment);   // 0x0000000140A3AA20
+void* Allocate(void* pBuffer, unsigned int nSize, unsigned int nAlignment);   // 0x0000000140A3AA20
 
 // 0x0000000140A4DB50
 void sub_0000000140A4DB50(char* pThis, const CommandPayload* pPayload)
 {
-    CommandHeader* pCommand = (CommandHeader*)sub_0000000140A3AA20(pThis + 0x20, sizeof(CommandHeader), 8);
+    CommandHeader* pCommand = (CommandHeader*)Allocate(pThis + 0x20, sizeof(CommandHeader), 8);
     pCommand->nType = 0x2C;
     pCommand->nSize = sizeof(CommandHeader);
     pCommand->tPayload = *pPayload;

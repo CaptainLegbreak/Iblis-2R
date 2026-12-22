@@ -11,21 +11,21 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
-void sub_0000000140A2CE50(void* p0, void* p1);   // 0x0000000140A2CE50
+void Erase(void* p0, void* p1);   // 0x0000000140A2CE50
 extern const char g_00000001417320E0[];   // 0x00000001417320E0
 
 // Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
@@ -33,7 +33,7 @@ extern const char g_00000001417320E0[];   // 0x00000001417320E0
 // 0x0000000140A201C0
 void* sub_0000000140A201C0(void* pObject, unsigned int nFlags)
 {
-    sub_0000000140A2CE50(reinterpret_cast<char*>(pObject) + 0x50, *reinterpret_cast<void**>(reinterpret_cast<char*>(pObject) + 0x50));
+    Erase(reinterpret_cast<char*>(pObject) + 0x50, *reinterpret_cast<void**>(reinterpret_cast<char*>(pObject) + 0x50));
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject) + 0x20) = g_00000001417320E0;
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001417320E0;
     if (nFlags & 1)

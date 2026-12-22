@@ -1,5 +1,5 @@
 #include "D2R/Allocator.h"
-void sub_000000014094F860(void* pMember);   // 0x000000014094F860
+void Release(void* pMember);   // 0x000000014094F860
 // iblis: differs the member is passed in rcx
 
 struct Owner_14097F2F0
@@ -13,7 +13,7 @@ struct Owner_14097F2F0
 Owner_14097F2F0* sub_000000014097F2F0(Owner_14097F2F0* pObject, unsigned int nFlags)
 {
     if (pObject->pMember)
-        sub_000000014094F860(pObject->pMember);
+        Release(pObject->pMember);
     if (nFlags & 1)
         GetAllocator()->Free(pObject);
     return pObject;

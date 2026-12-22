@@ -5,7 +5,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SE
 void sub_0000000140ACF650();   // 0x0000000140ACF650
 void sub_0000000140ACF680();   // 0x0000000140ACF680
 void sub_0000000140ACFA00();   // 0x0000000140ACFA00
-void* sub_0000000141434CA0(void (*pfnFirst)(), void (*pfnSecond)(), void* pReserved, int nKind, void* pContext);   // 0x0000000141434CA0
+void* _uhash_create(void (*pfnFirst)(), void (*pfnSecond)(), void* pReserved, int nKind, void* pContext);   // 0x0000000141434CA0
 void sub_0000000140AE28B0(void* pLock);   // 0x0000000140AE28B0
 
 extern void* g_0000000141F25D40;   // 0x0000000141F25D40
@@ -16,7 +16,7 @@ extern Handler_0000000140ACFB60 g_0000000141F25F58;   // 0x0000000141F25F58
 // 0x0000000140ACFB60
 void sub_0000000140ACFB60(void* pContext)
 {
-    g_0000000141F25D40 = sub_0000000141434CA0(sub_0000000140ACF650, sub_0000000140ACF680, 0, 3, pContext);
+    g_0000000141F25D40 = _uhash_create(sub_0000000140ACF650, sub_0000000140ACF680, 0, 3, pContext);
     sub_0000000140AE28B0(0);
     g_0000000141F25F58 = sub_0000000140ACFA00;
     LeaveCriticalSection(&g_0000000141F25E80);

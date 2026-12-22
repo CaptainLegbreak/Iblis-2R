@@ -15,7 +15,7 @@ struct Object_00000001410F4E20
 };
 #pragma pack(pop)
 
-void sub_00000001411765B0(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
+void MergeFrom(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
 
 struct Bound_0000000140C6BE70
 {
@@ -29,7 +29,7 @@ struct Bound_0000000140C6BE70
         tObject.pSecond = 0;
         tObject.pThird = 0;
         tObject.nCount = 0;
-        sub_00000001411765B0(&tObject, &other.tObject);
+        MergeFrom(&tObject, &other.tObject);
         pExtra = other.pExtra;
     }
 };

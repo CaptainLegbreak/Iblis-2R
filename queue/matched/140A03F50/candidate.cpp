@@ -23,7 +23,7 @@ struct sub_0000000140A03F50_Request
     int nValue;
 };
 
-void sub_00000001409D7DC0(sub_0000000140A03F50_Device* pDevice); // 0x00000001409D7DC0
+void FT_Select_Metrics(sub_0000000140A03F50_Device* pDevice); // 0x00000001409D7DC0
 void sub_0000000140A13D10(sub_0000000140A03F50_Request* pRequest, int nState); // 0x0000000140A13D10
 
 // 0x0000000140A03F50
@@ -33,7 +33,7 @@ int sub_0000000140A03F50(sub_0000000140A03F50_Request* pRequest, int nValue)
     pRequest->nValue = nValue;
     if (pDevice->nFlags & 1)
     {
-        sub_00000001409D7DC0(pDevice);
+        FT_Select_Metrics(pDevice);
         sub_0000000140A13D10(pRequest, 0);
         return 0;
     }

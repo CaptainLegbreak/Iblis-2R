@@ -21,11 +21,11 @@ struct sub_0000000140A4D030_Object
     unsigned char aBuffer[8];
 };
 
-void* sub_0000000140A3AA20(void* pBuffer, unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
+void* Allocate(void* pBuffer, unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
 
 inline void sub_0000000140A4D030_Emit(sub_0000000140A4D030_Object* pObject, int nType, sub_0000000140A4D030_Target* pTarget, int nValueA, int nValueB, void* pValue, int nValueC)
 {
-    sub_0000000140A4D030_Command* pCommand = static_cast<sub_0000000140A4D030_Command*>(sub_0000000140A3AA20(pObject->aBuffer, 0x28, 8));
+    sub_0000000140A4D030_Command* pCommand = static_cast<sub_0000000140A4D030_Command*>(Allocate(pObject->aBuffer, 0x28, 8));
     pCommand->nType = nType;
     pCommand->nSize = 0x28;
     pCommand->pTarget = pTarget;

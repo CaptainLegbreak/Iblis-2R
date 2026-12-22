@@ -14,7 +14,7 @@ struct Vector_140A39620
 
     void** begin() { return pData; }
     void** end() { return pData + nSize; }
-    Gap_140A397D0 sub_0000000140A397D0(void** pWhere, unsigned long long nCount);   // 0x0000000140A397D0
+    Gap_140A397D0 InsertGap(void** pWhere, unsigned long long nCount);   // 0x0000000140A397D0
 
     __forceinline void Erase(void** pFirst, void** pLast)
     {
@@ -39,7 +39,7 @@ void Vector_140A39620::Resize(unsigned long long nCount, void* const& pValue)
         Erase(pData + nCount, end());
     else if (nCount > nOld)
     {
-        Gap_140A397D0 tGap = sub_0000000140A397D0(pData + nOld, nCount - nOld);
+        Gap_140A397D0 tGap = InsertGap(pData + nOld, nCount - nOld);
         void** q = tGap.pInitialized;
         Fill(tGap.pFirst, q, pValue);
         Fill2(q, tGap.pLast, pValue);

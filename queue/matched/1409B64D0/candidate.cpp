@@ -36,7 +36,7 @@ struct Object_1409B64D0
     Array_1409B64D0 tElements;              // 0xA8
 };
 
-void sub_000000014090D6F0(void* pItem);   // 0x000000014090D6F0
+void Release(void* pItem);   // 0x000000014090D6F0
 // iblis: differs the item to release is passed in rcx; the units that declare it without parameters only forward to it
 bool sub_00000001409C7BB0(Object_1409B64D0* pThis, Element_1409B64D0* pElement);   // 0x00000001409C7BB0
 void sub_00000001409C8230(Object_1409B64D0* pThis);   // 0x00000001409C8230
@@ -48,7 +48,7 @@ struct Ref_1409B64D0
     ~Ref_1409B64D0()
     {
         if (pItem)
-            sub_000000014090D6F0(pItem);
+            Release(pItem);
     }
 };
 
@@ -65,5 +65,5 @@ void sub_00000001409B64D0(Object_1409B64D0* pThis, void** ppItem, int nType)
     if (!sub_00000001409C7BB0(pThis, &pThis->tElements.Back()))
         sub_00000001409C8230(pThis);
     if (*ppItem)
-        sub_000000014090D6F0(*ppItem);
+        Release(*ppItem);
 }

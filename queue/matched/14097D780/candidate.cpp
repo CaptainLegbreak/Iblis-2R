@@ -59,7 +59,7 @@ struct JsonObject
     unsigned int nCapacity;                 // 0x04
     unsigned long long nMembers;            // 0x08: member array in the low 48 bits, flags above
 };
-JsonMember** sub_0000000140069470(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140069470
+JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140069470
 
 inline JsonMember* End_14097D780(JsonObject* pObject)
 {
@@ -82,7 +82,7 @@ inline JsonIterator_14097D780 MemberEnd_14097D780(JsonObject* pObject)
 }
 inline JsonIterator_14097D780 Find_14097D780(JsonObject* pObject, JsonIterator_14097D780* pStorage, const char* szName)
 {
-    return *(JsonIterator_14097D780*)sub_0000000140069470(pObject, (JsonMember**)pStorage, szName);
+    return *(JsonIterator_14097D780*)FindMember(pObject, (JsonMember**)pStorage, szName);
 }
 
 // The member's text, or null when there is none or it isn't a string.

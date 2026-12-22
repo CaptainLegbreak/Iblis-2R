@@ -80,7 +80,7 @@ struct ChatMessage_140C10840
 
 struct Chat_140C12500
 {
-    void sub_0000000140C12500(const ChatMessage_140C10840& tMessage, const LocalString_140C10840& tText);   // 0x0000000140C12500
+    void Queue(const ChatMessage_140C10840& tMessage, const LocalString_140C10840& tText);   // 0x0000000140C12500
 };
 
 struct Registry_140C062C0
@@ -103,7 +103,7 @@ void sub_0000000140C10840(void* pUnused, const int& nResult, const unsigned long
         {
             ChatMessage_140C10840 tMessage;
             tMessage.nType = 10;
-            sub_0000000140C062C0()->tChat.sub_0000000140C12500(tMessage, sText);
+            sub_0000000140C062C0()->tChat.Queue(tMessage, sText);
         }
     }
 }

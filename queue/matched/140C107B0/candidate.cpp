@@ -7,7 +7,7 @@ struct Session_140C107B0
     virtual void Slot2();
     virtual void Reset();
 };
-void sub_000000014117E590(Session_140C107B0* pThis, const Session_140C107B0* pOther);   // 0x000000014117E590
+void MergeFrom(Session_140C107B0* pThis, const Session_140C107B0* pOther);   // 0x000000014117E590
 
 struct Interface_140C107B0
 {
@@ -26,7 +26,7 @@ void sub_0000000140C107B0(Interface_140C107B0* pThis, const int* pResult, const 
         if (pSession != pStored)
         {
             pStored->Reset();
-            sub_000000014117E590(pStored, pSession);
+            MergeFrom(pStored, pSession);
         }
     }
     else

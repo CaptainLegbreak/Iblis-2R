@@ -37,19 +37,19 @@ struct sub_0000000140A4D3D0_Object
     sub_0000000140A4D3D0_Target* pCurrent;
 };
 
-void* sub_0000000140A3AA20(void* pBuffer, unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
+void* Allocate(void* pBuffer, unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
 
 // 0x0000000140A4D3D0
 void sub_0000000140A4D3D0(sub_0000000140A4D3D0_Object* pObject, sub_0000000140A4D3D0_Target* pTarget)
 {
     pObject->pCurrent = pTarget;
-    sub_0000000140A4D3D0_Command* pCommand = static_cast<sub_0000000140A4D3D0_Command*>(sub_0000000140A3AA20(pObject->aBuffer, 0x10, 8));
+    sub_0000000140A4D3D0_Command* pCommand = static_cast<sub_0000000140A4D3D0_Command*>(Allocate(pObject->aBuffer, 0x10, 8));
     pCommand->pTarget = pTarget;
     pCommand->nType = 0xE;
     pCommand->nSize = 0x10;
     for (sub_0000000140A4D3D0_Entry* pEntry = pTarget->pEntries, *pEnd = pEntry + pTarget->nCount; pEntry != pEnd; ++pEntry)
     {
-        sub_0000000140A4D3D0_EntryCommand* pEntryCommand = static_cast<sub_0000000140A4D3D0_EntryCommand*>(sub_0000000140A3AA20(pObject->aBuffer, 0x20, 8));
+        sub_0000000140A4D3D0_EntryCommand* pEntryCommand = static_cast<sub_0000000140A4D3D0_EntryCommand*>(Allocate(pObject->aBuffer, 0x20, 8));
         pEntryCommand->nType = 0x1C;
         pEntryCommand->nSize = 0x20;
         pEntryCommand->nKind = pEntry->nKind;

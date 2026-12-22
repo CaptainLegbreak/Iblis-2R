@@ -51,7 +51,7 @@ struct Info_140A15D80
 };
 
 struct Resource_140A16D60;
-void sub_0000000140A16D60(Resource_140A16D60* pThis, IAllocator_140A15D80* pAllocator);   // 0x0000000140A16D60
+void Heap_140A208D0(Resource_140A16D60* pThis, IAllocator_140A15D80* pAllocator);   // 0x0000000140A16D60
 
 // The buffer object (0xE8 bytes): two vtables, the resource part from +0x08.
 struct Buffer_140A15D80
@@ -79,7 +79,7 @@ Buffer_140A15D80* sub_0000000140A15D80(Device_140A15D80* pDevice, const Desc_140
         return nullptr;
     Buffer_140A15D80* pBuffer = (Buffer_140A15D80*)pDevice->pAllocator->Alloc(0xE8, 8);
     pBuffer->pVtbl = g_000000014173CBA8;
-    sub_0000000140A16D60(reinterpret_cast<Resource_140A16D60*>(&pBuffer->pResourceVtbl), pDevice->pAllocator);
+    Heap_140A208D0(reinterpret_cast<Resource_140A16D60*>(&pBuffer->pResourceVtbl), pDevice->pAllocator);
     pBuffer->pVtbl = g_0000000141762FC8;
     pBuffer->pDevice = pDevice;
     pBuffer->pResourceVtbl = g_0000000141762FF8;

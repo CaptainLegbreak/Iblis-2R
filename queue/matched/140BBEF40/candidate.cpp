@@ -38,7 +38,7 @@ extern "C" _ThrowInfo g_0000000141984F68;   // 0x0000000141984F68
 struct Unk140BBEF20;
 Unk140BBEF20* sub_0000000140BBEF20(Unk140BBEF20* pError);   // 0x0000000140BBEF20
 extern "C" _ThrowInfo g_0000000141984F28;   // 0x0000000141984F28
-void sub_0000000140BBECB0(void* p, int nId);   // 0x0000000140BBECB0
+void Error_140BBECB0(void* p, int nId);   // 0x0000000140BBECB0
 extern "C" _ThrowInfo g_0000000141985000;   // 0x0000000141985000
 
 // 0x0000000140BBEF40
@@ -124,7 +124,7 @@ __declspec(noreturn) void sub_0000000140BBEF40(int nResult)
     }
     {
         Error_140BBEF40 tError;
-        sub_0000000140BBECB0(&tError, nResult);
+        Error_140BBECB0(&tError, nResult);
         _CxxThrowException(&tError, &g_0000000141985000);
     }
 }

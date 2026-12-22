@@ -28,7 +28,7 @@ struct sub_0000000140C86E30_Owner
     RTL_SRWLOCK tLock;                      // 0x300
 };
 
-void sub_000000014006A1A0(sub_0000000140C86E30_Array* pArray, unsigned long long nCount);   // 0x000000014006A1A0
+void Resize(sub_0000000140C86E30_Array* pArray, unsigned long long nCount);   // 0x000000014006A1A0
 
 // 0x0000000140C86E30
 bool sub_0000000140C86E30(sub_0000000140C86E30_Owner* pOwner)
@@ -36,7 +36,7 @@ bool sub_0000000140C86E30(sub_0000000140C86E30_Owner* pOwner)
     AcquireSRWLockExclusive(&pOwner->tLock);
     if (pOwner->tEntries.nCount == 0)
     {
-        sub_000000014006A1A0(&pOwner->tEntries, 10);
+        Resize(&pOwner->tEntries, 10);
     }
     bool bResult = pOwner->tEntries.pData[pOwner->nCurrent].nState == 2;
     ReleaseSRWLockExclusive(&pOwner->tLock);

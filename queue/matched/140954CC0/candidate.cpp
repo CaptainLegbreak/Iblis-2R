@@ -25,7 +25,7 @@ struct Buffer_140954CC0
     }
 };
 
-void sub_000000014090D6F0(void* pMember);   // 0x000000014090D6F0
+void Release(void* pMember);   // 0x000000014090D6F0
 // iblis: differs takes the member it releases in rcx; the starter stubs elsewhere declare it with no parameters
 
 struct Member_140954CC0
@@ -34,7 +34,7 @@ struct Member_140954CC0
     ~Member_140954CC0()
     {
         if (pValue)
-            sub_000000014090D6F0(pValue);
+            Release(pValue);
     }
 };
 

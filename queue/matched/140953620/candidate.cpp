@@ -29,7 +29,7 @@ struct Queue_140953620
 };
 
 struct Holder_140953740;
-void sub_00000001409538C0(Holder_140953740* pList);   // 0x00000001409538C0
+void Disconnect(Holder_140953740* pList);   // 0x00000001409538C0
 struct Owner_00000001409535A0;
 void sub_00000001409535A0(Owner_00000001409535A0* pQueue);   // 0x00000001409535A0
 Holder_140953740* sub_0000000140953740(Holder_140953740* pList, void** ppItem);   // 0x0000000140953740
@@ -40,7 +40,7 @@ Holder_140953740* sub_0000000140953740(Holder_140953740* pList, void** ppItem); 
 void sub_0000000140953620(Queue_140953620* pQueue, long long u1_)
 {
     List_140953620* pList = reinterpret_cast<List_140953620*>(pQueue->aList);
-    sub_00000001409538C0((Holder_140953740*)pList);
+    Disconnect((Holder_140953740*)pList);
     sub_00000001409535A0((Owner_00000001409535A0*)pQueue);
     if (!pQueue->bStopped)
     {

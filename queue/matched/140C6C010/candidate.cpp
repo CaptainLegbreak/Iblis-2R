@@ -3,7 +3,7 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417907F0[];   // 0x00000001417907F0
 
-void Payload_140C2D9A0(void* pTo, const void* pFrom);   // 0x000000014005D060
+void String_000000014005D060(void* pTo, const void* pFrom);   // 0x000000014005D060
 void sub_000000014013FF20(void* pTo, const void* pFrom);   // 0x000000014013FF20
 
 struct Capture_0000000140C6C010
@@ -32,7 +32,7 @@ Callable_0000000140C6C010* sub_0000000140C6C010(Callable_0000000140C6C010* pThis
     pThis->nValue = pCapture->nValue;
     pThis->nShort = pCapture->nShort;
     sub_000000014013FF20(pThis->aObject1, pCapture->aObject1);
-    Payload_140C2D9A0(pThis->aObject2, pCapture->aObject2);
+    String_000000014005D060(pThis->aObject2, pCapture->aObject2);
     pThis->nTail = pCapture->nTail;
     pThis->pVtbl = g_00000001417907F0;
     return pThis;
