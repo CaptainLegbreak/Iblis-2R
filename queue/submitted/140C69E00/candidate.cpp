@@ -23,9 +23,10 @@ struct Key_140C69E00
 inline int Compare_140C69E00(const char* ad, U64 as, const char* bd, U64 bs)
 {
     U64 size = bs >= as ? as : bs;
+    const char* const& adRef = ad;
     if (size)
     {
-        int result = memcmp(ad, bd, size);
+        int result = memcmp(adRef, bd, size);
         if (result)
             return result;
     }

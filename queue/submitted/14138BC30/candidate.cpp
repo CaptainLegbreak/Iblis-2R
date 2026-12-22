@@ -33,9 +33,10 @@ struct SharedPtr_14138BD70
         if (pOld && _InterlockedExchangeAdd(&pOld->nUses, -1) == 1)
         {
             pOld->Destroy();
-            long nWeaks = _InterlockedExchangeAdd(&pOld->nWeaks, -1);
+            RefCountBase_14138BD70* const& pOldRef = pOld;
+            long nWeaks = _InterlockedExchangeAdd(&pOldRef->nWeaks, -1);
             if (nWeaks - 1 == 0)
-                pOld->DeleteThis();
+                pOldRef->DeleteThis();
         }
     }
 };
