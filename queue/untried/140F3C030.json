@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:01:17Z",
+  "reason": "skipped: register-kept temporary across an open callee (another lane's note); not attempted here"
+ }
+]
