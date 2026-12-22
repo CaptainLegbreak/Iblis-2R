@@ -1754,5 +1754,15 @@ About 200 functions came from solved ones that differ by a member, a size or an 
   factory in a local; `new X` with the constructor inline (`nCachedSize = 0; memset(aHasBits, 0, sizeof(aHasBits));`,
   the empty string read into a local right after its initialiser); `InitAsDefaultInstance` as an inline method; the
   linked default instances file-local (`static`), because the link knew nobody takes their address (0x14121D380).
+- **A link-time build of one unit gives no gains (lane 1, 2026-12-22, tried and dropped).** A prototype mode compiled
+  the unit with /GL, linked it /LTCG into a DLL against neutral stubs (one zero data block per external, no profile),
+  read the target's code back with its relocations and unwind data, and judged it with the normal comparer. On 10
+  protobuf AddDesc functions and the parked register-choice functions (0x140F06740, 0x140C70490, 0x140D28830,
+  0x14099C760, 0x1404C52A0, 0x1408AE990) it gave the per-unit code or worse, never a match. The two AddDesc functions
+  that need tools/pgoflag.py (0x14071A1A0, 0x1407299F0) keep the per-unit order under plain /LTCG; only a real
+  profile-guided build (tools/pgodiag.py, with a merged profile) gives the image's order, and then with other
+  registers. The prototype is kept outside the repo: /mnt/project-files/d2r/lane1-ltcgbuild.py and
+  lane1-ltcg-mode-match.patch. (pgodiag.py's VA mode can find a declaration's marker instead of the definition's; its
+  name mode with a training count of 0 avoids that, and a training run that crashes leaves no profile without failing.)
 - **An unreachable register restore after a tail call** (0x140064A00, 0x1401EF550) stays a difference: the image keeps
   such restores in 877 other functions, so removing ours would not be a rule.
