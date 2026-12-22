@@ -19,5 +19,16 @@
   "compiles": 6,
   "distance": 1002,
   "last_problem": "sub_0000000140285100+0x59: sub_00000001407D0100 is marked 0x1407d0100 but the original uses 0x194d7f445"
+ },
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:58:10Z",
+  "released": "2026-12-22 09:01:32Z",
+  "reason": "byte-equal or close, needs settling: INCONSISTENT   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:13: global g_0000000141D0B100 is declared Allocator_140285100 here but char[] by its declarations in 63 unit(s); use that prototype, or say why it must differ with `// iblis:",
+  "compiles": 5,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
  }
 ]

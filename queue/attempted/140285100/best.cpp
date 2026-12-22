@@ -7,10 +7,10 @@ struct Info {unsigned char width,height;};
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100(); // 0x00000001407D0100
 void sub_000000014028B320(Array*,size_t); // 0x000000014028B320
-struct Allocator;
-struct AllocatorVTable {void* slot0;void* (*Allocate)(Allocator*,size_t,size_t);};
-struct Allocator {AllocatorVTable* vtable;};
-extern Allocator allocator; // 0x0000000141D0B100
+struct Allocator_140285100;
+struct AllocatorVTable {void* slot0;void* (*Allocate)(Allocator_140285100*,size_t,size_t);};
+struct Allocator_140285100 {AllocatorVTable* vtable;};
+extern Allocator_140285100 allocator; // 0x0000000141D0B100
 __forceinline void Init(Grid* grid,const Info* info){
  grid->width=info->width;grid->height=info->height;
  sub_00000001407D0100();
@@ -23,16 +23,21 @@ __forceinline void Init(Grid* grid,const Info* info){
 Grid* sub_0000000140285100(Inventory* inventory,size_t index,const Info* info){
  if(inventory->grids.size>index){
   auto* grid=inventory->grids.data+index;
-  if(info){
-   if(!grid->items)Init(grid,info);
+  if (!(info))
+{
+    if(!grid->items)return nullptr;
+}
+else {
+   auto value = grid->items;
+if(!value)Init(grid,info);
    if(grid->width!=info->width||grid->height!=info->height)return nullptr;
-  }else if(!grid->items)return nullptr;
+  }
   return grid;
  }
  if(!info)return nullptr;
  auto* array=&inventory->grids;
  sub_000000014028B320(array,index+1);
  auto* grid=array->data+array->size-1;
- Init(grid,info);
+ Init((array->data+array->size-1),info);
  return grid;
 }
