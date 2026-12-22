@@ -21,7 +21,7 @@ void sub_0000000140B33D10(Table_B33C30* p, unsigned int required)
 {
     if (!p->buckets)
         sub_0000000140B33C30(p, p->capacity);
-    unsigned int nCapacity = required >= 8 ? required : 8;
+    unsigned long long nCapacity = required >= 8 ? required : 8;
     Entry_B33C30* pEntries = (Entry_B33C30*)p->allocator->Alloc((unsigned long long)nCapacity * sizeof(Entry_B33C30), 16);
     unsigned int* pNext = (unsigned int*)p->allocator->Alloc((unsigned long long)nCapacity * sizeof(unsigned int), 16);
     for (unsigned int i = 0; i < p->count; ++i)
