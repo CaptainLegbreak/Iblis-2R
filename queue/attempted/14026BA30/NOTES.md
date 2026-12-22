@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 06:47:50
-
-Two probes: plain inline setter outlined204raw190normalized; forceinline gives300raw272normalized(native260),4retail assert sites. Covered source operations match apparent native exactly. Concrete possible normalizer gap: removing four7-byte message setups shortens distances but tools does not relax three6B near Jcc that native encodes2B short, leaving12B. Native first JE at+C targets+88 (short); raw ours+C near targets+94; native setter JE at+4C short to+C6, ours+50 near to+E0 due preceding message setups. Difference272-260=12 consistent three near-to-short conversions. Parent notified for owner audit; not claiming byte-exact or changing matcher. Four ordinary D2_ASSERTs retained; setter from true tiny accessor forceinline, no flags. No fake caller helper.
