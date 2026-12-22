@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405B5B50",
+ "target": "_Emplace_reallocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, std::_Container_base0::_Orphan_all, UElement_1405B5B50::?$allocator::allocate, UElement_1405B5B50::?$allocator::deallocate, UElement_1405B5B50::?$allocator::max_size, UElement_1405B5B50::V?$allocator::?$_Normal_allocator_traits::max_size, UElement_1405B5B50::?$vector::max_size, UElement_1405B5B50::?$vector::capacity, UElement_1405B5B50::?$vector::_Umove, UElement_1405B5B50::?$vector::_Umove_if_noexcept1, UElement_1405B5B50::?$vector::_Umove_if_noexcept, UElement_1405B5B50::?$vector::_Destroy, UElement_1405B5B50::?$vector::_Calculate_growth, UElement_1405B5B50::?$vector::_Change_array, UElement_1405B5B50::?$vector::_Getal, UElement_1405B5B50::?$vector::_Getal, UElement_1405B5B50::V?$allocator::?$_Compressed_pair::_Get_first, UElement_1405B5B50::V?$allocator::?$_Compressed_pair::_Get_first, _Uninitialized_move, _Get_unwrapped, _Unfancy, _Copy_memmove, forward, construct, _Destroy_range, min"
+ ],
+ "functions_verified": [
+  "0x00000001405B5B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6cb1d60179b2735ae4f852b1aea97ef7c828450b3cd504844119b0420cfb156b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:24:44",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": []
+}
