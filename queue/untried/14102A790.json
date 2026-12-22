@@ -4,5 +4,11 @@
   "contributor": "claude-cloud7",
   "time": "2026-12-22 00:42:04Z",
   "reason": "SSE grid/clamp code with a callee that is only submitted; not started"
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 01:53:54Z",
+  "reason": "820/860-byte SIMD grid query twins (radius test then cell range loop); too large for this lane's pass, start with the smaller twin"
  }
 ]
