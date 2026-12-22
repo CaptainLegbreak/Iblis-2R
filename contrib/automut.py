@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B|C|D|E|F or any of them together (which sets, 12), JOBS=<processes> (4).
+and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B|C|D|E|F|G|H or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -759,7 +759,40 @@ DEADH='extern "C" void _ReadWriteBarrier(void);\n#pragma intrinsic(_ReadWriteBar
 def muts15(s,va):
     """Set 'F': as 'C' with a false that two tests may set (`bool q = false; if (x) q = y != 0; if (q) barrier`): weight for the constant zero."""
     return muts12(s,va,True)
-def muts12(s,va,two=False):
+def muts16(s,va):
+    """Set 'G': as 'C' with the test on part of the value (`if ((int)(long long)x) barrier`): for a pointer the compiler knows is not null, whose
+    plain test goes away before the registers are given out."""
+    return muts12(s,va,False,True)
+WRAPH='''template<class T> struct One_ { T v; One_() = default; __forceinline One_(T x) : v(x) {} __forceinline operator T&() { return v; } __forceinline operator const T&() const { return v; } __forceinline T operator->() const { return v; } };
+'''
+def muts17(s,va):
+    """Set 'H': a member taken as a struct of one member. A copy of it is then a struct copy, which the scheduler keeps in front of the address
+    computations that follow (`mov eax,[a]; mov [b],eax; lea rcx,..` where the plain member's store sinks below the lea)."""
+    import itertools
+    i=0
+    while re.match(r'[ \t]*(//[^\n]*)?\n',s[i:]): i+=re.match(r'[ \t]*(//[^\n]*)?\n',s[i:]).end()
+    F=[m for m in re.finditer(r'^([ \t]+)((?:const\s+)?(?:unsigned\s+|struct\s+)?[A-Za-z_][\w:]*(?:\s+(?:long|int|char|short))*[ \t]*\**)[ \t]+([A-Za-z_]\w*)(;[ \t]*(?://[^\n]*)?)$',s,re.M) if not re.match(r'\s*(return|typedef|using|goto|extern|virtual)\b',m.group(0))]
+    G=[]
+    for m in F:                           # members only: the innermost open brace belongs to a struct
+        d=0; j=m.start()
+        while j>0:
+            j-=1
+            if s[j]=='}': d+=1
+            elif s[j]=='{':
+                if d==0: break
+                d-=1
+        if re.search(r'\b(struct|class|union)\b[^;{}()]*$',s[:j]): G.append(m)
+    G=G[:30]; out=[]
+    def put(ms):
+        t=s
+        for m in sorted(ms,key=lambda m:-m.start()): t=t[:m.start(2)]+'One_<'+m.group(2).strip()+'>'+t[m.end(2):]
+        return t[:i]+WRAPH+t[i:]
+    for m in G: out.append((f'one:{m.group(3)}',put([m])))
+    for a,b in itertools.combinations(G,2):
+        if len(out)>200: break
+        out.append((f'one:{a.group(3)},{b.group(3)}',put([a,b])))
+    return out
+def muts12(s,va,two=False,part=False):
     """A twelfth set, 'C': uses that leave no code. `if (x) { _ReadWriteBarrier(); }` and a null pointer chosen by a test
     of x disappear, but only after the registers have been given out, so each adds weight to x (or to the constant zero)."""
     out=[]
@@ -811,6 +844,7 @@ def muts12(s,va,two=False):
                         for y,p1 in [w for w in nm if w[0]!=x][:5]:
                             if j>=p1: out.append((f'db:{x},{y}@{n}.{j}',s[:i]+H+s[i:at]+f' {{ bool q_ = false; if ({x}) q_ = ({y}) != 0; if (q_) {{ _ReadWriteBarrier(); }} }}'+s[at:]))
                     continue
+                if part: out.append((f'di:{x}@{n}.{j}',s[:i]+H+s[i:at]+f' if ((int)(long long)({x})) {{ _ReadWriteBarrier(); }}'+s[at:])); continue
                 F=[('u',f' if ({x}) {{ _ReadWriteBarrier(); }}')]
                 if target or os.environ.get('DEADZ'): F.append(('z',f' {{ void* q_; if ({x}) q_ = 0; else q_ = (void*)({x}); if (q_) {{ _ReadWriteBarrier(); }} }}'))
                 for t,c in F: out.append((f'd{t}:{x}@{n}.{j}',s[:i]+H+s[i:at]+c+s[at:]))
@@ -910,7 +944,7 @@ def muts14(s,va):
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11),('C',muts12),('D',muts13),('E',muts14),('F',muts15)) if k in m for x in f(s,va)]
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11),('C',muts12),('D',muts13),('E',muts14),('F',muts15),('G',muts16),('H',muts17)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):
