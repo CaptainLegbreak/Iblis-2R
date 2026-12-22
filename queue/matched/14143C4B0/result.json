@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014143C4B0",
+ "target": "Context_14143C4B0::sub_000000014143C4B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String::String, String::~String, StringView::StringView, StreamBuffer::StreamBuffer, StreamBuffer::~StreamBuffer, StringBuffer::StringBuffer, StringBuffer::GetText, IosBase::IosBase, IosBase::Init, OutStream::OutStream, OutStream::~OutStream, InStream::InStream, InStream::~InStream, InOutStream::InOutStream, InOutStream::~InOutStream, StringInOutStream::StringInOutStream, StringInOutStream::~StringInOutStream, ?A0x081ecc78::TextStream::~TextStream, operator<<, Certificate::~Certificate, ??_GCertificate@@QEAAPEAXI@Z, UCertificate::?$Array::begin, UCertificate::?$Array::end, UCertificate::?$Array::~?$Array, ?6$0CB, ?6$0N, ?6$01, ?6$0L"
+ ],
+ "functions_verified": [
+  "0x0000000140326780",
+  "0x000000014143C4B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "514fcf7e5738d966f4c9f21d1554866f3ca6021331668962cc81ecc167263b8f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 14:30:12",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl12",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 13:24:07",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:28:14"
+}

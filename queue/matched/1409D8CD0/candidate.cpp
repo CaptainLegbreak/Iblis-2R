@@ -1,4 +1,8 @@
-// FreeType 2.9.1 (src/base/ftobjs.c): FT_Get_Module.
+// FT_Get_Module from the published source of FreeType 2.9.1 (src/base/ftobjs.c),
+// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
+// Copyright 1996-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
+// FreeType project license (NOTICE-FreeType.txt).
 
 extern "C" int strcmp(const char* szLeft, const char* szRight);
 

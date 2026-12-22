@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014143BE10",
+ "target": "Stream_14143BE10::sub_000000014143BE10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Load_14143BE10"
+ ],
+ "functions_verified": [
+  "0x000000014143BE10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "efb8ad7bec01f83e7b1f6568c897cfd81948567c000bd065b825978a574bfb9e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 14:39:21",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:44:08Z",
+   "released": "2026-12-22 12:56:14Z",
+   "reason": "scheduling of the two position adds only",
+   "compiles": 9,
+   "distance": 12,
+   "last_problem": "Stream_14143BE10::sub_000000014143BE10: 12 byte(s) differ, first at +0xf3: ours 8b 80 00 00 00 48 8b 4b / original 83 b0 00 00 00 48 01 8b",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:28:14"
+}
