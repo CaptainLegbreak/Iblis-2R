@@ -2458,3 +2458,21 @@ About fifty deleting destructors that several chats had given back turned out to
   with a `_Second` suffix and the same address.
 - **Two registers swapped in a struct copy** (xmm0 and xmm1): copy field by field into a local and assign the local
   whole.
+
+
+## Registers swapped and nothing else: a lambda that copies some parameters (2r-5fe7, 2026-12-22)
+
+A function whose only difference is which callee-saved register holds what (rbx and rdi swapped, `mov ebp, r9d`
+against `mov edi, r9d`) often comes right when the body sits in a lambda that copies one or two parameters, and the
+copy is reached through a reference:
+
+    return [&, nFlags]() mutable -> Object*
+    {
+        auto& nFlags2 = nFlags;
+        ...the body, with nFlags2 for nFlags...
+    }();
+
+The copy changes the weight the register allocator gives that parameter. Try each parameter as taken by reference,
+copied, or copied and aliased (3 to the power of the parameter count, a few seconds). In one sweep over 727 given-back
+near misses with the right length this matched 12 at once and 5 more by hand; most needed exactly one aliased
+parameter. Label it non-original. Worth trying before any park for "register choice".
