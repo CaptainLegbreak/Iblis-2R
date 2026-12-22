@@ -3530,3 +3530,20 @@ For the owner of the judge, two gaps seen on the way: (1) when match.py removes 
 - **A check that never holds**: `void* pNone; if (p) pNone = nullptr; else pNone = (void*)p; if (pNone) _ReadWriteBarrier();` leaves no code, but
   the pointer counts as used once more, which can decide who gets the callee-saved register (0x140F15750, 0x140413FB0, 0x140EFF590).
 - **Old attempts can be equal already**: the matcher has learnt a lot since they were given back. A scratch match of every `best.cpp` found 20 of them.
+
+## Null-checked getters: which form the retail code has (2r-8osc, 2026-12-22)
+
+Small getters like `UNITS_GetClassId`, `UNITS_GetUnitId`, `UNITS_GetUnitType` are inlined everywhere, and how the
+fallback constant is loaded tells which source form to write:
+
+- **`mov reg, 0FFFFFFFFh` first, then the null test, then the load** (nothing jumps over the constant). `return pUnit
+  ? pUnit->dwClassId : -1;` and `if (pUnit) return ...; return -1;` both load the constant in a branch of its own.
+  Write the early return: `if (!pUnit) return -1; return pUnit->dwClassId;` (0x140442320).
+- **The same, but our compile makes the constant from another one (`lea eax, [rbx-1]`) and the original has a plain
+  `mov`.** Go through an unsigned local that keeps the constant: `unsigned int nId = -1; if (pUnit) nId =
+  pUnit->id; return nId;` (0x1404673E0; ids and owner ids in 0x140455110, whose unit type keeps the early return).
+- **Record flag helpers take the version and the id, not the game and the unit.** `MONSTERS_TestStatsFlag4(unsigned char
+  nVersion, int nClassId)` against `(D2GameStrc*, D2UnitStrc*)` was the whole rsi/rdi swap of 0x14042BEC0. When two
+  registers are swapped over a whole function, try the parameter list of the inlined helpers before the locals.
+- `state == 3 || state == 19` as a comparison gives `sub eax, 3`; as a `switch` with both cases it gives the original's
+  `add eax, -3` (0x14042BEC0).
