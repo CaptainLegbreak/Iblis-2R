@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 06:24:38Z",
+  "released": "2026-12-22 06:33:50Z",
+  "reason": "210/213: mode 7/4 store folded into cmove by our compile; notes in NOTES.md",
+  "compiles": 13,
+  "distance": 1003,
+  "last_problem": "sub_000000014066D770: ours is 210 bytes, the original is 213",
+  "best": true
+ }
+]
