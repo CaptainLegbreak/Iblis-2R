@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 04:49:07Z",
   "reason": "the callee is missing from the LTCG drop table (rcx never set before the comparator calls); needs owner-side tooling"
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 05:01:01Z",
+  "reason": "needs an LTCG dropped-argument entry for 0x14016F3F0 arg 0 (rcx is never set before its calls); owner-side tooling, see NOTES.md"
  }
 ]
