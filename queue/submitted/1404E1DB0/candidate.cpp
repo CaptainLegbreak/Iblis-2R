@@ -103,9 +103,7 @@ struct Panel_1404E1DB0
 
 inline bool AtEnd_1404E1DB0(const Component_1401AF600* pAnimated)
 {
-    if (pAnimated)
-        return std::fabs(pAnimated->GetPosition() - pAnimated->GetLength()) < 0.1f;
-    return true;
+    return (pAnimated) ? std::fabs(pAnimated->GetPosition() - pAnimated->GetLength()) < 0.1f : true;
 }
 
 inline bool IsFinished_1404E1DB0(int nGroup)
@@ -121,7 +119,5 @@ inline bool IsFinished_1404E1DB0(int nGroup)
 bool sub_00000001404E1DB0(Panel_1404E1DB0* pThis)
 {
     const int nGroup = pThis->nGroup;
-    if ((unsigned int)nGroup <= 0x40)
-        return IsFinished_1404E1DB0(nGroup);
-    return true;
+    return ((unsigned int)nGroup <= 0x40) ? IsFinished_1404E1DB0(nGroup) : true;
 }
