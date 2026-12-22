@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:21:52Z",
+  "released": "2026-12-22 13:31:35Z",
+  "reason": "List::FindIndex(int* out, String name by value), 340 vs 372, logic in candidate: if !this->slot5() destroy name, return false; for (unsigned i = 0; i < count(+0x160) && !found; ++i) { char buf[0x100] = {}; if slot(+0x158, 16-byte)[i].entry: copy entry->name(+0x78) (or \"(null)\" when null) into buf, at most 0x100 chars; if strcmp(buf, name)==0 { *out = i; found = true; } } destroy name; return found. Calling an inline copy helper in two branches (src / \"(null)\") gives the original's two loops; writing the loop as while (n-- && (*d++ = *s++)) gives its test-at-top shape, but then our compiler merges the two pointers into one induction ([r8+rcx]) where the original keeps inc rdx / inc r8, and the memset/slot load order shifts.",
+  "compiles": 1,
+  "distance": 1032,
+  "last_problem": "List_140D5A2C0::FindIndex: ours is 340 bytes, the original is 372",
+  "best": true
+ }
+]
