@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140C1A430",
  "target": "Settings_140C1A430::operator=",
  "problems": [
@@ -46,5 +46,7 @@
    "last_problem": "Settings_140C1A430::operator=: 42 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 20 8b 02 / original 18 57 48 83 ec 30 8b 02",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:43:11"
 }

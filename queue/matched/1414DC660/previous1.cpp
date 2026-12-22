@@ -29,7 +29,7 @@ typedef struct
 int sub_00000001414D2B40(mp_int *a, int size);   // 0x00000001414D2B40
 // s_mp_sub
 int sub_00000001414D4CA0(const mp_int *a, const mp_int *b, mp_int *c);   // 0x00000001414D4CA0
-// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
 
 static void mp_clamp(mp_int *a)
 {

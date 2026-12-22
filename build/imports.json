@@ -47,6 +47,7 @@
   "0x00000001415DC500": "GlobalLock",
   "0x00000001415DC508": "GlobalUnlock",
   "0x00000001415DC510": "FindFirstFileExW",
+  "0x00000001415DC520": "GetFileInformationByHandleEx",
   "0x00000001415DC530": "TerminateProcess",
   "0x00000001415DC538": "GetProcessId",
   "0x00000001415DC548": "InitializeSRWLock",

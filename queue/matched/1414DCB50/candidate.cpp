@@ -28,13 +28,13 @@ typedef struct
 void* memset(void*, int, size_t);   // 0x0000000141571240
 // realloc
 void* sub_000000014157A9FC(void*,size_t);   // 0x000000014157A9FC
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // free
 void free(void*);   // 0x000000014157AA04
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 // malloc
 void* sub_0000000141585E48(size_t);   // 0x0000000141585E48
-// iblis: differs LibTomMath 1.0.1 declares it with these types; the ABI is the same
+// iblis: differs LibTomMath 1.1.0 declares it with these types; the ABI is the same
 
 static __forceinline int mp_init(mp_int *a)
 {

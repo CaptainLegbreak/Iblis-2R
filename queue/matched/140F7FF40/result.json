@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140F7FF40",
  "target": "sub_0000000140F7FF40",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "sub_0000000140F7FF40+0x91: g_0000000141755E98 is marked 0x141755e98 but the original uses 0x18942891d",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:43:11"
 }
