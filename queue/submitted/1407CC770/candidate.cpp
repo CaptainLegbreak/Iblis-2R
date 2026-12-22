@@ -56,8 +56,9 @@ struct Inner_14051EDB0
     {
         if (!(nCapacity & 0x8000000000000000))
         {
-            char* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
+            struct { char* v; } pMemoryHeld;   // non-original: a one-member struct decides the register
+    pMemoryHeld.v = pData;
+            sub_0000000140BB4BD0()->Free(pMemoryHeld.v);
         }
     }
     int Compare(const char* szText) const
@@ -97,6 +98,7 @@ struct Iterator_1407CC770
 };
 
 extern Link_1407CC770 g_0000000141BBC168;   // 0x0000000141BBC168
+// iblis: differs the list's head is used here as a link of the list, not as the whole list object
 extern unsigned long long g_0000000141BBC178;   // 0x0000000141BBC178
 
 inline Link_1407CC770* Insert_1407CC770(Link_1407CC770* pWhere, Inner_14051EDB0&& tValue)

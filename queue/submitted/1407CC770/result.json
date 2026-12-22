@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407CC770",
+ "target": "sub_00000001407CC770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Inner_14051EDB0::Inner_14051EDB0, Inner_14051EDB0::~Inner_14051EDB0, Inner_14051EDB0::Compare, Iterator_1407CC770::Iterator_1407CC770, Iterator_1407CC770::operator*, Iterator_1407CC770::operator++, Iterator_1407CC770::operator!=, Iterator_1407CC770::operator==, Insert_1407CC770, Find_1407CC770"
+ ],
+ "functions_verified": [
+  "0x00000001407CC770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "61a2aa82b58df9dba31187a25ff88b8f0fef6e93c0e2776dbd4c22b0eb44f4b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:18:24",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-21 21:33:03Z",
+   "released": "2026-12-21 21:51:42Z",
+   "reason": "same length; only rsi/rdi swapped (szText vs found node). See NOTES for which form gives which allocation",
+   "compiles": 45,
+   "distance": 25,
+   "last_problem": "sub_00000001407CC770: 25 byte(s) differ, first at +0x38: ours 1d 08 00 00 00 4c 8d 25 / original 3d c3 f9 3e 01 4c 8d 25",
+   "best": true
+  }
+ ]
+}
