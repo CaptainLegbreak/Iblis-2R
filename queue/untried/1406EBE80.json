@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:48:51Z",
+  "reason": "Two callees still open (0x1406EBF80, 0x1406E5560); meta_any swap shape needs those first."
+ }
+]
