@@ -506,3 +506,5 @@ the register up, and submit.py refuses the match.
 
 **Two functions with one name in the tree** (0x140667550 and 0x140667600 are both `UI_FindDescendantByName`): put one declaration in a namespace,
 `namespace Panel { void* UI_FindDescendantByName(...); // 0x140667550 }`. match.py and the consistency check take both (0x140CD63E0, 0x140D099C0).
+
+- 2026-12-22 (chat 2r-m19c), for build/ltcg_dropped_args.json: 0x00000001409C3E50, arguments 3 (r9) and 4 ([rsp+0x20]): its only direct caller, 0x140947BE0, sets neither (its frame keeps the fifth slot); the callee saves r12 in r9's home slot, writes r9 before it reads it, never reads the fifth slot, and passes both on to 0x1409CA5E0, whose arguments 3 and 4 are already in the table. Makes 0x140947BE0 EQUAL (source in queue/attempted, NOTES.md).
