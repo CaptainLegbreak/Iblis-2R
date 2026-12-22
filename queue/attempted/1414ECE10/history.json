@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:56:02Z",
+  "released": "2026-12-22 12:01:30Z",
+  "reason": "Logic complete in best.cpp (lock at +0x28, allocate 0x1E8 via the lazy default allocator, copy-construct entry pEntries[idx<2u?idx:0] with 0x1414ECF30, control block vtbl 0x1417324A8 uses=1 weak=1, then Leave). Left: register allocation. The original keeps the lock pointer (lea rsi,[rcx+0x28]) for Leave and reuses rdi for owner then the new object, with 5 saves (rbx,rbp,rsi,rdi,r14); ours rematerializes owner+0x28 at Leave and needs r12/r14/r15 (7 saves). Tried a lock guard holding the pointer, and if/else for the construct.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001414ECE10: ours is 277 bytes, the original is 275",
+  "best": true
+ }
+]
