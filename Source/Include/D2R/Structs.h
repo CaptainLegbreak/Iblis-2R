@@ -6287,6 +6287,8 @@ struct Iterator_1413585E0;
 struct Iterator_141376220;
 struct Iterator_141536E90;
 struct Iterator_141537930;
+struct JobQueue_1410EF910;
+struct JobQueue_1410F03A0;
 struct Job_140574160;
 struct Job_1407C1130;
 struct Job_1408542D0;
@@ -9911,6 +9913,7 @@ struct Object_14082E040;
 struct Object_14082E160;
 struct Object_140834F70;
 struct Object_140843520;
+struct Object_140844020;
 struct Object_14084BFD0;
 struct Object_14084E1F0;
 struct Object_14084F730;
@@ -10075,6 +10078,8 @@ struct Object_140CC3330;
 struct Object_140CC3770;
 struct Object_140CC37B0;
 struct Object_140CC37F0;
+struct Object_140CC39D0;
+struct Object_140CC46F0;
 struct Object_140CC4E00;
 struct Object_140CC5A90;
 struct Object_140CC6230;
@@ -10091,10 +10096,12 @@ struct Object_140CF9430;
 struct Object_140CFA150;
 struct Object_140D007F0;
 struct Object_140D01C00;
+struct Object_140D02080;
 struct Object_140D04A90;
 struct Object_140D060C0;
 struct Object_140D08EC0;
 struct Object_140D09000;
+struct Object_140D09890;
 struct Object_140D0AD90;
 struct Object_140D0E810;
 struct Object_140D13A20;
@@ -10819,6 +10826,7 @@ struct Owner141508860;
 struct OwnerArray_14057E3E0;
 struct OwnerArray_1407D8D40;
 struct OwnerArray_140843520;
+struct OwnerArray_140844020;
 struct OwnerPart_141108AB0;
 struct OwnerPart_141109170;
 struct OwnerRef_1409B3470;
@@ -11076,6 +11084,7 @@ struct Owner_14083D2F0;
 struct Owner_14083D360;
 struct Owner_140843520;
 struct Owner_140843FB0;
+struct Owner_140844020;
 struct Owner_140847E50;
 struct Owner_140847F70;
 struct Owner_14084BD50;
@@ -11399,6 +11408,8 @@ struct Owner_1410ED360;
 struct Owner_1410ED3D0;
 struct Owner_1410EE780;
 struct Owner_1410EF300;
+struct Owner_1410EF910;
+struct Owner_1410F03A0;
 struct Owner_1410F7E50;
 struct Owner_1410F91A0;
 struct Owner_1410F9220;
@@ -14349,6 +14360,11 @@ struct Storage_14061FB00;
 struct Storage_14063E050;
 struct Storage_14063E130;
 struct Storage_14063E9B0;
+struct Storage_14063EAA0;
+struct Storage_14063EB90;
+struct Storage_14063EC80;
+struct Storage_14063ED70;
+struct Storage_14063F120;
 struct Storage_14063F510;
 struct Storage_14063F5E0;
 struct Storage_14063F6B0;
@@ -58342,6 +58358,27 @@ struct Iterator_141537930
     Node_141537930* pNode;                           // +0x00  0x0000000141537930
 };
 
+struct _RTL_CONDITION_VARIABLE
+{
+    void* Ptr;                                       // +0x00  0x00000001415BCC30
+};
+
+struct JobQueue_1410EF910
+{
+    char _unk0x00[0x8];
+    unsigned char tJobs[0x20];                       // +0x08  0x00000001410EF910
+    _RTL_SRWLOCK tLock;                              // +0x28  0x00000001410EF910
+    _RTL_CONDITION_VARIABLE tWake;                   // +0x30  0x00000001410EF910
+};
+
+struct JobQueue_1410F03A0
+{
+    char _unk0x00[0x8];
+    unsigned char tJobs[0x20];                       // +0x08  0x00000001410F03A0
+    _RTL_SRWLOCK tLock;                              // +0x28  0x00000001410F03A0
+    _RTL_CONDITION_VARIABLE tWake;                   // +0x30  0x00000001410F03A0
+};
+
 struct Job_140574160
 {
     char _unk0x00[0x28];
@@ -85905,6 +85942,26 @@ struct Object_140CC37F0
     long long nCapacity;                             // +0x870  0x0000000140CC37F0
 };
 
+struct Object_140CC39D0
+{
+    const void* pVtbl;                               // +0x00  0x0000000140CC39D0
+};
+
+struct Object_140CC46F0
+{
+    const void* pVtbl;                               // +0x00  0x0000000140CC46F0
+    char _unk0x08[0x160];
+    void* p168;                                      // +0x168  0x0000000140CC46F0
+    void* p170;                                      // +0x170  0x0000000140CC46F0
+    void* p178;                                      // +0x178  0x0000000140CC46F0
+    void* p180;                                      // +0x180  0x0000000140CC46F0
+    void* p188;                                      // +0x188  0x0000000140CC46F0
+    void* p190;                                      // +0x190  0x0000000140CC46F0
+    void* p198;                                      // +0x198  0x0000000140CC46F0
+    unsigned char b1a0;                              // +0x1A0  0x0000000140CC46F0
+    unsigned char b1a1;                              // +0x1A1  0x0000000140CC46F0
+};
+
 struct Object_140CC4E00
 {
     const void* volatile pVtbl;                      // +0x00  0x0000000140CC4E00
@@ -86088,6 +86145,13 @@ struct Object_140D01C00
     String_140D01C00 sSecond;                        // +0x858  0x0000000140D01C00
 };
 
+struct Object_140D02080
+{
+    const void* pVtbl;                               // +0x00  0x0000000140D02080
+    char _unk0x08[0x870];
+    void* p878;                                      // +0x878  0x0000000140D02080
+};
+
 struct Object_140D04A90
 {
     const void* pVtbl;                               // +0x00  0x0000000140D04A90
@@ -86120,6 +86184,19 @@ struct Object_140D09000
     void* p1A8;                                      // +0x1A8  0x0000000140D09000
     InlineString16_140D09000 tText;                  // +0x1B0  0x0000000140D09000
     void* p1D8;                                      // +0x1D8  0x0000000140D09000
+};
+
+struct Object_140D09890
+{
+    const void* pVtbl;                               // +0x00  0x0000000140D09890
+    char _unk0x08[0x160];
+    void* p168;                                      // +0x168  0x0000000140D09890
+    void* p170;                                      // +0x170  0x0000000140D09890
+    void* p178;                                      // +0x178  0x0000000140D09890
+    int n180;                                        // +0x180  0x0000000140D09890
+    int n184;                                        // +0x184  0x0000000140D09890
+    int n188;                                        // +0x188  0x0000000140D09890
+    unsigned long long n18c;                         // +0x18C  0x0000000140D09890
 };
 
 struct Object_140D0AD90
@@ -91035,6 +91112,12 @@ struct OwnerArray_140843520
     unsigned long long nSize;                        // +0x08  0x0000000140843520
 };
 
+struct OwnerArray_140844020
+{
+    Owner_140844020* pData;                          // +0x00  0x0000000140844020
+    unsigned long long nSize;                        // +0x08  0x0000000140844020
+};
+
 struct Table_0000000140238E60
 {
     char _unk0x00[0x8];
@@ -92933,6 +93016,11 @@ struct Owner_14083D360
 struct Owner_140843520
 {
     Object_140843520* pObject;                       // +0x00  0x0000000140843520
+};
+
+struct Owner_140844020
+{
+    Object_140844020* pObject;                       // +0x00  0x0000000140844020
 };
 
 struct Owner_140847E50
@@ -95774,6 +95862,18 @@ struct Owner_1410EF300
     char _unk0x00[0x70];
     CRITICAL_SECTION tLock;                          // +0x70  0x00000001410EF300
     Queue_1410EF300* pQueue;                         // +0x98  0x00000001410EF300
+};
+
+struct Owner_1410EF910
+{
+    char _unk0x00[0x8];
+    JobQueue_1410EF910* pQueue;                      // +0x08  0x00000001410EF910
+};
+
+struct Owner_1410F03A0
+{
+    char _unk0x00[0x8];
+    JobQueue_1410F03A0* pQueue;                      // +0x08  0x00000001410F03A0
 };
 
 struct Owner_1410F7E50
@@ -100505,11 +100605,6 @@ struct QueueB_1414ECAB0
 {
     char _unk0x00[0x18];
     void* pHead;                                     // +0x18  0x00000001414ECAB0
-};
-
-struct _RTL_CONDITION_VARIABLE
-{
-    void* Ptr;                                       // +0x00  0x00000001415BCC30
 };
 
 struct Queue_1407C1130
@@ -114359,6 +114454,56 @@ struct Storage_14063E9B0
     {
         unsigned long long nValue;                   // +0x08  0x000000014063E9B0
         void* pFunctor;                              // +0x08  0x000000014063E9B0
+    };
+};
+
+struct Storage_14063EAA0
+{
+    void* pfManager;                                 // +0x00  0x000000014063EAA0
+    union
+    {
+        unsigned long long nValue;                   // +0x08  0x000000014063EAA0
+        void* pFunctor;                              // +0x08  0x000000014063EAA0
+    };
+};
+
+struct Storage_14063EB90
+{
+    void* pfManager;                                 // +0x00  0x000000014063EB90
+    union
+    {
+        unsigned long long nValue;                   // +0x08  0x000000014063EB90
+        void* pFunctor;                              // +0x08  0x000000014063EB90
+    };
+};
+
+struct Storage_14063EC80
+{
+    void* pfManager;                                 // +0x00  0x000000014063EC80
+    union
+    {
+        unsigned long long nValue;                   // +0x08  0x000000014063EC80
+        void* pFunctor;                              // +0x08  0x000000014063EC80
+    };
+};
+
+struct Storage_14063ED70
+{
+    void* pfManager;                                 // +0x00  0x000000014063ED70
+    union
+    {
+        unsigned long long nValue;                   // +0x08  0x000000014063ED70
+        void* pFunctor;                              // +0x08  0x000000014063ED70
+    };
+};
+
+struct Storage_14063F120
+{
+    void* pfManager;                                 // +0x00  0x000000014063F120
+    union
+    {
+        unsigned long long nValue;                   // +0x08  0x000000014063F120
+        void* pFunctor;                              // +0x08  0x000000014063F120
     };
 };
 

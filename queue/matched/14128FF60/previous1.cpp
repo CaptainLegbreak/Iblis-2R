@@ -1,5 +1,4 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it (drafted by
-// tools/pbserialize.py from the tags and writers of the original).
+// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it..
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"
@@ -9,7 +8,7 @@
 #include "google/protobuf/wire_format_lite_ltcg.h"
 #include "google/protobuf/wire_format.h"
 
-class Object_14128F980 : public ::google::protobuf::Message
+class Object_14128FF60 : public ::google::protobuf::Message
 {
 public:
     inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
@@ -29,14 +28,14 @@ private:
     ::google::protobuf::uint32 _has_bits_[1];
     mutable int _cached_size_;
     ::google::protobuf::int32 field_18_;   // 0x18
-    bool field_1c_;   // 0x1C
-    bool field_1d_;   // 0x1D
-    bool field_1e_;   // 0x1E
+    bool field_1c_;   // 0x1c
+    bool field_1d_;   // 0x1d
+    bool field_1e_;   // 0x1e
     ::google::protobuf::string* field_20_;   // 0x20
 };
 
 // 0x000000014128FF60
-void Object_14128F980::SerializeWithCachedSizes(
+void Object_14128FF60::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
   // optional int32 field_18 = 1;
   if (has_field_18()) {

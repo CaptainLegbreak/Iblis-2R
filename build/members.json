@@ -77627,6 +77627,46 @@
 "0x0000000141537930"
 ]
 },
+"JobQueue_1410EF910": {
+"tJobs": [
+8,
+32,
+"unsigned char tJobs[0x20];",
+"0x00000001410EF910"
+],
+"tLock": [
+40,
+8,
+"_RTL_SRWLOCK tLock;",
+"0x00000001410EF910"
+],
+"tWake": [
+48,
+8,
+"_RTL_CONDITION_VARIABLE tWake;",
+"0x00000001410EF910"
+]
+},
+"JobQueue_1410F03A0": {
+"tJobs": [
+8,
+32,
+"unsigned char tJobs[0x20];",
+"0x00000001410F03A0"
+],
+"tLock": [
+40,
+8,
+"_RTL_SRWLOCK tLock;",
+"0x00000001410F03A0"
+],
+"tWake": [
+48,
+8,
+"_RTL_CONDITION_VARIABLE tWake;",
+"0x00000001410F03A0"
+]
+},
 "Job_140574160": {
 "nRefs": [
 40,
@@ -137421,6 +137461,76 @@
 "0x0000000140CC37F0"
 ]
 },
+"Object_140CC39D0": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000140CC39D0"
+]
+},
+"Object_140CC46F0": {
+"b1a0": [
+416,
+1,
+"unsigned char b1a0;",
+"0x0000000140CC46F0"
+],
+"b1a1": [
+417,
+1,
+"unsigned char b1a1;",
+"0x0000000140CC46F0"
+],
+"p168": [
+360,
+8,
+"void* p168;",
+"0x0000000140CC46F0"
+],
+"p170": [
+368,
+8,
+"void* p170;",
+"0x0000000140CC46F0"
+],
+"p178": [
+376,
+8,
+"void* p178;",
+"0x0000000140CC46F0"
+],
+"p180": [
+384,
+8,
+"void* p180;",
+"0x0000000140CC46F0"
+],
+"p188": [
+392,
+8,
+"void* p188;",
+"0x0000000140CC46F0"
+],
+"p190": [
+400,
+8,
+"void* p190;",
+"0x0000000140CC46F0"
+],
+"p198": [
+408,
+8,
+"void* p198;",
+"0x0000000140CC46F0"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000140CC46F0"
+]
+},
 "Object_140CC4E00": {
 "nCapacity": [
 232,
@@ -137825,6 +137935,20 @@
 "0x0000000140D01C00"
 ]
 },
+"Object_140D02080": {
+"p878": [
+2168,
+8,
+"void* p878;",
+"0x0000000140D02080"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000140D02080"
+]
+},
 "Object_140D04A90": {
 "pVtbl": [
 0,
@@ -137903,6 +138027,56 @@
 40,
 "InlineString16_140D09000 tText;",
 "0x0000000140D09000"
+]
+},
+"Object_140D09890": {
+"n180": [
+384,
+4,
+"int n180;",
+"0x0000000140D09890"
+],
+"n184": [
+388,
+4,
+"int n184;",
+"0x0000000140D09890"
+],
+"n188": [
+392,
+4,
+"int n188;",
+"0x0000000140D09890"
+],
+"n18c": [
+396,
+8,
+"unsigned long long n18c;",
+"0x0000000140D09890"
+],
+"p168": [
+360,
+8,
+"void* p168;",
+"0x0000000140D09890"
+],
+"p170": [
+368,
+8,
+"void* p170;",
+"0x0000000140D09890"
+],
+"p178": [
+376,
+8,
+"void* p178;",
+"0x0000000140D09890"
+],
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000140D09890"
 ]
 },
 "Object_140D0AD90": {
@@ -148735,6 +148909,20 @@
 "0x0000000140843520"
 ]
 },
+"OwnerArray_140844020": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x0000000140844020"
+],
+"pData": [
+0,
+8,
+"Owner_140844020* pData;",
+"0x0000000140844020"
+]
+},
 "OwnerPart_141108AB0": {
 "pMetadata": [
 8,
@@ -152103,6 +152291,14 @@
 8,
 "Object_140843520* pObject;",
 "0x0000000140843520"
+]
+},
+"Owner_140844020": {
+"pObject": [
+0,
+8,
+"Object_140844020* pObject;",
+"0x0000000140844020"
 ]
 },
 "Owner_140847E50": {
@@ -157553,6 +157749,22 @@
 40,
 "CRITICAL_SECTION tLock;",
 "0x00000001410EF300"
+]
+},
+"Owner_1410EF910": {
+"pQueue": [
+8,
+8,
+"JobQueue_1410EF910* pQueue;",
+"0x00000001410EF910"
+]
+},
+"Owner_1410F03A0": {
+"pQueue": [
+8,
+8,
+"JobQueue_1410F03A0* pQueue;",
+"0x00000001410F03A0"
 ]
 },
 "Owner_1410F7E50": {
@@ -200411,6 +200623,106 @@
 8,
 "void* pfManager;",
 "0x000000014063E9B0"
+]
+},
+"Storage_14063EAA0": {
+"nValue": [
+8,
+8,
+"unsigned long long nValue;",
+"0x000000014063EAA0"
+],
+"pFunctor": [
+8,
+8,
+"void* pFunctor;",
+"0x000000014063EAA0"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x000000014063EAA0"
+]
+},
+"Storage_14063EB90": {
+"nValue": [
+8,
+8,
+"unsigned long long nValue;",
+"0x000000014063EB90"
+],
+"pFunctor": [
+8,
+8,
+"void* pFunctor;",
+"0x000000014063EB90"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x000000014063EB90"
+]
+},
+"Storage_14063EC80": {
+"nValue": [
+8,
+8,
+"unsigned long long nValue;",
+"0x000000014063EC80"
+],
+"pFunctor": [
+8,
+8,
+"void* pFunctor;",
+"0x000000014063EC80"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x000000014063EC80"
+]
+},
+"Storage_14063ED70": {
+"nValue": [
+8,
+8,
+"unsigned long long nValue;",
+"0x000000014063ED70"
+],
+"pFunctor": [
+8,
+8,
+"void* pFunctor;",
+"0x000000014063ED70"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x000000014063ED70"
+]
+},
+"Storage_14063F120": {
+"nValue": [
+8,
+8,
+"unsigned long long nValue;",
+"0x000000014063F120"
+],
+"pFunctor": [
+8,
+8,
+"void* pFunctor;",
+"0x000000014063F120"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x000000014063F120"
 ]
 },
 "Storage_14063F510": {
