@@ -507,7 +507,8 @@ def run_build(va, src, img, log, build):
                     tsym = [obj.symbols[tsym[0]['idx']]]
                     status, problems = 'EQUAL', []
                     c.notes.append('  LTCG: removed %d dropped-argument setup(s): %s' % (len(recs), ', '.join(
-                        '%s %s (arg %d of %s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee']) for r in recs)))
+                        '%s %s (arg %d of %s%s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee'],
+                                                    ', tail call' if r.get('tail') else '') for r in recs)))
                 except Mismatch as e2:
                     problems.append('with %d LTCG dropped-argument setup(s) removed: %s' % (len(recs), e2))
                     # a function can need both: the dropped setups removed, then the home slots moved

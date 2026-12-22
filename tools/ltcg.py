@@ -19,6 +19,11 @@ from the call inside its basic block, and only when nothing between it and the c
 is tried only after a plain compare has failed, so a non-LTCG call site that does set the argument (FOG_DisplayHalt
 has 6) still matches as it is.
 
+Tail calls (a `jmp rel32` whose relocation leaves the function for the callee) are handled the same way, for the
+register arguments of build/ltcg_dropped_args.json alone: never the proved-args file or the partial pass, never a stack
+argument, never a jump inside the function. Their records carry "tail": true and the label says "tail call".
+tools/ltcg_tailtest.py checks this (0x14007A650 EQUAL; a real argument before the tail call must fail).
+
 One more shape is undone for those calls: our compiler zeroes the dropped argument's register and then builds other
 arguments' constants from it (`xor r8d, r8d` then `lea edx, [r8 + 5]`), where the image, with no zero to build on,
 loads the constant directly (`mov edx, 5`). When the only readers of that zeroed register before the call are such
@@ -75,6 +80,20 @@ def table(partial=False):
             del _TABLE[k]
         _TABLE[key] = t
     return _TABLE[key]
+
+
+_REVIEWED = {}
+
+
+def reviewed():
+    """{callee: set of dropped parameters}: build/ltcg_dropped_args.json alone (the reviewed table), without what
+    tools/ltcg_prove.py proved or the partial pass. Tail calls are stripped only for these entries."""
+    key = os.path.getmtime(TABLE) if os.path.exists(TABLE) else 0
+    if key not in _REVIEWED:
+        _REVIEWED.clear()
+        _REVIEWED[key] = {int(k, 16): set(v['dropped']) for k, v in json.load(open(TABLE))['callees'].items()} \
+            if key else {}
+    return _REVIEWED[key]
 
 
 def _writes_only(ins, regs):
@@ -331,22 +350,33 @@ def strip(obj, fsym, marker_for, drops):
             if not any(o in rel_at for o in range(ins.address, ins.address + ins.size)):
                 targets.add(ins.operands[0].imm)
     cut, recs, repl, zsites, fsites = [], [], {}, {}, {}
+    rev = reviewed()
     for k, ins in enumerate(insns):
-        if ins.mnemonic != 'call' or ins.size != 5:
+        # a call, or a tail call: a `jmp rel32` whose relocation leaves this function for the callee (never a jump
+        # inside the function). Tail calls take only the reviewed table's register arguments: LTCG drops the setup
+        # before a tail call as it does before a call, and the stack arguments of a tail call sit above the frame
+        tail = ins.mnemonic == 'jmp' and ins.size == 5 and ins.bytes[0] == 0xE9
+        if not (ins.mnemonic == 'call' or tail) or ins.size != 5:
             continue
         idx = rel_at.get(ins.address + 1)
         if idx is None:
+            continue
+        if tail and obj.symbols[idx]['sec'] == fsym['sec']:
             continue
         callee = marker_for(obj.symbols[idx])
         if callee not in drops:
             continue
         for p in drops[callee]['dropped']:
+            if tail and (p >= 4 or p not in rev.get(callee, ())):
+                continue
             j = setups_before(insns, k, p, targets)
             if j is not None and j not in cut:
                 cut.append(j)
                 recs.append(dict(at='+%#x' % (insns[j].address - fsym['value']), callee=va_key(callee),
                                  name=drops[callee].get('name', ''), argument=p + 1,
                                  removed='%s %s' % (insns[j].mnemonic, insns[j].op_str), bytes=bytes(insns[j].bytes).hex()))
+                if tail:
+                    recs[-1]['tail'] = True
                 m = _mov_feeding(insns, j, k, targets)
                 if m is not None:
                     fsites[insns[j].address] = insns[m].address
@@ -366,6 +396,8 @@ def strip(obj, fsym, marker_for, drops):
                              removed='%s %s' % (insns[j].mnemonic, insns[j].op_str), bytes=bytes(insns[j].bytes).hex(),
                              loads=['%s %s -> %s' % (insns[i].mnemonic, insns[i].op_str, repl[insns[i].address].hex())
                                     for i in sorted(leas)]))
+            if tail:
+                recs[-1]['tail'] = True
     if not cut:
         return None, []
     gone = set(insns[j].address for j in cut)
