@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409A5470",
+ "target": "sub_00000001409A5470",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409A5470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f7075972e3c4a8fcf4c96cd00428805c21d34358edf4d3fcc1aeaa022b75d63b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:46:42",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:38:18",
+   "released": "2026-12-12 05:42:04",
+   "reason": "original zeroes rax up front and stores the second qword field from rax (48 89 41 08); ours stores an immediate 0. Tried void, int/long long return of 0, return of the assignment, struct copy from a zeroed temporary (xmm, 40 B), volatile local (33 B). Closest: long long return, 6 bytes off at +0x11",
+   "compiles": 7,
+   "distance": 6,
+   "last_problem": "sub_00000001409A5470: 6 byte(s) differ, first at +0x11: ours c7 41 08 00 00 00 00 c3 / original 89 41 08 c3 cc cc cc cc",
+   "best": true
+  },
+  {
+   "chat": "2r-l13k",
+   "contributor": "claude-lane13",
+   "claimed": "",
+   "released": "2026-12-22 08:33:40",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "replaced by a cleaner source",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
