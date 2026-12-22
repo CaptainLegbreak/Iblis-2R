@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410F79A0",
+ "target": "RequestImpl_1410F79A0::Invoke",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_1410F79A0, FunctionImplBase::FunctionImplBase, Function_1410F79A0::Get, Function_1410F79A0::Function_1410F79A0, Function_1410F79A0::Function_1410F79A0, Function_1410F79A0::~Function_1410F79A0, Callable_1410F79A0::Callable_1410F79A0, Callable_1410F79A0::Callable_1410F79A0, Callable_1410F79A0::~Callable_1410F79A0, FunctionImpl_1410F79A0::FunctionImpl_1410F79A0, Send_1410F79A0, ?0UFunctionImpl_1410F79A0"
+ ],
+ "functions_verified": [
+  "0x00000001410F79A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "75a7cc07546e877d384ac603eaf516e60800ad3a13d643d4dfc4d364dd39f226",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 02:27:48",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
