@@ -1404,6 +1404,15 @@
    ],
    "manual": true,
    "evidence": "all 18 call sites set only rcx: every caller pushes one Level, so LTCG propagated count = 1 into the callee, whose body never reads rdx (it loads edx itself before its allocator call)"
+  },
+  "0x000000014118FD40": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: neither of the 2 call sites sets argument 0 (one only uses rcx as scratch), the callee writes rcx before reading it, and nothing else refers to the function"
   }
  }
 }
