@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 07:58:35Z",
+  "reason": "uses rax across the call to 140189160 for the inlined node's scale (LTCG callee register info), same blocker family as 1404C5370"
+ }
+]
