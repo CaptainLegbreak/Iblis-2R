@@ -14,7 +14,17 @@ struct sub_0000000140FA6900_Control
     sub_0000000140FA6900_Target* pTarget;
 };
 
-float sub_00000001400C7050(float fValue);   // 0x00000001400C7050
+extern "C" double fabs(double);
+extern "C" float fabsf(float);
+#pragma intrinsic(fabs)
+
+namespace {
+// 0x00000001400C7050
+__declspec(noinline) float sub_00000001400C7050(float f)
+{
+    return (float)fabs(f);
+}
+}
 void sub_0000000140FA7D20(sub_0000000140FA6900_Control* pControl);   // 0x0000000140FA7D20
 
 // 0x0000000140FA6900

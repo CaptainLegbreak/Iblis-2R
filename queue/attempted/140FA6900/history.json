@@ -9,5 +9,16 @@
   "distance": 1009,
   "last_problem": "sub_0000000140FA6900: ours is 83 bytes, the original is 74",
   "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 00:15:14Z",
+  "released": "2026-12-22 00:16:04Z",
+  "reason": "LTCG part solved with verified fabs helper in unit; only store/load order after the call differs",
+  "compiles": 4,
+  "distance": 11,
+  "last_problem": "sub_0000000140FA6900: 11 byte(s) differ, first at +0x11: ours 4c 8b 81 38 02 00 00 f3 / original f3 0f 11 81 cc 01 00 00",
+  "best": true
  }
 ]
