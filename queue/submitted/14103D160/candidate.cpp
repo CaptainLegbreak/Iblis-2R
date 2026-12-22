@@ -33,9 +33,9 @@ static __forceinline __m128 Reduce(const float* p, const float* pEnd)
         __m128 k = m;
         if (p + 8 < pEnd)
         {
-            __m128 t = _mm_and_ps(m, _mm_load_ps(p + 8));
+            struct { __m128 v; } t = { _mm_and_ps(m, _mm_load_ps(p + 8)) };
             k = vAll;
-            v[2] = _mm_or_ps(v[2], t);
+            v[2] = _mm_or_ps(v[2], t.v);
         }
         if (p + 4 < pEnd)
         {
@@ -44,22 +44,22 @@ static __forceinline __m128 Reduce(const float* p, const float* pEnd)
         }
         v[0] = _mm_or_ps(v[0], _mm_and_ps(k, _mm_load_ps(p)));
     }
-    __m128 r = v[0]; for (int i = 1; i < 3; ++i) r = _mm_or_ps(r, v[i]);
-    r = _mm_or_ps(_mm_shuffle_ps(r, r, 0x4E), r);
-    return _mm_or_ps(_mm_shuffle_ps(r, r, 0xB1), r);
+    struct { __m128 v; } r = { v[0] }; for (int i = 1; i < 3; ++i) r.v = _mm_or_ps(r.v, v[i]);
+    r.v = _mm_or_ps(_mm_shuffle_ps(r.v, r.v, 0x4E), r.v);
+    return _mm_or_ps(_mm_shuffle_ps(r.v, r.v, 0xB1), r.v);
 }
 
 static __forceinline Value_14103D160 Load(const Value_14103D160* p) { return *p; }
 static __forceinline Value_14103D160 Low(__m128 r) { return *(Value_14103D160*)&r; }
 static __forceinline void Store(Value_14103D160& o, const Value_14103D160& i) { o = i; }
-static __forceinline Value_14103D160 All(const Value_14103D160* p, const Value_14103D160* e) { __m128 r = Reduce((const float*)p, (const float*)e); return Low(r); }
+static __forceinline Value_14103D160 All(const Value_14103D160* p, const Value_14103D160* e) { struct { __m128 v; } r = { Reduce((const float*)p, (const float*)e) }; return Low(r.v); }
 
 // 0x000000014103D160
 Value_14103D160 sub_000000014103D160(const Stream_14103D160* pStream)
 {
-    const Value_14103D160* p = (const Value_14103D160*)pStream->pData;
+    struct { const Value_14103D160* v; } p = { (const Value_14103D160*)pStream->pData };
     if (!pStream->nStride)
-        return Load(p);
-    return All(p, p + pStream->nCount);
+        return Load(p.v);
+    return All(p.v, p.v + pStream->nCount);
 
 }
