@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 11:14:31Z",
+  "reason": "cached ring search for a key then fills a light/emitter record from a vec4 built with SSE shuffles; needs the record and vec types"
+ }
+]
