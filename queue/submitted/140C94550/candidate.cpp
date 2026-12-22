@@ -73,36 +73,35 @@ struct Message_0000000140729160
     void Destroy() { (*(void (***)(Message_0000000140729160*, unsigned int))this)[0](this, 0); }
 };
 
-struct Entry_140C94550
+struct Message_140D74B80
 {
     Message_0000000140729160 tMessage;  // 0x00
     int nStatus = 0;                        // 0x58
 };
-struct Message_140D74B80;
 void sub_0000000140D74B80(Message_140D74B80* pMessage);   // 0x0000000140D74B80
 struct Vector_0000000140C94D00
 {
-    Entry_140C94550* pData;                  // 0x00
+    Message_140D74B80* pData;                  // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
-    static void Destroy(Entry_140C94550* pFirst, Entry_140C94550* pLast)
+    static void Destroy(Message_140D74B80* pFirst, Message_140D74B80* pLast)
     {
         for (; pFirst != pLast; ++pFirst)
-            sub_0000000140D74B80(reinterpret_cast<Message_140D74B80*>(pFirst));
+            sub_0000000140D74B80(pFirst);
     }
-    void EraseTail(Entry_140C94550* pFirst, Entry_140C94550* pLast)
+    void EraseTail(Message_140D74B80* pFirst, Message_140D74B80* pLast)
     {
         if (pFirst != pLast)
         {
-            Entry_140C94550* pEnd = pData + nSize;
+            Message_140D74B80* pEnd = pData + nSize;
             for (; pLast != pEnd; ++pFirst, ++pLast)
                 *pFirst = *pLast;
             Destroy(pFirst, pEnd);
             nSize = pFirst - pData;
         }
     }
-    void sub_0000000140C94D00(unsigned long long nRequired);   // 0x0000000140C94D00
+    void Reserve(unsigned long long nRequired);   // 0x0000000140C94D00
     void sub_0000000140C94550(unsigned long long nNewSize);
 };
 // Resizes the vector: destroys the tail, or grows it and value-initialises the new messages.
@@ -115,9 +114,9 @@ void Vector_0000000140C94D00::sub_0000000140C94550(unsigned long long nNewSize)
     }
     else if (nNewSize > nSize)
     {
-        sub_0000000140C94D00(nNewSize);
-        for (Entry_140C94550 *p = pData + nSize, *pEnd = pData + nNewSize; p != pEnd; ++p)
-            new (p) Entry_140C94550();
+        Reserve(nNewSize);
+        for (Message_140D74B80 *p = pData + nSize, *pEnd = pData + nNewSize; p != pEnd; ++p)
+            new (p) Message_140D74B80();
         nSize = nNewSize;
     }
 }
