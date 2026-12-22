@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 13:00:36Z",
+  "reason": "blocked: 0x1409A6B50 called without rcx, no ltcg_dropped_args entry"
+ }
+]
