@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:50:18Z",
+  "released": "2026-12-22 05:51:41Z",
+  "reason": "first attempt, 327 vs 345: find entry (0xE8 each) by key, registry lookup (bitfield string), copy the account's first identity {id, two 0x30 strings with self-checked 140069E00 assigns} in under the key, status 3 or 0, clear the pending flag. Left: the original recomputes end() after the search loop (no jump threading) and duplicates the pending-flag store on the not-found path; it also shrink-wraps rsi. Tried an Iterator class with Find(), end() per iteration (worse)",
+  "compiles": 5,
+  "distance": 1018,
+  "last_problem": "List_140C1DD00::sub_0000000140C1DD00: ours is 320 bytes, the original is 345",
+  "best": true
+ }
+]
