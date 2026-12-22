@@ -5,15 +5,15 @@
 
 struct Body_14063C6C0
 {
-    float afValues[40];                 // 0x00
+    float afValues[40]; // 0x00
 };
 
 struct Entry_14063C6C0
 {
-    unsigned char nKind;                // 0x00
+    unsigned char nKind; // 0x00
     char aPad01[0x0F];
-    Body_14063C6C0 tBody;               // 0x10
-    void* pOwned;                       // 0xB0
+    Body_14063C6C0 tBody; // 0x10
+    void* pOwned;         // 0xB0
     char aPadB8[0x08];
 
     Entry_14063C6C0(Entry_14063C6C0&& tOther)
@@ -42,9 +42,9 @@ struct Backout_14063C6C0
 
 // 0x000000014063C6C0
 Entry_14063C6C0* sub_000000014063C6C0(void* pAllocator, Entry_14063C6C0* pFirst, Entry_14063C6C0* pLast, Entry_14063C6C0* pDest)
-{
-    Backout_14063C6C0 tBackout = { pDest, pDest };
-    for (; pFirst != pLast; ++pFirst)
-        tBackout.EmplaceBack(static_cast<Entry_14063C6C0&&>(*pFirst));
+{ Entry_14063C6C0* l_pFirst = pFirst;
+    Backout_14063C6C0 tBackout = {pDest, pDest};
+    for (; l_pFirst != pLast; ++l_pFirst)
+        tBackout.EmplaceBack(static_cast<Entry_14063C6C0&&>(*l_pFirst));
     return tBackout.Release();
 }

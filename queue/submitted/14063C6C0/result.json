@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014063C6C0",
+ "target": "sub_000000014063C6C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Entry_14063C6C0::Entry_14063C6C0, Backout_14063C6C0::EmplaceBack, Backout_14063C6C0::Release"
+ ],
+ "functions_verified": [
+  "0x000000014063C6C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "250e62398101b06425b31f94e15492c300fba90beaacc34665bff72a492bd3be",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:50:57",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 01:42:29",
+   "released": "2026-12-21 01:44:18",
+   "reason": "induction-variable shape differs (dest via src+delta)",
+   "compiles": 4,
+   "distance": 1032,
+   "last_problem": "sub_000000014063C6C0: ours is 195 bytes, the original is 227",
+   "best": true
+  }
+ ]
+}
