@@ -118,7 +118,7 @@ inline unsigned int NextChar_14015CB40(const char*& p, const char* pEnd)
     while (p != pEnd)
     {
         const char* const pByte = p;
-        switch (sub_0000000140BC9980((unsigned char)*p, &nChar, &nState))
+        switch (sub_0000000140BC9980((unsigned char)*pByte, &nChar, &nState))
         {
         case 0:
             ++p;
@@ -128,7 +128,7 @@ inline unsigned int NextChar_14015CB40(const char*& p, const char* pEnd)
             bFirst = false;
             break;
         case 3:
-            p = bFirst ? p + 1 : p;
+            p = bFirst ? pByte + 1 : pByte;
             return 0xFFFD;
         }
     }
