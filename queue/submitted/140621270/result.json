@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140621270",
+ "target": "sub_0000000140621270",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonIterator::JsonIterator, JsonIterator::JsonIterator, JsonIterator::JsonIterator, JsonIterator::operator==, JsonIterator::operator!=, JsonIterator::operator->, JsonRef_140621270::JsonRef_140621270, JsonRef_140621270::End, Find_1, ReadFloat_140621270, Load_140621270"
+ ],
+ "functions_verified": [
+  "0x0000000140621270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "10ecf6a894b452f169ad7492ddf3db234f21da33d07e338032f853c6b34cdeaa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:26:28",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:24:26Z",
+   "released": "2026-12-22 10:31:39Z",
+   "reason": "Close (50 bytes differ, same length): the JSON member lookup is 0x1402C2B20 inlined with the object read through the reference each time, the center is an XMLoadFloat3-style movsd/movss/movlhps stored with movups, and +0x5A is a 16-bit field set to 1. Left: the member-end sum (image loads members before size and adds into the members register, mask constant first) and the store schedule of radius/center; tried operand orders, a MemberEnd helper, pointer-typed members field, ternary.",
+   "compiles": 10,
+   "distance": 50,
+   "last_problem": "sub_0000000140621270: 50 byte(s) differ, first at +0x54: ours 4c 8b 00 48 8b 03 8b 10 / original 49 b8 ff ff ff ff ff ff",
+   "best": true
+  },
+  {
+   "chat": "2r-oahk",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:51:38Z",
+   "released": "2026-12-22 11:54:44Z",
+   "reason": "only the inlined MemberEnd's three registers/order left (mask first in the original); store order and the rest solved with 140621580's source",
+   "compiles": 211,
+   "distance": 26,
+   "last_problem": "sub_0000000140621270: ours is 204 bytes, the original is 203",
+   "best": true
+  }
+ ]
+}

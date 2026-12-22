@@ -1,7 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-20 01:21:21
-
-Complete primary Outdoors.cpp195 SpawnPresetFarAway, exact304F10 caller positive role/firstfour input flow. All direct ordinary deps are known TestPreset2F3A00 bool seven slots andSpawnEx2F3BA0 seven slots; no assertions/unknown/newexternal APIs.
-WHOLE owned modern target consumes datasetCL,LevelRDX,CoordR8,presetR9 and NEVER reads incoming stack args. Original primary had7 total incldataset; actual backend fixes picked=-1,offset=1,flags15 inside. First faithful4-used-input body696/native716 ALL operational instructions and register roles match; mismatch solely stack80/native70 and different positivehome/spill choices inclsourcecurrent70/78vsnative60/68.
-SECOND legitimate source hypothesis retained ALL SEVEN ORIGINAL SOURCE FORMALS, with originalpicked/offset/flags unused under actualmodernfixed constants, not inventedformals. INERT same696, disproved signature-alone home mechanism. Retained finalfull7formal source is truthful original formal inventory; no claim standalonephysical4ABI recovered solely from inputreadliveness. No fakecarrier/unusedargdrop/padding/qualifiers/barriers/noinline/clobberlie/checkerchange.
-Actual standard abs intrinsic matches everyCDQ/XOR/SUB and distancebranch naturally. Full literalINT loops and high-first U32primary seed retained. No further home/RA grammar tried; ordinary negative, no EQUAL/parity claimed. Caller304F10 untried hold can be reassessed by a futureowner using wholebodyproof of locallyfixed defaults and4used inputs, while preserving truthful canonical/physicalcontract.

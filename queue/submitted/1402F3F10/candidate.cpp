@@ -5,6 +5,7 @@ struct Coord{int x,y,width,height;};
 struct Outdoor{char p[0xB0];int gridWidth,gridHeight;};
 struct Level{char p[0x18];Outdoor*out;char q[4];Coord coord;char r[0x1B0];Seed seed;};
 bool sub_00000001402F3A00(unsigned char,Level*,int,int,int,int,int); // 0x00000001402F3A00
+// iblis: differs this caller sets up all seven arguments; the other unit only takes the address
 void sub_00000001402F3BA0(unsigned char,Level*,int,int,int,int,bool); // 0x00000001402F3BA0
 // iblis: differs full primary/current whole call prove seven physical inputs including dataset/Level,x,y,preset,picked,bool. Older address-only callback declaration had three, all used inputs retained here.
 extern "C" int abs(int);
@@ -12,7 +13,11 @@ extern "C" int abs(int);
 __forceinline U32 Random(Seed*s){U64 n=s->high+0x6AC690C5ull*s->low;s->high=U32(n>>32);s->low=U32(n);return U32(n);}
 __forceinline U32 Limited(Seed*s,int max){if(max<=0)return 0;if((max-1)&max)return Random(s)%max;return Random(s)&(max-1);}
 // 0x00000001402F3F10
-int sub_00000001402F3F10(unsigned char version,Level*level,Coord*coords,int preset,int sourcePickedFile,int sourceOffset,int sourceFlags){
+int sub_00000001402F3F10(unsigned char version, Level* level, Coord* coords, int preset, int sourcePickedFile_p, int sourceOffset_p, int sourceFlags_p){
+    int sourcePickedFile = sourcePickedFile_p;
+    int sourceOffset = sourceOffset_p;
+    int sourceFlags = sourceFlags_p;
+
  Outdoor*out=level->out;
  const int posX=level->coord.x;const int posY=level->coord.y;
  const int width=out->gridWidth-2;const int height=out->gridHeight-2;

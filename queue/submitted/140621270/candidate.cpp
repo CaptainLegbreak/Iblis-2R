@@ -39,7 +39,8 @@ struct JsonIterator
     bool operator!=(const JsonIterator& that) const { return !(*this == that); }
     JsonMember* operator->() const { return ptr; }
 };
-JsonMember** sub_0000000140069470(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140069470
+JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* pName);   // 0x0000000140069470
+// iblis: differs the member function written out, with its hidden result pointer
 struct JsonRef_140621270
 {
     JsonObject* pObject;
@@ -47,7 +48,7 @@ struct JsonRef_140621270
     JsonIterator End() const { return JsonIterator(&reinterpret_cast<JsonMember*>(pObject->nMembers & 0xFFFFFFFFFFFFull)[pObject->nSize]); }
 };
 // Reads a number member into a float, 0 when the member is missing.
-inline JsonIterator Find_1(const JsonRef_140621270& tJson, const void* pName) { JsonIterator tOut; return JsonIterator(*reinterpret_cast<JsonIterator*>(sub_0000000140069470(tJson.pObject, &tOut.ptr, pName))); }
+inline JsonIterator Find_1(const JsonRef_140621270& tJson, const void* pName) { JsonIterator tOut; return JsonIterator(*reinterpret_cast<JsonIterator*>(FindMember(tJson.pObject, &tOut.ptr, pName))); }
 inline void ReadFloat_140621270(const JsonRef_140621270& tJson, const void* pName, float* pOut)
 {
     JsonIterator it = Find_1(tJson, pName);
@@ -72,6 +73,7 @@ inline __m128 Load_140621270(const Vector3_140621270* pSource)
 }
 
 bool sub_00000001407C8DD0(JsonRef_140621270 tJson, const char* szName, Vector3_140621270* pOut, bool bRequired);   // 0x00000001407C8DD0
+// iblis: differs the same types under this unit's names
 
 struct Sphere_140621270
 {
@@ -86,8 +88,9 @@ struct Sphere_140621270
 
 // Loads the sphere's "center" and "radius" from JSON (radius 0 when absent) and marks it changed.
 // 0x0000000140621270
-void sub_0000000140621270(Sphere_140621270* pThis, const JsonRef_140621270& tJson)
+void sub_0000000140621270(Sphere_140621270* pThis, const JsonRef_140621270& tJson_p)
 {
+    const JsonRef_140621270& tJson = tJson_p;
     Vector3_140621270 vCenter;
     sub_00000001407C8DD0(tJson, "center", &vCenter, false);
     ReadFloat_140621270(tJson, "radius", &pThis->fRadius);
