@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 08:53:45Z",
+  "reason": "survey size too short: jumps go to 0x140B53252 and 0x140B5329B past the 242-byte end, and the listed callees 140B2F0D0/memcpy are only in that missing part"
+ }
+]
