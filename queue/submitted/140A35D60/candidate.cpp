@@ -26,10 +26,17 @@ struct CommandQueue_140A35D60
     virtual int Signal(void* pFence, unsigned long long nValue);
 };
 struct FenceHolder_140A35D60 { void* pUnk00; void* pFence; };
+struct Guard_140A35D60
+{
+    _RTL_SRWLOCK& tLock;
+    Guard_140A35D60(_RTL_SRWLOCK& t) : tLock(t) { AcquireSRWLockExclusive(&tLock); }
+    ~Guard_140A35D60() { ReleaseSRWLockExclusive(&tLock); }
+};
+
 // 0x0000000140A35D60
 void sub_0000000140A35D60(Submitter_0000000140A360E0* pThis, FenceHolder_140A35D60* pHolder, unsigned long long nValue)
 {
-    AcquireSRWLockExclusive((_RTL_SRWLOCK*)pThis->unk0x28);
+    Guard_140A35D60 tGuard(*((_RTL_SRWLOCK*)pThis->unk0x28));
     if (pThis->nError >= 0)
     {
         sub_0000000140A360E0(pThis);
@@ -40,5 +47,4 @@ void sub_0000000140A35D60(Submitter_0000000140A360E0* pThis, FenceHolder_140A35D
             pThis->szFailedCall = "Signal";
         }
     }
-    ReleaseSRWLockExclusive((_RTL_SRWLOCK*)pThis->unk0x28);
 }

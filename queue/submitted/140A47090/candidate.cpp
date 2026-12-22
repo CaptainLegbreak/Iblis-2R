@@ -16,13 +16,19 @@ struct Worker_0000000140A47090
     void WaitAll();
 };
 
+struct Guard_140A47090
+{
+    SRWLOCK_140A47090& tLock;
+    Guard_140A47090(SRWLOCK_140A47090& t) : tLock(t) { AcquireSRWLockExclusive(&tLock); }
+    ~Guard_140A47090() { ReleaseSRWLockExclusive(&tLock); }
+};
+
 // 0x0000000140A47090
 void Worker_0000000140A47090::WaitAll()
 {
     if (nDone == nTotal)
         return;
-    AcquireSRWLockExclusive(&lock);
+    Guard_140A47090 tGuard(lock);
     while (nDone != nTotal)
         SleepConditionVariableSRW(&condition, &lock, 0xFFFFFFFF, 0);
-    ReleaseSRWLockExclusive(&lock);
 }

@@ -10,6 +10,7 @@ struct Registry_140B36D20
 };
 // iblis: differs here the callback's result is used (it is the allocator's realloc hook)
 Registry_140B36D20* sub_0000000140B2F040();   // 0x0000000140B2F040
+// iblis: differs its first use as this registry; the accessor returns the shared object
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Node_140B47630
@@ -38,11 +39,19 @@ struct Owner_140B47630
     unsigned int nNextId;                       // 0x1A0
 };
 
+struct Section_140B47630 { char a[0x28]; };
+struct Guard_140B47630
+{
+    Section_140B47630* pLock;
+    Guard_140B47630(Section_140B47630& t) : pLock(&t) { AcquireSRWLockExclusive(pLock); }
+    ~Guard_140B47630() { ReleaseSRWLockExclusive(pLock); }
+};
+
 // Under the lock, takes the next id, inserts it into the map with a one-element list holding *pValue, and returns it.
 // 0x0000000140B47630
 unsigned int sub_0000000140B47630(Owner_140B47630* pThis, const int* pValue)
 {
-    AcquireSRWLockExclusive(&pThis->tLock);
+    Guard_140B47630 tGuard(*((Section_140B47630*)(&pThis->tLock)));
     unsigned int nId = pThis->nNextId++;
     Inserted_140B47630 tResult;
     unsigned int nKey = nId;
@@ -54,6 +63,5 @@ unsigned int sub_0000000140B47630(Owner_140B47630* pThis, const int* pValue)
     pNode->nCapacity = 8;
     pValues[0] = *pValue;
     pNode->nCount = 1;
-    ReleaseSRWLockExclusive(&pThis->tLock);
     return nId;
 }

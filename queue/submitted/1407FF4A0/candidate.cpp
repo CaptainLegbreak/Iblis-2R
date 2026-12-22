@@ -34,6 +34,13 @@ struct JobQueue_1407FF4A0
     CRITICAL_SECTION tLock;                 // 0x50
 };
 
+struct Guard_1407FF4A0
+{
+    CRITICAL_SECTION& tLock;
+    Guard_1407FF4A0(CRITICAL_SECTION& t) : tLock(t) { EnterCriticalSection(&tLock); }
+    ~Guard_1407FF4A0() { LeaveCriticalSection(&tLock); }
+};
+
 // Takes a reference on every job in the list, chains them, appends the chain to the queue and adds to the count.
 // 0x00000001407FF4A0
 void sub_00000001407FF4A0(JobQueue_1407FF4A0* pQueue, JobList_1407FF4A0* pList)
@@ -56,12 +63,13 @@ void sub_00000001407FF4A0(JobQueue_1407FF4A0* pQueue, JobList_1407FF4A0* pList)
             pFirst = pFirst ? pFirst : pJob;
         }
     }
-    EnterCriticalSection(&pQueue->tLock);
-    if (!pQueue->pHead)
-        pQueue->pHead = pFirst;
-    else
-        pQueue->pTail->pNext = pFirst;
-    pQueue->pTail = pLast;
-    LeaveCriticalSection(&pQueue->tLock);
+    {
+        Guard_1407FF4A0 tGuard(pQueue->tLock);
+        if (!pQueue->pHead)
+            pQueue->pHead = pFirst;
+        else
+            pQueue->pTail->pNext = pFirst;
+        pQueue->pTail = pLast;
+    }
     _InterlockedExchangeAdd(&pQueue->nPending, nAdded);
 }
