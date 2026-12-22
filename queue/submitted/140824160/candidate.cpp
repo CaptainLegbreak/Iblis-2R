@@ -35,16 +35,16 @@ struct Object_140824160
     Holder_140824160 tFirst;                // 0xF0
 };
 
-void sub_00000001408241E0(Object_140824160* pObject);   // 0x00000001408241E0
+__declspec(noalias) void sub_00000001408241E0(Object_140824160* pObject);   // 0x00000001408241E0
 // iblis: differs takes the object whose two callables it runs; the other unit names that object Object_0A79E0
 
 // Passes nInput through the first callable and its result through the second, stores the result, updates the
 // object and finishes with sub_00000001408241E0.
 // 0x0000000140824160
 void sub_0000000140824160(Object_140824160* pObject, int nInput)
-{
+{ int c_nInput = nInput; int& l_nInput = c_nInput;
     Holder_140824160* pSecond = &pObject->tSecond;
-    int nFirst = GetFunction_140824160(&pObject->tFirst)->Call(&nInput);
+    int nFirst = GetFunction_140824160(&pObject->tFirst)->Call(&l_nInput);
     pObject->nValue = GetFunction_140824160(pSecond)->Call(&nFirst);
     pObject->Update();
     sub_00000001408241E0(pObject);
