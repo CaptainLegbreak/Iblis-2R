@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:33:46Z",
+  "released": "2026-12-22 09:44:36Z",
+  "reason": "310 vs 311: logic done; register allocation differs (config in rbx not rdi, slot clamp via cmovg not mov rbx,rax/cmovle with -1 kept in ebp). See NOTES.md for the bool* out-flag argument of 0x1402C2F80 and what was tried.",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "sub_00000001402C32C0: ours is 310 bytes, the original is 311",
+  "best": true
+ }
+]
