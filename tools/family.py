@@ -181,14 +181,14 @@ def judge(va, text, rounds=8):
                     continue
             m = re.search(r'is declared (.+?) here but (.+?) by its ', r.stdout)
             if m:
-                # an opaque type (only forward-declared here) takes the name the verified tree gives it
+                # a type takes the name the verified tree gives it
                 x, y = (re.findall(r'\w+|\S', q) for q in m.groups())
                 pair = {(p, q) for p, q in zip(x, y) if p != q} if len(x) == len(y) else set()
                 if len(pair) == 1:
                     old, new = pair.pop()
-                    fwd = r'^\s*(struct|class)\s+%s\s*;' % re.escape(old)
-                    if re.search(fwd, text, re.M) and not re.search(r'\b(struct|class)\s+%s\b' % re.escape(old) + r'[^;]*\{', text) \
-                            and not re.search(r'\b%s\b' % re.escape(new), text) and re.match(r'[A-Za-z_]\w*$', new):
+                    # (one defined here too: the consistency check then holds its members against the tree's)
+                    if re.search(r'\b(struct|class)\s+%s\b' % re.escape(old), text) and re.match(r'[A-Za-z_]\w*$', new) \
+                            and not re.search(r'\b%s\b' % re.escape(new), text):
                         text = re.sub(r'\b%s\b' % re.escape(old), new, text)
                         continue
         break

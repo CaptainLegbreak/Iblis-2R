@@ -37,6 +37,8 @@ class Comparer:
             for sym, vas in by.items():
                 if len(vas) == 1:
                     self.known.setdefault(sym, vas.pop())
+            if 'memcpy' in self.known:
+                self.known.setdefault('memmove', self.known['memcpy'])      # memcpy.obj defines both at one address
         # thread-local storage, for the thread-safe statics' guard (_tls_index, then _Init_thread_epoch by SECREL)
         self.tls_start = None
         tls_rva = self.img.dirs[9][0]
