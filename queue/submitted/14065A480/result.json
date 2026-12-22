@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014065A480",
+ "target": "sub_000000014065A480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SpriteMode_14066BB00, $0EAB::?$Ring_14065A480::Count, $0BD::?$Ring_14065A480::Count, $02::?$Ring_14065A480::Count, GetRegistry_14065A480"
+ ],
+ "functions_verified": [
+  "0x000000014065A480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "25ef5dfdbf9cbe71c4652c5042efe8b033f95e6485a09321e664a828475071fd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:53:04",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
