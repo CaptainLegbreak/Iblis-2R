@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141514270",
+ "target": "Message_141514270::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::io::?A0xf9bbc983::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0xf9bbc983::UnknownFieldSet_field_count, google::protobuf::io::?A0xf9bbc983::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xf9bbc983::WireFormat_ComputeUnknownFieldsSize, Message_141514270::has_field_38, Message_141514270::field_38, Message_141514270::has_field_3c, Message_141514270::field_3c, Message_141514270::has_field_48, Message_141514270::field_48, Message_141514270::has_field_40, Message_141514270::field_40, Message_141514270::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000141514270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9842f0939e4f382d85dcfac97cafd1ad04d187a9cc4b7b03fe7f32ed4fb74fa5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:53:22",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:02:41",
+   "released": "2026-12-19 23:08:59",
+   "reason": "varint size constants fold the tag byte in; original keeps separate inc+add (LTCG size family)",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "sub_0000000141514270: ours ends after 310 bytes, but the original continues (next byte 10)"
+  }
+ ]
+}
