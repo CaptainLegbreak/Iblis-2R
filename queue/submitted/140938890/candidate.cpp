@@ -25,13 +25,16 @@ struct SharedRef_140938890
     }
     ~SharedRef_140938890()
     {
-        if (pShared && _InterlockedExchangeAdd(&pShared->nRefs, -1) == 1)
+        Shared_0000000140614050** ppSharedLocal = &pShared;
+    Shared_0000000140614050**& ppShared = ppSharedLocal;
+        Shared_0000000140614050* p = *ppShared;
+        if (p && _InterlockedExchangeAdd(&p->nRefs, -1) == 1)
         {
-            pShared->Destroy(0);
+            p->Destroy(0);
             if (g_0000000141DE7278)
-                g_0000000141DE7278(pShared, 0);
+                g_0000000141DE7278(p, 0);
             else
-                sub_00000001407E3030(pShared, 0);
+                sub_00000001407E3030(p, 0);
         }
     }
 };
