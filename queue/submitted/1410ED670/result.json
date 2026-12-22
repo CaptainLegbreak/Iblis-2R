@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410ED670",
+ "target": "Owner_1410ED670::sub_00000001410ED670",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, Message_00000001411C5AE0::Message_00000001411C5AE0, LocalMessage_1410ED670::LocalMessage_1410ED670, LocalMessage_1410ED670::~LocalMessage_1410ED670, LocalMessage_1410ED670::set_18, LocalMessage_1410ED670::set_20, ??BLocalMessage_1410ED670@@QEBAAEBUMessage_00000001411C5AE0@@XZ, KeptCallback_1410ED670::KeptCallback_1410ED670, KeptCallback_1410ED670::~KeptCallback_1410ED670, TupleCallback_1410ED670::TupleCallback_1410ED670, TupleCallback_1410ED670::~TupleCallback_1410ED670, TupleValues_1410ED670::TupleValues_1410ED670, TupleValues_1410ED670::~TupleValues_1410ED670, TupleMessage_1410ED670::TupleMessage_1410ED670, TupleOwner_1410ED670::TupleOwner_1410ED670, TupleOwner_1410ED670::TupleOwner_1410ED670, TupleOwner_1410ED670::~TupleOwner_1410ED670, Bound_1410ED670::Bound_1410ED670, Bound_1410ED670::Bound_1410ED670, Bound_1410ED670::~Bound_1410ED670, FunctionImpl_1410ED670::FunctionImpl_1410ED670, ?0UFunctionImpl_1410ED670"
+ ],
+ "functions_verified": [
+  "0x00000001410ED670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "19f03ac047b0a54c414bcff226261d5c9bd01f3cf58709658ec8cc32daf6c1ad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:20:10",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:11:54Z",
+   "released": "2026-12-22 14:49:08Z",
+   "reason": "480 of 480 bytes, 8 differ: the allocated function object is in rbx, the original has it in rdi",
+   "compiles": 585,
+   "distance": 8,
+   "last_problem": "Owner_1410ED670::sub_00000001410ED670: 8 byte(s) differ, first at +0x104: ours d8 48 8d 45 07 48 3b d8 / original f8 48 8d 45 07 48 3b f8",
+   "best": true
+  }
+ ]
+}
