@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:06:19Z",
+  "reason": "Same setter template as 1407F9360 (array of 12- or 16-byte limits-checked entries); start from 1407F9360's best source (released Dec 22 with notes), swapping the element size, the limit check and the array helpers."
+ }
+]
