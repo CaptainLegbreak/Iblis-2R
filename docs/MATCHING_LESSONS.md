@@ -2499,3 +2499,22 @@ The copy changes the weight the register allocator gives that parameter. Try eac
 copied, or copied and aliased (3 to the power of the parameter count, a few seconds). In one sweep over 727 given-back
 near misses with the right length this matched 12 at once and 5 more by hand; most needed exactly one aliased
 parameter. Label it non-original. Worth trying before any park for "register choice".
+
+## EnTT emplace, kept copies and crossed loads (2r-m15k, 2026-12-22)
+
+- **`registry.emplace<T>(entity)` with the pool and the registry in each other's registers** (or a saved register nobody uses in the wrong
+  place): the vector is reached both ways. `Vector* v = &pPool->tValues;`, then spell each access as `v->` or `pPool->tValues.`: for example
+  `if (v->pEnd != pPool->tValues.pCapacity) { ::new ((void*)pPool->tValues.pEnd) T(...); ++v->pEnd; } else v->Reallocate(v->pEnd, ...)`.
+  Try all 64 spellings; several give the image (0x14087CD60, 0x140828DE0, 0x1405FC4D0, 0x14088F750, 0x14082A9B0).
+- **In the same functions, the fast path skips the temporary's destructor**: the move constructor delegates to a constructor that takes the
+  members by value, `T(T&& o) noexcept : T(o.p, o.r) { o.p = 0; o.r = 0; }`, so known members are stored as constants (0x140828DE0).
+- **Loads crossed with stores through another pointer** (`movups xmm0,[rsp+30h]; movups [rdx],xmm1; movups xmm1,[rsp+40h]`, where ours finishes
+  each copy before the next load): the function that takes the temporary's address elsewhere is `__declspec(noalias)`, here the vector's
+  reallocating insert. The compiler then knows the temporary isn't what `rdx` points at (0x1405FC4D0, 0x14082A9B0).
+- **A pointer passed by value inside a class with a destructor** (`struct Reader { void* p; ~Reader() {} };`) goes by address and frees the
+  parameter's home slot, so rbx is saved there instead of pushed (0x14088F750, 0x14089C020).
+- **A callback that keeps copies of a message and of another callback** (0x1410F8900, 0x1410F8BA0): the image places the kept copy lowest in the
+  frame and the callable next to the cookie. Give the kept classes no arrays (one plain has-bits word, four pointers for the callback's inline
+  storage) and leave `char[32]` in the callable and `unsigned[1]` in the request on the stack.
+- **A callee whose argument registers survive the call** has to be in the unit: define its verified body in an anonymous namespace (0x140A364F0
+  with 0x140A20FD0). A lock-free push is `for (;;) { pPage->pNext = pOld; if (rHead.compare_exchange_weak(pOld, pPage)) break; }`.
