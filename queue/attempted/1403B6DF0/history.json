@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 20:30:23Z",
+  "released": "2026-12-22 20:36:42Z",
+  "reason": "the special case for event 14 (+0xC1..+0x10B): the original keeps {6, -1} and its copy in the frame at +0x50 and +0x58 and passes the event from its register; ours puts the first in a parameter's home slot and passes the constant 14. The saved registers' home slots shift with it",
+  "compiles": 6,
+  "distance": 1006,
+  "last_problem": "SKILLS_AddAuraEvents: ours is 379 bytes, the original is 373",
+  "best": true
+ }
+]
