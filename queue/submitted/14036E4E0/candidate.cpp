@@ -2,8 +2,8 @@
 
 struct D2SeedStrc
 {
-    unsigned int nLowSeed;      // 0x00
-    unsigned int nHighSeed;     // 0x04
+    unsigned int nLowSeed;  // 0x00
+    unsigned int nHighSeed; // 0x04
 };
 inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 {
@@ -12,7 +12,7 @@ inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
     pSeed->nHighSeed = static_cast<unsigned int>(nSeed >> 32);
     return static_cast<unsigned int>(nSeed);
 }
-inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
+inline int SEED_RollLimitedRandomNumber(D2SeedStrc* const& pSeed, int nMax)
 {
     if (nMax <= 0)
         return 0;
@@ -24,40 +24,40 @@ inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
 struct Game
 {
     char pad0000[0x21D0];
-    D2SeedStrc* pSeed;                      // 0x21D0
+    D2SeedStrc* pSeed; // 0x21D0
 };
 struct Level_14036E4E0
 {
     char pad000[0x1F8];
-    int nLevelId;                           // 0x1F8
+    int nLevelId; // 0x1F8
 };
 struct RoomEx_14036E4E0
 {
     char pad00[0x90];
-    Level_14036E4E0* pLevel;                // 0x90
+    Level_14036E4E0* pLevel; // 0x90
 };
 struct Room_14036E4E0
 {
     char pad00[0x18];
-    RoomEx_14036E4E0* pRoomEx;              // 0x18
+    RoomEx_14036E4E0* pRoomEx; // 0x18
 };
 struct UnitData_14036E4E0
 {
     char pad00[8];
-    unsigned char nState;                   // 0x08
+    unsigned char nState; // 0x08
 };
 struct Unit
 {
-    int type;                               // 0x00
+    int type; // 0x00
     char aUnk04[0x10 - 0x04];
-    UnitData_14036E4E0* pUnitData;          // 0x10
+    UnitData_14036E4E0* pUnitData; // 0x10
     char aUnk18[0xC8 - 0x18];
-    bool bInit;                             // 0xC8
+    bool bInit; // 0xC8
     char aUnkC9[0x124 - 0xC9];
-    unsigned int flags;                     // 0x124
+    unsigned int flags; // 0x124
 };
-Unit* sub_000000014036E280(Game* pGame, Room_14036E4E0* pRoom, int nClassId, int nX, int nY, int nFlags);   // 0x000000014036E280
-void UNITS_ChangeAnimMode(Unit*, int);   // 0x000000014027F320
+Unit* sub_000000014036E280(Game* pGame, Room_14036E4E0* pRoom, int nClassId, int nX, int nY, int nFlags); // 0x000000014036E280
+void UNITS_ChangeAnimMode(Unit*, int);                                                                    // 0x000000014027F320
 
 // Spawns an object in a room (in level 25 always class 0x173). In levels 62-64 only half of them start ready; a
 // level-25 one must be an object and gets state 3. Every spawned unit is flagged 0x80 and set to mode 0.
