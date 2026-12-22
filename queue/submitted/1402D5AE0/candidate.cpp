@@ -10,7 +10,8 @@ struct IAllocator_415AEB00;struct AllocatorVTable{void*slots[4];void(*Free)(IAll
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 void DATATBLS_CompileTxt(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,Callback*); // 0x00000001402492B0
 // iblis: differs current concrete schema/callback views, all seven actual slots retained.
-void sub_000000014024C480(D2VectorStrc*,D2VectorStrc*); // 0x000000014024C480
+// noalias (non-original): the link had the bodies of the callees marked so and knew what they leave alone.
+__declspec(noalias) void sub_000000014024C480(D2VectorStrc*,D2VectorStrc*); // 0x000000014024C480
 // iblis: differs the proved 36-byte token specialization uses the common 24-byte vector prefix.
 struct Array{Record*data;Size size;Size capacity:63;Size notOwned:1;};
 void sub_00000001402D6220(Array*,Size); // 0x00000001402D6220
@@ -29,20 +30,20 @@ __forceinline Rows Load(unsigned char version,const char*name,const char*file,D2
 }
 extern "C" void* memcpy(void*,const void*,Size);
 // Actual current token rows are 36 bytes; classic D2TokRecord's direction tail belongs only to MonMode.
-struct Tables{char omitted[6736];Array merged;Record*type;Record*mode;};
-struct Slot{Tables*table;void*other;};
-extern Slot g_aDataTables[]; // 0x0000000141E14C40
-// 0x00000001402D5DB0
-void sub_00000001402D5DB0(unsigned char version){
+struct Tables{char omitted[6656];Array merged;Record*type;Record*mode;};
+struct D2DataTablesSlotStrc{Tables*table;void*other;};
+extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
+// 0x00000001402D5AE0
+void sub_00000001402D5AE0(unsigned char version){
  D2_ASSERT(static_cast<unsigned char>(version-1)<=2);
  auto table=g_aDataTables[version].table;
  D2BinFieldStrc fields[]={{"name",1,31,0,nullptr},{"token",9,0,32,nullptr},{"end",0,0,0,nullptr}};
- auto type=Load(version,"objects","objecttokens",fields);
- auto mode=Load(version,"ObjMode","ObjMode",fields);
- auto modeCount=mode.nSize;auto typeCount=type.nSize;
- sub_00000001402D6220(&table->merged,typeCount+modeCount);
+ auto type=Load(version,"PlrType","PlrType",fields);
+ auto mode=Load(version,"PlrMode","PlrMode",fields);
+ auto typeCount=type.nSize;
+ sub_00000001402D6220(&table->merged,typeCount+mode.nSize);
  auto out=table->merged.data;auto typeData=type.pData;table->type=out;
  memcpy(out,typeData,typeCount*sizeof(Record));
  out+=typeCount;auto modeData=mode.pData;table->mode=out;
- memcpy(out,modeData,modeCount*sizeof(Record));
+ memcpy(out,modeData,mode.nSize*sizeof(Record));
 }

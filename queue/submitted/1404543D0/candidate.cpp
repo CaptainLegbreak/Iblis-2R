@@ -62,7 +62,7 @@ struct D2SkillsTxt
 {
     char unk0x00[0x190];
     int dwCalc190;                          // 0x190
-    int dwCalc194;                          // 0x194
+    int dwCalc2;                          // 0x194
 };
 
 struct D2DataTablesStrc
@@ -106,10 +106,13 @@ struct D2MissileStrc
     char unk0x78[0x20];
 };
 D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pMissileParams);   // 0x0000000140407790
-const D2SkillsTxt* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
-int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
+struct Record_1401B7560;
+struct Object_1402019A0;
+Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
+int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
 int sub_00000001404495E0(D2UnitStrc* pUnit, int nSkillId);   // 0x00000001404495E0
-int sub_00000001403B4750(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);   // 0x00000001403B4750
+// noalias (non-original): the link had the bodies of the callees marked so and knew what they leave alone.
+__declspec(noalias) int sub_00000001403B4750(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);   // 0x00000001403B4750
 
 inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
 {
@@ -159,7 +162,7 @@ inline void MISSILE_SetWaveArgs(D2UnitStrc* pMissile, const D2MissileWaveArgs& t
 int sub_00000001404543D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
     UNITS_SetUnitFlag40(pUnit);
-    const D2SkillsTxt* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
+    const D2SkillsTxt* pSkillsTxt = reinterpret_cast<const D2SkillsTxt*>(sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId));
     if (!pSkillsTxt)
         return 0;
     const int nMissileId = sub_00000001404495E0(pUnit, nSkillId);
@@ -169,8 +172,8 @@ int sub_00000001404543D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     int nTargetY;
     if (!sub_00000001403B4750(pGame, pUnit, &nTargetX, &nTargetY))
         return 1;
-    const int nCount = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc190, nSkillId, nSkillLevel);
-    const int nSplit = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc194, nSkillId, nSkillLevel);
+    const int nCount = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pSkillsTxt->dwCalc190, nSkillId, nSkillLevel);
+    const int nSplit = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pSkillsTxt->dwCalc2, nSkillId, nSkillLevel);
     const int nX = UNITS_GetXPosition(pUnit);
     const int nY = UNITS_GetYPosition(pUnit);
     D2MissileStrc tParams = {};

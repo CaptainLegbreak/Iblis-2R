@@ -19,7 +19,8 @@ Room_140076480*sub_0000000140076480(Unit_140076480*); // 0x140076480
 // Canonical opaque API retained, actual Unit result prefix independently verified1B7730.
 D2ActiveRoomStrc*UNITS_GetRoom(Unit*); // 0x14027EBF0
 // iblis: differs same actual Unit identity.
-int sub_00000001401B7730(Unit*,int*,int*); // 0x1401B7730
+// noalias (non-original): the link had the bodies of the callees marked so and knew what they leave alone.
+__declspec(noalias) int sub_00000001401B7730(Unit*,int*,int*); // 0x1401B7730
 // iblis: differs same actual Unit identity.
 void sub_00000001401BC660(Unit*); // 0x1401BC660
 // Source-known AttachMoveSkillEndList, keptopaque.
@@ -29,12 +30,13 @@ void COLLISION_SetMaskWithPattern(D2ActiveRoomStrc*,int,int,int,unsigned); // 0x
 // iblis: differs same actual Room identity and allfive pattern-mask inputs.
 __forceinline Unit*Target(Unit*u){return reinterpret_cast<Unit*>(sub_0000000140076480(reinterpret_cast<Unit_140076480*>(u)));}
 __forceinline unsigned char Version(Unit*u){if(!u)return 0;return u->version;}
-__forceinline Skill*Used(Unit*u){D2_ASSERT(u);auto list=u->skills;if(!list)return nullptr;return list->used;}
+__forceinline Skill*Used(Unit*u){D2_ASSERT(u);if(!u->skills)return nullptr;return u->skills->used;}
 __forceinline Skill*Highest(Unit*u,int id){D2_ASSERT(u);if(!u->skills)return nullptr;auto s=u->skills->first;Skill*best=nullptr;for(;s;s=s->next){if(s->record->id==id&&!s->exclude){if(!best)best=s;else if(s->owner==-1)best=s;else if(best->owner!=-1){if(s->level>best->level)best=s;}}}return best;}
 // Source-known CanLeapTo, no helperbody reconstruction.
 int sub_00000001402838E0(Unit*,Unit*); // 0x1402838E0
 // Source-known actual melee-range acquisition wrapper, keptopaque.
-int sub_0000000140283680(Unit*,Unit*,int,int); // 0x140283680
+int sub_0000000140283680(Unit*,Unit*,int,int*); // 0x140283680
+// iblis: differs the same units under the type this unit uses
 // Source-known actual melee-range comparison core, allfour modernslots.
 int sub_00000001401D1C10(Unit*,Unit*); // 0x1401D1C10
 // iblis: differs same actual two Unit prefix identities, canonical targetevent API staysopaque.
@@ -43,6 +45,7 @@ struct Room_1402AB0A0;
 // Fullprimary PathMisc707 RayTrace role +knownKnockbackServer seven-slot proof, helperopaque.
 
 void sub_000000014026CD40(Path*,int); // 0x14026CD40
+// iblis: differs only by the __restrict of the definition, which a caller has no use for
 bool sub_00000001401BCEF0(Unit*,Path*); // 0x1401BCEF0
 // iblis: differs ordinary ClientCalculatePath returns actual AL truth value; both source-known inputs preserved.
 void sub_00000001401BCBA0(Unit*,int); // 0x1401BCBA0
@@ -56,4 +59,4 @@ __forceinline Path*Dynamic(Unit*u){D2_ASSERT(u->type!=5);return u->path;}
 __forceinline void Velocity(Path*p,int v){auto owner=p->owner;if(owner){auto list=owner->skills;if(list){auto skill=list->used;if(skill&&(skill->flags&0x1000))return;}}if(v!=p->velocity)p->mode=15;p->velocity=v;p->velocity2=v;}
 // Complete primary SkillBar.cpp783; inferred modern local target clearing and post-path notification retained.
 // 0x1401D25F0
-int sub_00000001401D25F0(Unit*u,int id,int unusedLevel){int type=Type(u);if(type!=0&&type!=1)return 0;auto skill=Highest(u,id);auto path=Dynamic(u);if(!skill||!path)return 0;if(u==sub_0000000140073B10(g_PlayerIndex)){if(skill->record->id==id&&(skill->flags&1))return 0;}int x,y;if(!sub_00000001401B7730(u,&x,&y))return 0;auto target=Target(u);int range=sub_00000001402838E0(u,target);if(target&&sub_0000000140283680(u,target,range,0))return sub_00000001401D1C10(u,target);bool player=Type(u)==0;if(target&&player){path->targetX=(unsigned short)x;path->targetY=(unsigned short)y;path->target=nullptr;}unsigned restore=player?0x1C09:0x3C01;unsigned mask=player?0x80:0x100;path->collisionMask=0xC01;sub_000000014026CD40(path,7);if(!sub_00000001401BCEF0(u,path)){path->collisionMask=restore;return 0;}if(player){auto row=sub_0000000140078690(u->version,u->cls);if(row)Velocity(path,row->walk<<8);}else Velocity(path,sub_000000014006CAE0(u->version,u->cls)->velocity<<8);path->collisionMask=0x401;int n=path->count;if(!n){path->collisionMask=restore;return 0;}int finalX=path->points[n-1].x;int finalY=path->points[n-1].y;int pattern=sub_000000014026CF30(u);auto room=UNITS_GetRoom(u);COLLISION_SetMaskWithPattern(room,finalX,finalY,pattern,mask);skill->flags=1;skill->param1=finalX;skill->param2=finalY;sub_00000001401BCBA0(u,0);sub_00000001401BC660(u);return 1;}
+int sub_00000001401D25F0(Unit*u,int id,int unusedLevel){int type=Type(u);if(type!=0&&(Type(u))!=1)return 0;auto skill=Highest(u,id);auto path=Dynamic(u);if(!skill||!path)return 0;if(u==sub_0000000140073B10(g_PlayerIndex)){if(skill->record->id==id&&(skill->flags&1))return 0;}int x,y;if(!sub_00000001401B7730(u,&x,&y))return 0;auto target=Target(u);int range=sub_00000001402838E0(u,target);if(target&&sub_0000000140283680(u,target,range,nullptr))return sub_00000001401D1C10(u,target);bool player=Type(u)==0;if(target&&player){path->targetX=(unsigned short)x;path->targetY=(unsigned short)y;path->target=nullptr;}unsigned restore=player?0x1C09:0x3C01;unsigned mask=player?0x80:0x100;path->collisionMask=0xC01;sub_000000014026CD40(path,7);if(!sub_00000001401BCEF0(u,path)){path->collisionMask=restore;return 0;}unsigned char version=u->version;if(player){auto row=sub_0000000140078690(version,u->cls);if(row)Velocity(path,row->walk<<8);}else Velocity(path,sub_000000014006CAE0(version,u->cls)->velocity<<8);path->collisionMask=0x401;int n=path->count;if(!n){path->collisionMask=restore;return 0;}int finalX=path->points[n-1].x;int finalY=path->points[n-1].y;int pattern=sub_000000014026CF30(u);auto room=UNITS_GetRoom(u);COLLISION_SetMaskWithPattern(room,finalX,finalY,pattern,mask);skill->flags=1;skill->param1=finalX;skill->param2=finalY;sub_00000001401BCBA0(u,0);sub_00000001401BC660(u);return 1;}
