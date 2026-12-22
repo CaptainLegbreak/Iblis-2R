@@ -1,13 +1,14 @@
 #include "D2Assert.h"
 
 struct sub_00000001402C1540_Entry { char* pData; void* pExtra; };
-extern sub_00000001402C1540_Entry g_0000000141E14C40[];   // 0x0000000141E14C40
+extern sub_00000001402C1540_Entry g_aDataTables[];   // 0x0000000141E14C40
+// iblis: differs this unit's own view of the types; same registers and sizes
 void sub_00000001402C13B0();   // 0x00000001402C13B0
-void sub_00000001402C0CA0(unsigned char nType, void* pA, void* pB, void* pC, void* pUnused5, void* pUnused6, void* pUnused7, void (*pfnCallback)(), void* pTable);   // 0x00000001402C0CA0
+void sub_00000001402C0CA0(unsigned char nType, void* pA, void* pB, void* pC, int nUnused5, int nUnused6, int nUnused7, void (*pfnCallback)(), void* pTable);   // 0x00000001402C0CA0
 
 // 0x00000001402C1540
 void sub_00000001402C1540(unsigned char nType, void* pA, void* pB, void* pC)
 {
     D2_ASSERT(nType >= 1 && nType <= 3);
-    sub_00000001402C0CA0(nType, pA, pB, pC, 0, 0, 0, sub_00000001402C13B0, g_0000000141E14C40[nType].pData + 0x150);
+    sub_00000001402C0CA0(nType, pA, pB, pC, 1, 2, 3, sub_00000001402C13B0, g_aDataTables[nType].pData + 0x150);
 }
