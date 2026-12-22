@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:16:36Z",
+  "released": "2026-12-22 19:30:03Z",
+  "reason": "57 bytes, logic complete: grid info copied by a user copy ctor (implicit copy adds /GS); the original loads both halves before storing (an SSE-intrinsic copy does that but permutes r12/r13/r15); nX check uses eax/r13 in the original. ITEMS_GetDimensions inline with pointers gives the right uninitialised reads.",
+  "compiles": 37,
+  "distance": 1006,
+  "last_problem": "sub_0000000140286870: ours is 578 bytes, the original is 571",
+  "best": true
+ }
+]
