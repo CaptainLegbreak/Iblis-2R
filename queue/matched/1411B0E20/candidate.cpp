@@ -1,83 +1,37 @@
-#include "D2R/Allocator.h"
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// bgs::protocol::leaderboard::v1::client::GetRanksByPositionRequest::~GetRanksByPositionRequest, as protoc wrote it in leaderboard_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v1/leaderboard_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
-struct ProtoString_1413B9650
-{
-    char* pData;   // 0x00
-    long long nSize;   // 0x08
-    long long nCapacity;   // 0x10
+namespace bgs {
+namespace protocol {
+namespace leaderboard {
+namespace v1 {
+namespace client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GetRanksByPositionRequest* GetRanksByPositionRequest_default_instance_;   // 0x0000000141E0FAA0
+}  // namespace client
+}  // namespace v1
+}  // namespace leaderboard
+}  // namespace protocol
+}  // namespace bgs
 
-    ~ProtoString_1413B9650()
-    {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        GetAllocator()->Free(pMemory);
-    }
-};
-
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417CFDB8[];   // 0x00000001417CFDB8
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-
-// The base message: its destructor leaves the base vtable.
-struct Base_1411B0E20
-{
-    const void* pVtbl;   // 0x00
-    char aMetadata[0x10];   // 0x08
-
-    ~Base_1411B0E20()
-    {
-        sub_0000000140A7CCF0((void*)aMetadata);
-        pVtbl = g_000000014176C5F0;
-    }
-};
-
-// A generated message.
-struct Message_1411B0E20 : Base_1411B0E20
-{
-    ProtoString_1413B9650* p18;   // 0x18
-    void* p20;   // 0x20
-
-    ~Message_1411B0E20()
-    {
-        // non-original: the class's vtable store, written once per branch so it stays after the first string check
-        if (p18 != g_0000000141DEAF58)
-        {
-            pVtbl = g_00000001417CFDB8;
-            delete p18;
-        }
-        else
-            pVtbl = g_00000001417CFDB8;
-        ::operator delete(p20, (unsigned long long)8);
-    }
-};
-
-// The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
-// 0x00000001411B0E20
-Message_1411B0E20* sub_00000001411B0E20(Message_1411B0E20* pMessage, unsigned int nFlags)
-{
-    pMessage->~Message_1411B0E20();
-    if (nFlags & 1)
-    {
-        GetAllocator()->Free(pMessage);
-    }
-    return pMessage;
+IBLIS_SHDTOR void bgs::protocol::leaderboard::v1::client::GetRanksByPositionRequest::SharedDtor() {
+  if (leaderboard_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete leaderboard_id_;
+  }
+  if (this != GetRanksByPositionRequest_default_instance_) {
+  }
 }
+
+IBLIS_DTOR bgs::protocol::leaderboard::v1::client::GetRanksByPositionRequest::~GetRanksByPositionRequest() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.leaderboard.v1.client.GetRanksByPositionRequest)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::leaderboard::v1::client::GetRanksByPositionRequest::GetRanksByPositionRequest() {}
+
+// 0x00000001411B0E20 thunk vdtor:bgs::protocol::leaderboard::v1::client::GetRanksByPositionRequest

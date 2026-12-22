@@ -1,49 +1,38 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+// Blizzard::Telemetry::Fenway::Client::UserReportV4::~UserReportV4, as protoc wrote it in user_report_V4.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "user_report_V4.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::UserReportV4::SharedDtor() {
+  if (category_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete category_;
+  }
+  if (description_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete description_;
+  }
+  if (this != default_instance_) {
+    delete user_data_;
+    delete character_details_;
+    delete game_context_;
+    delete skill_state_;
+    delete cpu_details_;
+    delete gpu_details_;
+    delete memory_details_;
+    delete accessibility_settings_;
+    delete audio_settings_;
+    delete automap_settings_;
+    delete gameplay_settings_;
+    delete graphics_settings_;
+    delete ui_settings_;
+  }
 }
 
-extern void* g_00000001417A5CD0[];   // 0x00000001417A5CD0
-void sub_0000000140D76070(void* p0);   // 0x0000000140D76070
-void sub_0000000140724520(void* p0);   // 0x0000000140724520
-void sub_0000000140A7CCF0(void* p0);   // 0x0000000140A7CCF0
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-
-// Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
-// asked to.
-// 0x0000000140D75FF0
-void* sub_0000000140D75FF0(void* pObject, unsigned int nFlags)
-{
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001417A5CD0;
-    sub_0000000140D76070(pObject);
-    sub_0000000140724520(reinterpret_cast<char*>(pObject) + 0x48);
-    sub_0000000140A7CCF0(reinterpret_cast<char*>(pObject) + 0x8);
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_000000014176C5F0;
-    if (nFlags & 1)
-    {
-        GetAllocator()->Free(pObject);
-    }
-    return pObject;
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::UserReportV4::~UserReportV4() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.UserReportV4)
+  SharedDtor();
 }
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Blizzard::Telemetry::Fenway::Client::UserReportV4::UserReportV4() {}
+
+// 0x0000000140D75FF0 thunk vdtor:Blizzard::Telemetry::Fenway::Client::UserReportV4

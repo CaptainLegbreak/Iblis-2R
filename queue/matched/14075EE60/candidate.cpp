@@ -1,104 +1,38 @@
-#include "D2R/Allocator.h"
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// Blizzard::Telemetry::Fenway::Client::AttackerState::~AttackerState, as protoc wrote it in common_attacker_state.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "common_attacker_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
-struct ProtoString_1413B9650
-{
-    char* pData;   // 0x00
-    long long nSize;   // 0x08
-    long long nCapacity;   // 0x10
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static AttackerState* AttackerState_default_instance_;   // 0x0000000141DDCED8
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-    ~ProtoString_1413B9650()
-    {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        GetAllocator()->Free(pMemory);
-    }
-};
-
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_0000000141752838[];   // 0x0000000141752838
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-struct SubMessage_14075EE60
-{
-    virtual void* Delete(unsigned int nFlags);
-};
-struct Deletable_000000014075D8C0;
-extern Deletable_000000014075D8C0* default_instance_;   // 0x0000000141DDCED8
-struct Array_140724520;
-void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-
-// The base message: its destructor leaves the base vtable.
-struct Base_14075EE60
-{
-    const void* pVtbl;   // 0x00
-    char aMetadata[0x10];   // 0x08
-
-    ~Base_14075EE60()
-    {
-        sub_0000000140A7CCF0((void*)aMetadata);
-        pVtbl = g_000000014176C5F0;
-    }
-};
-
-// A generated message.
-struct Message_14075EE60 : Base_14075EE60
-{
-    ProtoString_1413B9650* p18;   // 0x18
-    char a20[8];   // 0x20
-    char aPad28[0x18];
-    SubMessage_14075EE60* p40;   // 0x40
-    SubMessage_14075EE60* p48;   // 0x48
-    SubMessage_14075EE60* p50;   // 0x50
-
-    ~Message_14075EE60()
-    {
-        // non-original: the class's vtable store, written once per branch so it stays after the first string check
-        if (p18 != g_0000000141DEAF58)
-        {
-            pVtbl = g_0000000141752838;
-            delete p18;
-        }
-        else
-            pVtbl = g_0000000141752838;
-        if ((void*)this != (void*)default_instance_)
-        {
-            if (p40)
-                p40->Delete(1);
-            if (p48)
-                p48->Delete(1);
-            if (p50)
-                p50->Delete(1);
-        }
-        sub_0000000140724520((Array_140724520*)a20);
-    }
-};
-
-// The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
-// 0x000000014075EE60
-Message_14075EE60* sub_000000014075EE60(Message_14075EE60* pMessage, unsigned int nFlags)
-{
-    pMessage->~Message_14075EE60();
-    if (nFlags & 1)
-    {
-        GetAllocator()->Free(pMessage);
-    }
-    return pMessage;
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::AttackerState::SharedDtor() {
+  if (attacker_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete attacker_name_;
+  }
+  if (this != AttackerState_default_instance_) {
+    delete skill_state_;
+    delete inventory_state_;
+    delete unique_bonuses_;
+  }
 }
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::AttackerState::~AttackerState() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.AttackerState)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Blizzard::Telemetry::Fenway::Client::AttackerState::AttackerState() {}
+
+// 0x000000014075EE60 thunk vdtor:Blizzard::Telemetry::Fenway::Client::AttackerState

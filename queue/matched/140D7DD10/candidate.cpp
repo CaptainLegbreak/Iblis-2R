@@ -1,98 +1,34 @@
-#include "D2R/Allocator.h"
-// A submessage reached through its scalar deleting destructor in slot 0.
-struct Owned_140D7DD10
-{
-    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-};
+// Blizzard::Telemetry::Fenway::Client::TradeTransactionCompleted::~TradeTransactionCompleted, as protoc wrote it in item_trade_completed.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "item_trade_completed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const void* const g_00000001417A7340[];   // 0x00000001417A7340
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern void* g_0000000141DEB900;   // 0x0000000141DEB900
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-struct Array_140724520;
-void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static TradeTransactionCompleted* TradeTransactionCompleted_default_instance_;   // 0x0000000141DEB900
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-// A member with an out-of-line destructor.
-struct Member08_140D7DD10
-{
-    unsigned long long nFirst;
-
-    ~Member08_140D7DD10()
-    {
-        sub_0000000140A7CCF0((void*)this);
-    }
-};
-
-// A member with an out-of-line destructor.
-struct Member20_140D7DD10
-{
-    unsigned long long nFirst;
-
-    ~Member20_140D7DD10()
-    {
-        sub_0000000140724520((Array_140724520*)this);
-    }
-};
-
-// A member with an out-of-line destructor.
-struct Member38_140D7DD10
-{
-    unsigned long long nFirst;
-
-    ~Member38_140D7DD10()
-    {
-        sub_0000000140724520((Array_140724520*)this);
-    }
-};
-
-// The base message: its destructor leaves the base vtable.
-struct Base_140D7DD10
-{
-    const void* pVtbl;   // 0x00
-
-    ~Base_140D7DD10()
-    {
-        pVtbl = g_000000014176C5F0;
-    }
-};
-
-// A generated message with 2 owned submessage(s).
-struct Message_140D7DD10 : Base_140D7DD10
-{
-    Member08_140D7DD10 tMember08;   // 0x8
-    char aPad10[0x8];
-    Owned_140D7DD10* pOwned18;   // 0x18
-    Member20_140D7DD10 tMember20;   // 0x20
-    char aPad28[0x10];
-    Member38_140D7DD10 tMember38;   // 0x38
-    char aPad40[0x20];
-    Owned_140D7DD10* pOwned60;   // 0x60
-
-    // Deletes the submessages unless this is the default instance; the members and the base follow.
-    ~Message_140D7DD10()
-    {
-        // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if ((void*)this != (void*)g_0000000141DEB900)
-        {
-            pVtbl = g_00000001417A7340;
-            if (pOwned18)
-                pOwned18->DeletingDestructor(1);
-            if (pOwned60)
-                pOwned60->DeletingDestructor(1);
-        }
-        else
-            pVtbl = g_00000001417A7340;
-    }
-};
-
-// The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
-// 0x0000000140D7DD10
-Message_140D7DD10* sub_0000000140D7DD10(Message_140D7DD10* pMessage, unsigned int nFlags)
-{
-    pMessage->~Message_140D7DD10();
-    if (nFlags & 1)
-    {
-        GetAllocator()->Free(pMessage);
-    }
-    return pMessage;
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::TradeTransactionCompleted::SharedDtor() {
+  if (this != TradeTransactionCompleted_default_instance_) {
+    delete user_data_;
+    delete game_context_;
+  }
 }
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::TradeTransactionCompleted::~TradeTransactionCompleted() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.TradeTransactionCompleted)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Blizzard::Telemetry::Fenway::Client::TradeTransactionCompleted::TradeTransactionCompleted() {}
+
+// 0x0000000140D7DD10 thunk vdtor:Blizzard::Telemetry::Fenway::Client::TradeTransactionCompleted

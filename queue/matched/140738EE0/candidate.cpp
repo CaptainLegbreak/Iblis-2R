@@ -1,70 +1,33 @@
+// Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated::~KeybindingsUpdated, as protoc wrote it in client_keybindings_updated.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "client_keybindings_updated.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static KeybindingsUpdated* KeybindingsUpdated_default_instance_;   // 0x0000000141DDCDE0
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-// The inlined global allocator getter: installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated::SharedDtor() {
+  if (this != KeybindingsUpdated_default_instance_) {
+    delete user_data_;
+  }
 }
-struct Owned;
-struct Object
-{
-    const void* pVtbl;
-    char aMembers[0x10];
-    struct Owned* pOwned;   // 0x18
-    char aField20[0x10];    // 0x20
-};
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-void sub_0000000140724520(void* pField);   // 0x0000000140724520
 
-// Scalar deleting destructor (compiler-made in the original): destroys the members, then frees the object when bit 0
-// of the flags is set.
-struct Owned
-{
-    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
-};
-extern const char g_000000014174DB80[];   // 0x000000014174DB80
-extern Object* g_0000000141DDCDE0;   // 0x0000000141DDCDE0
-// iblis: differs the default instance of this message, compared with the object being destroyed
-
-// Scalar deleting destructor of a generated message: deletes the owned submessage unless this is the default instance, destroys the
-// members, then frees the object when bit 0 of the flags is set.
-// 0x0000000140738EE0
-Object* sub_0000000140738EE0(Object* pObject, unsigned int nFlags)
-{
-    // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pObject != g_0000000141DDCDE0)
-    {
-        pObject->pVtbl = g_000000014174DB80;
-        if (pObject->pOwned)
-            pObject->pOwned->DeletingDestructor(1);
-    }
-    else
-        pObject->pVtbl = g_000000014174DB80;
-    sub_0000000140724520(pObject->aField20);
-    sub_0000000140A7CCF0(&pObject->aMembers[0x0]);
-    pObject->pVtbl = g_000000014176C5F0;
-    if (nFlags & 1)
-        GetAllocator()->Free(pObject);
-    return pObject;
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated::~KeybindingsUpdated() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated)
+  SharedDtor();
 }
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated::KeybindingsUpdated() {}
+
+// 0x0000000140738EE0 thunk vdtor:Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated
