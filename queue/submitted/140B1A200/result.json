@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1A200",
+ "target": "sub_0000000140B1A200",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, MapResult_140B74B50, Handle_140B1A200::Handle_140B1A200, Handle_140B1A200::Handle_140B1A200, Handle_140B1A200::Release, ?0??sub_0000000140B1A200::dtor$0"
+ ],
+ "functions_verified": [
+  "0x0000000140B1A200",
+  "0x0000000140B74BB0",
+  "0x0000000140B74FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "CreateIoCompletionPort": "0x00000001415DC3F0"
+ },
+ "source_sha256": "31af3b824a9585398dc93f38befe1a184ef4fe66d1dfca3775c3c9fb9470e413",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:25:40",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 3,
+ "history": []
+}
