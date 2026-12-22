@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 07:02:41Z",
+  "reason": "Looks like protobuf library code: GetDescriptor (vtable 0x88), GetMetadata (vtable 0x90, returned by value), then a walk over the descriptor's fields (count +0x2c, 0x88-byte FieldDescriptors, label 3 = repeated) calling open 0x14139D720 and 0x14139DCC0. A candidate for lane 2's third-party mark."
+ }
+]
