@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141124440",
+ "target": "Client_141124440::Start",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Slot_14008F8C0::Get, AllocPayload_14008F8C0, Payload_1413832F0::Storage::Storage, Payload_1413832F0::Storage::~Storage, Payload_1413832F0::Storage::Release, Payload_1413832F0::~Payload_1413832F0, Payload_1413832F0::Get, Payload_1413832F0::Clear, CallableBase_141124440::CallableBase_141124440, Metadata_141124440::Metadata_141124440, Metadata_141124440::~Metadata_141124440, Message_141124440::Message_141124440, Message_141124440::Message_141124440, Message_141124440::~Message_141124440, Placeholder_141124440::Placeholder_141124440, Bound3_141124440::Bound3_141124440, Bound3_141124440::Bound3_141124440, Bound3_141124440::~Bound3_141124440, Bound0_141124440::Bound0_141124440, Bound0_141124440::Bound0_141124440, Bound0_141124440::~Bound0_141124440, Binder_141124440::Binder_141124440, Binder_141124440::Binder_141124440, Binder_141124440::~Binder_141124440, Message_0000000141175800::CopyFrom, ?0UBinder_141124440, ?0P6AXPEAXPEBH0"
+ ],
+ "functions_verified": [
+  "0x0000000141124440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8f8b8081ce8ed9c768b8594d378407f3aae91402f799ecf59f2b3c602e18e747",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:11:30",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:37:12"
+}

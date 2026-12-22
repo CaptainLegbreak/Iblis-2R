@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D5D3F0",
+ "target": "sub_0000000140D5D3F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??B?$Atomic@J@@QEBAJXZ, EntryRef_140D5D3F0::IsEmpty, EntryRef_140D5D3F0::GetSource"
+ ],
+ "functions_verified": [
+  "0x0000000140D5D3F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9fbbaedcf6b42c2042a5e87729c7ffb6093e1a20c7fa3b85bead9c8db8a34c62",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:09:34",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l1m2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 19:48:45",
+   "released": "2026-12-13 19:53:27",
+   "reason": "ORs to +0xA4/+0xA8 hoisted above the three float stores (orig stores z,x,y then ORs), and orig parks rdx/rcx in r9/r10 with the bool in dl; tried aggregate Vec3, volatile masks, getter, source order",
+   "compiles": 12,
+   "distance": null,
+   "last_problem": "sub_0000000140D5D3F0: ours ends after 109 bytes, but the original continues (next byte 32)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:37:12"
+}

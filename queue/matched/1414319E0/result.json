@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414319E0",
+ "target": "Message_1414319E0::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::data, String_140035890::size, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteUInt32NoTag, google::protobuf::internal::WireFormatLite::WriteUInt32, google::protobuf::internal::WireFormatLite::WriteMessage, google::protobuf::internal::RepeatedPtrFieldBase::size, Message_1414319E0::has_field1, Message_1414319E0::field1, Message_1414319E0::has_field2, Message_1414319E0::field2, Message_1414319E0::has_field3, Message_1414319E0::field3, Message_1414319E0::field4_size, Message_1414319E0::field4, Message_1414319E0::unknown_fields, google::protobuf::VMessageLite::?$RepeatedPtrField::size, google::protobuf::VMessageLite::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001414319E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "837d12e4670d6678dc8f99a12caf461b94171a630d0c0922d6aed80df611f961",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:22:50",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:25:29Z",
+   "released": "2026-12-22 01:26:06Z",
+   "reason": "protobuf draft from tools/pbserialize.py, all modes: ValueError: 0x1414319E0 is not slot 9 of a message vtable",
+   "compiles": 2,
+   "distance": 1221,
+   "last_problem": "sub_00000001414319E0: ours is 3 bytes, the original is 224",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:37:12"
+}

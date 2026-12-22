@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F32A40",
+ "target": "Vec2_140F32A40::MulAdd",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec2_140F32A40::Vec2_140F32A40, Pass"
+ ],
+ "functions_verified": [
+  "0x0000000140F32A40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "65dcb7289c0fbda25ecc5db40795fb30c323c183ee1e7b14cde98c152bb0ec96",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:13:26",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:24:33",
+   "released": "2026-12-12 07:27:22",
+   "reason": "two float stores packed with unpcklps+movsd in the original; our compile stores them separately; candidate and NOTES kept",
+   "compiles": 6,
+   "distance": 19,
+   "last_problem": "Vec2_140F32A40::MulAdd: 19 byte(s) differ, first at +0x9: ours 41 0f 10 48 04 f3 0f 59 / original 0f 59 01 f3 41 0f 10 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:37:12"
+}
