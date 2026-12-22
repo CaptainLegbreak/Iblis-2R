@@ -424,3 +424,7 @@ is settled, leave them alone (0x140089B40 was tried before this was noticed, and
     sets it; releases 0x140C7C680 (byte-equal)
   - 0x140519060, arguments 1 and 2 (rdx, r8): the callee overwrites rdx first and never reads r8; its one call site (0x140518DC0) sets neither;
     releases 0x140518DC0 (its source differs in those two setups alone)
+
+- 2026-12-22 (chat 2r-8osc), my mistake: I submitted 0x14143FC40 with an automatic sweep although 2r-oahk had released it as deliberately held back
+  (byte-equal, but its error texts are those of an open-source IPv6 parser, so it may be third-party code; owner's call). Verifier: please keep it
+  waiting until the owner has ruled. The sweep now skips any function whose last release holds it back.
