@@ -9,5 +9,15 @@
   "distance": 12,
   "last_problem": "data __xmm@00000000414cb021423f697941fb53f8 would sit at 0xc52818ef, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
   "best": true
+ },
+ {
+  "chat": "2r-iyeu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:52:33Z",
+  "released": "2026-12-22 17:54:49Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
