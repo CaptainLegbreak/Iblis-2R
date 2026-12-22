@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141114250",
+ "target": "sub_0000000141114250",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141114250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "774519a80d6a390090bcaedd934fb5a61bff4ef62cca7ee2ef2ce2953dacd07b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:15:44",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:00:59",
+   "released": "2026-12-13 07:05:15",
+   "reason": "tagged-pointer target: block layout differs (original returns early between the and/jne and the inline-object path); byte test matched, 93 vs 91 bytes",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_0000000141114250: ours is 93 bytes, the original is 91",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410F7D50",
+ "target": "sub_00000001410F7D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyBound_1410F7D50"
+ ],
+ "functions_verified": [
+  "0x00000001410F7D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cf9886e28b6631b9948d2acea72932c7472d97dea3fcf25502ed8f07d8651fa8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:15:45",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 03:43:20",
+   "released": "2026-12-14 03:49:36",
+   "reason": "register/scheduling: this in rsi with an unused rdi push; locale stores before add rcx",
+   "compiles": 15,
+   "distance": 1011,
+   "last_problem": "sub_00000001410F7D50: ours is 111 bytes, the original is 122",
+   "best": true
+  },
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 03:52:20",
+   "released": "2026-12-14 03:54:09",
+   "reason": "one swapped store: 'enUS' immediate scheduled after the +0x20 zero; everything else equal",
+   "compiles": 35,
+   "distance": 9,
+   "last_problem": "sub_00000001410F7D50: 9 byte(s) differ, first at +0x42: ours 89 41 20 c7 41 30 53 55 / original c7 41 30 53 55 6e 65 89",
+   "best": true
+  }
+ ]
+}
