@@ -1941,6 +1941,41 @@ All but 0x14119BDC0 are submitted. The rules that decided them, most useful firs
 - **A real virtual class against a marked `g_` vtable global**: the vptr stores are scheduled differently. If only that store
   is out of place, write the class with its virtual functions (0x140C408A0).
 
+### Registering a tracked class (0x1407E9520 and about 25 more; 2r-m15k, 2026-12-22)
+
+One source shape gave 27 functions, all callers of 0x1407EFBA0. Start from `queue/submitted/1407E9520/candidate.cpp` (its object has an
+out-of-line constructor), 0x140F629E0 (constructor inlined) or 0x140F65C90 (tracker registration inlined too). What decided each part:
+
+- **The name lookup**: leave the chain walk with `break` and return the node after the loop. With `return pNode` inside the loop the compiler
+  knows the node isn't null and drops the image's second `test rbx,rbx`. `return p ? &p->tInfo : nullptr` gives a cmov the image doesn't have;
+  test the node and the address in one `if` instead.
+- **`mov rbx,[rbx+8]` and `add rbx,30h` where ours uses rcx and rax**: the walk holds its node in a one-member iterator struct.
+- **Two objects in one stack slot**: put the second one in a block of its own.
+- **Stores in the order header, xmm pair, vtable**: the two reference counts are volatile (they are atomics), the vtable is set last.
+  When the vtable store sits between members, the fields after it belong to the derived class: set the vtable at the end of a base struct's
+  constructor and clear the rest in the derived one. An `{pointer, int, int}` array member keeps its two qword stores apart from its neighbours'.
+- **Everything one home slot further (`[rsp+0F8h]` for `[rsp+0F0h]`)**: a release written with `std::atomic<int>` (`p->nRefs-- == 1`) leaves a
+  dead temporary that takes the first slot. With `_InterlockedExchangeAdd` it isn't there (0x140F62C80).
+- **An `int` argument that gets the wrong register across an inlined constructor**: pass it in a one-member struct whose default constructor
+  sets it (`struct Index { int n; Index() : n(g_None) {} };`), by value (0x140FA28C0).
+- **Locals that start at the third home slot with nothing in the first two**: the function has two parameters it never reads (0x141040B60).
+
+### An inlined FNV-1a hash that keeps its seed in eax (0x14097E8E0, 0x14097EB00)
+
+`mov ecx,eax; mov eax,811C9DC5h; xor ecx,eax` with the seed loaded again in the empty case: the hash is an object with a constructor, a
+converting constructor and a user-written copy constructor, returned by value from a helper that takes it by const reference
+(`HashText(szName, NameHash()).nHash`). With a plain unsigned int the seed is folded or loaded once.
+
+### A dropped first argument that decides the index register (0x140853760)
+
+0x140539BB0 and 0x140069FB0 walk a bucket's chain, and their first parameter is never read. Pass the bucket index there: the image then has the index
+in rcx (`lea rcx,[rbx-1]; and rcx,rax`). Where the image has it in rdx, pass null.
+
+### Job objects and small stores (0x1408BCDB0)
+
+A job that copies its task: set the flag through the job pointer, move the task into a local, then hand it to the callable, all in a member of the
+smart pointer.
+
 ## A hash map's range handed to a by-value loop (2r-5fe7, 2026-12-22)
 
 - **An iterator kept in memory** (`{node, bucket, end}` built at [rsp+20h], advanced there, copied to [rsp+40h] with
