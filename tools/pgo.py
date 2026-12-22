@@ -768,7 +768,9 @@ def normalise(obj, fsym, bare=False, regs=None, rule=False, thread=False):
 
 def _merge_unwind(o2, fsym, notes, moved):
     """Drop an unwind entry whose code now lies inside another entry of the function with the same unwind info: a
-    static's initialiser had its own entry only because it stood away from the code whose saves it shares."""
+    static's initialiser had its own entry only because it stood away from the code whose saves it shares. "The same" is what
+    the entry restores after following its chain: the profile build may reach the same saves through one link more or
+    fewer (0x1401562B0). Owner-approved, 2026-12-22."""
     def info(sx, off):
         r = [x for x in sx['relocs'] if x[0] == off + 8][0]
         x = o2.symbols[r[1]]
@@ -791,6 +793,35 @@ def _merge_unwind(o2, fsym, notes, moved):
             b[ro:ro + 4] = bytes(4)
         return bytes(b), tuple(sorted(rel))
 
+    def saves(sx, off, depth=0):
+        """The unwind codes of the entry at `off` and of every entry it is chained to, without the prologue offsets: two
+        entries with the same list restore the same registers from the same places, however their chains are cut."""
+        r = [x for x in sx['relocs'] if x[0] == off + 8]
+        if len(r) != 1 or depth > 32:
+            return None
+        x = o2.symbols[r[0][1]]
+        a = x['value'] + struct.unpack_from('<i', sx['data'], off + 8)[0]
+        xs = o2.sections[x['sec'] - 1]
+        d, codes, k = xs['data'], [], 0
+        flags, count = d[a] >> 3, d[a + 2]
+        if flags & 3:
+            return None         # a handler: its entry is not only saves
+        while k < count:
+            op, arg = d[a + 5 + 2 * k] & 15, d[a + 5 + 2 * k] >> 4
+            n = {1: 3 if arg else 2, 4: 2, 5: 3, 8: 2, 9: 3}.get(op, 1)
+            codes.append((op, arg, bytes(d[a + 6 + 2 * k:a + 4 + 2 * (k + n)])))
+            k += n
+        if flags & 4:
+            up = saves(xs, a + 4 + 2 * ((count + 1) & ~1), depth + 1)
+            return None if up is None else codes + up
+        return codes + [('frame', d[a + 3])]
+
+    def same(sx, off, sx2, off2):
+        if info(sx, off) == info(sx2, off2):
+            return True
+        a, b = saves(sx, off), saves(sx2, off2)
+        return a is not None and a == b
+
     ents = []
     for si, sx in enumerate(o2.sections):
         if sx['name'] != '.pdata':
@@ -806,7 +837,7 @@ def _merge_unwind(o2, fsym, notes, moved):
     for b, e, si, off in ents:
         for b2, e2, si2, off2 in ents:
             if (si, off) != (si2, off2) and b in moved and b2 < b < e2 \
-                    and info(o2.sections[si], off) == info(o2.sections[si2], off2):
+                    and same(o2.sections[si], off, o2.sections[si2], off2):
                 sx = o2.sections[si]
                 sx['relocs'] = [r for r in sx['relocs'] if not off <= r[0] < off + 12]
                 notes.append('the initialiser at +%#x shares the unwind entry around it' % (b - fsym['value']))

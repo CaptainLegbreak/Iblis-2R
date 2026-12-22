@@ -11,6 +11,8 @@
 5. With regs, the guard read takes the original's registers; refused when one of them holds something the code still
    reads, when the read between them uses one, and when a register isn't a volatile one.
 6. With rule=True, every loop head is padded as tools/ltcg.py's _pad_bytes says.
+7. The moved initialiser's unwind entry goes when the entry around it restores the same registers through another number of
+   chain links; it stays when the register or its slot differs, when a save is missing, and when an entry has a handler.
 """
 import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -143,7 +145,48 @@ for lead in range(0, 16):
     want = CMP + bytes([0x7E, len(INIT)]) + INIT + b'\x53' * lead + pgo._nops(pad) + b'\xff\xc9\x75\xfc\xc3'
     if code(u, rule=True) != want:
         fails.append('6: a loop head at %d: %s, expected %s' % (at % 16, (code(u, rule=True) or b'').hex(), want.hex()))
+
+
+def merged(inner, outer, handler=False):
+    """Does _merge_unwind drop the entry at +0x20..+0x30, which lies inside the one at +0x10..+0x40? inner, outer: its chain,
+    each link a list of unwind codes (2 bytes op/info, 2 bytes operand), ending at the function's own entry (sub rsp, 20h)."""
+    xdata, xrel, at = bytearray(b'\x01\x04\x01\x00\x04\x32\x00\x00'), [], {}
+    def link(chain):
+        """The offset of the info for chain[0], its parents laid out first."""
+        up = link(chain[1:]) if len(chain) > 1 else 0
+        a = len(xdata)
+        codes = b''.join(bytes([5, op]) + struct.pack('<H', slot) for op, slot in chain[0])
+        xdata.extend(bytes([0x09 if handler else 0x21, 5 if codes else 0, len(codes) // 2, 0]) + codes)
+        p = len(xdata)
+        xdata.extend(struct.pack('<III', 0, 0x10, up))
+        xrel.extend([(p, 0, 'ADDR32NB'), (p + 4, 0, 'ADDR32NB'), (p + 8, 1, 'ADDR32NB')])
+        return a
+    pdata = b''.join(struct.pack('<III', b, e, u) for b, e, u in ((0, 0x10, 0), (0x10, 0x40, link(outer)), (0x20, 0x30, link(inner))))
+    prel = [(o + d, k, 'ADDR32NB') for o in (0, 12, 24) for d, k in ((0, 0), (4, 0), (8, 1))]
+    u = Unit(b'')
+    u.symbols = {0: dict(name='f', idx=0, type=0x20, cls=2, sec=1, value=0), 1: dict(name='$unwind$f', idx=1, type=0, cls=3, sec=3, value=0)}
+    u.sections = [dict(name='.text$mn', data=b'\x90' * 0x40, relocs=[], characteristics=0, flags=0),
+                  dict(name='.pdata', data=pdata, relocs=prel, characteristics=0, flags=0),
+                  dict(name='.xdata', data=bytes(xdata), relocs=xrel, characteristics=0, flags=0)]
+    pgo._merge_unwind(u, u.symbols[0], [], {0x20})
+    left = {r[0] // 12 for r in u.sections[1]['relocs']}
+    return left == {0, 1}
+
+
+RBX, RBX2, RSI = (0x34, 11), (0x34, 12), (0x64, 11)       # mov [rsp+58h], rbx ; mov [rsp+60h], rbx ; mov [rsp+58h], rsi
+for name, inner, outer, kw, want in (
+        ('the same save, one link more', [[], [RBX]], [[RBX]], {}, True),
+        ('the same save, two links more', [[], [], [RBX]], [[RBX]], {}, True),
+        ('the same two saves, cut elsewhere', [[RSI], [RBX]], [[RSI, RBX]], {}, True),
+        ('written the same', [[RBX]], [[RBX]], {}, True),
+        ('another slot', [[], [RBX2]], [[RBX]], {}, False),
+        ('another register', [[], [RSI]], [[RBX]], {}, False),
+        ('a save too few', [[], []], [[RBX]], {}, False),
+        ('a save too many', [[RSI], [RBX]], [[RBX]], {}, False),
+        ('a handler', [[], [RBX]], [[RBX]], dict(handler=True), False)):
+    if merged(inner, outer, **kw) != want:
+        fails.append('7: %s: %s' % (name, 'kept' if want else 'dropped'))
 if fails:
     print('\n'.join('FAIL ' + f for f in fails))
     sys.exit(1)
-print('ok: movs before the branch, the jump behind a guard, the guard read\'s registers and the loop heads')
+print('ok: movs before the branch, the jump behind a guard, the guard read\'s registers, the loop heads and the unwind entries')
