@@ -1,3 +1,6 @@
+// iblis: std:c++17
+#include <new>
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -15,9 +18,16 @@ struct String_140035890
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
     char aBuffer[16];               // 0x18
 };
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-String_140035890* sub_00000001413463A0(void* pAddress, String_140035890* pOut);   // 0x00000001413463A0
-// iblis: differs the address type is not needed here; it is passed straight through
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890*,const char*,unsigned long long); // 0x000000014005CDA0
+struct String_0000000140BC1560{char*pData;unsigned long long nSize,nCapacity;char aBuffer[16];
+String_0000000140BC1560(const char*,...); // 0x0000000140BC1560
+};
+struct Address_13463A0{unsigned int type;unsigned int pad4;const char*name;unsigned long long length;char pad18[0x18];unsigned int ipv4;unsigned short port;};
+// Non-original address formatter tagged representation inferred from distinct four type cases and native network-octet extraction.
+// 0x00000001413463A0
+static __declspec(noinline) String_140035890*sub_00000001413463A0(Address_13463A0*p,String_140035890*out){switch(p->type){case 1:case 4:sub_000000014005CDA0(out,p->name,p->length);break;case 3:new(out) String_0000000140BC1560("[%s]:%d",p->name,(unsigned int)p->port);break;case 2:{auto ip=p->ipv4;if(!ip&&p->length)new(out) String_0000000140BC1560("%s:%d",p->name,(unsigned int)p->port);else new(out) String_0000000140BC1560("%u.%u.%u.%u:%u",ip&255,(ip>>8)&255,(ip>>16)&255,ip>>24,(unsigned int)p->port);break;}default:sub_000000014005CDA0(out,"[Unknown Type]",14);break;}return out;}
+
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // The network address as returned by value: a type, then the host name.
@@ -53,6 +63,12 @@ struct Object_141350A60
     Connection_141350A60* pConnection;      // 0x1E8
 };
 
+struct Text_141350A60
+{
+    char* pData; unsigned long long nSize; unsigned long long nCapacity; char aBuffer[16];
+    Text_141350A60() { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000fULL; pData[0] = 0; }
+};
+inline void Init(String_140035890* p) { p->pData = p->aBuffer; p->nSize = 0; p->nCapacity = 0x800000000000000fULL; p->pData[0] = 0; }
 // The text of the connection's peer address: an empty literal when there is no connection, an empty string when
 // the connection has no address source.
 // 0x0000000141350A60
@@ -65,7 +81,7 @@ String_140035890* sub_0000000141350A60(Object_141350A60* pThis, String_140035890
         if (pSource)
         {
             Address_141350A60 tAddress;
-            sub_00000001413463A0(pSource->GetAddress(&tAddress), pOut);
+            sub_00000001413463A0((Address_13463A0*)pSource->GetAddress(&tAddress), pOut);
             if (tAddress.nCapacity >= 0)
             {
                 char* pName = tAddress.pName;
@@ -74,10 +90,7 @@ String_140035890* sub_0000000141350A60(Object_141350A60* pThis, String_140035890
         }
         else
         {
-            pOut->nSize = 0;
-            pOut->pData = pOut->aBuffer;
-            pOut->nCapacity = 0x800000000000000fULL;
-            *pOut->pData = 0;
+            return (String_140035890*)new (pOut) Text_141350A60();
         }
     }
     else
