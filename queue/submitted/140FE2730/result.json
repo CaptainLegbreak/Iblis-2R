@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FE2730",
+ "target": "sub_0000000140FE2730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_0000000140614050::Data, Shared_0000000140614050::Length, Shared_0000000140614050::Release, std::H$03::?$_Atomic_integral::operator--, Ref_140FE2730::Ref_140FE2730, Ref_140FE2730::~Ref_140FE2730, Ref_140FE2730::operator->, Text_140FE2730::Text_140FE2730, Text_140FE2730::Data, Text_140FE2730::Length, Text_140FE2730::~Text_140FE2730, TextView_141083170::TextView_141083170, TextView_141083170::TextView_141083170, SharedPtr_141083170::SharedPtr_141083170, SharedPtr_141083170::~SharedPtr_141083170, Symbol_141083170::Symbol_141083170, Mangled_141083170::Mangled_141083170, Mangled_141083170::~Mangled_141083170, Binding_141083170::Set, Link, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140FE2730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "230ab8624655aa6f9710263ff59f53d3ccecec0bf3a7d953ad89619714421148",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:52:06",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": []
+}
