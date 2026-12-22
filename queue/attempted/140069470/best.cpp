@@ -1,5 +1,5 @@
-extern "C" unsigned long long __cdecl strlen(const char* pText);
-#pragma intrinsic(strlen)
+
+#include <cstring>
 
 struct String_14006BE20
 {
@@ -18,9 +18,30 @@ struct String_14006BE20
             unsigned short wFlags;          // 0x0E
         };
     };
+
+    void SetPointer(const char* p) { nPointer = (nPointer & 0xFFFF000000000000ull) | (unsigned long long)p; }
+    void SetLength(unsigned long long n) { nLength = (unsigned int)n; }
+    unsigned short IsInline() const { return wFlags & 0x1000; }
+    unsigned int GetLength() const { return IsInline() ? 13 - nInlineSpare : nLength; }
+    const char* GetData() const { return IsInline() ? aInline : (const char*)(nPointer & 0xFFFFFFFFFFFFull); }
 };
 
-bool sub_000000014006BE20(const String_14006BE20* pLeft, const String_14006BE20* pRight);   // 0x000000014006BE20
+// Compares two small-buffer strings for equality: lengths first, then the same buffer, then the bytes.
+// 0x000000014006BE20
+static __declspec(noinline) bool sub_000000014006BE20(const String_14006BE20* pLeft, const String_14006BE20* pRight)
+{
+    unsigned int nLength = pLeft->GetLength();
+    if (nLength != pRight->GetLength())
+        return false;
+    const char* pLeftData = pLeft->GetData();
+    const char* pRightData = pRight->GetData();
+    if (pLeftData == pRightData)
+        return true;
+    return memcmp(pLeftData, pRightData, nLength) == 0;
+}
+
+#pragma intrinsic(strlen)
+
 
 // One name/value pair of an object value.
 struct Member_140069470
