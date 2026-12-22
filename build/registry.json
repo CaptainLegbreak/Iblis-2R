@@ -113801,7 +113801,7 @@
 "0x000000014028F470": {
 "name": "sub_000000014028F470",
 "proto": "void(Unit*,int,int)",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "void sub_000000014028F470(Unit*,int,int);"
 },
 "0x000000014028F7C0": {
@@ -113831,7 +113831,7 @@
 "0x000000014028FEF0": {
 "name": "sub_000000014028FEF0",
 "proto": "void(void*,int,unsigned char,unsigned char,int)",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "void sub_000000014028FEF0(void* pUnit, int nValue, unsigned char bFlag, unsigned char bMode, int nDropped);"
 },
 "0x0000000140290290": {
@@ -113917,6 +113917,12 @@
 "proto": "int(Owner_1402924A0*,Entry_1402924A0*,int,unsigned char)",
 "source": "definition in 0x00000001402924A0",
 "text": "int sub_00000001402924A0(Owner_1402924A0* pOwner, Entry_1402924A0* pEntry, int bAdd, unsigned char nArg);"
+},
+"0x0000000140292540": {
+"name": "sub_0000000140292540",
+"proto": "void(Unit*,int,int)",
+"source": "definition in 0x0000000140292540",
+"text": "void sub_0000000140292540(Unit* unit,int id,int level);"
 },
 "0x00000001402925F0": {
 "name": "sub_00000001402925F0",
