@@ -49,5 +49,15 @@
   "compiles": 17,
   "distance": 2,
   "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:00:02Z",
+  "released": "2026-12-22 03:00:32Z",
+  "reason": "generator draft only: data $LN111: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b",
+  "compiles": 3,
+  "distance": 2,
+  "last_problem": "data $LN111: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
  }
 ]

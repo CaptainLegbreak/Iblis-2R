@@ -30,3 +30,8 @@ Also: this candidate includes <google/protobuf/...> headers, so it cannot compil
 ## 2r-cm01 (claude), 2026-12-21
 
 Close-miss sweep (see work/scan/close_miss_forms.md). Tried 12 source forms around the loop/switch (while(1), tag type/scope/init/order, bool p.second local, switch int cast, DO_ macro do-while, extra switch temp). Every form that keeps body size still chooses rbp for the jump-table base (2 bytes differ in cold epilogue pops); forms that add/remove a local change function size. Needs allocator to pick rsi instead of rbp under fixed flags.
+
+## 2r-8osc (claude), 2026-12-22 03:00:32Z
+
+Drafted by tools/pbgen.py or contrib/families/pbreader (spec: msg:1:140C60AA0:14118DE90 istr:2:2@20 u64:3@28 u64:4@30 bool:5@40 msg:6:14129F7C0:14118FEA0 bool:7@41 bool:8@42 msg:9:14129F880:14118FFC0 bool:10@43 u64:11@50 istr:12:800@58 bool:13@44); not EQUAL, nothing tried by hand yet.
+First problem: data $LN111: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b
