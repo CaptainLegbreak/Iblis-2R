@@ -56129,9 +56129,9 @@ struct Compiler_1412E8730
 {
     int nError;                                      // +0x00  0x00000001412E92D0
     char _unk0x04[0x64];
-    unsigned long long nSize;                        // +0x68  0x00000001412E8D80
+    unsigned long long nSize;                        // +0x68  0x00000001412E92D0
     char _unk0x70[0x10];
-    int nMode32;                                     // +0x80  0x00000001412E8D80
+    int nMode32;                                     // +0x80  0x00000001412E92D0
     union
     {
         int nLocalSize;                              // +0x84  0x00000001412E92D0
