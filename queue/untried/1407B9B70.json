@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-5fe7",
+  "contributor": "claude",
+  "time": "2026-12-22 08:20:23Z",
+  "reason": "calls 0x1407C1620 without setting rcx (LTCG dropped its unused first argument, rcx is not covered by ltcg_dropped_args); rest is the by-value map loop family with a weak-pointer lock"
+ }
+]
