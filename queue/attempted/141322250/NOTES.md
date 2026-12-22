@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 09:50:58Z
-
 # 0x141322250 (u8 console variable, copy of 0x141321DC0)
 
 The function itself matches. Only its helper 0x141325010 (473 bytes, made noinline in the file) is off, by 10 bytes:
