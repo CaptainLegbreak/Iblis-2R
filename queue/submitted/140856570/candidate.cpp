@@ -1,5 +1,3 @@
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 struct IAllocator
 {
     virtual void Slot0();
@@ -13,29 +11,56 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct Object_00000001409A2FA0;
 void sub_0000000140855A40(Object_00000001409A2FA0* pObject);   // 0x0000000140855A40
 void sub_000000014088AD40(void** ppObj);   // 0x000000014088AD40
 void sub_00000001401AE0F0(void* pObject);   // 0x00000001401AE0F0
+// iblis: differs this unit's own types for the same values
 extern const char g_0000000141759B90[];   // 0x0000000141759B90
 
 struct Pair_140856570
 {
     void* p00;
     void* p08;
+
+    ~Pair_140856570() { sub_00000001401AE0F0(this); }
+};
+
+struct Ref_140856570
+{
+    void* p;
+
+    ~Ref_140856570() { sub_000000014088AD40(&p); }
+};
+
+// Owns an object.
+struct Holder_140856570
+{
+    Object_00000001409A2FA0* p;
+
+    ~Holder_140856570()
+    {
+        if (p)
+            Delete(p);
+    }
+    static void Delete(Object_00000001409A2FA0* pObject)
+    {
+        sub_0000000140855A40(pObject);
+        GetAllocator()->Free(pObject);
+    }
 };
 
 struct Owner_140856570
@@ -44,8 +69,8 @@ struct Owner_140856570
     char unk0x08[0x20 - 0x08];
     Pair_140856570 aPairs[3];               // 0x20
     char unk0x50[0xB0 - 0x50];
-    void* apRefs[3];                        // 0xB0
-    Object_00000001409A2FA0* pObject;       // 0xC8
+    Ref_140856570 apRefs[3];                // 0xB0
+    Holder_140856570 tObject;               // 0xC8
 
     ~Owner_140856570();
 };
@@ -55,17 +80,4 @@ struct Owner_140856570
 Owner_140856570::~Owner_140856570()
 {
     pVtbl = g_0000000141759B90;
-    _ReadWriteBarrier();
-    void** ppRef = &apRefs[3];
-    Object_00000001409A2FA0* p = pObject;
-    if (p)
-    {
-        sub_0000000140855A40(p);
-        GetAllocator()->Free(p);
-    }
-    for (long long n = 3; n; --n)
-        sub_000000014088AD40(--ppRef);
-    Pair_140856570* pPair = &aPairs[3];
-    for (long long n = 3; n; --n)
-        sub_00000001401AE0F0(--pPair);
 }
