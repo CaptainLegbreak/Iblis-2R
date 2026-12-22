@@ -1,4 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-19 18:35:14
-
-Whole ordinary source ClientMissileDo49 PeriodicSub3470 +full Default2179 independentlyMATCHED130B20 +actual Units1274 ResetLight pointerreturn/fullassert; SubmitWithDirection120900 role fullprimary1213/matched1271D0 canonicaltwoinputs. Twobodies396/396 vs419: fullprimary+modernElapsed update, newverified93847fullFramesElapsed3BB0F0/FramesLeft3BB1E0 sourcechaininert. Everycurrenttype/data zero guard andcurrentretailassert preserved, oldfilediagnosticsnotpresentinthiscurrentcallerarenotadoptedunknownAPIs. Nativeduplicates true-data setter/Common-call block beforefalsefallthrough; C2tailmergescall/store, plusR14/RBP data home. No artificialbranchforced/barrier/volatile/padding/fakeclobber toretainduplication. Actualratepositiveclamp=>divisionnonzero, all floatdelta/default sound/light/remove APIs complete. Stopbounded; noEQUAL.

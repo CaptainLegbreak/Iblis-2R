@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140120A40",
+ "target": "sub_0000000140120A40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Call_ceilf, ResetLight, Default, FrameType, FramesLeft, Remaining, SetTargetFrame"
+ ],
+ "functions_verified": [
+  "0x0000000140120A40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3969d538cf9e4846f414dd119809d1476bf1e38856064be43e5e6a1f6a98942f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:00:17",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 18:20:20",
+   "released": "2026-12-19 18:35:14",
+   "reason": "Two actual source bodies396/396 vs419; full modern frame helper chain inert, native duplicates successful-data elapsed/Common block where C2 tailmerges it. All full Default/current guards/API slots retained, no branch forcing.",
+   "compiles": 2,
+   "distance": 1023,
+   "last_problem": "sub_0000000140120A40: ours is 396 bytes, the original is 419",
+   "best": true
+  }
+ ]
+}
