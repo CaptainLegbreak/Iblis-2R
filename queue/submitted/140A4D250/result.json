@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A4D250",
+ "target": "CommandList_140A4D250::sub_0000000140A4D250",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Copy"
+ ],
+ "functions_verified": [
+  "0x0000000140A4D250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "14734f7d8df0984975657fbd1c3bce9c8d1d21b1b7d148a6968dd33bce601160",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:33:48",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
