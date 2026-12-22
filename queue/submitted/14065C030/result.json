@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014065C030",
+ "target": "sub_000000014065C030",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014065C030",
+  "0x00000001415B69C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (547 bytes)",
+  "copied the epilogue and tail-called _Init_thread_footer at +0x2b0",
+  "moved the static guard's initialiser inline at +0x33 (78 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cfae44b30906b53a8307f2f224c4418dbcc5f7721afd447537c63343ca4dec5b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:25:30",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
