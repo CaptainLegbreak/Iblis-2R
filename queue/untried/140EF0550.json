@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 10:19:12Z",
+  "reason": "Not attempted: SSE histogram (maxps/minps/cvttps2dq, 4 bins per step) with strided mask."
+ }
+]
