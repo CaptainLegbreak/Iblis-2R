@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:14:53Z",
+  "released": "2026-12-22 04:35:50Z",
+  "reason": "Registry use-count drop: inline Find over SmallArray (FA800) with found=-1 preset + break, then tail-jmp Erase. 7 compiles, best 172 vs 177; with break the bits word gets reloaded after the loop and rbx/rdi spill appears; return-i form drops the -1 preset (159). Needs the real Find/Data shape from the class.",
+  "compiles": 6,
+  "distance": 1005,
+  "last_problem": "sub_00000001407F6340: ours is 195 bytes, the original is 177",
+  "best": true
+ }
+]
