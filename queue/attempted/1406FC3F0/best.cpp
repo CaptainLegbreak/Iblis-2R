@@ -30,6 +30,7 @@ struct Element_1406F5AA0;
 struct Vector_1406F95D0;
 void sub_00000001406FF030(Vector_1406F95D0* pVector, Element_1406F5AA0* pNew, U64 nSize, U64 nCapacity);   // 0x00000001406FF030
 [[noreturn]] void sub_00000001401B4B70();   // 0x00000001401B4B70
+// iblis: differs its body only calls the [[noreturn]] _Xlength_error; declaring it noreturn keeps the original cold-path layout
 
 struct Owner_1406FC3F0;
 void sub_00000001405394F0(Owner_1406FC3F0* pThis, int nKey);   // 0x00000001405394F0
@@ -64,22 +65,22 @@ struct Owner_1406FC3F0
 // 0x00000001406FC3F0
 Table_1406FDD20* Owner_1406FC3F0::sub_00000001406FC3F0(int nKey, const Table_1406FDD20& tTable)
 {
-    Table_1406FDD20* pWhere = pLast;
-    Table_1406FDD20* const pCapacityEnd = pEnd;
-    if (pWhere != pCapacityEnd)
+    Table_1406FDD20* const pWhere = pLast;
+    if (pWhere != pEnd)
     {
-        sub_00000001406FDD20(this, pWhere, &tTable);
+        sub_00000001406FDD20(nullptr, pWhere, &tTable);
         pLast += 1;
     }
     else
     {
-        Table_1406FDD20* const pBegin = pFirst;
-        const U64 nOldSize = pWhere - pBegin;
+        Table_1406FDD20* const pOldFirst = pFirst;
+        const U64 nWhereOff = pWhere - pOldFirst;
+        const U64 nOldSize = pLast - pOldFirst;
         const U64 nMax = 0xFFFFFFFF;
         if (nOldSize == nMax)
             sub_00000001401B4B70();
         const U64 nNewSize = nOldSize + 1;
-        const U64 nOldCapacity = pCapacityEnd - pBegin;
+        const U64 nOldCapacity = pEnd - pOldFirst;
         U64 nNewCapacity = nMax;
         if (nOldCapacity <= nMax - nOldCapacity / 2)
         {
@@ -89,22 +90,18 @@ Table_1406FDD20* Owner_1406FC3F0::sub_00000001406FC3F0(int nKey, const Table_140
         }
         Allocator_1406FC3F0* pAllocator = (Allocator_1406FC3F0*)sub_00000001406DC3E0();
         void* (*pfnAllocate)(Allocator_1406FC3F0*, U64, U64) = pAllocator->pTable->pfnAllocate;
-        Table_1406FDD20* pNew = (Table_1406FDD20*)pfnAllocate(pAllocator, nNewCapacity * sizeof(Table_1406FDD20), 8);
-        Table_1406FDD20* pConstructed = pNew + nOldSize;
-        sub_00000001406FDD20(this, pConstructed, &tTable);
-        Table_1406FDD20* pOldLast = pLast;
-        Table_1406FDD20* pOldFirst = pFirst;
-        if (pWhere == pOldLast)
+        Table_1406FDD20* const pNew = (Table_1406FDD20*)pfnAllocate(pAllocator, nNewCapacity * sizeof(Table_1406FDD20), 8);
+        sub_00000001406FDD20(nullptr, pNew + nWhereOff, &tTable);
+        if (pWhere == pLast)
         {
-            Backout_1406FC3F0 tBackout{ pNew, pNew };
-            for (Table_1406FDD20* p = pOldFirst; p != pOldLast; ++p)
-                tBackout.Emplace(this, *p);
-            tBackout.Release();
+            Table_1406FDD20* pDest = pNew;
+            for (Table_1406FDD20* p = pFirst, *pEndOld = pLast; p != pEndOld; ++pDest, ++p)
+                sub_00000001406FDD20(nullptr, pDest, p);
         }
         else
         {
-            sub_00000001405BB6A0(this, pOldFirst, pWhere, pNew);
-            sub_00000001405BB6A0(this, pWhere, pLast, pConstructed + 1);
+            sub_00000001405BB6A0(nullptr, pFirst, pWhere, pNew);
+            sub_00000001405BB6A0(nullptr, pWhere, pLast, pNew + nWhereOff + 1);
         }
         sub_00000001406FF030((Vector_1406F95D0*)&pFirst, (Element_1406F5AA0*)pNew, nNewSize, nNewCapacity);
     }
