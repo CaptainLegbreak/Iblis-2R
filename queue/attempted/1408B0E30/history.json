@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-22 07:46:18Z",
+  "released": "2026-12-22 07:51:53Z",
+  "reason": "26 bytes: one register swap only (excluded pool in rdi and the null/smallest view in rsi, ours swapped); see NOTES for the forms tried",
+  "compiles": 45,
+  "distance": 26,
+  "last_problem": "Registry_1408B0E30::View: ours is 366 bytes, the original is 382",
+  "best": true
+ }
+]
