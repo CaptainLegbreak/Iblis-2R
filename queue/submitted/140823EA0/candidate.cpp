@@ -31,7 +31,8 @@ struct Owner_140823EA0
     Delegate_140823EA0 tDelegate;
 };
 
-void sub_00000001407CCD80(void* pSource, int* pValue);   // 0x00000001407CCD80
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) void sub_00000001407CCD80(void* pSource, int* pValue);   // 0x00000001407CCD80
 
 // 0x0000000140823EA0
 void sub_0000000140823EA0(Owner_140823EA0* pOwner)

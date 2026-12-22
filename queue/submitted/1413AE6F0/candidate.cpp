@@ -19,8 +19,10 @@ struct Stream_00000001413AE6F0
     bool bPassThrough;                      // 0x48
 };
 
-bool sub_00000001413AEDE0(Stream_00000001413AE6F0* pThis, const void** ppData, unsigned long long* pnSize);   // 0x00000001413AEDE0
-bool sub_00000001413AF390(Stream_00000001413AE6F0* pThis, const void** ppData, unsigned long long* pnSize);   // 0x00000001413AF390
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) bool sub_00000001413AEDE0(Stream_00000001413AE6F0* pThis, const void** ppData, unsigned long long* pnSize);   // 0x00000001413AEDE0
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) bool sub_00000001413AF390(Stream_00000001413AE6F0* pThis, const void** ppData, unsigned long long* pnSize);   // 0x00000001413AF390
 
 // Runs the data through the stream's current mode (two modes may consume it), then hands what is left to the sink.
 // 0x00000001413AE6F0

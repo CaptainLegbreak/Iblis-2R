@@ -12,8 +12,10 @@ struct Shared_0000000140614050
     long volatile nRefs;
 };
 struct SharedRef_0000000140614050;
-void sub_000000014061D0E0(SharedRef_0000000140614050* pRef, Shared_0000000140614050* pShared);   // 0x000000014061D0E0
-void sub_00000001407FC850(SharedRef_0000000140614050* pRef, const wchar_t* szText, unsigned int nLength);   // 0x00000001407FC850
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) void sub_000000014061D0E0(SharedRef_0000000140614050* pRef, Shared_0000000140614050* pShared);   // 0x000000014061D0E0
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) void sub_00000001407FC850(SharedRef_0000000140614050* pRef, const wchar_t* szText, unsigned int nLength);   // 0x00000001407FC850
 
 __forceinline unsigned int Length_140F7D6A0(const wchar_t* szText)
 {
