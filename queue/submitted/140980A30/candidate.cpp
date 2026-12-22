@@ -89,8 +89,8 @@ struct Vector_140980A30
 void Vector_140980A30::PushBack(Element_140980A30* pValue)
 {
     long long nIndex = pValue - pData;
-    if (nSize == nCapacity)
-        Reserve(nCapacity + 1);
+    [&]() { if (nSize == nCapacity)
+        Reserve(nCapacity + 1); }();
     Element_140980A30* pSlot = pData + nSize;
     if ((unsigned long long)nIndex < nSize)
         new (pSlot) Element_140980A30(static_cast<Element_140980A30&&>(pData[nIndex]));
