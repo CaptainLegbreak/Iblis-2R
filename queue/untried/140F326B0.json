@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 04:57:24Z",
+  "reason": "Not tried: SSE vertex-stream converter (64-vertex chunks into an alloca'd 0x1410 buffer, three layout paths 140F32A70/140F33EE0/140F35130, normals via sqrtps + rcpps Newton step, movntps stores); needs intrinsics work."
+ }
+]
