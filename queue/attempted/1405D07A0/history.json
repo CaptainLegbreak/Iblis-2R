@@ -20,5 +20,15 @@
   "distance": 11,
   "last_problem": "sub_00000001405D07A0: 11 byte(s) differ, first at +0x5: ours 56 48 83 ec 20 48 8d 71 / original 57 48 83 ec 20 48 8d 79",
   "best": true
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-22 07:20:24Z",
+  "released": "2026-12-22 07:20:46Z",
+  "reason": "ported from look-alike 1414E99A0; differs (draft kept)",
+  "compiles": 3,
+  "distance": 65,
+  "last_problem": "Object_00000001405D07A0::~Object_00000001405D07A0: 65 byte(s) differ, first at +0xb: ours 8b 59 40 48 8d 79 10 48 / original 8d 79 08 48 8b 9f 10 01"
  }
 ]
