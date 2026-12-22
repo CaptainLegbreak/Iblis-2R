@@ -9,5 +9,16 @@
   "distance": 1014,
   "last_problem": "IntArray_1408FAA80::operator=: ours is 304 bytes, the original is 290",
   "best": true
+ },
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:37:36Z",
+  "released": "2026-12-22 09:39:40Z",
+  "reason": "exact size; 14 bytes differ, all register names in the copying branch; see NOTES",
+  "compiles": 81,
+  "distance": 14,
+  "last_problem": "Array_1408FAA80::operator=: 14 byte(s) differ, first at +0x99: ours 5f 08 49 23 c6 48 8b 3f / original 6f 08 49 23 c6 48 8b 1f",
+  "best": true
  }
 ]
