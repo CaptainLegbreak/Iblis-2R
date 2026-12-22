@@ -1,8 +1,3 @@
-// The generated registration of one protobuf file: checks that the library is starting up, 
-// builds the default instances and links them. Written by a generator from the disassembly.
-#include "D2R/Allocator.h"
-#include <cstring>
-
 struct CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
@@ -20,6 +15,30 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
+
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
 extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
@@ -140,79 +159,65 @@ inline void LogMessage_ProtoMerge::Finish()
     }
 }
 
-#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
+#include <cstddef>
+#include <cstring>
+
+struct ProtoString_1413B9650;
 #define GOOGLE_CHECK(EXPRESSION) \
     (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
-namespace google { namespace protobuf { namespace internal {
+// Whether the protobuf library has started, and whether its start-up has finished.
 extern bool g_0000000141DEAADA;   // 0x0000000141DEAADA
 extern bool g_0000000141DEAADB;   // 0x0000000141DEAADB
+namespace google { namespace protobuf { namespace internal {
 inline bool IsStartupProtobufLibraryStarted() { return g_0000000141DEAADA; }
 inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
-struct IProvider;
-struct Message_1413F2210;
-struct Constructed_1413F2210;
-struct Constructed_1413F2210
-{
-    Constructed_1413F2210();   // 0x00000001413F2210
-    // iblis: differs a constructor: the caller uses the object it returns
-    static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
-    char aData[0x70];
-};
-void sub_00000001413BCB00();   // 0x00000001413BCB00
-extern const char g_0000000141791380[];   // 0x0000000141791380
-extern IProvider* g_0000000141E10848;   // 0x0000000141E10848
-extern IProvider* g_0000000141E10850;   // 0x0000000141E10850
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-void sub_00000001413F1C60();   // 0x00000001413F1C60
-
-// A string with a 16-byte inline buffer.
-struct LiteString_1413F1CA0
-{
-    char* pData;
-    unsigned long long nSize;
-    unsigned long long nCapacity;
-    char aBuffer[16];
-
-    LiteString_1413F1CA0()
-        : pData(aBuffer), nSize(0), nCapacity(0x800000000000000Full)
-    {
-        *pData = 0;
-    }
-};
-
+void sub_00000001413BCB00();   // 0x00000001413BCB00
 struct Object1_1413F1CA0
 {
-    const void* pVtbl;
-    LiteString_1413F1CA0 tText08;
-    void* p30;
-    void* p38;
+    virtual void* sub_0000000140C6E9A0(unsigned int nFlags);   // 0x0000000140C6E9A0
+    ProtoString_ProtoMerge tUnknownFields;  // 0x08
+    unsigned int nHasBits;                           // 0x30
+    int nCachedSize;                        // 0x34
+    void* p38;                                // 0x38
+
     Object1_1413F1CA0()
-        : pVtbl(g_0000000141791380)
     {
-        
-        p30 = nullptr;
-        p38 = nullptr;
+        nCachedSize = 0;
+        p38 = 0;
+        memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
+struct Message_1413F2210;
+Message_1413F2210* sub_00000001413F2210(Message_1413F2210* pObject);   // 0x00000001413F2210
+void sub_00000001413F1C60();   // 0x00000001413F1C60
 
+// file-local: the link knew that no pointer reaches a default instance's pointer
+static struct IProvider* g_0000000141E10848;   // 0x0000000141E10848
+static struct IProvider* g_0000000141E10850;   // 0x0000000141E10850
+void sub_00000001413F1CA0();   // 0x00000001413F1CA0
+
+extern bool g_0000000141F71B19;   // 0x0000000141F71B19
+
+// protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001413F1CA0
-void protobuf_AddDesc_1413F1CA0()
+void sub_00000001413F1CA0()
 {
-    static bool already_here = false;
-    if (already_here)
+    if (g_0000000141F71B19)
         return;
-    already_here = true;
-
+    g_0000000141F71B19 = true;
 #line 37 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\friend_info.pb.cc"
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 38
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_00000001413BCB00();
     g_0000000141E10848 = (IProvider*)new Object1_1413F1CA0;
-    g_0000000141E10850 = (IProvider*)new Constructed_1413F2210;
-    sub_0000000140A6C280(&sub_00000001413F1C60);
+    void* pMemory = GetAllocator()->Allocate(0x70, 16);
+    g_0000000141E10850 = pMemory ? (IProvider*)sub_00000001413F2210((Message_1413F2210*)pMemory) : nullptr;
+    sub_0000000140A6C280((void (*)())&sub_00000001413F1C60);
 }

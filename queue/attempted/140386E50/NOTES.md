@@ -1,5 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-18 17:10:37
-
-Complete trueprimary source Codex a5q1.cpp699 ACT5Q1_Callback03_ChangedLevel, independently corroborated levels110/111/112, old109, states1/2 andflags0/1. Prioropaque GUIDgate removed by genuine matched36AF00 privatebody; helper108B independentEQUAL. Actual two-formal callbacks preserved with explicit genericiterator casts.
-Firstfresh compile normalized276/native276 exactlyTWO differingbytes: nativeADD EAX,-110 opcode/immediate C0/92 vs sourceSUB EAX,110 E8/6E at+0D; all other mainbytes equal. Main range semantics identical for everyint input, but no EQUAL. Sixbounded sourceprobes total: full originalswitch body plus realQuestRecord assert changesGP/lifetimes294B; switch sharedtail294; unsignedbiasedrange same2bytes; isolatedthreecase predicate294. No broadgrammar. All non-original variants removed; clean first276/2 source restored, source in privatecampaign/386E50-first2diff.cpp. No fakeuses/clobbers/formals/padding/flags, alteredchecks/settings/protected/network body work. Need new actual source/type phase toretainADDnegative; no repeatedsame family.
