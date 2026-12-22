@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D7F8F0",
+ "target": "sub_0000000140D7F8F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): NextSystem_140D7F8F0, FindEntry_140D7F8F0"
+ ],
+ "functions_verified": [
+  "0x0000000140D7F8F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "edac9b508fad86e1e6f02e19af6364369e632aa8fc503774fbafc2daa3bb7df5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:06:46",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:56:30Z",
+   "released": "2026-12-21 05:59:07Z",
+   "reason": "285 vs 293: results returned through one variable (ecx) in the original; r9/r10 swap (see NOTES.md)",
+   "compiles": 7,
+   "distance": 1008,
+   "last_problem": "sub_0000000140D7F8F0: ours is 285 bytes, the original is 293",
+   "best": true
+  }
+ ]
+}
