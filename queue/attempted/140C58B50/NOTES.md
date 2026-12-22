@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 04:01:30Z
-
 # 0x140C58B50 — std adjust-heap (pop-heap hole) over 0x58-byte protobuf messages, min-heap on the u64 at +0x40
 
 Best source: candidate.cpp (339 bytes, same length; 60 diff lines, all register choice).
