@@ -47777,6 +47777,20 @@
 "0x000000014110B140"
 ]
 },
+"Client_141114AD0": {
+"pServices": [
+184,
+8,
+"Services_141114AD0* pServices;",
+"0x0000000141114AD0"
+],
+"tContext": [
+192,
+8,
+"char tContext[8];",
+"0x0000000141114AD0"
+]
+},
 "Client_141114F60": {
 "pServices": [
 184,
@@ -105335,6 +105349,14 @@
 "0x00000001409F6590"
 ]
 },
+"GoldGuard": {
+"t": [
+0,
+16,
+"Holder t;",
+"0x0000000140358E50"
+]
+},
 "GpuAllocator_1409CCC30": {
 "pVtbl": [
 0,
@@ -112813,6 +112835,14 @@
 "0x0000000140A2B110"
 ]
 },
+"HeldCall_141114AD0": {
+"tCallback": [
+40,
+40,
+"KeptCallback_141114AD0 tCallback;",
+"0x0000000141114AD0"
+]
+},
 "HeldCall_141114F60": {
 "tCallback": [
 32,
@@ -113102,6 +113132,12 @@
 ]
 },
 "Holder": {
+"bChanged": [
+8,
+1,
+"bool bChanged;",
+"0x0000000140358E50"
+],
 "nHasBits": [
 16,
 4,
@@ -114339,6 +114375,20 @@
 16,
 "SharedRef<Service_141312B60> tService;",
 "0x0000000141312B60"
+]
+},
+"Holder_141312E60": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000141312E60"
+],
+"tService": [
+8,
+16,
+"SharedRef<Service_141312E60> tService;",
+"0x0000000141312E60"
 ]
 },
 "Holder_1413137A0": {
@@ -129762,7 +129812,7 @@
 0,
 8,
 "unsigned long long nValue;",
-"0x000000014136C180"
+"0x000000014136BF90"
 ],
 "pString": [
 0,
@@ -130479,6 +130529,14 @@
 8,
 "void** pVtbl;",
 "0x000000014110A490"
+]
+},
+"Kept_141114AD0": {
+"pVtbl": [
+0,
+8,
+"void** pVtbl;",
+"0x0000000141114AD0"
 ]
 },
 "Kept_141114F60": {
@@ -200647,6 +200705,20 @@
 8,
 "RefCount_141313C50* pRefCount;",
 "0x0000000141312B60"
+]
+},
+"ObjectRef_141312E60": {
+"pObject": [
+0,
+8,
+"Holder_141312E60* pObject;",
+"0x0000000141312E60"
+],
+"pRefCount": [
+8,
+8,
+"RefCount_141313C50* pRefCount;",
+"0x0000000141312E60"
 ]
 },
 "ObjectRef_1413137A0": {
@@ -289084,6 +289156,66 @@
 ]
 },
 "Request": {
+"n19": [
+25,
+4,
+"int n19;",
+"0x0000000140358E50"
+],
+"n1D": [
+29,
+4,
+"int n1D;",
+"0x0000000140358E50"
+],
+"n21": [
+33,
+4,
+"int n21;",
+"0x0000000140358E50"
+],
+"n25": [
+37,
+2,
+"unsigned short n25;",
+"0x0000000140358E50"
+],
+"n27": [
+39,
+2,
+"unsigned short n27;",
+"0x0000000140358E50"
+],
+"n29": [
+41,
+2,
+"unsigned short n29;",
+"0x0000000140358E50"
+],
+"n2B": [
+43,
+2,
+"unsigned short n2B;",
+"0x0000000140358E50"
+],
+"n2D": [
+45,
+1,
+"unsigned char n2D;",
+"0x0000000140358E50"
+],
+"n2E": [
+46,
+1,
+"unsigned char n2E;",
+"0x0000000140358E50"
+],
+"n2F": [
+47,
+1,
+"unsigned char n2F;",
+"0x0000000140358E50"
+],
 "nSize": [
 32,
 4,
@@ -289096,6 +289228,12 @@
 "unsigned int nType;",
 "0x0000000141088150"
 ],
+"nUnitId": [
+8,
+4,
+"unsigned int nUnitId;",
+"0x0000000140358E50"
+],
 "pContext": [
 0,
 8,
@@ -289107,6 +289245,12 @@
 8,
 "void* pData;",
 "0x0000000141088150"
+],
+"pGame": [
+16,
+8,
+"D2GameStrc* pGame;",
+"0x0000000140358E50"
 ],
 "pUser": [
 64,
@@ -298469,6 +298613,14 @@
 "0x000000014139CE30"
 ]
 },
+"Serializer_141148E40": {
+"pVtbl": [
+0,
+8,
+"void** pVtbl;",
+"0x0000000141148E40"
+]
+},
 "Series_14097F5C0": {
 "nCount": [
 32,
@@ -298775,6 +298927,14 @@
 80,
 "Event_14110EB30 tEvent;",
 "0x000000014110EB30"
+]
+},
+"Service_141114AD0": {
+"nId": [
+8,
+4,
+"int nId;",
+"0x0000000141114AD0"
 ]
 },
 "Service_141114F60": {
@@ -299141,6 +299301,14 @@
 8,
 "Service_14110A490* pService;",
 "0x000000014110A490"
+]
+},
+"Services_141114AD0": {
+"pService": [
+328,
+8,
+"Service_141114AD0* pService;",
+"0x0000000141114AD0"
 ]
 },
 "Services_141114F60": {
@@ -322555,6 +322723,14 @@
 "0x0000000141332CA0"
 ]
 },
+"Status_14136BF90": {
+"nValue": [
+0,
+8,
+"unsigned long long nValue;",
+"0x000000014136BF90"
+]
+},
 "Status_14136C180": {
 "nValue": [
 0,
@@ -334233,6 +334409,20 @@
 "0x000000014108B810"
 ]
 },
+"Stream_14108CAC0": {
+"nStride": [
+12,
+4,
+"unsigned int nStride;",
+"0x000000014108CAC0"
+],
+"pData": [
+0,
+8,
+"const char* pData;",
+"0x000000014108CAC0"
+]
+},
 "Stream_1410E8510": {
 "pVbTable": [
 0,
@@ -337793,6 +337983,14 @@
 "0x0000000141334380"
 ]
 },
+"String_141338BB0": {
+"pData": [
+0,
+8,
+"char* pData;",
+"0x0000000141338BB0"
+]
+},
 "String_141339440": {
 "pData": [
 0,
@@ -339489,6 +339687,56 @@
 4,
 "unsigned long dwPageSize;",
 "0x00000001407E6270"
+]
+},
+"SystemTime": {
+"wDay": [
+6,
+2,
+"unsigned short wDay;",
+"0x000000014132F630"
+],
+"wDayOfWeek": [
+4,
+2,
+"unsigned short wDayOfWeek;",
+"0x000000014132F630"
+],
+"wHour": [
+8,
+2,
+"unsigned short wHour;",
+"0x000000014132F630"
+],
+"wMilliseconds": [
+14,
+2,
+"unsigned short wMilliseconds;",
+"0x000000014132F630"
+],
+"wMinute": [
+10,
+2,
+"unsigned short wMinute;",
+"0x000000014132F630"
+],
+"wMonth": [
+2,
+2,
+"unsigned short wMonth;",
+"0x000000014132F630"
+],
+"wSecond": [
+12,
+2,
+"unsigned short wSecond;",
+"0x000000014132F630"
+],
+"wYear": [
+0,
+2,
+"unsigned short wYear;",
+"0x000000014132F630"
 ]
 },
 "System_140A48820": {
