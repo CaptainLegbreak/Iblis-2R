@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BC66E0",
+ "target": "sub_0000000140BC66E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AddOpenFlags_140BC66E0, OpenWide_140BC66E0"
+ ],
+ "functions_verified": [
+  "0x0000000140BC66E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8d78df359c16c67e534cdf2f816f0197e7e58ded6379ebb3639cecf8fc5149a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:44:12",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-17 10:02:45",
+   "released": "2026-12-17 10:08:03",
+   "reason": "Layout and size identical; only disposition/flags swap registers (orig esi/r14, ours r14/esi). Case 1/7 must be last; flags via ternary fixed access->edi. See NOTES.md for what had no effect.",
+   "compiles": 23,
+   "distance": 1,
+   "last_problem": "data $LN4: 1 byte(s) differ, first at +0x6: ours 39 / original 35",
+   "best": true
+  },
+  {
+   "chat": "2r-9ydx",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:22:57Z",
+   "released": "2026-12-22 12:23:16Z",
+   "reason": "Still one register swap: disposition esi and flags r14 in the image, ours the other way round. Or-ing FILE_ATTRIBUTE_NORMAL in the CreateFileW argument gives the image's registers but puts the bts late; see NOTES",
+   "compiles": 1,
+   "distance": 1,
+   "last_problem": "data $LN4: 1 byte(s) differ, first at +0x6: ours 39 / original 35"
+  }
+ ]
+}
