@@ -4,14 +4,14 @@
 
 struct D2SeedStrc
 {
-    unsigned int nLowSeed;      // 0x00
-    unsigned int nHighSeed;     // 0x04
+    unsigned int nLowSeed;  // 0x00
+    unsigned int nHighSeed; // 0x04
 };
 
 struct SeedOwner_0000000140392DD0
 {
     char pad00[0x28];
-    D2SeedStrc tSeed;           // 0x28
+    D2SeedStrc tSeed; // 0x28
 };
 
 static inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
@@ -28,7 +28,7 @@ static inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
         return 0;
     if ((nMax - 1) & nMax)
         return SEED_RollRandomNumber(pSeed) % static_cast<unsigned int>(nMax);
-    return SEED_RollRandomNumber(pSeed) & (nMax - 1);
+    { auto r_ = SEED_RollRandomNumber(pSeed) & (nMax - 1); return r_; }
 }
 
 static inline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
