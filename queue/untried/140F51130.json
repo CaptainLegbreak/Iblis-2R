@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 03:52:09Z",
+  "reason": "intrusive ref-counted handle wait/lock (TryEnterCriticalSection when the 2nd arg is 0, else EnterCriticalSection; WaitForSingleObjectEx on +0x30; releases through vtable slot 0/1 and the delete hook g_141DE7278 or 0x1407E3030; vtable +0x38 call with g_1417AE558). Not attempted in this batch."
+ }
+]
