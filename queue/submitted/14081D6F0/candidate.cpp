@@ -2,7 +2,7 @@ struct _RTL_CRITICAL_SECTION_1 { char aData[0x28]; };
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* pCriticalSection);
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
-extern void* g_0000000141758760[];   // 0x0000000141758760
+extern const char g_0000000141758760[];   // 0x0000000141758760
 
 struct ListHead_14081D6F0
 {
@@ -21,9 +21,9 @@ struct Vector_14081D6F0
     void* pEnd;
     void* pCapacity;
 };
-struct Object_14081D6F0
+struct Connection_14081D490
 {
-    void** pVtbl;                           // 0x00
+    const void* pVtbl;                           // 0x00
     int n08;                                // 0x08
     char unk0x0C[0x0C];
     long long n18;                          // 0x18
@@ -42,13 +42,14 @@ struct Object_14081D6F0
     void* p2B8;                             // 0x2B8
     void* p2C0;                             // 0x2C0
 };
-void sub_000000014081CF20(void* pMember);   // 0x000000014081CF20
-void sub_000000014081DA30(Object_14081D6F0* pThis, int nParam, void* pParam1, void* pParam2);   // 0x000000014081DA30
+void Queue_14081CF20(void* pMember);   // 0x000000014081CF20
+// iblis: differs the queue's constructor, called here on raw member storage; same register and no result
+void sub_000000014081DA30(Connection_14081D490* pThis, int nParam, void* pParam1, void* pParam2, int nDropped);   // 0x000000014081DA30
 
 // Constructor: clears the members, sets up both locks, the empty list and the member at 0x110, initialises from
 // the parameters, then marks 0x18 unset.
 // 0x000000014081D6F0
-Object_14081D6F0* sub_000000014081D6F0(Object_14081D6F0* pThis, int nParam, void* pParam1, void* pParam2)
+Connection_14081D490* sub_000000014081D6F0(Connection_14081D490* pThis, int nParam, void* pParam1, void* pParam2)
 {
     pThis->pVtbl = g_0000000141758760;
     pThis->n08 = 0;
@@ -56,12 +57,12 @@ Object_14081D6F0* sub_000000014081D6F0(Object_14081D6F0* pThis, int nParam, void
     memset(&pThis->tVector60, 0, sizeof(pThis->tVector60));
     InitializeCriticalSection(&pThis->tLock);
     pThis->tList.Init();
-    sub_000000014081CF20(pThis->aMember110);
+    Queue_14081CF20(pThis->aMember110);
     InitializeCriticalSection(&pThis->tLock2);
     pThis->p2B0 = nullptr;
     pThis->p2C0 = nullptr;
     pThis->p2B8 = nullptr;
-    sub_000000014081DA30(pThis, nParam, pParam1, pParam2);
+    sub_000000014081DA30(pThis, nParam, pParam1, pParam2, 0);
     pThis->n18 = -1;
     return pThis;
 }
