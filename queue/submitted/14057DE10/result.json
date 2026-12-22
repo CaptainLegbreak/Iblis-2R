@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014057DE10",
+ "target": "Record_14057DE10::Record_14057DE10",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014057DE10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7f5050f96f082fbab46ff9b90921eff3da253351ba665658bcc9bdb72d267ab2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:57:35",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
