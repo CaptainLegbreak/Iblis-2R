@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:25:34Z",
+  "released": "2026-12-22 06:26:54Z",
+  "reason": "vector<unsigned char>::push_back from matched 1413988A0 (max 0x7FFF..., no allocate overflow check): every instruction matches but the register plan: original keeps pLast in r14 and the new block in rsi (rsi/rdi/r12 saved in that order); ours uses rdi and r14. 274 vs 278.",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "Vector_14135D5F0::push_back: ours is 274 bytes, the original is 278",
+  "best": true
+ }
+]
