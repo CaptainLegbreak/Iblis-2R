@@ -36,13 +36,11 @@ struct String_14013F6E0
     {
         sub_000000014005CDA0(this, pText, nLength);
     }
-    ~String_14013F6E0()
+    // non-original: the destructor takes the data pointer kept from before the find, as LTCG knew the find leaves it alone
+    void Destroy(char* p)
     {
         if (nCapacity >= 0)
-        {
-            char* p = pData;
             sub_0000000140BB4BD0()->Free(p);
-        }
     }
 };
 
@@ -67,17 +65,24 @@ void* sub_000000014013F6E0(Map_14013F6E0* pMap, const String_140CA9E50* pName)
     {
     String_14013F6E0 tKey(g_00000001415F6C40, 0);
     sub_0000000140069E00(&tKey, pName->pData, pName->nSize);
-    for (char* p = tKey.pData, *pEnd = tKey.nSize + tKey.pData; p != pEnd; ++p)
+    char* pEnd = tKey.pData + tKey.nSize;
+    for (char* p = tKey.pData; p != pEnd; ++p)
         *p = (char)toupper(*p);
+    char* pData = tKey.pData;
     Node_14013F6E0** ppBuckets = pMap->ppBuckets;
     if (!ppBuckets)
         pNode = nullptr;
     else
     {
-        Node_14013F6E0** ppBucket = &ppBuckets[sub_0000000140064860(tKey.pData, tKey.nSize) & (pMap->nBucketCount - 1)];
-        pNode = *reinterpret_cast<Node_14013F6E0**>(sub_0000000140069FB0(0, reinterpret_cast<Node_140CA9E50**>(ppBucket),
+        unsigned long long nHash = sub_0000000140064860(pData, tKey.nSize);
+        unsigned long long nMask = pMap->nBucketCount - 1;
+        unsigned long long nIndex = nHash & nMask;
+        Node_14013F6E0** ppBucket = &ppBuckets[nIndex];
+        // non-original: argument 0 is dropped by LTCG (the callee never reads it); passing the mask leaves rcx as the original has it
+        pNode = *reinterpret_cast<Node_14013F6E0**>(sub_0000000140069FB0(nIndex, reinterpret_cast<Node_140CA9E50**>(ppBucket),
                                                                           reinterpret_cast<const String_140CA9E50*>(&tKey)));
     }
+    tKey.Destroy(pData);
     }
     return pNode ? pNode->tValue : nullptr;
 }

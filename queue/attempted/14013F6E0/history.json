@@ -9,5 +9,16 @@
   "distance": 1007,
   "last_problem": "sub_000000014013F6E0: ours is 245 bytes, the original is 238",
   "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:25:13Z",
+  "released": "2026-12-22 19:30:40Z",
+  "reason": "2 bytes off, same length (candidate.cpp). Fixed: data-pointer reload via String::Destroy(pData) in place of the dtor, lea order via a pEnd local, size via passing nIndex=(hash&mask) as the dropped arg 0 of 140069FB0 (registry names it nIndex). Left: ours 'and rcx,rax; lea rdx,[rdi+rcx*8]', original 'and rax,rcx; lea rdx,[rdi+rax*8]' (index computed in the hash register, mask kept in rcx). Passing nMask, nHash or 0 as arg 0, holder struct, shift form and --nMask all give 240-241 bytes.",
+  "compiles": 23,
+  "distance": 2,
+  "last_problem": "sub_000000014013F6E0: ours is 241 bytes, the original is 238",
+  "best": true
  }
 ]
