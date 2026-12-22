@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Node_140225060
@@ -50,7 +51,7 @@ void* sub_0000000140225060(Object_140225060* pObject, void* pOut)
             {
                 if (pNode == pTarget)
                 {
-                    sub_000000014005CDA0(pOut, g_00000001415F6C40, 0);
+                    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_00000001415F6C40, 0);
                     return pOut;
                 }
             }

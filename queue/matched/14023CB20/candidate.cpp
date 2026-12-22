@@ -1,10 +1,13 @@
+#include <new>
+
 struct D2AllocatorStrc
 {
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlignment);
 };
 
-void sub_00000001407D0100();   // 0x00000001407D0100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 extern char allocator[];   // 0x0000000141D0B100
 
 struct Node_14023CB20

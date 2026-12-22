@@ -24,13 +24,14 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void sub_0000000140238140(void* pObject);   // 0x0000000140238140
+struct Object;
+void sub_0000000140238140(Object* self);   // 0x0000000140238140
 
 // 0x0000000140239D00
 void sub_0000000140239D00(void* pOwner, void* pObject)
 {
     if (!pObject)
         return;
-    sub_0000000140238140(pObject);
+    sub_0000000140238140((Object*)pObject);
     GetAllocator()->Free(pObject);
 }

@@ -15,7 +15,8 @@ struct Grid
 };
 struct GridInfo;
 extern GridInfo g_GridInfo;                                 // 0x0000000141995918
-Grid* INVENTORY_GetGrid(Inventory*, int, GridInfo*);     // 0x0000000140285100
+struct Info;
+Grid* INVENTORY_GetGrid(Inventory* inventory,size_t index,const Info* info);   // 0x0000000140285100
 int sub_0000000140288A60(Unit*, Inventory*, unsigned char); // 0x0000000140288A60
 // 0x0000000140286AB0
 void sub_0000000140286AB0(Unit* player, Inventory* inventory, Unit** output, unsigned slot)
@@ -24,7 +25,7 @@ void sub_0000000140286AB0(Unit* player, Inventory* inventory, Unit** output, uns
         return;
     if (inventory->signature != 0x1020304 || *k_output || slot > 12)
         return;
-    auto grid = INVENTORY_GetGrid(inventory, 0, &g_GridInfo);
+    auto grid = INVENTORY_GetGrid(inventory, 0, (const Info*)&g_GridInfo);
     if (!grid)
         return;
     int& paired = *(int*)&output; paired = sub_0000000140288A60(player, inventory, 1) == 2;

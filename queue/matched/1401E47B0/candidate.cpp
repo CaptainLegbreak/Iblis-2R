@@ -42,7 +42,9 @@ struct Widget_1401E47B0
     int nSelectedTab;                       // 0xDC4
 };
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 WidgetType* sub_0000000140668440();   // 0x0000000140668440
 // iblis: differs its result, the tab bar's type, is used here
 
@@ -103,7 +105,7 @@ struct Base_1401E47B0
 // Finds a descendant by name and returns it only if it is a tab bar.
 inline Widget_1401E47B0* FindTabs_1401E47B0(void* pRoot, const char* szName)
 {
-    Widget_1401E47B0* pChild = (Widget_1401E47B0*)UI_FindDescendantByName((D2Object140D33A80Strc*)pRoot, szName);
+    Widget_1401E47B0* pChild = (Widget_1401E47B0*)((void*)UI_FindDescendantByName((Object_0000000140667550*)((D2Object140D33A80Strc*)pRoot), szName));
     if (pChild)
     {
         WidgetType* pExpected = sub_0000000140668440();

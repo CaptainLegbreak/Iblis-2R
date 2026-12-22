@@ -9,7 +9,8 @@ struct Unit_1401BCFE0
 };
 
 int sub_000000014029D850(Unit_1401BCFE0* pUnit, int nValue);   // 0x000000014029D850
-void sub_000000014029D1C0(void* p1, int n2, int n3);   // 0x000000014029D1C0
+struct D2UnitStrc;
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 
 inline bool NeedsCheck_1401BCFE0(Unit_1401BCFE0* pUnit)
 {
@@ -35,5 +36,5 @@ void sub_00000001401BCFE0(void* pContext, Unit_1401BCFE0* pUnit, int nValue)
 {
     if (NeedsCheck_1401BCFE0(pUnit) && sub_000000014029D850(pUnit, nValue))
         return;
-    sub_000000014029D1C0(pUnit, nValue, 0);
+    sub_000000014029D1C0((D2UnitStrc*)pUnit, nValue, 0);
 }

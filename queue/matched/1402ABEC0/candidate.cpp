@@ -2,14 +2,14 @@
 // mode passes.
 struct Room_1402AB0A0;
 
-struct Rect_1402ABEC0
+struct Rect
 {
     int nX0;
     int nY0;
     int nX1;
     int nY1;
 
-    Rect_1402ABEC0(int nX, int nY, int nRadius)
+    Rect(int nX, int nY, int nRadius)
     {
         nX0 = nX - nRadius;
         nX1 = nX + nRadius;
@@ -20,7 +20,7 @@ struct Rect_1402ABEC0
 
 unsigned short sub_00000001402AB0A0(Room_1402AB0A0* pRoom, int nX, int nY, int nMask);   // 0x00000001402AB0A0
 int sub_00000001402ABB10(Room_1402AB0A0* pRoom, int nX, int nY, int nMask);   // 0x00000001402ABB10
-int sub_00000001402AB360(Room_1402AB0A0* pRoom, Rect_1402ABEC0* pRect, int nMask);   // 0x00000001402AB360
+int sub_00000001402AB360(Room_1402AB0A0* room,Rect* rect,unsigned mask);   // 0x00000001402AB360
 
 // 0x00000001402ABEC0
 int sub_00000001402ABEC0(Room_1402AB0A0* pRoom, int nX, int nY, int nMode, int nMask)
@@ -36,7 +36,7 @@ int sub_00000001402ABEC0(Room_1402AB0A0* pRoom, int nX, int nY, int nMode, int n
     case 2:
     case 4:
     {
-        Rect_1402ABEC0 tRect(nX, nY, 1);
+        Rect tRect(nX, nY, 1);
         return sub_00000001402AB360(pRoom, &tRect, nMask);
     }
     }

@@ -1,5 +1,6 @@
 // Appends a node holding nValue to a checked list (magic 0x01020304) and counts it.
-void sub_00000001407D0100();   // 0x00000001407D0100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 extern char allocator[];   // 0x0000000141D0B100
 
 struct Allocator_140288B90

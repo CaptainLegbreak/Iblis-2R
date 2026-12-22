@@ -7,9 +7,12 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140235A90(void* p0);   // 0x0000000140235A90
-void sub_0000000140235B10(void* p0);   // 0x0000000140235B10
-void sub_0000000140069240(void* p0);   // 0x0000000140069240
+struct Array_140235A90;
+void sub_0000000140235A90(Array_140235A90* pArray);   // 0x0000000140235A90
+struct Array_140235B10;
+void sub_0000000140235B10(Array_140235B10* pArray);   // 0x0000000140235B10
+struct Map_140069240;
+void sub_0000000140069240(Map_140069240* pMap);   // 0x0000000140069240
 
 struct Buffer_140234E80
 {
@@ -44,10 +47,10 @@ struct Object_140234E80
 // 0x0000000140234E80
 void sub_0000000140234E80(Object_140234E80* pThis)
 {
-    sub_0000000140235A90(pThis->a128);
-    sub_0000000140235B10(pThis->a100);
+    sub_0000000140235A90((Array_140235A90*)pThis->a128);
+    sub_0000000140235B10((Array_140235B10*)pThis->a100);
     pThis->tSecond.~Buffer_140234E80();
     pThis->tFirst.~Buffer_140234E80();
-    sub_0000000140069240(pThis->a28);
-    sub_0000000140069240(pThis->a08);
+    sub_0000000140069240((Map_140069240*)pThis->a28);
+    sub_0000000140069240((Map_140069240*)pThis->a08);
 }

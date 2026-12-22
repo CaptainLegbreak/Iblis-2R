@@ -34,7 +34,8 @@ static D2_NOINLINE void sub_00000001402C8FD0(void* pValue, unsigned char nType)
 }
 
 // iblis: differs the submitted callee definition reads a byte type; matching r10b next-type source.
-void sub_00000001402FB980(D2DrlgRoomStrc* pRoom, int nValue); // 0x00000001402FB980
+struct Object;
+void sub_00000001402FB980(Object* object,int deferred);   // 0x00000001402FB980
 // 0x00000001402C9430
 void sub_00000001402C9430(void*, D2DrlgRoomStrc* pRoom)
 {
@@ -47,7 +48,7 @@ void sub_00000001402C9430(void*, D2DrlgRoomStrc* pRoom)
  if (nNewType == 4) {
   Level_1402C9080* pLevel = pRoom->pLevel->pLevel1C8;
   D2_ASSERT(pLevel);
-  if (pLevel->nFlags110 & 1) sub_00000001402FB980(pRoom, 0);
+  if (pLevel->nFlags110 & 1) sub_00000001402FB980((Object*)pRoom, 0);
  }
 }
 

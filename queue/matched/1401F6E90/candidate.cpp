@@ -4,7 +4,8 @@ struct Panel {
     Widget* widget;
 };
 Panel* sub_000000014018B0C0(); // 0x14018B0C0
-void sub_0000000140670F90(Widget*, int); // 0x140670F90
+struct Handler_140670F90;
+void sub_0000000140670F90(Handler_140670F90* pThis, int nValue);   // 0x0000000140670F90
 void sub_00000001401F3D10(); // 0x1401F3D10
 
 // 0x1401F6E90
@@ -13,5 +14,5 @@ void sub_00000001401F6E90()
     sub_00000001401F3D10();
     Panel* panel = sub_000000014018B0C0();
     if (panel && panel->widget)
-        sub_0000000140670F90(panel->widget, 2);
+        sub_0000000140670F90((Handler_140670F90*)panel->widget, 2);
 }

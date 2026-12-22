@@ -9,11 +9,14 @@ struct Unk14026A0C0
     Unk14026A0C0Node* pNode;                    // 0x08
 };
 
-void Resize(Unk14026A0C0Node* pNode, void* pKey);   // 0x0000000140268210
+struct Vector_140268210
+{
+    void Resize(unsigned long long nNewSize);   // 0x0000000140268210
+};
 
 // 0x000000014026A0C0
 void* sub_000000014026A0C0(Unk14026A0C0* pThis, void** ppKey)
 {
-    Resize(pThis->pNode, *ppKey);
+    ((Vector_140268210*)(pThis->pNode))->Resize((unsigned long long)(*ppKey));
     return pThis->pNode->pFirst;
 }

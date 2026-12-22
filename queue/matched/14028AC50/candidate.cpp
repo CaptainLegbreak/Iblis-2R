@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct ItemData {
     int quality;
     unsigned char reserved[48];
@@ -23,15 +25,18 @@ struct SetRecord {
     unsigned char reserved[456];
     int field_1C8;
 };
-D2ItemsTxt* sub_000000014025BCE0(unsigned char, int); // 0x14025BCE0
-UniqueRecord* sub_000000014009A910(unsigned char, int); // 0x14009A910
+struct Record_14025BCE0;
+Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, uint32_t nIndex);   // 0x000000014025BCE0
+struct Record_14009A910;
+Record_14009A910* sub_000000014009A910(uint8_t nVersion, int nId);   // 0x000000014009A910
 int ITEMS_GetFileIndex(Unit*); // 0x140273B40
-SetRecord* sub_000000014009A8A0(unsigned char, int); // 0x14009A8A0
+struct Record_14009A8A0;
+Record_14009A8A0* sub_000000014009A8A0(uint8_t nVersion, int nId);   // 0x000000014009A8A0
 
 // 0x14028AC50
 int sub_000000014028AC50(Unit* item)
 {
-    D2ItemsTxt* base = sub_000000014025BCE0(item ? item->tableIndex : 0, !item ? 0xffffffffu : item->classId);
+    D2ItemsTxt* base = ((D2ItemsTxt*)sub_000000014025BCE0(item ? item->tableIndex : 0, !item ? 0xffffffffu : item->classId));
     if (base && base->field_1B8 > 0)
         return base->field_1B8;
     if (!item || item->type != 4 || !item->data)
@@ -39,13 +44,13 @@ int sub_000000014028AC50(Unit* item)
     switch (item->data->quality) {
     case 5: {
         int id = ITEMS_GetFileIndex(item);
-        SetRecord* record = sub_000000014009A8A0(item->tableIndex, id);
+        SetRecord* record = ((SetRecord*)sub_000000014009A8A0(item->tableIndex, id));
         if (record)
             return record->field_1C8;
         break;
     }
     case 7: {
-        UniqueRecord* record = sub_000000014009A910(item->tableIndex, item->data->fileIndex);
+        UniqueRecord* record = ((UniqueRecord*)sub_000000014009A910(item->tableIndex, item->data->fileIndex));
         if (record)
             return record->field_158;
         break;

@@ -14,7 +14,7 @@ public:
 };
 
 // One 0x80-byte slot: a shared object and its other data.
-struct Slot_1401B1530
+struct Link_14010D650
 {
     void* pObject;                              // 0x00
     RefCount_0000000140847080* pRefCount;       // 0x08
@@ -27,18 +27,18 @@ struct Table_1401B1530
     void* p00;                                  // 0x00
     unsigned int** ppPages;                     // 0x08
     char pad10[0x28];
-    Slot_1401B1530* pSlots;                     // 0x38
+    Link_14010D650* pSlots;                     // 0x38
 };
 
 void* Assure(void* pSource);   // 0x00000001401B1320
-void sub_000000014064C150(Slot_1401B1530* pSlot);   // 0x000000014064C150
+void sub_000000014064C150(Link_14010D650* pLink);   // 0x000000014064C150
 
 // Releases the object held in the handle's slot.
 // 0x00000001401B1530
 void sub_00000001401B1530(void* pSource, unsigned int nHandle)
 {
     Table_1401B1530* pTable = static_cast<Table_1401B1530*>(Assure(pSource));
-    Slot_1401B1530* pSlot = &pTable->pSlots[pTable->ppPages[(nHandle >> 8) & 0xFFF][nHandle & 0xFF]];
+    Link_14010D650* pSlot = &pTable->pSlots[pTable->ppPages[(nHandle >> 8) & 0xFFF][nHandle & 0xFF]];
     if (!pSlot->pObject)
         return;
     sub_000000014064C150(pSlot);

@@ -5,14 +5,15 @@ struct D2UnitStrc { char unknown[0x100]; D2UnitStateStrc* pState; };
 extern sub_0000000140BC7BB0_Object g_0000000141E15360; // 0x0000000141E15360
 extern unsigned long long g_0000000141E153F8; // 0x0000000141E153F8
 void* sub_0000000140BC8000(sub_0000000140BC7BB0_Object* pPool); // 0x0000000140BC8000
-void sub_000000014028FCA0(D2UnitStrc* pUnit); // 0x000000014028FCA0
+struct Unit28FCA0;
+void sub_000000014028FCA0(Unit28FCA0* unit);   // 0x000000014028FCA0
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(void*);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(void*);
 // 0x000000014027DB50
 void sub_000000014027DB50(D2UnitStrc* pUnit)
 {
     D2_ASSERT(pUnit);
-    if (pUnit->pState) sub_000000014028FCA0(pUnit);
+    if (pUnit->pState) sub_000000014028FCA0((Unit28FCA0*)pUnit);
     AcquireSRWLockExclusive(&g_0000000141E153F8);
     auto* pState = static_cast<D2UnitStateStrc*>(sub_0000000140BC8000(&g_0000000141E15360));
     ReleaseSRWLockExclusive(&g_0000000141E153F8);

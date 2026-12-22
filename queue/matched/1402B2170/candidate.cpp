@@ -16,7 +16,8 @@ struct IAllocator_415AEB00{AllocatorVTable*pVtbl;};
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 void DATATBLS_CompileTxt(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,Callback*); // 0x00000001402492B0
 // iblis: differs current typed32B schema/40B callback views, all seven actual CompileTxt slots.
-void sub_00000001400BCAF0(D2VectorStrc*,D2VectorStrc*); // 0x00000001400BCAF0
+struct Array_1400BCAF0;
+void sub_00000001400BCAF0(Array_1400BCAF0* pThis, Array_1400BCAF0* pOther);   // 0x00000001400BCAF0
 struct Tables{char beforeNames[0x1988];D2VectorStrc names[3];};
 struct D2DataTablesSlotStrc{Tables*table;void*other;};extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
 // iblis: differs actual16B dataset slots and current three24B word-vector fields at1988.
@@ -30,9 +31,9 @@ void sub_00000001402B2170(unsigned char version,const char*name,int index){
  if(static_cast<unsigned>(index)<=2){
   D2VectorStrc rows;Callback callback(g_0000000141725DC0,&rows);
   DATATBLS_CompileTxt(version,name,name,name,fields,2,&callback);
-  D2VectorStrc result;sub_00000001400BCAF0(&result,&rows);FreeVector(&rows);
+  D2VectorStrc result;sub_00000001400BCAF0((Array_1400BCAF0*)&result, (Array_1400BCAF0*)&rows);FreeVector(&rows);
   auto target=&table->names[index];
-  if(target!=&result){FreeVector(target);sub_00000001400BCAF0(target,&result);}
+  if(target!=&result){FreeVector(target);sub_00000001400BCAF0((Array_1400BCAF0*)target, (Array_1400BCAF0*)&result);}
   if(!(result.nCapacity&0x8000000000000000)){auto a=sub_0000000140BB4BD0();a->pVtbl->Free(a,result.pData);}
  }
 }

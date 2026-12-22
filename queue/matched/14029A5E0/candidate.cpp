@@ -16,7 +16,8 @@ struct IAllocator_415AEB00{AllocatorVTable*pVtbl;};
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 void DATATBLS_CompileTxt(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,Callback*); // 0x00000001402492B0
 // iblis: differs current typed32B schema/40B callback views, all seven actual CompileTxt slots.
-void sub_000000014029CBA0(D2VectorStrc*,D2VectorStrc*); // 0x000000014029CBA0
+struct Array_14029CBA0;
+void sub_000000014029CBA0(Array_14029CBA0* pThis, Array_14029CBA0* pOther);   // 0x000000014029CBA0
 // Partial actual360B object-record view, consumed FrameCnt array at152; completeextent proven by row compiler/move iteration.
 struct Record{unsigned char prefix[152];unsigned int frameCount[8];unsigned char tail[360-184];};
 static_assert(sizeof(Record)==360,"currentobjects");
@@ -25,7 +26,8 @@ struct D2DataTablesSlotStrc{Tables*table;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
 // iblis: differs actual overlay/sound fields, identical16B dataset slots.
 __forceinline void FreeVector(D2VectorStrc*v){if(!(v->nCapacity&0x8000000000000000)){void*memory=v->pData;auto a=sub_0000000140BB4BD0();a->pVtbl->Free(a,memory);v->pData=nullptr;}}
-void* sub_00000001407D2ED0(); // 0x00000001407D2ED0
+struct Table_00000001407D2ED0;
+Table_00000001407D2ED0* sub_00000001407D2ED0();   // 0x00000001407D2ED0
 // 0x000000014029A5E0
 void DATATBLS_LoadObjectsTxt(unsigned char version){
  // non-original: exactly the same1..3 dataset predicate in its observed unsigned-byte range representation.
@@ -179,14 +181,14 @@ void DATATBLS_LoadObjectsTxt(unsigned char version){
 { "AutoMap",2,0,356,nullptr },
 { "end",0,0,0,nullptr }
  };
- table->objectLink=sub_00000001407D2ED0();
+ table->objectLink=((void*)sub_00000001407D2ED0());
  D2VectorStrc*target;
  {
   D2VectorStrc rows;Callback callback(g_0000000141729560,&rows);
   DATATBLS_CompileTxt(version,"objects","objects","objects",fields,360,&callback);
-  D2VectorStrc result;sub_000000014029CBA0(&result,&rows);FreeVector(&rows);
+  D2VectorStrc result;sub_000000014029CBA0((Array_14029CBA0*)&result, (Array_14029CBA0*)&rows);FreeVector(&rows);
   target=&table->objects;
-  if(target!=&result){FreeVector(target);sub_000000014029CBA0(target,&result);}
+  if(target!=&result){FreeVector(target);sub_000000014029CBA0((Array_14029CBA0*)target, (Array_14029CBA0*)&result);}
   if(!(result.nCapacity&0x8000000000000000)){auto a=sub_0000000140BB4BD0();a->pVtbl->Free(a,result.pData);}
  }
  // Current source range view retains actual published output vector; no obsolete Unicode translation calls remain in current target.

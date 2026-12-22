@@ -1,4 +1,5 @@
-void sub_00000001407D0100();   // 0x00000001407D0100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 struct Allocator_1402E6520 { virtual void Slot0(); virtual void* Alloc(unsigned long long nSize, unsigned long long nAlignment); };
 extern char allocator[];   // 0x0000000141D0B100
 struct Node_1402E6520 { void* p00; void* p08; void* p10; void* p18; void* p20; void* p28; Node_1402E6520* pNext; };

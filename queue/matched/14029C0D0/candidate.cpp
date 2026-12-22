@@ -31,7 +31,8 @@ struct D2TxtRowVector
     }
 };
 
-void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x0000000140267480
+struct Array_140267480;
+void D2TxtRowVector_MoveFrom(Array_140267480* pThis, Array_140267480* pOther);   // 0x0000000140267480
 
 // Actual40B inline capacity with16B active functor; actual vector-before-vtable binding.
 struct D2TxtRowCallback {
@@ -84,8 +85,8 @@ void sub_000000014029C0D0(unsigned char version){
  {
  D2TxtRowVector rows;D2TxtRowCallback callback(gpRowFunctorVTable,&rows);
  DATATBLS_CompileTxt(version,"objgroup","objgroup","objgroup",fields,48,&callback);
- D2TxtRowVector result;D2TxtRowVector_MoveFrom(&result,&rows);FreeVector(&rows);
- auto target=&tables->groups;if(target!=&result){FreeVector(target);D2TxtRowVector_MoveFrom(target,&result);}
+ D2TxtRowVector result;D2TxtRowVector_MoveFrom((Array_140267480*)&result, (Array_140267480*)&rows);FreeVector(&rows);
+ auto target=&tables->groups;if(target!=&result){FreeVector(target);D2TxtRowVector_MoveFrom((Array_140267480*)target, (Array_140267480*)&result);}
  if(!(result.nCapacity&0x8000000000000000)){auto a=FOG_GetAllocator();a->pVtbl->pfFree(a,result.pData);}
  }
 }

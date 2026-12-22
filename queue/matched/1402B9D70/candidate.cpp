@@ -30,7 +30,8 @@ struct D2TxtRowVector
     }
 };
 
-void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x00000001402BDC80
+struct Array_1402BDC80;
+void D2TxtRowVector_MoveFrom(Array_1402BDC80* pThis, Array_1402BDC80* pOther);   // 0x00000001402BDC80
 
 struct D2TxtRowCallback {
  struct Functor {void*vtable;D2TxtRowVector*rows;Functor(){}};
@@ -97,7 +98,7 @@ void sub_00000001402B9D70(unsigned char nDataSet)
         DATATBLS_CompileTxt(nDataSet, "MonLvl", "MonLvl", "MonLvl", pTbl, 120, &tCallback);
 
         D2TxtRowVector tResult;
-        D2TxtRowVector_MoveFrom(&tResult, &tRows);
+        D2TxtRowVector_MoveFrom((Array_1402BDC80*)&tResult, (Array_1402BDC80*)&tRows);
         if (!(tRows.nCapacity & 0x8000000000000000))
         {
             void* pMemory = tRows.pData;
@@ -116,7 +117,7 @@ void sub_00000001402B9D70(unsigned char nDataSet)
                 pAllocator->pVtbl->pfFree(pAllocator, pMemory);
                 pTarget->pData = nullptr;
             }
-            D2TxtRowVector_MoveFrom(pTarget, &tResult);
+            D2TxtRowVector_MoveFrom((Array_1402BDC80*)pTarget, (Array_1402BDC80*)&tResult);
         }
 
         if (!(tResult.nCapacity & 0x8000000000000000))

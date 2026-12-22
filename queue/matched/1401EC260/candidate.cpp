@@ -6,14 +6,14 @@ struct EnumType_000000014014D5A0
     const void* pVtbl;
 };
 
-long long sub_0000000140665A70(const void* pDescriptor);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern const char g_000000014171DF28[];   // 0x000000014171DF28
 extern const char g_0000000141D28930[];   // 0x0000000141D28930
 extern const char g_0000000141720DE0[];   // 0x0000000141720DE0
 
 struct ScrollOfInifussPanel_00000001401EC260 : EnumType_000000014014D5A0
 {
-    ScrollOfInifussPanel_00000001401EC260() : EnumType_000000014014D5A0("ScrollOfInifussPanel", sub_0000000140665A70(g_000000014171DF28), g_0000000141D28930)
+    ScrollOfInifussPanel_00000001401EC260() : EnumType_000000014014D5A0("ScrollOfInifussPanel", ((long long)sub_0000000140665A70((const char*)g_000000014171DF28)), g_0000000141D28930)
     {
         pVtbl = g_0000000141720DE0;
     }

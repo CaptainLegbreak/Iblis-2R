@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct Object_1402019A0
 {
     char unk0x000[0x1BD];
@@ -10,12 +12,13 @@ struct Record_1401F8DA0
     int nValue;                             // 0x1D8
 };
 
-void* sub_000000014006CD90(unsigned char nType, int nId);   // 0x000000014006CD90
+struct Record_1401B7560;
+Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
 void sub_00000001401BCBA0(Object_1402019A0* pUnit, int nValue);   // 0x00000001401BCBA0
 
 inline Record_1401F8DA0* GetRecord_1401F8DA0(unsigned char nVersion, int nId)
 {
-    return (Record_1401F8DA0*)sub_000000014006CD90(nVersion, nId);
+    return (Record_1401F8DA0*)((void*)sub_000000014006CD90(nVersion, nId));
 }
 
 // Looks up record nId of the unit's data version (version 0 without a unit) and, when it exists, hands its

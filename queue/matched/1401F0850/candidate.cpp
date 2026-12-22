@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141721270[];   // 0x0000000141721270
 
 struct EmoteWheelPanel_00000001401F0850 : EnumType_000000014014D5A0
@@ -43,9 +43,9 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001401F0850()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("IntPoint"), { 8, 0xC, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, 0xC, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static EmoteWheelPanel_00000001401F0850 s_tType("EmoteWheelPanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static EmoteWheelPanel_00000001401F0850 s_tType("EmoteWheelPanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

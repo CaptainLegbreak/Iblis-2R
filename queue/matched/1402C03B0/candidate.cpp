@@ -9,16 +9,16 @@ struct Element_1402C03B0
     char aTail[0x4];
 };
 
-struct Grow_00000001402BEDA0
+struct Vector_00000001402BEDA0
 {
+    void Reserve(unsigned long long nRequired);   // 0x00000001402BEDA0
     Element_1402C03B0* pData;
     unsigned long long nSize;
     unsigned long long nCapacity : 63;
     unsigned long long bFixed : 1;
 };
-void Reserve(Grow_00000001402BEDA0* pThis, unsigned long long nCount);   // 0x00000001402BEDA0
 
-inline void Erase_1402C03B0(Grow_00000001402BEDA0* pArray, Element_1402C03B0* pFirst, Element_1402C03B0* pLast)
+inline void Erase_1402C03B0(Vector_00000001402BEDA0* pArray, Element_1402C03B0* pFirst, Element_1402C03B0* pLast)
 {
     if (pFirst != pLast)
     {
@@ -29,13 +29,13 @@ inline void Erase_1402C03B0(Grow_00000001402BEDA0* pArray, Element_1402C03B0* pF
     }
 }
 
-inline void Resize_1402C03B0(Grow_00000001402BEDA0* pArray, unsigned long long nSize)
+inline void Resize_1402C03B0(Vector_00000001402BEDA0* pArray, unsigned long long nSize)
 {
     if (nSize < pArray->nSize)
         Erase_1402C03B0(pArray, pArray->pData + nSize, pArray->pData + pArray->nSize);
     else if (nSize > pArray->nSize)
     {
-        Reserve(pArray, nSize);
+        pArray->Reserve(nSize);
         auto p = pArray->pData + pArray->nSize;
         auto pEnd = pArray->pData + nSize;
         while (p != pEnd)
@@ -51,7 +51,7 @@ inline void Resize_1402C03B0(Grow_00000001402BEDA0* pArray, unsigned long long n
 struct Context_1402C03B0
 {
     void* pUnknown;
-    Grow_00000001402BEDA0* pArray;
+    Vector_00000001402BEDA0* pArray;
 };
 
 // Resize the array and return its storage.

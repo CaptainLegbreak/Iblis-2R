@@ -1,6 +1,7 @@
 extern "C" void* __cdecl memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
-void sub_00000001407D0100();   // 0x00000001407D0100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 struct Allocator_14026DD00 { virtual void Slot0(); virtual void* Alloc(unsigned long long nSize, unsigned long long nAlignment); };
 extern char allocator[];   // 0x0000000141D0B100
 struct Data_14026DD00 { char aUnk00[0xC]; int nId; char aUnk10[0x54-0x10]; unsigned char bFlag54; unsigned char bFlag55; char aUnk56[0xD8-0x56]; };

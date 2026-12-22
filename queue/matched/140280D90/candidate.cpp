@@ -32,7 +32,8 @@ struct Unit_0000000140280D90
     unsigned char nSlot;                    // 0x1BD
 };
 
-int sub_0000000140255080(int* pKind);   // 0x0000000140255080
+struct Unit;
+int sub_0000000140255080(Unit* p);   // 0x0000000140255080
 
 // 0x0000000140280D90
 bool sub_0000000140280D90(Unit_0000000140280D90* pUnit)
@@ -50,7 +51,7 @@ bool sub_0000000140280D90(Unit_0000000140280D90* pUnit)
     if (!pData || pData->nState >= 0 || !(pData->dwFlags & 0x8000))
         return false;
 
-    if (sub_0000000140255080(&pUnit->nType) != 2)
+    if (sub_0000000140255080((Unit*)&pUnit->nType) != 2)
         return false;
 
     return true;

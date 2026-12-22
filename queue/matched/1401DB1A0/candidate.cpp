@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141720358[];   // 0x0000000141720358
 
 struct BeltWidget_00000001401DB1A0 : EnumType_000000014014D5A0
@@ -57,12 +57,12 @@ EnumType_000000014014D5A0* sub_00000001401DB1A0()
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(3, "poppedCapFilename"), 0x5D8, nullptr, { 0x28, -1, -1 } },
         { "poppedCapFilename", 3, 0x600, nullptr, { 0x28, -1, -1 } },
-        { "cellOffsetInRow", 4, 0x628, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
-        { "itemOffsetInCell", 4, 0x630, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
-        { "cellPadding", 4, 0x638, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { "cellOffsetInRow", 4, 0x628, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "itemOffsetInCell", 4, 0x630, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "cellPadding", 4, 0x638, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { "controllerDefaultItemTransparency", 2, 0x6A8, nullptr, { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static BeltWidget_00000001401DB1A0 s_tType("BeltWidget", sub_0000000140665A70("InventoryItemWidget"), s_aProperties);
+    static BeltWidget_00000001401DB1A0 s_tType("BeltWidget", ((long long)sub_0000000140665A70((const char*)("InventoryItemWidget"))), s_aProperties);
     return &s_tType;
 }

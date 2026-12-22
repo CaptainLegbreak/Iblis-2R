@@ -34,30 +34,34 @@ struct String_140236B00
     }
 };
 
-struct Message_140236B00
+struct Key_140C12500
 {
     int nKind;                      // 0x00
     String_140236B00 tText;         // 0x08
 };
 
-struct Object_140236B00
+struct TextView_140C12500
 {
     void* pUnknown00;
     unsigned long long nCount;      // 0x08
 };
 
 struct Manager;
-Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
-void Queue(void* pQueue, Message_140236B00* pMessage, Object_140236B00* pObject);   // 0x0000000140C12500
+struct Registry_140C062C0;
+Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
+struct Owner_140C12500
+{
+    void Queue(const Key_140C12500& tKey, const TextView_140C12500& tText);   // 0x0000000140C12500
+};
 
 // Posts a kind-10 message about the object to the queue at +0x50BAC0 of the returned context, when it holds anything.
 // 0x0000000140236B00
-void sub_0000000140236B00(Object_140236B00* pObject)
+void sub_0000000140236B00(TextView_140C12500* pObject)
 {
     if (pObject->nCount > 0)
     {
-        Message_140236B00 tMessage;
+        Key_140C12500 tMessage;
         tMessage.nKind = 10;
-        Queue((char*)sub_0000000140C062C0() + 0x50BAC0, &tMessage, pObject);
+        ((Owner_140C12500*)((char*)((Manager*)sub_0000000140C062C0()) + 0x50BAC0))->Queue(*(const Key_140C12500*)(&tMessage), *(const TextView_140C12500*)pObject);
     }
 }

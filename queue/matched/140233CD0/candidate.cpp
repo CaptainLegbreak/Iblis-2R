@@ -26,7 +26,9 @@ struct Widget {
     unsigned char mode;
 };
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 WidgetType* sub_000000014021EF60(); // 0x14021EF60
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
 
@@ -40,7 +42,7 @@ void sub_0000000140233CD0(Widget* root_p, Unit* unit)
     // non-original: read through a reference, which gives the original's register order
     Widget*& root_r = root_p;
     Widget* root = root_r;
-    Widget* child = static_cast<Widget*>(UI_FindDescendantByName(reinterpret_cast<D2Object140D33A80Strc*>(root), g_0000000141722DD0));
+    Widget* child = static_cast<Widget*>(((void*)UI_FindDescendantByName((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), g_0000000141722DD0)));
     if (child) {
         WidgetType* expected = sub_000000014021EF60();
         for (WidgetType* type = child->type(); type; type = type->parent) {
@@ -58,7 +60,7 @@ void sub_0000000140233CD0(Widget* root_p, Unit* unit)
             }
         }
     }
-    child = static_cast<Widget*>(UI_FindDescendantByName(reinterpret_cast<D2Object140D33A80Strc*>(root), g_0000000141722DC8));
+    child = static_cast<Widget*>(((void*)UI_FindDescendantByName((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), g_0000000141722DC8)));
     if (!child)
         return;
     WidgetType* expected = sub_000000014021EF60();

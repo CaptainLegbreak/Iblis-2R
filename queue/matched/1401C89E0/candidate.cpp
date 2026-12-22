@@ -36,8 +36,11 @@ struct Object_1401C89E0
     char tMember[0x8];                      // 0x130
 };
 
-struct Object_1406579A0;
-void sub_0000000140666FD0(Object_1406579A0* pThis);   // 0x0000000140666FD0
+struct Object_0000000140666FD0;
+struct Object_0000000140666FD0
+{
+    ~Object_0000000140666FD0();   // 0x0000000140666FD0
+};
 void sub_0000000140663DD0(char* pThis);   // 0x0000000140663DD0
 // iblis: differs this caller passes only the object; the other declarations list registers the destructor never reads
 
@@ -50,5 +53,5 @@ void sub_00000001401C89E0(void* pObject)
     sub_0000000140663DD0(pThis->tMember);
     pThis->tBuffer.~Buffer_1401C89E0();
     pThis->pVtbl = g_000000014171FB88;
-    sub_0000000140666FD0((Object_1406579A0*)pThis);
+    ((Object_0000000140666FD0*)pThis)->~Object_0000000140666FD0();
 }

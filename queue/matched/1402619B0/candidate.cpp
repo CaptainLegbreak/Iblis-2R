@@ -31,7 +31,8 @@ struct D2TxtRowVector
     }
 };
 
-void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x000000014024D1A0
+struct Array_14024D1A0;
+void D2TxtRowVector_MoveFrom(Array_14024D1A0* pThis, Array_14024D1A0* pOther);   // 0x000000014024D1A0
 
 // Actual40B inline capacity with16B active functor; actual vector-before-vtable binding.
 struct D2TxtRowCallback {
@@ -92,7 +93,7 @@ void DATATBLS_LoadItemRatioTxt(unsigned char nDataSet)
         DATATBLS_CompileTxt(nDataSet, "itemratio", "itemratio", "itemratio", pTbl, 0x44, &tCallback);
 
         D2TxtRowVector tResult;
-        D2TxtRowVector_MoveFrom(&tResult, &tRows);
+        D2TxtRowVector_MoveFrom((Array_14024D1A0*)&tResult, (Array_14024D1A0*)&tRows);
         if (!(tRows.nCapacity & 0x8000000000000000))
         {
             void* pMemory = tRows.pData;
@@ -111,7 +112,7 @@ void DATATBLS_LoadItemRatioTxt(unsigned char nDataSet)
                 pAllocator->pVtbl->pfFree(pAllocator, pMemory);
                 pTarget->pData = nullptr;
             }
-            D2TxtRowVector_MoveFrom(pTarget, &tResult);
+            D2TxtRowVector_MoveFrom((Array_14024D1A0*)pTarget, (Array_14024D1A0*)&tResult);
         }
 
         if (!(tResult.nCapacity & 0x8000000000000000))

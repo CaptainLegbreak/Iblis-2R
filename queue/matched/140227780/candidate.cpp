@@ -186,7 +186,9 @@ void sub_00000001406678E0(Widget* panel, void* event);   // 0x00000001406678E0
 void sub_0000000140227E70();   // 0x0000000140227E70
 void sub_00000001402280E0();   // 0x00000001402280E0
 void sub_00000001402287F0(Widget* root, bool enabled);   // 0x00000001402287F0
-void sub_0000000140228350(Widget* pPanel, void* pEvent);   // 0x0000000140228350
+struct Widget_140228350;
+struct Message_140228350;
+void sub_0000000140228350(Widget_140228350* pThis, Message_140228350* pEvent);   // 0x0000000140228350
 struct PanelEvent_140227780
 {
     unsigned long long nTarget;             // 0x00
@@ -205,7 +207,7 @@ void sub_0000000140227780(Widget* pThis, PanelEvent_140227780* pEvent)
     switch (pEvent->nTarget)
     {
     case 0x4AE067C6248B6042ull:
-        sub_0000000140228350(pThis, pEvent);
+        sub_0000000140228350((Widget_140228350*)pThis, (Message_140228350*)pEvent);
         return;
     case 0x85B4EC198D19AA27ull:
         switch (pEvent->nAction)

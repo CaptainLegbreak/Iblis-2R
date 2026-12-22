@@ -46,7 +46,7 @@ struct SharedPtr_140097000
     RefCount_140097000* pRep;               // 0x08
 };
 struct Member20_14057E040;
-Member20_14057E040* OwnedPair_14057DE10(Member20_14057E040* pThis, Member20_14057E040* pRight);   // 0x0000000140097000
+SharedPtr_140097000* OwnedPair_14057DE10(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
 
 struct String_140088E90
 {
@@ -105,7 +105,7 @@ struct Entry_1401AFD70
     }
     Entry_1401AFD70& operator=(Entry_1401AFD70&& t)
     {
-        OwnedPair_14057DE10((Member20_14057E040*)&tShared, (Member20_14057E040*)&t.tShared);
+        ((Member20_14057E040*)OwnedPair_14057DE10((SharedPtr_140097000*)((Member20_14057E040*)&tShared), (SharedPtr_140097000*)((Member20_14057E040*)&t.tShared)));
         n10 = t.n10;
         n18 = t.n18;
         n20 = t.n20;

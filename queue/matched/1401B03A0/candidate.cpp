@@ -1,6 +1,6 @@
 // Move constructor: takes the two owned pointers (leaving the source empty), copies the plain fields, moves the member at +0x28 and copies the tail.
 
-struct Member_1401B03A0
+struct String_140035890
 {
     void* pData;                            // 0x00
     char aUnk08[0x48 - 0x08];
@@ -19,12 +19,12 @@ struct Object_1401B03A0
     int nField10;                           // 0x10
     void* pField18;                         // 0x18
     int nField20;                           // 0x20
-    Member_1401B03A0 tMember;               // 0x28
+    String_140035890 tMember;               // 0x28
     Pair_1401B03A0 tPair;                   // 0x70
     bool bField78;                          // 0x78
 };
 
-void sub_00000001401B0520(Member_1401B03A0* pThis, Member_1401B03A0* pOther);   // 0x00000001401B0520
+String_140035890* sub_00000001401B0520(String_140035890* pTo, String_140035890* pFrom);   // 0x00000001401B0520
 
 // 0x00000001401B03A0
 Object_1401B03A0* sub_00000001401B03A0(Object_1401B03A0* pThis, Object_1401B03A0* pOther)

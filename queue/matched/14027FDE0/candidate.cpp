@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct Record_14027FDE0
 {
     char aPad[0x32];
@@ -18,7 +20,8 @@ struct Unit_14027FDE0
     unsigned char nVersion; // 0x1BD
 };
 
-void* sub_000000014006CD90(unsigned char nType, int nId);   // 0x000000014006CD90
+struct Record_1401B7560;
+Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
 
 // 0x000000014027FDE0
 int sub_000000014027FDE0(Unit_14027FDE0* pUnit, int nMode, int nValue)
@@ -30,7 +33,7 @@ int sub_000000014027FDE0(Unit_14027FDE0* pUnit, int nMode, int nValue)
             return 1;
         if (nValue == 18 && pUnit && pUnit->pPath && pUnit->pPath->ppIds)
         {
-            Record_14027FDE0* pRecord = (Record_14027FDE0*)sub_000000014006CD90(pUnit->nVersion, **pUnit->pPath->ppIds);
+            Record_14027FDE0* pRecord = (Record_14027FDE0*)((void*)sub_000000014006CD90(pUnit->nVersion, **pUnit->pPath->ppIds));
             if (pRecord && pRecord->nKind == 10)
                 return 1;
         }

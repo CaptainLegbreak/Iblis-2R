@@ -1,6 +1,8 @@
+#include <cstdint>
+
 #include "D2Assert.h"
 struct D2UnitStrc {char pad[0x1bd];unsigned char tableIndex;};
-int sub_000000014029D380(D2UnitStrc*,int); // 0x000000014029D380
+uint32_t sub_000000014029D380(D2UnitStrc* pUnit, int nIndex);   // 0x000000014029D380
 struct StateRecord {char pad[0x40];int value;};
 struct Tables {char pad[0x2c8];StateRecord* records;unsigned long long count;char pad2d8[0x228];short* selected;unsigned long long selectedCount;};
 struct D2DataTablesSlotStrc {Tables* pDataTables;void* pUnused;};
@@ -13,7 +15,7 @@ int sub_000000014029D970(D2UnitStrc* unit) {
  int result=0;auto table=UnitTables(unit);
  for(auto p=table->selected,end=p+table->selectedCount;p!=end;++p) {
   auto id=*p;
-  if(sub_000000014029D380(unit,id)){result=Record(unit->tableIndex,id)->value;break;}
+  if(sub_000000014029D380(unit, id)){result=Record(unit->tableIndex,id)->value;break;}
  }
  return result;
 }

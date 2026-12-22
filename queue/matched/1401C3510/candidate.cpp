@@ -1,3 +1,5 @@
+#include <cstdint>
+
 #include "D2Assert.h"
 
 struct Inner_1401C3510
@@ -20,13 +22,14 @@ struct Unit_1401C3510
     unsigned char nTableVersion;            // 0x1BD
 };
 
-void* sub_000000014006CD90(unsigned char nType, int nId);   // 0x000000014006CD90
+struct Record_1401B7560;
+Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
 
 // Looks up record nId for the unit's table version; when it exists, clears the counter in the unit's data and returns 1.
 // 0x00000001401C3510
 int sub_00000001401C3510(Unit_1401C3510* pUnit, int nId)
 {
-    if (!sub_000000014006CD90(pUnit ? pUnit->nTableVersion : 0, nId))
+    if (!((void*)sub_000000014006CD90(pUnit ? pUnit->nTableVersion : 0, nId)))
         return 0;
 
     D2_ASSERT(pUnit);

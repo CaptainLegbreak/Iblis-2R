@@ -30,7 +30,8 @@ struct Array_1402A2770
 };
 
 struct Owner;
-void sub_00000001402E8DD0(Owner* pOwner);   // 0x00000001402E8DD0
+struct Owner_1402E8DD0;
+void sub_00000001402E8DD0(Owner_1402E8DD0* owner);   // 0x00000001402E8DD0
 
 // One cached image: a size and the memory from the global heap.
 struct Image_1402A2770
@@ -137,7 +138,7 @@ void sub_00000001402A2770(unsigned char nVersion)
     D2DataTablesStrc* pDataTables = g_aDataTables[nVersion].pDataTables;
     Owner** pItem = pDataTables->tRecords_1970.pData;
     for (Owner** pEnd = pItem + pDataTables->tRecords_1970.nSize; pItem != pEnd; ++pItem)
-        sub_00000001402E8DD0(reinterpret_cast<Owner*>(pItem));
+        sub_00000001402E8DD0((Owner_1402E8DD0*)(reinterpret_cast<Owner*>(pItem)));
     pDataTables->tRecords_1970.nSize = 0;
     sub_00000001402A3B10(reinterpret_cast<Array*>(&pDataTables->tRecords_1970));
     for (Element_1402A4000& t : pDataTables->tRecords_1910)
@@ -151,7 +152,7 @@ void sub_00000001402A2770(unsigned char nVersion)
             }
             FreeImage(&t.tThird);
             FreeImage(&t.tFourth);
-            sub_00000001402E8DD0(reinterpret_cast<Owner*>(&t.pSprite));
+            sub_00000001402E8DD0((Owner_1402E8DD0*)(reinterpret_cast<Owner*>(&t.pSprite)));
         }
     }
     pDataTables->tRecords_1910.nSize = 0;

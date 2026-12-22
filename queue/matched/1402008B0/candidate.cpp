@@ -9,14 +9,15 @@ struct D2UnitStrc
     unsigned char tableIndex;               // 0x1BD
 };
 
-void* sub_000000014006CD90(uint8_t nVersion, int nValue); // 0x000000014006CD90
+struct Record_1401B7560;
+Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
 int sub_0000000140200DF0(D2UnitStrc* pUnit, int nValue); // 0x0000000140200DF0
 int sub_00000001401BCA80(D2UnitStrc* pUnit, int nValue); // 0x00000001401BCA80
 
 // 0x00000001402008B0
 int sub_00000001402008B0(D2UnitStrc* pUnit, int nValue)
 {
-    if (!sub_000000014006CD90(pUnit ? pUnit->tableIndex : 0, nValue))
+    if (!((void*)sub_000000014006CD90(pUnit ? pUnit->tableIndex : 0, nValue)))
         return 0;
     int nResult = sub_0000000140200DF0(pUnit, nValue);
     if (nResult <= 0)

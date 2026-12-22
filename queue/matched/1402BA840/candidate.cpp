@@ -30,7 +30,8 @@ struct D2TxtRowVector
     }
 };
 
-void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x00000001402BDDE0
+struct Array_1402BDDE0;
+void D2TxtRowVector_MoveFrom(Array_1402BDDE0* pThis, Array_1402BDDE0* pOther);   // 0x00000001402BDDE0
 
 struct D2TxtRowCallback {
  struct Functor {void*vtable;D2TxtRowVector*rows;Functor(){}};
@@ -56,8 +57,12 @@ __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char version) {
  return g_aDataTables[version].tables;
 }
 
-void* sub_00000001407D2ED0(); // 0x00000001407D2ED0
-void Resize(SeqInfo**,Size); // 0x00000001402BCE40
+struct Table_00000001407D2ED0;
+Table_00000001407D2ED0* sub_00000001407D2ED0();   // 0x00000001407D2ED0
+struct Array
+{
+    void Resize(Size next);   // 0x00000001402BCE40
+};
 // Actual ordinary sequence-info array resize, same source-established pointer/count physical view; all current inputs kept.
 // 0x00000001402BA840
 void DATATBLS_LoadMonSeqTxt(unsigned char nDataSet)
@@ -67,14 +72,14 @@ void DATATBLS_LoadMonSeqTxt(unsigned char nDataSet)
  {"sequence",17,0,0,&pDataTables->seqLink},{"mode",13,0,2,&pDataTables->modeLink},
  {"frame",4,0,3,nullptr},{"dir",4,0,4,nullptr},{"event",4,0,5,nullptr},{"end",0,0,0,nullptr}};
 
-    pDataTables->seqLink=sub_00000001407D2ED0();
+    pDataTables->seqLink=((void*)sub_00000001407D2ED0());
     // Preserve the real publication pointer through the postprocess, as in the supported loader lifecycle.
         D2TxtRowVector tRows;
         D2TxtRowCallback tCallback(gpRowFunctorVTable, &tRows);
         DATATBLS_CompileTxt(nDataSet, "monseq", "monseq", "monseq", pTbl, 6, &tCallback);
 
         D2TxtRowVector tResult;
-        D2TxtRowVector_MoveFrom(&tResult, &tRows);
+        D2TxtRowVector_MoveFrom((Array_1402BDDE0*)&tResult, (Array_1402BDDE0*)&tRows);
         if (!(tRows.nCapacity & 0x8000000000000000))
         {
             void* pMemory = tRows.pData;
@@ -93,7 +98,7 @@ void DATATBLS_LoadMonSeqTxt(unsigned char nDataSet)
                 pAllocator->pVtbl->pfFree(pAllocator, pMemory);
                 pTarget->pData = nullptr;
             }
-            D2TxtRowVector_MoveFrom(pTarget, &tResult);
+            D2TxtRowVector_MoveFrom((Array_1402BDDE0*)pTarget, (Array_1402BDDE0*)&tResult);
         }
 
         if (!(tResult.nCapacity & 0x8000000000000000))
@@ -103,7 +108,7 @@ void DATATBLS_LoadMonSeqTxt(unsigned char nDataSet)
         }
  if(pDataTables->tTable.nSize) {
  auto* p=(SeqRow*)pTarget->pData;
- Resize(&pDataTables->info,(Size)(int)(p[pTarget->nSize-1].sequence+1));
+ ((Array*)(&pDataTables->info))->Resize((Size)(int)(p[pTarget->nSize-1].sequence+1));
  p=(SeqRow*)pTarget->pData;
  auto* end=p+pTarget->nSize;
  for(;p!=end;++p){

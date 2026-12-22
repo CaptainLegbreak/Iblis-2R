@@ -11,10 +11,11 @@ struct D2UnitStrc
     unsigned char tableIndex;               // 0x1BD
 };
 
-void* sub_000000014006CD90(uint8_t nVersion, int nValue); // 0x000000014006CD90
+struct Record_1401B7560;
+Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
 int sub_0000000140200DF0(D2UnitStrc* pUnit, int nValue); // 0x0000000140200DF0
 int sub_00000001401B7730(D2UnitStrc* pUnit, int* pFirst, int* pSecond); // 0x00000001401B7730
-void sub_00000001401B7910(D2UnitStrc* pUnit, int nResult, int nValue, int nParam, int nUnk); // 0x00000001401B7910
+D2UnitStrc* sub_00000001401B7910(D2UnitStrc* pUnit, int nResult, int nValue, int nParam, int nUnk);   // 0x00000001401B7910
 
 static inline int GetOwnerGUID(D2UnitStrc* pUnit)
 {
@@ -26,7 +27,7 @@ static inline int GetOwnerGUID(D2UnitStrc* pUnit)
 // 0x0000000140202A70
 int sub_0000000140202A70(D2UnitStrc* pUnit, int nValue, int nParam)
 {
-    if (!sub_000000014006CD90(pUnit ? pUnit->tableIndex : 0, nValue))
+    if (!((void*)sub_000000014006CD90(pUnit ? pUnit->tableIndex : 0, nValue)))
         return 0;
     int nResult = sub_0000000140200DF0(pUnit, nValue);
     if (nResult < 0)

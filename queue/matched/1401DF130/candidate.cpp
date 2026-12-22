@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141720628[];   // 0x0000000141720628
 
 struct PlayerInventoryPanel_00000001401DF130 : EnumType_000000014014D5A0
@@ -43,10 +43,10 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001401DF130()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
-        { "inactiveWeaponSwapFontColor", 4, 0x17C, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "inactiveWeaponSwapFontColor", 4, 0x17C, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static PlayerInventoryPanel_00000001401DF130 s_tType("PlayerInventoryPanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static PlayerInventoryPanel_00000001401DF130 s_tType("PlayerInventoryPanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

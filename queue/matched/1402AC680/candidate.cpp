@@ -7,7 +7,7 @@ struct CollisionGrid_1402AB0A0
     unsigned short* pMask;          // 0x20
 };
 
-struct Room_1402AB0A0
+struct D2ActiveRoomStrc
 {
     char _unk0x00[0x38];
     CollisionGrid_1402AB0A0* pCollisionGrid;   // 0x38
@@ -23,14 +23,14 @@ struct Rect_1402AC680
     Rect_1402AC680() {}
 };
 
-Room_1402AB0A0* sub_000000014029DA80(Room_1402AB0A0* pRoom, int nX, int nY);   // 0x000000014029DA80
-void sub_00000001402AB420(Room_1402AB0A0* pRoom, Rect_1402AC680* pRect, int nMask);   // 0x00000001402AB420
-void sub_00000001402AC920(Room_1402AB0A0* pRoom, int nX, int nY, int nMask);   // 0x00000001402AC920
+D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+void sub_00000001402AB420(D2ActiveRoomStrc* pRoom, Rect_1402AC680* pRect, int nMask);   // 0x00000001402AB420
+void sub_00000001402AC920(D2ActiveRoomStrc*room,int x,int y,unsigned mask);   // 0x00000001402AC920
 
 // Clears collision flags around a subtile in the given pattern: 1 is the subtile alone, 2 is handed to the
 // pattern helper, 3 is the 3x3 block around it.
 // 0x00000001402AC680
-void sub_00000001402AC680(Room_1402AB0A0* pRoom, int nX, int nY, int nPattern, int nMask)
+void sub_00000001402AC680(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask)
 {
     if (!pRoom)
         return;
@@ -41,7 +41,7 @@ void sub_00000001402AC680(Room_1402AB0A0* pRoom, int nX, int nY, int nPattern, i
         return;
     case 1:
     {
-        Room_1402AB0A0* pFound = sub_000000014029DA80(pRoom, nX, nY);
+        D2ActiveRoomStrc* pFound = sub_000000014029DA80(pRoom, nX, nY);
         if (pFound)
         {
             CollisionGrid_1402AB0A0* pGrid = pFound->pCollisionGrid;

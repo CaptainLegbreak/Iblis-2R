@@ -30,7 +30,8 @@ struct D2TxtRowVector
     }
 };
 
-void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x000000014029C950
+struct Array_14029C950;
+void D2TxtRowVector_MoveFrom(Array_14029C950* pThis, Array_14029C950* pOther);   // 0x000000014029C950
 
 struct D2TxtRowCallback {
  struct Functor {void*vtable;D2TxtRowVector*rows;Functor(){}};
@@ -82,7 +83,7 @@ void DATATBLS_LoadShrinesTxt(unsigned char nDataSet)
         DATATBLS_CompileTxt(nDataSet, "shrines", "shrines", "shrines", pTbl, 0x1C, &tCallback);
 
         D2TxtRowVector tResult;
-        D2TxtRowVector_MoveFrom(&tResult, &tRows);
+        D2TxtRowVector_MoveFrom((Array_14029C950*)&tResult, (Array_14029C950*)&tRows);
         if (!(tRows.nCapacity & 0x8000000000000000))
         {
             void* pMemory = tRows.pData;
@@ -101,7 +102,7 @@ void DATATBLS_LoadShrinesTxt(unsigned char nDataSet)
                 pAllocator->pVtbl->pfFree(pAllocator, pMemory);
                 pTarget->pData = nullptr;
             }
-            D2TxtRowVector_MoveFrom(pTarget, &tResult);
+            D2TxtRowVector_MoveFrom((Array_14029C950*)pTarget, (Array_14029C950*)&tResult);
         }
 
         if (!(tResult.nCapacity & 0x8000000000000000))

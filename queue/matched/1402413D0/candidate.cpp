@@ -10,8 +10,8 @@ extern unsigned char g_0000000141D673F7;                        // 0x0000000141D
 int sub_0000000140064500(char*, const char*, ...);              // 0x0000000140064500
 void sub_000000014023D5F0(unsigned char, const char*, Buffer*); // 0x000000014023D5F0
 void sub_0000000140241290(void**, unsigned char, const char*);  // 0x0000000140241290
-struct Buffer_14134F860;
-void sub_000000014024D890(Buffer_14134F860* p0, char* p1, const char* p2, const char* p3);   // 0x000000014024D890
+struct ByteVector_140104BA0;
+unsigned char* sub_000000014024D890(ByteVector_140104BA0* pVector, unsigned char* pWhere, const unsigned char* pFirst, const unsigned char* pLast);   // 0x000000014024D890
 extern "C" __declspec(dllimport) int WriteFile(void*, const void*, unsigned, unsigned*, void*);
 extern "C" __declspec(dllimport) unsigned GetLastError();
 extern "C" __declspec(dllimport) int CloseHandle(void*);
@@ -39,7 +39,7 @@ void sub_00000001402413D0(unsigned char version, const char* name, Buffer* buffe
             if (!context.buffer->count)
             {
                 char zero = 0, status;
-                sub_000000014024D890((Buffer_14134F860*)context.buffer, context.buffer->pData, (const char*)&zero, (const char*)&status);
+                sub_000000014024D890((ByteVector_140104BA0*)context.buffer, (unsigned char*)context.buffer->pData, (const unsigned char*)((const char*)&zero), (const unsigned char*)((const char*)&status));
             }
             if (!WriteFile(handleHeld.v, context.buffer->pData, (unsigned)context.buffer->count, (unsigned*)&storage, nullptr))
                 GetLastError();

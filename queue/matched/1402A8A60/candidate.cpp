@@ -17,7 +17,7 @@ struct Path_1402A8A60
     PathPoint_1402A8A60 tTarget;        // 0xC8
 };
 
-void sub_00000001402D5790(Path_1402A8A60* pPath, PathPoint_1402A8A60 tFrom, PathPoint_1402A8A60* pTarget);   // 0x00000001402D5790
+int sub_00000001402D5790(Path_1402A8A60*path,PathPoint_1402A8A60 from,PathPoint_1402A8A60*out);   // 0x00000001402D5790
 
 struct Mover_1402A8A60
 {

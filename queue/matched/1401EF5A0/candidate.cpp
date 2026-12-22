@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141721088[];   // 0x0000000141721088
 
 struct UISwitcherPanel_00000001401EF5A0 : EnumType_000000014014D5A0
@@ -43,11 +43,11 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001401EF5A0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("UI"), { 4, 8, 0x188 } },
-        { "interruptablePanels", 5, 0x18C, (const void*)sub_0000000140665A70("UI"), { 4, 8, 0x1AC } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("UI"))), { 4, 8, 0x188 } },
+        { "interruptablePanels", 5, 0x18C, (const void*)((long long)sub_0000000140665A70((const char*)("UI"))), { 4, 8, 0x1AC } },
         { "rememberLastPanel", 1, 0x1B4, nullptr, { 1, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static UISwitcherPanel_00000001401EF5A0 s_tType("UISwitcherPanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static UISwitcherPanel_00000001401EF5A0 s_tType("UISwitcherPanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

@@ -30,7 +30,8 @@ struct D2TxtRowVector
     }
 };
 
-void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x00000001402BDA20
+struct Array_1402BDA20;
+void D2TxtRowVector_MoveFrom(Array_1402BDA20* pThis, Array_1402BDA20* pOther);   // 0x00000001402BDA20
 
 struct D2TxtRowCallback {
  struct Functor {void*vtable;D2TxtRowVector*rows;Functor(){}};
@@ -53,7 +54,8 @@ __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char version) {
 }
 void sub_000000014025BE40(unsigned char version, const char* text, void* out, int row);   // 0x000000014025BE40
 
-void* sub_00000001407D2ED0(); // 0x00000001407D2ED0
+struct Table_00000001407D2ED0;
+Table_00000001407D2ED0* sub_00000001407D2ED0();   // 0x00000001407D2ED0
 // Complete primaryMonsterTbls2896 schema; currentproperty columns use the independently verified25BE40 callback (type28), not oldtype19 global linker.
 // 0x00000001402B8C90
 void sub_00000001402B8C90(unsigned char nDataSet)
@@ -154,7 +156,7 @@ void sub_00000001402B8C90(unsigned char nDataSet)
         { "max6 (H)", 2, 0, 288, 0 },
         { "end", 0, 0, 0, 0 },
     };
-    pDataTables->monLink=sub_00000001407D2ED0();
+    pDataTables->monLink=((void*)sub_00000001407D2ED0());
 
     {
         D2TxtRowVector tRows;
@@ -162,7 +164,7 @@ void sub_00000001402B8C90(unsigned char nDataSet)
         DATATBLS_CompileTxt(nDataSet, "MonProp", "MonProp", "MonProp", pTbl, 0x138, &tCallback);
 
         D2TxtRowVector tResult;
-        D2TxtRowVector_MoveFrom(&tResult, &tRows);
+        D2TxtRowVector_MoveFrom((Array_1402BDA20*)&tResult, (Array_1402BDA20*)&tRows);
         if (!(tRows.nCapacity & 0x8000000000000000))
         {
             void* pMemory = tRows.pData;
@@ -181,7 +183,7 @@ void sub_00000001402B8C90(unsigned char nDataSet)
                 pAllocator->pVtbl->pfFree(pAllocator, pMemory);
                 pTarget->pData = nullptr;
             }
-            D2TxtRowVector_MoveFrom(pTarget, &tResult);
+            D2TxtRowVector_MoveFrom((Array_1402BDA20*)pTarget, (Array_1402BDA20*)&tResult);
         }
 
         if (!(tResult.nCapacity & 0x8000000000000000))

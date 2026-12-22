@@ -33,7 +33,8 @@ Entry_140254A60* sub_0000000140254A60(Unit_140295460* pUnit, int nState);   // 0
 void sub_0000000140252850(unsigned char nVersion, void* pStatList);   // 0x0000000140252850
 void STATLIST_FreeStatList(unsigned char nVersion, Entry_140254A60* pStatList);   // 0x0000000140253270
 // iblis: differs the same stat list, through the fields this file names
-void sub_000000014029D1C0(void* pUnit, int nState, int bOn);   // 0x000000014029D1C0
+struct D2UnitStrc;
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 
 // Ends every state of a kind on a unit that has one, with the stat lists that belong to them.
 // 0x0000000140295460
@@ -59,7 +60,7 @@ bool sub_0000000140295460(Unit_140295460* pUnit)
                 if (pStats->state >= 0)
                     STATLIST_FreeStatList(nVersion, pStats);
             }
-            sub_000000014029D1C0(pUnit, nState, 0);
+            sub_000000014029D1C0((D2UnitStrc*)pUnit, nState, 0);
         }
     }
     return true;

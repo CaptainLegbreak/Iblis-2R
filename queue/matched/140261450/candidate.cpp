@@ -30,7 +30,8 @@ struct D2TxtRowVector
     }
 };
 
-void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x0000000140267810
+struct Array_140267810;
+void D2TxtRowVector_MoveFrom(Array_140267810* pThis, Array_140267810* pOther);   // 0x0000000140267810
 
 struct D2TxtRowCallback {
  struct Functor {void*vtable;D2TxtRowVector*rows;Functor(){}};
@@ -77,7 +78,7 @@ void DATATBLS_LoadBooksTxt(unsigned char nDataSet)
         DATATBLS_CompileTxt(nDataSet, "books", "books", "books", pTbl, 32, &tCallback);
 
         D2TxtRowVector tResult;
-        D2TxtRowVector_MoveFrom(&tResult, &tRows);
+        D2TxtRowVector_MoveFrom((Array_140267810*)&tResult, (Array_140267810*)&tRows);
         if (!(tRows.nCapacity & 0x8000000000000000))
         {
             void* pMemory = tRows.pData;
@@ -96,7 +97,7 @@ void DATATBLS_LoadBooksTxt(unsigned char nDataSet)
                 pAllocator->pVtbl->pfFree(pAllocator, pMemory);
                 pTarget->pData = nullptr;
             }
-            D2TxtRowVector_MoveFrom(pTarget, &tResult);
+            D2TxtRowVector_MoveFrom((Array_140267810*)pTarget, (Array_140267810*)&tResult);
         }
 
         if (!(tResult.nCapacity & 0x8000000000000000))

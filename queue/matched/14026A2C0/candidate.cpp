@@ -9,11 +9,12 @@ struct Unk14026A2C0
     Unk14026A2C0Node* pNode;                    // 0x08
 };
 
-void sub_0000000140266360(Unk14026A2C0Node* pNode, void* pKey);   // 0x0000000140266360
+struct Array;
+void sub_0000000140266360(Array*a,unsigned long long required);   // 0x0000000140266360
 
 // 0x000000014026A2C0
 void* sub_000000014026A2C0(Unk14026A2C0* pThis, void** ppKey)
 {
-    sub_0000000140266360(pThis->pNode, *ppKey);
+    sub_0000000140266360((Array*)pThis->pNode, (unsigned long long)(*ppKey));
     return pThis->pNode->pFirst;
 }

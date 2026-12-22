@@ -1,4 +1,4 @@
-struct D2UnitStrc_1401CDD80
+struct Unit
 {
     char aUnk000[0x1BD];
     unsigned char nVersion;                 // 0x1BD
@@ -15,11 +15,11 @@ struct Record_1401B75D0
 };
 
 Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex);   // 0x00000001401B75D0
-void sub_00000001400E28D0(D2UnitStrc_1401CDD80* pUnit, int nUnused, int nIndex);   // 0x00000001400E28D0
+void sub_00000001400E28D0(Unit*u,int unused,int id);   // 0x00000001400E28D0
 
 // Applies sub_1400E28D0 to the unit for every index in the two ranges of record nRecord (data version from the unit).
 // 0x00000001401CDD80
-void sub_00000001401CDD80(D2UnitStrc_1401CDD80* pUnit, int nRecord)
+void sub_00000001401CDD80(Unit* pUnit, int nRecord)
 {
     Record_1401B75D0* pRecord = sub_00000001401B75D0(pUnit ? pUnit->nVersion : 0, nRecord);
     if (!pRecord)

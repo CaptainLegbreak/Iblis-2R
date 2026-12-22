@@ -1,15 +1,18 @@
 // Copies one record into another: the leading member, the plain fields and the three inner blocks.
-struct Member20_14057E040;
-struct Inner_1405A26B0;
-Member20_14057E040* sub_0000000140097000(Member20_14057E040* pThis, Member20_14057E040* pRight);   // 0x0000000140097000
-void MoveFrom(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
+struct SharedPtr_140097000;
+struct String_140088E90;
+SharedPtr_140097000* sub_0000000140097000(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
+struct String_140088E90
+{
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+};
 
 struct Head_1401B0310
 {
     long long a[2];
     Head_1401B0310& operator=(Head_1401B0310& tRight)
     {
-        sub_0000000140097000(reinterpret_cast<Member20_14057E040*>(this), reinterpret_cast<Member20_14057E040*>(&tRight));
+        sub_0000000140097000(reinterpret_cast<SharedPtr_140097000*>(this), reinterpret_cast<SharedPtr_140097000*>(&tRight));
         return *this;
     }
 };
@@ -19,7 +22,7 @@ struct Inner_1401B0310
     long long a[9];
     Inner_1401B0310& operator=(Inner_1401B0310& tRight)
     {
-        MoveFrom(reinterpret_cast<Inner_1405A26B0*>(this), reinterpret_cast<Inner_1405A26B0*>(&tRight));
+        (reinterpret_cast<String_140088E90*>(this))->MoveFrom(*(String_140088E90*)(reinterpret_cast<String_140088E90*>(&tRight)));
         return *this;
     }
 };

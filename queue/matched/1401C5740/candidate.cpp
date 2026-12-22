@@ -7,7 +7,8 @@ struct D2UnitStrc{int type;char unknown4[0x34];union{DynamicPath*dynamicPath;Sta
 D2UnitStrc*sub_00000001401B7910(D2UnitStrc*,int,int,int,int); // 0x1401B7910
 // iblis: differs full primary Missile4776 and actual current RAX uses prove returned Unit pointer (both results feed graphics-motion accessors); earlier void declaration only discarded result. Same five physical inputs retained, body opaque.
 D2UnitStrc*sub_0000000140132740(D2UnitStrc*,int,int,int,int,int,int,int,int); // 0x140132740
-char*Events(); // 0x14028B4C0
+struct Registry_14028B4C0;
+Registry_14028B4C0* Events();   // 0x000000014028B4C0
 void Notify(char*,D2UnitStrc*const*); // 0x1400780C0
 // iblis: differs same established generic Events/Notify API as matched0E7A30/3C5CD0; actual payload here is one Unit pointer, not bool/stat struct.
 inline int PathX(DynamicPath*p){D2_ASSERT(p);return p->x;}
@@ -25,7 +26,7 @@ inline void A(D2UnitStrc*u){auto m=GetMotion(u);if(m){m->a.x=0;m->a.y=0;m->a.z=0
 inline void B(D2UnitStrc*u,int z){auto m=GetMotion(u);if(m){m->b.x=0;m->b.y=0;m->b.z=z*2048;}}
 // Actual modern local animation update follows the primary Units1683 clamped16-bit value store:
 // known Events signal+168 receives the observed Unit* value. Generic API stays opaque, no signal/network body work.
-inline void Speed(D2UnitStrc*u,int speed){speed=speed>0?speed:0;u->animSpeed=static_cast<unsigned short>(speed<0x7FFF?speed:0x7FFF);auto signal=Events()+0x168;D2UnitStrc*value=u;Notify(signal,&value);}
+inline void Speed(D2UnitStrc*u,int speed){speed=speed>0?speed:0;u->animSpeed=static_cast<unsigned short>(speed<0x7FFF?speed:0x7FFF);auto signal=((char*)Events())+0x168;D2UnitStrc*value=u;Notify(signal,&value);}
 // Full primary Missile.cpp4776, all three source inputs and every current opaque call slot retained.
 // 0x1401C5740
 int sub_00000001401C5740(D2UnitStrc*u,int skill,int level){auto missileA=sub_00000001401B7910(u,0x150,skill,level,Extra(u));auto missileB=sub_00000001401B7910(u,0x151,skill,level,Extra(u));auto requestA=sub_0000000140132740(u,0x14F,X(u),Y(u),skill,level,Extra(u),0,0);auto requestB=sub_0000000140132740(u,0x151,X(u),Y(u),skill,level,Extra(u),0,0);auto requestC=sub_0000000140132740(u,0x14E,X(u),Y(u),skill,level,Extra(u),0,0);auto requestD=sub_0000000140132740(u,0x14D,X(u),Y(u),skill,level,Extra(u),0,0);if(requestA)B(requestA,15);if(requestB)B(requestB,15);if(missileA){A(missileA);B(missileA,-25);}if(missileB){A(missileB);B(missileB,-25);}if(requestC){Speed(requestD,0x80);Speed(requestC,0x80);}return 1;}

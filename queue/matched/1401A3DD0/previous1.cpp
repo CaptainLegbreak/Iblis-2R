@@ -1,0 +1,37 @@
+struct WidgetType {
+    unsigned char reserved[16];
+    WidgetType* parent;
+};
+struct Widget {
+    virtual void slot0() = 0;
+    virtual void slot1() = 0;
+    virtual void slot2() = 0;
+    virtual void slot3() = 0;
+    virtual void slot4() = 0;
+    virtual void slot5() = 0;
+    virtual void slot6() = 0;
+    virtual void slot7() = 0;
+    virtual void slot8() = 0;
+    virtual void slot9() = 0;
+    virtual void slot10() = 0;
+    virtual WidgetType* type() = 0;
+};
+extern const char g_000000014171EA68[]; // 0x14171EA68
+struct D2Object140D33A80Strc;
+void* sub_0000000140667550(D2Object140D33A80Strc*, const char*); // 0x140667550
+WidgetType* sub_00000001401F67D0(); // 0x1401F67D0
+// iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
+
+// 0x1401A3DD0
+Widget* sub_00000001401A3DD0(Widget* root)
+{
+    Widget* child = static_cast<Widget*>(sub_0000000140667550(reinterpret_cast<D2Object140D33A80Strc*>(root), g_000000014171EA68));
+    if (!child)
+        return nullptr;
+    WidgetType* expected = sub_00000001401F67D0();
+    for (WidgetType* type = child->type(); type; type = type->parent) {
+        if (type == expected)
+            return child;
+    }
+    return nullptr;
+}

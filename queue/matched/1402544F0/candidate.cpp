@@ -12,8 +12,9 @@ struct D2StatChangeEventStrc {
     int amount;
 };
 void AddStat(unsigned char, StatList*, int, int, unsigned short); // 0x140254130
-char* Events(); // 0x14028B4C0
-void Notify(char*, const bool*); // 0x1400780C0
+struct Registry_14028B4C0;
+Registry_14028B4C0* Events();   // 0x000000014028B4C0
+void Notify(char* pTarget, const void* pEvent);   // 0x00000001400780C0
 
 // 0x1402544F0
 void sub_00000001402544F0(D2UnitStrc* unit, int stat, int amount)
@@ -23,6 +24,6 @@ void sub_00000001402544F0(D2UnitStrc* unit, int stat, int amount)
     AddStat(unit->tableIndex, unit->stats, stat, amount, 0);
     if (amount > 0) {
         D2StatChangeEventStrc change = { unit, stat, amount };
-        Notify(Events() + 0x5c8, reinterpret_cast<const bool*>(&change));
+        Notify(((char*)Events()) + 0x5c8, (const void*)(reinterpret_cast<const bool*>(&change)));
     }
 }

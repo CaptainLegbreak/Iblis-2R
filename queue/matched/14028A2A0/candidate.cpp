@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct Unit;
 struct ItemLink {
     unsigned char reserved[16];
@@ -28,7 +30,8 @@ struct D2ItemsTxt {
     unsigned int dwCode;
 };
 void* GetPlayerData(Unit*); // 0x14027D6D0
-D2ItemsTxt* sub_000000014025BCE0(unsigned char, int); // 0x14025BCE0
+struct Record_14025BCE0;
+Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, uint32_t nIndex);   // 0x000000014025BCE0
 
 // 0x14028A2A0
 Unit* sub_000000014028A2A0(Unit* player)
@@ -42,7 +45,7 @@ Unit* sub_000000014028A2A0(Unit* player)
             if (item->type != 4)
                 return nullptr;
             if (item->data && item->data->page == 0) {
-                D2ItemsTxt* record = sub_000000014025BCE0(item->tableIndex, item->classId);
+                D2ItemsTxt* record = ((D2ItemsTxt*)sub_000000014025BCE0(item->tableIndex, item->classId));
                 if (record && record->dwCode == ' xob')
                     return item;
             }

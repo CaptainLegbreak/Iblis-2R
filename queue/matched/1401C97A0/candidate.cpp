@@ -37,7 +37,9 @@ struct Object;
 void sub_000000014066CD70(Object* pObject);   // 0x000000014066CD70
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 WidgetType* sub_000000014066BE80();   // 0x000000014066BE80
 WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
 
@@ -45,7 +47,7 @@ WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
 template <WidgetType* (*pfnType)()>
 inline Widget* FindTyped_1401C97A0(Panel_1401C97A0* pPanel, const char* szName)
 {
-    Widget* pChild = static_cast<Widget*>(UI_FindDescendantByName(reinterpret_cast<D2Object140D33A80Strc*>(pPanel), szName));
+    Widget* pChild = static_cast<Widget*>(((void*)UI_FindDescendantByName((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(pPanel)), szName)));
     if (pChild)
     {
         WidgetType* pWanted = pfnType();

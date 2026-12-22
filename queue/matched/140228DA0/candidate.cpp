@@ -9,14 +9,17 @@ struct Heap_1406929F0
     virtual void Free(void* pMemory);
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-void sub_000000014066E3D0(char* pThis);   // 0x000000014066E3D0
+struct Widget_14066E3D0
+{
+    ~Widget_14066E3D0();   // 0x000000014066E3D0
+};
 void sub_000000014005F410(void* pMemory, unsigned long long nSize);   // 0x000000014005F410
 // iblis: differs called as the sized delete with the object and its size; the folded empty body ignores both
 
 // 0x0000000140228DA0
 char* sub_0000000140228DA0(char* pThis, unsigned int nFlags)
 {
-    sub_000000014066E3D0(pThis);
+    ((Widget_14066E3D0*)pThis)->~Widget_14066E3D0();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

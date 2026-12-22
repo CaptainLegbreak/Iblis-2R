@@ -49,7 +49,8 @@ extern int g_0000000141EDB0D4;   // 0x0000000141EDB0D4
 struct Unit;
 Unit* sub_000000014006DD30(int nUnitId, int nUnitType);   // 0x000000014006DD30
 void sub_00000001401F3A70();   // 0x00000001401F3A70
-void sub_0000000140670F90(Widget* pWidget, int nIndex);   // 0x0000000140670F90
+struct Handler_140670F90;
+void sub_0000000140670F90(Handler_140670F90* pThis, int nValue);   // 0x0000000140670F90
 Widget* sub_000000014018B0C0();   // 0x000000014018B0C0
 void sub_0000000140670C80(Widget* pWidget, int nIndex, const String_140035890& tText);   // 0x0000000140670C80
 
@@ -82,7 +83,7 @@ void sub_00000001401F6D80()
             }
             else
             {
-                sub_0000000140670F90(pWidget, 2);
+                sub_0000000140670F90((Handler_140670F90*)pWidget, 2);
             }
         }
     }

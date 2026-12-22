@@ -16,18 +16,18 @@ struct Element_1401B1CB0
     char pad58[0x70 - 0x58];
 };
 
-struct Array_1401B0130;
-void sub_00000001401B05F0(Array_1401B0130* pThis, const Array_1401B0130* pOther);   // 0x00000001401B05F0
+struct Array_1401B05F0;
+void sub_00000001401B05F0(Array_1401B05F0* pThis, Array_1401B05F0* pOther);   // 0x00000001401B05F0
 void sub_00000001401B1CB0(Element_1401B1CB0* pFirst, Element_1401B1CB0* pLast);   // 0x00000001401B1CB0
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Array_1401B0130
+struct Array_1401B05F0
 {
     Element_1401B1CB0* pData;                  // 0x00
     unsigned long long nCount;              // 0x08
     long long nCapacity;                    // 0x10, negative: storage not owned
 
-    Array_1401B0130& operator=(const Array_1401B0130& tOther)
+    Array_1401B05F0& operator=(const Array_1401B05F0& tOther)
     {
         if (this != &tOther)
         {
@@ -38,7 +38,7 @@ struct Array_1401B0130
                 sub_0000000140BB4BD0()->Free(pMemory);
                 pData = nullptr;
             }
-            sub_00000001401B05F0(this, &tOther);
+            sub_00000001401B05F0(this, (Array_1401B05F0*)&tOther);
         }
         return *this;
     }
@@ -55,7 +55,7 @@ struct Object_1401B0130
 {
     int nId;                                // 0x00
     Inner_1401B0130 tInner;                 // 0x08
-    Array_1401B0130 tArray;                 // 0x78
+    Array_1401B05F0 tArray;                 // 0x78
 };
 
 // Copy assignment: the id, the inner block, then the array (destroyed, released and copied unless it is the same one).

@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141722798[];   // 0x0000000141722798
 
 struct AdvancedStashSlotWidget_0000000140225A70 : EnumType_000000014014D5A0
@@ -56,10 +56,10 @@ EnumType_000000014014D5A0* sub_0000000140225A70()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(3, "textBox"), 0x5D8, nullptr, { 0x28, -1, -1 } },
-        { "textBox", 4, 0x620, (const void*)sub_0000000140665A70("TextBoxWidget"), { 0x230, -1, -1 } },
+        { "textBox", 4, 0x620, (const void*)((long long)sub_0000000140665A70((const char*)("TextBoxWidget"))), { 0x230, -1, -1 } },
         { "emptyOpacity", 2, 0x618, nullptr, { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static AdvancedStashSlotWidget_0000000140225A70 s_tType("AdvancedStashSlotWidget", sub_0000000140665A70("InventoryItemWidget"), s_aProperties);
+    static AdvancedStashSlotWidget_0000000140225A70 s_tType("AdvancedStashSlotWidget", ((long long)sub_0000000140665A70((const char*)("InventoryItemWidget"))), s_aProperties);
     return &s_tType;
 }

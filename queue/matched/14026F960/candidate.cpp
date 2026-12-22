@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct Unit {
     int type;
     int classId;
@@ -13,7 +15,8 @@ struct ItemTypeRecord {
     unsigned char bodyLoc1;
     unsigned char bodyLoc2;
 };
-D2ItemsTxt* sub_000000014025BCE0(unsigned char, int); // 0x14025BCE0
+struct Record_14025BCE0;
+Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, uint32_t nIndex);   // 0x000000014025BCE0
 ItemTypeRecord* sub_000000014026DAD0(unsigned char, int); // 0x14026DAD0
 
 // 0x14026F960
@@ -21,7 +24,7 @@ int sub_000000014026F960(Unit* item, int slot)
 {
     if (!item || item->type != 4)
         return 0;
-    D2ItemsTxt* record = sub_000000014025BCE0(item->tableIndex, item->classId);
+    D2ItemsTxt* record = ((D2ItemsTxt*)sub_000000014025BCE0(item->tableIndex, item->classId));
     int type = -1;
     if (record)
         type = record->itemType;

@@ -1,7 +1,7 @@
 struct Unit {
     int type;
 };
-void sub_0000000140254410(Unit*, int, int, int); // 0x140254410
+void sub_0000000140254410(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
 
 // 0x1402CDF90
 int sub_00000001402CDF90(void*, void*, void*, Unit* fallback, int, int, int, int, int, Unit* item)

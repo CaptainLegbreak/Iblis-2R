@@ -13,7 +13,9 @@ struct StatFormulaContext {
 extern const unsigned char g_000000014163D690[]; // 0x000000014163D690
 int sub_0000000140087430(); // 0x0000000140087430
 using FormulaCallback_1402C1D60=int(*)(unsigned char,int,void*);
-int sub_00000001407D3640(unsigned char,const unsigned char*,int,FormulaCallback_1402C1D60,const void*,int,void*); // 0x00000001407D3640
+struct sub_1402C15D0_Data;
+struct SkillFormulaContext;
+int sub_00000001407D3640(unsigned char,const unsigned char*,int,int(*)(void*,unsigned char,sub_1402C15D0_Data*),const void*,int,SkillFormulaContext*);   // 0x00000001407D3640
 struct Tables {char pad00[0x260];const unsigned char* code;unsigned long long count;};
 struct D2DataTablesSlotStrc {Tables* tables;void* unused;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
@@ -24,5 +26,5 @@ int sub_00000001402C1D60(unsigned char version,Object_1402019A0* owner,void* sta
  StatFormulaContext context(owner,stats);
  // non-original: adapt the canonical no-argument zero stub to the three-argument evaluator callback ABI; the stub ignores every register argument.
  auto callback=reinterpret_cast<FormulaCallback_1402C1D60>(sub_0000000140087430);
- return sub_00000001407D3640(version,tables->code+offset,int(tables->count)-offset,callback,g_000000014163D690,9,&context);
+ return sub_00000001407D3640(version, tables->code+offset, int(tables->count)-offset, reinterpret_cast<int(*)(void*,unsigned char,sub_1402C15D0_Data*)>(callback), g_000000014163D690, 9, (SkillFormulaContext*)&context);
 }

@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141722EA8[];   // 0x0000000141722EA8
 
 struct TradePanel_00000001402331D0 : EnumType_000000014014D5A0
@@ -43,10 +43,10 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001402331D0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
-        { "disabledTint", 4, 0x178, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
+        { "disabledTint", 4, 0x178, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static TradePanel_00000001402331D0 s_tType("TradePanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static TradePanel_00000001402331D0 s_tType("TradePanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

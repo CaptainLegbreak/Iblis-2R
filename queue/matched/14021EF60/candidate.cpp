@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_00000001417225C0[];   // 0x00000001417225C0
 
 struct InventoryGridWidget_000000014021EF60 : EnumType_000000014014D5A0
@@ -43,16 +43,16 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_000000014021EF60()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { "directionBufferMilliseconds", 0, 0x618, nullptr, { 4, -1, -1 } },
         { "angleWeight", 2, 0x61C, nullptr, { 4, -1, -1 } },
         { "distanceWeight", 2, 0x620, nullptr, { 4, -1, -1 } },
         { "useExponentialWeights", 1, 0x624, nullptr, { 1, -1, -1 } },
         { "useExactAngleFocusing", 1, 0x625, nullptr, { 1, -1, -1 } },
         { "focusCenterOfItems", 1, 0x626, nullptr, { 1, -1, -1 } },
-        { "chronicleFlourishOffset", 4, 0x634, (const void*)sub_0000000140665A70("bcVec2"), { 8, -1, -1 } },
+        { "chronicleFlourishOffset", 4, 0x634, (const void*)((long long)sub_0000000140665A70((const char*)("bcVec2"))), { 8, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static InventoryGridWidget_000000014021EF60 s_tType("InventoryGridWidget", sub_0000000140665A70("InventoryItemWidget"), s_aProperties);
+    static InventoryGridWidget_000000014021EF60 s_tType("InventoryGridWidget", ((long long)sub_0000000140665A70((const char*)("InventoryItemWidget"))), s_aProperties);
     return &s_tType;
 }

@@ -7,8 +7,9 @@ int sub_000000014026CF30(D2UnitStrc*); // 0x14026CF30
 void sub_000000014026CC80(D2DynamicPathStrc*,int); // 0x14026CC80
 struct Room;
 void COLLISION_ResetMaskWithPattern(Room*,int,int,int,int); // 0x1402AC750
-struct Unit_0000000140130B20;
-void*sub_00000001401414C0(Unit_0000000140130B20*,int); // 0x1401414C0
+struct Owner_1401414C0;
+struct Item_1401414C0;
+Item_1401414C0* sub_00000001401414C0(Owner_1401414C0* pOwner, int nIndex);   // 0x00000001401414C0
 #pragma pack(push,1)
 struct Entry_140610610{char prefix[0xC];void*handle;};
 #pragma pack(pop)
@@ -22,4 +23,4 @@ __forceinline D2DynamicPathStrc*GetPath(D2UnitStrc*u){D2_ASSERT(u);D2_ASSERT(u->
 // Complete primary SkillsBar870 collision-finish branch extracted in current build; exact287B parent1D2900 corroborates unit/id/third0 ABI. Third incoming role unrecovered, retained unused only because complete own target does not read it.
 // All path/collision/sound APIs remain opaque known source roles; no downstream body changes.
 // 0x1401D2A20
-int sub_00000001401D2A20(D2UnitStrc*u,int id,int incoming3){auto skill=Highest(u,id);if(skill){const int type=u->type;const bool player=type==0;const int mask=player?0x80:0x100;auto path=GetPath(u);int x=skill->x,y=skill->y;int pattern=sub_000000014026CF30(u);auto room=UNITS_GetRoom(u);COLLISION_ResetMaskWithPattern(reinterpret_cast<Room*>(room),x,y,pattern,mask);sub_000000014026CC80(path,mask);path->moveMask=player?0x1C09:0x3C01;skill->flags=0;}StopSound(sub_00000001401414C0(reinterpret_cast<Unit_0000000140130B20*>(u),0x9E3));return 1;}
+int sub_00000001401D2A20(D2UnitStrc*u,int id,int incoming3){auto skill=Highest(u,id);if(skill){const int type=u->type;const bool player=type==0;const int mask=player?0x80:0x100;auto path=GetPath(u);int x=skill->x,y=skill->y;int pattern=sub_000000014026CF30(u);auto room=UNITS_GetRoom(u);COLLISION_ResetMaskWithPattern(reinterpret_cast<Room*>(room),x,y,pattern,mask);sub_000000014026CC80(path,mask);path->moveMask=player?0x1C09:0x3C01;skill->flags=0;}StopSound(((void*)sub_00000001401414C0(reinterpret_cast<Owner_1401414C0*>(u), 0x9E3)));return 1;}

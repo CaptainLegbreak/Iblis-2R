@@ -7,7 +7,7 @@ struct Record_1401B7560
     char aData[0x2EC];
 };
 
-void* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
+Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
 
 struct Node_140290290
 {
@@ -36,7 +36,7 @@ struct Unit_140290290
 // 0x0000000140290290
 void sub_0000000140290290(Unit_140290290* pUnit, int nId, int nValue)
 {
-    Record_1401B7560* pRecord = (Record_1401B7560*)sub_000000014006CD90(pUnit ? pUnit->nVersion : 0, nId);
+    Record_1401B7560* pRecord = (Record_1401B7560*)((void*)sub_000000014006CD90(pUnit ? pUnit->nVersion : 0, nId));
     D2_ASSERT(pRecord);
     D2_ASSERT(pUnit);
     List_140290290* pList = pUnit->pList;

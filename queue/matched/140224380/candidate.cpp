@@ -79,7 +79,8 @@ struct Entry_140224380
 struct Widget;
 void sub_00000001401F3D10();   // 0x00000001401F3D10
 Widget* sub_000000014018B0C0();   // 0x000000014018B0C0
-void sub_0000000140670F90(Widget* pWidget, int nIndex);   // 0x0000000140670F90
+struct Handler_140670F90;
+void sub_0000000140670F90(Handler_140670F90* pThis, int nValue);   // 0x0000000140670F90
 class Owner_140671260
 {
 public:
@@ -110,12 +111,12 @@ void sub_0000000140224380(Owner_140224380* pThis)
     if (!pPanel)
         return;
     if (pThis->bExtra)
-        sub_0000000140670F90(pPanel, 2);
+        sub_0000000140670F90((Handler_140670F90*)pPanel, 2);
     {
         Text_140224380 tText(g_00000001415F6C40, 0);
         Entry_140224380 tEntry(0xE000, tText);
         ((Owner_140671260*)pPanel)->sub_0000000140671260(&tEntry.tKey);
     }
-    sub_0000000140670F90(pPanel, 4);
-    sub_0000000140670F90(pPanel, 10);
+    sub_0000000140670F90((Handler_140670F90*)pPanel, 4);
+    sub_0000000140670F90((Handler_140670F90*)pPanel, 10);
 }

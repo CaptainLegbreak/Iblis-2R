@@ -27,14 +27,16 @@ struct Widget {
 };
 extern const char g_0000000141720588[]; // 0x141720588
 struct D2Object140D33A80Strc;
-void* sub_0000000140667550(D2Object140D33A80Strc*, const char*); // 0x140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* sub_0000000140667550(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 WidgetType* sub_000000014021EF60(); // 0x14021EF60
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
 
 // 0x140228030
 void sub_0000000140228030(Widget* root, Unit* unit)
 {
-    Widget* child = static_cast<Widget*>(sub_0000000140667550(reinterpret_cast<D2Object140D33A80Strc*>(root), g_0000000141720588));
+    Widget* child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), g_0000000141720588)));
     if (!child)
         return;
     WidgetType* expected = sub_000000014021EF60();

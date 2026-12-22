@@ -24,7 +24,8 @@ struct Grid
 extern GridInfo g_GridInfo; // 0x0000000141995918
 // iblis: differs the tree names this record GridInfoStrc for the global and GridInfo in INVENTORY_GetGrid; one type here
 
-Grid* INVENTORY_GetGrid(Inventory* pInventory, int nGrid, GridInfo* pInfo); // 0x0000000140285100
+struct Info;
+Grid* INVENTORY_GetGrid(Inventory* inventory,size_t index,const Info* info);   // 0x0000000140285100
 D2UnitStrc* sub_0000000140286B70(Inventory* pInventory);   // 0x0000000140286B70
 // Actual Items.cpp accessors, inlined retail field accesses and unchanged retail assertion macros.
 inline unsigned short ITEMS_GetTypeFromCode(D2UnitStrc* p){return sub_0000000140273EC0(p->version,p->index);}
@@ -43,7 +44,7 @@ D2UnitStrc* INVENTORY_GetCompositItem(Inventory* pInventory, unsigned char nComp
         return nullptr;
     }
 
-    Grid* pInventoryGrid = INVENTORY_GetGrid(pInventory, 0, &g_GridInfo);
+    Grid* pInventoryGrid = INVENTORY_GetGrid(pInventory, 0, (const Info*)&g_GridInfo);
     if (!pInventoryGrid)
     {
         return nullptr;

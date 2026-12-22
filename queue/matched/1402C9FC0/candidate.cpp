@@ -9,7 +9,7 @@ struct Entry_1402C9FC0
     int nHeight;                            // 0x6C
 };
 
-struct List_1402C9FC0
+struct Array_1402CA6E0
 {
     Entry_1402C9FC0** ppData;               // 0x00
     unsigned long long nCount;              // 0x08
@@ -18,15 +18,15 @@ struct List_1402C9FC0
 struct Owner_1402C9FC0
 {
     char unk0x00[0x10];
-    List_1402C9FC0 tList;                   // 0x10
+    Array_1402CA6E0 tList;                   // 0x10
 };
 
-void sub_00000001402CA6E0(List_1402C9FC0* pList, Entry_1402C9FC0* const* ppEntry);   // 0x00000001402CA6E0
+void sub_00000001402CA6E0(Array_1402CA6E0* pArray, void* const& pValue);   // 0x00000001402CA6E0
 
 // 0x00000001402C9FC0
 void sub_00000001402C9FC0(Owner_1402C9FC0* pThis, Entry_1402C9FC0* pEntry)
 {
-    sub_00000001402CA6E0(&pThis->tList, &pEntry);
+    sub_00000001402CA6E0(&pThis->tList, *(void*const*)(&pEntry));
     unsigned long long nCount = pThis->tList.nCount;
     Entry_1402C9FC0** ppData = pThis->tList.ppData;
     if (nCount > 1)

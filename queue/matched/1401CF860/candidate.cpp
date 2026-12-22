@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct Object_1402019A0
 {
     char unk0x000[0x1BD];
@@ -10,7 +12,8 @@ struct Record_1401CF860
     int nValue;                             // 0x16C
 };
 
-void* sub_000000014006CD90(unsigned char nType, int nId);   // 0x000000014006CD90
+struct Record_1401B7560;
+Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
 int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nValue, int nId, int nArg);   // 0x00000001402C1610
 void sub_00000001401BCBA0(Object_1402019A0* pUnit, int nValue);   // 0x00000001401BCBA0
 
@@ -20,7 +23,7 @@ void sub_00000001401BCBA0(Object_1402019A0* pUnit, int nValue);   // 0x000000014
 int sub_00000001401CF860(Object_1402019A0* pUnit, int nId, int nArg)
 {
     unsigned char nVersion = !pUnit ? 0 : pUnit->nType;
-    Record_1401CF860* pRecord = (Record_1401CF860*)sub_000000014006CD90(nVersion, nId);
+    Record_1401CF860* pRecord = (Record_1401CF860*)((void*)sub_000000014006CD90(nVersion, nId));
     if (!pRecord)
         return 0;
     sub_00000001401BCBA0(pUnit, sub_00000001402C1610(nVersion, pUnit, pRecord->nValue, nId, nArg));

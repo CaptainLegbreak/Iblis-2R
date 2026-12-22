@@ -1,4 +1,4 @@
-struct Room_1402AB0A0;
+struct D2ActiveRoomStrc;
 
 struct D2BoundingBoxStrc
 {
@@ -9,12 +9,12 @@ struct D2BoundingBoxStrc
     D2BoundingBoxStrc() {}
 };
 
-unsigned short sub_00000001402AB0A0(Room_1402AB0A0* pRoom, int nX, int nY, int nMask);              // 0x00000001402AB0A0
-unsigned short COLLISION_CheckCollisionMaskWithAdjacentCells(Room_1402AB0A0* pRoom, int nX, int nY, int nMask);              // 0x00000001402AB7E0
-unsigned short sub_00000001402AB2B0(Room_1402AB0A0* pRoom, D2BoundingBoxStrc* pBox, int nMask);     // 0x00000001402AB2B0
+unsigned short sub_00000001402AB0A0(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMask);              // 0x00000001402AB0A0
+unsigned short COLLISION_CheckCollisionMaskWithAdjacentCells(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMask);              // 0x00000001402AB7E0
+unsigned short sub_00000001402AB2B0(D2ActiveRoomStrc* room,D2BoundingBoxStrc* box,unsigned mask);   // 0x00000001402AB2B0
 
 // 0x00000001402ABE20
-unsigned short sub_00000001402ABE20(Room_1402AB0A0* pRoom, int nX, int nY, int nSize, int nMask)
+unsigned short sub_00000001402ABE20(D2ActiveRoomStrc* pRoom, int nX, int nY, int nSize, int nMask)
 {
     switch (nSize)
     {

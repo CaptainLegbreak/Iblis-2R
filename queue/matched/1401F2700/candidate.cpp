@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141721490[];   // 0x0000000141721490
 
 struct HealthBarWidget_00000001401F2700 : EnumType_000000014014D5A0
@@ -57,13 +57,13 @@ EnumType_000000014014D5A0* sub_00000001401F2700()
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(0, "criticalHealthPercent"), 0x158, nullptr, { 4, -1, -1 } },
         { "criticalHealthPercent", 0, 0x15C, nullptr, { 4, -1, -1 } },
-        { "normalColor", 4, 0x160, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
-        { "warningColor", 4, 0x170, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
-        { "criticalColor", 4, 0x180, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
+        { "normalColor", 4, 0x160, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
+        { "warningColor", 4, 0x170, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
+        { "criticalColor", 4, 0x180, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
         { "backgroundTransparency", 2, 0x1A0, nullptr, { 4, -1, -1 } },
         { "drawWhenEmpty", 1, 0x190, nullptr, { 1, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static HealthBarWidget_00000001401F2700 s_tType("HealthBarWidget", sub_0000000140665A70("ProgressBarWidget"), s_aProperties);
+    static HealthBarWidget_00000001401F2700 s_tType("HealthBarWidget", ((long long)sub_0000000140665A70((const char*)("ProgressBarWidget"))), s_aProperties);
     return &s_tType;
 }

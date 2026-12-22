@@ -14,7 +14,7 @@ Data_1402E6240* sub_00000001402E6240(unsigned char,Drlg*,int); // 0x00000001402E
 D2DrlgLevelStrc* sub_0000000140258560(unsigned char,Drlg*,int); // 0x0000000140258560
 // iblis: differs actual three-input AllocateLevel role/typedreturn independentlyverified own259190; olderunnamedItem/contextviews represent same physical slots.
 void sub_0000000140258FD0(unsigned char,D2DrlgLevelStrc*); // 0x0000000140258FD0
-int sub_00000001402CA060(unsigned char,Room*,unsigned char,Room*,char,int); // 0x00000001402CA060
+int sub_00000001402CA060(unsigned char version,Room*a,unsigned char id,Room*b,unsigned char flag,int direction);   // 0x00000001402CA060
 inline D2DrlgLevelStrc*GetLevel(unsigned char v,Drlg*d,int id){for(D2DrlgLevelStrc*l=d->levels;l;l=l->next)if(l->id==id)return l;return sub_0000000140258560(v,d,id);}
 inline int WarpDestination(unsigned char v,D2DrlgLevelStrc*l,unsigned char id){return sub_00000001402E6240(v,l->drlg,l->id)->warp[id];}
 // 0x00000001402CA1D0
@@ -31,7 +31,7 @@ void sub_00000001402CA1D0(unsigned char version,Room*room,unsigned char warp){
     if(direction!=-1){
         int sourceCount=0,targetCount=0;
         for(unsigned char i=0;i<warp;++i)if(source[i]==destinationId)++sourceCount;
-        for(unsigned char i=0;i<8;++i){if(target[i]==levelId){if(sourceCount==targetCount){if(sub_00000001402CA060(version,room,warp,destination->first,static_cast<char>(i),direction))linked=1;break;}++targetCount;}}
+        for(unsigned char i=0;i<8;++i){if(target[i]==levelId){if(sourceCount==targetCount){if(sub_00000001402CA060(version, room, warp, destination->first, static_cast<char>(i), direction))linked=1;break;}++targetCount;}}
     }
-    if(!linked){for(unsigned char i=0;i<8;++i){if(target[i]==levelId&&sub_00000001402CA060(version,room,warp,destination->first,static_cast<char>(i),direction))break;}}
+    if(!linked){for(unsigned char i=0;i<8;++i){if(target[i]==levelId&&sub_00000001402CA060(version, room, warp, destination->first, static_cast<char>(i), direction))break;}}
 }

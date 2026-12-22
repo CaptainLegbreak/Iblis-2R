@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014171EBB8[];   // 0x000000014171EBB8
 
 struct HireablesPanel_00000001401A47B0 : EnumType_000000014014D5A0
@@ -43,20 +43,20 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001401A47B0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
-        { "secondSetPosition", 4, 0x178, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "secondSetPosition", 4, 0x178, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { "summonsUseSecondSet", 1, 0x180, nullptr, { 1, -1, -1 } },
-        { "nextIconOffsetSecondSet", 4, 0x184, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { "nextIconOffsetSecondSet", 4, 0x184, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { "nameAlternationY", 0, 0x18C, nullptr, { 4, -1, -1 } },
         { "nameAlternationSecondSetY", 0, 0x190, nullptr, { 4, -1, -1 } },
-        { "tooltipOffset", 4, 0x194, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { "tooltipOffset", 4, 0x194, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { "baseTransparency", 2, 0x19C, nullptr, { 4, -1, -1 } },
         { "mercenaryIconTooltipMouseoverDelay", 0, 0x1A0, nullptr, { 4, -1, -1 } },
         { "testPartyIcons", 1, 0x1C4, nullptr, { 1, -1, -1 } },
-        { "allyPlayerFontColor", 4, 0x1A4, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
-        { "allyNPCFontColor", 4, 0x1B4, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
+        { "allyPlayerFontColor", 4, 0x1A4, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "allyNPCFontColor", 4, 0x1B4, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static HireablesPanel_00000001401A47B0 s_tType("HireablesPanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static HireablesPanel_00000001401A47B0 s_tType("HireablesPanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

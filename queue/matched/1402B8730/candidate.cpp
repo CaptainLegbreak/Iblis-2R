@@ -80,7 +80,8 @@ __forceinline void VECTOR_MoveAssign(Array_14024C0F0* pDest, Array_14024C0F0* pS
     }
 }
 
-void* CreateLinker(); // 0x00000001407D2ED0
+struct Table_00000001407D2ED0;
+Table_00000001407D2ED0* CreateLinker();   // 0x00000001407D2ED0
 int ParseString(void*,char*,int*,int); // 0x000000014023D9F0
 // iblis: differs the same object under the type this unit uses
 void sub_000000014024C0F0(Array_14024C0F0*,size_t); // 0x000000014024C0F0
@@ -117,7 +118,7 @@ void DATATBLS_LoadMonTypeTxt(uint8_t nVersion) {
  {"strplur",24,0,8,(void*)ParseString},
  {"element",13,0,10,&tables->elementLink},
  {"end",0,0,0,nullptr}};
- tables->typeLink=CreateLinker();
+ tables->typeLink=((void*)CreateLinker());
  // Non-original explicit spelling of the source-proven row-vector move/free lifetime phases, same3x24B values and real enginecalls.
  Array_14024C0F0 rows;D2TxtRowCallback callback={g_0000000141728298,&rows};
  DATATBLS_CompileTxt(nVersion,"MonType","MonType","MonType",pTbl,12,&callback);

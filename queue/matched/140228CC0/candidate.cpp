@@ -27,8 +27,9 @@ inline IAllocator* GetAllocator()
 extern const char g_000000014174D438[]; // 0x000000014174D438
 struct Msg_0000000140733420{const void* table;void* field8;char p10[0x10];void* field20;void* field28;char p30[0x18];void* field48;void* field50;void* field58;void* field60;Msg_0000000140733420();};
 void sub_00000001407333C0(Msg_0000000140733420*); // 0x00000001407333C0
-struct RepeatedPtrField_14015C740{Msg_0000000140733420** data;int index,count,capacity;};
-void Reserve(RepeatedPtrField_14015C740*,int); // 0x0000000140A692E0
+struct Array_140A692E0{
+    void Reserve(int nMinimum);   // 0x0000000140A692E0
+Msg_0000000140733420** data;int index,count,capacity;};
 inline Msg_0000000140733420::Msg_0000000140733420():table(g_000000014174D438),field8(),field20(),field28(),field48(),field50(),field58(),field60(){sub_00000001407333C0(this);}
 // 0x0000000140228CC0
-Msg_0000000140733420* sub_0000000140228CC0(RepeatedPtrField_14015C740* pool){if(pool->index<pool->count)return pool->data[pool->index++];if(pool->count==pool->capacity)Reserve(pool,pool->capacity+1);auto raw=(Msg_0000000140733420*)GetAllocator()->Allocate(0x98,16);Msg_0000000140733420* object=raw?new(raw)Msg_0000000140733420:nullptr;++pool->count;pool->data[pool->index]=object;++pool->index;return object;}
+Msg_0000000140733420* sub_0000000140228CC0(Array_140A692E0* pool){if(pool->index<pool->count)return pool->data[pool->index++];if(pool->count==pool->capacity)pool->Reserve(pool->capacity+1);auto raw=(Msg_0000000140733420*)GetAllocator()->Allocate(0x98,16);Msg_0000000140733420* object=raw?new(raw)Msg_0000000140733420:nullptr;++pool->count;pool->data[pool->index]=object;++pool->index;return object;}

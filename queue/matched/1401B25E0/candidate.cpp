@@ -8,20 +8,20 @@ struct IAllocator_14053D7B0
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
-struct Element_1401AF9F0
+struct Object_1401B0260
 {
     char aData[0x110];
 };
-void sub_00000001401B0260(Element_1401AF9F0* pElement);   // 0x00000001401B0260
+void sub_00000001401B0260(Object_1401B0260* pThis);   // 0x00000001401B0260
 
 struct Vector_1401B25E0
 {
-    Element_1401AF9F0* pBegin;              // 0x00
-    Element_1401AF9F0* pEnd;                // 0x08
-    Element_1401AF9F0* pCapacity;           // 0x10
+    Object_1401B0260* pBegin;              // 0x00
+    Object_1401B0260* pEnd;                // 0x08
+    Object_1401B0260* pCapacity;           // 0x10
 };
 
-inline void DestroyRange_1401B25E0(Element_1401AF9F0* pFirst, Element_1401AF9F0* pLast)
+inline void DestroyRange_1401B25E0(Object_1401B0260* pFirst, Object_1401B0260* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
         sub_00000001401B0260(pFirst);
@@ -34,7 +34,7 @@ void sub_00000001401B25E0(Vector_1401B25E0* pVector)
     if (pVector->pBegin)
     {
         DestroyRange_1401B25E0(pVector->pBegin, pVector->pEnd);
-        Element_1401AF9F0* pStorage = pVector->pBegin;
+        Object_1401B0260* pStorage = pVector->pBegin;
         if (pStorage)
             sub_00000001406DC3E0()->Free(pStorage);
         pVector->pBegin = 0;

@@ -1,4 +1,4 @@
-struct Element_1401B1CB0
+struct Owner
 {
     char pad0[0x10];
     char aBody[0x40 - 0x10];     // 0x10
@@ -8,16 +8,17 @@ struct Element_1401B1CB0
     char pad58[0x70 - 0x58];
 };
 
-void sub_00000001408F8C90(Element_1401B1CB0* pElement);   // 0x00000001408F8C90
+void sub_00000001408F8C90(Owner* self);   // 0x00000001408F8C90
 void sub_00000001408F7D90(void* pMember);   // 0x00000001408F7D90
 // iblis: differs the member pointer is passed in rcx here (the unit that declares void() inlines no call argument)
 void sub_000000014094F860(void* pMember);   // 0x000000014094F860
 // iblis: differs the member pointer is passed in rcx here (the unit that declares void() inlines no call argument)
-void sub_000000014054B4E0(void* pBody);   // 0x000000014054B4E0
+struct Object_000000014054B4E0;
+void sub_000000014054B4E0(Object_000000014054B4E0* pObject);   // 0x000000014054B4E0
 
 // Destroys the elements in [pFirst, pLast).
 // 0x00000001401B1CB0
-void sub_00000001401B1CB0(Element_1401B1CB0* pFirst, Element_1401B1CB0* pLast)
+void sub_00000001401B1CB0(Owner* pFirst, Owner* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
     {
@@ -28,6 +29,6 @@ void sub_00000001401B1CB0(Element_1401B1CB0* pFirst, Element_1401B1CB0* pLast)
             sub_000000014094F860(pFirst->pSecond);
         if (pFirst->pFirst)
             sub_000000014094F860(pFirst->pFirst);
-        sub_000000014054B4E0(pFirst->aBody);
+        sub_000000014054B4E0((Object_000000014054B4E0*)pFirst->aBody);
     }
 }

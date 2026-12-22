@@ -9,7 +9,8 @@ struct Allocator_14023CBA0
     virtual void Free(void* pMemory);              // 0x20
 };
 
-void sub_00000001407D0100();   // 0x00000001407D0100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 extern char allocator[];   // 0x0000000141D0B100
 
 struct Node_14023CBA0

@@ -81,7 +81,7 @@ static __declspec(noinline) bool sub_00000001401B4E60(Registry_140536880* pRegis
     return false;
 }
 
-int sub_00000001400AB7F0(void* pSound);   // 0x00000001400AB7F0
+int sub_00000001400AB7F0(const char* szName);   // 0x00000001400AB7F0
 float sub_00000001400AC6E0(int nIndex);   // 0x00000001400AC6E0
 
 struct Emitter_401B4880;
@@ -126,5 +126,5 @@ bool sub_00000001401B4880(Registry_140536880* pRegistry, unsigned int nHandle, c
         return true;
     SoundName_401B4880 tName(pSource, pEmitter);
     const float fDistance = tOffset.Length();
-    return fDistance > sub_00000001400AC6E0(sub_00000001400AB7F0(tName.pData)) * 3.5f;
+    return fDistance > sub_00000001400AC6E0(sub_00000001400AB7F0((const char*)tName.pData)) * 3.5f;
 }

@@ -30,7 +30,8 @@ struct D2TxtRowVector
     }
 };
 
-void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x0000000140267810
+struct Array_140267810;
+void D2TxtRowVector_MoveFrom(Array_140267810* pThis, Array_140267810* pOther);   // 0x0000000140267810
 
 struct D2TxtRowCallback {
  struct Functor {void*vtable;D2TxtRowVector*rows;Functor(){}};
@@ -52,7 +53,8 @@ __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char version) {
  return g_aDataTables[version].tables;
 }
 
-void* sub_00000001407D2ED0(); // 0x00000001407D2ED0
+struct Table_00000001407D2ED0;
+Table_00000001407D2ED0* sub_00000001407D2ED0();   // 0x00000001407D2ED0
 void sub_00000001402BCD80(D2TxtRowVector*,Size); // 0x00000001402BCD80
 // iblis: differs same actual24B scalar vector physical view as canonical Array, full32B row resize role retained.
 // 0x00000001402B3DB0
@@ -78,7 +80,7 @@ void DATATBLS_LoadMonUModTxt(unsigned char nDataSet)
         { "constants", 2, 0, 0x1C, nullptr },
         { "end", 0, 0, 0x00, nullptr },
     };
-    pDataTables->modLink=sub_00000001407D2ED0();
+    pDataTables->modLink=((void*)sub_00000001407D2ED0());
 
     {
         D2TxtRowVector tRows;
@@ -86,7 +88,7 @@ void DATATBLS_LoadMonUModTxt(unsigned char nDataSet)
         DATATBLS_CompileTxt(nDataSet, "monumod", "monumod", "monumod", pTbl, 32, &tCallback);
 
         D2TxtRowVector tResult;
-        D2TxtRowVector_MoveFrom(&tResult, &tRows);
+        D2TxtRowVector_MoveFrom((Array_140267810*)&tResult, (Array_140267810*)&tRows);
         if (!(tRows.nCapacity & 0x8000000000000000))
         {
             void* pMemory = tRows.pData;
@@ -105,7 +107,7 @@ void DATATBLS_LoadMonUModTxt(unsigned char nDataSet)
                 pAllocator->pVtbl->pfFree(pAllocator, pMemory);
                 pTarget->pData = nullptr;
             }
-            D2TxtRowVector_MoveFrom(pTarget, &tResult);
+            D2TxtRowVector_MoveFrom((Array_140267810*)pTarget, (Array_140267810*)&tResult);
         }
 
         if (!(tResult.nCapacity & 0x8000000000000000))

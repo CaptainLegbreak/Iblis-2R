@@ -8,11 +8,11 @@ struct IAllocator_14053D7B0
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
-struct Member_1401B2760
+struct Vector_1401B2760
 {
     char aData[0x18];
 };
-void sub_00000001401B2760(Member_1401B2760* pMember);   // 0x00000001401B2760
+void sub_00000001401B2760(Vector_1401B2760* pVector);   // 0x00000001401B2760
 
 struct Vector_1401B4000
 {
@@ -24,7 +24,7 @@ struct Vector_1401B4000
 struct Object_1401B4000
 {
     void* pUnk00;                       // 0x00
-    Member_1401B2760 tMember;           // 0x08
+    Vector_1401B2760 tMember;           // 0x08
     Vector_1401B4000 tFirst;            // 0x20
     Vector_1401B4000 tSecond;           // 0x38
 };

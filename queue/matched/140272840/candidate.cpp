@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct StatList;
 struct StatRecord;
 struct Unit {
@@ -16,7 +18,8 @@ struct D2ItemsTxt {
     unsigned char durability;
     unsigned char noDurability;
 };
-D2ItemsTxt* sub_000000014025BCE0(unsigned char, int); // 0x14025BCE0
+struct Record_14025BCE0;
+Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, uint32_t nIndex);   // 0x000000014025BCE0
 int sub_0000000140256330(Unit*); // 0x140256330
 
 // 0x140272840
@@ -24,7 +27,7 @@ int sub_0000000140272840(Unit* unit)
 {
     if (!unit || unit->type != 4)
         return 0;
-    D2ItemsTxt* item = sub_000000014025BCE0(unit->tableIndex, unit->classId);
+    D2ItemsTxt* item = ((D2ItemsTxt*)sub_000000014025BCE0(unit->tableIndex, unit->classId));
     if (!item || item->noDurability || item->durability <= 0 || !sub_0000000140256330(unit))
         return 0;
     StatList* stats = unit->stats;

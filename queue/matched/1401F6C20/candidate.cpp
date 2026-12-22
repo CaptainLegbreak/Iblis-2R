@@ -8,7 +8,8 @@ extern int g_PlayerIndex; // 0x141EBE5EC
 Unit* sub_0000000140073B10(int); // 0x140073B10
 void* GetPlayerData(Unit*); // 0x14027D6D0
 
-bool sub_00000001401A3C90(Unit*); // 0x1401A3C90
+struct sub_0000000140226610_Target;
+bool sub_00000001401A3C90(sub_0000000140226610_Target* pTarget);   // 0x00000001401A3C90
 
 // 0x1401F6C20
 bool sub_00000001401F6C20()
@@ -24,5 +25,5 @@ bool sub_00000001401F6C20()
         else
             item = inventory->cursor;
     }
-    return sub_00000001401A3C90(item);
+    return sub_00000001401A3C90((sub_0000000140226610_Target*)item);
 }

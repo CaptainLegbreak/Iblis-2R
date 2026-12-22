@@ -20,7 +20,8 @@ extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 
 int sub_0000000140291BA0(int* pState, Holder_1401CF250* pHolder);   // 0x0000000140291BA0
 bool sub_00000001400EB3A0(sub_00000001400AB570_State* pState, int nId);   // 0x00000001400EB3A0
-int sub_0000000140115E50(int* pState, int nKind, bool bFlag);   // 0x0000000140115E50
+struct Unit_140115E50;
+int sub_0000000140115E50(Unit_140115E50* pUnit, int nIndex, bool bSameGroup);   // 0x0000000140115E50
 
 // Returns the first check's error, else 9 when the global gate rejects the record's id or the record's kind does not
 // pass 0x140115E50, else 0.
@@ -39,7 +40,7 @@ int sub_00000001401CF250(int* pState, Holder_1401CF250* pHolder)
     if (pState && *pState == 0 && pHolder && pHolder->pRecord)
     {
         char nKind = pHolder->pRecord->nKind;
-        if (nKind && (pHolder->pRecord->nFlags & 0x10) && sub_0000000140115E50(pState, nKind, true) <= 0)
+        if (nKind && (pHolder->pRecord->nFlags & 0x10) && sub_0000000140115E50((Unit_140115E50*)pState, nKind, true) <= 0)
             return 9;
     }
     return 0;

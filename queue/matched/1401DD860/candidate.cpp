@@ -59,7 +59,8 @@ bool sub_00000001401DEF00(Object_1401DD860* pObject);   // 0x00000001401DEF00
 
 // Sets prompt 4 of the screen's controller prompts to the second menu prompt, unless the object says otherwise.
 void sub_00000001401F3A70(Object_1401DD860* pObject);   // 0x00000001401F3A70
-void sub_0000000140670F90(Widget* pWidget, int nIndex);   // 0x0000000140670F90
+struct Handler_140670F90;
+void sub_0000000140670F90(Handler_140670F90* pThis, int nValue);   // 0x0000000140670F90
 
 // 0x00000001401DD860
 void sub_00000001401DD860(Object_1401DD860* pObject)
@@ -80,6 +81,6 @@ void sub_00000001401DD860(Object_1401DD860* pObject)
             sub_0000000140670C80(pWidget, 4, tText);
         }
         else
-            sub_0000000140670F90(pWidget, 4);
+            sub_0000000140670F90((Handler_140670F90*)pWidget, 4);
     }
 }

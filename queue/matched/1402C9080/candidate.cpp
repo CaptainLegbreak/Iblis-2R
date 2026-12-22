@@ -27,7 +27,8 @@ struct D2DrlgRoomStrc
     D2DrlgLevelStrc* pLevel;                 // 0x90
 };
 
-void DRLGACTIVATE_CreateRoom(unsigned char nAct, D2DrlgRoomStrc* pRoomEx);   // 0x00000001402C8F10
+struct Room;
+void DRLGACTIVATE_CreateRoom(unsigned char v,Room*r);   // 0x00000001402C8F10
 void sub_00000001402C8FD0(void* pValue, unsigned char nFlags);   // 0x00000001402C8FD0
 // iblis: differs the flag is passed in dl here (a byte), where other units pass an int
 
@@ -37,7 +38,7 @@ void sub_00000001402C9080(unsigned char nAct, D2DrlgRoomStrc* pRoomEx)
     if (!pRoomEx->p58 && !(pRoomEx->dwFlags & 0x100000))
     {
         Level_1402C9080* pLevel = pRoomEx->pLevel->pLevel1C8;
-        DRLGACTIVATE_CreateRoom(nAct, pRoomEx);
+        DRLGACTIVATE_CreateRoom(nAct, (Room*)pRoomEx);
         D2_ASSERT(pLevel);
         pLevel->nDrawFlags = (~(pLevel->nFlags110 << 1) & 2) | 5;
     }

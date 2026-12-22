@@ -9,8 +9,10 @@ struct IAllocator_415AEB00;struct AllocatorVTable{void*slots[4];void(*Free)(IAll
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 void DATATBLS_CompileTxt(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,Callback*); // 0x00000001402492B0
 // iblis: differs actual concrete32B field/40B row-callback views, all seven inputs retained.
-void* sub_00000001407D2ED0(); // 0x00000001407D2ED0
-void sub_00000001402A4B80(Rows*,Rows*); // 0x00000001402A4B80
+struct Table_00000001407D2ED0;
+Table_00000001407D2ED0* sub_00000001407D2ED0();   // 0x00000001407D2ED0
+struct Array_1402A4B80;
+void sub_00000001402A4B80(Array_1402A4B80* pThis, Array_1402A4B80* pOther);   // 0x00000001402A4B80
 extern void*g_000000014172A1A8[]; // 0x000000014172A1A8
 struct Group{int id,parent,threshold,effect;unsigned short name,pad;int levels;};
 static_assert(sizeof(Group)==24,"current source-correlated group layout");
@@ -35,13 +37,13 @@ void sub_000000014029DB70(unsigned char version){
   {"NameString",24,0,16,reinterpret_cast<void*>(sub_000000014023D9F0)},
   {"end",0,0,0,nullptr},
  };
- table->groupNames=sub_00000001407D2ED0();
+ table->groupNames=((void*)sub_00000001407D2ED0());
  {
   Rows rows;Callback callback(g_000000014172A1A8,&rows);
   DATATBLS_CompileTxt(version,"LevelGroups","LevelGroups","LevelGroups",fields,24,&callback);
-  Rows result;sub_00000001402A4B80(&result,&rows);FreeVector(&rows);
+  Rows result;sub_00000001402A4B80((Array_1402A4B80*)&result, (Array_1402A4B80*)&rows);FreeVector(&rows);
   groups=&table->groups;
-  if(groups!=&result){FreeVector(groups);sub_00000001402A4B80(groups,&result);}
+  if(groups!=&result){FreeVector(groups);sub_00000001402A4B80((Array_1402A4B80*)groups, (Array_1402A4B80*)&result);}
   if(!(result.capacity&0x8000000000000000ull)){auto a=sub_0000000140BB4BD0();a->pVtbl->Free(a,result.data);}
  }
  auto first=static_cast<Group*>(groups->data),last=first+groups->size;
