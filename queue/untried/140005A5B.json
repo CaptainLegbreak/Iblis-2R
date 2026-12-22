@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 13:12:37Z",
+  "reason": "hand-written assembly: unaligned start, no unwind entry while it saves xmm6/xmm7 and rsi/rdi below a manual rbp frame and spills all four register args above it; MSVC cannot emit this, so it is not a C++ target"
+ }
+]
