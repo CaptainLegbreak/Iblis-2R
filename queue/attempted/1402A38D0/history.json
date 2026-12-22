@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:21:23Z",
+  "released": "2026-12-22 18:28:28Z",
+  "reason": "same size, 18 bytes differ: r8/r9 swapped in the found block; notes in NOTES.md",
+  "compiles": 24,
+  "distance": 1002,
+  "last_problem": "sub_00000001402A38D0: ours is 407 bytes, the original is 400",
+  "best": true
+ }
+]
