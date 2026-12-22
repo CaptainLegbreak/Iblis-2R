@@ -12,6 +12,7 @@ struct Stats_1413205C0
 inline unsigned char AtomicLoad(const unsigned char* p)
 {
     const unsigned char n = *p;
+    // non-original: the barrier stands for the atomic load of the sample byte, as in 0x1413205C0's own source.
     _ReadWriteBarrier();
     return n;
 }
