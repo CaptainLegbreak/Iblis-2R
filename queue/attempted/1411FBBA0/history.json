@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 02:50:04Z",
+  "released": "2026-12-22 02:50:18Z",
+  "reason": "generator draft only: Z:\\home\\claude\\iblis-2r\\work\\1411FBBA0\\candidate.cpp(277): error C2664: 'bool sub_000000014118DE90(CodedInput_14122C5C0 *,Helper_0000000140C60AA0 *)': cannot convert argument 2 fro",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1411FBBA0\\candidate.cpp(277): error C2664: 'bool sub_000000014118DE90(CodedInput_14122C5C0 *,Helper_0000000140C60AA0 *)': cannot convert argument 2 from 'Helper_0000000140C35770 *' to 'Helper_0000000140C60AA0 *'"
+ }
+]
