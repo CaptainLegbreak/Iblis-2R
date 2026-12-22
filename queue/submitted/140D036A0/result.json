@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D036A0",
+ "target": "sub_0000000140D036A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, HashName, Send"
+ ],
+ "functions_verified": [
+  "0x0000000140D036A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "384479eb95d6508ec5fab95d00314c1abe9ade27038a96f7619cc5a4b1e77ac1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:28:29",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:38:26Z",
+   "released": "2026-12-22 13:39:48Z",
+   "reason": "near miss 408 vs 410: stats screen close; logic matches. Left: after the UnloadPanel send the original reloads g_UI into rcx on each path (after the dispatch, after the free) and uses that rcx for g_UI->group inside the in-game branch; ours loads g_UI inside the branch (a local copy right after Send is sunk by our compiler)",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_0000000140D036A0: ours is 408 bytes, the original is 410",
+   "best": true
+  }
+ ]
+}

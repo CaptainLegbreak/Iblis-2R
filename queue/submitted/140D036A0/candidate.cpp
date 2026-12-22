@@ -28,7 +28,7 @@ struct UI
     char pad0x00[0xD0];
     Focus_140D036A0* group;                 // 0xD0
 };
-extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
+static UI* g_0000000141EF6910;   // 0x0000000141EF6910
 
 inline unsigned long long HashName(const char* pName)
 {

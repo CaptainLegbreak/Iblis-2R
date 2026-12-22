@@ -83,7 +83,7 @@ struct Owner_140801690;
 void sub_0000000140801690(Owner_140801690* pOwner);   // 0x0000000140801690
 
 // 0x0000000140801450
-void sub_0000000140801450(Owner_140801450* pOwner, Object_140801450* pObject)
+void sub_0000000140801450(Owner_140801450* __restrict pOwner, Object_140801450* pObject)
 {
     if (!pObject)
         return;
