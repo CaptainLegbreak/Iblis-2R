@@ -1,0 +1,64 @@
+// iblis: std:c++17
+// Moves an array of 16-byte elements into this one (whose storage is set up already). Heap storage the source owns
+// is taken over; otherwise the elements are copied into our storage (a new block when ours is too small or not the
+// fixed buffer).
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+
+IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
+
+struct Element_14057F120
+{
+    void* p00; // 0x00
+    void* p08; // 0x08
+};
+
+struct Array_14057F120
+{
+    Element_14057F120* pData; // 0x00
+    unsigned long long nSize; // 0x08
+    union
+    {
+        struct
+        {
+            unsigned long long nCapacity : 63; // 0x10
+            unsigned long long bFixed : 1;     //      set: pData is storage the array does not own
+        };
+        unsigned long long nCapacityWord; // 0x10
+    };
+};
+
+// 0x000000014057F120
+void sub_000000014057F120(Array_14057F120* pThis, Array_14057F120* pOther)
+{
+    if (!pOther->bFixed)
+    {
+        pThis->pData = pOther->pData; pThis->bFixed = 0;
+        pThis->nSize = pOther->nSize;
+        pThis->nCapacity = pOther->nCapacity;
+        pOther->pData = 0;
+        pOther->nSize = 0;
+        pOther->nCapacity = 0;
+        return;
+    }
+    pThis->nSize = 0;
+    struct WppBegin { Element_14057F120* v; } ppBegin_; ppBegin_.v = pOther->pData; Element_14057F120*& ppBegin = ppBegin_.v; struct { Element_14057F120* v; } ppEndHeld; ppEndHeld.v = ppBegin + pOther->nSize;
+    unsigned long long nCount = ppEndHeld.v - ppBegin;
+    if (nCount > pThis->nCapacity || !pThis->bFixed)
+    {
+        pThis->pData = (Element_14057F120*)sub_0000000140BB4BD0()->Allocate(nCount * sizeof(Element_14057F120), 16);
+        pThis->nCapacityWord = nCount & 0x7FFFFFFFFFFFFFFF;
+    }
+    Element_14057F120* ppOut = pThis->pData;
+    for (; ppBegin != ppEndHeld.v; ++ppBegin, ++ppOut)
+    {
+        *ppOut = *ppBegin;
+    }
+    pThis->nSize = nCount;
+}
