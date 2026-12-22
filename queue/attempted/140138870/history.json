@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:19:13Z",
+  "released": "2026-12-22 19:21:57Z",
+  "reason": "8 bytes off: only the epilogue order differs. Candidate in work/140138870. The original stores *pszName and sets al=1 before restoring rbx; ours restores rbx first. Code: switch on +0x10 (qword): case 2 reads index +0x20 before *pLabel = 0xE40, then name = sub_1404C3B50(sub_1401AB580(index), g_1419F0968); case 1 reads index, *pLabel = 0xE40, rec = sub_1402B49F0(ver, index) (false if null), name = string(rec+2); case 0 and default: rec = sub_14006CAE0(ver, movsx word +3) (false if null), read g_1419F0968 into a local before *pLabel = 0xE3F, name = string(rec+0x36). Each case stores SkipTag(name) and returns true: SkipTag scans back from strlen for ']' and, when '[' is 3 before it, skips past it. Tried a shared single store after the switch, the helper writing the output, volatile stores, and char return.",
+  "compiles": 11,
+  "distance": 8,
+  "last_problem": "sub_0000000140138870: 8 byte(s) differ, first at +0x157: ours 8b 5c 24 30 48 89 07 b0 / original 89 07 b0 01 48 8b 5c 24",
+  "best": true
+ }
+]
