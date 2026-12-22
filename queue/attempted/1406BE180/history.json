@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:15:07Z",
+  "released": "2026-12-22 10:17:16Z",
+  "reason": "Original keeps this in rax across the call to 0x140189160 (LTCG knows that leaf leaves rax alone) and reads [rax+0x80] after it; a non-LTCG build must save this in a callee-saved register, so the frame and register flow can't match. Logic in best.cpp is complete (scaled hit rect at 0x578 plus PositionPhysical).",
+  "compiles": 2,
+  "distance": 1010,
+  "last_problem": "Widget_1406BE180::sub_00000001406BE180: ours is 208 bytes, the original is 198",
+  "best": true
+ }
+]
