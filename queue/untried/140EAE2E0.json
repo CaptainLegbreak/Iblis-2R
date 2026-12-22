@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "time": "2026-12-22 08:26:29Z",
+  "reason": "Same template as 0x140EAD330 (its NOTES.md has the variadic lever and the best source); match that one first, then port"
+ }
+]
