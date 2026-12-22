@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401EEDB0",
+ "target": "sub_00000001401EEDB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Deque::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001401EEDB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a64fbd71c47fc90d0dc48ccd08c53a9c540ac879b5ea6276775c0aeff13ce80e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:42:24",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:38:01",
+   "released": "2026-12-17 06:40:42",
+   "reason": "Three166B source/member boundary probes16 register operand differences, native selfRBX/indexRDI versus ours reverse. Exact custom block8/element312 semantics retained.",
+   "compiles": 3,
+   "distance": 16,
+   "last_problem": "sub_00000001401EEDB0: 16 byte(s) differ, first at +0x11: ours 59 10 48 8b f9 48 8b 71 / original 79 10 48 8b d9 48 8b 71",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:37:32Z",
+   "released": "2026-12-22 05:37:43Z",
+   "reason": "Block-deque teardown, the same as 0x141147CA0 (0x50-byte elements) with 0x138-byte elements. Only rbx and rdi are swapped (16 bytes from +0x11): the original keeps this in rbx and the index in rdi, ours the reverse, and only since the element size makes the address an imul. Tried: index and end in the for header, end computed first, this without a local, a reference, address by subscript, index/8 and index%8, a wrapper destructor. Next idea: __restrict on the parameter.",
+   "compiles": 13,
+   "distance": 16,
+   "last_problem": "sub_00000001401EEDB0: 16 byte(s) differ, first at +0x11: ours 59 10 48 8b f9 48 8b 71 / original 79 10 48 8b d9 48 8b 71"
+  }
+ ]
+}

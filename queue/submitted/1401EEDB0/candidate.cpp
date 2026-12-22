@@ -7,5 +7,7 @@ struct Element{char bytes[0x138];};struct Deque{Element** map;unsigned long long
 inline void Deque::Clear(){auto self=this;auto index=self->offset;auto end=index+self->size;for(;index!=end;++index){auto element=self->map[(index>>3)&(self->mapSize-1)]+(index&7);sub_00000001401EED50(reinterpret_cast<sub_00000001401EED50_Obj*>(element));}for(unsigned long long i=0;i<self->mapSize;++i){auto data=self->map[i];sub_0000000140BB4BD0()->Free(data);}auto map=self->map;sub_0000000140BB4BD0()->Free(map);}
 
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param0_1401EEDB0 { Deque* value; };
 // 0x00000001401EEDB0
-void sub_00000001401EEDB0(Deque* self){self->Clear();}
+void sub_00000001401EEDB0(Param0_1401EEDB0 self_p){ Deque* self = self_p.value;self->Clear();}

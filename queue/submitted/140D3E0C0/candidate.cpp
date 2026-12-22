@@ -33,12 +33,15 @@ struct Panel_140CB2170;
 struct Event_140CB2170;
 void sub_0000000140692AC0(Panel_140CB2170* pPanel, Event_140CB2170* pEvent);   // 0x0000000140692AC0
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param0_140D3E0C0 { Modal_140D3E0C0* value; };
 // Modal input: a modal confirm message is swallowed; Enter (classic UI) or the first controller button (new UI)
 // holds the confirm while pressed and releases it on key up / action end, marking the input handled. Anything else
 // goes to the base handler.
 // 0x0000000140D3E0C0
-void sub_0000000140D3E0C0(Modal_140D3E0C0* pThis, Message_140D3E0C0* pMessage)
+void sub_0000000140D3E0C0(Param0_140D3E0C0 pThis_p, Message_140D3E0C0* pMessage)
 {
+    Modal_140D3E0C0* pThis = pThis_p.value;
     if (pMessage->nTarget == sub_00000001400649B0("odalMessage", 0xaf64004c860229b8ull)
         && pMessage->nAction == sub_00000001400649B0("onfirm", 0xaf63fe4c86022652ull))
         return;

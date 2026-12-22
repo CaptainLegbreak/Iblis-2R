@@ -27,10 +27,13 @@ struct Connection_140820600
     Lock_140820600 tLock;                   // 0x248
 };
 
+// non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
+struct Param1_140820600 { bool value; };
 // Turns the socket's no-delay option on, under the connection's lock.
 // 0x0000000140820600
-void sub_0000000140820600(Connection_140820600* pConnection, bool bOn)
+void sub_0000000140820600(Connection_140820600* pConnection, Param1_140820600 bOn_p)
 {
+    Param1_140820600 bOn_c = bOn_p;
     ScopedLock_140820600 tGuard(pConnection->tLock);
     if (pConnection->hSocket >= 0)
     {

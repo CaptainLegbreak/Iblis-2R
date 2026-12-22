@@ -28,7 +28,8 @@ struct BankPages_1401EBA40
 
 // Moves the bank panel to the next or previous page, wrapping around when asked, and refreshes it on a change.
 // 0x00000001401EBA40
-void sub_00000001401EBA40(Widget* root, bool bNext, bool bWrap)
+// non-original: __restrict, gives the original's order of loads and stores
+void sub_00000001401EBA40(Widget* __restrict root, bool bNext, bool bWrap)
 {
     if (sub_00000001401EA0F0(root) != true)
         return;
@@ -40,7 +41,10 @@ void sub_00000001401EBA40(Widget* root, bool bNext, bool bWrap)
         sub_0000000140073B10(g_PlayerIndex);
         nCount = (unsigned int)sub_0000000140285710();
     }
-    unsigned long long nLast = nCount - 1;
+    // non-original: held in a one-member struct, which gives the original's register choice
+    struct Holder_nLast { unsigned long long value; };
+    Holder_nLast t_nLast;
+    t_nLast.value = nCount - 1; unsigned long long& nLast = t_nLast.value;
     BankPages_1401EBA40* pPages = (BankPages_1401EBA40*)root;
     unsigned long long& rPage = sub_00000001401EBB30(root) ? pPages->nSharedPage : pPages->nPage;
     unsigned long long nPage = rPage;
@@ -51,10 +55,7 @@ void sub_00000001401EBA40(Widget* root, bool bNext, bool bWrap)
         if (nNew > nLast)
             nNew = bWrap ? 0 : nLast;
     }
-    else if (nPage)
-        nNew = nPage - 1;
-    else
-        nNew = bWrap ? nLast : 0;
+    else if (!nPage) nNew = bWrap ? nLast : 0; else nNew = nPage - 1;
     if (nPage != nNew)
     {
         rPage = nNew;

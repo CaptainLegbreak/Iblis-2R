@@ -17,7 +17,7 @@ struct Entry_1403B7E10
 
 static inline unsigned int Id_1403B7E10(const Object_1403B7E10* pObject)
 {
-    return pObject ? pObject->nId : 0xFFFFFFFF;
+    return !pObject ? 0xFFFFFFFF : pObject->nId;
 }
 
 static inline bool Less_1403B7E10(const Entry_1403B7E10& tLeft, const Entry_1403B7E10& tRight)
@@ -30,28 +30,31 @@ static inline bool Less_1403B7E10(const Entry_1403B7E10& tLeft, const Entry_1403
 }
 
 // 0x00000001403B7E10
-void sub_00000001403B7E10(Entry_1403B7E10* pFirst, long long nHole, long long nBottom, Entry_1403B7E10& tValue)
+// non-original: __restrict, gives the original's order of loads and stores
+void sub_00000001403B7E10(Entry_1403B7E10* __restrict pFirst, long long nHole, long long nBottom, Entry_1403B7E10& tValue)
 {
+    // non-original: used through a reference, which gives the original's order
+    Entry_1403B7E10* __restrict& l_pFirst = pFirst;
     const long long nTop = nHole;
     long long nIdx = 2 * nHole + 2;
     for (; nIdx < nBottom; nIdx = 2 * nIdx + 2)
     {
-        if (Less_1403B7E10(pFirst[nIdx], pFirst[nIdx - 1]))
+        if (Less_1403B7E10(l_pFirst[nIdx], l_pFirst[nIdx - 1]))
             --nIdx;
-        pFirst[nHole] = pFirst[nIdx];
+        l_pFirst[nHole] = l_pFirst[nIdx];
         nHole = nIdx;
     }
 
     if (nIdx == nBottom)
     {
-        pFirst[nHole] = pFirst[nIdx - 1];
+        l_pFirst[nHole] = l_pFirst[nIdx - 1];
         nHole = nIdx - 1;
     }
 
-    for (long long nParent = (nHole - 1) / 2; nHole > nTop && Less_1403B7E10(pFirst[nParent], tValue); nParent = (nHole - 1) / 2)
+    for (long long nParent = (nHole - 1) / 2; nHole > nTop && Less_1403B7E10(l_pFirst[nParent], tValue); nParent = (nHole - 1) / 2)
     {
-        pFirst[nHole] = pFirst[nParent];
+        l_pFirst[nHole] = l_pFirst[nParent];
         nHole = nParent;
     }
-    pFirst[nHole] = tValue;
+    l_pFirst[nHole] = tValue;
 }
