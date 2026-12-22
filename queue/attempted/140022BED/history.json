@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:30:34Z",
+  "released": "2026-12-22 21:40:41",
+  "reason": "libvpx middleware blend kernel: 140023261 adds movq xmm1,[rdi]; pavgb xmm0,xmm1 before store while 140022BED stores only; sole callers middleware libvpx; skipped per middleware rule.",
+  "best": true,
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]

@@ -1,0 +1,1 @@
+Twin structured-copy: 1410661D0 reads [rcx+0x288] and calls 141062E90/14108F1C0, copies from rdi; 141066420 reads [rcx+0x278], calls 141062910/141093D10, copies from rsi and has extra stack-temp path; same 14107C020/14107C3F0/cookie.

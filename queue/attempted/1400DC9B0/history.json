@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:30:33Z",
+  "released": "2026-12-22 21:40:41",
+  "reason": "Iterator twins differ in element: byte/NUL 14013E960 vs range [rdi]/[rdi+8] 14013E770 vs word/+2 1400DC9B0/1400DCBA0 (byte callee 140BC9980 vs word 140BC9BC0); same callees 1400DD150/140BC9CC0/cookie.",
+  "best": true,
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]
