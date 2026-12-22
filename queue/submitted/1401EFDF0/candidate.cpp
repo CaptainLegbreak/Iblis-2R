@@ -1,5 +1,5 @@
-// iblis: std:c++17
-#include <optional>
+#include <new>
+
 extern "C" unsigned long long strlen(const char* pString);
 
 // FNV-1a over a string, one character a step (the compiler folds the first step into the seed at each call).
@@ -91,7 +91,40 @@ static int sub_00000001401F01A0(Owner_1401F01A0* pOwner)
     return nIndex != -1 ? nIndex : 0;
 }
 void sub_00000001401F0220(Owner_1401F01A0* pOwner, int nValue, bool bNow);   // 0x00000001401F0220
-extern std::optional<unsigned int> g_0000000141E14C38;   // 0x0000000141E14C38
+// An optional value: raw storage for the value, then the engaged flag. The value is constructed in place, so assigning a
+// plain value goes through a temporary whose slot stays reserved in the frame.
+struct OptionalInt_1401EFDF0
+{
+    alignas(int) char aValue[sizeof(int)];     // 0x00
+    bool bHasValue;                            // 0x04
+
+    int& Get() { return *reinterpret_cast<int*>(aValue); }
+    const int& Get() const { return *reinterpret_cast<const int*>(aValue); }
+
+    OptionalInt_1401EFDF0(int nValue)
+    {
+        new (&Get()) int(nValue);
+        bHasValue = true;
+    }
+
+    OptionalInt_1401EFDF0& operator=(const OptionalInt_1401EFDF0& tOther)
+    {
+        if (tOther.bHasValue)
+        {
+            if (bHasValue)
+                Get() = tOther.Get();
+            else
+            {
+                new (&Get()) int(tOther.Get());
+                bHasValue = true;
+            }
+        }
+        else
+            bHasValue = false;
+        return *this;
+    }
+};
+extern OptionalInt_1401EFDF0 g_0000000141E14C38;   // 0x0000000141E14C38
 
 // Remembers the open tab, lets go of it, asks the panel manager to close the controller overlay and closes each active child.
 // 0x00000001401EFDF0
