@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D25C70",
+ "target": "sub_0000000140D25C70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hash_1401405B0, GetRecord, Erase"
+ ],
+ "functions_verified": [
+  "0x0000000140D25C70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "626e6c860ef62c0551dd6c669279d724e65129ebe9348201d20a0597fc25ad72",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:37:11",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
