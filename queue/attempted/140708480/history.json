@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:47:09Z",
+  "released": "2026-12-22 11:58:50Z",
+  "reason": "10 bytes short: logic matches (entity at +0xA8 looked up in the record table as 0x1407082A0 does, the 0xD0-byte record copied whole, the position vector at +0x70 stored as three floats). The whole-record copy only survives when the record is declared as an array of __m128 rows. Left: the image stores x, y, z into a 12-byte local (frame 0x100) and copies it out as 8 + 4 bytes (unpcklps/movsd, z through ecx), and loads the record base after the index multiply; ours stores straight into the result (frame 0xF0). Tried a copy of the result, Float3 copy-construction, and a by-value ToFloat3 helper.",
+  "compiles": 9,
+  "distance": 1008,
+  "last_problem": "Object_140708480::sub_0000000140708480: ours is 262 bytes, the original is 272",
+  "best": true
+ }
+]
