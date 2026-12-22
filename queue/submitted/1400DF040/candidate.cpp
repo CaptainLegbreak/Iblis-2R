@@ -30,10 +30,9 @@ Entry_1400DF040* sub_00000001400DF040(Unit_1400DF040* pUnit, int nId, unsigned i
     Table_1400DF040* pTable = pUnit->pTable;
     if (nKey == (unsigned int)-1)
         nKey = sub_00000001400DD640(pUnit);
-    Entry_1400DF040* pBegin = pTable->pEntries;
-    unsigned long long nEntries = pTable->nEntries;
-    Entry_1400DF040* pFirst = pBegin;
-    Entry_1400DF040* pLast = pBegin + nEntries;
+    Entry_1400DF040* pFirst = pTable->pEntries;
+    Entry_1400DF040* const pBegin = pFirst;
+    Entry_1400DF040* pLast = pFirst + pTable->nEntries;
     while (pFirst != pLast)
     {
         Entry_1400DF040* pMid = pFirst + (pLast - pFirst) / 2;
@@ -42,7 +41,7 @@ Entry_1400DF040* sub_00000001400DF040(Unit_1400DF040* pUnit, int nId, unsigned i
         else
             pLast = pMid;
     }
-    for (Entry_1400DF040* pEnd = pBegin + *(volatile unsigned long long*)&pTable->nEntries; pFirst != pEnd && pFirst->nKey == nKey; ++pFirst)
+    for (; pFirst != pBegin + pTable->nEntries && pFirst->nKey == nKey; ++pFirst)
     {
         if (pFirst->nId == nId)
             return pFirst;
