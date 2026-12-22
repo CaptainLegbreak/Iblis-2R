@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_0000000140098090: ours is 231 bytes, the original is 233",
   "best": true
+ },
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:43:20Z",
+  "released": "2026-12-22 08:46:21Z",
+  "reason": "byte-equal or close, needs settling: COMPILE_ERROR   Z:\\home\\claude\\iblis-2r\\work\\140098090\\candidate.cpp(58): error C2664: 'void sub_0000000140BC8180(Pool_140BC8000 *,void *)': cannot convert argument 1 from 'sub_0000000140BC7BB0_Object *' to 'Pool_140BC8000 *'   Z:\\home\\claude\\iblis-2r\\work\\140098090\\candidate.cpp(62): error C2664: '",
+  "compiles": 5,
+  "distance": 0,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\140098090\\candidate.cpp(58): error C2664: 'void sub_0000000140BC8180(Pool_140BC8000 *,void *)': cannot convert argument 1 from 'sub_0000000140BC7BB0_Object *' to 'Pool_140BC8000 *'",
+  "best": true
  }
 ]
