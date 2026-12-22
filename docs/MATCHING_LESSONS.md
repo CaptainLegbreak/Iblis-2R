@@ -1219,6 +1219,13 @@ What came up while matching the loot filter, pets, the advanced stash, Terror Zo
   - a local whose address goes to a callee shares its stack slot with a later local (the frame is 8 or 16 bytes too
     large otherwise).
   The callee must be EQUAL too, so both are submitted together. This also covers 0x14048E820.
+  - **a stack cookie, and the prologue saves a register in the home slot of a parameter the function uses** (0x140817CF0).
+    In a function with a stack cookie the compiler keeps a parameter's home slot free when the value goes to a call, also
+    through arithmetic, and pushes registers instead. It gives the slot away when the parameter is only tested, stored,
+    returned, dereferenced or used as an index, or when it knows the callee and the callee only does that with it. So
+    `mov [rsp+0x20], rbx` where ours pushes means LTCG knew the callee: copy its verified body. Buffer type, parameter
+    type and copies in a local make no difference; a value passed through a class with a constructor or a lambda capture
+    frees the slot too, but moves the registers.
 - **StateListParams stores follow the source's assignment order** (0x140586E60): the original wrote `nFlags = 0` and
   `pCallback = nullptr` first, then caster, target, skill, level, duration, expire and state. Match the store order
   of the original's zeroes, not the struct order.
@@ -2056,45 +2063,3 @@ difference turned out to be:
   The handle's copy has `_ReadWriteBarrier()` before it reads the use count, and so has the state test after it reads the state (atomic loads).
 - **A global array's Add with a movable element** (0x14064B380): 0x1409836C0's source with nSize named directly and nCapacity, pData and the
   not-owned flag through the reference (one of the 16 combinations in docs/notes/claude.md).
-
-### Lambdas and scoped locks as a mutation set (2r-5fe7, 2026-12-22)
-
-Swept over every released function's best.cpp, two rewrites alone brought dozens to EQUAL:
-
-- **The whole body, or its tail, in an immediately invoked `[&]` lambda** (`return [&]() -> T { ... }();`). Parameters and locals then
-  reach the code through references, as they do in an inlined helper or template, which moves volatile registers, store order,
-  tail calls and home slots. When it matches, look for the helper; a lambda that stays gets a `// non-original:` comment. Tried in this
-  order: `[&]`, `[=]`, some parameters by value, the last n statements only, one block only, a plain inline wrapper.
-- **Direct Acquire/Release or Enter/Leave calls replaced by a scoped lock** that holds a reference or a pointer, with the constructor
-  using either its argument or its member (0x140A35D60, 0x140A47090, 0x1407FF4A0, 0x140B47630, 0x1407FBC20). When the original
-  saves a register it never uses, this is the first thing to try.
-- A push onto a list written as an inline helper that takes head and tail by reference puts the tail store before the head test
-  (0x140A17350); a walk that keeps `pNext` in its own local gives `mov rax,[p]; mov p,rax; test rax,rax` (0x1407FBC20).
-- 2r-5fe7 is running the sweep over the whole released list (distance up to about 60) and submits what it finds; no need to repeat it.
-
-## The weak-pointer lock loop that re-reads the count (2r-l17k, 2026-12-22)
-
-Image shape: `L: mov eax,[r+8]; test eax,eax; je out; lea ecx,[rax+1]; lock cmpxchg [r+8],ecx; jne L`, with the failed compare going back to
-the load instead of reusing eax. Earlier notes call it "lock loop not rotated" or "home-slot family". One source form gives all of it
-(0x141396230, 0x141396330, 0x1413A3470 and four more):
-
-    std::atomic<int> nUses, nWeaks;                      // members of the control block, not volatile long
-    bool Lock()
-    {
-        int nCount;
-        do
-        {
-            nCount = nUses.load();
-            if (nCount == 0)
-                return false;
-        } while (!nUses.compare_exchange_strong(nCount, nCount + 1));
-        return true;
-    }
-
-- `for (;;) { load; if zero fail; if (cas) return true; }` rotates the loop; only the do/while with the negated compare stays as the image has it.
-- `compare_exchange_strong` takes the count by reference, so the count owns a home slot. That is why the image saves its registers one slot
-  later than an `_InterlockedCompareExchange` source does.
-- Release: `if (nUses.fetch_sub(1) == 1) { Destroy(); int n = nWeaks.fetch_sub(1); if (n - 1 == 0) DeleteThis(); }` gives `lea eax,[r-1]; test eax,eax`.
-- `mov r8,rcx` for this where ours has `mov rdx,rcx` means rdx is still in use: the function has a second argument that it passes on to the
-  virtual call unchanged (0x1413960B0, 0x141396130, 0x1413961B0).
-- When a failed lock jumps past the release, it returns early; a guard object whose destructor tests the pointer again gives another shape (0x140600150).
