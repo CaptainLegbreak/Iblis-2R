@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:24:07Z",
+  "reason": "pool destructor family with an unused saved rbx; left for owner tooling"
+ }
+]
