@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F0B2D0",
+ "target": "Owner_140F0B2D0::Resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_0000000140F0C530::SetSize, Owner_140F0B2D0::Current"
+ ],
+ "functions_verified": [
+  "0x0000000140F0B2D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b672aa7cdd46a71abf6683dd6c616e9ae14aa04b9aaf71277b8d9d066c1697b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:54:07",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": []
+}
