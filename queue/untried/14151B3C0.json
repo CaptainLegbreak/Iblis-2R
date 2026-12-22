@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "time": "2026-12-22 02:43:49Z",
+  "reason": "correction to the 2r-8osc attempt note: tools/pbtoarray.py gave no draft, so nothing about the fields was checked. This is a large lite MergePartialFromCodedStream (parser), not a serialiser"
+ }
+]
