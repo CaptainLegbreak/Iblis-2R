@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:29:40Z",
+  "released": "2026-12-22 10:30:51Z",
+  "reason": "Same size, scheduling only (28 bytes): swap of two 0x6A0 objects (8-slot small array of 0xD0 entries + owned pointer) through a temporary, like verified 0x1405A04E0. The original stores tmp.owned after 'mov rcx, rbx' for the 0x14057DEF0 call, ours just before it; the tail ordering matches once the owned pointer is read before the temp's range.",
+  "compiles": 5,
+  "distance": 28,
+  "last_problem": "sub_00000001405786F0: 28 byte(s) differ, first at +0x6b: ours 89 84 24 b8 06 00 00 48 / original 8b cb 48 89 84 24 b8 06",
+  "best": true
+ }
+]
