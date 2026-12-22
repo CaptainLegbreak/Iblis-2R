@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 19:17:19Z",
+  "reason": "Uses the default-allocator global (141F2E780 / 141788AB8 install) and middleware 141137500, 0xB0 GS frame. Not tried."
+ }
+]
