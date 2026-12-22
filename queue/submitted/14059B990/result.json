@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014059B990",
+ "target": "sub_000000014059B990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_14059B990::Handle_14059B990, Handle_14059B990::~Handle_14059B990, Pair_14059B990::Pair_14059B990"
+ ],
+ "functions_verified": [
+  "0x000000014059B990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3fdf7da0ba1ca1912dca2e32b3248d0caf206efeb56d45d909d1f9c17be4a50e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:16:52",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 10:57:32",
+   "released": "2026-12-14 10:59:39",
+   "reason": "tail call to the last virtual not formed (local address escapes)",
+   "compiles": 8,
+   "distance": 1005,
+   "last_problem": "sub_000000014059B990: ours is 127 bytes, the original is 132",
+   "best": true
+  }
+ ]
+}

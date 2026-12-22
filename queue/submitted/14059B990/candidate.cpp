@@ -51,7 +51,8 @@ struct Object_14059B990
     Handle_14059B990 tHandle;              // 0x08
 };
 
-void sub_0000000140556680(Handle_14059B990* pHandle, Pair_14059B990 tPair);   // 0x0000000140556680
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) void sub_0000000140556680(Handle_14059B990* pHandle, Pair_14059B990 tPair);   // 0x0000000140556680
 
 // 0x000000014059B990
 void sub_000000014059B990(Object_14059B990* pObject, Pair_14059B990&& tPair)
