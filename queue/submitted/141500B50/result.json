@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141500B50",
+ "target": "Tree_141500B50::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tree_141500B50::Header, Tree_141500B50::Erase, Tree_141500B50::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141500B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6709a495e463bbcc17ef219876bbf6222153c77baa74d99026bf80788ce10e87",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:14:31",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 06:52:12Z",
+   "released": "2026-12-22 07:00:29Z",
+   "reason": "register-only: this/next swap rbx and rdi; logic and order identical; see NOTES.md",
+   "compiles": 5,
+   "distance": 24,
+   "last_problem": "Tree_141500B50::operator=: 24 byte(s) differ, first at +0x2: ours 7c 24 18 41 56 48 83 ec / original 5c 24 18 41 56 48 83 ec",
+   "best": true
+  }
+ ]
+}

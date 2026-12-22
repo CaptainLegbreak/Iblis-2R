@@ -19,6 +19,7 @@ struct Node_0000000141500AE0
 };
 
 void sub_0000000141500D50(void* pValue);   // 0x0000000141500D50
+// iblis: differs it is a destructor, called here as a plain function: a destructor call gives this function another register order
 void sub_0000000141500AE0(void* pTree, Node_0000000141500AE0* pNode);   // 0x0000000141500AE0
 Node_0000000141500AE0* sub_0000000141500C40(void* pTree, Node_0000000141500AE0* pSource, Node_0000000141500AE0* pParent);   // 0x0000000141500C40
 
@@ -65,8 +66,13 @@ Tree_141500B50& Tree_141500B50::operator=(const Tree_141500B50& tOther)
         {
             pRoot = sub_0000000141500C40(this, tOther.pRoot, Header());
             Node_0000000141500AE0* pNode = pRoot;
-            while (pNode->pRight)
-                pNode = pNode->pRight;
+            if (pNode->pRight)
+            {
+                do
+                {
+                    pNode = pNode->pRight;
+                } while (pNode->pRight);
+            }
             pFirst = pNode;
             pNode = pRoot;
             while (pNode->pLeft)
