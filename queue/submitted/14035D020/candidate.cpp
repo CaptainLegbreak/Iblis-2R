@@ -80,7 +80,9 @@ D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nType, int nId);   // 0x
 unsigned char sub_0000000140283DD0(D2UnitStrc* pPlayer, D2UnitStrc* pItem);   // 0x0000000140283DD0
 int sub_000000014027C790(D2UnitStrc* pItem, BitWriter_14032E870* pWriter, int nA, int nB, int nC, Callback_14032E870* pCallback);   // 0x000000014027C790
 void sub_000000014035FA10(Target_14035EB80* pTarget);   // 0x000000014035FA10
-int sub_000000014035CF20(Target_14035EB80* pTarget, D2UnitStrc* pItem, int nFlags);   // 0x000000014035CF20
+struct Client;
+struct Unit;
+int sub_000000014035CF20(Client* client, Unit* item, int flags);   // 0x000000014035CF20
 
 inline D2UnitStrc* Resolve(Target_14035EB80* target)
 {
@@ -197,5 +199,5 @@ void sub_000000014035D020(Target_14035EB80* pTarget, D2UnitStrc* pItem, unsigned
     SetItemFlags(pItem, 0);
     SetItemFlag(pItem, dwFlags, true);
     SendPacket(pTarget, &tPacket, tPacket.nSize);
-    sub_000000014035CF20(pTarget, pItem, 0);
+    sub_000000014035CF20((Client*)pTarget, (Unit*)pItem, 0);
 }
