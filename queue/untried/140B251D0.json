@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-21 04:39:40Z",
   "reason": "skipped this pass (SIMD/stack-arg heavy at 240 B)"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-22 09:57:19Z",
+  "reason": "only ran contrib/barriers.py on the best source; no match"
  }
 ]
