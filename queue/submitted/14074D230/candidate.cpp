@@ -199,13 +199,16 @@ struct Object1_14074D230
     int n30;                                // 0x30
     int n34;                                // 0x34
     int n38;                                // 0x38
-    int n3C;                                // 0x3C
+    bool a0,a1,a2,a3;                                // 0x3C
     void* p40;                                // 0x40
-    void* p48;                                // 0x48
+    int n48;                                // 0x48
+    int n4C;                                // 0x4C
     void* p50;                                // 0x50
-    void* p58;                                // 0x58
+    int n58;                                // 0x58
+    int n5C;                                // 0x5C
     void* p60;                                // 0x60
-    void* p68;                                // 0x68
+    int n68;                                // 0x68
+    int n6C;                                // 0x6C
     void* p70;                                // 0x70
     int n78;                                // 0x78
     char unk0x7c[4];
@@ -219,17 +222,20 @@ struct Object1_14074D230
         n20 = 0;
         n24 = 0;
         n28 = 0;
-        n3C = 0;
+        a0=0;a1=0;a2=0;a3=0;
         n2C = 0;
         n30 = 0;
         n34 = 0;
         n38 = 0;
         p40 = 0;
-        p48 = 0;
+        n48 = 0;
+        n4C = 0;
         p50 = 0;
-        p58 = 0;
+        n58 = 0;
+        n5C = 0;
         p60 = 0;
-        p68 = 0;
+        n68 = 0;
+        n6C = 0;
         p70 = 0;
         n78 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
@@ -258,5 +264,5 @@ void sub_000000014074D230()
     sub_0000000140A808C0(g_0000000141750290, 860);
     InternalRegisterGeneratedFile("settings_game_graphics.proto", (void (*)(void*, void*))&sub_000000014074D1A0);
     g_0000000141DDCE68 = (void*)new Object1_14074D230;
-    sub_0000000140A6C280(&sub_000000014074D1F0);
+    sub_0000000140A6C280((void (*)())&sub_000000014074D1F0);
 }
