@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 04:16:16Z",
+  "reason": "dm* reflection family, same blocker as 0x14003EA60 (static table constant-initialised); see NOTES"
+ }
+]
