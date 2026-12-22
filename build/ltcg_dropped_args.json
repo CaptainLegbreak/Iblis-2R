@@ -1631,6 +1631,24 @@
    "sites": 15,
    "manual": true,
    "evidence": "verifier check 2026-12-22: none of the 15 call sites sets rcx for the call, no tail calls or address-taken uses, and the callee never reads it (its early null path calls 0x140339860 with rcx untouched, but 0x140339860 and 0x1407D0100 overwrite rcx before any read); user's standing yes"
+  },
+  "0x0000000140CF2B40": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 5 call sites sets rcx for the call, no tail calls or address-taken uses, and the callee writes rcx before any read; user's standing yes"
+  },
+  "0x0000000141535F90": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: neither of the 2 call sites loads rdx for the call, no tail calls or address-taken uses, and the callee writes rdx first; user's standing yes"
   }
  }
 }
