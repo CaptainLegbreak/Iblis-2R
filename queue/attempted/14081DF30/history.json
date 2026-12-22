@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:50:14Z",
+  "released": "2026-12-22 18:55:19Z",
+  "reason": "Same size, 53 bytes off from two small things; candidate in work/14081DF30. Buffer free: nTotal = buf->nSize(+4) + 0x18; unlink buf's {next,prev} link at +8 (if next: prev->next = next; next->prev = prev; then both null); size classes <=0x200 / <=0x800 / <=0x2000 go to the pools at this+0x130/+0x190/+0x1F0 (each 0x60: nUsed +0, nFree +4, CRITICAL_SECTION +0x10, list ptr +0x38): Enter, ++nFree, --nUsed, sub_14081CD90(pool.pList, buf), Leave (tail jmp); else sub_140BB4BD0()->Free(buf) (vtable +0x20 tail). Release must be __forceinline or the third copy becomes a call. Left: (1) the original loads pool.pList after the inc/dec, ours hoists it above them (tried RAII guard, member Push, volatile pList, += forms, plain Enter/Leave); (2) the unlink reloads next into rdx, ours into r8 (an Unlink member changed nothing; moving the unlink before the size read breaks more).",
+  "compiles": 15,
+  "distance": 53,
+  "last_problem": "sub_000000014081DF30: 53 byte(s) differ, first at +0x26: ours 4c 8b 46 08 48 8b 46 10 / original 48 8b 56 08 48 8b 46 10",
+  "best": true
+ }
+]
