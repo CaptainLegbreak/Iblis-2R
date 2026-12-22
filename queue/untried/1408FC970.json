@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "time": "2026-12-22 12:05:38Z",
+  "reason": "operator[] of a sorted-array map, the shape 0x1409AB8F0 stops at (block order, shared stack slot); work that one first"
+ }
+]
