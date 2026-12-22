@@ -1,0 +1,90 @@
+// iblis: std:c++17
+// makes room for at least this many elements, moving them into new storage
+#include <new>
+struct IMemory_140C20380
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct MemoryTable_140C20380
+{
+    void* pSlot0;
+    void* (*pAllocate)(IMemory_140C20380* pThis, unsigned long long nSize, unsigned long long nAlignment);
+};
+IMemory_140C20380* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// iblis: differs the same function, seen through the types this unit names
+
+struct Box_140C20380
+{
+    void* pMemory;                          // 0x00
+    unsigned long long nCount;              // 0x08
+    unsigned long long nRoom : 63;          // 0x10
+    unsigned long long bBorrowed : 1;
+    char a18[0x10];                         // 0x18
+
+    __forceinline ~Box_140C20380()
+    {
+        if (!bBorrowed)
+        {
+            void* const pOld = pMemory;
+            sub_0000000140BB4BD0()->Free(pOld);
+        }
+    }
+};
+struct Item_140C20380
+{
+    Box_140C20380 tName;                            // 0x00
+    Box_140C20380 tText;                            // 0x28
+    char a50[0x30];                         // 0x50
+};
+Item_140C20380* sub_0000000140C21060(const Item_140C20380* pFirst, const Item_140C20380* pLast, Item_140C20380* pTo);   // 0x0000000140C21060
+
+struct Vector_140C20380
+{
+    Item_140C20380* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bNotOwned : 1;
+
+    static __forceinline void* Allocate(unsigned long long nBytes, unsigned long long nAlignment)
+    {
+        IMemory_140C20380* const pMemory = sub_0000000140BB4BD0();
+        void* (*const pAllocate)(IMemory_140C20380*, unsigned long long, unsigned long long) = (*reinterpret_cast<MemoryTable_140C20380**>(pMemory))->pAllocate;
+        return pAllocate(pMemory, nBytes, nAlignment);
+    }
+    static __forceinline void DestroyRange(Item_140C20380* p, Item_140C20380* pEnd)
+    {
+        for (; p != pEnd; ++p)
+            p->~Item_140C20380();
+    }
+    __forceinline void Reserve(unsigned long long nWanted)
+    {
+        if (nWanted > nCapacity)
+        {
+            unsigned long long nNew = nCapacity + nCapacity / 2;
+            if (nNew < nWanted)
+                nNew = nWanted;
+            nCapacity = nNew;
+            Item_140C20380* const pNew = static_cast<Item_140C20380*>(Allocate(nNew * sizeof(Item_140C20380), 8));
+            sub_0000000140C21060(pData, pData + nSize, pNew);
+            DestroyRange(pData, pData + nSize);
+            if (!bNotOwned)
+            {
+                void* const pMemory = pData;
+                sub_0000000140BB4BD0()->Free(pMemory);
+            }
+            pData = pNew;
+            bNotOwned = 0;
+        }
+    }
+    void Room(unsigned long long nWanted);
+};
+
+// 0x0000000140C20380
+void Vector_140C20380::Room(unsigned long long nWanted)
+{
+    Reserve(nWanted);
+}

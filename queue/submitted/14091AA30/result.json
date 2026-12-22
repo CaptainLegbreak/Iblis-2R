@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014091AA30",
+ "target": "Vector_14091AA30::Room",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_14091AA30::Allocate, Vector_14091AA30::MoveRange, Vector_14091AA30::Reserve"
+ ],
+ "functions_verified": [
+  "0x000000014091AA30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "16ddc52eeea8bf19fea6a9074a418596c90911cb87e1b77232922e43024c38a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:59:15",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": []
+}
