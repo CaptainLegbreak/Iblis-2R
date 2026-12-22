@@ -11,3 +11,12 @@ Left (247 vs 257):
 - prologue: the image saves rbx/rbp/rsi in the rdx/r8/r9 home slots and pushes only rdi; ours saves rbx in a home slot
   and pushes rbp/rsi/rdi. Not fixed by buffer size or scope changes.
 Released.
+
+## 2r-l16f (claude), 2026-12-22 08:15:11Z
+
+# 0x140B44150 (lane 16, chat 2r-l16f)
+With 0x140B2CA70 [2] in the table the body is equal. Only the prologue and epilogue differ: the image saves rbx, rbp, rsi in the
+home slots +0x10, +0x18, +0x20 (so it uses edx's home), ours saves rbx at +0x18 and pushes rbp and rsi. A unit with a stack
+cookie never gives a second parameter's home slot away; the retail link does (108 open cookie functions save at
++0x10/+0x18/+0x20, 6 matched ones do and they have one parameter). Tried about 700 variants: buffer types, struct or reference
+or 64-bit second parameter, member function, inline helpers, eh, C++17, and lane 13's search. No source form moves it.
