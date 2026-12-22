@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 19:27:38Z",
+  "reason": "Vector assign from a range of 0x20-byte records {u64 key; inner vector of 0x20-byte entries holding a counted pointer copied with an increment-if-nonzero cmpxchg loop}; grows storage via the default allocator when capacity (top bit = not owned) is short. Not tried."
+ }
+]
