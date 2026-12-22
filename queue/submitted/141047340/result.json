@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141047340",
+ "target": "sub_0000000141047340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_141047340::Vector_141047340, Scratch_141047340::Scratch_141047340"
+ ],
+ "functions_verified": [
+  "0x0000000141047340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9c377d30ff56b262fd4a9e00c450022627c2f32b502a8badfced319cf3b871e6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:43:45",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 6,
+ "history": []
+}
