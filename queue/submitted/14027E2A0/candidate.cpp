@@ -56,34 +56,37 @@ struct Object_140227350
     Shared_14027E2A0* pShared;              // 0xA0
 };
 
-void sub_00000001402533C0(Object_140227350* pObject);   // 0x00000001402533C0
-void sub_000000014028FCA0(Object_140227350* pObject);   // 0x000000014028FCA0
-void sub_0000000140284FD0(void* pAttachment);   // 0x0000000140284FD0
+struct sub_00000001402533C0_Obj;
+void sub_00000001402533C0(sub_00000001402533C0_Obj* pObject);   // 0x00000001402533C0
+struct Unit28FCA0;
+void sub_000000014028FCA0(Unit28FCA0* pObject);   // 0x000000014028FCA0
+struct Inventory;
+void sub_0000000140284FD0(Inventory* pAttachment);   // 0x0000000140284FD0
 
 // Retires the object: runs its two teardown steps, takes a type-1 object's entry off its list, marks it type 6 with
 // no id, drops its shared reference, releases the attachment and puts the object on the free list.
 // 0x000000014027E2A0
 void sub_000000014027E2A0(Object_140227350* pObject)
-{
-    if (!pObject)
+{ Object_140227350*& l_pObject = pObject;
+    if (!l_pObject)
         return;
-    sub_00000001402533C0(pObject);
-    sub_000000014028FCA0(pObject);
-    if (pObject->nType == 1)
+    sub_00000001402533C0((sub_00000001402533C0_Obj*)l_pObject);
+    sub_000000014028FCA0((Unit28FCA0*)l_pObject);
+    if (l_pObject->nType == 1)
     {
-        void* pEntry = pObject->pEntry;
+        void* pEntry = l_pObject->pEntry;
         AcquireSRWLockExclusive(&g_0000000141E152B8);
         sub_0000000140BC8180(&g_0000000141E15220, static_cast<char*>(pEntry));
         ReleaseSRWLockExclusive(&g_0000000141E152B8);
     }
-    pObject->nType = 6;
-    pObject->nId = 0xFFFFFFFFu;
-    Shared_14027E2A0* pShared = pObject->pShared;
+    l_pObject->nType = 6;
+    l_pObject->nId = 0xFFFFFFFFu;
+    Shared_14027E2A0* pShared = l_pObject->pShared;
     if (pShared && _InterlockedExchangeAdd(&pShared->nRefs, -1) == 1)
         pShared->DeleteThis();
-    if (pObject->pAttachment)
-        sub_0000000140284FD0(pObject->pAttachment);
+    if (l_pObject->pAttachment)
+        sub_0000000140284FD0((Inventory*)l_pObject->pAttachment);
     AcquireSRWLockExclusive(&g_0000000141E15218);
-    sub_0000000140BC8180(&g_0000000141E15180, reinterpret_cast<char*>(pObject));
+    sub_0000000140BC8180(&g_0000000141E15180, reinterpret_cast<char*>(l_pObject));
     ReleaseSRWLockExclusive(&g_0000000141E15218);
 }

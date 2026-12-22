@@ -11,20 +11,20 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 extern const char g_0000000141732110[];   // 0x0000000141732110
 extern const char g_00000001417320E0[];   // 0x00000001417320E0
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct VbTable_140326AF0
@@ -39,15 +39,16 @@ struct VbTable_140326AF0
 // 0x0000000140326AF0
 void* sub_0000000140326AF0(char* pThis, unsigned int nFlags)
 {
-    char* pObject = reinterpret_cast<char*>(reinterpret_cast<unsigned long long>(pThis) - 8);
+    struct { char* v; } pObjectHeld;   // non-original: a one-member struct decides the register
+    pObjectHeld.v = reinterpret_cast<char*>(reinterpret_cast<unsigned long long>(pThis) - 8);
     VbTable_140326AF0* pVbTable = *reinterpret_cast<VbTable_140326AF0**>(pThis - 8);
     *reinterpret_cast<const void**>(pThis + pVbTable->nVirtualBase - 8) = g_0000000141732110;
     *reinterpret_cast<const void**>(pThis) = g_00000001417320E0;
     if (nFlags & 1)
     {
         IAllocator* pAllocator = GetAllocator();
-        if (pObject)
-            pAllocator->Free(pObject);
+        if (pObjectHeld.v)
+            pAllocator->Free(pObjectHeld.v);
     }
-    return pObject;
+    return pObjectHeld.v;
 }

@@ -1,3 +1,4 @@
+// iblis: std:c++17
 int sub_00000001400E7CB0(void* pFirst, void* pSecond, const char* szFormat, ...);   // 0x00000001400E7CB0
 
 struct StreamBuf_1407C1EE0

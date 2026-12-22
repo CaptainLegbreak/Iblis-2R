@@ -55,13 +55,13 @@ struct Object_140856260
 
 // 0x0000000140856260
 void sub_0000000140856260(Object_140856260* pThis)
-{
-    pThis->pVtbl = g_00000001417598A0;
-    sub_0000000140855A40((Object_00000001409A2FA0*)pThis->aMessage418);
-    if (pThis->pBlock3D0)
-        sub_000000014098C480(pThis->pBlock3D0);
-    sub_00000001408563B0((Owner_1408563B0*)pThis->aOwner38);
-    ReleaseShared_140856260(&pThis->tShared28);
-    ReleaseShared_140856260(&pThis->tShared18);
-    ReleaseShared_140856260(&pThis->tShared08);
+{ Object_140856260*& l_pThis = pThis;
+    l_pThis->pVtbl = g_00000001417598A0;
+    sub_0000000140855A40((Object_00000001409A2FA0*)l_pThis->aMessage418);
+    if (l_pThis->pBlock3D0)
+        sub_000000014098C480(l_pThis->pBlock3D0);
+    sub_00000001408563B0((Owner_1408563B0*)l_pThis->aOwner38);
+    ReleaseShared_140856260(&l_pThis->tShared28);
+    ReleaseShared_140856260(&l_pThis->tShared18);
+    ReleaseShared_140856260(&l_pThis->tShared08);
 }
