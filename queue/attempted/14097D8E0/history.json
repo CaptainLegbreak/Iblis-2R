@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m19c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:11:57Z",
+  "released": "2026-12-22 12:18:46Z",
+  "reason": "same size, 12 bytes: mask and value belong in rsi, the name in rdi, ours the other way round; see NOTES.md",
+  "compiles": 7,
+  "distance": 12,
+  "last_problem": "sub_000000014097D8E0: 12 byte(s) differ, first at +0x33: ours bf ff ff ff ff ff ff 00 / original be ff ff ff ff ff ff 00",
+  "best": true
+ }
+]

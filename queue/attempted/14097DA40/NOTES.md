@@ -1,0 +1,11 @@
+
+## 2r-m19c (claude), 2026-12-22 12:18:46Z
+
+# Same size (348), 12 bytes: rsi and rdi swapped between the mask/value and the parameter's name
+
+Ported from 0x14097D780 (the bool parameter). Keeping the value and the new control block each in a one-member struct gives
+every other register. The original has the 48-bit mask and then the value in rsi and the name in rdi; this has the name in rsi.
+Keeping the name in a one-member struct too gives the right registers, but then the found member moves into rdi early
+(`mov rdi, [rax]` and `add rdi, 10h` where the original has `lea rdi, [rax+10h]`), 347 bytes. Writing the name into the struct
+through a reference, zeroed first, gives all but the second `xor edi, edi` (346 bytes, 3 instructions off). Solving either
+0x14097D8E0 (unsigned, flag 0x40) or 0x14097DA40 (int, flag 0x20) solves both.
