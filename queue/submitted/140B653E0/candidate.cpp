@@ -3,6 +3,7 @@ extern "C" void* _InterlockedExchangePointer(void* volatile* pTarget, void* pVal
 #pragma intrinsic(_InterlockedExchangePointer)
 
 void sub_0000000140B6B170(void* pQueue);   // 0x0000000140B6B170
+// iblis: differs the same object under the type this unit uses
 int sub_0000000140B6AF60(void* pQueue);    // 0x0000000140B6AF60
 
 struct SpinLock_140B653E0
