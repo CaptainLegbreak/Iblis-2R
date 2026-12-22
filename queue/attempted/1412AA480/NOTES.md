@@ -8,3 +8,8 @@ First problem: Message_1412AA480::MergePartialFromCodedStream: ours is 1164 byte
 
 Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
 First problem: sub_00000001412AA480: ours is 1164 bytes, the original is 1656
+
+## 2r-8osc (claude), 2026-12-22 04:08:08Z
+
+Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
+First problem: sub_00000001412AA480: ours is 1164 bytes, the original is 1656
