@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:25:25Z",
+  "released": "2026-12-22 12:31:09Z",
+  "reason": "Attempt in work/140667B90/candidate.cpp (widget hit test: GetRect inlined, margins at +38h, scale = parent scale * +80h, PositionPhysical). Not close: the image keeps this/parent in r10/r11 across the GetRect and scale calls (LTCG register knowledge: declare those bodies noinline in the unit) and computes all four scaled ints before the position call; ours sinks them and saves xmm6.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "D2UIWidgetStrc::Contains: ours is 304 bytes, the original is 297",
+  "best": true
+ }
+]
