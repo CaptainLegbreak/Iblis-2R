@@ -53,9 +53,10 @@ struct Array_140D1B4D0
 // 0x0000000140D1B4D0
 void sub_0000000140D1B4D0(Array_140D1B4D0* pArray, Record_140D1B4D0* pDest)
 {
-    for (Record_140D1B4D0* p = pArray->pData, *pEnd = pArray->pData + pArray->nCount; p != pEnd; ++p, ++pDest)
-        new (pDest) Record_140D1B4D0(static_cast<Record_140D1B4D0&&>(*p));
-    for (Record_140D1B4D0* p = pArray->pData, *pEnd = pArray->pData + pArray->nCount; p != pEnd; ++p)
+    Record_140D1B4D0* pTo = pDest;
+    for (Record_140D1B4D0* p = pArray->pData, *pEnd = pArray->pData + pArray->nCount; p != pEnd; ++p, ++pTo)
+        new (pTo) Record_140D1B4D0(static_cast<Record_140D1B4D0&&>(*p));
+    for (Record_140D1B4D0* pEnd = pArray->pData + pArray->nCount, *p = pArray->pData; p != pEnd; ++p)
         p->~Record_140D1B4D0();
     if (pArray->nCapacity >= 0)
     {

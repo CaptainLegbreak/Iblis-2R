@@ -5,7 +5,7 @@ inline void Reverse_1410CF900(unsigned int* pIndices, unsigned int nFirst, unsig
     {
         unsigned int* pA = &pIndices[j];
         unsigned int* pB = &pIndices[nFirst - j + nLast];
-        unsigned int nTemp = *pA;
+        unsigned long long nTemp = *pA;
         *pA = *pB;
         *pB = nTemp;
     }
@@ -33,9 +33,9 @@ void sub_00000001410CF900(unsigned int* pIndices, unsigned int nCount)
         {
             Reverse_1410CF900(pIndices, nStart, i);
             pIndices[i + 1] = pIndices[i];
+            i += 3;
             if (nStart)
                 pIndices[nStart - 1] = pIndices[nStart];
-            i += 3;
             nStart = i;
         }
         else

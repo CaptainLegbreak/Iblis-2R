@@ -9,16 +9,20 @@ int sub_000000014132E2F0(const Codecvt_14132E030* pThis, State_14132E030* pState
 int sub_000000014132E030(const Codecvt_14132E030* pThis, State_14132E030* pState, const char* pFirst1, const char* pLast1,
                          unsigned long long nCount)
 {
+    const char* const pEnd1 = pLast1;
     const char* pMid1;
     char16_t* pMid2;
     char16_t chUnit;
     const char* pFirst2 = pFirst1;
-    for (; 0 < nCount && pFirst2 != pLast1;)
+    for (; 0 < nCount && pFirst2 != pEnd1;)
     {
-        switch (sub_000000014132E2F0(pThis, pState, pFirst2, pLast1, &pMid1, &chUnit, &chUnit + 1, &pMid2))
+        switch (sub_000000014132E2F0(pThis, pState, pFirst2, pEnd1, &pMid1, &chUnit, &chUnit + 1, &pMid2))
         {
         case 3:
-            pFirst2 += ((unsigned long long)(pLast1 - pFirst2) < nCount) ? (unsigned long long)(pLast1 - pFirst2) : nCount;
+            {
+                unsigned long long nLeft = pEnd1 - pFirst2;
+                pFirst2 += nCount < nLeft ? nCount : nLeft;
+            }
             goto done;
         case 0:
             if (pMid2 == &chUnit + 1)

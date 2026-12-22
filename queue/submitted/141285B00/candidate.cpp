@@ -13,6 +13,7 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct String_140035890;
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+// iblis: differs the definition takes the length as its own parameter type; it is a plain length here
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct String_140035890
@@ -53,20 +54,28 @@ struct Error_141285B00
 };
 
 extern const char g_00000001417D4300[];   // 0x00000001417D4300
-struct DefaultAllocator_141285B00
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct DefaultAllocator
 {
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator_141285B00 g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator_415AEB00* g_pAllocator;   // 0x0000000141F2E780
+static DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+static IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
-inline IAllocator_415AEB00* GetAllocator_141285B00()
+inline IAllocator* GetAllocator_141285B00()
 {
     if (!g_pAllocator)
     {
         g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator_415AEB00*>(&g_DefaultAllocator);
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
     return g_pAllocator;
 }
@@ -87,7 +96,7 @@ struct ProtoString_1413B9650
     }
     static void operator delete(void* pMemory) { GetAllocator_141285B00()->Free(pMemory); }
 };
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 

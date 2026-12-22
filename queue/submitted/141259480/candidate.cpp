@@ -96,9 +96,10 @@ struct Message_141259480
 // 0x0000000141259480
 unsigned char* Message_141259480::Serialize(unsigned char* pTarget)
 {
+    unsigned char* pCursor = pTarget;
     for (int i = 0; i < items_size(); i++)
-        pTarget = sub_000000014125CFE0(tItems.ppElements, items(i), pTarget);
+        pCursor = sub_000000014125CFE0(nullptr, items(i), pCursor);
     if (unknown_fields().HasFields())
-        return unknown_fields().Get(pTarget);
-    return pTarget;
+        return unknown_fields().Get(pCursor);
+    return pCursor;
 }
