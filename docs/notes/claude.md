@@ -401,3 +401,11 @@ is settled, leave them alone (0x140089B40 was tried before this was noticed, and
 - 2026-12-22 (chat 2r-8osc), for the owner: 0x140F502D0, 0x141038870 and 0x1410D3D90 are byte-equal under `// iblis: fp:fast` with their
   attempted sources unchanged. They have no bare ucomiss (the only sign the rule accepts); what fast changes is `if (v > fMax) fMax = v;` becoming
   `maxss` (setb/cmovb in the last). May the rule take that as a sign too?
+
+- 2026-12-22 (chat 2r-8osc), for build/ltcg_dropped_args.json, argument 0 (rcx) of these callees. Each function named is byte-equal with its
+  attempted source and waits only for the entry:
+  - 0x140CBBAD0: 0 of 3 direct call sites set rcx; releases 0x140CBBC90, 0x140CBBD80
+  - 0x141501DD0: 0 of 10 direct call sites set rcx; releases 0x141501EA0
+  - 0x1408DC7E0: 0 of 2 direct call sites set rcx; releases 0x1408D9220
+  - 0x1408DCC00: 0 of 1 direct call sites set rcx; releases 0x1408D9220
+  - 0x140CCF080: 1 of 2 direct call sites set rcx; releases 0x140CD0300

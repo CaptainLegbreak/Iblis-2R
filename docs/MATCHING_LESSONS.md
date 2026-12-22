@@ -2311,3 +2311,9 @@ one expression does not. (0x1410C1AD0 and seven siblings.)
 - **SSE operand order that no rewording changes** (0x140F326B0): the compiler treats all plain expressions alike, but reference parameters and struct
   members differ. Write the helpers as inline functions that take `const __m128&` and fill a `struct { __m128 x, y, z; }`, and name the first estimate of a
   reciprocal through a reference, `const __m128& vEstimate = vFirst;`. Repeating `_mm_load_ps(p)` in each subtraction gives memory operands.
+- **`Clear()` of a lite message**: `ProtoString* pEmpty = <file-local empty string>` read once at the top; where a sub-message's Clear is called first,
+  compare with the global each time instead (0x14152CD50). `HasBit` returns `(unsigned char)(nBits >> n) & 1`. All open ones are done (0x1415223D0,
+  0x1413CBB10, 0x141524520 and four more, first compile).
+- **`RepeatedField::data()[i]` for `Get(i)`** swaps base and index in `mov edx, [rax+r14]` (0x14119FC80). It did not help 0x14129D110, 0x14121DF20,
+  0x1412B3B10 or 0x1412B4BE0, which differ in the same way.
+- What does not pay: every one-step edit of a near miss (swapped statements, operands, types, up to 150 each) matched 2 of 470 functions.
