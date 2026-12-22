@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:57:39Z",
   "reason": "Not tried in this pass."
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "time": "2026-12-22 12:20:11Z",
+  "reason": "C++/WinRT 2.0 template (factory_cache_entry::call), library code as the earlier note says"
  }
 ]
