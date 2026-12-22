@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:16:12Z",
+  "released": "2026-12-22 13:29:11Z",
+  "reason": "Close (359 vs 357 bytes with the assert's dropped argument removed): the original materialises both random sign selects (cmove from a shared -nSpread) before the unit-type-5 assert, ours defers them past it. Tried ternary, %2, if/else, shared negative and a path accessor holding the assert. Candidate in work/.",
+  "compiles": 9,
+  "distance": 1009,
+  "last_problem": "sub_0000000140135150: ours is 372 bytes, the original is 357",
+  "best": true
+ }
+]

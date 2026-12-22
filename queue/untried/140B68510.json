@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 13:29:11Z",
+  "reason": "callee 0x140B68670 is called with only its first two arguments set; its arguments 2 and 3 are never set by this caller (LTCG dropped them) but they are not listed in build/ltcg_dropped_args.json. Owner, please list them; then this should match."
+ }
+]
