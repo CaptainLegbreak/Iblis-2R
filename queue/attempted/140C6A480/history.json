@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:56:49Z",
+  "released": "2026-12-22 08:17:53Z",
+  "reason": "near miss: equal_range on a parent-first rb-tree (parent,left,right at 0,8,0x10; header is the map; key {type, name, len} where types 3 and 4 skip the name compare). Candidate in work is instruction-identical except the original 16-aligns the two loops of the inlined successor step (nop words, 10 bytes) and ours does not; tried break-out and for(;;) forms. Min written as (nB >= nA ? nA : nB) and an early-return memcmp compare.",
+  "compiles": 7,
+  "distance": 1004,
+  "last_problem": "Map_140C6A480::sub_0000000140C6A480: ours is 339 bytes, the original is 353",
+  "best": true
+ }
+]
