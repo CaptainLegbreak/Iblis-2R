@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014095A350",
+ "target": "sub_000000014095A350",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014095A350"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x82",
+   "callee": "0x00000001408DACB0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rdi",
+   "bytes": "488bcf"
+  },
+  {
+   "at": "+0xa3",
+   "callee": "0x00000001408DACB0",
+   "name": "",
+   "argument": 8,
+   "removed": "mov qword ptr [rsp + 0x38], rdi",
+   "bytes": "48897c2438"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8f1d4264e5c74b87c0a6d112e60ce01e90b209437c37d6f0098beda454525768",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:35:53",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": []
+}
