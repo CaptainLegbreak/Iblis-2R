@@ -1,8 +1,3 @@
-// The generated registration of one protobuf file: checks that the library is starting up, registers the encoded
-// file and its messages, builds the default instances and links them. Written by a generator from the disassembly.
-#include "D2R/Allocator.h"
-#include <cstring>
-
 struct CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
@@ -20,6 +15,30 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
+
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
 extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
@@ -140,33 +159,22 @@ inline void LogMessage_ProtoMerge::Finish()
     }
 }
 
-#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
+#include <cstddef>
+#include <cstring>
+
+struct ProtoString_1413B9650;
 #define GOOGLE_CHECK(EXPRESSION) \
     (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
-namespace google { namespace protobuf { namespace internal {
+// Whether the protobuf library has started, and whether its start-up has finished.
 extern bool g_0000000141DEAADA;   // 0x0000000141DEAADA
 extern bool g_0000000141DEAADB;   // 0x0000000141DEAADB
+namespace google { namespace protobuf { namespace internal {
 inline bool IsStartupProtobufLibraryStarted() { return g_0000000141DEAADA; }
 inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
-struct Deletable_0000000141223990;
-
-void sub_0000000141226AF0();   // 0x0000000141226AF0
-void sub_000000014126A2D0();   // 0x000000014126A2D0
-extern const char g_00000001417E0C00[];   // 0x00000001417E0C00
-void* sub_00000001412238E0(void* p1, void* p2);   // 0x00000001412238E0
-extern void* g_00000001417E0FB0[];   // 0x00000001417E0FB0
-// file-local here: the link knew that nobody takes the address of a default instance pointer
-static Deletable_0000000141223990* g_0000000141E0FFA0;   // 0x0000000141E0FFA0
-extern void* g_00000001417E1048[];   // 0x00000001417E1048
-static Deletable_0000000141223990* g_0000000141E0FF98;   // 0x0000000141E0FF98
-extern const char g_00000001417E0F18[];   // 0x00000001417E0F18
-static Deletable_0000000141223990* g_0000000141E0FF90;   // 0x0000000141E0FF90
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-void sub_0000000141223990();   // 0x0000000141223990
-
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 void sub_0000000140A69E20(void* pFactory, const char* szFile, void (*pfnRegister)(void*, void*));   // 0x0000000140A69E20
@@ -175,98 +183,111 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-
-
+void protobuf_AddDesc_141226AF0();   // 0x0000000141226AF0
+void protobuf_AddDesc_14126A2D0();   // 0x000000014126A2D0
+void* sub_00000001412238E0(void* p1, void* p2);   // 0x00000001412238E0
 struct Object1_141223A30
 {
-    const void* pVtbl;
-    void* p08;
-    unsigned aHasBits[1];
-    int nCachedSize;
-    int n18;
-    int n1C;
-    int n20;
-    char pad24[0x4];
+    virtual void* sub_0000000141223DC0(unsigned int nFlags);   // 0x0000000141223DC0
+    void* p08;                                // 0x08
+    unsigned int nHasBits;                           // 0x10
+    int nCachedSize;                        // 0x14
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+    char unk0x24[4];
+
     Object1_141223A30()
     {
-        pVtbl = g_00000001417E0FB0;
-        p08 = nullptr;
+        p08 = 0;
         nCachedSize = 0;
         n18 = 0;
         n1C = 0;
-        n20 = 1701729619;
-        memset(aHasBits, 0, sizeof(aHasBits));
+        n20 = 0x656e5553;
+        memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-
 struct Object2_141223A30
 {
-    const void* pVtbl;
-    void* p08;
-    unsigned aHasBits[1];
-    int nCachedSize;
-    void* p18;
-    void* p20;
-    char pad28[0x4];
-    int n2C;
-    int n30;
-    char pad34[0x4];
+    virtual void* sub_0000000141224500(unsigned int nFlags);   // 0x0000000141224500
+    void* p08;                                // 0x08
+    unsigned int nHasBits;                           // 0x10
+    int nCachedSize;                        // 0x14
+    void* p18;                                // 0x18
+    int n20;                                // 0x20
+    int n24;                                // 0x24
+    char unk0x28[4];
+    int n2C;                                // 0x2C
+    int n30;                                // 0x30
+    char unk0x34[4];
+
     Object2_141223A30()
     {
-        pVtbl = g_00000001417E1048;
-        p08 = nullptr;
-        p18 = nullptr;
-        p20 = nullptr;
+        p08 = 0;
+        p18 = 0;
+        n20 = 0;
+        n24 = 0;
         nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
         n2C = 0;
         n30 = 0;
+        memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-
 struct Object3_141223A30
 {
-    const void* pVtbl;
-    void* p08;
-    unsigned aHasBits[1];
-    int nCachedSize;
-    void* p18;
-    void* p20;
-    int n28;
-    char pad2C[0x4];
+    virtual void* sub_0000000141224E70(unsigned int nFlags);   // 0x0000000141224E70
+    void* p08;                                // 0x08
+    unsigned int nHasBits;                           // 0x10
+    int nCachedSize;                        // 0x14
+    void* p18;                                // 0x18
+    int n20;                                // 0x20
+    int n24;                                // 0x24
+    int n28;                                // 0x28
+    char unk0x2c[4];
+
     Object3_141223A30()
     {
-        pVtbl = g_00000001417E0F18;
-        p08 = nullptr;
-        p18 = nullptr;
-        p20 = nullptr;
+        p08 = 0;
+        p18 = 0;
+        n20 = 0;
+        n24 = 0;
         n28 = 0;
         nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
+        memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
+void sub_0000000141223990();   // 0x0000000141223990
 
+// file-local: the link knew that no pointer reaches a default instance's pointer
+extern const char g_00000001417E0C00[];   // 0x00000001417E0C00
+static struct Deletable_0000000141223990* g_0000000141E0FFA0;   // 0x0000000141E0FFA0
+static struct Deletable_0000000141223990* g_0000000141E0FF98;   // 0x0000000141E0FF98
+static struct Deletable_0000000141223990* g_0000000141E0FF90;   // 0x0000000141E0FF90
+extern bool g_0000000141F71A6F;   // 0x0000000141F71A6F
+
+// protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000141223A30
-void protobuf_AddDesc_141223A30()
+void sub_0000000141223A30()
 {
-    static bool already_here = false;
-    if (already_here)
+    if (g_0000000141F71A6F)
         return;
-    already_here = true;
-
+    g_0000000141F71A6F = true;
 #line 135 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\resource_service.pb.cc"
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 136
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000141226AF0();
-    sub_000000014126A2D0();
+    protobuf_AddDesc_141226AF0();
+    protobuf_AddDesc_14126A2D0();
     sub_0000000140A808C0(g_00000001417E0C00, 740);
     InternalRegisterGeneratedFile("bgs/low/pb/client/resource_service.proto", (void (*)(void*, void*))&sub_00000001412238E0);
     g_0000000141E0FFA0 = (Deletable_0000000141223990*)new Object1_141223A30;
     g_0000000141E0FF98 = (Deletable_0000000141223990*)new Object2_141223A30;
     g_0000000141E0FF90 = (Deletable_0000000141223990*)new Object3_141223A30;
-    sub_0000000140A6C280(&sub_0000000141223990);
+    sub_0000000140A6C280((void (*)())&sub_0000000141223990);
 }
