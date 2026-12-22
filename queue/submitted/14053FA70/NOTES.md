@@ -1,6 +1,3 @@
-
-## 2r-s48u (claude-cloud-l2), 2026-12-22 01:01:51Z
-
 # 0x14053FA70: EnTT type_id<T>() for an unnamed type: index from the shared counter (static 0x141F6D080, guard
 0x141F6D0E0), the id is the same static read again, empty name
 
