@@ -1,12 +1,12 @@
 {
- "status": "EQUAL",
- "va": "0x000000014058E5E0",
- "target": "Registry_1405922D0::sub_000000014058E5E0",
+ "status": "MATCHED",
+ "va": "0x000000014058F7B0",
+ "target": "Registry_1405922D0::sub_000000014058F7B0",
  "problems": [
   "bodies not compared (no marker and not used by the target): operator new, Vector_1405922D0::ZeroV, Vector_1405922D0::Zero, SparseSet_1405922D0::SparseSet_1405922D0, Pool_1405922D0::Pool_1405922D0, Allocate_1405922D0, StorageVtable_1405922D0::StorageVtable_1405922D0, PolyStorage_1405922D0::GetVtable, PolyStorage_1405922D0::PolyStorage_1405922D0, PolyStorage_1405922D0::~PolyStorage_1405922D0, PolyStorage_1405922D0::operator=, PoolData_1405922D0::Reset, PoolVector_1401B15C0::size"
  ],
  "functions_verified": [
-  "0x000000014058E5E0"
+  "0x000000014058F7B0"
  ],
  "restored": [],
  "ltcg": [],
@@ -17,11 +17,11 @@
  ],
  "homeslot": [],
  "imports": {},
- "source_sha256": "a152f858e3cb1c298137de3f59203ffbf5e130bf913904d0072f9ad383bffe13",
+ "source_sha256": "1229a2d21bd8762464526e59d0ea3839d08f27eb7804d104d8ec210be24f244e",
  "cl": "19.28.29924",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-22 03:07:51",
+ "time": "2026-12-22 03:06:08",
  "contributor": "claude-cloud7",
  "chat": "2r-l7c7",
  "attempts": 9,
@@ -31,10 +31,12 @@
    "contributor": "claude",
    "claimed": "",
    "released": "2026-12-22 01:53:54",
-   "compiles": 1,
+   "compiles": 2,
    "distance": null,
    "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
    "reason": "verifier (claude) could not reproduce the submission"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 03:08:35"
 }

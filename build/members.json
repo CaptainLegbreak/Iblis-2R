@@ -5491,6 +5491,26 @@
 "0x0000000140C1A680"
 ]
 },
+"Array_140C263E0": {
+"nCapacity": [
+16,
+8,
+"long long nCapacity;",
+"0x0000000140C263E0"
+],
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x0000000140C263E0"
+],
+"pElements": [
+0,
+8,
+"Element_140C263E0* pElements;",
+"0x0000000140C263E0"
+]
+},
 "Array_140C279E0": {
 "nCapacity": [
 16,
@@ -102707,6 +102727,20 @@
 "0x0000000141278A10"
 ]
 },
+"Message_141279BC0": {
+"_unknown_fields_": [
+8,
+8,
+"::google::protobuf::UnknownFieldSet _unknown_fields_;",
+"0x0000000141279BC0"
+],
+"field1_": [
+24,
+16,
+"::google::protobuf::RepeatedField< unsigned __int32> field1_;",
+"0x0000000141279BC0"
+]
+},
 "Message_141279FA0": {
 "nCachedSize": [
 20,
@@ -167298,13 +167332,13 @@
 32,
 8,
 "Pool_1405922D0* pPool;",
-"0x00000001405922D0"
+"0x000000014058E5E0"
 ],
 "tPoly": [
 0,
 32,
 "PolyStorage_1405922D0 tPoly;",
-"0x00000001405922D0"
+"0x000000014058E5E0"
 ]
 },
 "PoolData_140592570": {
@@ -200481,6 +200515,20 @@
 "0x0000000140549610"
 ]
 },
+"Storage_140549700": {
+"pValue": [
+8,
+8,
+"Value_140549700* pValue;",
+"0x0000000140549700"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x0000000140549700"
+]
+},
 "Storage_1405497F0": {
 "pFunctor": [
 8,
@@ -206297,6 +206345,20 @@
 8,
 "void* pfManager;",
 "0x0000000140700DC0"
+]
+},
+"Storage_140700EC0": {
+"pValue": [
+8,
+8,
+"Value_140700EC0* pValue;",
+"0x0000000140700EC0"
+],
+"pfManager": [
+0,
+8,
+"void* pfManager;",
+"0x0000000140700EC0"
 ]
 },
 "Storage_140700FB0": {

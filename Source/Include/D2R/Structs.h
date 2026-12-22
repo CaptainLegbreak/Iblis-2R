@@ -593,6 +593,7 @@ struct Array_140C0AD50;
 struct Array_140C0ADD0;
 struct Array_140C1A550;
 struct Array_140C1A680;
+struct Array_140C263E0;
 struct Array_140C279E0;
 struct Array_140C2ACC0;
 struct Array_140C50070;
@@ -4287,6 +4288,7 @@ struct Element_140B3C250;
 struct Element_140C0A570;
 struct Element_140C0A610;
 struct Element_140C1A550;
+struct Element_140C263E0;
 struct Element_140C38D90;
 struct Element_140C567A0;
 struct Element_140C579E0;
@@ -7790,6 +7792,7 @@ struct Message_1412774E0;
 struct Message_141277D50;
 struct Message_141278330;
 struct Message_141278A10;
+struct Message_141279BC0;
 struct Message_141279FA0;
 struct Message_14127A360;
 struct Message_14127B470;
@@ -14600,6 +14603,7 @@ struct Storage_140549040;
 struct Storage_140549140;
 struct Storage_140549530;
 struct Storage_140549610;
+struct Storage_140549700;
 struct Storage_1405497F0;
 struct Storage_1405498D0;
 struct Storage_1405499A0;
@@ -15004,6 +15008,7 @@ struct Storage_140700B40;
 struct Storage_140700C10;
 struct Storage_140700CF0;
 struct Storage_140700DC0;
+struct Storage_140700EC0;
 struct Storage_140700FB0;
 struct Storage_140701090;
 struct Storage_140701160;
@@ -16419,6 +16424,7 @@ struct Value_14016E920;
 struct Value_14021BED0;
 struct Value_1404CD150;
 struct Value_140549610;
+struct Value_140549700;
 struct Value_1405499A0;
 struct Value_14057C560;
 struct Value_1405C87F0;
@@ -16436,6 +16442,7 @@ struct Value_1406FE1D0;
 struct Value_1406FF390;
 struct Value_1407006C0;
 struct Value_140700DC0;
+struct Value_140700EC0;
 struct Value_1408C6830;
 struct Value_1408C6A40;
 struct Value_1408C6C50;
@@ -21924,6 +21931,13 @@ struct Array_140C1A680
 {
     Entry_140C1A680* pData;                          // +0x00  0x0000000140C1A680
     unsigned long long nCount;                       // +0x08  0x0000000140C1A680
+};
+
+struct Array_140C263E0
+{
+    Element_140C263E0* pElements;                    // +0x00  0x0000000140C263E0
+    unsigned long long nCount;                       // +0x08  0x0000000140C263E0
+    long long nCapacity;                             // +0x10  0x0000000140C263E0
 };
 
 struct Array_140C279E0
@@ -70140,6 +70154,14 @@ struct Message_141278A10
     void* pSecond;                                   // +0x20  0x0000000141278A10
 };
 
+struct Message_141279BC0
+{
+    char _unk0x00[0x8];
+    char _unknown_fields_[0x8];                      // +0x08  0x0000000141279BC0: ::google::protobuf::UnknownFieldSet _unknown_fields_;
+    char _unk0x10[0x8];
+    char field1_[0x10];                              // +0x18  0x0000000141279BC0: ::google::protobuf::RepeatedField< unsigned __int32> field1_;
+};
+
 struct Message_141279FA0
 {
     char _unk0x00[0x14];
@@ -100929,7 +100951,7 @@ struct PolyStorage_140591F40
 
 struct PolyStorage_1405922D0
 {
-    char _unk0x00[0x20];                           // size only, from 0x00000001405922D0
+    char _unk0x00[0x20];                           // size only, from 0x000000014058E5E0
 };
 
 struct PolyStorage_140592570
@@ -101791,8 +101813,8 @@ struct PoolData_140591F40
 
 struct PoolData_1405922D0
 {
-    PolyStorage_1405922D0 tPoly;                     // +0x00  0x00000001405922D0
-    Pool_1405922D0* pPool;                           // +0x20  0x00000001405922D0
+    PolyStorage_1405922D0 tPoly;                     // +0x00  0x000000014058E5E0
+    Pool_1405922D0* pPool;                           // +0x20  0x000000014058E5E0
 };
 
 struct PoolData_140592570
@@ -115776,6 +115798,12 @@ struct Storage_140549610
     Value_140549610* pValue;                         // +0x08  0x0000000140549610
 };
 
+struct Storage_140549700
+{
+    void* pfManager;                                 // +0x00  0x0000000140549700
+    Value_140549700* pValue;                         // +0x08  0x0000000140549700
+};
+
 struct Storage_1405497F0
 {
     void* pfManager;                                 // +0x00  0x00000001405497F0
@@ -118337,6 +118365,12 @@ struct Storage_140700DC0
 {
     void* pfManager;                                 // +0x00  0x0000000140700DC0
     Value_140700DC0* pValue;                         // +0x08  0x0000000140700DC0
+};
+
+struct Storage_140700EC0
+{
+    void* pfManager;                                 // +0x00  0x0000000140700EC0
+    Value_140700EC0* pValue;                         // +0x08  0x0000000140700EC0
 };
 
 struct Storage_140700FB0

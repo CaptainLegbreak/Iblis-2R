@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014051E130",
  "target": "Vector_14051E130::sub_000000014051E130",
  "problems": [
@@ -21,5 +21,7 @@
  "contributor": "claude",
  "chat": "2r-whbo",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 03:08:35"
 }
