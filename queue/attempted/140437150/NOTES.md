@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-18 22:25:13
-
-Complete source-anchored ordinary object-init identity from init table141647EF0 plus primary a3q7/a3q1. No protected/directunknown gameplay dependency. Six bounded source probes. Legacy primary omitted current Hratli recreation payload, corrected explicit GUID-preserving recreation mode32 branch. Ternary and separate calls worse; common payload phase best. Complete private noinline generic Hash377260 independently112B EQUAL preserves native R8. Main closest 393normalized/native386. Normal assertion/message normalization unchanged, all retail checks retained. MapAI complete primaryAiGeneral452/Preset773 used inEnd. No padding, ABI omission, guessed clobbers, or flag changes. Closest main not instruction-exact; preserve full candidate for fresh source mechanisms.
