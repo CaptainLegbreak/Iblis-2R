@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410ED460",
+ "target": "Owner_1410ED460::sub_00000001410ED460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, Message_00000001411C5AE0::Message_00000001411C5AE0, LocalMessage_1410ED460::LocalMessage_1410ED460, LocalMessage_1410ED460::~LocalMessage_1410ED460, LocalMessage_1410ED460::set_18, LocalMessage_1410ED460::set_20, ??BLocalMessage_1410ED460@@QEBAAEBUMessage_00000001411C5AE0@@XZ, KeptCallback_1410ED460::KeptCallback_1410ED460, KeptCallback_1410ED460::~KeptCallback_1410ED460, TupleCallback_1410ED460::TupleCallback_1410ED460, TupleCallback_1410ED460::~TupleCallback_1410ED460, TupleValues_1410ED460::TupleValues_1410ED460, TupleValues_1410ED460::~TupleValues_1410ED460, TupleMessage_1410ED460::TupleMessage_1410ED460, TupleOwner_1410ED460::TupleOwner_1410ED460, TupleOwner_1410ED460::TupleOwner_1410ED460, TupleOwner_1410ED460::~TupleOwner_1410ED460, Bound_1410ED460::Bound_1410ED460, Bound_1410ED460::Bound_1410ED460, Bound_1410ED460::~Bound_1410ED460, FunctionImpl_1410ED460::FunctionImpl_1410ED460, ?0UFunctionImpl_1410ED460"
+ ],
+ "functions_verified": [
+  "0x00000001410ED460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ae459f5cd09d94a1edf1d4509d97ac62fc885bfb82c4ff62d87a5d14bf58d515",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:16:23",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:17:25"
+}

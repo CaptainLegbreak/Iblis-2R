@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409320F0",
+ "target": "sub_00000001409320F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Min, Max, Min, Max"
+ ],
+ "functions_verified": [
+  "0x00000001409320F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "29ccebefa96daa0748d2f415379708e89bf33e4c05d5a3bc3f376fbc942fe996",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:15:43",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 15:39:53",
+   "released": "2026-12-14 15:41:21",
+   "reason": "no /GS cookie from any vector temp tried (see NOTES)",
+   "compiles": 7,
+   "distance": 1028,
+   "last_problem": "sub_00000001409320F0: ours is 108 bytes, the original is 136",
+   "best": true
+  },
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:19:08Z",
+   "released": "2026-12-21 05:23:18Z",
+   "reason": "handed back after one compile with no new idea: the earlier notes already cover the forms I would try for this register/scheduling difference",
+   "compiles": 1,
+   "distance": 1028,
+   "last_problem": "sub_00000001409320F0: ours is 108 bytes, the original is 136"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:17:25"
+}

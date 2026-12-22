@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141106790",
+ "target": "Owner_141106790::sub_0000000141106790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, Message_00000001411765B0::Message_00000001411765B0, KeptCallback_141106790::KeptCallback_141106790, KeptCallback_141106790::KeptCallback_141106790, KeptCallback_141106790::~KeptCallback_141106790, Object_141106920::Object_141106920, Object_141106920::Object_141106920, FunctionImpl_141106790::FunctionImpl_141106790, ?0UFunctionImpl_141106790"
+ ],
+ "functions_verified": [
+  "0x0000000141106790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "188ccc02e1f7c934bd7ecca43952ef0c23131bb8ffddcdc05a06c27a5d82d1b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:08:43",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:19:50Z",
+   "released": "2026-12-21 05:27:08Z",
+   "reason": "posts a heap payload (vtable 1417BEB08 over 141717548, two 1411765B0 sub-objects and a 14006B8F0 slot) into a queue under SRW lock then wakes a condition variable; not attempted in depth, many inline ctors to recover",
+   "compiles": 1,
+   "distance": 1383,
+   "last_problem": "sub_0000000141106790: ours is 3 bytes, the original is 386",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:17:25"
+}

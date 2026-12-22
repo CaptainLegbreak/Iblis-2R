@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140762340",
+ "target": "sub_0000000140762340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): At, UEntry_140762340::?$ArrayView::operator[]"
+ ],
+ "functions_verified": [
+  "0x0000000140762340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7f0f5b3000e204ce4b31b71e7db6c247cba9e94f9aebef80a3dd0fac560f7366",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:15:37",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 11:28:31",
+   "released": "2026-12-13 11:33:44",
+   "reason": "handle lookup: all checks match; slot base/index kept apart and cmp operand order differ (101 vs 104)",
+   "compiles": 6,
+   "distance": null,
+   "last_problem": "sub_0000000140762340: ours ends after 101 bytes, but the original continues (next byte ef)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:17:25"
+}

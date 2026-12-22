@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014104E780",
+ "target": "Transform_14104E780::SetAngles",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Snap_14104E780"
+ ],
+ "functions_verified": [
+  "0x00000001400C7050",
+  "0x000000014104E780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fa5b64f651bc98ae884ebd07c1bda8d3d13cdc3a399a26c3281cfc46c2000bf0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:26:04",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:14:53Z",
+   "released": "2026-12-22 04:33:05Z",
+   "reason": "snap near-zero Euler angles, degrees to radians, to quaternion, update: everything matches with 0x1400C7050 (fabs) put in the unit noinline (the image keeps rcx/rdx/xmm2-4 across it, LTCG), Snap as (abs >= 1e-8 ? f : 0) for X/Y and the if-form for Z. Left (3 bytes): the radians vector and the quaternion temp have swapped stack slots (image: vector at rsp+0x30, quaternion at +0x20). Tried declaration order, alignment, padded vector, helpers, by-value returns",
+   "compiles": 12,
+   "distance": 3,
+   "last_problem": "Transform_14104E780::SetAngles: 3 byte(s) differ, first at +0x78: ours 20 e8 00 00 00 00 48 8d / original 30 e8 b2 d9 f9 ff 48 8d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:17:25"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141112610",
+ "target": "Owner_141112610::sub_0000000141112610",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, KeptCallback_141112610::KeptCallback_141112610, KeptCallback_141112610::KeptCallback_141112610, KeptCallback_141112610::~KeptCallback_141112610, TupleCallback_141112610::TupleCallback_141112610, TupleCallback_141112610::TupleCallback_141112610, TupleCallback_141112610::~TupleCallback_141112610, TupleOwner_141112610::TupleOwner_141112610, TupleOwner_141112610::TupleOwner_141112610, TupleOwner_141112610::~TupleOwner_141112610, Bound_141112610::Bound_141112610, Bound_141112610::Bound_141112610, Bound_141112610::~Bound_141112610, FunctionImpl_141112610::FunctionImpl_141112610, ?0UFunctionImpl_141112610"
+ ],
+ "functions_verified": [
+  "0x0000000141112610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "db82eaae5ef2ef21ba199b58361fb67bb914489110a5334deeea08317bffbd2c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:09:06",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:19:28Z",
+   "released": "2026-12-21 03:27:43Z",
+   "reason": "GS+EH: builds a type-erased callable on the stack with small-buffer tagging and an allocator slot call; not attempted past the starter",
+   "compiles": 1,
+   "distance": 1373,
+   "last_problem": "sub_0000000141112610: ours is 3 bytes, the original is 376",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:17:25"
+}
