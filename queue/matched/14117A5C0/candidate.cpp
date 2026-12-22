@@ -1,76 +1,50 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_14117A5C0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_bit0() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline bool has_bit1() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline bool has_bit2() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline bool has_bit3() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline bool has_bit4() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline bool has_bit5() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline bool has_bit6() const { return (_has_bits_[0] & 0x00000040u) != 0; }
-    inline bool has_bit7() const { return (_has_bits_[0] & 0x00000080u) != 0; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-};
+// bgs::protocol::account::v1::AccountFieldOptions::ByteSize, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014117A5C0
-int Message_14117A5C0::ByteSize() const {
+int bgs::protocol::account::v1::AccountFieldOptions::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional bool
-    if (has_bit0()) {
+    // optional bool all_fields = 1;
+    if (has_all_fields()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit1()) {
+    // optional bool field_account_level_info = 2;
+    if (has_field_account_level_info()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit2()) {
+    // optional bool field_privacy_info = 3;
+    if (has_field_privacy_info()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit3()) {
+    // optional bool field_parental_control_info = 4;
+    if (has_field_parental_control_info()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit4()) {
+    // optional bool field_game_level_info = 6;
+    if (has_field_game_level_info()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit5()) {
+    // optional bool field_game_status = 7;
+    if (has_field_game_status()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit6()) {
+    // optional bool field_game_accounts = 8;
+    if (has_field_game_accounts()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit7()) {
+    // optional bool field_security_status = 9;
+    if (has_field_security_status()) {
       total_size += 1 + 1;
     }
 

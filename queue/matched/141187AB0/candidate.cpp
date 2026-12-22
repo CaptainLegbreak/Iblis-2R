@@ -1,134 +1,35 @@
-// Writes two sub-message fields inline when set, then any unknown fields.
-struct Node_141187AB0
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_141187AB0
-{
-    Node_141187AB0* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
-
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
-
-// The varint fallback (middleware), defined here as LTCG saw it: callers keep values in r8-r10 across it.
-static __declspec(noinline) unsigned char* sub_0000000140A6B9B0(unsigned int nValue, unsigned char* pTarget)
-{
-    pTarget[0] = (unsigned char)(nValue | 0x80);
-    if (nValue >= (1 << 7))
-    {
-        pTarget[1] = (unsigned char)((nValue >> 7) | 0x80);
-        if (nValue >= (1 << 14))
-        {
-            pTarget[2] = (unsigned char)((nValue >> 14) | 0x80);
-            if (nValue >= (1 << 21))
-            {
-                pTarget[3] = (unsigned char)((nValue >> 21) | 0x80);
-                if (nValue >= (1 << 28))
-                {
-                    pTarget[4] = (unsigned char)(nValue >> 28);
-                    return pTarget + 5;
-                }
-                pTarget[3] &= 0x7F;
-                return pTarget + 4;
-            }
-            pTarget[2] &= 0x7F;
-            return pTarget + 3;
-        }
-        pTarget[1] &= 0x7F;
-        return pTarget + 2;
-    }
-    pTarget[0] &= 0x7F;
-    return pTarget + 1;
-}
-
-inline unsigned char* WriteVarint32ToArray(unsigned int nValue, unsigned char* pTarget)
-{
-    if (nValue < 0x80)
-    {
-        *pTarget = static_cast<unsigned char>(nValue);
-        return pTarget + 1;
-    }
-    return sub_0000000140A6B9B0(nValue, pTarget);
-}
-
-inline unsigned char* WriteTagToArray(unsigned int nTag, unsigned char* pTarget)
-{
-    if (nTag < (1 << 7))
-    {
-        pTarget[0] = static_cast<unsigned char>(nTag);
-        return pTarget + 1;
-    }
-    else if (nTag < (1 << 14))
-    {
-        pTarget[0] = static_cast<unsigned char>(nTag | 0x80);
-        pTarget[1] = static_cast<unsigned char>(nTag >> 7);
-        return pTarget + 2;
-    }
-    return sub_0000000140A6B9B0(nTag, pTarget);
-}
-
-struct SubMessageA_141187AB0
-{
-    char aPad[0x14];
-    int nCachedSize;
-    unsigned char* SerializeA(unsigned char* pTarget) const;   // 0x0000000141186C30
-};
-
-struct SubMessageB_141187AB0
-{
-    char aPad[0x14];
-    int nCachedSize;
-    unsigned char* SerializeB(unsigned char* pTarget) const;   // 0x0000000141178F40
-};
-
-inline unsigned char* WriteMessageAToArray(int nField, const SubMessageA_141187AB0* pValue, unsigned char* pTarget)
-{
-    pTarget = WriteTagToArray(static_cast<unsigned int>((nField << 3) | 2), pTarget);
-    pTarget = WriteVarint32ToArray(static_cast<unsigned int>(pValue->nCachedSize), pTarget);
-    return pValue->SerializeA(pTarget);
-}
-
-inline unsigned char* WriteMessageBToArray(int nField, const SubMessageB_141187AB0* pValue, unsigned char* pTarget)
-{
-    pTarget = WriteTagToArray(static_cast<unsigned int>((nField << 3) | 2), pTarget);
-    pTarget = WriteVarint32ToArray(static_cast<unsigned int>(pValue->nCachedSize), pTarget);
-    return pValue->SerializeB(pTarget);
-}
-
-struct Message_141187AB0
-{
-    void* pVtbl;                                                // 0x00
-    Metadata_141187AB0 tMetadata;                               // 0x08
-    union { unsigned char nFirstByte; unsigned int nHasBits; }; // 0x10
-    int nCachedSize;                                            // 0x14
-    SubMessageA_141187AB0* pFirst;                              // 0x18
-    SubMessageB_141187AB0* pSecond;                             // 0x20
-
-    bool HasBit(int nIndex) const
-    {
-        return (nHasBits >> nIndex) & 1;
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget);
-};
-
-extern Message_141187AB0* g_0000000141E0F920;   // 0x0000000141E0F920
-// iblis: differs this is the message's default instance; the field reads need its type
+// bgs::protocol::account::v1::AccountStateTagged::SerializeWithCachedSizesToArray, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/account_types.ltcg.h"
 
 // 0x0000000141187AB0
-unsigned char* Message_141187AB0::Serialize(unsigned char* pTarget)
-{
-    if (nFirstByte & 1)
-        pTarget = WriteMessageAToArray(1, pFirst ? pFirst : g_0000000141E0F920->pFirst, pTarget);
-    if (HasBit(1))
-        pTarget = WriteMessageBToArray(2, pSecond ? pSecond : g_0000000141E0F920->pSecond, pTarget);
-    if (tMetadata.HasFields())
-        return tMetadata.Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* bgs::protocol::account::v1::AccountStateTagged::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.account.v1.AccountStateTagged)
+  // optional .bgs.protocol.account.v1.AccountState account_state = 1;
+  if (has_account_state()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->account_state(), target);
+  }
+
+  // optional .bgs.protocol.account.v1.AccountFieldTags account_tags = 2;
+  if (has_account_tags()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        2, this->account_tags(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.account.v1.AccountStateTagged)
+  return target;
 }

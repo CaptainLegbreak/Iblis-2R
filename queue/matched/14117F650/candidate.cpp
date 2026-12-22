@@ -1,101 +1,34 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
-    }
-};
-
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-struct Message_14117F650
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int nHasBits;
-    int nCachedSize;
-    ProtoString_1413B9650* pName;
-    int aValues20[2];
-    void* pElements;
-    int nSize;
-    int nTotal;
-    int nValue38;
-
-    bool HasBit(int nBit) const
-    {
-        return (nHasBits >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// bgs::protocol::account::v1::ParentalControlInfo::Clear, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014117F650
-void Message_14117F650::Clear()
-{
-    if (nHasBits & 0xDF)
-    {
-        memset(aValues20, 0, sizeof(aValues20));
-        memset(&nValue38, 0, sizeof(nValue38));
-        if (HasBit(0) && pName != g_0000000141DEAF58)
-            pName->Clear();
+void bgs::protocol::account::v1::ParentalControlInfo::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<ParentalControlInfo*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 223) {
+    ZR_(minutes_per_day_, minutes_per_week_);
+    ZR_(can_receive_voice_, can_use_profile_);
+    if (has_timezone()) {
+      if (timezone_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        timezone_->clear();
+      }
     }
-    nSize = 0;
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  play_schedule_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

@@ -1,66 +1,35 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it (drafted by
-// tools/pbserialize.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Object_1411816A0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline bool field_20() const { return field_20_; }
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::uint64 field_18() const { return field_18_; }
-    inline bool has_field_21() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline bool field_21() const { return field_21_; }
-    inline bool has_field_22() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline bool field_22() const { return field_22_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint64 field_18_;   // 0x18
-    bool field_20_;   // 0x20
-    bool field_21_;   // 0x21
-    bool field_22_;   // 0x22
-};
+// bgs::protocol::account::v1::GameTimeInfo::SerializeWithCachedSizes, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141181A40
-void Object_1411816A0::SerializeWithCachedSizes(
+void bgs::protocol::account::v1::GameTimeInfo::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional bool field_20 = 3;
-  if (has_field_20()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      3, this->field_20(), output);
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.account.v1.GameTimeInfo)
+  // optional bool is_unlimited_play_time = 3;
+  if (has_is_unlimited_play_time()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(3, this->is_unlimited_play_time(), output);
   }
 
-  // optional uint64 field_18 = 5;
-  if (has_field_18()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt64(
-      5, this->field_18(), output);
+  // optional uint64 play_time_expires = 5;
+  if (has_play_time_expires()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt64(5, this->play_time_expires(), output);
   }
 
-  // optional bool field_21 = 6;
-  if (has_field_21()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      6, this->field_21(), output);
+  // optional bool is_subscription = 6;
+  if (has_is_subscription()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(6, this->is_subscription(), output);
   }
 
-  // optional bool field_22 = 7;
-  if (has_field_22()) {
-    ::google::protobuf::internal::WireFormatLite::WriteBool(
-      7, this->field_22(), output);
+  // optional bool is_recurring_subscription = 7;
+  if (has_is_recurring_subscription()) {
+    ::google::protobuf::internal::WireFormatLite::WriteBool(7, this->is_recurring_subscription(), output);
   }
 
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.account.v1.GameTimeInfo)
 }

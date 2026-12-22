@@ -1,120 +1,47 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
-    }
-};
-
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-struct UnknownField_1411769E0
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields_1411769E0
-{
-    UnknownField_1411769E0* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_1411769E0
-{
-    UnknownFields_1411769E0* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_140752410
-{
-    void Clear();   // 0x0000000140752410
-};
-
-struct Message_1411769E0
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_1411769E0 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pFirst;
-    Message_140752410* pChild;
-    int aValues[2];
-    ProtoString_1413B9650* pSecond;
-    ProtoString_1413B9650* pThird;
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    static bool HasBit(unsigned int nBits, int nBit)
-    {
-        return (nBits >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// bgs::protocol::account::v1::AccountReference::Clear, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411769E0
-void Message_1411769E0::Clear()
-{
-    if (aHasBits[0] & 0x3F)
-    {
-        auto* pEmpty = g_0000000141DEAF58;
-        memset(aValues, 0, sizeof(aValues));
-        if (HasBit(1) && pFirst != pEmpty)
-            pFirst->Clear();
-        unsigned int nBits = aHasBits[0];
-        if (HasBit(nBits, 2) && pChild)
-        {
-            pChild->Clear();
-            nBits = aHasBits[0];
-            pEmpty = g_0000000141DEAF58;
-        }
-        if (HasBit(nBits, 3) && pSecond != pEmpty)
-            pSecond->Clear();
-        if (HasBit(4) && pThird != pEmpty)
-            pThird->Clear();
+void bgs::protocol::account::v1::AccountReference::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<AccountReference*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 63) {
+    ZR_(id_, region_);
+    if (has_email()) {
+      if (email_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        email_->clear();
+      }
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_handle()) {
+      if (handle_ != NULL) handle_->::bgs::protocol::account::v1::GameAccountHandle::Clear();
+    }
+    if (has_battle_tag()) {
+      if (battle_tag_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        battle_tag_->clear();
+      }
+    }
+    if (has_phone_number()) {
+      if (phone_number_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        phone_number_->clear();
+      }
+    }
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

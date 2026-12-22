@@ -1,54 +1,34 @@
-// Allocates and constructs a 0x20-byte object from the default allocator (installed on first use); null when the
-// allocation fails.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+// bgs::protocol::account::v1::AccountPrivacySetting::New, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// The inlined operator new: installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+IBLIS_SHCTOR void bgs::protocol::account::v1::AccountPrivacySetting::SharedCtor() {
+  _cached_size_ = 0;
+  is_using_rid_ = false;
+  is_visible_for_view_friends_ = false;
+  is_hidden_from_friend_finder_ = false;
+  only_allow_friend_whispers_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417CB4D0[];   // 0x00000001417CB4D0
+IBLIS_CTOR bgs::protocol::account::v1::AccountPrivacySetting::AccountPrivacySetting()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.AccountPrivacySetting)
+}
 
-struct Object_14118AC60
-{
-    const void* pVtbl;              // 0x00
-    void* p08;                      // 0x08
-    void* p10;                      // 0x10
-    unsigned char a18[4];
+IBLIS_SHDTOR void bgs::protocol::account::v1::AccountPrivacySetting::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Object_14118AC60() : p08(nullptr)
-    {
-        pVtbl = g_00000001417CB4D0;
-        p10 = nullptr;
-        a18[0] = 0;
-        a18[1] = 0;
-        a18[2] = 0;
-        a18[3] = 0;
-    }
-};
-
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
+IBLIS_DTOR bgs::protocol::account::v1::AccountPrivacySetting::~AccountPrivacySetting() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.AccountPrivacySetting)
+  SharedDtor();
+}
 
 // 0x000000014118AC60
-Object_14118AC60* sub_000000014118AC60()
-{
-    void* pMemory = GetAllocator()->Alloc(0x20, 0x10);
-    return pMemory ? new (pMemory) Object_14118AC60() : nullptr;
+bgs::protocol::account::v1::AccountPrivacySetting* bgs::protocol::account::v1::AccountPrivacySetting::New() const {
+  return new AccountPrivacySetting;
 }

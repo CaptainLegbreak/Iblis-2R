@@ -1,13 +1,27 @@
-// Runs the one-time initializer, then hands back the two pointers it set up.
-void sub_0000000141173000(void* p1, void* p2);   // 0x0000000141173000
-extern void* g_0000000141F66338;   // 0x0000000141F66338
-extern void* g_0000000141F662D8;   // 0x0000000141F662D8
+// bgs::protocol::account::v1::GameTimeInfo::GetMetadata, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+extern const ::google::protobuf::Descriptor* GameTimeInfo_descriptor_;   // 0x0000000141F66338
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GameTimeInfo_reflection_;   // 0x0000000141F662D8
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141173000
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x0000000141181DB0
-void** sub_0000000141181DB0(void* p1, void** pOut)
-{
-    sub_0000000141173000(p1, pOut);
-    pOut[0] = g_0000000141F66338;
-    pOut[1] = g_0000000141F662D8;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::account::v1::GameTimeInfo::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = GameTimeInfo_descriptor_;
+  metadata.reflection = GameTimeInfo_reflection_;
+  return metadata;
 }

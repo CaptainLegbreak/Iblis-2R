@@ -1,65 +1,55 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
-extern char g_00000001417CBB50[];   // 0x00000001417CBB50
+// bgs::protocol::account::v1::SubscriberReference::New, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_0000000141F2E780)
-    {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
-    }
-    return g_0000000141F2E780;
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SubscriberReference* SubscriberReference_default_instance_;   // 0x0000000141E0F928
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::account::v1::SubscriberReference::SharedCtor() {
+  _cached_size_ = 0;
+  object_id_ = GOOGLE_ULONGLONG(0);
+  entity_id_ = NULL;
+  account_options_ = NULL;
+  account_tags_ = NULL;
+  game_account_options_ = NULL;
+  game_account_tags_ = NULL;
+  subscriber_id_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_14117B2E0
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned long long n18;   // 0x18
-    unsigned long long n20;   // 0x20
-    unsigned long long n28;   // 0x28
-    unsigned long long n30;   // 0x30
-    unsigned long long n38;   // 0x38
-    unsigned long long n40;   // 0x40
-    unsigned char n48[8];   // 0x48
+IBLIS_CTOR bgs::protocol::account::v1::SubscriberReference::SubscriberReference()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.SubscriberReference)
+}
 
-    Object_14117B2E0()
-    {
-        pVtbl = g_00000001417CBB50;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        n20 = 0;
-        n28 = 0;
-        n30 = 0;
-        n38 = 0;
-        n40 = 0;
-        for (int i = 0; i < 8; ++i)
-            n48[i] = 0;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::account::v1::SubscriberReference::SharedDtor() {
+  if (this != SubscriberReference_default_instance_) {
+    delete entity_id_;
+    delete account_options_;
+    delete account_tags_;
+    delete game_account_options_;
+    delete game_account_tags_;
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR bgs::protocol::account::v1::SubscriberReference::~SubscriberReference() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.SubscriberReference)
+  SharedDtor();
+}
 
-// Allocates the object on the default allocator and constructs it in place; null when the allocation fails.
 // 0x000000014117B2E0
-Object_14117B2E0* sub_000000014117B2E0()
-{
-    return new (GetAllocator()->Allocate(0x50, 0x10)) Object_14117B2E0;
+bgs::protocol::account::v1::SubscriberReference* bgs::protocol::account::v1::SubscriberReference::New() const {
+  return new SubscriberReference;
 }

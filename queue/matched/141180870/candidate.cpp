@@ -1,14 +1,27 @@
-// Written by port/gen3.py from the disassembly.
+// bgs::protocol::account::v1::PlayScheduleRestriction::GetMetadata, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_0000000141173000(void* p1, void* p2);   // 0x0000000141173000
-extern void* g_0000000141F662A0;   // 0x0000000141F662A0
-extern void* g_0000000141F664B8;   // 0x0000000141F664B8
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+extern const ::google::protobuf::Descriptor* PlayScheduleRestriction_descriptor_;   // 0x0000000141F662A0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* PlayScheduleRestriction_reflection_;   // 0x0000000141F664B8
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141173000
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x0000000141180870
-void** sub_0000000141180870(void* p1, void** pOut)
-{
-    sub_0000000141173000(p1, pOut);
-    pOut[0] = g_0000000141F662A0;
-    pOut[1] = g_0000000141F664B8;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::account::v1::PlayScheduleRestriction::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = PlayScheduleRestriction_descriptor_;
+  metadata.reflection = PlayScheduleRestriction_reflection_;
+  return metadata;
 }

@@ -1,101 +1,39 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// bgs::protocol::presence::v1::Field::Clear, as protoc wrote it in presence_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/presence_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
+// presence_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::presence::v1::FieldKey::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<FieldKey*>(16)->f) - \
+   reinterpret_cast<char*>(16))
 
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
 
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+  ZR_(program_, field_);
 
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
+#undef OFFSET_OF_FIELD_
+#undef ZR_
 
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Child_141193DD0
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int nHasBits;
-    int nCachedSize;
-    int aValues[5];
-
-    void Clear()
-    {
-        memset(aValues, 0, sizeof(aValues));
-        memset(&nHasBits, 0, sizeof(nHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_1411979D0;
-void sub_00000001411979D0(Message_1411979D0* pThis);   // 0x00000001411979D0
-
-struct Message_141193DD0
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int nHasBits;
-    int nCachedSize;
-    Child_141193DD0* pField0;
-    Message_1411979D0* pField1;
-
-    bool HasBit(int nBit) const
-    {
-        return (nHasBits >> nBit) & 1;
-    }
-
-    void Clear();
-};
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
 // 0x0000000141193DD0
-void Message_141193DD0::Clear()
-{
-    if (nHasBits & 3)
-    {
-        if (HasBit(0) && pField0)
-            pField0->Clear();
-        if (HasBit(1) && pField1)
-            sub_00000001411979D0(pField1);
+void bgs::protocol::presence::v1::Field::Clear() {
+  if (_has_bits_[0 / 32] & 3) {
+    if (has_key()) {
+      if (key_ != NULL) key_->::bgs::protocol::presence::v1::FieldKey::Clear();
     }
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+    if (has_value()) {
+      if (value_ != NULL) value_->::bgs::protocol::Variant::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

@@ -1,14 +1,27 @@
-// Accessor shape read from the disassembly.
+// bgs::protocol::account::v1::AccountInfo::GetMetadata, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-void sub_0000000141173000(void* p1, void* p2);   // 0x0000000141173000
-extern void* g_0000000141F66398;   // 0x0000000141F66398
-extern void* g_0000000141F66448;   // 0x0000000141F66448
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+extern const ::google::protobuf::Descriptor* AccountInfo_descriptor_;   // 0x0000000141F66398
+extern const ::google::protobuf::internal::GeneratedMessageReflection* AccountInfo_reflection_;   // 0x0000000141F66448
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141173000
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x000000014118CFA0
-void** sub_000000014118CFA0(void* p1, void** pOut)
-{
-    sub_0000000141173000(p1, pOut);
-    pOut[0] = g_0000000141F66398;
-    pOut[1] = g_0000000141F66448;
-    return pOut;
+::google::protobuf::Metadata bgs::protocol::account::v1::AccountInfo::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = AccountInfo_descriptor_;
+  metadata.reflection = AccountInfo_reflection_;
+  return metadata;
 }

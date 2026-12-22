@@ -1,48 +1,26 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it (drafted by
-// tools/pbserialize.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Object_141185280 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_30() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::uint32 field_30() const { return field_30_; }
-    inline int field_18_size() const { return field_18_.size(); }
-    inline const ::google::protobuf::Message& field_18(int index) const { return field_18_.Get(index); }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::RepeatedPtrField< ::google::protobuf::Message > field_18_;   // 0x18
-    ::google::protobuf::uint32 field_30_;   // 0x30
-};
+// bgs::protocol::account::v1::GameAccountList::SerializeWithCachedSizes, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141185520
-void Object_141185280::SerializeWithCachedSizes(
+void bgs::protocol::account::v1::GameAccountList::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional uint32 field_30 = 3;
-  if (has_field_30()) {
-    ::google::protobuf::internal::WireFormatLite::WriteUInt32(
-      3, this->field_30(), output);
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.account.v1.GameAccountList)
+  // optional uint32 region = 3;
+  if (has_region()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(3, this->region(), output);
   }
 
-  // repeated message field_18 = 4;
-  for (int i = 0; i < this->field_18_size(); i++) {
+  // repeated .bgs.protocol.account.v1.GameAccountHandle handle = 4;
+  for (int i = 0; i < this->handle_size(); i++) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      4, this->field_18(i), output);
+      4, this->handle(i), output);
   }
 
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.account.v1.GameAccountList)
 }

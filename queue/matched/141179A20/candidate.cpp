@@ -1,20 +1,35 @@
-void sub_0000000140A6BA30(void*,int); // 0x0000000140A6BA30
-// Writes the message to the output stream: field 1 and field 2 (both 32-bit) when present, then any unknown fields.
-void sub_0000000140A7C490(int nKind, int nId, void* pEvent);   // 0x0000000140A7C490
+// bgs::protocol::account::v1::GameAccountFieldTags::SerializeWithCachedSizes, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct UnknownNode_1411762A0
-{
-    void* p0;
-    void* pData;   // 0x08
-};
+// 0x0000000141179A20
+void bgs::protocol::account::v1::GameAccountFieldTags::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.account.v1.GameAccountFieldTags)
+  // optional fixed32 game_level_info_tag = 2;
+  if (has_game_level_info_tag()) {
+    ::google::protobuf::internal::WireFormatLite::WriteFixed32(2, this->game_level_info_tag(), output);
+  }
 
-struct UnknownRef_1411762A0
-{
-    UnknownNode_1411762A0* pNode;
-    void Forward(void* pOutput);   // 0x0000000140A6CB10
-};
+  // optional fixed32 game_time_info_tag = 3;
+  if (has_game_time_info_tag()) {
+    ::google::protobuf::internal::WireFormatLite::WriteFixed32(3, this->game_time_info_tag(), output);
+  }
 
-struct Message_141179A20{void*vtbl;UnknownRef_1411762A0 unknown;unsigned hasBits;char pad[4];int f2,f3,f4,f5;bool HasBit(int n)const{return(hasBits>>n)&1;}};
-// non-original: inferred generated-message fields; ordinary HasBit accessor mirrors verified sibling1411762A0.
-// 0x141179A20
-void sub_0000000141179A20(Message_141179A20*p,void*out){if(p->HasBit(0))sub_0000000140A7C490(2,p->f2,out);if(p->HasBit(1))sub_0000000140A7C490(3,p->f3,out);if(p->HasBit(2))sub_0000000140A7C490(4,p->f4,out);if(p->HasBit(3))sub_0000000140A7C490(5,p->f5,out);if(p->unknown.pNode&&p->unknown.pNode->pData)p->unknown.Forward(out);}
+  // optional fixed32 game_status_tag = 4;
+  if (has_game_status_tag()) {
+    ::google::protobuf::internal::WireFormatLite::WriteFixed32(4, this->game_status_tag(), output);
+  }
+
+  // optional fixed32 raf_info_tag = 5;
+  if (has_raf_info_tag()) {
+    ::google::protobuf::internal::WireFormatLite::WriteFixed32(5, this->raf_info_tag(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.account.v1.GameAccountFieldTags)
+}

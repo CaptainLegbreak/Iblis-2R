@@ -1,78 +1,30 @@
-// A protobuf 2.6 generated message: ByteSize as protoc 2.6.1 writes it (drafted by tools/pbsize.py
-// from the class in its parser's unit, 0x14118AD40).
-#include "google/protobuf/io/coded_stream.h"
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-
-class Object_14118ABF0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field1() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline bool has_field2() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline bool has_field3() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline bool has_field4() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-
-    Object_14118ABF0();
-    virtual ~Object_14118ABF0() {}
-
-    Object_14118ABF0* New() const;   // 0x000000014118AC60
-    void Clear();   // 0x000000014118ACD0
-    bool IsInitialized() const;   // 0x00000001400A8580
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x000000014118AD40
-    int ByteSize() const;
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014118AFA0
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014118B0A0
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014118B1C0
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014118B300
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-    inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    bool field1_;
-    bool field2_;
-    bool field3_;
-    bool field4_;
-};
+// bgs::protocol::account::v1::AccountPrivacySetting::ByteSize, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014118B150
-int Object_14118ABF0::ByteSize() const {
+int bgs::protocol::account::v1::AccountPrivacySetting::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional bool field1 = 1;
-    if (has_field1()) {
+    // optional bool is_using_rid = 1;
+    if (has_is_using_rid()) {
       total_size += 1 + 1;
     }
 
-    // optional bool field2 = 2;
-    if (has_field2()) {
+    // optional bool is_visible_for_view_friends = 2;
+    if (has_is_visible_for_view_friends()) {
       total_size += 1 + 1;
     }
 
-    // optional bool field3 = 3;
-    if (has_field3()) {
+    // optional bool is_hidden_from_friend_finder = 3;
+    if (has_is_hidden_from_friend_finder()) {
       total_size += 1 + 1;
     }
 
-    // optional bool field4 = 4;
-    if (has_field4()) {
+    // optional bool only_allow_friend_whispers = 4;
+    if (has_only_allow_friend_whispers()) {
       total_size += 1 + 1;
     }
 

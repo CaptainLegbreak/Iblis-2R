@@ -1,112 +1,72 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-
-
-class Object_14118ABF0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-
-    Object_14118ABF0();
-    virtual ~Object_14118ABF0() {}
-
-    Object_14118ABF0* New() const;   // 0x000000014118AC60
-    void Clear();   // 0x000000014118ACD0
-    bool IsInitialized() const;   // 0x00000001400A8580
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-    int ByteSize() const;   // 0x000000014118B150
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014118AFA0
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014118B0A0
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014118B1C0
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014118B300
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-    inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    bool field1_;
-    bool field2_;
-    bool field3_;
-    bool field4_;
-};
+// bgs::protocol::account::v1::AccountPrivacySetting::MergePartialFromCodedStream, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/account_types.ltcg.h"
 
 // 0x000000014118AD40
-bool Object_14118ABF0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::account::v1::AccountPrivacySetting::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.account.v1.AccountPrivacySetting)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional bool field1 = 1;
+      // optional bool is_using_rid = 1;
       case 1: {
         if (tag == 8) {
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field1_)));
-          set_has_field1();
+                 input, &is_using_rid_)));
+          set_has_is_using_rid();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_is_visible_for_view_friends;
         break;
       }
 
-      // optional bool field2 = 2;
+      // optional bool is_visible_for_view_friends = 2;
       case 2: {
         if (tag == 16) {
-         parse_field2:
+         parse_is_visible_for_view_friends:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field2_)));
-          set_has_field2();
+                 input, &is_visible_for_view_friends_)));
+          set_has_is_visible_for_view_friends();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(24)) goto parse_field3;
+        if (input->ExpectTag(24)) goto parse_is_hidden_from_friend_finder;
         break;
       }
 
-      // optional bool field3 = 3;
+      // optional bool is_hidden_from_friend_finder = 3;
       case 3: {
         if (tag == 24) {
-         parse_field3:
+         parse_is_hidden_from_friend_finder:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field3_)));
-          set_has_field3();
+                 input, &is_hidden_from_friend_finder_)));
+          set_has_is_hidden_from_friend_finder();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(32)) goto parse_field4;
+        if (input->ExpectTag(32)) goto parse_only_allow_friend_whispers;
         break;
       }
 
-      // optional bool field4 = 4;
+      // optional bool only_allow_friend_whispers = 4;
       case 4: {
         if (tag == 32) {
-         parse_field4:
+         parse_only_allow_friend_whispers:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field4_)));
-          set_has_field4();
+                 input, &only_allow_friend_whispers_)));
+          set_has_only_allow_friend_whispers();
         } else {
           goto handle_unusual;
         }
@@ -128,8 +88,10 @@ bool Object_14118ABF0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.account.v1.AccountPrivacySetting)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.account.v1.AccountPrivacySetting)
   return false;
 #undef DO_
 }

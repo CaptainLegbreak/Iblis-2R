@@ -1,30 +1,14 @@
-struct Message_194F40
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual bool IsInitialized();
-};
-
-struct Owner_194F40
-{
-    char pad0[0x10];
-    volatile unsigned int nHasBits;
-    char pad14[4];
-    Message_194F40* pChild;
-};
-
-extern Owner_194F40* g_0000000141E0F948;   // 0x0000000141E0F948
+// bgs::protocol::presence::v1::FieldOperation::IsInitialized, as protoc wrote it in presence_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/presence_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141194F40
-bool sub_0000000141194F40(Owner_194F40* pOwner)
-{
-    if (pOwner->nHasBits & 1)
-    {
-        Message_194F40* pChild = pOwner->pChild ? pOwner->pChild : g_0000000141E0F948->pChild;
-        if (pChild->IsInitialized())
-            return true;
-    }
-    return false;
+bool bgs::protocol::presence::v1::FieldOperation::IsInitialized() const {
+  if ((_has_bits_[0] & 0x00000001) != 0x00000001) return false;
+
+  if (has_field()) {
+    if (!this->field().IsInitialized()) return false;
+  }
+  return true;
 }

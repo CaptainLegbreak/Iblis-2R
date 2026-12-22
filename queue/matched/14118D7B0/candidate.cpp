@@ -1,48 +1,27 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizes as protoc 2.6.1 writes it..
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Object_14118D7B0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const ::google::protobuf::Message& field_18() const { return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const ::google::protobuf::Message& field_20() const { return field_20_ != NULL ? *field_20_ : *default_instance_->field_20_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Object_14118D7B0* default_instance_;   // 0x0000000141E0F8F8
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::Message* field_18_;   // 0x18
-    ::google::protobuf::Message* field_20_;   // 0x20
-};
+// bgs::protocol::account::v1::AccountPlatformRestrictionInfo::SerializeWithCachedSizes, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014118D7B0
-void Object_14118D7B0::SerializeWithCachedSizes(
+void bgs::protocol::account::v1::AccountPlatformRestrictionInfo::SerializeWithCachedSizes(
     ::google::protobuf::io::CodedOutputStream* output) const {
-  // optional message field_18 = 2;
-  if (has_field_18()) {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.account.v1.AccountPlatformRestrictionInfo)
+  // optional .bgs.protocol.account.v1.RestrictionStatus squelched = 2;
+  if (has_squelched()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      2, this->field_18(), output);
+      2, this->squelched(), output);
   }
 
-  // optional message field_20 = 3;
-  if (has_field_20()) {
+  // optional .bgs.protocol.account.v1.RestrictionStatus legal_country_feature_restrictions_applied = 3;
+  if (has_legal_country_feature_restrictions_applied()) {
     ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      3, this->field_20(), output);
+      3, this->legal_country_feature_restrictions_applied(), output);
   }
 
   if (!unknown_fields().empty()) {
     ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
         unknown_fields(), output);
   }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.account.v1.AccountPlatformRestrictionInfo)
 }
