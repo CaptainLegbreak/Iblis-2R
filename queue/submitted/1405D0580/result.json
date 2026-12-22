@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405D0580",
+ "target": "sub_00000001405D0580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Entry_1405D0580::Entry_1405D0580, Vector_1405D0580::begin, Vector_1405D0580::end, Vector_1405D0580::Vector_1405D0580, Vector_1405D0580::Append, Copy1, Record_1405D0580::Record_1405D0580"
+ ],
+ "functions_verified": [
+  "0x00000001405D0580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "468548765b4f5e555da47ffa39f1a036ced1b412cbefdb32f1cbe286953a0cc8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 07:58:36",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": []
+}
