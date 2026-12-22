@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B59E0",
+ "target": "sub_00000001404B59E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MonsterAi_1404B59E0"
+ ],
+ "functions_verified": [
+  "0x00000001404B59E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x84",
+   "callee": "0x0000000140339B40",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "61a498e128115b683fd93e1b6fb72ca3bd482958780a00a24e65170bda144c6b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:22:00",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 2,
+ "history": []
+}
