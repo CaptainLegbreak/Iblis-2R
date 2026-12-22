@@ -3130,3 +3130,21 @@ Sixteen game functions of 350 to 2,300 bytes (SKILLS_SrvDo*, SrvSt*) that nobody
 - `Min(const T& a, const T& b)` by reference gives `cmovb` straight into the register of the next value; by value it goes through a copy.
 - **A message class whose verified slot has another name than protobuf's virtual**: a plain struct with its vtable as an `extern void*` array, and
   constructors that store it (0x1411168E0).
+
+## Register order and argument classes (2r-pty9, 2026-12-22)
+
+- **Three parameters sit in the right registers but in the wrong order** (0x14131FBD0: the value should get rdi before the name does): copy the
+  parameter into a small class with an explicit constructor, `Value t(nValue);`, and use `t.n` in one branch and the parameter in the other. A plain
+  local copy, a reference or `volatile` changed nothing.
+- **A parameter whose address is taken in one branch only is reloaded from its home slot in the other**: take `const T n = param;` before the test
+  and use `n` in the branch that takes no address (0x141320630).
+- **A field read twice with no call between** (`cmp [rcx+30],0` and then `mov rcx,[rcx+30]`): the first read plain, the second through a
+  `volatile` pointer (0x141320630).
+- **When an argument is loaded through its pointer** in an inlined constructor depends on its class: a by-value argument with a user copy
+  constructor (`struct Flags { int n; Flags(const Flags& o) : n(o.n) {} };`) moves the load. This alone settled the console-variable builders
+  (0x1413251F0 and its siblings).
+- **`std::atomic<T>` members made with placement new** give another store order than plain or initialised ones (0x141326320).
+- **A vtable stored after or before the members**: the store order follows the source order in the constructor body; to store the final vtable before the
+  member copies, put the store in the first member's initialiser, `tValue((pVtbl = g_..., tText))`.
+- **An atomic load at the head of a try-add-reference loop**: `_ReadWriteBarrier();` just before `long n = p->nUses;` keeps the load after the
+  copies of the pointers (0x14131FBD0).
