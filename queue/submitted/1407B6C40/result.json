@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407B6C40",
+ "target": "sub_00000001407B6C40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PushBack_1407B6C40, DroppedBuffer_1407B6C40"
+ ],
+ "functions_verified": [
+  "0x00000001407B6C40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7f32ed8e837e9e32c8ede0d6d339d3d1c11f0fa3aa315ff108b0653f4597cd6c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:52:42",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:14:28",
+   "released": "2026-12-20 00:23:15",
+   "reason": "Hex encoder into the SSO string: instructions match except the frame. The original reserves 0x30 and saves r14/r12 in its own locals at +0x20/+0x28 and rsi/rdi in the r8/r9 home slots, leaving the rcx/rdx homes unused; ours reserves 0x20 and uses all four homes (so 30 bytes of offsets differ, plus the second digit's table load sits one store later). Something in the source keeps a 16-byte local or the two parameter homes alive. Tried push_back by value, by const reference, as append(&c, 1) with memcpy, a local hex pair, and a lambda wrapper.",
+   "compiles": 8,
+   "distance": 30,
+   "last_problem": "sub_00000001407B6C40: 30 byte(s) differ, first at +0x8: ours 20 48 8d 41 18 48 8b d9 / original 30 48 8d 41 18 48 8b d9",
+   "best": true
+  }
+ ]
+}

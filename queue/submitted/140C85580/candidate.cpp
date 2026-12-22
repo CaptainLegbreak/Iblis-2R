@@ -58,15 +58,24 @@ inline Clock_140C85580* GetClock()
     return (Clock_140C85580*)sub_0000000140C062C0();
 }
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_140C85580(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // Records the load statistics and the time since the previous call.
 // 0x0000000140C85580
 void sub_0000000140C85580(Self_140C85580* self)
 {
+    DroppedBuffer_140C85580(3);
     StatsRecord_140C85580* pRecord = (StatsRecord_140C85580*)sub_0000000140069570((Owner*)((char*)sub_0000000140C84210() + 0x32A8));
-    unsigned long long nNow = NowNs();
+    struct W_nNow_1 { unsigned long long v; }; W_nNow_1 w_nNow; w_nNow.v = NowNs();
     Clock_140C85580* pClock = GetClock();
-    pRecord->nFlags |= 2;
     pRecord->nLoadMs = (pClock->nEndNs - pClock->nStartNs) / 1000000;
+    pRecord->nFlags |= 2;
     switch (GetClock()->nMode)
     {
     case 0: pRecord->nMode = 0; break;
@@ -81,6 +90,6 @@ skip:
     if (GetClock()->nCount)
         pRecord->set_count(GetClock()->nCount);
     if (self->tLastNs)
-        pRecord->set_since_last((long long)(nNow - *self->tLastNs) / 1000000);
-    self->tLastNs = nNow;
+        pRecord->set_since_last((long long)(w_nNow.v - *self->tLastNs) / 1000000);
+    self->tLastNs = w_nNow.v;
 }

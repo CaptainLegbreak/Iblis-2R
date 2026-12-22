@@ -23,21 +23,31 @@ static __forceinline void PushBack_1407B6C40(String_140035890* pString, char c)
     pString->nSize = nNewSize;
 }
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_1407B6C40(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // Encodes a byte buffer as upper-case hex digits.
 // 0x00000001407B6C40
 String_140035890* sub_00000001407B6C40(String_140035890* pResult, const Bytes_1407B6C40* pBytes)
 {
-    pResult->pData = pResult->aBuffer;
-    pResult->nSize = 0;
-    pResult->nCapacity = 0x800000000000000FULL;
-    pResult->aBuffer[0] = '\0';
-    sub_000000014005CEC0(pResult, pBytes->nSize * 2);
-    const char* pDigits = "0123456789ABCDEF";
+    DroppedBuffer_1407B6C40(3);
+    String_140035890* pString = pResult;
+    pString->pData = pString->aBuffer;
+    pString->nSize = 0;
+    pString->nCapacity = 0x800000000000000FULL;
+    pString->aBuffer[0] = '\0';
+    sub_000000014005CEC0(pString, pBytes->nSize * 2);
+    static const char aDigits[] = "0123456789ABCDEF";
     for (unsigned long long i = 0; i < pBytes->nSize; ++i)
     {
         unsigned char nByte = pBytes->pData[i];
-        PushBack_1407B6C40(pResult, pDigits[nByte >> 4]);
-        PushBack_1407B6C40(pResult, pDigits[nByte & 0xF]);
+        PushBack_1407B6C40(pString, aDigits[nByte >> 4]);
+        PushBack_1407B6C40(pString, aDigits[nByte & 0xF]);
     }
-    return pResult;
+    return pString;
 }

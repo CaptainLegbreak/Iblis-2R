@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C85580",
+ "target": "sub_0000000140C85580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, StatsRecord_140C85580::set_count, StatsRecord_140C85580::set_since_last, std::_J::?$optional::operator*, ??B?$optional@_J@std@@QEBA_NXZ, NowNs, GetClock, DroppedBuffer_140C85580, ?4AEA_K$0A, forward, _Assign, _Construct, _Construct_in_place, addressof, _Voidify_iter"
+ ],
+ "functions_verified": [
+  "0x0000000140C85580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "67fe58fa62ea84413087dfd40cfc509409a56a1db904b5506ce2821f1fbb8135",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:52:43",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:55:42Z",
+   "released": "2026-12-22 12:58:45Z",
+   "reason": "Load stats twin of 0x140C85420 (candidate kept). Findings: self+0x48/+0x50 is a std::optional<long long> (last time, ns): has-test is cmp byte [mem]; assigning it needs a value of another type (unsigned NowNs result), because for scalar T with the same type MSVC builds a temp optional. Record setters set the flag inside (set_count, set_since_last) so the value is computed first. Mode is a switch 0..4 storing +0x38 then flags|=8, default skips. Left, same as 0x140C85420: QPC's counter sits in rcx's home slot in ours (sub rsp,0x20) where the original has a frame local (sub rsp,0x30; [rsp+0x20]), not changed by extra params, volatile or arrays; the NowNs expression schedules q*1e9 before the 2nd div in ours (after it in the original); and our optional assign loads has early (movzx/test) where the original stores the value then cmp byte [rsi+0x50].",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_0000000140C85580: ours is 353 bytes, the original is 352",
+   "best": true
+  }
+ ]
+}

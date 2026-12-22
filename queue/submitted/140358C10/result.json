@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140358C10",
+ "target": "sub_0000000140358C10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DroppedBuffer_140358C10"
+ ],
+ "functions_verified": [
+  "0x0000000140358C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "153e7d1e80d83aae3e171caeb6ba13a9cc190c93b05d3d91e1fca92ec6523ee9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:52:42",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:37:02",
+   "released": "2026-12-14 00:43:43",
+   "reason": "reserved home slots for the saves and rax-vs-r9 vtable register in the alloc call. See NOTES.md",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_0000000140358C10: ours is 119 bytes, the original is 118",
+   "best": true
+  }
+ ]
+}
