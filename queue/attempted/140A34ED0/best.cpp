@@ -1,0 +1,127 @@
+typedef unsigned long long U64;
+
+struct ConstantBufferViewDesc
+{
+    U64 nBufferLocation;                    // 0x00
+    unsigned int nSizeInBytes;              // 0x08
+};
+
+struct CpuDescriptorHandle
+{
+    U64 ptr;                                // 0x00
+};
+
+// The device's interface, up to CreateConstantBufferView (slot 17).
+struct Device_140A34ED0
+{
+    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
+    virtual void Slot5(); virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9();
+    virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14();
+    virtual void Slot15(); virtual void Slot16();
+    virtual void CreateConstantBufferView(const ConstantBufferViewDesc* pDesc, CpuDescriptorHandle tDestination);   // 0x88
+};
+
+struct Renderer_140A34ED0
+{
+    char unk0x00[0x68];
+    Device_140A34ED0* pDevice;              // 0x68
+};
+
+struct Range_140A34ED0
+{
+    unsigned char nType;                    // 0x00
+    unsigned int nHeapOffset;               // 0x04
+    unsigned int nTableOffset;              // 0x08
+    unsigned int unk0x0C;                   // 0x0C
+
+    __forceinline unsigned int Entry(unsigned int n) const { return nTableOffset + n; }
+};
+
+struct Set_140A34ED0
+{
+    Range_140A34ED0* pRanges;               // 0x00
+    void* unk0x08;                          // 0x08
+    unsigned int nFirstEntry;               // 0x10
+
+    __forceinline unsigned int Entry(const Range_140A34ED0& r) const { return r.nTableOffset + nFirstEntry; }
+    __forceinline const Range_140A34ED0& At(unsigned int j) const { return pRanges[j]; }
+};
+
+static __forceinline unsigned int TableIndex(const Set_140A34ED0& s, const Range_140A34ED0& r, unsigned int n) { return r.nTableOffset + s.nFirstEntry + n; }
+struct Heap_140A34ED0
+{
+    char unk0x00[0xF8];
+    unsigned int nIncrement;                // 0xF8
+};
+
+struct HeapOwner_140A34ED0
+{
+    char unk0x00[0x20];
+    Heap_140A34ED0* pHeap;                  // 0x20
+};
+
+struct Buffer_140A34ED0
+{
+    char unk0x00[0x10];
+    U64 nAddress;                           // 0x10
+};
+
+struct Binding_140A34ED0
+{
+    Buffer_140A34ED0* pBuffer;              // 0x00
+    unsigned int nOffset;                   // 0x08
+    unsigned int nSize;                     // 0x0C
+    void* unk0x10;                          // 0x10
+};
+
+struct Context_140A34ED0
+{
+    char unk0x000[0x28];
+    Renderer_140A34ED0* pRenderer;          // 0x028
+    char unk0x030[0x178 - 0x30];
+    U64 nDirtySets;                         // 0x178
+    char unk0x180[0x198 - 0x180];
+    HeapOwner_140A34ED0* pHeapOwner;        // 0x198
+    Set_140A34ED0* pSets;                   // 0x1A0
+    char unk0x1A8[0x1B0 - 0x1A8];
+    U64* pTable;                            // 0x1B0
+    char unk0x1B8[0x1C8 - 0x1B8];
+    U64 nHeapStart;                         // 0x1C8
+
+    __forceinline const Set_140A34ED0& GetSet3(U64 i) const { return pSets[i]; }
+    __forceinline const Range_140A34ED0& GetRange3(U64 i, U64 j) const { return pSets[i].pRanges[j]; }
+    __forceinline const Set_140A34ED0& GetSet(unsigned int i) const { return pSets[i]; }
+    __forceinline const Range_140A34ED0& GetRange(unsigned int i, unsigned int j) const { return pSets[i].pRanges[j]; }
+    __forceinline const Range_140A34ED0& GetRange2(unsigned int i, unsigned int j) const { return pSets[i].At(j); }
+    __forceinline Device_140A34ED0* GetDevice() const { return pRenderer->pDevice; }
+    void sub_0000000140A34ED0(unsigned int nSet, unsigned int nRange, unsigned int nFirst, unsigned int nCount,
+                              const Binding_140A34ED0* pBindings);
+};
+
+// Creates constant buffer views for a run of bindings of a set, records their handles and marks the set as changed.
+// 0x0000000140A34ED0
+void Context_140A34ED0::sub_0000000140A34ED0(unsigned int nSet, unsigned int nRange, unsigned int nFirst,
+                                             unsigned int nCount, const Binding_140A34ED0* pBindings)
+{
+    Device_140A34ED0* pDevice = pRenderer->pDevice;
+    U64 nS = nSet; const Range_140A34ED0& tRange = pSets[nS].pRanges[nRange]; const Set_140A34ED0& tSet = pSets[nS];
+    unsigned int nKind = tRange.nType - 7;
+    if (nKind >= 1)
+        return;
+    unsigned int nIndex = nKind * 14 + tRange.nHeapOffset + nFirst;
+    unsigned int nIncrement = pHeapOwner->pHeap->nIncrement;
+    CpuDescriptorHandle tHandle = { nHeapStart + nIndex * nIncrement };
+    U64& nHandle = tHandle.ptr;
+    U64* pEntry = &pTable[tRange.nTableOffset + nFirst + tSet.nFirstEntry];
+    for (unsigned int i = 0; i < nCount; ++i)
+    {
+        ConstantBufferViewDesc tDesc;
+        tDesc.nSizeInBytes = pBindings[i].nSize;
+        tDesc.nBufferLocation = pBindings[i].pBuffer->nAddress + pBindings[i].nOffset;
+        CpuDescriptorHandle tDestination = { nHandle };
+        pDevice->CreateConstantBufferView(&tDesc, tDestination);
+        pEntry[i] = nHandle;
+        nHandle += nIncrement;
+    }
+    nDirtySets |= 1ull << nSet;
+}
