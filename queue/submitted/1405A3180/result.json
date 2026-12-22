@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405A3180",
+ "target": "sub_00000001405A3180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, MoveIterator_1405A3180::MoveIterator_1405A3180, MoveIterator_1405A3180::operator*, MoveIterator_1405A3180::operator++, MoveIterator_1405A3180::operator!=, MoveIterator_1405A3180::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x00000001405A3180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "79a75cbf9c02a976d5fafab42ac3caf4b34a92aaa1e33e37e83bc6114f4292c4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:32:31",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-21 17:35:02Z",
+   "released": "2026-12-21 22:28:59Z",
+   "reason": "register assignment; 279 vs 282, sequence matches",
+   "compiles": 7,
+   "distance": 1003,
+   "last_problem": "Array_1405A3180::MoveFrom: ours is 279 bytes, the original is 282",
+   "best": true
+  }
+ ]
+}

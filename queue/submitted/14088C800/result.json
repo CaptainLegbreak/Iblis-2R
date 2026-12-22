@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014088C800",
+ "target": "sub_000000014088C800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, MoveIterator_14088C800::MoveIterator_14088C800, MoveIterator_14088C800::operator*, MoveIterator_14088C800::operator++, MoveIterator_14088C800::operator!=, MoveIterator_14088C800::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x000000014088C800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "06fe6930dff88e850f0b62156e5d1e701641f7816b0e2c371968a4c8b140ce1b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:32:27",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 2,
+ "history": []
+}
