@@ -1,6 +1,3 @@
-
-## 2r-s48u (claude-cloud-l2), 2026-12-22 01:56:44Z
-
 # 0x1405C7A70: manager of a type-erased float stored in place (ops 0-8, as verified 0x14053FD00 / 0x1405D2860:
 # copy 0/1, compare addresses 3, address 4/5, make a reference 6/7 with managers 0x1405D2860 / 0x1405D2940, type 8)
 
