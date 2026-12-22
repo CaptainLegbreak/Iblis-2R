@@ -73,19 +73,26 @@ static __declspec(noinline) int sub_0000000140BC9980(unsigned char nByte, unsign
         {
         case 1:
             if (tState.nValue < 2)
+            {
+            Bad:
                 return tState.Fail();
+            }
             break;
         case 2:
             if (tState.nValue == 0 && nByte < 0xA0)
-                return tState.Fail();
-            if (tState.nValue == 0xD && nByte >= 0xA0)
-                return tState.Fail();
+                goto Bad;
+            if (tState.nValue == 0xD)
+            {
+                if (nByte < 0xA0)
+                    break;
+                goto Bad;
+            }
             break;
         case 3:
             if (tState.nValue == 0 && nByte < 0x90)
-                return tState.Fail();
+                goto Bad;
             if (tState.nValue == 4 && nByte >= 0x90)
-                return tState.Fail();
+                goto Bad;
             break;
         }
         break;
