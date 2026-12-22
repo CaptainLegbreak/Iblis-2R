@@ -1210,9 +1210,15 @@ What came up while matching the loot filter, pets, the advanced stash, Terror Zo
   address-taken locals (`&nX`, `&nY` filled by a call) before `UNITS_GetRoom` and then calls
   `COLLISION_GetRoomBySubTileCoordinates(room, x, y)`, copy them into locals first (in the original's load order,
   here y then x) and put the room in its own local too; written inline, the loads come after the room call.
-- **A leaf callee whose registers the caller relies on** (0x14048E820, parked): the original keeps a value in r8d
-  across a call to the leaf 0x1404925B0 (which never writes r8). Defining the leaf in the unit gets it inlined, and
-  `__declspec(noinline)` drops the knowledge, so this one is out of reach for now.
+- **What the caller knows about its callee (LTCG): define the callee in the unit as `static __declspec(noinline)`**
+  (0x1409B2EE0, 0x140A57060; chat 2r-pty9, 2026-12-22). With internal linkage the compiler uses the callee's real
+  register use and what it does with its pointer arguments, as LTCG did; a plain `__declspec(noinline)` function or a
+  declaration does not. Copy the matched callee's body and its marker. Signs that a function needs it:
+  - a value kept in rcx, rdx, r8 to r11 or xmm0 to xmm5 across a direct call (the release reasons that say "volatile
+    register survives the call", "LTCG interprocedural allocation, not reproducible" are this);
+  - a local whose address goes to a callee shares its stack slot with a later local (the frame is 8 or 16 bytes too
+    large otherwise).
+  The callee must be EQUAL too, so both are submitted together. This also covers 0x14048E820.
 - **StateListParams stores follow the source's assignment order** (0x140586E60): the original wrote `nFlags = 0` and
   `pCallback = nullptr` first, then caster, target, skill, level, duration, expire and state. Match the store order
   of the original's zeroes, not the struct order.
