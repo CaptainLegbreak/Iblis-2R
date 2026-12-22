@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 05:43:16Z",
+  "reason": "SIMD vertex scaling with image-base tables; not attempted this pass"
+ }
+]
