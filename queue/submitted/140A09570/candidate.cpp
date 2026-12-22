@@ -113,7 +113,7 @@ typedef struct TT_FaceRec_
 
 } TT_FaceRec, *TT_Face;
 
-FT_Short* sub_0000000140A08DB0( TT_Face face, FT_ULong mvar_tag );   // 0x0000000140A08DB0
+FT_Short* sub_0000000140A08DB0( TT_FaceRec_* face, FT_ULong mvar_tag );   // 0x0000000140A08DB0
 FT_Int ft_var_get_item_delta( TT_Face face, GX_ItemVarStore itemStore, FT_UInt outerIndex, FT_UInt innerIndex );   // 0x0000000140A089D0
 struct TT_SizeRec_0000000140A13D10;
 FT_Error sub_0000000140A13D10( TT_SizeRec_0000000140A13D10* size, FT_Bool only_height );   // 0x0000000140A13D10
@@ -139,7 +139,6 @@ FT_List_Iterate( FT_List           list,
   FT_ListNode  cur;
   FT_Error     error = FT_Err_Ok;
 
-
   if ( !list || !iterator )
     return 6;
 
@@ -148,7 +147,6 @@ FT_List_Iterate( FT_List           list,
   while ( cur )
   {
     FT_ListNode  next = cur->next;
-
 
     error = iterator( cur, user );
     if ( error )
@@ -166,7 +164,6 @@ void sub_0000000140A09570( TT_Face  face )
     GX_Blend  blend = face->blend;
     GX_Value  value, limit;
 
-
     if ( !( face->variation_support & TT_FACE_FLAG_VAR_MVAR ) )
       return;
 
@@ -176,7 +173,6 @@ void sub_0000000140A09570( TT_Face  face )
     for ( ; value < limit; value++ )
     {
       FT_Short*  p = sub_0000000140A08DB0( face, value->tag );
-
 
       if ( p )
         *p = (FT_Short)( value->unmodified +
@@ -190,7 +186,6 @@ void sub_0000000140A09570( TT_Face  face )
     /* adjust all derived values */
     {
       FT_Face  root = &face->root;
-
 
       if ( face->os2.version != 0xFFFFU )
       {

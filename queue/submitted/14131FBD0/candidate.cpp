@@ -178,7 +178,8 @@ struct Stats_141320320
     double dTotal;                      // 0x18
 };
 struct sub_000000014131F500_List;
-void sub_000000014131FEE0(void* pSample, sub_000000014131F500_List* pStats, int nMode);   // 0x000000014131FEE0
+struct Stats_14131FEE0;
+void sub_000000014131FEE0(const unsigned long long* pSample, Stats_14131FEE0* pStats, int nMode);   // 0x000000014131FEE0
 struct PayloadSlot_14111A250;
 void sub_000000014111A250(PayloadSlot_14111A250* pThis, PayloadSlot_14111A250* pOther);   // 0x000000014111A250
 // A function object made from a method bound to its variable.
@@ -237,7 +238,7 @@ Var_141326150::Var_141326150(const Key_140095180& tName, const Key_140095180& tH
 {
     pVtbl = g_00000001417F73C8;
     nDefault = n; nValue = n;
-    sub_000000014131FEE0((void*)&nDefault, (sub_000000014131F500_List*)&tStats, nMode);
+    sub_000000014131FEE0((const unsigned long long*)&nDefault, (Stats_14131FEE0*)&tStats, nMode);
     { Bound_141326150 t(g_00000001417F76E0, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tPrint); }
     { Bound_141326150 t(g_00000001417F79C0, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tParse); }
 }

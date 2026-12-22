@@ -30,6 +30,14 @@ struct Record_141113170
     Record_141113170& operator=(const Record_141113170& other);
 };
 
+// Room for the value while it is copied; it stays unset without one.
+struct Copy_141113170
+{
+    long long nValue;
+
+    __forceinline Copy_141113170() {}
+};
+
 // non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
 // buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
 __forceinline void DroppedBuffer_141113170(int n)
@@ -43,19 +51,19 @@ __forceinline void DroppedBuffer_141113170(int n)
 Record_141113170& Record_141113170::operator=(const Record_141113170& other)
 {
     DroppedBuffer_141113170(3);
-    long long nOther;
+    Copy_141113170 tOther;
     if (other.bHasValue)
     {
-        nOther = other.nValue;
+        tOther.nValue = other.nValue;
         if (bHasValue)
         {
-            nValue = nOther;
+            nValue = tOther.nValue;
             goto Copied;
         }
     }
     if (other.bHasValue)
     {
-        nValue = nOther;
+        nValue = tOther.nValue;
         bHasValue = true;
     }
     else if (bHasValue)
