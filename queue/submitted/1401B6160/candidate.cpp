@@ -40,14 +40,18 @@ struct Pool_1401B6160
 // 0x00000001401B6160
 void sub_00000001401B6160(Pool_1401B6160* pPool)
 {
-    void** ppEnd = pPool->tBlocks.pEnd;
-    for (void** ppBlock = pPool->tBlocks.pBegin; ppBlock != ppEnd; ++ppBlock)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [&]() -> void
     {
-        void* pBlock = *ppBlock;
-        if (pBlock)
-            sub_00000001406DC3E0()->Free(pBlock);
-    }
-    pPool->tBlocks.Clear();
-    pPool->tCursor.Rewind();
-    pPool->Reset();
+        void** ppEnd = pPool->tBlocks.pEnd;
+        for (void** ppBlock = pPool->tBlocks.pBegin; ppBlock != ppEnd; ++ppBlock)
+        {
+            void* pBlock = *ppBlock;
+            if (pBlock)
+                sub_00000001406DC3E0()->Free(pBlock);
+        }
+        pPool->tBlocks.Clear();
+        pPool->tCursor.Rewind();
+        pPool->Reset();
+    }();
 }

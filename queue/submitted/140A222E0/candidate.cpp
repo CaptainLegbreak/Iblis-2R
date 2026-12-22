@@ -27,21 +27,25 @@ struct Renderer_140A222E0
 // 0x0000000140A222E0
 Result_140A222E0 Renderer_140A222E0::sub_0000000140A222E0(int hResult)
 {
-    if (hResult == (int)0x887A0005)
-        hResult = ((GetDeviceRemovedReason_140A222E0)pDevice->pVtbl[37])(pDevice);
-    switch (hResult)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    return [&]() -> Result_140A222E0
     {
-    case 0:
-        return Result_140A222E0(0, hResult);
-    case (int)0x8007000E:
-        return Result_140A222E0(2, hResult);
-    case (int)0x887A0001:
-    case (int)0x887A0005:
-    case (int)0x887A0006:
-    case (int)0x887A0007:
-    case (int)0x887A0020:
-        return Result_140A222E0(3, hResult);
-    default:
-        return Result_140A222E0(1, hResult);
-    }
+        if (hResult == (int)0x887A0005)
+            hResult = ((GetDeviceRemovedReason_140A222E0)pDevice->pVtbl[37])(pDevice);
+        switch (hResult)
+        {
+        case 0:
+            return Result_140A222E0(0, hResult);
+        case (int)0x8007000E:
+            return Result_140A222E0(2, hResult);
+        case (int)0x887A0001:
+        case (int)0x887A0005:
+        case (int)0x887A0006:
+        case (int)0x887A0007:
+        case (int)0x887A0020:
+            return Result_140A222E0(3, hResult);
+        default:
+            return Result_140A222E0(1, hResult);
+        }
+    }();
 }

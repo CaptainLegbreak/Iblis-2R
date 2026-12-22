@@ -111,14 +111,18 @@ struct Owner_141331340
 // 0x0000000141331340
 void Owner_141331340::sub_0000000141331340(const Request_141331340& tRequest, const SourceRef_141331340& tSource)
 {
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [&]() -> void
     {
-        void* pResult = nullptr;
-        Message_141331340 tTemp;
-        tSource.Get()->Fill(&pResult, &tTemp);
-    }
-    if (pHandler)
-    {
-        for (Entry_141331340** pp = tRequest.ppEntries, **ppEnd = tRequest.ppEntries + tRequest.nEntries; pp != ppEnd; ++pp)
-            sub_0000000140A65580((*pp)->pObject, (*pp)->nValue);
-    }
+        {
+            void* pResult = nullptr;
+            Message_141331340 tTemp;
+            tSource.Get()->Fill(&pResult, &tTemp);
+        }
+        if (pHandler)
+        {
+            for (Entry_141331340** pp = tRequest.ppEntries, **ppEnd = tRequest.ppEntries + tRequest.nEntries; pp != ppEnd; ++pp)
+                sub_0000000140A65580((*pp)->pObject, (*pp)->nValue);
+        }
+    }();
 }
