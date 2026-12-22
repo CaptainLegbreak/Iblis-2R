@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B|C|D|E or any of them together (which sets, 12), JOBS=<processes> (4).
+and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B|C|D|E|F or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -756,7 +756,10 @@ def muts11(s,va):
         if t not in seen: seen.add(t); z.append((k,t))
     return z
 DEADH='extern "C" void _ReadWriteBarrier(void);\n#pragma intrinsic(_ReadWriteBarrier)\n'
-def muts12(s,va):
+def muts15(s,va):
+    """Set 'F': as 'C' with a false that two tests may set (`bool q = false; if (x) q = y != 0; if (q) barrier`): weight for the constant zero."""
+    return muts12(s,va,True)
+def muts12(s,va,two=False):
     """A twelfth set, 'C': uses that leave no code. `if (x) { _ReadWriteBarrier(); }` and a null pointer chosen by a test
     of x disappear, but only after the registers have been given out, so each adds weight to x (or to the constant zero)."""
     out=[]
@@ -803,8 +806,13 @@ def muts12(s,va):
             for j in pos:
                 if j<p0: continue
                 at=b+1+j
+                if two:
+                    if target or os.environ.get('DEADZ'):
+                        for y,p1 in [w for w in nm if w[0]!=x][:5]:
+                            if j>=p1: out.append((f'db:{x},{y}@{n}.{j}',s[:i]+H+s[i:at]+f' {{ bool q_ = false; if ({x}) q_ = ({y}) != 0; if (q_) {{ _ReadWriteBarrier(); }} }}'+s[at:]))
+                    continue
                 F=[('u',f' if ({x}) {{ _ReadWriteBarrier(); }}')]
-                if target: F.append(('z',f' {{ void* q_; if ({x}) q_ = 0; else q_ = (void*)({x}); if (q_) {{ _ReadWriteBarrier(); }} }}'))
+                if target or os.environ.get('DEADZ'): F.append(('z',f' {{ void* q_; if ({x}) q_ = 0; else q_ = (void*)({x}); if (q_) {{ _ReadWriteBarrier(); }} }}'))
                 for t,c in F: out.append((f'd{t}:{x}@{n}.{j}',s[:i]+H+s[i:at]+c+s[at:]))
         if len(out)>cap: break
     return out
@@ -902,7 +910,7 @@ def muts14(s,va):
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11),('C',muts12),('D',muts13),('E',muts14)) if k in m for x in f(s,va)]
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11),('C',muts12),('D',muts13),('E',muts14),('F',muts15)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):
