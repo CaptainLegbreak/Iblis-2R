@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 18:18:34Z",
+  "reason": "2r-c9q2: looked only; walks a pointer array, compares each entry's 0x38-byte name records case-insensitively against a string, frees the temp string; needs time"
+ }
+]
