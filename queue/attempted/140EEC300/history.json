@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 1002,
   "last_problem": "ListenerIterator_140EEC300::Next: ours is 492 bytes, the original is 494"
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 05:04:31Z",
+  "released": "2026-12-22 05:05:39Z",
+  "reason": "lane 1 short try on the not-found-constant register (eax in the original, r14d here): Find with the count read first, Find returning early with the constant, non-const global, a local copy of the constant before the compare, a while loop, a hoisted element pointer (worse), version/count read order. None moves the load; still 1 B short",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "Iterator_140EEC300::Next: ours is 493 bytes, the original is 494"
  }
 ]
