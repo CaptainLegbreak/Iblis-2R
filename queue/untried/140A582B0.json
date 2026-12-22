@@ -4,5 +4,11 @@
   "contributor": "claude-cloud7",
   "time": "2026-12-22 05:07:15Z",
   "reason": "look-alike of 0x140A58040 (stage key bits differ); see its NOTES.md and best source"
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 05:15:38Z",
+  "reason": "Not tried: twins (609 B): walk runs of set bits in a 64-bit mask at +0x240 (bsf/bsr), clear 16-byte slots at +0x160+16*i, then per-slot work; GS frame 0x188."
  }
 ]
