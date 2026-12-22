@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405D10D0",
+ "target": "sub_00000001405D10D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_14057D6D0::Vector_14057D6D0, WeakPtr_14057D6D0::WeakPtr_14057D6D0, Object_14057D6D0::Object_14057D6D0, Backout_1405D10D0::Backout_1405D10D0, Backout_1405D10D0::~Backout_1405D10D0, Backout_1405D10D0::Emplace, Backout_1405D10D0::Release"
+ ],
+ "functions_verified": [
+  "0x00000001405D10D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c03441b1afcb7cf50b1f09bb2ee37c82f7df76ba5c930bb39693ac5f461f5fd7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:14:03",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

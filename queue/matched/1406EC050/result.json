@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406EC050",
+ "target": "entt::internal::invoke",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_handle::~meta_handle, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Arg4_1406EC050::Arg4_1406EC050, Result_1406EC050::operator new, vtable_of, cast, cast, cast, cast, ?RPEAUArg1_1406EC050, forward, forward, forward, forward, invoke, ?0AEBUResult_1406EC050, forward, ?0UResult_1406EC050, ?0UResult_1406EC050, vtable_of"
+ ],
+ "functions_verified": [
+  "0x000000014005F410",
+  "0x000000014064AC10",
+  "0x00000001406EC050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ab6883db6e2341c26b708f9e9848983bd9f22f9ea900effe21061f706deb9f45",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:00:45",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:18:47Z",
+   "released": "2026-12-22 06:31:55Z",
+   "reason": "EnTT 3.6 internal::invoke (as_is_t, 4 args like 140551A40) whose callee returns a reference to a struct too big for the any, so the copy goes on the heap. candidate.cpp inlines invoke by hand (a dispatch lambda; the template call to entt::internal::invoke is not inlined) and gives the result a class operator new through GetAllocator()->Allocate(n, 16), as 140587FF0/14060A4D0 do. Same size as the original; the one difference is scheduling: the original reads g_pAllocator (0x141F2E780) right after the call, before storing instance=0 and the vtable into the returned meta_any (sret), and ours reads it after those stores, which shifts the basic_vtable marker. Tried a named local, in_place_type construction, include order, noexcept. Twin of 1406363E0; result is 44 bytes (11 dwords).",
+   "compiles": 6,
+   "distance": 1006,
+   "last_problem": "sub_00000001406EC050+0xae: basic_vtable is marked 0x1406fce40 but the original uses 0x19ff80add",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

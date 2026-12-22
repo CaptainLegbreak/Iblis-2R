@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401F2700",
+ "target": "sub_00000001401F2700",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HealthBarWidget_00000001401F2700::HealthBarWidget_00000001401F2700, HealthBarWidget_00000001401F2700::~HealthBarWidget_00000001401F2700, RuntimeKind"
+ ],
+ "functions_verified": [
+  "0x00000001401F2700",
+  "0x00000001415B21F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (611 bytes)",
+  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "275266cc02016ae4545fe152adcfa34ec0599b17ee0863a92ef6283965a5e39d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:00:52",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

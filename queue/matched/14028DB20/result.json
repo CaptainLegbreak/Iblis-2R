@@ -1,0 +1,73 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014028DB20",
+ "target": "sub_000000014028DB20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetPath"
+ ],
+ "functions_verified": [
+  "0x000000014028DB20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x75",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x9b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xc1",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xe7",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0bfb84e598f86e222bbac993dd564e65ade824b93727a182e253a8a9360bdd00",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 00:05:00",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:04:55",
+   "released": "2026-12-16 21:07:12",
+   "reason": "Raw261 normalized233 vs229; likely missing4B JE-near contraction after4assertsetup deletions. Path load schedule also pafterotherassert vsbefore. Real GetPath null/typeassert helpers+C++17 inert. Fullsource/precise suspectednormalizergap NOTES.",
+   "compiles": 3,
+   "distance": 1032,
+   "last_problem": "sub_000000014028DB20: ours is 261 bytes, the original is 229",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

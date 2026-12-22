@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014027E2A0",
+ "target": "sub_000000014027E2A0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014027E2A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "52e77aad6310593386a2f20dedba7790b2abdab41f86a73fb214c15716e8bb47",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:20:38",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 08:10:45",
+   "released": "2026-12-14 08:18:28",
+   "reason": "object retire: same instructions, only the order differs: the original stores type 6 and id -1 before loading the shared pointer at +0xA0; MSVC hoists our load above the stores (tried a smart-pointer member, volatile fields, a this-copy, _InterlockedDecrement)",
+   "compiles": 10,
+   "distance": 18,
+   "last_problem": "sub_000000014027E2A0: 18 byte(s) differ, first at +0x5a: ours 48 8b 8f a0 00 00 00 c7 / original c7 07 06 00 00 00 c7 47",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

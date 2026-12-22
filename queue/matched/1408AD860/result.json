@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408AD860",
+ "target": "entt::internal::invoke",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_handle::~meta_handle, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Arg4_1408AD860::Arg4_1408AD860, Result_1408AD860::operator new, vtable_of, cast, cast, cast, cast, ?RPEAUArg1_1408AD860, forward, forward, forward, forward, invoke, ?0AEBUResult_1408AD860, forward, ?0UResult_1408AD860, ?0UResult_1408AD860, vtable_of"
+ ],
+ "functions_verified": [
+  "0x000000014005F410",
+  "0x000000014064AC10",
+  "0x00000001408AD860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "73a59b76a0c97ff4ea3ba66938f125e511067a8d6a4aa8fde42ecd84a8021eda",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:02:39",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

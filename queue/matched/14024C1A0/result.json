@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014024C1A0",
+ "target": "sub_000000014024C1A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasSlack, ResetStorage"
+ ],
+ "functions_verified": [
+  "0x000000014024C1A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e4b02beee3b1cf9ce69b2d1391fc0b6cb8dff81428aed6a68964de1f960c3a2c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:11:41",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:20:52",
+   "released": "2026-12-16 21:24:10",
+   "reason": "186B2 operands highbitmask temp RAX vsRCX inemptybranch only. Capacityfirst+HasSlack predicate fixes27diff load/compareorder. ResetStorage helper inert; no steering. Taggedcapacity view and fullsource in NOTES.",
+   "compiles": 6,
+   "distance": 2,
+   "last_problem": "sub_000000014024C1A0: 2 byte(s) differ, first at +0x96: ours b8 00 00 00 00 00 00 00 / original b9 00 00 00 00 00 00 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

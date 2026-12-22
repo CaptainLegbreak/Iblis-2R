@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014006C8D0",
+ "target": "sub_000000014006C8D0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014006C8D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3f66a4f6e034b17b7cf7d7e353db2274937298ffbe09c4ea8559ecf8ec329036",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:13:08",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:24:12",
+   "released": "2026-12-12 05:27:04",
+   "reason": "original loads the +0x08 pointer into rax before mov rcx,rdx then jmp rax; every shape (member call, local copy, typedef, null check, long long return) compiles to the 0x140088BF0 form, same as 0x1400A7F90",
+   "compiles": 8,
+   "distance": 8,
+   "last_problem": "sub_000000014006C8D0: 8 byte(s) differ, first at +0x2: ours c1 48 8b ca 48 ff 60 08 / original 41 08 48 8b ca 48 ff e0",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

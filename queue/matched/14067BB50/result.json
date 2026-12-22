@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014067BB50",
+ "target": "sub_000000014067BB50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OptionalInt_140CD1830::OptionalInt_140CD1830, Text::Assign, Empty"
+ ],
+ "functions_verified": [
+  "0x000000014067BB50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7670e6aca3206ae5c452c5e101649db95d746b3046e8ca08252820d3ca7e7ab3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:17:28",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

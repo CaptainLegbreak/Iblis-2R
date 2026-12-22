@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140326AF0",
+ "target": "sub_0000000140326AF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x0000000140326AF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c7ff402450869904ce4ad06c15db19241d3ff172df3c49195d7d36815a6c0d20",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:20:38",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 13:20:19",
+   "released": "2026-12-13 13:28:53",
+   "reason": "Scalar deleting destructor of a class with a virtual base, written as a plain function (vbase vtable through the vbtable offset, own vtable, free via default allocator when bit 0). Only diff: the Free call loads the vtable into r8 here, rax in the original.",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_0000000140326AF0: ours is 109 bytes, the original is 108",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

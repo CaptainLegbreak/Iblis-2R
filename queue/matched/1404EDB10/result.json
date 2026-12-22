@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404EDB10",
+ "target": "sub_00000001404EDB10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClearText_1404EDB10, FindTyped_1404EDB10"
+ ],
+ "functions_verified": [
+  "0x00000001404EDB10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5e67faece0b9dd74a96af588b7fd3169b8693fa4f2157a8e0dba67046c6a2c3e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:56:06",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140445D50",
+ "target": "SKILLS_SrvDo027_Teleport",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DRLGROOM_GetLevelId, DUNGEON_GetLevelIdFromRoom"
+ ],
+ "functions_verified": [
+  "0x0000000140445D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d4eae6012c01713c9d2b24c9d4597567d283bd4dcc3906ce8988deec333246c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:13:43",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 14:38:01",
+   "released": "2026-12-18 14:40:29",
+   "reason": "Supported teleport source191B13operanddiff after real Ysnapshot+localhomeorder; game/unit/Y registerroles only. ApplyTeleport boundary208,forceinline inert. Four bounded probes; source/NOTES retained.",
+   "compiles": 4,
+   "distance": 13,
+   "last_problem": "SKILLS_SrvDo027_Teleport: ours is 208 bytes, the original is 191",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:25:22",
+   "released": "2026-12-20 02:37:53",
+   "reason": "13 bytes, register roles only (orig pGame rbp, pUnit rsi; ours rsi/rdi), as 2r-mkh0 found; C++17 inert. Same rdi-avoidance pattern as my other near misses (0x140856260, 0x140183E50)",
+   "compiles": 5,
+   "distance": 13,
+   "last_problem": "SKILLS_SrvDo027_Teleport: 13 byte(s) differ, first at +0x7: ours 74 24 10 57 48 83 ec 50 / original 6c 24 10 56 48 83 ec 50"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

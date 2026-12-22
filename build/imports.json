@@ -1,6 +1,7 @@
 {
  "note": "Import slots. The retail D2R.exe's own import table names only a loader module (the protected build resolves its Windows functions at run time; the installed D2R.exe still matches Blizzard's signature), and the slots hold runtime stubs, so no file names the function behind a slot. Names are learned: a verified function that calls __imp_X through an unnamed slot binds X to it (tools/verify.py writes the binding here); from then on that slot matches only X and X only that slot.",
  "named": {
+  "0x00000001415DC0A8": "RegisterServiceCtrlHandlerW",
   "0x00000001415DC0B0": "SetServiceStatus",
   "0x00000001415DC0E8": "CryptReleaseContext",
   "0x00000001415DC0F0": "CryptGetHashParam",

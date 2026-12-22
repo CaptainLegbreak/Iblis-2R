@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014032ED00",
+ "target": "sub_000000014032ED00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Coords, DropSpace"
+ ],
+ "functions_verified": [
+  "0x000000014027EBF0",
+  "0x000000014032ED00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x22e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4d1a3f01d4edbaa937b31b7cd7ece16241a53ec86bdb1f2a3d3f5cf82fb52e8f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:08:04",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 14:30:59",
+   "released": "2026-12-19 14:33:14",
+   "reason": "Full newly identified primary ID-drop wrapper; four source-boundary probes576norm/native581, coordinate pair spill/reload versus native cached x/y changes outer NV roles. Private full GetRoom source inert; all six actual inputs and opaque CreateItem preserved.",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_000000014032ED00: ours is 583 bytes, the original is 581",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

@@ -1,0 +1,79 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140257040",
+ "target": "sub_0000000140257040",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140257040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1d3a15108e09828f24e6e1ef7184e44565131ef7844e4af1cf0eef2807db2d1a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:05:06",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5hwn",
+   "contributor": "claude",
+   "claimed": "2026-12-11 20:08:32",
+   "released": "2026-12-12 04:36:45",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 17:27:49",
+   "released": "2026-12-16 17:30:08",
+   "reason": "Callback adapter21 B: callee load original first into r11, unit compiler schedules it late. C++17 and explicit locals unchanged; unproved pointer-return hypothesis14-byte residue, not adopted.",
+   "compiles": 5,
+   "distance": 14,
+   "last_problem": "sub_0000000140257040: 14 byte(s) differ, first at +0x0: ours 48 8b 41 08 4d 8b d0 4d / original 4c 8b 59 08 49 8b c0 4d",
+   "best": true
+  },
+  {
+   "chat": "2r-hard01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 07:48:07Z",
+   "released": "2026-12-21 07:49:36Z",
+   "reason": "original loads t->f into r11 before argument loads; normal source folds to jmp [rcx+8], volatile variants load into rax instead (14-20 bytes differ, same size)",
+   "compiles": 46,
+   "distance": 14,
+   "last_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140257040\\try.cpp(3): error C2495: 'f': '__declspec(noinline)' can only be applied to function declarations or definitions"
+  },
+  {
+   "chat": "2r-gB01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 08:30:30Z",
+   "released": "2026-12-21 08:54:57Z",
+   "reason": "group B close byte miss: variant A (int nId=*pId; auto pfn=pCallback->pfn) gets 4-byte diff at +0x2 only; allocator assigns pfn r10/ppArg copy r11 vs original r11/r10 across const, explicit type, member fn, scope, restrict, c++17, local pointer forms; likely LTCG allocator tie-break; no EQUAL",
+   "compiles": 49,
+   "distance": 4,
+   "last_problem": "sub_0000000140257040: 4 byte(s) differ, first at +0x2: ours 51 08 49 8b c0 4d 8b 01 / original 59 08 49 8b c0 4d 8b 01",
+   "best": true
+  },
+  {
+   "chat": "2r-cm01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 12:51:24Z",
+   "released": "2026-12-21 13:08:30Z",
+   "reason": "close-miss sweep: tried 10 forms; best shape keeps 4-byte r10/r11 swap for pfn/ppArg copy; others 14-20 B differ. See work/scan/close_miss_forms.md",
+   "compiles": 72,
+   "distance": 4,
+   "last_problem": "sub_0000000140257040: 4 byte(s) differ, first at +0x2: ours 51 08 49 8b c0 4d 8b 01 / original 59 08 49 8b c0 4d 8b 01"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}

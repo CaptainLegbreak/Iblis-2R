@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400A8960",
+ "target": "sub_00000001400A8960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Function_00000001400A8960::Function_00000001400A8960, Function_00000001400A8960::Function_00000001400A8960, Function_00000001400A8960::~Function_00000001400A8960, OptionalInt_00000001400A8960::operator=, Function2_00000001400A8960::Function2_00000001400A8960, Function2_00000001400A8960::~Function2_00000001400A8960, Function2_00000001400A8960::operator=, ??_GFunction2_00000001400A8960@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001400A8960",
+  "0x00000001415AE730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x16",
+  "gave the index register to the guard read at +0x1c",
+  "moved the static guard's initialiser inline at +0x30 (81 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3a51a322327a4da43f3a506c723024dd66e2f727bd1787c104ba10306a791dce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 00:09:23",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42"
+}
