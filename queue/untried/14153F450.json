@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 10:16:12Z",
+  "reason": "global array initializer; needs the array's declaration"
+ }
+]
