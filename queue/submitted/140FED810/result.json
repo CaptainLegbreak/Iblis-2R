@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FED810",
+ "target": "sub_0000000140FED810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x0000000140FED810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x10 -> +0x18, rsi home +0x18 -> +0x20; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "f54d836108d8e24f936e854986a861ef090cb1a4967b04279aa5e56b66cd86bc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:26:23",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:51:39Z",
+   "released": "2026-12-21 05:55:11Z",
+   "reason": "same as 140FD3CF0: home slot 2 skipped in the original; notes in NOTES.md",
+   "compiles": 2,
+   "distance": 1198,
+   "last_problem": "sub_0000000140FED810: ours is 3 bytes, the original is 201",
+   "best": true
+  }
+ ]
+}
