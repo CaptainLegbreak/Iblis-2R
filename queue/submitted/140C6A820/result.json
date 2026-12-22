@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C6A820",
+ "target": "sub_0000000140C6A820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_000000014005D060::~String_000000014005D060, Named::~Named, Named::Named, Pair::~Pair, Pair::Pair, ??_GPair@@QEAAPEAXI@Z, DestroyRange"
+ ],
+ "functions_verified": [
+  "0x0000000140C6A820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1008f94d5ce8a6effc814f2b73cd403df95f7599eccaa982e5a665b05a919f27",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:00:56",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": []
+}
