@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014070DA10",
+ "target": "sub_000000014070DA10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_any::operator=, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, String_14070DA10::~String_14070DA10, Path_14070DA10::Path_14070DA10, Path_14070DA10::~Path_14070DA10, Paths_14070DA10::Paths_14070DA10, Paths_14070DA10::Add, Component_14070DA10::~Component_14070DA10, UComponent_14070DA10::?$vector::operator[], UComponent_14070DA10::?$vector::back, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], JsonValue_1406E5560::MemberEnd, JsonValue_1406E5560::IsObject, JsonValue_1406E5560::IsArray, JsonValue_1406E5560::IsString, JsonValue_1406E5560::GetString, JsonValue_1406E5560::Members, JsonValue_1406E5560::begin, JsonValue_1406E5560::end, JsonIterator_14070DA10::JsonIterator_14070DA10, JsonIterator_14070DA10::operator->, JsonIterator_14070DA10::operator!=, JsonObject_1406E5560::JsonObject_1406E5560, Find, End, emplace, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, emplace, emplace, emplace, ?0UComponent_14070DA10, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, forward, forward, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], vtable_of, move, move, move, UComponent_14070DA10::?$reference_wrapper::get, ?0AEAUComponent_14070DA10, ?0UComponent_14070DA10, addressof, ?0AEAUComponent_14070DA10, forward, ?0AEAUComponent_14070DA10, vtable_of"
+ ],
+ "functions_verified": [
+  "0x00000001401AE050",
+  "0x000000014070DA10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "52deec67b38edbd6e8fb35dfcee220f37b938ea7ef26a1ed277d3c976d81893f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:46:40",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 3,
+ "history": []
+}
