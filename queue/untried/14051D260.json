@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 11:30:46Z",
+  "reason": "string table lookup with memcmp over small-buffer strings and three helper calls in the 0x14051Dxxx family; needs the string type"
+ }
+]
