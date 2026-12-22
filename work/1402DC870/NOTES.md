@@ -1,0 +1,1 @@
+Path state update twin (g129, twin 1402DC9B0). best.cpp is 327 vs 313: same constant materialization difference (xor r8d,r8d; lea r11d,[r8+0x4d] versus mov r9d,0x4d at entry) and different block layout (main path after assert check instead of before clamp block); the original also loads path->nWord into eax and keeps the unit in rcx while our allocator uses ecx/rdx for that pair.
