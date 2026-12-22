@@ -6,15 +6,17 @@ extern "C" unsigned long long strlen(const char* pString);
 // 0x0000000141435340
 unsigned int sub_0000000141435340(const char* pString)
 {
-    unsigned int nHash = 0;
-    if (pString)
+    const char* pText = pString;
+    unsigned int& nHash = *(unsigned int*)&pString;
+    nHash = 0;
+    if (pText)
     {
-        int nLength = (int)strlen(pString);
+        int nLength = (int)strlen(pText);
         int nStep = (nLength - 32) / 32 + 1;
-        const char* pEnd = pString + nLength;
-        for (const char* p = pString; p < pEnd; p += nStep)
+        const char* pEnd = pText + nLength;
+        for (; pText < pEnd; pText += nStep)
         {
-            unsigned char c = *p;
+            unsigned char c = *pText;
             if ((unsigned char)(c - 'A') <= 25)
                 c += 0x20;
             nHash = nHash * 37 + c;
