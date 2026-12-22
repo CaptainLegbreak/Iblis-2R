@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 17:26:32Z",
+  "released": "2026-12-22 17:32:53Z",
+  "reason": "the same maker as the verified 0x140D60DA0; registers, slots and calls equal, only the order of 2 to 6 stores in the effect's constructor differs (the vtable store should come after both zeros of tSource, and the zero floats of all parameters before the rest). Best source kept.",
+  "compiles": 1,
+  "distance": 30,
+  "last_problem": "Owner::Create: 30 byte(s) differ, first at +0xc5: ours 48 89 43 10 4c 8d 7b 10 / original 4c 8d 7b 10 4c 89 73 28",
+  "best": true
+ }
+]
