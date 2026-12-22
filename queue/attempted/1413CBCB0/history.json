@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:43:18Z",
+  "released": "2026-12-22 03:43:36Z",
+  "reason": "protoc-form draft: sub_00000001413CBCB0: ours is 2372 bytes, the original is 2748",
+  "compiles": 2,
+  "distance": 1376,
+  "last_problem": "sub_00000001413CBCB0: ours is 2216 bytes, the original is 2748",
+  "best": true
+ }
+]
