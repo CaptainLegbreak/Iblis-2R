@@ -3299,3 +3299,33 @@ lock, copy the callable in, unlock, wake. What decided the matches (0x140C1CFE0 
   - **`>= 0` in place of `< 0`** with the arms swapped turned `cmovns` into the original's `cmovs` in a binary search (0x1407D9060).
   - **The byte of an empty lambda** is copied: give the empty capture a `char` member (0x14064BD60).
   - contrib/automut.py is worth running on your own near miss, with every rewrite set and a long limit: it finished 11 of about 60 that were a few bytes off.
+
+## The original keeps a temporary in its own frame, or pushes registers, where ours uses the home slots (2r-cl12, 2026-12-22)
+
+- **An inlined helper with a small byte buffer that the compiler drops again.** Signs: the frame is 0x10 larger than ours and a temporary
+  sits at `[rsp+20h]` although the homes of rcx/rdx are free; or the prologue is `mov [rsp+20h],rbx; push rbp; push rsi; ...` where ours
+  saves rbx, rbp and rsi in their homes; or everything is equal but one register or two; and there is no stack cookie. MSVC decides about
+  the cookie late: a function that inlined code with a `char[]` is laid out as if it needed one (parameters keep their home slots, locals go
+  into the frame), and then the buffer and the cookie go away. Real code gets there through byte storage (an optional, a string or a
+  callable with an inline `char aStorage[]`). If you cannot name that code, this stands in for it (label it non-original), called first in the
+  function or inside another inlined helper:
+
+  ```cpp
+  __forceinline void DroppedBuffer_X(int n) { char aBuffer[16]; aBuffer[n & 15] = 0; }   // call as DroppedBuffer_X(3)
+  ```
+
+  It has to be an inlined function and the index has to be computed: `aBuffer[0] = 0` in a helper that does nothing else, and a buffer
+  declared in the function itself, both do nothing or add code. Put into the best source of 860 released functions, unchanged otherwise, it
+  made 0x1407EE5D0, 0x140333420, 0x141357030, 0x141113170, 0x1410322D0 and 0x1406B06F0 EQUAL and brought about 40 others closer
+  (0x141126070 was solved with it too). **Try it before you park anything for frame, home slots or register choice.** `contrib/dropped_buffer.py`
+  does the test for a list of functions.
+- **A temporary stored and read back, `mov [rsp+30h],rbp; mov rax,rbp; mov [rsi],rax`** (0x14107B2D0): an 8-byte struct of two 32-bit (or
+  four 16-bit) members, each set to 0 in the constructor, then assigned whole. A single pointer or `memset` folds to a direct store.
+- **`push_back` of an element that may live in the array itself** (0x141127340, 0x14110C090, 0x1400B0BF0): two constructions, not a chosen
+  pointer: `if (nIndex < nCount) new (p) T(pData[nIndex]); else new (p) T(tValue);` with a `__forceinline` copy constructor, and
+  `Reserve(nCapacity + 1)`, not `nCount + 1`. The compiler joins the two arms again and gets the original's registers.
+- **A long function whose "not found" log comes before the body** (0x14110B350): the body returns early (`if (!pMessage->HasMember())
+  return;`). With nested ifs the log goes to the end, as in 0x14110B740. The place of the log tells which form the original has.
+- **A stored function built from a closure** (0x14111BD10): the constructor takes the closure by value, so the closure lies first and the
+  function last in the frame. `~Function` is `if (p) { p->Destroy(0); sub_000000014005F1C0(this); }` with `alignas(8) char aStorage[0x28]`;
+  pass it on as `Function&&`. Placement new must come from `<new>`: a hand-written one adds a null check.
