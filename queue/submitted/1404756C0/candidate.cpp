@@ -5,6 +5,7 @@ struct D2UnitStrc{int type;char p4[0x38-4];Path*path;char p40[0x12C-0x40];unsign
 void Validate(D2GameStrc*,D2UnitStrc*); // 0x140378760
 // iblis: differs full positively identified SUnit.cpp718/754 validation call has both game and unit; weak one-formal matched caller declaration discarded the second physical slot.
 void Drain(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,unsigned char); // 0x14039B150
+// iblis: differs the same object under the type this unit uses
 void FreeCombat(D2GameStrc*,D2UnitStrc*,D2UnitStrc*); // 0x140398F00
 int StartSkill(D2GameStrc*,D2UnitStrc*,int,int,int); // 0x1403B1AA0
 inline D2UnitStrc* Target(D2GameStrc*g,D2UnitStrc*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->type!=5);auto p=u->path;if(!p)return nullptr;auto target=p->target;return target!=u?target:nullptr;}
