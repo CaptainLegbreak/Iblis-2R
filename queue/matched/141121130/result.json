@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141121130",
+ "target": "Owner_141121130::sub_0000000141121130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, String_141121130::String_141121130, HasBits_141121130::HasBits_141121130, Message_141121130::Message_141121130, Message_141121130::~Message_141121130, Head_141121130::Head_141121130, Head_141121130::Head_141121130, Callable_141121130::Callable_141121130, Callable_141121130::Callable_141121130, Callable_141121130::~Callable_141121130, FunctionImpl_141121130::FunctionImpl_141121130, ?0UFunctionImpl_141121130"
+ ],
+ "functions_verified": [
+  "0x0000000141121130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3d63f31bdb83299fcb7a37794fcf269e0c83f230fe38153e831cb4f3fe00df00",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:03:43",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52"
+}

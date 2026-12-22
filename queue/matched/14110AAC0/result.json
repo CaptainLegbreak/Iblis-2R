@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110AAC0",
+ "target": "sub_000000014110AAC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_69a6c67ba786473160b7e46b0aefadef>::operator(), <lambda_69a6c67ba786473160b7e46b0aefadef>::<lambda_69a6c67ba786473160b7e46b0aefadef>"
+ ],
+ "functions_verified": [
+  "0x000000014110AAC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "92aab0a33bd0212d85483f45ad3118fbcd7cb01ac6c6c8d8989d2ab41b77d3eb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:38:33",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 07:52:55",
+   "released": "2026-12-14 08:02:18",
+   "reason": "store scheduling: flag store vs capacity load order",
+   "compiles": 6,
+   "distance": 8,
+   "last_problem": "sub_000000014110AAC0: 8 byte(s) differ, first at +0x36: ours 48 83 7f 40 00 c6 47 60 / original c6 47 60 00 48 83 7f 40",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52"
+}

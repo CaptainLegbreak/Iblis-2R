@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014111EDB0",
+ "target": "Owner_14111EDB0::sub_000000014111EDB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14008F8C0, Function_14008F8C0::Get, Function_14008F8C0::Function_14008F8C0, Function_14008F8C0::~Function_14008F8C0, String_140035890::String_140035890, String_140035890::~String_140035890, Message_0000000141175800::Message_0000000141175800, Message_00000001411765B0::Message_00000001411765B0, RepeatedPtrField_14110CA40::RepeatedPtrField_14110CA40, RepeatedPtrField_14110CA40::CopyFrom, Arguments_14111EDB0::Arguments_14111EDB0, Bound_14111EDB0::Bound_14111EDB0, Bound_14111EDB0::~Bound_14111EDB0, ?0UFunctionImpl_14111EDB0"
+ ],
+ "functions_verified": [
+  "0x000000014111EDB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "11b715de2c3ec4ee6f4c0e5afe36fef1fd0607830c7682bf3d9d18516a8fa84c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:16:05",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52"
+}

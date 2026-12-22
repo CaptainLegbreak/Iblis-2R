@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141104340",
+ "target": "Owner_141104340::sub_0000000141104340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Slot_141104340::Get, BoundArgs_141104340::BoundArgs_141104340, Bound_141104340::Bound_141104340, Bound_141104340::Bound_141104340, Impl_141104340::Impl_141104340, Function_141104340::Function_141104340, Function_141104340::Function_141104340, Function_141104340::~Function_141104340, Function_141104340::Get, Function_141104340::Reset, ScopedConnection_141104340::ScopedConnection_141104340, ScopedConnection_141104340::~ScopedConnection_141104340"
+ ],
+ "functions_verified": [
+  "0x0000000141104340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3d9d5fb3f0cbe4d5426411e88d175aa2c868fb8e3e0d972ea45e57ec4c7ddc29",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:16:35",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52"
+}

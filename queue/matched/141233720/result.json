@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141233720",
+ "target": "sub_0000000141233720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_141233720::String_141233720, String_141233720::~String_141233720, String_141233720::Compare, RpcResult_141233720::RpcResult_141233720, RpcResult_141233720::~RpcResult_141233720, Payload_1413832F0::Get, Payload_1413832F0::operator(), ResponseHandler_141233720::ResponseHandler_141233720, ResponseHandler_141233720::operator new, RepeatedField_141233720::RepeatedField_141233720, Message_14126D680::Message_14126D680, Message_14126D680::SetToken"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141233720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cc60447f8168dd9a2018f24b266f0c10b0fe0955b9a03eeccff52a201aee4c96",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:26:06",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52"
+}

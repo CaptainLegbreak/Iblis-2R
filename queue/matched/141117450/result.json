@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141117450",
+ "target": "Owner_141117450::sub_0000000141117450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::UnknownFieldSet::UnknownFieldSet, Array_140724520::Array_140724520, Array_140724520::~Array_140724520, FriendMessage_141117450::FriendMessage_141117450, FriendMessage_141117450::~FriendMessage_141117450, FriendMessage_141117450::SharedCtor, Lambda_141117450::Lambda_141117450, Lambda_141117450::~Lambda_141117450, Lambda_141117450::Lambda_141117450, FunctionImplBase::FunctionImplBase, FunctionImpl_141117450::FunctionImpl_141117450, Callback::Callback, Callback::Callback, Callback::~Callback, Array_134D420::PushBack, Owner_141117450::Post"
+ ],
+ "functions_verified": [
+  "0x0000000141117450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cca60e75c64113e84d0c25c0f9391f46ca6af9367740d3e773aced4bdb7e67a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:52:31",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52"
+}

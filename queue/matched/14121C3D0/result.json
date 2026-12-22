@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014121C3D0",
+ "target": "Handler_14121C3D0::sub_000000014121C3D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::~String_140035890, Error_14121C3D0::Error_14121C3D0, Error_14121C3D0::Error_14121C3D0, Error_14121C3D0::~Error_14121C3D0, Metadata_14121C3D0::Metadata_14121C3D0, Metadata_14121C3D0::~Metadata_14121C3D0, Repeated_14121C3D0::Repeated_14121C3D0, Repeated_14121C3D0::~Repeated_14121C3D0, Response_14121C3D0::Response_14121C3D0, Response_14121C3D0::~Response_14121C3D0, Header_14121C3D0::HasDetail, XUError_14121C3D0::?$Function_14121C3D0::Get, XUError_14121C3D0::?$Function_14121C3D0::operator(), _NPEAXUResponse_14121C3D0::?$Function_14121C3D0::Get, _NPEAXUResponse_14121C3D0::?$Function_14121C3D0::operator()"
+ ],
+ "functions_verified": [
+  "0x000000014121C3D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f0a01507180f308b5aaa45c254c69f5a33d84e2cb1377af045e3d1f69e22f68f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:17:09",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52"
+}

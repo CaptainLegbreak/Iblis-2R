@@ -1,0 +1,72 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141294CC0",
+ "target": "sub_0000000141294CC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadVarint32, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::ConsumedEntireMessage, google::protobuf::io::CodedInputStream::PopLimit, google::protobuf::io::CodedInputStream::IncrementRecursionDepth, google::protobuf::io::CodedInputStream::DecrementRecursionDepth, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::RecomputeBufferLimits, google::protobuf::io::CodedInputStream::ReadVarint32Fallback, google::protobuf::io::CodedInputStream::ReadVarint32Slow, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, min, Message_141294CC0::mutable_field1, Message_141294CC0::MergePartialFromCodedStream, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x0000000140A6AFF0",
+  "0x0000000141294CC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x158",
+   "callee": "0x0000000141191DE0",
+   "name": "",
+   "argument": 1,
+   "removed": "lea ecx, [rdx - 0xf]",
+   "bytes": "8d4af1"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1ad19c65c44ef601ae371ee0ecf56f214e231624ed3480e2fc93f19875258daa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:55:57",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:53:55Z",
+   "released": "2026-12-22 02:54:09Z",
+   "reason": "generator draft only: sub_0000000141294CC0: ours is 553 bytes, the original is 568",
+   "compiles": 2,
+   "distance": 1015,
+   "last_problem": "Message_141294CC0::MergePartialFromCodedStream: ours is 302 bytes, the original is 568",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:21:22Z",
+   "released": "2026-12-22 03:21:37Z",
+   "reason": "protoc-form draft: sub_0000000141294CC0: ours is 569 bytes, the original is 568",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_0000000141294CC0: ours is 445 bytes, the original is 568",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:03:08Z",
+   "released": "2026-12-22 04:03:30Z",
+   "reason": "protoc-form draft: sub_0000000141294CC0: ours is 569 bytes, the original is 568",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_0000000141294CC0: ours is 445 bytes, the original is 568"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52"
+}

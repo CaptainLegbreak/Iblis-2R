@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412CB390",
+ "target": "sub_00000001412CB390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): call_14005F220, String_1412CB390::String_1412CB390, String_1412CB390::~String_1412CB390"
+ ],
+ "functions_verified": [
+  "0x000000014005F220",
+  "0x00000001412CB390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b1990fce8b8588e44237105452c502a64f1edcf86ff8259b12c2cfa636494892",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:36:53",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-k7q9",
+   "contributor": "claude",
+   "claimed": "2026-12-16 10:38:15",
+   "released": "2026-12-16 11:02:45",
+   "reason": "14 bytes at +0x28: argument load order of the 0x14005F220 call (orig loads tFind.nSize, xor r9d, then pData into rdi; ours pData first). Original frees the pData it loaded before the call (LTCG knows the string is unchanged); best.cpp reproduces that with a hand-written free plus flag store (non-original). Tried noalias, in-unit static callee bodies, const string, statement/arg orders, C++17. See NOTES.md",
+   "compiles": 24,
+   "distance": 14,
+   "last_problem": "sub_00000001412CB390: ours is 148 bytes, the original is 146",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52"
+}
