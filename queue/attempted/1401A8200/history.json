@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:33:03Z",
+  "released": "2026-12-22 11:41:49Z",
+  "reason": "block layout of the inlined skill lookup's exits (original jmp over a redundant test); 9 shapes tried, see NOTES.md",
+  "compiles": 17,
+  "distance": 1005,
+  "last_problem": "sub_00000001401A8200: ours is 266 bytes, the original is 260",
+  "best": true
+ }
+]
