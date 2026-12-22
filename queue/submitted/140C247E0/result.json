@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C247E0",
+ "target": "Loader_140C247E0::sub_0000000140C247E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Value_140C247E0::operator new, Value_140C247E0::Value_140C247E0, RefCount_140C247E0::Release, Owner_140C247E0::Owner_140C247E0, Owner_140C247E0::operator new, Pointer_140C247E0::Pointer_140C247E0, Pointer_140C247E0::~Pointer_140C247E0, Pointer_140C247E0::Swap, Pointer_140C247E0::Reset"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140C247E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "62443376a29c27c899f09b36727961ecc2897589a66cb701920833eeddb13ed3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:08:41",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-m19c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:43:32Z",
+   "released": "2026-12-22 10:53:58Z",
+   "reason": "2 bytes: the value at +0x40 is loaded into rax in the image, rcx in ours, right after the vtable store; everything else equal; see NOTES.md for what has no effect",
+   "compiles": 6,
+   "distance": 2,
+   "last_problem": "Loader_140C247E0::sub_0000000140C247E0: 2 byte(s) differ, first at +0x7a: ours 4e 40 48 89 4b 40 eb 02 / original 46 40 48 89 43 40 eb 02",
+   "best": true
+  }
+ ]
+}
