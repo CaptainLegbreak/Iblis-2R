@@ -1643,3 +1643,6 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
   the callee-saved registers are then shifted by one against ours. No source found yet.
 - Before writing anything by hand, run `contrib/families/near/near.py` and `sim.py`: a solved function that differs by one offset is
   the cheapest start there is.
+- **Protobuf parsers** (`MergePartialFromCodedStream`, 300 to 3,000 bytes): `contrib/pblite/pbparse.py`. A field pointer that is null gets
+  `Allocate(size, 16)` and the message's constructor inline; a second inlined sub-message stops our inliner at ReadVarint32's fallback, which
+  needs forcing; a declared packed field tests its packed tag first, and its unpacked reader still gets the packed tag (0x1411B0FE0).
