@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C26860",
+ "target": "GenericValue_140C26860::Accept",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): rapidjson::StringBuffer::Reserve, rapidjson::StringBuffer::PutUnsafe, rapidjson::StringBuffer::Put, rapidjson::StringBuffer::Push, rapidjson::StringBuffer::Pop, Reserve, PushUnsafe, Push, Pop, rapidjson::PutReserve, rapidjson::PutUnsafe, internal_140C26860::u32toa, internal_140C26860::u64toa, internal_140C26860::i32toa, internal_140C26860::i64toa, Writer_140C26860::WriteNull, Writer_140C26860::WriteInt, Writer_140C26860::WriteUint, Writer_140C26860::WriteInt64, Writer_140C26860::WriteUint64, Writer_140C26860::WriteStartObject, Writer_140C26860::WriteEndObject, Writer_140C26860::WriteStartArray, Writer_140C26860::WriteEndArray, Writer_140C26860::Null, Writer_140C26860::Bool, Writer_140C26860::Int, Writer_140C26860::Uint, Writer_140C26860::Int64, Writer_140C26860::Uint64, Writer_140C26860::Double, Writer_140C26860::String, Writer_140C26860::Key, Writer_140C26860::StartObject, Writer_140C26860::EndObject, Writer_140C26860::StartArray, Writer_140C26860::EndArray, Push, Pop, ConstMemberIterator_140C26860::ConstMemberIterator_140C26860, ConstMemberIterator_140C26860::operator++, ConstMemberIterator_140C26860::operator!=, ConstMemberIterator_140C26860::operator->, GenericValue_140C26860::ShortString::GetLength, GenericValue_140C26860::GetType, GenericValue_140C26860::IsDouble, GenericValue_140C26860::IsInt, GenericValue_140C26860::IsUint, GenericValue_140C26860::IsInt64, GenericValue_140C26860::GetString, GenericValue_140C26860::GetStringLength, GenericValue_140C26860::GetMembersPointer, GenericValue_140C26860::GetElementsPointer, GenericValue_140C26860::MemberBegin, GenericValue_140C26860::MemberEnd, GenericValue_140C26860::Begin, GenericValue_140C26860::End, Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140C26860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5f5a5a4642bdc7f6263942487737358d5b0c6379945b70fb10d7ca09e8cd8c5a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:09:19",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 3,
+ "history": []
+}
