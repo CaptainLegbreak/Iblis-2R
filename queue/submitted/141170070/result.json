@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141170070",
+ "target": "sub_0000000141170070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release_141170070, <lambda_51d3d8d753cf097cc52e9a7e7d290eb2>::operator(), <lambda_51d3d8d753cf097cc52e9a7e7d290eb2>::<lambda_51d3d8d753cf097cc52e9a7e7d290eb2>"
+ ],
+ "functions_verified": [
+  "0x0000000141170070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "214e9b3fec1315659879913c54672465597c4edae7f96e1c4988d9b74b04bdeb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:38:53",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 00:42:58Z",
+   "released": "2026-12-22 00:50:37Z",
+   "reason": "11 bytes: after the call the original reloads the count block into rcx, ours rdx; probably needs 0x14116B0D0 verified for the r8-r11 technique. NOTES.md",
+   "compiles": 5,
+   "distance": 11,
+   "last_problem": "sub_0000000141170070: 11 byte(s) differ, first at +0x38: ours 54 24 28 8b f0 48 85 d2 / original 4c 24 28 8b f0 48 85 c9",
+   "best": true
+  }
+ ]
+}

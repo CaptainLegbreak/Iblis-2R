@@ -40,14 +40,18 @@ inline void Release_141170070(SharedPtr_00000001411702B0& tShared)
 // 0x0000000141170070
 int sub_0000000141170070(void* pUnused1, void* pUnused2, void* pArgument, unsigned short nValue)
 {
-    SharedPtr_00000001411702B0 tShared;
-    sub_0000000141162AA0(&tShared);
-    if (tShared.pObject)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    return [&]() -> int
     {
-        int nResult = sub_000000014116B0D0((Object_14116B0D0*)tShared.pObject, pArgument, nValue);
+        SharedPtr_00000001411702B0 tShared;
+        sub_0000000141162AA0(&tShared);
+        if (tShared.pObject)
+        {
+            int nResult = sub_000000014116B0D0((Object_14116B0D0*)tShared.pObject, pArgument, nValue);
+            Release_141170070(tShared);
+            return nResult;
+        }
         Release_141170070(tShared);
-        return nResult;
-    }
-    Release_141170070(tShared);
-    return 0x3F4;
+        return 0x3F4;
+    }();
 }

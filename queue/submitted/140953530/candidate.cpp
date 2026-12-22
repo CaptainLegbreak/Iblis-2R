@@ -54,10 +54,14 @@ struct Owner_0000000140953530
 // 0x0000000140953530
 void sub_0000000140953530(Owner_0000000140953530* pThis, bool bValue)
 {
-    pThis->bValue = bValue;
-    if (pThis->pObject.p)
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [&]() -> void
     {
-        RefPtr_0000000140953530 pObject(pThis->pObject);
-        sub_0000000140F05150(pObject.p, pThis->bValue);
-    }
+        pThis->bValue = bValue;
+        if (pThis->pObject.p)
+        {
+            RefPtr_0000000140953530 pObject(pThis->pObject);
+            sub_0000000140F05150(pObject.p, pThis->bValue);
+        }
+    }();
 }

@@ -25,10 +25,14 @@ struct Vector_1408B7A50
 // 0x00000001408B7A50
 void sub_00000001408B7A50(Vector_1408B7A50* pThis, Element_1408B7A50* pBuffer, unsigned long long nSize, unsigned long long nCapacity)
 {
-    Element_1408B7A50* pOld = pThis->pFirst;
-    if (pOld)
-        sub_00000001406DC3E0()->Free(pOld);
-    pThis->pFirst = pBuffer;
-    pThis->pLast = pBuffer + nSize;
-    pThis->pEnd = pBuffer + nCapacity;
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [&]() -> void
+    {
+        Element_1408B7A50* pOld = pThis->pFirst;
+        if (pOld)
+            sub_00000001406DC3E0()->Free(pOld);
+        pThis->pFirst = pBuffer;
+        pThis->pLast = pBuffer + nSize;
+        pThis->pEnd = pBuffer + nCapacity;
+    }();
 }

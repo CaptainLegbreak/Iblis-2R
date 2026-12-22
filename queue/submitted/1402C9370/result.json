@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C9370",
+ "target": "sub_00000001402C9370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_00000001402C9370_AllClear, <lambda_1860745068822340dd38e398295d9a3a>::operator(), <lambda_1860745068822340dd38e398295d9a3a>::<lambda_1860745068822340dd38e398295d9a3a>"
+ ],
+ "functions_verified": [
+  "0x00000001402C9370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c57bb702baa9be32b6c8571b08abb36b29bb99af0cf7018822801ef05fc9f5c1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:38:53",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 11:23:07",
+   "released": "2026-12-13 11:27:15",
+   "reason": "101/104: loop counter register r8 vs r9 only",
+   "compiles": 5,
+   "distance": 3,
+   "last_problem": "sub_00000001402C9370: 3 byte(s) differ, first at +0x2a: ours c9 48 8d 43 28 90 66 83 / original c0 48 8d 43 28 90 66 83",
+   "best": true
+  }
+ ]
+}

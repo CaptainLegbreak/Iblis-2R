@@ -28,10 +28,14 @@ inline bool sub_00000001402C9370_AllClear(Counter_1402C9370* pCounter, unsigned 
 // 0x00000001402C9370
 void sub_00000001402C9370(unsigned char nOwner, Counter_1402C9370* pCounter, unsigned char nIndex)
 {
-    sub_00000001402C9230(nOwner, pCounter, nIndex + 1);
-    if (pCounter->nLevel >= nIndex && sub_00000001402C9370_AllClear(pCounter, nIndex))
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [&]() -> void
     {
-        g_000000014163D740[nIndex](nOwner, pCounter);
-    }
-    ++pCounter->aCounts[nIndex];
+        sub_00000001402C9230(nOwner, pCounter, nIndex + 1);
+        if (pCounter->nLevel >= nIndex && sub_00000001402C9370_AllClear(pCounter, nIndex))
+        {
+            g_000000014163D740[nIndex](nOwner, pCounter);
+        }
+        ++pCounter->aCounts[nIndex];
+    }();
 }

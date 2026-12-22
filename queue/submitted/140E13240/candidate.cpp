@@ -19,8 +19,12 @@ struct Surface_140E13240
 // 0x0000000140E13240
 void Surface_140E13240::CopyRows(int nFirstRow, int nRows, int nUnused, unsigned int* pDestination)
 {
-    Image_140E13240* pImg = pImage;
-    int nWidth = pImg->nWidth;
-    if (pDestination)
-        memcpy(pDestination, &pImg->pPixels[nWidth * nFirstRow], nWidth * nRows * 4);
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [&]() -> void
+    {
+        Image_140E13240* pImg = pImage;
+        int nWidth = pImg->nWidth;
+        if (pDestination)
+            memcpy(pDestination, &pImg->pPixels[nWidth * nFirstRow], nWidth * nRows * 4);
+    }();
 }

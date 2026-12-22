@@ -17,11 +17,8 @@ extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 // non-original compiler entry boundary retains the observed preservation of this before its first actual polling load; no machine operation or extra read is introduced.
 // 0x000000014090CAC0
-Mapping_90CAC0*sub_000000014090CAC0(Self_90CAC0*self){_ReadWriteBarrier();if(self->state.load(std::memory_order_acquire)<=1){do{Sleep(0);}while(self->state.load(std::memory_order_acquire)<=1);}auto table=sub_000000014085BA30()->table;auto entry=sub_0000000140901F80(table,self->key);auto end=Relative_90CAC0<sub_0000000140901F80_Entry>(table->nOffset)+table->nCount;if(entry==end)return nullptr;unsigned layer=self->layer;int ordinal=0;unsigned flags=entry->mask;for(int bit=0;bit<8u;++bit){if(flags&Mask_90CAC0(bit+1)){if(bit==layer){return &MappingAt_90CAC0(entry->offset24,ordinal);}++ordinal;}}return nullptr;}
-
-
-
-
-
-
-
+Mapping_90CAC0*sub_000000014090CAC0(Self_90CAC0*self){
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    return [&]() -> Mapping_90CAC0*
+    {_ReadWriteBarrier();if(self->state.load(std::memory_order_acquire)<=1){do{Sleep(0);}while(self->state.load(std::memory_order_acquire)<=1);}auto table=sub_000000014085BA30()->table;auto entry=sub_0000000140901F80(table,self->key);auto end=Relative_90CAC0<sub_0000000140901F80_Entry>(table->nOffset)+table->nCount;if(entry==end)return nullptr;unsigned layer=self->layer;int ordinal=0;unsigned flags=entry->mask;for(int bit=0;bit<8u;++bit){if(flags&Mask_90CAC0(bit+1)){if(bit==layer){return &MappingAt_90CAC0(entry->offset24,ordinal);}++ordinal;}}return nullptr;    }();
+}
