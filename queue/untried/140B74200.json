@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 12:47:04Z",
+  "reason": "blocked: 0x140B69270 called without rdx/r9, no ltcg_dropped_args entry"
+ }
+]
