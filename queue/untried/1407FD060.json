@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 18:42:20Z",
+  "reason": "Sorted small-vector (inline storage of 4 at +0xF aligned to 8, heap ptr at +8 when the header's top bit is set) of 16-byte {ref, key} entries: binary/linear scan for key edx; when found and the new value (an intrusive string ref, +0x10 sign picks inline +0x20 or heap +0x18, empty string skipped) is "
+ }
+]
