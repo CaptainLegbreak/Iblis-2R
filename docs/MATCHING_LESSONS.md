@@ -2796,3 +2796,8 @@ Others from the same day:
   (0x140B36E40).
 - **A null test kept on a pointer that was already read through** (`mov rax,[rbx] ... test rbx,rbx`): read through an expression on the parameter,
   `*(pThis - 0x18)`, not through the variable that is tested (0x140326A50).
+- 2026-12-22 (chat 2r-9ydx), for build/ltcg_dropped_args.json: 0x0000000140B722B0, argument 1 (rdx): its four call sites (0x140B72620, 0x140B72C20, 0x140B72EC0, 0x140B73050) set rcx, r8 and r9 and never rdx; the callee (submitted, equal) never reads rdx. work/140B72C20/candidate.cpp is equal with it.
+- 2026-12-22 (chat 2r-9ydx), for build/ltcg_dropped_args.json: 0x00000001414E3740, argument 0 (rcx): the call in 0x1414E3200 leaves the hash bucket in rdx only and never sets rcx; the callee overwrites rcx before it reads it.
+- **Zero byte taken from another register, or from the error's own register, after an inlined "Success" copy** (0x140B5A2F0, 0x140B6D7B0): the error code is a one-member struct (`struct SystemError { int nCode; }`), returned, tested and passed by reference. With a plain int the copy uses ecx and the zero comes from eax.
+- **Two locals that share a stack slot** (0x140B72C20): put each in an inline helper or block of its own. A block around the first alone isn't enough, because the second then lives in the enclosing scope. The callees that take the first one's address must be in the unit as `static __declspec(noinline)`.
+- **A caught exception's code in a slot far from the result's** (0x140B51900): write the filter in place, `__except (nException = _exception_code(), 1)`, not through an inline function that takes the address.
