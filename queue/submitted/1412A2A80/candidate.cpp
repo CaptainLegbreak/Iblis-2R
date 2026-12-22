@@ -6,20 +6,18 @@
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
 #include "google/protobuf/repeated_field.h"
+// the varint and limit functions of coded_stream.cc are inlined at every sub-message here
+#define inline __forceinline
 #include "google/protobuf/io/coded_stream_ltcg.h"
+#undef inline
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 #include <assert.h>
 
 bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-bool sub_0000000141184660(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141184660
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-struct Msg_141184660
+struct Object_1411843D0
 {
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-    {
-        return sub_0000000141184660(this, input);
-    }
+    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x0000000141184660
 };
 void* sub_000000014129F930(void* pMessage);   // 0x000000014129F930
 // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
@@ -42,7 +40,7 @@ struct Message_1412A2A80
     ::google::protobuf::UnknownFieldSet _unknown_fields_;   // 0x08
     ::google::protobuf::uint32 _has_bits_[1];   // 0x10
     int _cached_size_;
-    Msg_141184660* field4_;   // 0x18
+    Object_1411843D0* field4_;   // 0x18
     ::google::protobuf::uint32 field3_;   // 0x20
     bool field5_;   // 0x24
     bool field6_;   // 0x25
@@ -53,7 +51,7 @@ struct Message_1412A2A80
     ::google::protobuf::uint32 field10_;   // 0x38
 
     inline void set_has_field3() { _has_bits_[0] |= 0x00000001u; }
-    inline Msg_141184660* mutable_field4() { return static_cast<Msg_141184660*>(sub_000000014129F930(this)); }
+    inline Object_1411843D0* mutable_field4() { return static_cast<Object_1411843D0*>(sub_000000014129F930(this)); }
     inline void set_has_field5() { _has_bits_[0] |= 0x00000004u; }
     inline void set_has_field6() { _has_bits_[0] |= 0x00000008u; }
     inline void set_has_field7() { _has_bits_[0] |= 0x00000010u; }
