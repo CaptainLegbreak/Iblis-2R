@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014058E5E0",
+ "target": "Registry_14058E5E0::Assure",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_14058E5E0::ZeroV, Vector_14058E5E0::Zero, SparseSet_14058E5E0::SparseSet_14058E5E0, Pool_14058E5E0::Pool_14058E5E0, Allocate_14058E5E0, StorageVtable_14058E5E0::StorageVtable_14058E5E0, PolyStorage_14058E5E0::GetVtable, PolyStorage_14058E5E0::PolyStorage_14058E5E0, PolyStorage_14058E5E0::~PolyStorage_14058E5E0, PolyStorage_14058E5E0::operator=, PoolData_14058E5E0::Reset, PoolVector_14058E5E0::size"
+ ],
+ "functions_verified": [
+  "0x000000014058E5E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x148",
+  "moved the static guard's initialiser inline at +0x16e (61 bytes)",
+  "the instructions around the TLS read put in the image's order (3 instructions at +0x143): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "49da774c398bd838204d7156894fff566a4717ddd07f913824a3c750935ce46d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 16:10:26",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": []
+}
