@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 09:58:05Z",
+  "reason": "Not attempted: hand-scheduled SSE quaternion/transform composition loop (stride 0xA4/0x30), no calls."
+ }
+]
