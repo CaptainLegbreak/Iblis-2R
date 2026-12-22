@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014023B470",
+ "target": "sub_000000014023B470",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_14023B470::Get, Function_14023B470::~Function_14023B470"
+ ],
+ "functions_verified": [
+  "0x000000014023B470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e6b67fce8bbab2b7af4fbb46c1c40204422620120f1d434bc29f52f8b757e19c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:15:12",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 6,
+ "history": []
+}
