@@ -19,5 +19,15 @@
   "compiles": 2,
   "distance": 1,
   "last_problem": "Message_1412B4BE0::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x1d9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 71 6c 7b ff ff c5"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:32:03Z",
+  "released": "2026-12-22 04:33:07Z",
+  "reason": "1 byte: SIB order in the last packed loop only ([rax+rbx] in the original, [rbx+rax] ours; the three earlier loops match). Tried field_70_.Get(i), data()[i], *(data()+i), i[data()]: no change",
+  "compiles": 9,
+  "distance": 1,
+  "last_problem": "Message_1412B4BE0::SerializeWithCachedSizes: 1 byte(s) differ, first at +0x1d9: ours 03 e8 00 00 00 00 ff c5 / original 18 e8 71 6c 7b ff ff c5"
  }
 ]
