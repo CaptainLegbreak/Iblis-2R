@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-22 08:07:24Z",
+  "reason": "Needs IPRA on open callees: r11 (this) and rdx (this+0x48) stay live across the calls to 0x141033920 and 0x141033940, which only works when both are compiled in the same unit with known register use. Match those two first (small float helpers writing to [rsp+0x40]), then this one can be built with t"
+ }
+]
