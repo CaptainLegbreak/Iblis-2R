@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:28:23Z",
+  "released": "2026-12-22 05:34:26Z",
+  "reason": "near miss, 12 bytes: protobuf MessageSizeNoVirtual with ByteSize inlined. work/141424510/candidate.cpp is same size; VarintSize32 must be split (1 inline, 2..5 in a nested fallback) to merge the tails. Left: original keeps has-bits in edx and tests dl,al (setne al) - our best forms give eax/dl swapped; and the original saves rbp/rsi/r14 at rsp+0x48/0x50/0x58 (skips the rcx home), ours at 0x40/0x48/0x50. A dummy 2nd param did not move the slots.",
+  "compiles": 18,
+  "distance": 12,
+  "last_problem": "sub_0000000141424510: 12 byte(s) differ, first at +0xa: ours 41 30 48 89 6c 24 40 33 / original 51 30 48 89 6c 24 48 33",
+  "best": true
+ }
+]
