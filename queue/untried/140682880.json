@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 00:37:55Z",
+  "reason": "the helper is inlined here; the gap is alias knowledge about a global, not a register kept across a call"
+ }
+]
