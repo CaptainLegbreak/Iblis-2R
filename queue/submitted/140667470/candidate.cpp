@@ -3,10 +3,15 @@
 // copy is attached and registered.
 struct Context_140667470;
 struct Node_140667470;
+struct Factory_140667470;
+struct FactoryVtbl_140667470
+{
+    void* pfnSlot00;                        // 0x00
+    Node_140667470* (*pfnCreate)(Factory_140667470* pFactory, Node_140667470* pParent, Context_140667470* pContext);   // 0x08
+};
 struct Factory_140667470
 {
-    virtual void Slot00();
-    virtual Node_140667470* Create(Node_140667470* pParent, Context_140667470* pContext);   // 0x08
+    const FactoryVtbl_140667470* pVtbl;     // 0x00
 };
 struct Node_140667470
 {
@@ -33,9 +38,11 @@ void sub_0000000140667050(Context_140667470* pContext, Node_140667470* pClone); 
 Node_140667470* sub_0000000140667470(Context_140667470* pContext, Node_140667470* pSource, Node_140667470* pParent)
 {
     Factory_140667470* pFactory = pSource->GetFactory();
+    // non-original: the address of the slot is taken before the parent is chosen, as the image does
+    auto* ppfnCreate = &pFactory->pVtbl->pfnCreate;
     if (!pParent)
         pParent = pSource->pParent;
-    Node_140667470* pClone = pFactory->Create(pParent, pContext);
+    Node_140667470* pClone = (*ppfnCreate)(pFactory, pParent, pContext);
     sub_00000001406671F0(pClone, pSource, pFactory);
     for (unsigned int i = 0; i < pSource->nChildren; ++i)
         sub_0000000140667470(reinterpret_cast<Context_140667470*>(pClone), pSource->GetChild(i), nullptr);
