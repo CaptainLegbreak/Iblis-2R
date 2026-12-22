@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EBA9F0",
+ "target": "sub_0000000140EBA9F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Load, Select, Max"
+ ],
+ "functions_verified": [
+  "0x0000000140EBA9F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8d8854313b46c0f54cc31f7363191df3f77219d07ac1b40e5266a27ff49f9669",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:18:29",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": []
+}
