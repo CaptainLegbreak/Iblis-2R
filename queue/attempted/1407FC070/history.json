@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:57:31Z",
+  "released": "2026-12-22 12:06:17Z",
+  "reason": "register allocation only (the release's -1 hoisted into edi); structure matches, see NOTES.md",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "Node_1407FC070::Unlink: ours is 389 bytes, the original is 391",
+  "best": true
+ }
+]
