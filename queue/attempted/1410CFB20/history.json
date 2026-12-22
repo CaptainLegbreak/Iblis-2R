@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:19:09Z",
+  "released": "2026-12-22 08:22:46Z",
+  "reason": "Kernel dispatch: layout 1 -> width*3 and height/3 rows, else height-2 rows; params {src.data, src.pitch(+0xC), *extra (16 bytes), dest(5th arg), width} in a local; kernel from the 8-entry table g_16D29A0 (function pointers 1410CFC00..1410D2020) indexed [components==4][(data&0xF)==0 & pitch==0x10][no extra]; job {&params, kernel} -> 141055470(this, rows, &job). Logic and data match. Left: the original picks the table base with a branch on 'no extra' (lea 29A0 / lea 29A8) before the stores and indexes with cmove 0x20 + aligned*16; every form I tried (3D index, pair struct + ternary, column pointer) materialises the bool instead; also this=rdi/components=r10d vs ours rbx/edi.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "Pool_1410CFB20::sub_00000001410CFB20: ours is 217 bytes, the original is 218",
+  "best": true
+ }
+]
