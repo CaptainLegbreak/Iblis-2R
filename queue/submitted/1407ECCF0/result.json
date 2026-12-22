@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407ECCF0",
+ "target": "sub_00000001407ECCF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SmallArray_00000001407ECC80::Data, Element_1407ECCF0::~Element_1407ECCF0, ??_GElement_1407ECCF0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001407ECCF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rdi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "bc3f38b9a9448a73f6d004e421db19e364dde550f2a91744f60c36c4c0c6309a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:43:52",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-16 20:49:51",
+   "released": "2026-12-17 06:12:12",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:15:48Z",
+   "released": "2026-12-21 03:20:25Z",
+   "reason": "same shape and size (158 B), 30 bytes off: register colouring only. Data() value lands in rax with the aligned address in rdx (original swaps them), and rbx/rdi are saved in the 0x30/0x38 home slots instead of 0x38/0x40. Inline Shrink(pData,0,count) over 16-byte RefPtr elements, pointer+counter loop. 17 variants tried (member dtor, Data forms, loop forms, extra params).",
+   "compiles": 19,
+   "distance": 30,
+   "last_problem": "sub_00000001407ECCF0: 30 byte(s) differ, first at +0xb: ours 51 0f 48 8b f1 45 85 c0 / original 41 0f 48 8b f1 45 85 c0",
+   "best": true
+  }
+ ]
+}
