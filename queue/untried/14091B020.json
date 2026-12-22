@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 09:03:32Z",
+  "reason": "uninitialized copy of 0x80-byte elements holding a blz small vector of 8-byte items (inline capacity 4, allocator g_141D0CEA0); see 1405A2830 for the small-vector idiom. Not started for time."
+ }
+]
