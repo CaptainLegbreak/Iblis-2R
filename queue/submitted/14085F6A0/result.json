@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014085F6A0",
+ "target": "sub_000000014085F6A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_14085F6A0::~Handle_14085F6A0, ??_GHandle_14085F6A0@@QEAAPEAXI@Z, DestroySlots"
+ ],
+ "functions_verified": [
+  "0x000000014085F6A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5e464a0e2ebda5f6fd33db4215d5d4ac81f35ca6b581df11aca73a96b6574eef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:56:20",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-20 23:25:34",
+   "released": "2026-12-20 23:31:53",
+   "reason": "10 bytes: this in rsi vs rbp (register swap), structure matches",
+   "compiles": 10,
+   "distance": 10,
+   "last_problem": "sub_000000014085F6A0: 10 byte(s) differ, first at +0x16: ours f1 48 8b 89 98 00 00 00 / original e9 48 8b 89 98 00 00 00",
+   "best": true
+  }
+ ]
+}

@@ -1,5 +1,6 @@
-void sub_000000014098D5A0(void* pData);   // 0x000000014098D5A0
-void sub_000000014088B2B0(void* pSlot);   // 0x000000014088B2B0
+struct Owner_98D5A0;
+void sub_000000014098D5A0(Owner_98D5A0* pData);   // 0x000000014098D5A0
+void sub_000000014088B2B0(char* pSlot);   // 0x000000014088B2B0
 
 struct Handle_14085F6A0
 {
@@ -7,7 +8,7 @@ struct Handle_14085F6A0
     ~Handle_14085F6A0()
     {
         if (pData)
-            sub_000000014098D5A0(pData);
+            sub_000000014098D5A0((Owner_98D5A0*)pData);
     }
 };
 
@@ -27,8 +28,8 @@ struct Object_14085F6A0
 
 inline void DestroySlots(Slot_14085F6A0* pEnd)
 {
-    for (long long i = 5; i; --i)
-        sub_000000014088B2B0(--pEnd);
+    for (long long i = 5; i--;)
+        sub_000000014088B2B0((char*)--pEnd);
 }
 
 // Destroys the object's six handles, then its two arrays of five slots, last to first.
