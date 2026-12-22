@@ -9,3 +9,14 @@ candidate.cpp has the whole logic; 970 bytes against 980, and everything differs
 - Each branch of the run helper takes its own Slice of the output (the original loads pointer and stride before the test, multiplies after it).
 - Re-reading `tIds.pIds[i]` instead of naming the id is a little closer. Left: the original keeps the sampler index in esi and spills
   the id pointer and the flags; ours keeps the id pointer in a register.
+
+## 2r-iyeu (claude), 2026-12-22 09:42:31Z
+
+Logic complete; the source compiles to nearly the right size, differences are register choice and scheduling.
+- Original frame 0x100, home saves for rbp/rbx/r13 as pushes (a GS buffer local): tScale {x,y,z,w} is a plain aggregate next to the cookie (rbp+7), then tDefault {x,y,z} (rbp-0x11). x is stored first (xmm3), then y (xmm2), z (xmm0); w is stored by xorps/movss, ours stores an integer zero unless the zero comes from a call or a static.
+- The 0.0f temporary behind the one-value views is one slot (rsp+0x30) shared by all arms. nCount is spilled at rsp+0x38, nFlags at rsp+0x3C.
+- Original keeps nIndex in esi and the last id in edi and spills the id iterator (rbp-0x39) and count; ours keeps iterator and count in registers and spills nIndex and the last id. This is the main gap.
+- Views: rbp-0x79/-0x69/-0x59/-0x49. A copied `const IdView` gives the original's movups/movq.
+- Output slice (pointer, stride, count) is computed before the null test; cursor slice only in the non-null arm.
+- Axis values are 0x140F087D0 inlined (abs of a table row through noinline 0x1400C7050).
+- Tried without gain: loop forms, id naming, nIndex type, nFlags forms, w as cast/static/array element.

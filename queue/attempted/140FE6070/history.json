@@ -9,5 +9,16 @@
   "distance": 1010,
   "last_problem": "sub_0000000140FE6070: ours is 953 bytes, the original is 980",
   "best": true
+ },
+ {
+  "chat": "2r-iyeu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:24:02Z",
+  "released": "2026-12-22 09:42:31Z",
+  "reason": "logic complete, register choice and spills differ (id iterator/count vs nIndex/last id)",
+  "compiles": 28,
+  "distance": 1002,
+  "last_problem": "sub_0000000140FE6070: ours is 957 bytes, the original is 980",
+  "best": true
  }
 ]

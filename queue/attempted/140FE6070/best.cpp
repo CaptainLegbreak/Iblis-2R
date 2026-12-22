@@ -10,8 +10,6 @@ struct Float3
 struct Float4
 {
     float x, y, z, w;
-
-    Float4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
 };
 
 template<typename T>
@@ -22,6 +20,7 @@ struct StridedView
     unsigned int nStride;           // 0x0C
 
     StridedView(T* p, unsigned int n, unsigned int s) : pData(p), nCount(n), nStride(s) {}
+    StridedView(const T& tValue, unsigned int n) : pData((T*)&tValue), nCount(n), nStride(0) {}
     StridedView Slice(unsigned int nStart, unsigned int n) const { return StridedView((T*)((char*)pData + nStart * nStride), n, nStride); }
 };
 
@@ -83,17 +82,21 @@ static __declspec(noinline) float sub_00000001400C7050(float f)
     return (float)fabs(f);
 }
 
+static float s_fZero = 0.0f; static float s_aZero[4]; static __declspec(noinline) float NoZero() { return 0.0f; }
+__forceinline Float4 Make4(float x, float y, float z, float w) { Float4 r; r.x = x; r.y = y; r.z = z; r.w = w; return r; }
+__forceinline Float4 Make4b(const Float3& v, const float& w) { Float4 r; r.x = v.x; r.y = v.y; r.z = v.z; r.w = w; return r; }
+__forceinline Float4 Make4c(Float3 v, float w) { Float4 r = { v.x, v.y, v.z, w }; return r; }
+__forceinline void Set4(Float4* p, const Float3* v, const float& w) { p->x = v->x; p->y = v->y; p->z = v->z; p->w = w; }
+__forceinline void GetAxis(Float3* p, const float* pTable, long long nRow) { p->x = sub_00000001400C7050(pTable[nRow]); p->y = sub_00000001400C7050(pTable[nRow + 1]); p->z = sub_00000001400C7050(pTable[nRow + 2]); }
+__forceinline Float3 GetAxisV(const float* pTable, long long nRow) { Float3 r = { sub_00000001400C7050(pTable[nRow]), sub_00000001400C7050(pTable[nRow + 1]), sub_00000001400C7050(pTable[nRow + 2]) }; return r; }
 __forceinline void SampleRun(const Shape_140FE6070* pShape, const StridedView<Float3>& tOut, const StridedView<const float>& tCursors, const Float4& tScale, const Float3& tDefault, unsigned int nStart, unsigned int nCount, int nFlags)
 {
+    const StridedView<Float3> tRun = tOut.Slice(nStart, nCount);
     if (pShape)
-    {
-        const float fZero = 0.0f;
-        pShape->Sample(tOut.Slice(nStart, nCount), StridedView<const Float4>(&tScale, nCount, 0), tCursors.Slice(nStart, nCount), StridedView<const float>(&fZero, nCount, 0), nFlags);
-    }
+        pShape->Sample(tRun, StridedView<const Float4>(tScale, nCount), tCursors.Slice(nStart, nCount), StridedView<const float>(0.0f, nCount), nFlags);
     else
-        sub_0000000140805AE0(tOut.Slice(nStart, nCount).pData, (void*)&tDefault, nCount);
+        sub_0000000140805AE0(tRun.pData, (void*)&tDefault, nCount);
 }
-
 // 0x0000000140FE6070
 void sub_0000000140FE6070(const StridedView<Float3>& tOut, Sampler_140FE6070* pSampler, const StridedView<const float>& tCursors, const Source_140FE6070* pSource)
 {
@@ -105,7 +108,7 @@ void sub_0000000140FE6070(const StridedView<Float3>& tOut, Sampler_140FE6070* pS
     const float fX = sub_00000001400C7050(pTable[nRow]);
     const float fY = sub_00000001400C7050(pTable[nRow + 1]);
     const float fZ = sub_00000001400C7050(pTable[nRow + 2]);
-    const Float4 tScale(fX, fY, fZ, 0.0f);
+    const Float4 tScale = Make4(fX, fY, fZ, (float)(fZ < -1.0f));
     const Float3 tDefault = { fX, fY, fZ };
     const int nFlags = pSampler->bFlag ? 2 : 0;
     const int nIndex = pSampler->nIndex;
