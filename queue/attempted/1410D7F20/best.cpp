@@ -21,7 +21,7 @@ namespace
 {
 // The verified callee, kept in this unit so the compiler knows which registers it leaves alone, as LTCG did.
 // 0x00000001410D7E60
-__declspec(noinline) void sub_00000001410D7E60(Tree_1410D7E60* pTree, Ranges_1410D7E60* pRanges, unsigned int nNode, int nDepth, float* pTotal)
+__declspec(noinline) void sub_00000001410D7E60(Tree_1410D7E60* pTree, Ranges_1410D7E60* pRanges, unsigned int nNode, int nDepth, float* __restrict pTotal)
 {
     unsigned int nIndex = nNode - 1 + (1 << nDepth);
     if (nIndex >= pTree->nCount)
