@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408E7E30",
+ "target": "sub_00000001408E7E30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_1408E7E30::~SharedPtr_1408E7E30, String_1408E7E30::~String_1408E7E30, Entry_1408E7E30::~Entry_1408E7E30, ??_GEntry_1408E7E30@@QEAAPEAXI@Z, Minimum_1408E7E30, Maximum_1408E7E30"
+ ],
+ "functions_verified": [
+  "0x00000001408E7E30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1a9",
+   "callee": "0x00000001408E80D0",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4e791c4b0027bd0e118c34f4d19a3eb6885bb49edb4bfe83ce844e839bf3e3a5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:13:48",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-qssz",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:57:45Z",
+   "released": "2026-12-22 18:58:13Z",
+   "reason": "Byte equal, but submitted: 0x00000001408E80D0 matches only with dropped arguments nobody has reviewed: argument 0 of 0x00000001408E82C0, argument 0 of 0x00000001408E8320. The equal source is in this folder; submit it once that is reviewed.",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): SharedPtr_1408E7E30::~SharedPtr_1408E7E30, String_1408E7E30::~String_1408E7E30, Entry_1408E7E30::~Entry_1408E7E30, ??_GEntry_1408E7E30@@QEAAPEAXI@Z, Minimum_1408E7E30, Maximum_1408E7E30",
+   "best": true
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:43:48Z",
+   "released": "2026-12-22 19:45:51Z",
+   "reason": "Equal only with a dropped argument nobody has reviewed: argument 0 of 0x1408E80D0. best.cpp is byte-equal.",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): SharedPtr_1408E7E30::~SharedPtr_1408E7E30, String_1408E7E30::~String_1408E7E30, Entry_1408E7E30::~Entry_1408E7E30, ??_GEntry_1408E7E30@@QEAAPEAXI@Z, Minimum_1408E7E30, Maximum_1408E7E30"
+  }
+ ]
+}
