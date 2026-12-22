@@ -1,5 +1,7 @@
 // A protobuf 2.6 generated message's ByteSize
 // as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"
@@ -189,8 +191,10 @@ __forceinline int Message_141186FD0_80::ByteSize() const {
   if (_has_bits_[1 / 32] & (0xffu << (1 % 32))) {
     // optional string
     if (has_field_28()) {
-      total_size += 1;
       total_size += ::google::protobuf::internal::WireFormatLite::StringSize(this->field_28());
+      // non-original: compiler barrier, keeps the original order of the statements around it
+      _ReadWriteBarrier();
+      total_size += 1;
     }
 
   }

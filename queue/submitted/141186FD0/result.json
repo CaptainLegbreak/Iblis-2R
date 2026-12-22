@@ -1,0 +1,64 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141186FD0",
+ "target": "Message_141186FD0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::empty, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int32Size, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0xe1417a4e::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, MessageSizeNoVirtual, Message_141186FD0_20::has_bit0, Message_141186FD0_20::has_bit1, Message_141186FD0_20::has_bit2, Message_141186FD0_20::has_field_1c, Message_141186FD0_20::field_1c, Message_141186FD0_20::has_bit4, Message_141186FD0_20::unknown_fields, Message_141186FD0_20::ByteSize, MessageSizeNoVirtual, Message_141186FD0_78::has_bit0, Message_141186FD0_78::has_bit1, Message_141186FD0_78::has_bit2, Message_141186FD0_78::has_bit3, Message_141186FD0_78::has_bit4, Message_141186FD0_78::unknown_fields, Message_141186FD0_78::ByteSize, Message_141186FD0_80::has_field_28, Message_141186FD0_80::field_28, Message_141186FD0_80::field_18_size, Message_141186FD0_80::unknown_fields, Message_141186FD0_80::ByteSize, google::protobuf::_N::?$RepeatedField::size, MessageSizeNoVirtual, Message_141190F90::has_bit0, Message_141190F90::has_bit1, Message_141190F90::has_field_18, Message_141190F90::field_18, Message_141190F90::has_bit3, Message_141190F90::has_bit4, Message_141190F90::has_bit5, Message_141190F90::unknown_fields, Message_141190F90::ByteSize, MessageSizeNoVirtual, Message_141186FD0::has_field_18, Message_141186FD0::field_18, Message_141186FD0::has_field_20, Message_141186FD0::field_20, Message_141186FD0::has_field_28, Message_141186FD0::field_28, Message_141186FD0::has_field_78, Message_141186FD0::field_78, Message_141186FD0::has_field_80, Message_141186FD0::field_80, Message_141186FD0::field_30_size, Message_141186FD0::field_30, Message_141186FD0::field_48_size, Message_141186FD0::field_48, Message_141186FD0::field_60_size, Message_141186FD0::field_60, Message_141186FD0::unknown_fields, VMessage_141181340::?$RepeatedPtrField::size, VMessage_141181340::?$RepeatedPtrField::Get, VMessage_141190F90::?$RepeatedPtrField::size, VMessage_141190F90::?$RepeatedPtrField::Get, VMessage_141191080::?$RepeatedPtrField::size, VMessage_141191080::?$RepeatedPtrField::Get, Get, Get, Get, cast, cast, cast"
+ ],
+ "functions_verified": [
+  "0x0000000140A6BCC0",
+  "0x0000000140A6C3E0",
+  "0x0000000140A6CFB0",
+  "0x0000000141186FD0",
+  "0x0000000141190F90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3ec9efcf581f45857b2331f330c3a69604e21fd9a340a9dd001a749472f4b32a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:11:41",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:10:50Z",
+   "released": "2026-12-21 22:12:03Z",
+   "reason": "protobuf size function, tools/pbdecode.py drafts: plain: DIFF Message_141186FD0::ByteSize: ours is 1197 bytes, the original is 1195 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~Defaul; ipra: DIFF Message_141186FD0::ByteSize+0x2b: Message_141186FD0::default_instance_ is marked 0x141e0f940 but the original uses 0xcc60ca73 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocat",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "Message_141186FD0::ByteSize: ours is 1197 bytes, the original is 1195",
+   "best": true
+  },
+  {
+   "chat": "2r-23xb",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-22 00:43:56Z",
+   "released": "2026-12-22 00:49:24Z",
+   "reason": "candidate.cpp: field 1 through the global default instance, the rest through a local read after it (as 1411888F0), and an internal copy of 141190F90 (the repeated loop keeps its counter in r11). 2 bytes left at +0x343: field 0x80's inlined ByteSize sizes its string as (len+1)+varint, the original (varint+1)+len. Local length, size_t/unsigned length and 5 operand orders give the same code",
+   "compiles": 13,
+   "distance": 2,
+   "last_problem": "Message_141186FD0::ByteSize: 2 byte(s) differ, first at +0x343: ours 51 01 03 d0 41 8b 41 20 / original 50 01 03 d1 41 8b 41 20",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:28:01Z",
+   "released": "2026-12-22 02:30:08Z",
+   "reason": "tools/pbdecode.py draft, no mode EQUAL, nothing tried by hand: Message_141186FD0::ByteSize: ours is 1211 bytes, the original is 1195",
+   "compiles": 25,
+   "distance": 2,
+   "last_problem": "Message_141186FD0::ByteSize: ours is 1192 bytes, the original is 1195"
+  }
+ ]
+}
