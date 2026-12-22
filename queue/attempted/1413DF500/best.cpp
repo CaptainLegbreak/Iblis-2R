@@ -1,50 +1,62 @@
-// 0x00000001413DF500  serializes a message with two repeated sub-message fields (fields 1 and 2), then its
-// unknown fields.
+// A protobuf 2.6 lite message's SerializeWithCachedSizes as protoc 2.6.1 writes it (drafted from the tags, the has-bits
+// and the writers of the original); a lite message keeps its unknown fields as a string.
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/message_lite.h"
+#include "google/protobuf/wire_format_lite.h"
+#include "google/protobuf/repeated_field.h"
+#include "google/protobuf/wire_format_lite_inl.h"
+#include "google/protobuf/wire_format_lite_ltcg.h"
 
-struct SubMessage_1413DF500
+namespace google {
+namespace protobuf {
+namespace internal {
+
+// wire_format_lite.cc's, inlined by link-time code generation
+__forceinline void WireFormatLite::WriteMessage(int field_number,
+                                                const MessageLite& value,
+                                                io::CodedOutputStream* output) {
+  WriteTag(field_number, WIRETYPE_LENGTH_DELIMITED, output);
+  const int size = value.GetCachedSize();
+  output->WriteVarint32(size);
+  value.SerializeWithCachedSizes(output);
+}
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
+
+class Message_1413DF500 : public ::google::protobuf::MessageLite
 {
-    virtual void vf00() = 0;
-    virtual void vf08() = 0;
-    virtual void vf10() = 0;
-    virtual void vf18() = 0;
-    virtual void vf20() = 0;
-    virtual void vf28() = 0;
-    virtual void vf30() = 0;
-    virtual void vf38() = 0;
-    virtual void vf40() = 0;
-    virtual void SerializeWithCachedSizes(void* pOutput) = 0;   // 0x48
-    virtual void vf50() = 0;
-    virtual int GetCachedSize() = 0;                            // 0x58
+public:
+    inline int field1_size() const { return field1_.size(); }
+    inline const ::google::protobuf::MessageLite& field1(int index) const { return field1_.Get(index); }
+    inline int field2_size() const { return field2_.size(); }
+    inline const ::google::protobuf::string& field2(int index) const { return field2_.Get(index); }
+    inline const ::google::protobuf::string& unknown_fields() const { return _unknown_fields_; }
+    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;
+private:
+    ::google::protobuf::string _unknown_fields_;
+    ::google::protobuf::uint32 _has_bits_[1];
+    mutable int _cached_size_;
+    ::google::protobuf::RepeatedPtrField< ::google::protobuf::MessageLite > field1_;   // 0x38
+    ::google::protobuf::RepeatedPtrField< ::google::protobuf::string > field2_;   // 0x50
 };
-
-struct Message_1413DF500
-{
-    void* pVtbl;                         // 0x00
-    void* pUnknownData;                  // 0x08
-    int nUnknownSize;                    // 0x10
-    char unk0x14[0x38 - 0x14];
-    SubMessage_1413DF500** pFirst;       // 0x38
-    int nFirstCount;                     // 0x40
-    char unk0x44[0x50 - 0x44];
-    void** pSecond;                      // 0x50
-    int nSecondCount;                    // 0x58
-};
-
-void sub_0000000140A6BA30(void* pTarget, int nValue);   // 0x0000000140A6BA30
-void sub_0000000140A6B840(void* pTarget, void* pData, int nSize);   // 0x0000000140A6B840
-void sub_0000000140A7C5C0(int nField, void* pMessage, void* pOutput);   // 0x0000000140A7C5C0
 
 // 0x00000001413DF500
-void sub_00000001413DF500(Message_1413DF500* pThis, void* pOutput)
-{
-    for (int i = 0; i < pThis->nFirstCount; ++i)
-    {
-        SubMessage_1413DF500* pItem = pThis->pFirst[i];
-        sub_0000000140A6BA30(pOutput, 0xA);
-        sub_0000000140A6BA30(pOutput, pItem->GetCachedSize());
-        pItem->SerializeWithCachedSizes(pOutput);
-    }
-    for (int i = 0; i < pThis->nSecondCount; ++i)
-        sub_0000000140A7C5C0(2, pThis->pSecond[i], pOutput);
-    sub_0000000140A6B840(pOutput, pThis->pUnknownData, pThis->nUnknownSize);
+void Message_1413DF500::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // repeated Message field1 = 1;
+  for (int i = 0; i < this->field1_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessage(
+      1, this->field1(i), output);
+  }
+
+  // repeated String field2 = 2;
+  for (int i = 0; i < this->field2_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteString(
+      2, this->field2(i), output);
+  }
+
+  output->WriteRaw(unknown_fields().data(),
+                   static_cast<int>(unknown_fields().size()));
 }
