@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:34:15Z",
+  "released": "2026-12-22 03:47:41Z",
+  "reason": "UNITS_GetYPosition's switch on the unit type is not folded in the original at +0xA0..+0xCB although type == 4 is known; ours always folds it. A second register copy of the appended fields is missing for the same reason. Rest of the logic settled, see NOTES",
+  "compiles": 33,
+  "distance": 1077,
+  "last_problem": "sub_0000000140193440_CollectTradeItems: ours is 524 bytes, the original is 620",
+  "best": true
+ }
+]
