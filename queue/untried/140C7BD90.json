@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 07:12:49Z",
+  "reason": "allocator vtable register (r9 vs rax), the same unsolved class as 0x140C212C0/0x1401A5330; nothing new to try here"
+ }
+]
