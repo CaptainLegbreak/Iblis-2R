@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:47:39Z",
+  "released": "2026-12-22 05:49:24Z",
+  "reason": "Sibling of 140F5CA10 with F08AE0 (verified prototype Vector3 F08AE0(int,int,const void*,bool)). The image keeps alpha in ebx and copies rgb as three dword moves, two separate calls; ours either keeps alpha in xmm6 and builds the result with shufps (struct return) or merges the two calls (118 B). Tried pointer and value returns, member/struct copies, per-branch returns.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_0000000140F5CAC0: ours is 134 bytes, the original is 175",
+  "best": true
+ }
+]
