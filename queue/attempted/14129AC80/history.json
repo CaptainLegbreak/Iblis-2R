@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 01:15:07Z",
+  "released": "2026-12-22 01:16:59Z",
+  "reason": "protobuf draft from tools/pbtoarray.py, all modes: ValueError: no default instance for the member at 0x18",
+  "compiles": 7,
+  "distance": 1,
+  "last_problem": "Message_14129AC80::SerializeWithCachedSizesToArray: 1 byte(s) differ, first at +0xc5: ours 14 81 f9 80 00 00 00 73 / original 3c 81 f9 80 00 00 00 73",
+  "best": true
+ }
+]
