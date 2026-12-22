@@ -175,7 +175,7 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-void sub_00000001413BCB00();   // 0x00000001413BCB00
+void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
 struct Object1_1413BE720
 {
     virtual void* sub_00000001413BEBC0(unsigned int nFlags);   // 0x00000001413BEBC0
@@ -279,7 +279,7 @@ static struct Deletable_00000001413BE6B0* g_0000000141E10618;   // 0x0000000141E
 // iblis: differs the unit has several default instances
 static struct IProvider* g_0000000141E10620;   // 0x0000000141E10620
 // iblis: differs the unit has several default instances
-void sub_00000001413BE720();   // 0x00000001413BE720
+void protobuf_AddDesc_rpc_external_2fv1_2fterror_zones_2eproto();   // 0x00000001413BE720
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_1413BE720
@@ -287,13 +287,13 @@ struct Links1_1413BE720
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E10630 == nullptr)
-            sub_00000001413BE720();
+            protobuf_AddDesc_rpc_external_2fv1_2fterror_zones_2eproto();
         *(void**)((char*)this + 0x38) = (void*)g_0000000141E10630;
         if (g_0000000141E10630 == nullptr)
-            sub_00000001413BE720();
+            protobuf_AddDesc_rpc_external_2fv1_2fterror_zones_2eproto();
         *(void**)((char*)this + 0x40) = (void*)g_0000000141E10630;
         if (g_0000000141E10630 == nullptr)
-            sub_00000001413BE720();
+            protobuf_AddDesc_rpc_external_2fv1_2fterror_zones_2eproto();
         *(void**)((char*)this + 0x48) = (void*)g_0000000141E10630;
     }
 };
@@ -304,10 +304,10 @@ struct Links2_1413BE720
     __forceinline void InitAsDefaultInstance()
     {
         if (default_instance_ == nullptr)
-            sub_00000001413BE720();
+            protobuf_AddDesc_rpc_external_2fv1_2fterror_zones_2eproto();
         *(void**)((char*)this + 0x38) = (void*)default_instance_;
         if (default_instance_ == nullptr)
-            sub_00000001413BE720();
+            protobuf_AddDesc_rpc_external_2fv1_2fterror_zones_2eproto();
         *(void**)((char*)this + 0x40) = (void*)default_instance_;
     }
 };
@@ -318,7 +318,7 @@ struct Links3_1413BE720
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E10618 == nullptr)
-            sub_00000001413BE720();
+            protobuf_AddDesc_rpc_external_2fv1_2fterror_zones_2eproto();
         *(void**)((char*)this + 0x60) = (void*)g_0000000141E10618;
     }
 };
@@ -326,7 +326,7 @@ extern bool g_0000000141F71B12;   // 0x0000000141F71B12
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001413BE720
-void sub_00000001413BE720()
+void protobuf_AddDesc_rpc_external_2fv1_2fterror_zones_2eproto()
 {
     if (g_0000000141F71B12)
         return;
@@ -335,7 +335,7 @@ void sub_00000001413BE720()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 40
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001413BCB00();
+    protobuf_AddDesc_rpc_external_2fheader_2eproto();
     g_0000000141E10630 = (Deletable_00000001413BE6B0*)new Object1_1413BE720;
     default_instance_ = (Deletable_00000001413BE6B0*)new Object2_1413BE720;
     g_0000000141E10618 = (Deletable_00000001413BE6B0*)new Object3_1413BE720;

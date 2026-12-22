@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140741660();   // 0x0000000140741660
+void protobuf_AddDesc_frontend_character_deleted_2eproto();   // 0x0000000140741660
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141EF8460;   // 0x0000000141EF8460
 extern void* g_0000000141EF8470;   // 0x0000000141EF8470
@@ -265,7 +265,7 @@ extern const int g_000000014174ED38[];   // 0x000000014174ED38
 // 0x00000001407412E0
 void sub_00000001407412E0()
 {
-    sub_0000000140741660();
+    protobuf_AddDesc_frontend_character_deleted_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("frontend_character_deleted.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\frontend_character_deleted.pb.cc"
     GOOGLE_CHECK(file != NULL);

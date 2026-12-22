@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140742990();   // 0x0000000140742990
+void protobuf_AddDesc_frontend_character_converted_2eproto();   // 0x0000000140742990
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141EF8488;   // 0x0000000141EF8488
 extern void* g_0000000141EF8480;   // 0x0000000141EF8480
@@ -265,7 +265,7 @@ extern const int g_0000000141749290[];   // 0x0000000141749290
 // 0x0000000140742610
 void sub_0000000140742610()
 {
-    sub_0000000140742990();
+    protobuf_AddDesc_frontend_character_converted_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("frontend_character_converted.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\frontend_character_converted.pb.cc"
     GOOGLE_CHECK(file != NULL);

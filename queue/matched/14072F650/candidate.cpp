@@ -168,14 +168,14 @@ struct Deletable_000000014075D8C0
 {
     static Deletable_000000014075D8C0* default_instance_;   // 0x0000000141DDCED8
 };
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
-void sub_000000014073D400();   // 0x000000014073D400
-void sub_000000014073EA70();   // 0x000000014073EA70
-void sub_000000014075B350();   // 0x000000014075B350
-void sub_00000001407592E0();   // 0x00000001407592E0
-void sub_0000000140758130();   // 0x0000000140758130
-void sub_000000014075D930();   // 0x000000014075D930
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
+void protobuf_AddDesc_common_character_details_2eproto();   // 0x000000014073D400
+void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
+void protobuf_AddDesc_common_inventory_state_2eproto();   // 0x000000014075B350
+void protobuf_AddDesc_common_skill_state_2eproto();   // 0x00000001407592E0
+void protobuf_AddDesc_common_stat_entry_2eproto();   // 0x0000000140758130
+void protobuf_AddDesc_common_attacker_state_2eproto();   // 0x000000014075D930
 extern const char g_000000014174C7F0[];   // 0x000000014174C7F0
 void* sub_000000014072F560(void* p1, void* p2);   // 0x000000014072F560
 extern void* g_000000014174CC90[];   // 0x000000014174CC90
@@ -188,7 +188,7 @@ static Deletable_0000000140759270* g_0000000141DDCEC0;   // 0x0000000141DDCEC0
 static void* g_0000000141DDCE08;   // 0x0000000141DDCE08
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_000000014072F5E0();   // 0x000000014072F5E0
-void protobuf_AddDesc_14072F650();   // 0x000000014072F650
+void protobuf_AddDesc_game_player_died_2eproto();   // 0x000000014072F650
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
@@ -266,31 +266,31 @@ struct Links1_14072F650
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141DDCE50 == nullptr)
-            sub_0000000140748950();
+            protobuf_AddDesc_common_user_data_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCE50;
         if (g_0000000141DDCDC0 == nullptr)
-            protobuf_AddDesc_14072F650();
+            protobuf_AddDesc_game_player_died_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141DDCDC0;
         if (g_0000000141DDCED0 == nullptr)
-            sub_000000014075B350();
+            protobuf_AddDesc_common_inventory_state_2eproto();
         *(void**)((char*)this + 0x40) = (void*)g_0000000141DDCED0;
         if (g_0000000141DDCEC0 == nullptr)
-            sub_00000001407592E0();
+            protobuf_AddDesc_common_skill_state_2eproto();
         *(void**)((char*)this + 0x48) = (void*)g_0000000141DDCEC0;
         if (g_0000000141DDCE08 == nullptr)
-            sub_000000014073D400();
+            protobuf_AddDesc_common_character_details_2eproto();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141DDCE08;
         if (Deletable_000000014073EA00::default_instance_ == nullptr)
-            sub_000000014073EA70();
+            protobuf_AddDesc_common_game_context_2eproto();
         *(void**)((char*)this + 0x58) = (void*)Deletable_000000014073EA00::default_instance_;
         if (Deletable_000000014075D8C0::default_instance_ == nullptr)
-            sub_000000014075D930();
+            protobuf_AddDesc_common_attacker_state_2eproto();
         *(void**)((char*)this + 0x60) = (void*)Deletable_000000014075D8C0::default_instance_;
     }
 };
 
 // 0x000000014072F650
-void protobuf_AddDesc_14072F650()
+void protobuf_AddDesc_game_player_died_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -301,14 +301,14 @@ void protobuf_AddDesc_14072F650()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 119
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    sub_0000000140748950();
-    sub_000000014073D400();
-    sub_000000014073EA70();
-    sub_000000014075B350();
-    sub_00000001407592E0();
-    sub_0000000140758130();
-    sub_000000014075D930();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
+    protobuf_AddDesc_common_character_details_2eproto();
+    protobuf_AddDesc_common_game_context_2eproto();
+    protobuf_AddDesc_common_inventory_state_2eproto();
+    protobuf_AddDesc_common_skill_state_2eproto();
+    protobuf_AddDesc_common_stat_entry_2eproto();
+    protobuf_AddDesc_common_attacker_state_2eproto();
     sub_0000000140A808C0(g_000000014174C7F0, 993);
     InternalRegisterGeneratedFile("game_player_died.proto", (void (*)(void*, void*))&sub_000000014072F560);
     Deletable_000000014072F5E0::default_instance_ = (Deletable_000000014072F5E0*)new Object1_14072F650;

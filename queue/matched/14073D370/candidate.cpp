@@ -1,5 +1,5 @@
 void sub_000000014073D2E0(void* p1, void* p2);   // 0x000000014073D2E0
-void sub_000000014073D400();   // 0x000000014073D400
+void protobuf_AddDesc_common_character_details_2eproto();   // 0x000000014073D400
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 struct Owned_140718EE0;
 void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
@@ -14,7 +14,7 @@ void sub_000000014073D370(void* p1, void* p2)
     void* pType = g_0000000141DDCE08;
     if (!pType)
     {
-        sub_000000014073D400();
+        protobuf_AddDesc_common_character_details_2eproto();
         pType = g_0000000141DDCE08;
     }
     void* pKey = g_0000000141EF8420;

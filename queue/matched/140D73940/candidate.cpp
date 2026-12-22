@@ -183,8 +183,8 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void protobuf_AddDesc_140748950();   // 0x0000000140748950
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
 void sub_0000000140D738B0();   // 0x0000000140D738B0
 struct Object1_140D73940
 {
@@ -212,7 +212,7 @@ void sub_0000000140D73900();   // 0x0000000140D73900
 extern const char g_00000001417A5700[];   // 0x00000001417A5700
 static struct Object_140D73900* default_instance_;   // 0x0000000141DEB8D0
 static void* g_0000000141DDCE50;   // 0x0000000141DDCE50
-void sub_0000000140D73940();   // 0x0000000140D73940
+void protobuf_AddDesc_frontend_lobby_activity_changed_2eproto();   // 0x0000000140D73940
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_140D73940
@@ -220,7 +220,7 @@ struct Links1_140D73940
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141DDCE50 == nullptr)
-            protobuf_AddDesc_140748950();
+            protobuf_AddDesc_common_user_data_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCE50;
     }
 };
@@ -228,7 +228,7 @@ extern bool g_0000000141F718C3;   // 0x0000000141F718C3
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000140D73940
-void sub_0000000140D73940()
+void protobuf_AddDesc_frontend_lobby_activity_changed_2eproto()
 {
     if (g_0000000141F718C3)
         return;
@@ -237,8 +237,8 @@ void sub_0000000140D73940()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 89
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    protobuf_AddDesc_140748950();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
     sub_0000000140A808C0(g_00000001417A5700, 276);
     InternalRegisterGeneratedFile("frontend_lobby_activity_changed.proto", (void (*)(void*, void*))&sub_0000000140D738B0);
     default_instance_ = (Object_140D73900*)new Object1_140D73940;

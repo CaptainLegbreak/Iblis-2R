@@ -3,14 +3,14 @@ struct IProvider
     virtual void Slot0();
     virtual void Get(void* pOut);
 };
-void sub_000000014141E560();   // 0x000000014141E560
+void protobuf_AddDesc_rpc_external_2fv1_2fcharlist_2eproto();   // 0x000000014141E560
 extern IProvider* g_0000000141E10A08;   // 0x0000000141E10A08
 
 // 0x00000001413F81A0
 void* sub_00000001413F81A0(void* pThis, void* pOut)
 {
     if (!g_0000000141E10A08)
-        sub_000000014141E560();
+        protobuf_AddDesc_rpc_external_2fv1_2fcharlist_2eproto();
     g_0000000141E10A08->Get(pOut);
     return pOut;
 }

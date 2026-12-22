@@ -182,8 +182,8 @@ struct Message_1411CB960
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
     char aData[0x80];
 };
-void sub_00000001411C52E0();   // 0x00000001411C52E0
-void sub_000000014126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();   // 0x00000001411C52E0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417D3470[];   // 0x00000001417D3470
 void* sub_00000001411C9610(void* pArg1, void* pArg2);   // 0x00000001411C9610
 // file-local here: the link knew that nobody takes the address of a default instance pointer
@@ -208,7 +208,7 @@ static void* g_0000000141E0FBA8;   // 0x0000000141E0FBA8
 static Deletable_00000001411C5270* g_0000000141E0FB80;   // 0x0000000141E0FB80
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001411C9820();   // 0x00000001411C9820
-void protobuf_AddDesc_1411C99F0();   // 0x00000001411C99F0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fauthentication_service_2eproto();   // 0x00000001411C99F0
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
@@ -393,7 +393,7 @@ struct Links1_1411C99F0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0FB80 == nullptr)
-            sub_00000001411C52E0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FB80;
     }
 };
@@ -404,13 +404,13 @@ struct Links2_1411C99F0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0FBC0 == nullptr)
-            protobuf_AddDesc_1411C99F0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fauthentication_service_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FBC0;
     }
 };
 
 // 0x00000001411C99F0
-void protobuf_AddDesc_1411C99F0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fauthentication_service_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -421,8 +421,8 @@ void protobuf_AddDesc_1411C99F0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 314
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001411C52E0();
-    sub_000000014126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417D3470, 2539);
     InternalRegisterGeneratedFile("bgs/low/pb/client/authentication_service.proto", (void (*)(void*, void*))&sub_00000001411C9610);
     g_0000000141E0FBB0 = (void*)new Constructed_1411CA020;

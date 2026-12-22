@@ -154,7 +154,7 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 struct IProvider;
 struct ProtoString_1413B9650;
 
-void sub_00000001413BCB00();   // 0x00000001413BCB00
+void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
 extern const char g_0000000141791508[];   // 0x0000000141791508
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static IProvider* g_0000000141E10858;   // 0x0000000141E10858
@@ -217,7 +217,7 @@ struct Object2_1413F3CE0
 };
 
 // 0x00000001413F3CE0
-void protobuf_AddDesc_1413F3CE0()
+void protobuf_AddDesc_rpc_external_2fv1_2fgem_ticket_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -228,7 +228,7 @@ void protobuf_AddDesc_1413F3CE0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 38
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001413BCB00();
+    protobuf_AddDesc_rpc_external_2fheader_2eproto();
     g_0000000141E10858 = (IProvider*)new Object1_1413F3CE0;
     g_0000000141E10860 = (IProvider*)new Object2_1413F3CE0;
     sub_0000000140A6C280(&sub_00000001413F3CA0);

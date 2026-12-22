@@ -155,8 +155,8 @@ struct ProtoString_1413B9650;
 struct Deletable_141288440;
 struct Plain_141288440;
 
-void protobuf_AddDesc_14126A2D0();   // 0x000000014126A2D0
-void protobuf_AddDesc_14127AA20();   // 0x000000014127AA20
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_account_handle_2eproto();   // 0x000000014127AA20
 extern const char g_00000001417ED860[];   // 0x00000001417ED860
 void* sub_0000000141288390(void* p1, void* p2);   // 0x0000000141288390
 extern const char g_00000001417EDC88[];   // 0x00000001417EDC88
@@ -292,7 +292,7 @@ struct Links1_141288510
 };
 
 // 0x0000000141288510
-void protobuf_AddDesc_141288510()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -303,8 +303,8 @@ void protobuf_AddDesc_141288510()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 153
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    protobuf_AddDesc_14126A2D0();
-    protobuf_AddDesc_14127AA20();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_account_handle_2eproto();
     sub_0000000140A808C0(g_00000001417ED860, 688);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/authentication_types.proto", (void (*)(void*, void*))&sub_0000000141288390);
     g_0000000141E10370 = (Deletable_141288440*)new Object1_141288510;

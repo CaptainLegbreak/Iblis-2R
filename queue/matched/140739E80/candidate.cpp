@@ -162,10 +162,10 @@ struct Deletable_000000014073EA00
 {
     static Deletable_000000014073EA00* default_instance_;   // 0x0000000141DDCE18
 };
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
-void sub_0000000140732F70();   // 0x0000000140732F70
-void sub_000000014073EA70();   // 0x000000014073EA70
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
+void protobuf_AddDesc_common_item_detailed_state_2eproto();   // 0x0000000140732F70
+void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
 extern const char g_000000014174DCA0[];   // 0x000000014174DCA0
 void sub_0000000140739DF0(void* p1, void* p2);   // 0x0000000140739DF0
 extern const char g_000000014174DE68[];   // 0x000000014174DE68
@@ -223,14 +223,14 @@ struct Links1_140739E80
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &sub_0000000140748950);
-        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCDD0, &sub_0000000140732F70);
-        *(void**)((char*)this + 0x28) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &sub_000000014073EA70);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &protobuf_AddDesc_common_user_data_2eproto);
+        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCDD0, &protobuf_AddDesc_common_item_detailed_state_2eproto);
+        *(void**)((char*)this + 0x28) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &protobuf_AddDesc_common_game_context_2eproto);
     }
 };
 
 // 0x0000000140739E80
-void protobuf_AddDesc_140739E80()
+void protobuf_AddDesc_item_bought_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -241,10 +241,10 @@ void protobuf_AddDesc_140739E80()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 92
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    sub_0000000140748950();
-    sub_0000000140732F70();
-    sub_000000014073EA70();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
+    protobuf_AddDesc_common_item_detailed_state_2eproto();
+    protobuf_AddDesc_common_game_context_2eproto();
     sub_0000000140A808C0(g_000000014174DCA0, 449);
     InternalRegisterGeneratedFile("item_bought.proto", (void (*)(void*, void*))&sub_0000000140739DF0);
     Message_14073A930::default_instance_ = (Message_14073A930*)new Object1_140739E80;

@@ -217,7 +217,7 @@ struct Constructed_14140DC50
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
     char aData[0x50];
 };
-void sub_00000001413BCB00();   // 0x00000001413BCB00
+void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
 extern const char g_000000014180BC98[];   // 0x000000014180BC98
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 // file-local here: the link knew that nobody takes the address of a default instance pointer
@@ -251,7 +251,7 @@ static IProvider* g_0000000141E108C0;   // 0x0000000141E108C0
 static IProvider* g_0000000141E108E0;   // 0x0000000141E108E0
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000141406910();   // 0x0000000141406910
-void protobuf_AddDesc_141406AB0();   // 0x0000000141406AB0
+void protobuf_AddDesc_rpc_external_2fv1_2flobby_2eproto();   // 0x0000000141406AB0
 
 // A string with a 16-byte inline buffer.
 struct LiteString_141406AB0
@@ -550,7 +550,7 @@ struct Links1_141406AB0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E108D8 == nullptr)
-            protobuf_AddDesc_141406AB0();
+            protobuf_AddDesc_rpc_external_2fv1_2flobby_2eproto();
         *(void**)((char*)this + 0x48) = (void*)g_0000000141E108D8;
     }
 };
@@ -561,13 +561,13 @@ struct Links2_141406AB0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E108F8 == nullptr)
-            protobuf_AddDesc_141406AB0();
+            protobuf_AddDesc_rpc_external_2fv1_2flobby_2eproto();
         *(void**)((char*)this + 0x40) = (void*)g_0000000141E108F8;
     }
 };
 
 // 0x0000000141406AB0
-void protobuf_AddDesc_141406AB0()
+void protobuf_AddDesc_rpc_external_2fv1_2flobby_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -578,7 +578,7 @@ void protobuf_AddDesc_141406AB0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 53
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001413BCB00();
+    protobuf_AddDesc_rpc_external_2fheader_2eproto();
     g_0000000141E108C8 = (void*)new Object1_141406AB0;
     g_0000000141E10908 = (void*)new Constructed_1414078A0;
     g_0000000141E108B8 = (IProvider*)new Object3_141406AB0;

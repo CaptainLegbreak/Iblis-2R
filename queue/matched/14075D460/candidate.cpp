@@ -259,7 +259,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_000000014075D930();   // 0x000000014075D930
+void protobuf_AddDesc_common_attacker_state_2eproto();   // 0x000000014075D930
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141EF8690;   // 0x0000000141EF8690
 struct Deletable_000000014075D8C0;
@@ -278,7 +278,7 @@ extern const int g_0000000141752968[];   // 0x0000000141752968
 // 0x000000014075D460
 void sub_000000014075D460()
 {
-    sub_000000014075D930();
+    protobuf_AddDesc_common_attacker_state_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("common_attacker_state.proto"));
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\common_attacker_state.pb.cc"
     GOOGLE_CHECK(file != NULL);

@@ -168,13 +168,13 @@ struct Message_1415178D0
 {
     static Message_1415178D0* default_instance_;   // 0x0000000141E112F8
 };
-void sub_00000001415116F0();   // 0x00000001415116F0
+void protobuf_AddDesc_telemetry_context_2eproto();   // 0x00000001415116F0
 extern void* g_0000000141821B10[];   // 0x0000000141821B10
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static void* g_0000000141E113D0;   // 0x0000000141E113D0
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_000000014152C050();   // 0x000000014152C050
-void protobuf_AddDesc_14152C090();   // 0x000000014152C090
+void protobuf_AddDesc_telemetry_envelope_2eproto();   // 0x000000014152C090
 
 // A string with a 16-byte inline buffer.
 struct LiteString_14152C090
@@ -217,16 +217,16 @@ struct Links1_14152C090
     __forceinline void InitAsDefaultInstance()
     {
         if (Message_1415178D0::default_instance_ == nullptr)
-            sub_00000001415116F0();
+            protobuf_AddDesc_telemetry_context_2eproto();
         *(void**)((char*)this + 0x38) = (void*)Message_1415178D0::default_instance_;
         if (g_0000000141E113D0 == nullptr)
-            protobuf_AddDesc_14152C090();
+            protobuf_AddDesc_telemetry_envelope_2eproto();
         *(void**)((char*)this + 0x58) = (void*)g_0000000141E113D0;
     }
 };
 
 // 0x000000014152C090
-void protobuf_AddDesc_14152C090()
+void protobuf_AddDesc_telemetry_envelope_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -237,7 +237,7 @@ void protobuf_AddDesc_14152C090()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 35
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001415116F0();
+    protobuf_AddDesc_telemetry_context_2eproto();
     Message_14152D3E0::default_instance_ = (Message_14152D3E0*)new Object_14152CAA0;
     g_0000000141E113D0 = (void*)new Object2_14152C090;
     ((Links1_14152C090*)Message_14152D3E0::default_instance_)->InitAsDefaultInstance();

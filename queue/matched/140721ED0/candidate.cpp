@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140722390();   // 0x0000000140722390
+void protobuf_AddDesc_game_quest_update_2eproto();   // 0x0000000140722390
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141EF8278;   // 0x0000000141EF8278
 extern void* g_0000000141EF8280;   // 0x0000000141EF8280
@@ -277,7 +277,7 @@ extern const int g_000000014174AF00[];   // 0x000000014174AF00
 // 0x0000000140721ED0
 void sub_0000000140721ED0()
 {
-    sub_0000000140722390();
+    protobuf_AddDesc_game_quest_update_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_quest_update.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_quest_update.pb.cc"
     GOOGLE_CHECK(file != NULL);

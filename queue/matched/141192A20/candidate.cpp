@@ -207,9 +207,9 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void protobuf_AddDesc_141197300();   // 0x0000000141197300
-void sub_00000001411C52E0();   // 0x00000001411C52E0
-void sub_0000000141297DF0();   // 0x0000000141297DF0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fattribute_types_2eproto();   // 0x0000000141197300
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();   // 0x00000001411C52E0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_types_2eproto();   // 0x0000000141297DF0
 void* sub_0000000141192780(void* pArg1, void* pArg2);   // 0x0000000141192780
 struct Object1_141192A20
 {
@@ -379,12 +379,12 @@ static struct Message141195680* g_0000000141E0F950;   // 0x0000000141E0F950
 // iblis: differs the unit has several default instances
 static struct Message141195EF0* g_0000000141E0F970;   // 0x0000000141E0F970
 // iblis: differs the unit has several default instances
-void sub_0000000141192A20();   // 0x0000000141192A20
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_types_2eproto();   // 0x0000000141192A20
 // The message's default instance, registering the file first when needed.
 inline const void* DefaultInstance7_141192A20()
 {
     if (g_0000000141E0F970 == nullptr)
-        sub_0000000141192A20();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_types_2eproto();
     return g_0000000141E0F970;
 }
 static void* g_0000000141E0F968;   // 0x0000000141E0F968
@@ -396,14 +396,14 @@ static void* g_141E10420;   // 0x0000000141E10420
 inline const void* DefaultInstance_141E10420()
 {
     if (g_141E10420 == nullptr)
-        sub_0000000141297DF0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_types_2eproto();
     return g_141E10420;
 }
 // The message's default instance, registering its file first when needed.
 inline const void* DefaultInstance_141E0F970()
 {
     if (g_0000000141E0F970 == nullptr)
-        sub_0000000141192A20();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_types_2eproto();
     return g_0000000141E0F970;
 }
 
@@ -413,10 +413,10 @@ struct Links1_141192A20
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F960 == nullptr)
-            sub_0000000141192A20();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F960;
         if (g_0000000141E0F990 == nullptr)
-            protobuf_AddDesc_141197300();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fattribute_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F990;
     }
 };
@@ -427,7 +427,7 @@ struct Links2_141192A20
     __forceinline void InitAsDefaultInstance()
     {
         if (default_instance_ == nullptr)
-            sub_0000000141192A20();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)default_instance_;
     }
 };
@@ -438,7 +438,7 @@ struct Links3_141192A20
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0FB80 == nullptr)
-            sub_00000001411C52E0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FB80;
     }
 };
@@ -449,7 +449,7 @@ struct Links4_141192A20
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0FB80 == nullptr)
-            sub_00000001411C52E0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FB80;
     }
 };
@@ -457,7 +457,7 @@ extern bool g_0000000141F71A40;   // 0x0000000141F71A40
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000141192A20
-void sub_0000000141192A20()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_types_2eproto()
 {
     if (g_0000000141F71A40)
         return;
@@ -466,9 +466,9 @@ void sub_0000000141192A20()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 211
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    protobuf_AddDesc_141197300();
-    sub_00000001411C52E0();
-    sub_0000000141297DF0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fattribute_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_types_2eproto();
     sub_0000000140A808C0(g_00000001417CC350, 999);
     InternalRegisterGeneratedFile("bgs/low/pb/client/presence_types.proto", (void (*)(void*, void*))&sub_0000000141192780);
     g_0000000141E0F958 = (void*)new Object1_141192A20;

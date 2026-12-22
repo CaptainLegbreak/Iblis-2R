@@ -196,7 +196,7 @@ extern bool g_0000000141F6FE2E;   // 0x0000000141F6FE2E
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000140749F00
-void sub_0000000140749F00()
+void protobuf_AddDesc_settings_game_audio_2eproto()
 {
     if (g_0000000141F6FE2E)
         return;

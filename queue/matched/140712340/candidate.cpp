@@ -1,6 +1,6 @@
 struct Owned_140718EE0;
 void sub_00000001407122B0(void* pFirst, void* pSecond);   // 0x00000001407122B0
-void sub_00000001407123D0();   // 0x00000001407123D0
+void protobuf_AddDesc_network_bgs_login_attempt_2eproto();   // 0x00000001407123D0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 struct Owned_140712390;
 
@@ -17,7 +17,7 @@ void sub_0000000140712340(void* pFirst, void* pSecond)
     Owned_140712390* pInstance = g_0000000141DDCD10;
     if (pInstance == nullptr)
     {
-        sub_00000001407123D0();
+        protobuf_AddDesc_network_bgs_login_attempt_2eproto();
         pInstance = g_0000000141DDCD10;
     }
     void* pGlobal = g_0000000141EF8190;

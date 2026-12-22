@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_000000014073D400();   // 0x000000014073D400
+void protobuf_AddDesc_common_character_details_2eproto();   // 0x000000014073D400
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141EF8420;   // 0x0000000141EF8420
 extern void* g_0000000141EF8428;   // 0x0000000141EF8428
@@ -265,7 +265,7 @@ extern const int g_000000014174E608[];   // 0x000000014174E608
 // 0x000000014073D080
 void sub_000000014073D080()
 {
-    sub_000000014073D400();
+    protobuf_AddDesc_common_character_details_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("common_character_details.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\common_character_details.pb.cc"
     GOOGLE_CHECK(file != NULL);

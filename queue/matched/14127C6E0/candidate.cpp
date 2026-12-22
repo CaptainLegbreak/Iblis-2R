@@ -189,8 +189,8 @@ struct Constructed_14127D3E0
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
     char aData[0x50];
 };
-void protobuf_AddDesc_14127AA20();   // 0x000000014127AA20
-void protobuf_AddDesc_14126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_account_handle_2eproto();   // 0x000000014127AA20
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417EBE50[];   // 0x00000001417EBE50
 void* sub_000000014127C270(void* pArg1, void* pArg2);   // 0x000000014127C270
 extern const char g_00000001417EC690[];   // 0x00000001417EC690
@@ -217,7 +217,7 @@ static void* g_141E10308;   // 0x0000000141E10308
 static void* g_0000000141DDCE70;   // 0x0000000141E102D8
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_000000014127C4B0();   // 0x000000014127C4B0
-void protobuf_AddDesc_14127C6E0();   // 0x000000014127C6E0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_types_2eproto();   // 0x000000014127C6E0
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
@@ -467,7 +467,7 @@ struct Links1_14127C6E0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141DDCE70 == nullptr)
-            protobuf_AddDesc_14127AA20();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_account_handle_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141DDCE70;
     }
 };
@@ -478,7 +478,7 @@ struct Links2_14127C6E0
     __forceinline void InitAsDefaultInstance()
     {
         if (Instance_141E10328::default_instance_ == nullptr)
-            protobuf_AddDesc_14127C6E0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)Instance_141E10328::default_instance_;
     }
 };
@@ -489,13 +489,13 @@ struct Links3_14127C6E0
     __forceinline void InitAsDefaultInstance()
     {
         if (Instance_141E10310::default_instance_ == nullptr)
-            protobuf_AddDesc_14127C6E0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)Instance_141E10310::default_instance_;
         if (Instance_141E102E0::default_instance_ == nullptr)
-            protobuf_AddDesc_14127C6E0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Instance_141E102E0::default_instance_;
         if (g_141E10330 == nullptr)
-            protobuf_AddDesc_14127C6E0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_types_2eproto();
         *(void**)((char*)this + 0x30) = (void*)g_141E10330;
     }
 };
@@ -516,13 +516,13 @@ struct Links5_14127C6E0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_141E102F8 == nullptr)
-            protobuf_AddDesc_14127C6E0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_141E102F8;
     }
 };
 
 // 0x000000014127C6E0
-void protobuf_AddDesc_14127C6E0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fsession_types_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -533,8 +533,8 @@ void protobuf_AddDesc_14127C6E0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 348
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    protobuf_AddDesc_14127AA20();
-    protobuf_AddDesc_14126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_account_handle_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417EBE50, 2111);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/session_types.proto", (void (*)(void*, void*))&sub_000000014127C270);
     g_141E102E8 = (void*)new Object1_14127C6E0;

@@ -5,7 +5,7 @@ struct InitNode
     void (*pfnInit)();
     InitNode* pNext;
 };
-void sub_000000014152C090();   // 0x000000014152C090
+void protobuf_AddDesc_telemetry_envelope_2eproto();   // 0x000000014152C090
 extern InitNode g_0000000141EBE578;   // 0x0000000141EBE578
 extern InitNode* g_0000000141DEAF88;   // 0x0000000141DEAF88
 
@@ -13,7 +13,7 @@ extern InitNode* g_0000000141DEAF88;   // 0x0000000141DEAF88
 // 0x000000014005C680
 void sub_000000014005C680()
 {
-    g_0000000141EBE578.pfnInit = sub_000000014152C090;
+    g_0000000141EBE578.pfnInit = protobuf_AddDesc_telemetry_envelope_2eproto;
     InitNode** ppLink = &g_0000000141DEAF88;
     while (*ppLink)
         ppLink = &(*ppLink)->pNext;

@@ -227,7 +227,7 @@ struct Object2_1407592E0
 };
 
 // 0x00000001407592E0
-void protobuf_AddDesc_1407592E0()
+void protobuf_AddDesc_common_skill_state_2eproto()
 {
     static bool already_here = false;
     if (already_here)

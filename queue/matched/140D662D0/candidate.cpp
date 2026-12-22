@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140D66650();   // 0x0000000140D66650
+void protobuf_AddDesc_item_consumed_2eproto();   // 0x0000000140D66650
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141F64C58;   // 0x0000000141F64C58
 extern void* g_0000000141F64C48;   // 0x0000000141F64C48
@@ -266,7 +266,7 @@ extern int g_0000000141749290[];   // 0x0000000141749290
 // 0x0000000140D662D0
 void sub_0000000140D662D0()
 {
-    sub_0000000140D66650();
+    protobuf_AddDesc_item_consumed_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("item_consumed.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\item_consumed.pb.cc"
     GOOGLE_CHECK(file != NULL);

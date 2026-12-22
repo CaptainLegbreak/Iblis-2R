@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_000000014074D230();   // 0x000000014074D230
+void protobuf_AddDesc_settings_game_graphics_2eproto();   // 0x000000014074D230
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141EF8540;   // 0x0000000141EF8540
 extern void* g_0000000141EF8530;   // 0x0000000141EF8530
@@ -265,7 +265,7 @@ extern const int g_0000000141750720[];   // 0x0000000141750720
 // 0x000000014074CEB0
 void sub_000000014074CEB0()
 {
-    sub_000000014074D230();
+    protobuf_AddDesc_settings_game_graphics_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("settings_game_graphics.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\settings_game_graphics.pb.cc"
     GOOGLE_CHECK(file != NULL);

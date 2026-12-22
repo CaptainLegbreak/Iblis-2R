@@ -183,8 +183,8 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void protobuf_AddDesc_141226AF0();   // 0x0000000141226AF0
-void protobuf_AddDesc_14126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fcontent_handle_types_2eproto();   // 0x0000000141226AF0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 void* sub_00000001412238E0(void* p1, void* p2);   // 0x00000001412238E0
 struct Object1_141223A30
 {
@@ -273,7 +273,7 @@ extern bool g_0000000141F71A6F;   // 0x0000000141F71A6F
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000141223A30
-void sub_0000000141223A30()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fresource_service_2eproto()
 {
     if (g_0000000141F71A6F)
         return;
@@ -282,8 +282,8 @@ void sub_0000000141223A30()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 136
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    protobuf_AddDesc_141226AF0();
-    protobuf_AddDesc_14126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fcontent_handle_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417E0C00, 740);
     InternalRegisterGeneratedFile("bgs/low/pb/client/resource_service.proto", (void (*)(void*, void*))&sub_00000001412238E0);
     g_0000000141E0FFA0 = (Deletable_0000000141223990*)new Object1_141223A30;

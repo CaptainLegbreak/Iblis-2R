@@ -200,7 +200,7 @@ struct Object1_140748950
 };
 
 // 0x0000000140748950
-void protobuf_AddDesc_140748950()
+void protobuf_AddDesc_common_user_data_2eproto()
 {
     static bool already_here = false;
     if (already_here)

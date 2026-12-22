@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_000000014072B9D0();   // 0x000000014072B9D0
+void protobuf_AddDesc_client_loading_screen_updated_2eproto();   // 0x000000014072B9D0
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141EF8310;   // 0x0000000141EF8310
 extern void* g_0000000141EF8300;   // 0x0000000141EF8300
@@ -266,7 +266,7 @@ extern const int g_000000014174C238[];   // 0x000000014174C238
 // 0x000000014072B650
 void sub_000000014072B650()
 {
-    sub_000000014072B9D0();
+    protobuf_AddDesc_client_loading_screen_updated_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("client_loading_screen_updated.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\client_loading_screen_updated.pb.cc"
     GOOGLE_CHECK(file != NULL);

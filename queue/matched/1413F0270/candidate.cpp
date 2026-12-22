@@ -185,7 +185,7 @@ struct D2UnknownIface;
 extern D2UnknownIface* g_0000000141E10840;   // 0x0000000141E10840
 extern bool g_0000000141F71B18;   // 0x0000000141F71B18
 
-void sub_00000001413BCB00();   // 0x00000001413BCB00
+void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
 
 // protobuf_AddDesc: makes the file's message's default instance once.
 // 0x00000001413F0270
@@ -197,7 +197,7 @@ void sub_00000001413F0270()
 #line 36 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\cs_report.pb.cc"
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001413BCB00();
+    protobuf_AddDesc_rpc_external_2fheader_2eproto();
     g_0000000141E10840 = (D2UnknownIface*)new Object_1413F0500;
     sub_0000000140A6C280(&sub_00000001413F0250);
 }

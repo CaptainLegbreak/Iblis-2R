@@ -252,7 +252,7 @@ extern bool g_0000000141F6FE30;   // 0x0000000141F6FE30
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x000000014074D230
-void sub_000000014074D230()
+void protobuf_AddDesc_settings_game_graphics_2eproto()
 {
     if (g_0000000141F6FE30)
         return;

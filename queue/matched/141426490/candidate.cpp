@@ -172,7 +172,7 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-void sub_0000000141424650();   // 0x0000000141424650
+void protobuf_AddDesc_rpc_local_2fheader_2eproto();   // 0x0000000141424650
 struct Object_141426720
 {
     char aData[0x48];
@@ -196,7 +196,7 @@ void sub_0000000141426490()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 37
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000141424650();
+    protobuf_AddDesc_rpc_local_2fheader_2eproto();
     g_0000000141E10A60 = (IProvider*)new Object_141426720;
     sub_0000000140A6C280(&sub_0000000141426470);
 }

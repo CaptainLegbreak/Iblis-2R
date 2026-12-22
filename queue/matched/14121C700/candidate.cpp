@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_000000014121D380();   // 0x000000014121D380
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_service_2eproto();   // 0x000000014121D380
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F671E8;   // 0x0000000141F671E8
 struct Message_14121E4C0;
@@ -324,7 +324,7 @@ extern const int g_000000014176F9E0_2[];   // 0x000000014176F9E0
 // 0x000000014121C700
 void sub_000000014121C700()
 {
-    sub_000000014121D380();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_service_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/presence_service.proto"));
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\presence_service.pb.cc"
     GOOGLE_CHECK(file != NULL);

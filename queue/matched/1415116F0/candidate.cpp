@@ -303,7 +303,7 @@ static struct Deletable_00000001415115F0* g_0000000141E11330;   // 0x0000000141E
 static struct Deletable_00000001415115F0* g_0000000141E11328;   // 0x0000000141E11328
 static struct Deletable_00000001415115F0* g_0000000141E11320;   // 0x0000000141E11320
 static struct Deletable_00000001415115F0* g_0000000141E11318;   // 0x0000000141E11318
-void sub_00000001415116F0();   // 0x00000001415116F0
+void protobuf_AddDesc_telemetry_context_2eproto();   // 0x00000001415116F0
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_1415116F0
@@ -311,25 +311,25 @@ struct Links1_1415116F0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E11300 == nullptr)
-            sub_00000001415116F0();
+            protobuf_AddDesc_telemetry_context_2eproto();
         *(void**)((char*)this + 0x38) = (void*)g_0000000141E11300;
         if (g_0000000141E11340 == nullptr)
-            sub_00000001415116F0();
+            protobuf_AddDesc_telemetry_context_2eproto();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141E11340;
         if (g_0000000141E11348 == nullptr)
-            sub_00000001415116F0();
+            protobuf_AddDesc_telemetry_context_2eproto();
         *(void**)((char*)this + 0x58) = (void*)g_0000000141E11348;
         if (g_0000000141E11338 == nullptr)
-            sub_00000001415116F0();
+            protobuf_AddDesc_telemetry_context_2eproto();
         *(void**)((char*)this + 0x80) = (void*)g_0000000141E11338;
         if (g_0000000141E11338 == nullptr)
-            sub_00000001415116F0();
+            protobuf_AddDesc_telemetry_context_2eproto();
         *(void**)((char*)this + 0x88) = (void*)g_0000000141E11338;
         if (g_0000000141E11328 == nullptr)
-            sub_00000001415116F0();
+            protobuf_AddDesc_telemetry_context_2eproto();
         *(void**)((char*)this + 0x90) = (void*)g_0000000141E11328;
         if (g_0000000141E11318 == nullptr)
-            sub_00000001415116F0();
+            protobuf_AddDesc_telemetry_context_2eproto();
         *(void**)((char*)this + 0x98) = (void*)g_0000000141E11318;
     }
 };
@@ -340,10 +340,10 @@ struct Links2_1415116F0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E11308 == nullptr)
-            sub_00000001415116F0();
+            protobuf_AddDesc_telemetry_context_2eproto();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141E11308;
         if (g_0000000141E11310 == nullptr)
-            sub_00000001415116F0();
+            protobuf_AddDesc_telemetry_context_2eproto();
         *(void**)((char*)this + 0x58) = (void*)g_0000000141E11310;
     }
 };
@@ -354,7 +354,7 @@ struct Links3_1415116F0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E11308 == nullptr)
-            sub_00000001415116F0();
+            protobuf_AddDesc_telemetry_context_2eproto();
         *(void**)((char*)this + 0x48) = (void*)g_0000000141E11308;
     }
 };
@@ -362,7 +362,7 @@ extern bool g_0000000141F71B51;   // 0x0000000141F71B51
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001415116F0
-void sub_00000001415116F0()
+void protobuf_AddDesc_telemetry_context_2eproto()
 {
     if (g_0000000141F71B51)
         return;

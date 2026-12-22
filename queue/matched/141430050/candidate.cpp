@@ -253,7 +253,7 @@ extern bool g_0000000141F71B35;   // 0x0000000141F71B35
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000141430050
-void sub_0000000141430050()
+void protobuf_AddDesc_telemetry_2fnetwork_latency_2eproto()
 {
     if (g_0000000141F71B35)
         return;

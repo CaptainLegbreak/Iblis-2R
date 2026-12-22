@@ -11,7 +11,7 @@ void* sub_0000000140A6A0B0(void* pRegistry, void* pName, void* pPrototype);   //
 void sub_00000001411C5170();   // 0x00000001411C5170
 // iblis: differs called with no arguments: the retail call sets up no argument registers
 // protobuf_AddDesc()
-void sub_00000001411C52E0();   // 0x00000001411C52E0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();   // 0x00000001411C52E0
 // the first message's default instance, created on first use
 void* sub_00000001411C5690();   // 0x00000001411C5690
 
@@ -32,7 +32,7 @@ inline void InternalRegisterGeneratedMessage_1411C5200(void* pDescriptor, void* 
 inline void* SecondDefaultInstance_1411C5200()
 {
     if (g_0000000141E0FB78 == nullptr)
-        sub_00000001411C52E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();
     return g_0000000141E0FB78;
 }
 

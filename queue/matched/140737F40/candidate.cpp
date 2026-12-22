@@ -157,8 +157,8 @@ struct Deletable_0000000140737ED0
 {
     static Deletable_0000000140737ED0* default_instance_;   // 0x0000000141DDCDE0
 };
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
 extern const char g_000000014174D870[];   // 0x000000014174D870
 void* sub_0000000140737E50(void* p1, void* p2);   // 0x0000000140737E50
 extern const char g_000000014174DB80[];   // 0x000000014174DB80
@@ -241,12 +241,12 @@ struct Links1_140737F40
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &sub_0000000140748950);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &protobuf_AddDesc_common_user_data_2eproto);
     }
 };
 
 // 0x0000000140737F40
-void protobuf_AddDesc_140737F40()
+void protobuf_AddDesc_client_keybindings_updated_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -257,8 +257,8 @@ void protobuf_AddDesc_140737F40()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 114
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    sub_0000000140748950();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
     sub_0000000140A808C0(g_000000014174D870, 452);
     InternalRegisterGeneratedFile("client_keybindings_updated.proto", (void (*)(void*, void*))&sub_0000000140737E50);
     Deletable_0000000140737ED0::default_instance_ = (Deletable_0000000140737ED0*)new Object1_140737F40;

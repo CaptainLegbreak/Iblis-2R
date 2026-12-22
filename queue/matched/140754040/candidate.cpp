@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_00000001407543C0();   // 0x00000001407543C0
+void protobuf_AddDesc_settings_system_memory_2eproto();   // 0x00000001407543C0
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141EF85B8;   // 0x0000000141EF85B8
 extern void* g_0000000141EF85A8;   // 0x0000000141EF85A8
@@ -265,7 +265,7 @@ extern int g_0000000141749CD4[];   // 0x0000000141749CD4
 // 0x0000000140754040
 void sub_0000000140754040()
 {
-    sub_00000001407543C0();
+    protobuf_AddDesc_settings_system_memory_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("settings_system_memory.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\settings_system_memory.pb.cc"
     GOOGLE_CHECK(file != NULL);

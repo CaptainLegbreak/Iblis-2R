@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000141252D50();   // 0x0000000141252D50
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fnotification_types_2eproto();   // 0x0000000141252D50
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F675E0;   // 0x0000000141F675E0
 struct Deletable_0000000141252C90;
@@ -294,7 +294,7 @@ extern const int g_00000001417E69D0[];   // 0x00000001417E69D0
 // 0x0000000141252650
 void sub_0000000141252650()
 {
-    sub_0000000141252D50();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fnotification_types_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/notification_types.proto"));
 #line 52 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\notification_types.pb.cc"
     GOOGLE_CHECK(file != NULL);

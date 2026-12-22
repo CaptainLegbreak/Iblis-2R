@@ -189,7 +189,7 @@ struct Object1_1407543C0
 };
 
 // 0x00000001407543C0
-void protobuf_AddDesc_1407543C0()
+void protobuf_AddDesc_settings_system_memory_2eproto()
 {
     static bool already_here = false;
     if (already_here)

@@ -183,8 +183,8 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void sub_00000001411C52E0();   // 0x00000001411C52E0
-void sub_000000014128EEF0();   // 0x000000014128EEF0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();   // 0x00000001411C52E0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2ffield_options_2eproto();   // 0x000000014128EEF0
 void* sub_00000001412A4400(void* p1, void* p2);   // 0x00000001412A4400
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 #ifndef EXTENSIONS_DEFINED
@@ -261,7 +261,7 @@ static struct Deletable_00000001412A4480* g_0000000141E10480;   // 0x0000000141E
 // iblis: differs the unit has several default instances
 static struct Deletable_00000001411C5270* g_0000000141E0FB78;   // 0x0000000141E0FB78
 // iblis: differs the unit has several default instances
-void sub_00000001412A44F0();   // 0x00000001412A44F0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2finvitation_types_2eproto();   // 0x00000001412A44F0
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_1412A44F0
@@ -269,10 +269,10 @@ struct Links1_1412A44F0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0FB78 == nullptr)
-            sub_00000001411C52E0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();
         *(void**)((char*)this + 0x48) = (void*)g_0000000141E0FB78;
         if (g_0000000141E0FB78 == nullptr)
-            sub_00000001411C52E0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141E0FB78;
     }
 };
@@ -280,7 +280,7 @@ extern bool g_0000000141F71AE8;   // 0x0000000141F71AE8
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001412A44F0
-void sub_00000001412A44F0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2finvitation_types_2eproto()
 {
     if (g_0000000141F71AE8)
         return;
@@ -289,8 +289,8 @@ void sub_00000001412A44F0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 120
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001411C52E0();
-    sub_000000014128EEF0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2ffield_options_2eproto();
     sub_0000000140A808C0(g_00000001417F1150, 995);
     InternalRegisterGeneratedFile("bgs/low/pb/client/invitation_types.proto", (void (*)(void*, void*))&sub_00000001412A4400);
     void* pMemory = GetAllocator()->Allocate(sizeof(Object1_1412A44F0), 16);

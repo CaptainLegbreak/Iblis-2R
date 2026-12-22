@@ -190,7 +190,7 @@ struct Object1_1412A63B0
 };
 
 // 0x00000001412A63B0
-void protobuf_AddDesc_1412A63B0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fmessage_types_2eproto()
 {
     static bool already_here = false;
     if (already_here)

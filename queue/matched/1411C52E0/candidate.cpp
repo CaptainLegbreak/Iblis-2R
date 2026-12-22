@@ -183,8 +183,8 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void sub_000000014128EEF0();   // 0x000000014128EEF0
-void sub_0000000141296770();   // 0x0000000141296770
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2ffield_options_2eproto();   // 0x000000014128EEF0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fmessage_options_2eproto();   // 0x0000000141296770
 void sub_00000001411C5200(const void* pFileName);   // 0x00000001411C5200
 struct Object1_1411C52E0
 {
@@ -233,7 +233,7 @@ void sub_00000001411C5270();   // 0x00000001411C5270
 extern const char g_00000001417D2C50[];   // 0x00000001417D2C50
 static struct Deletable_00000001411C5270* g_0000000141E0FB80;   // 0x0000000141E0FB80
 static struct Deletable_00000001411C5270* default_instance_;   // 0x0000000141E0FB78
-void sub_00000001411C52E0();   // 0x00000001411C52E0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();   // 0x00000001411C52E0
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_1411C52E0
@@ -248,7 +248,7 @@ extern bool g_0000000141F71A46;   // 0x0000000141F71A46
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001411C52E0
-void sub_00000001411C52E0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto()
 {
     if (g_0000000141F71A46)
         return;
@@ -257,8 +257,8 @@ void sub_00000001411C52E0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 110
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_000000014128EEF0();
-    sub_0000000141296770();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2ffield_options_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fmessage_options_2eproto();
     sub_0000000140A808C0(g_00000001417D2C50, 385);
     InternalRegisterGeneratedFile("bgs/low/pb/client/entity_types.proto", (void (*)(void*, void*))&sub_00000001411C5200);
     g_0000000141E0FB80 = (Deletable_00000001411C5270*)new Object1_1411C52E0;

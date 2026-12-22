@@ -237,7 +237,7 @@ struct Object_1413DF010
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
     char aData[0x68];
 };
-void sub_00000001413BCB00();   // 0x00000001413BCB00
+void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
 extern const char g_00000001418074D0[];   // 0x00000001418074D0
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 // file-local here: the link knew that nobody takes the address of a default instance pointer
@@ -269,7 +269,7 @@ static void* g_0000000141E10790;   // 0x0000000141E10790
 static IProvider* g_0000000141E10730;   // 0x0000000141E10730
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001413D1F30();   // 0x00000001413D1F30
-void protobuf_AddDesc_1413D20D0();   // 0x00000001413D20D0
+void protobuf_AddDesc_rpc_external_2fv1_2fgame_management_2eproto();   // 0x00000001413D20D0
 
 // A string with a 16-byte inline buffer.
 struct LiteString_1413D20D0
@@ -484,13 +484,13 @@ struct Links1_1413D20D0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E10728 == nullptr)
-            protobuf_AddDesc_1413D20D0();
+            protobuf_AddDesc_rpc_external_2fv1_2fgame_management_2eproto();
         *(void**)((char*)this + 0x38) = (void*)g_0000000141E10728;
     }
 };
 
 // 0x00000001413D20D0
-void protobuf_AddDesc_1413D20D0()
+void protobuf_AddDesc_rpc_external_2fv1_2fgame_management_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -501,7 +501,7 @@ void protobuf_AddDesc_1413D20D0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 54
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001413BCB00();
+    protobuf_AddDesc_rpc_external_2fheader_2eproto();
     g_0000000141E10738 = (void*)new Object1_1413D20D0;
     g_0000000141E10760 = (void*)new Object2_1413D20D0;
     g_0000000141E10748 = (IProvider*)new Constructed_1413D3950;

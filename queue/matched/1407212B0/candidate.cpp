@@ -156,8 +156,8 @@ struct Object_14071F390
 {
     static Object_14071F390* default_instance_;   // 0x0000000141DDCD60
 };
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
 extern const char g_000000014174A850[];   // 0x000000014174A850
 void* sub_0000000140721220(void* p1, void* p2);   // 0x0000000140721220
 extern const char g_000000014174A968[];   // 0x000000014174A968
@@ -209,12 +209,12 @@ struct Links1_1407212B0
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &sub_0000000140748950);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &protobuf_AddDesc_common_user_data_2eproto);
     }
 };
 
 // 0x00000001407212B0
-void protobuf_AddDesc_1407212B0()
+void protobuf_AddDesc_network_bgs_disconnect_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -225,8 +225,8 @@ void protobuf_AddDesc_1407212B0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 90
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    sub_0000000140748950();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
     sub_0000000140A808C0(g_000000014174A850, 274);
     InternalRegisterGeneratedFile("network_bgs_disconnect.proto", (void (*)(void*, void*))&sub_0000000140721220);
     Object_14071F390::default_instance_ = (Object_14071F390*)new Object1_1407212B0;

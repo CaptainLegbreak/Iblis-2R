@@ -157,9 +157,9 @@ struct Message_1407480E0
 {
     static Message_1407480E0* default_instance_;   // 0x0000000141DDCE48
 };
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
-void sub_000000014073D400();   // 0x000000014073D400
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
+void protobuf_AddDesc_common_character_details_2eproto();   // 0x000000014073D400
 extern const char g_000000014174F880[];   // 0x000000014174F880
 void sub_00000001407474E0();   // 0x00000001407474E0
 extern const char g_000000014174F9E8[];   // 0x000000014174F9E8
@@ -218,13 +218,13 @@ struct Links1_140747570
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x28) = DefaultInstance((void*&)g_0000000141DDCE50, &sub_0000000140748950);
-        *(void**)((char*)this + 0x30) = DefaultInstance((void*&)g_0000000141DDCE08, &sub_000000014073D400);
+        *(void**)((char*)this + 0x28) = DefaultInstance((void*&)g_0000000141DDCE50, &protobuf_AddDesc_common_user_data_2eproto);
+        *(void**)((char*)this + 0x30) = DefaultInstance((void*&)g_0000000141DDCE08, &protobuf_AddDesc_common_character_details_2eproto);
     }
 };
 
 // 0x0000000140747570
-void protobuf_AddDesc_140747570()
+void protobuf_AddDesc_player_report_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -235,9 +235,9 @@ void protobuf_AddDesc_140747570()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 91
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    sub_0000000140748950();
-    sub_000000014073D400();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
+    protobuf_AddDesc_common_character_details_2eproto();
     sub_0000000140A808C0(g_000000014174F880, 357);
     InternalRegisterGeneratedFile("player_report.proto", (void (*)(void*, void*))&sub_00000001407474E0);
     Message_1407480E0::default_instance_ = (Message_1407480E0*)new Object1_140747570;

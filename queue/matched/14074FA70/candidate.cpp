@@ -198,7 +198,7 @@ struct Object1_14074FA70
 };
 
 // 0x000000014074FA70
-void protobuf_AddDesc_14074FA70()
+void protobuf_AddDesc_settings_system_cpu_2eproto()
 {
     static bool already_here = false;
     if (already_here)

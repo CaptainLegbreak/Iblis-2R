@@ -160,8 +160,8 @@ static Deletable_0000000141286370* default_instance_;   // 0x0000000141E10350
 struct ProtoString_1413B9650;
 struct Deletable_0000000141286370;
 struct Deletable_141288440;
-void protobuf_AddDesc_141288510();   // 0x0000000141288510
-void protobuf_AddDesc_14126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();   // 0x0000000141288510
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417ED090[];   // 0x00000001417ED090
 void* sub_0000000141286280(void* p1, void* p2);   // 0x0000000141286280
 extern const char g_00000001417ED550[];   // 0x00000001417ED550
@@ -279,13 +279,13 @@ struct Links1_141286430
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E10370 == nullptr)
-            protobuf_AddDesc_141288510();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();
         *(void**)((char*)this + 0x30) = (void*)g_0000000141E10370;
     }
 };
 
 // 0x0000000141286430
-void protobuf_AddDesc_141286430()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_service_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -296,8 +296,8 @@ void protobuf_AddDesc_141286430()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 159
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    protobuf_AddDesc_141288510();
-    protobuf_AddDesc_14126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417ED090, 993);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/authentication_service.proto", (void (*)(void*, void*))&sub_0000000141286280);
     Instance_141E10350::default_instance_ = (Deletable_0000000141286370*)new Object1_141286430;

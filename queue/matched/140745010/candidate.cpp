@@ -166,9 +166,9 @@ static Deletable_000000014073EA00* default_instance_;   // 0x0000000141DDCE18
 struct ProtoString_1413B9650;
 struct Deletable_0000000140744FA0;
 struct Deletable_000000014073EA00;
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void protobuf_AddDesc_140748950();   // 0x0000000140748950
-void sub_000000014073EA70();   // 0x000000014073EA70
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
+void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
 extern const char g_000000014174F450[];   // 0x000000014174F450
 void* sub_0000000140744F20(void* p1, void* p2);   // 0x0000000140744F20
 extern const char g_000000014174F758[];   // 0x000000014174F758
@@ -180,7 +180,7 @@ static Deletable_0000000140744FA0* g_0000000141DDCE40;   // 0x0000000141DDCE40
 static void* g_0000000141DDCE50;   // 0x0000000141DDCE50
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000140744FA0();   // 0x0000000140744FA0
-void protobuf_AddDesc_140745010();   // 0x0000000140745010
+void protobuf_AddDesc_client_changed_input_method_2eproto();   // 0x0000000140745010
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
@@ -251,19 +251,19 @@ struct Links1_140745010
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141DDCE50 == nullptr)
-            protobuf_AddDesc_140748950();
+            protobuf_AddDesc_common_user_data_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCE50;
         if (g_0000000141DDCE40 == nullptr)
-            protobuf_AddDesc_140745010();
+            protobuf_AddDesc_client_changed_input_method_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141DDCE40;
         if (Deletable_000000014073EA00_file::default_instance_ == nullptr)
-            sub_000000014073EA70();
+            protobuf_AddDesc_common_game_context_2eproto();
         *(void**)((char*)this + 0x28) = (void*)Deletable_000000014073EA00_file::default_instance_;
     }
 };
 
 // 0x0000000140745010
-void protobuf_AddDesc_140745010()
+void protobuf_AddDesc_client_changed_input_method_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -274,9 +274,9 @@ void protobuf_AddDesc_140745010()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 115
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    protobuf_AddDesc_140748950();
-    sub_000000014073EA70();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
+    protobuf_AddDesc_common_game_context_2eproto();
     sub_0000000140A808C0(g_000000014174F450, 579);
     InternalRegisterGeneratedFile("client_changed_input_method.proto", (void (*)(void*, void*))&sub_0000000140744F20);
     Deletable_0000000140744FA0_file::default_instance_ = (Deletable_0000000140744FA0*)new Object1_140745010;

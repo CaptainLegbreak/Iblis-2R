@@ -291,7 +291,7 @@ extern const char g_00000001417F51F0[];   // 0x00000001417F51F0
 static struct Deletable_0000000140714120* g_0000000141E10558;   // 0x0000000141E10558
 static struct Deletable_0000000140714120* g_0000000141E10540;   // 0x0000000141E10540
 static struct IProvider* g_0000000141DEB020;   // 0x0000000141DEB020
-void sub_00000001412BD610();   // 0x00000001412BD610
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fservice_options_2eproto();   // 0x00000001412BD610
 // The message's default instance, registering its file first when needed.
 inline const void* DefaultInstance_141DEB020()
 {
@@ -303,21 +303,21 @@ inline const void* DefaultInstance_141DEB020()
 inline const void* DefaultInstance_141E10558()
 {
     if (g_0000000141E10558 == nullptr)
-        sub_00000001412BD610();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fservice_options_2eproto();
     return g_0000000141E10558;
 }
 // The message's default instance, registering its file first when needed.
 inline const void* DefaultInstance_141E10540()
 {
     if (g_0000000141E10540 == nullptr)
-        sub_00000001412BD610();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fservice_options_2eproto();
     return g_0000000141E10540;
 }
 // The message's default instance, registering the file first when needed.
 inline const void* DefaultInstance3_1412BD610()
 {
     if (g_0000000141E10558 == nullptr)
-        sub_00000001412BD610();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fservice_options_2eproto();
     return g_0000000141E10558;
 }
 static void* g_0000000141E10550;   // 0x0000000141E10550
@@ -325,7 +325,7 @@ static void* g_0000000141E10550;   // 0x0000000141E10550
 inline const void* DefaultInstance4_1412BD610()
 {
     if (g_0000000141E10540 == nullptr)
-        sub_00000001412BD610();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fservice_options_2eproto();
     return g_0000000141E10540;
 }
 static void* g_0000000141E10548;   // 0x0000000141E10548
@@ -333,7 +333,7 @@ extern bool g_0000000141F71AF3;   // 0x0000000141F71AF3
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001412BD610
-void sub_00000001412BD610()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fservice_options_2eproto()
 {
     if (g_0000000141F71AF3)
         return;

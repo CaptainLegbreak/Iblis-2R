@@ -1,7 +1,7 @@
 // Registers this type's descriptor with the reflection registry.
 void sub_0000000140749DE0();   // 0x0000000140749DE0
 // iblis: differs called here with no argument setup; whole-program optimization dropped the unused arguments
-void sub_0000000140749F00();   // 0x0000000140749F00
+void protobuf_AddDesc_settings_game_audio_2eproto();   // 0x0000000140749F00
 
 extern void* g_0000000141DDCE58;   // 0x0000000141DDCE58
 extern void* g_0000000141EF8510;   // 0x0000000141EF8510
@@ -17,7 +17,7 @@ void sub_0000000140749E70()
     void* pType = g_0000000141DDCE58;
     if (!pType)
     {
-        sub_0000000140749F00();
+        protobuf_AddDesc_settings_game_audio_2eproto();
         pType = g_0000000141DDCE58;
     }
     void* pName = g_0000000141EF8510;

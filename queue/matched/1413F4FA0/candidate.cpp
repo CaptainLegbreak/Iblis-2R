@@ -234,7 +234,7 @@ extern bool g_0000000141F71B1B;   // 0x0000000141F71B1B
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001413F4FA0
-void sub_00000001413F4FA0()
+void protobuf_AddDesc_rpc_external_2fv1_2fhttp_proxy_2eproto()
 {
     if (g_0000000141F71B1B)
         return;

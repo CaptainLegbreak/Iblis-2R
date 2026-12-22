@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_000000014075B350();   // 0x000000014075B350
+void protobuf_AddDesc_common_inventory_state_2eproto();   // 0x000000014075B350
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141EF8660;   // 0x0000000141EF8660
 struct Deletable_000000014075B2E0;
@@ -274,7 +274,7 @@ extern const int g_00000001417521B0[];   // 0x00000001417521B0
 // 0x000000014075AE80
 void sub_000000014075AE80()
 {
-    sub_000000014075B350();
+    protobuf_AddDesc_common_inventory_state_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("common_inventory_state.proto"));
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\common_inventory_state.pb.cc"
     GOOGLE_CHECK(file != NULL);

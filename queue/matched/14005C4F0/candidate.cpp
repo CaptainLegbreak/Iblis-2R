@@ -5,7 +5,7 @@ struct InitNode
     void (*pfnInit)();
     InitNode* pNext;
 };
-void sub_0000000141521430();   // 0x0000000141521430
+void protobuf_AddDesc_standard_2fattribution_2fpurchase_2eproto();   // 0x0000000141521430
 extern InitNode g_0000000141EBE528;   // 0x0000000141EBE528
 extern InitNode* g_0000000141DEAF88;   // 0x0000000141DEAF88
 
@@ -13,7 +13,7 @@ extern InitNode* g_0000000141DEAF88;   // 0x0000000141DEAF88
 // 0x000000014005C4F0
 void sub_000000014005C4F0()
 {
-    g_0000000141EBE528.pfnInit = sub_0000000141521430;
+    g_0000000141EBE528.pfnInit = protobuf_AddDesc_standard_2fattribution_2fpurchase_2eproto;
     InitNode** ppLink = &g_0000000141DEAF88;
     while (*ppLink)
         ppLink = &(*ppLink)->pNext;

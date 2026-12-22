@@ -167,7 +167,7 @@ extern Deletable_0000000141226A80* g_0000000141E0FFB0;   // 0x0000000141E0FFB0
 extern const char g_00000001417E12D8[];   // 0x00000001417E12D8
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000141226A80();   // 0x0000000141226A80
-void protobuf_AddDesc_141226AF0();   // 0x0000000141226AF0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fcontent_handle_types_2eproto();   // 0x0000000141226AF0
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
@@ -238,12 +238,12 @@ struct Links1_141226AF0
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141E0FFB0, &protobuf_AddDesc_141226AF0);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141E0FFB0, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fcontent_handle_types_2eproto);
     }
 };
 
 // 0x0000000141226AF0
-void protobuf_AddDesc_141226AF0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fcontent_handle_types_2eproto()
 {
     static bool already_here = false;
     if (already_here)

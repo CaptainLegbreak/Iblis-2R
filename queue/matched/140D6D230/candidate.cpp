@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140D6D5B0();   // 0x0000000140D6D5B0
+void protobuf_AddDesc_item_dropped_2eproto();   // 0x0000000140D6D5B0
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141F64CE8;   // 0x0000000141F64CE8
 extern void* g_0000000141F64CE0;   // 0x0000000141F64CE0
@@ -266,7 +266,7 @@ extern int g_0000000141749290[];   // 0x0000000141749290
 // 0x0000000140D6D230
 void sub_0000000140D6D230()
 {
-    sub_0000000140D6D5B0();
+    protobuf_AddDesc_item_dropped_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("item_dropped.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\item_dropped.pb.cc"
     GOOGLE_CHECK(file != NULL);

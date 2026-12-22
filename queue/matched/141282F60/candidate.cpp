@@ -220,7 +220,7 @@ struct Object2_141282F60
 };
 
 // 0x0000000141282F60
-void protobuf_AddDesc_141282F60()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fprofanity_filter_config_2eproto()
 {
     static bool already_here = false;
     if (already_here)

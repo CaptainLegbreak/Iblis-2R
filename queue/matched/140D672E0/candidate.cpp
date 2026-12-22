@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140D677A0();   // 0x0000000140D677A0
+void protobuf_AddDesc_game_completed_respec_2eproto();   // 0x0000000140D677A0
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F64C78;   // 0x0000000141F64C78
 extern void* g_0000000141F64C60;   // 0x0000000141F64C60
@@ -277,7 +277,7 @@ extern int g_0000000141749CD4[];   // 0x0000000141749CD4
 // 0x0000000140D672E0
 void sub_0000000140D672E0()
 {
-    sub_0000000140D677A0();
+    protobuf_AddDesc_game_completed_respec_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_completed_respec.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_completed_respec.pb.cc"
     GOOGLE_CHECK(file != NULL);

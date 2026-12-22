@@ -201,7 +201,7 @@ struct Object1_140750DF0
 };
 
 // 0x0000000140750DF0
-void protobuf_AddDesc_140750DF0()
+void protobuf_AddDesc_settings_game_automap_2eproto()
 {
     static bool already_here = false;
     if (already_here)

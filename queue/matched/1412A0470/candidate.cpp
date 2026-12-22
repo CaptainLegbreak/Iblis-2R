@@ -183,7 +183,7 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void protobuf_AddDesc_141173F50();   // 0x0000000141173F50
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();   // 0x0000000141173F50
 void* sub_00000001412A01D0(void* pArg1, void* pArg2);   // 0x00000001412A01D0
 // file-local: the link knew that no pointer reaches it
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
@@ -374,7 +374,7 @@ static void* g_0000000141F67C98;   // 0x0000000141F67C98
 static void* g_0000000141E0F8E0;   // 0x0000000141E0F8E0
 static void* g_0000000141E0F888;   // 0x0000000141E0F888
 static void* g_0000000141E0F878;   // 0x0000000141E0F878
-void sub_00000001412A0470();   // 0x00000001412A0470
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_types_2eproto();   // 0x00000001412A0470
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_1412A0470
@@ -382,13 +382,13 @@ struct Links1_1412A0470
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            protobuf_AddDesc_141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (g_0000000141E0F888 == nullptr)
-            protobuf_AddDesc_141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x38) = (void*)g_0000000141E0F888;
         if (g_0000000141E0F878 == nullptr)
-            protobuf_AddDesc_141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x48) = (void*)g_0000000141E0F878;
     }
 };
@@ -399,7 +399,7 @@ struct Links2_1412A0470
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            protobuf_AddDesc_141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
     }
 };
@@ -410,10 +410,10 @@ struct Links3_1412A0470
     __forceinline void InitAsDefaultInstance()
     {
         if (g_141E10458 == nullptr)
-            sub_00000001412A0470();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_141E10458;
         if (g_141E10478 == nullptr)
-            sub_00000001412A0470();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_types_2eproto();
         *(void**)((char*)this + 0x30) = (void*)g_141E10478;
     }
 };
@@ -424,7 +424,7 @@ struct Links4_1412A0470
     __forceinline static void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            protobuf_AddDesc_141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)g_0000000141F67C98 + 0x0) = (void*)g_0000000141E0F8E0;
         *(void**)((char*)g_0000000141F67C98 + 0x10) = (void*)g_0000000141DEAF58;
         *(int*)((char*)g_0000000141F67C98 + 0x8) = 0;
@@ -434,7 +434,7 @@ extern bool g_0000000141F71AD7;   // 0x0000000141F71AD7
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001412A0470
-void sub_00000001412A0470()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_types_2eproto()
 {
     if (g_0000000141F71AD7)
         return;
@@ -443,7 +443,7 @@ void sub_00000001412A0470()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 238
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    protobuf_AddDesc_141173F50();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
     sub_0000000140A808C0(g_00000001417F0630, 1653);
     InternalRegisterGeneratedFile("bgs/low/pb/client/session_types.proto", (void (*)(void*, void*))&sub_00000001412A01D0);
     g_141E10470 = (void*)new Object1_1412A0470;

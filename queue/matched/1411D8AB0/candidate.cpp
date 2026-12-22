@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_00000001411D93F0();   // 0x00000001411D93F0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_players_types_2eproto();   // 0x00000001411D93F0
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F66B98;   // 0x0000000141F66B98
 struct Deletable_00000001411D92D0;
@@ -290,7 +290,7 @@ extern const int g_0000000141749CD4_3[];   // 0x0000000141749CD4
 // 0x00000001411D8AB0
 void sub_00000001411D8AB0()
 {
-    sub_00000001411D93F0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_players_types_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v1/recent_players_types.proto"));
 #line 59 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\recent_players_types.pb.cc"
     GOOGLE_CHECK(file != NULL);

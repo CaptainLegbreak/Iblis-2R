@@ -138,7 +138,7 @@ extern void* GameAccountNotification_descriptor_;   // 0x0000000141F67130
 extern void* GameAccountSessionNotification_descriptor_;   // 0x0000000141F67018
 
 void sub_000000014120CD70(void* p1, void* p2);   // 0x000000014120CD70
-void protobuf_AddDesc_14120D8E0();   // 0x000000014120D8E0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();   // 0x000000014120D8E0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
 
@@ -150,7 +150,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance0 = Message_141E0FE60::default_instance_;
     if (!pInstance0)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance0 = Message_141E0FE60::default_instance_;
     }
     void* pName0 = ResolveAccountRequest_descriptor_;
@@ -159,7 +159,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance1 = Message_141E0FEC0::default_instance_;
     if (!pInstance1)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance1 = Message_141E0FEC0::default_instance_;
     }
     void* pName1 = ResolveAccountResponse_descriptor_;
@@ -168,7 +168,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance2 = Message_141E0FF18::default_instance_;
     if (!pInstance2)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance2 = Message_141E0FF18::default_instance_;
     }
     void* pName2 = GameAccountFlagUpdateRequest_descriptor_;
@@ -177,7 +177,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance3 = g_0000000141E0FED0;
     if (!pInstance3)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance3 = g_0000000141E0FED0;
     }
     void* pName3 = SubscriptionUpdateRequest_descriptor_;
@@ -186,7 +186,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance4 = g_0000000141E0FEE0;
     if (!pInstance4)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance4 = g_0000000141E0FEE0;
     }
     void* pName4 = SubscriptionUpdateResponse_descriptor_;
@@ -195,7 +195,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance5 = Message_141E0FEE8::default_instance_;
     if (!pInstance5)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance5 = Message_141E0FEE8::default_instance_;
     }
     void* pName5 = GetAccountStateRequest_descriptor_;
@@ -204,7 +204,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance6 = Message::default_instance_;
     if (!pInstance6)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance6 = Message::default_instance_;
     }
     void* pName6 = GetAccountStateResponse_descriptor_;
@@ -213,7 +213,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance7 = Message_141E0FE68::default_instance_;
     if (!pInstance7)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance7 = Message_141E0FE68::default_instance_;
     }
     void* pName7 = GetSignedAccountStateRequest_descriptor_;
@@ -222,7 +222,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance8 = g_0000000141E0FF00;
     if (!pInstance8)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance8 = g_0000000141E0FF00;
     }
     void* pName8 = GetSignedAccountStateResponse_descriptor_;
@@ -231,7 +231,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance9 = Message_141E0FEB8::default_instance_;
     if (!pInstance9)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance9 = Message_141E0FEB8::default_instance_;
     }
     void* pName9 = GetGameAccountStateRequest_descriptor_;
@@ -240,7 +240,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance10 = Message_141E0FE70::default_instance_;
     if (!pInstance10)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance10 = Message_141E0FE70::default_instance_;
     }
     void* pName10 = GetGameAccountStateResponse_descriptor_;
@@ -249,7 +249,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance11 = Message_141E0FF20::default_instance_;
     if (!pInstance11)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance11 = Message_141E0FF20::default_instance_;
     }
     void* pName11 = GetLicensesRequest_descriptor_;
@@ -258,7 +258,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance12 = g_0000000141E0FE98;
     if (!pInstance12)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance12 = g_0000000141E0FE98;
     }
     void* pName12 = GetLicensesResponse_descriptor_;
@@ -267,7 +267,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance13 = Message_141E0FE90::default_instance_;
     if (!pInstance13)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance13 = Message_141E0FE90::default_instance_;
     }
     void* pName13 = GetGameSessionInfoRequest_descriptor_;
@@ -276,7 +276,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance14 = Message_141E0FF10::default_instance_;
     if (!pInstance14)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance14 = Message_141E0FF10::default_instance_;
     }
     void* pName14 = GetGameSessionInfoResponse_descriptor_;
@@ -285,7 +285,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance15 = Message_141E0FEF8::default_instance_;
     if (!pInstance15)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance15 = Message_141E0FEF8::default_instance_;
     }
     void* pName15 = GetGameTimeRemainingInfoRequest_descriptor_;
@@ -294,7 +294,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance16 = Message_141E0FE80::default_instance_;
     if (!pInstance16)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance16 = Message_141E0FE80::default_instance_;
     }
     void* pName16 = GetGameTimeRemainingInfoResponse_descriptor_;
@@ -303,7 +303,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance17 = Message_141E0FF08::default_instance_;
     if (!pInstance17)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance17 = Message_141E0FF08::default_instance_;
     }
     void* pName17 = GetCAISInfoRequest_descriptor_;
@@ -312,7 +312,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance18 = Message_141E0FE88::default_instance_;
     if (!pInstance18)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance18 = Message_141E0FE88::default_instance_;
     }
     void* pName18 = GetCAISInfoResponse_descriptor_;
@@ -321,7 +321,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance19 = Message_141E0FEA0::default_instance_;
     if (!pInstance19)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance19 = Message_141E0FEA0::default_instance_;
     }
     void* pName19 = GetAuthorizedDataRequest_descriptor_;
@@ -330,7 +330,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance20 = g_0000000141E0FEC8;
     if (!pInstance20)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance20 = g_0000000141E0FEC8;
     }
     void* pName20 = GetAuthorizedDataResponse_descriptor_;
@@ -339,7 +339,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance21 = Message_141E0FE78::default_instance_;
     if (!pInstance21)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance21 = Message_141E0FE78::default_instance_;
     }
     void* pName21 = GetAccountInfoRequest_descriptor_;
@@ -348,7 +348,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance22 = Message_141E0FF30::default_instance_;
     if (!pInstance22)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance22 = Message_141E0FF30::default_instance_;
     }
     void* pName22 = GetAccountInfoResponse_descriptor_;
@@ -357,7 +357,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance23 = Message_141E0FED8::default_instance_;
     if (!pInstance23)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance23 = Message_141E0FED8::default_instance_;
     }
     void* pName23 = GetAccountPlatformRestrictionsRequest_descriptor_;
@@ -366,7 +366,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance24 = Message_141E0FEA8::default_instance_;
     if (!pInstance24)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance24 = Message_141E0FEA8::default_instance_;
     }
     void* pName24 = GetAccountPlatformRestrictionsResponse_descriptor_;
@@ -375,7 +375,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance25 = Message_141E0FF28::default_instance_;
     if (!pInstance25)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance25 = Message_141E0FF28::default_instance_;
     }
     void* pName25 = AccountStateNotification_descriptor_;
@@ -384,7 +384,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance26 = Message_141E0FEB0::default_instance_;
     if (!pInstance26)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance26 = Message_141E0FEB0::default_instance_;
     }
     void* pName26 = GameAccountStateNotification_descriptor_;
@@ -393,7 +393,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance27 = Message_141E0FEF0::default_instance_;
     if (!pInstance27)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance27 = Message_141E0FEF0::default_instance_;
     }
     void* pName27 = GameAccountNotification_descriptor_;
@@ -402,7 +402,7 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pInstance28 = Message_141E0FF38::default_instance_;
     if (!pInstance28)
     {
-        protobuf_AddDesc_14120D8E0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
         pInstance28 = Message_141E0FF38::default_instance_;
     }
     void* pName28 = GameAccountSessionNotification_descriptor_;

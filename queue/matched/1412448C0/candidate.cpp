@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000141245310();   // 0x0000000141245310
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_listener_2eproto();   // 0x0000000141245310
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F674D8;   // 0x0000000141F674D8
 struct Deletable_00000001412451C0;
@@ -294,7 +294,7 @@ extern const int g_000000014174A138_7[];   // 0x000000014174A138
 // 0x00000001412448C0
 void sub_00000001412448C0()
 {
-    sub_0000000141245310();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_listener_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/friends_listener.proto"));
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\friends_listener.pb.cc"
     GOOGLE_CHECK(file != NULL);

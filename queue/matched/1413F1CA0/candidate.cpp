@@ -175,7 +175,7 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-void sub_00000001413BCB00();   // 0x00000001413BCB00
+void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
 struct Object1_1413F1CA0
 {
     virtual void* sub_0000000140C6E9A0(unsigned int nFlags);   // 0x0000000140C6E9A0
@@ -200,13 +200,13 @@ void sub_00000001413F1C60();   // 0x00000001413F1C60
 // file-local: the link knew that no pointer reaches a default instance's pointer
 static struct IProvider* g_0000000141E10848;   // 0x0000000141E10848
 static struct IProvider* g_0000000141E10850;   // 0x0000000141E10850
-void sub_00000001413F1CA0();   // 0x00000001413F1CA0
+void protobuf_AddDesc_rpc_external_2fv1_2ffriend_info_2eproto();   // 0x00000001413F1CA0
 
 extern bool g_0000000141F71B19;   // 0x0000000141F71B19
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001413F1CA0
-void sub_00000001413F1CA0()
+void protobuf_AddDesc_rpc_external_2fv1_2ffriend_info_2eproto()
 {
     if (g_0000000141F71B19)
         return;
@@ -215,7 +215,7 @@ void sub_00000001413F1CA0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 38
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001413BCB00();
+    protobuf_AddDesc_rpc_external_2fheader_2eproto();
     g_0000000141E10848 = (IProvider*)new Object1_1413F1CA0;
     void* pMemory = GetAllocator()->Allocate(0x70, 16);
     g_0000000141E10850 = pMemory ? (IProvider*)sub_00000001413F2210((Message_1413F2210*)pMemory) : nullptr;

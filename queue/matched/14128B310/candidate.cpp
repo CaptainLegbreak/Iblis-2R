@@ -167,8 +167,8 @@ struct Deletable_000000014128B270;
 struct ProtoString_1413B9650;
 struct Deletable_141288440;
 struct Reply_141284CF0;
-void protobuf_AddDesc_141288510();   // 0x0000000141288510
-void protobuf_AddDesc_14126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();   // 0x0000000141288510
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417EDDF0[];   // 0x00000001417EDDF0
 void* sub_000000014128B1C0(void* p1, void* p2);   // 0x000000014128B1C0
 extern const char g_00000001417EE2C8[];   // 0x00000001417EE2C8
@@ -262,7 +262,7 @@ struct Links1_14128B310
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E10368 == nullptr)
-            protobuf_AddDesc_141288510();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E10368;
     }
 };
@@ -273,13 +273,13 @@ struct Links2_14128B310
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E10378 == nullptr)
-            protobuf_AddDesc_141288510();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E10378;
     }
 };
 
 // 0x000000014128B310
-void protobuf_AddDesc_14128B310()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_listener_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -290,8 +290,8 @@ void protobuf_AddDesc_14128B310()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 136
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    protobuf_AddDesc_141288510();
-    protobuf_AddDesc_14126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417EDDF0, 1081);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/authentication_listener.proto", (void (*)(void*, void*))&sub_000000014128B1C0);
     Instance_141E10380::default_instance_ = (Deletable_000000014128B270*)new Object1_14128B310;

@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140D7AF80();   // 0x0000000140D7AF80
+void protobuf_AddDesc_performance_decrease_update_2eproto();   // 0x0000000140D7AF80
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141F64DE0;   // 0x0000000141F64DE0
 extern void* g_0000000141F64DE8;   // 0x0000000141F64DE8
@@ -265,7 +265,7 @@ extern const int g_00000001417A6F50[];   // 0x00000001417A6F50
 // 0x0000000140D7AC00
 void sub_0000000140D7AC00()
 {
-    sub_0000000140D7AF80();
+    protobuf_AddDesc_performance_decrease_update_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("performance_decrease_update.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\performance_decrease_update.pb.cc"
     GOOGLE_CHECK(file != NULL);

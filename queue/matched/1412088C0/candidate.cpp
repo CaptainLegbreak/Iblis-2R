@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000141208C40();   // 0x0000000141208C40
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsemantic_version_2eproto();   // 0x0000000141208C40
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141EF8548;   // 0x0000000141F66F88
 extern void* g_0000000141F66F80;   // 0x0000000141F66F80
@@ -265,7 +265,7 @@ extern const int g_00000001417CC900[];   // 0x00000001417CC900
 // 0x00000001412088C0
 void sub_00000001412088C0()
 {
-    sub_0000000141208C40();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsemantic_version_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/semantic_version.proto"));
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\semantic_version.pb.cc"
     GOOGLE_CHECK(file != NULL);

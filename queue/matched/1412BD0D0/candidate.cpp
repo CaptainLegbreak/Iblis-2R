@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_00000001412BD610();   // 0x00000001412BD610
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fservice_options_2eproto();   // 0x00000001412BD610
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F67E98;   // 0x0000000141F67E98
 struct Deletable_0000000140714120;
@@ -274,7 +274,7 @@ extern const int g_00000001417F5630[];   // 0x00000001417F5630
 // 0x00000001412BD0D0
 void sub_00000001412BD0D0()
 {
-    sub_00000001412BD610();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fservice_options_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/global_extensions/service_options.proto"));
 #line 45 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\global_extensions\\service_options.pb.cc"
     GOOGLE_CHECK(file != NULL);

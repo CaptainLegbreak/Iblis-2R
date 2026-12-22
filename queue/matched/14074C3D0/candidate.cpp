@@ -192,7 +192,7 @@ struct Object1_14074C3D0
 };
 
 // 0x000000014074C3D0
-void protobuf_AddDesc_14074C3D0()
+void protobuf_AddDesc_settings_game_global_creation_2eproto()
 {
     static bool already_here = false;
     if (already_here)

@@ -1,0 +1,550 @@
+// Registers 38 generated messages' default instances by name, building them on first use.
+
+struct Message;
+struct Message_1411DEC70;
+struct Owned_140718EE0
+{
+    virtual ~Owned_140718EE0();
+};
+
+struct Message_141E0FCF0
+{
+    static Message_141E0FCF0* default_instance_;   // 0x0000000141E0FCF0
+};
+struct Message_141E0FD68
+{
+    static Message* default_instance_;   // 0x0000000141E0FD68
+};
+struct Message1411E2A20
+{
+    static Message1411E2A20* default_instance_;   // 0x0000000141E0FD70
+};
+struct Message_141E0FD20
+{
+    static Message* default_instance_;   // 0x0000000141E0FD20
+};
+struct Message_141E0FD98
+{
+    static Message* default_instance_;   // 0x0000000141E0FD98
+};
+extern Message_1411DEC70* g_0000000141E0FD30;   // 0x0000000141E0FD30
+struct Message_141E0FD48
+{
+    static Message* default_instance_;   // 0x0000000141E0FD48
+};
+struct Message_141E0FD08
+{
+    static Message* default_instance_;   // 0x0000000141E0FD08
+};
+struct Message_141E0FCD0
+{
+    static Message* default_instance_;   // 0x0000000141E0FCD0
+};
+struct Message_141E0FD78
+{
+    static Message* default_instance_;   // 0x0000000141E0FD78
+};
+struct Message1411E5FD0
+{
+    static Message1411E5FD0* default_instance_;   // 0x0000000141E0FDB0
+};
+struct Message_141E0FD60
+{
+    static Message* default_instance_;   // 0x0000000141E0FD60
+};
+struct Owner_1411E7E30
+{
+    static Owner_1411E7E30* default_instance_;   // 0x0000000141E0FD10
+};
+struct Message_141E0FD90
+{
+    static Message* default_instance_;   // 0x0000000141E0FD90
+};
+struct Message_1411E8820
+{
+    static Message_1411E8820* default_instance_;   // 0x0000000141E0FD88
+};
+struct Message_1411E92B0
+{
+    static Message_1411E92B0* default_instance_;   // 0x0000000141E0FD28
+};
+struct Message_1411E99D0
+{
+    static Message_1411E99D0* default_instance_;   // 0x0000000141E0FDA0
+};
+struct Message_1411EA460
+{
+    static Message_1411EA460* default_instance_;   // 0x0000000141E0FD40
+};
+struct Message_141E0FD50
+{
+    static Message_141E0FD50* default_instance_;   // 0x0000000141E0FD50
+};
+struct Message_141E0FCF8
+{
+    static Message_141E0FCF8* default_instance_;   // 0x0000000141E0FCF8
+};
+struct Message_1411EBD90
+{
+    static Message_1411EBD90* default_instance_;   // 0x0000000141E0FD80
+};
+struct Message_1411EC8A0
+{
+    static Message_1411EC8A0* default_instance_;   // 0x0000000141E0FD38
+};
+struct Message_1411ED240
+{
+    static Message_1411ED240* default_instance_;   // 0x0000000141E0FDA8
+};
+struct Message_1411ED9E0
+{
+    static Message_1411ED9E0* default_instance_;   // 0x0000000141E0FD58
+};
+struct Message_1411EDFC0
+{
+    static Message_1411EDFC0* default_instance_;   // 0x0000000141E0FD18
+};
+struct Message_1411EE930
+{
+    static Message_1411EE930* default_instance_;   // 0x0000000141E0FD00
+};
+struct Message_1411EF600
+{
+    static Message_1411EF600* default_instance_;   // 0x0000000141E0FCB0
+};
+struct Message_141E0FC98
+{
+    static Message_141E0FC98* default_instance_;   // 0x0000000141E0FC98
+};
+struct Message_141E0FCA0
+{
+    static Message_141E0FCA0* default_instance_;   // 0x0000000141E0FCA0
+};
+struct Message1411F1A90
+{
+    static Message1411F1A90* default_instance_;   // 0x0000000141E0FC88
+};
+struct Message_1411F1BE0
+{
+    static Message_1411F1BE0* default_instance_;   // 0x0000000141E0FCD8
+};
+struct Message1411F2EC0
+{
+    static Message1411F2EC0* default_instance_;   // 0x0000000141E0FCE8
+};
+struct Message_141E0FCC8
+{
+    static Message_141E0FCC8* default_instance_;   // 0x0000000141E0FCC8
+};
+struct Message1411F45D0
+{
+    static Message1411F45D0* default_instance_;   // 0x0000000141E0FCE0
+};
+struct Message1411F51E0
+{
+    static Message1411F51E0* default_instance_;   // 0x0000000141E0FCB8
+};
+struct Message1411F5C80
+{
+    static Message1411F5C80* default_instance_;   // 0x0000000141E0FC90
+};
+struct Message_1411F5DD0
+{
+    static Message_1411F5DD0* default_instance_;   // 0x0000000141E0FCC0
+};
+struct Message_1411F68F0
+{
+    static Message_1411F68F0* default_instance_;   // 0x0000000141E0FCA8
+};
+extern void* g_0000000141F66D20;   // 0x0000000141F66D20
+extern void* g_0000000141F66D48;   // 0x0000000141F66D48
+extern void* g_0000000141F66C90;   // 0x0000000141F66C90
+extern void* g_0000000141F66C40;   // 0x0000000141F66C40
+extern void* g_0000000141F66D08;   // 0x0000000141F66D08
+extern void* g_0000000141F66BE0;   // 0x0000000141F66BE0
+extern void* g_0000000141F66C28;   // 0x0000000141F66C28
+extern void* g_0000000141F66DE8;   // 0x0000000141F66DE8
+extern void* g_0000000141F66C58;   // 0x0000000141F66C58
+extern void* g_0000000141F66BE8;   // 0x0000000141F66BE8
+extern void* g_0000000141F66BF0;   // 0x0000000141F66BF0
+extern void* g_0000000141F66DA0;   // 0x0000000141F66DA0
+extern void* g_0000000141F66D90;   // 0x0000000141F66D90
+extern void* g_0000000141F66C80;   // 0x0000000141F66C80
+extern void* g_0000000141F66DE0;   // 0x0000000141F66DE0
+extern void* g_0000000141F66CF0;   // 0x0000000141F66CF0
+extern void* g_0000000141F66D68;   // 0x0000000141F66D68
+extern void* g_0000000141F66BF8;   // 0x0000000141F66BF8
+extern void* g_0000000141F66D58;   // 0x0000000141F66D58
+extern void* g_0000000141F66C48;   // 0x0000000141F66C48
+extern void* g_0000000141F66DC0;   // 0x0000000141F66DC0
+extern void* g_0000000141F66CA8;   // 0x0000000141F66CA8
+extern void* g_0000000141F66D00;   // 0x0000000141F66D00
+extern void* g_0000000141F66DA8;   // 0x0000000141F66DA8
+extern void* g_0000000141F66BD0;   // 0x0000000141F66BD0
+extern void* g_0000000141F66D78;   // 0x0000000141F66D78
+extern void* g_0000000141F66E10;   // 0x0000000141F66E10
+extern void* g_0000000141F66D38;   // 0x0000000141F66D38
+extern void* g_0000000141F66DB8;   // 0x0000000141F66DB8
+extern void* g_0000000141F66E00;   // 0x0000000141F66E00
+extern void* g_0000000141F66C70;   // 0x0000000141F66C70
+extern void* g_0000000141F66BB0;   // 0x0000000141F66BB0
+extern void* g_0000000141F66D18;   // 0x0000000141F66D18
+extern void* g_0000000141F66BB8;   // 0x0000000141F66BB8
+extern void* g_0000000141F66C18;   // 0x0000000141F66C18
+extern void* g_0000000141F66DB0;   // 0x0000000141F66DB0
+extern void* g_0000000141F66C98;   // 0x0000000141F66C98
+extern void* g_0000000141F66BD8;   // 0x0000000141F66BD8
+
+void sub_00000001411DE450(void* p1, void* p2);   // 0x00000001411DE450
+void sub_00000001411DF310();   // 0x00000001411DF310
+void* sub_0000000140A69D80();   // 0x0000000140A69D80
+void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
+
+// 0x00000001411DE4E0
+void* sub_00000001411DE4E0(void* p1, void* p2)
+{
+    sub_00000001411DE450(p1, p2);
+    void* pRegistry;
+    void* pInstance0 = Message_141E0FCF0::default_instance_;
+    if (!pInstance0)
+    {
+        sub_00000001411DF310();
+        pInstance0 = Message_141E0FCF0::default_instance_;
+    }
+    void* pName0 = g_0000000141F66D20;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName0, static_cast<Owned_140718EE0*>(pInstance0));
+    void* pInstance1 = Message_141E0FD68::default_instance_;
+    if (!pInstance1)
+    {
+        sub_00000001411DF310();
+        pInstance1 = Message_141E0FD68::default_instance_;
+    }
+    void* pName1 = g_0000000141F66D48;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName1, static_cast<Owned_140718EE0*>(pInstance1));
+    void* pInstance2 = Message1411E2A20::default_instance_;
+    if (!pInstance2)
+    {
+        sub_00000001411DF310();
+        pInstance2 = Message1411E2A20::default_instance_;
+    }
+    void* pName2 = g_0000000141F66C90;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName2, static_cast<Owned_140718EE0*>(pInstance2));
+    void* pInstance3 = Message_141E0FD20::default_instance_;
+    if (!pInstance3)
+    {
+        sub_00000001411DF310();
+        pInstance3 = Message_141E0FD20::default_instance_;
+    }
+    void* pName3 = g_0000000141F66C40;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName3, static_cast<Owned_140718EE0*>(pInstance3));
+    void* pInstance4 = Message_141E0FD98::default_instance_;
+    if (!pInstance4)
+    {
+        sub_00000001411DF310();
+        pInstance4 = Message_141E0FD98::default_instance_;
+    }
+    void* pName4 = g_0000000141F66D08;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName4, static_cast<Owned_140718EE0*>(pInstance4));
+    void* pInstance5 = g_0000000141E0FD30;
+    if (!pInstance5)
+    {
+        sub_00000001411DF310();
+        pInstance5 = g_0000000141E0FD30;
+    }
+    void* pName5 = g_0000000141F66BE0;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName5, static_cast<Owned_140718EE0*>(pInstance5));
+    void* pInstance6 = Message_141E0FD48::default_instance_;
+    if (!pInstance6)
+    {
+        sub_00000001411DF310();
+        pInstance6 = Message_141E0FD48::default_instance_;
+    }
+    void* pName6 = g_0000000141F66C28;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName6, static_cast<Owned_140718EE0*>(pInstance6));
+    void* pInstance7 = Message_141E0FD08::default_instance_;
+    if (!pInstance7)
+    {
+        sub_00000001411DF310();
+        pInstance7 = Message_141E0FD08::default_instance_;
+    }
+    void* pName7 = g_0000000141F66DE8;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName7, static_cast<Owned_140718EE0*>(pInstance7));
+    void* pInstance8 = Message_141E0FCD0::default_instance_;
+    if (!pInstance8)
+    {
+        sub_00000001411DF310();
+        pInstance8 = Message_141E0FCD0::default_instance_;
+    }
+    void* pName8 = g_0000000141F66C58;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName8, static_cast<Owned_140718EE0*>(pInstance8));
+    void* pInstance9 = Message_141E0FD78::default_instance_;
+    if (!pInstance9)
+    {
+        sub_00000001411DF310();
+        pInstance9 = Message_141E0FD78::default_instance_;
+    }
+    void* pName9 = g_0000000141F66BE8;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName9, static_cast<Owned_140718EE0*>(pInstance9));
+    void* pInstance10 = Message1411E5FD0::default_instance_;
+    if (!pInstance10)
+    {
+        sub_00000001411DF310();
+        pInstance10 = Message1411E5FD0::default_instance_;
+    }
+    void* pName10 = g_0000000141F66BF0;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName10, static_cast<Owned_140718EE0*>(pInstance10));
+    void* pInstance11 = Message_141E0FD60::default_instance_;
+    if (!pInstance11)
+    {
+        sub_00000001411DF310();
+        pInstance11 = Message_141E0FD60::default_instance_;
+    }
+    void* pName11 = g_0000000141F66DA0;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName11, static_cast<Owned_140718EE0*>(pInstance11));
+    void* pInstance12 = Owner_1411E7E30::default_instance_;
+    if (!pInstance12)
+    {
+        sub_00000001411DF310();
+        pInstance12 = Owner_1411E7E30::default_instance_;
+    }
+    void* pName12 = g_0000000141F66D90;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName12, static_cast<Owned_140718EE0*>(pInstance12));
+    void* pInstance13 = Message_141E0FD90::default_instance_;
+    if (!pInstance13)
+    {
+        sub_00000001411DF310();
+        pInstance13 = Message_141E0FD90::default_instance_;
+    }
+    void* pName13 = g_0000000141F66C80;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName13, static_cast<Owned_140718EE0*>(pInstance13));
+    void* pInstance14 = Message_1411E8820::default_instance_;
+    if (!pInstance14)
+    {
+        sub_00000001411DF310();
+        pInstance14 = Message_1411E8820::default_instance_;
+    }
+    void* pName14 = g_0000000141F66DE0;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName14, static_cast<Owned_140718EE0*>(pInstance14));
+    void* pInstance15 = Message_1411E92B0::default_instance_;
+    if (!pInstance15)
+    {
+        sub_00000001411DF310();
+        pInstance15 = Message_1411E92B0::default_instance_;
+    }
+    void* pName15 = g_0000000141F66CF0;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName15, static_cast<Owned_140718EE0*>(pInstance15));
+    void* pInstance16 = Message_1411E99D0::default_instance_;
+    if (!pInstance16)
+    {
+        sub_00000001411DF310();
+        pInstance16 = Message_1411E99D0::default_instance_;
+    }
+    void* pName16 = g_0000000141F66D68;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName16, static_cast<Owned_140718EE0*>(pInstance16));
+    void* pInstance17 = Message_1411EA460::default_instance_;
+    if (!pInstance17)
+    {
+        sub_00000001411DF310();
+        pInstance17 = Message_1411EA460::default_instance_;
+    }
+    void* pName17 = g_0000000141F66BF8;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName17, static_cast<Owned_140718EE0*>(pInstance17));
+    void* pInstance18 = Message_141E0FD50::default_instance_;
+    if (!pInstance18)
+    {
+        sub_00000001411DF310();
+        pInstance18 = Message_141E0FD50::default_instance_;
+    }
+    void* pName18 = g_0000000141F66D58;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName18, static_cast<Owned_140718EE0*>(pInstance18));
+    void* pInstance19 = Message_141E0FCF8::default_instance_;
+    if (!pInstance19)
+    {
+        sub_00000001411DF310();
+        pInstance19 = Message_141E0FCF8::default_instance_;
+    }
+    void* pName19 = g_0000000141F66C48;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName19, static_cast<Owned_140718EE0*>(pInstance19));
+    void* pInstance20 = Message_1411EBD90::default_instance_;
+    if (!pInstance20)
+    {
+        sub_00000001411DF310();
+        pInstance20 = Message_1411EBD90::default_instance_;
+    }
+    void* pName20 = g_0000000141F66DC0;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName20, static_cast<Owned_140718EE0*>(pInstance20));
+    void* pInstance21 = Message_1411EC8A0::default_instance_;
+    if (!pInstance21)
+    {
+        sub_00000001411DF310();
+        pInstance21 = Message_1411EC8A0::default_instance_;
+    }
+    void* pName21 = g_0000000141F66CA8;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName21, static_cast<Owned_140718EE0*>(pInstance21));
+    void* pInstance22 = Message_1411ED240::default_instance_;
+    if (!pInstance22)
+    {
+        sub_00000001411DF310();
+        pInstance22 = Message_1411ED240::default_instance_;
+    }
+    void* pName22 = g_0000000141F66D00;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName22, static_cast<Owned_140718EE0*>(pInstance22));
+    void* pInstance23 = Message_1411ED9E0::default_instance_;
+    if (!pInstance23)
+    {
+        sub_00000001411DF310();
+        pInstance23 = Message_1411ED9E0::default_instance_;
+    }
+    void* pName23 = g_0000000141F66DA8;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName23, static_cast<Owned_140718EE0*>(pInstance23));
+    void* pInstance24 = Message_1411EDFC0::default_instance_;
+    if (!pInstance24)
+    {
+        sub_00000001411DF310();
+        pInstance24 = Message_1411EDFC0::default_instance_;
+    }
+    void* pName24 = g_0000000141F66BD0;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName24, static_cast<Owned_140718EE0*>(pInstance24));
+    void* pInstance25 = Message_1411EE930::default_instance_;
+    if (!pInstance25)
+    {
+        sub_00000001411DF310();
+        pInstance25 = Message_1411EE930::default_instance_;
+    }
+    void* pName25 = g_0000000141F66D78;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName25, static_cast<Owned_140718EE0*>(pInstance25));
+    void* pInstance26 = Message_1411EF600::default_instance_;
+    if (!pInstance26)
+    {
+        sub_00000001411DF310();
+        pInstance26 = Message_1411EF600::default_instance_;
+    }
+    void* pName26 = g_0000000141F66E10;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName26, static_cast<Owned_140718EE0*>(pInstance26));
+    void* pInstance27 = Message_141E0FC98::default_instance_;
+    if (!pInstance27)
+    {
+        sub_00000001411DF310();
+        pInstance27 = Message_141E0FC98::default_instance_;
+    }
+    void* pName27 = g_0000000141F66D38;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName27, static_cast<Owned_140718EE0*>(pInstance27));
+    void* pInstance28 = Message_141E0FCA0::default_instance_;
+    if (!pInstance28)
+    {
+        sub_00000001411DF310();
+        pInstance28 = Message_141E0FCA0::default_instance_;
+    }
+    void* pName28 = g_0000000141F66DB8;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName28, static_cast<Owned_140718EE0*>(pInstance28));
+    void* pInstance29 = Message1411F1A90::default_instance_;
+    if (!pInstance29)
+    {
+        sub_00000001411DF310();
+        pInstance29 = Message1411F1A90::default_instance_;
+    }
+    void* pName29 = g_0000000141F66E00;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName29, static_cast<Owned_140718EE0*>(pInstance29));
+    void* pInstance30 = Message_1411F1BE0::default_instance_;
+    if (!pInstance30)
+    {
+        sub_00000001411DF310();
+        pInstance30 = Message_1411F1BE0::default_instance_;
+    }
+    void* pName30 = g_0000000141F66C70;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName30, static_cast<Owned_140718EE0*>(pInstance30));
+    void* pInstance31 = Message1411F2EC0::default_instance_;
+    if (!pInstance31)
+    {
+        sub_00000001411DF310();
+        pInstance31 = Message1411F2EC0::default_instance_;
+    }
+    void* pName31 = g_0000000141F66BB0;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName31, static_cast<Owned_140718EE0*>(pInstance31));
+    void* pInstance32 = Message_141E0FCC8::default_instance_;
+    if (!pInstance32)
+    {
+        sub_00000001411DF310();
+        pInstance32 = Message_141E0FCC8::default_instance_;
+    }
+    void* pName32 = g_0000000141F66D18;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName32, static_cast<Owned_140718EE0*>(pInstance32));
+    void* pInstance33 = Message1411F45D0::default_instance_;
+    if (!pInstance33)
+    {
+        sub_00000001411DF310();
+        pInstance33 = Message1411F45D0::default_instance_;
+    }
+    void* pName33 = g_0000000141F66BB8;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName33, static_cast<Owned_140718EE0*>(pInstance33));
+    void* pInstance34 = Message1411F51E0::default_instance_;
+    if (!pInstance34)
+    {
+        sub_00000001411DF310();
+        pInstance34 = Message1411F51E0::default_instance_;
+    }
+    void* pName34 = g_0000000141F66C18;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName34, static_cast<Owned_140718EE0*>(pInstance34));
+    void* pInstance35 = Message1411F5C80::default_instance_;
+    if (!pInstance35)
+    {
+        sub_00000001411DF310();
+        pInstance35 = Message1411F5C80::default_instance_;
+    }
+    void* pName35 = g_0000000141F66DB0;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName35, static_cast<Owned_140718EE0*>(pInstance35));
+    void* pInstance36 = Message_1411F5DD0::default_instance_;
+    if (!pInstance36)
+    {
+        sub_00000001411DF310();
+        pInstance36 = Message_1411F5DD0::default_instance_;
+    }
+    void* pName36 = g_0000000141F66C98;
+    pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pName36, static_cast<Owned_140718EE0*>(pInstance36));
+    void* pInstance37 = Message_1411F68F0::default_instance_;
+    if (!pInstance37)
+    {
+        sub_00000001411DF310();
+        pInstance37 = Message_1411F68F0::default_instance_;
+    }
+    void* pName37 = g_0000000141F66BD8;
+    pRegistry = sub_0000000140A69D80();
+    return sub_0000000140A6A0B0(pRegistry, pName37, static_cast<Owned_140718EE0*>(pInstance37));
+}

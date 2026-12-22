@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_00000001411B68B0();   // 0x00000001411B68B0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_service_2eproto();   // 0x00000001411B68B0
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F66850;   // 0x0000000141F66850
 struct Message;
@@ -403,7 +403,7 @@ extern const int g_0000000141749290_2[];   // 0x0000000141749290
 // 0x00000001411B4DC0
 void sub_00000001411B4DC0()
 {
-    sub_00000001411B68B0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_service_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/session_service.proto"));
 #line 106 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\session_service.pb.cc"
     GOOGLE_CHECK(file != NULL);

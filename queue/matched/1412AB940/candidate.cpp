@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_00000001412ABCC0();   // 0x00000001412ABCC0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2faccount_types_2eproto();   // 0x00000001412ABCC0
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141EF8548;   // 0x0000000141F67D68
 extern void* g_0000000141F67D70;   // 0x0000000141F67D70
@@ -272,7 +272,7 @@ extern int g_000000014174A138[];   // 0x000000014174A138
 // 0x00000001412AB940
 void sub_00000001412AB940()
 {
-    sub_00000001412ABCC0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2faccount_types_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/account_types.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\account_types.pb.cc"
     GOOGLE_CHECK(file != NULL);

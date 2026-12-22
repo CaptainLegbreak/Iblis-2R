@@ -1,0 +1,24 @@
+void sub_0000000140739D60(void* p1, void* p2);   // 0x0000000140739D60
+void sub_0000000140739E80();   // 0x0000000140739E80
+void* sub_0000000140A69D80();   // 0x0000000140A69D80
+struct Owned_140718EE0;
+void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
+
+struct sub_0000000140739E40_Object;
+extern sub_0000000140739E40_Object* g_0000000141DDCDF0;   // 0x0000000141DDCDF0
+extern void* g_0000000141EF83E8;   // 0x0000000141EF83E8
+
+// 0x0000000140739DF0
+void sub_0000000140739DF0(void* p1, void* p2)
+{
+    sub_0000000140739D60(p1, p2);
+    sub_0000000140739E40_Object* pType = g_0000000141DDCDF0;
+    if (!pType)
+    {
+        sub_0000000140739E80();
+        pType = g_0000000141DDCDF0;
+    }
+    void* pKey = g_0000000141EF83E8;
+    void* pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pKey, reinterpret_cast<Owned_140718EE0*>(pType));
+}

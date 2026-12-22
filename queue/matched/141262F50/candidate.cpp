@@ -193,8 +193,8 @@ struct Deletable_00000001412B9850;
 struct Object_141266150;
 struct Message_141E0F9B8;
 void sub_000000014119BDC0();   // 0x000000014119BDC0
-void protobuf_AddDesc_1412B9970();   // 0x00000001412B9970
-void protobuf_AddDesc_14126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_types_2eproto();   // 0x00000001412B9970
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417E8AA0[];   // 0x00000001417E8AA0
 void* sub_0000000141262D40(void* pArg1, void* pArg2);   // 0x0000000141262D40
 extern const char g_00000001417E95C8[];   // 0x00000001417E95C8
@@ -202,7 +202,7 @@ extern const char g_00000001417E9400[];   // 0x00000001417E9400
 extern const char g_00000001417E9350[];   // 0x00000001417E9350
 extern const char g_00000001417E9498[];   // 0x00000001417E9498
 extern const char g_00000001417E9530[];   // 0x00000001417E9530
-void protobuf_AddDesc_141173F50();   // 0x0000000141173F50
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();   // 0x0000000141173F50
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static void* g_0000000141E0F8E0;   // 0x0000000141E0F8E0
 static Deletable_00000001412B9850* g_0000000141E10510;   // 0x0000000141E10510
@@ -362,13 +362,13 @@ struct Links1_141262F50
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            protobuf_AddDesc_141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
             sub_000000014119BDC0();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F9B8::default_instance_;
         if (g_0000000141E10510 == nullptr)
-            protobuf_AddDesc_1412B9970();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)g_0000000141E10510;
     }
 };
@@ -379,7 +379,7 @@ struct Links2_141262F50
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            protobuf_AddDesc_141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
             sub_000000014119BDC0();
@@ -393,7 +393,7 @@ struct Links3_141262F50
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            protobuf_AddDesc_141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
             sub_000000014119BDC0();
@@ -407,7 +407,7 @@ struct Links4_141262F50
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            protobuf_AddDesc_141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
             sub_000000014119BDC0();
@@ -421,7 +421,7 @@ struct Links5_141262F50
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            protobuf_AddDesc_141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
         if (Instance_141E0F9B8::default_instance_ == nullptr)
             sub_000000014119BDC0();
@@ -430,7 +430,7 @@ struct Links5_141262F50
 };
 
 // 0x0000000141262F50
-void protobuf_AddDesc_141262F50()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_listener_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -442,8 +442,8 @@ void protobuf_AddDesc_141262F50()
 #line 189
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_000000014119BDC0();
-    protobuf_AddDesc_1412B9970();
-    protobuf_AddDesc_14126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417E8AA0, 2030);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/server/v2/channel_listener.proto", (void (*)(void*, void*))&sub_0000000141262D40);
     Instance_141E10208::default_instance_ = (Deletable_0000000141262E60*)new Object1_141262F50;

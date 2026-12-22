@@ -2,7 +2,7 @@ struct Object_140D73900;
 // Registers this type's descriptor with the reflection registry.
 void sub_0000000140D73820();   // 0x0000000140D73820
 // iblis: differs called here with no argument setup; whole-program optimization dropped the unused arguments
-void sub_0000000140D73940();   // 0x0000000140D73940
+void protobuf_AddDesc_frontend_lobby_activity_changed_2eproto();   // 0x0000000140D73940
 
 extern Object_140D73900* g_0000000141DEB8D0;   // 0x0000000141DEB8D0
 extern void* g_0000000141F64D70;   // 0x0000000141F64D70
@@ -18,7 +18,7 @@ void sub_0000000140D738B0()
     void* pType = g_0000000141DEB8D0;
     if (!pType)
     {
-        sub_0000000140D73940();
+        protobuf_AddDesc_frontend_lobby_activity_changed_2eproto();
         pType = g_0000000141DEB8D0;
     }
     void* pName = g_0000000141F64D70;

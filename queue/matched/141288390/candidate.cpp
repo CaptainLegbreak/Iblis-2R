@@ -20,7 +20,7 @@ extern void* g_0000000141F67A80;   // 0x0000000141F67A80
 extern void* g_0000000141F67AB0;   // 0x0000000141F67AB0
 
 void sub_0000000141288300(void* p1, void* p2);   // 0x0000000141288300
-void sub_0000000141288510();   // 0x0000000141288510
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();   // 0x0000000141288510
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
 
@@ -31,7 +31,7 @@ void* sub_0000000141288390(void* p1, void* p2)
     Deletable_0000000140714120* pFirst = g_0000000141E10370;
     if (!pFirst)
     {
-        sub_0000000141288510();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();
         pFirst = g_0000000141E10370;
     }
     void* pFirstName = g_0000000141F67AA8;
@@ -40,7 +40,7 @@ void* sub_0000000141288390(void* p1, void* p2)
     Deletable_0000000140714120* pSecond = g_0000000141E10368;
     if (!pSecond)
     {
-        sub_0000000141288510();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();
         pSecond = g_0000000141E10368;
     }
     void* pSecondName = g_0000000141F67A80;
@@ -49,7 +49,7 @@ void* sub_0000000141288390(void* p1, void* p2)
     Deletable_0000000140714120* pThird = g_0000000141E10378;
     if (!pThird)
     {
-        sub_0000000141288510();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();
         pThird = g_0000000141E10378;
     }
     void* pThirdName = g_0000000141F67AB0;

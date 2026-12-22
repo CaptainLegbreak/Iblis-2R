@@ -154,8 +154,8 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 struct Deletable_00000001411C31E0;
 struct ProtoString_1413B9650;
 
-void sub_00000001411C6A30();   // 0x00000001411C6A30
-void sub_000000014126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_types_2eproto();   // 0x00000001411C6A30
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417D2550[];   // 0x00000001417D2550
 void* sub_00000001411C30F0(void* p1, void* p2);   // 0x00000001411C30F0
 extern const char g_00000001417D2968[];   // 0x00000001417D2968
@@ -277,7 +277,7 @@ struct Object4_1411C32A0
 };
 
 // 0x00000001411C32A0
-void protobuf_AddDesc_1411C32A0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_utilities_service_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -288,8 +288,8 @@ void protobuf_AddDesc_1411C32A0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 156
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001411C6A30();
-    sub_000000014126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417D2550, 979);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/game_utilities_service.proto", (void (*)(void*, void*))&sub_00000001411C30F0);
     g_0000000141E0FB68 = (Deletable_00000001411C31E0*)new Object1_1411C32A0;

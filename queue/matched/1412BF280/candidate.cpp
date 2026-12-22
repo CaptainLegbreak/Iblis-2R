@@ -1,6 +1,6 @@
 // Ported by tools/clone_port.py from the verified 0x0000000140754F80 (sub_0000000140754F80): the same code once relocations are masked.
 void sub_00000001412BF1F0(void* p1, void* p2);   // 0x00000001412BF1F0
-void sub_00000001412BF350();   // 0x00000001412BF350
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fmethod_options_2eproto();   // 0x00000001412BF350
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 struct Owned_140718EE0;
 void* sub_0000000140A6A0B0(void* pManager, void* pKey, Owned_140718EE0* pValue);   // 0x0000000140A6A0B0
@@ -15,7 +15,7 @@ void sub_00000001412BF280(void* p1, void* p2)
     void* pValue = g_0000000141E10560;
     if (!pValue)
     {
-        sub_00000001412BF350();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fmethod_options_2eproto();
         pValue = g_0000000141E10560;
     }
     void* pKey = g_0000000141F67EC8;

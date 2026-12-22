@@ -163,8 +163,8 @@ struct Message_141207D60_18
 {
     static Message_141207D60_18* default_instance_;   // 0x0000000141E104C0
 };
-void sub_00000001412ABCC0();   // 0x00000001412ABCC0
-void sub_000000014126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2faccount_types_2eproto();   // 0x00000001412ABCC0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417DCAB0[];   // 0x00000001417DCAB0
 void* sub_00000001412060B0(void* p1, void* p2);   // 0x00000001412060B0
 extern const char g_00000001417DCE28[];   // 0x00000001417DCE28
@@ -174,7 +174,7 @@ extern Deletable_0000000141206130* g_0000000141E0FE48;   // 0x0000000141E0FE48
 extern const char g_00000001417DCD90[];   // 0x00000001417DCD90
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000141206130();   // 0x0000000141206130
-void protobuf_AddDesc_1412061A0();   // 0x00000001412061A0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_types_2eproto();   // 0x00000001412061A0
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
@@ -256,13 +256,13 @@ struct Links1_1412061A0
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)Message_141207D60_18::default_instance_, &sub_00000001412ABCC0);
-        *(void**)((char*)this + 0x48) = DefaultInstance((void*&)g_0000000141E0FE48, &protobuf_AddDesc_1412061A0);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)Message_141207D60_18::default_instance_, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2faccount_types_2eproto);
+        *(void**)((char*)this + 0x48) = DefaultInstance((void*&)g_0000000141E0FE48, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_types_2eproto);
     }
 };
 
 // 0x00000001412061A0
-void protobuf_AddDesc_1412061A0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_types_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -273,8 +273,8 @@ void protobuf_AddDesc_1412061A0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 120
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001412ABCC0();
-    sub_000000014126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2faccount_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417DCAB0, 498);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v1/leaderboard_types.proto", (void (*)(void*, void*))&sub_00000001412060B0);
     g_0000000141E0FE48 = (Deletable_0000000141206130*)new Object1_1412061A0;

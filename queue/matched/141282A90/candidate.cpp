@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000141282F60();   // 0x0000000141282F60
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fprofanity_filter_config_2eproto();   // 0x0000000141282F60
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F67A28;   // 0x0000000141F67A28
 struct Deletable_0000000141282EF0;
@@ -274,7 +274,7 @@ extern int g_0000000141749CD4[];   // 0x0000000141749CD4
 // 0x0000000141282A90
 void sub_0000000141282A90()
 {
-    sub_0000000141282F60();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fprofanity_filter_config_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/profanity_filter_config.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\profanity_filter_config.pb.cc"
     GOOGLE_CHECK(file != NULL);

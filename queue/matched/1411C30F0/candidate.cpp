@@ -23,7 +23,7 @@ extern void* g_0000000141F66948;   // 0x0000000141F66948
 extern void* g_0000000141F66940;   // 0x0000000141F66940
 
 void sub_00000001411C3060(void* p1, void* p2);   // 0x00000001411C3060
-void sub_00000001411C32A0();   // 0x00000001411C32A0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_utilities_service_2eproto();   // 0x00000001411C32A0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
 
@@ -34,7 +34,7 @@ void* sub_00000001411C30F0(void* p1, void* p2)
     Deletable_0000000140714120* pFirst = g_0000000141E0FB68;
     if (!pFirst)
     {
-        sub_00000001411C32A0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_utilities_service_2eproto();
         pFirst = g_0000000141E0FB68;
     }
     void* pFirstName = g_0000000141F66918;
@@ -43,7 +43,7 @@ void* sub_00000001411C30F0(void* p1, void* p2)
     Deletable_0000000140714120* pSecond = g_0000000141E0FB60;
     if (!pSecond)
     {
-        sub_00000001411C32A0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_utilities_service_2eproto();
         pSecond = g_0000000141E0FB60;
     }
     void* pSecondName = g_0000000141F66910;
@@ -52,7 +52,7 @@ void* sub_00000001411C30F0(void* p1, void* p2)
     Deletable_0000000140714120* pThird = g_0000000141E0FB58;
     if (!pThird)
     {
-        sub_00000001411C32A0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_utilities_service_2eproto();
         pThird = g_0000000141E0FB58;
     }
     void* pThirdName = g_0000000141F66948;
@@ -61,7 +61,7 @@ void* sub_00000001411C30F0(void* p1, void* p2)
     Deletable_0000000140714120* pFourth = g_0000000141E0FB70;
     if (!pFourth)
     {
-        sub_00000001411C32A0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_utilities_service_2eproto();
         pFourth = g_0000000141E0FB70;
     }
     void* pFourthName = g_0000000141F66940;

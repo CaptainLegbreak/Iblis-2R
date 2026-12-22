@@ -23,7 +23,7 @@ extern void* g_0000000141F67530;   // 0x0000000141F67530
 extern void* g_0000000141F67560;   // 0x0000000141F67560
 
 void sub_000000014124C670(void* p1, void* p2);   // 0x000000014124C670
-void sub_000000014124C8F0();   // 0x000000014124C8F0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();   // 0x000000014124C8F0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
 
@@ -34,7 +34,7 @@ void* sub_000000014124C700(void* p1, void* p2)
     Deletable_0000000140714120* pFirst = g_0000000141E10100;
     if (!pFirst)
     {
-        sub_000000014124C8F0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
         pFirst = g_0000000141E10100;
     }
     void* pFirstName = g_0000000141F67538;
@@ -43,7 +43,7 @@ void* sub_000000014124C700(void* p1, void* p2)
     Deletable_0000000140714120* pSecond = g_0000000141E10110;
     if (!pSecond)
     {
-        sub_000000014124C8F0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
         pSecond = g_0000000141E10110;
     }
     void* pSecondName = g_0000000141F67550;
@@ -52,7 +52,7 @@ void* sub_000000014124C700(void* p1, void* p2)
     Deletable_0000000140714120* pThird = g_0000000141E10108;
     if (!pThird)
     {
-        sub_000000014124C8F0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
         pThird = g_0000000141E10108;
     }
     void* pThirdName = g_0000000141F67530;
@@ -61,7 +61,7 @@ void* sub_000000014124C700(void* p1, void* p2)
     Deletable_0000000140714120* pFourth = g_0000000141E10118;
     if (!pFourth)
     {
-        sub_000000014124C8F0();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
         pFourth = g_0000000141E10118;
     }
     void* pFourthName = g_0000000141F67560;

@@ -156,8 +156,8 @@ struct Owned_140720050
 {
     static Owned_140720050* default_instance_;   // 0x0000000141DDCD58
 };
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
 extern const char g_000000014174A4D0[];   // 0x000000014174A4D0
 void* sub_0000000140720000(void* p1, void* p2);   // 0x0000000140720000
 extern const char g_000000014174A718[];   // 0x000000014174A718
@@ -214,12 +214,12 @@ struct Links1_140720090
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &sub_0000000140748950);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &protobuf_AddDesc_common_user_data_2eproto);
     }
 };
 
 // 0x0000000140720090
-void protobuf_AddDesc_140720090()
+void protobuf_AddDesc_network_bgs_util_query_attempt_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -230,8 +230,8 @@ void protobuf_AddDesc_140720090()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 94
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    sub_0000000140748950();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
     sub_0000000140A808C0(g_000000014174A4D0, 517);
     InternalRegisterGeneratedFile("network_bgs_util_query_attempt.proto", (void (*)(void*, void*))&sub_0000000140720000);
     Owned_140720050::default_instance_ = (Owned_140720050*)new Object1_140720090;

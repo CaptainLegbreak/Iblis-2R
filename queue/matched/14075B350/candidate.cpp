@@ -229,7 +229,7 @@ struct Object2_14075B350
 };
 
 // 0x000000014075B350
-void protobuf_AddDesc_14075B350()
+void protobuf_AddDesc_common_inventory_state_2eproto()
 {
     static bool already_here = false;
     if (already_here)

@@ -201,7 +201,7 @@ struct Object1_140756050
 };
 
 // 0x0000000140756050
-void protobuf_AddDesc_140756050()
+void protobuf_AddDesc_settings_system_gpu_2eproto()
 {
     static bool already_here = false;
     if (already_here)

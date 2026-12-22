@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_00000001407592E0();   // 0x00000001407592E0
+void protobuf_AddDesc_common_skill_state_2eproto();   // 0x00000001407592E0
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141EF8640;   // 0x0000000141EF8640
 struct Deletable_0000000140759270;
@@ -274,7 +274,7 @@ extern int g_0000000141749290[];   // 0x0000000141749290
 // 0x0000000140758E10
 void sub_0000000140758E10()
 {
-    sub_00000001407592E0();
+    protobuf_AddDesc_common_skill_state_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("common_skill_state.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\common_skill_state.pb.cc"
     GOOGLE_CHECK(file != NULL);

@@ -222,7 +222,7 @@ void sub_000000014073EA00();   // 0x000000014073EA00
 extern const char g_000000014174E750[];   // 0x000000014174E750
 static struct Deletable_000000014073EA00* g_0000000141DDCE10;   // 0x0000000141DDCE10
 static struct Deletable_000000014073EA00* default_instance_;   // 0x0000000141DDCE18
-void sub_000000014073EA70();   // 0x000000014073EA70
+void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_14073EA70
@@ -230,7 +230,7 @@ struct Links1_14073EA70
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141DDCE10 == nullptr)
-            sub_000000014073EA70();
+            protobuf_AddDesc_common_game_context_2eproto();
         *(void**)((char*)this + 0x38) = (void*)g_0000000141DDCE10;
     }
 };
@@ -238,7 +238,7 @@ extern bool g_0000000141F6FE27;   // 0x0000000141F6FE27
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x000000014073EA70
-void sub_000000014073EA70()
+void protobuf_AddDesc_common_game_context_2eproto()
 {
     if (g_0000000141F6FE27)
         return;

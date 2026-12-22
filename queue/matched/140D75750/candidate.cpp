@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140D75AD0();   // 0x0000000140D75AD0
+void protobuf_AddDesc_user_report_V4_2eproto();   // 0x0000000140D75AD0
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141F64DA0;   // 0x0000000141F64DA0
 extern void* g_0000000141F64DA8;   // 0x0000000141F64DA8
@@ -266,7 +266,7 @@ extern const int g_00000001417A5D70[];   // 0x00000001417A5D70
 // 0x0000000140D75750
 void sub_0000000140D75750()
 {
-    sub_0000000140D75AD0();
+    protobuf_AddDesc_user_report_V4_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("user_report_V4.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\user_report_V4.pb.cc"
     GOOGLE_CHECK(file != NULL);

@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_000000014071A1A0();   // 0x000000014071A1A0
+void protobuf_AddDesc_client_game_opened_2eproto();   // 0x000000014071A1A0
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141EF81F8;   // 0x0000000141EF81F8
 extern void* g_0000000141EF81F0;   // 0x0000000141EF81F0
@@ -277,7 +277,7 @@ extern int g_0000000141749CD4[];   // 0x0000000141749CD4
 // 0x0000000140719CE0
 void sub_0000000140719CE0()
 {
-    sub_000000014071A1A0();
+    protobuf_AddDesc_client_game_opened_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("client_game_opened.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\client_game_opened.pb.cc"
     GOOGLE_CHECK(file != NULL);

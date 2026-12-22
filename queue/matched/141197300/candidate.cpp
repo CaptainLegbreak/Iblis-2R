@@ -176,7 +176,7 @@ struct Constructed_1411976D0
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
     char aData[0x60];
 };
-void sub_00000001411C52E0();   // 0x00000001411C52E0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();   // 0x00000001411C52E0
 extern const char g_00000001417CCB60[];   // 0x00000001417CCB60
 void* sub_00000001411971B0(void* p1, void* p2);   // 0x00000001411971B0
 extern const char g_00000001417CCF50[];   // 0x00000001417CCF50
@@ -188,7 +188,7 @@ static Deletable_0000000141197260* g_0000000141E0F980;   // 0x0000000141E0F980
 static Deletable_00000001411C5270* g_0000000141E0FB80;   // 0x0000000141E0FB80
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000141197260();   // 0x0000000141197260
-void protobuf_AddDesc_141197300();   // 0x0000000141197300
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fattribute_types_2eproto();   // 0x0000000141197300
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
@@ -254,7 +254,7 @@ struct Links1_141197300
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0FB80 == nullptr)
-            sub_00000001411C52E0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141E0FB80;
     }
 };
@@ -265,13 +265,13 @@ struct Links2_141197300
     __forceinline void InitAsDefaultInstance()
     {
         if (Instance_141E0F990::default_instance_ == nullptr)
-            protobuf_AddDesc_141197300();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fattribute_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)Instance_141E0F990::default_instance_;
     }
 };
 
 // 0x0000000141197300
-void protobuf_AddDesc_141197300()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fattribute_types_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -282,7 +282,7 @@ void protobuf_AddDesc_141197300()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 142
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001411C52E0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();
     sub_0000000140A808C0(g_00000001417CCB60, 623);
     InternalRegisterGeneratedFile("bgs/low/pb/client/attribute_types.proto", (void (*)(void*, void*))&sub_00000001411971B0);
     Instance_141E0F990::default_instance_ = (Deletable_0000000141197260*)new Constructed_1411976D0;

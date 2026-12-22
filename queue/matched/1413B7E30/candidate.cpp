@@ -175,7 +175,7 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-void sub_00000001413BCB00();   // 0x00000001413BCB00
+void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
 // file-local: the link knew that no pointer reaches it
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 struct Object_1413B8410
@@ -364,7 +364,7 @@ extern bool g_0000000141F71B10;   // 0x0000000141F71B10
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001413B7E30
-void sub_00000001413B7E30()
+void protobuf_AddDesc_rpc_external_2fv1_2fleaderboard_2eproto()
 {
     if (g_0000000141F71B10)
         return;
@@ -373,7 +373,7 @@ void sub_00000001413B7E30()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 44
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001413BCB00();
+    protobuf_AddDesc_rpc_external_2fheader_2eproto();
     g_0000000141E105E8 = (Deletable_00000001413B7D50*)new Object_1413B8410;
     g_0000000141E105E0 = (Deletable_00000001413B7D50*)new Object1_1413B7E30;
     g_0000000141E105D8 = (Deletable_00000001413B7D50*)new Object2_1413B7E30;

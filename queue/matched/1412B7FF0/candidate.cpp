@@ -183,8 +183,8 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void protobuf_AddDesc_1411D93F0();   // 0x00000001411D93F0
-void protobuf_AddDesc_14126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_players_types_2eproto();   // 0x00000001411D93F0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 void* sub_00000001412B7F00(void* p1, void* p2);   // 0x00000001412B7F00
 struct Object1_1412B7FF0
 {
@@ -250,7 +250,7 @@ extern bool g_0000000141F71AF1;   // 0x0000000141F71AF1
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001412B7FF0
-void sub_00000001412B7FF0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_players_listener_2eproto()
 {
     if (g_0000000141F71AF1)
         return;
@@ -259,8 +259,8 @@ void sub_00000001412B7FF0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 113
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    protobuf_AddDesc_1411D93F0();
-    protobuf_AddDesc_14126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_players_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417F4280, 853);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v1/recent_players_listener.proto", (void (*)(void*, void*))&sub_00000001412B7F00);
     g_0000000141E10500 = (Deletable_00000001412B7F80*)new Object1_1412B7FF0;

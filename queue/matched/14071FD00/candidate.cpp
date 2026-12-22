@@ -259,7 +259,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140720090();   // 0x0000000140720090
+void protobuf_AddDesc_network_bgs_util_query_attempt_2eproto();   // 0x0000000140720090
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141EF8250;   // 0x0000000141EF8250
 extern void* g_0000000141EF8240;   // 0x0000000141EF8240
@@ -274,7 +274,7 @@ extern const int g_000000014174A700[];   // 0x000000014174A700
 // 0x000000014071FD00
 void sub_000000014071FD00()
 {
-    sub_0000000140720090();
+    protobuf_AddDesc_network_bgs_util_query_attempt_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("network_bgs_util_query_attempt.proto"));
 #line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\network_bgs_util_query_attempt.pb.cc"
     GOOGLE_CHECK(file != NULL);

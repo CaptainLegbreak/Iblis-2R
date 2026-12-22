@@ -164,13 +164,13 @@ struct Deletable_000000014073EA00
 {
     static Deletable_000000014073EA00* default_instance_;   // 0x0000000141DDCE18
 };
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
-void sub_000000014073D400();   // 0x000000014073D400
-void sub_000000014073EA70();   // 0x000000014073EA70
-void sub_000000014075B350();   // 0x000000014075B350
-void sub_00000001407592E0();   // 0x00000001407592E0
-void sub_0000000140758130();   // 0x0000000140758130
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
+void protobuf_AddDesc_common_character_details_2eproto();   // 0x000000014073D400
+void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
+void protobuf_AddDesc_common_inventory_state_2eproto();   // 0x000000014075B350
+void protobuf_AddDesc_common_skill_state_2eproto();   // 0x00000001407592E0
+void protobuf_AddDesc_common_stat_entry_2eproto();   // 0x0000000140758130
 extern const char g_00000001417A3620[];   // 0x00000001417A3620
 void* sub_0000000140D676B0(void* p1, void* p2);   // 0x0000000140D676B0
 extern const char g_00000001417A3978[];   // 0x00000001417A3978
@@ -185,7 +185,7 @@ static Deletable_000000014075B2E0* g_0000000141DDCED0;   // 0x0000000141DDCED0
 static Deletable_0000000140759270* g_0000000141DDCEC0;   // 0x0000000141DDCEC0
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000140D67730();   // 0x0000000140D67730
-void protobuf_AddDesc_140D677A0();   // 0x0000000140D677A0
+void protobuf_AddDesc_game_completed_respec_2eproto();   // 0x0000000140D677A0
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
@@ -258,28 +258,28 @@ struct Links1_140D677A0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141DDCE50 == nullptr)
-            sub_0000000140748950();
+            protobuf_AddDesc_common_user_data_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCE50;
         if (g_0000000141DEB870 == nullptr)
-            protobuf_AddDesc_140D677A0();
+            protobuf_AddDesc_game_completed_respec_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141DEB870;
         if (g_0000000141DDCE08 == nullptr)
-            sub_000000014073D400();
+            protobuf_AddDesc_common_character_details_2eproto();
         *(void**)((char*)this + 0x28) = (void*)g_0000000141DDCE08;
         if (g_0000000141DDCED0 == nullptr)
-            sub_000000014075B350();
+            protobuf_AddDesc_common_inventory_state_2eproto();
         *(void**)((char*)this + 0x48) = (void*)g_0000000141DDCED0;
         if (g_0000000141DDCEC0 == nullptr)
-            sub_00000001407592E0();
+            protobuf_AddDesc_common_skill_state_2eproto();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141DDCEC0;
         if (Deletable_000000014073EA00::default_instance_ == nullptr)
-            sub_000000014073EA70();
+            protobuf_AddDesc_common_game_context_2eproto();
         *(void**)((char*)this + 0x58) = (void*)Deletable_000000014073EA00::default_instance_;
     }
 };
 
 // 0x0000000140D677A0
-void protobuf_AddDesc_140D677A0()
+void protobuf_AddDesc_game_completed_respec_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -290,13 +290,13 @@ void protobuf_AddDesc_140D677A0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 116
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    sub_0000000140748950();
-    sub_000000014073D400();
-    sub_000000014073EA70();
-    sub_000000014075B350();
-    sub_00000001407592E0();
-    sub_0000000140758130();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
+    protobuf_AddDesc_common_character_details_2eproto();
+    protobuf_AddDesc_common_game_context_2eproto();
+    protobuf_AddDesc_common_inventory_state_2eproto();
+    protobuf_AddDesc_common_skill_state_2eproto();
+    protobuf_AddDesc_common_stat_entry_2eproto();
     sub_0000000140A808C0(g_00000001417A3620, 849);
     InternalRegisterGeneratedFile("game_completed_respec.proto", (void (*)(void*, void*))&sub_0000000140D676B0);
     Deletable_0000000140D67730::default_instance_ = (Deletable_0000000140D67730*)new Object1_140D677A0;

@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140737F40();   // 0x0000000140737F40
+void protobuf_AddDesc_client_keybindings_updated_2eproto();   // 0x0000000140737F40
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141EF83D0;   // 0x0000000141EF83D0
 extern void* g_0000000141EF83B0;   // 0x0000000141EF83B0
@@ -277,7 +277,7 @@ extern const int g_000000014174DB70[];   // 0x000000014174DB70
 // 0x0000000140737A80
 void sub_0000000140737A80()
 {
-    sub_0000000140737F40();
+    protobuf_AddDesc_client_keybindings_updated_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("client_keybindings_updated.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\client_keybindings_updated.pb.cc"
     GOOGLE_CHECK(file != NULL);

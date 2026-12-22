@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140818DA0();   // 0x0000000140818DA0
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141EFC118;   // 0x0000000141EFC118
 extern void* g_0000000141DEA160;   // 0x0000000141DEA160
@@ -285,7 +285,7 @@ extern const int g_0000000141749CD4_2[];   // 0x0000000141749CD4
 // 0x0000000140818480
 void sub_0000000140818480()
 {
-    sub_0000000140818DA0();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("telemetry_extensions.proto"));
 #line 53 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\telemetry-standard-messages-blizzard\\1.0.1\\src\\telemetry_extensions.pb.cc"
     GOOGLE_CHECK(file != NULL);

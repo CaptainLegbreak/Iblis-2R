@@ -161,7 +161,7 @@ struct Deletable_0000000141236740;
 struct ProtoString_1413B9650;
 struct Deletable_00000001412B2F70;
 struct Object_1412384C0;
-void sub_00000001412B2FE0();   // 0x00000001412B2FE0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frole_types_2eproto();   // 0x00000001412B2FE0
 extern const char g_00000001417E25F0[];   // 0x00000001417E25F0
 void* sub_0000000141236690(void* p1, void* p2);   // 0x0000000141236690
 extern const char g_00000001417E2A40[];   // 0x00000001417E2A40
@@ -175,7 +175,7 @@ static Deletable_0000000141236740* g_0000000141E10020;   // 0x0000000141E10020
 static Deletable_00000001412B2F70* g_0000000141E104F0;   // 0x0000000141E104F0
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000141236740();   // 0x0000000141236740
-void protobuf_AddDesc_1412367E0();   // 0x00000001412367E0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto();   // 0x00000001412367E0
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
@@ -273,16 +273,16 @@ struct Links1_1412367E0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E104F0 == nullptr)
-            sub_00000001412B2FE0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frole_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E104F0;
         if (g_0000000141E10028 == nullptr)
-            protobuf_AddDesc_1412367E0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E10028;
     }
 };
 
 // 0x00000001412367E0
-void protobuf_AddDesc_1412367E0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -293,7 +293,7 @@ void protobuf_AddDesc_1412367E0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 149
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001412B2FE0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frole_types_2eproto();
     sub_0000000140A808C0(g_00000001417E25F0, 780);
     InternalRegisterGeneratedFile("bgs/low/pb/client/channel_role_set.proto", (void (*)(void*, void*))&sub_0000000141236690);
     g_0000000141E10028 = (Deletable_0000000141236740*)new Object1_1412367E0;

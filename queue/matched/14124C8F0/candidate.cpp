@@ -183,9 +183,9 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void protobuf_AddDesc_1411C6A30();   // 0x00000001411C6A30
-void protobuf_AddDesc_141173F50();   // 0x0000000141173F50
-void protobuf_AddDesc_14126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_types_2eproto();   // 0x00000001411C6A30
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();   // 0x0000000141173F50
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 void* sub_000000014124C700(void* p1, void* p2);   // 0x000000014124C700
 // file-local: the link knew that no pointer reaches it
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
@@ -316,7 +316,7 @@ static struct Settings_14124E340* default_instance_;   // 0x0000000141E10108
 static struct Message_14124E410* g_0000000141E10118;   // 0x0000000141E10118
 // iblis: differs the unit has several default instances
 static void* g_0000000141E0F8E0;   // 0x0000000141E0F8E0
-void sub_000000014124C8F0();   // 0x000000014124C8F0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();   // 0x000000014124C8F0
 
 // Points the message's oneof defaults at the default instances of its fields.
 struct Links1_14124C8F0
@@ -325,7 +325,7 @@ struct Links1_14124C8F0
     {
         *(int*)((char*)g_0000000141F67528 + 0x0) = 0;
         if (g_0000000141E0F8E0 == nullptr)
-            protobuf_AddDesc_141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)g_0000000141F67528 + 0x8) = (void*)g_0000000141E0F8E0;
     }
 };
@@ -336,7 +336,7 @@ struct Links2_14124C8F0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E10110 == nullptr)
-            sub_000000014124C8F0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)g_0000000141E10110;
     }
 };
@@ -347,10 +347,10 @@ struct Links3_14124C8F0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E10100 == nullptr)
-            sub_000000014124C8F0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E10100;
         if (g_0000000141E10100 == nullptr)
-            sub_000000014124C8F0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
         *(void**)((char*)this + 0x28) = (void*)g_0000000141E10100;
     }
 };
@@ -358,7 +358,7 @@ extern bool g_0000000141F71A84;   // 0x0000000141F71A84
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x000000014124C8F0
-void sub_000000014124C8F0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto()
 {
     if (g_0000000141F71A84)
         return;
@@ -367,9 +367,9 @@ void sub_000000014124C8F0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 171
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    protobuf_AddDesc_1411C6A30();
-    protobuf_AddDesc_141173F50();
-    protobuf_AddDesc_14126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417E5360, 834);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/notification_types.proto", (void (*)(void*, void*))&sub_000000014124C700);
     g_0000000141E10100 = (IProvider*)new Object1_14124C8F0;

@@ -179,7 +179,7 @@ struct Object_141411B60
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
     char aData[0x58];
 };
-void sub_00000001413BCB00();   // 0x00000001413BCB00
+void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
 extern void* g_00000001418000F0[];   // 0x00000001418000F0
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static IProvider* g_0000000141E10958;   // 0x0000000141E10958
@@ -276,7 +276,7 @@ struct Object5_14140FBA0
 };
 
 // 0x000000014140FBA0
-void protobuf_AddDesc_14140FBA0()
+void protobuf_AddDesc_rpc_external_2fv1_2fnetwork_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -287,7 +287,7 @@ void protobuf_AddDesc_14140FBA0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 41
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001413BCB00();
+    protobuf_AddDesc_rpc_external_2fheader_2eproto();
     g_0000000141E10958 = (IProvider*)new Object1_14140FBA0;
     g_0000000141E10940 = (IProvider*)new Constructed_141410650;
     g_0000000141E10950 = (Deletable_000000014140FB00*)new Constructed_141410B40;

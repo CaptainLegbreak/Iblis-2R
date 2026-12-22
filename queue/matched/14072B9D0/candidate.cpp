@@ -161,11 +161,11 @@ struct Deletable_000000014073EA00
 {
     static Deletable_000000014073EA00* default_instance_;   // 0x0000000141DDCE18
 };
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_000000014073EA70();   // 0x000000014073EA70
-void sub_000000014074FA70();   // 0x000000014074FA70
-void sub_0000000140756050();   // 0x0000000140756050
-void sub_00000001407543C0();   // 0x00000001407543C0
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
+void protobuf_AddDesc_settings_system_cpu_2eproto();   // 0x000000014074FA70
+void protobuf_AddDesc_settings_system_gpu_2eproto();   // 0x0000000140756050
+void protobuf_AddDesc_settings_system_memory_2eproto();   // 0x00000001407543C0
 extern const char g_000000014174BF60[];   // 0x000000014174BF60
 void* sub_000000014072B940(void* p1, void* p2);   // 0x000000014072B940
 extern const char g_000000014174C1A0[];   // 0x000000014174C1A0
@@ -223,15 +223,15 @@ struct Links1_14072B9D0
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &sub_000000014073EA70);
-        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCE70, &sub_000000014074FA70);
-        *(void**)((char*)this + 0x28) = DefaultInstance((void*&)g_0000000141DDCEA0, &sub_0000000140756050);
-        *(void**)((char*)this + 0x30) = DefaultInstance((void*&)g_0000000141DDCE90, &sub_00000001407543C0);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &protobuf_AddDesc_common_game_context_2eproto);
+        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCE70, &protobuf_AddDesc_settings_system_cpu_2eproto);
+        *(void**)((char*)this + 0x28) = DefaultInstance((void*&)g_0000000141DDCEA0, &protobuf_AddDesc_settings_system_gpu_2eproto);
+        *(void**)((char*)this + 0x30) = DefaultInstance((void*&)g_0000000141DDCE90, &protobuf_AddDesc_settings_system_memory_2eproto);
     }
 };
 
 // 0x000000014072B9D0
-void protobuf_AddDesc_14072B9D0()
+void protobuf_AddDesc_client_loading_screen_updated_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -242,11 +242,11 @@ void protobuf_AddDesc_14072B9D0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 92
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    sub_000000014073EA70();
-    sub_000000014074FA70();
-    sub_0000000140756050();
-    sub_00000001407543C0();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_game_context_2eproto();
+    protobuf_AddDesc_settings_system_cpu_2eproto();
+    protobuf_AddDesc_settings_system_gpu_2eproto();
+    protobuf_AddDesc_settings_system_memory_2eproto();
     sub_0000000140A808C0(g_000000014174BF60, 575);
     InternalRegisterGeneratedFile("client_loading_screen_updated.proto", (void (*)(void*, void*))&sub_000000014072B940);
     Message_14072C520::default_instance_ = (Message_14072C520*)new Object1_14072B9D0;

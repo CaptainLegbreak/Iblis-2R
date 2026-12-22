@@ -183,12 +183,12 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_000000014073EA70();   // 0x000000014073EA70
-void sub_000000014074D230();   // 0x000000014074D230
-void protobuf_AddDesc_14074FA70();   // 0x000000014074FA70
-void protobuf_AddDesc_140756050();   // 0x0000000140756050
-void protobuf_AddDesc_1407543C0();   // 0x00000001407543C0
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
+void protobuf_AddDesc_settings_game_graphics_2eproto();   // 0x000000014074D230
+void protobuf_AddDesc_settings_system_cpu_2eproto();   // 0x000000014074FA70
+void protobuf_AddDesc_settings_system_gpu_2eproto();   // 0x0000000140756050
+void protobuf_AddDesc_settings_system_memory_2eproto();   // 0x00000001407543C0
 void sub_0000000140D7AEF0();   // 0x0000000140D7AEF0
 struct Object1_140D7AF80
 {
@@ -261,7 +261,7 @@ static void* g_0000000141DDCE70;   // 0x0000000141DDCE70
 static void* g_0000000141DDCEA0;   // 0x0000000141DDCEA0
 static void* g_0000000141DDCE90;   // 0x0000000141DDCE90
 static void* g_0000000141DDCE68;   // 0x0000000141DDCE68
-void sub_0000000140D7AF80();   // 0x0000000140D7AF80
+void protobuf_AddDesc_performance_decrease_update_2eproto();   // 0x0000000140D7AF80
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_140D7AF80
@@ -269,19 +269,19 @@ struct Links1_140D7AF80
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141DDCE18 == nullptr)
-            sub_000000014073EA70();
+            protobuf_AddDesc_common_game_context_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCE18;
         if (g_0000000141DDCE70 == nullptr)
-            protobuf_AddDesc_14074FA70();
+            protobuf_AddDesc_settings_system_cpu_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141DDCE70;
         if (g_0000000141DDCEA0 == nullptr)
-            protobuf_AddDesc_140756050();
+            protobuf_AddDesc_settings_system_gpu_2eproto();
         *(void**)((char*)this + 0x28) = (void*)g_0000000141DDCEA0;
         if (g_0000000141DDCE90 == nullptr)
-            protobuf_AddDesc_1407543C0();
+            protobuf_AddDesc_settings_system_memory_2eproto();
         *(void**)((char*)this + 0x30) = (void*)g_0000000141DDCE90;
         if (g_0000000141DDCE68 == nullptr)
-            sub_000000014074D230();
+            protobuf_AddDesc_settings_game_graphics_2eproto();
         *(void**)((char*)this + 0x38) = (void*)g_0000000141DDCE68;
     }
 };
@@ -289,7 +289,7 @@ extern bool g_0000000141F718C7;   // 0x0000000141F718C7
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000140D7AF80
-void sub_0000000140D7AF80()
+void protobuf_AddDesc_performance_decrease_update_2eproto()
 {
     if (g_0000000141F718C7)
         return;
@@ -298,12 +298,12 @@ void sub_0000000140D7AF80()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 113
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    sub_000000014073EA70();
-    sub_000000014074D230();
-    protobuf_AddDesc_14074FA70();
-    protobuf_AddDesc_140756050();
-    protobuf_AddDesc_1407543C0();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_game_context_2eproto();
+    protobuf_AddDesc_settings_game_graphics_2eproto();
+    protobuf_AddDesc_settings_system_cpu_2eproto();
+    protobuf_AddDesc_settings_system_gpu_2eproto();
+    protobuf_AddDesc_settings_system_memory_2eproto();
     sub_0000000140A808C0(g_00000001417A6A40, 1165);
     InternalRegisterGeneratedFile("performance_decrease_update.proto", (void (*)(void*, void*))&sub_0000000140D7AEF0);
     default_instance_ = (void*)new Object1_140D7AF80;

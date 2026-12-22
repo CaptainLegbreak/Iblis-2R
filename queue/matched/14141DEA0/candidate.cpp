@@ -158,7 +158,7 @@ struct Owner_14141BF50
 };
 
 Value_14141BF50* sub_000000014141BF50(Owner_14141BF50* pThis);   // 0x000000014141BF50
-void sub_000000014141C670();   // 0x000000014141C670
+void protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_common_2eproto();   // 0x000000014141C670
 
 void* default_instance_;   // 0x000000014141E109F8
 
@@ -216,7 +216,7 @@ void Message_000000014141DEA0::MergeFrom(const Message_000000014141DEA0& from)
             {
                 if (!default_instance_)
                 {
-                    sub_000000014141C670();
+                    protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_common_2eproto();
                 }
                 pTo->MergeFrom(*reinterpret_cast<Message_000000014141E2D0*>(default_instance_));
             }

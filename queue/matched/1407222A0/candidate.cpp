@@ -17,7 +17,7 @@ extern void* g_0000000141EF8278;   // 0x0000000141EF8278
 extern void* g_0000000141EF8290;   // 0x0000000141EF8290
 
 void sub_0000000140722210(void* p1, void* p2);   // 0x0000000140722210
-void sub_0000000140722390();   // 0x0000000140722390
+void protobuf_AddDesc_game_quest_update_2eproto();   // 0x0000000140722390
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
 
@@ -28,7 +28,7 @@ void* sub_00000001407222A0(void* p1, void* p2)
     Deletable_0000000140714120* pFirst = g_0000000141DDCD68;
     if (!pFirst)
     {
-        sub_0000000140722390();
+        protobuf_AddDesc_game_quest_update_2eproto();
         pFirst = g_0000000141DDCD68;
     }
     void* pFirstName = g_0000000141EF8278;
@@ -37,7 +37,7 @@ void* sub_00000001407222A0(void* p1, void* p2)
     Deletable_0000000140714120* pSecond = g_0000000141DDCD70;
     if (!pSecond)
     {
-        sub_0000000140722390();
+        protobuf_AddDesc_game_quest_update_2eproto();
         pSecond = g_0000000141DDCD70;
     }
     void* pSecondName = g_0000000141EF8290;

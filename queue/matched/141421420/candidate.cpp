@@ -285,7 +285,7 @@ extern bool g_0000000141F71B29;   // 0x0000000141F71B29
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000141421420
-void sub_0000000141421420()
+void protobuf_AddDesc_rpc_local_2fv1_2fplayer_2eproto()
 {
     if (g_0000000141F71B29)
         return;

@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000141258470();   // 0x0000000141258470
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto();   // 0x0000000141258470
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F676B0;   // 0x0000000141F676B0
 struct Message;
@@ -332,7 +332,7 @@ extern const int g_00000001417CE7D8[];   // 0x00000001417CE7D8
 // 0x00000001412576D0
 void sub_00000001412576D0()
 {
-    sub_0000000141258470();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/whisper_service.proto"));
 #line 70 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\whisper_service.pb.cc"
     GOOGLE_CHECK(file != NULL);

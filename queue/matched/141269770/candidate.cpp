@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_000000014126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F677E0;   // 0x0000000141F677E0
 struct Deletable_000000014126A160;
@@ -304,7 +304,7 @@ extern const int g_00000001417EA3E0[];   // 0x00000001417EA3E0
 // 0x0000000141269770
 void sub_0000000141269770()
 {
-    sub_000000014126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/rpc_types.proto"));
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\rpc_types.pb.cc"
     GOOGLE_CHECK(file != NULL);

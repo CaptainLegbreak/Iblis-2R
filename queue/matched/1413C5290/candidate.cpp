@@ -233,8 +233,8 @@ struct Object_1413D0EA0
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
     char aData[0x58];
 };
-void sub_00000001413BCB00();   // 0x00000001413BCB00
-void protobuf_AddDesc_1413FEA80();   // 0x00000001413FEA80
+void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
+void protobuf_AddDesc_rpc_external_2fv1_2fgame_version_2eproto();   // 0x00000001413FEA80
 extern const char g_0000000141806440[];   // 0x0000000141806440
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 // file-local here: the link knew that nobody takes the address of a default instance pointer
@@ -269,7 +269,7 @@ static Message_1413C50E0* g_0000000141E106A0;   // 0x0000000141E106A0
 static IProvider* g_0000000141E108A0;   // 0x0000000141E108A0
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001413C50E0();   // 0x00000001413C50E0
-void protobuf_AddDesc_1413C5290();   // 0x00000001413C5290
+void protobuf_AddDesc_rpc_external_2fv1_2fd2r_connection_2eproto();   // 0x00000001413C5290
 
 // A string with a 16-byte inline buffer.
 struct LiteString_1413C5290
@@ -579,7 +579,7 @@ struct Links1_1413C5290
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E106A8 == nullptr)
-            protobuf_AddDesc_1413C5290();
+            protobuf_AddDesc_rpc_external_2fv1_2fd2r_connection_2eproto();
         *(void**)((char*)this + 0x58) = (void*)g_0000000141E106A8;
     }
 };
@@ -590,7 +590,7 @@ struct Links2_1413C5290
     __forceinline void InitAsDefaultInstance()
     {
         if (Instance_141E106B8::default_instance_ == nullptr)
-            protobuf_AddDesc_1413C5290();
+            protobuf_AddDesc_rpc_external_2fv1_2fd2r_connection_2eproto();
         *(void**)((char*)this + 0x40) = (void*)Instance_141E106B8::default_instance_;
     }
 };
@@ -601,7 +601,7 @@ struct Links3_1413C5290
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E10698 == nullptr)
-            protobuf_AddDesc_1413C5290();
+            protobuf_AddDesc_rpc_external_2fv1_2fd2r_connection_2eproto();
         *(void**)((char*)this + 0x70) = (void*)g_0000000141E10698;
     }
 };
@@ -612,7 +612,7 @@ struct Links4_1413C5290
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E106B0 == nullptr)
-            protobuf_AddDesc_1413C5290();
+            protobuf_AddDesc_rpc_external_2fv1_2fd2r_connection_2eproto();
         *(void**)((char*)this + 0x40) = (void*)g_0000000141E106B0;
     }
 };
@@ -623,7 +623,7 @@ struct Links5_1413C5290
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E10680 == nullptr)
-            protobuf_AddDesc_1413C5290();
+            protobuf_AddDesc_rpc_external_2fv1_2fd2r_connection_2eproto();
         *(void**)((char*)this + 0x38) = (void*)g_0000000141E10680;
     }
 };
@@ -634,13 +634,13 @@ struct Links6_1413C5290
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E108A0 == nullptr)
-            protobuf_AddDesc_1413FEA80();
+            protobuf_AddDesc_rpc_external_2fv1_2fgame_version_2eproto();
         *(void**)((char*)this + 0x48) = (void*)g_0000000141E108A0;
     }
 };
 
 // 0x00000001413C5290
-void protobuf_AddDesc_1413C5290()
+void protobuf_AddDesc_rpc_external_2fv1_2fd2r_connection_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -651,8 +651,8 @@ void protobuf_AddDesc_1413C5290()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 54
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001413BCB00();
-    protobuf_AddDesc_1413FEA80();
+    protobuf_AddDesc_rpc_external_2fheader_2eproto();
+    protobuf_AddDesc_rpc_external_2fv1_2fgame_version_2eproto();
     g_0000000141E10680 = (Message_1413C50E0*)new Object1_1413C5290;
     g_0000000141E106E8 = (Message_1413C50E0*)new Object2_1413C5290;
     g_0000000141E106A8 = (Message_1413C50E0*)new Object3_1413C5290;

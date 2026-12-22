@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_00000001407299F0();   // 0x00000001407299F0
+void protobuf_AddDesc_game_ended_2eproto();   // 0x00000001407299F0
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141EF82F8;   // 0x0000000141EF82F8
 extern void* g_0000000141EF82F0;   // 0x0000000141EF82F0
@@ -277,7 +277,7 @@ extern int g_0000000141749CD4[];   // 0x0000000141749CD4
 // 0x0000000140729530
 void sub_0000000140729530()
 {
-    sub_00000001407299F0();
+    protobuf_AddDesc_game_ended_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_ended.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_ended.pb.cc"
     GOOGLE_CHECK(file != NULL);

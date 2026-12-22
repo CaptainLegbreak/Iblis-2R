@@ -185,7 +185,7 @@ struct IProvider;
 extern IProvider* g_0000000141E109D0;   // 0x0000000141E109D0
 extern bool g_0000000141F71B24;   // 0x0000000141F71B24
 
-void sub_00000001413BCB00();   // 0x00000001413BCB00
+void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
 
 // protobuf_AddDesc: makes the file's message's default instance once.
 // 0x000000014141A870
@@ -197,7 +197,7 @@ void sub_000000014141A870()
 #line 36 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\spam_filter.pb.cc"
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001413BCB00();
+    protobuf_AddDesc_rpc_external_2fheader_2eproto();
     g_0000000141E109D0 = (IProvider*)new Object_14141AB00;
     sub_0000000140A6C280(&sub_000000014141A850);
 }

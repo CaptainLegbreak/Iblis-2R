@@ -222,7 +222,7 @@ void sub_0000000141526320();   // 0x0000000141526320
 // file-local: the link knew that no pointer reaches a default instance's pointer
 static void* default_instance_;   // 0x0000000141E113A8
 static struct IProvider* g_0000000141E113B0;   // 0x0000000141E113B0
-void sub_0000000141526360();   // 0x0000000141526360
+void protobuf_AddDesc_standard_2fnetwork_2ftcp_quality_sample_2eproto();   // 0x0000000141526360
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_141526360
@@ -230,10 +230,10 @@ struct Links1_141526360
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E113B0 == nullptr)
-            sub_0000000141526360();
+            protobuf_AddDesc_standard_2fnetwork_2ftcp_quality_sample_2eproto();
         *(void**)((char*)this + 0x78) = (void*)g_0000000141E113B0;
         if (g_0000000141E113B0 == nullptr)
-            sub_0000000141526360();
+            protobuf_AddDesc_standard_2fnetwork_2ftcp_quality_sample_2eproto();
         *(void**)((char*)this + 0x80) = (void*)g_0000000141E113B0;
     }
 };
@@ -241,7 +241,7 @@ extern bool g_0000000141F71B5A;   // 0x0000000141F71B5A
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000141526360
-void sub_0000000141526360()
+void protobuf_AddDesc_standard_2fnetwork_2ftcp_quality_sample_2eproto()
 {
     if (g_0000000141F71B5A)
         return;

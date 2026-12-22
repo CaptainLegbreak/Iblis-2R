@@ -269,7 +269,7 @@ static struct Deletable_14141C5A0* g_0000000141E109F0;   // 0x0000000141E109F0
 static struct Deletable_14141C5A0* g_0000000141E109E8;   // 0x0000000141E109E8
 static struct Plain_14141C5A0* g_0000000141F68420;   // 0x0000000141F68420
 static struct Deletable_14141C5A0* g_0000000141E109F8;   // 0x0000000141E109F8
-void sub_000000014141C670();   // 0x000000014141C670
+void protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_common_2eproto();   // 0x000000014141C670
 
 // Points the message's oneof defaults at the default instances of its fields.
 struct Links1_14141C670
@@ -278,7 +278,7 @@ struct Links1_14141C670
     {
         *(void**)((char*)g_0000000141F68420 + 0x0) = 0;
         if (g_0000000141E109F8 == nullptr)
-            sub_000000014141C670();
+            protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_common_2eproto();
         *(void**)((char*)g_0000000141F68420 + 0x8) = (void*)g_0000000141E109F8;
     }
 };
@@ -286,7 +286,7 @@ extern bool g_0000000141F71B26;   // 0x0000000141F71B26
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x000000014141C670
-void sub_000000014141C670()
+void protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_common_2eproto()
 {
     if (g_0000000141F71B26)
         return;

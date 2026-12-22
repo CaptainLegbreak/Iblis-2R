@@ -183,9 +183,9 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void protobuf_AddDesc_1407592E0();   // 0x00000001407592E0
-void protobuf_AddDesc_140758130();   // 0x0000000140758130
-void protobuf_AddDesc_14075B350();   // 0x000000014075B350
+void protobuf_AddDesc_common_skill_state_2eproto();   // 0x00000001407592E0
+void protobuf_AddDesc_common_stat_entry_2eproto();   // 0x0000000140758130
+void protobuf_AddDesc_common_inventory_state_2eproto();   // 0x000000014075B350
 void* sub_000000014075D840(void* p1, void* p2);   // 0x000000014075D840
 struct Object1_14075D930
 {
@@ -225,7 +225,7 @@ static struct Deletable_000000014075D8C0* g_0000000141DDCEE0;   // 0x0000000141D
 static struct Deletable_000000014075D8C0* default_instance_;   // 0x0000000141DDCED8
 static struct Deletable_0000000140759270* g_0000000141DDCEC0;   // 0x0000000141DDCEC0
 static struct Deletable_000000014075B2E0* g_0000000141DDCED0;   // 0x0000000141DDCED0
-void sub_000000014075D930();   // 0x000000014075D930
+void protobuf_AddDesc_common_attacker_state_2eproto();   // 0x000000014075D930
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_14075D930
@@ -233,13 +233,13 @@ struct Links1_14075D930
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141DDCEC0 == nullptr)
-            protobuf_AddDesc_1407592E0();
+            protobuf_AddDesc_common_skill_state_2eproto();
         *(void**)((char*)this + 0x40) = (void*)g_0000000141DDCEC0;
         if (g_0000000141DDCED0 == nullptr)
-            protobuf_AddDesc_14075B350();
+            protobuf_AddDesc_common_inventory_state_2eproto();
         *(void**)((char*)this + 0x48) = (void*)g_0000000141DDCED0;
         if (g_0000000141DDCEE0 == nullptr)
-            sub_000000014075D930();
+            protobuf_AddDesc_common_attacker_state_2eproto();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141DDCEE0;
     }
 };
@@ -247,7 +247,7 @@ extern bool g_0000000141F6FE3C;   // 0x0000000141F6FE3C
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x000000014075D930
-void sub_000000014075D930()
+void protobuf_AddDesc_common_attacker_state_2eproto()
 {
     if (g_0000000141F6FE3C)
         return;
@@ -256,9 +256,9 @@ void sub_000000014075D930()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 133
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    protobuf_AddDesc_1407592E0();
-    protobuf_AddDesc_140758130();
-    protobuf_AddDesc_14075B350();
+    protobuf_AddDesc_common_skill_state_2eproto();
+    protobuf_AddDesc_common_stat_entry_2eproto();
+    protobuf_AddDesc_common_inventory_state_2eproto();
     sub_0000000140A808C0(g_00000001417522F0, 1195);
     InternalRegisterGeneratedFile("common_attacker_state.proto", (void (*)(void*, void*))&sub_000000014075D840);
     g_0000000141DDCEE0 = (Deletable_000000014075D8C0*)new Object1_14075D930;

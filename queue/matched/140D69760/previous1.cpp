@@ -1,0 +1,46 @@
+// 0x0000000140D69760  registers two generated messages' default instances by name, building them on first use.
+
+struct Deletable_0000000140714120
+{
+    virtual ~Deletable_0000000140714120();
+};
+struct Owned_140718EE0
+{
+    virtual ~Owned_140718EE0();
+};
+
+extern Deletable_0000000140714120* g_0000000141DEB888;   // 0x0000000141DEB888
+// iblis: differs the same default instance; the other unit names it by its own message type
+extern Deletable_0000000140714120* g_0000000141DEB880;   // 0x0000000141DEB880
+// iblis: differs the same default instance; the other unit names it by its own message type
+extern void* g_0000000141F64C90;   // 0x0000000141F64C90
+extern void* g_0000000141F64C88;   // 0x0000000141F64C88
+
+void sub_0000000140D696D0(void* p1, void* p2);   // 0x0000000140D696D0
+void sub_0000000140D69850();   // 0x0000000140D69850
+void* sub_0000000140A69D80();   // 0x0000000140A69D80
+void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
+
+// 0x0000000140D69760
+void* sub_0000000140D69760(void* p1, void* p2)
+{
+    sub_0000000140D696D0(p1, p2);
+    Deletable_0000000140714120* pFirst = g_0000000141DEB888;
+    if (!pFirst)
+    {
+        sub_0000000140D69850();
+        pFirst = g_0000000141DEB888;
+    }
+    void* pFirstName = g_0000000141F64C90;
+    void* pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
+    Deletable_0000000140714120* pSecond = g_0000000141DEB880;
+    if (!pSecond)
+    {
+        sub_0000000140D69850();
+        pSecond = g_0000000141DEB880;
+    }
+    void* pSecondName = g_0000000141F64C88;
+    pRegistry = sub_0000000140A69D80();
+    return sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
+}

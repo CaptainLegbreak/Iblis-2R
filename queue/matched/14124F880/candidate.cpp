@@ -161,8 +161,8 @@ struct Object_14124DD40
 {
     static Object_14124DD40* default_instance_;   // 0x0000000141E10108
 };
-void sub_000000014124C8F0();   // 0x000000014124C8F0
-void sub_000000014126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();   // 0x000000014124C8F0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417E59B0[];   // 0x00000001417E59B0
 void sub_000000014124F7F0();   // 0x000000014124F7F0
 extern const char g_00000001417E5CA0[];   // 0x00000001417E5CA0
@@ -209,12 +209,12 @@ struct Links1_14124F880
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)Object_14124DD40::default_instance_, &sub_000000014124C8F0);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)Object_14124DD40::default_instance_, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto);
     }
 };
 
 // 0x000000014124F880
-void protobuf_AddDesc_14124F880()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_service_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -225,8 +225,8 @@ void protobuf_AddDesc_14124F880()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 89
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_000000014124C8F0();
-    sub_000000014126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417E59B0, 543);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/notification_service.proto", (void (*)(void*, void*))&sub_000000014124F7F0);
     Message_14124FEC0::default_instance_ = (Message_14124FEC0*)new Object1_14124F880;

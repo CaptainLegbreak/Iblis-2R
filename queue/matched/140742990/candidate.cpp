@@ -161,10 +161,10 @@ struct Deletable_000000014073EA00
 {
     static Deletable_000000014073EA00* default_instance_;   // 0x0000000141DDCE18
 };
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void sub_0000000140748950();   // 0x0000000140748950
-void sub_000000014073EA70();   // 0x000000014073EA70
-void sub_000000014073D400();   // 0x000000014073D400
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
+void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
+void protobuf_AddDesc_common_character_details_2eproto();   // 0x000000014073D400
 extern const char g_000000014174EE90[];   // 0x000000014174EE90
 void sub_0000000140742900();   // 0x0000000140742900
 extern const char g_000000014174F058[];   // 0x000000014174F058
@@ -217,14 +217,14 @@ struct Links1_140742990
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &sub_0000000140748950);
-        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCE08, &sub_000000014073D400);
-        *(void**)((char*)this + 0x28) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &sub_000000014073EA70);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141DDCE50, &protobuf_AddDesc_common_user_data_2eproto);
+        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCE08, &protobuf_AddDesc_common_character_details_2eproto);
+        *(void**)((char*)this + 0x28) = DefaultInstance((void*&)Deletable_000000014073EA00::default_instance_, &protobuf_AddDesc_common_game_context_2eproto);
     }
 };
 
 // 0x0000000140742990
-void protobuf_AddDesc_140742990()
+void protobuf_AddDesc_frontend_character_converted_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -235,10 +235,10 @@ void protobuf_AddDesc_140742990()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 90
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    sub_0000000140748950();
-    sub_000000014073EA70();
-    sub_000000014073D400();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
+    protobuf_AddDesc_common_game_context_2eproto();
+    protobuf_AddDesc_common_character_details_2eproto();
     sub_0000000140A808C0(g_000000014174EE90, 450);
     InternalRegisterGeneratedFile("frontend_character_converted.proto", (void (*)(void*, void*))&sub_0000000140742900);
     Message_1407432B0::default_instance_ = (Message_1407432B0*)new Object1_140742990;

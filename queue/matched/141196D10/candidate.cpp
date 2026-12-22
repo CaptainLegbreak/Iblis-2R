@@ -259,7 +259,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000141197300();   // 0x0000000141197300
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fattribute_types_2eproto();   // 0x0000000141197300
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F66560;   // 0x0000000141F66560
 struct Deletable_0000000141197260;
@@ -285,7 +285,7 @@ extern const int g_00000001417CBBF8[];   // 0x00000001417CBBF8
 // 0x0000000141196D10
 void sub_0000000141196D10()
 {
-    sub_0000000141197300();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fattribute_types_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/attribute_types.proto"));
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\attribute_types.pb.cc"
     GOOGLE_CHECK(file != NULL);

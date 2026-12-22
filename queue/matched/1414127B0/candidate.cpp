@@ -178,7 +178,7 @@ struct Constructed_141415760
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
     char aData[0x48];
 };
-void sub_00000001413BCB00();   // 0x00000001413BCB00
+void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
 extern const char g_000000014180C7A8[];   // 0x000000014180C7A8
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static Deletable_00000001414126F0* g_0000000141E10970;   // 0x0000000141E10970
@@ -197,7 +197,7 @@ extern const char g_000000014180C6E8[];   // 0x000000014180C6E8
 static Deletable_00000001414126F0* g_0000000141E10990;   // 0x0000000141E10990
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001414126F0();   // 0x00000001414126F0
-void protobuf_AddDesc_1414127B0();   // 0x00000001414127B0
+void protobuf_AddDesc_rpc_external_2fv1_2fgame_proxy_2eproto();   // 0x00000001414127B0
 
 // A string with a 16-byte inline buffer.
 struct LiteString_1414127B0
@@ -356,13 +356,13 @@ struct Links1_1414127B0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E10980 == nullptr)
-            protobuf_AddDesc_1414127B0();
+            protobuf_AddDesc_rpc_external_2fv1_2fgame_proxy_2eproto();
         *(void**)((char*)this + 0x60) = (void*)g_0000000141E10980;
     }
 };
 
 // 0x00000001414127B0
-void protobuf_AddDesc_1414127B0()
+void protobuf_AddDesc_rpc_external_2fv1_2fgame_proxy_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -373,7 +373,7 @@ void protobuf_AddDesc_1414127B0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 43
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001413BCB00();
+    protobuf_AddDesc_rpc_external_2fheader_2eproto();
     g_0000000141E10970 = (Deletable_00000001414126F0*)new Object1_1414127B0;
     g_0000000141E10978 = (Deletable_00000001414126F0*)new Object2_1414127B0;
     g_0000000141E10980 = (Deletable_00000001414126F0*)new Object3_1414127B0;

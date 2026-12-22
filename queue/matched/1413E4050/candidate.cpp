@@ -175,8 +175,8 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-void sub_00000001413BCB00();   // 0x00000001413BCB00
-void sub_000000014141C670();   // 0x000000014141C670
+void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
+void protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_common_2eproto();   // 0x000000014141C670
 struct Object1_1413E4050
 {
     virtual void* sub_00000001413E4390(unsigned int nFlags);   // 0x00000001413E4390
@@ -215,7 +215,7 @@ void sub_00000001413E4010();   // 0x00000001413E4010
 static struct IObject* default_instance_;   // 0x0000000141E10798
 static struct IProvider* g_0000000141E107A0;   // 0x0000000141E107A0
 static struct Deletable_14141C5A0* g_0000000141E109F0;   // 0x0000000141E109F0
-void sub_00000001413E4050();   // 0x00000001413E4050
+void protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_2eproto();   // 0x00000001413E4050
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_1413E4050
@@ -223,7 +223,7 @@ struct Links1_1413E4050
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E109F0 == nullptr)
-            sub_000000014141C670();
+            protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_common_2eproto();
         *(void**)((char*)this + 0x38) = (void*)g_0000000141E109F0;
     }
 };
@@ -231,7 +231,7 @@ extern bool g_0000000141F71B16;   // 0x0000000141F71B16
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x00000001413E4050
-void sub_00000001413E4050()
+void protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_2eproto()
 {
     if (g_0000000141F71B16)
         return;
@@ -240,8 +240,8 @@ void sub_00000001413E4050()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 38
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001413BCB00();
-    sub_000000014141C670();
+    protobuf_AddDesc_rpc_external_2fheader_2eproto();
+    protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_common_2eproto();
     default_instance_ = (IObject*)new Object1_1413E4050;
     g_0000000141E107A0 = (IProvider*)new Object2_1413E4050;
     ((Links1_1413E4050*)default_instance_)->InitAsDefaultInstance();

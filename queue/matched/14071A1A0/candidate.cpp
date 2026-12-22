@@ -158,19 +158,19 @@ static Deletable_000000014071A130* default_instance_;   // 0x0000000141DDCD38
 }
 
 struct Deletable_000000014071A130;
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void protobuf_AddDesc_140748950();   // 0x0000000140748950
-void protobuf_AddDesc_140755010();   // 0x0000000140755010
-void sub_0000000140749F00();   // 0x0000000140749F00
-void protobuf_AddDesc_140750DF0();   // 0x0000000140750DF0
-void protobuf_AddDesc_140757260();   // 0x0000000140757260
-void protobuf_AddDesc_14074C3D0();   // 0x000000014074C3D0
-void sub_000000014074D230();   // 0x000000014074D230
-void protobuf_AddDesc_140752FC0();   // 0x0000000140752FC0
-void protobuf_AddDesc_140752060();   // 0x0000000140752060
-void protobuf_AddDesc_14074FA70();   // 0x000000014074FA70
-void protobuf_AddDesc_140756050();   // 0x0000000140756050
-void protobuf_AddDesc_1407543C0();   // 0x00000001407543C0
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
+void protobuf_AddDesc_settings_game_accessibility_2eproto();   // 0x0000000140755010
+void protobuf_AddDesc_settings_game_audio_2eproto();   // 0x0000000140749F00
+void protobuf_AddDesc_settings_game_automap_2eproto();   // 0x0000000140750DF0
+void protobuf_AddDesc_settings_game_gameplay_2eproto();   // 0x0000000140757260
+void protobuf_AddDesc_settings_game_global_creation_2eproto();   // 0x000000014074C3D0
+void protobuf_AddDesc_settings_game_graphics_2eproto();   // 0x000000014074D230
+void protobuf_AddDesc_settings_game_online_creation_2eproto();   // 0x0000000140752FC0
+void protobuf_AddDesc_settings_game_ui_2eproto();   // 0x0000000140752060
+void protobuf_AddDesc_settings_system_cpu_2eproto();   // 0x000000014074FA70
+void protobuf_AddDesc_settings_system_gpu_2eproto();   // 0x0000000140756050
+void protobuf_AddDesc_settings_system_memory_2eproto();   // 0x00000001407543C0
 extern const char g_0000000141749660[];   // 0x0000000141749660
 void* sub_000000014071A0B0(void* p1, void* p2);   // 0x000000014071A0B0
 extern char g_0000000141749DB0[];   // 0x0000000141749DB0
@@ -191,7 +191,7 @@ static void* g_0000000141DDCE88;   // 0x0000000141DDCE88
 static void* g_0000000141DDCE80;   // 0x0000000141DDCE80
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_000000014071A130();   // 0x000000014071A130
-void protobuf_AddDesc_14071A1A0();   // 0x000000014071A1A0
+void protobuf_AddDesc_client_game_opened_2eproto();   // 0x000000014071A1A0
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
@@ -271,49 +271,49 @@ struct Links1_14071A1A0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141DDCD30 == nullptr)
-            protobuf_AddDesc_14071A1A0();
+            protobuf_AddDesc_client_game_opened_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCD30;
         if (g_0000000141DDCE50 == nullptr)
-            protobuf_AddDesc_140748950();
+            protobuf_AddDesc_common_user_data_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141DDCE50;
         if (g_0000000141DDCE70 == nullptr)
-            protobuf_AddDesc_14074FA70();
+            protobuf_AddDesc_settings_system_cpu_2eproto();
         *(void**)((char*)this + 0x28) = (void*)g_0000000141DDCE70;
         if (g_0000000141DDCEA0 == nullptr)
-            protobuf_AddDesc_140756050();
+            protobuf_AddDesc_settings_system_gpu_2eproto();
         *(void**)((char*)this + 0x30) = (void*)g_0000000141DDCEA0;
         if (g_0000000141DDCE90 == nullptr)
-            protobuf_AddDesc_1407543C0();
+            protobuf_AddDesc_settings_system_memory_2eproto();
         *(void**)((char*)this + 0x38) = (void*)g_0000000141DDCE90;
         if (g_0000000141DDCE98 == nullptr)
-            protobuf_AddDesc_140755010();
+            protobuf_AddDesc_settings_game_accessibility_2eproto();
         *(void**)((char*)this + 0x40) = (void*)g_0000000141DDCE98;
         if (g_0000000141DDCE58 == nullptr)
-            sub_0000000140749F00();
+            protobuf_AddDesc_settings_game_audio_2eproto();
         *(void**)((char*)this + 0x48) = (void*)g_0000000141DDCE58;
         if (g_0000000141DDCE78 == nullptr)
-            protobuf_AddDesc_140750DF0();
+            protobuf_AddDesc_settings_game_automap_2eproto();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141DDCE78;
         if (g_0000000141DDCEA8 == nullptr)
-            protobuf_AddDesc_140757260();
+            protobuf_AddDesc_settings_game_gameplay_2eproto();
         *(void**)((char*)this + 0x58) = (void*)g_0000000141DDCEA8;
         if (g_0000000141DDCE60 == nullptr)
-            protobuf_AddDesc_14074C3D0();
+            protobuf_AddDesc_settings_game_global_creation_2eproto();
         *(void**)((char*)this + 0x60) = (void*)g_0000000141DDCE60;
         if (g_0000000141DDCE68 == nullptr)
-            sub_000000014074D230();
+            protobuf_AddDesc_settings_game_graphics_2eproto();
         *(void**)((char*)this + 0x68) = (void*)g_0000000141DDCE68;
         if (g_0000000141DDCE88 == nullptr)
-            protobuf_AddDesc_140752FC0();
+            protobuf_AddDesc_settings_game_online_creation_2eproto();
         *(void**)((char*)this + 0x70) = (void*)g_0000000141DDCE88;
         if (g_0000000141DDCE80 == nullptr)
-            protobuf_AddDesc_140752060();
+            protobuf_AddDesc_settings_game_ui_2eproto();
         *(void**)((char*)this + 0x78) = (void*)g_0000000141DDCE80;
     }
 };
 
 // 0x000000014071A1A0
-void protobuf_AddDesc_14071A1A0()
+void protobuf_AddDesc_client_game_opened_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -324,19 +324,19 @@ void protobuf_AddDesc_14071A1A0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 124
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    protobuf_AddDesc_140748950();
-    protobuf_AddDesc_140755010();
-    sub_0000000140749F00();
-    protobuf_AddDesc_140750DF0();
-    protobuf_AddDesc_140757260();
-    protobuf_AddDesc_14074C3D0();
-    sub_000000014074D230();
-    protobuf_AddDesc_140752FC0();
-    protobuf_AddDesc_140752060();
-    protobuf_AddDesc_14074FA70();
-    protobuf_AddDesc_140756050();
-    protobuf_AddDesc_1407543C0();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
+    protobuf_AddDesc_settings_game_accessibility_2eproto();
+    protobuf_AddDesc_settings_game_audio_2eproto();
+    protobuf_AddDesc_settings_game_automap_2eproto();
+    protobuf_AddDesc_settings_game_gameplay_2eproto();
+    protobuf_AddDesc_settings_game_global_creation_2eproto();
+    protobuf_AddDesc_settings_game_graphics_2eproto();
+    protobuf_AddDesc_settings_game_online_creation_2eproto();
+    protobuf_AddDesc_settings_game_ui_2eproto();
+    protobuf_AddDesc_settings_system_cpu_2eproto();
+    protobuf_AddDesc_settings_system_gpu_2eproto();
+    protobuf_AddDesc_settings_system_memory_2eproto();
     sub_0000000140A808C0(g_0000000141749660, 1648);
     InternalRegisterGeneratedFile("client_game_opened.proto", (void (*)(void*, void*))&sub_000000014071A0B0);
     Instance_141DDCD38::default_instance_ = (Deletable_000000014071A130*)new Object1_14071A1A0;

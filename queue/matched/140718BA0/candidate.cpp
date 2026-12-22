@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140718F20();   // 0x0000000140718F20
+void protobuf_AddDesc_network_d2rservices_login_attempt_2eproto();   // 0x0000000140718F20
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141EF81C0;   // 0x0000000141EF81C0
 extern void* g_0000000141EF81D0;   // 0x0000000141EF81D0
@@ -266,7 +266,7 @@ extern const int g_0000000141748AB8[];   // 0x0000000141748AB8
 // 0x0000000140718BA0
 void sub_0000000140718BA0()
 {
-    sub_0000000140718F20();
+    protobuf_AddDesc_network_d2rservices_login_attempt_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("network_d2rservices_login_attempt.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\network_d2rservices_login_attempt.pb.cc"
     GOOGLE_CHECK(file != NULL);

@@ -392,7 +392,7 @@ static void* g_0000000141DEA148;   // 0x0000000141DEA148
 static void* g_0000000141DEA140;   // 0x0000000141DEA140
 static void* g_0000000141DEA168;   // 0x0000000141DEA168
 static struct IProvider* g_0000000141DEB000;   // 0x0000000141DEB000
-void sub_0000000140818DA0();   // 0x0000000140818DA0
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
 // The message's default instance, registering its file first when needed.
 inline const void* DefaultInstance_141DEB000()
 {
@@ -404,7 +404,7 @@ inline const void* DefaultInstance_141DEB000()
 inline const void* DefaultInstance_141DEA160()
 {
     if (g_0000000141DEA160 == nullptr)
-        sub_0000000140818DA0();
+        protobuf_AddDesc_telemetry_extensions_2eproto();
     return g_0000000141DEA160;
 }
 static struct IProvider* g_0000000141DEB018;   // 0x0000000141DEB018
@@ -419,14 +419,14 @@ inline const void* DefaultInstance_141DEB018()
 inline const void* DefaultInstance_141DEA288()
 {
     if (g_0000000141DEA288 == nullptr)
-        sub_0000000140818DA0();
+        protobuf_AddDesc_telemetry_extensions_2eproto();
     return g_0000000141DEA288;
 }
 // The message's default instance, registering its file first when needed.
 inline const void* DefaultInstance_141DEA148()
 {
     if (g_0000000141DEA148 == nullptr)
-        sub_0000000140818DA0();
+        protobuf_AddDesc_telemetry_extensions_2eproto();
     return g_0000000141DEA148;
 }
 static struct IProvider* g_0000000141DEB038;   // 0x0000000141DEB038
@@ -441,21 +441,21 @@ inline const void* DefaultInstance_141DEB038()
 inline const void* DefaultInstance_141DEA140()
 {
     if (g_0000000141DEA140 == nullptr)
-        sub_0000000140818DA0();
+        protobuf_AddDesc_telemetry_extensions_2eproto();
     return g_0000000141DEA140;
 }
 // The message's default instance, registering its file first when needed.
 inline const void* DefaultInstance_141DEA168()
 {
     if (g_0000000141DEA168 == nullptr)
-        sub_0000000140818DA0();
+        protobuf_AddDesc_telemetry_extensions_2eproto();
     return g_0000000141DEA168;
 }
 // The message's default instance, registering the file first when needed.
 inline const void* DefaultInstance6_140818DA0()
 {
     if (g_0000000141DEA160 == nullptr)
-        sub_0000000140818DA0();
+        protobuf_AddDesc_telemetry_extensions_2eproto();
     return g_0000000141DEA160;
 }
 static struct IProvider* g_0000000141DEA178;   // 0x0000000141DEA178
@@ -463,7 +463,7 @@ static struct IProvider* g_0000000141DEA178;   // 0x0000000141DEA178
 inline const void* DefaultInstance7_140818DA0()
 {
     if (g_0000000141DEA288 == nullptr)
-        sub_0000000140818DA0();
+        protobuf_AddDesc_telemetry_extensions_2eproto();
     return g_0000000141DEA288;
 }
 static struct IProvider* g_0000000141DEA158;   // 0x0000000141DEA158
@@ -471,7 +471,7 @@ static struct IProvider* g_0000000141DEA158;   // 0x0000000141DEA158
 inline const void* DefaultInstance8_140818DA0()
 {
     if (g_0000000141DEA148 == nullptr)
-        sub_0000000140818DA0();
+        protobuf_AddDesc_telemetry_extensions_2eproto();
     return g_0000000141DEA148;
 }
 static struct IProvider* g_0000000141DEA280;   // 0x0000000141DEA280
@@ -479,7 +479,7 @@ static struct IProvider* g_0000000141DEA280;   // 0x0000000141DEA280
 inline const void* DefaultInstance9_140818DA0()
 {
     if (g_0000000141DEA140 == nullptr)
-        sub_0000000140818DA0();
+        protobuf_AddDesc_telemetry_extensions_2eproto();
     return g_0000000141DEA140;
 }
 static struct IProvider* g_0000000141DEA150;   // 0x0000000141DEA150
@@ -487,7 +487,7 @@ static struct IProvider* g_0000000141DEA150;   // 0x0000000141DEA150
 inline const void* DefaultInstance10_140818DA0()
 {
     if (g_0000000141DEA168 == nullptr)
-        sub_0000000140818DA0();
+        protobuf_AddDesc_telemetry_extensions_2eproto();
     return g_0000000141DEA168;
 }
 static struct IProvider* g_0000000141DEA170;   // 0x0000000141DEA170
@@ -495,7 +495,7 @@ extern bool g_0000000141F6FE79;   // 0x0000000141F6FE79
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000140818DA0
-void sub_0000000140818DA0()
+void protobuf_AddDesc_telemetry_extensions_2eproto()
 {
     if (g_0000000141F6FE79)
         return;

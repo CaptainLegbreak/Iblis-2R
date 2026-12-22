@@ -1,7 +1,7 @@
 // Registers this type's descriptor with the reflection registry.
 void sub_0000000140741540();   // 0x0000000140741540
 // iblis: differs called here with no argument setup; whole-program optimization dropped the unused arguments
-void sub_0000000140741660();   // 0x0000000140741660
+void protobuf_AddDesc_frontend_character_deleted_2eproto();   // 0x0000000140741660
 
 extern void* g_0000000141DDCE20;   // 0x0000000141DDCE20
 extern void* g_0000000141EF8460;   // 0x0000000141EF8460
@@ -17,7 +17,7 @@ void sub_00000001407415D0()
     void* pType = g_0000000141DDCE20;
     if (!pType)
     {
-        sub_0000000140741660();
+        protobuf_AddDesc_frontend_character_deleted_2eproto();
         pType = g_0000000141DDCE20;
     }
     void* pName = g_0000000141EF8460;

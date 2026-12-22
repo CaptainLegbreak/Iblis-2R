@@ -183,10 +183,10 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void protobuf_AddDesc_140748950();   // 0x0000000140748950
-void protobuf_AddDesc_14075B350();   // 0x000000014075B350
-void sub_000000014073EA70();   // 0x000000014073EA70
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
+void protobuf_AddDesc_common_inventory_state_2eproto();   // 0x000000014075B350
+void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
 void sub_0000000140D7D940();   // 0x0000000140D7D940
 struct Object1_140D7D9D0
 {
@@ -238,7 +238,7 @@ static void* default_instance_;   // 0x0000000141DEB900
 static void* g_0000000141DDCE50;   // 0x0000000141DDCE50
 static struct Deletable_000000014073EA00* g_0000000141DDCE18;   // 0x0000000141DDCE18
 // iblis: differs the unit has several default instances
-void sub_0000000140D7D9D0();   // 0x0000000140D7D9D0
+void protobuf_AddDesc_item_trade_completed_2eproto();   // 0x0000000140D7D9D0
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_140D7D9D0
@@ -246,10 +246,10 @@ struct Links1_140D7D9D0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141DDCE50 == nullptr)
-            protobuf_AddDesc_140748950();
+            protobuf_AddDesc_common_user_data_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCE50;
         if (g_0000000141DDCE18 == nullptr)
-            sub_000000014073EA70();
+            protobuf_AddDesc_common_game_context_2eproto();
         *(void**)((char*)this + 0x60) = (void*)g_0000000141DDCE18;
     }
 };
@@ -257,7 +257,7 @@ extern bool g_0000000141F718C8;   // 0x0000000141F718C8
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000140D7D9D0
-void sub_0000000140D7D9D0()
+void protobuf_AddDesc_item_trade_completed_2eproto()
 {
     if (g_0000000141F718C8)
         return;
@@ -266,10 +266,10 @@ void sub_0000000140D7D9D0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 93
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    protobuf_AddDesc_140748950();
-    protobuf_AddDesc_14075B350();
-    sub_000000014073EA70();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
+    protobuf_AddDesc_common_inventory_state_2eproto();
+    protobuf_AddDesc_common_game_context_2eproto();
     sub_0000000140A808C0(g_00000001417A7070, 593);
     InternalRegisterGeneratedFile("item_trade_completed.proto", (void (*)(void*, void*))&sub_0000000140D7D940);
     default_instance_ = (void*)new Object1_140D7D9D0;

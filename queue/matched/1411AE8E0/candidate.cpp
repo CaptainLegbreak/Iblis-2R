@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_00000001411AF8C0();   // 0x00000001411AF8C0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();   // 0x00000001411AF8C0
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F66780;   // 0x0000000141F66780
 extern void* g_0000000141E0FA90;   // 0x0000000141E0FA90
@@ -313,7 +313,7 @@ extern const int g_00000001417CE7D8[];   // 0x00000001417CE7D8
 // 0x00000001411AE8E0
 void sub_00000001411AE8E0()
 {
-    sub_00000001411AF8C0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v1/leaderboard_service.proto"));
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\leaderboard_service.pb.cc"
     GOOGLE_CHECK(file != NULL);

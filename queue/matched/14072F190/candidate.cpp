@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_000000014072F650();   // 0x000000014072F650
+void protobuf_AddDesc_game_player_died_2eproto();   // 0x000000014072F650
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141EF8360;   // 0x0000000141EF8360
 extern void* g_0000000141EF8350;   // 0x0000000141EF8350
@@ -277,7 +277,7 @@ extern int g_0000000141749290[];   // 0x0000000141749290
 // 0x000000014072F190
 void sub_000000014072F190()
 {
-    sub_000000014072F650();
+    protobuf_AddDesc_game_player_died_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_player_died.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_player_died.pb.cc"
     GOOGLE_CHECK(file != NULL);

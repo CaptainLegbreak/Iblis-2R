@@ -230,7 +230,7 @@ struct Object2_1412B2FE0
 };
 
 // 0x00000001412B2FE0
-void protobuf_AddDesc_1412B2FE0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frole_types_2eproto()
 {
     static bool already_here = false;
     if (already_here)

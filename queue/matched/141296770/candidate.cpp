@@ -245,7 +245,7 @@ void sub_00000001412966F0();   // 0x00000001412966F0
 extern const char g_00000001417EF240[];   // 0x00000001417EF240
 static void* g_0000000141DDCE70;   // 0x0000000141E103F8
 static struct IProvider* g_0000000141DEB018;   // 0x0000000141DEB018
-void sub_0000000141296770();   // 0x0000000141296770
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fmessage_options_2eproto();   // 0x0000000141296770
 // The message's default instance, registering its file first when needed.
 inline const void* DefaultInstance_141DEB018()
 {
@@ -257,14 +257,14 @@ inline const void* DefaultInstance_141DEB018()
 inline const void* DefaultInstance_141E103F8()
 {
     if (g_0000000141DDCE70 == nullptr)
-        sub_0000000141296770();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fmessage_options_2eproto();
     return g_0000000141DDCE70;
 }
 // The message's default instance, registering the file first when needed.
 inline const void* DefaultInstance2_141296770()
 {
     if (g_0000000141DDCE70 == nullptr)
-        sub_0000000141296770();
+        protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fmessage_options_2eproto();
     return g_0000000141DDCE70;
 }
 static void* g_0000000141E10568;   // 0x0000000141E103F0
@@ -272,7 +272,7 @@ extern bool g_0000000141F71AD4;   // 0x0000000141F71AD4
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000141296770
-void sub_0000000141296770()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fmessage_options_2eproto()
 {
     if (g_0000000141F71AD4)
         return;

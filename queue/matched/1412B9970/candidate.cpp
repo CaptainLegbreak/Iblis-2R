@@ -197,11 +197,11 @@ struct Constructed_1412B9ED0
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
     char aData[0x68];
 };
-void sub_00000001411C6A30();   // 0x00000001411C6A30
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_types_2eproto();   // 0x00000001411C6A30
 void sub_000000014129F560();   // 0x000000014129F560
 void sub_000000014119BDC0();   // 0x000000014119BDC0
-void sub_0000000141173F50();   // 0x0000000141173F50
-void protobuf_AddDesc_14126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();   // 0x0000000141173F50
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417F4810[];   // 0x00000001417F4810
 void* sub_00000001412B9700(void* pArg1, void* pArg2);   // 0x00000001412B9700
 extern const char g_00000001417F4EA0[];   // 0x00000001417F4EA0
@@ -372,7 +372,7 @@ struct Links2_1412B9970
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
     }
 };
@@ -383,7 +383,7 @@ struct Links3_1412B9970
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
     }
 };
@@ -403,7 +403,7 @@ struct Links4_1412B9970
 };
 
 // 0x00000001412B9970
-void protobuf_AddDesc_1412B9970()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_types_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -414,11 +414,11 @@ void protobuf_AddDesc_1412B9970()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 209
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001411C6A30();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_types_2eproto();
     sub_000000014129F560();
     sub_000000014119BDC0();
-    sub_0000000141173F50();
-    protobuf_AddDesc_14126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417F4810, 1318);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/server/v2/channel_types.proto", (void (*)(void*, void*))&sub_00000001412B9700);
     Instance_141E10518::default_instance_ = (Deletable_00000001412B9850*)new Constructed_1412B9ED0;

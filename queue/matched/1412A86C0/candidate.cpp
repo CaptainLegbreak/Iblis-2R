@@ -171,7 +171,7 @@ extern Deletable_00000001412A8600* g_0000000141E104B8;   // 0x0000000141E104B8
 extern const char g_00000001417F1E00[];   // 0x00000001417F1E00
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001412A8600();   // 0x00000001412A8600
-void protobuf_AddDesc_1412A86C0();   // 0x00000001412A86C0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto();   // 0x00000001412A86C0
 
 void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
@@ -292,14 +292,14 @@ struct Links1_1412A86C0
 {
     __forceinline void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x30) = DefaultInstance((void*&)g_0000000141E104B0, &protobuf_AddDesc_1412A86C0);
-        *(void**)((char*)this + 0x38) = DefaultInstance((void*&)g_0000000141E104A8, &protobuf_AddDesc_1412A86C0);
-        *(void**)((char*)this + 0x48) = DefaultInstance((void*&)g_0000000141E104B8, &protobuf_AddDesc_1412A86C0);
+        *(void**)((char*)this + 0x30) = DefaultInstance((void*&)g_0000000141E104B0, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto);
+        *(void**)((char*)this + 0x38) = DefaultInstance((void*&)g_0000000141E104A8, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto);
+        *(void**)((char*)this + 0x48) = DefaultInstance((void*&)g_0000000141E104B8, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto);
     }
 };
 
 // 0x00000001412A86C0
-void protobuf_AddDesc_1412A86C0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto()
 {
     static bool already_here = false;
     if (already_here)

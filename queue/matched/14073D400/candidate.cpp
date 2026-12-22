@@ -199,7 +199,7 @@ struct Object1_14073D400
 };
 
 // 0x000000014073D400
-void protobuf_AddDesc_14073D400()
+void protobuf_AddDesc_common_character_details_2eproto()
 {
     static bool already_here = false;
     if (already_here)

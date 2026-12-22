@@ -208,7 +208,7 @@ struct Object2_141266E10
 };
 
 // 0x0000000141266E10
-void protobuf_AddDesc_141266E10()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_config_2eproto()
 {
     static bool already_here = false;
     if (already_here)

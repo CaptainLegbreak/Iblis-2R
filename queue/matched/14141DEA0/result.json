@@ -31,5 +31,17 @@
   "  data $LN54 -> 0x14141dea0 (469 bytes equal)",
   "  data $unwind$?MergeFrom@Message_000000014141DEA0@@QEAAXAEBU1@@Z -> 0x1418a1518 (20 bytes equal)",
   "  function Message_000000014141DEA0::MergeFrom -> 0x14141dea0 (469 bytes equal, 3 unwind entries)"
+ ],
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-22T20:44:01Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
  ]
 }

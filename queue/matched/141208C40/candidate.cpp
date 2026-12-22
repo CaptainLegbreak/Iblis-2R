@@ -199,7 +199,7 @@ struct Object1_141208C40
 };
 
 // 0x0000000141208C40
-void protobuf_AddDesc_141208C40()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsemantic_version_2eproto()
 {
     static bool already_here = false;
     if (already_here)

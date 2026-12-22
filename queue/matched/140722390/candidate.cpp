@@ -183,13 +183,13 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void sub_0000000140818DA0();   // 0x0000000140818DA0
-void protobuf_AddDesc_140748950();   // 0x0000000140748950
-void protobuf_AddDesc_14073D400();   // 0x000000014073D400
-void sub_000000014073EA70();   // 0x000000014073EA70
-void protobuf_AddDesc_14075B350();   // 0x000000014075B350
-void protobuf_AddDesc_1407592E0();   // 0x00000001407592E0
-void protobuf_AddDesc_140758130();   // 0x0000000140758130
+void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
+void protobuf_AddDesc_common_user_data_2eproto();   // 0x0000000140748950
+void protobuf_AddDesc_common_character_details_2eproto();   // 0x000000014073D400
+void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
+void protobuf_AddDesc_common_inventory_state_2eproto();   // 0x000000014075B350
+void protobuf_AddDesc_common_skill_state_2eproto();   // 0x00000001407592E0
+void protobuf_AddDesc_common_stat_entry_2eproto();   // 0x0000000140758130
 void* sub_00000001407222A0(void* p1, void* p2);   // 0x00000001407222A0
 struct Object1_140722390
 {
@@ -269,7 +269,7 @@ static struct Deletable_0000000140759270* g_0000000141DDCEC0;   // 0x0000000141D
 static void* g_0000000141DDCE08;   // 0x0000000141DDCE08
 static struct Deletable_000000014073EA00* g_0000000141DDCE18;   // 0x0000000141DDCE18
 // iblis: differs the unit has several default instances
-void sub_0000000140722390();   // 0x0000000140722390
+void protobuf_AddDesc_game_quest_update_2eproto();   // 0x0000000140722390
 
 // Points the default instance at the default instances of its message fields.
 struct Links1_140722390
@@ -277,22 +277,22 @@ struct Links1_140722390
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141DDCE50 == nullptr)
-            protobuf_AddDesc_140748950();
+            protobuf_AddDesc_common_user_data_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141DDCE50;
         if (g_0000000141DDCD70 == nullptr)
-            sub_0000000140722390();
+            protobuf_AddDesc_game_quest_update_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141DDCD70;
         if (g_0000000141DDCED0 == nullptr)
-            protobuf_AddDesc_14075B350();
+            protobuf_AddDesc_common_inventory_state_2eproto();
         *(void**)((char*)this + 0x40) = (void*)g_0000000141DDCED0;
         if (g_0000000141DDCEC0 == nullptr)
-            protobuf_AddDesc_1407592E0();
+            protobuf_AddDesc_common_skill_state_2eproto();
         *(void**)((char*)this + 0x48) = (void*)g_0000000141DDCEC0;
         if (g_0000000141DDCE08 == nullptr)
-            protobuf_AddDesc_14073D400();
+            protobuf_AddDesc_common_character_details_2eproto();
         *(void**)((char*)this + 0x50) = (void*)g_0000000141DDCE08;
         if (g_0000000141DDCE18 == nullptr)
-            sub_000000014073EA70();
+            protobuf_AddDesc_common_game_context_2eproto();
         *(void**)((char*)this + 0x58) = (void*)g_0000000141DDCE18;
     }
 };
@@ -300,7 +300,7 @@ extern bool g_0000000141F6FE18;   // 0x0000000141F6FE18
 
 // protobuf_AddDesc: registers the file and makes its messages' default instances, once.
 // 0x0000000140722390
-void sub_0000000140722390()
+void protobuf_AddDesc_game_quest_update_2eproto()
 {
     if (g_0000000141F6FE18)
         return;
@@ -309,13 +309,13 @@ void sub_0000000140722390()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 121
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000140818DA0();
-    protobuf_AddDesc_140748950();
-    protobuf_AddDesc_14073D400();
-    sub_000000014073EA70();
-    protobuf_AddDesc_14075B350();
-    protobuf_AddDesc_1407592E0();
-    protobuf_AddDesc_140758130();
+    protobuf_AddDesc_telemetry_extensions_2eproto();
+    protobuf_AddDesc_common_user_data_2eproto();
+    protobuf_AddDesc_common_character_details_2eproto();
+    protobuf_AddDesc_common_game_context_2eproto();
+    protobuf_AddDesc_common_inventory_state_2eproto();
+    protobuf_AddDesc_common_skill_state_2eproto();
+    protobuf_AddDesc_common_stat_entry_2eproto();
     sub_0000000140A808C0(g_000000014174AAB0, 975);
     InternalRegisterGeneratedFile("game_quest_update.proto", (void (*)(void*, void*))&sub_00000001407222A0);
     default_instance_ = (Deletable_0000000140722320*)new Object1_140722390;

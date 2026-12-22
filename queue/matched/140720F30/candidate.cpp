@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_00000001407212B0();   // 0x00000001407212B0
+void protobuf_AddDesc_network_bgs_disconnect_2eproto();   // 0x00000001407212B0
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141EF8268;   // 0x0000000141EF8268
 extern void* g_0000000141EF8258;   // 0x0000000141EF8258
@@ -266,7 +266,7 @@ extern const int g_0000000141749290[];   // 0x0000000141749290
 // 0x0000000140720F30
 void sub_0000000140720F30()
 {
-    sub_00000001407212B0();
+    protobuf_AddDesc_network_bgs_disconnect_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("network_bgs_disconnect.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\network_bgs_disconnect.pb.cc"
     GOOGLE_CHECK(file != NULL);

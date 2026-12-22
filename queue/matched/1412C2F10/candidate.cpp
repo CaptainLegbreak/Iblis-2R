@@ -234,7 +234,7 @@ struct Object3_1412C2F10
 };
 
 // 0x00000001412C2F10
-void protobuf_AddDesc_1412C2F10()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2frange_2eproto()
 {
     static bool already_here = false;
     if (already_here)

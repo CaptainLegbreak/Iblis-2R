@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140747570();   // 0x0000000140747570
+void protobuf_AddDesc_player_report_2eproto();   // 0x0000000140747570
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141EF84E0;   // 0x0000000141EF84E0
 extern void* g_0000000141EF84D0;   // 0x0000000141EF84D0
@@ -265,7 +265,7 @@ extern const int g_0000000141748AB8[];   // 0x0000000141748AB8
 // 0x00000001407471F0
 void sub_00000001407471F0()
 {
-    sub_0000000140747570();
+    protobuf_AddDesc_player_report_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("player_report.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\player_report.pb.cc"
     GOOGLE_CHECK(file != NULL);

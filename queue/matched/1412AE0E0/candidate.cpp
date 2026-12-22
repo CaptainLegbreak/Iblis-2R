@@ -166,9 +166,9 @@ static Deletable_00000001412AE070* default_instance_;   // 0x0000000141E104D0
 struct Deletable_00000001412AE070;
 struct Object_1412AE7A0;
 struct Object_1412AEE10;
-void sub_0000000141192A20();   // 0x0000000141192A20
-void sub_0000000141173F50();   // 0x0000000141173F50
-void sub_000000014126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_types_2eproto();   // 0x0000000141192A20
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();   // 0x0000000141173F50
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417F2710[];   // 0x00000001417F2710
 void* sub_00000001412ADFF0(void* p1, void* p2);   // 0x00000001412ADFF0
 extern const char g_00000001417F2AE0[];   // 0x00000001417F2AE0
@@ -250,7 +250,7 @@ struct Links1_1412AE0E0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8C8 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8C8;
     }
 };
@@ -261,13 +261,13 @@ struct Links2_1412AE0E0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8C8 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8C8;
     }
 };
 
 // 0x00000001412AE0E0
-void protobuf_AddDesc_1412AE0E0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_listener_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -278,9 +278,9 @@ void protobuf_AddDesc_1412AE0E0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 114
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_0000000141192A20();
-    sub_0000000141173F50();
-    sub_000000014126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417F2710, 823);
     InternalRegisterGeneratedFile("bgs/low/pb/client/presence_listener.proto", (void (*)(void*, void*))&sub_00000001412ADFF0);
     Instance_141E104C8::default_instance_ = (Deletable_00000001412AE070*)new Object1_1412AE0E0;

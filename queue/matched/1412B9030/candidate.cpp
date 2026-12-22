@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_00000001412B9970();   // 0x00000001412B9970
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_types_2eproto();   // 0x00000001412B9970
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F67E90;   // 0x0000000141F67E90
 struct Deletable_00000001412B9850;
@@ -293,7 +293,7 @@ extern const int g_000000014174A138_3[];   // 0x000000014174A138
 // 0x00000001412B9030
 void sub_00000001412B9030()
 {
-    sub_00000001412B9970();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_types_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/server/v2/channel_types.proto"));
 #line 58 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\server\\v2\\channel_types.pb.cc"
     GOOGLE_CHECK(file != NULL);

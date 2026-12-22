@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000140D69850();   // 0x0000000140D69850
+void protobuf_AddDesc_game_player_activity_changed_2eproto();   // 0x0000000140D69850
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F64C90;   // 0x0000000141F64C90
 extern void* g_0000000141F64CA0;   // 0x0000000141F64CA0
@@ -277,7 +277,7 @@ extern const int g_000000014174A138[];   // 0x000000014174A138
 // 0x0000000140D69390
 void sub_0000000140D69390()
 {
-    sub_0000000140D69850();
+    protobuf_AddDesc_game_player_activity_changed_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_player_activity_changed.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_player_activity_changed.pb.cc"
     GOOGLE_CHECK(file != NULL);

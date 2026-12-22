@@ -258,7 +258,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_0000000141286430();   // 0x0000000141286430
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_service_2eproto();   // 0x0000000141286430
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* g_0000000141F67A60;   // 0x0000000141F67A60
 struct Deletable_0000000141286370;
@@ -285,7 +285,7 @@ extern const int g_0000000141749CD4_3[];   // 0x0000000141749CD4
 // 0x0000000141285D30
 void sub_0000000141285D30()
 {
-    sub_0000000141286430();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_service_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/authentication_service.proto"));
 #line 53 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\authentication_service.pb.cc"
     GOOGLE_CHECK(file != NULL);

@@ -12,7 +12,7 @@ extern Owned_140721270* g_0000000141DDCD60;   // 0x0000000141DDCD60
 extern void* g_0000000141EF8268;   // 0x0000000141EF8268
 
 void sub_0000000140721190(void* p1, void* p2);   // 0x0000000140721190
-void sub_00000001407212B0();   // 0x00000001407212B0
+void protobuf_AddDesc_network_bgs_disconnect_2eproto();   // 0x00000001407212B0
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
 
@@ -23,7 +23,7 @@ void* sub_0000000140721220(void* p1, void* p2)
     Owned_140721270* pDescriptor = g_0000000141DDCD60;
     if (!pDescriptor)
     {
-        sub_00000001407212B0();
+        protobuf_AddDesc_network_bgs_disconnect_2eproto();
         pDescriptor = g_0000000141DDCD60;
     }
     void* pName = g_0000000141EF8268;

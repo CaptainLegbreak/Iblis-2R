@@ -156,8 +156,8 @@ struct Message_141207D60_18
 {
     static Message_141207D60_18* default_instance_;   // 0x0000000141E104C0
 };
-void sub_000000014126A2D0();   // 0x000000014126A2D0
-void sub_000000014127AA20();   // 0x000000014127AA20
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_account_handle_2eproto();   // 0x000000014127AA20
 extern const char g_00000001417F2060[];   // 0x00000001417F2060
 void sub_00000001412ABC30();   // 0x00000001412ABC30
 extern char g_00000001417F2248[];   // 0x00000001417F2248
@@ -207,12 +207,12 @@ struct Links1_1412ABCC0
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCE70, &sub_000000014127AA20);
+        *(void**)((char*)this + 0x20) = DefaultInstance((void*&)g_0000000141DDCE70, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_account_handle_2eproto);
     }
 };
 
 // 0x00000001412ABCC0
-void protobuf_AddDesc_1412ABCC0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2faccount_types_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -223,8 +223,8 @@ void protobuf_AddDesc_1412ABCC0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 89
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_000000014126A2D0();
-    sub_000000014127AA20();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_account_handle_2eproto();
     sub_0000000140A808C0(g_00000001417F2060, 295);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/account_types.proto", (void (*)(void*, void*))&sub_00000001412ABC30);
     Message_141207D60_18::default_instance_ = (Message_141207D60_18*)new Object1_1412ABCC0;

@@ -254,7 +254,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void sub_000000014073B1C0();   // 0x000000014073B1C0
+void protobuf_AddDesc_item_repaired_2eproto();   // 0x000000014073B1C0
 // the message's descriptor, reflection, default instance and field offsets
 extern void* g_0000000141EF83F8;   // 0x0000000141EF83F8
 extern void* g_0000000141EF8400;   // 0x0000000141EF8400
@@ -266,7 +266,7 @@ extern int g_0000000141748AB8[];   // 0x0000000141748AB8
 // 0x000000014073AE40
 void sub_000000014073AE40()
 {
-    sub_000000014073B1C0();
+    protobuf_AddDesc_item_repaired_2eproto();
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("item_repaired.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\item_repaired.pb.cc"
     GOOGLE_CHECK(file != NULL);

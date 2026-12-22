@@ -196,7 +196,7 @@ struct Object1_140757260
 };
 
 // 0x0000000140757260
-void protobuf_AddDesc_140757260()
+void protobuf_AddDesc_settings_game_gameplay_2eproto()
 {
     static bool already_here = false;
     if (already_here)

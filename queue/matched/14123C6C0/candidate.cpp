@@ -179,8 +179,8 @@ struct Message_141240880;
 struct Message_141242E00;
 struct Message_141E10038;
 struct Message_141E100A8;
-void sub_00000001411D0AE0();   // 0x00000001411D0AE0
-void protobuf_AddDesc_14126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();   // 0x00000001411D0AE0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417E2C30[];   // 0x00000001417E2C30
 void sub_000000014123BF90(void* p1, void* p2);   // 0x000000014123BF90
 extern void* g_00000001417E3F40[];   // 0x00000001417E3F40
@@ -619,7 +619,7 @@ struct Links1_14123C6C0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0FC48 == nullptr)
-            sub_00000001411D0AE0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FC48;
     }
 };
@@ -630,10 +630,10 @@ struct Links2_14123C6C0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0FBF8 == nullptr)
-            sub_00000001411D0AE0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FBF8;
         if (g_0000000141E0FC18 == nullptr)
-            sub_00000001411D0AE0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0FC18;
     }
 };
@@ -644,7 +644,7 @@ struct Links3_14123C6C0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0FC08 == nullptr)
-            sub_00000001411D0AE0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0FC08;
     }
 };
@@ -655,13 +655,13 @@ struct Links4_14123C6C0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0FC38 == nullptr)
-            sub_00000001411D0AE0();
+            protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0FC38;
     }
 };
 
 // 0x000000014123C6C0
-void protobuf_AddDesc_14123C6C0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_service_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -672,8 +672,8 @@ void protobuf_AddDesc_14123C6C0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 491
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001411D0AE0();
-    protobuf_AddDesc_14126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2ffriends_types_2eproto();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417E2C30, 3457);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/friends_service.proto", (void (*)(void*, void*))&sub_000000014123BF90);
     g_0000000141E10098 = (void*)new Object1_14123C6C0;

@@ -157,7 +157,7 @@ struct Object_141270EE0
 {
     static Object_141270EE0* default_instance_;   // 0x0000000141E10270
 };
-void sub_000000014126A2D0();   // 0x000000014126A2D0
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417EA560[];   // 0x00000001417EA560
 void sub_0000000141270830(void* p1, void* p2);   // 0x0000000141270830
 extern const char g_00000001417EA6F8[];   // 0x00000001417EA6F8
@@ -210,12 +210,12 @@ struct Links1_1412708C0
 {
     void InitAsDefaultInstance()
     {
-        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141E10248, &sub_000000014126A2D0);
+        *(void**)((char*)this + 0x18) = DefaultInstance((void*&)g_0000000141E10248, &protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto);
     }
 };
 
 // 0x00000001412708C0
-void protobuf_AddDesc_1412708C0()
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fchannel_id_2eproto()
 {
     static bool already_here = false;
     if (already_here)
@@ -226,7 +226,7 @@ void protobuf_AddDesc_1412708C0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 91
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_000000014126A2D0();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417EA560, 212);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v1/channel_id.proto", (void (*)(void*, void*))&sub_0000000141270830);
     Object_141270EE0::default_instance_ = (Object_141270EE0*)new Object1_1412708C0;
