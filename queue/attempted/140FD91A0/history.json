@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "claimed": "2026-12-22 16:49:42Z",
+  "released": "2026-12-22 17:38:31Z",
+  "reason": "registers right with an indexed id list, but the original walks a pointer kept in memory while the count keeps r13; see NOTES.md",
+  "compiles": 3,
+  "distance": 1009,
+  "last_problem": "sub_0000000140FD91A0: ours is 561 bytes, the original is 570",
+  "best": true
+ }
+]

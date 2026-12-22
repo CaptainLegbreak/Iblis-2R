@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "claimed": "2026-12-22 16:49:42Z",
+  "released": "2026-12-22 17:38:31Z",
+  "reason": "every instruction right, only the walking id pointer sits in rbx and the count in eax (original: rax and ebx); see NOTES.md, about 20,000 variants tried",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "sub_0000000140FD81C0: ours is 617 bytes, the original is 614",
+  "best": true
+ }
+]
