@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014099FF30",
+ "target": "sub_000000014099FF30",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014099FF30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "13d63a9dac9a6d8079c73d5606034ee4cd112c25e7bfd38ef1f02cdef135f96b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:12:10",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 10:53:42",
+   "released": "2026-12-13 10:58:42",
+   "reason": "register choice (rcx vs rax) for the old word; instructions otherwise equal",
+   "compiles": 9,
+   "distance": 33,
+   "last_problem": "sub_000000014099FF30: ours ends after 97 bytes, but the original continues (next byte cf)",
+   "best": true
+  }
+ ]
+}

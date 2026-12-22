@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FD0120",
+ "target": "sub_0000000140FD0120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value_140FD0200::Value_140FD0200, Typed_140FD0040::Typed_140FD0040"
+ ],
+ "functions_verified": [
+  "0x0000000140FD0120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9da4afa3824734c0b79c23687e10197652f02c1b95c71ba561ea1ca73336e0e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:13:32",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 04:37:16Z",
+   "released": "2026-12-22 04:50:34Z",
+   "reason": "rbp frame with no cookie and field-wise copies; logic in candidate, see NOTES.md",
+   "compiles": 1,
+   "distance": 1014,
+   "last_problem": "sub_0000000140FD0120: ours is 199 bytes, the original is 213",
+   "best": true
+  }
+ ]
+}
