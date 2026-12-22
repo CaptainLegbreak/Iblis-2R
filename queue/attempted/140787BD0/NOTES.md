@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:54:14Z
-
 # 0x140787BD0 — bounding radius: sqrt of the largest squared length (xyz) of a set of float4 points
 
 Best source: candidate.cpp (logic complete; 84 vs 334 bytes).
