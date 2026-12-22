@@ -109,8 +109,8 @@ struct Handle_1408310B0
 
 struct Result_1408310B0
 {
-    static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    static void* operator new(size_t, void* pPlace) noexcept { return pPlace; }
+    static void* operator new(size_t nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    static void* operator new(size_t, void* pPlace) noexcept { void* pNew = pPlace; if (!pNew) return nullptr; return pNew; }
 
     Part0_1408310B0 t00;                    // 0x00
     Handle_1408310B0 tB8;                   // 0xB8
@@ -129,6 +129,7 @@ template<> const Arg3_1408310B0* entt::meta_any::try_cast<const Arg3_1408310B0>(
 template<> const Arg4_1408310B0* entt::meta_any::try_cast<const Arg4_1408310B0>();   // 0x00000001405BC860
 
 const Result_1408310B0& sub_0000000140830E50(Arg1_1408310B0* pFirst, Arg2_1408310B0 eSecond, Arg3_1408310B0 tThird, Arg4_1408310B0 tFourth);   // 0x0000000140830E50
+// iblis: differs the reflection casts the registry as a pointer and the value by copy; the call is the same
 
 struct Type_1408310B0;
 

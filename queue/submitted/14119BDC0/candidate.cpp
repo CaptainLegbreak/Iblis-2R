@@ -13,7 +13,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890*, char const*, unsigned long long);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct IAllocator
@@ -118,7 +119,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005F130((String_140035890*)&message_, szText, N - 1);
         return *this;
     }
 
@@ -183,9 +184,9 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-void sub_00000001411C6A30();   // 0x00000001411C6A30
+void protobuf_AddDesc_1411C6A30();   // 0x00000001411C6A30
 void sub_000000014129F560();   // 0x000000014129F560
-void sub_0000000141173F50();   // 0x0000000141173F50
+void protobuf_AddDesc_141173F50();   // 0x0000000141173F50
 void protobuf_AddDesc_1412367E0();   // 0x00000001412367E0
 void protobuf_AddDesc_14126A2D0();   // 0x000000014126A2D0
 void* sub_000000014119B4F0(void* p1, void* p2);   // 0x000000014119B4F0
@@ -208,8 +209,8 @@ struct Object1_14119BDC0
         p20 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object2_14119BDC0
@@ -231,8 +232,8 @@ struct Object2_14119BDC0
         n20 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 struct Object3_14119BDC0
 {
@@ -256,8 +257,8 @@ struct Object3_14119BDC0
         p18 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 struct Object4_14119BDC0
 {
@@ -283,8 +284,8 @@ struct Object4_14119BDC0
         p18 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 struct Object5_14119BDC0
 {
@@ -310,8 +311,8 @@ struct Object5_14119BDC0
         p18 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object6_14119BDC0
@@ -352,15 +353,15 @@ struct Object6_14119BDC0
         p18 = 0;
         p60 = 0;
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 struct Object_1411A0670
 {
     char aData[0x50];
 
     Object_1411A0670();   // 0x00000001411A0670
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
 };
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object7_14119BDC0
@@ -383,8 +384,8 @@ struct Object7_14119BDC0
         p18 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 struct Object8_14119BDC0
 {
@@ -401,8 +402,8 @@ struct Object8_14119BDC0
         p18 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object9_14119BDC0
@@ -444,8 +445,8 @@ struct Object9_14119BDC0
         p18 = 0;
         n58 = 0;
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object10_14119BDC0
@@ -473,8 +474,8 @@ struct Object10_14119BDC0
         p18 = g_0000000141DEAF58;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object11_14119BDC0
@@ -506,43 +507,43 @@ struct Object11_14119BDC0
         p18 = 0;
         p40 = 0;
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 struct Object_1411A45F0
 {
     char aData[0x58];
 
     Object_1411A45F0();   // 0x00000001411A45F0
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
 };
 struct Object_1411A5270
 {
     char aData[0x98];
 
     Object_1411A5270();   // 0x00000001411A5270
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
 };
 // a message's oneof defaults: value-initialised
 struct Object12_14119BDC0
 {
     void* p00;                              // 0x00
 
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
 };
 struct Object_1411A68D0
 {
     char aData[0x60];
 
     Object_1411A68D0();   // 0x00000001411A68D0
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
 };
 // a message's oneof defaults: value-initialised
 struct Object13_14119BDC0
 {
     void* p00;                              // 0x00
 
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
 };
 struct Object14_14119BDC0
 {
@@ -575,8 +576,8 @@ struct Object14_14119BDC0
         nCachedSize = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 struct Object15_14119BDC0
 {
@@ -596,8 +597,8 @@ struct Object15_14119BDC0
         b19 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 struct Object16_14119BDC0
 {
@@ -618,8 +619,8 @@ struct Object16_14119BDC0
         p28 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object17_14119BDC0
@@ -642,8 +643,8 @@ struct Object17_14119BDC0
         p28 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 struct Object18_14119BDC0
 {
@@ -672,8 +673,8 @@ struct Object18_14119BDC0
         p48 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 struct Object19_14119BDC0
 {
@@ -694,8 +695,8 @@ struct Object19_14119BDC0
         p28 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 struct Object20_14119BDC0
 {
@@ -718,15 +719,15 @@ struct Object20_14119BDC0
         p30 = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
     }
-    __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
-    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
+    __forceinline static void* operator new(unsigned long long nSize) noexcept { void* pNew = GetAllocator()->Allocate(nSize, 16); if (!pNew) return nullptr; return pNew; }
+    __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { void* pNew = pMemory; if (!pNew) return nullptr; return pNew; }
 };
 void sub_000000014119B960();   // 0x000000014119B960
 
 // file-local: the link knew that no pointer reaches a default instance's pointer
 extern const char g_00000001417CD080[];   // 0x00000001417CD080
 static struct Message* default_instance_;   // 0x0000000141E0F9B8
-static void* g_0000000141E0FA00;   // 0x0000000141E0FA00
+static void* UniqueChannelType_default_instance_;   // 0x0000000141E0FA00
 static struct Message* g_0000000141E0F9C8;   // 0x0000000141E0F9C8
 // iblis: differs the unit has several default instances
 static struct Message* g_0000000141E0F9D8;   // 0x0000000141E0F9D8
@@ -747,6 +748,7 @@ static void* g_0000000141E0FA10;   // 0x0000000141E0FA10
 static struct Message* g_0000000141E0F9D0;   // 0x0000000141E0F9D0
 // iblis: differs the unit has several default instances
 static void* g_0000000141E0FA28;   // 0x0000000141E0FA28
+// iblis: differs the unit has several default instances
 static struct Object_1411A67E0* g_0000000141E0F9E0;   // 0x0000000141E0F9E0
 // iblis: differs the unit has several default instances
 static struct IProvider* g_0000000141F66638;   // 0x0000000141F66638
@@ -789,7 +791,7 @@ struct Links2_14119BDC0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_141173F50();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
     }
 };
@@ -800,7 +802,7 @@ struct Links3_14119BDC0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_141173F50();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
     }
 };
@@ -811,7 +813,7 @@ struct Links4_14119BDC0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_141173F50();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
     }
 };
@@ -822,7 +824,7 @@ struct Links5_14119BDC0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_141173F50();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
     }
 };
@@ -832,9 +834,9 @@ struct Links6_14119BDC0
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141E0FA00 == nullptr)
+        if (UniqueChannelType_default_instance_ == nullptr)
             sub_000000014119BDC0();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FA00;
+        *(void**)((char*)this + 0x18) = (void*)UniqueChannelType_default_instance_;
         if (g_0000000141E0FA38 == nullptr)
             sub_000000014119BDC0();
         *(void**)((char*)this + 0x40) = (void*)g_0000000141E0FA38;
@@ -846,9 +848,9 @@ struct Links7_14119BDC0
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141E0FA00 == nullptr)
+        if (UniqueChannelType_default_instance_ == nullptr)
             sub_000000014119BDC0();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FA00;
+        *(void**)((char*)this + 0x18) = (void*)UniqueChannelType_default_instance_;
     }
 };
 
@@ -857,9 +859,9 @@ struct Links8_14119BDC0
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141E0FA00 == nullptr)
+        if (UniqueChannelType_default_instance_ == nullptr)
             sub_000000014119BDC0();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FA00;
+        *(void**)((char*)this + 0x18) = (void*)UniqueChannelType_default_instance_;
     }
 };
 
@@ -868,9 +870,9 @@ struct Links9_14119BDC0
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141E0FA00 == nullptr)
+        if (UniqueChannelType_default_instance_ == nullptr)
             sub_000000014119BDC0();
-        *(void**)((char*)this + 0x18) = (void*)g_0000000141E0FA00;
+        *(void**)((char*)this + 0x18) = (void*)UniqueChannelType_default_instance_;
     }
 };
 
@@ -880,7 +882,7 @@ struct Links10_14119BDC0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_141173F50();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
     }
 };
@@ -893,9 +895,9 @@ struct Links11_14119BDC0
         if (default_instance_ == nullptr)
             sub_000000014119BDC0();
         *(void**)((char*)this + 0x18) = (void*)default_instance_;
-        if (g_0000000141E0FA00 == nullptr)
+        if (UniqueChannelType_default_instance_ == nullptr)
             sub_000000014119BDC0();
-        *(void**)((char*)this + 0x20) = (void*)g_0000000141E0FA00;
+        *(void**)((char*)this + 0x20) = (void*)UniqueChannelType_default_instance_;
         if (g_0000000141E10020 == nullptr)
             protobuf_AddDesc_1412367E0();
         *(void**)((char*)this + 0x78) = (void*)g_0000000141E10020;
@@ -921,9 +923,9 @@ struct Links13_14119BDC0
         if (default_instance_ == nullptr)
             sub_000000014119BDC0();
         *(void**)((char*)this + 0x18) = (void*)default_instance_;
-        if (g_0000000141E0FA00 == nullptr)
+        if (UniqueChannelType_default_instance_ == nullptr)
             sub_000000014119BDC0();
-        *(void**)((char*)this + 0x20) = (void*)g_0000000141E0FA00;
+        *(void**)((char*)this + 0x20) = (void*)UniqueChannelType_default_instance_;
     }
 };
 
@@ -947,7 +949,7 @@ struct Links15_14119BDC0
             sub_000000014119BDC0();
         *(void**)((char*)this + 0x18) = (void*)default_instance_;
         if (g_0000000141E0F8E0 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_141173F50();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (g_0000000141E0F9F0 == nullptr)
             sub_000000014119BDC0();
@@ -961,7 +963,7 @@ struct Links16_14119BDC0
     __forceinline void InitAsDefaultInstance()
     {
         if (g_0000000141E0F8E0 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_141173F50();
         *(void**)((char*)this + 0x18) = (void*)g_0000000141E0F8E0;
     }
 };
@@ -995,10 +997,10 @@ struct Links18_14119BDC0
             sub_000000014119BDC0();
         *(void**)((char*)this + 0x18) = (void*)default_instance_;
         if (g_0000000141E0F8E0 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_141173F50();
         *(void**)((char*)this + 0x20) = (void*)g_0000000141E0F8E0;
         if (g_0000000141E0F8E0 == nullptr)
-            sub_0000000141173F50();
+            protobuf_AddDesc_141173F50();
         *(void**)((char*)this + 0x28) = (void*)g_0000000141E0F8E0;
     }
 };
@@ -1032,15 +1034,15 @@ void sub_000000014119BDC0()
     GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
 #line 623
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
-    sub_00000001411C6A30();
+    protobuf_AddDesc_1411C6A30();
     sub_000000014129F560();
-    sub_0000000141173F50();
+    protobuf_AddDesc_141173F50();
     protobuf_AddDesc_1412367E0();
     protobuf_AddDesc_14126A2D0();
     sub_0000000140A808C0(g_00000001417CD080, 4336);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/channel_types.proto", (void (*)(void*, void*))&sub_000000014119B4F0);
     default_instance_ = (Message*)new Object1_14119BDC0;
-    g_0000000141E0FA00 = (void*)new Object2_14119BDC0;
+    UniqueChannelType_default_instance_ = (void*)new Object2_14119BDC0;
     g_0000000141E0F9C8 = (Message*)new Object3_14119BDC0;
     g_0000000141E0F9D8 = (Message*)new Object4_14119BDC0;
     g_0000000141E0FA38 = (Message*)new Object5_14119BDC0;

@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408310B0",
+ "target": "entt::internal::invoke",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_handle::~meta_handle, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Arg4_1408310B0::Arg4_1408310B0, RefCount_0000000140847080::IncrefNz, Handle_1408310B0::Handle_1408310B0, Result_1408310B0::operator new, Result_1408310B0::Result_1408310B0, vtable_of, cast, cast, cast, cast, ?RPEAUArg1_1408310B0, forward, forward, forward, forward, invoke, ?0AEBUResult_1408310B0, forward, ?0UResult_1408310B0, ?0UResult_1408310B0, vtable_of"
+ ],
+ "functions_verified": [
+  "0x000000014005F410",
+  "0x000000014064AC10",
+  "0x00000001408310B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6d9f2461abe290c3c9ce711032821e0172bc849d67af3c10fc067fe0e5fe239b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:14:12",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-22 08:14:34Z",
+   "released": "2026-12-22 08:23:46Z",
+   "reason": "rbx and rdi swapped for null and the new object; see NOTES",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "invoke: ours is 462 bytes, the original is 460",
+   "best": true
+  }
+ ]
+}
