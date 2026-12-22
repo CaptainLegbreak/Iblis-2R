@@ -182,7 +182,7 @@ FT_UInt sub_00000001409E9230(TT_CMap cmap, FT_UInt32* pcharcode, FT_Bool next); 
 void sub_00000001409E8D20(TT_CMap4Rec_FT* cmap4);   // 0x00000001409E8D20
 
 // 0x00000001409E9990
-FT_UInt32 sub_00000001409E9990(TT_CMap cmap, FT_UInt32* pchar_code)
+FT_UInt32 sub_00000001409E9990(TT_CMap cmap, FT_UInt32* __restrict pchar_code)
 {
     FT_UInt gindex;
 
