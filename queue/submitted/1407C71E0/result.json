@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407C71E0",
+ "target": "sub_00000001407C71E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_1407C71E0::Release, File_1407C71E0::~File_1407C71E0, GetAllocator, Stack_1407C71E0::Stack_1407C71E0, Stack_1407C71E0::~Stack_1407C71E0, Stack_1407C71E0::PushChar, StringBuffer_1407C71E0::StringBuffer_1407C71E0, StringBuffer_1407C71E0::GetString, StringBuffer_1407C71E0::~StringBuffer_1407C71E0, Writer_1407C71E0::Writer_1407C71E0, Writer_1407C71E0::~Writer_1407C71E0, PrettyWriter_140095C90::PrettyWriter_140095C90, PrettyWriter_140095C90::~PrettyWriter_140095C90, SteamInterface"
+ ],
+ "functions_verified": [
+  "0x00000001407C71E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x79",
+   "callee": "0x0000000140090F10",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rbp - 0x19]",
+   "bytes": "488d4de7"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3c6088463696896ed2adc2d6627b74ce8686e9db9caba5e90ab9df3731408367",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:08:14",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l13k",
+   "contributor": "claude-lane13",
+   "claimed": "2026-12-22 17:35:00Z",
+   "released": "2026-12-22 17:46:23Z",
+   "reason": "only one loop's padding differs, from the dropped argument's setup; waits for the matcher's padding case (source in lane13/fix)",
+   "compiles": 4,
+   "distance": 1011,
+   "last_problem": "sub_00000001407C71E0: ours is 590 bytes, the original is 579",
+   "best": true
+  }
+ ]
+}

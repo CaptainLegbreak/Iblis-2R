@@ -1,14 +1,19 @@
-// Reserve-like helper for a container.
+// Reserve-like helper for a registry container.
 
 struct Vector_1405A2EB0 { char pad[0x18]; };
-struct String_1408C55B0 { char pad[0x290]; };
-struct StringView_1408C55B0;
+inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+struct Vector_1408B8160 { char pad[0x18]; };
+struct Element_1408B8160 { char pad[0x290]; };
+
+void sub_00000001408C55B0(void* pUnused, void* pDest, const void* pSource);   // 0x00000001408C55B0
 
 namespace {
 
 struct Elem_1408AF720
 {
     char pad[0x290];
+    // the callee never reads its first argument
+    Elem_1408AF720(const Elem_1408AF720& tOther) { sub_00000001408C55B0(0, this, &tOther); }
 };
 
 struct Vec_1408AF720
@@ -33,23 +38,28 @@ struct AllocVtbl_1408AF720
 
 struct AllocObj_1408AF720
 {
-    AllocVtbl_1408AF720* pVtbl;          // +0x00
+    AllocVtbl_1408AF720* pVtbl;         // +0x00
 };
 
 } // namespace
 
-void* sub_00000001405A6330(void* pSource);   // 0x00000001405A6330
+struct Pool_1405A6330;
+struct Registry_1405A6330
+{
+    Pool_1405A6330& Assure();   // 0x00000001405A6330
+};
 void sub_00000001405A2EB0(Vector_1405A2EB0* self, unsigned long long count);   // 0x00000001405A2EB0
-// iblis: differs allocator singleton is called through its local vtable view; the default allocator returns 16-byte aligned memory
 void* sub_00000001406DC3E0();   // 0x00000001406DC3E0
-// iblis: differs element copy helper called as (dst, src) on the local element view
-String_1408C55B0* sub_00000001408C55B0(String_1408C55B0* pDst, const StringView_1408C55B0* pSrc);   // 0x00000001408C55B0
-void sub_00000001408B8160(Vec_1408AF720* pVec, Elem_1408AF720* pNew, unsigned long long nCount, unsigned long long nCapacity);   // 0x00000001408B8160
+// iblis: differs allocator singleton is called through its local vtable view; the default allocator returns 16-byte aligned memory
+void sub_00000001408B8160(Vector_1408B8160* pVector, Element_1408B8160* pNew, unsigned long long nSize, unsigned long long nCapacity);   // 0x00000001408B8160
+
+struct Entry_1405B70D0;
+void sub_00000001405B70D0(Entry_1405B70D0* pFirst, Entry_1405B70D0* pLast);   // 0x00000001405B70D0
 
 // 0x00000001408AF720
 void sub_00000001408AF720(void* pSource)
 {
-    Mgr_1408AF720* pMgr = reinterpret_cast<Mgr_1408AF720*>(sub_00000001405A6330(pSource));
+    Mgr_1408AF720* pMgr = reinterpret_cast<Mgr_1408AF720*>(&static_cast<Registry_1405A6330*>(pSource)->Assure());
     sub_00000001405A2EB0(&pMgr->tLock, 0x100);
     Vec_1408AF720* pVec = &pMgr->tVec;
     long long nCap = (reinterpret_cast<char*>(pVec->pCap) - reinterpret_cast<char*>(pVec->pBegin)) / static_cast<long long>(sizeof(Elem_1408AF720));
@@ -64,9 +74,11 @@ void sub_00000001408AF720(void* pSource)
     Elem_1408AF720* pDst = pNew;
     while (pSrc != pEnd)
     {
-        sub_00000001408C55B0(reinterpret_cast<String_1408C55B0*>(pDst), reinterpret_cast<const StringView_1408C55B0*>(pSrc));
+        __assume(pDst != 0);
+        new (pDst) Elem_1408AF720(*pSrc);
         ++pDst;
         ++pSrc;
     }
-    sub_00000001408B8160(pVec, pNew, static_cast<unsigned long long>(nCount), 0x100);
+    sub_00000001405B70D0(reinterpret_cast<Entry_1405B70D0*>(pDst), reinterpret_cast<Entry_1405B70D0*>(pDst));   // the empty rest of the new block
+    sub_00000001408B8160(reinterpret_cast<Vector_1408B8160*>(pVec), reinterpret_cast<Element_1408B8160*>(pNew), static_cast<unsigned long long>(nCount), 0x100);
 }

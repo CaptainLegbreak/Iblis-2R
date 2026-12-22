@@ -24,18 +24,18 @@ struct Node_140CA9E50
     String_140CA9E50 tKey;                  // 0x08
 };
 
-// A map node: the next link, its owned key string and the value at 0x30.
+// A map node: the next link, its owned key string and the value.
 struct Node_1413A8110
 {
     Node_1413A8110* pNext;                  // 0x00
     char* pData;                            // 0x08
     unsigned long long nSize;               // 0x10
     long long nCapacity;                    // 0x18  negative: the key uses its own buffer
-    char aKeyBuffer[0x10];                  // 0x20
-    char aValue[1];                         // 0x30
+    char aBuffer[0x10];                     // 0x20
+    char aValue[1];                         // 0x30: an object with a destructor of its own
 };
 
-struct Set_1413A8110
+struct Map_1413A8110
 {
     unsigned long long nBucketCount;        // 0x00
     Node_1413A8110** ppBuckets;             // 0x08
@@ -44,19 +44,18 @@ struct Set_1413A8110
 
 struct Object_1413A58A0;
 void sub_00000001413A58A0(Object_1413A58A0* pThis);   // 0x00000001413A58A0
-
 Node_140CA9E50** sub_0000000140069FB0(unsigned long long nIndex, Node_140CA9E50** ppBucket, const String_140CA9E50* pKey);   // 0x0000000140069FB0
 
 // Removes the key and its value from the map; returns how many entries went (0 or 1).
 // 0x00000001413A8110
-unsigned long long sub_00000001413A8110(Set_1413A8110* pThis, String_140CA9E50 tKey)
+unsigned long long sub_00000001413A8110(Map_1413A8110* pThis, String_140CA9E50 tKey)
 {
     Node_1413A8110** ppBuckets = pThis->ppBuckets;
     if (!ppBuckets)
         return 0;
     unsigned long long nHash = sub_0000000140064860(tKey.pData, tKey.nSize);
     unsigned long long nIndex = (pThis->nBucketCount - 1) & nHash;
-    Node_1413A8110** ppLink = (Node_1413A8110**)sub_0000000140069FB0(nIndex, (Node_140CA9E50**)&ppBuckets[nIndex], &tKey);
+    Node_1413A8110** ppLink = (Node_1413A8110**)sub_0000000140069FB0(nHash, (Node_140CA9E50**)&ppBuckets[nIndex], &tKey);
     Node_1413A8110* pNode = *ppLink;
     if (!pNode)
         return 0;

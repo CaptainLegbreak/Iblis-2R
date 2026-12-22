@@ -59,9 +59,9 @@ struct Store_1407C71E0
 void* sub_00000001407CA910();   // 0x00000001407CA910
 void sub_0000000140090F10(D2LockStrc* pUnused, D2LockStrc& tLock);   // 0x0000000140090F10
 // iblis: differs nothing passes the unused first argument; this view hands over the lock itself, as 0x140090FE0 does
-struct _RTL_SRWLOCK;
-extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
-extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
+struct _RTL_SRWLOCK_STUB;
+extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK_STUB* pLock);
+extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK_STUB* pLock);
 struct Buffer_1407CD630
 {
     unsigned int Write(const void* pSource, unsigned int nLength);   // 0x00000001407CD630
@@ -82,23 +82,23 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 // The inlined operator delete: installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 // RapidJSON 1.1: the output buffer, the pretty writer and the value's Accept.
 void sub_000000014157AA04(void* pMemory);   // 0x000000014157AA04
 // iblis: differs this is free: the block to release is passed in rcx
 struct Stack_140C27910;
-void sub_0000000140097640(Stack_140C27910* pStack, unsigned long long nCount);   // 0x0000000140097640
+void Expand(Stack_140C27910* pStack, unsigned long long nCount);   // 0x0000000140097640
 struct Stack_1407C71E0
 {
     void* allocator_;                       // 0x00
@@ -119,7 +119,7 @@ struct Stack_1407C71E0
     __forceinline char* PushChar()
     {
         if (static_cast<long long>(sizeof(char)) > stackEnd_ - stackTop_)
-            sub_0000000140097640(reinterpret_cast<Stack_140C27910*>(this), 1);
+            Expand(reinterpret_cast<Stack_140C27910*>(this), 1);
         char* const pTop = stackTop_;
         stackTop_ += 1;
         return pTop;
@@ -185,7 +185,7 @@ static __forceinline void* SteamInterface()
     return pContext->pStats;
 }
 extern bool g_0000000141EF7036;   // 0x0000000141EF7036
-extern _RTL_SRWLOCK g_0000000141E2A0D0;   // 0x0000000141E2A0D0
+extern _RTL_SRWLOCK_STUB g_0000000141E2A0D0;   // 0x0000000141E2A0D0
 
 // Writes the achievement tracker as JSON to its file in the settings folder; false without Steam or before it is loaded.
 // 0x00000001407C71E0
