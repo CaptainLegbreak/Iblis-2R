@@ -611,3 +611,5 @@ the register up, and submit.py refuses the match.
 - 2026-12-22 (chat 2r-m2zg), for build/ltcg_dropped_args.json: 0x0000000141133390, arguments 4 and 5 (stack, [rsp+0x20] and [rsp+0x28]): its only call site,
   0x141101030, stores neither but keeps the room for six, the callee touches neither slot and has the registry root and the value type as constants. Makes
   0x141101030 EQUAL (source in queue/attempted/141101030/best.cpp).
+- 2026-12-22 (chat 2r-m2zg), for build/ltcg_dropped_args.json: 0x00000001410F3120 and 0x00000001410F32E0, argument 2 (r8) of each: their only caller, 0x1410F3440,
+  sets it for neither (at the second call r8 still holds the entity's type), and neither callee reads it. Makes 0x1410F3440 EQUAL (source in queue/attempted).
