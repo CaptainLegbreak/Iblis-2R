@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 06:21:24Z",
+  "released": "2026-12-22 06:30:57Z",
+  "reason": "16-bit immediate stores and no zero register across the call (looks size-optimised/cold PGO; opt:s not allowed); layout and order right; see NOTES.md",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_0000000140980240: ours is 225 bytes, the original is 227",
+  "best": true
+ }
+]
