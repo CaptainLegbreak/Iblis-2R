@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:51:06Z",
+  "released": "2026-12-22 03:57:02Z",
+  "reason": "make_shared-style ctor: allocates 0x60 block via lazily-initialized global allocator (g_141F2E780), moves a {ptr,ctrl} pair out of arg2, builds an owning view at +0x48/+0x50 with a weak-lock (lock cmpxchg increment-if-nonzero loop) then drops the moved ref (lock xadd, vf 0x10/0x18); not attempted, atomics shape",
+  "compiles": 1,
+  "distance": 1335,
+  "last_problem": "sub_000000014070B110: ours is 3 bytes, the original is 338",
+  "best": true
+ }
+]
