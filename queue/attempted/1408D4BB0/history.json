@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:29:36Z",
+  "released": "2026-12-22 19:35:43Z",
+  "reason": "395 vs 396, one register choice in the push-up compare (orig: value key in edx, parent ptr in r8; ours ecx/rdx). Pop-heap hole step over SharedRef_0000000140532C30 keyed by u32 at +0 of the object; loop moves inlined (Release+steal), the bottom fix-up and final store call 0x140532C30, as in the original. Comparator spellings/by-value/no-param tried.",
+  "compiles": 9,
+  "distance": 22,
+  "last_problem": "sub_00000001408D4BB0: ours is 395 bytes, the original is 396",
+  "best": true
+ }
+]
