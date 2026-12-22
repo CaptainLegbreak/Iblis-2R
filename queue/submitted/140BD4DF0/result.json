@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BD4DF0",
+ "target": "sub_0000000140BD4DF0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BD4DF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "VirtualQuery": "0x00000001415DC8C8"
+ },
+ "source_sha256": "675ec70395777f09f6b0107e3334060ce66be0b05b2d3c100f4487f2bf4297b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:49:13",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:55:59",
+   "released": "2026-12-20 00:02:29",
+   "reason": "9 bytes: section walk swaps rax/rcx; source kept",
+   "compiles": 17,
+   "distance": 9,
+   "last_problem": "sub_0000000140BD4DF0: 9 byte(s) differ, first at +0xef: ours c1 44 8b 40 fc 8b 08 44 / original c8 44 8b 41 fc 8b 01 44",
+   "best": true
+  }
+ ]
+}

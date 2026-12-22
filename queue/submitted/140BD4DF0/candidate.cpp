@@ -30,13 +30,13 @@ struct IMAGE_SECTION_HEADER_140BD4DF0
 
 struct IMAGE_NT_HEADERS_140BD4DF0
 {
-    unsigned long Signature;                // 0x00
-    unsigned short Machine;                 // 0x04
-    unsigned short NumberOfSections;        // 0x06
+    unsigned long Signature;         // 0x00
+    unsigned short Machine;          // 0x04
+    unsigned short NumberOfSections; // 0x06
     unsigned long TimeDateStamp;
     unsigned long PointerToSymbolTable;
     unsigned long NumberOfSymbols;
-    unsigned short SizeOfOptionalHeader;    // 0x14
+    unsigned short SizeOfOptionalHeader; // 0x14
     unsigned short Characteristics;
 };
 
@@ -44,7 +44,7 @@ struct IMAGE_DOS_HEADER_140BD4DF0
 {
     unsigned short e_magic;
     unsigned short aUnused[29];
-    long e_lfanew;                          // 0x3C
+    long e_lfanew; // 0x3C
 };
 
 extern "C" __declspec(dllimport) unsigned long long __stdcall VirtualQuery(const void* pAddress, MEMORY_BASIC_INFORMATION_140BD4DF0* pBuffer, unsigned long long nLength);
@@ -54,14 +54,14 @@ extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int 
 
 // 0x0000000140BD4DF0
 void sub_0000000140BD4DF0(void* pAddress, char* pModule, unsigned int nModuleSize, unsigned int* pSection, unsigned int* pOffset)
-{
+{ void*& l_pAddress = pAddress;
     memcpy(pModule, "<unknown>", 9);
     pModule[9] = 0;
     *pOffset = 0;
     *pSection = 0;
 
     MEMORY_BASIC_INFORMATION_140BD4DF0 tInfo;
-    if (!VirtualQuery(pAddress, &tInfo, sizeof(tInfo)))
+    if (!VirtualQuery(l_pAddress, &tInfo, sizeof(tInfo)))
         return;
 
     unsigned long long hModule = (unsigned long long)tInfo.AllocationBase;
@@ -79,7 +79,7 @@ void sub_0000000140BD4DF0(void* pAddress, char* pModule, unsigned int nModuleSiz
         return;
 
     IMAGE_SECTION_HEADER_140BD4DF0* pHeader = (IMAGE_SECTION_HEADER_140BD4DF0*)((unsigned long long)pNt + 0x18 + pNt->SizeOfOptionalHeader);
-    unsigned int nRva = (unsigned int)((unsigned long long)pAddress - hModule);
+    unsigned int nRva = (unsigned int)((unsigned long long)l_pAddress - hModule);
     for (unsigned int i = 0; i < pNt->NumberOfSections; ++i, ++pHeader)
     {
         unsigned int nStart = pHeader->VirtualAddress;
