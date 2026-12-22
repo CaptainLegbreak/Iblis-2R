@@ -1,0 +1,1 @@
+Existing best 270 bytes vs 314: all but optional<u64> at 0x60 and optional<int> at 0x198 match; original keeps an uninitialised stack temp and re-tests source flag (copy-then-move-assign shape) that our compiler folds; rsi saved unused, frame 0x20 larger.

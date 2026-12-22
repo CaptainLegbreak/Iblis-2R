@@ -1,0 +1,1 @@
+Twin parse/check: 141066BB0 calls 14106B170/14106B2D0 and returns al=1; 141066D50 calls 14106AE90/14106B000 and returns ((byte*)[rsi]&0xfc)==0; same other callees 1403264A0/141067860/14107C020/cookie.

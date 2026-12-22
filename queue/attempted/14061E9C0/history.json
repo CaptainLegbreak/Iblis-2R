@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:30:25Z",
+  "released": "2026-12-22 21:39:15",
+  "reason": "Twin loop, same callees 14061CB20/1407C14D0: 14061EB60 uses element stride 0x38 (imul/sub r14) and 14061E9C0 uses 0xd0.",
+  "best": true,
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]
