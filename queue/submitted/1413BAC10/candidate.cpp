@@ -1,0 +1,45 @@
+extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
+struct IItem_1413BAC10
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Clear();                   // 0x18
+};
+
+struct Record_1413BAC10
+{
+    const void* pVtbl;                      // 0x00
+    char* pText;                            // 0x08
+    long long nTextLength;                  // 0x10
+    char unk0x18[0x30 - 0x18];
+    int nValue;                             // 0x30
+    char unk0x34[0x38 - 0x34];
+    IItem_1413BAC10** ppItems;              // 0x38
+    int nItemCount;                         // 0x40
+};
+
+struct ItemList_1413BAC10
+{
+    IItem_1413BAC10** ppItems;
+    int nCount;
+};
+
+__forceinline void ClearItems_1413BAC10(Record_1413BAC10* pRecord)
+{
+    ItemList_1413BAC10* pList = (ItemList_1413BAC10*)&pRecord->ppItems;
+    for (int i = 0; i < pList->nCount; ++i)
+        pList->ppItems[i]->Clear();
+    pRecord->nItemCount = 0;
+}
+
+// Clears the record: clears every item and empties the list, zeroes the value and empties the text.
+// 0x00000001413BAC10
+void sub_00000001413BAC10(Record_1413BAC10* pRecord)
+{
+    ClearItems_1413BAC10(pRecord);
+    memset(&pRecord->nValue, 0, sizeof(pRecord->nValue));
+    pRecord->pText[0] = '\0';
+    pRecord->nTextLength = 0;
+}
