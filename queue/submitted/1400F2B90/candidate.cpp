@@ -11,7 +11,8 @@ struct Unit_1400F2B90
     int nMode;                              // 0x0C
 };
 
-void sub_00000001400F1060(unsigned int nId, Unit_1400F2B90* pUnit, int nFirst, int nSecond);   // 0x00000001400F1060
+struct Unit_1400F1060;
+int sub_00000001400F1060(int nId, Unit_1400F1060* pUnit, int nFirst, int nSecond);   // 0x00000001400F1060
 
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 extern char g_0000000141EBE5C5;   // 0x0000000141EBE5C5
@@ -65,5 +66,5 @@ void sub_00000001400F2B90(Context_1400F2B90* pContext)
     default:
         return;
     }
-    sub_00000001400F1060(nId, pUnit, pContext->nFirst, pContext->nSecond);
+    sub_00000001400F1060(nId, reinterpret_cast<Unit_1400F1060*>(pUnit), pContext->nFirst, pContext->nSecond);
 }

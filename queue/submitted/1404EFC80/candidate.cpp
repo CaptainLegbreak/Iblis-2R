@@ -1,5 +1,5 @@
-struct sub_00000001404EFC40_Base;
-void sub_00000001404EE360(sub_00000001404EFC40_Base* pBase);   // 0x00000001404EE360
+struct State_1404EE360;
+void sub_00000001404EE360(State_1404EE360* pBase);   // 0x00000001404EE360
 
 struct Node_1404EFC80
 {
@@ -67,5 +67,5 @@ void Owner_1404EFC80::sub_00000001404EFC80(unsigned long long nKey)
         return;
     Node_1404EFC80* pNode = tRefs.Find(nKey);
     if (pNode && pNode->nRefs == 2)
-        sub_00000001404EE360((sub_00000001404EFC40_Base*)((char*)this - 8));
+        sub_00000001404EE360((State_1404EE360*)((char*)this - 8));
 }
