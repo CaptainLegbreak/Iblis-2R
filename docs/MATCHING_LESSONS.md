@@ -2199,3 +2199,25 @@ judging it again (0.4 s each; the unit build only) matched over eighty functions
 - **A byte clamped into a 64-bit index with two byte compares**: cast inside the macro's value, not around it: `D2_Max(b, 0) < 2 ? D2_Max((size_t)b, 0) : 2`.
 - **A stack cookie that a class with a character buffer should cause but does not**: the buffer sits in a union member. Give the outer object raw storage,
   `alignas(8) char aValue[N]`, and construct into it (0x140C50C50).
+
+### Porting a solved function to a lookalike with other constants (chat 2r-5fe7)
+
+`tools/clone_port.py` only takes twins whose code is identical once relocations are masked. Many open functions differ
+from a verified one only in a field offset, an element size, a name string or an enum value. Port those the same way,
+by hand or by script: pair the instructions of both functions one by one, move every marker to the address the other
+function uses at that place, then carry the differing immediates and displacements into the source:
+
+- a displacement is a field that moved: change the pad in front of it, or add one;
+- a changed `imul`/magic-number division is another element size;
+- a frame that grew by 16 bytes with a size argument that grew by 8 or 16 is a local object with one more member at its end;
+- a string or a vtable follows from the pair of addresses too: read the text at both, and compare the slots one by one
+  (folded functions such as 0x14005F330 stand for a different method in each class);
+- a changed import is a sibling API (`DeleteFileW` / `RemoveDirectoryW`).
+
+One pass over the open functions with a verified neighbour of the same instruction sequence solved 45 of 55 this way.
+
+### Element count of a small fixed-size array
+
+`int Count() const { int n = aSize[0]; for (int i = 1; i < 3; ++i) n *= aSize[i]; return n; }` followed by `Count() * 4`
+gives the original's `mov eax,[+8]; imul eax,[+4]; mov r8d,[+0]; imul r8d,eax; lea r8d,[r8*4]`; writing the product as
+one expression does not. (0x1410C1AD0 and seven siblings.)
