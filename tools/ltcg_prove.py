@@ -61,7 +61,7 @@ cg=json.load(open('build/callgraph.json'))['callees']; callers=collections.defau
 for v,cs in cg.items():
     for c in cs: callers[int(c,16)].add(int(v,16))
 
-out={}; some=0
+out={}; part={}; some=0
 for n,(c,vs) in enumerate(sorted(callers.items())):
     k=va_key(c)
     if k not in fn or fn[k]['state'] in('middleware','missing','protected') or fn[k]['size']>8000 or not dis(c): continue
@@ -78,7 +78,8 @@ for n,(c,vs) in enumerate(sorted(callers.items())):
                 for p in miss: sets[p]+=ltcg.written_in_block(L,q,p) or ltcg.setups_before(L,q,p,starts) is not None
     ok=[p for p in miss if sites and not sets[p]]
     some+=len(miss)-len(ok)
+    if sites and len(miss)>len(ok): part[k]=[p for p in miss if p not in ok]
     if ok: out[k]=dict(p=ok,sites=sites,reads=[p for p in range(4) if R[p]])
 note = json.load(open(ltcg.PROVED))['note'] if os.path.exists(ltcg.PROVED) else ''
-open(ltcg.PROVED, 'w').write(json.dumps(dict(note=note, callees={k: v['p'] for k, v in sorted(out.items())}), separators=(',', ':')).replace('"0x', '\n"0x'))
+open(ltcg.PROVED, 'w').write(json.dumps(dict(note=note, callees={k: v['p'] for k, v in sorted(out.items())}, partial=dict(sorted(part.items()))), separators=(',', ':')).replace('"0x', '\n"0x'))
 print(len(out), 'callees with a proved dropped argument;', some, 'arguments never read but set at some call site')

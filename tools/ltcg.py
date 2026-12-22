@@ -54,19 +54,25 @@ PROVED = os.path.join(ROOT, 'build', 'ltcg_proved_args.json')
 _TABLE = {}
 
 
-def table():
-    """{callee: {'dropped': [...], ...}}: the reviewed entries, and what tools/ltcg_prove.py proved for every other callee."""
-    key = tuple(os.path.getmtime(p) if os.path.exists(p) else 0 for p in (TABLE, PROVED))
+def table(partial=False):
+    """{callee: {'dropped': [...], ...}}: the reviewed entries, and what tools/ltcg_prove.py proved for every other callee.
+    With `partial`, also the arguments a callee provably never reads though some call site still sets them."""
+    key = tuple(os.path.getmtime(p) if os.path.exists(p) else 0 for p in (TABLE, PROVED)) + (partial,)
     if key not in _TABLE:
         t = {}
         if key[1]:
-            t = {int(k, 16): dict(dropped=v, proved=True) for k, v in json.load(open(PROVED))['callees'].items()}
+            d = json.load(open(PROVED))
+            t = {int(k, 16): dict(dropped=v, proved=True) for k, v in d['callees'].items()}
+            for k, v in d.get('partial', {}).items() if partial else ():
+                k = int(k, 16)
+                t[k] = dict(dropped=sorted(set(t.get(k, {}).get('dropped', [])) | set(v)), proved=True)
         if key[0]:
             for k, v in json.load(open(TABLE))['callees'].items():
                 k = int(k, 16)
                 extra = [p for p in t.get(k, {}).get('dropped', []) if p not in v['dropped']]
                 t[k] = dict(v, dropped=sorted(v['dropped'] + extra))
-        _TABLE.clear()
+        for k in [k for k in _TABLE if k[:2] != key[:2]]:
+            del _TABLE[k]
         _TABLE[key] = t
     return _TABLE[key]
 

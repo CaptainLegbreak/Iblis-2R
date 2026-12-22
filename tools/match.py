@@ -461,10 +461,14 @@ def run(va, src, img, log=True):
         # LTCG dropped the setup of arguments its callees never read (build/ltcg_dropped_args.json, tools/ltcg.py):
         # remove exactly those setups from our code and compare again
         import ltcg
-        drops = ltcg.table()
-        if drops:
+        last = None
+        for partial in (False, True):     # then those a callee never reads though some call sites set them
+            if status != 'DIFF':
+                break
+            drops = ltcg.table(partial)
             o2, recs = ltcg.strip(obj, tsym[0], c.marker_for, drops)
-            if o2 is not None:
+            if o2 is not None and recs != last:
+                last = recs
                 c2 = Comparer(img, o2, defs, refs)
                 try:
                     c2.reference(o2.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
