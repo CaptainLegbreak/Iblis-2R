@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014123AE10",
+ "target": "sub_000000014123AE10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, SubMessage_14123AE10::SubMessage_14123AE10"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014123AE10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "561fffa1b0df08fddf35e85f501baaab13631e7e69ce095de61a75ee7a3e8fbb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:46:22",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 11:30:31",
+   "released": "2026-12-14 11:33:06",
+   "reason": "store scheduling: lea of vtable after the first zero store",
+   "compiles": 7,
+   "distance": 1129,
+   "last_problem": "sub_000000014123AE10+0x55: g_00000001417D4E60 is marked 0x1417d4e60 but the original uses 0x14123ae71",
+   "best": true
+  }
+ ]
+}

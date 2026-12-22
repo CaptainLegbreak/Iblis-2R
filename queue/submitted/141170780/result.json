@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141170780",
+ "target": "sub_0000000141170780",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, SubMessage_141170780::SubMessage_141170780"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141170780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3d3802e2bd787611bb9871e8f353393be59d37c4a4dceacec9817babcfc6032c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:46:22",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "2026-12-14 18:19:36",
+   "released": "2026-12-15 03:22:17",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "2026-12-15 08:29:20",
+   "released": "2026-12-15 08:29:30",
+   "reason": "diff in the sub-object constructor: original zeroes [8],[10]q,[18]d,[1c]b with immediates and stores rax on the null path; plain stores pool a xor-ecx zero (null path mov rax,rcx), a memset breaks pooling but its own stores use a register. Closest form in NOTES: only [18]/[1c] differ",
+   "compiles": 26,
+   "distance": 1002,
+   "last_problem": "sub_0000000141170780: ours is 136 bytes, the original is 139",
+   "best": true
+  }
+ ]
+}
