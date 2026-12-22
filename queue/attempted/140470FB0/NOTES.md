@@ -1,6 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-18 17:13:51
-
-Positive whole source: supportedunpaired567E80 verified93847 Frenzy and actualCodex SkilBar.cpp917/005D8E00. Current used-skillframe24/count28, next-animation295E20, melee+4 (actualSkills.cpp4038), retargetfilter100003, depleted-weapon helpers, damage470A00 andstats470C90 prove ordinary gameplay role. Direct helper roles source-backed; no unknown/protected helper bodies investigated. SourceactualTarget Validate378760 retained opaque and complete source wrapper imported; no return contract invented.
-
-Four grounded compiles: fullfaithfulsource494raw/480normalized/native475; actual local-frame-snapshot and nullableTarget helper composition496raw/482; complete actual verifiedprivateNextFrame helper498raw/484. Fourth launch corrects marker placement only, samebody484, and independently verifies full real295E20 helper118B EQUAL. It is saved private-frame484.cpp, no specialization or fake clobbers. First source restored baseline480.cpp. No simple5byte hit: source uses extraNV and frame helper pointer-memory loop vsnative localcurrent register store at loop exit; target/zero live range roles differ. New primary source boundary needed before further variants. No alignment/nops added manually, allcompiler flags unchanged. Standard2assert message setups only normalized.
