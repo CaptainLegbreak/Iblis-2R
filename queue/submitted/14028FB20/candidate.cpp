@@ -15,9 +15,11 @@ struct Unit;
 void sub_000000014028F470(Unit*, int, int);   // 0x000000014028F470
 struct Unit_140290290;
 const int kNoOwner_14028FB20 = -1;
-void sub_0000000140290290(Unit_140290290* pUnit, int nId, int nValue);   // 0x0000000140290290
+void sub_0000000140290290(Unit_140290290* pUnit, int nId, unsigned int nValue);   // 0x0000000140290290
+// iblis: differs the owner id is unsigned: a signed -1 would be made from the zero before it
 struct Unit_140290350;
-void sub_0000000140290350(Unit_140290350* pUnit, int nId, int nValue);   // 0x0000000140290350
+void sub_0000000140290350(Unit_140290350* pUnit, int nId, unsigned int nValue);   // 0x0000000140290350
+// iblis: differs the owner id is unsigned: a signed -1 would be made from the zero before it
 
 struct SkillsTxt_14028FB20
 {
