@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 09:36:21Z",
+  "reason": "chain of virtual calls with 0x1407E3030 releases (refcounted handles); not started for time."
+ }
+]
