@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140442320",
+ "target": "AITHINK_HandleMonsterAiPreActions",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetClassId, DUNGEON_GetLevelIdFromRoom, MONSTERS_TestModeFlag2, MONSTERS_TestStatsFlag4"
+ ],
+ "functions_verified": [
+  "0x0000000140442320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e5f09aee1d4fe434349f066572209a175ae0cc7b11addf4541f026d82e1184ea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:09:38",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 3,
+ "history": []
+}
