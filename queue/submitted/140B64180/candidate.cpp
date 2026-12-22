@@ -1,4 +1,6 @@
 // iblis: std:c++17
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" __int64 _InterlockedExchangeAdd64(__int64 volatile* pAddend, __int64 nValue);
 #pragma intrinsic(_InterlockedExchangeAdd64)
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
@@ -44,6 +46,9 @@ void sub_0000000140B64180(Write_140B64180* pWrite)
     const unsigned long long nNext = _InterlockedExchangeAdd64(&g_0000000141E538A0, 1) + 1;
     Owner_140B64180* pOwner = pWrite->pOwner;
     const Id_140B64180 tId((nNext & 0x00FFFFFFFFFFFFFFull) | 0x0100000000000000ull);
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    { void* pNone; if (pOwner->pQueue) pNone = 0; else pNone = (void*)(pOwner->pQueue); if (pNone) { _ReadWriteBarrier(); } }
+
     const unsigned int nError = sub_0000000140B64BB0(pOwner->pQueue, pWrite->pFile, pWrite->pData, pWrite->nSize, tId, sub_0000000140B64270, pWrite);
     if (nError)
     {

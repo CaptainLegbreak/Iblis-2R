@@ -1,8 +1,13 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include <new>
 struct String_140035890
 {
     char* pData; unsigned long long nSize, nCapacity; char buffer[16];
-    String_140035890() { pData = buffer; nSize = 0; nCapacity = 0x800000000000000F; pData[0] = 0; }
+    String_140035890() { pData = buffer; nSize = 0;
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    if (nSize) { _ReadWriteBarrier(); }
+nCapacity = 0x800000000000000F; pData[0] = 0; }
     String_140035890(const String_140035890&);
     String_140035890(const char* pText, unsigned long long nLength);
 };

@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include <cstring>
 struct IAllocator_415AEB00;
 struct VTable_14030D270{void* slot0;void*(*Allocate)(IAllocator_415AEB00*,unsigned __int64,unsigned __int64);};
@@ -15,7 +17,10 @@ void sub_000000014030D270(int first,int second){
   const char* source=g_00000001415F6C40;const char* cursor=source;const char* end=g_00000001415F6D3F;
   do{if(!*cursor)break;++cursor;}while((unsigned __int64)cursor<(unsigned __int64)end);
   unsigned __int64 length=cursor-source;unsigned __int64 copied=length<255?length:255;
-  memcpy(record->text,source,copied);record->text[copied]=0;record->text[255]=0;
+  memcpy(record->text,source,copied);record->text[copied]=0;
+    // Non-original, no code: one more use, which settles the order in which the registers are given out.
+    { void* pNone; if (cursor) pNone = 0; else pNone = (void*)(cursor); if (pNone) { _ReadWriteBarrier(); } }
+record->text[255]=0;
   sub_000000014030CC50(record->first,record->second,record->text);
  }
 }
