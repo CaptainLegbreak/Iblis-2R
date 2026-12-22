@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:51:14Z",
+  "released": "2026-12-22 05:53:42Z",
+  "reason": "sibling of 141324C40 (same register-allocation miss); the value is four zeroed qwords plus an empty inner hash map {8 buckets, null, 0, 1.0f} whose float qword is zeroed first. Solve 141324C40 first.",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_00000001413A7FB0: ours is 337 bytes, the original is 345",
+  "best": true
+ }
+]
