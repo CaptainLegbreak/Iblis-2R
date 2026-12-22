@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:45:34Z",
+  "released": "2026-12-22 06:49:12Z",
+  "reason": "226/224. Text layout: tail-calls 0x1406D3FA0 when the new text renderer is on (same Enabled() as 0x1406CF840), else copies the box size (+8/+0xC), builds a text view (*s ? strlen(s) : 0), a zeroed owned buffer (ptr, size, capacity; freed when capacity >= 0), calls 0x1406D7830 then 0x1406D7E90. Left: the original keeps the size at rsp+0x20 inside a 0x60 frame (16 unused bytes at 0x50) and zeroes the buffer with one xmm store plus a qword; ours puts the size in the home area. Tried an int[2] (brings /GS), padding the buffer to 0x28, a 16-byte size, declaration orders.",
+  "compiles": 12,
+  "distance": 1001,
+  "last_problem": "sub_00000001406CFD10: ours is 226 bytes, the original is 224",
+  "best": true
+ }
+]
