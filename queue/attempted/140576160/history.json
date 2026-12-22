@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 08:13:01Z",
+  "released": "2026-12-22 08:27:38Z",
+  "reason": "12-byte vector copy found; xmm0 spill goes to the home slot instead of a local, and the end is not duplicated; see NOTES.md",
+  "compiles": 15,
+  "distance": 1001,
+  "last_problem": "Pool_140576160::SwapAndPop: ours is 172 bytes, the original is 171",
+  "best": true
+ }
+]
