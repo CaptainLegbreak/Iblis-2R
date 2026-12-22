@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413B1FB0",
+ "target": "handle_resolve_response",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): get_string, get_uint16, get_rdata"
+ ],
+ "functions_verified": [
+  "0x00000001413B1FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8ae4fb1038a585f7766631867c4fb2726a11b6cd2c4f813acca36ba3b1376fd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:05:23",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 2,
+ "history": []
+}
