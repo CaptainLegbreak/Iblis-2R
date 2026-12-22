@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401B6440",
+ "target": "sub_00000001401B6440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StopByKey_1401B6440"
+ ],
+ "functions_verified": [
+  "0x00000001401B6440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6bbf9276291edf92ea04b1a3f260f11db605cfeed5e4037b8f3dc4aca9abb189",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:14:01",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": []
+}
