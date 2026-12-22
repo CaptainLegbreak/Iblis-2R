@@ -26,6 +26,7 @@ __forceinline void* Reallocate(void* pMemory, unsigned long long nSize)
 }
 
 // A growable array of 1-byte elements: grown by half plus 8 when full.
+struct Arg0_L { unsigned int v; };   // non-original wrapper of one argument
 struct Array_140F15D70
 {
     void* pData;                            // 0x00
@@ -65,23 +66,23 @@ struct Array_140F15D70
         return Grow(nCount);
     }
 
-    bool sub_0000000140F15D70(unsigned int nCount);
+    bool sub_0000000140F15D70(Arg0_L);
 };
 
 // Sets the array's size, growing its storage when it has to; new elements are not set. False when memory runs out.
 // 0x0000000140F15D70
-bool Array_140F15D70::sub_0000000140F15D70(unsigned int nCount)
+bool Array_140F15D70::sub_0000000140F15D70(Arg0_L a0_L)
 {
-    if (nCount > nSize)
+    if (a0_L.v > nSize)
     {
         if (!nCapacity)
         {
-            if (!SetCapacity(nCount))
+            if (!SetCapacity(a0_L.v))
                 return false;
         }
-        else if (nCount > nCapacity && !Grow(nCount))
+        else if (a0_L.v > nCapacity && !Grow(a0_L.v))
             return false;
     }
-    nSize = nCount;
+    nSize = a0_L.v;
     return true;
 }

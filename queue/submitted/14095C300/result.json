@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014095C300",
+ "target": "sub_000000014095C300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ref_14095C300::~Ref_14095C300, Ref_14095C300::operator=, Ref_14095C300::Reset, LoadB"
+ ],
+ "functions_verified": [
+  "0x000000014095C300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "80506a3abed6760dac46d67ca7d56dd5680443143c76acaeeb66f1b287de61b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:28:46",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 15:39:53",
+   "released": "2026-12-14 15:42:27",
+   "reason": "frame shrink-wrap and tail call of the parameter release (see NOTES)",
+   "compiles": 5,
+   "distance": 1024,
+   "last_problem": "sub_000000014095C300: ours is 112 bytes, the original is 136",
+   "best": true
+  }
+ ]
+}

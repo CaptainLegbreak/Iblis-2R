@@ -1,3 +1,7 @@
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T LoadB(const T& r) { _ReadWriteBarrier(); const T n = r; _ReadWriteBarrier(); return n; }
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
@@ -54,7 +58,7 @@ extern Ref_14095C300 g_0000000141E4F6C8;   // 0x0000000141E4F6C8
 // 0x000000014095C300
 void sub_000000014095C300(Ref_14095C300 tRef)
 {
-    if (tRef.pShared->nType != 4)
+    if (LoadB(tRef.pShared->nType) != 4)
         g_0000000141E4F6C8 = tRef;
     else
         g_0000000141E4F6C8.Reset();
