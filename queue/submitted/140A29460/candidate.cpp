@@ -109,16 +109,17 @@ ErrorInfo_0000000140A31210 Device_0000000140A31210::CreateTexture(const TextureD
     Texture_140A29460* pNew = (Texture_140A29460*)sub_0000000140A36D80((Allocator_0000000140A36D80*)pAllocator);
     auto tClean = [&]
     {
-        if (pNew)
+        Texture_140A29460* pTexture = pNew;
+        if (pTexture)
         {
-            if (pNew->tManaged.pUnderlying)
-                tResidency.End(&pNew->tManaged);
-            if (pNew->pResource)
+            if (pTexture->tManaged.pUnderlying)
+                tResidency.End(&pTexture->tManaged);
+            if (pTexture->pResource)
             {
-                pNew->pResource->Release();
-                pNew->pResource = nullptr;
+                pTexture->pResource->Release();
+                pTexture->pResource = nullptr;
             }
-            pAllocator->Free(pNew);
+            pAllocator->Free(pTexture);
         }
     };
     Guard_140A29460<decltype(tClean)> tGuard(tClean);
