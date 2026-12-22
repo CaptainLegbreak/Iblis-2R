@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 01:03:35Z",
+  "released": "2026-12-22 01:03:43Z",
+  "reason": "750 of 766 bytes: only the save and reload of an unused r14 around the first swap (+0x4F, +0x1E5) is missing; about 20 shapes of the capturing function object tried, NOTES.md. 23 functions share this code",
+  "compiles": 26,
+  "distance": 1016,
+  "last_problem": "Object_1413B3570::Start: ours is 750 bytes, the original is 766",
+  "best": true
+ }
+]
