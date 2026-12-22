@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140905CA0",
+ "target": "sub_0000000140905CA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_140905CA0::Release, IncrementIfNonZero_140905CA0, SharedNode_140905CA0::SharedNode_140905CA0, SharedNode_140905CA0::~SharedNode_140905CA0, Table_140905CA0::SparseRef, Table_140905CA0::Contains"
+ ],
+ "functions_verified": [
+  "0x0000000140905CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "70932662993a9091ad97ff00239676b32527060ca7293ada45c20b54a9998184",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 03:57:58",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53"
+}

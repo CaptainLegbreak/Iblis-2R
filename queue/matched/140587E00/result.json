@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140587E00",
+ "target": "sub_0000000140587E00",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140587E00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "473b5d4a619c06e956b795e6fe99e68fbc10474e7e35a581d6b5079e0be750e1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:32:14",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:46:00",
+   "released": "2026-12-12 23:48:34",
+   "reason": "frame 0x58 vs 0x38, see NOTES.md",
+   "compiles": 1,
+   "distance": 6,
+   "last_problem": "sub_0000000140587E00: 6 byte(s) differ, first at +0x3: ours 38 e8 00 00 00 00 89 44 / original 58 e8 07 31 01 00 89 44",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53"
+}

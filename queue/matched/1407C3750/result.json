@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C3750",
+ "target": "sub_00000001407C3750",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??Bid@locale@std@@QEAA_KXZ, std::locale::_Getfacet"
+ ],
+ "functions_verified": [
+  "0x00000001407C3750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f5390c8a233a931315d59d66dd3347f79a0c3bd5930e72d37fa33ea9cd016773",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:35:31",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53"
+}

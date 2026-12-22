@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140587720",
+ "target": "sub_0000000140587720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_140548580::TypeInfo_140548580, TypeInfo_140548580::TypeInfo_140548580, TypeInfo_140548580::operator==, GetTypeInfo_140587720, FindBase_140587720, MetaAny_140548580::Type, MetaAny_140548580::Data, MetaAny_140548580::AnyCast, MetaAny_140548580::TryCast, MetaAny_140548580::~MetaAny_140548580, MetaHandle_140587720::~MetaHandle_140587720"
+ ],
+ "functions_verified": [
+  "0x0000000140587720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6c2832c5a96611a9518d905b0f33e41deeefd89d4867763c7385eba27f6a3222",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:32:22",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 13:27:00",
+   "released": "2026-12-20 13:27:09",
+   "reason": "meta_setter generator (chat 2r-cx7a) did not match: DIFF   sub_0000000140587720: ours is 314 bytes, the original is 482",
+   "compiles": 1,
+   "distance": 1168,
+   "last_problem": "sub_0000000140587720: ours is 314 bytes, the original is 482",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53"
+}

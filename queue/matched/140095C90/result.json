@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140095C90",
+ "target": "GenericValue_140095C90::Accept",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): rapidjson::StringBuffer::Reserve, rapidjson::StringBuffer::PutUnsafe, rapidjson::StringBuffer::Put, rapidjson::StringBuffer::Push, rapidjson::StringBuffer::Pop, Reserve, PushUnsafe, Push, Pop, rapidjson::PutReserve, rapidjson::PutUnsafe, rapidjson::PutN, internal_140095C90::u32toa, internal_140095C90::u64toa, internal_140095C90::i32toa, internal_140095C90::i64toa, LevelStack_140095C90::GetSize, PrettyWriter_140095C90::WriteNull, PrettyWriter_140095C90::WriteInt, PrettyWriter_140095C90::WriteUint, PrettyWriter_140095C90::WriteInt64, PrettyWriter_140095C90::WriteUint64, PrettyWriter_140095C90::WriteStartObject, PrettyWriter_140095C90::WriteEndObject, PrettyWriter_140095C90::WriteStartArray, PrettyWriter_140095C90::WriteEndArray, PrettyWriter_140095C90::Null, PrettyWriter_140095C90::Bool, PrettyWriter_140095C90::Int, PrettyWriter_140095C90::Uint, PrettyWriter_140095C90::Int64, PrettyWriter_140095C90::Uint64, PrettyWriter_140095C90::Double, PrettyWriter_140095C90::String, PrettyWriter_140095C90::Key, PrettyWriter_140095C90::WriteIndent, PrettyWriter_140095C90::StartObject, PrettyWriter_140095C90::EndObject, PrettyWriter_140095C90::StartArray, PrettyWriter_140095C90::EndArray, Push, Pop, ConstMemberIterator_140095C90::ConstMemberIterator_140095C90, ConstMemberIterator_140095C90::operator++, ConstMemberIterator_140095C90::operator!=, ConstMemberIterator_140095C90::operator->, GenericValue_140095C90::ShortString::GetLength, GenericValue_140095C90::GetType, GenericValue_140095C90::IsDouble, GenericValue_140095C90::IsInt, GenericValue_140095C90::IsUint, GenericValue_140095C90::IsInt64, GenericValue_140095C90::GetString, GenericValue_140095C90::GetStringLength, GenericValue_140095C90::GetMembersPointer, GenericValue_140095C90::GetElementsPointer, GenericValue_140095C90::MemberBegin, GenericValue_140095C90::MemberEnd, GenericValue_140095C90::Begin, GenericValue_140095C90::End, Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140095C90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x104",
+   "callee": "0x0000000140097AA0",
+   "name": "rapidjson::internal::Stack<CrtAllocator>::Expand<PrettyWriter::Level>",
+   "argument": 2,
+   "removed": "mov edx, 1",
+   "bytes": "ba01000000"
+  },
+  {
+   "at": "+0x2d2",
+   "callee": "0x0000000140097AA0",
+   "name": "rapidjson::internal::Stack<CrtAllocator>::Expand<PrettyWriter::Level>",
+   "argument": 2,
+   "removed": "mov edx, 1",
+   "bytes": "ba01000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ab0798038913af2495f666c84e1eb0d0363d123158795be0a536fff6b35ec60e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:33:38",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53"
+}

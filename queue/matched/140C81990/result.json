@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C81990",
+ "target": "sub_0000000140C81990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RotateLeft_140C81990, RotateRight_140C81990"
+ ],
+ "functions_verified": [
+  "0x0000000140C81990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3e358d8e7b615643fd47288d9835639e295e09284b68434665e6131d9b37fc2b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:34:16",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53"
+}

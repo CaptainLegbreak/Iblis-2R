@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140842D30",
+ "target": "Vector_140842D30::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::J$03::?$_Atomic_integral::fetch_add, Entry_140842D30::Entry_140842D30, Entry_140842D30::Entry_140842D30, Entry_140842D30::~Entry_140842D30, ??_GEntry_140842D30@@QEAAPEAXI@Z, Vector_140842D30::Reserve, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140842D30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4b1104752e3f1d8f0e5aaa1857c1c3eeaaaf862bf1e60cb3250069283d97b4b7",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:30:35",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53"
+}

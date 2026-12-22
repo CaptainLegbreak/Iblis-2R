@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140931DF0",
+ "target": "Vector_140931DF0::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Entry_140931DF0::Release, Entry_140931DF0::Entry_140931DF0, Entry_140931DF0::~Entry_140931DF0, ??_GEntry_140931DF0@@QEAAPEAXI@Z, Vector_140931DF0::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140931DF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xff",
+   "callee": "0x0000000140932C60",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rsp + 0x50]",
+   "bytes": "488d4c2450"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x10 -> +0x8, rbp home +0x18 -> +0x10, r13 home +0x20 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "9935662030c8a71ca5ff310306e9138d5a02c66525afc1d0946e8ad0e354e4e3",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:36:38",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53"
+}

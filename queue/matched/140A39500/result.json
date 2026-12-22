@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A39500",
+ "target": "CmdQueueImpl_140A39500::sub_0000000140A39500",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A39500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "def73d7a83f0e07ad2c74ef00d8113b600b42edea376c867bf17ba23c57b975a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:37:38",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53"
+}

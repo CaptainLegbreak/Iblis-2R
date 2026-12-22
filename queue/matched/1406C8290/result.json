@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C8290",
+ "target": "sub_00000001406C8290",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StackWidget_00000001406C8290::StackWidget_00000001406C8290, StackWidget_00000001406C8290::~StackWidget_00000001406C8290"
+ ],
+ "functions_verified": [
+  "0x00000001406C8290",
+  "0x00000001415B8A40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (195 bytes)",
+  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "92a2f64f133ce7d09f5182d016a6f96d5da09b9b07b0815eba44aeb9e4943c08",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:27:39",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53"
+}
