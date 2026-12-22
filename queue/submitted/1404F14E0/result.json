@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404F14E0",
+ "target": "Map_1404F14E0::sub_00000001404F14E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_1404F14E0::Iterator_1404F14E0"
+ ],
+ "functions_verified": [
+  "0x00000001404F14E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "10abf5ede53e2799a940525902874535ab0d683f750db628dd328c578c3c5272",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:01:26",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 02:12:05",
+   "released": "2026-12-17 02:22:00",
+   "reason": "23 bytes: same length; original loads the key before nBuckets (nBuckets in r10, index r11), ours hoists nBuckets into r11 first; iterator store order and empty path now match",
+   "compiles": 19,
+   "distance": 23,
+   "last_problem": "Map_1404F14E0::sub_00000001404F14E0: 23 byte(s) differ, first at +0x24: ours 1a 48 b9 cd 8c 55 ed d7 / original 00 48 b9 cd 8c 55 ed d7",
+   "best": true
+  }
+ ]
+}

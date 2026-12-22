@@ -1,7 +1,32 @@
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// std::atomic as the compiler sees it: a plain access and a barrier the compiler may not move memory accesses across.
+template<class T> struct Atomic
+{
+    T tValue;
+
+    __forceinline operator T() const
+    {
+        _ReadWriteBarrier();
+        const T t = tValue;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T operator=(T t)
+    {
+        _ReadWriteBarrier();
+        tValue = t;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T volatile* operator&() { return &tValue; }
+    __forceinline T const volatile* operator&() const { return &tValue; }
+};
 struct Data_0000000140D5CCD0
 {
     char pad0[8];
-    volatile long nCount;   // 0x08
+    Atomic<long> nCount;   // 0x08
 };
 
 struct Source_0000000140D5CCD0

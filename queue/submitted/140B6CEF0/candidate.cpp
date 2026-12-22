@@ -1,3 +1,26 @@
+
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// std::atomic as the compiler sees it: a plain access and a barrier the compiler may not move memory accesses across.
+template<class T> struct Atomic
+{
+    T tValue;
+
+    __forceinline operator T() const
+    {
+        const T t = tValue;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T operator=(T t)
+    {
+        _ReadWriteBarrier();
+        tValue = t;
+        return t;
+    }
+    __forceinline T volatile* operator&() { return &tValue; }
+    __forceinline T const volatile* operator&() const { return &tValue; }
+};
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, long lReleaseCount, long* lpPreviousCount);
 
@@ -9,7 +32,7 @@ extern "C" void _mm_pause();
 // Spin lock that holds its own address while taken.
 struct SpinLock_140B6CEF0
 {
-    void* volatile pOwner;
+    Atomic<void*> pOwner;
 
     void Lock()
     {
@@ -66,8 +89,8 @@ void WorkerRef_140B6CEF0::Stop()
     pWorker->tLock.Lock();
     pWorker->CloseThread();
     pWorker->bRunning = false;
-    bool bWake = pWorker->bWaiting;
+    struct W_bWake_0 { char v; }; W_bWake_0 w_bWake; w_bWake.v = pWorker->bWaiting;
     pWorker->tLock.Unlock();
-    if (bWake)
+    if (w_bWake.v == 1)
         ReleaseSemaphore(pWorker->hSemaphore, 1, nullptr);
 }

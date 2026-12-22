@@ -1,5 +1,29 @@
 // Reads a window's size through a weak handle: while the device is not ready (virtual slot 54) the cached size is
 // returned and the call reports false; otherwise the size is queried (0x140D809D0) and cached on success.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// std::atomic as the compiler sees it: a plain access and a barrier the compiler may not move memory accesses across.
+template<class T> struct Atomic
+{
+    T tValue;
+
+    __forceinline operator T() const
+    {
+        _ReadWriteBarrier();
+        const T t = tValue;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T operator=(T t)
+    {
+        _ReadWriteBarrier();
+        tValue = t;
+        _ReadWriteBarrier();
+        return t;
+    }
+    __forceinline T volatile* operator&() { return &tValue; }
+    __forceinline T const volatile* operator&() const { return &tValue; }
+};
 struct Window_140D5D540
 {
     unsigned long long nHandle;             // 0x00
@@ -11,7 +35,7 @@ struct Window_140D5D540
 struct Counter_140D5D540
 {
     char pad_0000[0x8];                     // 0x00
-    volatile int nCount;                    // 0x08
+    Atomic<int> nCount;                    // 0x08
 };
 
 struct Block_140D5D540
