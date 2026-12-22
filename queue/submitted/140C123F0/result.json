@@ -1,0 +1,24 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C123F0",
+ "target": "ClientChatService_140C123F0::CloseStream",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C123F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "16ef7c01bbc66dcb15c813e85235b53e66ce7304face2d24908f60dacf7ba5f7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:33:01",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": []
+}
