@@ -48,7 +48,8 @@ struct Place_1400BCC90
     Node_1400B4B80* pParent;                // 0x00
     Node_1400B4B80** ppLink;                // 0x08, null when the key is there already
 };
-Place_1400BCC90* sub_00000001400BCC90(Set_1400B4B80* pSet, Place_1400BCC90* pPlace, const Key_1400B4B80* pKey);   // 0x00000001400BCC90
+// noalias: the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) Place_1400BCC90* sub_00000001400BCC90(Set_1400B4B80* pSet, Place_1400BCC90* pPlace, const Key_1400B4B80* pKey);   // 0x00000001400BCC90
 
 inline void Insert_1400B4B80(Set_1400B4B80* pSet, const Key_1400B4B80& tKey)
 {
