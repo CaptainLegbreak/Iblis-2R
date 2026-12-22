@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:34:40Z",
+  "released": "2026-12-22 08:43:13Z",
+  "reason": "off-centre orthographic matrix returned by value (hidden ptr rcx; floats l,r,b,t,n,f from xmm1). Work candidate: alignas(16) float struct temp with _mm_load_ps/_mm_store_ps around the XM SetX/SetY/SetZ inlines (from 140D56720) and _mm_storeu_ps rows; no cookie (a union with __m128 or a float array draws /GS). 377 vs 357: xmm register choice and save set differ (orig saves xmm6,8-11 via r11).",
+  "compiles": 9,
+  "distance": 1020,
+  "last_problem": "sub_0000000140BCC120: ours is 377 bytes, the original is 357",
+  "best": true
+ }
+]
