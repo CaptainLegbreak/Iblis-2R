@@ -9,5 +9,15 @@
   "distance": 4,
   "last_problem": "sub_0000000140B6DE10: 4 byte(s) differ, first at +0x51: ours 54 24 68 48 8b 5c 24 60 / original 5c 24 60 48 8b 54 24 68",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:39:52Z",
+  "released": "2026-12-22 04:41:41Z",
+  "reason": "4 bytes: reload order of rbx/rdx after the except block; recompiled the best once, unchanged",
+  "compiles": 1,
+  "distance": 4,
+  "last_problem": "sub_0000000140B6DE10: 4 byte(s) differ, first at +0x51: ours 54 24 68 48 8b 5c 24 60 / original 5c 24 60 48 8b 54 24 68"
  }
 ]
