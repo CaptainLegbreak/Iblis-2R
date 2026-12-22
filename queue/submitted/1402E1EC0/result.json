@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402E1EC0",
+ "target": "sub_00000001402E1EC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_1402E1EC0::Erase, Vector_1402E1EC0::Resize"
+ ],
+ "functions_verified": [
+  "0x00000001402E1EC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bb88d68359e36c1f835ee2e18038a7d36d9411d152015e41afa7caf3c2394a00",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:52:07",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": []
+}
