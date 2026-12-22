@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:13:20Z",
+  "released": "2026-12-22 19:28:11Z",
+  "reason": "ten instructions in the first end test: the original has *ppObject in r9 and the members end in rdx; 25 forms and automut tried, see NOTES.md",
+  "compiles": 1,
+  "distance": 32,
+  "last_problem": "sub_000000014070D850: 32 byte(s) differ, first at +0x3c: ours 48 bd ff ff ff ff ff ff / original 4c 8b 0e 48 bd ff ff ff",
+  "best": true
+ }
+]
