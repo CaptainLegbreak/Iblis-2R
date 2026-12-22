@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4 or any of them together (which sets, 12), JOBS=<processes> (4).
+and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5 or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -325,10 +325,105 @@ def muts4(s,va):
             for m,p,i,a in sorted(ix,key=lambda x:-x[0].start()): t=t[:m.start()]+(f'At2({i}, {p})' if f=='2' else f'At{f}({p}, {i})')+t[m.end():]
             out.append((f'at{f}_all',pre(t)))
     return out
+def muts5(s,va):
+    """A fifth set: how inlined helpers take and return their values, reference-count forms, extra parameters of the target."""
+    out=[]
+    add=lambda k,t: out.append((k,t)) if t!=s else None
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    if not mk: return out
+    t0=mk[-1].end(); tb=s.find('{',t0)
+    KW=r'(?:if|for|while|switch|return|else|do|catch|sizeof)\b'
+    fn=[]
+    for m in re.finditer(r'^([ \t]*)((?:[\w:<>,*&~ \t]+[\s*&])?)(~?[\w:]+)\(([^(){};]*)\)((?:\s*const)?(?:\s*noexcept)?)\s*\{',s,re.M):
+        if re.match(KW,m.group(3)) or re.search(r'\b(new|return|else)\s*$',m.group(2)): continue
+        if m.start()<=t0+1<=m.end() or m.start()==t0: continue
+        # a function with its own marker is compared: leave it alone
+        if re.search(r'//\s*0x[0-9A-Fa-f]{8,}[^\n]*\n\s*$',s[max(0,m.start()-200):m.start()]): continue
+        fn.append(m)
+    for q,m in enumerate(fn[-14:]):
+        ps=m.group(4); parts=[p for p in ps.split(',')] if ps.strip() and ps.strip()!='void' else []
+        base=m.start(4); off=0; b=m.end(); e=scope_end(s,b)
+        pos=[]
+        for p in parts:
+            pos.append((base+off,p)); off+=len(p)+1
+        allr=s; rs=[]
+        for j,(o,p) in enumerate(pos):
+            pm=re.match(r'(\s*)(.*?[\s*&])(\w+)(\s*=.*)?$',p,re.S)
+            if not pm: continue
+            sp,ty,nm,df=pm.group(1),pm.group(2).rstrip(),pm.group(3),pm.group(4) or ''
+            if ty.endswith('&'):
+                t=re.sub(r'\s*&+$','',ty)
+                if re.match(r'const\b',ty) or re.search(r'const$',t): add(f'ibv{q}_{j}', s[:o]+f'{sp}{t} {nm}{df}'+s[o+len(p):])
+            else:
+                cr=f'{sp}{ty} const& {nm}{df}' if ty.endswith('*') else f'{sp}const {re.sub(r"^const ","",ty)}& {nm}{df}'
+                add(f'icr{q}_{j}', s[:o]+cr+s[o+len(p):]); rs.append((o,p,cr))
+                add(f'icc{q}_{j}', s[:o]+cr+s[o+len(p):b]+f' {re.sub(r"^const (?!.*[*])","",ty)} v_{nm} = {nm};'+sub_name(s[b:e],nm,'v_'+nm)+s[e:])
+                add(f'icp{q}_{j}', s[:b]+f' {re.sub(r"^const (?!.*[*])","",ty)} v_{nm} = {nm};'+sub_name(s[b:e],nm,'v_'+nm)+s[e:])
+        if len(rs)>1:
+            for o,p,cr in reversed(rs): allr=allr[:o]+cr+allr[o+len(p):]
+            add(f'icra{q}',allr)
+        ty=m.group(2)
+        body=s[b:e]
+        for r in re.finditer(r'\breturn ([^;{}]+);',body):
+            if re.fullmatch(r'[\w.]+|"[^"]*"',r.group(1)): continue
+            add(f'irl{q}_{r.start()}', s[:b+r.start()]+f'{{ auto r_ = {r.group(1)}; return r_; }}'+s[b+r.end():])
+        core=re.sub(r'\b(static|inline|__forceinline|constexpr|virtual|friend)\b','',ty).strip()
+        FL={'bool':('int','unsigned char'),'int':('unsigned int','long long','bool'),'unsigned int':('int','unsigned long long'),'unsigned long long':('long long',),'unsigned char':('int','bool'),'unsigned short':('int','unsigned int')}
+        for n2 in FL.get(core,()): add(f'irt{q}_{n2.replace(" ","_")}', s[:m.start(2)]+ty.replace(core,n2)+s[m.end(2):])
+        if 'inline' in ty and '__forceinline' not in ty: pass
+    # reference counts
+    def arg(i):
+        d=0
+        for k in range(i,len(s)):
+            if s[k] in '([': d+=1
+            elif s[k] in ')]':
+                if d==0: return k
+                d-=1
+        return None
+    site=[]
+    for m in re.finditer(r'\b_Interlocked(Increment|Decrement|ExchangeAdd)\(',s):
+        ls=s.rfind('\n',0,m.start())+1
+        if re.match(r'\s*(extern|long|__int64|#)',s[ls:m.start()]): continue
+        k=arg(m.end())
+        if k is None: continue
+        a=s[m.end():k]; w=m.group(1); d=1 if w=='Increment' else -1
+        if w=='ExchangeAdd':
+            z=re.match(r'(.*), (-?1)$',a,re.S)
+            if not z: continue
+            a,d=z.group(1),int(z.group(2))
+        site.append((m.start(),k+1,a,d,w=='ExchangeAdd'))
+    A=lambda a:f'(*(std::atomic<int>*)({a}))'
+    def forms(a,d,old):
+        n='1' if d>0 else '-1'; o='++' if d>0 else '--'; f='fetch_add' if d>0 else 'fetch_sub'; w='Increment' if d>0 else 'Decrement'; u='-' if d>0 else '+'; v='+' if d>0 else '-'
+        if old: return [f'({A(a)}{o})',f'{A(a)}.{f}(1)',f'(_Interlocked{w}({a}) {u} 1)',f'({o}{A(a)} {u} 1)',f'({A(a)}.{f}(1, std::memory_order_relaxed))']
+        return [f'({o}{A(a)})',f'({A(a)}.{f}(1) {v} 1)',f'(_InterlockedExchangeAdd({a}, {n}) {v} 1)',f'({A(a)}{o} {v} 1)',f'({A(a)}.{f}(1, std::memory_order_acq_rel) {v} 1)']
+    inc=lambda t: t if '<atomic>' in t else (lambda h:t[:h]+'#include <atomic>\n#include <intrin.h>\n'+t[h:])(max([x.end() for x in re.finditer(r'\A(?:\s*//[^\n]*\n)+',t)]+[0]))
+    if site:
+        for f in range(5):
+            t=s
+            for a,b_,x,d,old in reversed(site): t=t[:a]+forms(x,d,old)[f]+t[b_:]
+            t=re.sub(r'^extern "C" [^\n]*_Interlocked[^\n]*;[ \t]*\n','',t,flags=re.M)
+            add(f'rca{f}',inc(t))
+            if len(site)>1:
+                for q,(a,b_,x,d,old) in enumerate(site[:4]): add(f'rc{f}_{q}',inc(re.sub(r'^extern "C" [^\n]*_Interlocked[^\n]*;[ \t]*\n','',s[:a]+forms(x,d,old)[f]+s[b_:],flags=re.M)))
+    # old count against one / new count against zero, inside a helper or not
+    for m in re.finditer(r'(\([^()\n]*(?:\([^()\n]*\)[^()\n]*)*\)) == 1(?=[;)\s])',s): add(f'r1{m.start()}', s[:m.start()]+f'{m.group(1)} - 1 == 0'+s[m.end():])
+    # unread parameters the callers pass: they own home slots
+    sig=re.match(r'[^{};()]*\(([^(){};]*)\)',s[t0:tb+1])
+    if sig:
+        k=t0+sig.end()-1; ps=sig.group(1).strip(); n=0 if ps in('','void') else ps.count(',')+1
+        for x in range(1,4):
+            if n+x<=5:
+                ex=', '.join('long long u%d_'%(n+i) for i in range(x))
+                add(f'par{x}', s[:t0+sig.start(1)]+(ps+', ' if n else '')+ex+s[k:])
+    seen=set(); r=[]
+    for k,t in out:
+        if t not in seen: seen.add(t); r.append((k,t))
+    return r
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4)) if k in m for x in f(s,va)]
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):

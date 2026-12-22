@@ -2104,6 +2104,10 @@ difference turned out to be:
 
 - **An unnamed namespace works for member functions too** (0x1406809B0): put the solved class method there and the caller learns
   which registers it leaves alone.
+- **One or two unread parameters more** (`T* Construct(T* pThis, long long u1_, long long u2_)`) change which register each local gets,
+  and which home slot a saved register goes to, where the body is right and only rbx/rsi are exchanged: the constructor family
+  0x140F5D0D0, 0x140F5D170, 0x140F5D210, 0x140F5D2B0, 0x140F07F10 (8 bytes to equal), also 0x1410E0E50 and 0x140648B30. Say in a comment
+  that they are inferred. `contrib/automut.py` tries them with MSET=5, with the counted-reference forms (`++*(std::atomic<int>*)p`).
 - **A parameter stored to its home slot at entry and never read** (`mov [rsp+10h],rdx`, and the slot then reused by a local):
   declare it as an 8-byte struct by value and copy it to a local (`T tCopy = tUnused;`). If two locals still have each other's slots, use
   the first parameter through a reference (0x1407C33B0).
