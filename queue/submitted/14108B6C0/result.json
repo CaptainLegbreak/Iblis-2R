@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014108B6C0",
+ "target": "sub_000000014108B6C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Find_14108B6C0, Span_14108B6C0::Span_14108B6C0, Span_14108B6C0::IsValid, Span_14108B6C0::operator[], GetSpan_14108B6C0"
+ ],
+ "functions_verified": [
+  "0x000000014108B6C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "37bd022393a10368e1684db4886934bd2655752db38f4c30748060330165df4f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:18:51",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9ydx",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:27:22Z",
+   "released": "2026-12-22 08:40:32Z",
+   "reason": "Original saves all registers at entry, ours shrink-wraps; logic settled, see NOTES.md",
+   "compiles": 2,
+   "distance": 1006,
+   "last_problem": "sub_000000014108B6C0: ours is 317 bytes, the original is 323",
+   "best": true
+  }
+ ]
+}
