@@ -96,6 +96,15 @@ def reviewed():
     return _REVIEWED[key]
 
 
+def unreviewed(recs):
+    """[(callee, parameter counted from 0)] of the removal records (a result's "ltcg") that rest on an entry outside the
+    reviewed table. strip() tries every proved entry, so a match can rest on one nobody has checked: match.py names it
+    and submit.py refuses it until the verifier has checked every call site and the entry is in the table. (A record's
+    "argument" counts from 1.)"""
+    rev = reviewed()
+    return sorted({(r['callee'], r['argument'] - 1) for r in recs if r['argument'] - 1 not in rev.get(int(r['callee'], 16), ())})
+
+
 def _writes_only(ins, regs):
     """True if `ins` is a plain setup of one of `regs` (its only effect)."""
     if ins.mnemonic not in SETUP or not ins.operands or ins.operands[0].type != x86.X86_OP_REG:

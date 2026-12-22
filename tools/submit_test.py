@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Checks of what submit.py refuses. Run after changing tools/ltcg.py's tables, match.py's dropped-argument pass or
+submit.py's checks.
+
+The unit is 0x1400CDBC0, verified with reviewed entries. Its tables are swapped for temporary ones, nothing in build/
+is touched.
+1. With the reviewed table: EQUAL, nothing reported as not reviewed, and submit.py's check takes it.
+2. Must fail: the same entries moved from the reviewed table to the proved one. Still EQUAL, but the output and the result
+   name each callee with the argument counted from 0, and submit.py's check refuses it with the same names.
+3. submit.py refuses (2) from the removal records alone, as an older match.py wrote them, and takes a result with none.
+4. An equal result for a function that build/functions.json marks as library, anti-tamper or missing code is refused,
+   with the way out; any other state is taken ("stub" there only means a known source file with a placeholder name).
+"""
+import json, os, shutil, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from common import *
+import ltcg, match as M
+
+VA = '1400CDBC0'
+fails = []
+tmp = tempfile.mkdtemp()
+img = Image(settings()['image'])
+cand = os.path.join(tmp, 'candidate.cpp')
+shutil.copyfile(os.path.join(ROOT, 'queue', 'matched', VA, 'candidate.cpp'), cand)
+
+sys.argv = ['submit.py', '0x0']   # submit.py parses its arguments when its definitions load
+src = open(os.path.join(HERE, 'submit.py')).read()
+ns = {'__file__': os.path.join(HERE, 'submit.py')}
+exec(compile(src[:src.index('vas = list(dict.fromkeys')], 'submit.py', 'exec'), ns)
+
+
+def submits(res, state=None):
+    """submit.py's check of a function nobody holds whose last result is `res`: (accepted, reason)."""
+    va = '0x00000001DEADBEE0'
+    wd = os.path.join(WORK, short(va))
+    os.makedirs(wd, exist_ok=True)
+    try:
+        shutil.copyfile(cand, os.path.join(wd, 'candidate.cpp'))
+        json.dump(res, open(os.path.join(wd, 'last_compare.json'), 'w'))
+        last, why = ns['check'](va, {}, {va: dict(state=state)})
+        return bool(last), why or ''
+    finally:
+        shutil.rmtree(wd)
+
+
+res = M.run(VA, cand, img, log=False)
+if res['status'] != 'EQUAL' or not res['ltcg'] or res.get('ltcg_unreviewed') or any('NOT REVIEWED' in n for n in res['compared']):
+    fails.append('1: expected EQUAL on reviewed entries alone, got %s %r %r' % (res['status'], res['problems'], res.get('ltcg_unreviewed')))
+if not submits(res)[0]:
+    fails.append('1: submit.py refused reviewed entries: ' + submits(res)[1])
+used = {(r['callee'], r['argument'] - 1) for r in res['ltcg']}
+
+real, proved = json.load(open(ltcg.TABLE)), json.load(open(ltcg.PROVED))
+for k in {k for k, _ in used}:
+    e = next(x for x in real['callees'] if va_key(x) == k)
+    proved['callees'][e] = real['callees'].pop(e)['dropped']
+saved = ltcg.TABLE, ltcg.PROVED
+ltcg.TABLE, ltcg.PROVED = os.path.join(tmp, 'dropped.json'), os.path.join(tmp, 'proved.json')
+json.dump(real, open(ltcg.TABLE, 'w'))
+json.dump(proved, open(ltcg.PROVED, 'w'))
+try:
+    res2 = M.run(VA, cand, img, log=False)
+    named = {(u['callee'], u['argument0']) for u in res2.get('ltcg_unreviewed', [])}
+    if res2['status'] != 'EQUAL' or named != used:
+        fails.append('2: expected EQUAL naming %r as not reviewed, got %s %r' % (used, res2['status'], named))
+    said = '\n'.join(res2['compared'])
+    ok, why = submits(res2)
+    if ok:
+        fails.append('2: submit.py took a match on unreviewed entries')
+    for k, p in used:
+        if 'NOT REVIEWED: this match drops argument %d (counted from 0) of %s' % (p, k) not in said:
+            fails.append('2: match.py does not name argument %d of %s' % (p, k))
+        if 'argument %d of %s' % (p, k) not in why:
+            fails.append('2: submit.py does not name argument %d of %s: %s' % (p, k, why))
+    old = {k: v for k, v in res2.items() if k != 'ltcg_unreviewed'}
+    if submits(old)[0]:
+        fails.append('3: submit.py took a result without the new field')
+    if not submits(dict(old, ltcg=[]))[0]:
+        fails.append('3: submit.py refused a match with no dropped argument')
+    clean = dict(old, ltcg=[])
+    for state in ('middleware', 'protected', 'missing'):
+        ok, why = submits(clean, state)
+        if ok or 'not a target' not in why or 'release.py' not in why:
+            fails.append('4: a %s function: %r %s' % (state, ok, why))
+    for state in ('unattributed', 'named_unfiled', 'stub', 'reconstructed'):
+        if not submits(clean, state)[0]:
+            fails.append('4: a %s function was refused: %s' % (state, submits(clean, state)[1]))
+finally:
+    ltcg.TABLE, ltcg.PROVED = saved
+    shutil.rmtree(tmp)
+if fails:
+    print('\n'.join('FAIL ' + f for f in fails))
+    sys.exit(1)
+print('ok: reviewed entries submit; unreviewed ones and functions that are not targets are refused')

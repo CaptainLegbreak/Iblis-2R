@@ -604,6 +604,14 @@ def run_build(va, src, img, log, build):
             status = 'INCONSISTENT'
             problems = ['the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):'] + \
                 ['  ' + b for b in bad] + problems
+    ltcg_unreviewed = []
+    if ltcg_removed:
+        import ltcg
+        ltcg_unreviewed = [dict(callee=k, argument0=p, status='not reviewed') for k, p in ltcg.unreviewed(ltcg_removed)]
+        for u in ltcg_unreviewed:
+            c.notes.append('  NOT REVIEWED: this match drops argument %d (counted from 0) of %s, which is not in '
+                           'build/ltcg_dropped_args.json; submit.py refuses it until the verifier has checked the entry'
+                           % (u['argument0'], u['callee']))
     if marker_warnings:
         c.notes.extend('  warning: ' + w for w in marker_warnings)
     if build == 'ltcg' and status == 'EQUAL':
@@ -619,7 +627,7 @@ def run_build(va, src, img, log, build):
     if status == 'EQUAL' and unit_opt_label(src):
         c.notes.append('  compiled for size: /O%s from "// iblis: opt:%s" (label opt=O%s)' % (unit_opt_label(src), unit_opt_label(src), unit_opt_label(src)))
     res = dict(status=status, va=va, target=target, problems=problems, compared=c.notes, functions_verified=verified,
-               restored=restored, ltcg=ltcg_removed if status == 'EQUAL' else [], pgo=pgo_changes if status == 'EQUAL' else [], homeslot=homeslot_changes if status == 'EQUAL' else [],
+               restored=restored, ltcg=ltcg_removed if status == 'EQUAL' else [], ltcg_unreviewed=ltcg_unreviewed, pgo=pgo_changes if status == 'EQUAL' else [], homeslot=homeslot_changes if status == 'EQUAL' else [],
                imports={k: va_key(v) for k, v in sorted(c.import_bindings.items())} if status == 'EQUAL' else {},
                source_sha256=sha256(src), cl=CFG['toolchain']['cl_version_used'], build=build, std=unit_standard(src) or 'c++14', opt=('O' + unit_opt_label(src)) if unit_opt_label(src) else None, time=time.strftime('%Y-%m-%d %H:%M:%S'))
     if log:

@@ -11,14 +11,23 @@ import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 from workqueue import *
+import ltcg
 
 ap = argparse.ArgumentParser()
 ap.add_argument('va', nargs='+')
 a = ap.parse_args()
 
 
-def check(va):
-    """The submission's last EQUAL result, or the reason it cannot be submitted."""
+NOT_GAME_CODE = dict(middleware='library code', protected='anti-tamper code', missing='a page that is all zeros')
+
+
+def check(va, queue=None, funcs=None):
+    """The submission's last EQUAL result, or the reason it cannot be submitted. queue and funcs: queue_state() and
+    functions(), when the caller has them."""
+    marked = (functions() if funcs is None else funcs).get(va, {}).get('state')
+    if marked in NOT_GAME_CODE:
+        return None, ('%s is %s (build/functions.json), not a target: release it (tools/release.py %s --untried "%s"), or say '
+                      'why the mark is wrong' % (va, NOT_GAME_CODE[marked], va, NOT_GAME_CODE[marked]))
     wd = os.path.join(WORK, short(va))
     cand = os.path.join(wd, 'candidate.cpp')
     if not os.path.exists(cand):
@@ -33,7 +42,13 @@ def check(va):
         # arguments nobody has checked (coordinator's decision, 2026-12-22)
         return None, ('%s matched only through the link-time fallback ("build": "ltcg"), which isn\'t accepted; rework '
                       'the source until the plain unit build is equal, or release it' % va)
-    held = queue_state().get(va, (None, {}))
+    # read from the removal records against the table as it is now, so a result from an older match.py is held to it too
+    open_entries = ltcg.unreviewed(last.get('ltcg') or [])
+    if open_entries:
+        return None, ('%s matches only with dropped arguments nobody has reviewed: %s. Report them (callee, argument counted '
+                      'from 0, and this function) for the verifier\'s check; submit once they are in '
+                      'build/ltcg_dropped_args.json' % (va, ', '.join('argument %d of %s' % (p, k) for k, p in open_entries)))
+    held = (queue_state() if queue is None else queue).get(va, (None, {}))
     if held[0] == 'claimed' and held[1].get('contributor') != settings()['name']:
         return None, '%s is claimed by %s (chat %s): only the holder submits it' % (va, held[1].get('contributor'), held[1].get('chat'))
     if held[0] in ('submitted', 'matched'):
@@ -53,8 +68,9 @@ if len(vas) == 1:
 def apply():
     # re-checked on every try: another contributor may have submitted one of these in the meantime
     done = []
+    queue, funcs = queue_state(), functions()
     for va in vas:
-        last, why = check(va)
+        last, why = check(va, queue, funcs)
         if last:
             file_submission(va, result=last)
             done.append((va, last))
