@@ -7,11 +7,15 @@ struct Array_1401048D0
     unsigned long long nCount;                  // 0x08
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
+
+    Array_1401048D0() : pData(nullptr), nCount(0), nCapacity(0), bNotOwned(0) {}
+    ~Array_1401048D0();
+    void Reserve(unsigned long long nRequired);
 };
-void* sub_00000001401048D0(Array_1401048D0* pArray, unsigned long long nRequired);   // 0x00000001401048D0
-void sub_0000000140104860(ByteArray_0000000140104860* pArray, unsigned char* pDest);   // 0x0000000140104860
-void sub_00000001401053A0(Array_1401048D0* pArray, const char& cValue);   // 0x00000001401053A0
-void sub_0000000140104C30(Array_1401048D0* pArray, const char* pFirst, const char* pLast);   // 0x0000000140104C30
+__declspec(noalias) void* sub_00000001401048D0(Array_1401048D0* pArray, unsigned long long nRequired);   // 0x00000001401048D0
+__declspec(noalias) void sub_0000000140104860(ByteArray_0000000140104860* pArray, unsigned char* pDest);   // 0x0000000140104860
+__declspec(noalias) void sub_00000001401053A0(Array_1401048D0* pArray, const char& cValue);   // 0x00000001401053A0
+__declspec(noalias) void sub_0000000140104C30(Array_1401048D0* pArray, const char* pFirst, const char* pLast);   // 0x0000000140104C30
 
 struct Allocator_14088C930;
 struct AllocatorFuncs_14088C930
@@ -36,6 +40,7 @@ struct Entry_140100600
 };
 
 extern Entry_140100600* g_0000000141E12208;   // 0x0000000141E12208
+// iblis: differs this unit's own types for the same values
 extern unsigned long long g_0000000141E12210;   // 0x0000000141E12210
 struct Capacity_140100600
 {
@@ -46,44 +51,41 @@ extern Capacity_140100600 g_0000000141E12218;   // 0x0000000141E12218
 void sub_0000000140105200(unsigned long long nCount, unsigned long long nRequired);   // 0x0000000140105200
 // iblis: differs grows the global packet list (LTCG folded the list itself); the first register only carries the count
 
+inline Array_1401048D0::~Array_1401048D0()
+{
+    if (!bNotOwned)
+    {
+        Allocator_14088C930* pAllocator = sub_0000000140BB4BD0();
+        pAllocator->pFuncs->pfnFree(pAllocator, pData);
+    }
+}
+inline void Array_1401048D0::Reserve(unsigned long long nRequired)
+{
+    char* p = (char*)sub_00000001401048D0(this, nRequired);
+    sub_0000000140104860((ByteArray_0000000140104860*)this, (unsigned char*)p);
+    pData = p;
+    bNotOwned = 0;
+}
+
 // 0x0000000140100600
 void sub_0000000140100600(const char* pPacket)
 {
     unsigned long long nSize = (unsigned char)pPacket[6] + 7ull;
     Array_1401048D0 tBytes;
-    tBytes.pData = nullptr;
-    tBytes.nCount = 0;
-    unsigned long long* pCapacity = (unsigned long long*)((char*)&tBytes + 0x10);
-    *pCapacity = 0;
-    char* pData = (char*)sub_00000001401048D0(&tBytes, nSize);
-    sub_0000000140104860((ByteArray_0000000140104860*)&tBytes, (unsigned char*)pData);
-    unsigned long long nCapacity = *pCapacity & 0x7FFFFFFFFFFFFFFFull;
-    tBytes.pData = pData;
-    *pCapacity = nCapacity;
-    const char* pEnd = pPacket + nSize;
-    if (pPacket != pEnd)
-    {
-        for (const char* p = pPacket; p != pEnd; ++p)
-            sub_00000001401053A0(&tBytes, *p);
-        nCapacity = *pCapacity;
-        pData = tBytes.pData;
-    }
+    tBytes.Reserve(nSize);
+    for (const char* p = pPacket, * pEnd = pPacket + nSize; p != pEnd; ++p)
+        sub_00000001401053A0(&tBytes, *p);
     unsigned long long nCount = g_0000000141E12210;
-    if (nCount == (*(unsigned long long*)&g_0000000141E12218 & 0x7FFFFFFFFFFFFFFFull))
+    if (nCount == g_0000000141E12218.nCapacity)
     {
-        sub_0000000140105200(nCount, (*(unsigned long long*)&g_0000000141E12218 & 0x7FFFFFFFFFFFFFFFull) + 1);
+        sub_0000000140105200(nCount, g_0000000141E12218.nCapacity + 1);
         nCount = g_0000000141E12210;
     }
     Entry_140100600* pEntry = &g_0000000141E12208[nCount];
-    pEntry->tBytes.pData = nullptr;
     pEntry->tBytes.nCount = 0;
     *(unsigned long long*)((char*)&pEntry->tBytes + 0x10) = 0;
     pEntry->nKind = 0;
-    sub_0000000140104C30(&pEntry->tBytes, pData, pData + tBytes.nCount);
+    pEntry->tBytes.pData = nullptr;
+    sub_0000000140104C30(&pEntry->tBytes, tBytes.pData, tBytes.pData + tBytes.nCount);
     ++g_0000000141E12210;
-    if (!(nCapacity & 0x8000000000000000ull))
-    {
-        Allocator_14088C930* pAllocator = sub_0000000140BB4BD0();
-        pAllocator->pFuncs->pfnFree(pAllocator, pData);
-    }
 }

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140100600",
+ "target": "sub_0000000140100600",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1401048D0::Array_1401048D0, Array_1401048D0::~Array_1401048D0, Array_1401048D0::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140100600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1c4a5021c956c499fa6d9527f9a4ce4600edce4d721fc5d6688796f8367aa12c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:53:16",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:06:27Z",
+   "released": "2026-12-22 12:12:33Z",
+   "reason": "Close (best.cpp, 286 vs 285 bytes): temp byte array reserved via 0x1401048D0/0x140104860 with capacity cached in rbp and data in rsi (plain u64 capacity with an explicit 0x7FFF.. mask, reload only when the push loop ran), push loop 0x1401053A0, append a kind-0 entry to the global list (count 0x141E12210, cap 0x141E12218) growing with 0x140105200 (open; its rcx is LTCG-dropped, so I pass the count, which is already there), assign 0x140104C30, free unless the not-owned bit. Left: the original keeps the list count in rcx (ours in rax then mov rcx,rax) and tests the not-owned bit with bt rbp,0x3f/jb where ours gives test rbp,rbp/js (tried >>63&1, mask, signed compare, bitfield local, _bittest64).",
+   "compiles": 9,
+   "distance": 1001,
+   "last_problem": "sub_0000000140100600: ours is 286 bytes, the original is 285",
+   "best": true
+  }
+ ]
+}
