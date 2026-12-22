@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014107B6B0",
+ "target": "Array_14107B6B0::sub_000000014107B6B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Entry_14107B6B0::~Entry_14107B6B0, Entry_14107B6B0::Entry_14107B6B0, ??_GEntry_14107B6B0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014107B6B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8a0e03613b910abd1bd73545b2085b1f1933d381b6262e5622bf9686c5f8ac54",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:13:50",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 22:28:14",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "verifier error: No module named 'fcntl'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

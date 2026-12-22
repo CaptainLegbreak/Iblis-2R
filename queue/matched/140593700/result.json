@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140593700",
+ "target": "sub_0000000140593700",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::PEAI::PEAIV?$allocator::?$vector::size, std::PEAI::PEAIV?$allocator::?$vector::operator[], std::PEAI::PEAIV?$allocator::?$vector::operator[], std::I::IV?$allocator::?$vector::pop_back, std::I::IV?$allocator::?$vector::operator[], std::I::IV?$allocator::?$vector::back, std::I::IV?$allocator::?$vector::_Getal, std::I::V?$allocator::?$_Compressed_pair::_Get_first, UDelegate_140593700::?$vector::_Unchecked_begin, UDelegate_140593700::?$vector::_Unchecked_end, Pool_140593700::Page, Pool_140593700::Offset, Pool_140593700::Contains, Pool_140593700::Erase, Pool_140593700::RemoveIf, _Unfancy, destroy"
+ ],
+ "functions_verified": [
+  "0x0000000140593700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "35175b5491abc97d93ae4bb97c9f4da231e8d52593958f33e8930617d5ed9fa1",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 03:12:17",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

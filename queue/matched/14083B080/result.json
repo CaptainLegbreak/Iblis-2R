@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014083B080",
+ "target": "sub_000000014083B080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, SmallArray_14083B080::SmallArray_14083B080"
+ ],
+ "functions_verified": [
+  "0x000000014083B080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8326be9a7dfaa16e16b7b5bc06ab59ae0c022c1dc5283c0da54a2ba5d67b27ee",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:38:02",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 15:36:00",
+   "released": "2026-12-14 15:41:02",
+   "reason": "loop IV/PGO layout: original merges src/dest IVs (same as 140710B40)",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_000000014083B080: ours is 138 bytes, the original is 136",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

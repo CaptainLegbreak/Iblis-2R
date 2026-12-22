@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F4C850",
+ "target": "Mixer_140F4C850::SetMultiplier",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F4C850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d0a9a5f18d52d34a9790ef144357a47a2c1fb564121a902d7f479b1afcc495f0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:13:51",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 22:28:14",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "verifier error: No module named 'fcntl'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

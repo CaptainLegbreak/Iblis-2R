@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411809A0",
+ "target": "sub_00000001411809A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_1411809A0::UnknownFieldSet_1411809A0, Repeated_1411809A0::Repeated_1411809A0, Message_1411809A0::Message_1411809A0, Message_1411809A0::SharedCtor, Message_1411809A0::operator new"
+ ],
+ "functions_verified": [
+  "0x00000001411809A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "305f723e69c709d3e9f7cb9c99d52b1297307e35f2e938331a360352ab43f289",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:45:24",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 01:50:43",
+   "released": "2026-12-17 01:53:19",
+   "reason": "160 B but vtableLEA metadata8 order and sharedglobal RAX/RCX phase differ. Native LEA beforemetadata store and sharedglobal beforefirst10zero. Explicit localglobal snapshot inert; actual713320 used.",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_00000001411809A0+0x53: g_00000001417CADB0 is marked 0x1417cadb0 but the original uses 0x14993933f"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

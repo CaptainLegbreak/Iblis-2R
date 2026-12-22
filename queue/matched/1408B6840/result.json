@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408B6840",
+ "target": "sub_00000001408B6840",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1402A5050::~String_1402A5050, Record_1408B72A0::~Record_1408B72A0"
+ ],
+ "functions_verified": [
+  "0x00000001408B6840"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3ffda3d587c5a8abbaff308a66f0b0c1fd3ac224b4b815598e8c94d4ce4aea4c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:22:11",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

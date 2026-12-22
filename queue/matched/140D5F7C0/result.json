@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D5F7C0",
+ "target": "sub_0000000140D5F7C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_140D5F7C0::~SharedPtr_140D5F7C0, ??_GSharedPtr_140D5F7C0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140D5F7C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a8c3813e23223822af99c8818ada28ea638878dce1510ce12f2797774790d875",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:39:17",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:09:37",
+   "released": "2026-12-13 00:12:24",
+   "reason": "shared ref release: matches except the weak-count test, where the original keeps lea eax,[rdi-1]; test eax,eax after the second xadd; every intrinsic form folds it to cmp edi,1 (76 vs 78)",
+   "compiles": 7,
+   "distance": 1002,
+   "last_problem": "sub_0000000140D5F7C0: ours is 76 bytes, the original is 78",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

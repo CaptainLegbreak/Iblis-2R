@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140100B20",
+ "target": "sub_0000000140100B20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Unk140100B20Value::Unk140100B20Value"
+ ],
+ "functions_verified": [
+  "0x0000000140100B20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c77a5271b16f06ef2149bc3321c869593d651d594f8ca6c26af2c6965df88b70",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:41:21",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-12 07:06:02",
+   "released": "2026-12-12 07:11:07",
+   "reason": "Passes an 18-byte struct by value: copy to the outgoing temp is movups in the original, movaps here (the temp at rsp+0x20 is known aligned). Tried char/short/qword members, pack(1), __unaligned source, by-value and by-reference params; 1 byte off.",
+   "compiles": 11,
+   "distance": 1,
+   "last_problem": "sub_0000000140100B20: 1 byte(s) differ, first at +0x16: ours 29 44 24 20 e8 00 00 00 / original 11 44 24 20 e8 01 51 fc",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

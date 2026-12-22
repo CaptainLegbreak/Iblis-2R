@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014075B790",
+ "target": "sub_000000014075B790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_14075B790::UnknownFieldSet_14075B790, Message_14075B790::Message_14075B790, Message_14075B790::SharedCtor, Message_14075B790::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014075B790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d63bf578793372c3c088ab15153096cd4e8f73f1bfd7740c43b807fc8a9a9768",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:37:12",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 18:57:14",
+   "released": "2026-12-15 19:00:39",
+   "reason": "push/home-slot choice differs: original pushes rbx and shrink-wraps rdi, ours the reverse; 14 shapes tried",
+   "compiles": 15,
+   "distance": 1001,
+   "last_problem": "sub_000000014075B790: ours is 145 bytes, the original is 146",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400F9220",
+ "target": "sub_00000001400F9220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey"
+ ],
+ "functions_verified": [
+  "0x00000001400F9220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "370e0394da1e974b37d9787b2ac0fb3a8124681e5915db2d3141e3de6ea641f4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:36:27",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-17 02:25:17",
+   "released": "2026-12-17 02:37:29",
+   "reason": "15 bytes off, same size: only the old-bucket-array pointer's registers differ at +0x115..+0x150 (original loads into rax and copies to rsi, also at each loop top; ours loads into rsi and copies to rax, no loop-top copy). Tried direct member reads, one or two locals in every order, copies in the for increment; see NOTES",
+   "compiles": 33,
+   "distance": 15,
+   "last_problem": "sub_00000001400F9220: 15 byte(s) differ, first at +0x115: ours 77 08 48 8b c6 48 85 f6 / original 47 08 48 8b f0 48 85 c0",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

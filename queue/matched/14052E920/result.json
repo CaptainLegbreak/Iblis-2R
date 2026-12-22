@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014052E920",
+ "target": "sub_000000014052E920",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Sparse_1407082A0::SparseRef, Sparse_1407082A0::Contains"
+ ],
+ "functions_verified": [
+  "0x000000014052E920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "25afb06f11a3fe6f12d7fe6ea02b136b2416bc56b0d8a439091f49d09b048f05",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:36:24",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 15:34:09",
+   "released": "2026-12-14 15:37:15",
+   "reason": "slot read twice in the original; ours CSEs it (see NOTES)",
+   "compiles": 4,
+   "distance": 1008,
+   "last_problem": "sub_000000014052E920: ours is 128 bytes, the original is 136",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408CB710",
+ "target": "sub_00000001408CB710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeIndex_1408CB710, Name_1408CB710::Name_1408CB710, Info_1408CB710::Info_1408CB710"
+ ],
+ "functions_verified": [
+  "0x00000001408CB710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x75",
+  "moved the static guard's initialiser inline at +0x8d (53 bytes)",
+  "aligned the jump table at +0x100 to 4 bytes again"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aff1019ef4a09f3fccbdd0659c16f676df8e6e38a520f0966e1c17d97abeee89",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:26:30",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 02:51:21Z",
+   "released": "2026-12-22 02:54:58Z",
+   "reason": "instructions match after the PGO pass; 1 byte short because the pass leaves the jump table unaligned (matcher issue); see NOTES",
+   "compiles": 22,
+   "distance": 1001,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x75; moved the static guard's initialiser inline at +0x8d (53 bytes)): sub_00000001408CB710: ours is 291 bytes, the original is 292",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

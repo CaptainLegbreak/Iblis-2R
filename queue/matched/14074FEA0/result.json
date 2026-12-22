@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014074FEA0",
+ "target": "sub_000000014074FEA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_14074FEA0::UnknownFieldSet_14074FEA0, Message_14074FEA0::Message_14074FEA0, Message_14074FEA0::SharedCtor, Message_14074FEA0::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014074FEA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9ecb7a0c66f13079ba5e15800ccb077e416ef0d747f39848c49beaad31440516",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:37:13",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 19:02:34",
+   "released": "2026-12-14 19:07:29",
+   "reason": "register save placement: original pushes rbx and saves rdi late; ours the other way round",
+   "compiles": 12,
+   "distance": 1001,
+   "last_problem": "sub_000000014074FEA0: ours is 149 bytes, the original is 150",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

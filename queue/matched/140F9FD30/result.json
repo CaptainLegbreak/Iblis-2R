@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F9FD30",
+ "target": "Object_140F9FD30::Object_140F9FD30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsTrackerActive, Registered_140F9FD30::Registered_140F9FD30"
+ ],
+ "functions_verified": [
+  "0x0000000140F9FD30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x57",
+   "callee": "0x00000001407EEF60",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "33b58de9bab94dcf40229996c65a15b4af9cf0a4dfe0d435ca31ab3694b330a3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:09:33",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 19:21:52",
+   "released": "2026-12-16 19:24:57",
+   "reason": "155B relocation mismatch: unused7EEF60 firstarg XOR ECX remains even copiedstaticcallee142B EQUAL; fields8/C also combineqword;2probes",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_0000000140F9FD30+0x5a: sub_00000001407EEF60 is marked 0x1407eef60 but the original uses 0xcc42fd12"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140097640",
+ "target": "Expand",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, rapidjson::CrtAllocator::Realloc, rapidjson::VCrtAllocator::?$Stack::Resize, rapidjson::VCrtAllocator::?$Stack::GetSize, rapidjson::VCrtAllocator::?$Stack::GetCapacity"
+ ],
+ "functions_verified": [
+  "0x0000000140097640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "759e4233974d662b1cb3aca03977d7fe9fd338e5849fc8b081cfde21126194cc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:52:10",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s4k7",
+   "contributor": "claude",
+   "claimed": "2026-12-16 11:31:15",
+   "released": "2026-12-16 11:42:24",
+   "reason": "14 bytes, one register choice from +0x0F: original loads pBegin into rax and keeps this in rcx for the null test and grow branch; ours moves this to rbx first and loads pBegin into rcx. Size equal. Tried local, accessors, helper, member fn, integer pointers, C++17, operand order. See NOTES.md",
+   "compiles": 13,
+   "distance": 14,
+   "last_problem": "sub_0000000140097640: 14 byte(s) differ, first at +0x11: ours d9 48 8b fa 48 8b 49 10 / original 41 10 48 8b fa 48 8b d9",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

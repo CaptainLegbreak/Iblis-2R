@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411FBBA0",
+ "target": "sub_00000001411FBBA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::io::?A0x65a3db50::ReadVarint32FromArray, Message_1411FBBA0::mutable_field1, Message_1411FBBA0::mutable_field2, Message_1411FBBA0::set_has_field3, Message_1411FBBA0::mutable_field3, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001411FBBA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c6cbc536f406e42fee1fdc16b7428b59a2ca00662f2b2c521ded18425302a69f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:14:15",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:50:04Z",
+   "released": "2026-12-22 02:50:18Z",
+   "reason": "generator draft only: Z:\\home\\claude\\iblis-2r\\work\\1411FBBA0\\candidate.cpp(277): error C2664: 'bool sub_000000014118DE90(CodedInput_14122C5C0 *,Helper_0000000140C60AA0 *)': cannot convert argument 2 fro",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1411FBBA0\\candidate.cpp(277): error C2664: 'bool sub_000000014118DE90(CodedInput_14122C5C0 *,Helper_0000000140C60AA0 *)': cannot convert argument 2 from 'Helper_0000000140C35770 *' to 'Helper_0000000140C60AA0 *'"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

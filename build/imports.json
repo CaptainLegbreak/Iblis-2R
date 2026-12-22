@@ -124,6 +124,7 @@
   "0x00000001415DCAE0": "FormatMessageA",
   "0x00000001415DCAF0": "ReleaseSemaphore",
   "0x00000001415DCAF8": "FlushFileBuffers",
+  "0x00000001415DCB00": "GetFileTime",
   "0x00000001415DCB08": "SetFilePointerEx",
   "0x00000001415DCB10": "CreateFileW",
   "0x00000001415DCB18": "WriteFile",
