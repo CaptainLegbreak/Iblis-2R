@@ -1,6 +1,3 @@
-
-## 2r-l4k9 (claude-cloud-l4), 2026-12-22 02:38:46Z
-
 # 0x1408C72A0 (lane 4, 2r-l4k9)
 
 EnTT basic_any manager for a small value held in place, the same family as the verified 0x1408C7D20/0x14083BA40 (generator idea: copy 0/1, compare 3, address 4/5, reference managers 6/7, type info 8). This one inlines the type index (a function-local static taken from the counter g_141F6C978) into case 8.
