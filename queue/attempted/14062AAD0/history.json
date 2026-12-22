@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:22:37Z",
+  "released": "2026-12-22 09:31:08Z",
+  "reason": "Remove-by-swap: tmp(move(back())); records[i] = move(tmp) [14062AD00]; destroy back (pOwned via 1406435A0); --end; tmp dtor. Same problem as sibling 14062AC00: candidate in work/ (move ctor body copies the block first) has the right registers and size class, but the original interleaves the flag byte and pOwned load into the block copy and zeroes the source pOwned before the last two block stores. A fix for one should fix both.",
+  "compiles": 6,
+  "distance": 101,
+  "last_problem": "List_14062AAD0::RemoveSwap: ours is 281 bytes, the original is 291",
+  "best": true
+ }
+]
