@@ -16,12 +16,14 @@ struct String_1402A5050
     unsigned long long bNotOwned : 1;
     char aBuffer[0x9B];                       // 0x18
 
-    String_1402A5050(String_1402A5050&& other);   // 0x00000001402A5050
+  // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+  __declspec(noalias)   String_1402A5050(String_1402A5050&& other);   // 0x00000001402A5050
     ~String_1402A5050()
     {
         if (!bNotOwned)
         {
-            char* p = pData;
+            // non-original: volatile read, keeps the load before the allocator call where the original has it
+            char* p = *(char* volatile*)&pData;
             sub_0000000140BB4BD0()->Free(p);
         }
     }
@@ -34,7 +36,8 @@ struct String_140088E90
     unsigned long long nCapacity:63;
     unsigned long long bLocal:1;
     char aBuffer[16];
-    void MoveFrom(String_140088E90& tOther); // 0x0000000140088E90
+    // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+    __declspec(noalias) void MoveFrom(String_140088E90& tOther); // 0x0000000140088E90
 };
 
 // An entry: its name, a value and a flag.

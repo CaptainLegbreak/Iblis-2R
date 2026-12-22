@@ -8,7 +8,8 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Head_1405A24B0
 {
@@ -23,12 +24,14 @@ struct Inner_1405A24B0
     long long nCapacity;                        // 0x10
     char aBuffer[0x80];                         // 0x18
 
-    Inner_1405A24B0(Inner_1405A24B0&& tOther);   // 0x00000001404D4A20
+  // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+  __declspec(noalias) Inner_1405A24B0(Inner_1405A24B0&& tOther);   // 0x00000001404D4A20
     ~Inner_1405A24B0()
     {
         if (nCapacity >= 0)
         {
-            void* pMemory = pData;
+            // non-original: volatile read, keeps the load before the allocator call where the original has it
+            void* pMemory = *(void* volatile*)&pData;
             sub_0000000140BB4BD0()->Free(pMemory);
         }
     }
@@ -53,7 +56,8 @@ struct Object_1405A2420
 
     Object_1405A2420(Object_1405A2420&& o) = default;
 };
-Object_1405A2420* sub_00000001405A2420(Object_1405A2420* pThis, Object_1405A2420* pOther);   // 0x00000001405A2420
+// non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+__declspec(noalias) Object_1405A2420* sub_00000001405A2420(Object_1405A2420* pThis, Object_1405A2420* pOther);   // 0x00000001405A2420
 
 struct String_140088E90
 {
@@ -62,7 +66,8 @@ struct String_140088E90
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bLocal : 1;
 
-    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+    // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
+    __declspec(noalias) void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
 };
 
 // The record's move assignment, as 0x1405A2420 does it.
