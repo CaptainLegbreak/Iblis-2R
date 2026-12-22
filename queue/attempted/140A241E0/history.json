@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:12:53Z",
+  "released": "2026-12-22 09:26:56Z",
+  "reason": "About 18 instructions left, whole structure right (guard lambda, locked CreateCommandList inlined with a placement-new'd result). The original reads the 8-byte result after the lock is released and keeps it in rax with 16 bytes less frame; ours copies it to rbx before the release. Also r15 = &pList from the first zero store, and the context in r10. About 45 forms of the result hand-over tried.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "Device_0000000140A31210::CreateCopyCmdList: ours is 540 bytes, the original is 539",
+  "best": true
+ }
+]
