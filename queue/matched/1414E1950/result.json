@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414E1950",
+ "target": "sub_00000001414E1950",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, Shared::operator->, Shared::~Shared, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001414E1950"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5e852473a6d2aebab02428a49fb27d50c9faaa6997bee06e66e2a65a2c5fe420",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:26:48",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:06:12",
+   "released": "2026-12-17 09:13:40",
+   "reason": "165/native167 actual time+strong temporary ABI; known weak LEA/CMP phase plus result/minus1 RSI/RDI role swap; chrono type view inert and removed, no old-family repeat",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001414E1950: ours is 165 bytes, the original is 167",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 09:57:45"
+}

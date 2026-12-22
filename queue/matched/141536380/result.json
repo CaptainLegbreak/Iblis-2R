@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141536380",
+ "target": "sub_0000000141536380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x0000000141536380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3663d2ec246caa8f4a76afd19b8a18dfb74eb495c93b82131b3aa43dac5a1a49",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:32:16",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:31:30",
+   "released": "2026-12-13 00:34:26",
+   "reason": "scheduling: this copy and allocator install order differ from the standard template",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141536380+0x9: g_00000001418220B0 is marked 0x1418220b0 but the original uses 0x16158f0d5"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 09:57:45"
+}

@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415B9BB0",
+ "target": "sub_00000001415B9BB0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001415B9BB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1e",
+   "callee": "0x00000001407C1C10",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2497e8bd367c0c0f7e9e5fbe09c1ed06274b26b8ac6eef249bb28b0d6048f6d0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:54:04",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:05:54",
+   "released": "2026-12-12 22:10:49",
+   "reason": "LTCG dead argument: original calls 0x1407C1C10 without setting rcx (its first parameter is unused); ours sets xor ecx,ecx, an empty tag arg adds a stack copy",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001415B9BB0: ours is 53 bytes, the original is 51",
+   "best": true
+  },
+  {
+   "chat": "2r-t01a",
+   "contributor": "claude",
+   "claimed": "2026-12-16 13:05:56",
+   "released": "2026-12-16 13:25:18",
+   "reason": "LTCG dropped arg 0 (rcx) of 0x1407C1C10 (Deleter_1407C1C10::operator() const) at all 3 sites (0x14005EA98, 0x1407C1298, 0x1415B9BCE; set_counts [0,3]); needs manual entry in build/ltcg_dropped_args.json. Tested in-unit static noinline callee (keeps xor ecx,ecx); clean Deleter_1407C1C10 candidate matches all bytes outside lea rcx,[rsp+0x30]",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001415B9BB0: ours is 56 bytes, the original is 51"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 09:57:45"
+}

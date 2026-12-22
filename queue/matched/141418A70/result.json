@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141418A70",
+ "target": "sub_0000000141418A70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_141418A70::String_141418A70, String_141418A70::String_141418A70, String_141418A70::~String_141418A70, String_141418A70::Compare, MessageLite_141418A70::MessageLite_141418A70, MessageLite_141418A70::~MessageLite_141418A70, RepeatedField_141418A70::RepeatedField_141418A70, RepeatedField_141418A70::~RepeatedField_141418A70, Message_141418A70::Message_141418A70, Message_141418A70::SharedCtor, NameOf_141418A70, NameDirect_141418A70, Compare_141418A70, IsSameType_141418A70, Status_141418A70::Status_141418A70, Callback_141418A70::Get, Callback_141418A70::IsEmpty, Callback_141418A70::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000141418A70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3add91dbfee5934f3dc674d1e0eeb249de277e0f6b7e15e2ad3810f51a2481cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:51:12",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 09:57:45"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414EDA70",
+ "target": "Object_00000001414EDA70::sub_00000001414EDA70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_00000001414EDA70::IncrefNz, SharedRef_00000001414EDA70::LockFrom"
+ ],
+ "functions_verified": [
+  "0x00000001414EDA70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a6d6da0d79712be4a929c59ca30d083927411c863103ec4744057f748c9eaf4d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:21:17",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7qx",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:16:31",
+   "released": "2026-12-14 05:13:51",
+   "reason": "one register differs at +0x2e: original reloads pSource (+0x18) into rcx, ours into rax, before the weak-lock copy of +0x1F8/+0x200; tried local, load order, inline free and member lock helpers",
+   "compiles": 5,
+   "distance": 3,
+   "last_problem": "sub_00000001414EDA70: 3 byte(s) differ, first at +0x2e: ours 47 18 48 8b 90 00 02 00 / original 4f 18 48 8b 91 00 02 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 09:57:45"
+}
