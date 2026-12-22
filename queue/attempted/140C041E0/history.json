@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:03:52Z",
+  "released": "2026-12-22 07:08:41Z",
+  "reason": "191/194, logic exact (cache at manager+0x554408 rebuilt when the 0x30-byte query differs or is older than its max age; FILETIME to ns as in 0x140C02EE0). The image computes (t - 0x19DB1DED53E8000) as add then imul 100 and holds now in rbx; ours folds to imul + add of the premultiplied constant and allocates rsi/rdi/rbx differently, written inline or through a Now() helper.",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_0000000140C041E0: ours is 191 bytes, the original is 194",
+  "best": true
+ }
+]
