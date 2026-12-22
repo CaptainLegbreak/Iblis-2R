@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:07:17Z",
+  "released": "2026-12-22 19:18:43Z",
+  "reason": "Near miss (352 vs 353), candidate in work/140B38100. TACT encoding header size: when this+0x80 (header spec) is set, sub_140B4BBB0(this+0x68, spec, spec+strlen, &entries, &count) (strlen intrinsic); on success sum entry.nSize (+4) over 0x18-byte entries with nCount (+0) > 0, free the table with sub_140B2F0D0()->Free; a total over 0xFFFFFF fails with 3; any failure logs ('tact', 4, '<>', 0, 'Failed to extract encoding header size for key: %s', hex of this+0x6C via sub_140BC60B0(buf, 0x21, key, 0x10)) and returns the error. Otherwise size = total*24 + 12, or min(this+0x7C, 0x1000) without a spec; both go through one shared sub_140B38270(this, size); return 0 (that shared tail and the entries pointer copied into a local are needed). Left: the count loop (original: test ecx then sub rcx,1; ours either add ecx,-1 or test rcx or an extra mov) and the log call building the buffer pointer in r8 instead of rax. Tried unsigned/64-bit/int counters, an explicit guard, and a pointer/local for the key.",
+  "compiles": 16,
+  "distance": 3,
+  "last_problem": "sub_0000000140B38100: ours is 352 bytes, the original is 353",
+  "best": true
+ }
+]
