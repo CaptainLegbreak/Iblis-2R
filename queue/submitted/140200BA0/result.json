@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140200BA0",
+ "target": "sub_0000000140200BA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): $03::?$Raw_L::Get, LevelId, Get_L, IsTownLevel, Town"
+ ],
+ "functions_verified": [
+  "0x0000000140200BA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c4e8b78d128c5fc21c1a1a946322c3296df566592bde3b989e61cddc06ef15c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:25:24",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 16:04:32",
+   "released": "2026-12-19 16:07:37",
+   "reason": "Full primary+actual Dungeon/Drlg helper layers222/native221; only first room levelpointer R8 vs RCX operands (1B). Two source probes identical; no register grammar/extra uses/checker changes.",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_0000000140200BA0: ours is 222 bytes, the original is 221",
+   "best": true
+  }
+ ]
+}
