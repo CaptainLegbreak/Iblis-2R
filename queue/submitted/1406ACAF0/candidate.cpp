@@ -7,7 +7,9 @@ struct EnumType_000000014014D5A0
     EnumType_000000014014D5A0* pBase;       // 0x10
 };
 EnumType_000000014014D5A0* sub_0000000140675C90();   // 0x0000000140675C90
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890;
+struct Param2_140069E00 { unsigned long long value; };
+String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
 
 // The text box the text goes into.
 struct Panel_1406770C0
@@ -68,6 +70,6 @@ void Screen_1406ACAF0::sub_00000001406ACAF0(D2Object140D33A80Strc* pRoot, const 
     if (!IsA_1406ACAF0(pBox, pWanted))
         return;
     const TextEntry_1406ACAF0& tEntry = pTable->pEntries[nIndex];
-    sub_0000000140069E00(pBox->aText, tEntry.pText, tEntry.nLength);
+    sub_0000000140069E00((String_140035890*)pBox->aText, tEntry.pText, Param2_140069E00{ tEntry.nLength });
     pBox->sub_00000001406770C0();
 }
