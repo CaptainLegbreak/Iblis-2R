@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:34:48Z",
+  "released": "2026-12-22 06:39:37Z",
+  "reason": "5 bytes from EQUAL: only the register for the entry pointer differs (original imul rcx/add rcx/[rcx+..], ours rax). candidate.cpp has the key message (vtable 0x1417CBF80, has-bits+cached size zeroed as one qword via a union so the later has-bits=7 store stays separate, char[4] tag 'ISO' which brings the /GS cookie, limit 100 set before the tag), and the setter on the result (flags|=1, value). Tried reference/const access, member getters, early returns, result variable, unsigned index, c++17.",
+  "compiles": 19,
+  "distance": 5,
+  "last_problem": "sub_0000000140C46460: 5 byte(s) differ, first at +0x9a: ours 44 24 30 98 00 00 00 48 / original 4c 24 30 98 00 00 00 48",
+  "best": true
+ }
+]
