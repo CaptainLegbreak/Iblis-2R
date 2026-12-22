@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 12:24:20Z",
   "reason": "PopcornFX text loader (its allocation hooks and message), probably library code"
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "time": "2026-12-22 13:36:50Z",
+  "reason": "in the PopcornFX range (0x1407E2E00-0x140820000 / 0x140ED0000-0x1410F0000): probably library code, waits for the verifier's marking"
  }
 ]
