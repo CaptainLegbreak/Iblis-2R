@@ -1,0 +1,117 @@
+typedef unsigned int FT_UInt;
+typedef unsigned long FT_ULong;
+typedef long FT_Long;
+typedef long FT_Fixed;
+typedef int FT_Error;
+
+struct FT_FaceRec;
+void FT_Select_Metrics(FT_FaceRec* face, FT_ULong strike_index);   // 0x00000001409D7DC0
+long sub_00000001409D57E0(long a, long b, long c);   // 0x00000001409D57E0 (FT_MulDiv)
+
+// FreeType PSH_Globals_FuncsRec, up to set_scale
+struct PSH_Globals_FuncsRec_SS_FT
+{
+    void* create;                                                                        // 0x00
+    FT_Error (*set_scale)(void* globals, FT_Fixed x_scale, FT_Fixed y_scale, FT_Fixed x_delta, FT_Fixed y_delta);   // 0x08
+};
+typedef PSH_Globals_FuncsRec_SS_FT* PSH_Globals_Funcs;
+// FreeType CFF_SubFontRec, up to font_dict.units_per_em
+struct CFF_SubFontRec_SS_FT
+{
+    char unk0x00[0x44];
+    FT_ULong units_per_em;                  // 0x44 (font_dict.units_per_em)
+};
+typedef CFF_SubFontRec_SS_FT* CFF_SubFont;
+// FreeType CFF_InternalRec
+struct CFF_InternalRec_FT
+{
+    void* topfont;                          // 0x000
+    void* subfonts[256];                    // 0x008
+};
+typedef CFF_InternalRec_FT* CFF_Internal;
+// FreeType CFF_FontRec, only what this function uses
+struct CFF_FontRec_SS_FT
+{
+    char unk0x000[0x5E0];
+    char top_font[0x44];                    // 0x5E0 (a CFF_SubFontRec)
+    FT_ULong top_units_per_em;              // 0x624 (top_font.font_dict.units_per_em)
+    char unk0x628[0x8B0 - 0x628];
+    FT_UInt num_subfonts;                   // 0x8B0
+    CFF_SubFont subfonts[256];              // 0x8B8
+};
+typedef CFF_FontRec_SS_FT* CFF_Font;
+// FreeType CFF_FaceRec, only what this function uses
+struct CFF_FaceRec_SS_FT
+{
+    char unk0x000[0x3A8];
+    CFF_Font extra_data;                    // 0x3A8 (extra.data)
+};
+// FreeType FT_Size_InternalRec, up to module_data
+struct FT_Size_InternalRec_SI_FT
+{
+    void* module_data;                      // 0x00
+};
+// FreeType CFF_SizeRec (an FT_SizeRec), only what this function uses
+struct CFF_SizeRec_FT
+{
+    CFF_FaceRec_SS_FT* face;                // 0x00
+    char unk0x08[0x1C - 0x8];
+    FT_Fixed x_scale;                       // 0x1C (metrics.x_scale)
+    FT_Fixed y_scale;                       // 0x20 (metrics.y_scale)
+    char unk0x24[0x38 - 0x24];
+    FT_Size_InternalRec_SI_FT* internal;    // 0x38
+    FT_ULong strike_index;                  // 0x40
+};
+typedef CFF_SizeRec_FT* CFF_Size;
+typedef CFF_SizeRec_FT* FT_Size;
+
+PSH_Globals_Funcs sub_00000001409E2C30(CFF_Size size);   // 0x00000001409E2C30
+// iblis: differs FreeType cff_size_get_globals_funcs, called with the CFF size record
+
+// FreeType cff_size_select (cffobjs.c)
+// 0x00000001409E3060
+FT_Error sub_00000001409E3060(FT_Size size, FT_ULong strike_index)
+{
+    CFF_Size cffsize = (CFF_Size)size;
+    PSH_Globals_Funcs funcs;
+
+    cffsize->strike_index = strike_index;
+
+    FT_Select_Metrics((FT_FaceRec*)size->face, strike_index);
+
+    funcs = sub_00000001409E2C30(cffsize);
+
+    if (funcs)
+    {
+        CFF_FaceRec_SS_FT* face = size->face;
+        CFF_Font font = face->extra_data;
+        CFF_Internal internal = (CFF_Internal)size->internal->module_data;
+
+        FT_Long top_upm = (FT_Long)font->top_units_per_em;
+        FT_UInt i;
+
+        funcs->set_scale(internal->topfont, size->x_scale, size->y_scale, 0, 0);
+
+        for (i = font->num_subfonts; i > 0; i--)
+        {
+            CFF_SubFont sub = font->subfonts[i - 1];
+            FT_Long sub_upm = (FT_Long)sub->units_per_em;
+            FT_Fixed x_scale, y_scale;
+
+            if (top_upm != sub_upm)
+            {
+                x_scale = sub_00000001409D57E0(size->x_scale, top_upm, sub_upm);
+                y_scale = sub_00000001409D57E0(size->y_scale, top_upm, sub_upm);
+            }
+            else
+            {
+                x_scale = size->x_scale;
+                y_scale = size->y_scale;
+            }
+
+            funcs->set_scale(internal->subfonts[i - 1], x_scale, y_scale, 0, 0);
+        }
+    }
+
+    return 0;
+}
