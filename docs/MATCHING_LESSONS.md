@@ -2992,3 +2992,31 @@ Found on the way, for build/ltcg_dropped_args.json (each function named is compl
 - **`Later(a, b)` of two wrapping numbers with `cmp; mov; cmovns`**: a small class, passed and returned by const reference, with the zero test outside.
 - **An array's `Resize` with three copies of `size = n`** (0x1400E4020): `if (n >= size) Reserve(n); for (i = size; i < n; ++i) {} size = n;` (the empty loop
   constructs the new characters).
+
+## Streams, settings, atomic loads and argument order (2026-12-22, chat 2r-cl12)
+
+- **An atomic load is a plain load between two `_ReadWriteBarrier()`s** (0x1413425F0): `_ReadWriteBarrier(); T t = *p; _ReadWriteBarrier();`. It
+  gives the same `mov rcx,[g]; test rcx,rcx` as `volatile`, `std::atomic` or `__iso_volatile_load64`, but those three stop two locals from sharing
+  a stack slot when the load stands between a local's constructor and its destructor. Sign: the frame is 0x28, 0x100 or another whole object too
+  large and everything else is equal. It is the read of 0x141EBD620 before `GetCurrentThreadId()`, the sink's level at +0x179 and the like.
+- **`lea rdx, "text"` before `mov r8d, N` right after a call**: the compiler knew which registers the called function leaves alone (0x140326780, the
+  text stream's constructor, does not touch r8). Put that function in the file in an unnamed namespace as `__declspec(noinline)` with its marker.
+- **The text streams.** 0x140326780 is the constructor of the read-write string stream, and its verified file has the classes: IosBase (vtable
+  0x1417320E0) as a virtual base, InStream (0x141732030), OutStream (0x141732110), InOutStream (0x1417320B8), StringInOutStream (0x1417320E8)
+  over a StringBuffer (0x141732118). 0x1414397E0 and 0x14143F280 show a use: a wrapper `struct TextStream { StringInOutStream tStream; TextStream(); }`
+  drops the hidden "most derived" argument and keeps the last vtable stores of the inlined destructors. The write-only one (vtable 0x141792910,
+  constructor inlined) is in 0x141343C90. `~IosBase() {}` is needed when the last store, of 0x1417320E0, is there (0x14143E820). About 40 open functions
+  call 0x140326780 or 0x1403265B0.
+- **An empty string's constructor** comes in a few forms that differ only in the order of the stores; the right one depends on what stands around it.
+  Try `: pData(aBuffer), nSize(0), nCapacity(C) { pData[0] = 0; }` (through the pointer, not `aBuffer[0]`), then `: pData(aBuffer), nCapacity(C) { nSize = 0; pData[0] = 0; }`
+  (stops size and capacity from becoming one 16-byte constant), then the capacity last.
+- **Settings** (0x14131BF80 and the calls after it): `ConfigVar(name, default, description, flags)` with the arguments in that order, the default by
+  value for text (its destructor then runs first) and by `const&` for numbers, and the registry call `Register(name, description, default, flags, this)`
+  in the constructor's body. 0x14138C690 (text), 0x141352AB0 (bool), 0x14135E760 (double), 0x14138D070 (a name joined from parts, a time) and
+  0x1413A0190 are examples.
+- **`mov r9, rbx` with rbx zero, not `xor r9d, r9d`**: the zero is a one-member struct passed by value (a time), not a number.
+- **The last element of a deque**: `[(n >> 3) & (nBlocks - 1)][n & 7]` with the mask computed first is an iterator object (`{queue, position}`) and its
+  `operator*`, not an index function (0x141343C90).
+- **A default text with its length as `cmp byte [text],0; ...`** (`neg al; sbb r8,r8; and r8d,N`): the text is a constant in another file:
+  `extern const char g_...[N + 1];` and `szText[0] ? N : 0`.
+- **An argument that the callee ignores**: where the setup must cost nothing, pass a value that the register already holds (0x14143E820).
