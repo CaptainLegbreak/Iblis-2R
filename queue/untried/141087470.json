@@ -28,5 +28,11 @@
   "contributor": "claude",
   "time": "2026-12-22 19:30:58Z",
   "reason": "needs an unrecorded LTCG dropped arg (arg 8 of 0x14108AFE0 is never set up by the original); not in build/ltcg_dropped_args.json"
+ },
+ {
+  "chat": "2r-cko0",
+  "contributor": "claude",
+  "time": "2026-12-22 19:35:50Z",
+  "reason": "claimed by mistake"
  }
 ]
