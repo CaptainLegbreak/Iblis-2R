@@ -2185,3 +2185,17 @@ judging it again (0.4 s each; the unit build only) matched over eighty functions
 - **Message constructors** (`g_0000000141DEAF58` with zeros around it): file-local empty string, has-bits memset after `nCachedSize`, members typed by
   the bools rule above: 0x14127D3E0, 0x1411A45F0, 0x1412A5850 and eleven more, all released before over store order.
 - **Clear functions** that never reload the empty string: file-local too (0x141286A90, 0x141407B40).
+
+## One-member structs around pointers, pushed further (2r-m2zg, 2026-12-22)
+
+- **Two pointers have each other's callee-saved registers, or a scratch register is ecx where the original has eax**: hold the pointers in a
+  one-member struct (`template<class T> struct Pointer { T* p; };`, assigned after the declaration), and try every combination, not one at a time.
+  The nine registry releases (0x14091E930 and its twins) needed it on two or three pointers together, and no single one changed anything:
+  the registry pointer with the text pointer freed in the key's destructor (0x14091E930), and the next link with both freed text pointers (0x140642DF0).
+  Automut at depth 2 finds the pairs.
+- **`add eax,-4` before a jump table** where ours has `sub eax,4`: read an `unsigned int` field and return it as `int` through the inline
+  getter, `return (int)p->nQuality` (0x140272AF0).
+- **A result of eight bytes kept in the frame although a home slot is free**: it is part of something wider, such as a union with a 12-byte array (0x14045D090).
+- **A byte clamped into a 64-bit index with two byte compares**: cast inside the macro's value, not around it: `D2_Max(b, 0) < 2 ? D2_Max((size_t)b, 0) : 2`.
+- **A stack cookie that a class with a character buffer should cause but does not**: the buffer sits in a union member. Give the outer object raw storage,
+  `alignas(8) char aValue[N]`, and construct into it (0x140C50C50).
