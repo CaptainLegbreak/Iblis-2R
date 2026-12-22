@@ -21,16 +21,17 @@ struct Reader_140B233E0
 void sub_0000000140BC7C80(Reader_140B233E0* pReader);   // 0x0000000140BC7C80
 // iblis: differs this unit's own view of the types; same registers and sizes
 extern const char g_0000000141776A20[];   // 0x0000000141776A20
-struct Object_140B22330
+struct Object_140B233E0
 {
     const void* pVtbl;                      // 0x00
     char unk0x08[0x80];
     Reader_140B233E0 tReader;             // 0x88
 };
-void sub_0000000140B23EB0(Object_140B22330* pObject) noexcept;   // 0x0000000140B23EB0
+void sub_0000000140B23EB0(Object_140B233E0* pObject) noexcept;   // 0x0000000140B23EB0
+// iblis: differs this unit's own view of the object
 
 // 0x0000000140B233E0
-void sub_0000000140B233E0(Object_140B22330* pObject) noexcept
+void sub_0000000140B233E0(Object_140B233E0* pObject) noexcept
 {
     pObject->pVtbl = g_0000000141776A20;
     Reader_140B233E0* pReader = &pObject->tReader;
