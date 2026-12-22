@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:03:52Z",
+  "released": "2026-12-22 08:11:10Z",
+  "reason": "SEH filter for a mapped CASC container: IN_PAGE_ERROR (0xC0000006) at an address inside [base, base+size) -> 1 while attempts < 3, else log 'Exhausted...' and count '...in_page_error.retries_failed'; any other code -> log 'Unable to handle exception. Code: %u', count sprintf('%s.%u', '...unhandled', code); return 0. Everything matches except the metrics call 140B69270: the original never sets its 2nd and 4th arguments (all 9 call sites set only rcx/r8, and its body writes edx/r9 before reading). With a manual ltcg_dropped_args entry [1,3] (tried locally, not committed) the strip works but leaves 'movss [rsp+0x20]' before 'mov rcx,rdi' (original has rcx first), so still 9 bytes off. Defining the callee noinline in the unit gives the exact code under /GL+/LTCG (lc), which the judge does not accept.",
+  "compiles": 15,
+  "distance": 1005,
+  "last_problem": "sub_0000000140B73EB0: ours is 272 bytes, the original is 266",
+  "best": true
+ }
+]
