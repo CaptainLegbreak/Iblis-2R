@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 06:08:07Z",
+  "released": "2026-12-22 06:14:43Z",
+  "reason": "flag-byte test shape and end operand order; see NOTES.md",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x2e; gave the index register to the guard read at +0x34; moved the static guard's initialiser inline at +0x48 (61 bytes)): sub_0000000140655E30: ours is 235 bytes, the original is 240",
+  "best": true
+ }
+]
