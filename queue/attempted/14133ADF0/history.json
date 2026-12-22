@@ -9,5 +9,16 @@
   "distance": 2,
   "last_problem": "sub_000000014133ADF0: 2 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 50 48 8b / original 18 57 48 83 ec 50 48 8b",
   "best": true
+ },
+ {
+  "chat": "2r-5fe7",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:14:30Z",
+  "released": "2026-12-22 19:14:45Z",
+  "reason": "Bytes equal once tools/homeslot.py stops taking a load of a frame local into a paired register for a restore (docs/notes/claude.md, 2026-12-22, chat 2r-5fe7); then only the prototypes of 0x140069E00 and 0x141339030 need the tree's names.",
+  "compiles": 12,
+  "distance": 0,
+  "last_problem": "sub_000000014133ADF0: 2 byte(s) differ, first at +0x4: ours 10 57 48 83 ec 50 48 8b / original 18 57 48 83 ec 50 48 8b",
+  "best": true
  }
 ]
