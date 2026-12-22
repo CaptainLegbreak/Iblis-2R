@@ -1769,6 +1769,15 @@
    "sites": 3,
    "manual": true,
    "evidence": "verifier check 2026-12-22: none of the 3 call sites sets rcx (it still holds what the call before left), no tail calls or address-taken uses; the callee never reads rcx; no verified definition yet; user's standing yes"
+  },
+  "0x0000000140BBA110": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 5 call sites sets rcx for the call (it holds a leftover or the temporary that was moved to rdx), no tail calls or address-taken uses; the callee never reads rcx before writing it; no verified definition yet; user's standing yes"
   }
  }
 }
