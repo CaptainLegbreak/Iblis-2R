@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:16:36Z",
+  "released": "2026-12-22 08:31:30Z",
+  "reason": "IsLoopback on the 0x14081C560 address variant: kind 1 -> ntohl(addr) == 0x7F000001 (the unnamed import at slot 0x1415DD118 is ntohl), kind 2 -> copy, 0x14081C620 (map to IPv4), recurse, free; kinds 0 and 3 false. Found: Value_14081C560's words[2] array makes the copy a /GS buffer, which the image has not, so the local must be spelled without an array (non-original). Left (174/194): the switch value in r8d (ours edx), zero tag stored from rax, and the shared 'return false' block placed last in the image.",
+  "compiles": 6,
+  "distance": 1020,
+  "last_problem": "sub_000000014081C6F0: ours is 174 bytes, the original is 194",
+  "best": true
+ }
+]
