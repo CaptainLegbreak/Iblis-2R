@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EF09F0",
+ "target": "sub_0000000140EF09F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TextBlock_1407E5650::GetLength, TextBlock_1407E5650::GetData, EqualBytes_1407E5650"
+ ],
+ "functions_verified": [
+  "0x00000001407E5650",
+  "0x0000000140EF09F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "69c7243e9cb7dab76b2da139503cb9ae8eedf0657e75cd78c7797a6fba2ecb18",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:54:33",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:21:20",
+   "released": "2026-12-17 00:25:00",
+   "reason": "blocked actual7E5650 body: faithful close static source consumesR10, native preservesR10/R11;178vs159 plus bool/float predicate residue",
+   "compiles": 3,
+   "distance": 1019,
+   "last_problem": "sub_0000000140EF09F0: ours is 191 bytes, the original is 159",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:00:37"
+}

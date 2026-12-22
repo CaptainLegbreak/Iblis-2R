@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405D0A80",
+ "target": "Watcher_1405D0A80::Notify",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IncrementIfNonZero_1405D0A80, SharedPtr_000000014054B4E0::SharedPtr_000000014054B4E0, SharedPtr_000000014054B4E0::SharedPtr_000000014054B4E0, SharedPtr_000000014054B4E0::~SharedPtr_000000014054B4E0, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001405D0A80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fd4f6a6237ae7030e21fd2bc2ef648344e13ba31486da9759b2cf73928fc080c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:57:20",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:43:47Z",
+   "released": "2026-12-22 06:43:58Z",
+   "reason": "42 bytes from +0x74: same length; the original loads the pair's trailing int (+0x28) after the first handle's two words are reloaded for the by-value argument, ours before. Twin 0x1405D08D0 (no int). Same for 0x1405F7DB0. Tried volatile int, explicit copy constructor, C++17.",
+   "compiles": 10,
+   "distance": 42,
+   "last_problem": "sub_00000001405D0A80: 42 byte(s) differ, first at +0x74: ours 41 8b 40 28 48 8b 54 24 / original 48 8b 54 24 38 48 8b 44",
+   "best": true
+  },
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:21:31Z",
+   "released": "2026-12-22 12:28:16Z",
+   "reason": "a barrier before the call leaves 4 instructions; the image loads the pair's int (+0x28) into r8d after the first handle's two words were reloaded for the by-value argument",
+   "compiles": 3,
+   "distance": 42,
+   "last_problem": "sub_00000001405D0A80: 42 byte(s) differ, first at +0x74: ours 41 8b 40 28 89 44 24 50 / original 48 8b 54 24 38 48 8b 44"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:00:37"
+}

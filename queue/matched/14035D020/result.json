@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014035D020",
+ "target": "sub_000000014035D020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Resolve, GetItemData, IsItem, GetItemFlags, SetItemFlags, SetItemFlag, AddItemFlags, GetBytesUsed, SendPacket"
+ ],
+ "functions_verified": [
+  "0x000000014035D020"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x22e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x254",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x27a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "13dd76804db9286cfc2003c9b4e65804f523b28dff761ec8d2614dd8501e3600",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:57:15",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-n5kt",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 12:31:29",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:00:37"
+}

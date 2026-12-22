@@ -171,6 +171,7 @@
   "0x00000001415DCD70": "GetCursorPos",
   "0x00000001415DCD80": "EnumDisplaySettingsW",
   "0x00000001415DCD88": "SystemParametersInfoW",
+  "0x00000001415DCDB8": "MessageBoxW",
   "0x00000001415DCDC0": "GetWindowRect",
   "0x00000001415DCDE8": "ShowWindow",
   "0x00000001415DCE08": "DestroyWindow",

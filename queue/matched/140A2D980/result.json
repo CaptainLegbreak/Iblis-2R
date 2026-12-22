@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140A2D980",
+ "target": "Context_140A2D980::CopyTexture",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Texture_140A2D980::GetFormat, Texture_140A2D980::GetSubresource, AlignUp, RoundToBlocks, Context_140A2D980::Track"
+ ],
+ "functions_verified": [
+  "0x0000000140A2D980",
+  "0x0000000140A611C0",
+  "0x0000000140A61280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e019d46057a63c1117377ca390298b05780faa24655e7bd29ce3ca5619f9acba",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:51:12",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:00:37"
+}

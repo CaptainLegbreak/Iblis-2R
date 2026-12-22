@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BB4C90",
+ "target": "sub_0000000140BB4C90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WideText_140BB4C90::WideText_140BB4C90, WideText_140BB4C90::~WideText_140BB4C90, WideText_140BB4C90::Assign, Window_140BB4C90::Handle"
+ ],
+ "functions_verified": [
+  "0x0000000140BB4C90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "MessageBoxW": "0x00000001415DCDB8"
+ },
+ "source_sha256": "a5c266397def091bb46b6b2be53fc747cf2635b70e09593e110add9d1f2b90aa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:41:29",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 06:10:01Z",
+   "released": "2026-12-21 14:14:52Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:01:59Z",
+   "released": "2026-12-22 03:03:34Z",
+   "reason": "2 bytes off: the severity switch compiles to cmp ebx,1 where the original has sub ebx,1; tried switch orders, if-chains, extra cases, __assume default, unsigned, inline helper",
+   "compiles": 22,
+   "distance": 2,
+   "last_problem": "sub_0000000140BB4C90: 2 byte(s) differ, first at +0x151: ours 3b df 74 08 41 b9 10 00 / original 2b df 74 08 41 b9 10 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:00:37"
+}

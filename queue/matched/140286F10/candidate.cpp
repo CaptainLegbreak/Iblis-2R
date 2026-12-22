@@ -110,7 +110,7 @@ struct Allocator_140285100
 {
     AllocatorVTable* vtable;
 };
-extern Allocator_140285100 allocator;   // 0x0000000141D0B100
+extern Allocator_140285100 g_0000000141D0B100;   // 0x0000000141D0B100
 // iblis: differs the allocator object, as in the unit of 0x0000000140285100
 
 // iblis: differs this unit's own view of the types; same registers and sizes
@@ -120,7 +120,7 @@ __forceinline void Init(Grid_140287210* grid, const GridInfo* info)
     grid->height = info->height;
     sub_00000001407D0100();
     size_t count = (size_t)grid->width * grid->height;
-    grid->items = new (allocator.vtable->Allocate(&allocator, count * sizeof(Unit*), 8)) Unit*[count]();
+    grid->items = new (g_0000000141D0B100.vtable->Allocate(&g_0000000141D0B100, count * sizeof(Unit*), 8)) Unit*[count]();
 }
 
 // The body submitted for 0x0000000140285100, here because the caller was compiled knowing it (LTCG).

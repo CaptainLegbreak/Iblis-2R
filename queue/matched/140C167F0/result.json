@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C167F0",
+ "target": "Table_140C167F0::sub_0000000140C167F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Next_140C167F0"
+ ],
+ "functions_verified": [
+  "0x0000000140C167F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e6889f36d6d3f137670e3afbb17452dcf18d11b852e8ab5268f2902b36b61fa5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:56:29",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:03:52Z",
+   "released": "2026-12-22 08:17:35Z",
+   "reason": "Walks the rb-tree at this+0x7158 (anchor; nodes {parent, left, right}, EASTL-style increment inline) and push_backs each node into a 0x60-byte-pair array (grow with 140C6A820 at size==capacity, key +0x20, name string +0x30 via 14005CDA0, id +0x80, text +0x88). Only register naming differs (32 bytes): original node=rbx, pair=rdi (saves rbp/rsi home, push rdi); ours node=rdi, pair=rbx. Tried inline append/emplace helpers, a while loop, a Pair ctor via placement new (std:c++17 <new>) and an explicit ctor call.",
+   "compiles": 9,
+   "distance": 32,
+   "last_problem": "Table_140C167F0::sub_0000000140C167F0: 32 byte(s) differ, first at +0x2: ours 6c 24 18 48 89 74 24 20 / original 5c 24 18 48 89 6c 24 20",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:00:37"
+}
