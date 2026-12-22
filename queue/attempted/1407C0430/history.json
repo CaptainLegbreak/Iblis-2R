@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:43:38Z",
+  "released": "2026-12-22 12:53:01Z",
+  "reason": "Equal except one LTCG dropped-argument encoding (308 vs 306). Source is complete (the OrEmpty helper must be written as !IsEmpty(sz) ? sz : \"\" with IsEmpty = !sz || !*sz, and the two strings as extern rdata arrays, to get the sete/test/cmove shape). Only diff: the call to 0x140BB4C90 has its 2nd argument (pUnused, rdx) dropped by LTCG; passing 0 gives 'xor edx,edx; xor ecx,ecx; lea r8d,[rdx+2]', and after the tool strips the xor the lea still names rdx where the original has 'xor ecx,ecx; lea r8d,[rcx+2]'. Other values for that argument give 'mov r8d,2'. Needs 0x140BB4C90 arg 1 in the LTCG dropped-argument handling (owner or verifier) and then it should be EQUAL.",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "sub_00000001407C0430: ours is 308 bytes, the original is 306",
+  "best": true
+ }
+]
