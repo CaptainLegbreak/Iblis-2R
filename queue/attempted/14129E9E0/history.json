@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 00:57:29Z",
+  "released": "2026-12-22 00:58:09Z",
+  "reason": "protobuf draft from tools/pbdecode.py, all modes: Z:\\home\\claude\\iblis-2r\\work\\14129E9E0\\candidate.cpp(337): error C3646: '_extensions_': unknown override specifier",
+  "compiles": 10,
+  "distance": 1006,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\14129E9E0\\candidate.cpp(337): error C3646: '_extensions_': unknown override specifier",
+  "best": true
+ }
+]
