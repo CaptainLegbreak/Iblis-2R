@@ -22,5 +22,11 @@
   "contributor": "claude-cloud-l4",
   "time": "2026-12-22 06:34:20Z",
   "reason": "Arxan-split: body ends in a jmp into the middle of 0x140071365 (a fragment), between two protected callees; not workable as one function"
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 06:35:56Z",
+  "reason": "Boundary looks wrong: this 177-byte piece is the head of a larger function. Its 'tail call' to 0x140071365 lands mid-epilogue of the same frame (mov rbx,[rsp+0xB8]; add rsp,0x88; pop r15/r12/rsi/rbp), and the branch to 0x140070D41 continues the body, so the real function runs to about 0x14007137A. N"
  }
 ]
