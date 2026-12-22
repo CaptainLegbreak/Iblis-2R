@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 11:50:43Z",
+  "reason": "skipped for time: container move-assign and iterator copies, callees open"
+ }
+]
