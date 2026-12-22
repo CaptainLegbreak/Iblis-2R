@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E9C00",
+ "target": "sub_00000001407E9C00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_1407E9C00"
+ ],
+ "functions_verified": [
+  "0x00000001407E9C00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "88009a905ca0503595457d1659d924b0e3c17a18ed78d7437c2f04032e935c91",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:42:18",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:18:02Z",
+   "released": "2026-12-21 05:26:31Z",
+   "reason": "same length, store order only: original writes payload+0x48 in the base ctor, then the derived vtable, the payload's self-pointer pair and only then base+0x38; ours sinks the vtable after the pair; see best.cpp",
+   "compiles": 4,
+   "distance": 1007,
+   "last_problem": "sub_00000001407E9C00+0xa7: g_0000000141755E98 is marked 0x141755e98 but the original uses 0x18c86e534",
+   "best": true
+  }
+ ]
+}
