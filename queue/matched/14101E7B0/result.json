@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014101E7B0",
+ "target": "sub_000000014101E7B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Samplers_14101E7B0::Find, max"
+ ],
+ "functions_verified": [
+  "0x000000014101E7B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x8c",
+   "callee": "0x0000000141026770",
+   "name": "",
+   "argument": 8,
+   "removed": "mov dword ptr [rsp + 0x38], edi",
+   "bytes": "897c2438"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "810019f257b4e91811f7756be83f49305a7002e4d6470007133343af68dfcbe8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:13:58",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:24:07"
+}

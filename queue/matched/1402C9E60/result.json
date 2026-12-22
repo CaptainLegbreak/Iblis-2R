@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402C9E60",
+ "target": "sub_00000001402C9E60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Node_1402C9E60::Node_1402C9E60"
+ ],
+ "functions_verified": [
+  "0x00000001402C9E60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c2732f20f99507109fe4fd60f8caa386ebf4f61cd1a7b211ff96fcdcd1a69ce7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:21:57",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:03:16Z",
+   "released": "2026-12-22 04:20:21Z",
+   "reason": "sorted room-list insert: control flow and registers match (explicit gotos per case, node built by a ctor); 15 bytes off, the original stores the two null fields before the room and coords, ours after",
+   "compiles": 19,
+   "distance": 15,
+   "last_problem": "sub_00000001402C9E60: 15 byte(s) differ, first at +0x47: ours 39 48 83 c7 24 49 89 79 / original 41 10 49 89 41 20 49 89",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:24:07"
+}

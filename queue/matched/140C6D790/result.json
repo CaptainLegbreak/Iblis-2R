@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C6D790",
+ "target": "sub_0000000140C6D790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Node_140C6D790::Node_140C6D790, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140C6D790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "06ea7e76e576d9bb58c77beec748e03e69d6fa507da774ecf053d00eead76158",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:14:00",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:45:13",
+   "released": "2026-12-17 03:48:06",
+   "reason": "Native163; nullableplacement164/nothrowclassallocator164, explicitnull+if161changespointer/vptrphase, unconditional153wrongnullsemanticsdiscarded. SharedzeroECX/nativeRDXvptr versus sourceRCXvptr/separatenullzero remains. Four compiles; actual layout/lifecycle and notes retained.",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_0000000140C6D790: ours is 164 bytes, the original is 163",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:24:07"
+}

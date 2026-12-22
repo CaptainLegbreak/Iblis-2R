@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014101E570",
+ "target": "sub_000000014101E570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Samplers_14101E570::Find, max"
+ ],
+ "functions_verified": [
+  "0x000000014101E570"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x8c",
+   "callee": "0x0000000141025660",
+   "name": "",
+   "argument": 8,
+   "removed": "mov dword ptr [rsp + 0x38], edi",
+   "bytes": "897c2438"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fbce88c52bce25c7dee95d7890c1100e5f02c9b45dc951f2bee44b30d0765061",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:13:58",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:59:17Z",
+   "released": "2026-12-22 06:03:30Z",
+   "reason": "194/192, one merged compare; see NOTES",
+   "compiles": 9,
+   "distance": 1002,
+   "last_problem": "sub_000000014101E570: ours is 194 bytes, the original is 192",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:24:07"
+}

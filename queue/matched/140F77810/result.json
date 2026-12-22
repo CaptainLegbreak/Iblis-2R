@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F77810",
+ "target": "sub_0000000140F77810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_140F77810"
+ ],
+ "functions_verified": [
+  "0x0000000140F77810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "f28ebb84aeb981ad9440d289cc376aac5d01bf0518d610930e92a788c6e19142",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:21:30",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:42:39Z",
+   "released": "2026-12-22 07:53:51Z",
+   "reason": "Destructor in the shape of matched 0x1407E8930 (members at 0x70, 0x60 freed through the 0x141DE7278 hook and nulled, shared ref at 0x50 with xadd -1 ==1, base vtable 0x1417560E8 + tail call 0x1407ECCF0). Left: the image zeroes edi right after the vtable store, before the first free; ours zeroes it after the first call (rbx save also at [rsp+0x10] there vs [rsp+8]). Plain body, member-holder classes with dtors, and Reset(nullptr) all schedule it the same.",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "Object_140F77810::~Object_140F77810+0x23: g_0000000141DE7278 is marked 0x141de7278 but the original uses 0x13b367dc2"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:24:07"
+}

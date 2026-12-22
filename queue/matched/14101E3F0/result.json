@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014101E3F0",
+ "target": "sub_000000014101E3F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Samplers_14101E3F0::Find, max"
+ ],
+ "functions_verified": [
+  "0x000000014101E3F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x8c",
+   "callee": "0x0000000141024BD0",
+   "name": "",
+   "argument": 8,
+   "removed": "mov dword ptr [rsp + 0x38], edi",
+   "bytes": "897c2438"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "699dfd2ab086c781352858766e83242377d554c48e896bba10394765ee428e5a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:13:58",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:24:35Z",
+   "released": "2026-12-22 04:57:19Z",
+   "reason": "right length, about 50 bytes differ: load order and registers of the min/max block at +0x37..+0x90 (NOTES.md)",
+   "compiles": 1277,
+   "distance": 1002,
+   "last_problem": "sub_000000014101E3F0: ours is 206 bytes, the original is 192",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:24:07"
+}
