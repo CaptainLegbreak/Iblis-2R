@@ -2680,3 +2680,31 @@ source over. When the port is a few bytes off, these settled it:
   through a register, a `long long` there merges into an xmm store (0x140C92090).
 - **Unwind states without an action** in a function whose EH header has no try blocks (`fh4` type 0) are an LTCG leftover: nobody has found a source for them, so skip those functions.
   Functions once parked as "uses C++ EH" are otherwise open: `// iblis: eh:sc`.
+
+## Which callee does it need in the unit, and what finishes it then (2r-m14k, 2026-12-22)
+
+`contrib/callees.py <VA>` puts each solved callee's body in the unit by itself (in a namespace, with the calls forwarded) and says how many
+lines still differ, so the one that matters is known before anything is merged by hand. Over 2,900 near misses about 40 got closer this way.
+Then write that body in place of the declaration, share the types, and look at the few lines left:
+
+- **The order of the argument moves** (`mov rcx,rax` last in the original, first in ours): pass the arguments through a small inline wrapper,
+  `inline void SetCollision(Room* p, int x, int y, int n, unsigned f) { sub(p, x, y, n, f); }`. It settled 0x1403F2040, 0x14038BE00 and 0x1406CE3C0.
+- **A parameter's home slot holds a saved register or a local although the parameter goes to that call**: 0x140C6EE40 with 0x140C6EA00 in the unit.
+- **A local whose address went to the callee is a loop variable and is not stored back**: the compiler knows that the callee doesn't keep the
+  pointer (0x140C46540, still waiting for 0x140C49990).
+- **An argument the callee never reads, loaded early for two branches**: load it from somewhere else in one of them (the quest's own game pointer),
+  and `match.py` can remove it (0x14038BE00).
+- The callee's own callees may have to come along (0x1406B1C80 needs 0x1406AFFA0 and 0x140667940).
+- A callee with a thread-safe static in it doesn't work yet: its layout is only put right in the target (0x14053B080, 0x1401B2D50, 0x1405922D0).
+
+Others from the same day:
+
+- **A stored-callable temporary set up after `lea rcx,[rax+...]`**: `// iblis: std:c++17`, and `Get()->Send(t)` with `Send` building the callable
+  as an argument; the vtable then goes in last (0x140C3FB10).
+- **Quest set-up functions**: clear the callback table, set the callbacks in order, assign a state struct returned by value, then the fields. The
+  order of plain assignments decides the rest; trying orders by hill climbing (swap two, keep if closer) solved about ten.
+- **Old near misses may match now**: the checker has learned a lot since. Run `match.py` on `best.cpp` before writing anything, also with
+  `// iblis: fp:fast` for float loops (0x141038870) and `std:c++17`.
+- **`bt eax,0Fh` after `GetKeyState`**: `(unsigned int)GetKeyState(k) >> 15 & 1`; with `& 0x8000` it is `bt ax` (0x1406CE3C0).
+- **Standard library templates the game compiled itself** (`std::stringbuf`, `std::filebuf` members): include the header and instantiate the
+  member explicitly under the marker, `template std::streambuf::int_type std::stringbuf::overflow(...)`.
