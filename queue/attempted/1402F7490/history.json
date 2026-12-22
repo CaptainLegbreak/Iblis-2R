@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:11:40Z",
+  "released": "2026-12-22 13:17:01Z",
+  "reason": "Every instruction matches except the base pointer's addend: the unrolled (x5) loop over the 15-entry rule table g_1417303C0 (6 ints: mode, exclude1, exclude2, first, second, flags; stride 0x18) is based at table+0x1C in the original and table+0x20 in ours (all displacements shift by 4; match.py reads it as 'original uses 0x1417303bc'). Candidate = best form (pointer + int count-down loop, pUnit->nMode re-read in each test, which fixed the edx/r8d order). Tried: index loops (int/unsigned/long long/!=), range-for, pointer-to-end, count up, nested/array fields, a leading-field layout at 0x1417303BC (moves the addend to 8). Need a form whose induction pointer lands on entry[1]+4.",
+  "compiles": 19,
+  "distance": 1001,
+  "last_problem": "sub_00000001402F7490+0x18: g_00000001417303C0 is marked 0x1417303c0 but the original uses 0x1417303bc",
+  "best": true
+ }
+]
