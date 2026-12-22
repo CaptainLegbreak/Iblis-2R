@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:24:28Z",
+  "released": "2026-12-22 18:30:57Z",
+  "reason": "Axis-convention vector convert (ret, from, to, const vec3&, bool keepSign): same -> copy; both <4 -> x kept, y/z = sign * v[idx] from the 16x2 tables at 0x1416CE898 (signed signs) and 0x1416CE8B8 (indices), image-base relative; else 0x140F08940 fills a plain {int x,y,z} axes struct (that local gives the /GS cookie) and out = sign(a) * v[abs(a)-1] with unsigned index. Candidate has the shape; remaining: ours reads the flag once at entry and keeps v/ret in rdi/rbx (image r14/rsi, flag reloaded per path, rbx/rbp saved only on the general path), copy of v orders its dword read after the movsd store in the image.",
+  "compiles": 6,
+  "distance": 1036,
+  "last_problem": "sub_0000000140F08D70: ours is 352 bytes, the original is 393",
+  "best": true
+ }
+]
