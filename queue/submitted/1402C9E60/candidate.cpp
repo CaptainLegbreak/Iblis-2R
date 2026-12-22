@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include <new>
 // Inserts a room into a list kept sorted by kind, then within a kind by one of the room's coordinates (the kind
 // picks which one and in which direction); the node comes from the DRLG pool.
@@ -8,7 +10,8 @@ struct D2AllocatorStrc
 };
 
 void sub_00000001407D0100();   // 0x00000001407D0100
-extern char g_0000000141D0B100[];   // 0x0000000141D0B100
+// iblis: differs this unit declares it on its own view of the same types
+extern char allocator[];   // 0x0000000141D0B100
 
 struct Room_1402C9E60
 {
@@ -27,6 +30,8 @@ struct Node_1402C9E60
 
     Node_1402C9E60(Room_1402C9E60* pR, int nK, int nP)
     {
+        // non-original: compiler barrier, keeps the original order of the statements around it
+        _ReadWriteBarrier();
         nKind = nK;
         nParam = nP;
         pRoom = pR;
@@ -58,7 +63,7 @@ __forceinline bool Before_1402C9E60(const Node_1402C9E60* pOther, int nKind, con
 void sub_00000001402C9E60(Node_1402C9E60** ppHead, Room_1402C9E60* pRoom, int nKind, int nParam)
 {
     sub_00000001407D0100();
-    Node_1402C9E60* pNode = new (((D2AllocatorStrc*)g_0000000141D0B100)->Alloc(0x28, 0x10)) Node_1402C9E60(pRoom, nKind, nParam);
+    Node_1402C9E60* pNode = new (((D2AllocatorStrc*)allocator)->Alloc(0x28, 0x10)) Node_1402C9E60(pRoom, nKind, nParam);
 
     Node_1402C9E60* pPrev = *ppHead;
     if (!pPrev)
