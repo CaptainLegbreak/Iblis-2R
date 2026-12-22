@@ -37,12 +37,12 @@ struct Function_141351D90
     }
 };
 
-// A hash node: the chain link, the key, then the value.
+// A hash node: the chain link, then the entry.
 struct Node_141351D90
 {
     Node_141351D90* pNext;   // 0x00
-    char aKey08[0x18];
-    Function_141351D90 tValue;   // 0x20
+    char aKey08[0x18];   // 0x08
+    Function_141351D90 tFunction20;   // 0x20
 };
 
 // A chained hash table: its bucket count and bucket array.
@@ -56,22 +56,20 @@ struct Map_141351D90
 // 0x0000000141351D90
 void sub_0000000141351D90(Map_141351D90* pMap)
 {
-    Node_141351D90** ppBuckets = pMap->ppBuckets;
-    if (ppBuckets)
+    if (pMap->ppBuckets != nullptr)
     {
         for (unsigned long long nBucket = 0; nBucket < pMap->nBuckets; ++nBucket)
         {
-            Node_141351D90* pNode = ppBuckets[nBucket];
-            while (pNode)
+            for (Node_141351D90* pNode = pMap->ppBuckets[nBucket]; pNode != nullptr; )
             {
                 Node_141351D90* pNext = pNode->pNext;
-                pNode->tValue.~Function_141351D90();
+                pNode->~Node_141351D90();
                 sub_0000000140BB4BD0()->Free(pNode);
                 pNode = pNext;
             }
-            ppBuckets = pMap->ppBuckets;
         }
-        sub_0000000140BB4BD0()->Free(ppBuckets);
+        void* pBuckets = pMap->ppBuckets;
+        sub_0000000140BB4BD0()->Free(pBuckets);
         pMap->ppBuckets = nullptr;
     }
 }
