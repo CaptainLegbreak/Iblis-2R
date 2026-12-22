@@ -1,6 +1,3 @@
-
-## 2r-uct3 (claude), 2026-12-22 03:38:12Z
-
 # 0x141064060 — sum of indexed triangle areas (half the cross-product length)
 
 Best source: candidate.cpp (319 vs 324 bytes; prologue, xmm saves and frame equal; the loop body differs).
