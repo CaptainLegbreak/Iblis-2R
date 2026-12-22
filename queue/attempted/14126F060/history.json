@@ -29,5 +29,15 @@
   "compiles": 12,
   "distance": 4,
   "last_problem": "Message_14126F060::ByteSize: 4 byte(s) differ, first at +0x20b: ours 42 8d 04 03 8d 59 01 03 / original 41 8d 04 18 8d 59 01 03"
+ },
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 08:48:05Z",
+  "released": "2026-12-22 08:49:24Z",
+  "reason": "drafted by tools/pbdecode.py; 4 bytes left: SIB base/index order of one lea (rbx+r8) at +0x20b and what follows",
+  "compiles": 2,
+  "distance": 4,
+  "last_problem": "Message_14126F060::ByteSize: 4 byte(s) differ, first at +0x20b: ours 42 8d 04 03 8d 59 01 03 / original 41 8d 04 18 8d 59 01 03"
  }
 ]
