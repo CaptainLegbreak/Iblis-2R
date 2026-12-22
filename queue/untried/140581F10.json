@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:50:10Z",
+  "reason": "EnTT meta property lookup on a data member (type descriptor 0x1405796D0, prop lookup 0x140548C50, allow_cast/try_cast, string assign); not the metasetter family shape (it has the property lookups first); set aside for a coordinator-assigned family."
+ }
+]
