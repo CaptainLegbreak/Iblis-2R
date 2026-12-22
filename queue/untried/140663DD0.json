@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 03:32:22Z",
   "reason": "skipped by lane 2r-6yyw"
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 05:43:54Z",
+  "reason": "calls 0x1405EB170 (matched with an unused first parameter) without setting rcx; needs a dropped-args entry for 0x1405EB170 arg 0 before it can match"
  }
 ]
