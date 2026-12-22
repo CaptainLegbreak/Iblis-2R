@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:25:25Z",
+  "released": "2026-12-22 12:30:05Z",
+  "reason": "Near miss, 3 bytes: work/14043B770/candidate.cpp (EQUAL apart from cold-block order; also needs 3 LTCG assert-message drops, already in the table). Keys found: the event as a temporary passed to a const-ref wrapper plus named local copies of both parameters put the event in rcx's home slot (fixed the prologue). Left: the image orders the assert blocks type, unit, flags; ours unit, flags, type. Splitting/reordering the asserts did not move them.",
+  "compiles": 10,
+  "distance": 1021,
+  "last_problem": "QuestData_14043B770::OnPlayer: ours is 318 bytes, the original is 297",
+  "best": true
+ }
+]
