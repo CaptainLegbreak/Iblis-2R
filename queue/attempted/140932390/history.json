@@ -9,5 +9,15 @@
   "distance": 1014,
   "last_problem": "sub_0000000140932390: ours is 150 bytes, the original is 164",
   "best": true
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:43:33Z",
+  "released": "2026-12-22 04:48:00Z",
+  "reason": "only the unused rdi save differs; four structure tries leave the push out",
+  "compiles": 7,
+  "distance": 1014,
+  "last_problem": "sub_0000000140932390: ours is 150 bytes, the original is 164"
  }
 ]
