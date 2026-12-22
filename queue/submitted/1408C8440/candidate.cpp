@@ -4,8 +4,31 @@ struct Storage_1408CB1F0;
 void* sub_00000001408CB1F0(int nOp, Storage_1408CB1F0* pSrc, void* pDst);   // 0x00000001408CB1F0
 struct Storage_1408CB2D0;
 void* sub_00000001408CB2D0(int nOp, Storage_1408CB2D0* pSrc, void* pDst);   // 0x00000001408CB2D0
-struct String_140237810;
-String_140237810* sub_0000000140237810(String_140237810* pThis, const String_140237810* pOther);   // 0x0000000140237810
+extern "C" int __cdecl memcmp(const void* a, const void* b, unsigned long long n);
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+
+struct String_140237810
+{
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bNotOwned : 1;
+    char aBuffer[0x10];                     // 0x18
+};
+struct StringView_140237810
+{
+    const char* pData;                      // 0x00
+    unsigned long long nSize;               // 0x08
+};
+String_140237810* sub_0000000140237810(String_140237810* pString, const StringView_140237810* pSource);   // 0x0000000140237810
 int sub_00000001405BA710();   // 0x00000001405BA710
 
 struct Name_1408C8440
@@ -40,7 +63,8 @@ void* sub_00000001408C8440(int nOp, HeapStorage_1408C8440* pSrc, void* pDst)
     case 0:
     {
         void* pMemory = GetAllocator()->Allocate(0x58, 16);
-        static_cast<HeapStorage_1408C8440*>(pDst)->pValue = pMemory ? sub_0000000140237810(static_cast<String_140237810*>(pMemory), pSrc->pValue) : nullptr;
+        String_140237810* pValue = static_cast<String_140237810*>(pMemory);
+        static_cast<HeapStorage_1408C8440*>(pDst)->pValue = pValue ? (sub_0000000140237810(pValue, reinterpret_cast<const StringView_140237810*>(pSrc->pValue)), pValue) : nullptr;
         return nullptr;
     }
     case 6:
@@ -52,9 +76,15 @@ void* sub_00000001408C8440(int nOp, HeapStorage_1408C8440* pSrc, void* pDst)
     case 2:
     {
         String_140237810* pValue = pSrc->pValue;
-        IAllocator* pAllocator = GetAllocator();
         if (pValue)
-            pAllocator->Free(pValue);
+        {
+            if (!pValue->bNotOwned)
+            {
+                char* pData = pValue->pData;
+                sub_0000000140BB4BD0()->Free(pData);
+            }
+            GetAllocator()->Free(pValue);
+        }
         return nullptr;
     }
     case 3:
