@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:49:23Z",
+  "released": "2026-12-22 10:57:46Z",
+  "reason": "Small-array move-out (Array{data, size, cap with top bit = not owned}, 0x50-byte entries {u8 kind; int value; optional polymorphic callable at +8 (Destroy slot 0, MoveTo slot 0x10), engaged at +0x48}): move each entry into pDest (zero the optional, MoveTo, reset the source, set engaged), then reset all source optionals, then free the block through 6DC3E0()->Free when owned and null data. Same length (282); 100 bytes differ only by the destination induction variable: the original walks a pointer to dest->engaged (+0x48) and forms the handler as rsi-0x40; ours walks dest+8, which also swaps rsi/rdi. Tried move ctors and an explicit flag pointer (both worse).",
+  "compiles": 4,
+  "distance": 100,
+  "last_problem": "Array_1406DBF20::MoveTo: 100 byte(s) differ, first at +0x1d: ours 8b 31 48 8d 2c 80 48 89 / original 89 7c 24 40 48 8b 39 48",
+  "best": true
+ }
+]
