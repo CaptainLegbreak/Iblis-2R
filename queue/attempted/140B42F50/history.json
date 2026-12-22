@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:30:53Z",
+  "released": "2026-12-22 10:36:26Z",
+  "reason": "CDN loose index load (this in rsi): source/count from config +0x90/+0xA0 (file) or +0xA8/+0xB8 (patch), index at this+0x170/+0x1D0, path = small string at +0x38 (inline when byte +0x30 bit 0); B42080(index, this->+8, path, source, count, bPatch) true -> log 'Failed to initialize CDN loose %s index.' and return it; else if index->+0x1E != 0x10, B2CA70(this->+8 +0x2A8, truncated_loose_{patch,file}_keys, -, 1.0f) as two calls in an if/else (that gives the branch, not cmov); return false. Only a register permutation is left: the original keeps this in rsi and the index in rdi; ours swaps them. Tried member/free function and evaluation orders.",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "Cdn_140B42F50::LoadLoose: ours is 268 bytes, the original is 265",
+  "best": true
+ }
+]
