@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F15750",
+ "target": "sub_0000000140F15750",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SwapElem, SwapElem, SwapElem, SwapElem, SwapElem, SwapElem, SwapElem, Load_140F15750"
+ ],
+ "functions_verified": [
+  "0x0000000140F15750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "351937de2f83bbb4cfda9c7c24856dfe1f6ae01484362dbffe6bc89118c1fe6b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:27:01",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:34:42Z",
+   "released": "2026-12-21 22:45:37Z",
+   "reason": "element swap: 2 bytes short (base/index order in the 16-byte case); notes and best try kept",
+   "compiles": 8,
+   "distance": 2,
+   "last_problem": "sub_0000000140F15750: ours is 520 bytes, the original is 484",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:29:27"
+}

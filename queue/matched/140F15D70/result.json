@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F15D70",
+ "target": "Array_140F15D70::sub_0000000140F15D70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reallocate, Array_140F15D70::SetCapacity, Array_140F15D70::Grow"
+ ],
+ "functions_verified": [
+  "0x0000000140F15D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "488368a2c6edb308876162af9d35424bd531d037da63385767a06d9b10c83d60",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:28:47",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:05:34Z",
+   "released": "2026-12-22 03:05:41Z",
+   "reason": "251 of 251 bytes, 13 differ: rbx and rdi are swapped (original: this in rdi, count in ebx). The twins with 2- and 12-byte elements, 0x140FAB620 and 0x140F09F60, match with the same source; with 1-byte elements the free hook must get a literal 0 or the size test splits. Tried a 32-bit size, a named byte count, an early return.",
+   "compiles": 16,
+   "distance": 13,
+   "last_problem": "Array_140F15D70::sub_0000000140F15D70: 13 byte(s) differ, first at +0x11: ours d9 8b fa 3b 51 08 76 79 / original f9 8b da 3b 51 08 76 79",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:29:27"
+}

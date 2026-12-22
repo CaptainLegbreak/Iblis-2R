@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B3D240",
+ "target": "Cache_140B3D240::SetPages",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Adapter_140B2F0D0::Allocate, Adapter_140B2F0D0::Free"
+ ],
+ "functions_verified": [
+  "0x0000000140B3D240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4736d8cdc13f8eca103057b3a44fc5915f46baea6aec3fd6989aeb3c2e4aca6a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:26:42",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:29:27"
+}
