@@ -172,7 +172,7 @@ struct ProtoString_1413B9650;
 struct SubMerge_1413E9D90;
 struct SubMerge_1413E9D90
 {
-    void sub_00000001413E9D90(const void* pFrom);   // 0x00000001413E9D90
+    void MergeFrom(const void* pFrom);   // 0x00000001413E9D90
     // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
 void sub_0000000140C32A00(Message_140C32A00* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000140C32A00
@@ -204,7 +204,7 @@ void Message_00000001413EAC00::MergeFrom(const Message_00000001413EAC00& from)
     {
         if (from.has_38())
         {
-            ((SubMerge_1413E9D90*)sub_0000000140C73930((Owner_140C73930*)this))->sub_00000001413E9D90(from.get_38());
+            ((SubMerge_1413E9D90*)sub_0000000140C73930((Owner_140C73930*)this))->MergeFrom(from.get_38());
         }
         if (from.has_40())
         {

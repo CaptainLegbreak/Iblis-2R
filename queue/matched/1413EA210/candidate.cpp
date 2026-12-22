@@ -23,7 +23,7 @@ struct String_1413EA210
 
 struct Item_1413EA210
 {
-    int sub_00000001413E9C20();   // 0x00000001413E9C20
+    int ByteSize();   // 0x00000001413E9C20
 };
 
 template <typename T>
@@ -78,7 +78,7 @@ int Message_1413EA210::ByteSize()
     nTotal += 1 * tItems.size();
     for (int i = 0; i < tItems.size(); i++)
     {
-        const unsigned int nSize = static_cast<unsigned int>(tItems.Get(i).sub_00000001413E9C20());
+        const unsigned int nSize = static_cast<unsigned int>(tItems.Get(i).ByteSize());
         nTotal += VarintSize32_1413EA210(nSize) + nSize;
     }
     nTotal += static_cast<int>(tUnknownFields.nSize);

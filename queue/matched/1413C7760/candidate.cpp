@@ -21,17 +21,17 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator_1413C7760()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct ProtoString_1413B9650
@@ -58,7 +58,7 @@ struct ProtoString_1413B9650
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern const char g_00000001418062C0[];   // 0x00000001418062C0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern void* g_0000000141E106B8;   // 0x0000000141E106B8
+extern void* SessionInfo_default_instance_;   // 0x0000000141E106B8
 
 struct Owned_1413C7760
 {
@@ -99,7 +99,7 @@ struct Message_1413C7760 : Base_1413C7760
             delete pString38;
         if (pString48 != g_0000000141DEAF58)
             delete pString48;
-        if (this != g_0000000141E106B8)
+        if (this != SessionInfo_default_instance_)
         {
             if (pOwned58)
                 pOwned58->DeletingDestructor(1);

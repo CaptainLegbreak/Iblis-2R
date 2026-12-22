@@ -252,8 +252,8 @@ extern const char g_0000000141806620[];   // 0x0000000141806620
 static Message_1413C50E0* g_0000000141E106D0;   // 0x0000000141E106D0
 extern const char g_0000000141806740[];   // 0x0000000141806740
 static Message_1413C50E0* g_0000000141E106F8;   // 0x0000000141E106F8
-static IProvider* g_0000000141E106B0;   // 0x0000000141E106B0
-static IProvider* g_0000000141E10678;   // 0x0000000141E10678
+static IProvider* AuthSessionResponse_default_instance_;   // 0x0000000141E106B0
+static IProvider* SessionUpdateRequest_default_instance_;   // 0x0000000141E10678
 extern const char g_00000001418063E0[];   // 0x00000001418063E0
 extern const char g_00000001418068C0[];   // 0x00000001418068C0
 static IProvider* g_0000000141E106F0;   // 0x0000000141E106F0
@@ -611,9 +611,9 @@ struct Links4_1413C5290
 {
     __forceinline void InitAsDefaultInstance()
     {
-        if (g_0000000141E106B0 == nullptr)
+        if (AuthSessionResponse_default_instance_ == nullptr)
             protobuf_AddDesc_rpc_external_2fv1_2fd2r_connection_2eproto();
-        *(void**)((char*)this + 0x40) = (void*)g_0000000141E106B0;
+        *(void**)((char*)this + 0x40) = (void*)AuthSessionResponse_default_instance_;
     }
 };
 
@@ -661,8 +661,8 @@ void protobuf_AddDesc_rpc_external_2fv1_2fd2r_connection_2eproto()
     g_0000000141E10698 = (Message_1413C50E0*)new Object6_1413C5290;
     g_0000000141E106D0 = (Message_1413C50E0*)new Object7_1413C5290;
     g_0000000141E106F8 = (Message_1413C50E0*)new Object8_1413C5290;
-    g_0000000141E106B0 = (IProvider*)new Constructed_1413CB7D0;
-    g_0000000141E10678 = (IProvider*)new Constructed_1413CD780;
+    AuthSessionResponse_default_instance_ = (IProvider*)new Constructed_1413CB7D0;
+    SessionUpdateRequest_default_instance_ = (IProvider*)new Constructed_1413CD780;
     Instance_141E10670::default_instance_ = (IProvider*)new Object11_1413C5290;
     g_0000000141E106F0 = (IProvider*)new Object12_1413C5290;
     g_0000000141E10690 = (IProvider*)new Object13_1413C5290;
@@ -674,8 +674,8 @@ void protobuf_AddDesc_rpc_external_2fv1_2fd2r_connection_2eproto()
     Instance_141E106E0::default_instance_ = (Message_1413D0F70*)new Object_1413D0EA0;
     ((Links1_1413C5290*)Instance_141E106B8::default_instance_)->InitAsDefaultInstance();
     ((Links2_1413C5290*)Instance_141E106C0::default_instance_)->InitAsDefaultInstance();
-    ((Links3_1413C5290*)g_0000000141E106B0)->InitAsDefaultInstance();
-    ((Links4_1413C5290*)g_0000000141E10678)->InitAsDefaultInstance();
+    ((Links3_1413C5290*)AuthSessionResponse_default_instance_)->InitAsDefaultInstance();
+    ((Links4_1413C5290*)SessionUpdateRequest_default_instance_)->InitAsDefaultInstance();
     ((Links5_1413C5290*)Instance_141E10670::default_instance_)->InitAsDefaultInstance();
     ((Links6_1413C5290*)Instance_141E106E0::default_instance_)->InitAsDefaultInstance();
     sub_0000000140A6C280(&sub_00000001413C50E0);

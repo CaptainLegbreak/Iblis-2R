@@ -13,32 +13,32 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 
 extern const char g_00000001417320F0[];   // 0x00000001417320F0
 
 struct Object_1413F8280;
-void* sub_000000014141F670(void* pThis);   // 0x000000014141F670
+void* Message_14141F670(void* pThis);   // 0x000000014141F670
 
 // The object a make_shared block holds; its constructor is 0x14141F670.
 struct Object_1413F8280
 {
     char aData[0x98];
 
-    Object_1413F8280() { sub_000000014141F670(this); }
+    Object_1413F8280() { Message_14141F670(this); }
 };
 
 // The reference counts at the head of the block.

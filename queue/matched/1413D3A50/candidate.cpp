@@ -12,7 +12,7 @@ extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_0000000140724520(void* pMember);   // 0x0000000140724520
 struct Object_1413D3A50;
-void sub_00000001413D3AC0(Object_1413D3A50* pObject);   // 0x00000001413D3AC0
+void SharedDtor(Object_1413D3A50* pObject);   // 0x00000001413D3AC0
 
 struct String_1413D3A50
 {
@@ -51,7 +51,7 @@ struct Object_1413D3A50 : Base_1413D3A50
     ~Object_1413D3A50()
     {
         pVtbl = g_00000001418071D0;
-        sub_00000001413D3AC0(this);
+        SharedDtor(this);
     }
 };
 

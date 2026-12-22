@@ -39,14 +39,14 @@ struct Message_1413EAA70
     void SerializeWithCachedSizes(void* pOutput);
 };
 
-extern Message_1413EAA70* g_0000000141E107F0;   // 0x0000000141E107F0
+extern Message_1413EAA70* CharacterTemplateRequest_default_instance_;   // 0x0000000141E107F0
 
 // 0x00000001413EAA70
 void Message_1413EAA70::SerializeWithCachedSizes(void* pOutput)
 {
     if (HasBit(0))
     {
-        IMessage_1413EAA70* pMessage = pSub ? pSub : g_0000000141E107F0->pSub;
+        IMessage_1413EAA70* pMessage = pSub ? pSub : CharacterTemplateRequest_default_instance_->pSub;
         sub_0000000140A6BA30(pOutput, 0x0A);
         sub_0000000140A6BA30(pOutput, pMessage->GetCachedSize());
         pMessage->SerializeWithCachedSizes(pOutput);

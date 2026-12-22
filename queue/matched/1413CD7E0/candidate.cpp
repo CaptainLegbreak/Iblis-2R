@@ -40,7 +40,7 @@ struct SubMessage_1413CD7E0
     virtual void* Delete(unsigned int nFlags);
 };
 struct IProvider;
-extern IProvider* g_0000000141E10678;   // 0x0000000141E10678
+extern IProvider* SessionUpdateRequest_default_instance_;   // 0x0000000141E10678
 
 // The base message: its destructor leaves the base vtable.
 struct Base_1413CD7E0
@@ -72,7 +72,7 @@ struct Message_1413CD7E0 : Base_1413CD7E0
         }
         else
             pVtbl = g_00000001418067A0;
-        if ((void*)this != (void*)g_0000000141E10678)
+        if ((void*)this != (void*)SessionUpdateRequest_default_instance_)
         {
             if (p40)
                 p40->Delete(1);

@@ -22,14 +22,14 @@ struct Object_1413C8810
     char tMember68[8];                      // 0x68
 };
 
-void sub_00000001413C8870(Object_1413C8810* pThis);   // 0x00000001413C8870
+void SharedDtor(Object_1413C8810* pThis);   // 0x00000001413C8870
 void sub_0000000140746DE0(void* pMember);   // 0x0000000140746DE0
 
 // 0x00000001413C8810
 void sub_00000001413C8810(Object_1413C8810* pThis)
 {
     pThis->pVtbl = g_0000000141806320;
-    sub_00000001413C8870(pThis);
+    SharedDtor(pThis);
     sub_0000000140746DE0(pThis->tMember68);
     if (pThis->nBlockSize >= 0)
     {

@@ -23,7 +23,7 @@ struct String_1413C6C80
 
 struct Item_1413C6C80
 {
-    int sub_00000001413C6400();   // 0x00000001413C6400
+    int ByteSize();   // 0x00000001413C6400
 };
 
 template <typename T>
@@ -78,7 +78,7 @@ int Message_1413C6C80::ByteSize()
     nTotal += 1 * tItems.size();
     for (int i = 0; i < tItems.size(); i++)
     {
-        const unsigned int nSize = static_cast<unsigned int>(tItems.Get(i).sub_00000001413C6400());
+        const unsigned int nSize = static_cast<unsigned int>(tItems.Get(i).ByteSize());
         nTotal += VarintSize32_1413C6C80(nSize) + nSize;
     }
     nTotal += static_cast<int>(tUnknownFields.nSize);

@@ -2,14 +2,14 @@ struct IAllocator_415AEB00{virtual void S0();virtual void S1();virtual void S2()
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 struct IAllocator{virtual void S0();virtual void*Allocate(unsigned long long,unsigned long long);virtual void S2();virtual void S3();virtual void Free(void*);};
 struct DefaultAllocator{const void*pVtbl;};
-extern DefaultAllocator g_0000000141F2E6B8; // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780; // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator; // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator; // 0x0000000141F2E780
 extern const char g_0000000141788AB8[]; // 0x0000000141788AB8
 extern void* g_00000001418073B0[]; // 0x00000001418073B0
 extern const char g_000000014176C5F0[]; // 0x000000014176C5F0
 struct ProtoString_1413B9650{char*pData;unsigned long long nSize;long long nCapacity;};
 extern ProtoString_1413B9650* g_0000000141DEAF58; // 0x0000000141DEAF58
-inline IAllocator* GetAllocator(){if(!g_0000000141F2E780){g_0000000141F2E6B8.pVtbl=g_0000000141788AB8;g_0000000141F2E780=reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);}return g_0000000141F2E780;}
+inline IAllocator* GetAllocator(){if(!g_pAllocator){g_DefaultAllocator.pVtbl=g_0000000141788AB8;g_pAllocator=reinterpret_cast<IAllocator*>(&g_DefaultAllocator);}return g_pAllocator;}
 // Deletes an owned string field unless it is the shared empty string.
 inline void DestroyString_1413DBD90(ProtoString_1413B9650* text)
 {

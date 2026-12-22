@@ -169,7 +169,7 @@ extern Default_141E10798* g_0000000141E10798;   // 0x0000000141E10798
 // iblis: differs typed view of the global message; the verified declarations use IObject*
 struct SubMerge_14141D0A0
 {
-    void sub_000000014141D0A0(const void* pFrom);   // 0x000000014141D0A0
+    void MergeFrom(const void* pFrom);   // 0x000000014141D0A0
 };
 void* sub_00000001413E3F80(void* pThis);   // 0x00000001413E3F80
 // iblis: differs returns the child message pointer; the verified prototype uses Owner_1413E3F80* and returns Msg_1413E3F80*
@@ -195,7 +195,7 @@ void Message_00000001413E4A10::MergeFrom(const Message_00000001413E4A10& from)
         {
             void* pSub = sub_00000001413E3F80(this);
             void* pArg = from.f_38 ? from.f_38 : g_0000000141E10798->f_38;
-            reinterpret_cast<SubMerge_14141D0A0*>(pSub)->sub_000000014141D0A0(pArg);
+            reinterpret_cast<SubMerge_14141D0A0*>(pSub)->MergeFrom(pArg);
         }
     }
     field_8.Append(from.field_8);
