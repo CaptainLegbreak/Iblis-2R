@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141031E10",
+ "target": "sub_0000000141031E10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pair_141031E10::GetDefault, Place_141031CD0::GetElement, Place_141031CD0::GetStorage, Handles_141031CD0::Find, Decode, GetStream, UPair_141031E10::?$View_141031CD0::?$View_141031CD0, UPair_141031E10::?$View_141031CD0::?$View_141031CD0, UPair_141031E10::?$View_141031CD0::operator[], As"
+ ],
+ "functions_verified": [
+  "0x0000000141031E10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9eaa51c64ee4139d4d038803f3443764a96659028dff5cdf7b0ad253f8a63318",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:36:06",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 11:04:32",
+   "released": "2026-12-17 11:08:51",
+   "reason": "logic and stack-local null path match; retail keeps nEntity in ecx and the entry dword in r8 (no rbx save), ours moves nEntity to rbx (6 bytes over)",
+   "compiles": 18,
+   "distance": 1002,
+   "last_problem": "sub_0000000141031E10: ours is 158 bytes, the original is 152",
+   "best": true
+  }
+ ]
+}
