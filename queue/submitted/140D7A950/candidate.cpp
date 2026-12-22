@@ -174,7 +174,7 @@ struct Owner_140718AE0;
 struct Owner_140721DA0;
 struct Owner_140C825D0;
 struct RepeatedPtrField_140724610;
-struct SubMerge_14075A760;
+struct Message_000000014075A760;
 struct SubMessage_140721C60;
 struct SubMessage_140721D00;
 struct sub_000000014073F6D0_Object;
@@ -202,10 +202,9 @@ struct RepeatedPtrField_140724610
 {
     void MergeFrom(const RepeatedPtrField_140724610& other);   // 0x0000000140724610
 };
-struct SubMerge_14075A760
+struct Message_000000014075A760
 {
-    void sub_000000014075A760(const void* pFrom);   // 0x000000014075A760
-    // iblis: differs called here on the sub-message; the established declaration only takes its address
+    void MergeFrom(const Message_000000014075A760& from);   // 0x000000014075A760
 };
 Message_140718AE0* sub_0000000140718AE0(Owner_140718AE0* pThis);   // 0x0000000140718AE0
 SubMessage_140721C60* sub_0000000140721C60(Message_140721C60* pThis);   // 0x0000000140721C60
@@ -268,7 +267,7 @@ void Message_0000000140D7A950::MergeFrom(const Message_0000000140D7A950& from)
         }
         if (from.has_48())
         {
-            ((SubMerge_14075A760*)sub_0000000140721D00((Message_140721D00*)this))->sub_000000014075A760(from.get_48());
+            ((Message_000000014075A760*)sub_0000000140721D00((Message_140721D00*)this))->MergeFrom(*reinterpret_cast<const Message_000000014075A760*>(from.get_48()));
         }
         if (from.has_50())
         {
