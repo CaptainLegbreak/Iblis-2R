@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:18:24Z",
+  "released": "2026-12-22 05:21:45Z",
+  "reason": "Near (333 vs 349 B, the gap is the second loop's registers plus alignment padding): resets every slot of the pool at +0x58/+0x60 twice (two identical inlined loops; per slot only the owner/p00 clear is conditional on owner != 0, the rest unconditional: three ids from g_141D38140, zero fields, flags at +0x34 through a null-checked pointer, bit 0 of +0x58 cleared, two more ids), sets the slot count to 0, calls vf3 on every listener at +0x48, then zeroes the listener count (+0x40) and +0x38 (source order n38 then n40 gives the original store order). First loop and the tail are byte-equal. In the second loop the original keeps the counter in r8 and the slot in rdx; ours uses edx/rax. Tried a separate Clear() with int/unsigned index, a shared index variable, and a named slot pointer.",
+  "compiles": 9,
+  "distance": 1016,
+  "last_problem": "Owner_140932D80::sub_0000000140932D80: ours is 333 bytes, the original is 349",
+  "best": true
+ }
+]
