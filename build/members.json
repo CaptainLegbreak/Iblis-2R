@@ -341,6 +341,14 @@
 "0x00000001404AFC60"
 ]
 },
+"AdvancedStatsPanel_140D041A0": {
+"pUnit": [
+360,
+8,
+"void* pUnit;",
+"0x0000000140D041A0"
+]
+},
 "Affix_1402414C0": {
 "nGroup": [
 4,
@@ -15175,6 +15183,14 @@
 "0x0000000140FEDE00"
 ]
 },
+"BlockBase_140FF0920": {
+"nUses": [
+8,
+4,
+"volatile long nUses;",
+"0x0000000140FF0920"
+]
+},
 "BlockHeader_140BBD210": {
 "nSize": [
 8,
@@ -15967,6 +15983,14 @@
 4,
 "int nFirst;",
 "0x0000000140FEDE00"
+]
+},
+"Block_140FF0920": {
+"nFirst": [
+40,
+4,
+"int nFirst;",
+"0x0000000140FF0920"
 ]
 },
 "Block_1410C0580": {
@@ -53377,6 +53401,14 @@
 4,
 "int nKind;",
 "0x0000000140F79F60"
+]
+},
+"Converter_140FD93E0": {
+"pVtbl": [
+0,
+8,
+"ConverterVtbl_140FD93E0* pVtbl;",
+"0x0000000140FD93E0"
 ]
 },
 "Converter_140FD99A0": {
@@ -91569,6 +91601,32 @@
 "0x0000000140D006D0"
 ]
 },
+"Event_140D041A0": {
+"bFlag": [
+24,
+1,
+"bool bFlag;",
+"0x0000000140D041A0"
+],
+"nEvent": [
+8,
+8,
+"unsigned long long nEvent;",
+"0x0000000140D041A0"
+],
+"nManager": [
+0,
+8,
+"unsigned long long nManager;",
+"0x0000000140D041A0"
+],
+"pData": [
+16,
+8,
+"void* pData;",
+"0x0000000140D041A0"
+]
+},
 "Event_140D08A70": {
 "bFlag": [
 24,
@@ -96279,6 +96337,14 @@
 4,
 "int nFirst;",
 "0x0000000140FEDE00"
+]
+},
+"First_140FF0920": {
+"nFirst": [
+0,
+4,
+"int nFirst;",
+"0x0000000140FF0920"
 ]
 },
 "Fitter_1400EC840": {
@@ -219905,6 +219971,38 @@
 "0x0000000141029640"
 ]
 },
+"Object_1410322D0": {
+"fScale": [
+24,
+4,
+"float fScale;",
+"0x00000001410322D0"
+],
+"nKeepSize": [
+28,
+4,
+"int nKeepSize;",
+"0x00000001410322D0"
+],
+"nPending": [
+88,
+4,
+"int nPending;",
+"0x00000001410322D0"
+],
+"tScaled": [
+16,
+8,
+"Point_1410322D0 tScaled;",
+"0x00000001410322D0"
+],
+"tSize": [
+8,
+8,
+"Point_1410322D0 tSize;",
+"0x00000001410322D0"
+]
+},
 "Object_141032370": {
 "fWeight": [
 40,
@@ -225567,6 +225665,20 @@
 8,
 "unsigned long long nStorage;",
 "0x00000001407C07B0"
+]
+},
+"OptionalInt_1406B06F0": {
+"bHas": [
+4,
+1,
+"bool bHas;",
+"0x00000001406B06F0"
+],
+"nValue": [
+0,
+4,
+"int nValue;",
+"0x00000001406B06F0"
 ]
 },
 "OptionalInt_140C1D290": {
@@ -274419,6 +274531,14 @@
 "0x0000000140FEDE00"
 ]
 },
+"Ref_140FF0920": {
+"pBlock": [
+0,
+8,
+"Block_140FF0920* pBlock;",
+"0x0000000140FF0920"
+]
+},
 "Ref_14101A300": {
 "pNode": [
 0,
@@ -294713,6 +294833,14 @@
 "0x0000000140FEDE00"
 ]
 },
+"Shared_140FF0920": {
+"nUses": [
+8,
+4,
+"volatile long nUses;",
+"0x0000000140FF0920"
+]
+},
 "Shared_14102A490": {
 "nRefs": [
 8,
@@ -306379,6 +306507,26 @@
 8,
 "char* pData;",
 "0x0000000140FD9100"
+]
+},
+"Span_140FD93E0": {
+"nCount": [
+8,
+4,
+"unsigned int nCount;",
+"0x0000000140FD93E0"
+],
+"nStride": [
+12,
+4,
+"unsigned int nStride;",
+"0x0000000140FD93E0"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x0000000140FD93E0"
 ]
 },
 "Span_140FD96C0": {
@@ -360639,6 +360787,14 @@
 1,
 "bool bActive;",
 "0x00000001406878F0"
+]
+},
+"Widget_1406B06F0": {
+"tSelected": [
+280,
+8,
+"OptionalInt_1406B06F0 tSelected;",
+"0x00000001406B06F0"
 ]
 },
 "Widget_1406B9F20": {
