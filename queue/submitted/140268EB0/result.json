@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140268EB0",
+ "target": "Array_140268EB0::Array_140268EB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, MoveIterator_140268EB0::MoveIterator_140268EB0, MoveIterator_140268EB0::operator*, MoveIterator_140268EB0::operator++, MoveIterator_140268EB0::operator!=, MoveIterator_140268EB0::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x0000000140268EB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0a0064e9d1eef87af6ce459853f2bcd5290898a89ccf8ff5c96a9adc9454d973",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:45:12",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:16:09Z",
+   "released": "2026-12-22 05:27:57Z",
+   "reason": "copy loop folding, known family blocker; see NOTES",
+   "compiles": 6,
+   "distance": 1016,
+   "last_problem": "Vector_140268EB0::Vector_140268EB0: ours is 364 bytes, the original is 348",
+   "best": true
+  }
+ ]
+}
