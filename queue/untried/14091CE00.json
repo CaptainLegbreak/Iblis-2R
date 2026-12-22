@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 04:58:01Z",
+  "reason": "Not tried: builds a 0xC0-byte callable (vtable 141717548 then 14175CB68, ctor 1402A5050) into a tagged small-buffer slot (helper 14005F1C0), sets state byte +0xC8 to 2 by xchg, posts it via 1407B9990/1407B9E10 and drops the returned shared pointer; 1413FB3C0 has the tagged-slot type."
+ }
+]
