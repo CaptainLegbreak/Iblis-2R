@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m19c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:44:50Z",
+  "released": "2026-12-22 11:46:26Z",
+  "reason": "equal but for the home slots of rbx/rbp/rsi (one slot further in the original, 3 bytes longer), see NOTES",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "traverse: ours is 564 bytes, the original is 567",
+  "best": true
+ }
+]
