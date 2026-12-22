@@ -108070,15 +108070,15 @@
 },
 "0x0000000140250EA0": {
 "name": "sub_0000000140250EA0",
-"proto": "int(Owner_140250EA0*,int,Info_140250EA0*)",
+"proto": "int(StatList*,int,StatRecord*)",
 "source": "definition in 0x0000000140250EA0",
-"text": "int sub_0000000140250EA0(Owner_140250EA0* pOwner, int nKey, Info_140250EA0* pInfo);"
+"text": "int sub_0000000140250EA0(StatList* pStatList, int nKey, StatRecord* pRecord);"
 },
 "0x0000000140250F10": {
 "name": "sub_0000000140250F10",
-"proto": "int(Owner_140250F10*,int,Info_140250F10*)",
+"proto": "int(StatList*,int,StatRecord*)",
 "source": "definition in 0x0000000140250F10",
-"text": "int sub_0000000140250F10(Owner_140250F10* pOwner, int nKey, Info_140250F10* pInfo);"
+"text": "int sub_0000000140250F10(StatList* pStatList, int nKey, StatRecord* pRecord);"
 },
 "0x0000000140252730": {
 "name": "sub_0000000140252730",

@@ -20,16 +20,16 @@ struct Mode_140250EA0
     Mode_140250EA0_Kind nMode;      // 0x00
 };
 
-struct Owner_140250EA0
+struct StatList
 {
     char _unk0x00[0x1C];
-    int nFlags;                     // 0x1C
+    int flags;                      // 0x1C
     char _unk0x20[0x10];
     Table_140250EA0 tPrimary;       // 0x30
     Table_140250EA0 tSecondary;     // 0xE8
 };
 
-struct Info_140250EA0
+struct StatRecord
 {
     char _unk0x00[5];
     unsigned char nFlags;           // 0x05
@@ -52,20 +52,20 @@ static inline int GetType(const Mode_140250EA0* pUnit)
 }
 
 // 0x0000000140250EA0
-int sub_0000000140250EA0(Owner_140250EA0* pOwner, int nKey, Info_140250EA0* pInfo)
+int sub_0000000140250EA0(StatList* pStatList, int nKey, StatRecord* pRecord)
 {
-    Entry_140250EA0* pEntry = ((Entry_140250EA0*)sub_0000000140250C10((Table_140250C10*)&pOwner->tPrimary, nKey));
+    Entry_140250EA0* pEntry = ((Entry_140250EA0*)sub_0000000140250C10((Table_140250C10*)&pStatList->tPrimary, nKey));
     if (!pEntry)
         return 0;
     int nValue = pEntry->nValue;
-    if (pInfo && (pInfo->nFlags & 2) && pOwner->nFlags < 0)
+    if (pRecord && (pRecord->nFlags & 2) && pStatList->flags < 0)
     {
-        Mode_140250EA0* pModeLocal = *(Mode_140250EA0**)((char*)pOwner + 0xE0);
+        Mode_140250EA0* pModeLocal = *(Mode_140250EA0**)((char*)pStatList + 0xE0);
     Mode_140250EA0*& pMode = pModeLocal;
         if ((GetType(pMode) == 0 || GetType(pMode) == 1))
         {
-            if (nValue < pInfo->nMinimum)
-                nValue = pInfo->nMinimum << pInfo->nShift;
+            if (nValue < pRecord->nMinimum)
+                nValue = pRecord->nMinimum << pRecord->nShift;
         }
     }
     return nValue;
