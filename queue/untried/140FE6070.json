@@ -28,5 +28,11 @@
   "contributor": "claude",
   "time": "2026-12-22 06:09:58Z",
   "reason": "980 B float/vertex loop with open callees 0x140FEC100 and 0x140805AE0; its twin 0x140FE6460 differs only in frame and one save"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 08:57:53Z",
+  "reason": "not attempted by 2r-6yyw: large and its callees are still open"
  }
 ]
