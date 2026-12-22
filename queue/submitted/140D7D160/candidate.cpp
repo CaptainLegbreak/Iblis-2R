@@ -158,8 +158,10 @@ struct Default_141DEB8F8
 };
 
 struct Child_140C82D80;
+struct Message_0000000140740E30;
 struct Message_000000014074F2A0;
 struct Message_0000000140754B00;
+struct Message_0000000140756C60;
 struct Message_14072B3E0;
 struct Message_14072B450;
 struct Message_14072B500;
@@ -167,11 +169,13 @@ struct Message_14072B5C0;
 struct Message_140C82D80;
 struct Owner_14072B450;
 struct Owner_14072B500;
-struct SubMerge_140740E30;
 struct SubMerge_140750790;
-struct Message_0000000140756C60;
 struct Sub_14072B5C0;
 struct sub_000000014073F6D0_Object;
+struct Message_0000000140740E30
+{
+    void MergeFrom(const Message_0000000140740E30& from);   // 0x0000000140740E30
+};
 struct Message_000000014074F2A0
 {
     void MergeFrom(const Message_000000014074F2A0& from);   // 0x000000014074F2A0
@@ -180,23 +184,18 @@ struct Message_0000000140754B00
 {
     void MergeFrom(const Message_0000000140754B00& from);   // 0x0000000140754B00
 };
+struct Message_0000000140756C60
+{
+    void MergeFrom(const Message_0000000140756C60& from);   // 0x0000000140756C60
+};
 struct Message_140C82D80
 {
     Child_140C82D80* MutableChild();   // 0x0000000140C82D80
-};
-struct SubMerge_140740E30
-{
-    void sub_0000000140740E30(const void* pFrom);   // 0x0000000140740E30
-    // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
 struct SubMerge_140750790
 {
     void sub_0000000140750790(const void* pFrom);   // 0x0000000140750790
     // iblis: differs called here on the sub-message; the established declaration only takes its address
-};
-struct Message_0000000140756C60
-{
-    void MergeFrom(const Message_0000000140756C60& from);   // 0x0000000140756C60
 };
 sub_000000014073F6D0_Object* sub_000000014072B3E0(Message_14072B3E0* pThis);   // 0x000000014072B3E0
 Message_14072B450* sub_000000014072B450(Owner_14072B450* pThis);   // 0x000000014072B450
@@ -208,7 +207,7 @@ struct Message_0000000140D7D160
 {
     unsigned char head[8];                      // 0x00
     unsigned char internal_metadata[8];         // 0x08
-    unsigned int has_bits;                      // 0x10
+    unsigned int has_bits[1];                      // 0x10
     unsigned char pad_14[0x4];
     void* f_18;                                 // 0x18
     void* f_20;                                 // 0x20
@@ -238,58 +237,58 @@ struct Message_0000000140D7D160
     unsigned int f_9C;                          // 0x9C
     float f_A0;                                 // 0xA0
 
-    bool has_A0() const { return (has_bits & 0x2000000u) != 0; }
-    bool has_9C() const { return (has_bits & 0x1000000u) != 0; }
-    bool has_98() const { return (has_bits & 0x800000u) != 0; }
-    bool has_90() const { return (has_bits & 0x400000u) != 0; }
-    bool has_88() const { return (has_bits & 0x200000u) != 0; }
-    bool has_80() const { return (has_bits & 0x100000u) != 0; }
-    bool has_78() const { return (has_bits & 0x80000u) != 0; }
-    bool has_70() const { return (has_bits & 0x40000u) != 0; }
-    bool has_6C() const { return (has_bits & 0x20000u) != 0; }
-    bool has_68() const { return (has_bits & 0x10000u) != 0; }
-    bool has_64() const { return (has_bits & 0x8000u) != 0; }
-    bool has_60() const { return (has_bits & 0x4000u) != 0; }
-    bool has_5C() const { return (has_bits & 0x2000u) != 0; }
-    bool has_58() const { return (has_bits & 0x1000u) != 0; }
-    bool has_54() const { return (has_bits & 0x800u) != 0; }
-    bool has_50() const { return (has_bits & 0x400u) != 0; }
-    bool has_44() const { return (has_bits & 0x200u) != 0; }
-    bool has_48() const { return (has_bits & 0x100u) != 0; }
-    bool has_42() const { return (has_bits & 0x80u) != 0; }
-    bool has_41() const { return (has_bits & 0x40u) != 0; }
-    bool has_40() const { return (has_bits & 0x20u) != 0; }
-    bool has_38() const { return (has_bits & 0x10u) != 0; }
-    bool has_30() const { return (has_bits & 0x8u) != 0; }
-    bool has_28() const { return (has_bits & 0x4u) != 0; }
-    bool has_20() const { return (has_bits & 0x2u) != 0; }
-    bool has_18() const { return (has_bits & 0x1u) != 0; }
-    const void* get_18() const { return f_18 ? f_18 : ((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_18; }
+    bool has_A0() const { return (has_bits[0] & 0x2000000u) != 0; }
+    bool has_9C() const { return (has_bits[0] & 0x1000000u) != 0; }
+    bool has_98() const { return (has_bits[0] & 0x800000u) != 0; }
+    bool has_90() const { return (has_bits[0] & 0x400000u) != 0; }
+    bool has_88() const { return (has_bits[0] & 0x200000u) != 0; }
+    bool has_80() const { return (has_bits[0] & 0x100000u) != 0; }
+    bool has_78() const { return (has_bits[0] & 0x80000u) != 0; }
+    bool has_70() const { return (has_bits[0] & 0x40000u) != 0; }
+    bool has_6C() const { return (has_bits[0] & 0x20000u) != 0; }
+    bool has_68() const { return (has_bits[0] & 0x10000u) != 0; }
+    bool has_64() const { return (has_bits[0] & 0x8000u) != 0; }
+    bool has_60() const { return (has_bits[0] & 0x4000u) != 0; }
+    bool has_5C() const { return (has_bits[0] & 0x2000u) != 0; }
+    bool has_58() const { return (has_bits[0] & 0x1000u) != 0; }
+    bool has_54() const { return (has_bits[0] & 0x800u) != 0; }
+    bool has_50() const { return (has_bits[0] & 0x400u) != 0; }
+    bool has_44() const { return (has_bits[0] & 0x200u) != 0; }
+    bool has_48() const { return (has_bits[0] & 0x100u) != 0; }
+    bool has_42() const { return (has_bits[0] & 0x80u) != 0; }
+    bool has_41() const { return (has_bits[0] & 0x40u) != 0; }
+    bool has_40() const { return (has_bits[0] & 0x20u) != 0; }
+    bool has_38() const { return (has_bits[0] & 0x10u) != 0; }
+    bool has_30() const { return (has_bits[0] & 0x8u) != 0; }
+    bool has_28() const { return (has_bits[0] & 0x4u) != 0; }
+    bool has_20() const { return (has_bits[0] & 0x2u) != 0; }
+    bool has_18() const { return (has_bits[0] & 0x1u) != 0; }
+    const Message_0000000140740E30& get_18() const { return f_18 ? *(const Message_0000000140740E30*)f_18 : *(const Message_0000000140740E30*)((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_18; }
     const void* get_20() const { return f_20 ? f_20 : ((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_20; }
-    const void* get_28() const { return f_28 ? f_28 : ((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_28; }
+    const Message_0000000140756C60& get_28() const { return f_28 ? *(const Message_0000000140756C60*)f_28 : *(const Message_0000000140756C60*)((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_28; }
     const Message_0000000140754B00& get_30() const { return f_30 ? *(const Message_0000000140754B00*)f_30 : *(const Message_0000000140754B00*)((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_30; }
     const Message_000000014074F2A0& get_38() const { return f_38 ? *(const Message_000000014074F2A0*)f_38 : *(const Message_000000014074F2A0*)((Default_141DEB8F8*)Default_141DEB8F8::default_instance_)->f_38; }
-    void set_40(unsigned char value) { has_bits |= 0x20u; f_40 = value; }
-    void set_41(unsigned char value) { has_bits |= 0x40u; f_41 = value; }
-    void set_42(unsigned char value) { has_bits |= 0x80u; f_42 = value; }
-    void set_48(unsigned long long value) { has_bits |= 0x100u; f_48 = value; }
-    void set_44(float value) { has_bits |= 0x200u; f_44 = value; }
-    void set_50(float value) { has_bits |= 0x400u; f_50 = value; }
-    void set_54(float value) { has_bits |= 0x800u; f_54 = value; }
-    void set_58(float value) { has_bits |= 0x1000u; f_58 = value; }
-    void set_5C(float value) { has_bits |= 0x2000u; f_5C = value; }
-    void set_60(float value) { has_bits |= 0x4000u; f_60 = value; }
-    void set_64(float value) { has_bits |= 0x8000u; f_64 = value; }
-    void set_68(float value) { has_bits |= 0x10000u; f_68 = value; }
-    void set_6C(float value) { has_bits |= 0x20000u; f_6C = value; }
-    void set_70(unsigned long long value) { has_bits |= 0x40000u; f_70 = value; }
-    void set_78(unsigned long long value) { has_bits |= 0x80000u; f_78 = value; }
-    void set_80(unsigned long long value) { has_bits |= 0x100000u; f_80 = value; }
-    void set_88(unsigned long long value) { has_bits |= 0x200000u; f_88 = value; }
-    void set_90(unsigned long long value) { has_bits |= 0x400000u; f_90 = value; }
-    void set_98(unsigned int value) { has_bits |= 0x800000u; f_98 = value; }
-    void set_9C(unsigned int value) { has_bits |= 0x1000000u; f_9C = value; }
-    void set_A0(float value) { has_bits |= 0x2000000u; f_A0 = value; }
+    void set_40(unsigned char value) { has_bits[0] |= 0x20u; f_40 = value; }
+    void set_41(unsigned char value) { has_bits[0] |= 0x40u; f_41 = value; }
+    void set_42(unsigned char value) { has_bits[0] |= 0x80u; f_42 = value; }
+    void set_48(unsigned long long value) { has_bits[0] |= 0x100u; f_48 = value; }
+    void set_44(float value) { has_bits[0] |= 0x200u; f_44 = value; }
+    void set_50(float value) { has_bits[0] |= 0x400u; f_50 = value; }
+    void set_54(float value) { has_bits[0] |= 0x800u; f_54 = value; }
+    void set_58(float value) { has_bits[0] |= 0x1000u; f_58 = value; }
+    void set_5C(float value) { has_bits[0] |= 0x2000u; f_5C = value; }
+    void set_60(float value) { has_bits[0] |= 0x4000u; f_60 = value; }
+    void set_64(float value) { has_bits[0] |= 0x8000u; f_64 = value; }
+    void set_68(float value) { has_bits[0] |= 0x10000u; f_68 = value; }
+    void set_6C(float value) { has_bits[0] |= 0x20000u; f_6C = value; }
+    void set_70(unsigned long long value) { has_bits[0] |= 0x40000u; f_70 = value; }
+    void set_78(unsigned long long value) { has_bits[0] |= 0x80000u; f_78 = value; }
+    void set_80(unsigned long long value) { has_bits[0] |= 0x100000u; f_80 = value; }
+    void set_88(unsigned long long value) { has_bits[0] |= 0x200000u; f_88 = value; }
+    void set_90(unsigned long long value) { has_bits[0] |= 0x400000u; f_90 = value; }
+    void set_98(unsigned int value) { has_bits[0] |= 0x800000u; f_98 = value; }
+    void set_9C(unsigned int value) { has_bits[0] |= 0x1000000u; f_9C = value; }
+    void set_A0(float value) { has_bits[0] |= 0x2000000u; f_A0 = value; }
 
     void MergeFrom(const Message_0000000140D7D160& from);
 };
@@ -300,11 +299,11 @@ void Message_0000000140D7D160::MergeFrom(const Message_0000000140D7D160& from)
 {
 #line 1231 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\performance_decrease_update.pb.cc"
     GOOGLE_CHECK_NE(&from, this);
-    if (from.has_bits & 0xFFu)
+    if (from.has_bits[0] & 0xFFu)
     {
         if (from.has_18())
         {
-            ((SubMerge_140740E30*)sub_000000014072B3E0((Message_14072B3E0*)this))->sub_0000000140740E30(from.get_18());
+            ((Message_0000000140740E30*)sub_000000014072B3E0((Message_14072B3E0*)this))->MergeFrom(from.get_18());
         }
         if (from.has_20())
         {
@@ -312,7 +311,7 @@ void Message_0000000140D7D160::MergeFrom(const Message_0000000140D7D160& from)
         }
         if (from.has_28())
         {
-            ((Message_0000000140756C60*)sub_000000014072B500((Owner_14072B500*)this))->MergeFrom(*(const Message_0000000140756C60*)from.get_28());
+            ((Message_0000000140756C60*)sub_000000014072B500((Owner_14072B500*)this))->MergeFrom(from.get_28());
         }
         if (from.has_30())
         {
@@ -335,7 +334,7 @@ void Message_0000000140D7D160::MergeFrom(const Message_0000000140D7D160& from)
             set_42(from.f_42);
         }
     }
-    if (from.has_bits & 0xFF00u)
+    if (from.has_bits[0] & 0xFF00u)
     {
         if (from.has_48())
         {
@@ -370,7 +369,7 @@ void Message_0000000140D7D160::MergeFrom(const Message_0000000140D7D160& from)
             set_64(from.f_64);
         }
     }
-    if (from.has_bits & 0xFF0000u)
+    if (from.has_bits[0] & 0xFF0000u)
     {
         if (from.has_68())
         {
@@ -405,7 +404,7 @@ void Message_0000000140D7D160::MergeFrom(const Message_0000000140D7D160& from)
             set_98(from.f_98);
         }
     }
-    if (from.has_bits & 0xFF000000u)
+    if (from.has_bits[0] & 0xFF000000u)
     {
         if (from.has_9C())
         {

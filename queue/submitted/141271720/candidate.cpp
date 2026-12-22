@@ -27,10 +27,11 @@ struct UIntHashTable_14008B260
 };
 struct Value_141271720
 {
-    Value_141271720() { pData = aBuffer; nSize = 0; nCapacity = 0x800000000000000full; *pData = 0; n28 = 0; n30 = 0; }
+    Value_141271720() { pData = aBuffer; nSize = 0; nCapacity = 15; bInline = 1; *pData = 0; n28 = 0; n30 = 0; }
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10, top bit: the text is in aBuffer
+    unsigned long long nCapacity : 63;           // 0x10, top bit: the text is in aBuffer
+    unsigned long long bInline : 1;
     char aBuffer[0x10];                     // 0x18
     unsigned long long n28;                 // 0x28
     int n30;                                // 0x30

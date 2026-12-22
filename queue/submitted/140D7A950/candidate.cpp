@@ -159,6 +159,9 @@ struct Default_141DEB8F0
     static void* default_instance_;   // 0x0000000141DEB8F0
 };
 
+struct Message_000000014073E200;
+struct Message_0000000140740E30;
+struct Message_0000000140749830;
 struct Message_000000014075CDD0;
 struct Message_140718AE0;
 struct Message_140721C60;
@@ -170,14 +173,23 @@ struct Owner_140718AE0;
 struct Owner_140721DA0;
 struct Owner_140C825D0;
 struct RepeatedPtrField_140724610;
-struct Message_000000014073E200;
-struct SubMerge_140740E30;
-struct Message_0000000140749830;
 struct SubMerge_14075A760;
 struct SubMerge_140D795A0;
 struct SubMessage_140721C60;
 struct SubMessage_140721D00;
 struct sub_000000014073F6D0_Object;
+struct Message_000000014073E200
+{
+    void MergeFrom(const Message_000000014073E200& from);   // 0x000000014073E200
+};
+struct Message_0000000140740E30
+{
+    void MergeFrom(const Message_0000000140740E30& from);   // 0x0000000140740E30
+};
+struct Message_0000000140749830
+{
+    void MergeFrom(const Message_0000000140749830& from);   // 0x0000000140749830
+};
 struct Message_000000014075CDD0
 {
     void MergeFrom(const Message_000000014075CDD0& from);   // 0x000000014075CDD0
@@ -186,22 +198,10 @@ struct RepeatedPtrField_140724610
 {
     void MergeFrom(const RepeatedPtrField_140724610& other);   // 0x0000000140724610
 };
-struct Message_000000014073E200
-{
-    void MergeFrom(const Message_000000014073E200& from);   // 0x000000014073E200
-};
-struct SubMerge_140740E30
-{
-    void sub_0000000140740E30(const void* pFrom);   // 0x0000000140740E30
-    // iblis: differs called here on the sub-message; the established declaration only takes its address
-};
-struct Message_0000000140749830
-{
-    void MergeFrom(const Message_0000000140749830& from);   // 0x0000000140749830
-};
 struct SubMerge_14075A760
 {
     void sub_000000014075A760(const void* pFrom);   // 0x000000014075A760
+    // iblis: differs called here on the sub-message; the established declaration only takes its address
 };
 struct SubMerge_140D795A0
 {
@@ -219,7 +219,7 @@ struct Message_0000000140D7A950
 {
     unsigned char head[8];                      // 0x00
     unsigned char internal_metadata[8];         // 0x08
-    unsigned int has_bits;                      // 0x10
+    unsigned int has_bits[1];                      // 0x10
     unsigned char pad_14[0x4];
     void* f_18;                                 // 0x18
     void* f_20;                                 // 0x20
@@ -229,18 +229,18 @@ struct Message_0000000140D7A950
     void* f_50;                                 // 0x50
     void* f_58;                                 // 0x58
 
-    bool has_58() const { return (has_bits & 0x40u) != 0; }
-    bool has_50() const { return (has_bits & 0x20u) != 0; }
-    bool has_48() const { return (has_bits & 0x10u) != 0; }
-    bool has_40() const { return (has_bits & 0x8u) != 0; }
-    bool has_20() const { return (has_bits & 0x2u) != 0; }
-    bool has_18() const { return (has_bits & 0x1u) != 0; }
-    const void* get_18() const { return f_18 ? f_18 : ((Default_141DEB8F0*)Default_141DEB8F0::default_instance_)->f_18; }
+    bool has_58() const { return (has_bits[0] & 0x40u) != 0; }
+    bool has_50() const { return (has_bits[0] & 0x20u) != 0; }
+    bool has_48() const { return (has_bits[0] & 0x10u) != 0; }
+    bool has_40() const { return (has_bits[0] & 0x8u) != 0; }
+    bool has_20() const { return (has_bits[0] & 0x2u) != 0; }
+    bool has_18() const { return (has_bits[0] & 0x1u) != 0; }
+    const Message_0000000140749830& get_18() const { return f_18 ? *(const Message_0000000140749830*)f_18 : *(const Message_0000000140749830*)((Default_141DEB8F0*)Default_141DEB8F0::default_instance_)->f_18; }
     const void* get_20() const { return f_20 ? f_20 : ((Default_141DEB8F0*)Default_141DEB8F0::default_instance_)->f_20; }
     const Message_000000014075CDD0& get_40() const { return f_40 ? *(const Message_000000014075CDD0*)f_40 : *(const Message_000000014075CDD0*)((Default_141DEB8F0*)Default_141DEB8F0::default_instance_)->f_40; }
     const void* get_48() const { return f_48 ? f_48 : ((Default_141DEB8F0*)Default_141DEB8F0::default_instance_)->f_48; }
-    const void* get_50() const { return f_50 ? f_50 : ((Default_141DEB8F0*)Default_141DEB8F0::default_instance_)->f_50; }
-    const void* get_58() const { return f_58 ? f_58 : ((Default_141DEB8F0*)Default_141DEB8F0::default_instance_)->f_58; }
+    const Message_000000014073E200& get_50() const { return f_50 ? *(const Message_000000014073E200*)f_50 : *(const Message_000000014073E200*)((Default_141DEB8F0*)Default_141DEB8F0::default_instance_)->f_50; }
+    const Message_0000000140740E30& get_58() const { return f_58 ? *(const Message_0000000140740E30*)f_58 : *(const Message_0000000140740E30*)((Default_141DEB8F0*)Default_141DEB8F0::default_instance_)->f_58; }
 
     void MergeFrom(const Message_0000000140D7A950& from);
 };
@@ -252,11 +252,11 @@ void Message_0000000140D7A950::MergeFrom(const Message_0000000140D7A950& from)
 #line 1007 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_quest_reward_update.pb.cc"
     GOOGLE_CHECK_NE(&from, this);
     ((RepeatedPtrField_140724610*)&f_28)->MergeFrom(*(const RepeatedPtrField_140724610*)&from.f_28);
-    if (from.has_bits & 0xFFu)
+    if (from.has_bits[0] & 0xFFu)
     {
         if (from.has_18())
         {
-            ((Message_0000000140749830*)sub_0000000140718AE0((Owner_140718AE0*)this))->MergeFrom(*(const Message_0000000140749830*)from.get_18());
+            ((Message_0000000140749830*)sub_0000000140718AE0((Owner_140718AE0*)this))->MergeFrom(from.get_18());
         }
         if (from.has_20())
         {
@@ -272,11 +272,11 @@ void Message_0000000140D7A950::MergeFrom(const Message_0000000140D7A950& from)
         }
         if (from.has_50())
         {
-            ((Message_000000014073E200*)sub_0000000140721DA0((Owner_140721DA0*)this))->MergeFrom(*(const Message_000000014073E200*)from.get_50());
+            ((Message_000000014073E200*)sub_0000000140721DA0((Owner_140721DA0*)this))->MergeFrom(from.get_50());
         }
         if (from.has_58())
         {
-            ((SubMerge_140740E30*)sub_0000000140721E60((Message_140721E60*)this))->sub_0000000140740E30(from.get_58());
+            ((Message_0000000140740E30*)sub_0000000140721E60((Message_140721E60*)this))->MergeFrom(from.get_58());
         }
     }
     sub_0000000140A7CDE0(&internal_metadata, &from.internal_metadata);
