@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001408AED10: ours is 202 bytes, the original is 200",
   "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 05:57:49Z",
+  "released": "2026-12-22 06:12:16Z",
+  "reason": "vector reserve, right size with the new entries; 20 bytes: allocator call setup order",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_00000001408AED10: ours is 202 bytes, the original is 200"
  }
 ]
