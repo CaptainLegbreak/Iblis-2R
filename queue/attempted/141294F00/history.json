@@ -9,5 +9,15 @@
   "distance": 1008,
   "last_problem": "sub_0000000141294F00: ours is 445 bytes, the original is 561",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:03:49Z",
+  "released": "2026-12-22 04:04:06Z",
+  "reason": "protoc-form draft: sub_0000000141294F00: ours is 569 bytes, the original is 561",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "sub_0000000141294F00: ours is 445 bytes, the original is 561"
  }
 ]
