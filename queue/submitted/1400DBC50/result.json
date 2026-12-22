@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400DBC50",
+ "target": "sub_00000001400DBC50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::IsUint, It::It, It::operator!=, Find, MemberEnd, EntryRef::EntryRef"
+ ],
+ "functions_verified": [
+  "0x00000001400DBC50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0c3224f231e469cf27a910cc718c3205ae3b5a5c41234d4d684ff8107c2fbe66",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:57:08",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 2,
+ "history": []
+}
