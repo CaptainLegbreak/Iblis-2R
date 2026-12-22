@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:36:42Z",
+  "released": "2026-12-22 18:43:03Z",
+  "reason": "2r-c9q2: unit kill for an attacker (UNITS_IsDead, 0x140284120(u,0,1,1,1), death event {attacker, unit, 0x4D, 1, arg6, -1, 0, 0x38, null} to 0x1403AEF40, 0x14027EC60(unit, attacker), 0x140441530(game, unit, monster owner data, 0xB), type-2 event nodes at +0x148 via 0x140335020, 0x140336310(game, unit, 2, frame+1, 0,0,0,0)). Same size, all instructions line up except: the original keeps the unit in rdi and the attacker in rbx (ours swapped); the default case of the dead check falls through to its own return (ours jne/jmp); and the monster owner load uses r8 with rbp as the null. Tried a guarded single if, the verified UNITS_IsDead, an owner helper.",
+  "compiles": 9,
+  "distance": 1012,
+  "last_problem": "sub_00000001404156A0: ours is 388 bytes, the original is 400",
+  "best": true
+ }
+]
