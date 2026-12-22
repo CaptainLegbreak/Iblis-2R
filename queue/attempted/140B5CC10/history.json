@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:00:33Z",
+  "released": "2026-12-22 07:09:12Z",
+  "reason": "One register apart: casc log 'Missing archive detected for offset %llu', then when 0x140B66DF0 (delete key) fails, hex the 16-byte key into a char[33] via 0x140BC60B0 with buf, 33, key, 16 and log 'Failed to delete key %s ...'. The original builds the buffer address for the second log in r9 (then zeroes r9 for the line argument); ours uses rax. Tried a pointer local for the buffer.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "data ??_C@_02GMAKCBGE@?$DM?$DO@ would sit at 0x109e91197, outside the image: the original's instruction there is not ours"
+ }
+]
