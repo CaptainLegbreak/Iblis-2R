@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406D3E90",
+ "target": "sub_00000001406D3E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PointArray_1406D3E90::PointArray_1406D3E90, PointArray_1406D3E90::~PointArray_1406D3E90, SpanArray_1406D3E90::SpanArray_1406D3E90, SpanArray_1406D3E90::~SpanArray_1406D3E90, Outline_1406D3E90::Outline_1406D3E90, Outline_1406D3E90::~Outline_1406D3E90"
+ ],
+ "functions_verified": [
+  "0x00000001406D3E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "88e14c128395422219952e1fa643bbf606ad3c5cb2527b9fa7313238777464f8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:07:36",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 16,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-22 06:33:07Z",
+   "released": "2026-12-22 06:47:34Z",
+   "reason": "only r9 vs r10 for one constant: image has r9 free because 0x1406D3570 arg 3 is unused (never read, never set at its 3 sites); see NOTES.md",
+   "compiles": 7,
+   "distance": 16,
+   "last_problem": "sub_00000001406D3E90: 16 byte(s) differ, first at +0x2d: ours ba 80 00 00 00 00 00 00 / original b9 80 00 00 00 00 00 00",
+   "best": true
+  }
+ ]
+}

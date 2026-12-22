@@ -40,9 +40,9 @@ struct SpanArray_1406D3E90
     Span_1406D3E90 aInline[0x80];       // 0x18
     SpanArray_1406D3E90()
     {
+        nSize = 0;
         pData = aInline;
         nCapacity = (long long)0x8000000000000080ull;
-        nSize = 0;
     }
     ~SpanArray_1406D3E90()
     {
@@ -66,15 +66,14 @@ struct Outline_1406D3E90
 struct Font_1406D3E90;
 struct Glyph_1406D3E90;
 struct Style_1406D3E90;
-struct Tag_1406D3E90 {};
-void sub_00000001406D3570(Font_1406D3E90* pFont, Glyph_1406D3E90* pGlyph, Outline_1406D3E90* pOutline, Tag_1406D3E90 tTag, const Style_1406D3E90* pStyle);   // 0x00000001406D3570
+void sub_00000001406D3570(Font_1406D3E90* pFont, Glyph_1406D3E90* pGlyph, Outline_1406D3E90* pOutline, float fScale, const Style_1406D3E90* pStyle);   // 0x00000001406D3570
 
 // Builds the glyph's outline and returns its size in whole pixels.
 // 0x00000001406D3E90
-void sub_00000001406D3E90(Font_1406D3E90* pFont, Glyph_1406D3E90* pGlyph, int* pSize, Tag_1406D3E90 tTag, const Style_1406D3E90* pStyle)
+void sub_00000001406D3E90(Font_1406D3E90* pFont, Glyph_1406D3E90* pGlyph, int* pSize, float fScale, const Style_1406D3E90* pStyle)
 {
     Outline_1406D3E90 tOutline;
-    sub_00000001406D3570(pFont, pGlyph, &tOutline, tTag, pStyle);
+    sub_00000001406D3570(pFont, pGlyph, &tOutline, fScale, pStyle);
     pSize[0] = tOutline.nWidth >> 6;
     pSize[1] = tOutline.nHeight >> 6;
 }

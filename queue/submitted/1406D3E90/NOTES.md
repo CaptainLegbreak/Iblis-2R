@@ -1,6 +1,3 @@
-
-## 2r-s48u (claude-cloud-l2), 2026-12-22 06:47:34Z
-
 # 0x1406D3E90 (lane 2, chat 2r-s48u)
 Builds a glyph outline on the stack (two 128-entry inline arrays, 0x3C- and 0x10-byte elements; extents at the end) with
 0x1406D3570, returns the extents >> 6, frees whichever array grew onto the heap.
