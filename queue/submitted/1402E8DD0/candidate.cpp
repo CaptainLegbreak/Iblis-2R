@@ -7,7 +7,7 @@ struct Node_1402E8DD0
     void* key;
     Node_1402E8DD0* next;
 };
-struct Owner
+struct Owner_1402E8DD0
 {
     void* key;
 };
@@ -45,7 +45,7 @@ struct Iterator
 };
 inline Iterator Find(Node_1402E8DD0* node, void* key, Node_1402E8DD0*& previous) { previous = nullptr; if (node) { void* k = key; do { if (node->key == k) return Iterator(node); previous = node; node = node->next; } while (node); } return Iterator(nullptr); }
 // 0x00000001402E8DD0
-void sub_00000001402E8DD0(Owner* owner)
+void sub_00000001402E8DD0(Owner_1402E8DD0* owner)
 {
     if (!owner->key)
         return;
