@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414FC910",
+ "target": "Derived_1414FC910::Derived_1414FC910",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, RefCount_1414FC910::RefCount_1414FC910, RefCount_1414FC910::Destroy, RefCount_1414FC910::DeleteThis, Handler_1414FC910::Handler_1414FC910, Control_1414FC910::Control_1414FC910, Control_1414FC910::operator new, Holder_1414FC910::Holder_1414FC910, Holder_1414FC910::Ref, Holder_1414FC910::~Holder_1414FC910"
+ ],
+ "functions_verified": [
+  "0x00000001414FC910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "efbb8398838ea27e87008064741b0cc5512e24b9662043a746a01c952e7bc65c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:26:59",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": []
+}
