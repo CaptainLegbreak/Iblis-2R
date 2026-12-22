@@ -1580,3 +1580,21 @@ callee), 0x1400A3710 (per-element destroy), 0x140104940 (string fields), 0x14015
   with equal bytes were sent back because all of them said `Class_140547D90` with the member at a different offset.
 - Open: two `GOOGLE_CHECK`s in one function, each with its own stack slot (0x141427E40, 14 functions; probably also the
   788 and 792 byte ones). Ours share a slot whatever the scoping, types or helpers; everything else is equal.
+
+## Protobuf ByteSize shapes (chat 2r-23xb, 2026-12-22)
+
+- Has-bits mask 0x1fe: when a repeated field comes first (it owns bit 0), protoc 2.6.1 starts the first block at the
+  next field: `if (_has_bits_[1 / 32] & (0xffu << (1 % 32)))`. MSVC folds that and the one has-test inside into
+  `test eax, 0x1fe / setne / test al, 2 / setne / test al, dl` (0x1411E4170; the same code at 0x141183B70's second
+  block uses `0xffu << (8 % 32)`).
+- Default instance: if field 1 reads it inside its null branch and the image then loads it into a callee-saved
+  register, field 1's accessor reads `default_instance_` itself and a local copy starts right after field 1
+  (0x1411888F0, 0x141183B70). A load at the top of the block is a local before field 1 (0x141266420, 0x14125C7E0).
+- A repeated field of messages whose ByteSize LTCG inlined, with the elements' default instance in a register for the
+  whole loop: `int i = 0; if (field_size() > 0) { const T* d = T::default_instance_; for (; i < ...; i++) ... }`
+  with the element's ByteSize taking `d` (0x141221D70, 0x141225160).
+- A string sized as `(total + varint) + (length + 1)`: read the length once into an int and write
+  `total_size += 1 + (VarintSize32(n) + n)` (0x1411CCA30). The forms `(varint + 1) + length` (0x141186FD0) and
+  `total + 2 + (varint + size)` for a sub-message (0x14117DF80) are still open.
+- A message's ByteSize called directly (not virtually) on a field needs the qualified name:
+  `field().Message_X::ByteSize()`.
