@@ -58,5 +58,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "FunctionImpl_1413727B0::CopyTo: ours ends after 32 bytes, but the original continues (next byte 8b)"
+ },
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-22 01:56:22Z",
+  "released": "2026-12-22 01:56:48Z",
+  "reason": "copy of a solved function, ported: family of 14111D040: DIFF sub_00000001413727B0: ours ends after 32 bytes, but the original continues (next byte 8b)",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_00000001413727B0: ours ends after 32 bytes, but the original continues (next byte 8b)"
  }
 ]
