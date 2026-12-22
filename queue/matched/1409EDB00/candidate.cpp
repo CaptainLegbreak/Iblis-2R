@@ -1,4 +1,9 @@
-// FreeType 2.9.1 (src/sfnt/ttmtx.c): tt_face_get_metrics.
+// tt_face_get_metrics from the published source of FreeType 2.9.1 (src/sfnt/ttmtx.c, src/base/ftstream.c),
+// with its record types cut down to the fields used here. It is FreeType's own code, not a reconstruction.
+// Copyright 2006-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// Copyright 2000-2018 by David Turner, Robert Wilhelm, and Werner Lemberg.
+// This file is part of the FreeType project, and may only be used, modified, and distributed under the terms of the
+// FreeType project license (NOTICE-FreeType.txt).
 
 #define FT_SET_ERROR( expression ) \
           ( ( error = (expression) ) != 0 )
