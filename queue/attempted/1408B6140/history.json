@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:46:15Z",
+  "released": "2026-12-22 12:47:29Z",
+  "reason": "2r-c9q2: swap of two 0x170 entries (same entry as the submitted 0x1408B5FB0): tmp(move a); a = b via 0x1408B7050; b = move(tmp) inline (MoveFrom 0x140088E90 on both strings, then seven scalars). Attached has every instruction right (437 = 437 in size) but the scalar loads/stores of the temp's construction and of the last assignment are scheduled differently (the original hoists the float loads at +0x15C/+0x160 ahead of the int stores). A struct for the scalars or a float vector turns the copies into block moves.",
+  "compiles": 4,
+  "distance": 188,
+  "last_problem": "sub_00000001408B6140: 188 byte(s) differ, first at +0x5f: ours 89 84 24 70 01 00 00 48 / original f3 0f 10 83 5c 01 00 00",
+  "best": true
+ }
+]
