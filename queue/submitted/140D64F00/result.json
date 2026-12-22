@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D64F00",
+ "target": "sub_0000000140D64F00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Weak_140D64F00::Weak_140D64F00, Strong_140D64F00::Strong_140D64F00"
+ ],
+ "functions_verified": [
+  "0x0000000140D64F00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1c2117ea2e2950d164fa0c6e559fc6c506ca53a3ac7c84cc9295dd8946c572ca",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:51:45",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:20:20",
+   "released": "2026-12-14 09:23:37",
+   "reason": "prologue scheduling (pfn into rbx, ctrl block into r8); logic and by-value ref copies complete",
+   "compiles": 16,
+   "distance": 48,
+   "last_problem": "sub_0000000140D64F00: 48 byte(s) differ, first at +0x6: ours 48 8b 41 10 4c 8b d1 48 / original 4c 8b 41 18 4c 8b da 48",
+   "best": true
+  }
+ ]
+}

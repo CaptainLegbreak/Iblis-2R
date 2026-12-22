@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408F6140",
+ "target": "sub_00000001408F6140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Array_1408F6140::~Array_1408F6140, Object_1408F6140::~Object_1408F6140, ??_GObject_1408F6140@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001408F6140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "feb14eb507d29e83fb7341a8853487c11f567836ce52debf88222f32648b3fab",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:51:47",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 11:44:55",
+   "released": "2026-12-14 11:45:47",
+   "reason": "deleting dtor like 1408242D0/14083EF50: original keeps the null test on this after the member dtors and shrink-wraps rbx/rsi; MSVC drops the test (a volatile capacity keeps the test but changes the compare)",
+   "compiles": 2,
+   "distance": 1014,
+   "last_problem": "sub_00000001408F6140: ours is 127 bytes, the original is 141",
+   "best": true
+  }
+ ]
+}
