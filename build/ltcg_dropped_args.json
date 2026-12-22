@@ -2956,6 +2956,15 @@
    "sites": 1,
    "manual": true,
    "evidence": "verifier check 2026-12-22: the only call site doesn't set rdx for the call, and the body writes edx before reading it; user's standing yes"
+  },
+  "0x000000014084B820": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; none of the 4 call sites sets it; no tail calls or address-taken uses"
   }
  }
 }
