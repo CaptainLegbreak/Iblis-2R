@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:21:32Z",
+  "released": "2026-12-22 13:27:27Z",
+  "reason": "near miss 414/415: all stores right, the original's second zero register (eax) for four stores not reproduced",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "sub_00000001410E1030: ours is 414 bytes, the original is 415",
+  "best": true
+ }
+]
