@@ -9,5 +9,15 @@
   "distance": 1,
   "last_problem": "data $LN4: 1 byte(s) differ, first at +0x6: ours 39 / original 35",
   "best": true
+ },
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:22:57Z",
+  "released": "2026-12-22 12:23:16Z",
+  "reason": "Still one register swap: disposition esi and flags r14 in the image, ours the other way round. Or-ing FILE_ATTRIBUTE_NORMAL in the CreateFileW argument gives the image's registers but puts the bts late; see NOTES",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "data $LN4: 1 byte(s) differ, first at +0x6: ours 39 / original 35"
  }
 ]
