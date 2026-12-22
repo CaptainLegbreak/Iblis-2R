@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B25150",
+ "target": "sub_0000000140B25150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Slots_140B25150::~Slots_140B25150, Object_140B25150::~Object_140B25150, ??_GObject_140B25150@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140B25150"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9bac0e3ad011a4aa1ef7903b487fed41743baed9ef621fcbbeb9e6530dc9c11e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:04:47",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:20:42",
+   "released": "2026-12-14 00:24:53",
+   "reason": "eh vector destructor iterator not produced by our compile; see NOTES.md",
+   "compiles": 4,
+   "distance": 1028,
+   "last_problem": "sub_0000000140B25150: ours is 145 bytes, the original is 117",
+   "best": true
+  }
+ ]
+}
