@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 11:02:47Z",
+  "reason": "0x14110C260 (FindBefore) gets the bucket mask in rcx, its this is unused under LTCG, and it has no build/ltcg_dropped_args.json entry (69FB0 has a manual one)"
+ }
+]
