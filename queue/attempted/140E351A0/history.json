@@ -9,5 +9,15 @@
   "distance": 1,
   "last_problem": "sub_0000000140E351A0: 1 byte(s) differ, first at +0x2b: ours 49 83 c0 40 e8 00 00 00 / original 41 83 c0 40 e8 6c c0 73",
   "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:42:12Z",
+  "released": "2026-12-22 08:44:31Z",
+  "reason": "1 byte, add r8 against add r8d in the memset size: 120 more variants, see NOTES",
+  "compiles": 3,
+  "distance": 1,
+  "last_problem": "sub_0000000140E351A0: 1 byte(s) differ, first at +0x2b: ours 49 83 c0 40 e8 00 00 00 / original 41 83 c0 40 e8 6c c0 73"
  }
 ]
