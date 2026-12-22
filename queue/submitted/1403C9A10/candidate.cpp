@@ -26,7 +26,6 @@ struct IdentityHashNode_C9A10
     unsigned nKey;                                        // +0x08
 };
 
-
 struct IdentityHashTable_C9A10
 {
     unsigned long long nBucketCount;                   // +0x00
@@ -46,8 +45,8 @@ void sub_00000001403C9A10(IdentityHashTable_C9A10* pMap, unsigned long long nReq
     unsigned long long nMinimum = (unsigned long long)(fSize / pMap->fMaxLoadFactor);
     if (fSize > (float)nMinimum * pMap->fMaxLoadFactor)
         ++nMinimum;
-    if (nMinimum < nRequested)
-        nMinimum = nRequested;
+    [&]() { if (nMinimum < nRequested)
+        nMinimum = nRequested; }();
 
     unsigned long long nBuckets = 8;
     while (nBuckets < nMinimum)
@@ -66,7 +65,8 @@ void sub_00000001403C9A10(IdentityHashTable_C9A10* pMap, unsigned long long nReq
     {
         for (unsigned long long i = 0; i < pMap->nBucketCount; ++i)
         {
-            IdentityHashNode_C9A10* pNode = pMap->ppBuckets[i];
+            IdentityHashNode_C9A10* o_pNode = pMap->ppBuckets[i];
+            IdentityHashNode_C9A10*& pNode = o_pNode;
             while (pNode)
             {
                 const unsigned long long nHash = HashKey(pNode->nKey);

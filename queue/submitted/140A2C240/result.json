@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A2C240",
+ "target": "sub_0000000140A2C240",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A2C240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4807cdcc553d1c9acafc9453b8b577302519516762f2f1c9dff1e4747eac33f9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:59:02",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 10:12:54",
+   "released": "2026-12-13 10:19:17",
+   "reason": "same code, different scheduling of three stores vs two loads; see NOTES.md",
+   "compiles": 9,
+   "distance": 30,
+   "last_problem": "sub_0000000140A2C240: 30 byte(s) differ, first at +0x1a: ours 48 8b 53 08 4c 8d 44 24 / original 33 c0 c6 43 30 01 89 83",
+   "best": true
+  }
+ ]
+}

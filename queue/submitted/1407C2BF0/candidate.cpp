@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include <new>
 
 extern "C" short _InterlockedExchangeAdd16(short volatile* pAddend, short nValue);
@@ -26,7 +27,8 @@ struct Pools
 
     void* Allocate(unsigned long long nSize, unsigned long long nAlign)
     {
-        PoolAllocator* pAllocator = &tAllocator;
+        PoolAllocator* o_pAllocator = &tAllocator;
+        PoolAllocator*& pAllocator = o_pAllocator;
         PoolAllocatorTable_1407C2BF0* pTable = *(PoolAllocatorTable_1407C2BF0**)pAllocator;
         return pTable->pfnAllocate(pAllocator, nSize, nAlign);
     }
@@ -136,9 +138,13 @@ struct JobPtr_1407C2BF0
 // 0x00000001407C2BF0
 void sub_00000001407C2BF0(void* pUnused, void* pFirst, void* pSecond)
 {
-    Pools* pPools = sub_00000001407C14D0();
-    Lambda_1407C2BF0 tLambda = { pFirst, pSecond };
-    JobPtr_1407C2BF0 tJob(new (sub_00000001407C14D0()->Allocate(sizeof(Job_1407C2BF0), 8)) Job_1407C2BF0(&pPools->tAllocator));
-    tJob.pShared->Set(tLambda);
-    sub_00000001407C1130(pPools->pQueue, (Job_1407C1130*)tJob.pShared, 0);
-}
+    // non-original: a lambda around the body; the original probably inlined a helper here
+    [&]() -> void
+    {
+        Pools* pPools = sub_00000001407C14D0();
+        Lambda_1407C2BF0 tLambda = { pFirst, pSecond };
+        JobPtr_1407C2BF0 tJob(new (sub_00000001407C14D0()->Allocate(sizeof(Job_1407C2BF0), 8)) Job_1407C2BF0(&pPools->tAllocator));
+        tJob.pShared->Set(tLambda);
+        sub_00000001407C1130(pPools->pQueue, (Job_1407C1130*)tJob.pShared, 0);
+    }();
+    }

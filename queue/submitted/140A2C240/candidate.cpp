@@ -64,10 +64,12 @@ struct Object_0000000140A2C240
 // 0x0000000140A2C240
 void sub_0000000140A2C240(Object_0000000140A2C240* pThis, Source_0000000140A2C240* pSource)
 {
-    pThis->pDevice->Bind(pSource->pTarget, 0);
+    auto& vRef = pThis->pDevice;
+    vRef->Bind(pSource->pTarget, 0);
     pThis->bDirty = true;
     pThis->nA4 = 0;
     pThis->nD4 = 0;
-    void* aPair[2] = { pThis->pOwner->pAC0, pThis->pOwner->p8C0 };
-    pThis->pDevice->SetPair(2, aPair);
+    auto& tSub = pThis->pOwner;
+    void* aPair[2] = { tSub->pAC0, tSub->p8C0 };
+    vRef->SetPair(2, aPair);
 }
