@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411A0340",
+ "target": "Message_00000001411A0340::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, GetAllocator, ProtoString_1413B9650::ProtoString_1413B9650, operator new, Message_00000001411A0340::has_60, Message_00000001411A0340::has_28, Message_00000001411A0340::has_20, Message_00000001411A0340::has_18, Message_00000001411A0340::get_18, Message_00000001411A0340::set_20, Message_00000001411A0340::set_28, Message_00000001411A0340::set_60, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x00000001411A0340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "add23b0d82c40f304cd897872d65554729c524b7da8bb21a8339c60ef02f88f2",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 20:06:17",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
