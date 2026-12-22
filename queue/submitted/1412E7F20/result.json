@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412E7F20",
+ "target": "sub_00000001412E7F20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): allocator_grab_lock, allocator_release_lock, free_chunk, sljit_insert_free_block, sljit_remove_free_block"
+ ],
+ "functions_verified": [
+  "0x00000001412E7F20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "49ad044d3017708a881715fc3aed426136f72efe5aa374e0e168a28929d224f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:44:54",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:11:52",
+   "released": "2026-12-19 21:18:48",
+   "reason": "sljit_free_exec (sljitExecAllocator.c, Windows mutex lock; the slot at 0x1415DC620 called as CreateMutex(NULL, TRUE, NULL), 0x1415DC9D0 is ReleaseMutex). One byte short of equal: the original reads the freed block's size through the header pointer ([rax]) after loading allocated_size, ours folds it to [rbx-0x10]. The original's globals are file-static, so the compiler knows block stores can't touch them; the candidate mimics that by keeping allocated_size and the list head in locals.",
+   "compiles": 11,
+   "distance": 1001,
+   "last_problem": "sub_00000001412E7F20: ours is 352 bytes, the original is 351",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 07:19:06",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "matched only through the unaccepted link-time fallback (a38292f6ba); rework until the plain unit build compares equal, and use a reviewed dropped-args entry if an argument is really unused",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
