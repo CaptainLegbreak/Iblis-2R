@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411DF310",
+ "target": "protobuf_AddDesc_1411DF310",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, InternalRegisterGeneratedFile, Object1_1411DF310::Object1_1411DF310, Object1_1411DF310::operator new, Object2_1411DF310::Object2_1411DF310, Object2_1411DF310::operator new, Object3_1411DF310::Object3_1411DF310, Object3_1411DF310::operator new, Object4_1411DF310::Object4_1411DF310, Object4_1411DF310::operator new, Object5_1411DF310::Object5_1411DF310, Object5_1411DF310::operator new, Object6_1411DF310::Object6_1411DF310, Object6_1411DF310::operator new, Object7_1411DF310::Object7_1411DF310, Object7_1411DF310::operator new, Object8_1411DF310::Object8_1411DF310, Object8_1411DF310::operator new, Object9_1411DF310::Object9_1411DF310, Object9_1411DF310::operator new, Object10_1411DF310::Object10_1411DF310, Object10_1411DF310::operator new, Object11_1411DF310::Object11_1411DF310, Object11_1411DF310::operator new, Object12_1411DF310::Object12_1411DF310, Object12_1411DF310::operator new, Object13_1411DF310::Object13_1411DF310, Object13_1411DF310::operator new, Object14_1411DF310::Object14_1411DF310, Object14_1411DF310::operator new, Object15_1411DF310::Object15_1411DF310, Object15_1411DF310::operator new, Object16_1411DF310::Object16_1411DF310, Object16_1411DF310::operator new, Object17_1411DF310::Object17_1411DF310, Object17_1411DF310::operator new, Object18_1411DF310::Object18_1411DF310, Object18_1411DF310::operator new, Object19_1411DF310::Object19_1411DF310, Object19_1411DF310::operator new, Object20_1411DF310::Object20_1411DF310, Object20_1411DF310::operator new, Object21_1411DF310::Object21_1411DF310, Object21_1411DF310::operator new, Object22_1411DF310::Object22_1411DF310, Object22_1411DF310::operator new, Object23_1411DF310::Object23_1411DF310, Object23_1411DF310::operator new, Object24_1411DF310::Object24_1411DF310, Object24_1411DF310::operator new, Object25_1411DF310::Object25_1411DF310, Object25_1411DF310::operator new, Object26_1411DF310::Object26_1411DF310, Object26_1411DF310::operator new, Object27_1411DF310::Object27_1411DF310, Object27_1411DF310::operator new, Object28_1411DF310::Object28_1411DF310, Object28_1411DF310::operator new, Object29_1411DF310::Object29_1411DF310, Object29_1411DF310::operator new, Object30_1411DF310::Object30_1411DF310, Object30_1411DF310::operator new, Object31_1411DF310::Object31_1411DF310, Object31_1411DF310::operator new, Object32_1411DF310::Object32_1411DF310, Object32_1411DF310::operator new, Object33_1411DF310::Object33_1411DF310, Object33_1411DF310::operator new, Object34_1411DF310::Object34_1411DF310, Object34_1411DF310::operator new, Object35_1411DF310::Object35_1411DF310, Object35_1411DF310::operator new, Object36_1411DF310::Object36_1411DF310, Object36_1411DF310::operator new, Object37_1411DF310::Object37_1411DF310, Object37_1411DF310::operator new, Object38_1411DF310::Object38_1411DF310, Object38_1411DF310::operator new, Links1_1411DF310::InitAsDefaultInstance, Links2_1411DF310::InitAsDefaultInstance, Links3_1411DF310::InitAsDefaultInstance, Links4_1411DF310::InitAsDefaultInstance, Links5_1411DF310::InitAsDefaultInstance, Links6_1411DF310::InitAsDefaultInstance, Links7_1411DF310::InitAsDefaultInstance, Links8_1411DF310::InitAsDefaultInstance, Links9_1411DF310::InitAsDefaultInstance, Links10_1411DF310::InitAsDefaultInstance, Links11_1411DF310::InitAsDefaultInstance, Links12_1411DF310::InitAsDefaultInstance, Links13_1411DF310::InitAsDefaultInstance, Links14_1411DF310::InitAsDefaultInstance, Links15_1411DF310::InitAsDefaultInstance, Links16_1411DF310::InitAsDefaultInstance, Links17_1411DF310::InitAsDefaultInstance, Links18_1411DF310::InitAsDefaultInstance, Links19_1411DF310::InitAsDefaultInstance, Links20_1411DF310::InitAsDefaultInstance, Links21_1411DF310::InitAsDefaultInstance, Links22_1411DF310::InitAsDefaultInstance, Links23_1411DF310::InitAsDefaultInstance, Links24_1411DF310::InitAsDefaultInstance, Links25_1411DF310::InitAsDefaultInstance, Links26_1411DF310::InitAsDefaultInstance, Links27_1411DF310::InitAsDefaultInstance, Links28_1411DF310::InitAsDefaultInstance, Links29_1411DF310::InitAsDefaultInstance, Links30_1411DF310::InitAsDefaultInstance, Links31_1411DF310::InitAsDefaultInstance, Links32_1411DF310::InitAsDefaultInstance, Links33_1411DF310::InitAsDefaultInstance, Links34_1411DF310::InitAsDefaultInstance, Links35_1411DF310::InitAsDefaultInstance, Links36_1411DF310::InitAsDefaultInstance, Links37_1411DF310::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x00000001411DF310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1ecf9748d003862c02f9deecff90b4191f44e0921fbd92a108473db272bfac8c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:24:24",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:52:45Z",
+   "released": "2026-12-22 06:53:04Z",
+   "reason": "generated drafts: draft: DIFF protobuf_AddDesc_1411DF310: ours is 7056 bytes, the original is 6940",
+   "compiles": 1,
+   "distance": 1116,
+   "last_problem": "protobuf_AddDesc_1411DF310: ours is 7056 bytes, the original is 6940",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 07:09:03",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
