@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014110A490",
+ "target": "Owner_14110A490::sub_000000014110A490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, AllocPayload_14008F8C0, FunctionImplBase::FunctionImplBase, Function_14008F8C0::Get, Function_14008F8C0::~Function_14008F8C0, ??_GFunction_14008F8C0@@QEAAPEAXI@Z, Metadata_14110A490::Metadata_14110A490, Metadata_14110A490::~Metadata_14110A490, Message_00000001411765B0::Message_00000001411765B0, Message_00000001411765B0::~Message_00000001411765B0, Message_00000001411765B0::CopyFrom, Message_00000001411765B0::Equals, Message_000000014119D330::Message_000000014119D330, Message_000000014119D330::CopyFrom, Third_14110A490::Third_14110A490, Third_14110A490::CopyFrom, Message_00000001411EB3F0::Message_00000001411EB3F0, Message_00000001411EB3F0::mutable_18, Message_00000001411EB3F0::mutable_20, Message_00000001411EB3F0::mutable_28, Message_00000001411EB3F0::~Message_00000001411EB3F0, Request_14110A490::~Request_14110A490, Request_14110A490::Request_14110A490, Kept_14110A490::Kept_14110A490, Kept_14110A490::Kept_14110A490, Lock_14110A490::Lock_14110A490, Lock_14110A490::~Lock_14110A490, KeptCallback_14110A490::KeptCallback_14110A490, KeptCallback_14110A490::KeptCallback_14110A490, KeptCallback_14110A490::~KeptCallback_14110A490, Callable_14110A490::Callable_14110A490, Callable_14110A490::Callable_14110A490, Callable_14110A490::~Callable_14110A490, FunctionImpl_14110A490::FunctionImpl_14110A490, Owner_14110A490::HasAccount, ?0UFunctionImpl_14110A490"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014110A490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0625feb21cc8c844be9243a11b373dc73b0e83da2228812f5f01b57ff000769a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:06:55",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
