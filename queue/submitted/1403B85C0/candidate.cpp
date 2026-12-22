@@ -20,7 +20,7 @@ static inline bool EntryLess_1403B85C0(const Entry_1403B85C0& left, const Entry_
         return true;
     if (left.nPriority > right.nPriority)
         return false;
-    unsigned int nLeft = 0xFFFFFFFFu;
+    int nLeft = 0xFFFFFFFFu;
     if (left.pObject)
         nLeft = left.pObject->nId;
     unsigned int nRight = right.pObject == nullptr ? 0xFFFFFFFFu : right.pObject->nId;
