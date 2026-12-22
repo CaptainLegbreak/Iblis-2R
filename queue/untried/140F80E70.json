@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 05:24:56Z",
   "reason": "hand-written SSE blend; not started"
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 05:39:02Z",
+  "reason": "not compiled: SSE family"
  }
 ]
