@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 05:04:28Z",
+  "released": "2026-12-22 05:10:24Z",
+  "reason": "original keeps r8/r9/r10 live across GetRect calls (link-time register knowledge)",
+  "compiles": 3,
+  "distance": 1014,
+  "last_problem": "View_1406B25D0::ShowWidget: ours is 302 bytes, the original is 242",
+  "best": true
+ }
+]
