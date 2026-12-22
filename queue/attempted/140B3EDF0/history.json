@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:03:01Z",
+  "released": "2026-12-22 11:16:01Z",
+  "reason": "one byte load left: the first character copied after the hex writer goes through r8d in the original and eax in ours; 34 forms of the copy loop (pointers, indexes, counters, temporaries, unrolled by hand), helpers and the matched callee in the unit all give eax",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_0000000140B3EDF0: ours is 333 bytes, the original is 335",
+  "best": true
+ }
+]
