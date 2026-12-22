@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:10:23Z",
+  "reason": "D3D11 constant-buffer flush (twin of 0x140A58790); not attempted"
+ }
+]
