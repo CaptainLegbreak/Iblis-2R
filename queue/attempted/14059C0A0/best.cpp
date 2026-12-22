@@ -1,3 +1,6 @@
+extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
+#pragma intrinsic(memcpy)
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -46,14 +49,24 @@ struct Inner_14051EDB0
 };
 
 
+// Eight bytes copied as one block.
+struct Pair_14059C0A0
+{
+    int nFirst;
+    int nSecond;
+    int nThird;
+
+    Pair_14059C0A0(const Pair_14059C0A0& o) { memcpy(this, &o, sizeof(*this)); }
+    Pair_14059C0A0& operator=(const Pair_14059C0A0& o) { memcpy(this, &o, sizeof(*this)); return *this; }
+};
+
 // A 0x68-byte entry: a name and three values.
 #pragma pack(push, 4)
 struct Entry_14059C0A0
 {
     Inner_14051EDB0 tName;              // 0x00
     int n58;                            // 0x58
-    double d5C;                         // 0x5C
-    int n64;                            // 0x64
+    Pair_14059C0A0 t5C;                 // 0x5C
 
     Entry_14059C0A0(Entry_14059C0A0&& tOther) = default;
     Entry_14059C0A0& operator=(Entry_14059C0A0&& tOther) = default;
