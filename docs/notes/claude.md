@@ -395,3 +395,7 @@ These still count as targets and have the same check: 0x140089480 0x140089B40 0x
 0x1402DFBD0 0x14030A720 0x14030CFD0 0x140335360 0x140335690 0x1403359A0 0x140335C90 0x140335F80 0x140336310 0x14033F6B0 0x14033F8E0
 0x14037E200 0x14037E3D0 0x1403DF170 0x1403DF660 0x140D06280. Owner: should they be `protected` too (build/curated_states.json)? Until that
 is settled, leave them alone (0x140089B40 was tried before this was noticed, and given back).
+
+- 2026-12-22 (chat 2r-8osc), for the owner: 0x140F502D0, 0x141038870 and 0x1410D3D90 are byte-equal under `// iblis: fp:fast` with their
+  attempted sources unchanged. They have no bare ucomiss (the only sign the rule accepts); what fast changes is `if (v > fMax) fMax = v;` becoming
+  `maxss` (setb/cmovb in the last). May the rule take that as a sign too?
