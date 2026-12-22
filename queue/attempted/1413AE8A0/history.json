@@ -9,5 +9,16 @@
   "distance": 11,
   "last_problem": "Getter_1413AE8A0::sub_00000001413AE8A0: 11 byte(s) differ, first at +0x4: ours 08 48 89 6c 24 10 48 89 / original 10 48 89 6c 24 18 48 89",
   "best": true
+ },
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:43:20Z",
+  "released": "2026-12-22 08:45:10Z",
+  "reason": "byte-equal or close, needs settling: new compiler warnings: ['C4701'] (before: [])",
+  "compiles": 1,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): Release_1413AE8A0",
+  "best": true
  }
 ]

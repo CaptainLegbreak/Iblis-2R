@@ -1,3 +1,4 @@
+// iblis: std:c++17
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedCompareExchange, _InterlockedExchangeAdd)
@@ -83,23 +84,28 @@ Info_1413AE8A0* Getter_1413AE8A0::sub_00000001413AE8A0(Info_1413AE8A0* pResult)
         long nCount;
         do
         {
-            nCount = pLocked->nUses;
+            if (pLocked)
+            {
+                nCount = pLocked->nUses;
+            }
             if (!nCount)
                 goto fallback;
         } while (_InterlockedCompareExchange(&pLocked->nUses, nCount + 1, nCount) != nCount);
         Source_1413AE8A0* pFrom = pSource;
-        if (pFrom && pFrom->nState == 2)
         {
-            pResult->nKind = 2;
-            sub_000000014005CDA0(&pResult->tName, pFrom->pText, pFrom->nLength);
-            pResult->nValue = pFrom->nValue;
-            pResult->wFlags = pFrom->wFlags;
-            Release_1413AE8A0(pLocked);
-            return pResult;
+            if (pFrom && pFrom->nState == 2)
+            {
+                pResult->nKind = 2;
+                sub_000000014005CDA0(&pResult->tName, pFrom->pText, pFrom->nLength);
+                pResult->nValue = pFrom->nValue;
+                pResult->wFlags = pFrom->wFlags;
+                Release_1413AE8A0(pLocked);
+                return pResult;
+            }
         }
         Release_1413AE8A0(pLocked);
     }
-fallback:
+    fallback:
     pFallback->Get(pResult);
     return pResult;
 }
