@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:53:06Z",
+  "released": "2026-12-22 11:00:04Z",
+  "reason": "HUD panel placement: same size (283 bytes) and same instructions; only the block order differs: the original puts the default-place store before the classic-HUD check at the end (likely profile-guided layout). Tried if/else orders, goto, value/pointer selects",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "Panel_140CB2F20::UpdatePosition+0xe6: g_00000001419F525C is marked 0x1419f525c but the original uses 0x140cca88e",
+  "best": true
+ }
+]
