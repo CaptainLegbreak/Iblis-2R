@@ -40,5 +40,11 @@
   "contributor": "claude",
   "time": "2026-12-22 08:58:10Z",
   "reason": "not attempted by 2r-6yyw: large and its callees are still open"
+ },
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "time": "2026-12-22 19:00:38Z",
+  "reason": "read only: 1400C7050 is called with rax, rcx, rdx, r8 and r10 live (define it in the unit as a noinline static); splits a batch into runs with the same object from 140FEC100 and calls its slot 4 with strided spans ptr,count,stride"
  }
 ]
