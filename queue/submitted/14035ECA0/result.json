@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014035ECA0",
+ "target": "sub_000000014035ECA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SendToClient_14035ECA0"
+ ],
+ "functions_verified": [
+  "0x000000014035ECA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "local(s) moved to the original's home slots (+0x8 -> +0x10; 6 instruction(s))"
+ ],
+ "imports": {},
+ "source_sha256": "a4b5d593fbdc93622b341b0a7ea078e31769e55fdbdc5b5eef5451696e903c3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:06:48",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 14:52:05",
+   "released": "2026-12-16 14:59:40",
+   "reason": "stack slot only: packet in rcx home vs rdx home; ~15 variants",
+   "compiles": 17,
+   "distance": 6,
+   "last_problem": "sub_000000014035ECA0: 6 byte(s) differ, first at +0x9: ours 40 8d 48 8b d9 48 85 d2 / original 48 8d 48 8b d9 48 85 d2",
+   "best": true
+  }
+ ]
+}

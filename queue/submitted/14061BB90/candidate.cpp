@@ -1,3 +1,4 @@
+// Source by chat 2r-7a4c (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 typedef unsigned long long uint64_t;
 struct DamageAllocator;
 struct DamageAllocatorVTable
@@ -25,8 +26,8 @@ struct StringView_0000000140086090
 struct Node_0000000140086090;
 Node_0000000140086090* sub_0000000140086090(void* pTable, Node_0000000140086090* pBefore, const StringView_0000000140086090* pKey);   // 0x0000000140086090
 
-struct Hash_1405BBDA0;
-void sub_0000000140086D30(Hash_1405BBDA0* pHash, unsigned long long nBuckets);   // 0x0000000140086D30
+struct Set_140086D30;
+void sub_0000000140086D30(Set_140086D30* pHash, unsigned long long nBuckets);   // 0x0000000140086D30
 
 struct Value_14061BB90
 {
@@ -55,7 +56,7 @@ struct Map_14061BB90
 Value_14061BB90* sub_000000014061BB90(Map_14061BB90* pMap, const StringView_0000000140086090* pKey)
 {
     if (!pMap->ppBuckets)
-        sub_0000000140086D30(reinterpret_cast<Hash_1405BBDA0*>(pMap), pMap->nBucketCount);
+        sub_0000000140086D30(reinterpret_cast<Set_140086D30*>(pMap), pMap->nBucketCount);
     Node_14061BB90** ppBuckets = pMap->ppBuckets;
     Node_14061BB90** ppBucket = &ppBuckets[sub_0000000140064860(pKey->pData, pKey->nSize) & (pMap->nBucketCount - 1)];
     // LTCG dropped the table argument here: the original leaves the bucket mask in rcx
@@ -74,7 +75,7 @@ Value_14061BB90* sub_000000014061BB90(Map_14061BB90* pMap, const StringView_0000
         *ppBucket = pNode;
         ++pMap->nSize;
         if (static_cast<float>(pMap->nSize) / static_cast<float>(pMap->nBucketCount) > pMap->fMaxLoadFactor)
-            sub_0000000140086D30(reinterpret_cast<Hash_1405BBDA0*>(pMap), pMap->nBucketCount * 2);
+            sub_0000000140086D30(reinterpret_cast<Set_140086D30*>(pMap), pMap->nBucketCount * 2);
         pFound = pNode;
     }
     return &pFound->tValue;
