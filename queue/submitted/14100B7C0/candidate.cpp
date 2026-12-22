@@ -50,18 +50,18 @@ struct Buffer_14100B7C0
     Handle_14100B7C0 tHandle;               // 0x20
 };
 
-// Allocates nCount 16-byte elements from the pool and describes them in pBuffer; false when the pool is full.
+// Allocates nCount 64-byte elements from the pool and describes them in pBuffer; false when the pool is full.
 // 0x000000014100B7C0
 bool sub_000000014100B7C0(Pool_14100B7C0* pPool, Buffer_14100B7C0* pBuffer, unsigned int nCount)
 {
-    Handle_14100B7C0 tHandle = pPool->Allocate(nCount * 16);
+    Handle_14100B7C0 tHandle = pPool->Allocate(nCount * 64);
     if (tHandle.nId == (unsigned int)g_0000000141D38140)
         return false;
     Layout_14100B7C0 tLayout;
     tLayout.pData = pPool->GetData(tHandle);
     tLayout.nCount = nCount;
-    tLayout.nStride = 0x10;
-    tLayout.nFormat = 0x24;
+    tLayout.nStride = 0x40;
+    tLayout.nFormat = 0xFFFFFFFF;
     pBuffer->tHandle = tHandle;
     pBuffer->pPool = pPool;
     pBuffer->tLayout = tLayout;
