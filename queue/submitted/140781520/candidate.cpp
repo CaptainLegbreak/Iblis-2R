@@ -109,7 +109,8 @@ void Table_140781520::Init()
     tInts.nSize = 0;
     sub_000000014076D490(&tInts, 0x80);
     FreeHook_14076D540 pfnFree = g_0000000141EF86A0;
-    tPtrs.pData = nullptr;
+    // non-original: volatile store, keeps the original order of the statements around it
+    *(decltype(tPtrs.pData) volatile*)&tPtrs.pData = nullptr;
     tPtrs.nCapacity = 0x80;
     tPtrs.nSize = 0;
     void** pOld = tPtrs.pData;

@@ -24,9 +24,10 @@ inline void* Allocate_140B251D0(size_t nSize)
 }
 
 // 0x0000000140B251D0
-void sub_0000000140B251D0(Sha1_140B251D0** ppContext, unsigned int nBlockSize, unsigned int nDigestSize)
+// non-original: __restrict, gives the original's order of loads and stores
+void sub_0000000140B251D0(Sha1_140B251D0** __restrict ppContext, unsigned int nBlockSize, unsigned int nDigestSize)
 {
-    Sha1_140B251D0* pContext = (Sha1_140B251D0*)Allocate_140B251D0(sizeof(Sha1_140B251D0));
+    struct W_pContext_1 { Sha1_140B251D0* v; }; W_pContext_1 w_pContext; w_pContext.v = (Sha1_140B251D0*)Allocate_140B251D0(sizeof(Sha1_140B251D0)); Sha1_140B251D0*& pContext = w_pContext.v;
     pContext->nBlockSize = nBlockSize;
     *ppContext = pContext;
     pContext->nDigestSize = nDigestSize;

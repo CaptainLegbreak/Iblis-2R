@@ -48,13 +48,13 @@ Guard_140B3DB20* sub_0000000140B3DB20(Object_140B3DB20* pThis, Guard_140B3DB20* 
                 nState = nSeen;
             } while (nState <= 0);
         Spin:
-            int nTries = 1000;
+            struct W_nTries_2 { int v; }; W_nTries_2 w_nTries; w_nTries.v = 1000;
             for (;;)
             {
-                if (--nTries <= 0)
+                if (--w_nTries.v <= 0)
                 {
                     Sleep(0);
-                    nTries += 100000;
+                    w_nTries.v += 100000;
                 }
                 _mm_pause();
                 nState = _InterlockedCompareExchange64(pLock, -1, 0);
