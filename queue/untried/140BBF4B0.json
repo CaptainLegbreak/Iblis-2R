@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 12:20:11Z",
   "reason": "C++/WinRT 2.0 template (factory_cache_entry::call), library code as the earlier note says"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "time": "2026-12-22 14:29:31Z",
+  "reason": "library code: C++/WinRT 2.0.190620.2 factory_cache_entry::call; needs a library mark, not a match"
  }
 ]
