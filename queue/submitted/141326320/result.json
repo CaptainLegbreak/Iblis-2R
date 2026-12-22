@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141326320",
+ "target": "Var_141326320::Var_141326320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Bound_141326320::Bound_141326320, Bound_141326320::Get, Bound_141326320::~Bound_141326320, Text_141326320::Text_141326320, Text_141326320::~Text_141326320, std::_K$07::?$_Atomic_storage::?$_Atomic_storage, std::_K$07::?$_Atomic_integral::?$_Atomic_integral, std::_K::?$_Atomic_integral_facade::?$_Atomic_integral_facade, std::_K::?$atomic::?$atomic, std::_K::?$atomic::?$atomic"
+ ],
+ "functions_verified": [
+  "0x0000000141326320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "640d463db22407ad6ed9844c35233795d2d2b75f10a432daf4eb9f66b728186a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:44:09",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": []
+}
