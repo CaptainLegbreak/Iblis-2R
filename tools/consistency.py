@@ -30,6 +30,9 @@ from common import *
 REGISTRY = os.path.join(ROOT, 'build', 'registry.json')
 REPORT = os.path.join(ROOT, 'docs', 'CONSISTENCY.md')
 MATCHED = os.path.join(ROOT, 'queue', 'matched')
+# a runtime routine the compiler calls under another name than its object file defines: setjmp() compiles to a call of
+# _setjmp or _setjmpex, and libvcruntime's setjmpex.obj names the routine __intrinsic_setjmpex
+RUNTIME_SPELLINGS = {'__intrinsic_setjmpex': ('_setjmp', '_setjmpex')}
 DIFFERS = re.compile(r'//\s*iblis:\s*differs\b\s*(.*)')
 
 ALIASES = {
@@ -432,6 +435,8 @@ def check(src_path, target_va=None, reg=None, probed=None):
         local_ctor = x['member'] and x['proto'].startswith('(')      # a constructor is named by its own class
         # a name that only other declarations gave (no verified definition) can be disputed like a prototype
         disputed = bool(x['differs']) and bool(e) and str(e.get('source', '')).startswith('declarations')
+        if name in RUNTIME_SPELLINGS.get(want, ()):
+            continue
         if want and not placeholder(want) and not local_ctor and not disputed and name.split('::')[-1] != want.split('::')[-1] \
                 and '~' not in (x.get('text') or '').split('(')[0] and not want.split('::')[-1].startswith('~'):
             # a destructor is named by its class, whatever another unit called its address

@@ -1796,6 +1796,205 @@
    "sites": 13,
    "manual": true,
    "evidence": "verifier check 2026-12-22: all 13 call sites set rcx, rdx and r9 and none sets r8, no tail calls or address-taken uses; the callee's first call comes before any use of r8; no verified definition yet; user's standing yes"
+  },
+  "0x00000001407C5730": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 9,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 9 call sites sets rcx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x0000000140661910": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 17,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 17 call sites sets rcx for the call (what it holds is left over from other code, checked by hand), no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x000000014067ACF0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 35,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 35 call sites sets rcx for the call (what it holds is left over from other code, checked by hand), no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x00000001407E7BC0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 1 call sites sets rcx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x0000000140CBBAD0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 3 call sites sets rcx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x0000000140CCF080": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 2 call sites sets rcx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x00000001408DC7E0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 2 call sites sets rcx for the call (what it holds is left over from other code, checked by hand), no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x00000001408DCC00": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 1 call sites sets rcx for the call (what it holds is left over from other code, checked by hand), no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x0000000141501DD0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 10,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 10 call sites sets rcx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x00000001407B8060": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 2 call sites sets rcx for the call (what it holds is left over from other code, checked by hand), no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x0000000140C9FBA0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 2 call sites sets rcx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x00000001407CBED0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 4 call sites sets rcx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x00000001400D7470": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 6 call sites sets rcx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x0000000140111770": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 2 call sites sets rcx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x000000014018B4D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 2 call sites sets rcx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x00000001408E7350": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 6 call sites sets rcx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x0000000140BD9C20": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 2 call sites sets r8 for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x0000000140C7AE90": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 1 call sites sets rcx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x000000014107D3D0": {
+   "name": "",
+   "dropped": [
+    1,
+    3
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 3 call sites sets rdx or r9 for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x00000001414EA150": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 1 call sites or 1 tail call(s) sets r8 for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x0000000140519060": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 1 call sites sets rdx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
+  },
+  "0x000000014104EA30": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "check 2026-12-22 (2r-c104, every path of every caller and callee decoded): none of the 1 call sites sets rdx for the call, no address-taken uses; the callee, and what it passes on, never reads it before writing it, and it does read a later argument; owner told the chat to go ahead"
   }
  }
 }
