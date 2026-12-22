@@ -1,4 +1,9 @@
 #include <string.h>
+
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// non-original: a load that keeps its place, as an atomic load does.
+template<class T> __forceinline T Load_14143BE10(const T& value) { const T n = value; _ReadWriteBarrier(); return n; }
 struct Buffers_14143BE10
 {
     char* pIn;                              // 0x00
@@ -60,7 +65,7 @@ bool Stream_14143BE10::sub_000000014143BE10(const char* pData, unsigned long lon
                 break;
         }
         nInPos += tBuffers.nInUsed;
-        nOutPos += tBuffers.nOutUsed;
+        nOutPos += Load_14143BE10(tBuffers.nOutUsed);
         if (!pEngine->KeepsInput())
         {
             memcpy(pInData, pInData + nInPos, nInSize - nInPos);
