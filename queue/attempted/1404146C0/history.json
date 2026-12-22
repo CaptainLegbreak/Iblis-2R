@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:08:47Z",
+  "released": "2026-12-22 12:11:04Z",
+  "reason": "register allocation in the validation loop (count kept in rax, room in r8); see NOTES.md",
+  "compiles": 14,
+  "distance": 1020,
+  "last_problem": "sub_00000001404146C0: ours is 415 bytes, the original is 395",
+  "best": true
+ }
+]
