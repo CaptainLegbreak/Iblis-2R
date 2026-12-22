@@ -1,17 +1,92 @@
-#include <string.h>
-using U64=unsigned long long;
-struct IAllocator_415AEB00{virtual void Slot0();virtual void* Alloc(U64,U64);virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
-IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
-struct Allocator;struct AllocTable{void*slot0;void*(*allocate)(Allocator*,U64,U64);void*slot2;void*slot3;void(*free)(Allocator*,void*);};struct Allocator{AllocTable*table;};
-// non-original actual allocator-slot physical view; canonical accessor retained.
-struct Tagged14005F1C0;
-void sub_000000014005F1C0(Tagged14005F1C0*); // 0x000000014005F1C0
-struct Info_D63A60{U64 size,alignment;bool canInline;};struct Callable_D63A60;
-struct CallableTable_D63A60{void(*destroy)(Callable_D63A60*,unsigned);void*slot8;void(*info)(Callable_D63A60*,Info_D63A60*);void*slot18;void(*clone)(Callable_D63A60*,void*);};struct Callable_D63A60{CallableTable_D63A60*table;};
-struct Storage_D63A60{U64 words[5];bool Assign(const Storage_D63A60*);Callable_D63A60*Get()const{return (*reinterpret_cast<const unsigned char*>(this)&1)?reinterpret_cast<Callable_D63A60*>(words[0]&~1ull):reinterpret_cast<Callable_D63A60*>(const_cast<Storage_D63A60*>(this));}};struct Owner_D63A60{char prefix[16];Storage_D63A60 callback;};
-// non-original initial pointer-value memcmp boundary retains redundant cleanup checks; byte tag access and actual allocator virtual declaration preserve source phases.
-// non-original tagged callable physical slot/value model; actual40B inline limit and info fields are observed.
-inline bool Storage_D63A60::Assign(const Storage_D63A60*source){auto dest=this;auto current=dest->Get();Callable_D63A60*null=nullptr;if(memcmp(&current,&null,sizeof current)!=0)return false;if(source!=dest){auto old=dest->Get();if(old){old->table->destroy(old,0);sub_000000014005F1C0(reinterpret_cast<Tagged14005F1C0*>(dest));}auto object=source->Get();if(object){Info_D63A60 info;object->table->info(object,&info);U64 size=info.size;void*memory;if(info.canInline&&size<=40&&info.alignment<=8)memory=dest;else{auto allocator=sub_0000000140BB4BD0();memory=allocator->Alloc(size,16);if(memory!=dest)dest->words[0]=reinterpret_cast<U64>(memory)|1;}object->table->clone(object,memory);}}return true;}
+// iblis: std:c++17
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);   // +0x08
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
+union Tagged14005F1C0
+{
+    unsigned char bHeap : 1;
+    unsigned long long nValue;
+};
+void sub_000000014005F1C0(Tagged14005F1C0* pHolder);   // 0x000000014005F1C0
+
+struct Info_140D63A60
+{
+    unsigned long long nSize;
+    unsigned long long nAlignment;
+    bool bInlineAllowed;
+};
+
+struct Target_140D63A60
+{
+    virtual void Destroy(int nFlags);
+    virtual void Slot1();
+    virtual Info_140D63A60* GetInfo(Info_140D63A60* pInfo);
+    virtual void Slot3();
+    virtual void Clone(void* pWhere);
+};
+
+// A callable: its object inline, or on the heap when bit 0 of the first word is set.
+struct Callable_140D63A60
+{
+    union
+    {
+        unsigned char bHeap : 1;
+        unsigned long long nWord;                   // 0x00
+    };
+    char aStorage[0x20];
+
+    Target_140D63A60* Target() { return (*(unsigned char*)&nWord & 1) ? (Target_140D63A60*)(nWord & ~1ull) : (Target_140D63A60*)this; }
+
+    void Assign(Callable_140D63A60* pSource)
+    {
+        if (pSource == this)
+            return;
+        Target_140D63A60* pOld = Target();
+        if (pOld)
+        {
+            pOld->Destroy(0);
+            sub_000000014005F1C0((Tagged14005F1C0*)this);
+        }
+        Target_140D63A60* pTarget = pSource->Target();
+        if (pTarget)
+        {
+            Info_140D63A60 tInfo;
+            pTarget->GetInfo(&tInfo);
+            unsigned long long nSize = tInfo.nSize;
+            void* pWhere;
+            if (tInfo.bInlineAllowed && nSize <= 0x28 && tInfo.nAlignment <= 8)
+                pWhere = this;
+            else
+            {
+                pWhere = sub_0000000140BB4BD0()->Alloc(nSize, 0x10);
+                if (pWhere != this)
+                    nWord = (unsigned long long)pWhere | 1;
+            }
+            pTarget->Clone(pWhere);
+        }
+    }
+};
+
+struct Object_140D63A60
+{
+    char aUnknown00[0x10];
+    Callable_140D63A60 tCallback;                   // 0x10
+};
+
+// Sets the callback, unless the object already has one.
 // 0x0000000140D63A60
-bool sub_0000000140D63A60(Owner_D63A60*self,const Storage_D63A60*source){return self->callback.Assign(source);}
+bool sub_0000000140D63A60(Object_140D63A60* pObject, Callable_140D63A60* pCallback)
+{
+    if (pObject->tCallback.Target())
+        return false;
+    // non-original: a lambda around the code; the original probably inlined a helper here
+    return [&]() -> bool
+    {
+    pObject->tCallback.Assign(pCallback);
+    return true;
+    }();
+}
