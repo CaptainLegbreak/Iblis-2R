@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140203580",
+ "target": "sub_0000000140203580",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140203580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d9f493990e5b85b72e10f465de908df66518c5e50e8b1b20d18a5394fc5cff71",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:56:24",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl12",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:33:56Z",
+   "released": "2026-12-22 08:43:27Z",
+   "reason": "12 bytes, one register swap: the original keeps the color in edi and the minimum in esi, ours the other way round; everything else equal. Color starts at 2 at the top and the switch stores it once at the end (default leaves without a store). Tried: declaration order, initialised min/max, separate shift statements, helper functions for the color, C++17, extra block.",
+   "compiles": 2,
+   "distance": 12,
+   "last_problem": "sub_0000000140203580: 12 byte(s) differ, first at +0x19: ours be 02 00 00 00 4c 89 64 / original bf 02 00 00 00 4c 89 64",
+   "best": true
+  }
+ ]
+}
