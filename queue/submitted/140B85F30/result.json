@@ -1,0 +1,26 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B85F30",
+ "target": "sub_0000000140B85F30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Curl_resolver_init, Curl_resolver_cleanup, Curl_dyn_init, Curl_dyn_free"
+ ],
+ "functions_verified": [
+  "0x0000000140B85F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3a1a26c86fe7e348b5c80d42b76a5dcf0bc20556c1e5682cefcb097328b5102f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:20:19",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 3,
+ "history": []
+}
