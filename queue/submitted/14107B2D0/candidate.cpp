@@ -1,6 +1,7 @@
 typedef void (*Free_0000000141054FA0)(void* pMemory, int nFlags);
 extern Free_0000000141054FA0 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+// iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 static inline void FreeBlock_14107B2D0(void* p)
 {
@@ -29,12 +30,7 @@ struct Element_14107B2D0
     }
 };
 
-struct Handle_14107B2D0
-{
-    void* p;
-    Handle_14107B2D0() : p(nullptr) {}
-};
-
+struct Handle_14107B2D0 { unsigned int nA, nB; Handle_14107B2D0() : nA(0), nB(0) {} };
 #pragma pack(push, 4)
 struct Object_14107B2D0
 {

@@ -21,10 +21,19 @@ struct D2ActiveRoomStrc
 
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit); // 0x14027EBF0
 
+// non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
+// buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
+__forceinline void DroppedBuffer_140333420(int n)
+{
+    char aBuffer[16];
+    aBuffer[n & 15] = 0;
+}
+
 // Returns 1 when pUnit is in the unit list of pOwner's room (after asserting that no entry is null).
 // 0x0000000140333420
 int sub_0000000140333420(D2UnitStrc* pOwner, D2UnitStrc* pUnit)
 {
+    DroppedBuffer_140333420(3);
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pOwner);
     if (!pRoom)
         return 0;

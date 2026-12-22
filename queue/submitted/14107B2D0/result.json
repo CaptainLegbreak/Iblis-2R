@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014107B2D0",
+ "target": "sub_000000014107B2D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeBlock_14107B2D0, Element_14107B2D0::~Element_14107B2D0, ??_GElement_14107B2D0@@QEAAPEAXI@Z, Handle_14107B2D0::Handle_14107B2D0"
+ ],
+ "functions_verified": [
+  "0x000000014107B2D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e1f5da2f4cb9dedc09894d288f8432801af98a9b1dd8406a084a57d44e5a043a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:33:50",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:11:47Z",
+   "released": "2026-12-22 06:23:05Z",
+   "reason": "175/183: table clear, element loop (for i=-n), array free and stores all match. Only gap: the image clears the leading qword through an 8-byte temp in rcx's home slot (mov rax,rbp; mov [rsp+0x30],rbp; mov [rsi],rax). Plain assign, const& and move operator=, dtor with dead store and swap with a named empty local all fold to a direct store.",
+   "compiles": 6,
+   "distance": 1008,
+   "last_problem": "sub_000000014107B2D0: ours is 175 bytes, the original is 183",
+   "best": true
+  }
+ ]
+}
