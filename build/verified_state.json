@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-22 00:44:04",
+ "time": "2026-12-22 00:55:10",
  "files": {
   "tools/board.py": "9aff559a7993be7dc6b0b845c40892b1bc28727caa64e846bccb0d3685b457b9",
   "tools/brief.py": "aa6a7dcba5a2fa7618e79af60c118cfcd94e2e5d3714a48b0d04018e199e613e",
@@ -13,7 +13,8 @@
   "tools/consistency.py": "bbb3c008e22dd0b22fc1688b39e40b46f83e18889691ffee80516d07eae33bb1",
   "tools/d2r93847_compiled.py": "1787716d96a8aa8749796b253b2f1fb52a65a4606e4296a15b800a8a9df98ecb",
   "tools/d2r93847_pairs.py": "6c76da0fbe116215b902b8808df0d48369bc4ac895619397f9b38b92f6b0ccee",
-  "tools/family.py": "42ffc25b83e09be9d0c58d3a2e4748f9a18c111dc699e1fa04c65c78dd8d85bc",
+  "tools/enttmeta.py": "b2dde5fefc7570f67fb94bdf65e992237c6912aec1767368f11133efcf5d3d86",
+  "tools/family.py": "eadddb07e01a926b1829f38b29f2aba9248577d0427fc7f097ff42b8ae171513",
   "tools/grid.py": "9b7684c117217d9346f1c5a1d04aab453f4a850eecddf242ac7af89de90aa937",
   "tools/grind.py": "9d7844b67879c03a13e537e8686d88994bc665db1dd2c9893f750a771c559bd5",
   "tools/headers.py": "3a1676157bce9966063e887abf93b2563855201bd4ea2d7d03b862a11cc54b59",
@@ -44,7 +45,7 @@
   "Source/Include/D2Assert.h": "e66dc82ba78135fc2751e51fc229594b09fae0adc083744ba203894447d57712",
   "Source/Include/D2R/Allocator.h": "19e6c585cc8d6b11234576f578536e99ea36051e350cce5688264ffded7834a9",
   "Source/Include/D2R/BlzString.h": "005c25ab243a2cdf78ffd90dd3d7e90c476aa680b9c6c1071e32055cb0441184",
-  "Source/Include/D2R/Structs.h": "d5096b2dc56d1ee2b27c43c568013a328ea2a9c8e246061307a710402346e747",
+  "Source/Include/D2R/Structs.h": "191508e9406a3c351f75dcd0239a77db26cd9cc607e28565b8c32907f69a1659",
   "Source/Include/FreeType/cmap14.h": "7c2fb806f438d03004b89592097988e21fb5127e70485f43a204c34a4532ac85",
   "Source/Include/FreeType/cmap14decl.h": "4e9309b251b49c6c34c63e0d39b466c38829c9b07248758ad7b4ef69b2a7d2f9",
   "Source/Include/FreeType/cmap14rec.h": "b09b5bf6150bd0e19e4b68f43d932bc99775e88039c5a6497f9033978def75a2",
