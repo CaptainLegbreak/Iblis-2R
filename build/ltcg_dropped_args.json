@@ -1731,6 +1731,24 @@
    "sites": 3,
    "manual": true,
    "evidence": "verifier check 2026-12-22: none of the 3 call sites sets rcx, no tail calls or address-taken uses; verified as a member function, so arg 0 is this, and the body never reads rcx before writing it; user's standing yes"
+  },
+  "0x0000000140CF2E60": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: neither of the 2 call sites sets rcx (rcx holds a hash bucket argument or a shifted count left over), no tail calls or address-taken uses; the verified definition declares the first parameter and never reads it; user's standing yes"
+  },
+  "0x00000001403C9CA0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "verifier check 2026-12-22: none of the 6 call sites sets rcx for the call, no tail calls or address-taken uses; the verified definition declares the first parameter as unused and the body never reads rcx before writing it; user's standing yes"
   }
  }
 }
