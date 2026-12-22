@@ -6,7 +6,7 @@ struct Node_1401885A0
     int nId;                           // 0x30
 };
 
-struct Table_1401885A0
+struct NameMap_140666760
 {
     unsigned long long nBuckets;       // 0x00
     Node_1401885A0** ppBuckets;               // 0x08
@@ -18,14 +18,14 @@ struct Iterator_1401885A0
     Node_1401885A0** ppBucket;
     Node_1401885A0** ppEnd;
 
-    Iterator_1401885A0(Table_1401885A0* pTable) : pNode(0), ppBucket(0), ppEnd(0)
+    Iterator_1401885A0(NameMap_140666760* pTable) : pNode(0), ppBucket(0), ppEnd(0)
     {
         if (pTable->ppBuckets)
         {
             ppBucket = pTable->ppBuckets;
             ppEnd = pTable->ppBuckets + pTable->nBuckets;
             pNode = *ppBucket;
-            if (!pNode)
+            if (pNode <= (Node_1401885A0*)0)
                 SkipEmpty();
         }
     }
@@ -42,14 +42,14 @@ struct Iterator_1401885A0
 
     void Next()
     {
-        if (pNode)
+        if (pNode > (Node_1401885A0*)0)
             pNode = pNode->pNext;
         if (!pNode)
             SkipEmpty();
     }
 };
 
-Table_1401885A0* sub_00000001401861A0();   // 0x00000001401861A0
+NameMap_140666760* sub_00000001401861A0();   // 0x00000001401861A0
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // Returns the name of the table entry with the given id, or an empty string.
