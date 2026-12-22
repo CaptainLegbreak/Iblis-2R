@@ -2640,6 +2640,24 @@
    "sites": 48,
    "manual": true,
    "evidence": "Reviewed by the verifier, special case: none of the 48 call sites sets rcx for the call. The function saves rcx to its home slot and passes the address of that copy to one of Windows' two calls that get the system time (GetSystemTimePreciseAsFileTime or GetSystemTimeAsFileTime), which only write to it, before anything reads it."
+  },
+  "0x00000001405EABA0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 2 call sites sets rcx for the call and the body never reads it."
+  },
+  "0x00000001405A0E50": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 15,
+   "manual": true,
+   "evidence": "Reviewed by the verifier: none of the 15 call sites sets rcx for the call and the body never reads it."
   }
  }
 }
