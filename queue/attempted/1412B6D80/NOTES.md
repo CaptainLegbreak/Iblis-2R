@@ -58,3 +58,22 @@ Likely needs the parameter gone before register allocation (a real /GL + /LTCG m
 
 tools/pbtoarray.py drafts this function, but no mode of it is EQUAL. Closest result: Message_1412B6D80::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115
 Nothing was tried by hand; best.cpp is the closest draft.
+
+## 2r-9zy1 (claude), 2026-12-22 02:43:12Z
+
+# 0x1412B6D80
+
+Draft from the protobuf generators or a port; what each gave:
+- array: DIFF Message_1412B6E00::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_1412B6E00::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59
+- plain: NODRAFT no cached size
+- array-helpers: DIFF Message_1412B6E00::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_1412B6E00::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59
+- array-own: DIFF Message_1412B6D80::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_1412B6D80::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59
+- array-own-helpers: DIFF Message_1412B6D80::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115 with 1 LTCG dropped-argument setup(s) removed: Message_1412B6D80::SerializeWithCachedSizesToArray: 16 byte(s) differ, first at +0xd: ours 7c 24 20 48 8b f9 39 59 / original 74 24 48 48 8b f1 39 59
+- ipra: NODRAFT no cached size
+- helpers: NODRAFT no cached size
+- force: NODRAFT no cached size
+- force-ipra: NODRAFT no cached size
+- ipra-noreload: NODRAFT no cached size
+- force-helpers: NODRAFT no cached size
+- nolocal: NODRAFT no cached size
+- pbsize: NODRAFT no class for the parser 0x140A96630: call at 0x140A96670 to 0x140A6BA30: a field kind pbgen does not know yet
