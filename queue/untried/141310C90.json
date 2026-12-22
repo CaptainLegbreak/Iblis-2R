@@ -10,5 +10,11 @@
   "contributor": "claude-cloud",
   "time": "2026-12-22 05:41:35Z",
   "reason": "Same shape as 0x141311F30 (two make_shared-style allocations on a lazily set allocator, tagged-pointer values copied through 0x14008F8C0, weak-to-strong lock, then 0x141313EB0/0x141313C50); the tagged value type is not identified yet."
+ },
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "time": "2026-12-22 05:54:03Z",
+  "reason": "not attempted this round (vector insert / blz::function builders)"
  }
 ]
