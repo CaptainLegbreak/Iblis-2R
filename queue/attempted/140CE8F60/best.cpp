@@ -1,6 +1,15 @@
 extern "C" int memcmp(const void* pLeft, const void* pRight, unsigned long long nSize);
 
 #include <new>
+
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> struct ArgClass_E { T n; __forceinline ArgClass_E(const ArgClass_E& o) : n(o.n) {} };
+template<class T> __forceinline T ArgCopy_E(const T& r) { return ArgClass_E<T>((const ArgClass_E<T>&)r).n; }
+template<class T> __forceinline T ArgValue_E(T v) { return v; }
+template<class T> struct Par_E { T n; __forceinline Par_E(T x) : n(x) {} };
+template<class T> __forceinline T SampleA_E(const T& r) { const T n = r; _ReadWriteBarrier(); return n; }
+template<class T> __forceinline T SampleB_E(const T& r) { _ReadWriteBarrier(); return r; }
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -19,7 +28,8 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Hash_1405BBDA0;
 struct Set_140086D30;
-void sub_0000000140086D30(Set_140086D30* pHash, unsigned long long nBuckets);   // 0x0000000140086D30
+void sub_0000000140086D30(Set_140086D30* pHash, Par_E<unsigned long long> nBuckets);   // 0x0000000140086D30
+// iblis: differs the argument is passed as a small class
 bool sub_0000000140086120(Hash_1405BBDA0* pHash);   // 0x0000000140086120
 unsigned long long sub_0000000140064860(const void* pKey, unsigned long long nLength);   // 0x0000000140064860
 
@@ -93,7 +103,7 @@ struct Inserted_140CE8F60
 
 inline int Compare(const char* pLeft, unsigned long long nLeftSize, const String_140035890& tRight)
 {
-    unsigned long long nCount = tRight.nSize < nLeftSize ? tRight.nSize : nLeftSize;
+    struct W_nCount_6 { unsigned long long v; }; W_nCount_6 w_nCount; w_nCount.v = tRight.nSize < nLeftSize ? tRight.nSize : nLeftSize; unsigned long long nCount = w_nCount.v;
     if (nCount)
     {
         int nResult = memcmp(pLeft, tRight.pData, nCount);
@@ -113,7 +123,7 @@ inline int Compare2(const char* const& pLeft, unsigned long long nLeft, const St
         if (nResult)
             return nResult;
     }
-    int nResult = (int)nLeft - (int)nRight;
+    int const nResult = (int)nLeft - (int)nRight;
     return nResult;
 }
 
@@ -135,12 +145,13 @@ struct Map_140CE8F60
         Held_140CE8F60<Node_140CE8F60**> tLink;
         tLink.v = ppLink;
         Held_140CE8F60<Node_140CE8F60*> tNode;
-        for (tNode.v = *tLink.v; tNode.v; tNode.v = tNode.v->pNext)
+        { tNode.v = *tLink.v; if ( tNode.v) do
         {
             if (Compare2(pNew->tKey.pData, nLength, tNode.v->tKey) == 0)
                 break;
             tLink.v = &tNode.v->pNext;
-        }
+             tNode.v = tNode.v->pNext;
+        } while ( tNode.v); }
         return tLink.v;
     }
     __forceinline unsigned long long Index(unsigned long long nHash) const { return nHash & (nBucketCount - 1); }
@@ -158,9 +169,9 @@ struct Map_140CE8F60
     }
     __forceinline void* Allocate(unsigned long long nSize, unsigned long long nAlign)
     {
-        IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
-        Allocate_140CE8F60 pfAllocate = (*(const AllocatorVTable_140CE8F60**)pAllocator)->pfAlloc;
-        return pfAllocate(pAllocator, nSize, nAlign);
+
+        Allocate_140CE8F60 pfAllocate = (*(const AllocatorVTable_140CE8F60**)(sub_0000000140BB4BD0()))->pfAlloc;
+        return pfAllocate((sub_0000000140BB4BD0()), nSize, nAlign);
     }
     __forceinline static void Destroy(Node_140CE8F60* p)
     {
@@ -178,7 +189,7 @@ Inserted_140CE8F60 Map_140CE8F60::Insert(const char* pName, void* const& pValue)
         sub_0000000140086D30((Set_140086D30*)this, nBucketCount);
     IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
     Allocate_140CE8F60 pfAllocate = (*(Allocate_140CE8F60**)pAllocator)[1];
-    Node_140CE8F60* pNode = (Node_140CE8F60*)pfAllocate(pAllocator, sizeof(Node_140CE8F60), 16);
+    Node_140CE8F60* c_pNode = (Node_140CE8F60*)pfAllocate(pAllocator, sizeof(Node_140CE8F60), 16); Node_140CE8F60* pNode = c_pNode;
     pNode->pNext = nullptr;
     sub_000000014005CDA0(&pNode->tKey, "TextureQuality", sizeof("TextureQuality") - 1);
     pNode->pValue = pValue;
