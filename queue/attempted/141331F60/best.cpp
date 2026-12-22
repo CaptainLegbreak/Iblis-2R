@@ -1,16 +1,20 @@
-// Visits the root object and then every value stored in the hash map, passing each to the visitor callback with the
-// given context.
-struct Object_141331F60;
-
-void sub_0000000140519ED0(Object_141331F60* pObject, void* pContext);   // 0x0000000140519ED0
-// iblis: differs the verified declaration is a placeholder void(); called here with the object and the context
+// The visited objects: slot 4 takes the arguments (called through its vcall thunk at 0x140519ED0).
+struct C_140519ED0
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4(void* pFirst);
+};
 
 struct Node_141331F60
 {
     Node_141331F60* pNext;                  // 0x00
-    Object_141331F60* pValue;               // 0x08
+    C_140519ED0* pValue;                    // 0x08
 };
 
+// A bucket iterator: the node, its bucket and the end of the bucket array.
 struct Iterator_141331F60
 {
     Node_141331F60* pNode;
@@ -23,40 +27,46 @@ struct Iterator_141331F60
         {
             pNode = *ppBucket;
             if (pNode)
-                return;
+                break;
         }
     }
-
-    Iterator_141331F60(Node_141331F60** ppFirst, Node_141331F60** ppLast) : pNode(*ppFirst), ppBucket(ppFirst), ppEnd(ppLast)
+    Iterator_141331F60& operator++()
     {
+        if (pNode)
+            pNode = pNode->pNext;
         if (!pNode)
             SkipEmpty();
-    }
-
-    void Next()
-    {
-        if (!(pNode = pNode->pNext))
-            SkipEmpty();
+        return *this;
     }
 };
 
-struct Map_141331F60
+struct Group_141331F60
 {
-    char unk0x00[8];
-    Object_141331F60* pRoot;                // 0x08
+    void* pVtbl;                            // 0x00
+    C_140519ED0* pFirst;                    // 0x08
     unsigned long long nBuckets;            // 0x10
     Node_141331F60** ppBuckets;             // 0x18
-
-    void VisitAll(void* pContext);
 };
 
+// Passes the arguments on to the first member and then to every value in the map.
 // 0x0000000141331F60
-void Map_141331F60::VisitAll(void* pContext)
+void sub_0000000141331F60(Group_141331F60* pThis, void* pFirst)
 {
-    if (pRoot)
-        sub_0000000140519ED0(pRoot, pContext);
-    if (!ppBuckets)
+    void (C_140519ED0::*pfnVisit)(void*) = &C_140519ED0::Slot4;
+    if (pThis->pFirst)
+        (pThis->pFirst->*pfnVisit)(pFirst);
+    if (!pThis->ppBuckets)
         return;
-    for (Iterator_141331F60 it(ppBuckets, ppBuckets + nBuckets); it.pNode; it.Next())
-        sub_0000000140519ED0(it.pNode->pValue, pContext);
+    Iterator_141331F60 it;
+    it.pNode = *pThis->ppBuckets;
+    it.ppBucket = pThis->ppBuckets;
+    it.ppEnd = pThis->ppBuckets + pThis->nBuckets;
+    // the scan may leave the node null, which the compiler must not see (docs/MATCHING_LESSONS.md, null tests)
+    if (it.pNode <= (Node_141331F60*)0)
+        it.SkipEmpty();
+    while (it.pNode)
+    {
+        (it.pNode->pValue->*pfnVisit)(pFirst);
+        ++it;
+    }
 }
