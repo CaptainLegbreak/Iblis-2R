@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A4CA40",
+ "target": "sub_0000000140A4CA40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetInfo"
+ ],
+ "functions_verified": [
+  "0x0000000140A36970",
+  "0x0000000140A4CA40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "65d018fa06f3c8902a60ce4e5cd811b1307bfdecd2a7095f9b5e8095bf459a7d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:11:40",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:55:50",
+   "released": "2026-12-13 07:58:17",
+   "reason": "keeps the command's data pointer in r11 across the call to the format-copy leaf (0x140A36970/0x140A36900), which only LTCG knows leaves r11 alone; a standalone unit spills it to rdi/rsi (106 vs 97 bytes). Same blocker as the r10/r11 lesson.",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_0000000140A4CA40: ours is 106 bytes, the original is 97",
+   "best": true
+  }
+ ]
+}
