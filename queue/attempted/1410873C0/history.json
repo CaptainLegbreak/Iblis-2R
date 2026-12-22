@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:31:58Z",
+  "released": "2026-12-22 07:37:04Z",
+  "reason": "Twin of 0x1410836C0 (submitted): zero a 12-byte scratch, two views {&scratch, shape->count, 0}, then 0x14108A9F0(a, shape, c, d, &v1, &v2, g, <dropped bool>, i). candidate.cpp lines the stores up in the original order, but the extra bool argument (dropped by LTCG, stripped by match.py) makes our register allocator keep a zero register (edi) and &scratch in rbx, so 160/162 with two pushes the original lacks. Tried false and true for the dropped flag, scratch zeroed before and after the views.",
+  "compiles": 7,
+  "distance": 1002,
+  "last_problem": "sub_00000001410873C0: ours is 160 bytes, the original is 162",
+  "best": true
+ }
+]
