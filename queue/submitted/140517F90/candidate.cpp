@@ -1,3 +1,5 @@
+#include <new>
+
 struct IAllocator_140517F90;
 IAllocator_140517F90* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // iblis: differs allocator object typed by its vtable layout
@@ -13,20 +15,27 @@ struct AllocatorRaw_140517F90
     AllocatorVtbl_140517F90* pVtbl;         // 0x00
 };
 
-struct sub_000000014098D230_Object;
-void sub_00000001400F9220(sub_000000014098D230_Object* pObject, unsigned long long nValue);   // 0x00000001400F9220
+struct U64HashTable_1400F9220;
+void sub_00000001400F9220(U64HashTable_1400F9220* pObject, unsigned long long nValue);   // 0x00000001400F9220
 
-struct Pair_140517F90
+// The value: a 32-bit field and a reference to something, both empty in a new node.
+struct Reference_140517F90
+{
+    void* pObject;                          // 0x00
+};
+struct Value_140517F90
 {
     int nFirst;                             // 0x00
-    void* pSecond;                          // 0x08
+    Reference_140517F90 tSecond;            // 0x08
+
+    Value_140517F90() : nFirst(0), tSecond() {}
 };
 
 struct Node_140517F90
 {
     Node_140517F90* pNext;                  // 0x00
     unsigned long long nKey;                // 0x08
-    Pair_140517F90 tValue;                  // 0x10
+    Value_140517F90 tValue;                  // 0x10
 };
 
 static inline unsigned long long Hash_140517F90(unsigned long long nKey)
@@ -47,15 +56,15 @@ struct Map_140517F90
     unsigned long long nSize;               // 0x10
     float fMaxLoadFactor;                   // 0x18
 
-    Pair_140517F90* sub_0000000140517F90(const unsigned long long& nKeyRef);
+    Value_140517F90* sub_0000000140517F90(const unsigned long long& nKeyRef);
 };
 
-// Returns the int-and-pointer pair for the key, adding an empty one at the front of its bucket if the key is new.
+// Returns the value for the key, adding an empty one at the front of its bucket if the key is new.
 // 0x0000000140517F90
-Pair_140517F90* Map_140517F90::sub_0000000140517F90(const unsigned long long& nKeyRef)
+Value_140517F90* Map_140517F90::sub_0000000140517F90(const unsigned long long& nKeyRef)
 {
     if (!ppBuckets)
-        sub_00000001400F9220((sub_000000014098D230_Object*)this, nBucketCount);
+        sub_00000001400F9220((U64HashTable_1400F9220*)this, nBucketCount);
     Node_140517F90** ppBucket = &ppBuckets[Hash_140517F90(nKeyRef) & (nBucketCount - 1)];
     Node_140517F90** ppSlot = ppBucket;
     for (Node_140517F90* pCur = *ppSlot; pCur; pCur = *ppSlot)
@@ -72,12 +81,11 @@ Pair_140517F90* Map_140517F90::sub_0000000140517F90(const unsigned long long& nK
         pNode = (Node_140517F90*)pfnAlloc(pAllocator, sizeof(Node_140517F90), 0x10);
         pNode->pNext = *ppBucket;
         pNode->nKey = nKeyRef;
-        pNode->tValue.nFirst = 0;
-        pNode->tValue.pSecond = nullptr;
+        new (&pNode->tValue) Value_140517F90();
         *ppBucket = pNode;
         ++nSize;
         if ((float)nSize / (float)nBucketCount > fMaxLoadFactor)
-            sub_00000001400F9220((sub_000000014098D230_Object*)this, nBucketCount * 2);
+            sub_00000001400F9220((U64HashTable_1400F9220*)this, nBucketCount * 2);
     }
     return &pNode->tValue;
 }
