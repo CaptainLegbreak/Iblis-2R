@@ -15,3 +15,8 @@ Same remaining scheduler diff as 1412167E0 after the tools/pbgen.py repeated-str
 
 Drafted by tools/pbgen.py or contrib/families/pbreader (spec: u32:1@4c istr:2:2@18 str:3:140690780 pk:4:140735EB0:140736280@38 bool:5@50 bool:6@51 u32:7@84 pk:9:140735EB0:140736280@58 pk:10:140735EB0:140736280@70); not EQUAL, nothing tried by hand yet.
 First problem: Z:\home\claude\iblis-2r\work\1412B3660\candidate.cpp(276): error C2011: 'ProtoString_1413B9650': 'struct' type redefinition
+
+## 2r-8osc (claude), 2026-12-22 03:35:03Z
+
+Drafted from the original's tags, readers and accessors in protoc 2.6.1's own form (best.cpp when closest); not EQUAL.
+First problem: sub_00000001412B3660: ours is 1208 bytes, the original is 1200
