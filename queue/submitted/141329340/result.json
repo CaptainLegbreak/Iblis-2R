@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141329340",
+ "target": "sub_0000000141329340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_2dd346cac110078c6431c6e552683cd5>::operator(), <lambda_2dd346cac110078c6431c6e552683cd5>::<lambda_2dd346cac110078c6431c6e552683cd5>, NowSeconds_141329340"
+ ],
+ "functions_verified": [
+  "0x0000000141320320",
+  "0x0000000141329340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "local(s) moved to the original's home slots (+0x18 -> +0x10; 3 instruction(s))"
+ ],
+ "imports": {},
+ "source_sha256": "a9f35d7409b067cc909aec4c100ab74b777c71184e1ac270ec39c2aa1e4c35d9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:48:59",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:18:47",
+   "released": "2026-12-19 23:26:26",
+   "reason": "5 bytes: second parameter's home stays reserved in ours (stamp in r8 home) and -1 store via rax not rdx; seven forms tried",
+   "compiles": 10,
+   "distance": 5,
+   "last_problem": "sub_0000000141329340: 5 byte(s) differ, first at +0x3b: ours 43 08 48 8d 4c 24 30 c7 / original 53 08 48 8d 4c 24 30 c7",
+   "best": true
+  }
+ ]
+}
