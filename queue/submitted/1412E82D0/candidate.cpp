@@ -1,3 +1,53 @@
+
+// 0x1412E8220's body, in the unit because link-time code generation knew what it does with its arguments and registers
+namespace callee_1412E8220 { namespace {
+// Maps a format index to its packed type code; unknown indices give 0.
+// 0x00000001412E8220
+__declspec(noinline) unsigned char sub_00000001412E8220(int nFormat)
+{
+    switch (nFormat)
+    {
+    case 0:
+    case 16:
+        return 0x84;
+    case 1:
+    case 17:
+        return 0x85;
+    case 2:
+    case 18:
+        return 0x82;
+    case 3:
+    case 19:
+        return 0x83;
+    case 4:
+    case 20:
+        return 0x87;
+    case 5:
+    case 21:
+        return 0x86;
+    case 6:
+        return 0x8c;
+    case 7:
+        return 0x8d;
+    case 8:
+        return 0x8f;
+    case 9:
+        return 0x8e;
+    case 10:
+    case 12:
+        return 0x80;
+    case 11:
+    case 13:
+        return 0x81;
+    case 22:
+        return 0x8a;
+    case 23:
+        return 0x8b;
+    default:
+        return 0;
+    }
+}
+} }
 // sljit's x86-64 generate_near_jump_code (PCRE 8.3x/8.4x bundle, BSD licence): writes a jump or call during code
 // generation, short (rel8) or near (rel32), or the far form through TMP_REG3 (generate_far_jump_code, inlined here)
 // when the target is out of 32-bit range; get_jump_code is 0x1412E8220.
@@ -118,9 +168,9 @@ struct Jump_1412E82D0
     } u;                                    // 0x18
 };
 
-sljit_u8 sub_00000001412E8220(sljit_s32 type);   // 0x00000001412E8220
+__forceinline sljit_u8 call_1412E8220(sljit_s32 a0) { return (sljit_u8)callee_1412E8220::sub_00000001412E8220((int)a0); }
 
-#define get_jump_code sub_00000001412E8220
+#define get_jump_code call_1412E8220
 #define JUMP_LABEL 0x1
 #define PATCH_MB   0x4
 #define PATCH_MW   0x8
