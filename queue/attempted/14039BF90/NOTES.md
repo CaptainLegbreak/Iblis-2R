@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 05:40:34
-
-285B damage/HP wrapper. Baseline15 operand bytes from target/total register roles; actual generic GetLife inline boundary copied from verified STATLIST/3C3140 callers restores all but2 bytes. Native ANDESI,FFFFFF00 life beforeANDEDI,FFFFFF00 damage; ours same two independent masks in opposite order, all other bytes exact. Explicit separate masks and labelled compiler barrier inert (barrier removed/restoredbest); reversed comparison4diff; masking inside GetLife makes maskorder right but two zero-path branch displacements differ. Six probes; best2diff, no exact claim. External damage functions inferred only from observed ABI, never fabricated bodies. Fullsumoffsets18/20/2C/30/34/38 plusattacker-type1 extra120; fixed HP masks/signed comparison retained.

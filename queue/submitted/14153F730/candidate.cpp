@@ -37,22 +37,22 @@ void sub_000000014153F730(Codec_14153F730* pCodec)
     {
         switch (pCodec->nVersion)
         {
-        case 1:
+            case 1:
             pCodec->aFirst[0] = 0;
             pCodec->aFirst[1] = 0;
             pCodec->aFirst[2] = 0x40;
             break;
-        case 2:
+            case 2:
             pCodec->aFirst[0] = 0x40;
             pCodec->aFirst[1] = 0;
             pCodec->aFirst[2] = 0;
             break;
-        case 3:
+            case 3:
             pCodec->aFirst[0] = 0;
             pCodec->aFirst[1] = 0x40;
             pCodec->aFirst[2] = 0;
             break;
-        case 4:
+            case 4:
             pCodec->aFirst[0] = 0x20;
             pCodec->aFirst[1] = 0;
             pCodec->aFirst[2] = 0x20;
@@ -68,7 +68,7 @@ void sub_000000014153F730(Codec_14153F730* pCodec)
     memset(pCodec->aThird, 0, sizeof(pCodec->aThird));
     memset(pCodec->aFourth, 0, sizeof(pCodec->aFourth));
     pCodec->n06 = 1;
-    pCodec->a0A[0] = 8;
+    (*(pCodec->a0A + 0)) = 8;
     pCodec->a0A[1] = 0xB;
     pCodec->a0A[2] = 0;
     sub_000000014153F540(pCodec);

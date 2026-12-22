@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409C8180",
+ "target": "sub_00000001409C8180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release"
+ ],
+ "functions_verified": [
+  "0x00000001409C8180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "742e95dfc7d73dd7f5c510893a516d987cae6c40ee45bd564ee90d4ec4aa6626",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:24:14",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 11:33:28",
+   "released": "2026-12-17 11:35:54",
+   "reason": "Faithful baseline 168 vs 170; known atomic-family weak XADD CMP-old1 vs native LEA-new/TEST plus RBX/RSI homes. Prior 1B0260 probes exhausted same forms, not repeated. No callback capacity or frame padding invented.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_00000001409C8180: ours is 168 bytes, the original is 170",
+   "best": true
+  }
+ ]
+}
