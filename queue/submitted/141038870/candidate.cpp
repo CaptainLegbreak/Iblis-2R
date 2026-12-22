@@ -1,3 +1,4 @@
+// iblis: fp:fast
 struct Part_141038870
 {
     float x, y;
