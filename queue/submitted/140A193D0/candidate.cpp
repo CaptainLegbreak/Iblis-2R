@@ -1,3 +1,4 @@
+// Source by chat 2r-whbo (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // Packs twelve float parameters into the device's 0x1C-byte fixed-point block (eight 16-bit values scaled by 50000,
 // two 32-bit values scaled by 10000, two plain 16-bit values) and sets it as property 1 on the target's interface.
 

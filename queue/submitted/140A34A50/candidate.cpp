@@ -1,3 +1,4 @@
+// Source by chat 2r-8hy5 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 struct D3D12_STREAM_OUTPUT_BUFFER_VIEW_140A34A50
 {
     unsigned long long BufferLocation;
