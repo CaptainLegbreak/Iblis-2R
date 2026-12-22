@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:27:08Z",
+  "released": "2026-12-22 07:35:19Z",
+  "reason": "Move-construct-in-place of a 0x70-element array (pData,nSize,63-bit capacity + top bit 'not owned'): steal when owned, else nSize=0 and copy [begin,end) with the elements' copy ctor 1408F88A0, allocating unless the external storage is big enough. A void member (not a ctor: no rax=this). Instruction order matches (pData load before 'bNotOwned = 0'); only register naming is left: original this=r14, mask=rsi, end=rdi, count=rbp; ours this=rsi, mask=rdi, end=rbp, count=r14 (+12 bytes REX). Tried for-loop scope, while loop, unsigned count, inverted condition, separate Reserve: no change.",
+  "compiles": 9,
+  "distance": 1012,
+  "last_problem": "Array_1401B05F0::MoveFrom: ours is 294 bytes, the original is 282",
+  "best": true
+ }
+]
