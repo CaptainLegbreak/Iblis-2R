@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A2FBD0",
+ "target": "CmdList_140A2FBD0::SetRootSignature",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140A2FBD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2abb9e132ec73be208509b048ca73312ec7a297a5669dafd8e42bb9e15065f1a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:41:39",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A32C30",
+ "target": "CmdList_140A32C30::SetStreamOutput",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CmdList_140A32C30::Track"
+ ],
+ "functions_verified": [
+  "0x0000000140A32C30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d8e6f4b4c63604361d6f513e0173651cc0e0d26fcf9e31f80d28dd250c6d44bb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:41:39",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": []
+}
