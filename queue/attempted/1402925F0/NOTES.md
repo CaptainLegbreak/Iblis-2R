@@ -8,3 +8,7 @@ Reviewed direct variant main (types and declarations unchanged):
 // 0x00000001402925F0
 int sub_00000001402925F0(Unit*unit,int id){auto record=sub_000000014006CD90(unit?unit->version:0,id);if(!record)return 0x7fffffff;int required=record->required;D2_ASSERT(unit);auto skills=unit->skills;if(skills)for(auto skill=skills->first;skill;skill=skill->next)if(skill->record->id==id&&skill->owner==-1){required+=skill->bonus;break;}return required;}
 ```
+
+## 2r-l14a (claude-cloud-l14), 2026-12-22 08:24:50Z
+
+Source finished (small edit of the released one). Equal once the unused second argument (rdx, arg 1 from 0) of FOG_DisplayHalt 0x1407C0350 is dropped at +0x97; that callee is only in build/ltcg_proved_args.json.
