@@ -35,9 +35,12 @@ void Model_140E35CD0::Rescale()
     if (nStep <= nAdd)
     {
         nIncrement = (unsigned short)nStep;
-        nAdd = (unsigned short)nStep;
+        nAdd = (short)nStep;
     }
-    nLimit = (unsigned short)(nTotal + nAdd);
-    nSymbols = nLastSymbol;
-    aCumulative[nLastSymbol + 1] = 0xC000;
+    [&]() -> void
+    {
+        nLimit = (unsigned short)(nTotal + nAdd);
+        nSymbols = nLastSymbol;
+        aCumulative[nLastSymbol + 1] = 0xC000;
+    }();
 }
