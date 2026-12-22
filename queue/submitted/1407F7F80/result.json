@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407F7F80",
+ "target": "sub_00000001407F7F80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefArray_1407F7F80::RefArray_1407F7F80, RefArray_1407F7F80::~RefArray_1407F7F80, Z::P6A_NPEAD::?$Accessor_1407F7F80::IsSet, P6A_NPEADPEAURefArray_1407F7F80::?$Accessor_1407F7F80::IsSet, P6A_NPEADPEBURefArray_1407F7F80::?$Accessor_1407F7F80::IsSet, Call, Call, Call"
+ ],
+ "functions_verified": [
+  "0x00000001407F7F80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e9f168cf6b2f6e62a4133880222eeb721d556383d0d2693097db19aa7592efec",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:08:50",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
+ "attempts": 1,
+ "history": []
+}
