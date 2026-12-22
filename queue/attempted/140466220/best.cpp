@@ -1,42 +1,50 @@
+// D2Game\src\Skills\SkillNec.cpp  (D2R)
+// Adapted from Iblis-Codex SKILLS_SrvDo055_CorpseExplosion (1.14d), with D2R's inlined corpse check: a selectable
+// corpse target is exploded by 0x14055DA50.
+
 #include "D2Assert.h"
 
-struct Game;
-struct Unit;
-struct Unit_14027EC60;
-struct Link_14027EC60;
+struct D2DynamicPathStrc;
+struct D2GameStrc;
 struct D2UnitStrc;
-void sub_000000014027EC60(Unit_14027EC60* pUnit, Link_14027EC60* pLink);   // 0x000000014027EC60
-void sub_0000000140378760(Game* game, Unit* unit);   // 0x0000000140378760
-int sub_0000000140294290(D2UnitStrc* pUnit, int includeDead);   // 0x0000000140294290
-void sub_000000014045DB10(Game* pGame, Unit* pUnit, Unit* pOwner, int nSkill, int nLevel, bool bFlag);   // 0x000000014045DB10
 
-struct UnitData_140466220
+struct D2UnitStrc
 {
-    char pad00[0x70];
-    Unit* pOwner;                           // 0x70
-};
-struct Unit
-{
-    int dwUnitType;                         // 0x00
-    char pad04[0x34];
-    UnitData_140466220* pData;              // 0x38
+    unsigned int dwUnitType;                // 0x00
+    char unk0x04[0x34];
+    D2DynamicPathStrc* pDynamicPath;        // 0x38
 };
 
-// Area callback for skill 0x11D: links the target, updates it, then applies the skill from the target's live owner
-// (when the owner is another unit) at the given level.
-// 0x0000000140466220
-void AreaCallback(Game* pGame, Unit* pUnit, Unit* pLink, int nLevel, int)
-// iblis: differs declared returning int as an area callback; this body never sets a result
+struct D2DynamicPathStrc
 {
-    sub_000000014027EC60(reinterpret_cast<Unit_14027EC60*>(pUnit), reinterpret_cast<Link_14027EC60*>(pLink));
+    char unk0x00[0x70];
+    D2UnitStrc* pTargetUnit;                // 0x70
+};
+
+void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
+int sub_0000000140294290(D2UnitStrc* pUnit, unsigned char nValue);   // 0x0000000140294290
+int sub_0000000U14055DA50(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, int, int, bool);   // 0x000000014955DA50
+
+inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+{
     sub_0000000140378760(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
-    if (pUnit->pData)
+    D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
+    if (!pPath)
+        return nullptr;
+    D2UnitStrc* pTarget = pPath->pTargetUnit;
+    return pTarget != pUnit ? pTarget : nullptr;
+}
+
+// 0x0000000140466220
+int AreaCallback(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+{
+    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    if (!pTarget || !sub_0000000140294290(pTarget, 0))
     {
-        Unit* pOwner = pUnit->pData->pOwner;
-        pOwner = pOwner != pUnit ? pOwner : nullptr;
-        if (pOwner && sub_0000000140294290(reinterpret_cast<D2UnitStrc*>(pOwner), 0))
-            sub_000000014045DB10(pGame, pUnit, pOwner, 0x11D, nLevel, false);
+        return 0;
     }
+
+    return sub_0000000U14055DA50(pGame, pUnit, pTarget, nSkillId, nSkillLevel, false);
 }

@@ -12,3 +12,7 @@ assert with no rdx setup.
 
 The function is declared `int AreaCallback(...)`, but its body never sets eax, so it is written as void with a
 differs line.
+
+## 2r-8osc (claude), 2026-12-22 13:28:52Z
+
+Not 93847's 14055xxxx callback any more: it links the unit (0x14027EC60), then uses skill 285 on its target through 0x14045DB10. Same limit as 0x14038EB80 and 0x1413A8110.
