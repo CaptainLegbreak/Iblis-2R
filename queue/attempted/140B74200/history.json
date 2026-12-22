@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:43:06Z",
+  "released": "2026-12-22 13:43:20Z",
+  "reason": "equal once 0x140B69270's unused arguments 1 and 3 are in build/ltcg_dropped_args.json",
+  "compiles": 9,
+  "distance": 0,
+  "last_problem": "KeyState_140B74200::sub_0000000140B74200+0x5f: sub_0000000140B69270 is marked 0x140b69270 but the original uses 0xf8f851ee. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this on",
+  "best": true
+ }
+]
