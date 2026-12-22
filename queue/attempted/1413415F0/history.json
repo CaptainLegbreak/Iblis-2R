@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:05:16Z",
+  "released": "2026-12-22 10:15:43Z",
+  "reason": "queue ctor: code matches, frame has one more 16-byte slot",
+  "compiles": 11,
+  "distance": 18,
+  "last_problem": "Queue_1413415F0::Queue_1413415F0: 18 byte(s) differ, first at +0x9: ours 50 48 8b f9 41 b8 30 00 / original 60 48 8b f9 41 b8 30 00",
+  "best": true
+ }
+]
