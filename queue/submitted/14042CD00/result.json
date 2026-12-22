@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014042CD00",
+ "target": "sub_000000014042CD00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, UNITS_GetX, UNITS_GetY, GetAI, SetVelocityParams"
+ ],
+ "functions_verified": [
+  "0x000000014042CD00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2b8b29327525b11fea2bc0e5d0b0e236856d0f7a59011419642c6dc7064da42e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:08:53",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 19:56:19",
+   "released": "2026-12-16 20:02:47",
+   "reason": "231B three differing bytes only mondata tempRAX vs originalRDX load/test. Real CodexAIgetter+SetVelocityParams fullhelpers fixed clamps/branchlayout. Directternary/min230B,earlygetter18diff,constrefinert. FullsourceinNOTES.",
+   "compiles": 8,
+   "distance": 3,
+   "last_problem": "sub_000000014042CD00: 3 byte(s) differ, first at +0x30: ours 42 10 48 85 c0 74 06 48 / original 52 10 48 85 d2 74 06 48",
+   "best": true
+  }
+ ]
+}
