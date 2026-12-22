@@ -2788,3 +2788,11 @@ Others from the same day:
   slot stays, and the field's offset stays unfolded (`lea rax,[table]; mov r10d,[rax+r9*4+8]`; 0x141038750, 0x1410387D0). The second form
   also gives the frame where the dropped argument's store upsets the order of the other arguments (callers of 0x140293F90: 0x1400DD5D0, 0x1400DD640,
   0x1400DD6C0, 0x1400E3CC0, 0x140140EC0, 0x1405739C0).
+
+- 2026-12-22 (chat 2r-5fe7), for build/ltcg_dropped_args.json: 0x00000001402C0CA0, arguments 4, 5 and 6 ([rsp+0x20], [rsp+0x28] and [rsp+0x30]): all six call sites store only [rsp+0x38] and [rsp+0x40] and keep the three slots below them in a 0x58 frame; the callee reads arguments 7 and 8 and never touches the three slots. Makes 0x1402C14E0, 0x1402C1540, 0x1402C1A40, 0x1402C1CF0, 0x1402C2040, 0x1402C2240 EQUAL (sources in
+  queue/attempted, NOTES.md).
+- **A callee-saved register that is saved but never used, and rdi/rsi used where ours takes rbx**: the work is an inline method on an inner object
+  (`pOwner->tList.Free(p)` with the lock and the list as members of `tList`), not on the owner. The inner `this` took rbx and was folded away
+  (0x140B36E40).
+- **A null test kept on a pointer that was already read through** (`mov rax,[rbx] ... test rbx,rbx`): read through an expression on the parameter,
+  `*(pThis - 0x18)`, not through the variable that is tested (0x140326A50).
