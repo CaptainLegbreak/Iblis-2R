@@ -1,6 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-17 03:08:17
-
-# 140105830
-Nine compiles. Initial256/240 B; moving source data snapshot before clearing destination ownership and inline CopyRange returning advanced output produces240 B/16 register bytes. Native ownerRSI/endRDI/outRAX/valueECX vs ours ownerRDI/endRSI/outRCX/valueEAX. Everything else, deferred saves, branch displacements, metadata masks and source reset fit. Plain scalar while/for returns256 due loop alignment and different allocation. Genuine std::uninitialized_copy trivial unsignedchar uses memmove215B. Explicit labelled byte value-class copy constructor restores240/16 but has no stronger type evidence; discarded in favor plain-byte helper. True void member Assign same16. Final candidate is clean scalar byte CopyRange version; no library templates, extra byte class, barriers or volatile. Allocation slot1 and16-byte alignment from native, canonical allocator getter retained. Source own branch clears data/size/cap, preserves source ownership flag.
-Original-image compatibility: mandatory covered runner, dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered pages excluded. No game execution, fixed compiler flags.
