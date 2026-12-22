@@ -68,6 +68,7 @@ struct Notified_14134EDB0
 
 struct Owner_14134EDB0;
 void sub_000000014134D380(Owner_14134EDB0* pOwner);   // 0x000000014134D380
+// iblis: differs this unit's own view of the types; same registers and sizes
 const SharedPtr_140548190* sub_000000014134D510(void* pTable, void* pKey);   // 0x000000014134D510
 
 struct Owner_14134EDB0
@@ -91,7 +92,8 @@ int sub_000000014134EDB0(Object_14134EDB0* pThis)
 {
     unsigned long long* pTarget = &pThis->nTarget;
     sub_000000014134D380(pThis->pOwner);
-    SharedPtr_140548190 tHold(*sub_000000014134D510(pThis->pOwner->aTable, pThis->aKey));
+    auto& vRef = pThis->pOwner->aTable;
+    SharedPtr_140548190 tHold(*sub_000000014134D510(vRef, pThis->aKey));
     if (*reinterpret_cast<const unsigned char*>(pTarget) & 1)
         pTarget = reinterpret_cast<unsigned long long*>(*pTarget & ~1ull);
     reinterpret_cast<Notified_14134EDB0*>(pTarget)->Notify();

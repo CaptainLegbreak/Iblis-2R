@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406B6360",
+ "target": "sub_00000001406B6360",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2UIPointStrc::D2UIPointStrc, D2UIRectStrc::D2UIRectStrc, GetRectInline_1406B6360, ScrollController_1406B6360::GetRect, Min_1406B6360, Clamp_1406B6360"
+ ],
+ "functions_verified": [
+  "0x0000000140667940",
+  "0x00000001406B6360"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0c51490cdce91d2f32d5f80f451917eaddbc603a2843c92453f820e5e41f9235",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:58:19",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:58:52",
+   "released": "2026-12-19 21:20:40",
+   "reason": "37 lines left, register choice only; see NOTES",
+   "compiles": 15,
+   "distance": 10,
+   "last_problem": "sub_00000001406B6360: 10 byte(s) differ, first at +0xab: ours 41 52 45 84 c0 74 09 45 / original 59 52 45 84 db 74 09 45",
+   "best": true
+  }
+ ]
+}

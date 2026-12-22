@@ -147,6 +147,7 @@ void sub_00000001406B6360(ScrollController_1406B6360* pThis, int nValue, bool bM
     float fRatio = (float)(nNew - pThis->nMin) / (float)(pThis->nMax - pThis->nMin);
 
     D2UIWidgetStrc* pThumb = pThis->pThumb;
+    auto& tSub = pThumb->tRect.tPosition;
     if (pThumb)
     {
         // the thumb's rectangle as GetRect gives it; only its position is used, so a fitted thumb needs no parent
@@ -163,8 +164,8 @@ void sub_00000001406B6360(ScrollController_1406B6360* pThis, int nValue, bool bM
             nX = (int)((float)(tRect.tSize.nX - GetRectInline_1406B6360(pThumb, bThumbFits).tSize.nX) * fRatio);
         else
             nY = (int)((float)(tRect.tSize.nY - GetRectInline_1406B6360(pThumb, bThumbFits).tSize.nY) * fRatio);
-        pThumb->tRect.tPosition.nX = nX;
-        pThumb->tRect.tPosition.nY = nY;
+        tSub.nX = nX;
+        tSub.nY = nY;
     }
 
     Widget_1406B6360* pParent = pThis->pParent;

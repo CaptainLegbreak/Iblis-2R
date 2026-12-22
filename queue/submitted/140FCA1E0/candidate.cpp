@@ -1,4 +1,5 @@
 void sub_0000000140805540(void* pData, int nId, int nSize);   // 0x0000000140805540
+// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Blob_140FCA1E0
 {
@@ -31,6 +32,7 @@ bool Owner_140FCA1E0::Apply(const Blob_140FCA1E0* pBlob)
     {
         return false;
     }
+    auto& vRef = pInfo->nId;
     switch (pInfo->nType)
     {
     case 1:
@@ -38,7 +40,7 @@ bool Owner_140FCA1E0::Apply(const Blob_140FCA1E0* pBlob)
     case 3:
     case 4:
     case 5:
-        sub_0000000140805540(pBlob->pData, pInfo->nId, pBlob->nSize);
+        sub_0000000140805540(pBlob->pData, vRef, pBlob->nSize);
         return true;
     }
     return false;
