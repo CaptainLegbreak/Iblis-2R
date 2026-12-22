@@ -3546,6 +3546,24 @@
    "sites": 4,
    "manual": true,
    "evidence": "none of the 4 call sites stores the stack slot; the body never uses it"
+  },
+  "0x00000001404367B0": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 16,
+   "manual": true,
+   "evidence": "none of the 16 call sites sets r8; the body writes r8 before any read"
+  },
+  "0x0000000140436870": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 8,
+   "manual": true,
+   "evidence": "none of the 8 call sites sets r8 (at the call in 0x14048F8D0 it still holds the caller's own third argument); the body writes r8 before any read"
   }
  }
 }
