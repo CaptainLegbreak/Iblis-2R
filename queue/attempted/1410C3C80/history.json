@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:36:56Z",
+  "released": "2026-12-22 09:53:33Z",
+  "reason": "Body matches 0x1410C16C0's form except two things: the call to 0x14107D3D0 sets neither rdx nor r9 in the image, but ltcg_proved_args.json proves only argument 1 dropped (argument 3 is unproven, so our xor r9d stays); and the element count is d0*(d1*d2) with d0 loaded into its own register (mov esi,[r8]; imul esi,eax), where ours folds it into a memory-operand imul (2 bytes shorter). Needs argument 3 of 0x14107D3D0 reviewed into the dropped table.",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "sub_00000001410C3C80: ours is 191 bytes, the original is 188",
+  "best": true
+ }
+]
