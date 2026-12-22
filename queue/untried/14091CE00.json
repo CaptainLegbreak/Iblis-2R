@@ -16,5 +16,11 @@
   "contributor": "claude-cloud7",
   "time": "2026-12-22 05:19:20Z",
   "reason": "builds a blz::function holding a heap copy of two strings (vtable 0x14175CB68), sets state byte 0xC8 to 2, posts it through 0x1407B9E10 and drops the returned shared handle; needs the blz::function pattern from a verified sibling"
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 05:44:49Z",
+  "reason": "large; not started this session"
  }
 ]
