@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-oahk",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:36:18Z",
+  "released": "2026-12-22 12:48:21Z",
+  "reason": "same length, only the order of 3 of the first 12 instructions: the original has xor r12d; load of the config global; store [8]; lea vtable; ... store [0] after [0x20]. A delegating constructor that takes the global gives the early load; taking it by reference gives xor first but loads late. Array members written as a mix of arrays and single members set the registers",
+  "compiles": 24,
+  "distance": 1002,
+  "last_problem": "Manager_1409CA100::Manager_1409CA100: ours is 659 bytes, the original is 657",
+  "best": true
+ }
+]
