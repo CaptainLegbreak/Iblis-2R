@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 04:59:06Z",
+  "released": "2026-12-22 05:05:04Z",
+  "reason": "2 bytes: rsi saved in a different home slot (r11-relative, not moved by the home-slot pass); see NOTES.md",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "Owner_141331340::sub_0000000141331340: 2 byte(s) differ, first at +0xa: ours 20 57 48 83 ec 70 48 8b / original 10 57 48 83 ec 70 48 8b",
+  "best": true
+ }
+]
