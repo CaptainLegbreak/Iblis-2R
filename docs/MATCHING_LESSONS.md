@@ -2168,3 +2168,20 @@ Thirty-three functions, one template (widths 1 to 4 of OR, AND, min, max, flag c
   decides which home slot it gets.
 - **`mov rcx,[rax]; mov r9,[rcx+8]; ...; call/jmp r9`** on an allocator: the function pointer was read into a local before
   the arguments were built.
+
+## Near misses that one automatic change settles (2r-8osc, 2026-12-22)
+
+A released source is often one fact away, and the fact is something the link knew. Applying one change to every open attempt's `best.cpp` and
+judging it again (0.4 s each; the unit build only) matched over eighty functions. In order of what each gave, and worth trying by hand first:
+
+- **`__declspec(noalias)` on a callee**: the original keeps a loaded value across the call, or orders loads around it, because the link had the
+  callee's body and knew it changes nothing the caller reads (0x140056B40, 0x1400642B0, 0x140162150, 0x1402D4C60, 0x140445D50, thirty more).
+  One callee is nearly always enough: remove the others.
+- **File-local globals**: `static T g_X;   // 0x...` instead of `extern` (0x140735FB0, 0x1412E7D50, 0x140D2ABA0, 0x1415C23F0, twenty more).
+- **`// iblis: std:c++17`** for units released under C++14 (0x1411235D0, 0x140293800, 0x14131A0A0).
+- **`__restrict` on a pointer parameter** (0x140929640, 0x140F0AAD0, 0x140CA2140, 0x140E135D0).
+- `fp:fast` where the image has the bare ucomiss (0x140FAEA20, 0x140FBFCB0); `__forceinline` on the helpers (0x1402B8730); the has-bits as a memset
+  (0x141407B40); an unsigned loop index (0x140B71B20); one `volatile` fewer (0x140B18FB0).
+- **Message constructors** (`g_0000000141DEAF58` with zeros around it): file-local empty string, has-bits memset after `nCachedSize`, members typed by
+  the bools rule above: 0x14127D3E0, 0x1411A45F0, 0x1412A5850 and eleven more, all released before over store order.
+- **Clear functions** that never reload the empty string: file-local too (0x141286A90, 0x141407B40).
