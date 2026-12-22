@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:40:20Z",
+  "released": "2026-12-22 18:52:08Z",
+  "reason": "18 bytes: order of the three result stores; notes in NOTES.md",
+  "compiles": 9,
+  "distance": 18,
+  "last_problem": "Owner_140CF1D90::sub_0000000140CF1D90: 18 byte(s) differ, first at +0x163: ours 48 89 5f 08 48 8b 5c 24 / original c6 47 10 01 48 89 07 48",
+  "best": true
+ }
+]
