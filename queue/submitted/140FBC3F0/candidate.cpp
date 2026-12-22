@@ -8,7 +8,8 @@ void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 struct _RTL_CRITICAL_SECTION { char aData[0x28]; };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION* pSection);
 
-void sub_00000001407E9A20(void* pMember);   // 0x00000001407E9A20
+struct RefArray_1407E9A20;
+void sub_00000001407E9A20(RefArray_1407E9A20* pMember);   // 0x00000001407E9A20
 
 struct Shared_0000000140614050
 {
@@ -19,7 +20,7 @@ struct Shared_0000000140614050
 struct Object_0000000140FA2F70;
 void sub_0000000140FA2F70(Object_0000000140FA2F70* pThis);   // 0x0000000140FA2F70
 
-extern char g_00000001417B9130[];   // 0x00000001417B9130
+extern void* g_00000001417B9130[];   // 0x00000001417B9130
 
 inline void FreeMemory_140FBC3F0(void* pMemory)
 {
@@ -48,11 +49,13 @@ struct Object_140FBC3F0
 // 0x0000000140FBC3F0
 void sub_0000000140FBC3F0(Object_140FBC3F0* pThis)
 {
-    pThis->pVtbl = (void**)g_00000001417B9130;
+    pThis->pVtbl = g_00000001417B9130;
     void* pBuffer = pThis->pBuffer1B8;
     if (pBuffer)
+    {
         FreeMemory_140FBC3F0(pBuffer);
-    pThis->pBuffer1B8 = 0;
+        pThis->pBuffer1B8 = 0;
+    }
     DeleteCriticalSection(&pThis->tLock);
     Shared_0000000140614050* pShared = pThis->pShared;
     if (pShared && _InterlockedExchangeAdd(&pShared->nRefs, -1) == 1)
@@ -60,10 +63,12 @@ void sub_0000000140FBC3F0(Object_140FBC3F0* pThis)
         pShared->Destroy(0);
         FreeMemory_140FBC3F0(pShared);
     }
-    sub_00000001407E9A20(pThis->aMember168);
-    sub_00000001407E9A20(pThis->aMember158);
+    sub_00000001407E9A20(reinterpret_cast<RefArray_1407E9A20*>(pThis->aMember168));
+    sub_00000001407E9A20(reinterpret_cast<RefArray_1407E9A20*>(pThis->aMember158));
     if (pThis->pBuffer148)
+    {
         FreeMemory_140FBC3F0(pThis->pBuffer148);
-    pThis->pBuffer148 = 0;
+        pThis->pBuffer148 = 0;
+    }
     sub_0000000140FA2F70((Object_0000000140FA2F70*)pThis);
 }

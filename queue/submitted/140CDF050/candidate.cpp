@@ -44,8 +44,8 @@ struct Clock_140CDF050
         if (!bStarted)
         {
             nFirstStart = TIME_GetNanoseconds();
-            *(volatile bool*)&bStarted = true;   // non-original: volatile keeps the flag store after the stamp (late LTCG inlining)
         }
+        bStarted = true;
     }
 };
 
