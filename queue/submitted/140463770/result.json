@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140463770",
+ "target": "sub_0000000140463770",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140463770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4540a24d38b30f131317fd8bc9d56123b3e3db2c6f665db3554ff661d5af0e8e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:13:39",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 11:58:40",
+   "released": "2026-12-17 12:03:39",
+   "reason": "Two probes287/293; secondcorrects physicalflag70 not90 (R11/currentRSP arithmetic). Actual152Bpacket/frame/calls recovered, nativewideneddirectionbyteindex LEA/tableRBP vs sourcescaledloads/R14 remains6B.",
+   "compiles": 2,
+   "distance": 1006,
+   "last_problem": "sub_0000000140463770: ours is 287 bytes, the original is 293",
+   "best": true
+  }
+ ]
+}
