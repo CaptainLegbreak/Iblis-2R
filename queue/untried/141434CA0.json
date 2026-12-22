@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 11:24:46Z",
+  "reason": "looks like ICU (UErrorCode check, error 7 out of memory, uprv_malloc hooks at 0x141F68440/0x141F68458), i.e. middleware rather than a game target"
+ }
+]
