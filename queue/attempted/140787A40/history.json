@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:36:27Z",
+  "released": "2026-12-22 12:53:18Z",
+  "reason": "4x unrolled minimum loop: signed 32-bit count and minss operand order not reproduced; 386 of 398 bytes",
+  "compiles": 215,
+  "distance": 1004,
+  "last_problem": "sub_0000000140787A40: ours is 420 bytes, the original is 398",
+  "best": true
+ }
+]
