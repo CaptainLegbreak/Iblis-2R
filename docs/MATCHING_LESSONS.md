@@ -2016,3 +2016,27 @@ Twelve functions matched from one template: 0x1410E81C0, 0x1410EC550, 0x1410EC78
 - **Callables built from a member function and its owner** (`{vtable, function, 8 unset bytes, owner}`, 0x20 bytes): the
   unset 8 bytes are the empty placeholder a std::tuple puts in front of the owner. Give the bound object a move
   constructor that moves its two members one by one, so the function pointer goes straight to its place (0x141104340).
+
+## Larger differences from a solved twin (2r-cx7a, 2026-12-22)
+
+About 75 functions came from twins only 76 to 90 % alike (`contrib/families/near/sim.py 0.76 40 900`). What each kind of
+difference turned out to be:
+
+- **The same pointer loaded twice in one call's arguments** (`mov rax,[rdi+8]; mov r9,[rax+180h]; mov rdx,[rdi+8]`): the
+  first member read is a `std::atomic` loaded relaxed. Load it into a local, then the plain int into another local,
+  then make the call; reading either in the argument list swaps the registers (0x141327430, 0x1413276F0).
+- **`mov qword [x],3F800000h`** is `float f = 1.0f; int n = 0;`. The int's zero then stays in a callee-saved register for later
+  zeroes, up to the null return (0x1406B9CE0). Writing the constant as one 64-bit value loses that register.
+- **`xorps` stores next to a `movdqa` constant stored with `movups`** are `_mm_storeu_ps` calls; struct copies, loops and
+  memset give eight-byte stores (0x140F58BE0).
+- **A loop over an inline array of objects with its count in rbx and pointer in rsi**: let the compiler destroy a real
+  `Handle a[9]` member; a hand-written loop has the two registers swapped (0x1404E9B90).
+- **A store of null the compiler should have dropped** (the hash map's second `pNext = nullptr`) stays when something in between
+  may alias it (moving an owner), and needs a labelled volatile store when the value is a plain pointer (0x14134A760).
+- **0x10 bytes of frame nobody uses, below a big record**: the record is a member of a bigger local struct (0x140449520).
+- **Two release forms in one destructor** (`cmp eax,1` and `lea eax,[rsi-1]; test eax,eax`): two shared pointer types;
+  give each its own release helper (0x140549E90).
+- **A result address in rdx and an object in rcx** is a member function that returns by value; a free function has
+  them the other way round (0x140C1C950).
+- **Setting accessors** have two more members: an apply callback at +0x140 (moved in place) and a validity test at +0x118, asked
+  before a stored value is kept (0x1400A91F0).

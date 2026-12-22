@@ -6,6 +6,8 @@ Everything here reads the image and the queue and writes drafts to `work/<VA>/`.
 **Find work**
 - `near.py`: open functions whose code equals a solved one's up to numbers (offsets, sizes, constants).
 - `sim.py`: open functions at least 90 % like a solved one, instruction by instruction (522 on 2026-12-21; takes minutes).
+  `sim.py <min ratio> <min size> <max size>` changes the limits; 0.76 still gives twins worth editing.
+- `callees.py <VA>...`: how verified sources declare each function it calls.
 - `neardiff.py <VA> <TWIN> [context]`: what differs between the two.
 - `bounced.py`: submissions the verifier sent back whose source is still there; most only need names. `confix.py <VA> <in> <out>` and
   `subm.py <VA> <in> <out>` settle them. Run it first.

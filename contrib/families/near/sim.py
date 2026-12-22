@@ -8,7 +8,8 @@ def body(va,n):
         if i.mnemonic[0]=='j' or i.mnemonic=='call': s=re.sub(r'^0x[0-9a-f]+$','T',s)
         s=re.sub(r'\[rip [+-] 0x[0-9a-f]+\]|\[rip\]','[G]',s); out.append(i.mnemonic+' '+re.sub(r'0x[0-9a-f]+|\b\d+\b','N',s))
     return out
-ok=[e for e in fn if e[2] in('unattributed','named_unfiled') and 60<=e[1]<=1500]
+A=_s.argv[1:]; MIN=float(A[0]) if A else 0.9; LO=int(A[1]) if len(A)>1 else 60; HI=int(A[2]) if len(A)>2 else 1500
+ok=[e for e in fn if e[2] in('unattributed','named_unfiled') and LO<=e[1]<=HI]
 B={}; inv=collections.defaultdict(list)
 for e in ok:
     va=int(e[0],16); b=body(va,e[1]); B[va]=b
@@ -28,7 +29,7 @@ for e in ok:
     for w,_ in c.most_common(6):
         r=difflib.SequenceMatcher(None,b,B[w],autojunk=False).ratio()
         if r>best[0]: best=(r,w)
-    if best[0]>=0.9: res.append((round(best[0],3),e[1],'%X'%va,'%X'%best[1],va in att))
+    if best[0]>=MIN: res.append((round(best[0],3),e[1],'%X'%va,'%X'%best[1],va in att))
 res.sort(reverse=True); pickle.dump(res,open(_R+'/work/_near/sim.pkl','wb'))
 print(len(res)); print(collections.Counter(int(r[0]*100) for r in res))
 for r in res[:80]: print(*r)
