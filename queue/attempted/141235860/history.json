@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:42:37Z",
+  "released": "2026-12-22 04:45:33Z",
+  "reason": "C++17 call order fixed, &reply store order left; see NOTES",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "Client_141235860::sub_0000000141235860+0x27: g_00000001417DA178 is marked 0x1417da178 but the original uses 0x18ee38c23"
+ }
+]
