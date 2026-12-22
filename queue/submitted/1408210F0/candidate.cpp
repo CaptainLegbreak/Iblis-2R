@@ -147,8 +147,28 @@ Set_1408210F0* sub_00000001408210F0(Set_1408210F0* pThis)
         reinterpret_cast<Map_140820670*>(&pThis->tTree)->Erase(reinterpret_cast<const Key_140820670*>(pItem->tValue));
         pThis->Release(pItem);
     }
-    pThis->tTree.UnlinkAll();
-    IAllocator* pAllocator = GetAllocator();
+    Tree_1408210F0& tTree = pThis->tTree;
+    Node_140823CB0* pNode = tTree.tHeader.pParent;
+    while (pNode)
+    {
+        sub_0000000140823CB0(&tTree, pNode->pLeft);
+        Node_140823CB0* pNext = pNode->pRight;
+        pNode->pRight = nullptr;
+        pNode->pLeft = nullptr;
+        pNode->pParent = nullptr;
+        pNode->bFree = true;
+        pNode = pNext;
+    }
+    IAllocator* pAllocator = g_pAllocator;
+    tTree.tHeader.pParent = nullptr;
+    tTree.tHeader.pLeft = &tTree.tHeader;
+    tTree.tHeader.pRight = &tTree.tHeader;
+    if (!pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+        g_pAllocator = pAllocator;
+    }
     if (pThis)
         pAllocator->Free(pThis);
     return pThis;
