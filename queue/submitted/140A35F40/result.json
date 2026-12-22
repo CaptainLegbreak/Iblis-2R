@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A35F40",
+ "target": "sub_0000000140A35F40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_140A35F40::Reserve, Vector_140A35F40::PushBack, Guard_140A35F40::Guard_140A35F40, Guard_140A35F40::~Guard_140A35F40"
+ ],
+ "functions_verified": [
+  "0x0000000140A35F40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4524faca561de71876300c7bc9ae23059df97a1e835439d764921cf78f9fb1d6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:58:39",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
