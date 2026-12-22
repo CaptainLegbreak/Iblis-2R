@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014065D860",
+ "target": "sub_000000014065D860",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014065D860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "84897fac76183ff03cc7d4b4ae059860e85c71af729ccc4cee5f86c816a23170",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 02:58:30",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l3q4",
+   "contributor": "claude",
+   "claimed": "2026-12-14 15:11:46",
+   "released": "2026-12-14 20:11:52",
+   "reason": "Last stores differ: original zeroes +0x168 from xor eax,eax after the vtable store and writes the 2.0f at +0x170 after mov rax,rbx. Separate int stores give the xor but hoist the float store; inline-ctor/member-init forms give the right order but an imm 0 qword store. See NOTES.md.",
+   "compiles": 17,
+   "distance": 23,
+   "last_problem": "sub_000000014065D860: ours is 137 bytes, the original is 135",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:37:05Z",
+   "released": "2026-12-22 05:37:19Z",
+   "reason": "Same factory as 0x140CB1A80 and 0x140D05C90 with members p168 (8 bytes, zero) and a float at 0x170 = 2.0f; object size 0x178. Source is right in content; the difference is only the order at +0x5a: the original does mov rax,rbx before the store of 0x40000000 to [rbx+170h], ours after it (11 bytes). Without a barrier our compiler stores the zero as an immediate (137 bytes). Tried: float, int and four-byte forms of the last member, vtable store in three places, _ReadWriteBarrier between the members, a separate result pointer.",
+   "compiles": 17,
+   "distance": 11,
+   "last_problem": "sub_000000014065D860: 11 byte(s) differ, first at +0x5a: ours c7 83 70 01 00 00 00 00 / original 48 8b c3 c7 83 70 01 00",
+   "best": true
+  }
+ ]
+}
