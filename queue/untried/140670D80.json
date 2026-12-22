@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 10:56:17Z",
+  "reason": "string temp, thread-safe static init and a hash lookup in one GS frame; needs the string and table types first"
+ }
+]
