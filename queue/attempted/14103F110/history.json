@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:00:46Z",
+  "released": "2026-12-22 09:07:43Z",
+  "reason": "integer max: same steps, the mask copy and the register of the third running value differ (ours 432 bytes of 425 at best); family shape in NOTES.md",
+  "compiles": 4,
+  "distance": 1006,
+  "last_problem": "sub_000000014103F110: ours is 432 bytes, the original is 425",
+  "best": true
+ }
+]
