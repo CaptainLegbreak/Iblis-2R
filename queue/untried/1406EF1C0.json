@@ -4,5 +4,11 @@
   "contributor": "claude-cloud-l2",
   "time": "2026-12-22 04:25:29Z",
   "reason": "EnTT type-erased value code; lane 4 owns this family"
+ },
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 04:38:17Z",
+  "reason": "EnTT any/meta swap; map in NOTES, needs the unit's any types"
  }
 ]
