@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-twin1",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:05:15",
+  "released": "2026-12-22 07:27:20",
+  "reason": "DIFF 136 vs 141: pBase is rematerialized as rbx-0x78 instead of held in rsi across 1403265B0, and the null test before the free is dropped",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014115CA80: ours is 136 bytes, the original is 141"
+ }
+]
