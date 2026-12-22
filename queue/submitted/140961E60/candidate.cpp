@@ -80,7 +80,8 @@ InsertResult_1410ECA30 Map_140961E60::sub_0000000140961E60(const Entry_140961E60
     Allocator_140961E60* pAllocator = (Allocator_140961E60*)sub_0000000140BB4BD0();
     void* (*pfnAlloc)(Allocator_140961E60*, unsigned long long, unsigned long long) = pAllocator->pVtbl->pfnAlloc;
     Node_140961E60* pNode = (Node_140961E60*)pfnAlloc(pAllocator, sizeof(Node_140961E60), 0x10);
-    pNode->pNext = nullptr;
+    // non-original: volatile store, keeps the original order of the statements around it
+    *(decltype(pNode->pNext) volatile*)&pNode->pNext = nullptr;
     pNode->nKey = tEntry.nKey;
     pNode->tValue = tEntry.tValue;
     unsigned int nKey = pNode->nKey;

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140961E60",
+ "target": "Map_140961E60::sub_0000000140961E60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hash_1410ECA30, Iterator_1410ECA30::Iterator_1410ECA30, InsertResult_1410ECA30::InsertResult_1410ECA30"
+ ],
+ "functions_verified": [
+  "0x0000000140961E60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b13887013bc6b8a718bf1d2822dae8f8ddb2fadec8e9a5f94723fcb035732835",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:22:14",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-22 02:20:23Z",
+   "released": "2026-12-22 02:21:45Z",
+   "reason": "unsigned-keyed hash map emplace for 16-byte values (node built first, freed via allocator slot 4 if the key exists, returns iterator+bool). Draft in work/ is 484 vs 479 B: identical except the original stores pNext = 0 twice (at node build and again just before linking, both from a zeroed r8); MSVC drops our second store. Tried nullptr and the found pointer",
+   "compiles": 3,
+   "distance": 1005,
+   "last_problem": "Map_140961E60::sub_0000000140961E60: ours is 484 bytes, the original is 479",
+   "best": true
+  }
+ ]
+}

@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Allocator_14091A940
 {
     virtual void Slot0();
@@ -45,5 +47,7 @@ void sub_000000014091A940(Array_000000014091ACE0* pThis, void* const* pValue)
     if (nIndex < pThis->nCount)
         pValue = &pData[nIndex];
     *pDest = *pValue;
+    // non-original: compiler barrier, keeps the original order of the statements around it
+    _ReadWriteBarrier();
     ++pThis->nCount;
 }
