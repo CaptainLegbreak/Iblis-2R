@@ -1,4 +1,4 @@
-// A hash context's Update: adds the bytes to the bit count, completes and hashes a partly filled block, hashes the
+// 0x00000001414D0B70  a hash context's Update: adds the bytes to the bit count, completes and hashes a partly filled block, hashes the
 // whole 64-byte blocks straight from the input in one call, and keeps the rest in the block buffer.
 typedef unsigned long long size_t;
 
@@ -15,26 +15,32 @@ void sub_00000001414D1020(unsigned int* pState, const unsigned char* pBlocks, si
 // 0x00000001414D0B70
 void sub_00000001414D0B70(HashContext_1414D0B70* pContext, const unsigned char* pData, size_t nLength)
 {
-    unsigned int nUsed = (static_cast<unsigned int>(pContext->nBits) >> 3) & 63;
+    unsigned int nUsed = ((unsigned int)pContext->nBits >> 3) & 63;
+
     pContext->nBits += nLength * 8;
+    const unsigned char* pB = pData;
     if (nUsed)
     {
-        // the input is indexed as if it began at the start of the buffered block
         nLength += nUsed;
-        pData -= nUsed;
+        pB -= nUsed;
         if (nLength >= 64)
         {
             for (unsigned int i = nUsed; i < 64; ++i)
-                pContext->aBlock[i] = pData[i];
+                pContext->aBlock[i] = pB[i];
             sub_00000001414D1020(pContext->aState, pContext->aBlock, 1);
-            pData += 64;
+            pB += 64;
             nLength -= 64;
             nUsed = 0;
         }
     }
-    sub_00000001414D1020(pContext->aState, pData, nLength >> 6);
-    unsigned long long nRest = static_cast<unsigned int>(nLength) & 63;
-    pData += nLength - nRest;
-    for (; nUsed < nRest; ++nUsed)
-        pContext->aBlock[nUsed] = pData[nUsed];
+    sub_00000001414D1020(pContext->aState, pB, nLength >> 6);
+    int nRest = (int)nLength & 63;
+    nLength -= nRest;
+    pB += nLength;
+    while (nUsed < nRest)
+    {
+        pContext->aBlock[nUsed] = pB[nUsed];
+        ++nUsed;
+        if (!(nUsed < nRest)) return;
+    }
 }
