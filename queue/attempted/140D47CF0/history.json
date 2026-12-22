@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 17:25:47Z",
+  "released": "2026-12-22 17:34:51Z",
+  "reason": "the lea of the folder array before the index is read, and one store after the loop test, are left (source in lane13/fix)",
+  "compiles": 111,
+  "distance": 1002,
+  "last_problem": "sub_0000000140D47CF0: ours is 357 bytes, the original is 355",
+  "best": true
+ }
+]

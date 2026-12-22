@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 17:25:47Z",
+  "released": "2026-12-22 17:34:51Z",
+  "reason": "right code, right size but two bytes; status/mount/pointer sit in other saved registers (source in lane13/fix)",
+  "compiles": 31,
+  "distance": 1004,
+  "last_problem": "sub_00000001407C5E20: ours is 388 bytes, the original is 384",
+  "best": true
+ }
+]
