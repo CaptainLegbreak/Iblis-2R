@@ -9,5 +9,15 @@
   "distance": 2,
   "last_problem": "sub_0000000140189130: 2 byte(s) differ, first at +0x9: ours 58 85 c0 74 17 48 8b 49 / original 50 85 c0 74 17 48 8b 49",
   "best": true
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:59:07Z",
+  "released": "2026-12-22 04:02:42Z",
+  "reason": "2 bytes: stack slot of the key copy ([rsp+50] vs [rsp+58]); not tried further this pass",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "sub_0000000140189130: 2 byte(s) differ, first at +0x9: ours 58 85 c0 74 17 48 8b 49 / original 50 85 c0 74 17 48 8b 49"
  }
 ]
