@@ -1,0 +1,97 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406CDBD0",
+ "target": "sub_00000001406CDBD0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001406CDBD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x68",
+   "callee": "0x0000000140161930",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0c2165171479da68534887edd0a4fbbc9bce21ec6325a7cd1306cc98195d3579",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:33:40",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 04:28:39",
+   "released": "2026-12-14 04:31:51",
+   "reason": "LTCG dropped first argument of sub_140161930, not in ltcg_dropped_args.json",
+   "compiles": 18,
+   "distance": 1,
+   "last_problem": "sub_00000001406CDBD0: ours is 125 bytes, the original is 123",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:08:41Z",
+   "released": "2026-12-22 11:09:15Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140161930",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:13:28Z",
+   "released": "2026-12-22 11:13:46Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140161930",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "EQUAL"
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:18:00Z",
+   "released": "2026-12-22 11:18:12Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140161930",
+   "compiles": 8,
+   "distance": 0,
+   "last_problem": "EQUAL"
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:20:40Z",
+   "released": "2026-12-22 11:21:24Z",
+   "reason": "EQUAL, waits for the review of a dropped argument: argument 0 of 0x0000000140161930",
+   "compiles": 9,
+   "distance": 0,
+   "last_problem": "EQUAL"
+  },
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:47:30Z",
+   "released": "2026-12-22 11:55:56Z",
+   "reason": "Complete but for one unused argument the original does not set; needs that callee in the reviewed dropped-argument table, evidence in NOTES.md",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): ReleaseEntry"
+  }
+ ]
+}
