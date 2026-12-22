@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 19:09:34Z",
+  "reason": "SSE intrinsic code (packed float subtract/mul/floor via cmpltps and int conversion of a 2D position against a grid of size [+0x48]x[+0x4C]); needs intrinsics source. Not tried."
+ }
+]
