@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BBF6C0",
+ "target": "FactoryCache_140BBF6C0::Call",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ComPtr_140BBF6C0::ComPtr_140BBF6C0, ComPtr_140BBF6C0::~ComPtr_140BBF6C0, TryAs, Check, NameRef_140BBF6C0::NameRef_140BBF6C0, GetFactory, CountGuard_140BBF6C0::CountGuard_140BBF6C0, CountGuard_140BBF6C0::~CountGuard_140BBF6C0, Invoke"
+ ],
+ "functions_verified": [
+  "0x0000000140BBEC50",
+  "0x0000000140BBF6C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "77a5c63e480a818cb569e34c6a6c6fb990ef6278a9c335410030585e712c7d37",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:13:42",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 4,
+ "history": []
+}
