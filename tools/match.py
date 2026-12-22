@@ -457,6 +457,21 @@ def run(va, src, img, log=True):
                     status, problems = 'EQUAL', []
                 except Mismatch as e5:
                     problems = [str(e5)]
+    # the profile-guided build tests a run-once static before it clears the temporaries' flag (tools/pgoflag.py)
+    pgo_changes = []
+    if status == 'DIFF':
+        import pgoflag
+        o2, pnotes = pgoflag.normalise(obj, tsym[0], img, int(va, 16))
+        if o2 is not None:
+            obj, c, pgo_changes = o2, Comparer(img, o2, defs, refs), pnotes     # the other passes start from this one
+            funcs = obj.functions()
+            tsym = [obj.symbols[tsym[0]['idx']]]
+            try:
+                c.reference(tsym[0], int(va, 16), 0, 'target')
+                status, problems = 'EQUAL', []
+                c.notes.append('  PGO: ' + '; '.join(pnotes))
+            except Mismatch as e:
+                problems.insert(0, 'with %s: %s' % ('; '.join(pnotes), e))
     if status == 'DIFF':
         # LTCG dropped the setup of arguments its callees never read (build/ltcg_dropped_args.json, tools/ltcg.py):
         # remove exactly those setups from our code and compare again
@@ -498,7 +513,6 @@ def run(va, src, img, log=True):
                         except Mismatch as e5:
                             problems.append('with the dropped setups removed and the home slots moved (%s): %s' % ('; '.join(hnotes), e5))
     # the PGO/LTCG build folded the TLS index and put each thread-safe static's initialiser inline (tools/pgo.py)
-    pgo_changes = []
     if status == 'DIFF':
         import pgo
         if pgo.interesting(obj, tsym[0]):
@@ -507,7 +521,7 @@ def run(va, src, img, log=True):
                 c2 = Comparer(img, o2, defs, refs)
                 try:
                     c2.reference(o2.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
-                    obj, c, pgo_changes = o2, c2, pnotes
+                    obj, c, pgo_changes = o2, c2, pgo_changes + pnotes
                     funcs = obj.functions()
                     tsym = [obj.symbols[tsym[0]['idx']]]
                     status, problems = 'EQUAL', []
@@ -522,7 +536,7 @@ def run(va, src, img, log=True):
                             c3 = Comparer(img, o3, defs, refs)
                             try:
                                 c3.reference(o3.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
-                                obj, c, pgo_changes = o3, c3, pnotes + snotes
+                                obj, c, pgo_changes = o3, c3, pgo_changes + pnotes + snotes
                                 funcs = obj.functions()
                                 tsym = [obj.symbols[tsym[0]['idx']]]
                                 status, problems = 'EQUAL', []
@@ -583,6 +597,8 @@ def run(va, src, img, log=True):
             status = 'INCONSISTENT'
             problems = ['the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):'] + \
                 ['  ' + b for b in bad] + problems
+    if pgo_changes and status == 'EQUAL' and not any(n.startswith('  PGO:') for n in c.notes):
+        c.notes.append('  PGO: ' + '; '.join(pgo_changes))
     verified = sorted({va_key(S) for i, S in c.done if obj.symbols[i]['type'] == 0x20}) if status == 'EQUAL' else []
     restored = list({r['va']: r for r in c.restored}.values()) if status in ('EQUAL', 'TOO_PATCHED') else []
     if status == 'EQUAL' and c.import_bindings:

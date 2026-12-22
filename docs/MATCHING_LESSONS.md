@@ -1729,3 +1729,18 @@ About 200 functions came from solved ones that differ by a member, a size or an 
   (0x14029CF30, 0x1402509C0, 0x1402C0060 and seven more).
 - **Tool limit**: an argument set-up match.py strips can push a branch past 127 bytes in ours that is short in the original (0x1413A8110: `je` over
   exactly 127 bytes). Stripping does not re-encode it; the source is right.
+
+## The retail build is profile-guided, and we can run that build (2r-9zy1, 2026-12-21)
+
+- `tools/pgodiag.py` compiles a candidate the way retail was built (/GL, /LTCG, /GENPROFILE, a training run, /USEPROFILE)
+  and prints the code. It is a diagnostic: when a difference looks like scheduling, it tells whether the source or the
+  build is to blame. Plain /LTCG puts a thread-safe static's initialiser out of line, the profile build puts it inline
+  as the image does.
+- **protobuf_AddDesc_*** (161 functions, 700 to 7,000 bytes, none solved before): `tools/pgoflag.py` accepts the
+  run-once test before the temporaries' flag, the one thing no source gives. The shape: a local `static bool
+  already_here`; two GOOGLE_CHECKs with the .pb.cc's `#line`; `InternalRegisterGeneratedFile` as an inline with the
+  factory in a local; `new X` with the constructor inline (`nCachedSize = 0; memset(aHasBits, 0, sizeof(aHasBits));`,
+  the empty string read into a local right after its initialiser); `InitAsDefaultInstance` as an inline method; the
+  linked default instances file-local (`static`), because the link knew nobody takes their address (0x14121D380).
+- **An unreachable register restore after a tail call** (0x140064A00, 0x1401EF550) stays a difference: the image keeps
+  such restores in 877 other functions, so removing ours would not be a rule.
