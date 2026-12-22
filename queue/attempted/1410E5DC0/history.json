@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:56:24Z",
+  "released": "2026-12-22 05:05:45Z",
+  "reason": "Near (371 vs 369 B): factory Create(kind, spanA, spanB, spanExtra) -> 0x68-byte object (alloc hook, vtbl g_1417BD2D8), optional copy of spanExtra into an owned array at +0x58 (F513C0, skipped when it is a single zero) exposed as a {ptr,count} view at +0x28, then 1410E6650 init; on failure vf0(0) + free hook and null. What got close: a unique_ptr-like Holder (dtor = Reset: destroy+free+null) with early return nullptr on each failure and return Holder.Release() (that reproduces the phantom r14 save and the shared null tail); the array clear before the copy must survive (written through a volatile store here, since the fresh object is already zero). Still off: rdi/r14 save scheduling around the alloc call, rcx/rax swapped in the extra-span checks, the count check loads span.count and compares to the member (ours loads the member), and the success path keeps the object in rbx (ours copies to rdi).",
+  "compiles": 13,
+  "distance": 1002,
+  "last_problem": "sub_00000001410E5DC0: ours is 371 bytes, the original is 369",
+  "best": true
+ }
+]
