@@ -2518,3 +2518,34 @@ parameter. Label it non-original. Worth trying before any park for "register cho
   storage) and leave `char[32]` in the callable and `unsigned[1]` in the request on the stack.
 - **A callee whose argument registers survive the call** has to be in the unit: define its verified body in an anonymous namespace (0x140A364F0
   with 0x140A20FD0). A lock-free push is `for (;;) { pPage->pNext = pOld; if (rHead.compare_exchange_weak(pOld, pPage)) break; }`.
+
+## Growable arrays: move assignment, move construction, shrink, and unloading data tables (2r-m2zg, 2026-12-22)
+
+About fifty functions matched with these shapes, most at the first compile. The generators are described below, so a new
+one only needs the element's size or constructor.
+
+- **Move assignment** (`cmp qword ptr [rdx+10h], 0; jl` at the top, `7FFFFFFFFFFFFFFFh` in a saved register): when the
+  other array owns its storage, take pointer, `bNotOwned = 0`, size and capacity in that order, then clear the other's
+  pointer, size and capacity, and return. Otherwise `nSize = 0` and assign the range. **The range is a pair of move
+  iterators, not pointers**: a one-pointer struct with `operator*`, `++`, `!=` and `-`, passed by value through
+  `Assign(first, last)` into `CopyRange(first, last, dest)`, whose loop steps `++pDest, ++tBegin` in that order. With
+  plain pointers the register order of the whole function is wrong. `Alloc` is read into a local before the call
+  (`mov rcx,[rax]; mov r9,[rcx+8]; mov rcx,rax; call r9`). 0x1405A3000, 0x14088C800, 0x1402A4540, 0x1406D5AE0.
+  The placement `new` is the one from `<new>`; one of our own adds a null test.
+- **Move construction** of the same array: zero the three words in the initialiser list, read the other's pointer into a
+  local first (`Element* pItems = tOther.pData;`), then the same two branches with `else Assign(...)` last.
+  0x140268570, 0x140268D70, 0x140064AB0. With an inline buffer the capacity word has to be a union (one store of
+  `0x8000000000000006`, read back through the bit fields) so that the compiler folds it: 0x1402C8C70.
+- **Shrinking to size** copies with plain pointers instead: `CopyRange(pData, pData + nSize, pNew)`. Test the ownership
+  again before the free, and set `pData`, `bNotOwned = 0`, `nCapacity = nSize` in that order; the other order loads the
+  capacity word into a register for the test (`mov rax,[..]; test rax,rax; js` instead of `cmp [..],0; jl`). 0x1402D60F0.
+- **Unloading a data table** (version assert, then `nSize = 0` and the inlined shrink per table, then the link table's
+  free): set the size through the tables pointer and pass the array's address to a `__forceinline` shrink; written as one
+  helper the compiler folds the zero size and drops the copy. Where the original did fold it (`cmp rbp, rax` with rbp =
+  0), still write the whole shrink: the dead copy branch goes late, and that keeps the register restores at the end.
+  0x140264960, 0x1402487B0, 0x14025BAE0, 0x1402A0540.
+- **An inlined helper that ends the function**: `return Helper(x);` against the same body written flat changes where the
+  shared `return 0` sits (0x14023CC20). **A setter or a small iterator class** instead of a plain assignment or pointer
+  changes the scheduling and registers around it (0x1409AB770, 0x1405A3000).
+- **Two equal local saves in each other's home slot, with a local in the next one**: bind the parameter to a reference
+  (`Array*& pOther = pParameter;`); its home slot is then taken and the local moves on (0x14030D9A0).
