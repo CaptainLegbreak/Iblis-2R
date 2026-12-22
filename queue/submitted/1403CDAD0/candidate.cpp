@@ -15,10 +15,10 @@ inline const D2LowQualityItemsTable* DATATBLS_GetLowQualityItemsTable(unsigned c
 Record_14025BCE0* DATATBLS_GetItemsTxtRecord(unsigned char,unsigned int); // 0x14025BCE0
 void ITEMS_SetItemRow(Unit*,int); // 0x140273BC0
 int sub_0000000140373540(Unit*); // 0x140272840
-int ITEMS_CheckItemTypeId(Unit*,int); // 0x140273980
+int IsA(Unit*,int); // 0x140273980
 // iblis: differs typed equivalent unit prefix from actual supported source; canonical callers erase this pointer to void*.
 int ITEMS_IsThrowable(Unit*); // 0x14026FA00
-void sub_00000001402F7940(Unit*,int,int,unsigned short); // 0x140254410
+void SetStat(Unit*,int,int,unsigned short); // 0x140254410
 // iblis: differs actual submitted254410 definition uses ushort layer; other callers declare int, all actual layer arguments here0.
 int STATLIST_UnitGetItemStatOrSkillStatValue(Unit*,int,unsigned short); // 0x140254600
 Record_1400F94C0* GetStatRecord(unsigned char,int); // 0x1400F94C0
@@ -33,7 +33,7 @@ struct D2ItemDropStrc;
 void ITEMS_AssignStaffModsForFormat(Unit*,D2ItemDropStrc*); // 0x00000001403CAC70
 // iblis: differs real current helper has Unit*/Context* equivalent pointer views; this supported ItemsMagic source names the same item/drop inputs, passed unchanged.
 inline int ClassId(Unit* item){D2_ASSERT(item);return item->classId;}
-// Fresh source-boundary hypothesis: exact modern sibling head preserves actual ClassId assert helper, unlike prior legacy directfield substitution. Complete primary legacy1/3 body unchanged.
+// Complete primary supported unpaired14058A610 ITEMS_ApplyLowQuality +Codex ItemsMagic; current33percent durability and75percent damage/armor distinguish legacy1/3. Actual count view is retailDWORD, no old source-only NarrowCast check added.
 // 0x00000001403CDAD0
 int sub_00000001403CDAD0(Unit* pItem, D2ItemDropStrc* pItemDrop)
 {
@@ -59,53 +59,53 @@ int sub_00000001403CDAD0(Unit* pItem, D2ItemDropStrc* pItemDrop)
     {
         if (const Record_14025BCE0* pTxt = DATATBLS_GetItemsTxtRecord(nDataSet, ClassId(pItem)))
         {
-            unsigned int nMaxDurability = pTxt->nDurability / 3;
+            int nMaxDurability = pTxt->nDurability / 3u;
             if (!nMaxDurability)
             {
                 nMaxDurability = 1;
             }
 
-            const unsigned int nHalf = nMaxDurability / 2;
+            const unsigned int nHalf = (unsigned int)nMaxDurability / 2;
             unsigned int nDurability = SEED_RollLimitedRandomNumber(UNITS_GetSeed(pItem), nHalf) + nHalf;
             if (!nDurability)
             {
                 nDurability = 1;
             }
 
-            sub_00000001402F7940(pItem, 72, nDurability, 0);
-            sub_00000001402F7940(pItem, 73, nMaxDurability, 0);
+            SetStat(pItem, 72, nDurability, 0);
+            SetStat(pItem, 73, nMaxDurability, 0);
         }
     }
 
-    if (ITEMS_CheckItemTypeId(pItem, 0x2D))
+    if (IsA(pItem, 0x2D))
     {
         int nMaxDamage = 75 * STATLIST_GetUnitBaseStat(pItem, 22, 0) / 100;
         if (nMaxDamage < 2)
         {
             nMaxDamage = 2;
         }
-        sub_00000001402F7940(pItem, 22, nMaxDamage, 0);
+        SetStat(pItem, 22, nMaxDamage, 0);
 
         int nMinDamage = 75 * STATLIST_GetUnitBaseStat(pItem, 21, 0) / 100;
         if (nMinDamage < 1)
         {
             nMinDamage = 1;
         }
-        sub_00000001402F7940(pItem, 21, nMinDamage, 0);
+        SetStat(pItem, 21, nMinDamage, 0);
 
         int nMaxSecondaryDamage = 75 * STATLIST_GetUnitBaseStat(pItem, 24, 0) / 100;
         if (nMaxSecondaryDamage < 2)
         {
             nMaxSecondaryDamage = 2;
         }
-        sub_00000001402F7940(pItem, 24, nMaxSecondaryDamage, 0);
+        SetStat(pItem, 24, nMaxSecondaryDamage, 0);
 
         int nMinSecondaryDamage = 75 * STATLIST_GetUnitBaseStat(pItem, 23, 0) / 100;
         if (nMinSecondaryDamage < 1)
         {
             nMinSecondaryDamage = 1;
         }
-        sub_00000001402F7940(pItem, 23, nMinSecondaryDamage, 0);
+        SetStat(pItem, 23, nMinSecondaryDamage, 0);
 
         if (ITEMS_IsThrowable(pItem))
         {
@@ -114,25 +114,25 @@ int sub_00000001403CDAD0(Unit* pItem, D2ItemDropStrc* pItemDrop)
             {
                 nMinThrowDamage = 2;
             }
-            sub_00000001402F7940(pItem, 159, nMinThrowDamage, 0);
+            SetStat(pItem, 159, nMinThrowDamage, 0);
 
             int nMaxThrowDamage = 75 * STATLIST_UnitGetItemStatOrSkillStatValue(pItem, 160, 0) / 100;
             if (nMaxThrowDamage < 1)
             {
                 nMaxThrowDamage = 1;
             }
-            sub_00000001402F7940(pItem, 160, nMaxThrowDamage, 0);
+            SetStat(pItem, 160, nMaxThrowDamage, 0);
         }
         nResult = 1;
     }
-    else if (ITEMS_CheckItemTypeId(pItem, 0x32))
+    else if (IsA(pItem, 0x32))
     {
         int nArmorClass = 75 * STATLIST_GetUnitBaseStat(pItem, 31, 0) / 100;
         if (nArmorClass <= 0)
         {
             nArmorClass = 1;
         }
-        sub_00000001402F7940(pItem, 31, nArmorClass, 0);
+        SetStat(pItem, 31, nArmorClass, 0);
         nResult = 1;
     }
 
