@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 04:56:42Z",
   "reason": "Not tried this time: the earlier attempt's notes cover one remaining instruction after many spellings; left for a fresh look."
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:01:34Z",
+  "reason": "skipped: one end() recompute that many spellings didn't reproduce (other lane's note)"
  }
 ]
