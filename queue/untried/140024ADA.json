@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 01:41:50Z",
+  "reason": "libvpx hand-written SSE2 assembly; third-party, not compiler output"
+ }
+]
