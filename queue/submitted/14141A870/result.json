@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014141A870",
+ "target": "sub_000000014141A870",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Object_14141AB00::operator new, ?6$0FA, ?6$0FC"
+ ],
+ "functions_verified": [
+  "0x000000014141A870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f17409199d40f925e448ea0d5c961589c421a338c3802b0385613010eb53a921",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:24:56",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": []
+}
