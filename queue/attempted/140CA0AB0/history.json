@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "sub_0000000140CA0AB0: ours is 129 bytes, the original is 128",
   "best": true
+ },
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-22 02:31:52Z",
+  "released": "2026-12-22 02:33:25Z",
+  "reason": "copy of a solved function, ported: family of 1405EAF20: INCONSISTENT the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md): candidate.cpp:2: global g_0000000141D226E8 is declared unsigned long long here but Set_140CA0970 by its declarations in 2 unit(s); use that prototype, or say why it must differ with `// iblis: differs <reason",
+  "compiles": 1,
+  "distance": 0,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "best": true
  }
 ]
