@@ -1,5 +1,6 @@
+// iblis: std:c++17
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_00000001417D2968[];   // 0x00000001417D2968
+extern char g_00000001417D2968[];   // 0x00000001417D2968
 extern void* g_00000001417BE630[];   // 0x00000001417BE630
 
 struct Layout_140C7BD90
@@ -24,6 +25,7 @@ struct IAllocator_140BB4BD0
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
 IAllocator_140BB4BD0* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// iblis: differs the same registers; this unit names the structs it points to after what it reads in them
 
 struct Erased_140C7BD90
 {
@@ -55,12 +57,12 @@ __forceinline void CopyErased_140C7BD90(Erased_140C7BD90* pTo, const Erased_140C
     pObject->CloneInto(pWhere);
 }
 
-struct Value_1411C3C30
+struct Message_00000001411C3C30
 {
-    void Assign(const Value_1411C3C30* pOther);   // 0x00000001411C3C30
+    void MergeFrom(const Message_00000001411C3C30& from);   // 0x00000001411C3C30
 
     void** pVtable;                         // 0x00
-    void* p08;                              // 0x08
+    void* internal_metadata;                              // 0x08
     void* p10;                              // 0x10
     void* p18;                              // 0x18
     void* p20;                              // 0x20
@@ -73,7 +75,7 @@ struct Value_1411C3C30
 struct Bound_1411032D0
 {
     Erased_140C7BD90 tErased;               // 0x00
-    Value_1411C3C30 tValue;                 // 0x28
+    Message_00000001411C3C30 tValue;                 // 0x28
     char unk0x70[0x80 - 0x70];
     void* pTail;                            // 0x80
 };
@@ -87,9 +89,9 @@ struct Event1411032D0
 __forceinline void CopyBound_1411032D0(Bound_1411032D0* pTo, const Bound_1411032D0* pFrom)
 {
     CopyErased_140C7BD90(&pTo->tErased, &pFrom->tErased);
-    Value_1411C3C30* pValue = &pTo->tValue;
-    pValue->pVtable = g_00000001417D2968;
-    pValue->p08 = nullptr;
+    Message_00000001411C3C30* pValue = &pTo->tValue;
+    pValue->pVtable = reinterpret_cast<void**>(g_00000001417D2968);
+    pValue->internal_metadata = nullptr;
     pValue->p18 = nullptr;
     pValue->p20 = nullptr;
     pValue->n28 = 0;
@@ -97,7 +99,7 @@ __forceinline void CopyBound_1411032D0(Bound_1411032D0* pTo, const Bound_1411032
     pValue->p38 = nullptr;
     pValue->n40 = 0;
     pValue->p10 = nullptr;
-    pValue->Assign(&pFrom->tValue);
+    pValue->MergeFrom(pFrom->tValue);
     pTo->pTail = pFrom->pTail;
 }
 
