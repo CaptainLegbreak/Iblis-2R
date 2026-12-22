@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-18 14:40:29
-
-New supported verified93847source SKILLS_SrvDo027_Teleport plus real DUNGEON_GetLevelIdFromRoom inline ref and newlyavailable unpairedDRLGROOM_GetLevelId exactsource. Retail levels.Teleport offset14, version106. Opaque37A5F0 ordinary SUNIT teleport ABI inferred from complete positivelyidentified caller passing game/unit/nullroom/x/y/0/0; root confirmed caller evidence sufficient; no callee body inspected/modeled. Firstsource178/native191. Reversing true local targetX/Y home declaration order and copying completed Y output byvalue after recordnonnull/nonzero guard yields exact191B,13operandbytes (game/unit/Y register allocation). No constant guards or padding. Near191.cpp preserves strongest. Genuine ApplyTeleport boundary byvalueY/constrefX208B; forceinline inert. Four bounded compiles; no exact. Normal stockpinned matcher, no flags/settings/reference modifications or credits/reset.
