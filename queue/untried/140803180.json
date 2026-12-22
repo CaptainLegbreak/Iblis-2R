@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 09:28:18Z",
+  "reason": "Looks like the same family as 0x140802770 (conditional counted temporary with a destruction flag, 0x470 frame), which is stuck on a stack slot; read its notes first."
+ }
+]
