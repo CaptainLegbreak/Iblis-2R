@@ -1,71 +1,57 @@
-// 0x0000000140539AE0  lane 2r-djd1
-// Copy-assigns a record: three plain fields, then an optional 16-byte value (engaged flag at +0x20).
-
-struct Vec2_140539AE0
+// Copy-assigns an entry: three plain fields, then the optional 16-byte payload.
+struct alignas(16) Payload_140538D70
 {
-    float fX;
-    float fY;
+    long long a[2];
 };
 
-struct Value_140539AE0
-{
-    float afData[4];
-};
-
-// An optional value laid out like the standard library's: the value, then the engaged flag.
-struct OptionalValue_140539AE0
+struct Optional_140538D70
 {
     union
     {
-        char cDummy;
-        Value_140539AE0 tValue;                 // 0x00
+        char cEmpty;
+        Payload_140538D70 tValue;
     };
-    bool bHasValue;                             // 0x10
+    bool bHasValue;
 
-    void Reset()
+    Optional_140538D70(const Optional_140538D70& tOther) : bHasValue(tOther.bHasValue)
     {
         if (bHasValue)
-            bHasValue = false;
+            tValue = tOther.tValue;
     }
-
-    OptionalValue_140539AE0& operator=(const OptionalValue_140539AE0& tRight)
+    Optional_140538D70& operator=(const Optional_140538D70& tOther)
     {
-        if (tRight.bHasValue)
+        if (tOther.bHasValue && bHasValue)
         {
-            if (bHasValue)
-            {
-                tValue = tRight.tValue;
-            }
-            else
-            {
-                tValue = tRight.tValue;
-                bHasValue = true;
-            }
+            tValue = tOther.tValue;
+            return *this;
         }
-        else
+        Optional_140538D70 tCopy(tOther);
+        if (tCopy.bHasValue)
         {
-            Reset();
+            tValue = tCopy.tValue;
+            bHasValue = true;
         }
+        else if (bHasValue)
+            bHasValue = false;
         return *this;
     }
 };
 
-struct Record_140539AE0
+struct Entry_140538E00
 {
-    int nId;                                    // 0x00
-    Vec2_140539AE0 tPos;                        // 0x04
-    int nFlags;                                 // 0x0C
-    OptionalValue_140539AE0 tOption;            // 0x10
-
-    Record_140539AE0& operator=(const Record_140539AE0& tRight);
+    float f00;                    // 0x00
+    float a04[2];                 // 0x04
+    int n0C;                      // 0x0C
+    Optional_140538D70 tOpt;      // 0x10
 };
 
 // 0x0000000140539AE0
-Record_140539AE0& Record_140539AE0::operator=(const Record_140539AE0& tRight)
+Entry_140538E00* sub_0000000140539AE0(Entry_140538E00* pDst, const Entry_140538E00* pSrc)
 {
-    nId = tRight.nId;
-    tPos = tRight.tPos;
-    nFlags = tRight.nFlags;
-    tOption = tRight.tOption;
-    return *this;
+    pDst->f00 = pSrc->f00;
+    pDst->a04[0] = pSrc->a04[0];
+    pDst->a04[1] = pSrc->a04[1];
+    pDst->n0C = pSrc->n0C;
+    pDst->tOpt = pSrc->tOpt;
+    return pDst;
 }

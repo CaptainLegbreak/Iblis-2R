@@ -9,5 +9,16 @@
   "distance": 1044,
   "last_problem": "Record_140539AE0::operator=: ours is 62 bytes, the original is 106",
   "best": true
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:33:50Z",
+  "released": "2026-12-22 11:35:02Z",
+  "reason": "2r-c9q2: the uninitialised 16-byte stack temp comes from the optional's copy-assign going through a local copy: if (o.has && has) {v = o.v; return;} Optional tCopy(o); if (tCopy.has) {v = tCopy.v; has = true;} else if (has) has = false; with an alignas(16) payload, plus a {float x,y} member for the movsd. Attached is 96 vs 106: only register naming left (the original moves this to r8 at entry and copies the int at +0xC through ecx). Member operator= gives the same.",
+  "compiles": 4,
+  "distance": 1008,
+  "last_problem": "sub_0000000140539AE0: ours is 96 bytes, the original is 106",
+  "best": true
  }
 ]
