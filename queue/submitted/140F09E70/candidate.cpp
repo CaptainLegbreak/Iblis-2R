@@ -30,14 +30,17 @@ struct Quat_140F09E70
 // 0x0000000140F09E70
 Quat_140F09E70& Quat_140F09E70::sub_0000000140F09E70(Quat_140F09E70& tResult) const
 {
-    float fX = x;
+
     float fY = y;
     float fZ = z;
     float fW = w;
-    float fScale = ReciprocalSqrt_140F09E70(fX * fX + fY * fY + fZ * fZ + fW * fW);
-    tResult.x = fX * fScale;
-    tResult.y = fY * fScale;
-    tResult.z = fZ * fScale;
-    tResult.w = fW * fScale;
-    return tResult;
+    float fScale = ReciprocalSqrt_140F09E70((x) * (x) + fY * fY + fZ * fZ + fW * fW);
+    return [&]() -> Quat_140F09E70&
+    {
+        tResult.x = (x) * fScale;
+        tResult.y = fY * fScale;
+        tResult.z = fZ * fScale;
+        tResult.w = fW * fScale;
+        return tResult;
+    }();
 }
