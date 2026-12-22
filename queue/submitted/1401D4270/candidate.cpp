@@ -23,7 +23,7 @@ __forceinline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTab
 struct Unit_140076480;struct Room_140076480;
 Room_140076480*sub_0000000140076480(Unit_140076480*); // 0x140076480
 int sub_0000000140200DF0(Unit*,int); // 0x140200DF0
-int sub_000000014026B2A0(Path*,Unit*,int,int); // 0x14026B2A0
+void sub_000000014026B2A0(Path*,Unit*,int,int); // 0x14026B2A0
 // Actual ordinary CalculatePath role, current physical fourth1 retained; implementation opaque.
 inline Path*Dynamic(Unit*u){D2_ASSERT(u->type!=5);return u->path;}
 inline void Type14(Path*p){p->flags=(p->flags&0xFFFE00FF)|0x60000;p->type=14;p->clear=0;D2_ASSERT(p->previous!=11);D2_ASSERT(p->previous!=8);}

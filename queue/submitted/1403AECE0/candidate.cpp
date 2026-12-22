@@ -14,7 +14,7 @@ struct D2UnitStrc
     char pad04[0x38 - 0x04];
     Path_1403AECE0* pDynamicPath;                      // +0x38
     char pad40[0x124 - 0x40];
-    unsigned int dwFlags;                              // +0x124
+    unsigned int dwFlagEx;                             // +0x124
 };
 
 struct D2GameStrc;
@@ -40,7 +40,7 @@ int sub_00000001403AECE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused, bool
 {
     *pResult = false;
     if (pUnit)
-        pUnit->dwFlags |= 0x40;
+        pUnit->dwFlagEx |= 0x40;
     D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     if (!pTarget)
         return 0;
