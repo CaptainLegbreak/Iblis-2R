@@ -210,6 +210,7 @@ struct MemberIterator_140069470
     JsonMember* pMember;
 
     MemberIterator_140069470() {}
+    MemberIterator_140069470(const MemberIterator_140069470& o) : pMember(o.pMember) {}
     explicit MemberIterator_140069470(JsonMember* p) : pMember(p) {}
     bool operator!=(MemberIterator_140069470 tOther) const { return pMember != tOther.pMember; }
     JsonMember* operator->() const { return pMember; }
@@ -269,8 +270,8 @@ __forceinline unsigned int GetSettingUint(const char* szName, unsigned int nDefa
     return nDefault;
 }
 
-extern char g_0000000141D6826D;   // 0x0000000141D6826D
-void sub_00000001407CCEB0(const char* szName, unsigned int nValue);   // 0x00000001407CCEB0
+extern unsigned char g_0000000141D6826D;   // 0x0000000141D6826D
+bool sub_00000001407CCEB0(const char* szName, unsigned int nValue);   // 0x00000001407CCEB0
 
 // Opens or closes the help panel for a living player, and notes in the settings that it was seen.
 // 0x00000001401562B0

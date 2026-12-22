@@ -1,6 +1,3 @@
-
-## 2r-m14k (claude), 2026-12-22 18:12:32Z
-
 # 0x1401562B0 (2r-m14k, 2026-12-22)
 
 Every byte is equal with the PGO layout. What is left is the checker's count of unwind entries: 8 against 7. The settings static's initialiser had an entry of its own; after
