@@ -1,95 +1,83 @@
-// Resolves a handle (generation in the low 16 bits, slot index in bits 16-27, owner index in the top 4 bits) to
-// the object in its owner's slot table, writing it to the optional output; returns a result code.
-struct Link_140D81910
+struct Entry_140D81910
 {
-    Link_140D81910* pNext;                  // 0x00
-    Link_140D81910* pPrev;                  // 0x08
+    char pad0x000[0x70];
+    void* pUserData;                // 0x070
+    char pad0x078[0x98];
+    unsigned int nHandle;           // 0x110
+    char pad0x114[0x18C];
 };
 
-union Handle_140D81910
+struct System_140D81910
 {
-    unsigned int nValue;
-    struct
-    {
-        unsigned int nGeneration : 16;
-        unsigned int nSlot : 12;
-        unsigned int nOwner : 4;
-    };
+    char pad0x0000[0x08];
+    System_140D81910* pNext;        // 0x08 (link to the next system's link)
+    char pad0x0010[0x238];
+    int nEntries;                   // 0x248
+    char pad0x024C[0x04];
+    Entry_140D81910* pEntries;      // 0x250
+    char pad0x0258[0x934C];
+    unsigned int nType;             // 0x95A4
 };
 
-struct Slot_140D81910
-{
-    char pad00[0x70];
-    void* pObject;                          // 0x70
-    char pad78[0x98];
-    Handle_140D81910 tHandle;               // 0x110
-    char pad114[0x18C];
-};
+struct Settings_0000000140D5E9C0;
+struct Holder_0000000140D5E9C0 { void* pFirst; Settings_0000000140D5E9C0* pSettings; };
 
-struct Owner_140D81910
-{
-    void* pVtbl;                            // 0x00
-    Link_140D81910 tLink;                   // 0x08
-    char pad18[0x230];
-    int nSlotCount;                         // 0x248
-    char pad24C[0x4];
-    Slot_140D81910* pSlots;                 // 0x250
-    char pad258[0x934C];
-    unsigned int nIndex;                    // 0x95A4
-};
+extern Holder_0000000140D5E9C0* g_0000000141998658;   // 0x0000000141998658
 
-extern Owner_140D81910** g_0000000141998658;   // 0x0000000141998658
-
-inline Owner_140D81910* OwnerOf_140D81910(Link_140D81910* pLink)
+inline System_140D81910* NextSystem_140D81910(System_140D81910* pSystem)
 {
-    return pLink ? (Owner_140D81910*)((char*)pLink - 8) : nullptr;
+    System_140D81910* pLink = pSystem->pNext;
+    return pLink ? (System_140D81910*)((char*)pLink - 8) : nullptr;
 }
 
-// 0x0000000140D81910
-int sub_0000000140D81910(Handle_140D81910 tHandle, void** ppObject)
+inline int FindEntry_140D81910(unsigned long long nHandle64, Entry_140D81910** ppEntry)
 {
-    unsigned int nGeneration = tHandle.nGeneration;
-    int nSlot = tHandle.nSlot;
-    unsigned int nOwner = tHandle.nOwner;
-    int nResult = 0;
-    Owner_140D81910* pOwner;
-    Slot_140D81910* pSlots;
-    Slot_140D81910* pEntry;
-    if (!nGeneration)
-        goto invalid;
+    unsigned int nHandle = (unsigned int)nHandle64;
+    unsigned int nSerial = static_cast<unsigned short>(nHandle64);
+    unsigned int nIndex = (nHandle >> 16) & 0xFFF;
+    unsigned int nType = nHandle >> 28;
+    if (nSerial != 0)
     {
-        Owner_140D81910* pHead = *g_0000000141998658;
-        for (pOwner = OwnerOf_140D81910(pHead->tLink.pNext); pOwner != pHead; pOwner = OwnerOf_140D81910(pOwner->tLink.pNext))
+        System_140D81910* pHead = (System_140D81910*)g_0000000141998658->pFirst;
+        for (System_140D81910* pSystem = NextSystem_140D81910(pHead); pSystem != pHead; pSystem = NextSystem_140D81910(pSystem))
         {
-            if (pOwner->nIndex == nOwner)
-                goto found;
+            if (pSystem->nType == nType)
+            {
+                Entry_140D81910* pEntries = pSystem->pEntries;
+                if (pEntries == nullptr)
+                    return 0x4F;
+                if ((int)nIndex >= pSystem->nEntries)
+                    return 0x24;
+                struct W_pEntry_7 { Entry_140D81910* v; }; W_pEntry_7 w_pEntry; w_pEntry.v = &pEntries[nIndex];
+                if (nSerial != 0xFFFF && w_pEntry.v->nHandle != nHandle)
+                    return (unsigned int)((w_pEntry.v->nHandle & 0xFFFF) - nSerial) >= 2 ? 0xB : 0x24;
+                *ppEntry = w_pEntry.v;
+                return 0;
+            }
         }
-        goto invalid;
     }
-found:
-    pSlots = pOwner->pSlots;
-    if (!pSlots)
+    return 0x24;
+}
+
+static inline int GetUserData_140D81910(Entry_140D81910* pEntry, void** ppUserData)
+{
+    if (!ppUserData)
+        return 0x25;
+    *ppUserData = pEntry->pUserData;
+    return 0;
+}
+
+// Resolves the handle, then reads the pointer the game keeps on the sound (null when the handle is not found).
+// 0x0000000140D81910
+int sub_0000000140D81910(unsigned long long nHandle, void** ppUserData)
+{
+    Entry_140D81910* pEntry;
+    int nResult = FindEntry_140D81910(nHandle, &pEntry);
+    if (nResult != 0)
     {
-        nResult = 0x4F;
-        goto done;
+        if (ppUserData)
+            *ppUserData = nullptr;
+        return nResult;
     }
-    if (nSlot >= pOwner->nSlotCount)
-        goto invalid;
-    pEntry = &pSlots[nSlot];
-    if (nGeneration != 0xFFFF && pEntry->tHandle.nValue != tHandle.nValue)
-    {
-        nResult = (unsigned int)(pEntry->tHandle.nGeneration - nGeneration) >= 2 ? 0xB : 0x24;
-        goto done;
-    }
-    if (!ppObject)
-        nResult = 0x25;
-    else
-        *ppObject = pEntry->pObject;
-    return nResult;
-invalid:
-    nResult = 0x24;
-done:
-    if (ppObject)
-        *ppObject = nullptr;
-    return nResult;
+    return GetUserData_140D81910(pEntry, ppUserData);
 }
