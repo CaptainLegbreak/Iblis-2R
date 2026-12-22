@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "time": "2026-12-22 07:54:20Z",
+  "reason": "same function as 0x14111D280 with another table and callee; blocked on the same stack placement of two locals (notes there)"
+ }
+]
