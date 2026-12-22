@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014080BAB0",
+ "target": "sub_000000014080BAB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Key_14080BAB0::operator==, Rows_14080BAB0::operator[], Find_14080BAB0"
+ ],
+ "functions_verified": [
+  "0x000000014080BAB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4c30c8a1ef9af70f1dc8800927f539a398524ca011d31ef14fc7efea00b37b88",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:04:27",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:40:40",
+   "released": "2026-12-17 09:43:30",
+   "reason": "Typed Rows operator[] restores native index/saves138to160/168; comparator address/counter register roles and inner alignment remain after4grounded probes",
+   "compiles": 4,
+   "distance": 1008,
+   "last_problem": "sub_000000014080BAB0: ours is 160 bytes, the original is 168",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:14:49"
+}

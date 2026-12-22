@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405BF0E0",
+ "target": "maybe_valid_if",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::data, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::?$basic_sparse_set::swap, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::data, entt::W4entity::?$vector::operator[], to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, swap, move, make_tuple, get, get, get, get, ?9W4entity, _Unfancy_maybe_null, forward, forward, forward, ?0PEAU?$sigh_storage_mixin, ?8W4entity, ?0U_Exact_args_t, ?BW4entity, ?0U_Exact_args_t, ?0PEAU?$sigh_storage_mixin, ?0U_Exact_args_t, ?0PEAU?$sigh_storage_mixin, ?0U_Exact_args_t, ?0PEAU?$sigh_storage_mixin"
+ ],
+ "functions_verified": [
+  "0x00000001405BF0E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d539f0436073c1ebc2dc9728b55971de4f8321f1c90ef05bb565137ecf41229c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:04:34",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:14:49"
+}

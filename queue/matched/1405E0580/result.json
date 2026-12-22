@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405E0580",
+ "target": "std::_Pop_heap_hole_by_index",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Less_1405960D0::operator(), Less_1405960D0::Compare, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UComponent_140580010::?$vector::operator[], entt::PEAW4entity::?$reverse_iterator::?$reverse_iterator, entt::PEAW4entity::?$reverse_iterator::operator*, entt::PEAW4entity::?$reverse_iterator::operator+, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ?RAEAW4entity, forward, move, forward, _Push_heap_by_index, move"
+ ],
+ "functions_verified": [
+  "0x00000001405E0580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4bd5cbec3dd635a978ed6502e0e21d2c1ffef195141a593798679d682f233010",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:07:48",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:14:49"
+}

@@ -75,6 +75,7 @@
   "0x00000001415DC6E0": "SetFileAttributesW",
   "0x00000001415DC6E8": "GetFileAttributesW",
   "0x00000001415DC6F0": "RemoveDirectoryW",
+  "0x00000001415DC700": "SetThreadIdealProcessor",
   "0x00000001415DC708": "SwitchToThread",
   "0x00000001415DC710": "GetThreadPriority",
   "0x00000001415DC718": "WaitForSingleObjectEx",

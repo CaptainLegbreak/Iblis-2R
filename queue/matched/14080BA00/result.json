@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014080BA00",
+ "target": "sub_000000014080BA00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Key_14080BA00::operator==, Rows_14080BA00::operator[], Find_14080BA00"
+ ],
+ "functions_verified": [
+  "0x000000014080BA00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "45061796a5ca3d71bc4d3c932ace6dfe06fd5e5da7a8a7ac21f8400adba4ae8e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:04:26",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:38:14",
+   "released": "2026-12-17 09:40:20",
+   "reason": "Generic Equal retains native byte loop;138/168 due outer index strength reduction and key/self/data roles; memcmp/find-boundary probes exhausted",
+   "compiles": 3,
+   "distance": 1030,
+   "last_problem": "sub_014080BA00: ours is 138 bytes, the original is 168",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:14:49"
+}
