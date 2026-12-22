@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403798A0",
+ "target": "sub_00000001403798A0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403798A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5b",
+   "callee": "0x0000000140336660",
+   "name": "",
+   "argument": 4,
+   "removed": "lea r9d, [rax + 1]",
+   "bytes": "448d4801"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "763398ceac4e04f3a988f8d6dcbaf9aba98e13dfd048777c330bc6852b536aec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:20:56",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 10:10:33",
+   "released": "2026-12-13 10:12:16",
+   "reason": "Byte-equal apart from LTCG: the call to 0x140336660 leaves r9 unset (arg 4 dropped). Matches as written (copy of 1403790D0's event loop) once build/ltcg_dropped_args.json lists 0x140336660 arg 4.",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "sub_00000001403798A0: ours is 110 bytes, the original is 107",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

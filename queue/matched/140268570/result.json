@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140268570",
+ "target": "Array_140268570::Array_140268570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, MoveIterator_140268570::MoveIterator_140268570, MoveIterator_140268570::operator*, MoveIterator_140268570::operator++, MoveIterator_140268570::operator!=, MoveIterator_140268570::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x0000000140268570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4265d8243271d61c1f82f4e68f03eecce3536f0af85023bb6943b35158188e0b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:44:19",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:41:41",
+   "released": "2026-12-17 00:46:35",
+   "reason": "279B37operanddiff selfRDI/endRSI vsnativeRSI/RDI; explicit fresh-allocation ownership clear recoversallcode, ctor/unsigned/opaque/rawtag boundedinert.",
+   "compiles": 6,
+   "distance": 37,
+   "last_problem": "Array::Array: 37 byte(s) differ, first at +0x5: ours 57 48 83 ec 20 48 8b f9 / original 56 48 83 ec 20 48 8b f1",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

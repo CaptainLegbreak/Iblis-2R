@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014033E760",
+ "target": "sub_000000014033E760",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014033E760"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa6",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "80c82e1b116aac32b3c0664fddc033e63c2d52173067875c5bd85a427b90acfd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:55:08",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

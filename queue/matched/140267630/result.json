@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140267630",
+ "target": "sub_0000000140267630",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140267630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "63189a77e1d96f8ace537163ac43850ca73589e32e6110f848a3794a83ef7704",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:50:37",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:48:56Z",
+   "released": "2026-12-21 22:54:03Z",
+   "reason": "vector copy/move constructor: register allocation only; notes and best try kept",
+   "compiles": 5,
+   "distance": 19,
+   "last_problem": "sub_0000000140267630: 19 byte(s) differ, first at +0x2: ours 7c 24 20 41 56 48 83 ec / original 74 24 20 41 56 48 83 ec",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140266EE0",
+ "target": "sub_0000000140266EE0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140266EE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b3fcf79d17b311a7c53c1d946b247185c21e364021887c9567d8766148b9649d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:35:37",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 12:49:06",
+   "released": "2026-12-17 12:54:41",
+   "reason": "Five compiles444 to441/native442, not one isolated byte: self/mask/source/count/end GPR allocation and loop alignment differ. Direct physical raw-header publication +actual virtual allocator fixed XOR phase; member MoveFrom/Assign and memcpy loop variants inert. Clean441 source preserved.",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "Array_140266EE0::MoveFrom: ours is 441 bytes, the original is 442",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403263E0",
+ "target": "StringBuf_1403263E0::seekoff",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pos_1403263E0::Pos_1403263E0, Pos_1403263E0::Pos_1403263E0"
+ ],
+ "functions_verified": [
+  "0x00000001403263E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0e1b091d9d579e6295c47f177ece5673f070b8963a5a4bfde4366029358d60a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:39:51",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:56:05Z",
+   "released": "2026-12-21 04:08:34Z",
+   "reason": "stringbuf seekoff: 1 byte; original compares the text size from memory and reloads it for SEEK_END (mov/add), ours caches it in r11 (lea); this/mode registers follow from that. Pos written through a default-constructed local (uninitialized path kept)",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "StringBuf_1403263E0::seekoff: ours is 186 bytes, the original is 185",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

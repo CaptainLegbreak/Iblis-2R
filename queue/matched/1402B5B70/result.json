@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402B5B70",
+ "target": "sub_00000001402B5B70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RecordArray_1402B5B70::begin, RecordArray_1402B5B70::end"
+ ],
+ "functions_verified": [
+  "0x00000001402B5B70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x79",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "181194286eb2ca4de44e28a4eef23182b16eb06d099783d9e5c431c743842a76",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:16:26",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 18:29:45",
+   "released": "2026-12-14 18:32:19",
+   "reason": "instruction scheduling around the DATATBLS slot load",
+   "compiles": 8,
+   "distance": 1007,
+   "last_problem": "sub_00000001402B5B70: ours is 151 bytes, the original is 144",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

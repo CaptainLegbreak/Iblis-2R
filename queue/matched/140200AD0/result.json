@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140200AD0",
+ "target": "sub_0000000140200AD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): $03::?$Raw_L::Get, DRLG_GetLevelId, Get_L, DRLGROOM_GetLevelId, DUNGEON_IsRoomInTown, UNITS_IsInTown"
+ ],
+ "functions_verified": [
+  "0x0000000140200AD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3af7fd119281424124d1d0d38850899bf397da73194979a4bd1cf4cce84cd95b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:22:48",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s4k7",
+   "contributor": "claude",
+   "claimed": "2026-12-16 11:31:15",
+   "released": "2026-12-16 11:34:53",
+   "reason": "one register differs at +0x2F: original loads pLevel into rcx in the first inlined town-level check, ours into r8 (202 vs 201 B), all else equal. Tried helper shapes, nested accessors, int/bool, ||, C++17, unsigned fields, const& unit, UNITS_GetRoom defined noinline. See NOTES.md",
+   "compiles": 16,
+   "distance": 1001,
+   "last_problem": "sub_0000000140200AD0: ours is 202 bytes, the original is 201",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 15:49:15",
+   "released": "2026-12-19 15:50:40",
+   "reason": "Actual3sourceinputs andcanonicalTargetpointer fidelity freshprobes2bothinert202/native201; firsttown tempR8vsRCX known1REXbyte. Old16families not repeated, neednewgenuine sourceboundary.",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_0000000140200AD0: ours is 202 bytes, the original is 201"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

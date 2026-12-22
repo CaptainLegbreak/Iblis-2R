@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-22 12:17:50",
+ "time": "2026-12-22 12:30:06",
  "files": {
   "tools/batch_test.py": "1a3e92cd1c7f081ec6ecb13644dcf80ff98f89795a7f7235edd8a880a6515496",
   "tools/board.py": "a0fe3800e357fa14ebb61bff73f8b7f463e361ec17db0a976fa31ea821e11014",
@@ -54,8 +54,8 @@
   "tools/setup.py": "ab2d4cc6255b83ec829ddd20e92739fcd334d1044957181519deac6600299a1c",
   "tools/skip_list.txt": "666bca921f329dceef47589517bcf0b5d614ca112f7aca7fea2e6cf18c11af77",
   "tools/source_tree.py": "f9cdea4f4004493b08127b4867764eaaf06cdd2be0a3ed27721ad290faf40b30",
-  "tools/submit.py": "c6aea266bec1cfdd348445a184a6f752c666c0e8874d8226d3c205459e292f70",
-  "tools/submit_test.py": "cda355550b44eecb0cc9356b21bd51b1aa91b534a71e8b4e33bc578f1dd636fd",
+  "tools/submit.py": "639091e54809985f6a3fd57c15f6822644938672bf6af84498046cc42f812628",
+  "tools/submit_test.py": "6caf5295af7d364cbdd3621ef6171f4914c3cd55ecb5d6e10a9ab120547d56b6",
   "tools/survey.py": "c4cf21feb6018be03590cc93aaadf196b6f059b8f19a8a7f026fbaaeea881090",
   "tools/tlssched.py": "bcd5f9f3b051a34d13561c19b5b2a8b3a5a75be181591c54d93e8df89aa26f9e",
   "tools/typeunify.py": "e7d6a18f4531935227a41023445e1d86e4cce2f16368864a4d62df6540b6a4b6",

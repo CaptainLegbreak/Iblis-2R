@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140267480",
+ "target": "sub_0000000140267480",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140267480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "56b0ea5a9eaa5d9996ce65b4f038dbd43482b297885112a14bbcc2358d5692d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:34:20",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 14:27:51",
+   "released": "2026-12-19 14:29:45",
+   "reason": "FullProperties48 MoveFrom306/native306 with20 self/end operands; meaningful actualearlyallocationcursor snapshot changesbranches/reloc but notimprove. Two completebodies, owned/borrowedbufferreuse intact, no copy-family RAgrammar/checkchanges.",
+   "compiles": 2,
+   "distance": 20,
+   "last_problem": "Array::MoveFrom+0xbd: sub_0000000140BB4BD0 is marked 0x140bb4bd0 but the original uses 0x1819c89ce",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402977F0",
+ "target": "sub_00000001402977F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetStat, Callback_1402977F0::Get, Callback_1402977F0::operator(), GetState, Walk"
+ ],
+ "functions_verified": [
+  "0x00000001402977F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "712e1508d279cf98c8e96fe9c7b5864ac3efafe05805724f1b2e22137f0e82f3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:56:35",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:37:22Z",
+   "released": "2026-12-22 09:49:59Z",
+   "reason": "equal but for the order of three register restores (r14, rbx, r15 in the image). See NOTES.",
+   "compiles": 3,
+   "distance": 8,
+   "last_problem": "sub_00000001402977F0: 8 byte(s) differ, first at +0x11a: ours 7c 24 58 4c 8b 74 24 50 / original 74 24 50 48 8b 5c 24 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

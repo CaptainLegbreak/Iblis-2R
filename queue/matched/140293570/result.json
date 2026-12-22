@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140293570",
+ "target": "sub_0000000140293570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): call_140292D60, Ratio"
+ ],
+ "functions_verified": [
+  "0x0000000140292D60",
+  "0x0000000140293570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3f312ba17f8e9d3f174b330949ae6dec390608ac99e3aab6fb538099cb43d65d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:45:10",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 21:12:56",
+   "released": "2026-12-19 21:16:14",
+   "reason": "Full MinElem685/native643; actualunsignedrow +verified293A70Ratio +bonus/base/shift sourceboundaryinert. Same arithmetic; extraunusedR12save/R13magic andduplicatedepilogues. Fourlaunches/3bodies, no fakeRA/ABI changes.",
+   "compiles": 4,
+   "distance": 1042,
+   "last_problem": "sub_0000000140293570: ours is 685 bytes, the original is 643",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

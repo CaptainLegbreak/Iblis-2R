@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402A0540",
+ "target": "sub_00000001402A0540",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MoveOut, FreeMemory, Shrink, ShrinkEmpty, CopyRange"
+ ],
+ "functions_verified": [
+  "0x00000001402A0540"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x146",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c6969649aac3bd395d923b57fe9fd80006b7e1837d45ea38fb3f02b7428a11e9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:53:09",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:18:24Z",
+   "released": "2026-12-22 05:25:34Z",
+   "reason": "Near (only callee-saved restore placement differs): D2_ASSERT(nVersion 1..3), then for g_aDataTables[nVersion]: records array at +0x14C0 (0x9C elements, move helper 1402A4920) gets size=0 written through the tables pointer, then shrink-to-fit through a pointer to the array (size reloaded: realloc to exact size, or free and zero when empty); the other array at +0x18E0 gets size=0 and the empty-case free. Load pData into a local before calling the allocator in each free branch, otherwise the BB4BD0 call is hoisted above the size test. Left: ours restores rsi and r14 right after their last use (before the second array's code); the original restores everything in the final block.",
+   "compiles": 3,
+   "distance": 1004,
+   "last_problem": "sub_00000001402A0540: ours is 356 bytes, the original is 349",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

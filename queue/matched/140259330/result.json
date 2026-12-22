@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140259330",
+ "target": "sub_0000000140259330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_492119e3a39fa87441fffdd627af447d>::operator(), <lambda_492119e3a39fa87441fffdd627af447d>::<lambda_492119e3a39fa87441fffdd627af447d>"
+ ],
+ "functions_verified": [
+  "0x0000000140259330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "abf52d5edf2c94eae904075623abd719e74a8fe0e25e520d17833183c87ceae8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:56:58",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:56:49",
+   "released": "2026-12-17 01:01:04",
+   "reason": "160B4operand differences second difficulty index/value EDX/ECX vsnativeECX/EDX; labelled byte callerABI view fixescanonicalopaque-version widening. Dimtype/local inert.",
+   "compiles": 3,
+   "distance": 4,
+   "last_problem": "sub_0000000140259330: 4 byte(s) differ, first at +0x50: ours 95 30 08 00 00 8b 4c 90 / original 8d 30 08 00 00 8b 54 88",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 22:10:27",
+   "released": "2026-12-19 22:12:05",
+   "reason": "One fresh literalprimary width-snapshot BEFOREdependency probe remains160B/4operands, inert. SigneddimensionsconfirmedD2DrlgTiles; same second difficultyindex/value EDX/ECX swap. No repeatgenericgrammar.",
+   "compiles": 4,
+   "distance": 4,
+   "last_problem": "sub_0000000140259330: 4 byte(s) differ, first at +0x50: ours 95 30 08 00 00 8b 4c 90 / original 8d 30 08 00 00 8b 54 88"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

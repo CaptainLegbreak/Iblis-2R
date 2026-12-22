@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014023AE30",
+ "target": "ListArray_14023AE30::SetCount",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Link_14023AE30::Link_14023AE30, List_14023AE30::Terminate, List_14023AE30::List_14023AE30, List_14023AE30::~List_14023AE30, ??_GList_14023AE30@@QEAAPEAXI@Z, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014023AE30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5514ddb773577a900a414498d060931df775c92a377c3eca81671024308d7ced",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:06:35",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:02:46",
+   "released": "2026-12-17 09:09:40",
+   "reason": "Three205B/native20521diff aftermax operandorderfix: newsize/shrinkcounter RSI/RDIswap +tailstore/restores. NaturalTSLink ctor alreadyretainsnativezero-nextstore, nofakeatomic. MemberResize inert. NOTES.",
+   "compiles": 3,
+   "distance": 21,
+   "last_problem": "Array::Resize: 21 byte(s) differ, first at +0x5: ours 56 48 83 ec 20 48 8b d9 / original 57 48 83 ec 20 48 8b d9",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402A4D90",
+ "target": "sub_00000001402A4D90",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402A4D90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a9510138d832d1fa25cb59fdb71da06206d278d0b361c617ff400539038eda9c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:37:26",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 06:44:24",
+   "released": "2026-12-19 06:47:23",
+   "reason": "Actual Level404 assignment:2type models404/400 native404; first26 self/mask/end/count operand roles only. Complete fullrow POD copy preserved, no grammar retries.",
+   "compiles": 2,
+   "distance": 26,
+   "last_problem": "Array::AssignMove: ours is 400 bytes, the original is 404",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

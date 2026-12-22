@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014024D5D0",
+ "target": "sub_000000014024D5D0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014024D5D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a04e4e4297029f27892223a3160216a4bd221715e09c826af4bff9682420aa03",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:33:30",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:13:19",
+   "released": "2026-12-16 20:21:01",
+   "reason": "Taggedarray move/copy255vs256B; preserved-reg cycle selfRDI/maskRBP/countR14/endRSI vsRSI/R14/RBP/RDI and vcallload form. C++17/member/allocator/copyhelpers inert. Opaqueelementcopytypehypothesis inNOTES.",
+   "compiles": 6,
+   "distance": 1001,
+   "last_problem": "Array::AssignMove: ours is 255 bytes, the original is 256",
+   "best": true
+  },
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 05:58:04",
+   "released": "2026-12-19 06:01:34",
+   "reason": "Fresh actual CodeTxt POD+pack1 header proof: two valid260/native256 bodies; inheritedopaqueCtor255 stillcloser butnotverifiedtype. OneSDK crtdbg.h error handledwithstandardplacementnew source, noflagchanges. NoRAgrammar.",
+   "compiles": 9,
+   "distance": 1001,
+   "last_problem": "Array::AssignMove: ours is 260 bytes, the original is 256"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

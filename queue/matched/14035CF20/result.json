@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014035CF20",
+ "target": "sub_000000014035CF20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ItemLink"
+ ],
+ "functions_verified": [
+  "0x000000014035CF20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2f16a176154f8c2458d3f155a818edf1c1a71ac7d6ad95a45e6d403d6e056ebf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:12:16",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:38:03",
+   "released": "2026-12-17 09:42:27",
+   "reason": "251B/14bytes: recordnull phi branch/move andselectedpointer conditional/flagOR scheduling. LabelledDWORDmemcmp forcesnativeR14zero; real embeddedItemLink LEA/null/next exact.",
+   "compiles": 3,
+   "distance": 14,
+   "last_problem": "sub_000000014035CF20: 14 byte(s) differ, first at +0x45: ours 74 09 0f b6 80 47 01 00 / original 75 05 41 8b c6 eb 07 0f",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014034CB00",
+ "target": "sub_000000014034CB00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x000000014034CB00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ce6f365286c9901599ab317d757d3cbbbf24ecc8502e058587ea9faf7df562f8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:09:40",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:37:02",
+   "released": "2026-12-14 00:42:41",
+   "reason": "vptr reset scheduling: target/vtable register swap in the prologue. See NOTES.md",
+   "compiles": 10,
+   "distance": 1115,
+   "last_problem": "sub_000000014034CB00+0x14: g_0000000141732528 is marked 0x141732528 but the original uses 0x188451ca3",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

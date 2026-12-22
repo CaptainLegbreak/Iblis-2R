@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140302760",
+ "target": "sub_0000000140302760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetDataTables, GetRecord, SEED_RollRandomNumber_Inline, SEED_RollLimitedRandomNumber_Inline, DRLGOUTDESR_PlacePresetVariants"
+ ],
+ "functions_verified": [
+  "0x0000000140302760"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x20d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1cf704f71ce2c3f725ec1492091e4855e75d17ca52b8d800ebe1fca3e9b22ba8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:47:32",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-20 00:57:33",
+   "released": "2026-12-20 01:00:29",
+   "reason": "Fullprimary564normalized/native548, initialseed/modulo5/tablebase scheduling; four meaningfulsource boundaries inert, complete arrays/duplicatepasses preserved.",
+   "compiles": 4,
+   "distance": 1023,
+   "last_problem": "sub_0000000140302760: ours is 571 bytes, the original is 548",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

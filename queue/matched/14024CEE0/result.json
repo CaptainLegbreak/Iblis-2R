@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014024CEE0",
+ "target": "sub_000000014024CEE0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014024CEE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eca46ff6b0c9635a3520ff5222edb008ba38e7f92a8c2c3ab67f5b482b2d827b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:37:27",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 05:59:56",
+   "released": "2026-12-19 06:05:42",
+   "reason": "Full source-known300B SkillDesc POD row-vector Move; valid raw ownership word/default-constructed storage413/native420, affine cursor vs separate native; reference construction421butextra nullguard and manyroles, memmove302worse. No noexcept lies/nullguard deletion/padding/flags.",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_000000014024CEE0: ours is 302 bytes, the original is 420",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}

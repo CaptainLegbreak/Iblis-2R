@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140258290",
+ "target": "sub_0000000140258290",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Add"
+ ],
+ "functions_verified": [
+  "0x0000000140258290"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ce371a78609c7aa13c6099661d33208f3a9c83dc61258c6b16a54bf062015b2e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:08:46",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 11:14:27",
+   "released": "2026-12-17 11:17:40",
+   "reason": "Four meaningful clamp/counter probes220/221/221/202 vs218; native sharedzeroR15/CMOVLE and pointercountdown, source register/select phase differs. Actual8 related-ID updates recovered.",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_0000000140258290: ours is 202 bytes, the original is 218",
+   "best": true
+  },
+  {
+   "chat": "2r-l18v",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:58:10Z",
+   "released": "2026-12-22 09:01:16Z",
+   "reason": "byte-equal or close, needs settling: COMPILE_ERROR   Z:\\home\\claude\\iblis-2r\\work\\140258290\\candidate.cpp(20): error C2664: 'Item *sub_0000000140258560(void *,Owner *,int)': cannot convert argument 1 from 'unsigned char' to 'void *'",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\140258290\\candidate.cpp(20): error C2664: 'Item *sub_0000000140258560(void *,Owner *,int)': cannot convert argument 1 from 'unsigned char' to 'void *'",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15"
+}
