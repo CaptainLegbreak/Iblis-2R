@@ -20,7 +20,8 @@ bool sub_00000001400D8B20(void* pArg, int nUnitId, int nFlags)
     }
     Unit* pUnit = sub_0000000140073B10(nUnitId);
     int nValue = sub_0000000140150290(0);
-    if (sub_00000001400EC670(pArg, pUnit, pContext) == 3 && nValue == 0x172)
+    // 0x1400EC670 never reads its first argument (LTCG dropped it), so nothing is passed there.
+    if (sub_00000001400EC670(nullptr, pUnit, pContext) == 3 && nValue == 0x172)
     {
         return false;
     }
