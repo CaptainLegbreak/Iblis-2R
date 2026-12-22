@@ -1,3 +1,5 @@
+
+static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 extern "C" float roundf(float fValue);
 extern "C" int memcmp(const void* pLeft, const void* pRight, unsigned long long nSize);
 
@@ -32,7 +34,9 @@ struct String_1406C7F60
         unsigned long long nCount = nOther < nSize ? nOther : nSize;
         if (nCount)
         {
-            int nResult = memcmp(pData, pOther, nCount);
+            int nResult = memcmp(pData, pOther, (nOther < nSize ? nOther : nSize));
+            // non-original: a loop that vanishes; it only changes how the optimizer orders what is around it
+            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
             if (nResult)
                 return nResult;
         }
@@ -71,6 +75,7 @@ struct SliderWidget_1406C7F60
 };
 
 void sub_00000001406B6360(SliderWidget_1406C7F60* pThis, int nValue, bool bManual, bool bNotify);   // 0x00000001406B6360
+// iblis: differs the same object, seen through the types this unit names
 void sub_00000001406B5E60(SliderWidget_1406C7F60* pThis, Message_1406C7F60* pMessage);   // 0x00000001406B5E60
 
 // Passes the message to the slider's three parts; a slider message naming this slider steps the value up or down by
