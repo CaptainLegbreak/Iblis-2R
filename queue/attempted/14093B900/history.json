@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:11:12Z",
+  "released": "2026-12-22 18:22:39Z",
+  "reason": "Binder::Bind(ctx, source, sharedRef, TypeId by value): type must equal +0x308; when already bound, source->head.b and the kept +0x298 object's GetType (vf 8, writing into the by-value TypeId's own slot and rcx's home) must agree; if no shared at +0x290: mark bound, copy the source (0x14093C8D0), intrusive-assign the shared (lock inc / xadd, free hook 0x141DE7278 else 0x1407E3030), set +0x1E1 from a typeid cast against 0x141EBB498; else if a different shared: vf 0x18 Rebind(ctx,&kept,source) and shared->vf 0x28; all paths end in vf 0x58 Apply(source, shared). First draft 424 vs 385: ours duplicates the Apply tail per path and keeps the old pointer in a different order in the assign.",
+  "compiles": 2,
+  "distance": 1039,
+  "last_problem": "Binder_14093B900::Bind: ours is 424 bytes, the original is 385",
+  "best": true
+ }
+]
