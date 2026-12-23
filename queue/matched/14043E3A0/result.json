@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014043E3A0",
  "target": "ACT3Q5_SpawnCouncil",
  "problems": [
@@ -44,5 +44,7 @@
    "last_problem": "ACT3Q5_SpawnCouncil: ours is 328 bytes, the original is 319",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:35:33"
 }

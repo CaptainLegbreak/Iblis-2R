@@ -173,6 +173,7 @@ struct AccountState;
 struct AccountStorage_140C0D4A0;
 struct AccountStorage_140C0DE20;
 struct AccountStorage_140C0E000;
+struct AccountStorage_140C0E460;
 struct Achievement_1407C5730;
 struct Acquired_14083F070;
 struct Acquired_140846540;
@@ -9557,6 +9558,7 @@ struct Id_0000000140827570;
 struct Id_00000001408275C0;
 struct Id_00000001408E4830;
 struct Id_1405FDA40;
+struct Id_140C0E460;
 struct Id_14101A8C0;
 struct Id_14101ECF0;
 struct Id_14101EE90;
@@ -9806,6 +9808,7 @@ struct Info_1413AE8A0;
 struct Info_1413B0BB0;
 struct Infos_140C0E000;
 struct Infos_140C0E230;
+struct Infos_140C0E460;
 struct Infos_140C43270;
 struct InitNode;
 struct InitOnce_0000000140ACF530;
@@ -14406,6 +14409,7 @@ struct Names_14051E270;
 struct Names_140689410;
 struct Names_140843A60;
 struct Names_1409F4630;
+struct Names_140C0E460;
 struct Names_140C43270;
 struct Names_14150F0F0;
 struct Nanoseconds_140A2B220;
@@ -21711,6 +21715,7 @@ struct Session_140C0D4A0;
 struct Session_140C0DE20;
 struct Session_140C0E000;
 struct Session_140C0E230;
+struct Session_140C0E460;
 struct Session_140C1CCB0;
 struct Session_140C1CFE0;
 struct Session_140C2F9F0;
@@ -24096,6 +24101,7 @@ struct Store_140C0D4A0;
 struct Store_140C0DE20;
 struct Store_140C0E000;
 struct Store_140C0E230;
+struct Store_140C0E460;
 struct Store_140C43270;
 struct Store_140C45F90;
 struct Store_140DD3CB0;
@@ -24469,6 +24475,7 @@ struct String_140C03680;
 struct String_140C03CC0;
 struct String_140C05A70;
 struct String_140C0E000;
+struct String_140C0E460;
 struct String_140C17E80;
 struct String_140C19190;
 struct String_140C19CB0;
@@ -25402,6 +25409,7 @@ struct Text_140B0BD40;
 struct Text_140B2E5D0;
 struct Text_140B2F3C0;
 struct Text_140BBFFA0;
+struct Text_140C0E460;
 struct Text_140C17630;
 struct Text_140C1A430;
 struct Text_140C1A8F0;
@@ -30120,6 +30128,12 @@ struct AccountStorage_140C0E000
 {
     char _unk0x00[0x2AF8];
     Session_140C0E000* pSession;                     // +0x2AF8  0x0000000140C0E000
+};
+
+struct AccountStorage_140C0E460
+{
+    char _unk0x00[0x2AF8];
+    Session_140C0E460* pSession;                     // +0x2AF8  0x0000000140C0E460
 };
 
 struct Achievement_1407C5730
@@ -62901,10 +62915,10 @@ struct D2GameStrc
     char p00[0x2230];                                // +0x00  0x00000001403B4C30
     // overlapping member at 0x101: unsigned char nGameMode; (from 0x000000014040B580)
     // overlapping member at 0x104: unsigned char nSlot; (from 0x0000000140328AB0)
-    // overlapping member at 0x106: unsigned char nDataSet; (from 0x000000014042C090)
+    // overlapping member at 0x106: unsigned char nDataSet; (from 0x00000001403EBF20)
     // overlapping member at 0x138: D2ClientStrc* pClientList; (from 0x0000000140312DB0)
     // overlapping member at 0x16C: int nSkillUseCounter; (from 0x00000001403B6990)
-    // overlapping member at 0x170: int frame; (from 0x000000014037AD50)
+    // overlapping member at 0x170: int dwGameFrame; (from 0x00000001403EBF20)
     // overlapping member at 0x190: D2ActStrc** actII; (from 0x0000000140333010)
     // overlapping member at 0x1A8: void* pFreeList; (from 0x00000001403A6650)
     // overlapping member at 0x1D0: D2MonsterRegionStrc* pMonsterRegions[1]; (from 0x00000001403EB260)
@@ -65749,6 +65763,7 @@ struct D2QuestDataStrc
     // overlapping member at 0xB8: bool bB8; (from 0x0000000140390FD0)
     // overlapping member at 0xBC: int nLevelId; (from 0x000000014040CC60)
     // overlapping member at 0xC0: int nC0; (from 0x000000014040CE10)
+    // overlapping member at 0xC8: int nKilledWussies; (from 0x0000000140388090)
     // overlapping member at 0xCC: int nCC; (from 0x0000000140387B60)
     // overlapping member at 0xE0: D2QuestGUIDStrc tGUIDsE0; (from 0x0000000140408A30)
     char _unk0x180[0x68];
@@ -65756,7 +65771,7 @@ struct D2QuestDataStrc
     // overlapping member at 0x268: unsigned short n268; (from 0x000000014043D640)
     char _unk0x26C[0x4];
     QuestCallback apfCallbacks[15];                  // +0x270  0x0000000140388510
-    // overlapping member at 0x280: QuestCallback pfCallback; (from 0x0000000140412900)
+    // overlapping member at 0x280: void* pfCallback; (from 0x0000000140388090)
     // overlapping member at 0x288: void* p288; (from 0x0000000140422BE0)
     // overlapping member at 0x2B0: void* p2B0; (from 0x0000000140432400)
     QuestDialogChain* dialogChains;                  // +0x2E8  0x0000000140365F90
@@ -93415,6 +93430,12 @@ struct Infos_140C0E230
 {
     Request_140C0E230* pData;                        // +0x00  0x0000000140C0E230
     unsigned long long nCount;                       // +0x08  0x0000000140C0E230
+};
+
+struct Infos_140C0E460
+{
+    Id_140C0E460* pData;                             // +0x00  0x0000000140C0E460
+    unsigned long long nCount;                       // +0x08  0x0000000140C0E460
 };
 
 struct Infos_140C43270
@@ -124415,6 +124436,11 @@ struct Names_1409F4630
 {
     char _unk0x00[0x30];
     unsigned short* pIds;                            // +0x30  0x00000001409F4630
+};
+
+struct Names_140C0E460
+{
+    String_140C0E460* pData;                         // +0x00  0x0000000140C0E460
 };
 
 struct Text_14132C9A0
@@ -177243,6 +177269,17 @@ struct Session_140C0E230
     Store_140C0E230 tStore;                          // +0xF0  0x0000000140C0E230
 };
 
+struct Store_140C0E460
+{
+    char _unk0x00[0x1];                           // size only, from 0x0000000140C0E460
+};
+
+struct Session_140C0E460
+{
+    char _unk0x00[0xF0];
+    Store_140C0E460 tStore;                          // +0xF0  0x0000000140C0E460
+};
+
 struct Session_140C1CCB0
 {
     char _unk0x00[0xC0];
@@ -193727,6 +193764,11 @@ struct String_140C0E000
     unsigned long long nSize;                        // +0x08  0x0000000140C0E000
 };
 
+struct String_140C0E460
+{
+    char* pData;                                     // +0x00  0x0000000140C0E460
+};
+
 struct String_140C17E80
 {
     char* pData;                                     // +0x00  0x0000000140C17E80
@@ -198558,6 +198600,11 @@ struct Text_140B2F3C0
     char _unk0x00[0x8];
     char* pData;                                     // +0x08  0x0000000140B2F3C0
     unsigned int nSize;                              // +0x10  0x0000000140B2F3C0
+};
+
+struct Text_140C0E460
+{
+    const char* pData;                               // +0x00  0x0000000140C0E460
 };
 
 struct Text_140C17630

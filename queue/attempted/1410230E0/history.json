@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-iyeu",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 00:35:33",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "equal, so keep this source: all six of the family (0x141022880, 0x141022CB0, 0x1410230E0, 0x141023510, 0x141023F10, 0x141024380) are equal. It goes back only because its copied-in 0x140FBD460 contains a volatile write behind a check that never passes (the VanishingLoop lines in Free and Reallocate).",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

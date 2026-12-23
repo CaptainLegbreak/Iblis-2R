@@ -79,6 +79,14 @@
 "0x0000000140C0E000"
 ]
 },
+"AccountStorage_140C0E460": {
+"pSession": [
+11000,
+8,
+"Session_140C0E460* pSession;",
+"0x0000000140C0E460"
+]
+},
 "Achievement_1407C5730": {
 "nDone": [
 8,
@@ -60434,6 +60442,12 @@
 "unsigned int dwGameFlags;",
 "0x0000000140415F10"
 ],
+"dwGameFrame": [
+368,
+4,
+"int dwGameFrame;",
+"0x00000001403EBF20"
+],
 "frame": [
 368,
 4,
@@ -60444,7 +60458,7 @@
 262,
 1,
 "unsigned char nDataSet;",
-"0x000000014042C090"
+"0x00000001403EBF20"
 ],
 "nGameFrame": [
 368,
@@ -66504,6 +66518,12 @@
 "unsigned char nInitNo;",
 "0x00000001403865A0"
 ],
+"nKilledWussies": [
+200,
+4,
+"int nKilledWussies;",
+"0x0000000140388090"
+],
 "nLevelId": [
 188,
 4,
@@ -66699,8 +66719,8 @@
 "pfCallback": [
 640,
 8,
-"QuestCallback pfCallback;",
-"0x0000000140412900"
+"void* pfCallback;",
+"0x0000000140388090"
 ],
 "pfFilter": [
 760,
@@ -121095,6 +121115,20 @@
 8,
 "Request_140C0E230* pData;",
 "0x0000000140C0E230"
+]
+},
+"Infos_140C0E460": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x0000000140C0E460"
+],
+"pData": [
+0,
+8,
+"Id_140C0E460* pData;",
+"0x0000000140C0E460"
 ]
 },
 "Infos_140C43270": {
@@ -189303,6 +189337,14 @@
 8,
 "unsigned short* pIds;",
 "0x00000001409F4630"
+]
+},
+"Names_140C0E460": {
+"pData": [
+0,
+8,
+"String_140C0E460* pData;",
+"0x0000000140C0E460"
 ]
 },
 "Names_14150F0F0": {
@@ -303229,6 +303271,14 @@
 "0x0000000140C0E230"
 ]
 },
+"Session_140C0E460": {
+"tStore": [
+240,
+1,
+"Store_140C0E460 tStore;",
+"0x0000000140C0E460"
+]
+},
 "Session_140C1CCB0": {
 "tName": [
 192,
@@ -341559,6 +341609,14 @@
 "0x0000000140C0E000"
 ]
 },
+"String_140C0E460": {
+"pData": [
+0,
+8,
+"char* pData;",
+"0x0000000140C0E460"
+]
+},
 "String_140C17E80": {
 "aBuffer": [
 24,
@@ -353075,6 +353133,14 @@
 8,
 "char* pData;",
 "0x0000000140B2F3C0"
+]
+},
+"Text_140C0E460": {
+"pData": [
+0,
+8,
+"const char* pData;",
+"0x0000000140C0E460"
 ]
 },
 "Text_140C17630": {

@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001403EBF20",
  "target": "OBJECTS_OperateFunction05_Barrel",
  "problems": [
@@ -60,5 +60,7 @@
    "last_problem": "OBJECTS_OperateFunction05_Barrel: ours is 497 bytes, the original is 479",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:35:33"
 }
