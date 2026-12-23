@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A39760",
+ "target": "sub_0000000140A39760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Erase_140A39760"
+ ],
+ "functions_verified": [
+  "0x0000000140A39760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "86c933083c83e82cd91c3b3410403f0bf8d36739d7264752adbe6b69a948b960",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:38:50",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 13:14:39",
+   "released": "2026-12-13 13:16:32",
+   "reason": "Erase-whole-range shape is byte-equal except one alignment nop the original puts before the 16-byte-aligned join label (0x140A397BF). Not reachable from source under the fixed flags.",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_0000000140A39760: ours is 106 bytes, the original is 107",
+   "best": true
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 23:23:26",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but it has a hand-written volatile write (*reinterpret_cast<volatile char*>(3) = 0 behind VanishingLoop), which the rule covers also when it never runs. The function needs a source without any hand-written volatile access; a loop with nothing volatile in it isn't covered by the rule",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

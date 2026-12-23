@@ -1,5 +1,4 @@
 // non-original: a loop that vanishes; it only makes the optimizer go round once more, which decides registers and operand order.
-static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 extern "C" void* __cdecl memmove(void* pDest, const void* pSrc, unsigned long long nSize);
 #pragma function(memmove)
 
@@ -18,7 +17,7 @@ inline void** Erase_140A39760(PodArray_140A39760* pArray, void** pFirst, void** 
         memmove(pFirst, pLast, nTail * sizeof(void*));
         pArray->nCount = (pFirst + nTail) - pArray->pData;
     }
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
+            int nTimes = 1; int& nOnce = nTimes; for (; nOnce; --nOnce) {}   // non-original, no code: an empty loop, which changes how the optimizer goes round
     return pFirst;
 }
 
