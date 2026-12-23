@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:51:43Z",
+  "released": "2026-12-23 21:56:58Z",
+  "reason": "446 vs 438: ours keeps a zero register in r14 for null/0 stores and cmp where the original uses immediates; all else matches. vary.py over types, helpers, Clear member, callee prototypes changed nothing. Notes in work/1403E0860/NOTES.md",
+  "compiles": 13,
+  "distance": 1038,
+  "last_problem": "sub_00000001403E0860: ours is 478 bytes, the original is 438",
+  "best": true
+ }
+]
