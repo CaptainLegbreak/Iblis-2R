@@ -4013,3 +4013,28 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
 - **An out-pointer declaration** (`T* f(T* pOut, …)` with a named local) in place of a return by value frees or keeps home slots (0x140904DC0).
 - **A virtual call's load form** can depend on the language version: try `// iblis: std:c++17`. `push_back` instantiated by itself:
   `template void std::vector<T>::push_back(T&&);` (0x1408C64F0).
+
+## Flags in home slots, held vectors and inlined out-parameters (2r-cx7a, 2026-12-22, fifth)
+
+- **A small by-value struct whose slot the image reuses for a saved register** (`mov [rsp+0x20], rbp` where ours pushes, in a function with a stack
+  cookie): give the struct a constructor. `struct BindFlags { bool bLocal; bool bReuse; BindFlags(bool, bool) ... };` turned five pushes into the
+  image's home-slot saves (0x14081BF00). A plain struct, an `unsigned short` or a copy in a local did not.
+- **SSE code equal but for the order of the instructions**: pass each loaded vector through a one-member struct before using it
+  (`Simd t; t.v = v; const Simd& r = t; return r.v;`). Holding the three loads made 0x1407AE880 equal. First load everything the image loads early
+  into locals, then transform. A zero loaded from memory instead of `xorps` is a constant global.
+- **`__m128` members give aligned stores to the frame but `movups` into a pool**; four floats with `alignas(16)` give `movaps` in both (0x14070A510, still open).
+- **A store the image has after a later load**: `__restrict` on the out-parameter lets the compiler move it (0x140B56DE0).
+- **FMOD's getters** (0x140D7FF60): `validate(handle, &object)`, then on an error zero every out-parameter and return it, else `return object->getX(...)`
+  with the member inlined. Written in one function, the result ends up in eax instead of ecx. In the validate helper read the generation first, as
+  `(unsigned short)nId` of a local copy of the handle, then the index, then the player.
+- **A search with a lambda over a hash map** (0x141376990): iterators by value, the predicate an object holding a *reference* to the captured value, also by
+  value, and `__forceinline` copy constructors and destructors on every level of the copied pair.
+- **`Find(unit, id)->field` where a missing entry reads address 0x28**: the first two exits of the image's lookup are separate `return 0;` statements (no
+  data; wrong state), and the list walk is an inline helper of its own, called for each list (0x140465CB0).
+- **`std::min(a, b)` order**: `mov eax,a; cmp b,a; cmovb eax,b` is `std::min(a, b)` with the member first (0x140B56DE0).
+- **A point-in-rectangle test that extracts y twice**: the rectangle is copied once (`const Rect b = a;`) before the inlined Contains (0x1406AC710).
+- **EnTT `each` for a component with no members** (0x140909190): 0x1405BC940's unit with the component argument gone, and the registry's own `emplace`.
+- **A constructor skipped when the allocation fails**: an inline placement `operator new(size_t, const Tag&) noexcept` around `GetAllocator()->Allocate`; a
+  named local for its result moves the vtable store (0x140C39440, one swap left).
+- Open, one line each: the guard byte's `add cl,4; sub cl,4` (0x140138250, 0x1401044D0); loops the image does not unroll and ours does (0x1410BFDF0); one SIB
+  byte after a copied string (0x14094F690).
