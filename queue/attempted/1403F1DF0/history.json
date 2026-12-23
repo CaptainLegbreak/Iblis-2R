@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_00000001403F1DF0: ours is 275 bytes, the original is 272",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:49:39Z",
+  "released": "2026-12-23 22:54:44Z",
+  "reason": "bytes equal but for xor r9d,r9d: 0x1403F1C10's fourth argument is dropped at its one call site; requested an entry for build/ltcg_dropped_args.json in MATCHING_LESSONS",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_00000001403F1DF0: ours is 275 bytes, the original is 272"
  }
 ]

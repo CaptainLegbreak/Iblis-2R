@@ -9,5 +9,15 @@
   "distance": 1018,
   "last_problem": "MISSMODE_SrvDo19_RadamentDeath: ours is 405 bytes, the original is 345",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:49:39Z",
+  "released": "2026-12-23 22:54:44Z",
+  "reason": "DIFF: a pure ceilf (math.h) lets ours merge the two At() branches into 255 bytes; the earlier best (327) stays the better start",
+  "compiles": 2,
+  "distance": 1018,
+  "last_problem": "MISSMODE_SrvDo19_RadamentDeath: ours is 255 bytes, the original is 345"
  }
 ]
