@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D30460",
+ "target": "sub_0000000140D30460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AssignText, UI_CastWidget, Show, ClearText"
+ ],
+ "functions_verified": [
+  "0x0000000140D30460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4ec3ae9516b492414f9a9097c5e13ad9634d10e57567e7f46bea896f21ffea9d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 01:52:34",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": []
+}
