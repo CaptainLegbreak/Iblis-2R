@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C00F20",
+ "target": "sub_0000000140C00F20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey_140C0FDC0, std::H$03::?$_Atomic_storage::load, GetTarget, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140C00F20",
+  "0x0000000140C0FDC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bc25f520bb95effc12bb68fe2938561e1ce53bd8d9f1b5e1deea3376f65ad2c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:17:01",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:00:56",
+   "released": "2026-12-13 08:10:03",
+   "reason": "LTCG custom convention: manager kept in r10 across the call to 0x140C0FDC0",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_0000000140C00F20+0xe: sub_0000000140C062C0 is marked 0x140c062c0 but the original uses 0x189909a7e"
+  },
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:17:11Z",
+   "released": "2026-12-21 05:19:30Z",
+   "reason": "IPRA fixed by defining 0x140C0FDC0 (hash lookup) static noinline in the unit; remaining: caller loads state into edx and reloads session for the call, helper's scheduling/loop shape; see NOTES",
+   "compiles": 3,
+   "distance": 1004,
+   "last_problem": "sub_0000000140C00F20: ours is 88 bytes, the original is 97",
+   "best": true
+  }
+ ]
+}
