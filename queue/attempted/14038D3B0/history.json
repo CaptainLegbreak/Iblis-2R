@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:34:57Z",
+  "released": "2026-12-23 19:44:33Z",
+  "reason": "two registers swapped",
+  "compiles": 7,
+  "distance": 1028,
+  "last_problem": "sub_000000014038D3B0: ours is 753 bytes, the original is 725",
+  "best": true
+ }
+]
