@@ -4224,6 +4224,24 @@
    "sites": 2,
    "manual": true,
    "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x140D05946, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140BC6FB0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body overwrites rdx with r8 at +0x13 before any read of it. Its one call, at 0x1409B60E0 in 0x1409B5FC0, sets rcx, r8 and r9 and leaves rdx alone; no jumps, address uses or pointers to it. Checked by the verifier."
+  },
+  "0x00000001411223D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads the incoming rcx: its first use of the register is a lea at +0x73. Both calls, at 0x1411201F6 in 0x1411201C0 and at 0x14112111D in 0x141120F90, load rdx only and leave rcx unset; no jumps, address uses or pointers to it. Checked by the verifier."
   }
  }
 }
