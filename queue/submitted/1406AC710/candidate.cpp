@@ -43,6 +43,7 @@ struct Widget {
 };
 
 Point* PositionPhysical_140D096B0(Widget*, Point*); // 0x140667CC0
+// iblis: differs the same widget, under the type the rest of this unit uses
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
 
 struct Rect4

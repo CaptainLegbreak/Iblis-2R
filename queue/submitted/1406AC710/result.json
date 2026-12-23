@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406AC710",
+ "target": "sub_00000001406AC710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x1709ae15::D2UIPointStrc::D2UIPointStrc, ?A0x1709ae15::D2UIRectStrc::D2UIRectStrc, ?A0x1709ae15::InlineRect_1401891A0, Rect4::Rect4, Rect4::Contains, IsInside"
+ ],
+ "functions_verified": [
+  "0x0000000140189160",
+  "0x00000001401891A0",
+  "0x0000000140667940",
+  "0x00000001406AC710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "31c613857f2eaba1603b99271a487764861a6ef70591137482e64953b591128b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:56:00",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 05:20:04",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
