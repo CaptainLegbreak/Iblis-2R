@@ -9,7 +9,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern unsigned long long g_0000000141E582E0;   // 0x0000000141E582E0
-extern void* g_0000000141E582D0;   // 0x0000000141E582D0
+extern char g_0000000141E582D0[];   // 0x0000000141E582D0
 // iblis: differs the other unit declares the buffer object as raw bytes; here its data pointer and capacity are read as fields
 
 // 0x00000001415CC990
@@ -17,6 +17,6 @@ void sub_00000001415CC990()
 {
     if (g_0000000141E582E0 & 0x8000000000000000ull)
         return;
-    void* pMemory = g_0000000141E582D0;
+    void* pMemory = (*(void**)g_0000000141E582D0);
     sub_0000000140BB4BD0()->Free(pMemory);
 }
