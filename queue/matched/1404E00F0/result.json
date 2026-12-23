@@ -1,0 +1,73 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404E00F0",
+ "target": "sub_00000001404E00F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, operator new, String_140035890::String_140035890, String_140035890::String_140035890, CompareText, Entry_1404E00F0::~Entry_1404E00F0, Entry_1404E00F0::Entry_1404E00F0, Map_1404E00F0::Node::Node, Map_1404E00F0::FindLink, Map_1404E00F0::Allocate, Map_1404E00F0::Map_1404E00F0, UEntry_1404E00F0::?$initializer_list::?$initializer_list, UEntry_1404E00F0::?$initializer_list::begin, UEntry_1404E00F0::?$initializer_list::end"
+ ],
+ "functions_verified": [
+  "0x00000001404E00F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x16b",
+   "callee": "0x00000001404E1FB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x28a",
+   "callee": "0x00000001404E1FB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x19",
+  "gave the guard read at +0x28 the registers of the original",
+  "padded the loop heads again for their new place"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f8fcf47402e34f23363ec4c800ad25316c3f0a31dc795de4cb8f8eff3bbb9603",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:12:47",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 01:25:02Z",
+   "released": "2026-12-23 02:39:56Z",
+   "reason": "two spots left: the original tests ppBuckets in memory and loads it again after the test (+0x15C, +0x177), ours keeps the first load; and it works out the lengths' difference with sub into eax (+0x1C3) where ours compares",
+   "compiles": 11,
+   "distance": 1001,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x22; padded the loop heads again for their new place): sub_00000001404E00F0: ours is 873 bytes, the original is 841",
+   "best": true
+  },
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-23 04:36:43Z",
+   "released": "2026-12-23 04:51:23Z",
+   "reason": "equal in lane 14's test with both reviewed passes run one after the other (dropped argument 0 of its rehash helper, then the static guard layout); waits on that match.py change and the table entry. Source and notes: d2r/lane14/static-maps/1404E00F0.cpp. Lane 14 submits it.",
+   "compiles": 17,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, operator new, String_140035890::String_140035890, String_140035890::String_140035890, CompareText, Entry_1404E00F0::~Entry_1404E00F0, Entry_1404E00F0::Entry_1404E00F0, Map_1404E00F0::Node::Node, Map_1404E00F0::Find",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:18:35"
+}
