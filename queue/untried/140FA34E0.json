@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "time": "2026-12-23 09:02:34Z",
+  "reason": "contrib/classreg/make.py stops in full.py plan() because one value passed to 0x140F072E0 is a call result; teach it that, then as 0x140F88E00. See docs/handoff/lane11.md"
+ }
+]

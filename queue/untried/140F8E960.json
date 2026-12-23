@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "time": "2026-12-23 09:02:34Z",
+  "reason": "contrib/classreg/make.py reads only the first quarter of it (405 of 1768 instructions in the draft); find where dec.py stops, then as 0x140F88E00. See docs/handoff/lane11.md"
+ }
+]
