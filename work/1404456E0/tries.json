@@ -1,0 +1,44 @@
+[
+ {
+  "time": "2026-12-23 13:27:35",
+  "scratch": false,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\1404456E0\\candidate.cpp(3): fatal error C1083: Cannot open include file: 'D2Assert.h': No such file or directory"
+ },
+ {
+  "time": "2026-12-23 13:31:21",
+  "scratch": false,
+  "status": "REJECTED",
+  "distance": null,
+  "first_problem": "D2UnitStrc is not defined in the object (inlined away? make it non-static)"
+ },
+ {
+  "time": "2026-12-23 13:35:21",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1038,
+  "first_problem": "SKILLS_SrvDo025_Enchant: ours is 704 bytes, the original is 666"
+ },
+ {
+  "time": "2026-12-23 13:40:45",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1038,
+  "first_problem": "SKILLS_SrvDo025_Enchant: ours is 704 bytes, the original is 666"
+ },
+ {
+  "time": "2026-12-23 13:42:25",
+  "scratch": false,
+  "status": "INCONSISTENT",
+  "distance": 0,
+  "first_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+ },
+ {
+  "time": "2026-12-23 13:44:33",
+  "scratch": false,
+  "status": "EQUAL",
+  "distance": 0,
+  "first_problem": "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, SKILLS_GetTargetUnit"
+ }
+]

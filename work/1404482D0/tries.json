@@ -1,0 +1,37 @@
+[
+ {
+  "time": "2026-12-23 13:34:52",
+  "scratch": false,
+  "status": "REJECTED",
+  "distance": null,
+  "first_problem": "D2GameStrc is not defined in the object (inlined away? make it non-static)"
+ },
+ {
+  "time": "2026-12-23 13:35:02",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1013,
+  "first_problem": "sub_00000001404482D0: ours is 456 bytes, the original is 469"
+ },
+ {
+  "time": "2026-12-23 13:42:00",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1020,
+  "first_problem": "sub_00000001404482D0: ours is 449 bytes, the original is 469"
+ },
+ {
+  "time": "2026-12-23 13:42:01",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1025,
+  "first_problem": "sub_00000001404482D0: ours is 444 bytes, the original is 469"
+ },
+ {
+  "time": "2026-12-23 13:42:02",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1013,
+  "first_problem": "sub_00000001404482D0: ours is 456 bytes, the original is 469"
+ }
+]

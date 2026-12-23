@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-23 13:27:34",
+  "scratch": false,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140445E10\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'D2Assert.h': No such file or directory"
+ },
+ {
+  "time": "2026-12-23 13:32:00",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1007,
+  "first_problem": "sub_0000000140445E10: ours is 457 bytes, the original is 450"
+ },
+ {
+  "time": "2026-12-23 13:34:21",
+  "scratch": false,
+  "status": "EQUAL",
+  "distance": 0,
+  "first_problem": "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, SUNIT_SetFlagEx, D2GAME_CreateMissile"
+ }
+]

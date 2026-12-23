@@ -13,3 +13,8 @@ adjacent porting works on functions of 200 bytes or less, and above that the sou
 # Round 23 vtable-neighbour scan
 
 work/scan/vtable_nbr.py/.json/.md: 43187 function-addressing data qwords; 1286 runs of 3+ with a matched slot; 406 middleware runs skipped; 880 kept; 546 kept runs with an open slot; 1837 unique open functions covered. Top run 0x14164C9F8 (D2Game, 171 slots, 76 open, 59 open next to matched). Job 2 140EBF670 stride retest: same DIFF at +0x17, target `mov edx, edx` vs ours `mov r9d, edx`; line-8 behavior logged in work/140EBF670/NOTES.md. Job 3 Family 10 anchor 1405BEB60: 8 attempts, all DIFF (size 454/555/542/552/555/542/555/555 vs 549), blocker logged in work/1405BEB60/NOTES.md, members not adapted.
+
+# Round 24 vtable-run targets
+
+Run 1 0x14164C9F8 (D2Game server skill-handler table): 140445E10 SKILLS_SrvDo028 EQUAL 450/450 submitted; 1404456E0 SKILLS_SrvDo025_Enchant EQUAL 666/666 submitted; 1404482D0 SKILLS_SrvDo035 DIFF 456/469.
+Run 3 0x141628858 (D2Client skill-handler table): 1401D2120 client skill handler DIFF 663/652; 1401CF8E0 client unit callback DIFF 601/606; 1401C3590 client missile-cast handler DIFF 595/590.

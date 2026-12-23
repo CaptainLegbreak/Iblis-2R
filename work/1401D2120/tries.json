@@ -1,0 +1,58 @@
+[
+ {
+  "time": "2026-12-23 13:27:34",
+  "scratch": false,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\1401D2120\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'D2Assert.h': No such file or directory"
+ },
+ {
+  "time": "2026-12-23 13:31:11",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1035,
+  "first_problem": "sub_00000001401D2120: ours is 687 bytes, the original is 652"
+ },
+ {
+  "time": "2026-12-23 13:35:33",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1011,
+  "first_problem": "sub_00000001401D2120: ours is 663 bytes, the original is 652"
+ },
+ {
+  "time": "2026-12-23 13:43:13",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1028,
+  "first_problem": "sub_00000001401D2120: ours is 680 bytes, the original is 652"
+ },
+ {
+  "time": "2026-12-23 13:48:23",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1011,
+  "first_problem": "sub_00000001401D2120: ours is 663 bytes, the original is 652"
+ },
+ {
+  "time": "2026-12-23 13:48:24",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1011,
+  "first_problem": "sub_00000001401D2120: ours is 663 bytes, the original is 652"
+ },
+ {
+  "time": "2026-12-23 13:48:25",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1011,
+  "first_problem": "sub_00000001401D2120: ours is 663 bytes, the original is 652"
+ },
+ {
+  "time": "2026-12-23 13:48:26",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1011,
+  "first_problem": "sub_00000001401D2120: ours is 663 bytes, the original is 652"
+ }
+]
