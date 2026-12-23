@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 12:50:59Z",
   "reason": "not attempted by 2r-fr7q (not a settings compare)"
+ },
+ {
+  "chat": "2r-n5kt",
+  "contributor": "claude",
+  "time": "2026-12-23 05:33:23Z",
+  "reason": "1248 of 1248 B: only the flag 'contents were swapped' sits in r12b, the original has r15b (three instructions). Every place for the flag, tOld and the load was tried; the rest is settled (p local in the path's else branch, Clear, entry given back by hand). Source: best.cpp"
  }
 ]
