@@ -151,8 +151,7 @@ __forceinline BlzHashNode* GetNode(BlzHashTable* pMap, const View_140111C30* pKe
 }
 
 // 0x0000000140111130
-Value_140111130* sub_0000000140111130(BlzHashTable* pUnused_p, const View_140111C30* pKey)
+Value_140111130* sub_0000000140111130(BlzHashTable* pUnused, const View_140111C30* pKey)
 {
-    BlzHashTable* pUnused = pUnused_p;
     return &GetNode(&g_00000001419E6788, pKey)->tPair.tValue;
 }
