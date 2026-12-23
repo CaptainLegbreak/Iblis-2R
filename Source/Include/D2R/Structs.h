@@ -9156,6 +9156,7 @@ struct Hash_140A5DE20;
 struct HashedString_0000000140542630;
 struct Hasher_140BB41A0;
 struct HdrInfo_140A1B450;
+struct Head_1401B0310;
 struct Head_1405A24B0;
 struct Head_1405A2530;
 struct Head_14084D5D0;
@@ -10103,6 +10104,7 @@ struct Inner_140087870;
 struct Inner_14010CB30;
 struct Inner_14016E920;
 struct Inner_1401B0130;
+struct Inner_1401B0310;
 struct Inner_1401B0520;
 struct Inner_1401C3510;
 struct Inner_1401FD290;
@@ -20134,6 +20136,7 @@ struct Record_140142370;
 struct Record_140178A30;
 struct Record_1401A5D10;
 struct Record_1401ABF00;
+struct Record_1401B0310;
 struct Record_1401B7560;
 struct Record_1401B75D0;
 struct Record_1401C1D70;
@@ -27687,6 +27690,7 @@ struct Wanted_14053AB50;
 struct WarSkillUse;
 struct WarlockNextHitContext;
 struct WarlockNextHitPayload;
+struct WarlockRestoreContext;
 struct Watch_140963B50;
 struct Watched_14053AB50;
 struct WatcherRef_140D5DD70;
@@ -63819,7 +63823,7 @@ struct D2DataTables
     char _unk0x1178[0xE0];
     void* link_1258;                                 // +0x1258  0x00000001402E3370
     char _unk0x1260[0x8];
-    unsigned long long nOverlayTxtRecordCount;       // +0x1268  0x0000000140479B70
+    unsigned long long nOverlayTxtRecordCount;       // +0x1268  0x0000000140455850
     char _unk0x1270[0x28];
     int nItemStatCostTxtRecordCount;                 // +0x1298  0x00000001403D7880
     char _unk0x129C[0x23C];
@@ -63959,6 +63963,7 @@ struct D2DataTablesStrc
         int nItemStatCostCount;                      // +0x1298  0x000000014046C640
         unsigned long long nItemStatCostTxtRecordCount; // +0x1298  0x00000001403A6130
         int nStatCount;                              // +0x1298  0x0000000140447D00
+        int nValueLimit;                             // +0x1298  0x00000001401CBE30
     };
     char _unk0x12A0[0x8];
     void* pLookup12A8;                               // +0x12A8  0x00000001402EE140
@@ -91864,6 +91869,11 @@ struct HdrInfo_140A1B450
     float aWhitePoint[2];                            // +0x28  0x0000000140A1B450
 };
 
+struct Head_1401B0310
+{
+    char _unk0x00[0x10];                           // size only, from 0x00000001401AFB80
+};
+
 struct Head_1405A24B0
 {
     char _unk0x00[0x20];                           // size only, from 0x000000014059EF20
@@ -96301,6 +96311,11 @@ struct Inner_14016E920
 struct Inner_1401B0130
 {
     char _unk0x00[0x70];                           // size only, from 0x00000001401B0130
+};
+
+struct Inner_1401B0310
+{
+    char _unk0x00[0x48];                           // size only, from 0x00000001401AFB80
 };
 
 struct Inner_1401B0520
@@ -169397,6 +169412,22 @@ struct Record_1401ABF00
     int nAlternateId;                                // +0xBB  0x000000014010DA40
 };
 
+struct Record_1401B0310
+{
+    Head_1401B0310 tHead;                            // +0x00  0x00000001401AFB80
+    int n10;                                         // +0x10  0x00000001401AFB80
+    char _unk0x14[0x4];
+    long long n18;                                   // +0x18  0x00000001401AFB80
+    int n20;                                         // +0x20  0x00000001401AFB80
+    char _unk0x24[0x4];
+    Inner_1401B0310 tFirst;                          // +0x28  0x00000001401AFB80
+    Inner_1401B0310 tSecond;                         // +0x70  0x00000001401AFB80
+    Inner_1401B0310 tThird;                          // +0xB8  0x00000001401AFB80
+    float f100;                                      // +0x100  0x00000001401AFB80
+    float f104;                                      // +0x104  0x00000001401AFB80
+    char b108;                                       // +0x108  0x00000001401AFB80
+};
+
 struct Record_1401B7560
 {
     union
@@ -169456,8 +169487,10 @@ struct Record_1401B75D0
     // overlapping member at 0x4: short nFirstTo; (from 0x00000001401CDD80)
     // overlapping member at 0x6: short nSecondFrom; (from 0x00000001401CDD80)
     // overlapping member at 0x8: short nSecondTo; (from 0x00000001401CDD80)
-    // overlapping member at 0x10: unsigned char nFlags; (from 0x0000000140D0E260)
+    // overlapping member at 0xE: short nFirstId; (from 0x00000001401CBE30)
+    // overlapping member at 0x10: unsigned char nFlags; (from 0x00000001401CBE30)
     // overlapping member at 0x12: unsigned char nStateFlags; (from 0x00000001401FA950)
+    // overlapping member at 0x18: short nValue; (from 0x00000001401CBE30)
     // overlapping member at 0x1E: unsigned short nGroup; (from 0x00000001403B04B0)
     // overlapping member at 0x36: short callback; (from 0x00000001403B4B00)
     // overlapping member at 0x3C: unsigned char bPerSource; (from 0x0000000140393770)
@@ -211657,6 +211690,15 @@ struct WarlockNextHitPayload
     Damage_1403991D0 tDamage;                        // +0x00  0x0000000140455110
     char _unk0x180[0x4];
     int nNextDelay;                                  // +0x184  0x0000000140455110
+};
+
+struct WarlockRestoreContext
+{
+    char _unk0x00[0x8];
+    const D2SkillsTxt* pSkillsTxt;                   // +0x08  0x0000000140455850
+    int nHealPercent;                                // +0x10  0x0000000140455850
+    int nOverlayId;                                  // +0x14  0x0000000140455850
+    StateListParams tStateList;                      // +0x18  0x0000000140455850
 };
 
 struct Weak_140963B50

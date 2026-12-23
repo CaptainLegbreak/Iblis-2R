@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001409483E0",
  "target": "Batch_1409483E0::Setup",
  "problems": [
@@ -53,5 +53,7 @@
    "last_problem": "Batch_1409483E0::Setup: ours is 540 bytes, the original is 529",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:33:25"
 }

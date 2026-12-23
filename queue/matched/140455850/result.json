@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140455850",
  "target": "sub_0000000140455850_HealAndApplyState",
  "problems": [
@@ -70,5 +70,7 @@
    "last_problem": "sub_0000000140455850_HealAndApplyState: ours is 836 bytes, the original is 806",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:33:25"
 }

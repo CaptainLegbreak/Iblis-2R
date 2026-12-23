@@ -61218,7 +61218,7 @@
 4712,
 8,
 "unsigned long long nOverlayTxtRecordCount;",
-"0x0000000140479B70"
+"0x0000000140455850"
 ],
 "nStatesTxtRecordCount": [
 720,
@@ -61541,6 +61541,12 @@
 4,
 "int nStatesTxtRecordCount;",
 "0x00000001403C5F10"
+],
+"nValueLimit": [
+4760,
+4,
+"int nValueLimit;",
+"0x00000001401CBE30"
 ],
 "p1530": [
 5424,
@@ -285235,6 +285241,68 @@
 "0x000000014010DA40"
 ]
 },
+"Record_1401B0310": {
+"b108": [
+264,
+1,
+"char b108;",
+"0x00000001401AFB80"
+],
+"f100": [
+256,
+4,
+"float f100;",
+"0x00000001401AFB80"
+],
+"f104": [
+260,
+4,
+"float f104;",
+"0x00000001401AFB80"
+],
+"n10": [
+16,
+4,
+"int n10;",
+"0x00000001401AFB80"
+],
+"n18": [
+24,
+8,
+"long long n18;",
+"0x00000001401AFB80"
+],
+"n20": [
+32,
+4,
+"int n20;",
+"0x00000001401AFB80"
+],
+"tFirst": [
+40,
+72,
+"Inner_1401B0310 tFirst;",
+"0x00000001401AFB80"
+],
+"tHead": [
+0,
+16,
+"Head_1401B0310 tHead;",
+"0x00000001401AFB80"
+],
+"tSecond": [
+112,
+72,
+"Inner_1401B0310 tSecond;",
+"0x00000001401AFB80"
+],
+"tThird": [
+184,
+72,
+"Inner_1401B0310 tThird;",
+"0x00000001401AFB80"
+]
+},
 "Record_1401B7560": {
 "aCalc": [
 400,
@@ -285550,6 +285618,12 @@
 "short nFirstFrom;",
 "0x00000001401CDD80"
 ],
+"nFirstId": [
+14,
+2,
+"short nFirstId;",
+"0x00000001401CBE30"
+],
 "nFirstTo": [
 4,
 2,
@@ -285560,7 +285634,7 @@
 16,
 1,
 "unsigned char nFlags;",
-"0x0000000140D0E260"
+"0x00000001401CBE30"
 ],
 "nGroup": [
 30,
@@ -285585,6 +285659,12 @@
 1,
 "unsigned char nStateFlags;",
 "0x00000001401FA950"
+],
+"nValue": [
+24,
+2,
+"short nValue;",
+"0x00000001401CBE30"
 ]
 },
 "Record_1401C1D70": {
@@ -386439,6 +386519,32 @@
 384,
 "Damage_1403991D0 tDamage;",
 "0x0000000140455110"
+]
+},
+"WarlockRestoreContext": {
+"nHealPercent": [
+16,
+4,
+"int nHealPercent;",
+"0x0000000140455850"
+],
+"nOverlayId": [
+20,
+4,
+"int nOverlayId;",
+"0x0000000140455850"
+],
+"pSkillsTxt": [
+8,
+8,
+"const D2SkillsTxt* pSkillsTxt;",
+"0x0000000140455850"
+],
+"tStateList": [
+24,
+40,
+"StateListParams tStateList;",
+"0x0000000140455850"
 ]
 },
 "Watch_140963B50": {

@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001413D4960",
  "target": "Message_1413D4960::ByteSize",
  "problems": [
@@ -24,5 +24,7 @@
  "contributor": "claude",
  "chat": "2r-l22d",
  "attempts": 2,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:33:25"
 }

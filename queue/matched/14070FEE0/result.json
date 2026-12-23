@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014070FEE0",
  "target": "emplace_back",
  "problems": [
@@ -60,5 +60,7 @@
    "last_problem": "emplace_back: ours is 416 bytes, the original is 408",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:33:25"
 }
