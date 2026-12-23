@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "data ??_7Session_140C39440@@6B@+0x0: Session_140C39440::Destroy is marked 0x1410eb0c0 but the original uses 0x0. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look th",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:22:13Z",
+  "released": "2026-12-23 05:23:06Z",
+  "reason": "Second look, no closer: the held-value forms around the second new, its allocator and the owner leave the one swap (load of g_pAllocator against the derived vtable store).",
+  "compiles": 7,
+  "distance": 1003,
+  "last_problem": "data ??_7Session_140C39440@@6B@+0x0: Session_140C39440::Destroy is marked 0x1410eb0c0 but the original uses 0x0. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look th"
  }
 ]
