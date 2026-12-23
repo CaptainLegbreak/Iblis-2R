@@ -41,14 +41,14 @@ struct D2QuestDataStrc
     char unk0x12[0x14 - 0x12];
     uint8_t nInitNo;                        // 0x14
     char unk0x15[0x1E8 - 0x15];
-    D2QuestGUIDStrc tPlayerGUIDs;           // 0x1E8
+    D2QuestGUIDStrc players;           // 0x1E8
     char unk0x26C[0x2F0 - 0x26C];
     int nQuest;                             // 0x2F0
 };
 
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-void sub_0000000140365F90(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, uint16_t nNpcId, int nStartIndex);   // 0x0000000140365F90
+void QUESTS_InitScrollTextChain(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, uint16_t nNpcId, int nStartIndex);   // 0x0000000140365F90
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -57,18 +57,23 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
     return (pQuestFlags->pBuffer[nBit >> 3] & gnMasks[nBit & 7]) != 0;
 }
 
-inline int UNITS_GetClassId(D2UnitStrc* pUnit)
-{
-    return !pUnit ? -1 : pUnit->dwClassId;
-}
+inline unsigned int UNITS_GetClassId(D2UnitStrc* p) { unsigned int n = -1; if (p) n = p->dwClassId; return n; }
 
+inline unsigned int UNITS_GetUnitId(D2UnitStrc* p) { unsigned int nId = -1; if (p) nId = p->dwUnitId; return nId; }
 inline int QUESTS_CheckPlayerGUID(D2QuestGUIDStrc* pGUIDs, int nGUID)
 {
-    const int* pGUID = pGUIDs->dwPlayerGUIDs;
-    for (int i = 0; i < pGUIDs->nGUIDCount; ++i, ++pGUID)
+    const long long nCount = pGUIDs->nGUIDCount;
+    if (nCount)
     {
-        if (*pGUID == nGUID)
-            return 1;
+        long long i = 0;
+        const int* pGUID = pGUIDs->dwPlayerGUIDs;
+        do
+        {
+            if (*pGUID == nGUID)
+                return 1;
+            ++i;
+            ++pGUID;
+        } while (i < nCount);
     }
     return 0;
 }
@@ -94,7 +99,7 @@ void sub_000000014040C5A0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     {
         if (QUESTRECORD_GetQuestState(pQuestFlags, 11, 14))
             return;
-        if (QUESTS_CheckPlayerGUID(&pQuestData->tPlayerGUIDs, !pQuestArg->pPlayer ? -1 : pQuestArg->pPlayer->dwUnitId))
+        if (QUESTS_CheckPlayerGUID(&pQuestData->players, UNITS_GetUnitId(pQuestArg->pPlayer)))
         {
             nIndex = 4;
         }
@@ -111,5 +116,5 @@ void sub_000000014040C5A0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
                 return;
         }
     }
-    sub_0000000140365F90(pQuestData, pQuestArg->pTextControl, nNpcId, nIndex);
+    QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, nIndex);
 }
