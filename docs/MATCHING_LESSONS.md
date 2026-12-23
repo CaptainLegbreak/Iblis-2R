@@ -4499,3 +4499,23 @@ Still open and closer as the other standard, not worked yet (distance now, with 
   `String_140035890` that copy through inline helpers which test the length themselves (`Copy(to, from, n) { if (n) memcpy(..); }`), with the
   buffer read once into a local after `reserve`, both match plainly. Before a trick, try the function as a member with its small helpers inline.
 - 0x14005CDA0 is that class's constructor from text and length. LTCG dropped the `this` it returns, so its unit is a void function.
+
+### Vector streams and small SSE loops (lane 25, 2026-12-23)
+Found on PopcornFX's constant-with-stream functions (0x140EAF200 to 0x140EB0DF0) and the strided one-operand functions. The library wraps
+`__m128` in a class, and how that class is passed decides registers and order.
+- **Loads in xmm2, xmm1, xmm0 (counting down), then op and store in turn:** a wrapper struct around `__m128`, the vectors in a local array `Float4 x[3]`,
+  loaded one by one, changed in place through a function that takes the wrapper **by value**, then stored one by one (0x140EB0600, 0x140EAF690).
+- **Scalars that take turns between xmm2 and xmm3:** the same with `Float4 s[n]; s[i] = Op1(Load1(p, i), Load1(q, i)); Store1(...)`.
+- **A load that is not folded into the operation** (`movups xmm0,[rcx]; movaps xmm1,xmm2; subps xmm1,xmm0`): advance the source pointer right after the load
+  (`x = Load(pSrc); pSrc += 4; Store(pDst, Op(c, x));`) (0x140EAF3F0).
+- **An add, mul or xor whose operands won't swap back** (the original keeps the first operand's register): give the wrapper a user-written copy constructor and pass by value
+  (0x140EAF200), or change the value in place through a pointer to a one-element array, `Op(&x[0])` (0x140ED1620, the absolute value `(x ^ s) - s`).
+- **Sum of a stream and a constant** is written stream first, `Op(x, c)`; the compiler swaps it by itself.
+- **The last of several stores comes too early:** store through `*pDst++` for each instead of `pDst[0..3]` (0x140EB0EF0).
+- **An integer mask on a float** (`mov eax,[r8]; and eax,0xBF800000; or eax,0x3F800000`): `(x & 0x80000000) | 0x3F800000` through `_mm_cvtsi128_si32` and
+  `_mm_cvtsi32_si128`; a cast of the pointer gives other registers (0x140ED0990).
+- **A fill loop that must not become `rep stosd` or `rep stosq`:** store with `_mm_store_ss(_mm_cvtsi32_si128(v))` or `_mm_storel_epi64(_mm_cvtsi64_si128(v))`, and
+  keep the end twice (`pLast = p + n; pEnd = pLast;`) (0x1408055E0, 0x140805A40).
+- **Counts set to zero before the vtable is stored:** a base class without virtual functions that holds them, first base of the class with the vtable (0x141055650).
+- **Four matrix rows copied in xmm0, xmm2, xmm0, xmm1:** four separate stores of a by-value wrapper, not a struct copy (0x141055650, 0x1410669D0).
+- **Two vtable stores around the captures of a callable:** interface first, captures as the second base class; name every slot with its address (0x1405D7F40, 0x14090E730).
