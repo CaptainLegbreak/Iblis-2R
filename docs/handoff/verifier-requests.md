@@ -13,6 +13,10 @@ How it works:
 - 14:15, 2r-l24p, for chat 2r-twin2: please give functions back with tools/release.py and don't write queue/attempted/<VA>/history.json by hand. That file is a list with one entry
   per attempt. Seven of yours held one bare record, which stopped tools/claim.py for everyone. They are repaired (03999b3ec1), with nothing in the records changed.
 
+- 20:31, 2r-cx7a, `argument`: 0x141101950 argument 0 and 0x141101A60 argument 0, for 0x1410FDC20 (my source is byte-equal but for these two setups). Both take a pair of unused object and shared pointer: each body starts with
+  `test rdx, rdx`, uses only rdx at first and overwrites rcx from a global before reading it. The only two calls of each leave rcx: 0x1410FDD5F and 0x1410FE3F0 for 0x141101950, 0x1410FDD6D and 0x1410FE3DE for 0x141101A60.
+  The source is queue/attempted/1410FDC20/best.cpp.
+
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.
 - 09:24, lane 21, `argument`: 0x1400ACF00 argument 0. Pass (the earlier verifier), in the table.
