@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014045A390",
+ "target": "sub_000000014045A390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsDead, IsInTown"
+ ],
+ "functions_verified": [
+  "0x000000014045A390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0ff89d4152b218ad6c5898fd7fa6f1b8067bc820986100d62e47496af50c9aea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:00:57",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:38:03",
+   "released": "2026-12-17 09:42:08",
+   "reason": "244/native243: Dead helper materializesMOV+AND versus10B nativeTESTmemory; directswitch265 duplicatecoldreturns.284120 sharedbool argument setup differs, town switch exact.",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_000000014045A390: ours is 265 bytes, the original is 243",
+   "best": true
+  }
+ ]
+}
