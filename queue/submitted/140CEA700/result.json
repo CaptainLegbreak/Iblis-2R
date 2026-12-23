@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CEA700",
+ "target": "sub_0000000140CEA700",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_14066E050::Point_14066E050::Point_14066E050, Known_14066E050::Point_14066E050::operator=, Known_14066E050::Point_14066E050::operator+, Known_14066E050::SetTextPosition, Known_14066E0F0::Point_14066E050::Point_14066E050, Known_14066E0F0::Point_14066E050::operator=, Known_14066E0F0::Point_14066E050::operator+, Known_14066E0F0::CopyOf, Known_14066E0F0::SetFrame, UI_CastWidget, SetDisabled, UI_IsGamepad, ToInt, Compare"
+ ],
+ "functions_verified": [
+  "0x000000014066E050",
+  "0x000000014066E0F0",
+  "0x0000000140CEA700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bbe2434f81b6d63b86c74c27415cf3a40ab1e5fdd701d52ec20dd448d4f10d33",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 21:28:46",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 3,
+ "history": []
+}
