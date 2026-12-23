@@ -1,0 +1,1 @@
+140A2D7F0 vs matched 140A2D980: matched CopyTexture+Track copy = 446 vs 396 bytes. Exact diff: target makes one indirect CopyTextureRegion call and no two Track calls (0x140A1EA30); matched copy includes both Track calls (50 bytes more). Released.

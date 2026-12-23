@@ -1,0 +1,18 @@
+[
+ {
+  "va": "0x00000001412ED2A0",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "1412ED2A0 vs 1413BF2C0: matched Message::Clear copy 146 B vs target 144 B; target is a switch on a byte with jump table. Not EQUAL.",
+  "released": "2026-12-23T15:03:44Z",
+  "attempts": 1,
+  "tries": [
+   {
+    "time": "2026-12-23 07:03:44",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "Message_1412ED2A0::Clear: ours ends after 146 bytes, but the original continues (next byte 54)"
+   }
+  ]
+ }
+]

@@ -1,0 +1,18 @@
+# Open VAs already tried and released from the matched-neighbour list.
+# matched_neighbours_scan.py skips these open targets.
+1404AD9E0
+1404A71A0
+1404A8270
+140ED7D40
+1408B8B60
+14102ED20
+14030D520
+1409C8960
+14049FF10
+1412E7560
+1412ED2A0
+140D37ED0
+140F7BCE0
+140A38FD0
+140A2D7F0
+14150D530

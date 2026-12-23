@@ -1,0 +1,18 @@
+[
+ {
+  "va": "0x0000000140F7BCE0",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "140F7BCE0 vs 140F7E980: matched constructor copy 313 B vs target 361 B. Not EQUAL.",
+  "released": "2026-12-23T15:03:44Z",
+  "attempts": 1,
+  "tries": [
+   {
+    "time": "2026-12-23 07:03:44",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "Object_140F7E980::Object_140F7E980: ours is 313 bytes, the original is 361"
+   }
+  ]
+ }
+]

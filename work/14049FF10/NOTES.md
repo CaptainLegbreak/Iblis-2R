@@ -1,0 +1,1 @@
+14049FF10 vs matched 1404ACE10: both attempts DIFF. Attempt 1 = 394 vs 379 bytes (387 vs 379 after LTCG, 97 vs 96 ins); attempt 2 with declaration reorder = 395 vs 379 (388 after LTCG). Exact diff: target keeps pUnit in rdx and uses r10 for the Attack mode-change call; ours copies pUnit to r10 and uses r10 for both, adding 8 bytes after LTCG. Released.

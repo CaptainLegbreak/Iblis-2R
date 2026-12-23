@@ -71,7 +71,7 @@ def released_set():
     """Every VA mentioned in the work/scan markdown lists or skip files."""
     skip = set()
     paths = []
-    for pat in ('work/scan/*.md', 'tools/skip_list.txt'):
+    for pat in ('work/scan/*.md', 'work/scan/matched_neighbours_skip.txt', 'tools/skip_list.txt'):
         paths += glob.glob(os.path.join(ROOT, pat))
     for p in paths:
         if os.path.basename(p) == 'matched_neighbours.md':

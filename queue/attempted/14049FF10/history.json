@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x000000014049FF10",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "14049FF10 vs 1404ACE10: attempt1 394 B vs 379 B (387 B after LTCG, 97 vs 96 ins); attempt2 395 vs 379 (388 after LTCG). Not EQUAL.",
+  "released": "2026-12-23T15:03:44Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:03:44",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_000000014049FF10: ours is 395 bytes, the original is 379"
+   },
+   {
+    "time": "2026-12-23 07:03:44",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_000000014049FF10: ours is 395 bytes, the original is 379"
+   }
+  ]
+ }
+]

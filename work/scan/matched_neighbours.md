@@ -2,300 +2,289 @@
 
 Generated: 2026-12-23T14:12:33Z  
 Origin/main: `8ccd0ce38f51cb63242c5d912001cc1c0801c251`  
-Method: open target functions (state not middleware/protected/missing, not in origin queue matched/attempted/submitted/claimed/untried/equivalent, not on any work/scan released list) paired with origin queue/matched functions of size within 60 bytes, callee-set Jaccard >= 0.50 and constant-set Jaccard >= 0.50, with at least one shared callee or two shared constants; rank: same non-empty callee set, smallest size gap, same string set, same relocation set, then Jaccard
+Method: open target functions (state not middleware/protected/missing, not in origin queue matched/attempted/submitted/claimed/untried/equivalent, not on any work/scan released list) paired with origin queue/matched functions of size within 60 bytes, callee-set Jaccard >= 0.50 and constant-set Jaccard >= 0.50, with at least one shared callee or two shared constants; rank: same non-empty callee set, smallest size gap, same string set, same relocation set, then Jaccard; skip file work/scan/matched_neighbours_skip.txt removes released VAs
 
 - open target candidates: 6945 (6945 analyzed)
 - matched candidates: 35912 (35859 analyzed)
-- pairs found: **520** (188 unique open targets, 362 unique matched neighbours)
-- pairs with identical callee set: 9
-- pairs with identical string set: 478
-- pairs with identical relocation set: 190
+- pairs found: **430** (172 unique open targets, 294 unique matched neighbours)
+- pairs with identical callee set: 1
+- pairs with identical string set: 388
+- pairs with identical relocation set: 160
 
 Rank: identical callee set first, then smallest size gap, then identical string set, then identical relocation set.
 
 | Rank | Open VA | Open B | Matched VA | Matched B | Gap | Same callees | Callee J | Const J | Same strings | Same relocs | Open state |
 |---:|---|---:|---|---:|---:|---|---:|---:|---|---|---|
-| 1 | 0x00000001404AD9E0 | 338 | 0x00000001404ACE10 | 327 | 11 | yes | 1.00 | 0.70 | yes | yes | unattributed |
-| 2 | 0x00000001404A8270 | 346 | 0x00000001404ACE10 | 327 | 19 | yes | 1.00 | 0.70 | yes | yes | unattributed |
-| 3 | 0x0000000140ED7D40 | 560 | 0x000000014041FAB0 | 540 | 20 | yes | 1.00 | 0.50 | yes | yes | unattributed |
-| 4 | 0x00000001404A71A0 | 359 | 0x00000001404ACE10 | 327 | 32 | yes | 1.00 | 0.70 | yes | yes | unattributed |
-| 5 | 0x00000001408B8B60 | 557 | 0x00000001405B6BE0 | 589 | 32 | yes | 1.00 | 0.80 | yes | no | unattributed |
-| 6 | 0x00000001407DB6E0 | 482 | 0x00000001407DB8D0 | 447 | 35 | yes | 1.00 | 1.00 | yes | yes | unattributed |
-| 7 | 0x000000014102ED20 | 1161 | 0x000000014102C560 | 1116 | 45 | yes | 1.00 | 0.88 | yes | no | unattributed |
-| 8 | 0x000000014030D520 | 354 | 0x00000001413A6970 | 307 | 47 | yes | 1.00 | 0.50 | yes | no | unattributed |
-| 9 | 0x00000001409C8960 | 757 | 0x000000014041F1B0 | 707 | 50 | yes | 1.00 | 0.67 | yes | no | unattributed |
-| 10 | 0x00000001409D7D10 | 168 | 0x00000001409D9380 | 168 | 0 | no | 1.00 | 0.60 | yes | yes | unattributed |
-| 11 | 0x0000000141024780 | 73 | 0x0000000140E80510 | 73 | 0 | no | 1.00 | 0.50 | yes | yes | unattributed |
-| 12 | 0x000000014102ED20 | 1161 | 0x0000000141030C30 | 1161 | 0 | no | 0.67 | 0.83 | yes | yes | unattributed |
-| 13 | 0x0000000140923670 | 524 | 0x0000000140BBFFA0 | 524 | 0 | no | 0.58 | 0.62 | yes | yes | unattributed |
-| 14 | 0x00000001402C07C0 | 132 | 0x0000000140B71C80 | 132 | 0 | no | 1.00 | 1.00 | yes | no | unattributed |
-| 15 | 0x0000000140A2D7F0 | 396 | 0x0000000140A39140 | 396 | 0 | no | 0.50 | 0.67 | yes | no | unattributed |
-| 16 | 0x0000000141024780 | 73 | 0x0000000141017250 | 72 | 1 | no | 1.00 | 1.00 | yes | yes | unattributed |
-| 17 | 0x000000014108C440 | 512 | 0x0000000140B74950 | 511 | 1 | no | 1.00 | 1.00 | yes | yes | unattributed |
-| 18 | 0x0000000140490130 | 514 | 0x0000000140495020 | 513 | 1 | no | 0.75 | 0.69 | yes | yes | unattributed |
-| 19 | 0x0000000140494BE0 | 625 | 0x00000001404AC070 | 624 | 1 | no | 0.64 | 0.50 | yes | yes | unattributed |
-| 20 | 0x0000000140E1D0D0 | 467 | 0x0000000140F6B8C0 | 468 | 1 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 21 | 0x0000000140D37ED0 | 351 | 0x000000014134EF10 | 350 | 1 | no | 0.50 | 0.67 | yes | no | unattributed |
-| 22 | 0x0000000140ED16D0 | 124 | 0x0000000140ED19B0 | 126 | 2 | no | 1.00 | 0.67 | yes | yes | unattributed |
-| 23 | 0x0000000140494BE0 | 625 | 0x000000014049FC90 | 627 | 2 | no | 0.70 | 0.58 | yes | yes | unattributed |
-| 24 | 0x00000001408382E0 | 495 | 0x00000001401B3D10 | 493 | 2 | no | 0.67 | 0.71 | yes | yes | unattributed |
-| 25 | 0x00000001402820E0 | 461 | 0x00000001403C0750 | 459 | 2 | no | 0.50 | 0.60 | yes | yes | unattributed |
-| 26 | 0x000000014090AD20 | 520 | 0x000000014063D5F0 | 522 | 2 | no | 0.50 | 0.50 | yes | yes | unattributed |
-| 27 | 0x00000001412ED2A0 | 144 | 0x00000001413BF2C0 | 146 | 2 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 28 | 0x00000001412C70A0 | 442 | 0x0000000141516840 | 440 | 2 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 29 | 0x0000000140C4B390 | 410 | 0x0000000140C46120 | 412 | 2 | no | 0.60 | 0.60 | no | no | unattributed |
-| 30 | 0x0000000140805A40 | 157 | 0x0000000140805540 | 160 | 3 | no | 1.00 | 0.57 | yes | yes | unattributed |
-| 31 | 0x0000000140496970 | 630 | 0x000000014049FC90 | 627 | 3 | no | 0.64 | 0.53 | yes | yes | unattributed |
-| 32 | 0x0000000140ED5BD0 | 247 | 0x0000000140ED13B0 | 244 | 3 | no | 1.00 | 0.60 | yes | no | unattributed |
-| 33 | 0x000000014030D520 | 354 | 0x0000000140C25B60 | 357 | 3 | no | 0.60 | 0.50 | yes | no | unattributed |
-| 34 | 0x0000000140359070 | 419 | 0x0000000140358E50 | 415 | 4 | no | 0.75 | 0.50 | yes | yes | unattributed |
-| 35 | 0x0000000140D17190 | 528 | 0x00000001402EC290 | 532 | 4 | no | 0.75 | 0.50 | yes | yes | unattributed |
-| 36 | 0x00000001404931F0 | 509 | 0x0000000140495020 | 513 | 4 | no | 0.67 | 0.61 | yes | yes | unattributed |
-| 37 | 0x0000000141024780 | 73 | 0x0000000140EAB670 | 69 | 4 | no | 1.00 | 1.00 | yes | no | unattributed |
-| 38 | 0x0000000141024780 | 73 | 0x00000001400A7FE0 | 77 | 4 | no | 1.00 | 0.67 | yes | no | unattributed |
-| 39 | 0x0000000140E1B420 | 450 | 0x000000014108CAC0 | 454 | 4 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 40 | 0x00000001413102F0 | 779 | 0x0000000141312E60 | 783 | 4 | no | 0.86 | 0.57 | yes | no | unattributed |
-| 41 | 0x0000000140708330 | 333 | 0x00000001413715E0 | 329 | 4 | no | 0.67 | 0.50 | yes | no | unattributed |
-| 42 | 0x00000001409C41B0 | 520 | 0x0000000140BBFFA0 | 524 | 4 | no | 0.54 | 0.57 | yes | no | unattributed |
-| 43 | 0x0000000140D37ED0 | 351 | 0x00000001413D2990 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 44 | 0x0000000140D37ED0 | 351 | 0x00000001413DEB60 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 45 | 0x0000000140D37ED0 | 351 | 0x00000001413E7A50 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 46 | 0x0000000140D37ED0 | 351 | 0x00000001413F52F0 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 47 | 0x0000000140D37ED0 | 351 | 0x00000001413FABE0 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 48 | 0x0000000140D37ED0 | 351 | 0x00000001414073F0 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 49 | 0x0000000140D37ED0 | 351 | 0x0000000141410BA0 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 50 | 0x0000000140D37ED0 | 351 | 0x00000001414116B0 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 51 | 0x0000000140D37ED0 | 351 | 0x0000000141416AA0 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 52 | 0x0000000140D37ED0 | 351 | 0x0000000141421850 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 53 | 0x0000000140D37ED0 | 351 | 0x0000000141426E80 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 54 | 0x0000000140D37ED0 | 351 | 0x00000001415198E0 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 55 | 0x0000000140D37ED0 | 351 | 0x000000014151BE30 | 347 | 4 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 56 | 0x0000000140C745E0 | 407 | 0x00000001414F37B0 | 411 | 4 | no | 0.50 | 0.50 | no | no | unattributed |
-| 57 | 0x000000014108C440 | 512 | 0x00000001401E3C80 | 517 | 5 | no | 1.00 | 1.00 | yes | yes | unattributed |
-| 58 | 0x0000000140496970 | 630 | 0x00000001404A0090 | 635 | 5 | no | 0.70 | 0.53 | yes | yes | unattributed |
-| 59 | 0x0000000140ED5AF0 | 217 | 0x0000000140ED2090 | 212 | 5 | no | 1.00 | 1.00 | yes | no | unattributed |
-| 60 | 0x0000000140ED5AF0 | 217 | 0x0000000140ED2620 | 212 | 5 | no | 1.00 | 1.00 | yes | no | unattributed |
-| 61 | 0x0000000140499280 | 756 | 0x0000000140498F90 | 751 | 5 | no | 0.58 | 0.63 | yes | no | unattributed |
-| 62 | 0x0000000140ED5CD0 | 250 | 0x0000000140ED13B0 | 244 | 6 | no | 1.00 | 0.60 | yes | yes | unattributed |
-| 63 | 0x0000000140D17190 | 528 | 0x0000000140105440 | 534 | 6 | no | 0.75 | 0.50 | yes | yes | unattributed |
-| 64 | 0x00000001401FDC50 | 705 | 0x0000000140451BA0 | 711 | 6 | no | 0.64 | 0.67 | yes | yes | unattributed |
-| 65 | 0x0000000140D5ED50 | 526 | 0x00000001402EC290 | 532 | 6 | no | 0.60 | 0.57 | yes | yes | unattributed |
-| 66 | 0x0000000140ECB030 | 328 | 0x0000000140ED0710 | 322 | 6 | no | 1.00 | 1.00 | yes | no | unattributed |
-| 67 | 0x00000001402C07C0 | 132 | 0x000000014021EEC0 | 138 | 6 | no | 1.00 | 0.67 | yes | no | unattributed |
-| 68 | 0x0000000140D37ED0 | 351 | 0x000000014133DD90 | 345 | 6 | no | 0.57 | 1.00 | yes | no | unattributed |
-| 69 | 0x0000000140EBB4C0 | 460 | 0x000000014108CAC0 | 454 | 6 | no | 1.00 | 0.67 | no | no | unattributed |
-| 70 | 0x0000000140C4B390 | 410 | 0x0000000140C462C0 | 404 | 6 | no | 0.60 | 0.60 | no | no | unattributed |
-| 71 | 0x0000000140D17190 | 528 | 0x0000000140D1BA40 | 535 | 7 | no | 0.75 | 0.57 | yes | yes | unattributed |
-| 72 | 0x0000000140B19890 | 517 | 0x0000000140BBFFA0 | 524 | 7 | no | 0.58 | 0.67 | yes | yes | unattributed |
-| 73 | 0x000000014030D520 | 354 | 0x0000000140C25E20 | 361 | 7 | no | 0.60 | 0.50 | yes | no | unattributed |
-| 74 | 0x000000014030D520 | 354 | 0x0000000140C26120 | 361 | 7 | no | 0.60 | 0.50 | yes | no | unattributed |
-| 75 | 0x00000001412C70A0 | 442 | 0x0000000141254B10 | 435 | 7 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 76 | 0x0000000140C4B200 | 397 | 0x0000000140C462C0 | 404 | 7 | no | 0.60 | 0.78 | no | no | unattributed |
-| 77 | 0x000000014090A200 | 604 | 0x00000001406FE770 | 596 | 8 | no | 0.67 | 0.50 | yes | yes | unattributed |
-| 78 | 0x000000014027D470 | 389 | 0x00000001403DF4D0 | 397 | 8 | no | 0.50 | 0.50 | yes | yes | unattributed |
-| 79 | 0x0000000141024780 | 73 | 0x00000001400A50F0 | 65 | 8 | no | 1.00 | 1.00 | yes | no | unattributed |
-| 80 | 0x0000000141024780 | 73 | 0x00000001400A8050 | 65 | 8 | no | 1.00 | 0.67 | yes | no | unattributed |
-| 81 | 0x0000000140E1C610 | 451 | 0x0000000140F6B6F0 | 459 | 8 | no | 1.00 | 0.56 | yes | no | unattributed |
-| 82 | 0x0000000140E1D0D0 | 467 | 0x0000000140F6B6F0 | 459 | 8 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 83 | 0x000000014013EB50 | 383 | 0x0000000140C9EC30 | 391 | 8 | no | 0.60 | 0.50 | yes | no | unattributed |
-| 84 | 0x00000001401B4990 | 473 | 0x00000001405C5A60 | 465 | 8 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 85 | 0x0000000140EBBB00 | 503 | 0x0000000140B74950 | 511 | 8 | no | 1.00 | 0.67 | no | no | unattributed |
-| 86 | 0x000000014080FE10 | 550 | 0x0000000140810790 | 559 | 9 | no | 0.67 | 1.00 | yes | yes | unattributed |
-| 87 | 0x000000014080FE10 | 550 | 0x00000001408109C0 | 559 | 9 | no | 0.67 | 1.00 | yes | yes | unattributed |
-| 88 | 0x0000000140D5ED50 | 526 | 0x0000000140D1BA40 | 535 | 9 | no | 0.60 | 0.67 | yes | yes | unattributed |
-| 89 | 0x00000001403B6F70 | 832 | 0x0000000140468500 | 823 | 9 | no | 0.52 | 0.50 | yes | yes | unattributed |
-| 90 | 0x0000000140E1B420 | 450 | 0x0000000140F6B6F0 | 459 | 9 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 91 | 0x0000000140F53070 | 397 | 0x00000001409C2700 | 388 | 9 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 92 | 0x0000000140F53070 | 397 | 0x00000001409CCE70 | 388 | 9 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 93 | 0x0000000140EBB4C0 | 460 | 0x0000000140F16950 | 451 | 9 | no | 1.00 | 0.50 | no | no | unattributed |
-| 94 | 0x0000000140BDD320 | 527 | 0x00000001401E3C80 | 517 | 10 | no | 1.00 | 0.60 | yes | yes | unattributed |
-| 95 | 0x0000000140494BE0 | 625 | 0x00000001404A0090 | 635 | 10 | no | 0.78 | 0.60 | yes | yes | unattributed |
-| 96 | 0x0000000140D17190 | 528 | 0x00000001408871D0 | 518 | 10 | no | 0.60 | 0.57 | yes | yes | unattributed |
-| 97 | 0x000000014080FE10 | 550 | 0x0000000140811E50 | 561 | 11 | no | 0.67 | 1.00 | yes | yes | unattributed |
-| 98 | 0x0000000140280BD0 | 439 | 0x0000000140471AB0 | 450 | 11 | no | 0.60 | 0.75 | yes | yes | unattributed |
-| 99 | 0x0000000141024780 | 73 | 0x00000001400A50B0 | 62 | 11 | no | 1.00 | 1.00 | yes | no | unattributed |
-| 100 | 0x000000014038B250 | 378 | 0x000000014043AAC0 | 389 | 11 | no | 0.71 | 0.53 | yes | no | unattributed |
-| 101 | 0x000000014008F450 | 441 | 0x000000014113B3B0 | 452 | 11 | no | 0.56 | 0.64 | yes | no | unattributed |
-| 102 | 0x00000001401A8090 | 328 | 0x00000001402CA880 | 317 | 11 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 103 | 0x0000000140D37ED0 | 351 | 0x00000001414F7DC0 | 362 | 11 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 104 | 0x000000014150D530 | 390 | 0x000000014024D3B0 | 378 | 12 | no | 0.67 | 0.55 | yes | yes | unattributed |
-| 105 | 0x0000000140ED4320 | 155 | 0x00000001402F7120 | 167 | 12 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 106 | 0x0000000140ED4320 | 155 | 0x00000001402F71D0 | 167 | 12 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 107 | 0x0000000140ED4320 | 155 | 0x00000001402F7280 | 167 | 12 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 108 | 0x0000000140ED4320 | 155 | 0x00000001402F7330 | 167 | 12 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 109 | 0x0000000140ED4320 | 155 | 0x00000001402F73E0 | 167 | 12 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 110 | 0x0000000140A37C50 | 434 | 0x0000000140A37FB0 | 446 | 12 | no | 0.71 | 0.67 | yes | no | unattributed |
-| 111 | 0x0000000140A37C50 | 434 | 0x0000000140A2D980 | 446 | 12 | no | 0.57 | 0.67 | yes | no | unattributed |
-| 112 | 0x0000000140708330 | 333 | 0x000000014133DD90 | 345 | 12 | no | 0.57 | 0.50 | yes | no | unattributed |
-| 113 | 0x000000014027D470 | 389 | 0x00000001403E64A0 | 401 | 12 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 114 | 0x0000000140E1A030 | 434 | 0x0000000140ED6A10 | 421 | 13 | no | 1.00 | 0.62 | yes | no | unattributed |
-| 115 | 0x00000001402C07C0 | 132 | 0x00000001405380C0 | 145 | 13 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 116 | 0x0000000140E1D0D0 | 467 | 0x000000014108CAC0 | 454 | 13 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 117 | 0x000000014102ED20 | 1161 | 0x000000014102C0E0 | 1148 | 13 | no | 0.67 | 0.78 | yes | no | unattributed |
-| 118 | 0x0000000140F7C750 | 343 | 0x0000000140F504C0 | 356 | 13 | no | 0.57 | 0.50 | yes | no | unattributed |
-| 119 | 0x00000001413CD0A0 | 1708 | 0x0000000141523540 | 1721 | 13 | no | 0.57 | 0.59 | no | no | unattributed |
-| 120 | 0x000000014150D530 | 390 | 0x00000001402A4D90 | 404 | 14 | no | 0.67 | 0.50 | yes | yes | unattributed |
-| 121 | 0x0000000140D17190 | 528 | 0x000000014067AE80 | 542 | 14 | no | 0.50 | 0.71 | yes | yes | unattributed |
-| 122 | 0x0000000140ED5BD0 | 247 | 0x0000000140ED5DD0 | 233 | 14 | no | 1.00 | 0.57 | yes | no | unattributed |
-| 123 | 0x00000001412CB7F0 | 638 | 0x00000001412F6C90 | 624 | 14 | no | 1.00 | 0.55 | yes | no | unattributed |
-| 124 | 0x0000000140178B50 | 698 | 0x000000014118B3B0 | 712 | 14 | no | 0.60 | 1.00 | yes | no | unattributed |
-| 125 | 0x000000014030D520 | 354 | 0x00000001414F3950 | 340 | 14 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 126 | 0x0000000140EBBB00 | 503 | 0x00000001401E3C80 | 517 | 14 | no | 1.00 | 0.67 | no | no | unattributed |
-| 127 | 0x0000000140845E30 | 946 | 0x00000001408451C0 | 932 | 14 | no | 0.60 | 0.64 | no | no | unattributed |
-| 128 | 0x0000000140805A40 | 157 | 0x0000000140FBCEB0 | 172 | 15 | no | 1.00 | 0.60 | yes | yes | unattributed |
-| 129 | 0x000000014044D0B0 | 848 | 0x000000014044EF50 | 833 | 15 | no | 0.65 | 0.78 | yes | yes | unattributed |
-| 130 | 0x0000000140888AF0 | 494 | 0x00000001405F8E20 | 479 | 15 | no | 0.60 | 0.50 | yes | yes | unattributed |
-| 131 | 0x0000000140EC5400 | 261 | 0x0000000140ECA3F0 | 246 | 15 | no | 1.00 | 1.00 | yes | no | unattributed |
-| 132 | 0x0000000140E1A030 | 434 | 0x00000001410E6FC0 | 419 | 15 | no | 1.00 | 0.62 | yes | no | unattributed |
-| 133 | 0x0000000140443020 | 828 | 0x00000001401BFB60 | 843 | 15 | no | 0.60 | 0.57 | yes | no | unattributed |
-| 134 | 0x00000001401091D0 | 490 | 0x0000000140362A50 | 475 | 15 | no | 0.50 | 0.60 | yes | no | unattributed |
-| 135 | 0x0000000140C4B200 | 397 | 0x0000000140C46120 | 412 | 15 | no | 0.60 | 0.78 | no | no | unattributed |
-| 136 | 0x0000000140BDD320 | 527 | 0x0000000140B74950 | 511 | 16 | no | 1.00 | 0.60 | yes | yes | unattributed |
-| 137 | 0x0000000140805A40 | 157 | 0x000000014153F3C0 | 141 | 16 | no | 1.00 | 0.50 | yes | yes | unattributed |
-| 138 | 0x0000000140ED0990 | 146 | 0x0000000140ED08E0 | 162 | 16 | no | 1.00 | 0.50 | yes | yes | unattributed |
-| 139 | 0x000000014060EC40 | 456 | 0x00000001404B83C0 | 472 | 16 | no | 0.50 | 0.57 | yes | yes | unattributed |
-| 140 | 0x00000001408FA7C0 | 691 | 0x000000014041F1B0 | 707 | 16 | no | 0.50 | 0.57 | yes | yes | unattributed |
-| 141 | 0x00000001402820E0 | 461 | 0x000000014039D3C0 | 445 | 16 | no | 0.50 | 0.50 | yes | yes | unattributed |
-| 142 | 0x0000000140ED5AF0 | 217 | 0x0000000140ED5DD0 | 233 | 16 | no | 1.00 | 0.67 | yes | no | unattributed |
-| 143 | 0x0000000140ECA5E0 | 125 | 0x0000000140ECAE50 | 141 | 16 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 144 | 0x0000000140178B50 | 698 | 0x00000001415220C0 | 682 | 16 | no | 0.60 | 1.00 | yes | no | unattributed |
-| 145 | 0x0000000140108FC0 | 525 | 0x0000000140297F40 | 541 | 16 | no | 0.50 | 0.60 | yes | no | unattributed |
-| 146 | 0x0000000140EC4910 | 92 | 0x0000000140EBF2D0 | 75 | 17 | no | 1.00 | 0.50 | yes | yes | unattributed |
-| 147 | 0x0000000140917CA0 | 851 | 0x0000000140918A50 | 868 | 17 | no | 0.57 | 0.50 | yes | yes | unattributed |
-| 148 | 0x00000001409181D0 | 851 | 0x0000000140918530 | 868 | 17 | no | 0.57 | 0.50 | yes | yes | unattributed |
-| 149 | 0x0000000140ED5CD0 | 250 | 0x0000000140ED5DD0 | 233 | 17 | no | 1.00 | 0.83 | yes | no | unattributed |
-| 150 | 0x0000000140ED18D0 | 214 | 0x0000000140678700 | 197 | 17 | no | 1.00 | 0.67 | yes | no | unattributed |
-| 151 | 0x0000000140E1C610 | 451 | 0x0000000140F6B8C0 | 468 | 17 | no | 1.00 | 0.56 | yes | no | unattributed |
-| 152 | 0x0000000141125EB0 | 434 | 0x0000000141126410 | 417 | 17 | no | 0.67 | 0.50 | yes | no | unattributed |
-| 153 | 0x000000014013EB50 | 383 | 0x000000014042D9E0 | 400 | 17 | no | 0.50 | 0.60 | yes | no | unattributed |
-| 154 | 0x00000001403F1C10 | 478 | 0x00000001403F70F0 | 460 | 18 | no | 0.75 | 0.88 | yes | yes | unattributed |
-| 155 | 0x0000000140E1B420 | 450 | 0x0000000140F6B8C0 | 468 | 18 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 156 | 0x0000000140A38E50 | 378 | 0x0000000140A39140 | 396 | 18 | no | 0.67 | 0.67 | yes | no | unattributed |
-| 157 | 0x0000000140708330 | 333 | 0x0000000141392280 | 315 | 18 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 158 | 0x0000000140F53070 | 397 | 0x00000001407E8A00 | 379 | 18 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 159 | 0x00000001404A0CF0 | 494 | 0x0000000140495020 | 513 | 19 | no | 0.55 | 0.60 | yes | yes | unattributed |
-| 160 | 0x000000014049D070 | 960 | 0x0000000140495580 | 941 | 19 | no | 0.55 | 0.56 | yes | yes | unattributed |
-| 161 | 0x0000000140366560 | 592 | 0x000000014032D450 | 573 | 19 | no | 0.50 | 0.58 | yes | yes | unattributed |
-| 162 | 0x0000000141356CD0 | 480 | 0x00000001407D6BD0 | 499 | 19 | no | 0.50 | 0.50 | yes | yes | unattributed |
-| 163 | 0x0000000141035690 | 460 | 0x0000000141035920 | 479 | 19 | no | 1.00 | 0.75 | yes | no | unattributed |
-| 164 | 0x0000000140178B50 | 698 | 0x000000014142B7A0 | 679 | 19 | no | 0.60 | 1.00 | yes | no | unattributed |
-| 165 | 0x00000001407EB2F0 | 375 | 0x0000000140F504C0 | 356 | 19 | no | 0.57 | 0.50 | yes | no | unattributed |
-| 166 | 0x000000014102ED20 | 1161 | 0x000000014102DAD0 | 1180 | 19 | no | 0.50 | 0.88 | yes | no | unattributed |
-| 167 | 0x0000000140EBB4C0 | 460 | 0x0000000141035920 | 479 | 19 | no | 1.00 | 0.67 | no | no | unattributed |
-| 168 | 0x0000000140EBBB00 | 503 | 0x0000000140F15750 | 484 | 19 | no | 1.00 | 0.67 | no | no | unattributed |
-| 169 | 0x0000000140ED1620 | 91 | 0x0000000140ED1680 | 71 | 20 | no | 1.00 | 1.00 | yes | yes | unattributed |
-| 170 | 0x0000000140805A40 | 157 | 0x0000000140805980 | 177 | 20 | no | 1.00 | 0.83 | yes | yes | unattributed |
-| 171 | 0x000000014150EFA0 | 330 | 0x000000014135DD10 | 310 | 20 | no | 0.60 | 0.50 | yes | yes | unattributed |
-| 172 | 0x0000000140ED4320 | 155 | 0x0000000140805ED0 | 175 | 20 | no | 1.00 | 1.00 | yes | no | unattributed |
-| 173 | 0x0000000141024780 | 73 | 0x0000000140083750 | 53 | 20 | no | 1.00 | 1.00 | yes | no | unattributed |
-| 174 | 0x0000000140EC5400 | 261 | 0x0000000140EB9F40 | 241 | 20 | no | 1.00 | 0.67 | yes | no | unattributed |
-| 175 | 0x0000000140EC5400 | 261 | 0x0000000140EBA040 | 241 | 20 | no | 1.00 | 0.67 | yes | no | unattributed |
-| 176 | 0x0000000140ECB030 | 328 | 0x0000000140ED6BC0 | 308 | 20 | no | 1.00 | 0.67 | yes | no | unattributed |
-| 177 | 0x00000001413102F0 | 779 | 0x0000000141312560 | 799 | 20 | no | 0.86 | 0.57 | yes | no | unattributed |
-| 178 | 0x00000001401C2C30 | 843 | 0x00000001401C48D0 | 823 | 20 | no | 0.60 | 0.50 | yes | no | unattributed |
-| 179 | 0x0000000140D17190 | 528 | 0x000000014023D3A0 | 549 | 21 | no | 0.75 | 0.50 | yes | yes | unattributed |
-| 180 | 0x0000000140D17190 | 528 | 0x00000001408D1AC0 | 549 | 21 | no | 0.75 | 0.50 | yes | yes | unattributed |
-| 181 | 0x00000001410C03D0 | 426 | 0x00000001410BF060 | 405 | 21 | no | 0.62 | 0.75 | yes | yes | unattributed |
-| 182 | 0x00000001410C03D0 | 426 | 0x00000001410BF600 | 405 | 21 | no | 0.62 | 0.75 | yes | yes | unattributed |
-| 183 | 0x0000000141382E70 | 503 | 0x0000000140BBFFA0 | 524 | 21 | no | 0.54 | 0.57 | yes | no | unattributed |
-| 184 | 0x0000000140D37ED0 | 351 | 0x000000014142F480 | 330 | 21 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 185 | 0x00000001402FCBF0 | 476 | 0x000000014108CAC0 | 454 | 22 | no | 1.00 | 0.50 | yes | yes | unattributed |
-| 186 | 0x0000000140D17190 | 528 | 0x000000014008AA90 | 550 | 22 | no | 0.75 | 0.57 | yes | yes | unattributed |
-| 187 | 0x0000000140D17190 | 528 | 0x00000001400E3DF0 | 550 | 22 | no | 0.75 | 0.57 | yes | yes | unattributed |
-| 188 | 0x000000014150D530 | 390 | 0x0000000140267A20 | 412 | 22 | no | 0.67 | 0.50 | yes | yes | unattributed |
-| 189 | 0x000000014150D530 | 390 | 0x00000001402BD790 | 412 | 22 | no | 0.67 | 0.50 | yes | yes | unattributed |
-| 190 | 0x0000000140888AF0 | 494 | 0x00000001404B83C0 | 472 | 22 | no | 0.60 | 0.50 | yes | yes | unattributed |
-| 191 | 0x0000000140A2D640 | 424 | 0x0000000140A2D980 | 446 | 22 | no | 0.67 | 1.00 | yes | no | unattributed |
-| 192 | 0x0000000140D37ED0 | 351 | 0x00000001413715E0 | 329 | 22 | no | 0.67 | 1.00 | yes | no | unattributed |
-| 193 | 0x0000000140A2D640 | 424 | 0x0000000140A37FB0 | 446 | 22 | no | 0.57 | 0.67 | yes | no | unattributed |
-| 194 | 0x0000000140D37ED0 | 351 | 0x00000001413C5D40 | 373 | 22 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 195 | 0x0000000140D37ED0 | 351 | 0x00000001413D5B00 | 373 | 22 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 196 | 0x0000000140D37ED0 | 351 | 0x00000001413F22F0 | 373 | 22 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 197 | 0x0000000140D37ED0 | 351 | 0x0000000141419700 | 373 | 22 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 198 | 0x0000000140D37ED0 | 351 | 0x0000000141510920 | 373 | 22 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 199 | 0x0000000140ECA5E0 | 125 | 0x0000000140EC5360 | 149 | 24 | no | 1.00 | 0.50 | yes | yes | unattributed |
-| 200 | 0x0000000140ECA5E0 | 125 | 0x0000000140EC5670 | 149 | 24 | no | 1.00 | 0.50 | yes | yes | unattributed |
-| 201 | 0x0000000140ED0990 | 146 | 0x0000000140ED0860 | 122 | 24 | no | 1.00 | 0.50 | yes | yes | unattributed |
-| 202 | 0x000000014150D530 | 390 | 0x00000001402BE000 | 414 | 24 | no | 0.67 | 0.50 | yes | yes | unattributed |
-| 203 | 0x0000000140D5ED50 | 526 | 0x000000014008AA90 | 550 | 24 | no | 0.60 | 0.67 | yes | yes | unattributed |
-| 204 | 0x0000000140D5ED50 | 526 | 0x00000001400E3DF0 | 550 | 24 | no | 0.60 | 0.67 | yes | yes | unattributed |
-| 205 | 0x000000014090A200 | 604 | 0x000000014090B480 | 628 | 24 | no | 0.50 | 0.56 | yes | yes | unattributed |
-| 206 | 0x000000014013EB50 | 383 | 0x0000000140464870 | 359 | 24 | no | 0.50 | 0.50 | yes | yes | unattributed |
-| 207 | 0x0000000140ED0990 | 146 | 0x0000000140ED0EB0 | 170 | 24 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 208 | 0x0000000140EFFA00 | 380 | 0x00000001410CF520 | 404 | 24 | no | 0.50 | 0.75 | yes | no | unattributed |
-| 209 | 0x0000000140F53070 | 397 | 0x00000001410BE920 | 373 | 24 | no | 0.50 | 0.60 | yes | no | unattributed |
-| 210 | 0x0000000140EBB4C0 | 460 | 0x0000000140F15750 | 484 | 24 | no | 1.00 | 0.67 | no | no | unattributed |
-| 211 | 0x0000000140EBBB00 | 503 | 0x0000000141035920 | 479 | 24 | no | 1.00 | 0.67 | no | no | unattributed |
-| 212 | 0x00000001401091D0 | 490 | 0x0000000140CC3590 | 466 | 24 | no | 0.50 | 1.00 | no | no | unattributed |
-| 213 | 0x0000000140ED1620 | 91 | 0x0000000140A03AC0 | 116 | 25 | no | 1.00 | 1.00 | yes | yes | unattributed |
-| 214 | 0x0000000141024780 | 73 | 0x0000000141467E90 | 98 | 25 | no | 1.00 | 0.67 | yes | yes | unattributed |
-| 215 | 0x000000014150D530 | 390 | 0x000000014024C310 | 365 | 25 | no | 0.67 | 0.55 | yes | yes | unattributed |
-| 216 | 0x0000000140E1A030 | 434 | 0x0000000140F6B6F0 | 459 | 25 | no | 1.00 | 0.56 | yes | no | unattributed |
-| 217 | 0x00000001412ED2A0 | 144 | 0x00000001413C2AB0 | 119 | 25 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 218 | 0x0000000140847210 | 509 | 0x00000001400BCE40 | 534 | 25 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 219 | 0x000000014031ED30 | 495 | 0x0000000140378EF0 | 469 | 26 | no | 0.50 | 0.78 | yes | yes | unattributed |
-| 220 | 0x0000000140EC5400 | 261 | 0x0000000140ECA660 | 235 | 26 | no | 1.00 | 1.00 | yes | no | unattributed |
-| 221 | 0x0000000140ECB030 | 328 | 0x0000000140ED0A30 | 302 | 26 | no | 1.00 | 1.00 | yes | no | unattributed |
-| 222 | 0x0000000140D37ED0 | 351 | 0x00000001414FDE20 | 377 | 26 | no | 0.67 | 1.00 | yes | no | unattributed |
-| 223 | 0x0000000140178B50 | 698 | 0x00000001413C8870 | 724 | 26 | no | 0.60 | 1.00 | yes | no | unattributed |
-| 224 | 0x00000001400AED90 | 332 | 0x0000000140C01A70 | 358 | 26 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 225 | 0x00000001400AED90 | 332 | 0x0000000140C01BE0 | 358 | 26 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 226 | 0x0000000140847210 | 509 | 0x0000000140D1BA40 | 535 | 26 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 227 | 0x0000000140283DD0 | 477 | 0x0000000140471AB0 | 450 | 27 | no | 0.53 | 0.55 | yes | yes | unattributed |
-| 228 | 0x0000000140ED5AF0 | 217 | 0x0000000140ED13B0 | 244 | 27 | no | 1.00 | 0.75 | yes | no | unattributed |
-| 229 | 0x000000014027D470 | 389 | 0x000000014032F4E0 | 362 | 27 | no | 0.50 | 0.57 | yes | no | unattributed |
-| 230 | 0x0000000140F53070 | 397 | 0x0000000140F9A700 | 424 | 27 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 231 | 0x000000014102F690 | 1189 | 0x0000000141030C30 | 1161 | 28 | no | 0.50 | 0.74 | yes | yes | unattributed |
-| 232 | 0x0000000140ED18D0 | 214 | 0x0000000140ED14B0 | 186 | 28 | no | 1.00 | 0.67 | yes | no | unattributed |
-| 233 | 0x000000014108C440 | 512 | 0x0000000140F15750 | 484 | 28 | no | 1.00 | 0.50 | yes | no | unattributed |
-| 234 | 0x00000001401FF0D0 | 1092 | 0x0000000140478CE0 | 1120 | 28 | no | 0.54 | 0.56 | yes | no | unattributed |
-| 235 | 0x000000014102ED20 | 1161 | 0x000000014101DC80 | 1133 | 28 | no | 0.50 | 0.70 | yes | no | unattributed |
-| 236 | 0x00000001412C70A0 | 442 | 0x0000000141206E10 | 470 | 28 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 237 | 0x00000001412C70A0 | 442 | 0x0000000141528D20 | 470 | 28 | no | 0.50 | 0.50 | yes | no | unattributed |
-| 238 | 0x0000000141335910 | 324 | 0x00000001407D3200 | 296 | 28 | no | 0.50 | 0.67 | no | no | unattributed |
-| 239 | 0x000000014060EC40 | 456 | 0x00000001405396D0 | 427 | 29 | no | 0.57 | 0.62 | yes | yes | unattributed |
-| 240 | 0x000000014143F0D0 | 417 | 0x0000000141313CF0 | 446 | 29 | no | 0.50 | 0.67 | yes | yes | unattributed |
-| 241 | 0x000000014143F0D0 | 417 | 0x0000000141319EE0 | 446 | 29 | no | 0.50 | 0.67 | yes | yes | unattributed |
-| 242 | 0x0000000140ED4320 | 155 | 0x0000000140806140 | 126 | 29 | no | 1.00 | 0.60 | yes | no | unattributed |
-| 243 | 0x0000000140E1B420 | 450 | 0x0000000140ED6A10 | 421 | 29 | no | 1.00 | 0.57 | yes | no | unattributed |
-| 244 | 0x0000000140708330 | 333 | 0x000000014070AD00 | 304 | 29 | no | 0.86 | 0.50 | yes | no | unattributed |
-| 245 | 0x000000014092C900 | 422 | 0x00000001407CBC50 | 451 | 29 | no | 0.56 | 0.67 | yes | no | unattributed |
-| 246 | 0x000000014150D530 | 390 | 0x000000014024CEE0 | 420 | 30 | no | 0.67 | 0.50 | yes | yes | unattributed |
-| 247 | 0x000000014150D530 | 390 | 0x00000001402A4770 | 420 | 30 | no | 0.67 | 0.50 | yes | yes | unattributed |
-| 248 | 0x000000014150D530 | 390 | 0x000000014053A380 | 360 | 30 | no | 0.67 | 0.50 | yes | yes | unattributed |
-| 249 | 0x00000001401FDF20 | 618 | 0x00000001404543D0 | 648 | 30 | no | 0.50 | 0.78 | yes | yes | unattributed |
-| 250 | 0x0000000140E1C610 | 451 | 0x0000000140ED6A10 | 421 | 30 | no | 1.00 | 0.62 | yes | no | unattributed |
+| 1 | 0x00000001407DB6E0 | 482 | 0x00000001407DB8D0 | 447 | 35 | yes | 1.00 | 1.00 | yes | yes | unattributed |
+| 2 | 0x00000001409D7D10 | 168 | 0x00000001409D9380 | 168 | 0 | no | 1.00 | 0.60 | yes | yes | unattributed |
+| 3 | 0x0000000141024780 | 73 | 0x0000000140E80510 | 73 | 0 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 4 | 0x0000000140923670 | 524 | 0x0000000140BBFFA0 | 524 | 0 | no | 0.58 | 0.62 | yes | yes | unattributed |
+| 5 | 0x00000001402C07C0 | 132 | 0x0000000140B71C80 | 132 | 0 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 6 | 0x0000000141024780 | 73 | 0x0000000141017250 | 72 | 1 | no | 1.00 | 1.00 | yes | yes | unattributed |
+| 7 | 0x000000014108C440 | 512 | 0x0000000140B74950 | 511 | 1 | no | 1.00 | 1.00 | yes | yes | unattributed |
+| 8 | 0x0000000140490130 | 514 | 0x0000000140495020 | 513 | 1 | no | 0.75 | 0.69 | yes | yes | unattributed |
+| 9 | 0x0000000140494BE0 | 625 | 0x00000001404AC070 | 624 | 1 | no | 0.64 | 0.50 | yes | yes | unattributed |
+| 10 | 0x0000000140E1D0D0 | 467 | 0x0000000140F6B8C0 | 468 | 1 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 11 | 0x0000000140ED16D0 | 124 | 0x0000000140ED19B0 | 126 | 2 | no | 1.00 | 0.67 | yes | yes | unattributed |
+| 12 | 0x0000000140494BE0 | 625 | 0x000000014049FC90 | 627 | 2 | no | 0.70 | 0.58 | yes | yes | unattributed |
+| 13 | 0x00000001408382E0 | 495 | 0x00000001401B3D10 | 493 | 2 | no | 0.67 | 0.71 | yes | yes | unattributed |
+| 14 | 0x00000001402820E0 | 461 | 0x00000001403C0750 | 459 | 2 | no | 0.50 | 0.60 | yes | yes | unattributed |
+| 15 | 0x000000014090AD20 | 520 | 0x000000014063D5F0 | 522 | 2 | no | 0.50 | 0.50 | yes | yes | unattributed |
+| 16 | 0x00000001412C70A0 | 442 | 0x0000000141516840 | 440 | 2 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 17 | 0x0000000140C4B390 | 410 | 0x0000000140C46120 | 412 | 2 | no | 0.60 | 0.60 | no | no | unattributed |
+| 18 | 0x0000000140805A40 | 157 | 0x0000000140805540 | 160 | 3 | no | 1.00 | 0.57 | yes | yes | unattributed |
+| 19 | 0x0000000140496970 | 630 | 0x000000014049FC90 | 627 | 3 | no | 0.64 | 0.53 | yes | yes | unattributed |
+| 20 | 0x0000000140ED5BD0 | 247 | 0x0000000140ED13B0 | 244 | 3 | no | 1.00 | 0.60 | yes | no | unattributed |
+| 21 | 0x0000000140359070 | 419 | 0x0000000140358E50 | 415 | 4 | no | 0.75 | 0.50 | yes | yes | unattributed |
+| 22 | 0x0000000140D17190 | 528 | 0x00000001402EC290 | 532 | 4 | no | 0.75 | 0.50 | yes | yes | unattributed |
+| 23 | 0x00000001404931F0 | 509 | 0x0000000140495020 | 513 | 4 | no | 0.67 | 0.61 | yes | yes | unattributed |
+| 24 | 0x0000000141024780 | 73 | 0x0000000140EAB670 | 69 | 4 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 25 | 0x0000000141024780 | 73 | 0x00000001400A7FE0 | 77 | 4 | no | 1.00 | 0.67 | yes | no | unattributed |
+| 26 | 0x0000000140E1B420 | 450 | 0x000000014108CAC0 | 454 | 4 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 27 | 0x00000001413102F0 | 779 | 0x0000000141312E60 | 783 | 4 | no | 0.86 | 0.57 | yes | no | unattributed |
+| 28 | 0x0000000140708330 | 333 | 0x00000001413715E0 | 329 | 4 | no | 0.67 | 0.50 | yes | no | unattributed |
+| 29 | 0x00000001409C41B0 | 520 | 0x0000000140BBFFA0 | 524 | 4 | no | 0.54 | 0.57 | yes | no | unattributed |
+| 30 | 0x0000000140C745E0 | 407 | 0x00000001414F37B0 | 411 | 4 | no | 0.50 | 0.50 | no | no | unattributed |
+| 31 | 0x000000014108C440 | 512 | 0x00000001401E3C80 | 517 | 5 | no | 1.00 | 1.00 | yes | yes | unattributed |
+| 32 | 0x0000000140496970 | 630 | 0x00000001404A0090 | 635 | 5 | no | 0.70 | 0.53 | yes | yes | unattributed |
+| 33 | 0x0000000140ED5AF0 | 217 | 0x0000000140ED2090 | 212 | 5 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 34 | 0x0000000140ED5AF0 | 217 | 0x0000000140ED2620 | 212 | 5 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 35 | 0x0000000140499280 | 756 | 0x0000000140498F90 | 751 | 5 | no | 0.58 | 0.63 | yes | no | unattributed |
+| 36 | 0x0000000140ED5CD0 | 250 | 0x0000000140ED13B0 | 244 | 6 | no | 1.00 | 0.60 | yes | yes | unattributed |
+| 37 | 0x0000000140D17190 | 528 | 0x0000000140105440 | 534 | 6 | no | 0.75 | 0.50 | yes | yes | unattributed |
+| 38 | 0x00000001401FDC50 | 705 | 0x0000000140451BA0 | 711 | 6 | no | 0.64 | 0.67 | yes | yes | unattributed |
+| 39 | 0x0000000140D5ED50 | 526 | 0x00000001402EC290 | 532 | 6 | no | 0.60 | 0.57 | yes | yes | unattributed |
+| 40 | 0x0000000140ECB030 | 328 | 0x0000000140ED0710 | 322 | 6 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 41 | 0x00000001402C07C0 | 132 | 0x000000014021EEC0 | 138 | 6 | no | 1.00 | 0.67 | yes | no | unattributed |
+| 42 | 0x0000000140EBB4C0 | 460 | 0x000000014108CAC0 | 454 | 6 | no | 1.00 | 0.67 | no | no | unattributed |
+| 43 | 0x0000000140C4B390 | 410 | 0x0000000140C462C0 | 404 | 6 | no | 0.60 | 0.60 | no | no | unattributed |
+| 44 | 0x0000000140D17190 | 528 | 0x0000000140D1BA40 | 535 | 7 | no | 0.75 | 0.57 | yes | yes | unattributed |
+| 45 | 0x0000000140B19890 | 517 | 0x0000000140BBFFA0 | 524 | 7 | no | 0.58 | 0.67 | yes | yes | unattributed |
+| 46 | 0x00000001412C70A0 | 442 | 0x0000000141254B10 | 435 | 7 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 47 | 0x0000000140C4B200 | 397 | 0x0000000140C462C0 | 404 | 7 | no | 0.60 | 0.78 | no | no | unattributed |
+| 48 | 0x000000014090A200 | 604 | 0x00000001406FE770 | 596 | 8 | no | 0.67 | 0.50 | yes | yes | unattributed |
+| 49 | 0x000000014027D470 | 389 | 0x00000001403DF4D0 | 397 | 8 | no | 0.50 | 0.50 | yes | yes | unattributed |
+| 50 | 0x0000000141024780 | 73 | 0x00000001400A50F0 | 65 | 8 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 51 | 0x0000000141024780 | 73 | 0x00000001400A8050 | 65 | 8 | no | 1.00 | 0.67 | yes | no | unattributed |
+| 52 | 0x0000000140E1C610 | 451 | 0x0000000140F6B6F0 | 459 | 8 | no | 1.00 | 0.56 | yes | no | unattributed |
+| 53 | 0x0000000140E1D0D0 | 467 | 0x0000000140F6B6F0 | 459 | 8 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 54 | 0x000000014013EB50 | 383 | 0x0000000140C9EC30 | 391 | 8 | no | 0.60 | 0.50 | yes | no | unattributed |
+| 55 | 0x00000001401B4990 | 473 | 0x00000001405C5A60 | 465 | 8 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 56 | 0x0000000140EBBB00 | 503 | 0x0000000140B74950 | 511 | 8 | no | 1.00 | 0.67 | no | no | unattributed |
+| 57 | 0x000000014080FE10 | 550 | 0x0000000140810790 | 559 | 9 | no | 0.67 | 1.00 | yes | yes | unattributed |
+| 58 | 0x000000014080FE10 | 550 | 0x00000001408109C0 | 559 | 9 | no | 0.67 | 1.00 | yes | yes | unattributed |
+| 59 | 0x0000000140D5ED50 | 526 | 0x0000000140D1BA40 | 535 | 9 | no | 0.60 | 0.67 | yes | yes | unattributed |
+| 60 | 0x00000001403B6F70 | 832 | 0x0000000140468500 | 823 | 9 | no | 0.52 | 0.50 | yes | yes | unattributed |
+| 61 | 0x0000000140E1B420 | 450 | 0x0000000140F6B6F0 | 459 | 9 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 62 | 0x0000000140F53070 | 397 | 0x00000001409C2700 | 388 | 9 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 63 | 0x0000000140F53070 | 397 | 0x00000001409CCE70 | 388 | 9 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 64 | 0x0000000140EBB4C0 | 460 | 0x0000000140F16950 | 451 | 9 | no | 1.00 | 0.50 | no | no | unattributed |
+| 65 | 0x0000000140BDD320 | 527 | 0x00000001401E3C80 | 517 | 10 | no | 1.00 | 0.60 | yes | yes | unattributed |
+| 66 | 0x0000000140494BE0 | 625 | 0x00000001404A0090 | 635 | 10 | no | 0.78 | 0.60 | yes | yes | unattributed |
+| 67 | 0x0000000140D17190 | 528 | 0x00000001408871D0 | 518 | 10 | no | 0.60 | 0.57 | yes | yes | unattributed |
+| 68 | 0x000000014080FE10 | 550 | 0x0000000140811E50 | 561 | 11 | no | 0.67 | 1.00 | yes | yes | unattributed |
+| 69 | 0x0000000140280BD0 | 439 | 0x0000000140471AB0 | 450 | 11 | no | 0.60 | 0.75 | yes | yes | unattributed |
+| 70 | 0x0000000141024780 | 73 | 0x00000001400A50B0 | 62 | 11 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 71 | 0x000000014038B250 | 378 | 0x000000014043AAC0 | 389 | 11 | no | 0.71 | 0.53 | yes | no | unattributed |
+| 72 | 0x000000014008F450 | 441 | 0x000000014113B3B0 | 452 | 11 | no | 0.56 | 0.64 | yes | no | unattributed |
+| 73 | 0x00000001401A8090 | 328 | 0x00000001402CA880 | 317 | 11 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 74 | 0x0000000140ED4320 | 155 | 0x00000001402F7120 | 167 | 12 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 75 | 0x0000000140ED4320 | 155 | 0x00000001402F71D0 | 167 | 12 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 76 | 0x0000000140ED4320 | 155 | 0x00000001402F7280 | 167 | 12 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 77 | 0x0000000140ED4320 | 155 | 0x00000001402F7330 | 167 | 12 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 78 | 0x0000000140ED4320 | 155 | 0x00000001402F73E0 | 167 | 12 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 79 | 0x0000000140A37C50 | 434 | 0x0000000140A37FB0 | 446 | 12 | no | 0.71 | 0.67 | yes | no | unattributed |
+| 80 | 0x0000000140A37C50 | 434 | 0x0000000140A2D980 | 446 | 12 | no | 0.57 | 0.67 | yes | no | unattributed |
+| 81 | 0x0000000140708330 | 333 | 0x000000014133DD90 | 345 | 12 | no | 0.57 | 0.50 | yes | no | unattributed |
+| 82 | 0x000000014027D470 | 389 | 0x00000001403E64A0 | 401 | 12 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 83 | 0x0000000140E1A030 | 434 | 0x0000000140ED6A10 | 421 | 13 | no | 1.00 | 0.62 | yes | no | unattributed |
+| 84 | 0x00000001402C07C0 | 132 | 0x00000001405380C0 | 145 | 13 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 85 | 0x0000000140E1D0D0 | 467 | 0x000000014108CAC0 | 454 | 13 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 86 | 0x0000000140F7C750 | 343 | 0x0000000140F504C0 | 356 | 13 | no | 0.57 | 0.50 | yes | no | unattributed |
+| 87 | 0x00000001413CD0A0 | 1708 | 0x0000000141523540 | 1721 | 13 | no | 0.57 | 0.59 | no | no | unattributed |
+| 88 | 0x0000000140D17190 | 528 | 0x000000014067AE80 | 542 | 14 | no | 0.50 | 0.71 | yes | yes | unattributed |
+| 89 | 0x0000000140ED5BD0 | 247 | 0x0000000140ED5DD0 | 233 | 14 | no | 1.00 | 0.57 | yes | no | unattributed |
+| 90 | 0x00000001412CB7F0 | 638 | 0x00000001412F6C90 | 624 | 14 | no | 1.00 | 0.55 | yes | no | unattributed |
+| 91 | 0x0000000140178B50 | 698 | 0x000000014118B3B0 | 712 | 14 | no | 0.60 | 1.00 | yes | no | unattributed |
+| 92 | 0x0000000140EBBB00 | 503 | 0x00000001401E3C80 | 517 | 14 | no | 1.00 | 0.67 | no | no | unattributed |
+| 93 | 0x0000000140845E30 | 946 | 0x00000001408451C0 | 932 | 14 | no | 0.60 | 0.64 | no | no | unattributed |
+| 94 | 0x0000000140805A40 | 157 | 0x0000000140FBCEB0 | 172 | 15 | no | 1.00 | 0.60 | yes | yes | unattributed |
+| 95 | 0x000000014044D0B0 | 848 | 0x000000014044EF50 | 833 | 15 | no | 0.65 | 0.78 | yes | yes | unattributed |
+| 96 | 0x0000000140888AF0 | 494 | 0x00000001405F8E20 | 479 | 15 | no | 0.60 | 0.50 | yes | yes | unattributed |
+| 97 | 0x0000000140EC5400 | 261 | 0x0000000140ECA3F0 | 246 | 15 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 98 | 0x0000000140E1A030 | 434 | 0x00000001410E6FC0 | 419 | 15 | no | 1.00 | 0.62 | yes | no | unattributed |
+| 99 | 0x0000000140443020 | 828 | 0x00000001401BFB60 | 843 | 15 | no | 0.60 | 0.57 | yes | no | unattributed |
+| 100 | 0x00000001401091D0 | 490 | 0x0000000140362A50 | 475 | 15 | no | 0.50 | 0.60 | yes | no | unattributed |
+| 101 | 0x0000000140C4B200 | 397 | 0x0000000140C46120 | 412 | 15 | no | 0.60 | 0.78 | no | no | unattributed |
+| 102 | 0x0000000140BDD320 | 527 | 0x0000000140B74950 | 511 | 16 | no | 1.00 | 0.60 | yes | yes | unattributed |
+| 103 | 0x0000000140805A40 | 157 | 0x000000014153F3C0 | 141 | 16 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 104 | 0x0000000140ED0990 | 146 | 0x0000000140ED08E0 | 162 | 16 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 105 | 0x000000014060EC40 | 456 | 0x00000001404B83C0 | 472 | 16 | no | 0.50 | 0.57 | yes | yes | unattributed |
+| 106 | 0x00000001408FA7C0 | 691 | 0x000000014041F1B0 | 707 | 16 | no | 0.50 | 0.57 | yes | yes | unattributed |
+| 107 | 0x00000001402820E0 | 461 | 0x000000014039D3C0 | 445 | 16 | no | 0.50 | 0.50 | yes | yes | unattributed |
+| 108 | 0x0000000140ED5AF0 | 217 | 0x0000000140ED5DD0 | 233 | 16 | no | 1.00 | 0.67 | yes | no | unattributed |
+| 109 | 0x0000000140ECA5E0 | 125 | 0x0000000140ECAE50 | 141 | 16 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 110 | 0x0000000140178B50 | 698 | 0x00000001415220C0 | 682 | 16 | no | 0.60 | 1.00 | yes | no | unattributed |
+| 111 | 0x0000000140108FC0 | 525 | 0x0000000140297F40 | 541 | 16 | no | 0.50 | 0.60 | yes | no | unattributed |
+| 112 | 0x0000000140EC4910 | 92 | 0x0000000140EBF2D0 | 75 | 17 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 113 | 0x0000000140917CA0 | 851 | 0x0000000140918A50 | 868 | 17 | no | 0.57 | 0.50 | yes | yes | unattributed |
+| 114 | 0x00000001409181D0 | 851 | 0x0000000140918530 | 868 | 17 | no | 0.57 | 0.50 | yes | yes | unattributed |
+| 115 | 0x0000000140ED5CD0 | 250 | 0x0000000140ED5DD0 | 233 | 17 | no | 1.00 | 0.83 | yes | no | unattributed |
+| 116 | 0x0000000140ED18D0 | 214 | 0x0000000140678700 | 197 | 17 | no | 1.00 | 0.67 | yes | no | unattributed |
+| 117 | 0x0000000140E1C610 | 451 | 0x0000000140F6B8C0 | 468 | 17 | no | 1.00 | 0.56 | yes | no | unattributed |
+| 118 | 0x0000000141125EB0 | 434 | 0x0000000141126410 | 417 | 17 | no | 0.67 | 0.50 | yes | no | unattributed |
+| 119 | 0x000000014013EB50 | 383 | 0x000000014042D9E0 | 400 | 17 | no | 0.50 | 0.60 | yes | no | unattributed |
+| 120 | 0x00000001403F1C10 | 478 | 0x00000001403F70F0 | 460 | 18 | no | 0.75 | 0.88 | yes | yes | unattributed |
+| 121 | 0x0000000140E1B420 | 450 | 0x0000000140F6B8C0 | 468 | 18 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 122 | 0x0000000140A38E50 | 378 | 0x0000000140A39140 | 396 | 18 | no | 0.67 | 0.67 | yes | no | unattributed |
+| 123 | 0x0000000140708330 | 333 | 0x0000000141392280 | 315 | 18 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 124 | 0x0000000140F53070 | 397 | 0x00000001407E8A00 | 379 | 18 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 125 | 0x00000001404A0CF0 | 494 | 0x0000000140495020 | 513 | 19 | no | 0.55 | 0.60 | yes | yes | unattributed |
+| 126 | 0x000000014049D070 | 960 | 0x0000000140495580 | 941 | 19 | no | 0.55 | 0.56 | yes | yes | unattributed |
+| 127 | 0x0000000140366560 | 592 | 0x000000014032D450 | 573 | 19 | no | 0.50 | 0.58 | yes | yes | unattributed |
+| 128 | 0x0000000141356CD0 | 480 | 0x00000001407D6BD0 | 499 | 19 | no | 0.50 | 0.50 | yes | yes | unattributed |
+| 129 | 0x0000000141035690 | 460 | 0x0000000141035920 | 479 | 19 | no | 1.00 | 0.75 | yes | no | unattributed |
+| 130 | 0x0000000140178B50 | 698 | 0x000000014142B7A0 | 679 | 19 | no | 0.60 | 1.00 | yes | no | unattributed |
+| 131 | 0x00000001407EB2F0 | 375 | 0x0000000140F504C0 | 356 | 19 | no | 0.57 | 0.50 | yes | no | unattributed |
+| 132 | 0x0000000140EBB4C0 | 460 | 0x0000000141035920 | 479 | 19 | no | 1.00 | 0.67 | no | no | unattributed |
+| 133 | 0x0000000140EBBB00 | 503 | 0x0000000140F15750 | 484 | 19 | no | 1.00 | 0.67 | no | no | unattributed |
+| 134 | 0x0000000140ED1620 | 91 | 0x0000000140ED1680 | 71 | 20 | no | 1.00 | 1.00 | yes | yes | unattributed |
+| 135 | 0x0000000140805A40 | 157 | 0x0000000140805980 | 177 | 20 | no | 1.00 | 0.83 | yes | yes | unattributed |
+| 136 | 0x000000014150EFA0 | 330 | 0x000000014135DD10 | 310 | 20 | no | 0.60 | 0.50 | yes | yes | unattributed |
+| 137 | 0x0000000140ED4320 | 155 | 0x0000000140805ED0 | 175 | 20 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 138 | 0x0000000141024780 | 73 | 0x0000000140083750 | 53 | 20 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 139 | 0x0000000140EC5400 | 261 | 0x0000000140EB9F40 | 241 | 20 | no | 1.00 | 0.67 | yes | no | unattributed |
+| 140 | 0x0000000140EC5400 | 261 | 0x0000000140EBA040 | 241 | 20 | no | 1.00 | 0.67 | yes | no | unattributed |
+| 141 | 0x0000000140ECB030 | 328 | 0x0000000140ED6BC0 | 308 | 20 | no | 1.00 | 0.67 | yes | no | unattributed |
+| 142 | 0x00000001413102F0 | 779 | 0x0000000141312560 | 799 | 20 | no | 0.86 | 0.57 | yes | no | unattributed |
+| 143 | 0x00000001401C2C30 | 843 | 0x00000001401C48D0 | 823 | 20 | no | 0.60 | 0.50 | yes | no | unattributed |
+| 144 | 0x0000000140D17190 | 528 | 0x000000014023D3A0 | 549 | 21 | no | 0.75 | 0.50 | yes | yes | unattributed |
+| 145 | 0x0000000140D17190 | 528 | 0x00000001408D1AC0 | 549 | 21 | no | 0.75 | 0.50 | yes | yes | unattributed |
+| 146 | 0x00000001410C03D0 | 426 | 0x00000001410BF060 | 405 | 21 | no | 0.62 | 0.75 | yes | yes | unattributed |
+| 147 | 0x00000001410C03D0 | 426 | 0x00000001410BF600 | 405 | 21 | no | 0.62 | 0.75 | yes | yes | unattributed |
+| 148 | 0x0000000141382E70 | 503 | 0x0000000140BBFFA0 | 524 | 21 | no | 0.54 | 0.57 | yes | no | unattributed |
+| 149 | 0x00000001402FCBF0 | 476 | 0x000000014108CAC0 | 454 | 22 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 150 | 0x0000000140D17190 | 528 | 0x000000014008AA90 | 550 | 22 | no | 0.75 | 0.57 | yes | yes | unattributed |
+| 151 | 0x0000000140D17190 | 528 | 0x00000001400E3DF0 | 550 | 22 | no | 0.75 | 0.57 | yes | yes | unattributed |
+| 152 | 0x0000000140888AF0 | 494 | 0x00000001404B83C0 | 472 | 22 | no | 0.60 | 0.50 | yes | yes | unattributed |
+| 153 | 0x0000000140A2D640 | 424 | 0x0000000140A2D980 | 446 | 22 | no | 0.67 | 1.00 | yes | no | unattributed |
+| 154 | 0x0000000140A2D640 | 424 | 0x0000000140A37FB0 | 446 | 22 | no | 0.57 | 0.67 | yes | no | unattributed |
+| 155 | 0x0000000140ECA5E0 | 125 | 0x0000000140EC5360 | 149 | 24 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 156 | 0x0000000140ECA5E0 | 125 | 0x0000000140EC5670 | 149 | 24 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 157 | 0x0000000140ED0990 | 146 | 0x0000000140ED0860 | 122 | 24 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 158 | 0x0000000140D5ED50 | 526 | 0x000000014008AA90 | 550 | 24 | no | 0.60 | 0.67 | yes | yes | unattributed |
+| 159 | 0x0000000140D5ED50 | 526 | 0x00000001400E3DF0 | 550 | 24 | no | 0.60 | 0.67 | yes | yes | unattributed |
+| 160 | 0x000000014090A200 | 604 | 0x000000014090B480 | 628 | 24 | no | 0.50 | 0.56 | yes | yes | unattributed |
+| 161 | 0x000000014013EB50 | 383 | 0x0000000140464870 | 359 | 24 | no | 0.50 | 0.50 | yes | yes | unattributed |
+| 162 | 0x0000000140ED0990 | 146 | 0x0000000140ED0EB0 | 170 | 24 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 163 | 0x0000000140EFFA00 | 380 | 0x00000001410CF520 | 404 | 24 | no | 0.50 | 0.75 | yes | no | unattributed |
+| 164 | 0x0000000140F53070 | 397 | 0x00000001410BE920 | 373 | 24 | no | 0.50 | 0.60 | yes | no | unattributed |
+| 165 | 0x0000000140EBB4C0 | 460 | 0x0000000140F15750 | 484 | 24 | no | 1.00 | 0.67 | no | no | unattributed |
+| 166 | 0x0000000140EBBB00 | 503 | 0x0000000141035920 | 479 | 24 | no | 1.00 | 0.67 | no | no | unattributed |
+| 167 | 0x00000001401091D0 | 490 | 0x0000000140CC3590 | 466 | 24 | no | 0.50 | 1.00 | no | no | unattributed |
+| 168 | 0x0000000140ED1620 | 91 | 0x0000000140A03AC0 | 116 | 25 | no | 1.00 | 1.00 | yes | yes | unattributed |
+| 169 | 0x0000000141024780 | 73 | 0x0000000141467E90 | 98 | 25 | no | 1.00 | 0.67 | yes | yes | unattributed |
+| 170 | 0x0000000140E1A030 | 434 | 0x0000000140F6B6F0 | 459 | 25 | no | 1.00 | 0.56 | yes | no | unattributed |
+| 171 | 0x0000000140847210 | 509 | 0x00000001400BCE40 | 534 | 25 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 172 | 0x000000014031ED30 | 495 | 0x0000000140378EF0 | 469 | 26 | no | 0.50 | 0.78 | yes | yes | unattributed |
+| 173 | 0x0000000140EC5400 | 261 | 0x0000000140ECA660 | 235 | 26 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 174 | 0x0000000140ECB030 | 328 | 0x0000000140ED0A30 | 302 | 26 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 175 | 0x0000000140178B50 | 698 | 0x00000001413C8870 | 724 | 26 | no | 0.60 | 1.00 | yes | no | unattributed |
+| 176 | 0x00000001400AED90 | 332 | 0x0000000140C01A70 | 358 | 26 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 177 | 0x00000001400AED90 | 332 | 0x0000000140C01BE0 | 358 | 26 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 178 | 0x0000000140847210 | 509 | 0x0000000140D1BA40 | 535 | 26 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 179 | 0x0000000140283DD0 | 477 | 0x0000000140471AB0 | 450 | 27 | no | 0.53 | 0.55 | yes | yes | unattributed |
+| 180 | 0x0000000140ED5AF0 | 217 | 0x0000000140ED13B0 | 244 | 27 | no | 1.00 | 0.75 | yes | no | unattributed |
+| 181 | 0x000000014027D470 | 389 | 0x000000014032F4E0 | 362 | 27 | no | 0.50 | 0.57 | yes | no | unattributed |
+| 182 | 0x0000000140F53070 | 397 | 0x0000000140F9A700 | 424 | 27 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 183 | 0x000000014102F690 | 1189 | 0x0000000141030C30 | 1161 | 28 | no | 0.50 | 0.74 | yes | yes | unattributed |
+| 184 | 0x0000000140ED18D0 | 214 | 0x0000000140ED14B0 | 186 | 28 | no | 1.00 | 0.67 | yes | no | unattributed |
+| 185 | 0x000000014108C440 | 512 | 0x0000000140F15750 | 484 | 28 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 186 | 0x00000001401FF0D0 | 1092 | 0x0000000140478CE0 | 1120 | 28 | no | 0.54 | 0.56 | yes | no | unattributed |
+| 187 | 0x00000001412C70A0 | 442 | 0x0000000141206E10 | 470 | 28 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 188 | 0x00000001412C70A0 | 442 | 0x0000000141528D20 | 470 | 28 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 189 | 0x0000000141335910 | 324 | 0x00000001407D3200 | 296 | 28 | no | 0.50 | 0.67 | no | no | unattributed |
+| 190 | 0x000000014060EC40 | 456 | 0x00000001405396D0 | 427 | 29 | no | 0.57 | 0.62 | yes | yes | unattributed |
+| 191 | 0x000000014143F0D0 | 417 | 0x0000000141313CF0 | 446 | 29 | no | 0.50 | 0.67 | yes | yes | unattributed |
+| 192 | 0x000000014143F0D0 | 417 | 0x0000000141319EE0 | 446 | 29 | no | 0.50 | 0.67 | yes | yes | unattributed |
+| 193 | 0x0000000140ED4320 | 155 | 0x0000000140806140 | 126 | 29 | no | 1.00 | 0.60 | yes | no | unattributed |
+| 194 | 0x0000000140E1B420 | 450 | 0x0000000140ED6A10 | 421 | 29 | no | 1.00 | 0.57 | yes | no | unattributed |
+| 195 | 0x0000000140708330 | 333 | 0x000000014070AD00 | 304 | 29 | no | 0.86 | 0.50 | yes | no | unattributed |
+| 196 | 0x000000014092C900 | 422 | 0x00000001407CBC50 | 451 | 29 | no | 0.56 | 0.67 | yes | no | unattributed |
+| 197 | 0x00000001401FDF20 | 618 | 0x00000001404543D0 | 648 | 30 | no | 0.50 | 0.78 | yes | yes | unattributed |
+| 198 | 0x0000000140E1C610 | 451 | 0x0000000140ED6A10 | 421 | 30 | no | 1.00 | 0.62 | yes | no | unattributed |
+| 199 | 0x0000000140ECB030 | 328 | 0x0000000140EBA3B0 | 298 | 30 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 200 | 0x0000000140ECB030 | 328 | 0x0000000140EBA4E0 | 298 | 30 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 201 | 0x000000014130ED70 | 957 | 0x0000000141315130 | 927 | 30 | no | 0.75 | 0.58 | yes | no | unattributed |
+| 202 | 0x00000001407FBDD0 | 345 | 0x0000000140FDA740 | 315 | 30 | no | 0.50 | 0.67 | yes | no | unattributed |
+| 203 | 0x0000000140847210 | 509 | 0x00000001405F8E20 | 479 | 30 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 204 | 0x0000000140F7C750 | 343 | 0x00000001410BE920 | 373 | 30 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 205 | 0x0000000140FB0A30 | 548 | 0x00000001401E3C80 | 517 | 31 | no | 1.00 | 0.75 | yes | yes | unattributed |
+| 206 | 0x00000001402FF2F0 | 495 | 0x00000001405DDF50 | 464 | 31 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 207 | 0x0000000140ED0990 | 146 | 0x000000014143EA60 | 115 | 31 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 208 | 0x00000001413818F0 | 392 | 0x000000014138B680 | 423 | 31 | no | 0.50 | 0.57 | yes | yes | unattributed |
+| 209 | 0x0000000140D17190 | 528 | 0x00000001402C7870 | 497 | 31 | no | 0.50 | 0.50 | yes | yes | unattributed |
+| 210 | 0x0000000140E1B420 | 450 | 0x00000001410E6FC0 | 419 | 31 | no | 1.00 | 0.57 | yes | no | unattributed |
+| 211 | 0x00000001401091D0 | 490 | 0x00000001403C0750 | 459 | 31 | no | 0.50 | 1.00 | yes | no | unattributed |
+| 212 | 0x0000000140351F70 | 547 | 0x0000000140378CE0 | 516 | 31 | no | 0.50 | 0.57 | yes | no | unattributed |
+| 213 | 0x00000001412C70A0 | 442 | 0x0000000141514610 | 473 | 31 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 214 | 0x00000001412C70A0 | 442 | 0x000000014152CB10 | 473 | 31 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 215 | 0x0000000140ED0990 | 146 | 0x0000000140ECAF70 | 178 | 32 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 216 | 0x0000000140ED0990 | 146 | 0x0000000140ECB340 | 178 | 32 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 217 | 0x000000014034E2B0 | 350 | 0x000000014040FA10 | 318 | 32 | no | 0.50 | 0.50 | yes | yes | unattributed |
+| 218 | 0x0000000140EC5400 | 261 | 0x0000000140ECA820 | 229 | 32 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 219 | 0x0000000140E1C610 | 451 | 0x00000001410E6FC0 | 419 | 32 | no | 1.00 | 0.62 | yes | no | unattributed |
+| 220 | 0x0000000141024780 | 73 | 0x00000001403C6290 | 40 | 33 | no | 1.00 | 1.00 | yes | yes | unattributed |
+| 221 | 0x000000014055C240 | 501 | 0x000000014055C440 | 534 | 33 | no | 0.64 | 0.71 | yes | yes | unattributed |
+| 222 | 0x000000014108C440 | 512 | 0x0000000141035920 | 479 | 33 | no | 1.00 | 0.50 | yes | no | unattributed |
+| 223 | 0x0000000140499280 | 756 | 0x00000001404A0740 | 789 | 33 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 224 | 0x00000001408DCC00 | 583 | 0x000000014008AA90 | 550 | 33 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 225 | 0x00000001408DCC00 | 583 | 0x00000001400E3DF0 | 550 | 33 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 226 | 0x0000000140273FC0 | 440 | 0x00000001403210B0 | 406 | 34 | no | 0.57 | 0.80 | yes | yes | unattributed |
+| 227 | 0x000000014027D470 | 389 | 0x000000014029D570 | 423 | 34 | no | 0.50 | 0.62 | yes | yes | unattributed |
+| 228 | 0x000000014088EF40 | 429 | 0x000000014087DC90 | 395 | 34 | no | 0.50 | 0.50 | yes | yes | unattributed |
+| 229 | 0x0000000140ECB030 | 328 | 0x0000000140ED0C70 | 294 | 34 | no | 1.00 | 1.00 | yes | no | unattributed |
+| 230 | 0x0000000140E1A030 | 434 | 0x0000000140F6B8C0 | 468 | 34 | no | 1.00 | 0.56 | yes | no | unattributed |
+| 231 | 0x00000001412C70A0 | 442 | 0x0000000141526D50 | 476 | 34 | no | 0.50 | 0.50 | yes | no | unattributed |
+| 232 | 0x000000014038C660 | 445 | 0x000000014042A7A0 | 411 | 34 | no | 0.50 | 0.55 | no | no | unattributed |
+| 233 | 0x00000001402FCBF0 | 476 | 0x0000000140B74950 | 511 | 35 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 234 | 0x0000000140ED5BD0 | 247 | 0x0000000140ED2090 | 212 | 35 | no | 1.00 | 0.80 | yes | no | unattributed |
+| 235 | 0x0000000140ED5BD0 | 247 | 0x0000000140ED2620 | 212 | 35 | no | 1.00 | 0.80 | yes | no | unattributed |
+| 236 | 0x00000001402C07C0 | 132 | 0x0000000140E80D30 | 97 | 35 | no | 1.00 | 0.67 | yes | no | unattributed |
+| 237 | 0x00000001409B94B0 | 810 | 0x00000001415241B0 | 775 | 35 | no | 0.50 | 1.00 | yes | no | unattributed |
+| 238 | 0x00000001407E65D0 | 327 | 0x00000001410BE640 | 362 | 35 | no | 0.50 | 0.67 | yes | no | unattributed |
+| 239 | 0x00000001407E65D0 | 327 | 0x00000001410BE7B0 | 362 | 35 | no | 0.50 | 0.67 | yes | no | unattributed |
+| 240 | 0x0000000141389060 | 435 | 0x0000000141325980 | 470 | 35 | no | 0.50 | 0.60 | no | no | unattributed |
+| 241 | 0x0000000140ED18D0 | 214 | 0x0000000140ECAF70 | 178 | 36 | no | 1.00 | 0.67 | yes | yes | unattributed |
+| 242 | 0x0000000140ED18D0 | 214 | 0x0000000140ECB340 | 178 | 36 | no | 1.00 | 0.67 | yes | yes | unattributed |
+| 243 | 0x0000000140ED1620 | 91 | 0x00000001410033F0 | 127 | 36 | no | 1.00 | 0.50 | yes | yes | unattributed |
+| 244 | 0x0000000140ECB030 | 328 | 0x0000000140ED6220 | 364 | 36 | no | 1.00 | 0.67 | yes | no | unattributed |
+| 245 | 0x000000014049D070 | 960 | 0x00000001404AF4E0 | 996 | 36 | no | 0.73 | 0.53 | yes | no | unattributed |
+| 246 | 0x00000001407FBDD0 | 345 | 0x0000000140F9E780 | 309 | 36 | no | 0.60 | 0.67 | yes | no | unattributed |
+| 247 | 0x00000001408DCC00 | 583 | 0x00000001408D7A60 | 547 | 36 | no | 0.50 | 0.60 | yes | no | unattributed |
+| 248 | 0x00000001408DCC00 | 583 | 0x00000001409992C0 | 547 | 36 | no | 0.50 | 0.60 | yes | no | unattributed |
+| 249 | 0x0000000140845E30 | 946 | 0x0000000140845A50 | 982 | 36 | no | 0.58 | 0.64 | no | no | unattributed |
+| 250 | 0x0000000140FB0A30 | 548 | 0x0000000140B74950 | 511 | 37 | no | 1.00 | 0.75 | yes | yes | unattributed |
 
-Showing top 250 of 520 pairs; full list in `matched_neighbours.json`.
+Showing top 250 of 430 pairs; full list in `matched_neighbours.json`.
 
 ## Best pair per open target
 
 | Open VA | Open B | Matched VA | Matched B | Gap | Same callees | Callee J | Const J |
 |---|---:|---|---:|---:|---|---:|---:|
-| 0x00000001404AD9E0 | 338 | 0x00000001404ACE10 | 327 | 11 | yes | 1.00 | 0.70 |
-| 0x00000001404A8270 | 346 | 0x00000001404ACE10 | 327 | 19 | yes | 1.00 | 0.70 |
-| 0x0000000140ED7D40 | 560 | 0x000000014041FAB0 | 540 | 20 | yes | 1.00 | 0.50 |
-| 0x00000001404A71A0 | 359 | 0x00000001404ACE10 | 327 | 32 | yes | 1.00 | 0.70 |
-| 0x00000001408B8B60 | 557 | 0x00000001405B6BE0 | 589 | 32 | yes | 1.00 | 0.80 |
 | 0x00000001407DB6E0 | 482 | 0x00000001407DB8D0 | 447 | 35 | yes | 1.00 | 1.00 |
-| 0x000000014102ED20 | 1161 | 0x000000014102C560 | 1116 | 45 | yes | 1.00 | 0.88 |
-| 0x000000014030D520 | 354 | 0x00000001413A6970 | 307 | 47 | yes | 1.00 | 0.50 |
-| 0x00000001409C8960 | 757 | 0x000000014041F1B0 | 707 | 50 | yes | 1.00 | 0.67 |
 | 0x00000001409D7D10 | 168 | 0x00000001409D9380 | 168 | 0 | no | 1.00 | 0.60 |
 | 0x0000000141024780 | 73 | 0x0000000140E80510 | 73 | 0 | no | 1.00 | 0.50 |
 | 0x0000000140923670 | 524 | 0x0000000140BBFFA0 | 524 | 0 | no | 0.58 | 0.62 |
 | 0x00000001402C07C0 | 132 | 0x0000000140B71C80 | 132 | 0 | no | 1.00 | 1.00 |
-| 0x0000000140A2D7F0 | 396 | 0x0000000140A39140 | 396 | 0 | no | 0.50 | 0.67 |
 | 0x000000014108C440 | 512 | 0x0000000140B74950 | 511 | 1 | no | 1.00 | 1.00 |
 | 0x0000000140490130 | 514 | 0x0000000140495020 | 513 | 1 | no | 0.75 | 0.69 |
 | 0x0000000140494BE0 | 625 | 0x00000001404AC070 | 624 | 1 | no | 0.64 | 0.50 |
 | 0x0000000140E1D0D0 | 467 | 0x0000000140F6B8C0 | 468 | 1 | no | 1.00 | 0.50 |
-| 0x0000000140D37ED0 | 351 | 0x000000014134EF10 | 350 | 1 | no | 0.50 | 0.67 |
 | 0x0000000140ED16D0 | 124 | 0x0000000140ED19B0 | 126 | 2 | no | 1.00 | 0.67 |
 | 0x00000001408382E0 | 495 | 0x00000001401B3D10 | 493 | 2 | no | 0.67 | 0.71 |
 | 0x00000001402820E0 | 461 | 0x00000001403C0750 | 459 | 2 | no | 0.50 | 0.60 |
 | 0x000000014090AD20 | 520 | 0x000000014063D5F0 | 522 | 2 | no | 0.50 | 0.50 |
-| 0x00000001412ED2A0 | 144 | 0x00000001413BF2C0 | 146 | 2 | no | 1.00 | 0.50 |
 | 0x00000001412C70A0 | 442 | 0x0000000141516840 | 440 | 2 | no | 0.50 | 0.50 |
 | 0x0000000140C4B390 | 410 | 0x0000000140C46120 | 412 | 2 | no | 0.60 | 0.60 |
 | 0x0000000140805A40 | 157 | 0x0000000140805540 | 160 | 3 | no | 1.00 | 0.57 |
@@ -332,7 +321,6 @@ Showing top 250 of 520 pairs; full list in `matched_neighbours.json`.
 | 0x000000014038B250 | 378 | 0x000000014043AAC0 | 389 | 11 | no | 0.71 | 0.53 |
 | 0x000000014008F450 | 441 | 0x000000014113B3B0 | 452 | 11 | no | 0.56 | 0.64 |
 | 0x00000001401A8090 | 328 | 0x00000001402CA880 | 317 | 11 | no | 0.50 | 0.50 |
-| 0x000000014150D530 | 390 | 0x000000014024D3B0 | 378 | 12 | no | 0.67 | 0.55 |
 | 0x0000000140ED4320 | 155 | 0x00000001402F7120 | 167 | 12 | no | 1.00 | 0.50 |
 | 0x0000000140A37C50 | 434 | 0x0000000140A37FB0 | 446 | 12 | no | 0.71 | 0.67 |
 | 0x0000000140E1A030 | 434 | 0x0000000140ED6A10 | 421 | 13 | no | 1.00 | 0.62 |
@@ -352,3 +340,15 @@ Showing top 250 of 520 pairs; full list in `matched_neighbours.json`.
 | 0x0000000140ECA5E0 | 125 | 0x0000000140ECAE50 | 141 | 16 | no | 1.00 | 0.50 |
 | 0x0000000140108FC0 | 525 | 0x0000000140297F40 | 541 | 16 | no | 0.50 | 0.60 |
 | 0x0000000140EC4910 | 92 | 0x0000000140EBF2D0 | 75 | 17 | no | 1.00 | 0.50 |
+| 0x0000000140917CA0 | 851 | 0x0000000140918A50 | 868 | 17 | no | 0.57 | 0.50 |
+| 0x00000001409181D0 | 851 | 0x0000000140918530 | 868 | 17 | no | 0.57 | 0.50 |
+| 0x0000000140ED18D0 | 214 | 0x0000000140678700 | 197 | 17 | no | 1.00 | 0.67 |
+| 0x0000000141125EB0 | 434 | 0x0000000141126410 | 417 | 17 | no | 0.67 | 0.50 |
+| 0x00000001403F1C10 | 478 | 0x00000001403F70F0 | 460 | 18 | no | 0.75 | 0.88 |
+| 0x0000000140A38E50 | 378 | 0x0000000140A39140 | 396 | 18 | no | 0.67 | 0.67 |
+| 0x00000001404A0CF0 | 494 | 0x0000000140495020 | 513 | 19 | no | 0.55 | 0.60 |
+| 0x000000014049D070 | 960 | 0x0000000140495580 | 941 | 19 | no | 0.55 | 0.56 |
+| 0x0000000140366560 | 592 | 0x000000014032D450 | 573 | 19 | no | 0.50 | 0.58 |
+| 0x0000000141356CD0 | 480 | 0x00000001407D6BD0 | 499 | 19 | no | 0.50 | 0.50 |
+| 0x0000000141035690 | 460 | 0x0000000141035920 | 479 | 19 | no | 1.00 | 0.75 |
+| 0x00000001407EB2F0 | 375 | 0x0000000140F504C0 | 356 | 19 | no | 0.57 | 0.50 |

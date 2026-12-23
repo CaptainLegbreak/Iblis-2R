@@ -1,0 +1,18 @@
+[
+ {
+  "va": "0x000000014150D530",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "14150D530 vs 14057F360: matched array-move copy 334 B vs target 390 B. Not EQUAL.",
+  "released": "2026-12-23T15:03:44Z",
+  "attempts": 1,
+  "tries": [
+   {
+    "time": "2026-12-23 07:03:44",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_000000014057F360: ours is 334 bytes, the original is 390"
+   }
+  ]
+ }
+]

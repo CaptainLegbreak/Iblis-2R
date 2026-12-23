@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x0000000140D37ED0",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "140D37ED0 vs 14133DD90: attempt1 matched destructor 345 B vs 351 B; attempt2 target layout destructor 346 vs 351. Not EQUAL.",
+  "released": "2026-12-23T15:03:44Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:03:44",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "Owner_140D37ED0::~Owner_140D37ED0: ours is 346 bytes, the original is 351"
+   },
+   {
+    "time": "2026-12-23 07:03:44",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "Owner_140D37ED0::~Owner_140D37ED0: ours is 346 bytes, the original is 351"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1 @@
+1412E7560 vs matched 14043D3A0: false source neighbour. Target is an 89-byte 6-bit varint writer; matched is a 58-byte quest helper. Both attempts compiled to 102 bytes vs 89: our count loop used cmovle and different pointer/nLeft registers (13 bytes extra); target uses a branch loop at 0x1412E7571. Released.

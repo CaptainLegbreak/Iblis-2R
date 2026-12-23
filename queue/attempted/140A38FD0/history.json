@@ -1,0 +1,18 @@
+[
+ {
+  "va": "0x0000000140A38FD0",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "140A38FD0 vs 140A39140: matched CopyTexture copy 396 B vs target 357 B. Not EQUAL.",
+  "released": "2026-12-23T15:03:44Z",
+  "attempts": 1,
+  "tries": [
+   {
+    "time": "2026-12-23 07:03:44",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "Context_140A39140::CopyTexture: ours is 396 bytes, the original is 357"
+   }
+  ]
+ }
+]

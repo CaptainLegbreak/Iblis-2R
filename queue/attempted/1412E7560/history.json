@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x00000001412E7560",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "1412E7560 vs 14043D3A0: target is a LEB128 varint writer (89 B); matched is a quest helper (58 B). Both attempts 102 B vs 89 B: count loop compiled to cmovle instead of target branch. Not EQUAL.",
+  "released": "2026-12-23T15:03:44Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:03:44",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001412E7560: ours ends after 102 bytes, but the original continues (next byte 7c)"
+   },
+   {
+    "time": "2026-12-23 07:03:44",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001412E7560: ours ends after 102 bytes, but the original continues (next byte 7c)"
+   }
+  ]
+ }
+]
