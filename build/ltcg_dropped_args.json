@@ -3864,6 +3864,366 @@
    "sites": 1,
    "manual": true,
    "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: the only call site (0x1403EBEA2) sets neither r9 nor the fifth argument's stack slot; the body writes r9d at 0x14032CB82, on its only path so far, before any read and never touches the slot; not recorded yet, so its own definition has to declare both"
+  },
+  "0x00000001400AD760": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1400AD766, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140188B50": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x140188B56, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140188D20": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x140188D26, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140188EF0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x140188EF6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001401CB980": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1401CB986, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001401F05E0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1401F05E6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001404D7D60": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1404D7D66, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001404E1FB0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1404E1FB6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140666A10": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x140666A16, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x000000014066B3C0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x14066B3C6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140671D30": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x140671D36, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140671F00": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x140671F06, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406A8D50": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406A8D56, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406A8F20": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406A8F26, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406A90F0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406A90F6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406A92C0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406A92C6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406A9490": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406A9496, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406A9660": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406A9666, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406A9830": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406A9836, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406A9A00": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406A9A06, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406A9BD0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406A9BD6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406A9DA0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406A9DA6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406A9F70": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406A9F76, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406AA140": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406AA146, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406AA310": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406AA316, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406AA4E0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406AA4E6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406AA6B0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406AA6B6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406AA880": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406AA886, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406AAA50": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406AAA56, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406AAC20": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406AAC26, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406AADF0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406AADF6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406BB820": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406BB826, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406BB9F0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406BB9F6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x00000001406C20E0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x1406C20E6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140843860": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: the three call sites (in 0x140841E00 and 0x140842A40) leave rcx alone, but for a leftover scratch constant at 0x140841E6C; the body writes rcx at 0x140843866, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140CBF7B0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x140CBF7B6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140CC24D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x140CC24D6, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140CDF450": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x140CDF456, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140CFBA20": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x140CFBA26, on its only path so far, before any read; the recorded definition declares the argument"
+  },
+  "0x0000000140D05940": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: neither call site sets rcx for the call; the body writes rcx at 0x140D05946, on its only path so far, before any read; the recorded definition declares the argument"
   }
  }
 }
