@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F83390",
+ "target": "Handler_140F83390::Load",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Free_140F83390, Shared_0000000140614050::Shared_0000000140614050, Shared_0000000140614050::Count, Shared_0000000140614050::AddRef, Shared_0000000140614050::Drop, Shared_0000000140614050::Kill, Shared_0000000140614050::Release, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_140F83390::Data, Text_140F83390::Length, Name_140F83390::Name_140F83390, UText_140F83390::?$Ref_140F83390::?$Ref_140F83390, UText_140F83390::?$Ref_140F83390::~?$Ref_140F83390, Name_140F83390::Data, Name_140F83390::IsEmpty, Name_140F83390::Hash, Name_140F83390::Length, Name_140F83390::~Name_140F83390, CallbackList_140F84220::CallbackList_140F84220, ResourceTop_140F83390::ResourceTop_140F83390, ResourceLists_140F83390::ResourceLists_140F83390, ResourceBase_140F83390::ResourceBase_140F83390, D::?$Array_140F83390::?$Array_140F83390, D::?$Array_140F83390::Swap, Resource_140F83B40::Resource_140F83B40, Resource_140F83B40::Swap, Swap_140F83390, UResource_140F83B40::?$Ref_140F83390::?$Ref_140F83390, UResource_140F83B40::?$Ref_140F83390::?$Ref_140F83390, UResource_140F83B40::?$Ref_140F83390::?$Ref_140F83390, UResource_140F83B40::?$Ref_140F83390::~?$Ref_140F83390, UResource_140F83B40::?$Ref_140F83390::Assign, UResource_140F83B40::?$Ref_140F83390::Assign, Allocate_140F83390, TextBlock_1407E5650::GetLength, TextBlock_1407E5650::GetData, EqualBytes_1407E5650, Table_140F3DD50::FindNode, Path_140F83390::Path_140F83390, Path_140F83390::~Path_140F83390, Section_140F83390::Lock, Section_140F83390::Unlock, Guard_140F83390::Guard_140F83390, Guard_140F83390::~Guard_140F83390, Report_140F83390::Set, New_140F83390, Handler_140F83390::Section, Handler_140F83390::Enter, Swap_140F83390, Swap_140F83390, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x00000001407E5650",
+  "0x0000000140F83390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ff577dd200e12a26f441201b92b874cdd7626067c97fea0d0994c5291d35def4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 09:06:43",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 2,
+ "history": []
+}
