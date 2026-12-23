@@ -1,0 +1,24 @@
+void sub_000000014073C300(void* p1, void* p2);   // 0x000000014073C300
+void protobuf_AddDesc_item_sold_2eproto();   // 0x000000014073C420
+void* sub_0000000140A69D80();   // 0x0000000140A69D80
+struct Owned_140718EE0;
+void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
+
+struct sub_000000014073C3E0_Object;
+extern sub_000000014073C3E0_Object* ItemSold_default_instance_;   // 0x0000000141DDCE00
+extern void* ItemSold_descriptor_;   // 0x0000000141EF8408
+
+// 0x000000014073C390
+void sub_000000014073C390(void* p1, void* p2)
+{
+    sub_000000014073C300(p1, p2);
+    sub_000000014073C3E0_Object* pType = ItemSold_default_instance_;
+    if (!pType)
+    {
+        protobuf_AddDesc_item_sold_2eproto();
+        pType = ItemSold_default_instance_;
+    }
+    void* pKey = ItemSold_descriptor_;
+    void* pRegistry = sub_0000000140A69D80();
+    sub_0000000140A6A0B0(pRegistry, pKey, reinterpret_cast<Owned_140718EE0*>(pType));
+}

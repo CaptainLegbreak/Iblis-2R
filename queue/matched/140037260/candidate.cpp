@@ -1,4 +1,5 @@
-extern void* g_0000000141E16B70; // 0x0000000141E16B70
+struct Setting_1405EF580;
+extern Setting_1405EF580* g_0000000141E16B70;   // 0x0000000141E16B70
 // Registers a console setting and frees its temporary default text.
 struct IAllocator_415AEB00
 {
@@ -34,7 +35,7 @@ void sub_0000000140037260()
         void* pMemory = tDefault.pData;
         sub_0000000140BB4BD0()->Free(pMemory);
     }
-    g_0000000141E16B70 = pSetting;
+    g_0000000141E16B70 = (Setting_1405EF580*)pSetting;
 }
 
 

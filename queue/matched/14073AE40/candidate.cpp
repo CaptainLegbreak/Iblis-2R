@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_item_repaired_2eproto();   // 0x000000014073B1C0
 // the message's descriptor, reflection, default instance and field offsets
-extern void* ItemRepaired_descriptor_;   // 0x0000000141EF83F8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ItemRepaired_descriptor_;   // 0x0000000141EF83F8
 extern void* ItemRepaired_reflection_;   // 0x0000000141EF8400
 struct sub_000000014073B180_Object;
 extern sub_000000014073B180_Object* ItemRepaired_default_instance_;   // 0x0000000141DDCDF8
@@ -271,7 +272,7 @@ void sub_000000014073AE40()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("item_repaired.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\item_repaired.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    ItemRepaired_descriptor_ = (void*)file->message_type(0);
+    ItemRepaired_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     ItemRepaired_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ItemRepaired_descriptor_, (Message_140712050* const&)ItemRepaired_default_instance_, (const int*)g_0000000141748AB8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);

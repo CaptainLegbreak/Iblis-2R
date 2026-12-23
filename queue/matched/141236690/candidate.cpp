@@ -12,9 +12,10 @@ struct Owned_140718EE0
 extern Deletable_0000000141236740* g_0000000141E10028;   // 0x0000000141E10028
 extern Deletable_0000000141236740* ChannelRole_default_instance_;   // 0x0000000141E10018
 extern Deletable_0000000141236740* g_0000000141E10020;   // 0x0000000141E10020
-extern void* ChannelPrivilegeSet_descriptor_;   // 0x0000000141F67340
-extern void* ChannelRole_descriptor_;   // 0x0000000141F67330
-extern void* ChannelRoleSet_descriptor_;   // 0x0000000141F67358
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ChannelPrivilegeSet_descriptor_;   // 0x0000000141F67340
+extern const ::google::protobuf::Descriptor* ChannelRole_descriptor_;   // 0x0000000141F67330
+extern const ::google::protobuf::Descriptor* ChannelRoleSet_descriptor_;   // 0x0000000141F67358
 
 void sub_0000000141236600(void* p1, void* p2);   // 0x0000000141236600
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto();   // 0x00000001412367E0
@@ -31,7 +32,7 @@ void* sub_0000000141236690(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto();
         pFirst = g_0000000141E10028;
     }
-    void* pFirstName = ChannelPrivilegeSet_descriptor_;
+    void* pFirstName = (void*)ChannelPrivilegeSet_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_0000000141236740* pSecond = ChannelRole_default_instance_;
@@ -40,7 +41,7 @@ void* sub_0000000141236690(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto();
         pSecond = ChannelRole_default_instance_;
     }
-    void* pSecondName = ChannelRole_descriptor_;
+    void* pSecondName = (void*)ChannelRole_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
     Deletable_0000000141236740* pThird = g_0000000141E10020;
@@ -49,7 +50,7 @@ void* sub_0000000141236690(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fchannel_role_set_2eproto();
         pThird = g_0000000141E10020;
     }
-    void* pThirdName = ChannelRoleSet_descriptor_;
+    void* pThirdName = (void*)ChannelRoleSet_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pThirdName, reinterpret_cast<Owned_140718EE0*>(pThird));
 }

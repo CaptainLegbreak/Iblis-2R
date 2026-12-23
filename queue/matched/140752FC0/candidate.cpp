@@ -159,7 +159,8 @@ void sub_0000000140752F30();   // 0x0000000140752F30
 extern const char g_0000000141751010[];   // 0x0000000141751010
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern void* OnlineGameCreationSettings_default_instance_;   // 0x0000000141DDCE88
+struct Object_0000000140752F80;
+extern Object_0000000140752F80* OnlineGameCreationSettings_default_instance_;   // 0x0000000141DDCE88
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000140752F80();   // 0x0000000140752F80
 
@@ -213,6 +214,6 @@ void protobuf_AddDesc_settings_game_online_creation_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_0000000141750E00, 329);
     InternalRegisterGeneratedFile("settings_game_online_creation.proto", (void (*)(void*, void*))&sub_0000000140752F30);
-    OnlineGameCreationSettings_default_instance_ = (void*)new Object1_140752FC0;
+    OnlineGameCreationSettings_default_instance_ = (Object_0000000140752F80*)(new Object1_140752FC0);
     sub_0000000140A6C280(&sub_0000000140752F80);
 }

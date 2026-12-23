@@ -170,9 +170,11 @@ void protobuf_AddDesc_settings_system_memory_2eproto();   // 0x00000001407543C0
 extern const char g_000000014174BF60[];   // 0x000000014174BF60
 void* sub_000000014072B940(void* p1, void* p2);   // 0x000000014072B940
 extern const char g_000000014174C1A0[];   // 0x000000014174C1A0
-extern void* g_0000000141DDCE70;   // 0x0000000141DDCE70
+struct Object_000000014074FA30;
+extern Object_000000014074FA30* g_0000000141DDCE70;   // 0x0000000141DDCE70
 extern void* GpuDetails_default_instance_;   // 0x0000000141DDCEA0
-extern void* g_0000000141DDCE90;   // 0x0000000141DDCE90
+struct Object_0000000140754380;
+extern Object_0000000140754380* g_0000000141DDCE90;   // 0x0000000141DDCE90
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_000000014072B990();   // 0x000000014072B990
 

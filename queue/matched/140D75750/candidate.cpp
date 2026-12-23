@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_user_report_V4_2eproto();   // 0x0000000140D75AD0
 // the message's descriptor, reflection, default instance and field offsets
-extern void* UserReportV4_descriptor_;   // 0x0000000141F64DA0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* UserReportV4_descriptor_;   // 0x0000000141F64DA0
 extern void* UserReportV4_reflection_;   // 0x0000000141F64DA8
 struct Object_140D75A90;
 extern Object_140D75A90* UserReportV4_default_instance_;   // 0x0000000141DEB8E0
@@ -271,7 +272,7 @@ void sub_0000000140D75750()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("user_report_V4.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\user_report_V4.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    UserReportV4_descriptor_ = (void*)file->message_type(0);
+    UserReportV4_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     UserReportV4_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)UserReportV4_descriptor_, (Message_140712050* const&)UserReportV4_default_instance_, (const int*)g_00000001417A5D70, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0xA8);

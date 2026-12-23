@@ -36,19 +36,20 @@ struct Service_1407FD670
     virtual void Destroy(int nFlags);
 };
 
-extern void* g_0000000141DEA130;   // 0x0000000141DEA130
+struct ClassMap;
+extern ClassMap* g_0000000141DEA130;   // 0x0000000141DEA130
 extern Service_1407FD670* g_0000000141DEA138;   // 0x0000000141DEA138
 
 // Tears down the two globals: the registry (with its buffer) and the service.
 // 0x00000001407FD670
 void sub_00000001407FD670()
 {
-    if (Registry_1407FD670* pRegistry = (Registry_1407FD670*)g_0000000141DEA130)
+    if (Registry_1407FD670* pRegistry = (Registry_1407FD670*)((void*)g_0000000141DEA130))
     {
         pRegistry->~Registry_1407FD670();
         Free_1407FD670(pRegistry);
     }
-    g_0000000141DEA130 = nullptr;
+    g_0000000141DEA130 = (ClassMap*)nullptr;
     if (Service_1407FD670* pService = g_0000000141DEA138)
     {
         pService->Destroy(0);

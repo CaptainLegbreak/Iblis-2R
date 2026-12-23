@@ -261,24 +261,26 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_list_types_2eproto();   // 0x00000001412291B0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* BlockedPlayer_descriptor_;   // 0x0000000141F67270
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* BlockedPlayer_descriptor_;   // 0x0000000141F67270
 struct Deletable_00000001412290C0;
 extern Deletable_00000001412290C0* g_0000000141E0FFD8;   // 0x0000000141E0FFD8
 extern int g_0000000141748AB8[];   // 0x0000000141748AB8
-extern void* BlockedPlayer_reflection_;   // 0x0000000141F67290
-extern void* BlockPlayerOptions_descriptor_;   // 0x0000000141F67278
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* BlockedPlayer_reflection_;   // 0x0000000141F67290
+extern const ::google::protobuf::Descriptor* BlockPlayerOptions_descriptor_;   // 0x0000000141F67278
 extern Deletable_00000001412290C0* g_0000000141E0FFD0;   // 0x0000000141E0FFD0
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* BlockPlayerOptions_reflection_;   // 0x0000000141F67298
-extern void* UnblockPlayerOptions_descriptor_;   // 0x0000000141F67288
+extern const ::google::protobuf::internal::GeneratedMessageReflection* BlockPlayerOptions_reflection_;   // 0x0000000141F67298
+extern const ::google::protobuf::Descriptor* UnblockPlayerOptions_descriptor_;   // 0x0000000141F67288
 extern Deletable_00000001412290C0* g_0000000141E0FFC0;   // 0x0000000141E0FFC0
 extern const int g_0000000141749CD4_2[];   // 0x0000000141749CD4
-extern void* UnblockPlayerOptions_reflection_;   // 0x0000000141F672A8
-extern void* UnblockPlayerAssignment_descriptor_;   // 0x0000000141F672A0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* UnblockPlayerOptions_reflection_;   // 0x0000000141F672A8
+extern const ::google::protobuf::Descriptor* UnblockPlayerAssignment_descriptor_;   // 0x0000000141F672A0
 extern Deletable_00000001412290C0* g_0000000141E0FFC8;   // 0x0000000141E0FFC8
 extern const int g_0000000141749CD4_3[];   // 0x0000000141749CD4
-extern void* UnblockPlayerAssignment_reflection_;   // 0x0000000141F67268
-extern void* BlockListState_descriptor_;   // 0x0000000141F672B0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* UnblockPlayerAssignment_reflection_;   // 0x0000000141F67268
+extern const ::google::protobuf::Descriptor* BlockListState_descriptor_;   // 0x0000000141F672B0
 extern void* BlockListState_reflection_;   // 0x0000000141F67260
 extern Deletable_00000001412290C0* g_0000000141E0FFB8;   // 0x0000000141E0FFB8
 extern const int g_0000000141749CD4_4[];   // 0x0000000141749CD4
@@ -291,31 +293,31 @@ void sub_0000000141228990()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v1/block_list_types.proto"));
 #line 56 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\block_list_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    BlockedPlayer_descriptor_ = (void*)file->message_type(0);
+    BlockedPlayer_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)BlockedPlayer_descriptor_, (Message_140712050* const&)g_0000000141E0FFD8, (const int*)g_0000000141748AB8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor1 = (void*)file->message_type(1);
-    BlockedPlayer_reflection_ = pReflection1;
-    BlockPlayerOptions_descriptor_ = pDescriptor1;
+    BlockedPlayer_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    BlockPlayerOptions_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)BlockPlayerOptions_descriptor_, (Message_140712050* const&)g_0000000141E0FFD0, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor3 = (void*)file->message_type(2);
-    BlockPlayerOptions_reflection_ = pReflection3;
-    UnblockPlayerOptions_descriptor_ = pDescriptor3;
+    BlockPlayerOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    UnblockPlayerOptions_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)UnblockPlayerOptions_descriptor_, (Message_140712050* const&)g_0000000141E0FFC0, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor5 = (void*)file->message_type(3);
-    UnblockPlayerOptions_reflection_ = pReflection5;
-    UnblockPlayerAssignment_descriptor_ = pDescriptor5;
+    UnblockPlayerOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection5;
+    UnblockPlayerAssignment_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)UnblockPlayerAssignment_descriptor_, (Message_140712050* const&)g_0000000141E0FFC8, (const int*)g_0000000141749CD4_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor7 = (void*)file->message_type(4);
-    UnblockPlayerAssignment_reflection_ = pReflection7;
-    BlockListState_descriptor_ = pDescriptor7;
+    UnblockPlayerAssignment_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection7;
+    BlockListState_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor7;
     BlockListState_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)BlockListState_descriptor_, (Message_140712050* const&)g_0000000141E0FFB8, (const int*)g_0000000141749CD4_4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);

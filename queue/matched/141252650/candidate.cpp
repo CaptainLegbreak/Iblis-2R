@@ -261,29 +261,31 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fnotification_types_2eproto();   // 0x0000000141252D50
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* Target_descriptor_;   // 0x0000000141F675E0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* Target_descriptor_;   // 0x0000000141F675E0
 struct Deletable_0000000141252C90;
 struct Message_141E10158
 {
     static Deletable_0000000141252C90* default_instance_;   // 0x0000000141E10158
 };
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* Target_reflection_;   // 0x0000000141F675E8
-extern void* TargetIdentity_descriptor_;   // 0x0000000141F675B8
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Target_reflection_;   // 0x0000000141F675E8
+extern const ::google::protobuf::Descriptor* TargetIdentity_descriptor_;   // 0x0000000141F675B8
 struct Message_141E10150
 {
     static Deletable_0000000141252C90* default_instance_;   // 0x0000000141E10150
 };
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
-extern void* TargetIdentity_reflection_;   // 0x0000000141F675C0
-extern void* Subscription_descriptor_;   // 0x0000000141F675D8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* TargetIdentity_reflection_;   // 0x0000000141F675C0
+extern const ::google::protobuf::Descriptor* Subscription_descriptor_;   // 0x0000000141F675D8
 struct Message_141E10140
 {
     static Deletable_0000000141252C90* default_instance_;   // 0x0000000141E10140
 };
 extern const int g_00000001417DEA48[];   // 0x00000001417DEA48
-extern void* Subscription_reflection_;   // 0x0000000141F675C8
-extern void* Notification_descriptor_;   // 0x0000000141F675F8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Subscription_reflection_;   // 0x0000000141F675C8
+extern const ::google::protobuf::Descriptor* Notification_descriptor_;   // 0x0000000141F675F8
 extern void* Notification_reflection_;   // 0x0000000141F675F0
 struct Message_141E10148
 {
@@ -299,25 +301,25 @@ void sub_0000000141252650()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/notification_types.proto"));
 #line 52 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\notification_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    Target_descriptor_ = (void*)file->message_type(0);
+    Target_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Target_descriptor_, (Message_140712050* const&)Message_141E10158::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    Target_reflection_ = pReflection1;
-    TargetIdentity_descriptor_ = pDescriptor1;
+    Target_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    TargetIdentity_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)TargetIdentity_descriptor_, (Message_140712050* const&)Message_141E10150::default_instance_, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor3 = (void*)file->message_type(2);
-    TargetIdentity_reflection_ = pReflection3;
-    Subscription_descriptor_ = pDescriptor3;
+    TargetIdentity_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    Subscription_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Subscription_descriptor_, (Message_140712050* const&)Message_141E10140::default_instance_, (const int*)g_00000001417DEA48, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor5 = (void*)file->message_type(3);
-    Subscription_reflection_ = pReflection5;
-    Notification_descriptor_ = pDescriptor5;
+    Subscription_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection5;
+    Notification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor5;
     Notification_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Notification_descriptor_, (Message_140712050* const&)Message_141E10148::default_instance_, (const int*)g_00000001417E69D0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x70);

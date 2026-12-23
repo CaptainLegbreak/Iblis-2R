@@ -261,7 +261,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_game_completed_respec_2eproto();   // 0x0000000140D677A0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* CompletedRespec_descriptor_;   // 0x0000000141F64C78
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* CompletedRespec_descriptor_;   // 0x0000000141F64C78
 extern void* CompletedRespec_reflection_;   // 0x0000000141F64C60
 struct Deletable_0000000140D67730;
 struct Message_141DEB878
@@ -269,7 +270,7 @@ struct Message_141DEB878
     static Deletable_0000000140D67730* default_instance_;   // 0x0000000141DEB878
 };
 extern const int g_00000001417A3AA8[];   // 0x00000001417A3AA8
-extern void* CompletedRespec_RespecDetails_descriptor_;   // 0x0000000141F64C68
+extern const ::google::protobuf::Descriptor* CompletedRespec_RespecDetails_descriptor_;   // 0x0000000141F64C68
 extern void* CompletedRespec_RespecDetails_reflection_;   // 0x0000000141F64C80
 extern Deletable_0000000140D67730* CompletedRespec_RespecDetails_default_instance_;   // 0x0000000141DEB870
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
@@ -282,11 +283,11 @@ void sub_0000000140D672E0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_completed_respec.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_completed_respec.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    CompletedRespec_descriptor_ = (void*)file->message_type(0);
+    CompletedRespec_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     CompletedRespec_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)CompletedRespec_descriptor_, (Message_140712050* const&)Message_141DEB878::default_instance_, (const int*)g_00000001417A3AA8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
-    CompletedRespec_RespecDetails_descriptor_ = (void*)((const Descriptor_140712050*)CompletedRespec_descriptor_)->nested_type(0);
+    CompletedRespec_RespecDetails_descriptor_ = (const ::google::protobuf::Descriptor*)((void*)((const Descriptor_140712050*)((void*)CompletedRespec_descriptor_))->nested_type(0));
     CompletedRespec_RespecDetails_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)CompletedRespec_RespecDetails_descriptor_, (Message_140712050* const&)CompletedRespec_RespecDetails_default_instance_, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);

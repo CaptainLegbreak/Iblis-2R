@@ -261,7 +261,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_game_ended_2eproto();   // 0x00000001407299F0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* GameEnded_descriptor_;   // 0x0000000141EF82F8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* GameEnded_descriptor_;   // 0x0000000141EF82F8
 extern void* GameEnded_reflection_;   // 0x0000000141EF82F0
 struct Deletable_0000000140729980;
 struct Message_141DDCD90
@@ -269,7 +270,7 @@ struct Message_141DDCD90
     static Deletable_0000000140729980* default_instance_;   // 0x0000000141DDCD90
 };
 extern const int g_000000014174BE98[];   // 0x000000014174BE98
-extern void* GameEnded_GameSessionDetails_descriptor_;   // 0x0000000141EF82D8
+extern const ::google::protobuf::Descriptor* GameEnded_GameSessionDetails_descriptor_;   // 0x0000000141EF82D8
 extern void* GameEnded_GameSessionDetails_reflection_;   // 0x0000000141EF82E8
 extern Deletable_0000000140729980* g_0000000141DDCD98;   // 0x0000000141DDCD98
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
@@ -282,11 +283,11 @@ void sub_0000000140729530()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_ended.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_ended.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    GameEnded_descriptor_ = (void*)file->message_type(0);
+    GameEnded_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GameEnded_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GameEnded_descriptor_, (Message_140712050* const&)Message_141DDCD90::default_instance_, (const int*)g_000000014174BE98, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
-    GameEnded_GameSessionDetails_descriptor_ = (void*)((const Descriptor_140712050*)GameEnded_descriptor_)->nested_type(0);
+    GameEnded_GameSessionDetails_descriptor_ = (const ::google::protobuf::Descriptor*)((void*)((const Descriptor_140712050*)((void*)GameEnded_descriptor_))->nested_type(0));
     GameEnded_GameSessionDetails_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GameEnded_GameSessionDetails_descriptor_, (Message_140712050* const&)g_0000000141DDCD98, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);

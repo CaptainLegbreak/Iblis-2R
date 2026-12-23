@@ -257,9 +257,11 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_settings_system_cpu_2eproto();   // 0x000000014074FA70
 // the message's descriptor, reflection, default instance and field offsets
-extern void* CpuDetails_descriptor_;   // 0x0000000141EF8548
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* CpuDetails_descriptor_;   // 0x0000000141EF8548
 extern void* CpuDetails_reflection_;   // 0x0000000141EF8550
-extern void* g_0000000141DDCE70;   // 0x0000000141DDCE70
+struct Object_000000014074FA30;
+extern Object_000000014074FA30* g_0000000141DDCE70;   // 0x0000000141DDCE70
 extern const int g_000000014174ED38[];   // 0x000000014174ED38
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its message's reflection.
@@ -270,7 +272,7 @@ void sub_000000014074F6F0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("settings_system_cpu.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\settings_system_cpu.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    CpuDetails_descriptor_ = (void*)file->message_type(0);
+    CpuDetails_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     CpuDetails_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)CpuDetails_descriptor_, (Message_140712050* const&)g_0000000141DDCE70, (const int*)g_000000014174ED38, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);

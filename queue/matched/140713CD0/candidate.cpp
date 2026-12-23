@@ -261,7 +261,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_client_game_closed_2eproto();   // 0x0000000140714190
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* GameClientClosed_descriptor_;   // 0x0000000141EF81B8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* GameClientClosed_descriptor_;   // 0x0000000141EF81B8
 extern void* GameClientClosed_reflection_;   // 0x0000000141EF81A0
 struct Deletable_0000000140714120;
 struct Message_141DDCD18
@@ -269,7 +270,7 @@ struct Message_141DDCD18
     static Deletable_0000000140714120* default_instance_;   // 0x0000000141DDCD18
 };
 extern const int g_0000000141749258[];   // 0x0000000141749258
-extern void* GameClientClosed_ClosingContext_descriptor_;   // 0x0000000141EF81B0
+extern const ::google::protobuf::Descriptor* GameClientClosed_ClosingContext_descriptor_;   // 0x0000000141EF81B0
 extern void* GameClientClosed_ClosingContext_reflection_;   // 0x0000000141EF81A8
 extern Deletable_0000000140714120* GameClientClosed_ClosingContext_default_instance_;   // 0x0000000141DDCD20
 extern int g_0000000141749290[];   // 0x0000000141749290
@@ -282,11 +283,11 @@ void sub_0000000140713CD0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("client_game_closed.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\client_game_closed.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    GameClientClosed_descriptor_ = (void*)file->message_type(0);
+    GameClientClosed_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GameClientClosed_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GameClientClosed_descriptor_, (Message_140712050* const&)Message_141DDCD18::default_instance_, (const int*)g_0000000141749258, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x80);
-    GameClientClosed_ClosingContext_descriptor_ = (void*)((const Descriptor_140712050*)GameClientClosed_descriptor_)->nested_type(0);
+    GameClientClosed_ClosingContext_descriptor_ = (const ::google::protobuf::Descriptor*)((void*)((const Descriptor_140712050*)((void*)GameClientClosed_descriptor_))->nested_type(0));
     GameClientClosed_ClosingContext_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GameClientClosed_ClosingContext_descriptor_, (Message_140712050* const&)GameClientClosed_ClosingContext_default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);

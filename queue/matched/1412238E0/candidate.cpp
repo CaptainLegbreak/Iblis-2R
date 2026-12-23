@@ -12,9 +12,10 @@ struct Owned_140718EE0
 extern Deletable_0000000141223990* g_0000000141E0FFA0;   // 0x0000000141E0FFA0
 extern Deletable_0000000141223990* g_0000000141E0FF98;   // 0x0000000141E0FF98
 extern Deletable_0000000141223990* g_0000000141E0FF90;   // 0x0000000141E0FF90
-extern void* ContentHandleRequest_descriptor_;   // 0x0000000141F67220
-extern void* GetTitleIconsRequest_descriptor_;   // 0x0000000141F67210
-extern void* GetTitleIconsResponse_descriptor_;   // 0x0000000141F67200
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ContentHandleRequest_descriptor_;   // 0x0000000141F67220
+extern const ::google::protobuf::Descriptor* GetTitleIconsRequest_descriptor_;   // 0x0000000141F67210
+extern const ::google::protobuf::Descriptor* GetTitleIconsResponse_descriptor_;   // 0x0000000141F67200
 
 void sub_0000000141223850(void* p1, void* p2);   // 0x0000000141223850
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fresource_service_2eproto();   // 0x0000000141223A30
@@ -31,7 +32,7 @@ void* sub_00000001412238E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fresource_service_2eproto();
         pFirst = g_0000000141E0FFA0;
     }
-    void* pFirstName = ContentHandleRequest_descriptor_;
+    void* pFirstName = (void*)ContentHandleRequest_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_0000000141223990* pSecond = g_0000000141E0FF98;
@@ -40,7 +41,7 @@ void* sub_00000001412238E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fresource_service_2eproto();
         pSecond = g_0000000141E0FF98;
     }
-    void* pSecondName = GetTitleIconsRequest_descriptor_;
+    void* pSecondName = (void*)GetTitleIconsRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
     Deletable_0000000141223990* pThird = g_0000000141E0FF90;
@@ -49,7 +50,7 @@ void* sub_00000001412238E0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fresource_service_2eproto();
         pThird = g_0000000141E0FF90;
     }
-    void* pThirdName = GetTitleIconsResponse_descriptor_;
+    void* pThirdName = (void*)GetTitleIconsResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pThirdName, reinterpret_cast<Owned_140718EE0*>(pThird));
 }

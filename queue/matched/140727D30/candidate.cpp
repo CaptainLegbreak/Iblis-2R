@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_game_started_2eproto();   // 0x00000001407280B0
 // the message's descriptor, reflection, default instance and field offsets
-extern void* GameStarted_descriptor_;   // 0x0000000141EF82D0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* GameStarted_descriptor_;   // 0x0000000141EF82D0
 extern void* GameStarted_reflection_;   // 0x0000000141EF82C0
 struct Owned_140728070;
 extern Owned_140728070* GameStarted_default_instance_;   // 0x0000000141DDCD88
@@ -271,7 +272,7 @@ void sub_0000000140727D30()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_started.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_started.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    GameStarted_descriptor_ = (void*)file->message_type(0);
+    GameStarted_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GameStarted_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GameStarted_descriptor_, (Message_140712050* const&)GameStarted_default_instance_, (const int*)g_000000014174B8D0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x58);

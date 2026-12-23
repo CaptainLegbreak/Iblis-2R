@@ -7,7 +7,8 @@ typedef void* (*Realloc_0000000141041C90)(void* pMemory, unsigned long long nSiz
 extern Realloc_0000000141041C90 g_0000000141DE7260;   // 0x0000000141DE7260
 void* sub_00000001407E2E00(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2E00
 
-extern void* g_0000000141EBBCD0;   // 0x0000000141EBBCD0
+struct Item_141041B70;
+extern Item_141041B70** g_0000000141EBBCD0;   // 0x0000000141EBBCD0
 extern unsigned int g_0000000141EBBCDC;   // 0x0000000141EBBCDC
 
 inline void* Reallocate(void* pMemory, unsigned long long nSize)
@@ -32,10 +33,10 @@ inline void* Reallocate(void* pMemory, unsigned long long nSize)
 // 0x0000000141041C90
 bool sub_0000000141041C90(void* pUnused, unsigned int nCount)
 {
-    void* pTable = Reallocate(g_0000000141EBBCD0, (unsigned long long)nCount * 8);
+    void* pTable = Reallocate((void*)g_0000000141EBBCD0, (unsigned long long)nCount * 8);
     if (!pTable)
         return false;
-    g_0000000141EBBCD0 = pTable;
+    g_0000000141EBBCD0 = (Item_141041B70**)pTable;
     g_0000000141EBBCDC = nCount;
     return true;
 }

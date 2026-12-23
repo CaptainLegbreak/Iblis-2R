@@ -106,20 +106,21 @@ extern Message_1411B64D0* DestroySessionRequest_reflection_;   // 0x0000000141F6
 extern Message_1411B64D0* SessionGameTimeWarningNotification_reflection_;   // 0x0000000141F66870
 extern Message_1411B64D0* CreateSessionResponse_reflection_;   // 0x0000000141F66878
 extern Message_1411B64D0* SessionCreatedNotification_reflection_;   // 0x0000000141F668A0
-extern Message_1411B64D0* CreateSessionRequest_reflection_;   // 0x0000000141F668A8
-extern Message_1411B64D0* SessionQueueUpdatedNotification_reflection_;   // 0x0000000141F668B0
-extern Message_1411B64D0* MarkSessionsAliveRequest_reflection_;   // 0x0000000141F668D0
-extern Message_1411B64D0* SessionQueueEndNotification_reflection_;   // 0x0000000141F668D8
-extern Message_1411B64D0* GetSignedSessionStateResponse_reflection_;   // 0x0000000141F66900
-extern Message_1411B64D0* GetGameSessionInfoRequest_reflection_;   // 0x0000000141F66908
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* CreateSessionRequest_reflection_;   // 0x0000000141F668A8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionQueueUpdatedNotification_reflection_;   // 0x0000000141F668B0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MarkSessionsAliveRequest_reflection_;   // 0x0000000141F668D0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionQueueEndNotification_reflection_;   // 0x0000000141F668D8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetSignedSessionStateResponse_reflection_;   // 0x0000000141F66900
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetGameSessionInfoRequest_reflection_;   // 0x0000000141F66908
 
 // 0x00000001411B64D0
 void sub_00000001411B64D0()
 {
     if (Message_141E0FAD0::default_instance_)
         Message_141E0FAD0::default_instance_->DeletingDestructor(1);
-    if (CreateSessionRequest_reflection_)
-        CreateSessionRequest_reflection_->DeletingDestructor(1);
+    if ((Message_1411B64D0*)CreateSessionRequest_reflection_)
+        ((Message_1411B64D0*)CreateSessionRequest_reflection_)->DeletingDestructor(1);
     if (g_0000000141E0FAB0)
         g_0000000141E0FAB0->DeletingDestructor(1);
     if (CreateSessionResponse_reflection_)
@@ -142,8 +143,8 @@ void sub_00000001411B64D0()
         GetSessionStateByBenefactorResponse_reflection_->DeletingDestructor(1);
     if (g_0000000141E0FAD8)
         g_0000000141E0FAD8->DeletingDestructor(1);
-    if (MarkSessionsAliveRequest_reflection_)
-        MarkSessionsAliveRequest_reflection_->DeletingDestructor(1);
+    if ((Message_1411B64D0*)MarkSessionsAliveRequest_reflection_)
+        ((Message_1411B64D0*)MarkSessionsAliveRequest_reflection_)->DeletingDestructor(1);
     if (g_0000000141E0FB30)
         g_0000000141E0FB30->DeletingDestructor(1);
     if (MarkSessionsAliveResponse_reflection_)
@@ -162,8 +163,8 @@ void sub_00000001411B64D0()
         GetSignedSessionStateRequest_reflection_->DeletingDestructor(1);
     if (g_0000000141E0FB08)
         g_0000000141E0FB08->DeletingDestructor(1);
-    if (GetSignedSessionStateResponse_reflection_)
-        GetSignedSessionStateResponse_reflection_->DeletingDestructor(1);
+    if ((Message_1411B64D0*)GetSignedSessionStateResponse_reflection_)
+        ((Message_1411B64D0*)GetSignedSessionStateResponse_reflection_)->DeletingDestructor(1);
     if (RefreshSessionKeyRequest_default_instance_)
         RefreshSessionKeyRequest_default_instance_->DeletingDestructor(1);
     if (RefreshSessionKeyRequest_reflection_)
@@ -174,8 +175,8 @@ void sub_00000001411B64D0()
         RefreshSessionKeyResponse_reflection_->DeletingDestructor(1);
     if (Message_141E0FB40::default_instance_)
         Message_141E0FB40::default_instance_->DeletingDestructor(1);
-    if (GetGameSessionInfoRequest_reflection_)
-        GetGameSessionInfoRequest_reflection_->DeletingDestructor(1);
+    if ((Message_1411B64D0*)GetGameSessionInfoRequest_reflection_)
+        ((Message_1411B64D0*)GetGameSessionInfoRequest_reflection_)->DeletingDestructor(1);
     if (Message_141E0FAF8::default_instance_)
         Message_141E0FAF8::default_instance_->DeletingDestructor(1);
     if (GetGameSessionInfoResponse_reflection_)
@@ -198,10 +199,10 @@ void sub_00000001411B64D0()
         SessionGameTimeWarningNotification_reflection_->DeletingDestructor(1);
     if (Message_141E0FB10::default_instance_)
         Message_141E0FB10::default_instance_->DeletingDestructor(1);
-    if (SessionQueueUpdatedNotification_reflection_)
-        SessionQueueUpdatedNotification_reflection_->DeletingDestructor(1);
+    if ((Message_1411B64D0*)SessionQueueUpdatedNotification_reflection_)
+        ((Message_1411B64D0*)SessionQueueUpdatedNotification_reflection_)->DeletingDestructor(1);
     if (Message_141E0FAE0::default_instance_)
         Message_141E0FAE0::default_instance_->DeletingDestructor(1);
-    if (SessionQueueEndNotification_reflection_)
-        SessionQueueEndNotification_reflection_->DeletingDestructor(1);
+    if ((Message_1411B64D0*)SessionQueueEndNotification_reflection_)
+        ((Message_1411B64D0*)SessionQueueEndNotification_reflection_)->DeletingDestructor(1);
 }

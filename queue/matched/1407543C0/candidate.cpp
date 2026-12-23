@@ -157,7 +157,8 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 extern const char g_0000000141751150[];   // 0x0000000141751150
 void sub_0000000140754330();   // 0x0000000140754330
 extern const char g_00000001417511C0[];   // 0x00000001417511C0
-extern void* g_0000000141DDCE90;   // 0x0000000141DDCE90
+struct Object_0000000140754380;
+extern Object_0000000140754380* g_0000000141DDCE90;   // 0x0000000141DDCE90
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000140754380();   // 0x0000000140754380
 
@@ -203,6 +204,6 @@ void protobuf_AddDesc_settings_system_memory_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_0000000141751150, 106);
     InternalRegisterGeneratedFile("settings_system_memory.proto", (void (*)(void*, void*))&sub_0000000140754330);
-    g_0000000141DDCE90 = (void*)new Object1_1407543C0;
+    g_0000000141DDCE90 = (Object_0000000140754380*)(new Object1_1407543C0);
     sub_0000000140A6C280(&sub_0000000140754380);
 }

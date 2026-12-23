@@ -159,7 +159,8 @@ void sub_000000014074F9E0();   // 0x000000014074F9E0
 extern const char g_00000001417508E0[];   // 0x00000001417508E0
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern void* g_0000000141DDCE70;   // 0x0000000141DDCE70
+struct Object_000000014074FA30;
+extern Object_000000014074FA30* g_0000000141DDCE70;   // 0x0000000141DDCE70
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_000000014074FA30();   // 0x000000014074FA30
 
@@ -212,6 +213,6 @@ void protobuf_AddDesc_settings_system_cpu_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_0000000141750790, 176);
     InternalRegisterGeneratedFile("settings_system_cpu.proto", (void (*)(void*, void*))&sub_000000014074F9E0);
-    g_0000000141DDCE70 = (void*)new Object1_14074FA70;
+    g_0000000141DDCE70 = (Object_000000014074FA30*)(new Object1_14074FA70);
     sub_0000000140A6C280(&sub_000000014074FA30);
 }

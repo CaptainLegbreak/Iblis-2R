@@ -261,7 +261,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_game_quest_reward_update_2eproto();   // 0x0000000140D78730
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* QuestRewardUpdate_descriptor_;   // 0x0000000141F64DC0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* QuestRewardUpdate_descriptor_;   // 0x0000000141F64DC0
 extern void* QuestRewardUpdate_reflection_;   // 0x0000000141F64DD0
 struct Deletable_0000000140D786C0;
 struct Message_141DEB8F0
@@ -269,7 +270,7 @@ struct Message_141DEB8F0
     static Deletable_0000000140D786C0* default_instance_;   // 0x0000000141DEB8F0
 };
 extern const int g_000000014174B048[];   // 0x000000014174B048
-extern void* QuestRewardUpdate_QuestRewardDetails_descriptor_;   // 0x0000000141F64DB0
+extern const ::google::protobuf::Descriptor* QuestRewardUpdate_QuestRewardDetails_descriptor_;   // 0x0000000141F64DB0
 extern void* QuestRewardUpdate_QuestRewardDetails_reflection_;   // 0x0000000141F64DB8
 extern Deletable_0000000140D786C0* g_0000000141DEB8E8;   // 0x0000000141DEB8E8
 extern const int g_00000001417A6A00[];   // 0x00000001417A6A00
@@ -282,11 +283,11 @@ void sub_0000000140D78270()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_quest_reward_update.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_quest_reward_update.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    QuestRewardUpdate_descriptor_ = (void*)file->message_type(0);
+    QuestRewardUpdate_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     QuestRewardUpdate_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)QuestRewardUpdate_descriptor_, (Message_140712050* const&)Message_141DEB8F0::default_instance_, (const int*)g_000000014174B048, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
-    QuestRewardUpdate_QuestRewardDetails_descriptor_ = (void*)((const Descriptor_140712050*)QuestRewardUpdate_descriptor_)->nested_type(0);
+    QuestRewardUpdate_QuestRewardDetails_descriptor_ = (const ::google::protobuf::Descriptor*)((void*)((const Descriptor_140712050*)((void*)QuestRewardUpdate_descriptor_))->nested_type(0));
     QuestRewardUpdate_QuestRewardDetails_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)QuestRewardUpdate_QuestRewardDetails_descriptor_, (Message_140712050* const&)g_0000000141DEB8E8, (const int*)g_00000001417A6A00, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);

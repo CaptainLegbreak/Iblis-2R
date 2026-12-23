@@ -261,12 +261,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* Level_descriptor_;   // 0x0000000141EF8438
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* Level_descriptor_;   // 0x0000000141EF8438
 struct Deletable_000000014073EA00;
 extern Deletable_000000014073EA00* Level_default_instance_;   // 0x0000000141DDCE10
 extern const int g_000000014174E950[];   // 0x000000014174E950
-extern void* Level_reflection_;   // 0x0000000141EF8448
-extern void* GameContext_descriptor_;   // 0x0000000141EF8458
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Level_reflection_;   // 0x0000000141EF8448
+extern const ::google::protobuf::Descriptor* GameContext_descriptor_;   // 0x0000000141EF8458
 extern void* GameContext_reflection_;   // 0x0000000141EF8450
 struct Message_141DDCE18
 {
@@ -282,13 +284,13 @@ void sub_000000014073E5A0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("common_game_context.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\common_game_context.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    Level_descriptor_ = (void*)file->message_type(0);
+    Level_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Level_descriptor_, (Message_140712050* const&)Level_default_instance_, (const int*)g_000000014174E950, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    Level_reflection_ = pReflection1;
-    GameContext_descriptor_ = pDescriptor1;
+    Level_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    GameContext_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GameContext_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GameContext_descriptor_, (Message_140712050* const&)Message_141DDCE18::default_instance_, (const int*)g_000000014174E918, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x58);

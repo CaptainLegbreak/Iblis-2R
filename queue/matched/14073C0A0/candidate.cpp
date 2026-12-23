@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_item_sold_2eproto();   // 0x000000014073C420
 // the message's descriptor, reflection, default instance and field offsets
-extern void* ItemSold_descriptor_;   // 0x0000000141EF8408
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ItemSold_descriptor_;   // 0x0000000141EF8408
 extern void* ItemSold_reflection_;   // 0x0000000141EF8418
 struct sub_000000014073C3E0_Object;
 extern sub_000000014073C3E0_Object* ItemSold_default_instance_;   // 0x0000000141DDCE00
@@ -271,7 +272,7 @@ void sub_000000014073C0A0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("item_sold.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\item_sold.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    ItemSold_descriptor_ = (void*)file->message_type(0);
+    ItemSold_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     ItemSold_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ItemSold_descriptor_, (Message_140712050* const&)ItemSold_default_instance_, (const int*)g_0000000141748AB8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);

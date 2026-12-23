@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_item_dropped_2eproto();   // 0x0000000140D6D5B0
 // the message's descriptor, reflection, default instance and field offsets
-extern void* ItemDropped_descriptor_;   // 0x0000000141F64CE8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ItemDropped_descriptor_;   // 0x0000000141F64CE8
 extern void* ItemDropped_reflection_;   // 0x0000000141F64CE0
 struct Object_140D6D570;
 extern Object_140D6D570* ItemDropped_default_instance_;   // 0x0000000141DEB8A0
@@ -271,7 +272,7 @@ void sub_0000000140D6D230()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("item_dropped.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\item_dropped.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    ItemDropped_descriptor_ = (void*)file->message_type(0);
+    ItemDropped_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     ItemDropped_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ItemDropped_descriptor_, (Message_140712050* const&)ItemDropped_default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);

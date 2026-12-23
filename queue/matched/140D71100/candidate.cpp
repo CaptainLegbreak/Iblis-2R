@@ -261,7 +261,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_game_skill_point_used_2eproto();   // 0x0000000140D715C0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* SkillPointUsed_descriptor_;   // 0x0000000141F64D58
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* SkillPointUsed_descriptor_;   // 0x0000000141F64D58
 extern void* SkillPointUsed_reflection_;   // 0x0000000141F64D60
 struct Deletable_0000000140D71550;
 struct Message_141DEB8C0
@@ -269,7 +270,7 @@ struct Message_141DEB8C0
     static Deletable_0000000140D71550* default_instance_;   // 0x0000000141DEB8C0
 };
 extern const int g_000000014174B048[];   // 0x000000014174B048
-extern void* SkillPointUsed_SkillUpdateDetails_descriptor_;   // 0x0000000141F64D40
+extern const ::google::protobuf::Descriptor* SkillPointUsed_SkillUpdateDetails_descriptor_;   // 0x0000000141F64D40
 extern void* SkillPointUsed_SkillUpdateDetails_reflection_;   // 0x0000000141F64D48
 struct Message_141DEB8C8
 {
@@ -285,11 +286,11 @@ void sub_0000000140D71100()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_skill_point_used.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_skill_point_used.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    SkillPointUsed_descriptor_ = (void*)file->message_type(0);
+    SkillPointUsed_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     SkillPointUsed_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)SkillPointUsed_descriptor_, (Message_140712050* const&)Message_141DEB8C0::default_instance_, (const int*)g_000000014174B048, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
-    SkillPointUsed_SkillUpdateDetails_descriptor_ = (void*)((const Descriptor_140712050*)SkillPointUsed_descriptor_)->nested_type(0);
+    SkillPointUsed_SkillUpdateDetails_descriptor_ = (const ::google::protobuf::Descriptor*)((void*)((const Descriptor_140712050*)((void*)SkillPointUsed_descriptor_))->nested_type(0));
     SkillPointUsed_SkillUpdateDetails_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)SkillPointUsed_SkillUpdateDetails_descriptor_, (Message_140712050* const&)Message_141DEB8C8::default_instance_, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);

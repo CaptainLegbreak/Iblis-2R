@@ -261,28 +261,30 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_listener_2eproto();   // 0x00000001411FEF50
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* WhisperNotification_descriptor_;   // 0x0000000141F66EC0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* WhisperNotification_descriptor_;   // 0x0000000141F66EC0
 struct Deletable_00000001411FEE30;
 extern Deletable_00000001411FEE30* WhisperNotification_default_instance_;   // 0x0000000141E0FE10
 extern int g_0000000141749290[];   // 0x0000000141749290
-extern void* WhisperNotification_reflection_;   // 0x0000000141F66EC8
-extern void* WhisperEchoNotification_descriptor_;   // 0x0000000141F66F08
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* WhisperNotification_reflection_;   // 0x0000000141F66EC8
+extern const ::google::protobuf::Descriptor* WhisperEchoNotification_descriptor_;   // 0x0000000141F66F08
 extern Deletable_00000001411FEE30* WhisperEchoNotification_default_instance_;   // 0x0000000141E0FE08
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* WhisperEchoNotification_reflection_;   // 0x0000000141F66F10
-extern void* TypingIndicatorNotification_descriptor_;   // 0x0000000141F66EB8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* WhisperEchoNotification_reflection_;   // 0x0000000141F66F10
+extern const ::google::protobuf::Descriptor* TypingIndicatorNotification_descriptor_;   // 0x0000000141F66EB8
 extern Deletable_00000001411FEE30* TypingIndicatorNotification_default_instance_;   // 0x0000000141E0FE20
 extern const int g_0000000141749290_2[];   // 0x0000000141749290
-extern void* TypingIndicatorNotification_reflection_;   // 0x0000000141F66ED8
-extern void* AdvanceViewTimeNotification_descriptor_;   // 0x0000000141F66EB0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* TypingIndicatorNotification_reflection_;   // 0x0000000141F66ED8
+extern const ::google::protobuf::Descriptor* AdvanceViewTimeNotification_descriptor_;   // 0x0000000141F66EB0
 extern Deletable_00000001411FEE30* AdvanceViewTimeNotification_default_instance_;   // 0x0000000141E0FE18
 extern const int g_0000000141749290_3[];   // 0x0000000141749290
-extern void* AdvanceViewTimeNotification_reflection_;   // 0x0000000141F66EF8
-extern void* WhisperUpdatedNotification_descriptor_;   // 0x0000000141F66F00
+extern const ::google::protobuf::internal::GeneratedMessageReflection* AdvanceViewTimeNotification_reflection_;   // 0x0000000141F66EF8
+extern const ::google::protobuf::Descriptor* WhisperUpdatedNotification_descriptor_;   // 0x0000000141F66F00
 extern Deletable_00000001411FEE30* WhisperUpdatedNotification_default_instance_;   // 0x0000000141E0FE00
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
-extern void* WhisperUpdatedNotification_reflection_;   // 0x0000000141F66EE0
-extern void* AdvanceClearTimeNotification_descriptor_;   // 0x0000000141F66EF0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* WhisperUpdatedNotification_reflection_;   // 0x0000000141F66EE0
+extern const ::google::protobuf::Descriptor* AdvanceClearTimeNotification_descriptor_;   // 0x0000000141F66EF0
 extern void* AdvanceClearTimeNotification_reflection_;   // 0x0000000141F66EE8
 extern Deletable_00000001411FEE30* AdvanceClearTimeNotification_default_instance_;   // 0x0000000141E0FE28
 extern const int g_0000000141749290_4[];   // 0x0000000141749290
@@ -295,37 +297,37 @@ void sub_00000001411FE610()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/whisper_listener.proto"));
 #line 58 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\whisper_listener.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    WhisperNotification_descriptor_ = (void*)file->message_type(0);
+    WhisperNotification_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)WhisperNotification_descriptor_, (Message_140712050* const&)WhisperNotification_default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor1 = (void*)file->message_type(1);
-    WhisperNotification_reflection_ = pReflection1;
-    WhisperEchoNotification_descriptor_ = pDescriptor1;
+    WhisperNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    WhisperEchoNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)WhisperEchoNotification_descriptor_, (Message_140712050* const&)WhisperEchoNotification_default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor3 = (void*)file->message_type(2);
-    WhisperEchoNotification_reflection_ = pReflection3;
-    TypingIndicatorNotification_descriptor_ = pDescriptor3;
+    WhisperEchoNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    TypingIndicatorNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)TypingIndicatorNotification_descriptor_, (Message_140712050* const&)TypingIndicatorNotification_default_instance_, (const int*)g_0000000141749290_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor5 = (void*)file->message_type(3);
-    TypingIndicatorNotification_reflection_ = pReflection5;
-    AdvanceViewTimeNotification_descriptor_ = pDescriptor5;
+    TypingIndicatorNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection5;
+    AdvanceViewTimeNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)AdvanceViewTimeNotification_descriptor_, (Message_140712050* const&)AdvanceViewTimeNotification_default_instance_, (const int*)g_0000000141749290_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor7 = (void*)file->message_type(4);
-    AdvanceViewTimeNotification_reflection_ = pReflection7;
-    WhisperUpdatedNotification_descriptor_ = pDescriptor7;
+    AdvanceViewTimeNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection7;
+    WhisperUpdatedNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor7;
     GeneratedMessageReflection_140712050* pReflection9 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)WhisperUpdatedNotification_descriptor_, (Message_140712050* const&)WhisperUpdatedNotification_default_instance_, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor9 = (void*)file->message_type(5);
-    WhisperUpdatedNotification_reflection_ = pReflection9;
-    AdvanceClearTimeNotification_descriptor_ = pDescriptor9;
+    WhisperUpdatedNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection9;
+    AdvanceClearTimeNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor9;
     AdvanceClearTimeNotification_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)AdvanceClearTimeNotification_descriptor_, (Message_140712050* const&)AdvanceClearTimeNotification_default_instance_, (const int*)g_0000000141749290_4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);

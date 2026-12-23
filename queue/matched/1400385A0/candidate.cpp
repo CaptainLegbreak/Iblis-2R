@@ -8,7 +8,8 @@ void sub_00000001400F9220(U64HashTable_1400F9220* pMap, unsigned long long nRequ
 
 extern _RTL_SRWLOCK g_0000000141A86538;   // 0x0000000141A86538
 extern unsigned long long g_0000000141A86540;   // 0x0000000141A86540
-extern void* g_0000000141A86548;   // 0x0000000141A86548
+struct Node_14064EF40;
+extern Node_14064EF40** g_0000000141A86548;   // 0x0000000141A86548
 extern unsigned long long g_0000000141A86550;   // 0x0000000141A86550
 extern float g_0000000141A86558;   // 0x0000000141A86558
 struct List_14064F090;
@@ -26,7 +27,7 @@ int sub_00000001400385A0()
     InitializeSRWLock(&g_0000000141A86538);
     *reinterpret_cast<unsigned long long*>((char*)&g_0000000141A86540) = 8;
     g_0000000141A86550 = 0;
-    g_0000000141A86548 = 0;
+    g_0000000141A86548 = (Node_14064EF40**)0;
     g_0000000141A86558 = 1.0f;
     *reinterpret_cast<void**>((char*)&g_0000000141A86560) = (char*)&g_0000000141A86560;
     g_0000000141A86568 = (char*)&g_0000000141A86560;

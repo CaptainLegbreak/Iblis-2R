@@ -198,11 +198,12 @@ extern const char g_00000001417E0788[];   // 0x00000001417E0788
 extern char g_00000001417E0658[];   // 0x00000001417E0658
 extern char g_00000001417E0978[];   // 0x00000001417E0978
 extern void* g_00000001417E08D0[];   // 0x00000001417E08D0
-extern void* g_0000000141E0FF80;   // 0x0000000141E0FF80
+struct Deletable_0000000140714120;
+extern Deletable_0000000140714120* g_0000000141E0FF80;   // 0x0000000141E0FF80
 extern void* g_00000001417E06F0[];   // 0x00000001417E06F0
 extern const char g_00000001417E0820[];   // 0x00000001417E0820
 extern void* g_00000001417E0A28[];   // 0x00000001417E0A28
-extern void* g_0000000141E0FF78;   // 0x0000000141E0FF78
+extern Deletable_0000000140714120* g_0000000141E0FF78;   // 0x0000000141E0FF78
 extern void* g_00000001417E0AC0[];   // 0x00000001417E0AC0
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static Deletable_00000001411C5270* g_0000000141E0FB80;   // 0x0000000141E0FB80
@@ -573,10 +574,10 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_service_2eproto()
     Defaults_14121ECE0::default_instance_ = (Defaults_14121ECE0*)new Object2_14121D380;
     Message_141E0FF58::default_instance_ = (Message_141E0FF58*)new Object3_14121D380;
     Message_141E0FF60::default_instance_ = (Message_141E0FF60*)new Object4_14121D380;
-    g_0000000141E0FF80 = (void*)new Object5_14121D380;
+    g_0000000141E0FF80 = (Deletable_0000000140714120*)(new Object5_14121D380);
     Message141221330::default_instance_ = (Message141221330*)new Object6_14121D380;
     Message_141E0FF88::default_instance_ = (Message_141E0FF88*)new Object7_14121D380;
-    g_0000000141E0FF78 = (void*)new Object8_14121D380;
+    g_0000000141E0FF78 = (Deletable_0000000140714120*)(new Object8_14121D380);
     Object_141222380::default_instance_ = (Object_141222380*)new Object9_14121D380;
     ((Links1_14121D380*)Message_14121E4C0::default_instance_)->InitAsDefaultInstance();
     ((Links2_14121D380*)Defaults_14121ECE0::default_instance_)->InitAsDefaultInstance();

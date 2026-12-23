@@ -157,7 +157,8 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 extern const char g_0000000141750C70[];   // 0x0000000141750C70
 void sub_0000000140751FD0();   // 0x0000000140751FD0
 extern char g_0000000141750D68[];   // 0x0000000141750D68
-extern void* g_0000000141DDCE80;   // 0x0000000141DDCE80
+struct Object_0000000140752020;
+extern Object_0000000140752020* g_0000000141DDCE80;   // 0x0000000141DDCE80
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000140752020();   // 0x0000000140752020
 
@@ -208,6 +209,6 @@ void protobuf_AddDesc_settings_game_ui_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_0000000141750C70, 224);
     InternalRegisterGeneratedFile("settings_game_ui.proto", (void (*)(void*, void*))&sub_0000000140751FD0);
-    g_0000000141DDCE80 = (void*)new Object1_140752060;
+    g_0000000141DDCE80 = (Object_0000000140752020*)(new Object1_140752060);
     sub_0000000140A6C280(&sub_0000000140752020);
 }

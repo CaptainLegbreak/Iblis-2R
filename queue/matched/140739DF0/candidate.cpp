@@ -6,7 +6,8 @@ void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescr
 
 struct sub_0000000140739E40_Object;
 extern sub_0000000140739E40_Object* ItemBought_default_instance_;   // 0x0000000141DDCDF0
-extern void* ItemBought_descriptor_;   // 0x0000000141EF83E8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ItemBought_descriptor_;   // 0x0000000141EF83E8
 
 // 0x0000000140739DF0
 void sub_0000000140739DF0(void* p1, void* p2)
@@ -18,7 +19,7 @@ void sub_0000000140739DF0(void* p1, void* p2)
         protobuf_AddDesc_item_bought_2eproto();
         pType = ItemBought_default_instance_;
     }
-    void* pKey = ItemBought_descriptor_;
+    void* pKey = (void*)ItemBought_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pKey, reinterpret_cast<Owned_140718EE0*>(pType));
 }

@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_settings_game_gameplay_2eproto();   // 0x0000000140757260
 // the message's descriptor, reflection, default instance and field offsets
-extern void* GameplaySettings_descriptor_;   // 0x0000000141EF85F8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* GameplaySettings_descriptor_;   // 0x0000000141EF85F8
 extern void* GameplaySettings_reflection_;   // 0x0000000141EF8600
 extern void* g_0000000141DDCEA8;   // 0x0000000141DDCEA8
 extern const int g_0000000141751828[];   // 0x0000000141751828
@@ -270,7 +271,7 @@ void sub_0000000140756EE0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("settings_game_gameplay.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\settings_game_gameplay.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    GameplaySettings_descriptor_ = (void*)file->message_type(0);
+    GameplaySettings_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GameplaySettings_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GameplaySettings_descriptor_, (Message_140712050* const&)g_0000000141DDCEA8, (const int*)g_0000000141751828, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);

@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_settings_game_accessibility_2eproto();   // 0x0000000140755010
 // the message's descriptor, reflection, default instance and field offsets
-extern void* AccessibilitySettings_descriptor_;   // 0x0000000141EF85C8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* AccessibilitySettings_descriptor_;   // 0x0000000141EF85C8
 extern void* AccessibilitySettings_reflection_;   // 0x0000000141EF85C0
 extern void* g_0000000141DDCE98;   // 0x0000000141DDCE98
 extern const int g_00000001417513F8[];   // 0x00000001417513F8
@@ -270,7 +271,7 @@ void sub_0000000140754C90()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("settings_game_accessibility.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\settings_game_accessibility.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    AccessibilitySettings_descriptor_ = (void*)file->message_type(0);
+    AccessibilitySettings_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     AccessibilitySettings_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)AccessibilitySettings_descriptor_, (Message_140712050* const&)g_0000000141DDCE98, (const int*)g_00000001417513F8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);

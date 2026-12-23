@@ -44,11 +44,12 @@ struct Plain_1411C6960
 
 extern Default_1411ACBE0* g_0000000141E0FB90;   // 0x0000000141E0FB90
 extern Plain_1411C6960* g_0000000141F66990;   // 0x0000000141F66990
-extern Default_1411ACBE0* Variant_reflection_;   // 0x0000000141F669A8
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Variant_reflection_;   // 0x0000000141F669A8
 extern Default_1411ACBE0* Attribute_default_instance_;   // 0x0000000141E0FB88
-extern Default_1411ACBE0* Attribute_reflection_;   // 0x0000000141F66998
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Attribute_reflection_;   // 0x0000000141F66998
 extern Default_1411ACBE0* g_0000000141E0FB98;   // 0x0000000141E0FB98
-extern Default_1411ACBE0* AttributeFilter_reflection_;   // 0x0000000141F66988
+extern const ::google::protobuf::internal::GeneratedMessageReflection* AttributeFilter_reflection_;   // 0x0000000141F66988
 
 // Deletes the file's default instances and its owned string (a generated message file's shutdown).
 // 0x00000001411C6960
@@ -56,9 +57,9 @@ void sub_00000001411C6960()
 {
     delete g_0000000141E0FB90;
     delete g_0000000141F66990;
-    delete Variant_reflection_;
+    delete ((Default_1411ACBE0*)Variant_reflection_);
     delete Attribute_default_instance_;
-    delete Attribute_reflection_;
+    delete ((Default_1411ACBE0*)Attribute_reflection_);
     delete g_0000000141E0FB98;
-    delete AttributeFilter_reflection_;
+    delete ((Default_1411ACBE0*)AttributeFilter_reflection_);
 }

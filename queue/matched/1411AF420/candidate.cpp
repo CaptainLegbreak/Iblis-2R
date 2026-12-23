@@ -17,18 +17,19 @@ extern void* g_0000000141E0FA80;   // 0x0000000141E0FA80
 extern void* g_0000000141E0FA70;   // 0x0000000141E0FA70
 extern void* GetRanksByClubIdRequest_default_instance_;   // 0x0000000141E0FA50
 extern void* g_0000000141E0FA58;   // 0x0000000141E0FA58
-extern void* GetRanksRequest_descriptor_;   // 0x0000000141F66780
-extern void* GetRanksResponse_descriptor_;   // 0x0000000141F66758
-extern void* GetRanksByPositionRequest_descriptor_;   // 0x0000000141F66708
-extern void* GetRanksByPositionResponse_descriptor_;   // 0x0000000141F66710
-extern void* GetRanksByPositionRangeRequest_descriptor_;   // 0x0000000141F66748
-extern void* GetRanksByPositionRangeResponse_descriptor_;   // 0x0000000141F66790
-extern void* GetRanksByEntityRangeRequest_descriptor_;   // 0x0000000141F666F0
-extern void* GetRanksByEntityRangeResponse_descriptor_;   // 0x0000000141F666F8
-extern void* GetRanksByEntityIdsRequest_descriptor_;   // 0x0000000141F66768
-extern void* GetRanksByEntityIdsResponse_descriptor_;   // 0x0000000141F66760
-extern void* GetRanksByClubIdRequest_descriptor_;   // 0x0000000141F66770
-extern void* GetRanksByClubIdResponse_descriptor_;   // 0x0000000141F66720
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* GetRanksRequest_descriptor_;   // 0x0000000141F66780
+extern const ::google::protobuf::Descriptor* GetRanksResponse_descriptor_;   // 0x0000000141F66758
+extern const ::google::protobuf::Descriptor* GetRanksByPositionRequest_descriptor_;   // 0x0000000141F66708
+extern const ::google::protobuf::Descriptor* GetRanksByPositionResponse_descriptor_;   // 0x0000000141F66710
+extern const ::google::protobuf::Descriptor* GetRanksByPositionRangeRequest_descriptor_;   // 0x0000000141F66748
+extern const ::google::protobuf::Descriptor* GetRanksByPositionRangeResponse_descriptor_;   // 0x0000000141F66790
+extern const ::google::protobuf::Descriptor* GetRanksByEntityRangeRequest_descriptor_;   // 0x0000000141F666F0
+extern const ::google::protobuf::Descriptor* GetRanksByEntityRangeResponse_descriptor_;   // 0x0000000141F666F8
+extern const ::google::protobuf::Descriptor* GetRanksByEntityIdsRequest_descriptor_;   // 0x0000000141F66768
+extern const ::google::protobuf::Descriptor* GetRanksByEntityIdsResponse_descriptor_;   // 0x0000000141F66760
+extern const ::google::protobuf::Descriptor* GetRanksByClubIdRequest_descriptor_;   // 0x0000000141F66770
+extern const ::google::protobuf::Descriptor* GetRanksByClubIdResponse_descriptor_;   // 0x0000000141F66720
 
 void sub_00000001411AF390(void* p1, void* p2);   // 0x00000001411AF390
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();   // 0x00000001411AF8C0
@@ -46,7 +47,7 @@ void* sub_00000001411AF420(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
         pInstance0 = GetRanksRequest_default_instance_;
     }
-    void* pName0 = GetRanksRequest_descriptor_;
+    void* pName0 = (void*)GetRanksRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName0, static_cast<Owned_140718EE0*>(pInstance0));
     void* pInstance1 = g_0000000141E0FA48;
@@ -55,7 +56,7 @@ void* sub_00000001411AF420(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
         pInstance1 = g_0000000141E0FA48;
     }
-    void* pName1 = GetRanksResponse_descriptor_;
+    void* pName1 = (void*)GetRanksResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName1, static_cast<Owned_140718EE0*>(pInstance1));
     void* pInstance2 = GetRanksByPositionRequest_default_instance_;
@@ -64,7 +65,7 @@ void* sub_00000001411AF420(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
         pInstance2 = GetRanksByPositionRequest_default_instance_;
     }
-    void* pName2 = GetRanksByPositionRequest_descriptor_;
+    void* pName2 = (void*)GetRanksByPositionRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName2, static_cast<Owned_140718EE0*>(pInstance2));
     void* pInstance3 = g_0000000141E0FA60;
@@ -73,7 +74,7 @@ void* sub_00000001411AF420(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
         pInstance3 = g_0000000141E0FA60;
     }
-    void* pName3 = GetRanksByPositionResponse_descriptor_;
+    void* pName3 = (void*)GetRanksByPositionResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName3, static_cast<Owned_140718EE0*>(pInstance3));
     void* pInstance4 = g_0000000141E0FA98;
@@ -82,7 +83,7 @@ void* sub_00000001411AF420(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
         pInstance4 = g_0000000141E0FA98;
     }
-    void* pName4 = GetRanksByPositionRangeRequest_descriptor_;
+    void* pName4 = (void*)GetRanksByPositionRangeRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName4, static_cast<Owned_140718EE0*>(pInstance4));
     void* pInstance5 = g_0000000141E0FA78;
@@ -91,7 +92,7 @@ void* sub_00000001411AF420(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
         pInstance5 = g_0000000141E0FA78;
     }
-    void* pName5 = GetRanksByPositionRangeResponse_descriptor_;
+    void* pName5 = (void*)GetRanksByPositionRangeResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName5, static_cast<Owned_140718EE0*>(pInstance5));
     void* pInstance6 = g_0000000141E0FA88;
@@ -100,7 +101,7 @@ void* sub_00000001411AF420(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
         pInstance6 = g_0000000141E0FA88;
     }
-    void* pName6 = GetRanksByEntityRangeRequest_descriptor_;
+    void* pName6 = (void*)GetRanksByEntityRangeRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName6, static_cast<Owned_140718EE0*>(pInstance6));
     void* pInstance7 = g_0000000141E0FA68;
@@ -109,7 +110,7 @@ void* sub_00000001411AF420(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
         pInstance7 = g_0000000141E0FA68;
     }
-    void* pName7 = GetRanksByEntityRangeResponse_descriptor_;
+    void* pName7 = (void*)GetRanksByEntityRangeResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName7, static_cast<Owned_140718EE0*>(pInstance7));
     void* pInstance8 = g_0000000141E0FA80;
@@ -118,7 +119,7 @@ void* sub_00000001411AF420(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
         pInstance8 = g_0000000141E0FA80;
     }
-    void* pName8 = GetRanksByEntityIdsRequest_descriptor_;
+    void* pName8 = (void*)GetRanksByEntityIdsRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName8, static_cast<Owned_140718EE0*>(pInstance8));
     void* pInstance9 = g_0000000141E0FA70;
@@ -127,7 +128,7 @@ void* sub_00000001411AF420(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
         pInstance9 = g_0000000141E0FA70;
     }
-    void* pName9 = GetRanksByEntityIdsResponse_descriptor_;
+    void* pName9 = (void*)GetRanksByEntityIdsResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName9, static_cast<Owned_140718EE0*>(pInstance9));
     void* pInstance10 = GetRanksByClubIdRequest_default_instance_;
@@ -136,7 +137,7 @@ void* sub_00000001411AF420(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
         pInstance10 = GetRanksByClubIdRequest_default_instance_;
     }
-    void* pName10 = GetRanksByClubIdRequest_descriptor_;
+    void* pName10 = (void*)GetRanksByClubIdRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName10, static_cast<Owned_140718EE0*>(pInstance10));
     void* pInstance11 = g_0000000141E0FA58;
@@ -145,7 +146,7 @@ void* sub_00000001411AF420(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();
         pInstance11 = g_0000000141E0FA58;
     }
-    void* pName11 = GetRanksByClubIdResponse_descriptor_;
+    void* pName11 = (void*)GetRanksByClubIdResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pName11, static_cast<Owned_140718EE0*>(pInstance11));
 }

@@ -261,7 +261,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_game_boss_killed_2eproto();   // 0x000000014072CFD0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* BossKilled_descriptor_;   // 0x0000000141EF8338
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* BossKilled_descriptor_;   // 0x0000000141EF8338
 extern void* BossKilled_reflection_;   // 0x0000000141EF8328
 struct Deletable_000000014072CF60;
 struct Message_141DDCDA8
@@ -269,7 +270,7 @@ struct Message_141DDCDA8
     static Deletable_000000014072CF60* default_instance_;   // 0x0000000141DDCDA8
 };
 extern const int g_000000014174BE98[];   // 0x000000014174BE98
-extern void* BossKilled_BossDetails_descriptor_;   // 0x0000000141EF8320
+extern const ::google::protobuf::Descriptor* BossKilled_BossDetails_descriptor_;   // 0x0000000141EF8320
 extern void* BossKilled_BossDetails_reflection_;   // 0x0000000141EF8330
 extern Deletable_000000014072CF60* BossKilled_BossDetails_default_instance_;   // 0x0000000141DDCDB0
 extern const int g_000000014174A138[];   // 0x000000014174A138
@@ -282,11 +283,11 @@ void sub_000000014072CB10()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_boss_killed.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_boss_killed.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    BossKilled_descriptor_ = (void*)file->message_type(0);
+    BossKilled_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     BossKilled_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)BossKilled_descriptor_, (Message_140712050* const&)Message_141DDCDA8::default_instance_, (const int*)g_000000014174BE98, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
-    BossKilled_BossDetails_descriptor_ = (void*)((const Descriptor_140712050*)BossKilled_descriptor_)->nested_type(0);
+    BossKilled_BossDetails_descriptor_ = (const ::google::protobuf::Descriptor*)((void*)((const Descriptor_140712050*)((void*)BossKilled_descriptor_))->nested_type(0));
     BossKilled_BossDetails_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)BossKilled_BossDetails_descriptor_, (Message_140712050* const&)BossKilled_BossDetails_default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);

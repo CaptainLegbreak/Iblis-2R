@@ -248,32 +248,24 @@ extern Message_1411DEC70* g_0000000141F66D60;   // 0x0000000141F66D60
 // iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
 extern Message_1411DEC70* g_0000000141F66D70;   // 0x0000000141F66D70
 // iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
-extern Message_1411DEC70* g_0000000141F66D80;   // 0x0000000141F66D80
-// iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
-extern Message_1411DEC70* g_0000000141F66D88;   // 0x0000000141F66D88
-// iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
-extern Message_1411DEC70* g_0000000141F66D98;   // 0x0000000141F66D98
-// iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
-extern Message_1411DEC70* g_0000000141F66DC8;   // 0x0000000141F66DC8
-// iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
-extern Message_1411DEC70* g_0000000141F66DD0;   // 0x0000000141F66DD0
-// iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
-extern Message_1411DEC70* g_0000000141F66DD8;   // 0x0000000141F66DD8
-// iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
-extern Message_1411DEC70* g_0000000141F66DF0;   // 0x0000000141F66DF0
-// iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
-extern Message_1411DEC70* g_0000000141F66DF8;   // 0x0000000141F66DF8
-// iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
-extern Message_1411DEC70* g_0000000141F66E08;   // 0x0000000141F66E08
-// iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* CreateChannelRequest_reflection_;   // 0x0000000141F66D80
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SetPrivacyLevelRequest_reflection_;   // 0x0000000141F66D88
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SendMessageRequest_reflection_;   // 0x0000000141F66D98
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SendSuggestionRequest_reflection_;   // 0x0000000141F66DC8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* AttributeChangedNotification_reflection_;   // 0x0000000141F66DD0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SetMemberAttributeRequest_reflection_;   // 0x0000000141F66DD8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetPublicChannelTypesRequest_reflection_;   // 0x0000000141F66DF0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeRequest_reflection_;   // 0x0000000141F66DF8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* UnassignRoleRequest_reflection_;   // 0x0000000141F66E08
 
 // 0x00000001411DEC70
 void sub_00000001411DEC70()
 {
     if (Message_141E0FCF0::default_instance_)
         Message_141E0FCF0::default_instance_->DeletingDestructor(1);
-    if (g_0000000141F66D80)
-        g_0000000141F66D80->DeletingDestructor(1);
+    if ((Message_1411DEC70*)CreateChannelRequest_reflection_)
+        ((Message_1411DEC70*)CreateChannelRequest_reflection_)->DeletingDestructor(1);
     if (Message_141E0FD68::default_instance_)
         Message_141E0FD68::default_instance_->DeletingDestructor(1);
     if (g_0000000141F66C60)
@@ -288,8 +280,8 @@ void sub_00000001411DEC70()
         g_0000000141F66C10->DeletingDestructor(1);
     if (Message_141E0FD98::default_instance_)
         Message_141E0FD98::default_instance_->DeletingDestructor(1);
-    if (g_0000000141F66DF0)
-        g_0000000141F66DF0->DeletingDestructor(1);
+    if ((Message_1411DEC70*)GetPublicChannelTypesRequest_reflection_)
+        ((Message_1411DEC70*)GetPublicChannelTypesRequest_reflection_)->DeletingDestructor(1);
     if (g_0000000141E0FD30)
         g_0000000141E0FD30->DeletingDestructor(1);
     if (g_0000000141F66D70)
@@ -300,8 +292,8 @@ void sub_00000001411DEC70()
         g_0000000141F66CC0->DeletingDestructor(1);
     if (Message_141E0FD08::default_instance_)
         Message_141E0FD08::default_instance_->DeletingDestructor(1);
-    if (g_0000000141F66DF8)
-        g_0000000141F66DF8->DeletingDestructor(1);
+    if ((Message_1411DEC70*)SubscribeRequest_reflection_)
+        ((Message_1411DEC70*)SubscribeRequest_reflection_)->DeletingDestructor(1);
     if (Message_141E0FCD0::default_instance_)
         Message_141E0FCD0::default_instance_->DeletingDestructor(1);
     if (g_0000000141F66C08)
@@ -316,12 +308,12 @@ void sub_00000001411DEC70()
         g_0000000141F66CB0->DeletingDestructor(1);
     if (Message_141E0FD60::default_instance_)
         Message_141E0FD60::default_instance_->DeletingDestructor(1);
-    if (g_0000000141F66D88)
-        g_0000000141F66D88->DeletingDestructor(1);
+    if ((Message_1411DEC70*)SetPrivacyLevelRequest_reflection_)
+        ((Message_1411DEC70*)SetPrivacyLevelRequest_reflection_)->DeletingDestructor(1);
     if (Message_141E0FD10::default_instance_)
         Message_141E0FD10::default_instance_->DeletingDestructor(1);
-    if (g_0000000141F66D98)
-        g_0000000141F66D98->DeletingDestructor(1);
+    if ((Message_1411DEC70*)SendMessageRequest_reflection_)
+        ((Message_1411DEC70*)SendMessageRequest_reflection_)->DeletingDestructor(1);
     if (Message_141E0FD90::default_instance_)
         Message_141E0FD90::default_instance_->DeletingDestructor(1);
     if (g_0000000141F66C78)
@@ -340,16 +332,16 @@ void sub_00000001411DEC70()
         g_0000000141F66C20->DeletingDestructor(1);
     if (Message_141E0FD40::default_instance_)
         Message_141E0FD40::default_instance_->DeletingDestructor(1);
-    if (g_0000000141F66DD8)
-        g_0000000141F66DD8->DeletingDestructor(1);
+    if ((Message_1411DEC70*)SetMemberAttributeRequest_reflection_)
+        ((Message_1411DEC70*)SetMemberAttributeRequest_reflection_)->DeletingDestructor(1);
     if (Message_141E0FD50::default_instance_)
         Message_141E0FD50::default_instance_->DeletingDestructor(1);
     if (g_0000000141F66D28)
         g_0000000141F66D28->DeletingDestructor(1);
     if (Message_141E0FCF8::default_instance_)
         Message_141E0FCF8::default_instance_->DeletingDestructor(1);
-    if (g_0000000141F66E08)
-        g_0000000141F66E08->DeletingDestructor(1);
+    if ((Message_1411DEC70*)UnassignRoleRequest_reflection_)
+        ((Message_1411DEC70*)UnassignRoleRequest_reflection_)->DeletingDestructor(1);
     if (Message_141E0FD80::default_instance_)
         Message_141E0FD80::default_instance_->DeletingDestructor(1);
     if (g_0000000141F66CB8)
@@ -368,8 +360,8 @@ void sub_00000001411DEC70()
         g_0000000141F66BC0->DeletingDestructor(1);
     if (Message_141E0FD18::default_instance_)
         Message_141E0FD18::default_instance_->DeletingDestructor(1);
-    if (g_0000000141F66DC8)
-        g_0000000141F66DC8->DeletingDestructor(1);
+    if ((Message_1411DEC70*)SendSuggestionRequest_reflection_)
+        ((Message_1411DEC70*)SendSuggestionRequest_reflection_)->DeletingDestructor(1);
     if (Message_141E0FD00::default_instance_)
         Message_141E0FD00::default_instance_->DeletingDestructor(1);
     if (g_0000000141F66C50)
@@ -396,8 +388,8 @@ void sub_00000001411DEC70()
         g_0000000141F66C00->DeletingDestructor(1);
     if (Message_141E0FCE8::default_instance_)
         Message_141E0FCE8::default_instance_->DeletingDestructor(1);
-    if (g_0000000141F66DD0)
-        g_0000000141F66DD0->DeletingDestructor(1);
+    if ((Message_1411DEC70*)AttributeChangedNotification_reflection_)
+        ((Message_1411DEC70*)AttributeChangedNotification_reflection_)->DeletingDestructor(1);
     if (Message_141E0FCC8::default_instance_)
         Message_141E0FCC8::default_instance_->DeletingDestructor(1);
     if (g_0000000141F66D10)

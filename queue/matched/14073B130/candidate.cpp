@@ -6,7 +6,8 @@ void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescr
 
 struct sub_000000014073B180_Object;
 extern sub_000000014073B180_Object* ItemRepaired_default_instance_;   // 0x0000000141DDCDF8
-extern void* ItemRepaired_descriptor_;   // 0x0000000141EF83F8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ItemRepaired_descriptor_;   // 0x0000000141EF83F8
 
 // 0x000000014073B130
 void sub_000000014073B130(void* p1, void* p2)
@@ -18,7 +19,7 @@ void sub_000000014073B130(void* p1, void* p2)
         protobuf_AddDesc_item_repaired_2eproto();
         pType = ItemRepaired_default_instance_;
     }
-    void* pKey = ItemRepaired_descriptor_;
+    void* pKey = (void*)ItemRepaired_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pKey, reinterpret_cast<Owned_140718EE0*>(pType));
 }

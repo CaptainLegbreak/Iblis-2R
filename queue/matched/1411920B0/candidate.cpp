@@ -261,38 +261,41 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_types_2eproto();   // 0x0000000141192A20
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* RichPresenceLocalizationKey_descriptor_;   // 0x0000000141F664E0
-extern void* g_0000000141E0F958;   // 0x0000000141E0F958
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* RichPresenceLocalizationKey_descriptor_;   // 0x0000000141F664E0
+struct Deletable_0000000140714120;
+extern Deletable_0000000140714120* g_0000000141E0F958;   // 0x0000000141E0F958
 extern const int g_00000001417CBBE8[];   // 0x00000001417CBBE8
-extern void* RichPresenceLocalizationKey_reflection_;   // 0x0000000141F66510
-extern void* FieldKey_descriptor_;   // 0x0000000141F664E8
-extern void* g_0000000141E0F960;   // 0x0000000141E0F960
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* RichPresenceLocalizationKey_reflection_;   // 0x0000000141F66510
+extern const ::google::protobuf::Descriptor* FieldKey_descriptor_;   // 0x0000000141F664E8
+extern Deletable_0000000140714120* g_0000000141E0F960;   // 0x0000000141E0F960
 extern const int g_00000001417CC900[];   // 0x00000001417CC900
-extern void* FieldKey_reflection_;   // 0x0000000141F66528
-extern void* Field_descriptor_;   // 0x0000000141F664D8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* FieldKey_reflection_;   // 0x0000000141F66528
+extern const ::google::protobuf::Descriptor* Field_descriptor_;   // 0x0000000141F664D8
 struct Message_141E0F978
 {
     static void* default_instance_;   // 0x0000000141E0F978
 };
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* Field_reflection_;   // 0x0000000141F66518
-extern void* FieldOperation_descriptor_;   // 0x0000000141F664C8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Field_reflection_;   // 0x0000000141F66518
+extern const ::google::protobuf::Descriptor* FieldOperation_descriptor_;   // 0x0000000141F664C8
 struct Owner_194F40;
 struct Message_141E0F948
 {
     static Owner_194F40* default_instance_;   // 0x0000000141E0F948
 };
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
-extern void* FieldOperation_reflection_;   // 0x0000000141F66520
-extern void* PresenceState_descriptor_;   // 0x0000000141F664D0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* FieldOperation_reflection_;   // 0x0000000141F66520
+extern const ::google::protobuf::Descriptor* PresenceState_descriptor_;   // 0x0000000141F664D0
 struct Message141195680;
 struct Message_141E0F950
 {
     static Message141195680* default_instance_;   // 0x0000000141E0F950
 };
 extern const int g_000000014174A138_3[];   // 0x000000014174A138
-extern void* PresenceState_reflection_;   // 0x0000000141F66508
-extern void* ChannelState_descriptor_;   // 0x0000000141F664F8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* PresenceState_reflection_;   // 0x0000000141F66508
+extern const ::google::protobuf::Descriptor* ChannelState_descriptor_;   // 0x0000000141F664F8
 extern void* ChannelState_reflection_;   // 0x0000000141F66500
 struct Message141195EF0;
 extern Message141195EF0* ChannelState_default_instance_;   // 0x0000000141E0F970
@@ -306,37 +309,37 @@ void sub_00000001411920B0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/presence_types.proto"));
 #line 59 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\presence_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    RichPresenceLocalizationKey_descriptor_ = (void*)file->message_type(0);
+    RichPresenceLocalizationKey_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)RichPresenceLocalizationKey_descriptor_, (Message_140712050* const&)g_0000000141E0F958, (const int*)g_00000001417CBBE8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    RichPresenceLocalizationKey_reflection_ = pReflection1;
-    FieldKey_descriptor_ = pDescriptor1;
+    RichPresenceLocalizationKey_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    FieldKey_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)FieldKey_descriptor_, (Message_140712050* const&)g_0000000141E0F960, (const int*)g_00000001417CC900, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor3 = (void*)file->message_type(2);
-    FieldKey_reflection_ = pReflection3;
-    Field_descriptor_ = pDescriptor3;
+    FieldKey_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    Field_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Field_descriptor_, (Message_140712050* const&)Message_141E0F978::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor5 = (void*)file->message_type(3);
-    Field_reflection_ = pReflection5;
-    FieldOperation_descriptor_ = pDescriptor5;
+    Field_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection5;
+    FieldOperation_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)FieldOperation_descriptor_, (Message_140712050* const&)Message_141E0F948::default_instance_, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor7 = (void*)file->message_type(4);
-    FieldOperation_reflection_ = pReflection7;
-    PresenceState_descriptor_ = pDescriptor7;
+    FieldOperation_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection7;
+    PresenceState_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor7;
     GeneratedMessageReflection_140712050* pReflection9 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)PresenceState_descriptor_, (Message_140712050* const&)Message_141E0F950::default_instance_, (const int*)g_000000014174A138_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor9 = (void*)file->message_type(5);
-    PresenceState_reflection_ = pReflection9;
-    ChannelState_descriptor_ = pDescriptor9;
+    PresenceState_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection9;
+    ChannelState_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor9;
     ChannelState_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ChannelState_descriptor_, (Message_140712050* const&)ChannelState_default_instance_, (const int*)g_000000014176F9E0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);

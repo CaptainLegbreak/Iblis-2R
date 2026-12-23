@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_frontend_character_deleted_2eproto();   // 0x0000000140741660
 // the message's descriptor, reflection, default instance and field offsets
-extern void* CharacterDeleted_descriptor_;   // 0x0000000141EF8460
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* CharacterDeleted_descriptor_;   // 0x0000000141EF8460
 extern void* CharacterDeleted_reflection_;   // 0x0000000141EF8470
 extern void* CharacterDeleted_default_instance_;   // 0x0000000141DDCE20
 extern const int g_000000014174ED38[];   // 0x000000014174ED38
@@ -270,7 +271,7 @@ void sub_00000001407412E0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("frontend_character_deleted.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\frontend_character_deleted.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    CharacterDeleted_descriptor_ = (void*)file->message_type(0);
+    CharacterDeleted_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     CharacterDeleted_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)CharacterDeleted_descriptor_, (Message_140712050* const&)CharacterDeleted_default_instance_, (const int*)g_000000014174ED38, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);

@@ -9,7 +9,8 @@ void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescr
 
 struct Object_000000014074FA30;
 extern Object_000000014074FA30* g_0000000141DDCE70;   // 0x0000000141DDCE70
-extern void* CpuDetails_descriptor_;   // 0x0000000141EF8548
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* CpuDetails_descriptor_;   // 0x0000000141EF8548
 
 // 0x000000014074F9E0
 void sub_000000014074F9E0()
@@ -20,7 +21,7 @@ void sub_000000014074F9E0()
         protobuf_AddDesc_settings_system_cpu_2eproto();
     }
     void* pRecord = (void*)g_0000000141DDCE70;
-    void* pKey = CpuDetails_descriptor_;
+    void* pKey = (void*)CpuDetails_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pKey, (Owned_140718EE0*)pRecord);
 }

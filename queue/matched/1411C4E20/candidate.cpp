@@ -261,12 +261,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();   // 0x00000001411C52E0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* EntityId_descriptor_;   // 0x0000000141F66960
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* EntityId_descriptor_;   // 0x0000000141F66960
 struct Deletable_00000001411C5270;
 extern Deletable_00000001411C5270* g_0000000141E0FB80;   // 0x0000000141E0FB80
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* EntityId_reflection_;   // 0x0000000141F66958
-extern void* Identity_descriptor_;   // 0x0000000141F66970
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* EntityId_reflection_;   // 0x0000000141F66958
+extern const ::google::protobuf::Descriptor* Identity_descriptor_;   // 0x0000000141F66970
 extern void* Identity_reflection_;   // 0x0000000141F66978
 struct Message_141E0FB78
 {
@@ -282,13 +284,13 @@ void sub_00000001411C4E20()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/entity_types.proto"));
 #line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\entity_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    EntityId_descriptor_ = (void*)file->message_type(0);
+    EntityId_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)EntityId_descriptor_, (Message_140712050* const&)g_0000000141E0FB80, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    EntityId_reflection_ = pReflection1;
-    Identity_descriptor_ = pDescriptor1;
+    EntityId_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    Identity_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     Identity_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Identity_descriptor_, (Message_140712050* const&)Message_141E0FB78::default_instance_, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);

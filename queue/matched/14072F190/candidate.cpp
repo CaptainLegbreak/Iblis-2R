@@ -261,7 +261,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_game_player_died_2eproto();   // 0x000000014072F650
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* PlayerDied_descriptor_;   // 0x0000000141EF8360
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* PlayerDied_descriptor_;   // 0x0000000141EF8360
 extern void* PlayerDied_reflection_;   // 0x0000000141EF8350
 struct Deletable_000000014072F5E0;
 struct Message_141DDCDB8
@@ -269,7 +270,7 @@ struct Message_141DDCDB8
     static Deletable_000000014072F5E0* default_instance_;   // 0x0000000141DDCDB8
 };
 extern const int g_000000014174CC70[];   // 0x000000014174CC70
-extern void* PlayerDied_PlayerDeathDetails_descriptor_;   // 0x0000000141EF8358
+extern const ::google::protobuf::Descriptor* PlayerDied_PlayerDeathDetails_descriptor_;   // 0x0000000141EF8358
 extern void* PlayerDied_PlayerDeathDetails_reflection_;   // 0x0000000141EF8340
 extern Deletable_000000014072F5E0* g_0000000141DDCDC0;   // 0x0000000141DDCDC0
 extern int g_0000000141749290[];   // 0x0000000141749290
@@ -282,11 +283,11 @@ void sub_000000014072F190()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_player_died.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_player_died.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    PlayerDied_descriptor_ = (void*)file->message_type(0);
+    PlayerDied_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     PlayerDied_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)PlayerDied_descriptor_, (Message_140712050* const&)Message_141DDCDB8::default_instance_, (const int*)g_000000014174CC70, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x68);
-    PlayerDied_PlayerDeathDetails_descriptor_ = (void*)((const Descriptor_140712050*)PlayerDied_descriptor_)->nested_type(0);
+    PlayerDied_PlayerDeathDetails_descriptor_ = (const ::google::protobuf::Descriptor*)((void*)((const Descriptor_140712050*)((void*)PlayerDied_descriptor_))->nested_type(0));
     PlayerDied_PlayerDeathDetails_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)PlayerDied_PlayerDeathDetails_descriptor_, (Message_140712050* const&)g_0000000141DDCDC0, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);

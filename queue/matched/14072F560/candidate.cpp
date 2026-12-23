@@ -11,8 +11,9 @@ struct Owned_140718EE0
 
 extern Deletable_000000014072F5E0* PlayerDied_default_instance_;   // 0x0000000141DDCDB8
 extern Deletable_000000014072F5E0* g_0000000141DDCDC0;   // 0x0000000141DDCDC0
-extern void* PlayerDied_descriptor_;   // 0x0000000141EF8360
-extern void* PlayerDied_PlayerDeathDetails_descriptor_;   // 0x0000000141EF8358
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* PlayerDied_descriptor_;   // 0x0000000141EF8360
+extern const ::google::protobuf::Descriptor* PlayerDied_PlayerDeathDetails_descriptor_;   // 0x0000000141EF8358
 
 void sub_000000014072F4D0(void* p1, void* p2);   // 0x000000014072F4D0
 void protobuf_AddDesc_game_player_died_2eproto();   // 0x000000014072F650
@@ -29,7 +30,7 @@ void* sub_000000014072F560(void* p1, void* p2)
         protobuf_AddDesc_game_player_died_2eproto();
         pFirst = PlayerDied_default_instance_;
     }
-    void* pFirstName = PlayerDied_descriptor_;
+    void* pFirstName = (void*)PlayerDied_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_000000014072F5E0* pSecond = g_0000000141DDCDC0;
@@ -38,7 +39,7 @@ void* sub_000000014072F560(void* p1, void* p2)
         protobuf_AddDesc_game_player_died_2eproto();
         pSecond = g_0000000141DDCDC0;
     }
-    void* pSecondName = PlayerDied_PlayerDeathDetails_descriptor_;
+    void* pSecondName = (void*)PlayerDied_PlayerDeathDetails_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
 }

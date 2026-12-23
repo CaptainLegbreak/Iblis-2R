@@ -11,8 +11,9 @@ struct Owned_140718EE0
 
 extern Deletable_0000000140D67730* CompletedRespec_default_instance_;   // 0x0000000141DEB878
 extern Deletable_0000000140D67730* CompletedRespec_RespecDetails_default_instance_;   // 0x0000000141DEB870
-extern void* CompletedRespec_descriptor_;   // 0x0000000141F64C78
-extern void* CompletedRespec_RespecDetails_descriptor_;   // 0x0000000141F64C68
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* CompletedRespec_descriptor_;   // 0x0000000141F64C78
+extern const ::google::protobuf::Descriptor* CompletedRespec_RespecDetails_descriptor_;   // 0x0000000141F64C68
 
 void sub_0000000140D67620(void* p1, void* p2);   // 0x0000000140D67620
 void protobuf_AddDesc_game_completed_respec_2eproto();   // 0x0000000140D677A0
@@ -29,7 +30,7 @@ void* sub_0000000140D676B0(void* p1, void* p2)
         protobuf_AddDesc_game_completed_respec_2eproto();
         pFirst = CompletedRespec_default_instance_;
     }
-    void* pFirstName = CompletedRespec_descriptor_;
+    void* pFirstName = (void*)CompletedRespec_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_0000000140D67730* pSecond = CompletedRespec_RespecDetails_default_instance_;
@@ -38,7 +39,7 @@ void* sub_0000000140D676B0(void* p1, void* p2)
         protobuf_AddDesc_game_completed_respec_2eproto();
         pSecond = CompletedRespec_RespecDetails_default_instance_;
     }
-    void* pSecondName = CompletedRespec_RespecDetails_descriptor_;
+    void* pSecondName = (void*)CompletedRespec_RespecDetails_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
 }

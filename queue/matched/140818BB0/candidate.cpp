@@ -31,15 +31,16 @@ struct Deletable_0000000140714120
 };
 
 extern Deletable_0000000140714120* FileOptions_default_instance_;   // 0x0000000141DEA160
-extern void* FileOptions_reflection_;   // 0x0000000141EFC130
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* FileOptions_reflection_;   // 0x0000000141EFC130
 extern Deletable_0000000140714120* g_0000000141DEA288;   // 0x0000000141DEA288
-extern void* MessageOptions_reflection_;   // 0x0000000141EFC138
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MessageOptions_reflection_;   // 0x0000000141EFC138
 extern Deletable_0000000140714120* LogMessageOptions_default_instance_;   // 0x0000000141DEA148
-extern Deletable_0000000140714120* LogMessageOptions_reflection_;   // 0x0000000141EFC120
+extern const ::google::protobuf::internal::GeneratedMessageReflection* LogMessageOptions_reflection_;   // 0x0000000141EFC120
 extern Deletable_0000000140714120* g_0000000141DEA140;   // 0x0000000141DEA140
-extern void* FieldOptions_reflection_;   // 0x0000000141EFC128
+extern const ::google::protobuf::internal::GeneratedMessageReflection* FieldOptions_reflection_;   // 0x0000000141EFC128
 extern Deletable_0000000140714120* LogFieldOptions_default_instance_;   // 0x0000000141DEA168
-extern Deletable_0000000140714120* LogFieldOptions_reflection_;   // 0x0000000141EFC148
+extern const ::google::protobuf::internal::GeneratedMessageReflection* LogFieldOptions_reflection_;   // 0x0000000141EFC148
 struct IProvider;
 extern IProvider* g_0000000141DEA178;   // 0x0000000141DEA178
 extern IProvider* g_0000000141DEA158;   // 0x0000000141DEA158
@@ -56,11 +57,11 @@ void sub_0000000140818BB0()
     delete (*(Deletable_0000000140714120**)&g_0000000141DEA288);
     delete (*(Deletable_0000000140714120**)&MessageOptions_reflection_);
     delete (*(Deletable_0000000140714120**)&LogMessageOptions_default_instance_);
-    delete LogMessageOptions_reflection_;
+    delete ((Deletable_0000000140714120*)LogMessageOptions_reflection_);
     delete (*(Deletable_0000000140714120**)&g_0000000141DEA140);
     delete (*(Deletable_0000000140714120**)&FieldOptions_reflection_);
     delete (*(Deletable_0000000140714120**)&LogFieldOptions_default_instance_);
-    delete LogFieldOptions_reflection_;
+    delete ((Deletable_0000000140714120*)LogFieldOptions_reflection_);
     IAllocator* pAllocator = GetAllocator();
     if ((*(void**)&g_0000000141DEA178) != nullptr)
         pAllocator->Free((*(void**)&g_0000000141DEA178));

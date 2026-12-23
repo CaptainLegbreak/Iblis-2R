@@ -39,29 +39,30 @@ struct Deletable_0000000140714120
 };
 
 extern Deletable_0000000140714120* g_0000000141E10100;   // 0x0000000141E10100
-extern void* UserDescription_reflection_;   // 0x0000000141F67520
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* UserDescription_reflection_;   // 0x0000000141F67520
 extern Deletable_0000000140714120* g_0000000141E10110;   // 0x0000000141E10110
 extern void* g_0000000141F67528;   // 0x0000000141F67528
-extern void* Filter_reflection_;   // 0x0000000141F67548
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Filter_reflection_;   // 0x0000000141F67548
 extern Deletable_0000000140714120* g_0000000141E10108;   // 0x0000000141E10108
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern void* SendNotificationOptions_reflection_;   // 0x0000000141F67518
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SendNotificationOptions_reflection_;   // 0x0000000141F67518
 extern Deletable_0000000140714120* Notification_default_instance_;   // 0x0000000141E10118
-extern void* Notification_reflection_;   // 0x0000000141F67558
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Notification_reflection_;   // 0x0000000141F67558
 
 // Shutdown of a generated file's default instances: deletes each one and frees the raw buffer.
 // 0x000000014124C7F0
 void sub_000000014124C7F0()
 {
     delete g_0000000141E10100;
-    delete (Deletable_0000000140714120*)UserDescription_reflection_;
+    delete (Deletable_0000000140714120*)((void*)UserDescription_reflection_);
     delete g_0000000141E10110;
     IAllocator* pAllocator = GetAllocator();
     if (g_0000000141F67528)
         pAllocator->Free(g_0000000141F67528);
-    delete (Deletable_0000000140714120*)Filter_reflection_;
+    delete (Deletable_0000000140714120*)((void*)Filter_reflection_);
     delete g_0000000141E10108;
-    delete (Deletable_0000000140714120*)SendNotificationOptions_reflection_;
+    delete (Deletable_0000000140714120*)((void*)SendNotificationOptions_reflection_);
     delete Notification_default_instance_;
-    delete (Deletable_0000000140714120*)Notification_reflection_;
+    delete (Deletable_0000000140714120*)((void*)Notification_reflection_);
 }

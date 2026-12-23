@@ -11,8 +11,9 @@ struct Owned_140718EE0
 
 extern Deletable_0000000140D786C0* QuestRewardUpdate_default_instance_;   // 0x0000000141DEB8F0
 extern Deletable_0000000140D786C0* g_0000000141DEB8E8;   // 0x0000000141DEB8E8
-extern void* QuestRewardUpdate_descriptor_;   // 0x0000000141F64DC0
-extern void* QuestRewardUpdate_QuestRewardDetails_descriptor_;   // 0x0000000141F64DB0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* QuestRewardUpdate_descriptor_;   // 0x0000000141F64DC0
+extern const ::google::protobuf::Descriptor* QuestRewardUpdate_QuestRewardDetails_descriptor_;   // 0x0000000141F64DB0
 
 void sub_0000000140D785B0(void* p1, void* p2);   // 0x0000000140D785B0
 void protobuf_AddDesc_game_quest_reward_update_2eproto();   // 0x0000000140D78730
@@ -29,7 +30,7 @@ void* sub_0000000140D78640(void* p1, void* p2)
         protobuf_AddDesc_game_quest_reward_update_2eproto();
         pFirst = QuestRewardUpdate_default_instance_;
     }
-    void* pFirstName = QuestRewardUpdate_descriptor_;
+    void* pFirstName = (void*)QuestRewardUpdate_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_0000000140D786C0* pSecond = g_0000000141DEB8E8;
@@ -38,7 +39,7 @@ void* sub_0000000140D78640(void* p1, void* p2)
         protobuf_AddDesc_game_quest_reward_update_2eproto();
         pSecond = g_0000000141DEB8E8;
     }
-    void* pSecondName = QuestRewardUpdate_QuestRewardDetails_descriptor_;
+    void* pSecondName = (void*)QuestRewardUpdate_QuestRewardDetails_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
 }

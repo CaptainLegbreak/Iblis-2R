@@ -5,14 +5,15 @@ struct sub_0000000140D654A0_Object
 };
 
 extern sub_0000000140D654A0_Object* ItemImbued_default_instance_;   // 0x0000000141DEB860
-extern void* ItemImbued_reflection_;   // 0x0000000141F64C30
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ItemImbued_reflection_;   // 0x0000000141F64C30
 
 // 0x0000000140D654A0
 void sub_0000000140D654A0()
 {
     if (ItemImbued_default_instance_)
         ItemImbued_default_instance_->Destroy(1);
-    sub_0000000140D654A0_Object* pObject = (sub_0000000140D654A0_Object*)ItemImbued_reflection_;
+    sub_0000000140D654A0_Object* pObject = (sub_0000000140D654A0_Object*)((void*)ItemImbued_reflection_);
     if (pObject)
         pObject->Destroy(1);
 }

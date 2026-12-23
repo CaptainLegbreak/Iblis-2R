@@ -261,7 +261,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_game_act_updated_2eproto();   // 0x0000000140725CA0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* ActUpdated_descriptor_;   // 0x0000000141EF8298
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ActUpdated_descriptor_;   // 0x0000000141EF8298
 extern void* ActUpdated_reflection_;   // 0x0000000141EF82B0
 struct Deletable_0000000140725C30;
 struct Message_141DDCD80
@@ -269,7 +270,7 @@ struct Message_141DDCD80
     static Deletable_0000000140725C30* default_instance_;   // 0x0000000141DDCD80
 };
 extern const int g_000000014174B048[];   // 0x000000014174B048
-extern void* ActUpdated_ActSessionDetails_descriptor_;   // 0x0000000141EF82A8
+extern const ::google::protobuf::Descriptor* ActUpdated_ActSessionDetails_descriptor_;   // 0x0000000141EF82A8
 extern void* ActUpdated_ActSessionDetails_reflection_;   // 0x0000000141EF82B8
 extern Deletable_0000000140725C30* g_0000000141DDCD78;   // 0x0000000141DDCD78
 extern const int g_000000014174A138[];   // 0x000000014174A138
@@ -282,11 +283,11 @@ void sub_00000001407257E0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_act_updated.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_act_updated.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    ActUpdated_descriptor_ = (void*)file->message_type(0);
+    ActUpdated_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     ActUpdated_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ActUpdated_descriptor_, (Message_140712050* const&)Message_141DDCD80::default_instance_, (const int*)g_000000014174B048, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
-    ActUpdated_ActSessionDetails_descriptor_ = (void*)((const Descriptor_140712050*)ActUpdated_descriptor_)->nested_type(0);
+    ActUpdated_ActSessionDetails_descriptor_ = (const ::google::protobuf::Descriptor*)((void*)((const Descriptor_140712050*)((void*)ActUpdated_descriptor_))->nested_type(0));
     ActUpdated_ActSessionDetails_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ActUpdated_ActSessionDetails_descriptor_, (Message_140712050* const&)g_0000000141DDCD78, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);

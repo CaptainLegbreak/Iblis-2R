@@ -29,8 +29,7 @@ sub_0000000140036D60_Allocator* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // iblis: differs the allocator's slot is read into a register before the call, which a C++ virtual call does not give
 void sub_00000001415B5260();   // 0x00000001415B5260
 
-extern sub_0000000140036D60_StringData* g_0000000141E16A18;   // 0x0000000141E16A18
-// iblis: differs the destructor's unit sees only the reference count; this unit builds the whole buffer
+extern long* g_0000000141E16A18;   // 0x0000000141E16A18
 
 // 0x0000000140036D60
 void sub_0000000140036D60()
@@ -41,9 +40,9 @@ void sub_0000000140036D60()
     pData->nLength = 11;
     pData->nCapacity = 11;
     pData->nRefCount = 1;
-    g_0000000141E16A18 = pData;
-    memcpy(g_0000000141E16A18->szText, "MonsterSize", 11);
-    g_0000000141E16A18->szText[11] = 0;
-    g_0000000141E16A18->nLength = 11;
+    g_0000000141E16A18 = (long*)pData;
+    memcpy(((sub_0000000140036D60_StringData*)g_0000000141E16A18)->szText, "MonsterSize", 11);
+    ((sub_0000000140036D60_StringData*)g_0000000141E16A18)->szText[11] = 0;
+    ((sub_0000000140036D60_StringData*)g_0000000141E16A18)->nLength = 11;
     atexit(sub_00000001415B5260);
 }

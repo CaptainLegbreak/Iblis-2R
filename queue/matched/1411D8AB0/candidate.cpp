@@ -261,28 +261,30 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_players_types_2eproto();   // 0x00000001411D93F0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* AddRecentPlayersOptions_descriptor_;   // 0x0000000141F66B98
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* AddRecentPlayersOptions_descriptor_;   // 0x0000000141F66B98
 struct Deletable_00000001411D92D0;
 extern Deletable_00000001411D92D0* g_0000000141E0FC80;   // 0x0000000141E0FC80
 extern const int g_00000001417CE7D8[];   // 0x00000001417CE7D8
-extern void* AddRecentPlayersOptions_reflection_;   // 0x0000000141F66BA0
-extern void* RecentPlayerOptions_descriptor_;   // 0x0000000141F66B48
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* AddRecentPlayersOptions_reflection_;   // 0x0000000141F66BA0
+extern const ::google::protobuf::Descriptor* RecentPlayerOptions_descriptor_;   // 0x0000000141F66B48
 extern Deletable_00000001411D92D0* g_0000000141E0FC60;   // 0x0000000141E0FC60
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* RecentPlayerOptions_reflection_;   // 0x0000000141F66B90
-extern void* ClearRecentPlayersOptions_descriptor_;   // 0x0000000141F66B58
+extern const ::google::protobuf::internal::GeneratedMessageReflection* RecentPlayerOptions_reflection_;   // 0x0000000141F66B90
+extern const ::google::protobuf::Descriptor* ClearRecentPlayersOptions_descriptor_;   // 0x0000000141F66B58
 extern Deletable_00000001411D92D0* g_0000000141E0FC58;   // 0x0000000141E0FC58
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* ClearRecentPlayersOptions_reflection_;   // 0x0000000141F66B68
-extern void* RecentPlayerRemovedAssignment_descriptor_;   // 0x0000000141F66B60
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ClearRecentPlayersOptions_reflection_;   // 0x0000000141F66B68
+extern const ::google::protobuf::Descriptor* RecentPlayerRemovedAssignment_descriptor_;   // 0x0000000141F66B60
 extern Deletable_00000001411D92D0* g_0000000141E0FC78;   // 0x0000000141E0FC78
 extern const int g_0000000141749CD4_2[];   // 0x0000000141749CD4
-extern void* RecentPlayerRemovedAssignment_reflection_;   // 0x0000000141F66B50
-extern void* RecentPlayer_descriptor_;   // 0x0000000141F66B88
+extern const ::google::protobuf::internal::GeneratedMessageReflection* RecentPlayerRemovedAssignment_reflection_;   // 0x0000000141F66B50
+extern const ::google::protobuf::Descriptor* RecentPlayer_descriptor_;   // 0x0000000141F66B88
 extern Deletable_00000001411D92D0* g_0000000141E0FC68;   // 0x0000000141E0FC68
 extern const int g_00000001417D5C28[];   // 0x00000001417D5C28
-extern void* RecentPlayer_reflection_;   // 0x0000000141F66B78
-extern void* RecentPlayersState_descriptor_;   // 0x0000000141F66B80
+extern const ::google::protobuf::internal::GeneratedMessageReflection* RecentPlayer_reflection_;   // 0x0000000141F66B78
+extern const ::google::protobuf::Descriptor* RecentPlayersState_descriptor_;   // 0x0000000141F66B80
 extern void* RecentPlayersState_reflection_;   // 0x0000000141F66BA8
 extern Deletable_00000001411D92D0* g_0000000141E0FC70;   // 0x0000000141E0FC70
 extern const int g_0000000141749CD4_3[];   // 0x0000000141749CD4
@@ -295,37 +297,37 @@ void sub_00000001411D8AB0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v1/recent_players_types.proto"));
 #line 59 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\recent_players_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    AddRecentPlayersOptions_descriptor_ = (void*)file->message_type(0);
+    AddRecentPlayersOptions_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)AddRecentPlayersOptions_descriptor_, (Message_140712050* const&)g_0000000141E0FC80, (const int*)g_00000001417CE7D8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor1 = (void*)file->message_type(1);
-    AddRecentPlayersOptions_reflection_ = pReflection1;
-    RecentPlayerOptions_descriptor_ = pDescriptor1;
+    AddRecentPlayersOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    RecentPlayerOptions_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)RecentPlayerOptions_descriptor_, (Message_140712050* const&)g_0000000141E0FC60, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor3 = (void*)file->message_type(2);
-    RecentPlayerOptions_reflection_ = pReflection3;
-    ClearRecentPlayersOptions_descriptor_ = pDescriptor3;
+    RecentPlayerOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    ClearRecentPlayersOptions_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ClearRecentPlayersOptions_descriptor_, (Message_140712050* const&)g_0000000141E0FC58, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor5 = (void*)file->message_type(3);
-    ClearRecentPlayersOptions_reflection_ = pReflection5;
-    RecentPlayerRemovedAssignment_descriptor_ = pDescriptor5;
+    ClearRecentPlayersOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection5;
+    RecentPlayerRemovedAssignment_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)RecentPlayerRemovedAssignment_descriptor_, (Message_140712050* const&)g_0000000141E0FC78, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor7 = (void*)file->message_type(4);
-    RecentPlayerRemovedAssignment_reflection_ = pReflection7;
-    RecentPlayer_descriptor_ = pDescriptor7;
+    RecentPlayerRemovedAssignment_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection7;
+    RecentPlayer_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor7;
     GeneratedMessageReflection_140712050* pReflection9 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)RecentPlayer_descriptor_, (Message_140712050* const&)g_0000000141E0FC68, (const int*)g_00000001417D5C28, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x58);
     void* pDescriptor9 = (void*)file->message_type(5);
-    RecentPlayer_reflection_ = pReflection9;
-    RecentPlayersState_descriptor_ = pDescriptor9;
+    RecentPlayer_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection9;
+    RecentPlayersState_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor9;
     RecentPlayersState_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)RecentPlayersState_descriptor_, (Message_140712050* const&)g_0000000141E0FC70, (const int*)g_0000000141749CD4_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);

@@ -261,51 +261,53 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_service_2eproto();   // 0x00000001411AF8C0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* GetRanksRequest_descriptor_;   // 0x0000000141F66780
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* GetRanksRequest_descriptor_;   // 0x0000000141F66780
 extern void* GetRanksRequest_default_instance_;   // 0x0000000141E0FA90
 extern int g_0000000141749290[];   // 0x0000000141749290
-extern void* GetRanksRequest_reflection_;   // 0x0000000141F66740
-extern void* GetRanksResponse_descriptor_;   // 0x0000000141F66758
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetRanksRequest_reflection_;   // 0x0000000141F66740
+extern const ::google::protobuf::Descriptor* GetRanksResponse_descriptor_;   // 0x0000000141F66758
 extern void* g_0000000141E0FA48;   // 0x0000000141E0FA48
 extern const int g_0000000141749290_2[];   // 0x0000000141749290
-extern void* GetRanksResponse_reflection_;   // 0x0000000141F66728
-extern void* GetRanksByPositionRequest_descriptor_;   // 0x0000000141F66708
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetRanksResponse_reflection_;   // 0x0000000141F66728
+extern const ::google::protobuf::Descriptor* GetRanksByPositionRequest_descriptor_;   // 0x0000000141F66708
 extern void* GetRanksByPositionRequest_default_instance_;   // 0x0000000141E0FAA0
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* GetRanksByPositionRequest_reflection_;   // 0x0000000141F666E8
-extern void* GetRanksByPositionResponse_descriptor_;   // 0x0000000141F66710
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetRanksByPositionRequest_reflection_;   // 0x0000000141F666E8
+extern const ::google::protobuf::Descriptor* GetRanksByPositionResponse_descriptor_;   // 0x0000000141F66710
 extern void* g_0000000141E0FA60;   // 0x0000000141E0FA60
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* GetRanksByPositionResponse_reflection_;   // 0x0000000141F66750
-extern void* GetRanksByPositionRangeRequest_descriptor_;   // 0x0000000141F66748
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetRanksByPositionResponse_reflection_;   // 0x0000000141F66750
+extern const ::google::protobuf::Descriptor* GetRanksByPositionRangeRequest_descriptor_;   // 0x0000000141F66748
 extern void* g_0000000141E0FA98;   // 0x0000000141E0FA98
 extern const int g_0000000141749290_3[];   // 0x0000000141749290
-extern void* GetRanksByPositionRangeRequest_reflection_;   // 0x0000000141F66778
-extern void* GetRanksByPositionRangeResponse_descriptor_;   // 0x0000000141F66790
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetRanksByPositionRangeRequest_reflection_;   // 0x0000000141F66778
+extern const ::google::protobuf::Descriptor* GetRanksByPositionRangeResponse_descriptor_;   // 0x0000000141F66790
 extern void* g_0000000141E0FA78;   // 0x0000000141E0FA78
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
-extern void* GetRanksByPositionRangeResponse_reflection_;   // 0x0000000141F66798
-extern void* GetRanksByEntityRangeRequest_descriptor_;   // 0x0000000141F666F0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetRanksByPositionRangeResponse_reflection_;   // 0x0000000141F66798
+extern const ::google::protobuf::Descriptor* GetRanksByEntityRangeRequest_descriptor_;   // 0x0000000141F666F0
 extern void* g_0000000141E0FA88;   // 0x0000000141E0FA88
 extern const int g_000000014174DB70[];   // 0x000000014174DB70
-extern void* GetRanksByEntityRangeRequest_reflection_;   // 0x0000000141F66700
-extern void* GetRanksByEntityRangeResponse_descriptor_;   // 0x0000000141F666F8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetRanksByEntityRangeRequest_reflection_;   // 0x0000000141F66700
+extern const ::google::protobuf::Descriptor* GetRanksByEntityRangeResponse_descriptor_;   // 0x0000000141F666F8
 extern void* g_0000000141E0FA68;   // 0x0000000141E0FA68
 extern const int g_0000000141749CD4_2[];   // 0x0000000141749CD4
-extern void* GetRanksByEntityRangeResponse_reflection_;   // 0x0000000141F66730
-extern void* GetRanksByEntityIdsRequest_descriptor_;   // 0x0000000141F66768
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetRanksByEntityRangeResponse_reflection_;   // 0x0000000141F66730
+extern const ::google::protobuf::Descriptor* GetRanksByEntityIdsRequest_descriptor_;   // 0x0000000141F66768
 extern void* g_0000000141E0FA80;   // 0x0000000141E0FA80
 extern const int g_000000014174A138_3[];   // 0x000000014174A138
-extern void* GetRanksByEntityIdsRequest_reflection_;   // 0x0000000141F667A0
-extern void* GetRanksByEntityIdsResponse_descriptor_;   // 0x0000000141F66760
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetRanksByEntityIdsRequest_reflection_;   // 0x0000000141F667A0
+extern const ::google::protobuf::Descriptor* GetRanksByEntityIdsResponse_descriptor_;   // 0x0000000141F66760
 extern void* g_0000000141E0FA70;   // 0x0000000141E0FA70
 extern const int g_0000000141749CD4_3[];   // 0x0000000141749CD4
-extern void* GetRanksByEntityIdsResponse_reflection_;   // 0x0000000141F666E0
-extern void* GetRanksByClubIdRequest_descriptor_;   // 0x0000000141F66770
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetRanksByEntityIdsResponse_reflection_;   // 0x0000000141F666E0
+extern const ::google::protobuf::Descriptor* GetRanksByClubIdRequest_descriptor_;   // 0x0000000141F66770
 extern void* GetRanksByClubIdRequest_default_instance_;   // 0x0000000141E0FA50
 extern const int g_0000000141749290_4[];   // 0x0000000141749290
-extern void* GetRanksByClubIdRequest_reflection_;   // 0x0000000141F66718
-extern void* GetRanksByClubIdResponse_descriptor_;   // 0x0000000141F66720
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetRanksByClubIdRequest_reflection_;   // 0x0000000141F66718
+extern const ::google::protobuf::Descriptor* GetRanksByClubIdResponse_descriptor_;   // 0x0000000141F66720
 extern void* GetRanksByClubIdResponse_reflection_;   // 0x0000000141F66788
 extern void* g_0000000141E0FA58;   // 0x0000000141E0FA58
 extern const int g_00000001417CE7D8[];   // 0x00000001417CE7D8
@@ -318,73 +320,73 @@ void sub_00000001411AE8E0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v1/leaderboard_service.proto"));
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\leaderboard_service.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    GetRanksRequest_descriptor_ = (void*)file->message_type(0);
+    GetRanksRequest_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetRanksRequest_descriptor_, (Message_140712050* const&)GetRanksRequest_default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor1 = (void*)file->message_type(1);
-    GetRanksRequest_reflection_ = pReflection1;
-    GetRanksResponse_descriptor_ = pDescriptor1;
+    GetRanksRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    GetRanksResponse_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetRanksResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FA48, (const int*)g_0000000141749290_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor3 = (void*)file->message_type(2);
-    GetRanksResponse_reflection_ = pReflection3;
-    GetRanksByPositionRequest_descriptor_ = pDescriptor3;
+    GetRanksResponse_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    GetRanksByPositionRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetRanksByPositionRequest_descriptor_, (Message_140712050* const&)GetRanksByPositionRequest_default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor5 = (void*)file->message_type(3);
-    GetRanksByPositionRequest_reflection_ = pReflection5;
-    GetRanksByPositionResponse_descriptor_ = pDescriptor5;
+    GetRanksByPositionRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection5;
+    GetRanksByPositionResponse_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetRanksByPositionResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FA60, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor7 = (void*)file->message_type(4);
-    GetRanksByPositionResponse_reflection_ = pReflection7;
-    GetRanksByPositionRangeRequest_descriptor_ = pDescriptor7;
+    GetRanksByPositionResponse_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection7;
+    GetRanksByPositionRangeRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor7;
     GeneratedMessageReflection_140712050* pReflection9 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetRanksByPositionRangeRequest_descriptor_, (Message_140712050* const&)g_0000000141E0FA98, (const int*)g_0000000141749290_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor9 = (void*)file->message_type(5);
-    GetRanksByPositionRangeRequest_reflection_ = pReflection9;
-    GetRanksByPositionRangeResponse_descriptor_ = pDescriptor9;
+    GetRanksByPositionRangeRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection9;
+    GetRanksByPositionRangeResponse_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor9;
     GeneratedMessageReflection_140712050* pReflection11 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetRanksByPositionRangeResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FA78, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor11 = (void*)file->message_type(6);
-    GetRanksByPositionRangeResponse_reflection_ = pReflection11;
-    GetRanksByEntityRangeRequest_descriptor_ = pDescriptor11;
+    GetRanksByPositionRangeResponse_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection11;
+    GetRanksByEntityRangeRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor11;
     GeneratedMessageReflection_140712050* pReflection13 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetRanksByEntityRangeRequest_descriptor_, (Message_140712050* const&)g_0000000141E0FA88, (const int*)g_000000014174DB70, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor13 = (void*)file->message_type(7);
-    GetRanksByEntityRangeRequest_reflection_ = pReflection13;
-    GetRanksByEntityRangeResponse_descriptor_ = pDescriptor13;
+    GetRanksByEntityRangeRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection13;
+    GetRanksByEntityRangeResponse_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor13;
     GeneratedMessageReflection_140712050* pReflection15 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetRanksByEntityRangeResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FA68, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor15 = (void*)file->message_type(8);
-    GetRanksByEntityRangeResponse_reflection_ = pReflection15;
-    GetRanksByEntityIdsRequest_descriptor_ = pDescriptor15;
+    GetRanksByEntityRangeResponse_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection15;
+    GetRanksByEntityIdsRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor15;
     GeneratedMessageReflection_140712050* pReflection17 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetRanksByEntityIdsRequest_descriptor_, (Message_140712050* const&)g_0000000141E0FA80, (const int*)g_000000014174A138_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor17 = (void*)file->message_type(9);
-    GetRanksByEntityIdsRequest_reflection_ = pReflection17;
-    GetRanksByEntityIdsResponse_descriptor_ = pDescriptor17;
+    GetRanksByEntityIdsRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection17;
+    GetRanksByEntityIdsResponse_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor17;
     GeneratedMessageReflection_140712050* pReflection19 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetRanksByEntityIdsResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FA70, (const int*)g_0000000141749CD4_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor19 = (void*)file->message_type(10);
-    GetRanksByEntityIdsResponse_reflection_ = pReflection19;
-    GetRanksByClubIdRequest_descriptor_ = pDescriptor19;
+    GetRanksByEntityIdsResponse_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection19;
+    GetRanksByClubIdRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor19;
     GeneratedMessageReflection_140712050* pReflection21 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetRanksByClubIdRequest_descriptor_, (Message_140712050* const&)GetRanksByClubIdRequest_default_instance_, (const int*)g_0000000141749290_4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor21 = (void*)file->message_type(11);
-    GetRanksByClubIdRequest_reflection_ = pReflection21;
-    GetRanksByClubIdResponse_descriptor_ = pDescriptor21;
+    GetRanksByClubIdRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection21;
+    GetRanksByClubIdResponse_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor21;
     GetRanksByClubIdResponse_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetRanksByClubIdResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FA58, (const int*)g_00000001417CE7D8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);

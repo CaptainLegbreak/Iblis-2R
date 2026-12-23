@@ -11,8 +11,9 @@ struct Owned_140718EE0
 
 extern Deletable_0000000140714120* GameClientClosed_default_instance_;   // 0x0000000141DDCD18
 extern Deletable_0000000140714120* GameClientClosed_ClosingContext_default_instance_;   // 0x0000000141DDCD20
-extern void* GameClientClosed_descriptor_;   // 0x0000000141EF81B8
-extern void* GameClientClosed_ClosingContext_descriptor_;   // 0x0000000141EF81B0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* GameClientClosed_descriptor_;   // 0x0000000141EF81B8
+extern const ::google::protobuf::Descriptor* GameClientClosed_ClosingContext_descriptor_;   // 0x0000000141EF81B0
 
 void sub_0000000140714010(void* p1, void* p2);   // 0x0000000140714010
 void protobuf_AddDesc_client_game_closed_2eproto();   // 0x0000000140714190
@@ -29,7 +30,7 @@ void* sub_00000001407140A0(void* p1, void* p2)
         protobuf_AddDesc_client_game_closed_2eproto();
         pFirst = GameClientClosed_default_instance_;
     }
-    void* pFirstName = GameClientClosed_descriptor_;
+    void* pFirstName = (void*)GameClientClosed_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_0000000140714120* pSecond = GameClientClosed_ClosingContext_default_instance_;
@@ -38,7 +39,7 @@ void* sub_00000001407140A0(void* p1, void* p2)
         protobuf_AddDesc_client_game_closed_2eproto();
         pSecond = GameClientClosed_ClosingContext_default_instance_;
     }
-    void* pSecondName = GameClientClosed_ClosingContext_descriptor_;
+    void* pSecondName = (void*)GameClientClosed_ClosingContext_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
 }

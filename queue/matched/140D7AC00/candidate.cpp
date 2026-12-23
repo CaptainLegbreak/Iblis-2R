@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_performance_decrease_update_2eproto();   // 0x0000000140D7AF80
 // the message's descriptor, reflection, default instance and field offsets
-extern void* PerformanceDecreaseUpdate_descriptor_;   // 0x0000000141F64DE0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* PerformanceDecreaseUpdate_descriptor_;   // 0x0000000141F64DE0
 extern void* PerformanceDecreaseUpdate_reflection_;   // 0x0000000141F64DE8
 extern void* PerformanceDecreaseUpdate_default_instance_;   // 0x0000000141DEB8F8
 extern const int g_00000001417A6F50[];   // 0x00000001417A6F50
@@ -270,7 +271,7 @@ void sub_0000000140D7AC00()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("performance_decrease_update.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\performance_decrease_update.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    PerformanceDecreaseUpdate_descriptor_ = (void*)file->message_type(0);
+    PerformanceDecreaseUpdate_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     PerformanceDecreaseUpdate_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)PerformanceDecreaseUpdate_descriptor_, (Message_140712050* const&)PerformanceDecreaseUpdate_default_instance_, (const int*)g_00000001417A6F50, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0xA8);

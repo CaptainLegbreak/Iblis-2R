@@ -262,7 +262,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_network_bgs_util_query_attempt_2eproto();   // 0x0000000140720090
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* BGSUtilQueryAttempt_descriptor_;   // 0x0000000141EF8250
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* BGSUtilQueryAttempt_descriptor_;   // 0x0000000141EF8250
 extern void* BGSUtilQueryAttempt_reflection_;   // 0x0000000141EF8240
 struct Owned_140720050;
 struct Message_141DDCD58
@@ -279,7 +280,7 @@ void sub_000000014071FD00()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("network_bgs_util_query_attempt.proto"));
 #line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\network_bgs_util_query_attempt.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    BGSUtilQueryAttempt_descriptor_ = (void*)file->message_type(0);
+    BGSUtilQueryAttempt_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     void* pMemory = GeneratedMessageReflection_140712050::operator new(sizeof(GeneratedMessageReflection_140712050));
     if (pMemory)
         BGSUtilQueryAttempt_reflection_ = new (pMemory) GeneratedMessageReflection_140712050(

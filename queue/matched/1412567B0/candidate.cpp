@@ -11,8 +11,9 @@ struct Owned_140718EE0
 
 extern Deletable_0000000141256830* g_0000000141E10160;   // 0x0000000141E10160
 extern Deletable_0000000141256830* g_0000000141E10168;   // 0x0000000141E10168
-extern void* GetEventOptions_descriptor_;   // 0x0000000141F67610
-extern void* ViewMarker_descriptor_;   // 0x0000000141F67608
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* GetEventOptions_descriptor_;   // 0x0000000141F67610
+extern const ::google::protobuf::Descriptor* ViewMarker_descriptor_;   // 0x0000000141F67608
 
 void sub_0000000141256720(void* p1, void* p2);   // 0x0000000141256720
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fevent_view_types_2eproto();   // 0x00000001412568A0
@@ -29,7 +30,7 @@ void* sub_00000001412567B0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fevent_view_types_2eproto();
         pFirst = g_0000000141E10160;
     }
-    void* pFirstName = GetEventOptions_descriptor_;
+    void* pFirstName = (void*)GetEventOptions_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_0000000141256830* pSecond = g_0000000141E10168;
@@ -38,7 +39,7 @@ void* sub_00000001412567B0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fevent_view_types_2eproto();
         pSecond = g_0000000141E10168;
     }
-    void* pSecondName = ViewMarker_descriptor_;
+    void* pSecondName = (void*)ViewMarker_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
 }

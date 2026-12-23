@@ -262,22 +262,24 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fattribute_types_2eproto();   // 0x0000000141197300
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* Variant_descriptor_;   // 0x0000000141F66560
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* Variant_descriptor_;   // 0x0000000141F66560
 struct Deletable_0000000141197260;
 struct Message_141E0F990
 {
     static Deletable_0000000141197260* default_instance_;   // 0x0000000141E0F990
 };
 extern const int g_00000001417CCE90[];   // 0x00000001417CCE90
-extern void* Variant_reflection_;   // 0x0000000141F66550
-extern void* Attribute_descriptor_;   // 0x0000000141F66558
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Variant_reflection_;   // 0x0000000141F66550
+extern const ::google::protobuf::Descriptor* Attribute_descriptor_;   // 0x0000000141F66558
 struct Message_141E0F988
 {
     static Deletable_0000000141197260* default_instance_;   // 0x0000000141E0F988
 };
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* Attribute_reflection_;   // 0x0000000141F66540
-extern void* AttributeFilter_descriptor_;   // 0x0000000141F66530
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Attribute_reflection_;   // 0x0000000141F66540
+extern const ::google::protobuf::Descriptor* AttributeFilter_descriptor_;   // 0x0000000141F66530
 extern void* AttributeFilter_reflection_;   // 0x0000000141F66538
 extern Deletable_0000000141197260* g_0000000141E0F980;   // 0x0000000141E0F980
 extern const int g_00000001417CBBF8[];   // 0x00000001417CBBF8
@@ -290,19 +292,19 @@ void sub_0000000141196D10()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/attribute_types.proto"));
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\attribute_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    Variant_descriptor_ = (void*)file->message_type(0);
+    Variant_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Variant_descriptor_, (Message_140712050* const&)Message_141E0F990::default_instance_, (const int*)g_00000001417CCE90, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
     void* pDescriptor1 = (void*)file->message_type(1);
-    Variant_reflection_ = pReflection1;
-    Attribute_descriptor_ = pDescriptor1;
+    Variant_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    Attribute_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Attribute_descriptor_, (Message_140712050* const&)Message_141E0F988::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor3 = (void*)file->message_type(2);
-    Attribute_reflection_ = pReflection3;
-    AttributeFilter_descriptor_ = pDescriptor3;
+    Attribute_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    AttributeFilter_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     void* pMemory = GeneratedMessageReflection_140712050::operator new(sizeof(GeneratedMessageReflection_140712050));
     if (pMemory)
         AttributeFilter_reflection_ = new (pMemory) GeneratedMessageReflection_140712050(

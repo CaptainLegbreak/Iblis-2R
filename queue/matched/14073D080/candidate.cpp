@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_common_character_details_2eproto();   // 0x000000014073D400
 // the message's descriptor, reflection, default instance and field offsets
-extern void* CharacterDetails_descriptor_;   // 0x0000000141EF8420
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* CharacterDetails_descriptor_;   // 0x0000000141EF8420
 extern void* CharacterDetails_reflection_;   // 0x0000000141EF8428
 extern void* g_0000000141DDCE08;   // 0x0000000141DDCE08
 extern const int g_000000014174E608[];   // 0x000000014174E608
@@ -270,7 +271,7 @@ void sub_000000014073D080()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("common_character_details.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\common_character_details.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    CharacterDetails_descriptor_ = (void*)file->message_type(0);
+    CharacterDetails_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     CharacterDetails_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)CharacterDetails_descriptor_, (Message_140712050* const&)g_0000000141DDCE08, (const int*)g_000000014174E608, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);

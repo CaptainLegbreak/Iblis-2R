@@ -261,25 +261,28 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_telemetry_extensions_2eproto();   // 0x0000000140818DA0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* FileOptions_descriptor_;   // 0x0000000141EFC118
-extern void* FileOptions_default_instance_;   // 0x0000000141DEA160
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* FileOptions_descriptor_;   // 0x0000000141EFC118
+struct Deletable_0000000140714120;
+extern Deletable_0000000140714120* FileOptions_default_instance_;   // 0x0000000141DEA160
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* FileOptions_reflection_;   // 0x0000000141EFC130
-extern void* MessageOptions_descriptor_;   // 0x0000000141EFBFF8
-extern void* g_0000000141DEA288;   // 0x0000000141DEA288
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* FileOptions_reflection_;   // 0x0000000141EFC130
+extern const ::google::protobuf::Descriptor* MessageOptions_descriptor_;   // 0x0000000141EFBFF8
+extern Deletable_0000000140714120* g_0000000141DEA288;   // 0x0000000141DEA288
 extern const int g_0000000141758510[];   // 0x0000000141758510
-extern void* MessageOptions_reflection_;   // 0x0000000141EFC138
-extern void* LogMessageOptions_descriptor_;   // 0x0000000141EFC108
-extern void* LogMessageOptions_default_instance_;   // 0x0000000141DEA148
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MessageOptions_reflection_;   // 0x0000000141EFC138
+extern const ::google::protobuf::Descriptor* LogMessageOptions_descriptor_;   // 0x0000000141EFC108
+extern Deletable_0000000140714120* LogMessageOptions_default_instance_;   // 0x0000000141DEA148
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* LogMessageOptions_reflection_;   // 0x0000000141EFC120
-extern void* FieldOptions_descriptor_;   // 0x0000000141EFC100
-extern void* g_0000000141DEA140;   // 0x0000000141DEA140
+extern const ::google::protobuf::internal::GeneratedMessageReflection* LogMessageOptions_reflection_;   // 0x0000000141EFC120
+extern const ::google::protobuf::Descriptor* FieldOptions_descriptor_;   // 0x0000000141EFC100
+extern Deletable_0000000140714120* g_0000000141DEA140;   // 0x0000000141DEA140
 extern const int g_0000000141758530[];   // 0x0000000141758530
-extern void* FieldOptions_reflection_;   // 0x0000000141EFC128
-extern void* LogFieldOptions_descriptor_;   // 0x0000000141EFC140
+extern const ::google::protobuf::internal::GeneratedMessageReflection* FieldOptions_reflection_;   // 0x0000000141EFC128
+extern const ::google::protobuf::Descriptor* LogFieldOptions_descriptor_;   // 0x0000000141EFC140
 extern void* LogFieldOptions_reflection_;   // 0x0000000141EFC148
-extern void* LogFieldOptions_default_instance_;   // 0x0000000141DEA168
+extern Deletable_0000000140714120* LogFieldOptions_default_instance_;   // 0x0000000141DEA168
 extern const int g_0000000141749CD4_2[];   // 0x0000000141749CD4
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
@@ -290,31 +293,31 @@ void sub_0000000140818480()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("telemetry_extensions.proto"));
 #line 53 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\telemetry-standard-messages-blizzard\\1.0.1\\src\\telemetry_extensions.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    FileOptions_descriptor_ = (void*)file->message_type(0);
+    FileOptions_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)FileOptions_descriptor_, (Message_140712050* const&)FileOptions_default_instance_, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor1 = (void*)file->message_type(1);
-    FileOptions_reflection_ = pReflection1;
-    MessageOptions_descriptor_ = pDescriptor1;
+    FileOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    MessageOptions_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)MessageOptions_descriptor_, (Message_140712050* const&)g_0000000141DEA288, (const int*)g_0000000141758510, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor3 = (void*)file->message_type(2);
-    MessageOptions_reflection_ = pReflection3;
-    LogMessageOptions_descriptor_ = pDescriptor3;
+    MessageOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    LogMessageOptions_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)LogMessageOptions_descriptor_, (Message_140712050* const&)LogMessageOptions_default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor5 = (void*)file->message_type(3);
-    LogMessageOptions_reflection_ = pReflection5;
-    FieldOptions_descriptor_ = pDescriptor5;
+    LogMessageOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection5;
+    FieldOptions_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)FieldOptions_descriptor_, (Message_140712050* const&)g_0000000141DEA140, (const int*)g_0000000141758530, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor7 = (void*)file->message_type(4);
-    FieldOptions_reflection_ = pReflection7;
-    LogFieldOptions_descriptor_ = pDescriptor7;
+    FieldOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection7;
+    LogFieldOptions_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor7;
     LogFieldOptions_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)LogFieldOptions_descriptor_, (Message_140712050* const&)LogFieldOptions_default_instance_, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);

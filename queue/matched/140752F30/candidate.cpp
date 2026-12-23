@@ -9,7 +9,8 @@ void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescr
 
 struct Object_0000000140752F80;
 extern Object_0000000140752F80* OnlineGameCreationSettings_default_instance_;   // 0x0000000141DDCE88
-extern void* OnlineGameCreationSettings_descriptor_;   // 0x0000000141EF8590
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* OnlineGameCreationSettings_descriptor_;   // 0x0000000141EF8590
 
 // 0x0000000140752F30
 void sub_0000000140752F30()
@@ -20,7 +21,7 @@ void sub_0000000140752F30()
         protobuf_AddDesc_settings_game_online_creation_2eproto();
     }
     void* pRecord = (void*)OnlineGameCreationSettings_default_instance_;
-    void* pKey = OnlineGameCreationSettings_descriptor_;
+    void* pKey = (void*)OnlineGameCreationSettings_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pKey, (Owned_140718EE0*)pRecord);
 }

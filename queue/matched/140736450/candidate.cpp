@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_item_transmogrified_2eproto();   // 0x00000001407367D0
 // the message's descriptor, reflection, default instance and field offsets
-extern void* ItemTransmogrified_descriptor_;   // 0x0000000141EF83A0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ItemTransmogrified_descriptor_;   // 0x0000000141EF83A0
 extern void* ItemTransmogrified_reflection_;   // 0x0000000141EF83A8
 struct sub_0000000140736790_Object;
 extern sub_0000000140736790_Object* ItemTransmogrified_default_instance_;   // 0x0000000141DDCDD8
@@ -271,7 +272,7 @@ void sub_0000000140736450()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("item_transmogrified.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\item_transmogrified.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    ItemTransmogrified_descriptor_ = (void*)file->message_type(0);
+    ItemTransmogrified_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     ItemTransmogrified_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ItemTransmogrified_descriptor_, (Message_140712050* const&)ItemTransmogrified_default_instance_, (const int*)g_000000014174D860, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x48);

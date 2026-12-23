@@ -262,12 +262,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fevent_view_types_2eproto();   // 0x00000001412568A0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* GetEventOptions_descriptor_;   // 0x0000000141F67610
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* GetEventOptions_descriptor_;   // 0x0000000141F67610
 struct Deletable_0000000141256830;
 extern Deletable_0000000141256830* g_0000000141E10160;   // 0x0000000141E10160
 extern const int g_000000014174DB70[];   // 0x000000014174DB70
-extern void* GetEventOptions_reflection_;   // 0x0000000141F67600
-extern void* ViewMarker_descriptor_;   // 0x0000000141F67608
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetEventOptions_reflection_;   // 0x0000000141F67600
+extern const ::google::protobuf::Descriptor* ViewMarker_descriptor_;   // 0x0000000141F67608
 extern void* ViewMarker_reflection_;   // 0x0000000141F67620
 extern Deletable_0000000141256830* g_0000000141E10168;   // 0x0000000141E10168
 extern const int g_000000014174A138[];   // 0x000000014174A138
@@ -280,13 +282,13 @@ void sub_00000001412563D0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/event_view_types.proto"));
 #line 45 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\event_view_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    GetEventOptions_descriptor_ = (void*)file->message_type(0);
+    GetEventOptions_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetEventOptions_descriptor_, (Message_140712050* const&)g_0000000141E10160, (const int*)g_000000014174DB70, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor1 = (void*)file->message_type(1);
-    GetEventOptions_reflection_ = pReflection1;
-    ViewMarker_descriptor_ = pDescriptor1;
+    GetEventOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    ViewMarker_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     void* pMemory = GeneratedMessageReflection_140712050::operator new(sizeof(GeneratedMessageReflection_140712050));
     if (pMemory)
         ViewMarker_reflection_ = new (pMemory) GeneratedMessageReflection_140712050(

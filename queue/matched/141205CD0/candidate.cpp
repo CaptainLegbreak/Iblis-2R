@@ -261,12 +261,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_types_2eproto();   // 0x00000001412061A0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* Score_descriptor_;   // 0x0000000141F66F68
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* Score_descriptor_;   // 0x0000000141F66F68
 struct Deletable_0000000141206130;
 extern Deletable_0000000141206130* Score_default_instance_;   // 0x0000000141E0FE48
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* Score_reflection_;   // 0x0000000141F66F70
-extern void* Rank_descriptor_;   // 0x0000000141F66F50
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Score_reflection_;   // 0x0000000141F66F70
+extern const ::google::protobuf::Descriptor* Rank_descriptor_;   // 0x0000000141F66F50
 extern void* Rank_reflection_;   // 0x0000000141F66F58
 extern Deletable_0000000141206130* Rank_default_instance_;   // 0x0000000141E0FE50
 extern const int g_00000001417DCD68[];   // 0x00000001417DCD68
@@ -279,13 +281,13 @@ void sub_0000000141205CD0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v1/leaderboard_types.proto"));
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\leaderboard_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    Score_descriptor_ = (void*)file->message_type(0);
+    Score_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Score_descriptor_, (Message_140712050* const&)Score_default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    Score_reflection_ = pReflection1;
-    Rank_descriptor_ = pDescriptor1;
+    Score_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    Rank_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     Rank_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Rank_descriptor_, (Message_140712050* const&)Rank_default_instance_, (const int*)g_00000001417DCD68, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);

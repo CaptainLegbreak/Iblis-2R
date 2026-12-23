@@ -11,8 +11,9 @@ struct Owned_140718EE0
 
 extern Deletable_000000014072CF60* BossKilled_default_instance_;   // 0x0000000141DDCDA8
 extern Deletable_000000014072CF60* BossKilled_BossDetails_default_instance_;   // 0x0000000141DDCDB0
-extern void* BossKilled_descriptor_;   // 0x0000000141EF8338
-extern void* BossKilled_BossDetails_descriptor_;   // 0x0000000141EF8320
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* BossKilled_descriptor_;   // 0x0000000141EF8338
+extern const ::google::protobuf::Descriptor* BossKilled_BossDetails_descriptor_;   // 0x0000000141EF8320
 
 void sub_000000014072CE50(void* p1, void* p2);   // 0x000000014072CE50
 void protobuf_AddDesc_game_boss_killed_2eproto();   // 0x000000014072CFD0
@@ -29,7 +30,7 @@ void* sub_000000014072CEE0(void* p1, void* p2)
         protobuf_AddDesc_game_boss_killed_2eproto();
         pFirst = BossKilled_default_instance_;
     }
-    void* pFirstName = BossKilled_descriptor_;
+    void* pFirstName = (void*)BossKilled_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_000000014072CF60* pSecond = BossKilled_BossDetails_default_instance_;
@@ -38,7 +39,7 @@ void* sub_000000014072CEE0(void* p1, void* p2)
         protobuf_AddDesc_game_boss_killed_2eproto();
         pSecond = BossKilled_BossDetails_default_instance_;
     }
-    void* pSecondName = BossKilled_BossDetails_descriptor_;
+    void* pSecondName = (void*)BossKilled_BossDetails_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
 }

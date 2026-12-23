@@ -261,16 +261,18 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fresource_service_2eproto();   // 0x0000000141223A30
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* ContentHandleRequest_descriptor_;   // 0x0000000141F67220
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ContentHandleRequest_descriptor_;   // 0x0000000141F67220
 struct Deletable_0000000141223990;
 extern Deletable_0000000141223990* g_0000000141E0FFA0;   // 0x0000000141E0FFA0
 extern const int g_00000001417CBBE8[];   // 0x00000001417CBBE8
-extern void* ContentHandleRequest_reflection_;   // 0x0000000141F67230
-extern void* GetTitleIconsRequest_descriptor_;   // 0x0000000141F67210
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ContentHandleRequest_reflection_;   // 0x0000000141F67230
+extern const ::google::protobuf::Descriptor* GetTitleIconsRequest_descriptor_;   // 0x0000000141F67210
 extern Deletable_0000000141223990* g_0000000141E0FF98;   // 0x0000000141E0FF98
 extern const int g_00000001417E10E0[];   // 0x00000001417E10E0
-extern void* GetTitleIconsRequest_reflection_;   // 0x0000000141F67208
-extern void* GetTitleIconsResponse_descriptor_;   // 0x0000000141F67200
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetTitleIconsRequest_reflection_;   // 0x0000000141F67208
+extern const ::google::protobuf::Descriptor* GetTitleIconsResponse_descriptor_;   // 0x0000000141F67200
 extern void* GetTitleIconsResponse_reflection_;   // 0x0000000141F67228
 extern Deletable_0000000141223990* g_0000000141E0FF90;   // 0x0000000141E0FF90
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
@@ -283,19 +285,19 @@ void sub_0000000141223440()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/resource_service.proto"));
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\resource_service.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    ContentHandleRequest_descriptor_ = (void*)file->message_type(0);
+    ContentHandleRequest_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ContentHandleRequest_descriptor_, (Message_140712050* const&)g_0000000141E0FFA0, (const int*)g_00000001417CBBE8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    ContentHandleRequest_reflection_ = pReflection1;
-    GetTitleIconsRequest_descriptor_ = pDescriptor1;
+    ContentHandleRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    GetTitleIconsRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetTitleIconsRequest_descriptor_, (Message_140712050* const&)g_0000000141E0FF98, (const int*)g_00000001417E10E0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor3 = (void*)file->message_type(2);
-    GetTitleIconsRequest_reflection_ = pReflection3;
-    GetTitleIconsResponse_descriptor_ = pDescriptor3;
+    GetTitleIconsRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    GetTitleIconsResponse_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     GetTitleIconsResponse_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GetTitleIconsResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FF90, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);

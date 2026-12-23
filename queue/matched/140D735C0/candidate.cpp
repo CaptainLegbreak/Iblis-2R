@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_frontend_lobby_activity_changed_2eproto();   // 0x0000000140D73940
 // the message's descriptor, reflection, default instance and field offsets
-extern void* LobbyActivityChanged_descriptor_;   // 0x0000000141F64D70
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* LobbyActivityChanged_descriptor_;   // 0x0000000141F64D70
 extern void* LobbyActivityChanged_reflection_;   // 0x0000000141F64D68
 struct Object_140D73900;
 extern Object_140D73900* LobbyActivityChanged_default_instance_;   // 0x0000000141DEB8D0
@@ -271,7 +272,7 @@ void sub_0000000140D735C0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("frontend_lobby_activity_changed.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\frontend_lobby_activity_changed.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    LobbyActivityChanged_descriptor_ = (void*)file->message_type(0);
+    LobbyActivityChanged_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     LobbyActivityChanged_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)LobbyActivityChanged_descriptor_, (Message_140712050* const&)LobbyActivityChanged_default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);

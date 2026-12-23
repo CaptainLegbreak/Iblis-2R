@@ -257,9 +257,11 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_settings_system_memory_2eproto();   // 0x00000001407543C0
 // the message's descriptor, reflection, default instance and field offsets
-extern void* MemoryDetails_descriptor_;   // 0x0000000141EF85B8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* MemoryDetails_descriptor_;   // 0x0000000141EF85B8
 extern void* MemoryDetails_reflection_;   // 0x0000000141EF85A8
-extern void* g_0000000141DDCE90;   // 0x0000000141DDCE90
+struct Object_0000000140754380;
+extern Object_0000000140754380* g_0000000141DDCE90;   // 0x0000000141DDCE90
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its message's reflection.
@@ -270,7 +272,7 @@ void sub_0000000140754040()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("settings_system_memory.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\settings_system_memory.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    MemoryDetails_descriptor_ = (void*)file->message_type(0);
+    MemoryDetails_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     MemoryDetails_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)MemoryDetails_descriptor_, (Message_140712050* const&)g_0000000141DDCE90, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);

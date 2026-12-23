@@ -261,12 +261,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_common_skill_state_2eproto();   // 0x00000001407592E0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* Skill_descriptor_;   // 0x0000000141EF8640
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* Skill_descriptor_;   // 0x0000000141EF8640
 struct Deletable_0000000140759270;
 extern Deletable_0000000140759270* Skill_default_instance_;   // 0x0000000141DDCEB8
 extern const int g_00000001417519E0[];   // 0x00000001417519E0
-extern void* Skill_reflection_;   // 0x0000000141EF8620
-extern void* SkillState_descriptor_;   // 0x0000000141EF8638
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Skill_reflection_;   // 0x0000000141EF8620
+extern const ::google::protobuf::Descriptor* SkillState_descriptor_;   // 0x0000000141EF8638
 extern void* SkillState_reflection_;   // 0x0000000141EF8628
 extern Deletable_0000000140759270* g_0000000141DDCEC0;   // 0x0000000141DDCEC0
 extern int g_0000000141749290[];   // 0x0000000141749290
@@ -279,13 +281,13 @@ void sub_0000000140758E10()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("common_skill_state.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\common_skill_state.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    Skill_descriptor_ = (void*)file->message_type(0);
+    Skill_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Skill_descriptor_, (Message_140712050* const&)Skill_default_instance_, (const int*)g_00000001417519E0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor1 = (void*)file->message_type(1);
-    Skill_reflection_ = pReflection1;
-    SkillState_descriptor_ = pDescriptor1;
+    Skill_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    SkillState_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     SkillState_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)SkillState_descriptor_, (Message_140712050* const&)g_0000000141DDCEC0, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);

@@ -11,8 +11,9 @@ struct Owned_140718EE0
 
 extern Deletable_000000014073EA00* Level_default_instance_;   // 0x0000000141DDCE10
 extern Deletable_000000014073EA00* GameContext_default_instance_;   // 0x0000000141DDCE18
-extern void* Level_descriptor_;   // 0x0000000141EF8438
-extern void* GameContext_descriptor_;   // 0x0000000141EF8458
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* Level_descriptor_;   // 0x0000000141EF8438
+extern const ::google::protobuf::Descriptor* GameContext_descriptor_;   // 0x0000000141EF8458
 
 void sub_000000014073E8F0(void* p1, void* p2);   // 0x000000014073E8F0
 void protobuf_AddDesc_common_game_context_2eproto();   // 0x000000014073EA70
@@ -29,7 +30,7 @@ void* sub_000000014073E980(void* p1, void* p2)
         protobuf_AddDesc_common_game_context_2eproto();
         pFirst = Level_default_instance_;
     }
-    void* pFirstName = Level_descriptor_;
+    void* pFirstName = (void*)Level_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_000000014073EA00* pSecond = GameContext_default_instance_;
@@ -38,7 +39,7 @@ void* sub_000000014073E980(void* p1, void* p2)
         protobuf_AddDesc_common_game_context_2eproto();
         pSecond = GameContext_default_instance_;
     }
-    void* pSecondName = GameContext_descriptor_;
+    void* pSecondName = (void*)GameContext_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
 }

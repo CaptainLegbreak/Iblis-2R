@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_item_trade_completed_2eproto();   // 0x0000000140D7D9D0
 // the message's descriptor, reflection, default instance and field offsets
-extern void* TradeTransactionCompleted_descriptor_;   // 0x0000000141F64E00
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* TradeTransactionCompleted_descriptor_;   // 0x0000000141F64E00
 extern void* TradeTransactionCompleted_reflection_;   // 0x0000000141F64DF0
 extern void* TradeTransactionCompleted_default_instance_;   // 0x0000000141DEB900
 extern const int g_00000001417A73D8[];   // 0x00000001417A73D8
@@ -270,7 +271,7 @@ void sub_0000000140D7D650()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("item_trade_completed.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\item_trade_completed.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    TradeTransactionCompleted_descriptor_ = (void*)file->message_type(0);
+    TradeTransactionCompleted_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     TradeTransactionCompleted_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)TradeTransactionCompleted_descriptor_, (Message_140712050* const&)TradeTransactionCompleted_default_instance_, (const int*)g_00000001417A73D8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x68);

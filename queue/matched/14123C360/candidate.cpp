@@ -55,17 +55,18 @@ extern Message_14123C360* IsFriendResponse_reflection_;   // 0x0000000141F67430
 extern Message_14123C360* GetReceivedInvitationsResponse_reflection_;   // 0x0000000141F67450
 extern Message_14123C360* IsFriendRequest_reflection_;   // 0x0000000141F67458
 extern Message_14123C360* GetReceivedInvitationsRequest_reflection_;   // 0x0000000141F67460
-extern Message_14123C360* SubscribeRequest_reflection_;   // 0x0000000141F67470
-extern Message_14123C360* GetFriendsRequest_reflection_;   // 0x0000000141F67478
-extern Message_14123C360* ViewFriendsRequest_reflection_;   // 0x0000000141F67480
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeRequest_reflection_;   // 0x0000000141F67470
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetFriendsRequest_reflection_;   // 0x0000000141F67478
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ViewFriendsRequest_reflection_;   // 0x0000000141F67480
 
 // 0x000000014123C360
 void sub_000000014123C360()
 {
     if (g_0000000141E10098)
         g_0000000141E10098->DeletingDestructor(1);
-    if (SubscribeRequest_reflection_)
-        SubscribeRequest_reflection_->DeletingDestructor(1);
+    if ((Message_14123C360*)SubscribeRequest_reflection_)
+        ((Message_14123C360*)SubscribeRequest_reflection_)->DeletingDestructor(1);
     if (g_0000000141E10040)
         g_0000000141E10040->DeletingDestructor(1);
     if (UnsubscribeRequest_reflection_)
@@ -88,8 +89,8 @@ void sub_000000014123C360()
         GetReceivedInvitationsResponse_reflection_->DeletingDestructor(1);
     if (Message_141E10038::default_instance_)
         Message_141E10038::default_instance_->DeletingDestructor(1);
-    if (GetFriendsRequest_reflection_)
-        GetFriendsRequest_reflection_->DeletingDestructor(1);
+    if ((Message_14123C360*)GetFriendsRequest_reflection_)
+        ((Message_14123C360*)GetFriendsRequest_reflection_)->DeletingDestructor(1);
     if (g_0000000141E10050)
         g_0000000141E10050->DeletingDestructor(1);
     if (GetFriendsResponse_reflection_)
@@ -104,8 +105,8 @@ void sub_000000014123C360()
         IsFriendResponse_reflection_->DeletingDestructor(1);
     if (g_0000000141E10060)
         g_0000000141E10060->DeletingDestructor(1);
-    if (ViewFriendsRequest_reflection_)
-        ViewFriendsRequest_reflection_->DeletingDestructor(1);
+    if ((Message_14123C360*)ViewFriendsRequest_reflection_)
+        ((Message_14123C360*)ViewFriendsRequest_reflection_)->DeletingDestructor(1);
     if (g_0000000141E10078)
         g_0000000141E10078->DeletingDestructor(1);
     if (ViewFriendsResponse_reflection_)

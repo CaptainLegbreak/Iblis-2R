@@ -8,7 +8,8 @@ void* sub_0000000140A69D80();   // 0x0000000140A69D80
 void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
 
 extern void* SendNotificationRequest_default_instance_;   // 0x0000000141E10120
-extern void* SendNotificationRequest_descriptor_;   // 0x0000000141F67568
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* SendNotificationRequest_descriptor_;   // 0x0000000141F67568
 
 // 0x000000014124F7F0
 void sub_000000014124F7F0()
@@ -19,7 +20,7 @@ void sub_000000014124F7F0()
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_service_2eproto();
     }
     void* pRecord = SendNotificationRequest_default_instance_;
-    void* pKey = SendNotificationRequest_descriptor_;
+    void* pKey = (void*)SendNotificationRequest_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pKey, (Owned_140718EE0*)pRecord);
 }

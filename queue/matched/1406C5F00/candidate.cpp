@@ -47,7 +47,8 @@ struct Allocator_140691340
 struct IAllocator_00000001415B6610;
 extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
-extern void* g_0000000141EF6E18;   // 0x0000000141EF6E18
+struct Widget_1406C62C0;
+extern Widget_1406C62C0* g_0000000141EF6E18;   // 0x0000000141EF6E18
 
 // A dropdown list: the message it posts when shown.
 struct Dropdown_1406C5F00
@@ -64,9 +65,9 @@ struct Dropdown_1406C5F00
 void Dropdown_1406C5F00::Open()
 {
     Message_140691340 tMessage;
-    if (!g_0000000141EF6E18)
+    if (!((void*)g_0000000141EF6E18))
     {
-        g_0000000141EF6E18 = this;
+        g_0000000141EF6E18 = (Widget_1406C62C0*)this;
         unsigned long long nTarget = HashName("OpenPanel");
         unsigned long long nAction = HashName("PanelManager");
         tMessage.pData = nullptr;

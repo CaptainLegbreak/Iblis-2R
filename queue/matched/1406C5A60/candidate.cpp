@@ -25,7 +25,8 @@ void sub_00000001401C8B20(Owner_1401C8C90* pObject);   // 0x00000001401C8B20
 
 extern void* g_00000001417466C0[];   // 0x00000001417466C0
 extern void* g_0000000141744D40[];   // 0x0000000141744D40
-extern void* g_0000000141EF6E18;   // 0x0000000141EF6E18
+struct Widget_1406C62C0;
+extern Widget_1406C62C0* g_0000000141EF6E18;   // 0x0000000141EF6E18
 void sub_00000001401C89E0(void* pObject);   // 0x00000001401C89E0
 
 // An inline-buffer string member.
@@ -117,8 +118,8 @@ struct Object_1406C5A60 : Base_1406C5A60
     ~Object_1406C5A60()
     {
         pVtbl = g_00000001417466C0;
-        if (g_0000000141EF6E18 == this)
-            g_0000000141EF6E18 = nullptr;
+        if (((void*)g_0000000141EF6E18) == this)
+            g_0000000141EF6E18 = (Widget_1406C62C0*)nullptr;
     }
 };
 

@@ -261,19 +261,21 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_types_2eproto();   // 0x0000000141202B70
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* Whisper_descriptor_;   // 0x0000000141F66F18
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* Whisper_descriptor_;   // 0x0000000141F66F18
 struct Deletable_0000000141202AD0;
 extern Deletable_0000000141202AD0* Whisper_default_instance_;   // 0x0000000141E0FE40
 extern const int g_00000001417DC518[];   // 0x00000001417DC518
-extern void* Whisper_reflection_;   // 0x0000000141F66F28
-extern void* WhisperView_descriptor_;   // 0x0000000141F66F40
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Whisper_reflection_;   // 0x0000000141F66F28
+extern const ::google::protobuf::Descriptor* WhisperView_descriptor_;   // 0x0000000141F66F40
 struct Message_141E0FE38
 {
     static Deletable_0000000141202AD0* default_instance_;   // 0x0000000141E0FE38
 };
 extern int g_0000000141749290[];   // 0x0000000141749290
-extern void* WhisperView_reflection_;   // 0x0000000141F66F30
-extern void* SendOptions_descriptor_;   // 0x0000000141F66F20
+extern const ::google::protobuf::internal::GeneratedMessageReflection* WhisperView_reflection_;   // 0x0000000141F66F30
+extern const ::google::protobuf::Descriptor* SendOptions_descriptor_;   // 0x0000000141F66F20
 extern void* SendOptions_reflection_;   // 0x0000000141F66F38
 struct Message_141E0FE30
 {
@@ -289,19 +291,19 @@ void sub_0000000141202580()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/whisper_types.proto"));
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\whisper_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    Whisper_descriptor_ = (void*)file->message_type(0);
+    Whisper_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Whisper_descriptor_, (Message_140712050* const&)Whisper_default_instance_, (const int*)g_00000001417DC518, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
     void* pDescriptor1 = (void*)file->message_type(1);
-    Whisper_reflection_ = pReflection1;
-    WhisperView_descriptor_ = pDescriptor1;
+    Whisper_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    WhisperView_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)WhisperView_descriptor_, (Message_140712050* const&)Message_141E0FE38::default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor3 = (void*)file->message_type(2);
-    WhisperView_reflection_ = pReflection3;
-    SendOptions_descriptor_ = pDescriptor3;
+    WhisperView_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    SendOptions_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     SendOptions_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)SendOptions_descriptor_, (Message_140712050* const&)Message_141E0FE30::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);

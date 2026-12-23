@@ -261,7 +261,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_game_quest_update_2eproto();   // 0x0000000140722390
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* QuestUpdate_descriptor_;   // 0x0000000141EF8278
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* QuestUpdate_descriptor_;   // 0x0000000141EF8278
 extern void* QuestUpdate_reflection_;   // 0x0000000141EF8280
 struct Deletable_0000000140722320;
 struct Message_141DDCD68
@@ -269,7 +270,7 @@ struct Message_141DDCD68
     static Deletable_0000000140722320* default_instance_;   // 0x0000000141DDCD68
 };
 extern const int g_000000014174B048[];   // 0x000000014174B048
-extern void* QuestUpdate_QuestProgressDetails_descriptor_;   // 0x0000000141EF8290
+extern const ::google::protobuf::Descriptor* QuestUpdate_QuestProgressDetails_descriptor_;   // 0x0000000141EF8290
 extern void* QuestUpdate_QuestProgressDetails_reflection_;   // 0x0000000141EF8288
 extern Deletable_0000000140722320* g_0000000141DDCD70;   // 0x0000000141DDCD70
 extern const int g_000000014174AF00[];   // 0x000000014174AF00
@@ -282,11 +283,11 @@ void sub_0000000140721ED0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("game_quest_update.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\protobuf\\D2Proto\\game_quest_update.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    QuestUpdate_descriptor_ = (void*)file->message_type(0);
+    QuestUpdate_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     QuestUpdate_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)QuestUpdate_descriptor_, (Message_140712050* const&)Message_141DDCD68::default_instance_, (const int*)g_000000014174B048, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
-    QuestUpdate_QuestProgressDetails_descriptor_ = (void*)((const Descriptor_140712050*)QuestUpdate_descriptor_)->nested_type(0);
+    QuestUpdate_QuestProgressDetails_descriptor_ = (const ::google::protobuf::Descriptor*)((void*)((const Descriptor_140712050*)((void*)QuestUpdate_descriptor_))->nested_type(0));
     QuestUpdate_QuestProgressDetails_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)QuestUpdate_QuestProgressDetails_descriptor_, (Message_140712050* const&)g_0000000141DDCD70, (const int*)g_000000014174AF00, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);

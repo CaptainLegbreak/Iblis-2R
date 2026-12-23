@@ -261,22 +261,24 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fnotification_service_2eproto();   // 0x0000000141250850
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* SubscribeRequest_descriptor_;   // 0x0000000141F675A8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* SubscribeRequest_descriptor_;   // 0x0000000141F675A8
 struct Deletable_00000001412507B0;
 struct Message_141E10138
 {
     static Deletable_00000001412507B0* default_instance_;   // 0x0000000141E10138
 };
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* SubscribeRequest_reflection_;   // 0x0000000141F675B0
-extern void* UnsubscribeRequest_descriptor_;   // 0x0000000141F67580
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeRequest_reflection_;   // 0x0000000141F675B0
+extern const ::google::protobuf::Descriptor* UnsubscribeRequest_descriptor_;   // 0x0000000141F67580
 struct Message_141E10128
 {
     static Deletable_00000001412507B0* default_instance_;   // 0x0000000141E10128
 };
 extern const int g_0000000141749CD4_2[];   // 0x0000000141749CD4
-extern void* UnsubscribeRequest_reflection_;   // 0x0000000141F675A0
-extern void* PublishRequest_descriptor_;   // 0x0000000141F67598
+extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsubscribeRequest_reflection_;   // 0x0000000141F675A0
+extern const ::google::protobuf::Descriptor* PublishRequest_descriptor_;   // 0x0000000141F67598
 extern void* PublishRequest_reflection_;   // 0x0000000141F67588
 extern Deletable_00000001412507B0* PublishRequest_default_instance_;   // 0x0000000141E10130
 extern const int g_000000014174A138[];   // 0x000000014174A138
@@ -289,19 +291,19 @@ void sub_0000000141250260()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/notification_service.proto"));
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\notification_service.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    SubscribeRequest_descriptor_ = (void*)file->message_type(0);
+    SubscribeRequest_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)SubscribeRequest_descriptor_, (Message_140712050* const&)Message_141E10138::default_instance_, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor1 = (void*)file->message_type(1);
-    SubscribeRequest_reflection_ = pReflection1;
-    UnsubscribeRequest_descriptor_ = pDescriptor1;
+    SubscribeRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    UnsubscribeRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)UnsubscribeRequest_descriptor_, (Message_140712050* const&)Message_141E10128::default_instance_, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor3 = (void*)file->message_type(2);
-    UnsubscribeRequest_reflection_ = pReflection3;
-    PublishRequest_descriptor_ = pDescriptor3;
+    UnsubscribeRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    PublishRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     PublishRequest_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)PublishRequest_descriptor_, (Message_140712050* const&)PublishRequest_default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
