@@ -5,11 +5,10 @@ void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned
 int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
 void sub_00000001415D3930();   // 0x00000001415D3930
 extern char g_0000000141D22240[];   // 0x0000000141D22240
-extern const char g_0000000141717670[];   // 0x0000000141717670
 
 // 0x0000000140052FB0
 void sub_0000000140052FB0()
 {
-    sub_000000014005CDA0((String_140035890*)g_0000000141D22240, (const char*)g_0000000141717670, 9);
+    sub_000000014005CDA0((String_140035890*)g_0000000141D22240, "Game Chat", 9);
     atexit(sub_00000001415D3930);
 }
