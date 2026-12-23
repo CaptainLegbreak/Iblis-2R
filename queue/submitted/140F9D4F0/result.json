@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F9D4F0",
+ "target": "sub_0000000140F9D4F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, AllocateObject, operator new, ClassInfo::ClassInfo, NewClassInfo, Guid::Guid, MemberInfo::MemberInfo, MemberInfo::Apply, MemberInfo::Apply, MemberInfo::Apply, MemberInfo::Category, Callback::Callback, ListSizes::ListSizes, Storage::Storage, Traits88::Traits88, Member1Base::Member1Base, Member1::Member1, Handler::Handler, Handler::Handler, Handler::Set, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, Settings::With, EntryArray::EntryArray, EntryArray::~EntryArray, NumberSettings::NumberSettings, NumberSettings::~NumberSettings, IntSettings::IntSettings, IntSettings::~IntSettings, AddFirst, Add, Create"
+ ],
+ "functions_verified": [
+  "0x00000001407EED70",
+  "0x0000000140F9D4F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3b9",
+   "callee": "0x0000000140F80050",
+   "name": "",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ea7fe9433780e284c8b219637ffeed81a3dc0c5df982ce3dee721f0b9f3dae36",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:27:06",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 2,
+ "history": []
+}
