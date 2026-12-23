@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:24:20Z",
+  "released": "2026-12-23 22:46:45Z",
+  "reason": "DIFF (same size, ~30 instructions): PATH_IdaStar_ComputePathWithRooms; start-node store order and one jump target left; best uses climb wraps, see NOTES",
+  "compiles": 13,
+  "distance": 1006,
+  "last_problem": "D2PathRoomsAABBStrc::PATH_IdaStar_ComputePathWithRooms: ours is 904 bytes, the original is 890",
+  "best": true
+ }
+]
