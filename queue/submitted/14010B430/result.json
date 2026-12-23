@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014010B430",
+ "target": "VIEW_EventObject95Request",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, UNITS_GetXPosition, UNITS_GetYPosition, MISSILE_GetTargetY, MISSILE_SetTargetY"
+ ],
+ "functions_verified": [
+  "0x000000014010B430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4161413bae6eef1cd74f785eb7d670bd7969b6300ac6f722f0f379e199f022d5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:46:08",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": []
+}
