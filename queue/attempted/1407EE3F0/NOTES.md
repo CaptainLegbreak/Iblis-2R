@@ -15,3 +15,7 @@ candidate.cpp is 270 bytes against 266, with the same flow and loop. Left over:
 - `mov eax, 4` comes before the je in the capacity choice;
 - the placement-new null check in the loop matches only in some variants.
 Tried a bool or byte heap flag, an if-form capacity, a Clear() helper and pointer or index loops.
+
+## 2r-cx7a (claude), 2026-12-23 10:25:21Z
+
+one instruction: the original saves rsi ([rsp+0x30]) before the first compare (pOther->pData == Data()), ours after the null test of the span's data, so the first two returns skip the restore. Everything else is equal as C++17. What got it here: std:c++17; Capacity() as a method with if (!IsHeap()) return 4; an operator new that is not the standard placement one (gives the null test in the loop); the span parameter through a reference (keeps rbp for it); an empty loop before Data(). Tried: an Append(const Span&) helper, nested ifs, walk 60 s from there.

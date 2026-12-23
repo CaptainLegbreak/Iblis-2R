@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "SmallArray_1407EE740::Assign: ours is 270 bytes, the original is 266",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 09:57:47Z",
+  "released": "2026-12-23 10:25:21Z",
+  "reason": "one instruction: the original saves rsi ([rsp+0x30]) before the first compare (pOther->pData == Data()), ours after the null test of the span's data, so the first two returns skip the restore. Everything else is equal as C++17. What got it here: std:c++17; Capacity() as a method with if (!IsHeap()) return 4; an operator new that is not the standard placement one (gives the null test in the loop); the span parameter through a reference (keeps rbp for it); an empty loop before Data(). Tried: an Append(const Span&) helper, nested ifs, walk 60 s from there.",
+  "compiles": 8,
+  "distance": 1004,
+  "last_problem": "SmallArray_1407EE740::Assign+0x51: sub_00000001407EE620 is marked 0x1407ee620 but the original uses 0x112b2dd26. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look th"
  }
 ]
