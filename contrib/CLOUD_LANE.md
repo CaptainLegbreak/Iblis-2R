@@ -29,8 +29,19 @@ What changed since the 2026-12-13 checklist, checked in a fresh cloud session on
 
 - **The image must be the pages-filled one.** `build/config.json` now wants sha256 `67053568…` (README, "Image").
   The split archive `d2r95032.7z.001/.002` that lanes 1 to 10 were given holds the old dump-derived copy (`88ea0272…`),
-  and `setup.py` refuses it. Ask the owner to attach the filled image (`d2r95032-filled.pe`, split into parts under
-  about 9 MB, as before) to the lane's chat, and check its hash before anything else.
+  and `setup.py` refuses it. The filled image is the old copy with its `.text` (file offset 0x400, for the section's
+  virtual size 0x15DADC0; the last 0x40 bytes of raw padding stay as they are) taken from the owner's decoded exe
+  (`D2R-decoded-analysis.exe`, sha256 `befa2da0…`):
+
+      python3 -I - <<'EOF'
+      a = bytearray(open('old/d2r95032.pe', 'rb').read()); b = open('D2R-decoded-analysis.exe', 'rb').read()
+      a[0x400:0x400 + 0x15DADC0] = b[0x400:0x400 + 0x15DADC0]
+      open('d2r95032-filled.pe', 'wb').write(a)
+      EOF
+
+  The result hashes to `67053568…` exactly (checked 2026-12-23; all 279 verified functions on the formerly zeroed
+  code compile equal against it). If the owner has staged the filled image for the lanes already, copy that instead.
+  Check the hash before anything else.
 - **Bootstrap is quick now.** With the right image, `env -u TMPDIR contrib/bootstrap_cloud.sh ~/image/d2r95032.pe claude`
   took about 80 seconds in all, the toolset download included (cl 19.28.29924, self-test 0x14002CA70 byte for byte).
   `TMPDIR` must still be unset for Wine.
