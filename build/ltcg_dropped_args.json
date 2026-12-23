@@ -4251,6 +4251,16 @@
    "sites": 2,
    "manual": true,
    "evidence": "The body never reads the incoming rcx: its first use of the register is a lea at +0x73. Both calls, at 0x1411201F6 in 0x1411201C0 and at 0x14112111D in 0x141120F90, load rdx only and leave rcx unset; no jumps, address uses or pointers to it. Checked by the verifier."
+  },
+  "0x0000000140292E00": {
+   "name": "",
+   "dropped": [
+    0,
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 (2r-c104): the image's body reads rcx and r8 on no path before writing them, calls and tail calls followed; its two tail-call sites (0x140292F40, 0x140293180) set neither; not address-taken"
   }
  }
 }
