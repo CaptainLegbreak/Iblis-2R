@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404A2210",
+ "target": "sub_00000001404A2210",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AI_RollSeed, AI_RollPercentage"
+ ],
+ "functions_verified": [
+  "0x00000001404A2210"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x162",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0601da2edb5d904b52e306af021bbe440ef849f386e9f70ab8cf586cfef620d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:30:54",
+ "contributor": "claude",
+ "chat": "2r-l19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:12:08Z",
+   "released": "2026-12-22 19:20:03Z",
+   "reason": "logic complete, 8 bytes long: register choice in the two inlined seed rolls; the search struct init is exact",
+   "compiles": 10,
+   "distance": 1014,
+   "last_problem": "sub_00000001404A2210: ours is 392 bytes, the original is 377",
+   "best": true
+  }
+ ]
+}
