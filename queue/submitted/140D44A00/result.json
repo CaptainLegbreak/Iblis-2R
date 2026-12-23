@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D44A00",
+ "target": "sub_0000000140D44A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Load_barrier, Known_14066E050::Point_14066E050::Point_14066E050, Known_14066E050::Point_14066E050::operator=, Known_14066E050::Point_14066E050::operator+, Known_14066E050::SetTextPosition, Known_14066E0F0::Point_14066E050::Point_14066E050, Known_14066E0F0::Point_14066E050::operator=, Known_14066E0F0::Point_14066E050::operator+, Known_14066E0F0::CopyOf, Known_14066E0F0::SetFrame, AssignText, UI_GetPanel, Block_1404CAB30::~Block_1404CAB30, Reply::~Reply, Reply::Reply, std::E$00::?$_Atomic_storage::load, Finished::Finished, Finished::~Finished, MovedReply::MovedReply, MovedReply::~MovedReply, CallableBase::CallableBase, Callable::Callable, UI_CastWidget, SetDisabled, UpdateChildren, CopyText, IsIdle, IsModalOpen, Release, ?0UFinished, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014066E050",
+  "0x000000014066E0F0",
+  "0x0000000140D44A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0f9c4f15bccd8694c1afc65d5630481f8ed886d696200881fd445356bea691cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:38:43",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 5,
+ "history": []
+}
