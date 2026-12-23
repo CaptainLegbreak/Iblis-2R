@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ai7z",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:08:21Z",
+  "released": "2026-12-23 22:00:06Z",
+  "reason": "whole AI; left: state 0's roll has to stay apart from state 1's while written alike, and one store's place where the shaman's order is followed (NOTES.md)",
+  "compiles": 8,
+  "distance": 1012,
+  "last_problem": "sub_000000014049E820: ours is 1380 bytes, the original is 1363",
+  "best": true
+ }
+]

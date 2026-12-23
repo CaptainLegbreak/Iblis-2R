@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ai7z",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:08:21Z",
+  "released": "2026-12-23 22:00:06Z",
+  "reason": "whole AI; left: `nX + roll % 20 - 40` must neither fold the 40 into the remainder nor store the seed between the two rolls (NOTES.md)",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_000000014048F8D0: ours is 940 bytes, the original is 877",
+  "best": true
+ }
+]
