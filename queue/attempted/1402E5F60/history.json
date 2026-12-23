@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:32Z",
+  "released": "2026-12-23 21:28:49Z",
+  "reason": "730 vs 728 bytes, same code: the original keeps the centre-room loop's \"hit\" test after the loop and only tests the first room (assert) when the list was empty; ours hoists that test above the loop. Also the pLevel load sits between the stack-argument loads and the -1 stores. Loop forms tried are in NOTES.md.",
+  "compiles": 13,
+  "distance": 1002,
+  "last_problem": "sub_00000001402E5F60: ours is 730 bytes, the original is 728",
+  "best": true
+ }
+]

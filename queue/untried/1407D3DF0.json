@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "time": "2026-12-23 21:28:49Z",
+  "reason": "Fog-style expression tokenizer (isspace/isdigit/isalnum, quoted strings, operator table at +0x500); not started this session"
+ }
+]
