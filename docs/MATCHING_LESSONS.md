@@ -4095,3 +4095,22 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
 - **`cmp edi, 7; jae` before a loop that starts at a computed value**: the start value comes from an inline function with several returns (0x140D3ED20).
 - **A format string fetched before the arguments are made** (`lea r8, [rdi+1]` before `mov rdx, rax`): put it in a local first (0x1401EAB50).
 - **A time compared with a clock that may be off**: `inline bool HasPassed(t) { return t < GetServerTime(); }` loads the time before the second clock call (0x140D4C5F0).
+
+## Bitfields, callbacks that answer, and callees the caller can see (2r-cx7a, 2026-12-22, sixth)
+
+- **Read where the calls end up before anything else** (0x1402FE270): three callbacks jumped to one `test al, al`, so all three return bool. Written as void, the source
+  can't reach the image's registers whatever else you try.
+- **`test al, 1` in one place and `shr rax, 8; movzx ecx, al` in another** on one 64-bit value: a struct of bitfields (`bFloor : 1; bWall : 1; n2 : 6; nKind : 8`), returned by
+  value from the inlined getter. It gave the whole block of loads its registers; masks and shifts on an `unsigned long long` never did.
+- **A grid cell read through a member function** (`pGrid->GetIndex(nX, nY)`) instead of a local grid pointer swaps which of the two objects gets the first saved register (0x1402FE270).
+- **`cmp byte [global], 0-register` moved above a store through a pointer**: the link knew that nobody takes the global's address. Declare it file-local,
+  `static char g_X;   // 0x...` (0x1401EEB50).
+- **Values and a small constant kept in xmm0, xmm1 or rdx over a call**: the compiler saw the callee. Put its solved body in the unit as
+  `static __declspec(noinline)` with its marker (0x140FAEDB0 with 0x140FAF930).
+- **A smart pointer around an atomic count** (0x140F4E680, 0x1413A9400): `std::atomic<int>` with `++n` and `n-- == 1` reserves the home slots the image leaves free, and an atomic
+  flag read gives `mov eax, [m]; test eax, eax`. A member `std::atomic<int> n { 0 }` at the end of a derived class is the last `xor eax, eax; mov [m], eax`, after the base's constructor.
+- **rbx saved in the third home slot, ours in the fourth**: one local too many has its address taken. Use the member the constructor just set (`pRep`), not a `const` copy (0x1413A9400).
+- **Element moves inside a backward copy**: `--pLast; --pTo; pTo->MoveFrom(*pLast);`; the one-line form subtracts in the other order (0x140C603B0).
+- **All parts of a struct loaded before the first is stored, the first load above a flag test** (0x1400BDF30): an optional's assignment from a value handed on through a
+  reference (`T tCopy = tValue; T& tSame = tCopy; return tSame;`), with the empty case first.
+- **A clear loop with list and index in each other's registers**: hold the list in a sub-object and loop through a local reference to it, `Items& t = tItems;` (0x1414FA7D0).
