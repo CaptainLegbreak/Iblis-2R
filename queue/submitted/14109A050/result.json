@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014109A050",
+ "target": "Watcher_14109A050::Update",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard::Guard, Guard::~Guard, Iterator_14109A050::Iterator_14109A050, Iterator_14109A050::Done, Iterator_14109A050::Next"
+ ],
+ "functions_verified": [
+  "0x000000014109A050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6fa1d154eb551f3d7108713d3edc261868154e350eeee42c781f181316ad95ae",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:16:04",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:30:15Z",
+   "released": "2026-12-22 11:42:33Z",
+   "reason": "register choice and next-node temp, 244 vs 259 B",
+   "compiles": 38,
+   "distance": 1005,
+   "last_problem": "Watcher_14109A050::Update: ours is 244 bytes, the original is 259",
+   "best": true
+  }
+ ]
+}

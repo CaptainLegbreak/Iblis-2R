@@ -1,6 +1,16 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 struct CRITICAL_SECTION { void* a; long b; long c; void* d; void* e; unsigned long long f; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* pSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* pSection);
+
+struct Guard
+{
+    CRITICAL_SECTION* p;
+    Guard(CRITICAL_SECTION* q) : p(q) { EnterCriticalSection(p); }
+    ~Guard() { LeaveCriticalSection(p); }
+};
 
 extern int g_0000000141F64F2C;   // 0x0000000141F64F2C
 
@@ -52,8 +62,8 @@ struct Iterator_14109A050
     Node_14109A050** ppBuckets;
     Node_14109A050* pNode;
 
-    Iterator_14109A050(const Map_14109A050& tMap)
-        : nIndex(tMap.nFirst), nCount(tMap.nBuckets), ppBuckets(tMap.ppBuckets)
+    Iterator_14109A050(unsigned int nFirst, unsigned int nBuckets, Node_14109A050** ppTable)
+        : nIndex(nFirst), nCount(nBuckets), ppBuckets(ppTable)
     {
         pNode = nIndex != nCount ? ppBuckets[nIndex] : 0;
     }
@@ -64,13 +74,15 @@ struct Iterator_14109A050
         pNode = pNext;
         if (pNext)
             return;
-        for (++nIndex; nIndex < nCount; ++nIndex)
+        do
         {
-            pNode = ppBuckets[nIndex];
-            if (pNode)
+            if (++nIndex >= nCount)
+            {
+                nIndex = nCount;
                 return;
-        }
-        nIndex = nCount;
+            }
+            pNode = ppBuckets[nIndex];
+        } while (!pNode);
     }
 };
 
@@ -82,25 +94,27 @@ struct Watcher_14109A050
     void Update();
 };
 
+// Under the lock, brings every watch in the map up to the current stamp, with its before and after callbacks.
 // 0x000000014109A050
 void Watcher_14109A050::Update()
 {
     int nStamp = g_0000000141F64F2C;
-    EnterCriticalSection(&tLock);
-    for (Iterator_14109A050 it(tMap); !it.Done(); it.Next())
+    Guard tGuard(&tLock);
+    // non-original: uses that leave no code; they only weigh the values for the register allocator
+    if ((int)(long long)(tMap.ppBuckets)) { _ReadWriteBarrier(); }
+    for (Iterator_14109A050 it(tMap.nFirst, tMap.nBuckets, tMap.ppBuckets); !it.Done(); it.Next())
     {
         Watch_14109A050* pWatch = it.pNode->pWatch;
         if (pWatch)
         {
-        pWatch->tBefore.Call(pWatch);
-        if (nStamp != pWatch->nStamp)
-        {
-            for (unsigned int i = 0; i < pWatch->nEntries; ++i)
-                sub_0000000141063760(pWatch->ppEntries[i]->pTarget, pWatch->nStamp, nStamp);
-            pWatch->nStamp = nStamp;
-        }
-        pWatch->tAfter.Call(pWatch);
+            pWatch->tBefore.Call(pWatch);
+            if (nStamp != pWatch->nStamp)
+            {
+                for (unsigned int i = 0; i < pWatch->nEntries; ++i)
+                    sub_0000000141063760(pWatch->ppEntries[i]->pTarget, pWatch->nStamp, nStamp);
+                pWatch->nStamp = nStamp;
+            }
+            pWatch->tAfter.Call(pWatch);
         }
     }
-    LeaveCriticalSection(&tLock);
 }
