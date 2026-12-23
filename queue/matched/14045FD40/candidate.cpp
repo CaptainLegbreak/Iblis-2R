@@ -78,7 +78,7 @@ Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x
 int sub_00000001403B6880(D2UnitStrc* pUnit, int nArg2, int nArg3, void* pArg4, int* pArg5, int* pArg6, int* pArg7);   // 0x00000001403B6880
 // iblis: differs D2UnitStrc is the unit that the definition calls Unit
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
 int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel);   // 0x00000001402C1610
 D2UnitStrc* sub_00000001403B4DD0(D2GameStrc* pGame, D2SummonArgStrc* pArg);   // 0x00000001403B4DD0
 // iblis: differs the same call, with the game, unit and argument types this unit uses
@@ -154,7 +154,7 @@ D2UnitStrc* sub_000000014045FD40(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, i
             return nullptr;
         const int nType = pSkillsTxt->nPetType;
         const unsigned char nPetType = nType >= GetTables(pGame->nItemsTxtVersion)->nPetTypeCount ? 0 : nType;
-        D2ActiveRoomStrc* pRoom = sub_000000014029DA80(UNITS_GetRoom(pUnit), nX, nY);
+        D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pUnit), nX, nY);
         if (pRoom && IsTown(GetLevelId(pRoom)))
             return nullptr;
         D2SummonArgStrc tArg;

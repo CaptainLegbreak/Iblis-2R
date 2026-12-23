@@ -15,9 +15,9 @@ struct D2ActiveRoomStrc{char gap0[0x38];D2RoomCollisionGridStrc*grid;};
 D2ActiveRoomStrc*UNITS_GetRoom(Unit*); // 0x14027EBF0
 // iblis: differs compatible Unit/Room physical views.
 static __forceinline D2ActiveRoomStrc* Wr_UNITS_GetRoom(Unit* aw0) { return UNITS_GetRoom(aw0); }
-D2ActiveRoomStrc*sub_000000014029DA80(D2ActiveRoomStrc*,int,int); // 0x14029DA80
+D2ActiveRoomStrc*COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc*,int,int); // 0x14029DA80
 // iblis: differs compatible actual Room projection.
-static __forceinline D2ActiveRoomStrc* Wr_sub_000000014029DA80(D2ActiveRoomStrc* aw0, int aw1, int aw2) { return sub_000000014029DA80(aw0, aw1, aw2); }
+static __forceinline D2ActiveRoomStrc* Wr_sub_000000014029DA80(D2ActiveRoomStrc* aw0, int aw1, int aw2) { return COLLISION_GetRoomBySubTileCoordinates(aw0, aw1, aw2); }
 void sub_00000001402ACB80(D2ActiveRoomStrc*,int,int,unsigned); // 0x1402ACB80
 // iblis: differs compatible actual Room projection/full4slots.
 static __forceinline void Wr_sub_00000001402ACB80(D2ActiveRoomStrc* aw0, int aw1, int aw2, unsigned aw3) { sub_00000001402ACB80(aw0, aw1, aw2, aw3); }

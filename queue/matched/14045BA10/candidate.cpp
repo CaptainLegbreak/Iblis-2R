@@ -133,7 +133,7 @@ struct D2CurseStrc
     void (*pStateRemoveCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nState);   // 0x28
 };
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-int sub_0000000140255080(D2UnitStrc* pUnit);   // 0x0000000140255080
+int STATLIST_GetUnitAlignment(D2UnitStrc* pUnit);   // 0x0000000140255080
 bool sub_0000000140284120(D2UnitStrc* pUnit, bool bFlag2, bool bFlag3, bool bFlag4, bool bFlag5);   // 0x0000000140284120
 int sub_000000014045AA40(void* pUnused, D2UnitStrc* pUnit, int nStat, int nValue);   // 0x000000014045AA40
 // iblis: differs the same object under the type this unit uses
@@ -317,7 +317,7 @@ int sub_000000014045BA10(D2UnitStrc* pUnit, void* pArg)
     {
         const int nLastGuid = GetStat(nVersion, pStatList, 84, 1);
         bool bConfused = GetStat(nVersion, pStatList, 84, 0) == 1;
-        if (nLastGuid != nGuid && !sub_0000000140255080(pUnit))
+        if (nLastGuid != nGuid && !STATLIST_GetUnitAlignment(pUnit))
         {
             const int nChance = pArgs->nCalcValue;
             if (nChance >= RollBetween(tCurse.pUnit, 1, 100))

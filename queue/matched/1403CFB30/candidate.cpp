@@ -52,7 +52,7 @@ struct D2UnitStrc
 
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 int sub_0000000140283680(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x0000000140283680
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
 
 inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
 {
@@ -105,7 +105,7 @@ int sub_00000001403CFB30(D2UnitStrc* pUnit, D2UnitStrc* pTarget)
     const int nY = UNITS_GetYPosition(pTarget);
     const int nX = UNITS_GetXPosition(pTarget);
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-    if (sub_000000014029DA80(pRoom, nX, nY))
+    if (COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY))
         return 1;
     return 0;
 }

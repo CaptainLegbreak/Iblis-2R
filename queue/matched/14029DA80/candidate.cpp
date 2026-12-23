@@ -4,7 +4,7 @@ struct D2ActiveRoomStrc { D2ActiveRoomStrc** ppAdjacent; char pad08[0x38]; unsig
 inline bool DungeonTestRoomGame(const D2ActiveRoomStrc* p,int x,int y){ return x>=p->nX && x<p->nX+p->nWidth && y>=p->nY && y<p->nY+p->nHeight; }
 inline void DUNGEON_GetAdjacentRoomsListFromRoom(D2ActiveRoomStrc* p,D2ActiveRoomStrc*** rooms,unsigned* count){D2_ASSERT(p);*count=p->nRooms;*rooms=p->ppAdjacent;}
 // 0x000000014029DA80
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* p,int x,int y){
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* p,int x,int y){
  if(!p)return nullptr;
  if(DungeonTestRoomGame(p,x,y))return p;
  D2ActiveRoomStrc** rooms=nullptr; unsigned count=0; DUNGEON_GetAdjacentRoomsListFromRoom(p,&rooms,&count);

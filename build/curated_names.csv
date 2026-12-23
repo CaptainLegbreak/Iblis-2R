@@ -2177,3 +2177,22 @@ address,name,source,evidence,module,file,note
 0x000000014040AB00,ACT2Q2_Callback04_ItemPickedUp,d2moo,d2r93847-shared-callees,D2Game,Source/D2Game/Quests/a2q2.cpp,D2R 93847 0x00000001405A3450
 0x0000000140425610,ACT1Q4_Callback06_ResetInifussTree,d2moo,d2r93847-compiled-similar,D2Game,Source/D2Game/Quests/a1q4.cpp,D2R 93847 0x00000001405DFD60
 0x0000000140D5AC40,CLIENTS_GetFirstClient,inferred,d2r93847-compiled,D2Game,Source/D2Game/Game/Clients.cpp,D2R 93847 0x0000000140484D70
+0x000000014119BDC0,protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto,protobuf,callers' generated sources,,,
+0x0000000140BEF550,stbi__get16le,stb_image,source,,,stb_image.h: two stbi__get8 calls
+0x0000000140BEF430,stbi__get16be,stb_image,source,,,
+0x0000000140BEFC90,stbi__grow_buffer_unsafe,stb_image,source,,,
+0x0000000140BF1A40,stbi__get_marker,stb_image,source,,,
+0x0000000140BF5210,stbi__zhuffman_decode_slowpath,stb_image,source,,,
+0x0000000140BF5300,stbi__zexpand,stb_image,source,,,
+0x0000000140254410,STATLIST_SetUnitStat,d2moo,body,,,D2MOO; Iblis-Codex uses the same name
+0x0000000140254130,STATLIST_AddStat,d2moo,body,,,D2MOO
+0x0000000140256210,STATLIST_GetMaxLifeFromUnit,d2moo,body: stat 7,,,D2MOO
+0x0000000140256270,STATLIST_GetMaxManaFromUnit,d2moo,body: stat 9,,,D2MOO
+0x00000001402562D0,STATLIST_GetMaxStaminaFromUnit,d2moo,body: stat 11,,,D2MOO
+0x0000000140255080,STATLIST_GetUnitAlignment,d2moo,body: state 105 stat 172,,,D2MOO
+0x0000000140254600,STATLIST_UnitGetItemStatOrSkillStatValue,d2moo,body,,,D2MOO
+0x0000000140285100,INVENTORY_GetGrid,d2moo,body,,,D2MOO
+0x0000000140292CD0,SKILLS_GetToHitFactor,d2moo,body,,,D2MOO
+0x000000014026CF30,PATH_GetUnitCollisionPattern,d2moo,callers,,,D2MOO
+0x000000014029DA80,COLLISION_GetRoomBySubTileCoordinates,d2moo,body,,,D2MOO
+0x0000000140378CE0,SUNIT_IterateUnitsOfType,d2moo,codex-callee-order,,,Iblis-Codex 0x005537D0

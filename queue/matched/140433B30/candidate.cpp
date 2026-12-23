@@ -38,7 +38,7 @@ struct Quest_140433B30
 
 void sub_00000001404339A0();   // 0x00000001404339A0
 // iblis: differs this unit's own view of the types; same registers and sizes
-void sub_0000000140378CE0(Game_140433B30* pGame, int nType, void* pArg, void (*pfnVisit)());   // 0x0000000140378CE0
+void SUNIT_IterateUnitsOfType(Game_140433B30* pGame, int nType, void* pArg, void (*pfnVisit)());   // 0x0000000140378CE0
 // iblis: differs this unit's own view of the types; same registers and sizes
 void sub_0000000140432AB0(Quest_140433B30* pQuest, QuestData_140433B30* pData, Event_140433B30* pEvent);   // 0x0000000140432AB0
 
@@ -55,7 +55,7 @@ void sub_0000000140433B30(Quest_140433B30* pQuest, Event_140433B30* pEvent)
     {
         pQuest->nFlags = 0;
         pQuest->nLastState = 1;
-        sub_0000000140378CE0(pQuest->pGame, 0, nullptr, sub_00000001404339A0);
+        SUNIT_IterateUnitsOfType(pQuest->pGame, 0, nullptr, sub_00000001404339A0);
         pData->bPending = 0;
     }
     if (pQuest->pGame->nField106 == 1)

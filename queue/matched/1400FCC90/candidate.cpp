@@ -3,7 +3,7 @@
 struct Unit;
 Unit* sub_0000000140073B10(int nId);   // 0x0000000140073B10
 int sub_0000000140254590(Unit* pUnit, int nStat, unsigned short nLayer);   // 0x0000000140254590
-void sub_0000000140254410(Unit* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
 void sub_00000001400FC660(Unit* pUnit, int nStat, int nValue);   // 0x00000001400FC660
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 
@@ -63,6 +63,6 @@ void sub_00000001400FCC90(const StatPacket_1400FCC90* pPacket)
         nLayer = pPacket->tStatDword.nLayer;
         break;
     }
-    sub_0000000140254410(pPlayer, nStat, nValue, nLayer);
+    STATLIST_SetUnitStat(pPlayer, nStat, nValue, nLayer);
     sub_00000001400FC660(pPlayer, nStat, nValue);
 }

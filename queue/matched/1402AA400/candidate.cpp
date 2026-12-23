@@ -41,7 +41,7 @@ struct D2UnitStrc
 
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 void UNITROOM_RemoveUnitFromUpdateQueue(D2UnitStrc* hUnit);   // 0x00000001402AA5F0
-int sub_0000000140255080(D2UnitStrc* pUnit);   // 0x0000000140255080
+int STATLIST_GetUnitAlignment(D2UnitStrc* pUnit);   // 0x0000000140255080
 
 // Inlined across files (LTCG).
 __forceinline void DUNGEON_DecreaseAlliedCountOfRoom(D2ActiveRoomStrc* pRoom)
@@ -115,7 +115,7 @@ void sub_00000001402AA400(D2UnitStrc* hUnit)
                 break;
 
             case 1:
-                if (sub_0000000140255080(hUnit) == 2)
+                if (STATLIST_GetUnitAlignment(hUnit) == 2)
                 {
                     DUNGEON_DecreaseAlliedCountOfRoom(pRoom);
                 }

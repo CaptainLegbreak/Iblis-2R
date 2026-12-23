@@ -56,7 +56,7 @@ static __forceinline unsigned char GetByte_140BEFC90(ImageStream_140BEFC90* pStr
 
 // Fills the bit buffer to more than 24 bits, stopping at a marker.
 // 0x0000000140BEFC90
-void sub_0000000140BEFC90(JpegDecoder_140BEFC90* pDecoder)
+void stbi__grow_buffer_unsafe(JpegDecoder_140BEFC90* pDecoder)
 {
     do
     {

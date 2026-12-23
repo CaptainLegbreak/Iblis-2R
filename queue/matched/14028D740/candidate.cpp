@@ -48,7 +48,7 @@ void sub_000000014028BBE0(D2DynamicPathStrc* pPath, Point_14028D740 tPosition, D
 // iblis: differs the verified units that call it name the path, the point and the room their own way; the layout is the same
 void sub_000000014028CB90(D2DynamicPathStrc* pPath);   // 0x000000014028CB90
 // iblis: differs the verified units that call it name the path, the point and the room their own way; the layout is the same
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
 
 // Takes a mask off one place and puts it on another.
 __forceinline void COLLISION_TeleportUnitCollisionMask(D2ActiveRoomStrc* pOldRoom, int nOldX, int nOldY, D2ActiveRoomStrc* pNewRoom, int nNewX, int nNewY, int nPattern, int nMask)
@@ -112,7 +112,7 @@ int sub_000000014028D740(D2DynamicPathStrc* pPath, D2ActiveRoomStrc* pRoom, Coor
     tPosition.nY = (tTile.nY << 16) + 0x8000;
     sub_000000014028BBE0(pSelf, tPosition, pRoom);
     if (tTile.nX != 0 || tTile.nY != 0)
-        D2_ASSERT(sub_000000014029DA80(pRoom, tTile.nX, tTile.nY));
+        D2_ASSERT(COLLISION_GetRoomBySubTileCoordinates(pRoom, tTile.nX, tTile.nY));
     sub_000000014028CB90(pSelf);
     return 1;
 }

@@ -10,7 +10,7 @@ StatRecord* sub_00000001400F94C0(unsigned char, int); // 0x1400F94C0
 int sub_0000000140250F10(StatList*, int, StatRecord*); // 0x140250F10
 
 // 0x1402562D0
-int sub_00000001402562D0(Unit* unit)
+int STATLIST_GetMaxStaminaFromUnit(Unit* unit)
 {
     int value;
     if (!unit) {

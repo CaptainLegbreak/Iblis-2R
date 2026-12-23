@@ -9,7 +9,7 @@ int sub_00000001402CD180(Unit *, int, int);   // 0x00000001402CD180
 StatList* sub_00000001402CD720(Unit* owner, Unit* fallback, int state, int flags);   // 0x00000001402CD720
 Record_1400F94C0* sub_00000001400F94C0(uint8_t nVersion, int nId);   // 0x00000001400F94C0
 int BaseStat(StatList *, int, StatRecord *);   // 0x0000000140250EA0
-void sub_0000000140254130(unsigned char version, StatList* p, int stat, int value, unsigned short layer);   // 0x0000000140254130
+void STATLIST_AddStat(unsigned char version, StatList* p, int stat, int value, unsigned short layer);   // 0x0000000140254130
 
 struct Property_1402CFA10
 {
@@ -64,7 +64,7 @@ long long sub_00000001402CFA10(uint8_t nVersion, long long nType, void* pUnit, v
                     nValue = BaseStat(pStatList, 0x530000 + nClass, (StatRecord *)pRecord);
                 nValue = -nValue;
             }
-            sub_0000000140254130(nVersion, pStatList, 0x53, nValue, nClass);
+            STATLIST_AddStat(nVersion, pStatList, 0x53, nValue, nClass);
             return 1;
         }
     }

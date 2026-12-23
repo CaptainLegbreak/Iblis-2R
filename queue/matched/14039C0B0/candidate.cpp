@@ -10,7 +10,7 @@ struct Unit { char pad[0x88]; Stats* stats; };
 struct Entry { unsigned short nLayer; unsigned short nStat; int nValue; };
 
 void* sub_000000014027D6D0(Unit_14027D6D0* pUnit);   // 0x000000014027D6D0
-Grid* sub_0000000140285100(Inventory* inventory, unsigned long long index, const Info* info);   // 0x0000000140285100
+Grid* INVENTORY_GetGrid(Inventory* inventory, unsigned long long index, const Info* info);   // 0x0000000140285100
 int sub_0000000140256420(Stats*, int, Entry*, int); // 0x0000000140256420
 int IsA(void*, int);   // 0x0000000140273980
 
@@ -19,7 +19,7 @@ inline void* GetLeftHandItem(Inventory* pInventory)
 {
     if (pInventory && pInventory->signature == 0x1020304)
     {
-        Grid* pGrid = sub_0000000140285100(pInventory, 0, (const Info*)&g_GridInfo);
+        Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, (const Info*)&g_GridInfo);
         if (pGrid)
             return pGrid->slots[4];
     }
@@ -30,7 +30,7 @@ inline void* GetRightHandItem(Inventory* pInventory)
 {
     if (pInventory && pInventory->signature == 0x1020304)
     {
-        Grid* pGrid = sub_0000000140285100(pInventory, 0, (const Info*)&g_GridInfo);
+        Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, (const Info*)&g_GridInfo);
         if (pGrid)
             return pGrid->slots[5];
     }

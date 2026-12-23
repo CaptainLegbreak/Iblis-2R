@@ -7,7 +7,7 @@ struct Tables { char p[0x2D0]; int stateCount; char p2D4[0xF98 - 0x2D4]; int mon
 struct D2DataTablesSlotStrc { Tables* pDataTables; void* unused; };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 Record_14006CAE0* sub_000000014006CAE0(uint8_t nVersion, int nId);   // 0x000000014006CAE0
-int sub_0000000140255080(Unit* pUnit);   // 0x0000000140255080
+int STATLIST_GetUnitAlignment(Unit* pUnit);   // 0x0000000140255080
 
 inline Tables* Data(uint8_t v) { D2_ASSERT(v >= 1 && v <= 3); return g_aDataTables[v].pDataTables; }
 inline uint8_t GetVersion(Unit* pUnit) { if (!pUnit) return 0; return pUnit->version; }
@@ -55,7 +55,7 @@ int sub_0000000140464220(Unit* pUnit, Unit* pTarget)
     }
     if (HasState(pTarget, 110))
         return 0;
-    if (sub_0000000140255080(pTarget) == 2)
+    if (STATLIST_GetUnitAlignment(pTarget) == 2)
         return 0;
     return 1;
 }

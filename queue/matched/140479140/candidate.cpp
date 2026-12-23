@@ -67,7 +67,7 @@ D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 struct Record_1400F94C0;
 Record_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nStatId);   // 0x00000001400F94C0
 int sub_0000000140250F10(StatList* stats, int nLayerStatId, Record_1400F94C0* pItemStatCost);   // 0x0000000140250F10
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
 void sub_00000001403AAEE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused);   // 0x00000001403AAEE0
 // iblis: differs the same object under the type this unit uses
 void UpdateRegion(void* pMonReg, D2UnitStrc* pUnit);   // 0x0000000140334AA0
@@ -166,7 +166,7 @@ int SKILLS_ResurrectUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
     if (!pRoom)
         return 0;
-    sub_0000000140254410(pUnit, 6, STATLIST_UnitGetStatValue(pUnit, 7, 0), 0);
+    STATLIST_SetUnitStat(pUnit, 6, STATLIST_UnitGetStatValue(pUnit, 7, 0), 0);
     UNITS_SetFlagEx(pUnit, 2);
     UNITS_SetFlagEx(pUnit, 4);
     UNITS_SetFlagEx(pUnit, 8);

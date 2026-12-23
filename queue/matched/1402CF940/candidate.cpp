@@ -7,7 +7,7 @@ int sub_00000001402CD180(Unit *, int, int);   // 0x00000001402CD180
 StatList* sub_00000001402CD720(Unit *, Unit *, int, int);   // 0x00000001402CD720
 Record_1400F94C0* sub_00000001400F94C0(unsigned char, int);   // 0x00000001400F94C0
 int BaseStat(StatList *, int, StatRecord *);   // 0x0000000140250EA0
-void sub_0000000140254130(unsigned char, StatList *, int, int, unsigned short);   // 0x0000000140254130
+void STATLIST_AddStat(unsigned char, StatList *, int, int, unsigned short);   // 0x0000000140254130
 
 // Lifted from the image's own code with Ghidra's decompiler, its shape then found by search: names and types are inferred.
 // 0x00000001402CF940
@@ -36,7 +36,7 @@ long long sub_00000001402CF940(unsigned char nArg1, long long nArg2, void* pArg3
                 }
                 nValue1 = -nValue1;
             }
-            sub_0000000140254130(nArg1, (StatList *)pValue1, 0x7e, nValue1, 1);
+            STATLIST_AddStat(nArg1, (StatList *)pValue1, 0x7e, nValue1, 1);
             return 1;
         }
     }

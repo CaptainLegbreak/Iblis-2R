@@ -34,7 +34,7 @@ int sub_00000001402D6380(D2UnitStrc* pUnit, int nClassId, int nMode, int nUnitTy
 D2AnimDataRecordStrc* sub_00000001402ECC50(unsigned char nVersion, const char* szPath);   // 0x00000001402ECC50
 StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nId);   // 0x00000001400F94C0
 int sub_0000000140250F10(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x0000000140250F10
-int sub_0000000140254600(D2UnitStrc* pUnit, int nStat, unsigned short nLayer);   // 0x0000000140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStat, unsigned short nLayer);   // 0x0000000140254600
 int sub_000000014029D900(D2UnitStrc* pUnit, unsigned int nItemType);   // 0x000000014029D900
 // iblis: differs only the low half of the result is tested here, so it is taken as a number
 
@@ -117,7 +117,7 @@ int sub_0000000140471860(D2UnitStrc* pUnit, D2UnitStrc* pItem)
         while (nFrame < pRecord->dwFrames && nFrame < 144 && !pRecord->pFrameFlags[nFrame])
             ++nFrame;
         int nAttackRate = STATLIST_UnitGetStatValue(pUnit, 68, 0);
-        int nItemRate = sub_0000000140254600(pUnit, 93, 0);
+        int nItemRate = STATLIST_UnitGetItemStatOrSkillStatValue(pUnit, 93, 0);
         if (nItemRate)
             nItemRate = 120 * nItemRate / (nItemRate + 120);
         nAttackRate += nItemRate;

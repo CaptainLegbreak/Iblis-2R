@@ -61,7 +61,7 @@ void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000
 struct StatList;
 int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254220
 struct StatList;
-void sub_0000000140254130(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254130
+void STATLIST_AddStat(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254130
 void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x0000000140336310
 StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nId);   // 0x00000001400F94C0
 struct StatList;
@@ -139,7 +139,7 @@ int sub_0000000140447D00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         if (DATATBLS_IsStat(pGame, nAuraStat))
         {
             const int nValue = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pSkillsTxt->dwAuraStatCalc[1], nSkillId, nSkillLevel);
-            sub_0000000140254130(pGame->nItemsTxtVersion, reinterpret_cast<StatList*>(pStatList), nAuraStat, nValue, 0);
+            STATLIST_AddStat(pGame->nItemsTxtVersion, reinterpret_cast<StatList*>(pStatList), nAuraStat, nValue, 0);
         }
         sub_000000014029D1C0(pUnit, nState, 1);
         Gfx(reinterpret_cast<Unit140255130*>(pUnit), nState);

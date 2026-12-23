@@ -14,12 +14,12 @@ Record_14006CAE0* sub_000000014006CAE0(unsigned char,int); // 0x000000014006CAE0
 Record_1401B7560* sub_000000014006CD90(unsigned char,int); // 0x000000014006CD90
 Unit* sub_0000000140365500(Game*,Unit*,int,int); // 0x0000000140365500
 int sub_0000000140460530(Unit*,int); // 0x0000000140460530
-int sub_0000000140256210(Unit*); // 0x0000000140256210
-void sub_0000000140254410(Unit*,int,int,unsigned short); // 0x0000000140254410
+int STATLIST_GetMaxLifeFromUnit(Unit*); // 0x0000000140256210
+void STATLIST_SetUnitStat(Unit*,int,int,unsigned short); // 0x0000000140254410
 
 static __forceinline void SetStat(Unit* pUnit, int nStat, int nValue, unsigned short nLayer)
 {
-    sub_0000000140254410(pUnit, nStat, nValue, nLayer);
+    STATLIST_SetUnitStat(pUnit, nStat, nValue, nLayer);
 }
 static __forceinline int GetPercent(Record_1401B7560* pRecord)
 {
@@ -60,6 +60,6 @@ int sub_0000000140461AE0(Game* game,Unit* source,int value)
         }
     }
     else
-        SetStat(unit, 6, sub_0000000140256210(unit), 0);
+        SetStat(unit, 6, STATLIST_GetMaxLifeFromUnit(unit), 0);
     return value;
 }

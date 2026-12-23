@@ -22,4 +22,4 @@ inline int STATLIST_GetTotalStatValue(unsigned char version,StatList*stats,int s
 }
 // Actual StatsEx.cpp781 UnitGetItemStatOrSkillStatValue plus retail nonnull contract.
 // 0x140254600
-int sub_0000000140254600(D2UnitStrc*unit,int stat,unsigned short layer){D2_ASSERT(unit);return STATLIST_GetTotalStatValue(unit->tableIndex,unit->stats,stat,layer);}
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*unit,int stat,unsigned short layer){D2_ASSERT(unit);return STATLIST_GetTotalStatValue(unit->tableIndex,unit->stats,stat,layer);}

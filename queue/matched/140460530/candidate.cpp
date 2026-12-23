@@ -9,8 +9,8 @@ struct Unit {
 StatRecord* sub_00000001400F94C0(unsigned char, int); // 0x1400F94C0
 int sub_0000000140250F10(StatList*, int, StatRecord*); // 0x140250F10
 
-int sub_0000000140256210(Unit*); // 0x140256210
-void sub_0000000140254410(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
+int STATLIST_GetMaxLifeFromUnit(Unit*); // 0x140256210
+void STATLIST_SetUnitStat(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
 
 // 0x140460530
 int sub_0000000140460530(Unit* unit, int amount)
@@ -32,12 +32,12 @@ int sub_0000000140460530(Unit* unit, int amount)
                 value = sub_0000000140250F10(stats, 6 << 16, record);
         }
     }
-    int maximum = sub_0000000140256210(unit);
+    int maximum = STATLIST_GetMaxLifeFromUnit(unit);
     value += amount;
     if (value > maximum) {
         amount += maximum - value;
         value = maximum;
     }
-    sub_0000000140254410(unit, 6, value, 0);
+    STATLIST_SetUnitStat(unit, 6, value, 0);
     return amount;
 }

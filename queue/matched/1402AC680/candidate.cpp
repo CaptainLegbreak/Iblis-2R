@@ -23,7 +23,7 @@ struct Rect_1402AC680
     Rect_1402AC680() {}
 };
 
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
 void sub_00000001402AB420(D2ActiveRoomStrc* pRoom, Rect_1402AC680* pRect, int nMask);   // 0x00000001402AB420
 void sub_00000001402AC920(D2ActiveRoomStrc*room,int x,int y,unsigned mask);   // 0x00000001402AC920
 
@@ -41,7 +41,7 @@ void sub_00000001402AC680(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern,
         return;
     case 1:
     {
-        D2ActiveRoomStrc* pFound = sub_000000014029DA80(pRoom, nX, nY);
+        D2ActiveRoomStrc* pFound = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
         if (pFound)
         {
             CollisionGrid_1402AB0A0* pGrid = pFound->pCollisionGrid;

@@ -34,8 +34,8 @@ struct Game_1403CF320
 };
 StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nStat);   // 0x00000001400F94C0
 int sub_0000000140250F10(StatList* pStats, int nStatAndLayer, StatRecord* pRecord);   // 0x0000000140250F10
-void sub_0000000140254410(Unit* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
-int sub_0000000140256210(Unit* pUnit);   // 0x0000000140256210
+void STATLIST_SetUnitStat(Unit* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
+int STATLIST_GetMaxLifeFromUnit(Unit* pUnit);   // 0x0000000140256210
 bool sub_00000001403CEFE0(Unit* unit, int threshold);   // 0x00000001403CEFE0
 // The helpers defined inline have no call here: the link inlined them.
 
@@ -98,7 +98,7 @@ void sub_00000001403CF320(Game_1403CF320* pGame, Unit* pUnit)
     DroppedBuffer_1403CF320(3);
     const int nDead = 3 - pGame->nHelpers;
     const MonsterStats_1403CF320* pMonsterStats = pUnit->pMonsterData->pMonsterStats;
-    const int nMaximum = sub_0000000140256210(pUnit);
+    const int nMaximum = STATLIST_GetMaxLifeFromUnit(pUnit);
     const int nLife = UNITS_GetStat(pUnit, 6);
     int nStage;
     if (nLife <= sub_00000001403CF060(nMaximum, pMonsterStats->nFirstPercent))
@@ -106,7 +106,7 @@ void sub_00000001403CF320(Game_1403CF320* pGame, Unit* pUnit)
     else
         nStage = 0;
     const int nCurrent = UNITS_GetStat(pUnit, 210);
-    sub_0000000140254410(pUnit, 210, Larger(Larger(nDead, nStage), nCurrent), 0);
+    STATLIST_SetUnitStat(pUnit, 210, Larger(Larger(nDead, nStage), nCurrent), 0);
     if (sub_00000001403CEFE0(pUnit, 1) && UNITS_GetStat(pUnit, 210) < 1)
     {
         const int nClass = pUnit->nClassId;
@@ -119,5 +119,5 @@ void sub_00000001403CF320(Game_1403CF320* pGame, Unit* pUnit)
         if (nClass >= 745 && nClass <= 748)
             pGame->aSecondStageFrame[nClass - 745] = pGame->nFrame;
     }
-    sub_0000000140254410(pUnit, 211, 3 - pGame->nHelpers, 0);
+    STATLIST_SetUnitStat(pUnit, 211, 3 - pGame->nHelpers, 0);
 }

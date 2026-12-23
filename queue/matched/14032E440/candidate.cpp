@@ -17,7 +17,7 @@ int sub_0000000140250F10(StatList* pStatList, int nKey, StatRecord* pRecord);   
 int sub_000000014032E0A0(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int nValue, char* szBuffer, void* pResult);   // 0x000000014032E0A0
 int sub_0000000140254590(D2UnitStrc* unit, int stat, unsigned short layer);   // 0x0000000140254590
 void sub_00000001402544F0(D2UnitStrc* unit, int stat, int amount);   // 0x00000001402544F0
-void sub_0000000140254410(D2UnitStrc* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(D2UnitStrc* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
 
 inline int STATLIST_GetBaseStat(D2UnitStrc* pUnit, int nStat)
 {
@@ -51,7 +51,7 @@ inline void PLRTRADE_AddGold(D2UnitStrc* pUnit, int nStat, int nValue)
         return;
     const int nSum = sub_0000000140254590(pUnit, nStat, 0) + nValue;
     if (nSum < 0 || (pUnit->dwUnitType == 0 && nSum > sub_0000000140283BB0(pUnit)))
-        sub_0000000140254410(pUnit, nStat, 0, 0);
+        STATLIST_SetUnitStat(pUnit, nStat, 0, 0);
     else
         sub_00000001402544F0(pUnit, nStat, nValue);
 }

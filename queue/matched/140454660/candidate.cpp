@@ -94,7 +94,7 @@ struct D2DamageStrc
 static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 struct Unit;
-int sub_0000000140256210(Unit*); // 0x0000000140256210
+int STATLIST_GetMaxLifeFromUnit(Unit*); // 0x0000000140256210
 void SUNITDMG_ExecuteMissileDamage(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, D2DamageStrc*); // 0x000000014039A0C0
 void SUNITDMG_ExecuteEvents(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, int, D2DamageStrc*); // 0x0000000140398940
 
@@ -122,7 +122,7 @@ int sub_0000000140454660(D2GameStrc* pGame, D2UnitStrc* pSource, D2UnitStrc* pTa
 {
     if (nPercent > 0)
     {
-        const int nValue = sub_0000000140256210((Unit*)pTarget);
+        const int nValue = STATLIST_GetMaxLifeFromUnit((Unit*)pTarget);
         D2DamageStrc tDamage{};
         tDamage.wResultFlags = 0x21;
         tDamage.dwHitFlags = 0x1000;

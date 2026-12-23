@@ -44,7 +44,7 @@ inline int GetStat(Unit* pUnit, int nStat)
         return 0;
     return GetTotal(pStats, nStat << 16, (StatRecord*)pRecord);
 }
-void sub_0000000140254410(Unit* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
 
 #pragma pack(push, 1)
 struct Packet_1400FE6F0
@@ -81,5 +81,5 @@ void sub_00000001400FE6F0(const Packet_1400FE6F0* pPacket)
     }
     nNew = Max(nNew, 0);
     if (nNew != nOld)
-        sub_0000000140254410(pPlayer, 8, nNew, 0);
+        STATLIST_SetUnitStat(pPlayer, 8, nNew, 0);
 }

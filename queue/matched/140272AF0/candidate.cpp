@@ -32,7 +32,7 @@ Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, uint32_t nIndex);   // 
 Record_1400F94C0* sub_00000001400F94C0(uint8_t nVersion, int nId);   // 0x00000001400F94C0
 int GetTotal(StatList* pStats, int nKey, StatRecord* pRecord);   // 0x0000000140250F10
 unsigned char sub_0000000140272940(Unit* item);   // 0x0000000140272940
-void sub_0000000140254410(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
 
 enum { UNIT_ITEM = 4, STAT_ITEM_NUMSOCKETS = 0xC2, IFLAG_SOCKETED = 0x800 };
 enum { ITEMQUAL_SUPERIOR = 3, ITEMQUAL_MAGIC = 4, ITEMQUAL_SET, ITEMQUAL_RARE, ITEMQUAL_UNIQUE, ITEMQUAL_CRAFT, ITEMQUAL_TEMPERED };
@@ -112,7 +112,7 @@ void sub_0000000140272AF0(Unit* pItem, int nSockets)
         if (nCount > 0)
         {
             ITEMS_SetItemFlag(pItem, IFLAG_SOCKETED);
-            sub_0000000140254410(pItem, STAT_ITEM_NUMSOCKETS, nCount, 0);
+            STATLIST_SetUnitStat(pItem, STAT_ITEM_NUMSOCKETS, nCount, 0);
         }
     }
 }

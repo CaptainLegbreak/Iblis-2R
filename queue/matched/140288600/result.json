@@ -48,6 +48,16 @@
     "0x0000000140288600"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-23T10:01:22Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

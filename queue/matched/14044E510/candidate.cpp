@@ -77,7 +77,7 @@ struct GridInfo;
 extern GridInfo g_GridInfo;   // 0x0000000141995918
 Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
 void* sub_000000014027D6D0(D2UnitStrc* pUnit);   // 0x000000014027D6D0
-D2InventoryGridStrc* sub_0000000140285100(D2InventoryStrc* pInventory, unsigned long long nIndex, const D2InventoryGridInfoStrc* pInfo);   // 0x0000000140285100
+D2InventoryGridStrc* INVENTORY_GetGrid(D2InventoryStrc* pInventory, unsigned long long nIndex, const D2InventoryGridInfoStrc* pInfo);   // 0x0000000140285100
 // iblis: differs the same object, seen through the types this unit names
 int sub_000000014026E470(D2UnitStrc* pUnit);   // 0x000000014026E470
 void sub_00000001403AB600(D2GameStrc* pGame, D2UnitStrc* pMonster, D2MonsterEquipmentStrc* pItemCode, int nItemLevel, int nQuality);   // 0x00000001403AB600
@@ -135,7 +135,7 @@ inline D2UnitStrc* INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* pInventory, int
     {
         return nullptr;
     }
-    D2InventoryGridStrc* pGrid = sub_0000000140285100(pInventory, 0, (D2InventoryGridInfoStrc*)&g_GridInfo);
+    D2InventoryGridStrc* pGrid = INVENTORY_GetGrid(pInventory, 0, (D2InventoryGridInfoStrc*)&g_GridInfo);
     if (!pGrid)
     {
         return nullptr;

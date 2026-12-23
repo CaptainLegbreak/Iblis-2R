@@ -36,7 +36,7 @@ inline int GetStat(Unit* pUnit, int nStat)
         return 0;
     return GetTotal(pStats, nStat << 16, (StatRecord*)pRecord);
 }
-void sub_0000000140254130(unsigned char nTableIndex, StatList* pStats, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254130
+void STATLIST_AddStat(unsigned char nTableIndex, StatList* pStats, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254130
 struct Registry_14028B4C0;
 Registry_14028B4C0* sub_000000014028B4C0();   // 0x000000014028B4C0
 void sub_00000001400780C0(char* pTarget, const D2StatChangeEventStrc* pEvent);   // 0x00000001400780C0
@@ -53,7 +53,7 @@ bool sub_00000001403C6080(D2GameStrc* pGame, Unit* pPlayer, Unit* pItem)
     if (!nValue)
         return false;
     D2_ASSERT(pPlayer);
-    sub_0000000140254130(pPlayer->tableIndex, pPlayer->stats, nStat, nValue, 0);
+    STATLIST_AddStat(pPlayer->tableIndex, pPlayer->stats, nStat, nValue, 0);
     if (nValue > 0)
     {
         D2StatChangeEventStrc tEvent = { pPlayer, nStat, nValue };

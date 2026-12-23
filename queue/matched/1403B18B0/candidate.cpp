@@ -10,7 +10,7 @@ D2UnitStrc* sub_0000000140290410(Inventory*,int); // 0x0000000140290410
 // Full modern Throw source + observed currentcaller establish equip outputs and opposite-hand-from-bodyloc role; helper now takes given slot directly, no guessed body.
 int sub_000000014026FA00(D2UnitStrc*); // 0x000000014026FA00
 // iblis: differs same ordinary item prefix and actual int IsThrowable result as fullmatcheddefinition.
-int sub_0000000140254600(D2UnitStrc*,int,unsigned short); // 0x0000000140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*,int,unsigned short); // 0x0000000140254600
 // iblis: differs same actual UnitGetItemStatOrSkillValue three-slot ushortlayer ABI as fullsubmitteddefinition.
 int sub_0000000140294340(D2UnitStrc*,D2UnitStrc*,int,int,void*); // 0x0000000140294340
 // Complete verified93847 Throw documents two added ThrowingMastery bonuses; actual currentcallflow retains allfive args incl nulloutput, ordinary opaque unchanged.
@@ -27,4 +27,4 @@ inline unsigned Context(D2UnitStrc*u){if(!u)return (unsigned)-1;return u->contex
 inline void Flag(D2UnitStrc*u){if(u)u->flags|=0x40;}
 
 // 0x00000001403B18B0
-int sub_00000001403B18B0(D2GameStrc*g,D2UnitStrc*u,int skill,int level){auto inv=GetPlayerData(u);if(!inv)return 0;D2UnitStrc*output=nullptr;int bodyLoc,left;int equipped=sub_00000001402884A0(inv,&output,&bodyLoc,&left);D2UnitStrc*weapon;if(equipped){if(left)weapon=sub_0000000140290410(inv,bodyLoc);else weapon=output;if(!sub_000000014026FA00(weapon)&&!sub_0000000140254600(weapon,125,0))return 0;}else weapon=output;if(!weapon)return 0;int hit=sub_0000000140294340(u,weapon,0,0,nullptr);int bonus=sub_0000000140294340(u,weapon,0,1,nullptr);Flag(u);int missile=MissileType(weapon);D2UnitStrc*created;if(IsA(weapon,38))created=sub_00000001403AFAF0(g,missile,u,skill,level,Context(u),0,0,0,0,1);else created=sub_00000001403AF750(g,missile,u,skill,level,Context(u),0,0,0,0,1);if(created){sub_00000001402544F0(created,19,hit);sub_00000001402544F0(created,25,bonus);}return 1;}
+int sub_00000001403B18B0(D2GameStrc*g,D2UnitStrc*u,int skill,int level){auto inv=GetPlayerData(u);if(!inv)return 0;D2UnitStrc*output=nullptr;int bodyLoc,left;int equipped=sub_00000001402884A0(inv,&output,&bodyLoc,&left);D2UnitStrc*weapon;if(equipped){if(left)weapon=sub_0000000140290410(inv,bodyLoc);else weapon=output;if(!sub_000000014026FA00(weapon)&&!STATLIST_UnitGetItemStatOrSkillStatValue(weapon,125,0))return 0;}else weapon=output;if(!weapon)return 0;int hit=sub_0000000140294340(u,weapon,0,0,nullptr);int bonus=sub_0000000140294340(u,weapon,0,1,nullptr);Flag(u);int missile=MissileType(weapon);D2UnitStrc*created;if(IsA(weapon,38))created=sub_00000001403AFAF0(g,missile,u,skill,level,Context(u),0,0,0,0,1);else created=sub_00000001403AF750(g,missile,u,skill,level,Context(u),0,0,0,0,1);if(created){sub_00000001402544F0(created,19,hit);sub_00000001402544F0(created,25,bonus);}return 1;}

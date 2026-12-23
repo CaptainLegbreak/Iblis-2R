@@ -86,7 +86,7 @@ struct D2UnitStrc
 };
 
 D2UnitStrc* sub_0000000140414D20(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pTargetArgs, int* pDistance, void* pSearchArgs, unsigned char nFlags);   // 0x0000000140414D20
-int sub_000000014026CF30(D2UnitStrc* pUnit);   // 0x000000014026CF30
+int PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit);   // 0x000000014026CF30
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 int sub_00000001402ABEC0(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);   // 0x00000001402ABEC0
 const D2MonStats2Txt* sub_000000014006CB50(unsigned char nDataSet, int nClassId);   // 0x000000014006CB50
@@ -172,7 +172,7 @@ void* sub_000000014042C090(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg3, vo
         return pResult;
     }
 
-    const int nPattern = sub_000000014026CF30(pUnit);
+    const int nPattern = PATH_GetUnitCollisionPattern(pUnit);
     const int nY = UNITS_GetYPosition(pUnit);
     const int nX = UNITS_GetXPosition(pUnit);
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);

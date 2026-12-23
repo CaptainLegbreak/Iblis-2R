@@ -33,7 +33,7 @@ static __forceinline int BitReverse_140BF5210(int v, int nBits)
 }
 
 // 0x0000000140BF5210
-int sub_0000000140BF5210(BitStream_140BF5210* pStream, Huffman_140BF5210* pTable)
+int stbi__zhuffman_decode_slowpath(BitStream_140BF5210* pStream, Huffman_140BF5210* pTable)
 {
     int b, s, k;
     k = BitReverse_140BF5210(pStream->nBuffer, 16);

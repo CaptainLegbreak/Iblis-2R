@@ -43,7 +43,7 @@ struct D2DataTablesSlotStrc
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 unsigned int sub_00000001407CD480(BitReader_1400FD2E0* pReader, unsigned long long nBits);   // 0x00000001407CD480
 // iblis: differs the same object, seen through the types this unit names
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
 __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
@@ -137,7 +137,7 @@ int PLRSAVE2_ReadStatsEx(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char** p
             nValue = sub_00000001407CD480(&tReader, nBits);
         }
 
-        sub_0000000140254410(pUnit, nStatId, nValue, static_cast<unsigned short>(nLayer));
+        STATLIST_SetUnitStat(pUnit, nStatId, nValue, static_cast<unsigned short>(nLayer));
     }
 
     *ppSection = &pData[BITMANIP_GetSize(&tReader)];

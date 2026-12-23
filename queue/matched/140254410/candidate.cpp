@@ -11,7 +11,7 @@ struct StatIncrease {Unit* pUnit;int nStat;int nDifference;};
 void Notify(char*,const StatIncrease*); // 0x00000001400780C0
 // iblis: differs Original passes a 16-byte unit-pointer/stat-id/delta event at rsp+30; existing bool-pointer declarations describe a different payload view.
 // 0x0000000140254410
-void sub_0000000140254410(Unit* p,int stat,int value,unsigned short layer){
+void STATLIST_SetUnitStat(Unit* p,int stat,int value,unsigned short layer){
  int old=sub_0000000140254590(p,stat,layer);
  D2_ASSERT(p);
  unsigned char version=p->tableIndex;

@@ -1,7 +1,7 @@
 struct D2ActiveRoomStrc;
 struct D2UnitStrc;
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
 void sub_00000001402AC920(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned int nMask);   // 0x00000001402AC920
 
 struct Collision_1401CD5B0
@@ -64,13 +64,13 @@ void sub_00000001401CD5B0(Unit_1401CD5B0* pUnit)
         return;
     pSpot->nX = 0;
     pSpot->nY = 0;
-    if (!sub_000000014029DA80(UNITS_GetRoom((D2UnitStrc*)pUnit), nX, nYHeld.v))
+    if (!COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom((D2UnitStrc*)pUnit), nX, nYHeld.v))
         return;
-    D2ActiveRoomStrc* pRoom = sub_000000014029DA80(UNITS_GetRoom((D2UnitStrc*)pUnit), nX, nYHeld.v);
+    D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom((D2UnitStrc*)pUnit), nX, nYHeld.v);
     if (!pRoom)
         return;
     sub_00000001402AC920(pRoom, nX, nYHeld.v, 0x100);
-    Room_1401CD5B0* pAt = (Room_1401CD5B0*)sub_000000014029DA80(pRoom, nX, nYHeld.v);
+    Room_1401CD5B0* pAt = (Room_1401CD5B0*)COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nYHeld.v);
     if (!pAt || !pAt->pCollision || !pAt->pCollision->pMask)
         return;
     Collision_1401CD5B0* pCollision = pAt->pCollision;

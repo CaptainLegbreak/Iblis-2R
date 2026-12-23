@@ -6,7 +6,7 @@ struct D2GameStrc;
 struct D2UnitStrc;
 
 typedef int (*UnitCallback_140378CE0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
-D2UnitStrc* sub_0000000140378CE0(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
+D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
 int sub_0000000140410330(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140410330
 int sub_00000001404103B0(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001404103B0
 
@@ -53,7 +53,7 @@ void sub_00000001404104C0(D2QuestDataStrc_1404104C0* pQuest, D2QuestArgStrc_1404
         {
             pQuest->b1C = 0;
             pQuest->nState = 4;
-            sub_0000000140378CE0(pQuest->pGame, 0, nullptr, (UnitCallback_140378CE0)sub_0000000140410330);
+            SUNIT_IterateUnitsOfType(pQuest->pGame, 0, nullptr, (UnitCallback_140378CE0)sub_0000000140410330);
             pQuest->bPending251 = 0;
             pQuest->nTimer = 0;
             pQuest->b31 = 0;
@@ -65,19 +65,19 @@ void sub_00000001404104C0(D2QuestDataStrc_1404104C0* pQuest, D2QuestArgStrc_1404
         {
             pQuest->b1C = 0;
             pQuest->nState = 1;
-            sub_0000000140378CE0(pQuest->pGame, 0, nullptr, (UnitCallback_140378CE0)sub_0000000140410330);
+            SUNIT_IterateUnitsOfType(pQuest->pGame, 0, nullptr, (UnitCallback_140378CE0)sub_0000000140410330);
             pQuest->bPending201a = 0;
         }
         else if (pQuest->bPending201b == 1)
         {
             pQuest->b1C = 0;
             pQuest->nState = 6;
-            sub_0000000140378CE0(pQuest->pGame, 0, nullptr, (UnitCallback_140378CE0)sub_0000000140410330);
+            SUNIT_IterateUnitsOfType(pQuest->pGame, 0, nullptr, (UnitCallback_140378CE0)sub_0000000140410330);
             pQuest->bPending201b = 0;
         }
         else
             return;
         pQuest->nTimer = 0;
-        sub_0000000140378CE0(pQuest->pGame, 0, nullptr, (UnitCallback_140378CE0)sub_00000001404103B0);
+        SUNIT_IterateUnitsOfType(pQuest->pGame, 0, nullptr, (UnitCallback_140378CE0)sub_00000001404103B0);
     }
 }

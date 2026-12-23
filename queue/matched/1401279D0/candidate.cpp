@@ -6,7 +6,7 @@ struct sub_00000001401279D0_Context
 };
 
 struct Unit;
-int sub_0000000140255080(Unit* p);   // 0x0000000140255080
+int STATLIST_GetUnitAlignment(Unit* p);   // 0x0000000140255080
 struct Viewer_140127890;
 struct D2UnitStrc;
 struct Filter_140127890;
@@ -19,7 +19,7 @@ int sub_00000001401279D0(void* pOwner, int* pKind, sub_00000001401279D0_Context*
         return 0;
     if (*pKind == 1)
     {
-        if (sub_0000000140255080((Unit*)pKind) == 2)
+        if (STATLIST_GetUnitAlignment((Unit*)pKind) == 2)
             return 1;
         return 0;
     }

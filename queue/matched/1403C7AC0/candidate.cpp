@@ -3,7 +3,7 @@
 struct D2GameStrc;struct StatList;struct StatRecord;struct Record_1400F94C0;
 struct Seed{unsigned low,high;};
 struct D2UnitStrc{int type;char gap4[0x24];Seed seed;char gap30[0x58];StatList*stats;char gap90[0x12d];unsigned char version;};
-int sub_0000000140254600(D2UnitStrc*,int,unsigned short); // 0x140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*,int,unsigned short); // 0x140254600
 Record_1400F94C0* sub_00000001400F94C0(unsigned char,int); // 0x1400F94C0
 int sub_0000000140250F10(StatList*,int,StatRecord*); // 0x140250F10
 inline int Stat(D2UnitStrc*u,int id,unsigned short layer){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=sub_00000001400F94C0(u->version,id);if(!record)return 0;return sub_0000000140250F10(list,(id<<16)+layer,reinterpret_cast<StatRecord*>(record));}
@@ -135,7 +135,7 @@ void SUNITDMG_ExecuteEvents(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,D2DamageStrc
 // 0x1403C7AC0
 int sub_00000001403C7AC0(D2GameStrc*game,int event,D2UnitStrc*attacker,D2UnitStrc*target,D2DamageStrc*input,int skillId,int skillLevel){
  if(!attacker||!target)return 0;
- int value=sub_0000000140254600(attacker,static_cast<unsigned>(skillId)>>16,static_cast<unsigned short>(skillId));if(value<=0)return 0;
+ int value=STATLIST_UnitGetItemStatOrSkillStatValue(attacker,static_cast<unsigned>(skillId)>>16,static_cast<unsigned short>(skillId));if(value<=0)return 0;
  int attackerLevel=Stat(attacker,12,0);int targetLevel=Stat(target,12,0);
  int bonus=value-1;if(bonus<0)bonus=0;
  // Non-original constant consequent: this branch is taken only for event6.

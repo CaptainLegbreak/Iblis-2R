@@ -33,7 +33,7 @@ struct Room_1402AB0A0
     char _unk0x00[0x38];
     CollisionGrid_1402AB0A0* pCollisionGrid;   // 0x38
 };
-Room_1402AB0A0* sub_000000014029DA80(Room_1402AB0A0* pRoom, int nX, int nY);   // 0x000000014029DA80
+Room_1402AB0A0* COLLISION_GetRoomBySubTileCoordinates(Room_1402AB0A0* pRoom, int nX, int nY);   // 0x000000014029DA80
 
 struct D2StaticPathStrc
 {
@@ -108,7 +108,7 @@ static inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
 
 static inline void ClearCollisionMask(Room_1402AB0A0* pRoom, int nX, int nY, unsigned short nKeep)
 {
-    Room_1402AB0A0* pFound = sub_000000014029DA80(pRoom, nX, nY);
+    Room_1402AB0A0* pFound = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (pFound)
     {
         CollisionGrid_1402AB0A0* pGrid = pFound->pCollisionGrid;

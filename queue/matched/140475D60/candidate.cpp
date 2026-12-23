@@ -63,8 +63,8 @@ const D2SkillsTxt* sub_000000014006CD90(unsigned char nItemsTxtVersion, int nSki
 int sub_00000001402C1610(unsigned char nItemsTxtVersion, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x00000001402C1610
 Record_1400F94C0* sub_00000001400F94C0(unsigned char nDataFlag, int nStatId);   // 0x00000001400F94C0
 int GetTotal(StatList* pStatList, int nLayer_StatId, Record_1400F94C0* pItemStatCostTxtRecord);   // 0x0000000140250F10
-int sub_0000000140256210(D2UnitStrc* pUnit);   // 0x0000000140256210
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
+int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x0000000140256210
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
 
 inline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -159,9 +159,9 @@ int SKILLS_SrvDo086_MaggotDown(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillI
     if (nPercentage > 0)
     {
         int nHitpoints = STATLIST_UnitGetStatValue(pUnit, 6, 0);
-        const int nMaxHp = sub_0000000140256210(pUnit);
+        const int nMaxHp = STATLIST_GetMaxLifeFromUnit(pUnit);
         nHitpoints += DATATBLS_ApplyRatio(nHitpoints, nPercentage, 100);
-        sub_0000000140254410(pUnit, 6, nHitpoints < nMaxHp ? nHitpoints : nMaxHp, 0);
+        STATLIST_SetUnitStat(pUnit, 6, nHitpoints < nMaxHp ? nHitpoints : nMaxHp, 0);
     }
 
     return 1;

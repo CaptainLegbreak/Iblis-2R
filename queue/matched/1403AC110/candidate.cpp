@@ -19,7 +19,7 @@ Record_1400F94C0* sub_00000001400F94C0(unsigned char, int);         // 0x0000000
 int GetTotal(StatList*, int, StatRecord*);                          // 0x0000000140250F10
 Record_140078690* sub_0000000140078690(unsigned char, int);         // 0x0000000140078690
 void sub_00000001402544F0(Unit* pUnit, int nStat, int nValue);   // 0x00000001402544F0
-void sub_0000000140254410(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
 
 inline int GetStat_1403AC110(Unit* pUnit, int nStat)
 {
@@ -64,5 +64,5 @@ void sub_00000001403AC110(Unit* pUnit, int nPoints)
     int nMaxMana = GetStat_1403AC110(pUnit, 9);
     int nMana = GetStat_1403AC110(pUnit, 8);
     if (nMana > nMaxMana)
-        sub_0000000140254410(pUnit, 8, nMaxMana, 0);
+        STATLIST_SetUnitStat(pUnit, 8, nMaxMana, 0);
 }

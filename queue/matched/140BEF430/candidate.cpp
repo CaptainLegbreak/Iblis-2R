@@ -54,7 +54,7 @@ static __forceinline unsigned char Get8_140BEF430(ImageContext_140BEF430* s)
 }
 
 // 0x0000000140BEF430
-int sub_0000000140BEF430(ImageContext_140BEF430* s)
+int stbi__get16be(ImageContext_140BEF430* s)
 {
     int z = Get8_140BEF430(s);
     return (z << 8) + Get8_140BEF430(s);

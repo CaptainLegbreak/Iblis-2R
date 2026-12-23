@@ -91,8 +91,8 @@ void sub_000000014023CB20(D2ActiveRoomStrc* pRoom, int nUnitType, int nUnitId); 
 void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403757F0
 // iblis: differs the same object under the type this unit uses
 void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x000000014027F320
-int sub_0000000140256210(D2UnitStrc* pUnit);   // 0x0000000140256210
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
+int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x0000000140256210
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
 int PLAYERPETS_MarkPetAlive(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pPet);   // 0x0000000140363DA0
 void sub_00000001404367B0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x00000001404367B0
 void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
@@ -215,7 +215,7 @@ void sub_00000001403BE620(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pP
         Remove(pGame, pOld);
     }
     UNITS_ChangeAnimMode(pPet, 1);
-    sub_0000000140254410(pPet, 6, sub_0000000140256210(pPet), 0);
+    STATLIST_SetUnitStat(pPet, 6, STATLIST_GetMaxLifeFromUnit(pPet), 0);
     PLAYERPETS_MarkPetAlive(pGame, pPlayer, pPet);
     sub_00000001404367B0(pGame, pPet, nullptr, pPlayer->nNode);
     sub_000000014029D1C0(pPet, 1, 0);

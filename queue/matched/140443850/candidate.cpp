@@ -29,7 +29,7 @@ struct D2ActiveRoomStrc
     D2UnitStrc* pUnitFirst;
 };
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc*);                        // 0x000000014027EBF0
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc*, int, int); // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc*, int, int); // 0x000000014029DA80
 struct D2GameStrc;
 int sub_00000001403B4750(D2GameStrc* p0, D2UnitStrc* p1, int* p2, int* p3);   // 0x00000001403B4750
 struct Position_140443850
@@ -54,7 +54,7 @@ int sub_0000000140443850(void* context, D2UnitStrc* unit, long long u2_, long lo
     Position_140443850 position;
     if (!sub_00000001403B4750((D2GameStrc*)context, unit, &position.x, &position.y))
         return 0;
-    auto destination = sub_000000014029DA80(room, *static_cast<const volatile int*>(&position.x), *static_cast<const volatile int*>(&position.y));
+    auto destination = COLLISION_GetRoomBySubTileCoordinates(room, *static_cast<const volatile int*>(&position.x), *static_cast<const volatile int*>(&position.y));
     if (!destination)
         return 0;
     switch (destination->data->level->id)

@@ -88,7 +88,7 @@ int sub_00000001402838E0(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x0000000
 int sub_0000000140283680(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x0000000140283680
 int sub_00000001403B61A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x00000001403B61A0
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-int sub_000000014026CF30(D2UnitStrc* pUnit);   // 0x000000014026CF30
+int PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit);   // 0x000000014026CF30
 int sub_00000001402ABF60(D2ActiveRoomStrc* pRoom, unsigned short nFromX, unsigned short nFromY, unsigned short* pToX, unsigned short* pToY, int nPattern, unsigned int nMask);   // 0x00000001402ABF60
 void COLLISION_SetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);   // 0x00000001402AC4B0
 void SUNIT_SetUninterruptable(D2UnitStrc* pUnit, int bSet);   // 0x000000014037A2E0
@@ -286,7 +286,7 @@ inline bool CanWalk(D2UnitStrc* pUnit, D2DynamicPathStrc* pPath, int nX, int nY)
 {
     unsigned short nToX = static_cast<unsigned short>(nX);
     unsigned short nToY = static_cast<unsigned short>(nY);
-    const int nPattern = sub_000000014026CF30(pUnit);
+    const int nPattern = PATH_GetUnitCollisionPattern(pUnit);
     const int nFromY = GetY(pUnit);
     const int nFromX = GetX(pUnit);
     return sub_00000001402ABF60(pPath->pRoom, nFromX, nFromY, &nToX, &nToY, nPattern, 0) != 0;
@@ -318,7 +318,7 @@ int sub_0000000140474470(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     const int nY = tTo.y;
     if (!CanWalk(pUnit, pPath, nX, nY))
         return 0;
-    COLLISION_SetMaskWithPattern(pRoom, nX, nY, sub_000000014026CF30(pUnit), 0x80);
+    COLLISION_SetMaskWithPattern(pRoom, nX, nY, PATH_GetUnitCollisionPattern(pUnit), 0x80);
     SUNIT_SetUninterruptable(pUnit, 1);
     pSkill->nParam1 = nX;
     pSkill->nParam2 = nY;

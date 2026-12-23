@@ -56,7 +56,7 @@ static __forceinline unsigned char GetByte_140BF1A40(ImageStream_140BF1A40* pStr
 
 // Returns the pending marker, or reads the next marker after a run of 0xFF fill bytes (0xFF when none follows).
 // 0x0000000140BF1A40
-unsigned char sub_0000000140BF1A40(JpegDecoder_140BF1A40* pDecoder)
+unsigned char stbi__get_marker(JpegDecoder_140BF1A40* pDecoder)
 {
     unsigned char x;
     if (pDecoder->nMarker != 0xFF)

@@ -14,7 +14,7 @@ struct D2UnitStrc
 };
 
 // 0x000000014026CF30
-int sub_000000014026CF30(D2UnitStrc* pUnit)
+int PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit)
 {
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);

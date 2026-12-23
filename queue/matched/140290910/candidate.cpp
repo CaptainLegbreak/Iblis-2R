@@ -7,10 +7,10 @@ struct Grid { char pad00[0x18]; Unit** slots; };
 struct GridInfo;
 extern GridInfo g_GridInfo; // 0x0000000141995918
 struct Info;
-Grid* sub_0000000140285100(Inventory*,unsigned long long,const Info*); // 0x0000000140285100
+Grid* INVENTORY_GetGrid(Inventory*,unsigned long long,const Info*); // 0x0000000140285100
 int IsA(void*,int); // 0x0000000140273980
 Unit* sub_0000000140286B70(Inventory* pInventory);   // 0x0000000140286B70
-inline Unit* GetCandidate(Inventory* p,bool second){ if(p->signature!=0x1020304)return nullptr; auto grid=sub_0000000140285100(p,0,(const Info*)&g_GridInfo); if(!grid)return nullptr; return grid->slots[second?5:4]; }
+inline Unit* GetCandidate(Inventory* p,bool second){ if(p->signature!=0x1020304)return nullptr; auto grid=INVENTORY_GetGrid(p,0,(const Info*)&g_GridInfo); if(!grid)return nullptr; return grid->slots[second?5:4]; }
 
 struct Unit_14027D6D0;
 void* sub_000000014027D6D0(Unit_14027D6D0* pUnit);   // 0x000000014027D6D0

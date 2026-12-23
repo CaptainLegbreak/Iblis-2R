@@ -41,7 +41,7 @@ struct D2DynamicPathStrc
     unsigned int dwFlags;                   // 0x48
 };
 
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* p, int x, int y);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* p, int x, int y);   // 0x000000014029DA80
 void sub_00000001402AA400(D2UnitStrc* pUnit);   // 0x00000001402AA400
 void sub_00000001402AA0C0(D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom);   // 0x00000001402AA0C0
 void sub_00000001402AA2B0(D2UnitStrc* unit);   // 0x00000001402AA2B0
@@ -57,7 +57,7 @@ inline bool IsInRoom(const D2ActiveRoomStrc* pRoom, int nX, int nY)
 // 0x000000014028BBE0
 void sub_000000014028BBE0(D2DynamicPathStrc* pPath, D2PathPointStrc tPoint, D2ActiveRoomStrc* pHintRoom)
 {
-    if ((pPath->dwFlags & 0x40000) && !sub_000000014029DA80(pPath->pRoom, tPoint.dwPrecisionX >> 16, tPoint.dwPrecisionY >> 16))
+    if ((pPath->dwFlags & 0x40000) && !COLLISION_GetRoomBySubTileCoordinates(pPath->pRoom, tPoint.dwPrecisionX >> 16, tPoint.dwPrecisionY >> 16))
     {
         pPath->nUnk34 = 0;
         return;
@@ -74,11 +74,11 @@ void sub_000000014028BBE0(D2DynamicPathStrc* pPath, D2PathPointStrc tPoint, D2Ac
     D2ActiveRoomStrc* pRoom = pPath->pRoom;
     if (pRoom && IsInRoom(pRoom, nTileX, nTileY))
         return;
-    D2ActiveRoomStrc* pNewRoom = sub_000000014029DA80(pRoom, nTileX, nTileY);
+    D2ActiveRoomStrc* pNewRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nTileX, nTileY);
     if (!pNewRoom)
     {
         if (pHintRoom)
-            pNewRoom = sub_000000014029DA80(pHintRoom, nTileX, nTileY);
+            pNewRoom = COLLISION_GetRoomBySubTileCoordinates(pHintRoom, nTileX, nTileY);
         if (!pNewRoom && (pPath->dwFlags & 0x40000))
         {
             pPath->nUnk34 = 0;

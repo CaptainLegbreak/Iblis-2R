@@ -9,7 +9,7 @@ struct Unit {
 StatRecord* sub_00000001400F94C0(unsigned char, int); // 0x1400F94C0
 int sub_0000000140250F10(StatList*, int, StatRecord*); // 0x140250F10
 
-int sub_0000000140256210(Unit*); // 0x140256210
+int STATLIST_GetMaxLifeFromUnit(Unit*); // 0x140256210
 
 // 0x140281450
 int sub_0000000140281450(Unit* unit)
@@ -29,6 +29,6 @@ int sub_0000000140281450(Unit* unit)
                 value = sub_0000000140250F10(stats, 6 << 16, record);
         }
     }
-    int maximum = sub_0000000140256210(unit) >> 8;
+    int maximum = STATLIST_GetMaxLifeFromUnit(unit) >> 8;
     return maximum ? ((value >> 8) * 100) / maximum : 0;
 }

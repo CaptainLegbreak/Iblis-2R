@@ -80,7 +80,7 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char tableIndex)
 
 StatRecord* sub_00000001400F94C0(unsigned char tableIndex, int nStat);   // 0x00000001400F94C0
 int BaseStat(StatList* stats, int nKey, StatRecord* pRecord);   // 0x0000000140250EA0
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
 int sub_0000000140241200(unsigned char tableIndex, unsigned int nColumn, unsigned int nValue);   // 0x0000000140241200
 void sub_00000001403ABA70(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403ABA70
 void Trigger(D2GameStrc* pGame, int nEvent, D2UnitStrc* pUnit, D2UnitStrc* pTarget, void* pDamage, DamageCallbackStorage* pCallback);   // 0x00000001403C9D70
@@ -126,8 +126,8 @@ void SUNITDMG_AddExperienceForPlayer(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
     const int nClassId = pUnit->dwClassId;
     const unsigned int& nMaxExperience = DATATBLS_GetLevelThreshold(pGame->nItemsTxtVersion, nClassId, DATATBLS_GetMaxLevel(pGame->nItemsTxtVersion, nClassId));
     nNewExperience = Min(nNewExperience, nMaxExperience);
-    sub_0000000140254410(pUnit, 29, nNewExperience - nExperience, 0);
-    sub_0000000140254410(pUnit, 13, nNewExperience, 0);
+    STATLIST_SetUnitStat(pUnit, 29, nNewExperience - nExperience, 0);
+    STATLIST_SetUnitStat(pUnit, 13, nNewExperience, 0);
     if (nOldLevel != sub_0000000140241200(pGame->nItemsTxtVersion, nClassId, nNewExperience))
     {
         sub_00000001403ABA70(pGame, pUnit);

@@ -8,7 +8,7 @@ struct Unit {
 };
 StatRecord* sub_00000001400F94C0(unsigned char, int); // 0x1400F94C0
 int GetTotal(StatList*, int, StatRecord*); // 0x140250F10
-int sub_0000000140256210(Unit*); // 0x140256210
+int STATLIST_GetMaxLifeFromUnit(Unit*); // 0x140256210
 void SetStat(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
 void sub_00000001403C3040(Unit*);   // 0x00000001403C3040
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
@@ -31,7 +31,7 @@ inline int GetStat6_1403EE4A0(Unit* unit)
 void sub_00000001403EE4A0(void* pUnused1, void* pUnused2, Unit* unit, bool* pChanged)
 {
     int nValue = GetStat6_1403EE4A0(unit);
-    int nMax = sub_0000000140256210(unit);
+    int nMax = STATLIST_GetMaxLifeFromUnit(unit);
     if (nValue < nMax)
     {
         SetStat(unit, 6, nMax, 0);

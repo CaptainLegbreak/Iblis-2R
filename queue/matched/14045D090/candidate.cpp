@@ -93,7 +93,7 @@ extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 
 Record_1400F94C0* sub_00000001400F94C0(uint8_t tableIndex, int nId);             // 0x00000001400F94C0
 int GetTotal(StatList* stats, int nKey, StatRecord* pRecord);                 // 0x0000000140250F10
-void sub_0000000140254410(Unit* p, int stat, int value, unsigned short layer); // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit* p, int stat, int value, unsigned short layer); // 0x0000000140254410
 Record_1402ADBC0* sub_00000001402ADBC0(uint8_t tableIndex, int nIndex);          // 0x00000001402ADBC0
 void sub_00000001402544F0(D2UnitStrc* unit, int stat, int amount);             // 0x00000001402544F0
 
@@ -156,7 +156,7 @@ int sub_000000014045D090(Defaults_140377340_14045D090* pGame, Unit* pOwner, Unit
         nLevel = D2_Min(nNew, nLevel);
     }
     if (nLevel)
-        sub_0000000140254410(pUnit, STAT_LEVEL, nLevel, 0);
+        STATLIST_SetUnitStat(pUnit, STAT_LEVEL, nLevel, 0);
 
     const uint8_t tableIndex = pGame->tableIndex;
     const int nMaxLevel = (int)DATATBLS_GetDataTables(tableIndex)->nLevels - 1;

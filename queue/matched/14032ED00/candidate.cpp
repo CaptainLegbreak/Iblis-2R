@@ -43,7 +43,7 @@ int sub_000000014032D690(D2UnitStrc*,int); // 0x14032D690
 // Source-known extracted unit-drop-level computation, actual second0 preserved.
 int sub_0000000140327950(D2GameStrc*,D2SeedStrc*,int,int,int,int); // 0x140327950
 // Full primary SelectRandomDropItemId role, observed type-1 and all six inputs retained.
-D2ActiveRoomStrc*sub_000000014029DA80(D2ActiveRoomStrc*,int,int); // 0x14029DA80
+D2ActiveRoomStrc*COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc*,int,int); // 0x14029DA80
 // iblis: differs same actual Room identity.
 // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
 __declspec(noalias) D2ActiveRoomStrc*FreeCoordinatesImpl(D2ActiveRoomStrc*,Point*,Point*,int,unsigned,unsigned,int,int,int); // 0x1402ACDB0
@@ -58,7 +58,7 @@ struct Tables{char gap[0x258];void*itemCodes;};struct Slot{Tables*t;void*unused;
 // iblis: differs actual16B data slots and item-code linker258.
 inline Tables*GetTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].t;}
 inline void Coords(D2UnitStrc*u,Point*out){D2_ASSERT(u);switch(u->type){case 2:case 4:case 5:{auto path=u->path;*out=path->coords;}break;default:if(u->path){out->x=u->path->x;out->y=u->path->y;}else{out->x=0;out->y=0;}break;}}
-inline D2ActiveRoomStrc*DropSpace(D2GameStrc*g,D2ActiveRoomStrc*room,Point*original,Point*result){const int size=g->expansion==0?1:3;const int x=original->x+2;const int y=original->y+3;if(sub_000000014029DA80(room,x,y)){result->x=x;result->y=y;}else *result=*original;return FreeCoordinatesImpl(room,result,original,size,0x3E01,0x801,1,50,1);}
+inline D2ActiveRoomStrc*DropSpace(D2GameStrc*g,D2ActiveRoomStrc*room,Point*original,Point*result){const int size=g->expansion==0?1:3;const int x=original->x+2;const int y=original->y+3;if(COLLISION_GetRoomBySubTileCoordinates(room,x,y)){result->x=x;result->y=y;}else *result=*original;return FreeCoordinatesImpl(room,result,original,size,0x3E01,0x801,1,50,1);}
 // Positively identified full ordinary ObjMode.cpp1192 DropItemWithIdAndQuality.
 // Modern two extra inputs preserve actual item-index and flags publications;
 // no CreateItem implementation or downstream code is modeled.

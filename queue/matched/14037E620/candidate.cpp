@@ -74,7 +74,7 @@ StatRecord* sub_00000001400F94C0(unsigned char, int);   // 0x00000001400F94C0
 int GetTotal(StatList*, int, StatRecord*);   // 0x0000000140250F10
 int sub_0000000140254590(Unit* unit, int stat, unsigned short layer);   // 0x0000000140254590
 void sub_00000001402544F0(D2UnitStrc*, int, int);   // 0x00000001402544F0
-void sub_0000000140254410(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
 
 inline Unit* AsUnit(D2UnitStrc* pUnit) { return reinterpret_cast<Unit*>(pUnit); }
 
@@ -172,7 +172,7 @@ inline void PLRTRADE_AddGold(D2UnitStrc* pUnit, int nStat, int nValue)
         return;
     const int nNewValue = sub_0000000140254590(AsUnit(pUnit), nStat, 0) + nValue;
     if (nNewValue < 0 || (pUnit->dwUnitType == 0 && nNewValue > sub_0000000140283BB0(AsUnit(pUnit))))
-        sub_0000000140254410(AsUnit(pUnit), nStat, 0, 0);
+        STATLIST_SetUnitStat(AsUnit(pUnit), nStat, 0, 0);
     else
         sub_00000001402544F0(pUnit, nStat, nValue);
 }

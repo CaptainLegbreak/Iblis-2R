@@ -135,7 +135,7 @@ struct D2MonsterDataStrc
 const D2SkillsTxt* sub_000000014006CD90(unsigned char, int);   // 0x000000014006CD90
 // iblis: differs the same object under the type this unit uses
 int sub_00000001402C1610(unsigned char, D2UnitStrc*, int, int, int);   // 0x00000001402C1610
-int sub_0000000140256210(D2UnitStrc*);   // 0x0000000140256210
+int STATLIST_GetMaxLifeFromUnit(D2UnitStrc*);   // 0x0000000140256210
 Record_1400F94C0* sub_00000001400F94C0(unsigned char nDataFlag, int nStatId);   // 0x00000001400F94C0
 int GetTotal(StatList* pStatList, int nLayer_StatId, Record_1400F94C0* pItemStatCostTxtRecord);   // 0x0000000140250F10
 void SUNITDMG_ExecuteEvents(D2GameStrc*, D2UnitStrc*, D2UnitStrc*, int, D2DamageStrc*);   // 0x0000000140398940
@@ -205,7 +205,7 @@ int sub_00000001404517E0(D2GameStrc* pGame, D2UnitStrc*, D2UnitStrc* pTarget, D2
     if (fThreshold <= 1.1920928955078125e-7f)
         return 0;
 
-    const int nMaxLife = sub_0000000140256210(pTarget) >> 8;
+    const int nMaxLife = STATLIST_GetMaxLifeFromUnit(pTarget) >> 8;
     if (nMaxLife <= 0)
         return 0;
     const int nDamage = pDamage ? pDamage->nAmount : 0;

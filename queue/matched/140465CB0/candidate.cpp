@@ -38,7 +38,7 @@ Record_1401B7560* sub_000000014006CD90(unsigned char, int);   // 0x000000014006C
 StatRecord* sub_00000001400F94C0(unsigned char, int);   // 0x00000001400F94C0
 int GetTotal(StatList*, int, StatRecord*);   // 0x0000000140250F10
 void AddStat(unsigned char, StatList*, int, int, unsigned short);   // 0x0000000140254130
-void sub_0000000140254410(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
 Registry_14028B4C0* Events();   // 0x000000014028B4C0
 void Notify(char* pTarget, const void* pEvent);   // 0x00000001400780C0
 void sub_0000000140465BF0(Unit_140254A60* unit);   // 0x0000000140465BF0
@@ -108,6 +108,6 @@ int sub_0000000140465CB0(Unit_140254A60* unit, int amount)
         return 1;
     }
     sub_0000000140465BF0(unit);
-    sub_0000000140254410(reinterpret_cast<Unit*>(unit), 6, 0x100, 0);
+    STATLIST_SetUnitStat(reinterpret_cast<Unit*>(unit), 6, 0x100, 0);
     return 0;
 }

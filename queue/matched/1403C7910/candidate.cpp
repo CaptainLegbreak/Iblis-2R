@@ -3,11 +3,11 @@
 struct Game;struct StatList;struct StatRecord;struct Record_1400F94C0;
 struct Unit{int type;char gap4[0x84];StatList*stats;char gap90[0x12d];unsigned char version;};
 struct Damage {char gap[0x134];int total;};
-int sub_0000000140254600(Unit*,int,unsigned short); // 0x140254600
-int sub_0000000140256270(Unit*); // 0x140256270
+int STATLIST_UnitGetItemStatOrSkillStatValue(Unit*,int,unsigned short); // 0x140254600
+int STATLIST_GetMaxManaFromUnit(Unit*); // 0x140256270
 Record_1400F94C0* sub_00000001400F94C0(unsigned char,int); // 0x1400F94C0
 int sub_0000000140250F10(StatList*,int,StatRecord*); // 0x140250F10
-void sub_0000000140254410(Unit*,int,int,unsigned short); // 0x140254410
+void STATLIST_SetUnitStat(Unit*,int,int,unsigned short); // 0x140254410
 // iblis: differs The verified254410 definition uses unsigned short layer; older int declarations are wider opaque views of this physical slot.
 void UNITS_SetOverlay(void*,int); // 0x140281300
 // Complete real nullable StatsEx UnitGetStatValue body (current dataset adaptation); record tags share one physical object.
@@ -35,12 +35,12 @@ static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nD
 // 0x1403C7910
 int sub_00000001403C7910(Game*game,int event,Unit*attacker,Unit*target,Damage*damage,int skillId,int level){
  if(!attacker||attacker->type!=0)return 0;if(!damage)return 0;if(damage->total<=0)return 0;
- int value=sub_0000000140254600(attacker,static_cast<unsigned>(skillId)>>16,static_cast<unsigned short>(skillId));if(value<=0)return 0;
- int maximum=sub_0000000140256270(attacker);int mana=Stat(attacker,8,0);if(mana>=maximum)return 0;
+ int value=STATLIST_UnitGetItemStatOrSkillStatValue(attacker,static_cast<unsigned>(skillId)>>16,static_cast<unsigned short>(skillId));if(value<=0)return 0;
+ int maximum=STATLIST_GetMaxManaFromUnit(attacker);int mana=Stat(attacker,8,0);if(mana>=maximum)return 0;
  int updated=DATATBLS_ApplyRatio(damage->total,value,100)+mana;updated=updated>0?updated:0;
  // Non-original explicit assignment of the same final mana bound.
  if(updated<maximum)maximum=updated;
- sub_0000000140254410(attacker,8,maximum,0);
+ STATLIST_SetUnitStat(attacker,8,maximum,0);
  // Retail canonical overlay entry has two physical formals; old unused flags argument absent in current verified declarations.
  UNITS_SetOverlay(attacker,152);return 1;
 }

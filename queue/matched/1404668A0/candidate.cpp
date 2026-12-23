@@ -80,7 +80,7 @@ int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, i
 D2UnitStrc* sub_00000001403B4DD0(D2GameStrc* pGame, D2SummonArgStrc* pArg);   // 0x00000001403B4DD0
 // iblis: differs the same call, with the game, unit and argument types this unit uses
 void sub_00000001404367B0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x00000001404367B0
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
 void sub_000000014045C8F0(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x000000014045C8F0
 
 __forceinline DataTables_1404668A0* GetTables(unsigned char nVersion)
@@ -165,7 +165,7 @@ int sub_00000001404668A0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
         sub_00000001404367B0(pGame, pPet, nullptr, GetNode(pUnit));
         EnableState(pPet, 150);
         const int nCalc = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc[1], nSkill, nLevel);
-        sub_0000000140254410(pPet, 12, nCalc < 1 ? 1 : nCalc, 0);
+        STATLIST_SetUnitStat(pPet, 12, nCalc < 1 ? 1 : nCalc, 0);
         sub_000000014045C8F0(pGame, pUnit, pPet, nSkill, nLevel, pUnit->dwOwnerGUID, 0);
         return 1;
     }

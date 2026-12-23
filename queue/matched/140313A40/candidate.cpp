@@ -9,7 +9,7 @@ struct Unit {
 StatRecord* sub_00000001400F94C0(unsigned char, int); // 0x1400F94C0
 int GetTotal(StatList*,int,StatRecord*); // 0x0000000140250F10
 int BaseStat(StatList*,int,StatRecord*); // 0x0000000140250EA0
-void sub_0000000140254410(Unit*, int, int, unsigned short); // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit*, int, int, unsigned short); // 0x0000000140254410
 
 // The unit's stat with its bonuses (0 without a stat list or record).
 static __forceinline int GetStat(Unit* pUnit, int nStat)
@@ -79,10 +79,10 @@ int sub_0000000140313A40(Context_140313A40* pContext, Unit* pUnit, const Packet_
         }
         else
             nValue = 0;
-        sub_0000000140254410(pUnit, nStat, nValue, 0);
+        STATLIST_SetUnitStat(pUnit, nStat, nValue, 0);
     }
     int nSize = nRead * 4 + 5;
-    sub_0000000140254410(pUnit, 10, GetStat(pUnit, 11), 0);
+    STATLIST_SetUnitStat(pUnit, 10, GetStat(pUnit, 11), 0);
     *pSize = nSize;
     if (pContext->nLevelRange != 0xFF && pContext->nLevel != 0xFF)
     {

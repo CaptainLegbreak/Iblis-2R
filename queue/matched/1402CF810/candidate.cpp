@@ -11,7 +11,7 @@ int sub_00000001402CD180(Unit *, int, int);   // 0x00000001402CD180
 StatList* sub_00000001402CD720(Unit *, Unit *, int, int);   // 0x00000001402CD720
 Record_1400F94C0* sub_00000001400F94C0(unsigned char, int);   // 0x00000001400F94C0
 int BaseStat(StatList *, int, StatRecord *);   // 0x0000000140250EA0
-void sub_0000000140254130(unsigned char, StatList *, int, int, unsigned short);   // 0x0000000140254130
+void STATLIST_AddStat(unsigned char, StatList *, int, int, unsigned short);   // 0x0000000140254130
 
 struct Record_1402CF810
 {
@@ -70,6 +70,6 @@ long long sub_00000001402CF810(uint8_t nVersion, long long nArg2, void* pArg3, v
             nValue = BaseStat(pStatList, 0x6b0000 + (unsigned short)nId, (StatRecord *)pRecord);
         nValue = -nValue;
     }
-    sub_0000000140254130(nVersion, pStatList, 0x6b, nValue, (unsigned short)nId);
+    STATLIST_AddStat(nVersion, pStatList, 0x6b, nValue, (unsigned short)nId);
     return 1;
 }

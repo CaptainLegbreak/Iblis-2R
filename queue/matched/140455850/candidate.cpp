@@ -79,8 +79,8 @@ void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x0000000140281300
 // iblis: differs its third parameter is unused, and the callers in this build leave r8 unset
 StatRecord* sub_00000001400F94C0(unsigned char nDataFlag, int nStatId);   // 0x00000001400F94C0
 int sub_0000000140250F10(StatList* pStatList, int nLayer_StatId, StatRecord* pItemStatCostTxtRecord);   // 0x0000000140250F10
-int sub_0000000140256210(D2UnitStrc* pUnit);   // 0x0000000140256210
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
+int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x0000000140256210
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
 D2StatListStrc* ApplyState(StateListParams* pParams);   // 0x00000001403AEF40
 // iblis: differs this caller uses the list it returns, and passes its own view of the argument
 void sub_0000000140466D20(Unit* pUnit, StatList* pList, Record* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140466D20
@@ -156,9 +156,9 @@ void sub_0000000140455850_HealAndApplyState(D2GameStrc* pGame, D2UnitStrc* pCast
 
     constexpr int nHitPointsStat = 6;
     const int nLife = STATLIST_UnitGetStatValue(pTarget, nHitPointsStat, 0);
-    const int nMaxLife = sub_0000000140256210(pTarget);
+    const int nMaxLife = STATLIST_GetMaxLifeFromUnit(pTarget);
     const int nHeal = ApplyRatio(nMaxLife, pContext->nHealPercent, 100);
-    sub_0000000140254410(pTarget, nHitPointsStat, nLife + nHeal < nMaxLife ? nLife + nHeal : nMaxLife, 0);
+    STATLIST_SetUnitStat(pTarget, nHitPointsStat, nLife + nHeal < nMaxLife ? nLife + nHeal : nMaxLife, 0);
 
     StateListParams* const pState = &pContext->tStateList;
     if (pState->nState >= 0 && pState->nState < DATATBLS_GetStatesTxtCount(pGame->nDataSet))

@@ -144,7 +144,7 @@ void sub_0000000140379F40(D2UnitStrc* pUnit, unsigned char n2, int n3);   // 0x0
 Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
 int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel);   // 0x00000001402C1610
 D2UnitStrc* sub_00000001403B4DD0(D2GameStrc* pGame, D2SummonArgStrc* pArg);   // 0x00000001403B4DD0
 // iblis: differs the same call, with the game, unit and argument types this unit uses
@@ -404,7 +404,7 @@ D2UnitStrc* sub_000000014044CA20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, i
             return nullptr;
     }
     D2ActiveRoomStrc* pUnitRoom = UNITS_GetRoom(pUnit);
-    D2ActiveRoomStrc* pRoom = sub_000000014029DA80(pUnitRoom, nX, nY);
+    D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(pUnitRoom, nX, nY);
     if (!pRoom)
         return nullptr;
     if (!(pSkillsTxt->nFlags25 & 1) && IsTown(GetLevelId(pRoom)))

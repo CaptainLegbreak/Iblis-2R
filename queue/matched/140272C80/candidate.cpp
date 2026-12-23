@@ -20,7 +20,7 @@ struct D2ItemsTxt {
 struct Record_14025BCE0;
 Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, uint32_t nIndex);   // 0x000000014025BCE0
 unsigned char sub_0000000140272940(Unit*); // 0x140272940
-void sub_0000000140254410(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
 
 // 0x140272C80
 void sub_0000000140272C80(Unit* item, int requested)
@@ -44,5 +44,5 @@ void sub_0000000140272C80(Unit* item, int requested)
         maximum = count;
     if (item->type == 4 && item->data)
         item->data->flags |= 0x800;
-    sub_0000000140254410(item, 194, maximum, 0);
+    STATLIST_SetUnitStat(item, 194, maximum, 0);
 }

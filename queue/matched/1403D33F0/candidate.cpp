@@ -17,7 +17,7 @@ struct D2UnitStrc
     D2MonsterDataStrc* pMonsterData;        // +0x10
 };
 
-int sub_0000000140255080(int* pKind);   // 0x0000000140255080
+int STATLIST_GetUnitAlignment(int* pKind);   // 0x0000000140255080
 // iblis: differs this unit declares it on its own view of the same types
 
 struct Tally_1403D33F0
@@ -51,7 +51,7 @@ void sub_00000001403D33F0(Game_1403D33F0* pGame, D2UnitStrc* pUnit)
         {
             // non-original: volatile read, keeps the load before the allocator call where the original has it
             pMonsterData = *(D2MonsterDataStrc* volatile*)&pUnit->pMonsterData;
-            if (!(pMonsterData && (pMonsterData->wFlags & 8)) && sub_0000000140255080(&pUnit->dwUnitType) != 2)
+            if (!(pMonsterData && (pMonsterData->wFlags & 8)) && STATLIST_GetUnitAlignment(&pUnit->dwUnitType) != 2)
                 pTally->nCount++;
         }
     }

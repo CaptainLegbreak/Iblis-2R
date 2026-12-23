@@ -2,7 +2,7 @@
 // Modern x64 pointer traversal retains separate row-product and column pointer offsets (no narrowed int sum); Reset physical mask is32 bits, narrowed only by real cell operation.
 // Complete primary recursive bounding-box collision operation, Collisn657/680 with full cell-range loop499/523 inlined. Positively anchored by exact Set/ResetSize callers.
 struct Grid{int x,y,width,height;char gap[0x10];unsigned short*cells;};struct Room{char gap[0x38];Grid*grid;};struct Box{int left,bottom,right,top;};
-Room*sub_000000014029DA80(Room*,int,int); // 0x000000014029DA80
+Room*COLLISION_GetRoomBySubTileCoordinates(Room*,int,int); // 0x000000014029DA80
 // iblis: differs compatible physical Room prefix, same field38 collision-grid as all exact collision callers.
 int sub_00000001402AB1B0(Room*,Box*,Box*); // 0x00000001402AB1B0
 inline Grid*GetGrid(Room*room){D2_ASSERT(room);return room->grid;}
@@ -30,7 +30,7 @@ __forceinline void Apply(Grid*pCollisionGrid,Box*pBoundingBox,unsigned short nMa
 void sub_00000001402AB420(Room*,Box*,int); // 0x00000001402AB420
 // 0x00000001402AB420
 void sub_00000001402AB420(Room*pRoom,Box*pBoundingBox,int nMask){
-    pRoom = sub_000000014029DA80(pRoom, pBoundingBox->left, pBoundingBox->bottom);
+    pRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, pBoundingBox->left, pBoundingBox->bottom);
     if (pRoom)
     {
         if (Grid* pCollisionGrid = GetGrid(pRoom))

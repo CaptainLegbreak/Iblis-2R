@@ -63,10 +63,10 @@ struct D2SkillStrc
 const D2SkillsTxt* sub_000000014006CD90(unsigned char nItemsTxtVersion, int nSkill);   // 0x000000014006CD90
 // iblis: differs the same object under the type this unit uses
 int sub_00000001402C1610(unsigned char nItemsTxtVersion, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x00000001402C1610
-int sub_0000000140256210(D2UnitStrc* pUnit);   // 0x0000000140256210
+int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x0000000140256210
 Record_1400F94C0* sub_00000001400F94C0(unsigned char nDataFlag, int nStatId);   // 0x00000001400F94C0
 int GetTotal(StatList* pStatList, int nLayer_StatId, Record_1400F94C0* pItemStatCostTxtRecord);   // 0x0000000140250F10
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
 
 inline int ApplyDamageRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -151,9 +151,9 @@ int sub_0000000140478CE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         return 0;
 
     const int nPercent = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxtRecord->dwCalc190, nSkillId, nSkillLevel);
-    const int nMaxLife = sub_0000000140256210(pUnit);
+    const int nMaxLife = STATLIST_GetMaxLifeFromUnit(pUnit);
     const int nLife = STATLIST_UnitGetStatValue(pUnit, 6, 0);
     const int nHeal = D2_MIN(D2_MAX(ApplyDamageRatio(nMaxLife, nPercent, 100), 1), nMaxLife);
-    sub_0000000140254410(pUnit, 6, D2_MIN(D2_MAX(nLife, nHeal), nMaxLife), 0);
+    STATLIST_SetUnitStat(pUnit, 6, D2_MIN(D2_MAX(nLife, nHeal), nMaxLife), 0);
     return 1;
 }

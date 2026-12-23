@@ -6,7 +6,7 @@ struct Count{D2UnitStrc* best;char pad[0x18];int range;char pad2[0x14];int healt
 struct Unit;
 int sub_0000000140281450(Unit* unit); // 0x140281450
 int sub_0000000140256520(D2UnitStrc*,D2UnitStrc*); // 0x140256520
-int sub_0000000140255080(D2UnitStrc*); // 0x140255080
+int STATLIST_GetUnitAlignment(D2UnitStrc*); // 0x140255080
 // iblis: differs Actual shared unit prefix; canonical Unit struct name from helper source.
 int sub_0000000140413030(D2UnitStrc*,int,int); // 0x140413030
 // Keeps the living, allied monster in range with the lowest health at or under 75 percent.
@@ -15,7 +15,7 @@ int sub_00000001404AA440(void*, D2UnitStrc* self, D2UnitStrc* unit, Count* resul
 {
     if (!unit || unit->type != 1 || unit->mode == 0 || unit->mode == 12)
         return 0;
-    if (!sub_0000000140256520(self, unit) || sub_0000000140255080(unit))
+    if (!sub_0000000140256520(self, unit) || STATLIST_GetUnitAlignment(unit))
         return 0;
     int y = GetY(unit);
     int x = GetX(unit);

@@ -10,7 +10,7 @@ inline void ShiftStats(Stat* first,Stat* last,Stat* destination){memcpy(destinat
 inline void Remove(StatArray* a,Stat* p){auto index=p-a->data;auto at=a->data+index;ShiftStats(at+1,a->data+a->size,at);--a->size;}
 // D2MOO STATLIST_AddStat, with retail table-version argument and array's 64-bit count.
 // 0x0000000140254130
-void sub_0000000140254130(unsigned char version,StatList* p,int stat,int value,unsigned short layer){
+void STATLIST_AddStat(unsigned char version,StatList* p,int stat,int value,unsigned short layer){
  if(!p||!value)return;
  unsigned packed=(stat<<16)+layer;
  auto found=sub_0000000140250C10(&p->stats,packed);

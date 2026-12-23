@@ -28,7 +28,7 @@ struct Record_14025BCE0
 bool sub_0000000140280BD0(Unit* pUnit);   // 0x0000000140280BD0
 struct Unit_14027D6D0;
 void* sub_000000014027D6D0(Unit_14027D6D0* pUnit);   // 0x000000014027D6D0
-Grid* sub_0000000140285100(Inventory* inventory, size_t index, const Info* info);   // 0x0000000140285100
+Grid* INVENTORY_GetGrid(Inventory* inventory, size_t index, const Info* info);   // 0x0000000140285100
 Unit* sub_0000000140286B70(Inventory* pInventory);   // 0x0000000140286B70
 Unit* INVENTORY_GetCompositItem(Inventory* pInventory, unsigned char nBodyLoc);   // 0x0000000140286D50
 unsigned short sub_0000000140273EC0(unsigned char nVersion, unsigned int nIndex);   // 0x0000000140273EC0
@@ -53,7 +53,7 @@ inline Unit* INVENTORY_GetMainWeapon(Inventory* pInventory)
         return nullptr;
     if (pInventory->signature != 0x1020304)
         return nullptr;
-    Grid* pGrid = sub_0000000140285100(pInventory, 0, reinterpret_cast<const Info*>(&g_GridInfo));
+    Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, reinterpret_cast<const Info*>(&g_GridInfo));
     if (!pGrid)
         return nullptr;
     Unit* pWeapon = sub_0000000140286B70(pInventory);

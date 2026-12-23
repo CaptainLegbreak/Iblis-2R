@@ -49,7 +49,7 @@ struct D2DataTablesSlotStrc
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 int sub_0000000140254590(D2UnitStrc* pUnit, int nStat, unsigned short nLayer);   // 0x0000000140254590
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
 int sub_0000000140273CC0(D2UnitStrc* pItem);   // 0x0000000140273CC0
 void sub_000000014035D530(D2ClientStrc* pClient, D2UnitStrc* pItem, unsigned int nOwnerId, int nStat, int nValue, unsigned short nLayer);   // 0x000000014035D530
 void sub_000000014031E2C0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem);   // 0x000000014031E2C0
@@ -144,7 +144,7 @@ bool sub_000000014031D6B0(D2GameStrc* pGame, D2UnitStrc* pItem, int nStat, int n
     const int nValue = sub_0000000140254590(pItem, nStat, 0) + 1;
     if (nValue <= nMax)
     {
-        sub_0000000140254410(pItem, nStat, nValue, 0);
+        STATLIST_SetUnitStat(pItem, nStat, nValue, 0);
         const int nOwnerId = sub_0000000140273CC0(pItem);
         if (nOwnerId != -1)
         {

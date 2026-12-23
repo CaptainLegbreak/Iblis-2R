@@ -3,7 +3,7 @@ struct SkillRow{short id;};struct Skill{SkillRow*row;Skill*next;char a10[4];unsi
 struct D2DynamicPathStrc{char a[0x64];int moveMask;};struct D2UnitStrc{int type;char a4[0x34];D2DynamicPathStrc*path;char a40[0xC0];Skills*skills;};
 struct D2ActiveRoomStrc;
 D2ActiveRoomStrc*UNITS_GetRoom(D2UnitStrc*); // 0x14027EBF0
-int sub_000000014026CF30(D2UnitStrc*); // 0x14026CF30
+int PATH_GetUnitCollisionPattern(D2UnitStrc*); // 0x14026CF30
 void sub_000000014026CC80(D2DynamicPathStrc*,int); // 0x14026CC80
 struct Room;
 void COLLISION_ResetMaskWithPattern(Room*,int,int,int,int); // 0x1402AC750
@@ -23,4 +23,4 @@ __forceinline D2DynamicPathStrc*GetPath(D2UnitStrc*u){D2_ASSERT(u);D2_ASSERT(u->
 // Complete primary SkillsBar870 collision-finish branch extracted in current build; exact287B parent1D2900 corroborates unit/id/third0 ABI. Third incoming role unrecovered, retained unused only because complete own target does not read it.
 // All path/collision/sound APIs remain opaque known source roles; no downstream body changes.
 // 0x1401D2A20
-int sub_00000001401D2A20(D2UnitStrc*u,int id,int incoming3){auto skill=Highest(u,id);if(skill){const int type=u->type;const bool player=type==0;const int mask=player?0x80:0x100;auto path=GetPath(u);int x=skill->x,y=skill->y;int pattern=sub_000000014026CF30(u);auto room=UNITS_GetRoom(u);COLLISION_ResetMaskWithPattern(reinterpret_cast<Room*>(room),x,y,pattern,mask);sub_000000014026CC80(path,mask);path->moveMask=player?0x1C09:0x3C01;skill->flags=0;}StopSound(((void*)sub_00000001401414C0(reinterpret_cast<Owner_1401414C0*>(u), 0x9E3)));return 1;}
+int sub_00000001401D2A20(D2UnitStrc*u,int id,int incoming3){auto skill=Highest(u,id);if(skill){const int type=u->type;const bool player=type==0;const int mask=player?0x80:0x100;auto path=GetPath(u);int x=skill->x,y=skill->y;int pattern=PATH_GetUnitCollisionPattern(u);auto room=UNITS_GetRoom(u);COLLISION_ResetMaskWithPattern(reinterpret_cast<Room*>(room),x,y,pattern,mask);sub_000000014026CC80(path,mask);path->moveMask=player?0x1C09:0x3C01;skill->flags=0;}StopSound(((void*)sub_00000001401414C0(reinterpret_cast<Owner_1401414C0*>(u), 0x9E3)));return 1;}

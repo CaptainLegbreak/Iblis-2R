@@ -18,7 +18,7 @@ Record_1400F94C0* sub_00000001400F94C0(uint8_t nVersion, int nId);   // 0x000000
 int GetTotal(StatList* pOwner, int nKey, StatRecord* pInfo);   // 0x0000000140250F10
 int sub_0000000140254590(Unit* unit, int stat, unsigned short layer);   // 0x0000000140254590
 void sub_00000001402544F0(D2UnitStrc* unit, int stat, int amount);   // 0x00000001402544F0
-void sub_0000000140254410(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
 int sub_0000000140283BB0(Unit* unit);   // 0x0000000140283BB0
 
 enum
@@ -49,9 +49,9 @@ __forceinline void AddGold(D2UnitStrc* pUnit, int nStat, int nValue)
         return;
     const int nNew = sub_0000000140254590((Unit*)pUnit, nStat, 0) + nValue;
     if (nNew < 0)
-        sub_0000000140254410((Unit*)pUnit, nStat, 0, 0);
+        STATLIST_SetUnitStat((Unit*)pUnit, nStat, 0, 0);
     else if (pUnit->dwUnitType == 0 && nNew > (nStat == STAT_GOLD ? sub_0000000140283BB0((Unit*)pUnit) : 2500000))
-        sub_0000000140254410((Unit*)pUnit, nStat, 0, 0);
+        STATLIST_SetUnitStat((Unit*)pUnit, nStat, 0, 0);
     else
         sub_00000001402544F0(pUnit, nStat, nValue);
 }

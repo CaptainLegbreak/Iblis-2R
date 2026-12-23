@@ -27,7 +27,7 @@ struct Op
     D2UnitStrc* object;                     // 0x08
 };
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* p, int x, int y);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* p, int x, int y);   // 0x000000014029DA80
 void sub_000000014036AF70(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nSize, int nMask, D2ActiveRoomStrc** ppFreeRoom);   // 0x000000014036AF70
 void* sub_00000001403767C0(int n1, int n2, int n3, int n4, void* pGame, void* p6, short n7, int n8, int n9, void* p10);   // 0x00000001403767C0
 int OBJECTS_OperateFunction52_DiabloSeal(Op* o, int operate);   // 0x0000000140434620
@@ -42,7 +42,7 @@ inline int UNITS_GetAnimMode(D2UnitStrc* pUnit)
 inline D2ActiveRoomStrc* GetRoomAt(D2UnitStrc* pUnit, int nX, int nY)
 {
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-    return sub_000000014029DA80(pRoom, nX, nY);
+    return COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
 }
 inline bool Spawn(Op* pOp, D2CoordStrc* pCoord)
 {

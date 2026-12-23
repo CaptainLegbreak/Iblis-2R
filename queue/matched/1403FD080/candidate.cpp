@@ -157,7 +157,7 @@ static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 struct Record_1400F94C0;struct StatRecord;
 Record_1400F94C0* sub_00000001400F94C0(unsigned char,int); // 0x00000001400F94C0
 int GetTotal(StatList*,int,StatRecord*); // 0x0000000140250F10
-int sub_0000000140256210(D2UnitStrc*); // 0x0000000140256210
+int STATLIST_GetMaxLifeFromUnit(D2UnitStrc*); // 0x0000000140256210
 // iblis: differs samerealMaxLife helperUnitprefix physicalpointer, stats88/version1BD preserved exactly asfullmatcheddefinition.
 void SetStat(D2UnitStrc*,int,int,unsigned short); // 0x0000000140254410
 // iblis: differs actualsubmitteddefinition proves fourthunsignedshortlayer, weakintdeclsoverridden.
@@ -165,4 +165,4 @@ int DamageValue(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,D2DamageStrc*); // 0x0000000
 // Fullprimary knownordinaryGetDamageValue4argrole, opaque completecallerflow nohelperbodyguess.
 inline int Stat(D2UnitStrc*u,int id,unsigned short layer){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=sub_00000001400F94C0(u->version,id);if(!record)return 0;return GetTotal(list,(id<<16)+layer,reinterpret_cast<StatRecord*>(record));}
 // 0x00000001403FD080
-int sub_00000001403FD080(D2GameStrc*g,D2UnitStrc*u,D2UnitStrc*target){auto rec=sub_00000001400DD730(g->version,ClassId(u));if(!rec)return 1;auto owner=SUNIT_GetOwner(g,u);if(!owner||!target)return 1;D2DamageStrc damage={};int amount=DamageValue(g,u,target,&damage);int heal=amount<0?0:amount;int maximum=sub_0000000140256210(owner);int hp=heal+Stat(owner,6,0);int updated=hp<maximum?hp:maximum;SetStat(owner,6,updated,0);if(rec->collideKill)return 3;return 2;}
+int sub_00000001403FD080(D2GameStrc*g,D2UnitStrc*u,D2UnitStrc*target){auto rec=sub_00000001400DD730(g->version,ClassId(u));if(!rec)return 1;auto owner=SUNIT_GetOwner(g,u);if(!owner||!target)return 1;D2DamageStrc damage={};int amount=DamageValue(g,u,target,&damage);int heal=amount<0?0:amount;int maximum=STATLIST_GetMaxLifeFromUnit(owner);int hp=heal+Stat(owner,6,0);int updated=hp<maximum?hp:maximum;SetStat(owner,6,updated,0);if(rec->collideKill)return 3;return 2;}

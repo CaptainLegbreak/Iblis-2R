@@ -9,7 +9,7 @@ struct Grid {
 struct GridInfo;
 extern GridInfo g_BeltGridInfo; // 0x141995930
 struct Info;
-Grid* sub_0000000140285100(Inventory* inventory,size_t index,const Info* info);   // 0x0000000140285100
+Grid* INVENTORY_GetGrid(Inventory* inventory,size_t index,const Info* info);   // 0x0000000140285100
 
 void* GetPlayerData(Unit*); // 0x14027D6D0
 
@@ -35,6 +35,6 @@ Unit* sub_00000001401DD180(ItemWidget* widget, int* index)
     Inventory* inventory = static_cast<Inventory*>(GetPlayerData(unit));
     if (!inventory || inventory->signature != 0x01020304)
         return nullptr;
-    Grid* grid = sub_0000000140285100(inventory, 1, (const Info*)&g_BeltGridInfo);
+    Grid* grid = INVENTORY_GetGrid(inventory, 1, (const Info*)&g_BeltGridInfo);
     return grid && slot < 16 ? grid->slots[slot] : nullptr;
 }

@@ -120,7 +120,7 @@ D2UnitStrc* Spawn(SpawnArgs_140430680* pArgs);   // 0x000000014042FF30
 static __declspec(noinline) int sub_00000001403B4750(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
 void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
 void sub_00000001403B4C30(D2GameStrc* pGame, D2SummonArgStrc* pArgs, D2UnitStrc* pUnit);   // 0x00000001403B4C30
 // iblis: differs the same object under the type this unit uses
 void sub_0000000140441530(D2GameStrc* pGame, D2UnitStrc* pUnit, AiControl_1403B4DD0* pAiControl, int nAiState);   // 0x0000000140441530
@@ -286,7 +286,7 @@ D2UnitStrc* sub_00000001403B4DD0(D2GameStrc* pGame, D2SummonArgStrc* pArg)
     else
         sub_00000001403B4750(pGame, pArg->pOwner, &nX, &nY);
     D2ActiveRoomStrc* pOwnerRoom = UNITS_GetRoom(pArg->pOwner);
-    D2ActiveRoomStrc* pRoom = sub_000000014029DA80(pOwnerRoom, nX, nY);
+    D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(pOwnerRoom, nX, nY);
     if (!pRoom)
         return nullptr;
     D2UnitStrc* pPet = SpawnMonster(pGame, pRoom, nX, nY, pArg->nMonster, pArg->nMode, -1, 66);

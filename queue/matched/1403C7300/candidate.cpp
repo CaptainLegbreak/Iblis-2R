@@ -3,7 +3,7 @@
 struct D2GameStrc{char gap[0x16c];unsigned contextCounter;};struct StatList;struct StatRecord;struct Record_1400F94C0;
 struct Seed{unsigned low,high;};
 struct D2UnitStrc{int type;char gap4[0x24];Seed seed;char gap30[0x58];StatList*stats;char gap90[0x94];unsigned flags,flagsEx,context;char gap130[0x8d];unsigned char version;};
-int sub_0000000140254600(D2UnitStrc*,int,unsigned short); // 0x140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*,int,unsigned short); // 0x140254600
 Record_1400F94C0* sub_00000001400F94C0(unsigned char,int); // 0x1400F94C0
 int sub_0000000140250F10(StatList*,int,StatRecord*); // 0x140250F10
 inline int Stat(D2UnitStrc*u,int id,unsigned short layer){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=sub_00000001400F94C0(u->version,id);if(!record)return 0;return sub_0000000140250F10(list,(id<<16)+layer,reinterpret_cast<StatRecord*>(record));}
@@ -144,7 +144,7 @@ struct HitContextScope{D2UnitStrc*unit;unsigned old;HitContextScope(D2GameStrc*g
 // 0x1403C7300
 int sub_00000001403C7300(D2GameStrc*game,int event,D2UnitStrc*attacker,D2UnitStrc*target,D2DamageStrc*input,int skillId,int level){
  int canBeAttacked=0;if(attacker&&target)canBeAttacked=(target->flags>>2)&1;if(!canBeAttacked)return 0;
- const int amount=sub_0000000140254600(attacker,static_cast<unsigned>(skillId)>>16,static_cast<unsigned short>(skillId));if(amount<=0)return 0;
+ const int amount=STATLIST_UnitGetItemStatOrSkillStatValue(attacker,static_cast<unsigned>(skillId)>>16,static_cast<unsigned short>(skillId));if(amount<=0)return 0;
  const int defenderLevel=Stat(target,12,0);const int attackerLevel=Stat(attacker,12,0);int length=25;if(attackerLevel>defenderLevel){const int difference=attackerLevel-defenderLevel;length+=10*difference;}
  D2DamageStrc damage;
  // Non-original ordering of independent initial fields before publishing the damage flags.

@@ -4,7 +4,7 @@ struct D2UnitStrc
     int dwUnitType;                                        // +0x00
     int dwClassId;                                     // +0x04
 };
-int sub_0000000140256210(D2UnitStrc* pUnit);   // 0x0000000140256210
+int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x0000000140256210
 
 struct IAllocator_415AEB00;
 struct IAllocator_415AEB00VTable
@@ -131,7 +131,7 @@ void sub_0000000140459D10(D2GameStrc* pGame, D2UnitStrc* pUnit)
         return;
     if (pUnit->dwUnitType != 0 || pUnit->dwClassId != 3)
         return;
-    const int nValue = sub_0000000140256210(pUnit);
+    const int nValue = STATLIST_GetMaxLifeFromUnit(pUnit);
     D2DamageStrc tDamage;
     tDamage.dwHitFlags |= 0x1000;
     tDamage.wResultFlags |= 4;

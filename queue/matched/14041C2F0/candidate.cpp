@@ -79,8 +79,8 @@ __forceinline void* InventoryObject(Unit_14027D6D0* pUnit)
 struct UnitSlot41C2F0{int type,classId,id;};struct Inventory{unsigned signature;};struct Grid{char p0[0x18];UnitSlot41C2F0** slots;};struct Info;
 struct GridInfo;
 extern GridInfo g_GridInfo; // 0x0000000141995918
-Grid* sub_0000000140285100(Inventory*,unsigned long long,const Info*); // 0x0000000140285100
-__forceinline UnitSlot41C2F0* Slot(Inventory* inventory,unsigned long long index){if(!inventory||inventory->signature!=0x1020304||index>12)return nullptr;auto grid=sub_0000000140285100(inventory,0,(const Info*)&g_GridInfo);if(!grid)return nullptr;return grid->slots[index];}
+Grid* INVENTORY_GetGrid(Inventory*,unsigned long long,const Info*); // 0x0000000140285100
+__forceinline UnitSlot41C2F0* Slot(Inventory* inventory,unsigned long long index){if(!inventory||inventory->signature!=0x1020304||index>12)return nullptr;auto grid=INVENTORY_GetGrid(inventory,0,(const Info*)&g_GridInfo);if(!grid)return nullptr;return grid->slots[index];}
 // non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
 // buffer the function is laid out as if it needed a stack cookie, which keeps the parameters' home slots and registers free.
 __forceinline void DroppedBuffer_14041C2F0(int n)

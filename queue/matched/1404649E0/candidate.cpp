@@ -67,7 +67,7 @@ struct SpawnArgs
 struct Record_1401B7560;
 Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nParam1, int nParam2);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nParam1, int nParam2);   // 0x000000014029DA80
 struct SpawnArgs_140430680;
 void* Spawn(SpawnArgs_140430680* pArgs);   // 0x000000014042FF30
 struct Unit;
@@ -118,7 +118,7 @@ int sub_00000001404649E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     const int nTargetGUID = pSkill->nTargetGUID;
     const int nParam1 = pSkill->nParam1;
     const int nParam2 = pSkill->nParam2;
-    D2ActiveRoomStrc* pRoom = sub_000000014029DA80(UNITS_GetRoom(pUnit), nParam1, nParam2);
+    D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetRoom(pUnit), nParam1, nParam2);
     if (!pRoom)
         return 0;
     D2UnitStrc* pMonster = MONSTER_Spawn(pGame, pRoom, nParam1, nParam2, nTargetType, nTargetGUID, -1, 0);

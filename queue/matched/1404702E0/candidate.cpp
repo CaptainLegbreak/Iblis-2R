@@ -10,7 +10,7 @@ D2UnitStrc* sub_0000000140290410(Inventory*,int); // 0x0000000140290410
 // Full modern Throw source + observed currentcaller establish equip outputs and opposite-hand-from-bodyloc role; helper now takes given slot directly, no guessed body.
 int sub_000000014026FA00(D2UnitStrc*); // 0x000000014026FA00
 // iblis: differs same ordinary item prefix and actual int IsThrowable result as fullmatcheddefinition.
-int sub_0000000140254600(D2UnitStrc*,int,unsigned short); // 0x0000000140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*,int,unsigned short); // 0x0000000140254600
 // iblis: differs same actual UnitGetItemStatOrSkillValue three-slot ushortlayer ABI as fullsubmitteddefinition.
 int sub_0000000140294340(D2UnitStrc*,D2UnitStrc*,int,int,void*); // 0x0000000140294340
 // Complete verified93847 Throw documents two added ThrowingMastery bonuses; actual currentcallflow retains allfive args incl nulloutput, ordinary opaque unchanged.

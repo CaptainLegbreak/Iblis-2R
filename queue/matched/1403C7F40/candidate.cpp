@@ -9,7 +9,7 @@ struct Unit
     char unk0x00[0x28];
     D2SeedStrc pSeed;                       // 0x28
 };
-int sub_0000000140254600(Unit* unit, int stat, unsigned short layer);   // 0x0000000140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(Unit* unit, int stat, unsigned short layer);   // 0x0000000140254600
 
 struct Event_1403C7F40
 {
@@ -36,7 +36,7 @@ int sub_00000001403C7F40(D2GameStrc* pGame, int nType, Unit* pUnit, Unit* pTarge
 {
     if (!pUnit || !pTarget)
         return 0;
-    const int nChance = sub_0000000140254600(pUnit, nStat >> 16, (unsigned short)nStat);
+    const int nChance = STATLIST_UnitGetItemStatOrSkillStatValue(pUnit, nStat >> 16, (unsigned short)nStat);
     if (nChance <= 0)
         return 0;
     if ((int)((unsigned int)ITEMS_RollRandomNumber(&pUnit->pSeed) % 100) >= nChance)

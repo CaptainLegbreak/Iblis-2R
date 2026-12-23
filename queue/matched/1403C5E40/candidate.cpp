@@ -20,7 +20,7 @@ struct D2StatChangeEventStrc
 };
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-void sub_0000000140254130(unsigned char nTableIndex, StatList* pStats, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254130
+void STATLIST_AddStat(unsigned char nTableIndex, StatList* pStats, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254130
 struct Registry_14028B4C0;
 Registry_14028B4C0* sub_000000014028B4C0();   // 0x000000014028B4C0
 void sub_00000001400780C0(char* pTarget, const D2StatChangeEventStrc* pEvent);   // 0x00000001400780C0
@@ -42,7 +42,7 @@ bool sub_00000001403C5E40(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     D2_ASSERT(pQuestFlags);
     QUESTRECORD_ClearQuestState(pQuestFlags, 9, 5);
     D2_ASSERT(pPlayer);
-    sub_0000000140254130(pPlayer->tableIndex, pPlayer->stats, 5, 1, 0);
+    STATLIST_AddStat(pPlayer->tableIndex, pPlayer->stats, 5, 1, 0);
     D2StatChangeEventStrc tEvent = { pPlayer, 5, 1 };
     sub_00000001400780C0(((char*)sub_000000014028B4C0()) + 0x5C8, &tEvent);
     sub_000000014036BAF0(pPlayer, 8);

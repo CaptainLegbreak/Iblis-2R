@@ -45,8 +45,8 @@ D2UnitStrc* sub_0000000140286B70(D2InventoryStrc* pInventory);   // 0x0000000140
 // iblis: differs the same object, seen through the types this unit names
 int sub_000000014026E6D0(D2UnitStrc* pItem);   // 0x000000014026E6D0
 int sub_00000001402945D0(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2SkillStrc* pSkill, int nType);   // 0x00000001402945D0
-int sub_0000000140254600(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140254600
-int sub_0000000140292CD0(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140292CD0
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer);   // 0x0000000140254600
+int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140292CD0
 StatRecord_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nStatId);   // 0x00000001400F94C0
 // iblis: differs the same object, seen through the types this unit names
 int sub_0000000140250F10(D2StatListStrc* pStatList, int nLayerStat, StatRecord_1400F94C0* pRecord);   // 0x0000000140250F10
@@ -117,8 +117,8 @@ void SKILLDESC_GetAttackRatingValues(D2UnitStrc* pUnit, int* pValue, int* pColor
     }
 
     int nBonus = sub_00000001402945D0(pUnit, pItem, pSkill, 0);
-    nBonus += sub_0000000140254600(pUnit, 0x77, 0);
-    nBonus += sub_0000000140292CD0(pUnit, pSkillsTxt->nSkillId, nLevel);
+    nBonus += STATLIST_UnitGetItemStatOrSkillStatValue(pUnit, 0x77, 0);
+    nBonus += SKILLS_GetToHitFactor(pUnit, pSkillsTxt->nSkillId, nLevel);
     if (pSkillsTxt->nFlags & 8)
     {
         const int nProgressive = STATLIST_UnitGetStatValue(pUnit, 0x145, 0);

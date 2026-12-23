@@ -161,7 +161,7 @@ const D2SkillsTxt* sub_000000014006CD90(unsigned char nDataSet, int nSkill);   /
 void sub_0000000140378760(Game* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
 unsigned short SUNITDMG_GetResultFlags(Game* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);   // 0x000000014039BD10
 // iblis: differs the same object under the type this unit uses
-int sub_0000000140292CD0(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140292CD0
+int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140292CD0
 int sub_00000001402C1610(unsigned char nDataSet, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
 // iblis: differs the same object under the type this unit uses
 void sub_00000001403B5C20(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5C20
@@ -239,7 +239,7 @@ int sub_0000000140472A40_HitAndSetState(Game* pGame, D2UnitStrc* pUnit, int nSki
     if (pTarget)
     {
         D2DamageStrc damage = {};
-        damage.wResultFlags = SUNITDMG_GetResultFlags(pGame, pUnit, pTarget, sub_0000000140292CD0(pUnit, nSkillId, nSkillLevel), (pSkillsTxtRecord->nFlags29 & 1) != 0, 0);
+        damage.wResultFlags = SUNITDMG_GetResultFlags(pGame, pUnit, pTarget, SKILLS_GetToHitFactor(pUnit, nSkillId, nSkillLevel), (pSkillsTxtRecord->nFlags29 & 1) != 0, 0);
         if (damage.wResultFlags & 1)
         {
             damage.wResultFlags |= pSkillsTxtRecord->wResultFlags;

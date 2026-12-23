@@ -22,7 +22,7 @@ int GetTotal(StatList*, int, StatRecord*);                          // 0x0000000
 Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
 int sub_0000000140116EB0(int nValue, int nMultiplier, int nDivisor);   // 0x0000000140116EB0
 static __forceinline int ScaleValue(int nValue, int nMultiplier, int nDivisor) { return sub_0000000140116EB0(nValue, nMultiplier, nDivisor); }
-void sub_0000000140254410(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
 
 // A stat the scaling applies to, with its multiplier and divisor for each of the two modes.
 struct Scale_140299540
@@ -70,7 +70,7 @@ void sub_0000000140299540(Unit* pUnit, int nZero, unsigned char nMode)
             nValue = ScaleValue(nValue, p->nMultiplier1, p->nDivisor1);
         else
             nValue = ScaleValue(nValue, p->nMultiplier2, p->nDivisor2);
-        sub_0000000140254410(pUnit, p->nStat, nValue, 0);
+        STATLIST_SetUnitStat(pUnit, p->nStat, nValue, 0);
     }
-    sub_0000000140254410(pUnit, 12, pRecord->nLevel + nMode * 25, 0);
+    STATLIST_SetUnitStat(pUnit, 12, pRecord->nLevel + nMode * 25, 0);
 }

@@ -7,7 +7,7 @@ struct Unit { char pad00[0x88]; StatListEx* pStatList; char pad90[0x48]; Game* p
 StatRecord* sub_00000001400F94C0(unsigned char, int); // 0x1400F94C0
 int GetTotal(StatList*, int, StatRecord*); // 0x140250F10
 int BaseStat(StatList*, int, StatRecord*); // 0x140250EA0
-int sub_0000000140256210(Unit*); // 0x140256210
+int STATLIST_GetMaxLifeFromUnit(Unit*); // 0x140256210
 
 inline int GetLife(Unit* pUnit)
 {
@@ -40,7 +40,7 @@ inline int GetListStat(Unit* pUnit, StatList* pList, int nStat)
 unsigned char sub_000000014033BD50(Unit* pUnit)
 {
     int nLife = GetLife(pUnit);
-    int nMaxLife = sub_0000000140256210(pUnit) >> 8;
+    int nMaxLife = STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
     StatList* pState = UnitState(pUnit, 100);
     if (!pState || !nMaxLife)
         return 0;

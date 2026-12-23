@@ -2,10 +2,10 @@
 struct D2GameStrc;
 struct D2UnitStrc;
 typedef int (*UnitCallback_140378CE0)(D2GameStrc*, D2UnitStrc*, void*);
-D2UnitStrc* sub_0000000140378CE0(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
+D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
 int sub_000000014036B560(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014036B560
 struct Unit;
-int sub_0000000140255080(Unit* p);   // 0x0000000140255080
+int STATLIST_GetUnitAlignment(Unit* p);   // 0x0000000140255080
 struct SlotState_1403E5120;
 void sub_00000001403E5120(D2UnitStrc* pUnit, int nSlot, SlotState_1403E5120* pState);   // 0x00000001403E5120
 struct ModeChange { int mode; D2UnitStrc* unit; D2UnitStrc* target; int x, y; unsigned char direction, event; unsigned short pad22; int velocity; unsigned char distance, pad29; unsigned short pad2A; };
@@ -53,7 +53,7 @@ void KillMonsters(Game* pGame, Ex* pEx)
         return;
     pEx->killed = 1;
     pGame->quests->nState = 12;
-    sub_0000000140378CE0((D2GameStrc*)pGame, 0, nullptr, (UnitCallback_140378CE0)sub_000000014036B560);
+    SUNIT_IterateUnitsOfType((D2GameStrc*)pGame, 0, nullptr, (UnitCallback_140378CE0)sub_000000014036B560);
     Act_140433E40* pAct = pGame->context->pAct;
     D2_ASSERT(pAct);
     for (Room_140433E40* pRoom = pAct->pRoomFirst; pRoom; pRoom = pRoom->pNext)
@@ -65,7 +65,7 @@ void KillMonsters(Game* pGame, Ex* pEx)
         {
             pNext = pUnit->pRoomNext;
             if (pUnit->nType == 1 && pUnit->nClassId != 243 && !(pUnit->nFlags & 0x10000)
-                && pUnit->nMode != 0 && pUnit->nMode != 12 && !sub_0000000140255080((Unit*)pUnit))
+                && pUnit->nMode != 0 && pUnit->nMode != 12 && !STATLIST_GetUnitAlignment((Unit*)pUnit))
             {
                 ModeChange tChange;
                 sub_00000001403E5120((D2UnitStrc*)pUnit, 0, (SlotState_1403E5120*)&tChange);

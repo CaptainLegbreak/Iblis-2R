@@ -45,7 +45,7 @@ struct D2DataTablesSlotStrc
     void* unused;
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];                      // 0x0000000141E14C40
-int sub_0000000140254600(D2UnitStrc*, int, unsigned short);        // 0x0000000140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*, int, unsigned short);        // 0x0000000140254600
 Record_1401B7560* sub_000000014006CD90(unsigned char, int);        // 0x000000014006CD90
 int sub_000000014027DA70(D2UnitStrc*);                             // 0x000000014027DA70
 int sub_000000014027DAD0(D2UnitStrc*);                             // 0x000000014027DAD0
@@ -89,7 +89,7 @@ int sub_00000001403C8C30(Game* game, int event, D2UnitStrc* attacker, D2UnitStrc
     if (!attacker)
         return 0;
     const int chance =
-        sub_0000000140254600(attacker, static_cast<unsigned>(skillId) >> 16, static_cast<unsigned short>(skillId));
+        STATLIST_UnitGetItemStatOrSkillStatValue(attacker, static_cast<unsigned>(skillId) >> 16, static_cast<unsigned short>(skillId));
     if (chance <= 0)
         return 0;
     auto data = Data(game->tableIndex);

@@ -11,7 +11,7 @@ void sub_000000014027F320(D2UnitStrc*,int); // 0x000000014027F320
 inline Quest* FindQuest(Game*g,int id){auto c=g->control;if(c)for(auto q=c->last;q;q=q->prev)if(q->id==id)return q;return nullptr;}
 inline unsigned Mode(D2UnitStrc*u){if(!u)return 0;return u->mode;}
 struct Coord{int x,y;};
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc*,int,int); // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc*,int,int); // 0x000000014029DA80
 // iblis: differs canonical matched definition establishes D2ActiveRoomStrc; older Room_1402AB0A0 declarations are equivalent physical prefixes.
 unsigned short sub_00000001402AB0A0(D2ActiveRoomStrc*,int,int,int); // 0x00000001402AB0A0
 // iblis: differs same ordinary Room_1402AB0A0 physicalprefix, D2ActiveRoomStrc canonical world-room identity.
@@ -28,7 +28,7 @@ void sub_000000014036EBE0(Init*op){
  // Matched29DA80/2AB0A0 only read world collision/room data, so they cannot modify this coordinate buffer. Gold may mutate it; reload Y then X afterward.
  // Deferred POD buffer fields are fully initialized before any possible use or escape; no padding/extra accesses.
  Coord c;int x=op->x,y=op->y;int count=ObjectsRange(op->seed,1,10);
- for(int i=0;i<count;++i){int dx=Roll(op->seed)&3;int dy=Roll(op->seed)&3;auto room=sub_000000014029DA80(op->room,x+dx,y+dy);
+ for(int i=0;i<count;++i){int dx=Roll(op->seed)&3;int dy=Roll(op->seed)&3;auto room=COLLISION_GetRoomBySubTileCoordinates(op->room,x+dx,y+dy);
  if(room==op->room){x=op->x+dx;y=op->y+dy;c.x=x;c.y=y;if(!sub_00000001402AB0A0(room,x,y,0x3F11)){sub_000000014032C6B0(op->game,op->room,&c);y=c.y;x=c.x;}}
  }
 }

@@ -120,7 +120,7 @@ __forceinline void Init(Grid_140287210* grid, const GridInfo* info)
 
 // The body submitted for 0x0000000140285100, here because the caller was compiled knowing it (LTCG).
 // 0x0000000140285100
-static __declspec(noinline) Grid_140287210* sub_0000000140285100(Inventory_140287210* inventory, size_t index, const GridInfo* info)
+static __declspec(noinline) Grid_140287210* INVENTORY_GetGrid(Inventory_140287210* inventory, size_t index, const GridInfo* info)
 {
     if (inventory->grids.size > index)
     {
@@ -218,7 +218,7 @@ Unit* sub_0000000140288600(Inventory_140287210* pInventory, int nItemType, Unit*
         tInfo = g_aDataTables[pOwner->tableIndex].pDataTables->pRecords_15A8[(unsigned int)nRecord].tGrid;
         pInfo = &tInfo;
     }
-    Grid_140287210* pGrid = sub_0000000140285100(pInventory, 2, pInfo);
+    Grid_140287210* pGrid = INVENTORY_GetGrid(pInventory, 2, pInfo);
     if (!pGrid)
         return nullptr;
     Unit* pOther = pGrid->pFirstItem;

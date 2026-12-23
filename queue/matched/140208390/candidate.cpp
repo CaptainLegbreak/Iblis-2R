@@ -11,7 +11,7 @@ struct SkillRecord_140208390
     int nValue;                         // 0x250
 };
 
-int sub_0000000140254600(D2UnitStrc*, int, unsigned short); // 0x0000000140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*, int, unsigned short); // 0x0000000140254600
 void sub_0000000140203970(char* pBuffer, int nMin, int nMax);   // 0x0000000140203970
 struct String_140035890
 {
@@ -29,7 +29,7 @@ void sub_0000000140208390(Context_140208390* pContext, D2UnitStrc* pUnit, Skill_
         return;
     int nValue = pRecord->nValue << (pRecord->nShift - 8);
     *pResult = 0;
-    nValue += sub_0000000140254600(pUnit, 0x89, 0);
+    nValue += STATLIST_UnitGetItemStatOrSkillStatValue(pUnit, 0x89, 0);
     char szText[32];
     sub_0000000140203970(szText, nValue, nValue + 1);
     unsigned long long nLength = 0;

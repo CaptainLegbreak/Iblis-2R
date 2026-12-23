@@ -73,7 +73,7 @@ inline bool UnitHasFlag_140378CE0(D2UnitStrc* pUnit, int nFlag)
 }
 
 // 0x0000000140378CE0
-D2UnitStrc* sub_0000000140378CE0(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback)
+D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback)
 {
     D2_ASSERT(pGame);
     D2_ASSERT(pfnCallback);

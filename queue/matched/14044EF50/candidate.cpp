@@ -206,7 +206,7 @@ inline Object_1402019A0* SUNIT_GetTargetUnit(Game* pGame, Object_1402019A0* pUni
     return pTarget != pUnit ? pTarget : nullptr;
 }
 
-inline int sub_0000000140292CD0(Object_1402019A0* pUnit, int nId, int nLevel)
+inline int SKILLS_GetToHitFactor(Object_1402019A0* pUnit, int nId, int nLevel)
 {
     unsigned char nVersion;
     if (!pUnit)
@@ -255,7 +255,7 @@ int SKILLS_SrvSt27_DragonTail(Game* pGame, Object_1402019A0* pUnit, int nSkillId
     }
 
     int nToHit = STATLIST_UnitGetStatValue(pUnit, 0x145, 0);
-    nToHit += sub_0000000140292CD0(pUnit, nSkillId, nSkillLevel);
+    nToHit += SKILLS_GetToHitFactor(pUnit, nSkillId, nSkillLevel);
     bool bAlwaysHit = (pSkillsTxtRecord->nFlags29 & static_cast<unsigned char>(0x1u)) != 0;
     if (pSkillsTxtRecord->n1D4 == 1)
     {

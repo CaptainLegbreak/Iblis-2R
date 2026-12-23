@@ -72,7 +72,7 @@ int PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit);   // 0x000000014026CF30
 int Teleport(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6, int nArg7);   // 0x000000014037A5F0
 // iblis: differs the result is used here: it is zero when the unit could not be placed
 void sub_00000001402ACB80(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned int nMask);   // 0x00000001402ACB80
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
 void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, int nArg5, int nArg6, int nArg7);   // 0x0000000140336780
 
 inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
@@ -133,7 +133,7 @@ inline D2DynamicPathStrc* UNITS_GetDynamicPath(D2UnitStrc* pUnit)
 
 inline void COLLISION_SetTileMask(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned short nMask)
 {
-    D2ActiveRoomStrc* pTileRoom = sub_000000014029DA80(pRoom, nX, nY);
+    D2ActiveRoomStrc* pTileRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (pTileRoom)
     {
         D2RoomCollisionGridStrc* pGrid = pTileRoom->pCollisionGrid;

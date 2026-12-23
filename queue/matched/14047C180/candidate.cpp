@@ -18,7 +18,7 @@ D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc*); // 0x14027EBF0
 struct StatRecord;struct Record_1400F94C0;struct Record_1400DD730;
 Record_1400F94C0* sub_00000001400F94C0(unsigned char,int); // 0x1400F94C0
 int sub_0000000140250F10(StatList*,int,StatRecord*); // 0x140250F10
-int sub_0000000140254600(D2UnitStrc*,int,unsigned short); // 0x140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*,int,unsigned short); // 0x140254600
 void* Weapon(void*); // 0x1402826C0
 // Actual modern selected-weapon accessor ABI, independently used in submitted283B00 and matched1B8F00/1B8F50; no old unused secondformal fabricated.
 unsigned short sub_0000000140273EC0(unsigned char,unsigned); // 0x140273EC0
@@ -29,7 +29,7 @@ extern D2DataTablesSlotStrc g_aDataTables[]; // 0x141E14C40
 inline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].pDataTables->count;}
 inline int Total(D2UnitStrc*u,int stat){auto stats=u->stats;if(!stats)return 0;auto r=sub_00000001400F94C0(u->version,stat);if(!r)return 0;return sub_0000000140250F10(stats,stat<<16,reinterpret_cast<StatRecord*>(r));}
 // Actual D2Common Skills.cpp4224 CheckWeaponIsMissileBased body; retain opaque/inlined stat accessor phases observed in retail.
-inline int CheckWeapon(D2UnitStrc*u,int*level){if(!u)return 0;int value;if(u->type!=0){value=sub_0000000140254600(u,157,0);if(value>0){*level=value;return 27;}value=sub_0000000140254600(u,158,0);if(value>0){*level=value;return 41;}return 0;}auto weapon=static_cast<D2UnitStrc*>(Weapon(u));if(!weapon)return -1;int cls=sub_0000000140273EC0(weapon->version,weapon->classId);if(cls==1){value=Total(u,157);if(value>0){*level=value;return 27;}value=sub_0000000140254600(u,158,0);if(value>0){*level=value;return 41;}return 0;}if(cls==7){value=sub_0000000140254600(u,157,0);if(value>0){*level=value;return 27;}value=sub_0000000140254600(u,158,0);if(value>0){*level=value;return 41;}return 31;}return -1;}
+inline int CheckWeapon(D2UnitStrc*u,int*level){if(!u)return 0;int value;if(u->type!=0){value=STATLIST_UnitGetItemStatOrSkillStatValue(u,157,0);if(value>0){*level=value;return 27;}value=STATLIST_UnitGetItemStatOrSkillStatValue(u,158,0);if(value>0){*level=value;return 41;}return 0;}auto weapon=static_cast<D2UnitStrc*>(Weapon(u));if(!weapon)return -1;int cls=sub_0000000140273EC0(weapon->version,weapon->classId);if(cls==1){value=Total(u,157);if(value>0){*level=value;return 27;}value=STATLIST_UnitGetItemStatOrSkillStatValue(u,158,0);if(value>0){*level=value;return 41;}return 0;}if(cls==7){value=STATLIST_UnitGetItemStatOrSkillStatValue(u,157,0);if(value>0){*level=value;return 27;}value=STATLIST_UnitGetItemStatOrSkillStatValue(u,158,0);if(value>0){*level=value;return 41;}return 31;}return -1;}
 struct D2MissileStrc{unsigned flags;D2UnitStrc*owner;D2UnitStrc*origin;D2UnitStrc*target;int missile,x,y,targetX,targetY,gfx,velocity,skill,level,loops;char p48[0x68-0x48];int castId;char p6C[4];int initializer,initArg;char p78[0x98-0x78];};
 D2UnitStrc* Create(D2GameStrc*,D2MissileStrc*); // 0x140407790
 int TargetXY(D2GameStrc*,D2UnitStrc*,int*,int*); // 0x1403B4750

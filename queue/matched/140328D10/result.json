@@ -50,5 +50,17 @@
  "attempts": 6,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-23 05:03:21"
+ "verified": "2026-12-23 05:03:21",
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-23T10:01:22Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

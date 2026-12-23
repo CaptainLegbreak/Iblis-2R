@@ -8,7 +8,7 @@ struct Damage{unsigned hitFlags;unsigned short resultFlags;};
 struct Record_1401B7560{char gap[0x27];unsigned char itemTargetFlags;char tail[0x2ec-0x28];};
 struct D2DataTablesStrc{char gap[0x14f0];int skillShift,skillMask;};struct D2DataTablesSlotStrc{D2DataTablesStrc*data;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x141E14C40
-int sub_0000000140254600(D2UnitStrc*,int,unsigned short); // 0x140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*,int,unsigned short); // 0x140254600
 Record_1401B7560* sub_000000014006CD90(unsigned char,int); // 0x14006CD90
 // iblis: differs Complete supported6CD90 source returns this 0x2EC skill-record pointer; older void-pointer declarations are opaque physical return views.
 int sub_000000014027DA70(D2UnitStrc*); // 0x14027DA70
@@ -26,7 +26,7 @@ inline void CastCurrentPosition(D2UnitStrc*actor,int id,int level,int effect){ac
 // 0x1403C88C0
 int sub_00000001403C88C0(Game*game,int event,D2UnitStrc*attacker,D2UnitStrc*target,Damage*damage,int skillId,int skillLevel){
  if(!attacker)return 0;
- const int chance=sub_0000000140254600(attacker,static_cast<unsigned>(skillId)>>16,static_cast<unsigned short>(skillId));if(chance<=0)return 0;
+ const int chance=STATLIST_UnitGetItemStatOrSkillStatValue(attacker,static_cast<unsigned>(skillId)>>16,static_cast<unsigned short>(skillId));if(chance<=0)return 0;
  // Non-original local ordering: validate encoding data before decoding the packed layer.
  auto data=Data(game->version);const int layer=static_cast<unsigned short>(skillId);const int triggeredId=layer>>data->skillShift;const int triggeredLevel=layer&data->skillMask;
  if(damage&&!(damage->hitFlags&0x20))return 0;

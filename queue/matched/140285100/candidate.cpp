@@ -20,7 +20,7 @@ __forceinline void Init(Grid* grid,const Info* info){
 // D2MOO MIT D2Inventory.cpp INVENTORY_GetGrid; retail32-byte grid and24-byte container adaptation.
 // Existing93847 caller-vote pair identifies a different body; this is GetGrid itself, not body-slot lookup.
 // 0x0000000140285100
-Grid* sub_0000000140285100(Inventory* inventory,size_t index,const Info* info){
+Grid* INVENTORY_GetGrid(Inventory* inventory,size_t index,const Info* info){
  if(inventory->grids.size>index){
   auto* grid=inventory->grids.data+index;
   if (!(info))

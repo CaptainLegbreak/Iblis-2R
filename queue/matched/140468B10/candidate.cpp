@@ -142,7 +142,7 @@ const D2SkillsTxt* sub_000000014006CD90(unsigned char version, int nSkillId);   
 // iblis: differs the same object under the type this unit uses
 void sub_0000000140378760(GamePrefix* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
 // iblis: differs the same object under the type this unit uses
-int sub_0000000140292CD0(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140292CD0
+int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140292CD0
 unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);   // 0x000000014039BD10
 void sub_00000001403955A0(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, int nArg5, unsigned char nSrcDam);   // 0x00000001403955A0
 // iblis: differs the same object under the type this unit uses
@@ -219,7 +219,7 @@ int SKILLS_SrvDo122_Hunger(GamePrefix* pGame, D2UnitStrc* pUnit, int nSkillId, i
     D2DamageStrc damage{};
     if (!(pSkillsTxtRecord->wResultFlags & 1))
     {
-        damage.wResultFlags = SUNITDMG_GetResultFlags(pGame, pUnit, pTarget, sub_0000000140292CD0(pUnit, nSkillId, nSkillLevel), (pSkillsTxtRecord->nFlags29 & 1) != 0, 0);
+        damage.wResultFlags = SUNITDMG_GetResultFlags(pGame, pUnit, pTarget, SKILLS_GetToHitFactor(pUnit, nSkillId, nSkillLevel), (pSkillsTxtRecord->nFlags29 & 1) != 0, 0);
         if (damage.wResultFlags & 1)
         {
             damage.wResultFlags |= pSkillsTxtRecord->wResultFlags;

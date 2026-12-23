@@ -55,7 +55,7 @@ StatRecord_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nStatId);
 // iblis: differs the same object, seen through the types this unit names
 int sub_0000000140250F10(D2StatListStrc* pStatList, int nLayerStat, StatRecord_1400F94C0* pRecord);   // 0x0000000140250F10
 // iblis: differs the same object, seen through the types this unit names
-int sub_0000000140292CD0(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140292CD0
+int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140292CD0
 void* sub_000000014029D720(D2UnitStrc* pUnit, void* pStateMask);   // 0x000000014029D720
 // iblis: differs the same object, seen through the types this unit names
 
@@ -173,7 +173,7 @@ void PLRSKILLS_DescAttackRating(void* pUnused, D2UnitStrc* pUnit, void* pArg, D2
     }
 
     const int nToHitPercent = STATLIST_UnitGetStatValue(pUnit, 119, 0);
-    int nToHit = nToHitPercent + sub_0000000140292CD0(pUnit, pSkillsTxtRecord->nSkillId, nSkillLevel);
+    int nToHit = nToHitPercent + SKILLS_GetToHitFactor(pUnit, pSkillsTxtRecord->nSkillId, nSkillLevel);
     if (pSkillsTxtRecord->nFlags & 8)
     {
         const int nBonus = STATLIST_UnitGetStatValue(pUnit, 325, 0);

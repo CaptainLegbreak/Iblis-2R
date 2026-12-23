@@ -14,7 +14,7 @@ inline StatList* FindState(StatListEx* ex,int state){
 inline StatList* UnitState(D2UnitStrc* p,int state){if(p->pStatList&&p->pStatList->nFlags<0)return FindState(p->pStatList,state);return nullptr;}
 inline int GetUnitType(D2UnitStrc* p){if(!p)return 6;return p->nType;}
 // 0x0000000140255080
-int sub_0000000140255080(D2UnitStrc* p){
+int STATLIST_GetUnitAlignment(D2UnitStrc* p){
  if(!p||!p->pStatList)return 0;
  switch(GetUnitType(p)){case 0:case 1:break;default:return 2;}
  StatList* list=UnitState(p,105);

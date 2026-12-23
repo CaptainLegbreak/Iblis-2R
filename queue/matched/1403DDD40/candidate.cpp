@@ -30,7 +30,7 @@ struct D2UnitStrc;
 struct Unit;
 void sub_00000001403DDBC0(D2UnitStrc* pUnit, int nValue);   // 0x00000001403DDBC0
 void sub_00000001403DDC40(Unit_1403DDD40* pUnit, int nValue);   // 0x00000001403DDC40
-int sub_0000000140255080(Unit* pUnit);   // 0x0000000140255080
+int STATLIST_GetUnitAlignment(Unit* pUnit);   // 0x0000000140255080
 
 static __forceinline MonsterData_1403DDD40* GetMonsterData(Unit_1403DDD40* pUnit)
 {
@@ -50,7 +50,7 @@ void sub_00000001403DDD40(Unit_1403DDD40* pUnit, int nValue)
         sub_00000001403DDBC0(reinterpret_cast<D2UnitStrc*>(pUnit), tState.nW);
     }
     sub_00000001403DDC40(pUnit, nValue);
-    if (pUnit && pUnit->nUnitType == 1 && sub_0000000140255080(reinterpret_cast<Unit*>(pUnit)) != 2)
+    if (pUnit && pUnit->nUnitType == 1 && STATLIST_GetUnitAlignment(reinterpret_cast<Unit*>(pUnit)) != 2)
     {
         pData = GetMonsterData(pUnit);
         if (pData && pData->pLink)

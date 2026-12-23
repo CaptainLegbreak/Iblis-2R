@@ -3,7 +3,7 @@
 struct D2GameStrc{char gap[0x16c];unsigned contextCounter;};struct StatList;
 struct Seed{unsigned low,high;};
 struct D2UnitStrc{int type;char gap4[0x24];Seed seed;char gap30[0x58];StatList*stats;char gap90[0x94];unsigned flags,flagsEx,context;char gap130[0x8d];unsigned char version;};
-int sub_0000000140254600(D2UnitStrc*,int,unsigned short); // 0x140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*,int,unsigned short); // 0x140254600
 struct DamageCallbackStorage;
 struct IAllocator_415AEB00;
 struct IAllocator_415AEB00VTable
@@ -142,7 +142,7 @@ struct HitContextScope{D2UnitStrc*unit;unsigned old;HitContextScope(D2GameStrc*g
 // 0x1403C6D30
 int SKILLITEM_EventFunc06_AttackerTakesDamage(D2GameStrc*game,int event,D2UnitStrc*attacker,D2UnitStrc*target,D2DamageStrc*input,int skillId,int level){
  int canBeAttacked=0;if(attacker&&target)canBeAttacked=(target->flags>>2)&1;if(!canBeAttacked)return 0;
- const int amount=sub_0000000140254600(attacker,static_cast<unsigned>(skillId)>>16,static_cast<unsigned short>(skillId));if(amount<=0)return 0;
+ const int amount=STATLIST_UnitGetItemStatOrSkillStatValue(attacker,static_cast<unsigned>(skillId)>>16,static_cast<unsigned short>(skillId));if(amount<=0)return 0;
  D2DamageStrc damage;
  // non-original: initialize the independent actual damage component before flag publication, as validated in exact Cold12.
  damage.nTickCount=amount<<8;damage.nEffectParam=0x8D;damage.wResultFlags|=0x4021;

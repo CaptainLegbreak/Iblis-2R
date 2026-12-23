@@ -62,7 +62,7 @@ void sub_00000001403EEA60(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwC
 D2UnitStrc* DropItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nQuality, int* pItemLevel, void* pDrop, int nPrefix, int bInitSeed);   // 0x000000014032CE10
 // iblis: differs it returns the item, which the callers test; the third argument is a quality (2 or 7), not a unit
 void Drop(Context3EB720* pOp, int nObjects);   // 0x00000001403EECE0
-D2UnitStrc* sub_0000000140378CE0(D2GameStrc* pGame, int nUnitType, void* pArg, int (*pfCallback)(D2GameStrc*, D2UnitStrc*, void*));   // 0x0000000140378CE0
+D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, int (*pfCallback)(D2GameStrc*, D2UnitStrc*, void*));   // 0x0000000140378CE0
 int sub_000000014043A230(Game* pGame, Unit* pPlayer);   // 0x000000014043A230
 
 inline unsigned int GetAnimMode(D2UnitStrc* pUnit) { return pUnit ? pUnit->mode : 0; }
@@ -133,7 +133,7 @@ int OBJECTS_OperateFunction57_KhalimChest(D2ObjOperateFnStrc* pOp, int nOperate)
 
     D2QuestDataStrc* pQuest = GetQuest(pOp->pGame, 16);
     pQuest->nToDrop = 0;
-    sub_0000000140378CE0(pOp->pGame, 0, pOp->hPlayer, reinterpret_cast<int (*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_000000014043A230));
+    SUNIT_IterateUnitsOfType(pOp->pGame, 0, pOp->hPlayer, reinterpret_cast<int (*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_000000014043A230));
 
     for (int i = 0; i < pQuest->nToDrop; ++i)
     {

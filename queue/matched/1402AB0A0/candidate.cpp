@@ -13,14 +13,14 @@ struct D2ActiveRoomStrc
     CollisionGrid_1402AB0A0* pCollisionGrid;   // 0x38
 };
 
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
 
 // Collision flags at a subtile, masked; outside any room's grid every flag in 0x27 counts as set.
 // 0x00000001402AB0A0
 unsigned short sub_00000001402AB0A0(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMask)
 {
     unsigned short nFlags = 0x27;
-    D2ActiveRoomStrc* pFound = sub_000000014029DA80(pRoom, nX, nY);
+    D2ActiveRoomStrc* pFound = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (pFound)
     {
         CollisionGrid_1402AB0A0* pGrid = pFound->pCollisionGrid;

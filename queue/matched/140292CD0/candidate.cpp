@@ -20,7 +20,7 @@ int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nV
 
 // Value for a level: through the record's calc when it has one, else base + (level - 1) * per-level; 0 below level 1.
 // 0x0000000140292CD0
-int sub_0000000140292CD0(Object_1402019A0* pUnit, int nId, int nLevel)
+int SKILLS_GetToHitFactor(Object_1402019A0* pUnit, int nId, int nLevel)
 {
     unsigned char nVersion;
     if (!pUnit)

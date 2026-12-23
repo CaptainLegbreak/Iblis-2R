@@ -31,7 +31,7 @@ struct Game
 };
 
 void sub_0000000140398E40(Game* pGame, Unit* pUnit);   // 0x0000000140398E40
-void sub_0000000140254410(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
 void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x0000000140378920
@@ -55,7 +55,7 @@ void sub_0000000140378920(Game* pGame, Unit* pUnit, int nMode)
             break;
         }
         if (bApply)
-            sub_0000000140254410(pUnit, 0xB7, pGame->nValue, 0);
+            STATLIST_SetUnitStat(pUnit, 0xB7, pGame->nValue, 0);
     }
 
     UNITS_ChangeAnimMode(pUnit, nMode);

@@ -130,7 +130,7 @@ struct Target_14035EB80;
 struct D2UnitStrc_14035AA10;
 D2PetInfo_363FA0* sub_0000000140363FA0(Unit_363FA0* unit, int guid);   // 0x0000000140363FA0
 Record_1402B5AA0* sub_00000001402B5AA0(unsigned char nType, int bAlt, int nId, int nLevel);   // 0x00000001402B5AA0
-void sub_0000000140254410(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
 void sub_000000014035AA10(Target_14035EB80* t, D2UnitStrc_14035AA10* u, unsigned short id, int first, int last);   // 0x000000014035AA10
 void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
 void MONSTERAI_UpdateMercStatsAndSkills(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pMerc, int nLevel);   // 0x000000014039EE50
@@ -196,7 +196,7 @@ void SUNITDMG_AddExperienceForHireling(D2GameStrc* pGame, D2UnitStrc* pPlayer, D
     const int nMaxLevel = DATATBLS_GetMaxLevel(pGame->nItemsTxtVersion, 0) - 1;
     if (nLevel >= nMaxLevel)
         return;
-    sub_0000000140254410(reinterpret_cast<Unit*>(pHireling), 13, nNewExp, 0);
+    STATLIST_SetUnitStat(reinterpret_cast<Unit*>(pHireling), 13, nNewExp, 0);
     sub_000000014035AA10(reinterpret_cast<Target_14035EB80*>(SUNIT_GetClient(pPlayer)), reinterpret_cast<D2UnitStrc_14035AA10*>(pHireling), 13, nCurrentExp, nNewExp);
     int nNewLevel = nLevel;
     do

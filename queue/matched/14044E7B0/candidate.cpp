@@ -45,8 +45,8 @@ struct D2DataTablesSlotStrc
 
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
-int sub_0000000140256210(D2UnitStrc* pUnit);   // 0x0000000140256210
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
+int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x0000000140256210
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
 D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x0000000140253420
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140253E30
 int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x00000001402C1610
@@ -107,10 +107,10 @@ void SKILLS_ScaleSummonedPetStats(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitSt
 
     const int nParam = SKILLDESC_GetSkillParamOne(pGame->nDataSet, nSkillId);
     const int nMultiplier = (nSkillLevel - 1) * nParam;
-    int nHp = sub_0000000140256210(pPet);
+    int nHp = STATLIST_GetMaxLifeFromUnit(pPet);
     nHp += DATATBLS_ApplyRatio(nHp, nMultiplier, 100);
-    sub_0000000140254410(pPet, 7, nHp, 0);
-    sub_0000000140254410(pPet, 6, nHp, 0);
+    STATLIST_SetUnitStat(pPet, 7, nHp, 0);
+    STATLIST_SetUnitStat(pPet, 6, nHp, 0);
 
     D2StatListStrc* pStatList = AllocState(0, 0, !pPet ? 6 : pPet->dwUnitType, !pPet ? 0xFFFFFFFF : pPet->dwUnitId);
     if (!pStatList)

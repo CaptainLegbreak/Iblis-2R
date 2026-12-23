@@ -53,7 +53,7 @@ int sub_0000000140250EA0(D2StatListStrc* pStatList, int nLayerStat, StatRecord_1
 // iblis: differs the same object, seen through the types this unit names
 int sub_0000000140250F10(D2StatListStrc* pStatList, int nLayerStat, StatRecord_1400F94C0* pRecord);   // 0x0000000140250F10
 // iblis: differs the same object, seen through the types this unit names
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
 __forceinline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
@@ -211,9 +211,9 @@ void ITEMS_MakeEthereal(D2UnitStrc* pItem, D2ItemDropStrc* pItemDrop)
         if (sub_0000000140272840(pItem))
         {
             const int nMaxDurability = STATLIST_GetUnitBaseStat(pItem, 73, 0) / 2 + 1;
-            sub_0000000140254410(pItem, 73, nMaxDurability, 0);
+            STATLIST_SetUnitStat(pItem, 73, nMaxDurability, 0);
             const int nDurability = STATLIST_UnitGetStatValue(pItem, 73, 0);
-            sub_0000000140254410(pItem, 72, nDurability, 0);
+            STATLIST_SetUnitStat(pItem, 72, nDurability, 0);
         }
     }
 }

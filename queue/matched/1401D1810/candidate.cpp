@@ -6,7 +6,7 @@ struct D2DynamicPathStrc{char a[0x60];int collision;};
 struct D2UnitStrc{int type;char a4[0x34];D2DynamicPathStrc*path;char a40[0x14];int n54;};
 struct D2ActiveRoomStrc;
 D2ActiveRoomStrc*UNITS_GetRoom(D2UnitStrc*); // 0x14027EBF0
-int sub_000000014026CF30(D2UnitStrc*); // 0x14026CF30
+int PATH_GetUnitCollisionPattern(D2UnitStrc*); // 0x14026CF30
 struct Room;
 void COLLISION_ResetMaskWithPattern(Room*,int,int,int,int); // 0x1402AC750
 void sub_000000014006F110(D2UnitStrc*,int,int,int); // 0x14006F110
@@ -21,7 +21,7 @@ void sub_00000001401D1810(D2UnitStrc*u,Skill*skill){
     const int mask=u->type==1?0x100:0x80;
     if(collision!=mask){
         int x=skill->x,y=skill->y;
-        int pattern=sub_000000014026CF30(u);
+        int pattern=PATH_GetUnitCollisionPattern(u);
         Room*room=reinterpret_cast<Room*>(UNITS_GetRoom(u));
         COLLISION_ResetMaskWithPattern(room,x,y,pattern,mask);
         sub_000000014006F110(u,x,y,0);

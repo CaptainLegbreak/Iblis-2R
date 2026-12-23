@@ -36,7 +36,7 @@ struct SkillAndLevel
 typedef int (*EventCallback)(D2GameStrc* pGame, int nType, Unit* pUnit, Unit* pTarget, void* pContext, unsigned int nStat, int nArg7, int nArg8, void* pArg9);
 
 Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
-int sub_0000000140254600(Unit* unit, int stat, unsigned short layer);   // 0x0000000140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(Unit* unit, int stat, unsigned short layer);   // 0x0000000140254600
 struct Object_1402019A0;
 int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
 int sub_00000001403C7F40(D2GameStrc* pGame, int nType, Unit* pUnit, Unit* pTarget, void* pContext, unsigned int nStat);   // 0x00000001403C7F40
@@ -58,7 +58,7 @@ inline int SKILLS_RollEvent(D2GameStrc* pGame, int nType, Unit* pUnit, Unit* pTa
     Record_1401B7560* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
     if (!pSkillsTxt)
         return 0;
-    const int nChance = sub_0000000140254600(pUnit, nStat >> 16, (unsigned short)nStat);
+    const int nChance = STATLIST_UnitGetItemStatOrSkillStatValue(pUnit, nStat >> 16, (unsigned short)nStat);
     if (nChance <= 0)
         return 0;
     if ((int)((unsigned int)ITEMS_RollRandomNumber(&pUnit->pSeed) % 100) < nChance)
