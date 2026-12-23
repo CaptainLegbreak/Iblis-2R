@@ -112,3 +112,5 @@ Best seed: 1405BEB60.
 ## Chosen seed
 Seed: 140B64BB0 from family 9 (segmented span/buffer read). It has the fewest
 branches (7) among the top-family seeds and is a small container/range accessor.
+
+Round 23 Family 10 anchor 1405BEB60: 8 attempts, all DIFF (size 454/555/542/552/555/542/555/555 vs 549); target has chained unwind regions and six saved registers, per-unit build does not produce that shape. Blocker logged in work/1405BEB60/NOTES.md; members not adapted.

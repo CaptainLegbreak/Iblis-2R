@@ -1,0 +1,58 @@
+[
+ {
+  "time": "2026-12-23 12:46:43",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1095,
+  "first_problem": "sub_00000001405BEB60: ours is 454 bytes, the original is 549"
+ },
+ {
+  "time": "2026-12-23 12:58:58",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_00000001405BEB60: ours is 555 bytes, the original is 549"
+ },
+ {
+  "time": "2026-12-23 13:00:45",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1007,
+  "first_problem": "sub_00000001405BEB60: ours is 542 bytes, the original is 549"
+ },
+ {
+  "time": "2026-12-23 13:00:46",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1003,
+  "first_problem": "sub_00000001405BEB60: ours is 552 bytes, the original is 549"
+ },
+ {
+  "time": "2026-12-23 13:00:46",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_00000001405BEB60: ours is 555 bytes, the original is 549"
+ },
+ {
+  "time": "2026-12-23 13:00:47",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1007,
+  "first_problem": "sub_00000001405BEB60: ours is 542 bytes, the original is 549"
+ },
+ {
+  "time": "2026-12-23 13:00:48",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_00000001405BEB60: ours is 555 bytes, the original is 549"
+ },
+ {
+  "time": "2026-12-23 13:00:48",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_00000001405BEB60: ours is 555 bytes, the original is 549"
+ }
+]

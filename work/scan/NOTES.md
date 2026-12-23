@@ -9,3 +9,7 @@ Round 12 lever table: early-return/ternary bool flow moved 141071DC0 first diff 
 
 Round 13 lever table: verbose bool ok=true (141071DC0 A1) gives 216/217 B, 60/60 ins, first diff line19 +0x46 je 0x141071e84 vs je 0x141071e83, line36 mov r10b,1 vs mov dil,1; restoring Sum0-first order in 1410026E0 (A1-A8) gives frame 0xa0, first diff line6 +0x11 sub rsp 0x90 vs 0xa0 (440/441 B, 109/109 ins), while A9 stays frame 0x90 with line9 movups xmm6,[r8] vs movaps xmm6,[rip]; no source change kept both frame and pointer load.
 adjacent porting works on functions of 200 bytes or less, and above that the source files are too unrelated to help.
+
+# Round 23 vtable-neighbour scan
+
+work/scan/vtable_nbr.py/.json/.md: 43187 function-addressing data qwords; 1286 runs of 3+ with a matched slot; 406 middleware runs skipped; 880 kept; 546 kept runs with an open slot; 1837 unique open functions covered. Top run 0x14164C9F8 (D2Game, 171 slots, 76 open, 59 open next to matched). Job 2 140EBF670 stride retest: same DIFF at +0x17, target `mov edx, edx` vs ours `mov r9d, edx`; line-8 behavior logged in work/140EBF670/NOTES.md. Job 3 Family 10 anchor 1405BEB60: 8 attempts, all DIFF (size 454/555/542/552/555/542/555/555 vs 549), blocker logged in work/1405BEB60/NOTES.md, members not adapted.
