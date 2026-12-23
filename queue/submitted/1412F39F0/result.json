@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412F39F0",
+ "target": "fast_forward_first_n_chars",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_get_compiler_error, sljit_set_compiler_memory_error, sljit_set_label, is_powerof2, allocate_read_only_data"
+ ],
+ "functions_verified": [
+  "0x00000001412F39F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "da85527fa2635e4afc5eafafd3b53a27c57de692f45667eb689a82f9b8bbdfb9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 15:26:41",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 2,
+ "history": []
+}
