@@ -3860,3 +3860,19 @@ The family: 0x1410230E0, 0x141023510, 0x141022880, 0x141022CB0, 0x141023F10, 0x1
   stack: copy it as `struct Half { char a[8]; }` (0x1409BD700). A value loaded into a register before a compare: `if (a - b == 0)` (0x140FEF000).
 - **Mix two near misses.** When a walk moved the difference somewhere else instead of removing it, try random subsets of the edits between its result and its start
   (`contrib/permute/inter.py VA BASE HIT OUT`): 0x1400F2C80 came out in the first 24, after hours of single edits.
+
+## Temporaries, unrolling and single returns (2r-cx7a, 2026-12-22, fourth)
+
+- **All spill slots 8 bytes further down or up**: look at the type of a temporary, not at the spilled variables. Four floats in a `struct { float a[4]; }` (4 byte
+  alignment) leave the slots where a union with `__m128` (16 byte alignment) moves them by 8 (0x1410CF300). `__m128 v = { x, y, x, y }` and such a struct both
+  give the `movss` / `shufps 0E1h, 0C6h, 27h, 39h` chain; `_mm_setr_ps` gives `unpcklps`.
+- **A loop of four that the original doesn't unroll**: one empty loop in its body stops the compiler from unrolling it (0x1410CF300); tried on longer loops too.
+- **A pointer and its counter kept side by side** (`shl rbp, 5` next to `cmp ebx, 4`): the array has two dimensions, `a[4][2]`, not `a[8]` with `i * 2`.
+- **Nine comparisons in a row and one shared true and false exit**: one `return a && (m(0,0) || m(0,1) || ...)`. Written as `if (...) return true;` the saves are
+  restored in the other order (0x1403C0750).
+- **An `else` that uses the start value of a variable** (`movzx edx, bl` from `mov ebx, 22h`): one variable holds the default for both uses (0x14014D2D0).
+- **emplace_or_replace whose emplace is a function of its own** (0x140560CA0): the body in an inline function that takes the pool by reference, called from the
+  target with `Assure()` as its argument. Written in the target itself two registers were swapped.
+- **Zeros written as immediates between other constants**: float members (`0.0f`), not ints (0x140620B40, not solved).
+- **Pointer and stride pairs** (PopcornFX streams): a struct with a constructor for each pair makes the compiler load each parameter where it is first needed
+  (0x140ED7F70, not solved).
