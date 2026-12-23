@@ -8,7 +8,7 @@ struct D2BitBufferStrc
 struct D2QuestInfoStrc
 {
     char unk0x00[0x0C];
-    int bExecuting;                         // 0x0C
+    int bPickedSet;                         // 0x0C
     D2BitBufferStrc* pQuestFlags;           // 0x10
 };
 struct D2GameStrc
@@ -43,7 +43,7 @@ struct D2QuestDataStrc
     char unk0x10[0x1C - 0x10];
     uint8_t nStatusFlags;                   // 0x1C
     char unk0x1D[0x1E8 - 0x1D];
-    D2QuestGUIDStrc tPlayerGUIDs;           // 0x1E8
+    D2QuestGUIDStrc players;           // 0x1E8
 };
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
@@ -76,11 +76,12 @@ inline void QUESTRECORD_ClearQuestState(D2BitBufferStrc* pQuestFlags, int nQuest
     pQuestFlags->pBuffer[nBit >> 3] &= ~gnQuestStateMasks[nBit & 7];
 }
 
+inline int GetId(D2UnitStrc* pUnit) { return pUnit ? pUnit->id : -1; }
 inline void QUESTS_AddPlayerGUID(D2QuestGUIDStrc* pGUIDs, int nGUID)
 {
     if (pGUIDs->nGUIDCount >= 32)
         return;
-    for (unsigned int i = 0; i < pGUIDs->nGUIDCount; ++i)
+    for (int i = 0; i < pGUIDs->nGUIDCount; ++i)
     {
         if (pGUIDs->dwPlayerGUIDs[i] == nGUID)
             return;
@@ -106,15 +107,15 @@ void sub_000000014040F880(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
             pQuestData->nStatusFlags = 0;
             IteratePlayers(pQuestData, 13, 0, sub_000000014040F770, true);
             D2QuestInfoStrc* pQuestControl = pQuestData->pGame->pQuestControl;
-            D2_ASSERT(pQuestControl->bExecuting);
+            D2_ASSERT(pQuestControl->bPickedSet);
             D2_ASSERT(pQuestControl->pQuestFlags);
             QUESTRECORD_SetQuestState(pQuestControl->pQuestFlags, 13, 13);
             QUESTS_StateDebug(pQuestData, 3);
         }
-        int nGUID = -1;
+        unsigned int nGUID = -1;
         if (pQuestArg->pPlayer)
             nGUID = pQuestArg->pPlayer->id;
-        QUESTS_AddPlayerGUID(&pQuestData->tPlayerGUIDs, nGUID);
+        QUESTS_AddPlayerGUID(&pQuestData->players, nGUID);
         QUESTRECORD_SetQuestState(pQuestFlags, 13, 0);
         QUESTRECORD_ClearQuestState(pQuestFlags, 13, 1);
     }

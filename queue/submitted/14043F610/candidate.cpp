@@ -64,11 +64,8 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
     return (pQuestFlags->pBuffer[nBit >> 3] & gnQuestStateMasks[nBit & 7]) != 0;
 }
 
-inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
-{
-    const int nBit = nQuest * 16 + nState;
-    pQuestFlags->pBuffer[nBit >> 3] |= gnQuestStateMasks[nBit & 7];
-}
+__forceinline void BITMANIP_SetBitState(unsigned char* p, long long n) { p[n >> 3] |= gnQuestStateMasks[n & 7]; }
+__forceinline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState) { int nBase = 16 * nQuest; BITMANIP_SetBitState(pQuestFlags->pBuffer, (long long)nBase + nState); }
 
 inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
 {
@@ -92,32 +89,33 @@ int sub_000000014043F610(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg)
     if (QUESTRECORD_GetQuestState(pQuestFlags, 22, 0) || QUESTRECORD_GetQuestState(pQuestFlags, 22, 11))
         return 0;
     D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pGame, 20);
-    if (!pQuestData)
-        return 0;
-    switch (pQuestData->nInitNo)
+    if (pQuestData)
     {
-    case 2:
-        QUESTRECORD_SetQuestState(pQuestFlags, 22, 2);
-        break;
-    case 3:
-        QUESTRECORD_SetQuestState(pQuestFlags, 22, 3);
-        break;
-    case 4:
-        if (pQuestData->nState == 2)
-            QUESTRECORD_SetQuestState(pQuestFlags, 22, 4);
-        else if (pQuestData->nState == 3)
-            QUESTRECORD_SetQuestState(pQuestFlags, 22, 5);
-        else if (pQuestData->nState == 4)
-            QUESTRECORD_SetQuestState(pQuestFlags, 22, 6);
-        break;
-    case 5:
-        if (pQuestData->nState == 2)
-            QUESTRECORD_SetQuestState(pQuestFlags, 22, 7);
-        else if (pQuestData->nState == 3)
-            QUESTRECORD_SetQuestState(pQuestFlags, 22, 8);
-        else if (pQuestData->nState == 4)
-            QUESTRECORD_SetQuestState(pQuestFlags, 22, 9);
-        break;
+        switch (pQuestData->nInitNo)
+        {
+        case 2:
+            QUESTRECORD_SetQuestState(pQuestFlags, 22, 2);
+            break;
+        case 3:
+            QUESTRECORD_SetQuestState(pQuestFlags, 22, 3);
+            break;
+        case 4:
+            if (pQuestData->nState == 2)
+                QUESTRECORD_SetQuestState(pQuestFlags, 22, 4);
+            else if (pQuestData->nState == 3)
+                QUESTRECORD_SetQuestState(pQuestFlags, 22, 5);
+            else if (pQuestData->nState == 4)
+                QUESTRECORD_SetQuestState(pQuestFlags, 22, 6);
+            break;
+        case 5:
+            if (pQuestData->nState == 2)
+                QUESTRECORD_SetQuestState(pQuestFlags, 22, 7);
+            else if (pQuestData->nState == 3)
+                QUESTRECORD_SetQuestState(pQuestFlags, 22, 8);
+            else if (pQuestData->nState == 4)
+                QUESTRECORD_SetQuestState(pQuestFlags, 22, 9);
+            break;
+        }
     }
     return 0;
 }
