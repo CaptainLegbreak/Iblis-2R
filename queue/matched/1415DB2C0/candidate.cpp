@@ -35,7 +35,7 @@ extern SharedPtr_1415DB2C0 g_0000000141EBD640;   // 0x0000000141EBD640
 
 void* sub_000000014131BF80();   // 0x000000014131BF80
 // iblis: differs called here with no argument (rcx is never set before the call)
-void sub_000000014131FE00(void* pOwner, SharedPtr_1415DB2C0* pShared);   // 0x000000014131FE00
+void sub_000000014131FE00(void* pContext, void** ppObject);   // 0x000000014131FE00
 
 // Exit-time cleanup (stands for the compiler's atexit destructor): unregisters the shared object from its owner, then
 // drops the global's shared reference.
@@ -43,6 +43,6 @@ void sub_000000014131FE00(void* pOwner, SharedPtr_1415DB2C0* pShared);   // 0x00
 void sub_00000001415DB2C0()
 {
     void* pOwner = sub_000000014131BF80();
-    sub_000000014131FE00(pOwner, &g_0000000141EBD640);
+    sub_000000014131FE00(pOwner, (void**)&g_0000000141EBD640);
     g_0000000141EBD640.~SharedPtr_1415DB2C0();
 }

@@ -1,6 +1,9 @@
 // Written by port/gen3.py from the disassembly.
 
-void sub_00000001406657F0(void* pObject);   // 0x00000001406657F0
+struct Object_1406657F0
+{
+    void sub_00000001406657F0();   // 0x00000001406657F0
+};
 extern char g_000000014179AC90[];   // 0x000000014179AC90
 extern void* g_000000014261B3C8;   // 0x000000014261B3C8
 
@@ -8,5 +11,5 @@ extern void* g_000000014261B3C8;   // 0x000000014261B3C8
 void sub_00000001415D6230()
 {
     g_000000014261B3C8 = g_000000014179AC90;
-    sub_00000001406657F0(&g_000000014261B3C8);
+    ((Object_1406657F0*)(&g_000000014261B3C8))->sub_00000001406657F0();
 }

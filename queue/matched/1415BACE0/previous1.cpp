@@ -1,0 +1,22 @@
+struct IAllocator_415AEB00{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
+IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
+struct Object_0000000140848010;
+void sub_0000000140848010(Object_0000000140848010*); // 0x0000000140848010
+struct Map_140069240;
+void sub_0000000140069240(Map_140069240*); // 0x0000000140069240
+struct Table_14084BAD0;
+void sub_000000014084BAD0(void*); // 0x000000014084BAD0
+struct SharedPtr_140548190{void* object;void* rep;};
+void sub_0000000140548190(SharedPtr_140548190*,SharedPtr_140548190*); // 0x0000000140548190
+struct ShaderTable_14006BF60;
+extern ShaderTable_14006BF60 g_0000000141E4B218; // 0x0000000141E4B218
+extern SharedPtr_140548190* g_0000000141E4B240; // 0x0000000141E4B240
+extern unsigned long long g_0000000141E4B248; // 0x0000000141E4B248
+extern long long g_0000000141E4B250; // 0x0000000141E4B250
+extern Table_14084BAD0 g_0000000141E4B260; // 0x0000000141E4B260
+extern Map_140069240 g_0000000141E4B288; // 0x0000000141E4B288
+extern void* g_0000000141E4BE68; // 0x0000000141E4BE68
+extern "C" __declspec(dllimport) void DeleteCriticalSection(void*);
+// 0x00000001415BACE0
+void sub_00000001415BACE0(){unsigned long long remaining=47;char* cursor=reinterpret_cast<char*>(&g_0000000141E4BE68);do{cursor-=64;sub_0000000140848010(reinterpret_cast<Object_0000000140848010*>(cursor));}while(--remaining);sub_0000000140069240(&g_0000000141E4B288);sub_000000014084BAD0(&g_0000000141E4B260);sub_0000000140548190(g_0000000141E4B240,g_0000000141E4B240+g_0000000141E4B248);if(g_0000000141E4B250>=0){auto data=g_0000000141E4B240;sub_0000000140BB4BD0()->Free(data);g_0000000141E4B240=nullptr;}DeleteCriticalSection(&g_0000000141E4B218);}
+

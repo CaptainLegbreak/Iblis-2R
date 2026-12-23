@@ -1,0 +1,10 @@
+// Written by port/autogen.py from the disassembly.
+
+void sub_0000000140900760(void* pObject);   // 0x0000000140900760
+extern char g_00000001426217B0[];   // 0x00000001426217B0
+
+// 0x00000001415D8010
+void sub_00000001415D8010()
+{
+    sub_0000000140900760(g_00000001426217B0);
+}

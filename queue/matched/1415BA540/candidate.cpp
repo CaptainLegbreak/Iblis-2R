@@ -9,7 +9,8 @@ struct Array_00000001407FD010
     }
 };
 
-void sub_00000001407EE620(void* pData, int nFirst, unsigned int nCount);   // 0x00000001407EE620
+struct Slot_1407EE620;
+void sub_00000001407EE620(Slot_1407EE620* pSlots, int nFirst, int nLast);   // 0x00000001407EE620
 void sub_00000001407ECC80(Array_00000001407FD010* pArray);   // 0x00000001407ECC80
 
 extern Array_00000001407FD010 g_0000000141E2AEF0;   // 0x0000000141E2AEF0
@@ -21,7 +22,7 @@ void sub_00000001415BA540()
     if (g_0000000141E2AEF0.Data())
     {
         unsigned int nCount = g_0000000141E2AEF0.nHeader & 0x7FFFFFFF;
-        sub_00000001407EE620(g_0000000141E2AEF0.Data(), 0, nCount);
+        sub_00000001407EE620((Slot_1407EE620*)(g_0000000141E2AEF0.Data()), 0, nCount);
     }
     sub_00000001407ECC80(&g_0000000141E2AEF0);
 }

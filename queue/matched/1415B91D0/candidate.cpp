@@ -20,14 +20,14 @@ struct Array_1415B91D0
     unsigned long long nCapacity;   // top bit set: storage not owned
 };
 
-void sub_00000001406D60B0(Element_1415B91D0* pBegin, Element_1415B91D0* pEnd);   // 0x00000001406D60B0
+void sub_00000001406D60B0(void** ppFirst, void** ppLast);   // 0x00000001406D60B0
 extern Array_1415B91D0 g_0000000141A89200;   // 0x0000000141A89200
 
 // At-exit destructor of a global array.
 // 0x00000001415B91D0
 void sub_00000001415B91D0()
 {
-    sub_00000001406D60B0(g_0000000141A89200.pData, g_0000000141A89200.pData + g_0000000141A89200.nCount);
+    sub_00000001406D60B0((void**)g_0000000141A89200.pData, (void**)(g_0000000141A89200.pData + g_0000000141A89200.nCount));
     if (!(g_0000000141A89200.nCapacity & 0x8000000000000000ull))
     {
         void* pMemory = g_0000000141A89200.pData;

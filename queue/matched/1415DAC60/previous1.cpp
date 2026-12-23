@@ -1,0 +1,13 @@
+extern char g_0000000142621FD8[];   // 0x0000000142621FD8
+extern char g_0000000142621FC0[];   // 0x0000000142621FC0
+void sub_00000001405455B0(void* pObject);   // 0x00000001405455B0
+// iblis: differs this at-exit caller loads only rcx, so LTCG dropped the three trailing args the callee ignores here
+void sub_0000000140069CC0(void* pObject);   // 0x0000000140069CC0
+
+// Destroys two static objects at exit.
+// 0x00000001415DAC60
+void sub_00000001415DAC60()
+{
+    sub_00000001405455B0(g_0000000142621FD8);
+    sub_0000000140069CC0(g_0000000142621FC0);
+}
