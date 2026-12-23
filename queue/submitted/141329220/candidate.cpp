@@ -20,6 +20,8 @@ struct Stats_1413205C0
     double dTotal;                      // 0x18
 };
 
+// non-original: the barrier stands for the atomic load of the flag byte at +0x179; evidence: 0x141329220 below
+// stores that same byte with a locked exchange.
 inline unsigned char AtomicLoad(const unsigned char* p)
 {
     const unsigned char n = *p;
@@ -50,7 +52,7 @@ static __declspec(noinline) void sub_00000001413205C0(const unsigned char* pSamp
     Accumulate(&pStats->dAverage, &pStats->dMin, &pStats->dMax, &pStats->dTotal, (double)AtomicLoad(pSample), nMode);
 }
 }
-struct State_141329220{char unknown[0xAC];int time,id;char gapB4[4];char buffer[0x68];unsigned int count;char gap124[0x55];volatile char flag;};
+struct State_141329220{char unknown[0xAC];int time,id;char gapB4[4];char buffer[0x68];unsigned int count;char gap124[0x55];char flag;};
 struct Object_141329220{void* unknown;State_141329220* state;};
 // non-original: inferred byte-atomic state transition, queue update and FILETIME seconds timestamp.
 // 0x0000000141329220

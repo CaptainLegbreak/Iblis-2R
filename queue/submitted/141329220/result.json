@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141329220",
+ "target": "sub_0000000141329220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): NowSeconds_141329220, callee_1413205C0::AtomicLoad, callee_1413205C0::Accumulate"
+ ],
+ "functions_verified": [
+  "0x00000001413205C0",
+  "0x0000000141329220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4aee0f2b6fe3321793190ce87ce049d398ba05ecfeb7e10c06d07d5d2d5ac3f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:03:39",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 01:53:40",
+   "released": "2026-12-17 01:56:37",
+   "reason": "160B19diff: byteatomic/queue prefix exact; FILETIME seconds conversion correct but idstore RCX/RAX scheduling and unionhome38vs40 differ. Result snapshot inert; original state/clock source boundary needed.",
+   "compiles": 2,
+   "distance": 19,
+   "last_problem": "sub_0000000141329220: 19 byte(s) differ, first at +0x3b: ours 43 08 48 8d 4c 24 30 c7 / original 4b 08 c7 81 b0 00 00 00",
+   "best": true
+  },
+  {
+   "chat": "2r-l12x",
+   "contributor": "claude-lane12",
+   "claimed": "",
+   "released": "2026-12-22 23:52:09",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, the volatile flag is backed by the locked exchange, and the barrier sits only in the copied-in 0x1413205C0, which is allowed, but only with a label. Please resubmit with one comment on AtomicLoad: non-original, stands for the atomic load of the flag byte at +0x179, evidence: this fu",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
