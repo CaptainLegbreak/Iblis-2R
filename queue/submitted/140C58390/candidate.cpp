@@ -69,11 +69,14 @@ void sub_0000000140C587F0(Message_00000001411DB9A0* pThis, Message_00000001411DB
 inline void Swap(Message_00000001411DB9A0& tLeft, Message_00000001411DB9A0& tRight) { sub_0000000140C587F0(&tLeft, &tRight); }
 struct Less
 {
-    bool bUnused;                           // 0x00, passed along and never read
+    char cUnused;                           // 0x00, passed along and never read
+
+    Less(char c) : cUnused(c) {}
 
     bool operator()(const Message_00000001411DB9A0& tLeft, const Message_00000001411DB9A0& tRight) const { return tLeft.nUnk40 > tRight.nUnk40; }
 };
 Message_00000001411DB9A0* sub_0000000140C58670(Message_00000001411DB9A0* pFirst, Message_00000001411DB9A0* pLast, Less tLess);   // 0x0000000140C58670
+// iblis: differs its own unit leaves out or renames the comparison object, which is empty and never read
 void sub_0000000140C588E0(Message_00000001411DB9A0* pFirst, Message_00000001411DB9A0* pLast, Less tLess);   // 0x0000000140C588E0
 template<class T> inline T* Next(T*& p)
 {
