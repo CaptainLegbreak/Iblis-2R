@@ -13,7 +13,7 @@ struct D2UnitStrc
 struct Record_1401B7560
 {
     char unk0x000[0x16C];
-    int nVelocityCalc;                      // 0x16C
+    int clientCalc;                      // 0x16C
 };
 Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
 int sub_0000000140200DF0(D2UnitStrc* pUnit, int nSkill);   // 0x0000000140200DF0
@@ -76,7 +76,7 @@ int sub_00000001401C0400(D2UnitStrc* pUnit, int nSkill, int nLevel)
     if (pUnit)
         pUnit->dwFlagEx |= 0x40;
     int nVelocity = sub_00000001402E4EE0(nVersion, nMissile, nLevel);
-    nVelocity += sub_00000001402C1610(nVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pRecord->nVelocityCalc, nSkill, nLevel);
+    nVelocity += sub_00000001402C1610(nVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pRecord->clientCalc, nSkill, nLevel);
     sub_00000001401BB980(pUnit, pUnit, nMissile, nVersion, nSkill, nLevel, UNITS_GetOwnerGUID(pUnit), nVelocity);
     return 1;
 }

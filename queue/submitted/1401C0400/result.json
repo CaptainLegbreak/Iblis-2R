@@ -1,0 +1,77 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401C0400",
+ "target": "sub_00000001401C0400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetVersion, UNITS_GetOwnerGUID, DATATBLS_Get, IsZero"
+ ],
+ "functions_verified": [
+  "0x00000001401C0400"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xeb",
+   "callee": "0x00000001401BB980",
+   "name": "",
+   "argument": 4,
+   "removed": "movzx r9d, dil",
+   "bytes": "440fb6cf"
+  },
+  {
+   "at": "+0x127",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "787b17f5eaced080b1df5957114f640ef280456b467d36b1067ce8b7742d30df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:19:41",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 16:06:07",
+   "released": "2026-12-19 16:11:58",
+   "reason": "Faithful full8slotStartEffect320normalized/native310: legacyAltMissile R9=-1 setup absentnatively; oldfullbodyusesit, no unusedformalproof/checkerentry. Retainedallslots, callee-first1BB980 sourcelead.",
+   "compiles": 1,
+   "distance": 1017,
+   "last_problem": "sub_00000001401C0400: ours is 327 bytes, the original is 310",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:18:36Z",
+   "released": "2026-12-22 19:18:52Z",
+   "reason": "Equal once 0x00000001401BB980, argument 3 (r9) is accepted as dropped: the callee writes r9d before it reads it and none of its call sites sets it (docs/notes/claude.md, 2026-12-22, chat 2r-5fe7). Rebuild build/ltcg_dropped_args.json with it and this source passes.",
+   "compiles": 15,
+   "distance": 0,
+   "last_problem": "sub_00000001401C0400: ours is 325 bytes, the original is 310",
+   "best": true
+  },
+  {
+   "chat": "2r-5fe7",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:19:44Z",
+   "released": "2026-12-22 19:19:57Z",
+   "reason": "Equal once 0x00000001401BB980, argument 3 (r9) is accepted as dropped: the callee writes r9d before it reads it and none of its call sites sets it (docs/notes/claude.md, 2026-12-22, chat 2r-5fe7). Rebuild build/ltcg_dropped_args.json with it and this source passes.",
+   "compiles": 16,
+   "distance": 0,
+   "last_problem": "sub_00000001401C0400: ours is 325 bytes, the original is 310"
+  }
+ ]
+}
