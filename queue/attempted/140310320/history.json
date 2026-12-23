@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:20:22Z",
+  "released": "2026-12-23 05:51:04Z",
+  "reason": "one register copy missing (the owner after 0x1403772D0: original mov rcx, rax and the flag through eax, ours rax and ecx); all else equal; same kind as 0x1401AA8F0; see NOTES",
+  "compiles": 47,
+  "distance": 1003,
+  "last_problem": "PLAYER_ApplyDeathGoldLoss: ours is 784 bytes, the original is 787",
+  "best": true
+ }
+]
