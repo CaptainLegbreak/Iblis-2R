@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:32:34Z",
+  "released": "2026-12-23 22:41:48Z",
+  "reason": "11 bytes from equal: pItemData loaded into rax in the image, rcx in ours (ITEMS_IsInUse); tries in NOTES.md",
+  "compiles": 16,
+  "distance": 1003,
+  "last_problem": "ITEMS_ChangeQuantity: ours is 547 bytes, the original is 523",
+  "best": true
+ }
+]
