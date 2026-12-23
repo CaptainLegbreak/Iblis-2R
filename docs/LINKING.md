@@ -20,9 +20,20 @@ What a linker would meet in the 180,372 references of the 34,243:
 | the unit's own strings and constants | 12,370 |
 | a function nobody has solved | 7,627 |
 
-7,325 units would link by name when this was measured, before the pass over signatures the same day. Declarations that
-differ from the verified definition since then: 393 names (8,070 before), 3,095 prototypes (10,800 before). An executable cannot be linked while functions are missing and data has no
-definitions; a **byte-exact image with every verified function compiled from source and the rest carried over** can.
+7,325 units would have linked by name then. The same count at the end of that day, after the passes over prototypes and data:
+
+| | before | after |
+|---|---|---|
+| units whose every reference links by name (zero-start variables taken as defined under their most used name) | 7,325 | 12,973 |
+| references to variables, under the variable's own name | not measured | 72,971 of 78,572 |
+| references to verified functions, under the definition's name | 34,022 | 45,441 |
+| variables with a definition | 0 | 5,287 |
+
+The two counts of linking units differ a little in method: the first asked that all units agree on a variable's name, the second
+that the unit uses the most common one. By the first method the later count is 11,928.
+
+An executable cannot be linked while functions are missing; a **byte-exact image with every verified function compiled from
+source and the rest carried over** can.
 
 ## The image, built from source (2026-12-22)
 
@@ -58,7 +69,9 @@ are. `tools/protogen.py` cuts a function out as a candidate and replaces verifie
    function and everything that calls it.
 2. **One name and prototype per function.** Mostly done (`tools/modernize.py --only names`, `tools/signatures.py`). The
    3,095 prototypes left are chiefly definitions with stand-in parameter types and globals typed in two ways.
-3. **Data.** Give each global one definition, with its bytes read from the image at build time as Codex does.
+3. **Data.** `tools/onetype.py` gave each variable one type and name in the units that declare it, and `tools/datadefs.py` writes the
+   definitions (`Source/Data/Globals.cpp`, counts in docs/DATA.md). Left: about 2,200 variables whose start value the image does not
+   have. `tools/start_values.py` found 33 in build 93847; the others are not paired with a variable there.
 4. **Files.** Assemble units into Blizzard's files. The protobuf modules first: their .proto sources, file names and
    function order are known.
 5. **Byte-exact build:** done for what is verified (`tools/build.py`). An ordinary link follows once the data has

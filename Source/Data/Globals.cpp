@@ -364,7 +364,6 @@ struct FixedVector_1408CEB60 { char aBytes[0x2460]; };
 struct FrameCount_140153AE0 { char aBytes[0x18]; };
 struct Function_00000001415ADDB0 { char aBytes[0x38]; };
 struct Global_1405F2AE0 { char aBytes[0x4]; };
-struct Global_1407C14D0 { char aBytes[0x8]; };
 struct Global_1415BDC00 { char aBytes[0x28]; };
 struct Global_1415BDFD0 { char aBytes[0x28]; };
 struct Global_1415CB160 { char aBytes[0x28]; };
@@ -415,6 +414,7 @@ struct Packet_1400FE020 { char aBytes[0x2]; };
 struct Pair_141ECE430 { char aBytes[0x2020]; };
 struct Palette { char aBytes[0x3C210]; };
 struct Pool_15B2CC0 { char aBytes[0x98]; };
+struct Pools { char aBytes[0x8]; };
 struct Ptr_1408FEDA0 { char aBytes[0x138]; };
 struct Ref_1408D1CF0 { char aBytes[0xA20]; };
 struct Ref_14095C300 { char aBytes[0x8]; };
@@ -5468,7 +5468,7 @@ char g_0000000142067B88[0x20];                         // 0x0000000142067B88
 List_14064F090 g_0000000142067BA8;                     // 0x0000000142067BA8
 sub_0000000140BC7BB0_Object g_0000000142067BD0;        // 0x0000000142067BD0
 Array_00000001407C0FE0 g_0000000142067CA0;             // 0x0000000142067CA0
-Global_1407C14D0 g_0000000142067CE0;                   // 0x0000000142067CE0
+Pools g_0000000142067CE0;                              // 0x0000000142067CE0
 char g_0000000142067CE8[0x1D8];                        // 0x0000000142067CE8
 char g_0000000142067ED0[0x20];                         // 0x0000000142067ED0
 Object_14006A120 g_0000000142067EF0;                   // 0x0000000142067EF0
