@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-23 15:04:33Z",
+  "released": "2026-12-23 15:23:36Z",
+  "reason": "two extra register copies at +0x2C4 (movzx eax, bp and movzx eax, si before the two 16-bit locals are stored); everything else is equal, see NOTES.md",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "sub_0000000140472E70: ours is 975 bytes, the original is 967",
+  "best": true
+ }
+]
