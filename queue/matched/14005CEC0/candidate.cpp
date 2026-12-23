@@ -19,31 +19,34 @@ struct String_140035890
     unsigned long long nSize;                   // 0x08
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
+    char aBuffer[16];                           // 0x18
+
+    void reserve(unsigned long long nRequired);
 };
 
 // Grows the string's storage by half (at least to the requested capacity), copies the text and its terminator
 // over, and frees the old storage when the string owned it.
 // 0x000000014005CEC0
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nRequired)
+void String_140035890::reserve(unsigned long long nRequired)
 {
-    if (nRequired > pString->nCapacity)
+    if (nRequired > this->nCapacity)
     {
-        unsigned long long nCapacity = (pString->nCapacity >> 1) + pString->nCapacity;
+        unsigned long long nCapacity = (this->nCapacity >> 1) + this->nCapacity;
         if (nCapacity < nRequired)
             nCapacity = nRequired;
-        pString->nCapacity = nCapacity;
+        this->nCapacity = nCapacity;
         IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
         void* (*pfnAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))pAllocator->pVtbl->pSlots[1];
         char* pData = (char*)pfnAlloc(pAllocator, nCapacity + 1, 0x10);
-        if (pString->nSize + 1)
-            memcpy(pData, pString->pData, pString->nSize + 1);
-        if (!pString->bNotOwned)
+        if (nSize + 1)
+            memcpy(pData, this->pData, nSize + 1);
+        if (!bNotOwned)
         {
-            char* pOld = pString->pData;
+            char* pOld = this->pData;
             IAllocator_415AEB00* pFreeAllocator = sub_0000000140BB4BD0();
             pFreeAllocator->pVtbl->Free(pFreeAllocator, pOld);
         }
-        pString->pData = pData;
-        pString->bNotOwned = 0;
+        this->pData = pData;
+        bNotOwned = 0;
     }
 }
