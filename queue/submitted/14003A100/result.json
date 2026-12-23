@@ -1,0 +1,70 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014003A100",
+ "target": "sub_000000014003A100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, HashKey, IconPair_14003A100::IconPair_14003A100, Insert_14003A100, Emplace_14003A100"
+ ],
+ "functions_verified": [
+  "0x000000014003A100"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1f",
+   "callee": "0x00000001406D6340",
+   "name": "sub_00000001406D6340",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x10e",
+   "callee": "0x00000001406D6340",
+   "name": "sub_00000001406D6340",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "25c0cb8a73218069f09ae221588ae4df43feeef2b9372180a074039059f4493d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:32:37",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 06:48:03Z",
+   "released": "2026-12-22 06:51:04Z",
+   "reason": "294 vs 290: key compare and node store order; static rehash copy fixes the unset rcx; notes in NOTES.md",
+   "compiles": 8,
+   "distance": 1001,
+   "last_problem": "sub_000000014003A100: ours is 294 bytes, the original is 290",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 18:09:03Z",
+   "released": "2026-12-23 18:45:03Z",
+   "reason": "The attached source is byte-equal and waits only for argument 0 of 0x1406D6340 in the reviewed table (asked in docs/handoff/verifier-requests.md, 18:46). Once it is in, match and submit it as it stands.",
+   "compiles": 11,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): operator new, HashKey, IconPair_14003A100::IconPair_14003A100, Insert_14003A100, Emplace_14003A100",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+The attached source is byte-equal and waits only for argument 0 of 0x1406D6340 in the reviewed table (asked in docs/handoff/verifier-requests.md, 18:46). Once it is in, match and submit it as it stands.
