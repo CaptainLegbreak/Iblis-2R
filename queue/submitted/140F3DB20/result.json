@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F3DB20",
+ "target": "sub_0000000140F3DB20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release_140F3DB20, TextBlock_1407E5650::GetLength, TextBlock_1407E5650::GetData, EqualBytes_1407E5650, Assign_140F3DB20, LocalRef_140F3DB20::LocalRef_140F3DB20, LocalRef_140F3DB20::~LocalRef_140F3DB20, Length_140F3DB20, Data_140F3DB20, Find_140F3DB20"
+ ],
+ "functions_verified": [
+  "0x00000001407E5650",
+  "0x0000000140F3DB20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x8 -> +0x10, rsi home +0x10 -> +0x18, r15 home +0x18 -> +0x20; 6 instruction(s), 4 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "8877998e6447552fcbb694db8f37b4377dfa2ee00de6d26adc5566d1c0aaa742",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:16:11",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": []
+}
