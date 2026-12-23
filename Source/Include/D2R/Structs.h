@@ -665,6 +665,7 @@ struct Array_0000000140C8B510;
 struct Array_0000000140C8C600;
 struct Array_0000000140C8CE30;
 struct Array_0000000140D1AF80;
+struct Array_0000000140F15BE0;
 struct Array_000000014108E6A0;
 struct Array_00000001410CD780;
 struct Array_000000014136AB00;
@@ -11615,6 +11616,8 @@ struct Manager_140A29F20;
 struct Manager_140B34810;
 struct Manager_140B3FB40;
 struct Manager_140B62170;
+struct Manager_140C00E40;
+struct Manager_140C00F20;
 struct Manager_140C02A10;
 struct Manager_140C89000;
 struct Manager_140C893A0;
@@ -14381,6 +14384,7 @@ struct Name_1408C8080;
 struct Name_1408C8440;
 struct Name_140902010;
 struct Name_140907E00;
+struct Name_140C00E40;
 struct Name_140D4CC00;
 struct Name_140F9CFF0;
 struct Name_141100240;
@@ -21710,6 +21714,8 @@ struct Session_140190110;
 struct Session_14035FA10;
 struct Session_140875090;
 struct Session_140958C80;
+struct Session_140C00E40;
+struct Session_140C00F20;
 struct Session_140C04A40;
 struct Session_140C04AF0;
 struct Session_140C1CCB0;
@@ -24837,6 +24843,7 @@ struct Table_0000000140A34E50;
 struct Table_0000000140B2FF70;
 struct Table_0000000140B6D080;
 struct Table_0000000140E38420;
+struct Table_0000000140F15BE0;
 struct Table_00000001414DEDB0;
 struct Table_140085870;
 struct Table_1400DF040;
@@ -32701,6 +32708,13 @@ struct Array_0000000140D1AF80
 {
     Entry_0000000140D1AF80* pData;                   // +0x00  0x0000000140D1AF80
     unsigned long long nSize;                        // +0x08  0x0000000140D1AF80
+};
+
+struct Array_0000000140F15BE0
+{
+    void** pData;                                    // +0x00  0x0000000140F15BE0
+    unsigned int nSize;                              // +0x08  0x0000000140F15BE0
+    unsigned int nCapacity;                          // +0x0C  0x0000000140F15BE0
 };
 
 struct Array_000000014108E6A0
@@ -88885,8 +88899,8 @@ struct HashMap_140C0FD50
 struct HashMap_140C0FDC0
 {
     char _unk0x00[0x38];
-    unsigned long long nBuckets;                     // +0x38  0x0000000140C04A40
-    HashNode_140C0FDC0** ppBuckets;                  // +0x40  0x0000000140C04A40
+    unsigned long long nBuckets;                     // +0x38  0x0000000140C00E40
+    HashNode_140C0FDC0** ppBuckets;                  // +0x40  0x0000000140C00E40
 };
 
 struct HashMap_140C0FFE0
@@ -88978,9 +88992,9 @@ struct HashNode_140C0FD50
 
 struct HashNode_140C0FDC0
 {
-    HashNode_140C0FDC0* pNext;                       // +0x00  0x0000000140C04A40
-    unsigned long long nKey;                         // +0x08  0x0000000140C04A40
-    void* pValue;                                    // +0x10  0x0000000140C04A40
+    HashNode_140C0FDC0* pNext;                       // +0x00  0x0000000140C00E40
+    unsigned long long nKey;                         // +0x08  0x0000000140C00E40
+    void* pValue;                                    // +0x10  0x0000000140C00E40
 };
 
 struct HashNode_140C0FFE0
@@ -104140,6 +104154,22 @@ struct Manager_140B62170
     Files_140B75820* pSource;                        // +0x18  0x0000000140B62170
     char _unk0x20[0x10];
     Table_140B62170* pTable;                         // +0x30  0x0000000140B62170
+};
+
+struct Manager_140C00E40
+{
+    char _unk0x00[0x50B4A8];
+    Session_140C00E40* pSession;                     // +0x50B4A8  0x0000000140C00E40
+    char _unk0x50B4B0[0x20];
+    void* pTarget;                                   // +0x50B4D0  0x0000000140C00E40
+};
+
+struct Manager_140C00F20
+{
+    char _unk0x00[0x50B4A8];
+    Session_140C00F20* pSession;                     // +0x50B4A8  0x0000000140C00F20
+    char _unk0x50B4B0[0x20];
+    void* pTarget;                                   // +0x50B4D0  0x0000000140C00F20
 };
 
 struct Manager_140C02A10
@@ -124077,6 +124107,12 @@ struct Name_140902010
 struct Name_140907E00
 {
     const void* pName;                               // +0x00  0x0000000140907E00
+};
+
+struct Name_140C00E40
+{
+    char _unk0x00[0x8];
+    unsigned long long nSize;                        // +0x08  0x0000000140C00E40
 };
 
 struct Name_140D4CC00
@@ -176890,6 +176926,21 @@ struct Session_140958C80
     void* p1028;                                     // +0x1028  0x0000000140958C80
 };
 
+struct Session_140C00E40
+{
+    HashMap_140C0FDC0 tServices;                     // +0x00  0x0000000140C00E40
+    char _unk0x48[0xA8];
+    char aRequests[0x50819C - 0xF0];                 // +0xF0  0x0000000140C00E40
+    char nState[0x4];                                // +0x50819C  0x0000000140C00E40: std::atomic<int> nState;
+};
+
+struct Session_140C00F20
+{
+    HashMap_140C0FDC0 tServices;                     // +0x00  0x0000000140C00F20
+    char _unk0x48[0x508154];
+    char nState[0x4];                                // +0x50819C  0x0000000140C00F20: std::atomic<int> nState;
+};
+
 struct Session_140C04A40
 {
     char _unk0x00[0x120];
@@ -195267,6 +195318,12 @@ struct Table_0000000140E38420
     void* pLoaded;                                   // +0x3F8  0x0000000140E38420
     char _unk0x400[0x43E8];
     Entry_0000000140E38420* pEntries;                // +0x47E8  0x0000000140E38420
+};
+
+struct Table_0000000140F15BE0
+{
+    CRITICAL_SECTION tLock;                          // +0x00  0x0000000140F15BE0
+    Array_0000000140F15BE0 tSlots;                   // +0x28  0x0000000140F15BE0
 };
 
 struct Table_140085870

@@ -4739,6 +4739,26 @@
 "0x0000000140D1AF80"
 ]
 },
+"Array_0000000140F15BE0": {
+"nCapacity": [
+12,
+4,
+"unsigned int nCapacity;",
+"0x0000000140F15BE0"
+],
+"nSize": [
+8,
+4,
+"unsigned int nSize;",
+"0x0000000140F15BE0"
+],
+"pData": [
+0,
+8,
+"void** pData;",
+"0x0000000140F15BE0"
+]
+},
 "Array_000000014108E6A0": {
 "nCount": [
 8,
@@ -112230,13 +112250,13 @@
 56,
 8,
 "unsigned long long nBuckets;",
-"0x0000000140C04A40"
+"0x0000000140C00E40"
 ],
 "ppBuckets": [
 64,
 8,
 "HashNode_140C0FDC0** ppBuckets;",
-"0x0000000140C04A40"
+"0x0000000140C00E40"
 ]
 },
 "HashMap_140C0FFE0": {
@@ -112420,19 +112440,19 @@
 8,
 8,
 "unsigned long long nKey;",
-"0x0000000140C04A40"
+"0x0000000140C00E40"
 ],
 "pNext": [
 0,
 8,
 "HashNode_140C0FDC0* pNext;",
-"0x0000000140C04A40"
+"0x0000000140C00E40"
 ],
 "pValue": [
 16,
 8,
 "void* pValue;",
-"0x0000000140C04A40"
+"0x0000000140C00E40"
 ]
 },
 "HashNode_140C0FFE0": {
@@ -143041,6 +143061,34 @@
 8,
 "Table_140B62170* pTable;",
 "0x0000000140B62170"
+]
+},
+"Manager_140C00E40": {
+"pSession": [
+5289128,
+8,
+"Session_140C00E40* pSession;",
+"0x0000000140C00E40"
+],
+"pTarget": [
+5289168,
+8,
+"void* pTarget;",
+"0x0000000140C00E40"
+]
+},
+"Manager_140C00F20": {
+"pSession": [
+5289128,
+8,
+"Session_140C00F20* pSession;",
+"0x0000000140C00F20"
+],
+"pTarget": [
+5289168,
+8,
+"void* pTarget;",
+"0x0000000140C00F20"
 ]
 },
 "Manager_140C02A10": {
@@ -188723,6 +188771,14 @@
 8,
 "const void* pName;",
 "0x0000000140907E00"
+]
+},
+"Name_140C00E40": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x0000000140C00E40"
 ]
 },
 "Name_140D4CC00": {
@@ -302583,6 +302639,40 @@
 "0x0000000140958C80"
 ]
 },
+"Session_140C00E40": {
+"aRequests": [
+240,
+5275820,
+"char aRequests[0x50819C - 0xF0];",
+"0x0000000140C00E40"
+],
+"nState": [
+5276060,
+4,
+"std::atomic<int> nState;",
+"0x0000000140C00E40"
+],
+"tServices": [
+0,
+72,
+"HashMap_140C0FDC0 tServices;",
+"0x0000000140C00E40"
+]
+},
+"Session_140C00F20": {
+"nState": [
+5276060,
+4,
+"std::atomic<int> nState;",
+"0x0000000140C00F20"
+],
+"tServices": [
+0,
+72,
+"HashMap_140C0FDC0 tServices;",
+"0x0000000140C00F20"
+]
+},
 "Session_140C04A40": {
 "bFlag129": [
 297,
@@ -345633,6 +345723,20 @@
 8,
 "void* pLoaded;",
 "0x0000000140E38420"
+]
+},
+"Table_0000000140F15BE0": {
+"tLock": [
+0,
+40,
+"CRITICAL_SECTION tLock;",
+"0x0000000140F15BE0"
+],
+"tSlots": [
+40,
+16,
+"Array_0000000140F15BE0 tSlots;",
+"0x0000000140F15BE0"
 ]
 },
 "Table_140085870": {
