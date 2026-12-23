@@ -674,4 +674,4 @@ the register up, and submit.py refuses the match.
 - (2r-c104, 2026-12-22) tools/ltcg.py removes a `movabs` that sets up a dropped argument too (owner-approved 2026-12-22; 110 matched functions compared again, none changed).
 - (2r-c104, 2026-12-22) walk.py under the new rules (SEED 21 and 31): the closest 350 or so open functions have had 30 seconds each; the last 190 gave three matches. Another
   pass needs new rewrites rather than another seed.
-
+- (2r-8osc, 2026-12-22) For build/ltcg_dropped_args.json: `0x00000001404E1FB0`, argument 0 (rcx): both call sites are in 0x1404E00F0 (0x1404E025B, 0x1404E037A); neither sets it (the second leaves a count in it), and the callee writes rcx before it reads it; already in ltcg_proved_args.json. 0x1404E00F0 is not complete yet.

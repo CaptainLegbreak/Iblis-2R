@@ -3876,3 +3876,24 @@ The family: 0x1410230E0, 0x141023510, 0x141022880, 0x141022CB0, 0x141023F10, 0x1
 - **Zeros written as immediates between other constants**: float members (`0.0f`), not ints (0x140620B40, not solved).
 - **Pointer and stride pairs** (PopcornFX streams): a struct with a constructor for each pair makes the compiler load each parameter where it is first needed
   (0x140ED7F70, not solved).
+
+## 2026-12-22, chat 2r-8osc: copies of destructor code, strings built in two steps, two UI callees
+
+- **Several copies of the same destructor code in one function** (0x14039B150): `return` in two places is merged into one copy at the end. The original's
+  separate copies came from leaving the scope in different ways: the first by `break` out of the loop that holds the object (then `return false` after the
+  loop), the second by `return bHit` inside, the last by `goto done` to a `return bHit` behind the loop. When only the arrangement of such copies differs,
+  try every mix of return / break / goto for the exits before anything else.
+- **`cmp type,2; je; test type; je; cmp type,1; jne`**: `if (type == 2) return false; switch (type) { case 0: case 1: return mode == 0; } return false;`
+- **A Blizzard string that is value-initialised in place** (0x1404C6580, `new (p) Entry()`): its constructor first sets the 16-byte capacity (0xF) and the
+  bit, ends the text, then sets the real capacity. Written with a base class (pData, nSize, nCapacity:63, bNotOwned:1, aBuffer[16]) and `aMore[N - 16]`
+  in the template, that leaves the original's extra `movups` of zeros over size and capacity; any shorter constructor drops it.
+- **`(ticks - epoch) * 100` in a loop** becomes `ticks * 100 - epoch * 100`; the original (inlined at link time) keeps the subtraction. A loop that runs
+  once around the product (`for (i < 1) n += ticks * 100;`) keeps it.
+- **An empty comparator passed as `{}` under C++17** gives `xor r9d,r9d`; `Less()` reads a byte of the frame.
+- **`mov dl,1; mov rcx,rax`** after a call: put the call's result in a local first, then pass the local.
+- **eastl::optional assignment** (0x1404DAA60): `if (has) v = x; else { v = x; has = true; }` gives the store before `jne`, `if (!has) has = true;` a cmov.
+- **0x14066E050 and 0x14066E0F0 are matched** (disable / enable a button). They leave r10 and r11 alone, and their callers keep values there: put both in
+  the unit in namespaces as `static __declspec(noinline)` (0x1404DAA60 does). Released callers that keep a byte in r10b or r11b across them can be tried again.
+- **Point helpers**: `Point r(*this); r.x += t.x; r.y += t.y; return r;` with member-wise copy and assignment under C++17 gives the interleaved loads
+  (x, shift.x, shift.y, y) that plain int code never gives. A frame number assigned and stored in both arms of an if (`nFrame = a; cur = nFrame;`) gives the
+  store before the next expression; stored once after a `?:` it comes one instruction later.
