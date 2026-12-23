@@ -131,7 +131,8 @@ struct Request_1413A4DA0
         if (!ppBuckets)
             return nullptr;
         const unsigned long long nIndex = (nHeaderBuckets - 1) & sub_0000000140064860(tName.pData, tName.nSize);
-        return *(HeaderNode_1413A4DA0**)sub_0000000140069FB0(nIndex, (Node_140CA9E50**)&ppBuckets[nIndex], (const String_140CA9E50*)&tName);
+        // the function ignores its first argument; what the original passes isn't known
+        return *(HeaderNode_1413A4DA0**)sub_0000000140069FB0(0, (Node_140CA9E50**)&ppBuckets[nIndex], (const String_140CA9E50*)&tName);
     }
     // The header with that name (any case), or the text to use without one.
     String_1413A4DA0 Header(String_140088E90 tName, const String_1413A4DA0& tWithout) const

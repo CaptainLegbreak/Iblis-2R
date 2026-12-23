@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A4DA0",
+ "target": "Session_1413A44F0::sub_00000001413A4DA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413A4DA0::String_1413A4DA0, String_1413A4DA0::String_1413A4DA0, String_1413A4DA0::~String_1413A4DA0, Strings_1413A4DA0::Strings_1413A4DA0, Strings_1413A4DA0::~Strings_1413A4DA0, Split_1413A4DA0, String_140088E90::String_140088E90, String_140088E90::~String_140088E90, String_140088E90::begin, String_140088E90::end, Address_141346120::operator=, Address_141346120::~Address_141346120, Request_1413A4DA0::FindHeader, Request_1413A4DA0::Header"
+ ],
+ "functions_verified": [
+  "0x00000001413A4DA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xb3",
+   "callee": "0x0000000140069FB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c2bb1f945c398957a5eaffb11c4b347d0f6604cc1162a5fd886a7398d98ca283",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 18:55:13",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:32:27Z",
+   "released": "2026-12-23 03:34:44Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": "2r-l25r",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 16:02:05",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "the bytes match, but it passes nIndex for the unused argument 0 of 0x140069FB0: only 0 or nullptr may stand there, with a line that the original value isn't known. It is equal with 0 (tried): change that and resubmit",
+   "reason": "verifier (claude) sent it back: the bytes match, but it passes nIndex for the unused argument 0 of 0x140069FB0: only 0 or nullptr may stand there, with a line that the original value isn't known. It is equal with 0 (tried): change that and resubmit"
+  }
+ ]
+}
