@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140188EF0",
  "target": "sub_140188EF0",
  "problems": [],
@@ -51,6 +51,17 @@
     "one declaration per variable"
    ],
    "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-twin1",
+   "verified": "2026-12-23 09:21:58",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140188EF0"
+   ],
+   "replaced": "previous3.cpp"
   }
  ],
  "verifier": "claude",
