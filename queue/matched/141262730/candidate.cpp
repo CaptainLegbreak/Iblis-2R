@@ -261,36 +261,38 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_listener_2eproto();   // 0x0000000141262F50
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* ChannelStateChangedNotification_descriptor_;   // 0x0000000141F67790
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ChannelStateChangedNotification_descriptor_;   // 0x0000000141F67790
 struct Deletable_0000000141262E60;
 struct Message_141E10208
 {
     static Deletable_0000000141262E60* default_instance_;   // 0x0000000141E10208
 };
 extern int g_0000000141749290[];   // 0x0000000141749290
-extern void* ChannelStateChangedNotification_reflection_;   // 0x0000000141F67760
-extern void* MemberAddedNotification_descriptor_;   // 0x0000000141F67780
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelStateChangedNotification_reflection_;   // 0x0000000141F67760
+extern const ::google::protobuf::Descriptor* MemberAddedNotification_descriptor_;   // 0x0000000141F67780
 struct Message_141E10218
 {
     static Deletable_0000000141262E60* default_instance_;   // 0x0000000141E10218
 };
 extern const int g_0000000141749290_2[];   // 0x0000000141749290
-extern void* MemberAddedNotification_reflection_;   // 0x0000000141F67778
-extern void* MemberRemovedNotification_descriptor_;   // 0x0000000141F67788
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberAddedNotification_reflection_;   // 0x0000000141F67778
+extern const ::google::protobuf::Descriptor* MemberRemovedNotification_descriptor_;   // 0x0000000141F67788
 struct Message_141E101F8
 {
     static Deletable_0000000141262E60* default_instance_;   // 0x0000000141E101F8
 };
 extern const int g_00000001417E93E8[];   // 0x00000001417E93E8
-extern void* MemberRemovedNotification_reflection_;   // 0x0000000141F67770
-extern void* MemberStateChangedNotification_descriptor_;   // 0x0000000141F67798
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberRemovedNotification_reflection_;   // 0x0000000141F67770
+extern const ::google::protobuf::Descriptor* MemberStateChangedNotification_descriptor_;   // 0x0000000141F67798
 struct Message_141E10210
 {
     static Deletable_0000000141262E60* default_instance_;   // 0x0000000141E10210
 };
 extern const int g_0000000141749290_3[];   // 0x0000000141749290
-extern void* MemberStateChangedNotification_reflection_;   // 0x0000000141F67750
-extern void* MemberRoleChangedNotification_descriptor_;   // 0x0000000141F67758
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberStateChangedNotification_reflection_;   // 0x0000000141F67750
+extern const ::google::protobuf::Descriptor* MemberRoleChangedNotification_descriptor_;   // 0x0000000141F67758
 extern void* MemberRoleChangedNotification_reflection_;   // 0x0000000141F67748
 extern Deletable_0000000141262E60* MemberRoleChangedNotification_default_instance_;   // 0x0000000141E10200
 extern const int g_0000000141749290_4[];   // 0x0000000141749290
@@ -303,31 +305,31 @@ void sub_0000000141262730()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/server/v2/channel_listener.proto"));
 #line 56 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\server\\v2\\channel_listener.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    ChannelStateChangedNotification_descriptor_ = (void*)file->message_type(0);
+    ChannelStateChangedNotification_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ChannelStateChangedNotification_descriptor_, (Message_140712050* const&)Message_141E10208::default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor1 = (void*)file->message_type(1);
-    ChannelStateChangedNotification_reflection_ = pReflection1;
-    MemberAddedNotification_descriptor_ = pDescriptor1;
+    ChannelStateChangedNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    MemberAddedNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)MemberAddedNotification_descriptor_, (Message_140712050* const&)Message_141E10218::default_instance_, (const int*)g_0000000141749290_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor3 = (void*)file->message_type(2);
-    MemberAddedNotification_reflection_ = pReflection3;
-    MemberRemovedNotification_descriptor_ = pDescriptor3;
+    MemberAddedNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    MemberRemovedNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)MemberRemovedNotification_descriptor_, (Message_140712050* const&)Message_141E101F8::default_instance_, (const int*)g_00000001417E93E8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x58);
     void* pDescriptor5 = (void*)file->message_type(3);
-    MemberRemovedNotification_reflection_ = pReflection5;
-    MemberStateChangedNotification_descriptor_ = pDescriptor5;
+    MemberRemovedNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection5;
+    MemberStateChangedNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)MemberStateChangedNotification_descriptor_, (Message_140712050* const&)Message_141E10210::default_instance_, (const int*)g_0000000141749290_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor7 = (void*)file->message_type(4);
-    MemberStateChangedNotification_reflection_ = pReflection7;
-    MemberRoleChangedNotification_descriptor_ = pDescriptor7;
+    MemberStateChangedNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection7;
+    MemberRoleChangedNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor7;
     MemberRoleChangedNotification_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)MemberRoleChangedNotification_descriptor_, (Message_140712050* const&)MemberRoleChangedNotification_default_instance_, (const int*)g_0000000141749290_4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);

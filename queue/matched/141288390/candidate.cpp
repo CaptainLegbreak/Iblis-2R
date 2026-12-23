@@ -12,9 +12,10 @@ struct Owned_140718EE0
 extern Deletable_141288440* g_0000000141E10370;   // 0x0000000141E10370
 extern Deletable_141288440* g_0000000141E10368;   // 0x0000000141E10368
 extern Deletable_141288440* g_0000000141E10378;   // 0x0000000141E10378
-extern void* LogonOptions_descriptor_;   // 0x0000000141F67AA8
-extern void* LogonRecord_descriptor_;   // 0x0000000141F67A80
-extern void* LogonQueueState_descriptor_;   // 0x0000000141F67AB0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* LogonOptions_descriptor_;   // 0x0000000141F67AA8
+extern const ::google::protobuf::Descriptor* LogonRecord_descriptor_;   // 0x0000000141F67A80
+extern const ::google::protobuf::Descriptor* LogonQueueState_descriptor_;   // 0x0000000141F67AB0
 
 void sub_0000000141288300(void* p1, void* p2);   // 0x0000000141288300
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();   // 0x0000000141288510
@@ -31,7 +32,7 @@ void* sub_0000000141288390(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();
         pFirst = g_0000000141E10370;
     }
-    void* pFirstName = LogonOptions_descriptor_;
+    void* pFirstName = (void*)LogonOptions_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_141288440* pSecond = g_0000000141E10368;
@@ -40,7 +41,7 @@ void* sub_0000000141288390(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();
         pSecond = g_0000000141E10368;
     }
-    void* pSecondName = LogonRecord_descriptor_;
+    void* pSecondName = (void*)LogonRecord_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
     Deletable_141288440* pThird = g_0000000141E10378;
@@ -49,7 +50,7 @@ void* sub_0000000141288390(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();
         pThird = g_0000000141E10378;
     }
-    void* pThirdName = LogonQueueState_descriptor_;
+    void* pThirdName = (void*)LogonQueueState_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pThirdName, reinterpret_cast<Owned_140718EE0*>(pThird));
 }

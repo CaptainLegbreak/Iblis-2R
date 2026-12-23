@@ -162,7 +162,8 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_account
 extern const char g_00000001417F2060[];   // 0x00000001417F2060
 void sub_00000001412ABC30();   // 0x00000001412ABC30
 extern char g_00000001417F2248[];   // 0x00000001417F2248
-extern void* g_0000000141E102D8;   // 0x0000000141E102D8
+struct Object_000000014127A9E0;
+extern Object_000000014127A9E0* g_0000000141E102D8;   // 0x0000000141E102D8
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001412ABC80();   // 0x00000001412ABC80
 

@@ -261,22 +261,24 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_listener_2eproto();   // 0x000000014128B310
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* LogonCompleteNotification_descriptor_;   // 0x0000000141F67AB8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* LogonCompleteNotification_descriptor_;   // 0x0000000141F67AB8
 struct Deletable_000000014128B270;
 struct Message_141E10380
 {
     static Deletable_000000014128B270* default_instance_;   // 0x0000000141E10380
 };
 extern const int g_000000014174E950[];   // 0x000000014174E950
-extern void* LogonCompleteNotification_reflection_;   // 0x0000000141F67AE0
-extern void* LogonQueueUpdateNotification_descriptor_;   // 0x0000000141F67AE8
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonCompleteNotification_reflection_;   // 0x0000000141F67AE0
+extern const ::google::protobuf::Descriptor* LogonQueueUpdateNotification_descriptor_;   // 0x0000000141F67AE8
 struct Message_141E10388
 {
     static Deletable_000000014128B270* default_instance_;   // 0x0000000141E10388
 };
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* LogonQueueUpdateNotification_reflection_;   // 0x0000000141F67AD0
-extern void* ExternalChallengeNotification_descriptor_;   // 0x0000000141F67AC0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonQueueUpdateNotification_reflection_;   // 0x0000000141F67AD0
+extern const ::google::protobuf::Descriptor* ExternalChallengeNotification_descriptor_;   // 0x0000000141F67AC0
 extern void* ExternalChallengeNotification_reflection_;   // 0x0000000141F67AC8
 extern Deletable_000000014128B270* g_0000000141E10390;   // 0x0000000141E10390
 extern int g_0000000141749290[];   // 0x0000000141749290
@@ -289,19 +291,19 @@ void sub_000000014128AD20()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/authentication_listener.proto"));
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\authentication_listener.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    LogonCompleteNotification_descriptor_ = (void*)file->message_type(0);
+    LogonCompleteNotification_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)LogonCompleteNotification_descriptor_, (Message_140712050* const&)Message_141E10380::default_instance_, (const int*)g_000000014174E950, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    LogonCompleteNotification_reflection_ = pReflection1;
-    LogonQueueUpdateNotification_descriptor_ = pDescriptor1;
+    LogonCompleteNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    LogonQueueUpdateNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)LogonQueueUpdateNotification_descriptor_, (Message_140712050* const&)Message_141E10388::default_instance_, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor3 = (void*)file->message_type(2);
-    LogonQueueUpdateNotification_reflection_ = pReflection3;
-    ExternalChallengeNotification_descriptor_ = pDescriptor3;
+    LogonQueueUpdateNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    ExternalChallengeNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     ExternalChallengeNotification_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ExternalChallengeNotification_descriptor_, (Message_140712050* const&)g_0000000141E10390, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);

@@ -34,45 +34,46 @@ inline IAllocator* GetAllocator()
 
 struct Deletable_0000000140714120;
 extern Deletable_0000000140714120* g_0000000141E10470;   // 0x0000000141E10470
-extern void* SessionOptions_reflection_;   // 0x0000000141F67CB8
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionOptions_reflection_;   // 0x0000000141F67CB8
 extern void* g_0000000141E10460;   // 0x0000000141E10460
 // iblis: differs a plain pointer global here; elsewhere it is the message class's static default_instance_
-extern void* SessionState_reflection_;   // 0x0000000141F67C78
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionState_reflection_;   // 0x0000000141F67C78
 extern void* g_0000000141E10468;   // 0x0000000141E10468
 // iblis: differs a plain pointer global here; elsewhere it is the message class's static default_instance_
-extern void* SessionIdentifier_reflection_;   // 0x0000000141F67C60
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionIdentifier_reflection_;   // 0x0000000141F67C60
 extern void* g_0000000141E10450;   // 0x0000000141E10450
 // iblis: differs a plain pointer global here; elsewhere it is the message class's static default_instance_
-extern void* GameSessionInfo_reflection_;   // 0x0000000141F67C58
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GameSessionInfo_reflection_;   // 0x0000000141F67C58
 extern Deletable_0000000140714120* g_0000000141E10458;   // 0x0000000141E10458
-extern void* GameSessionLocation_reflection_;   // 0x0000000141F67C80
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GameSessionLocation_reflection_;   // 0x0000000141F67C80
 extern Deletable_0000000140714120* g_0000000141E10478;   // 0x0000000141E10478
 extern void* g_0000000141F67C98;   // 0x0000000141F67C98
-extern void* IgrId_reflection_;   // 0x0000000141F67CA8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* IgrId_reflection_;   // 0x0000000141F67CA8
 
 // 0x00000001412A0320
 void sub_00000001412A0320()
 {
     if ((void*)g_0000000141E10470)
         ((Deletable_1412A0320*)((void*)g_0000000141E10470))->DeletingDestructor(1);
-    if (SessionOptions_reflection_)
-        ((Deletable_1412A0320*)SessionOptions_reflection_)->DeletingDestructor(1);
+    if ((void*)SessionOptions_reflection_)
+        ((Deletable_1412A0320*)((void*)SessionOptions_reflection_))->DeletingDestructor(1);
     if (g_0000000141E10460)
         ((Deletable_1412A0320*)g_0000000141E10460)->DeletingDestructor(1);
-    if (SessionState_reflection_)
-        ((Deletable_1412A0320*)SessionState_reflection_)->DeletingDestructor(1);
+    if ((void*)SessionState_reflection_)
+        ((Deletable_1412A0320*)((void*)SessionState_reflection_))->DeletingDestructor(1);
     if (g_0000000141E10468)
         ((Deletable_1412A0320*)g_0000000141E10468)->DeletingDestructor(1);
-    if (SessionIdentifier_reflection_)
-        ((Deletable_1412A0320*)SessionIdentifier_reflection_)->DeletingDestructor(1);
+    if ((void*)SessionIdentifier_reflection_)
+        ((Deletable_1412A0320*)((void*)SessionIdentifier_reflection_))->DeletingDestructor(1);
     if (g_0000000141E10450)
         ((Deletable_1412A0320*)g_0000000141E10450)->DeletingDestructor(1);
-    if (GameSessionInfo_reflection_)
-        ((Deletable_1412A0320*)GameSessionInfo_reflection_)->DeletingDestructor(1);
+    if ((void*)GameSessionInfo_reflection_)
+        ((Deletable_1412A0320*)((void*)GameSessionInfo_reflection_))->DeletingDestructor(1);
     if ((void*)g_0000000141E10458)
         ((Deletable_1412A0320*)((void*)g_0000000141E10458))->DeletingDestructor(1);
-    if (GameSessionLocation_reflection_)
-        ((Deletable_1412A0320*)GameSessionLocation_reflection_)->DeletingDestructor(1);
+    if ((void*)GameSessionLocation_reflection_)
+        ((Deletable_1412A0320*)((void*)GameSessionLocation_reflection_))->DeletingDestructor(1);
     if ((void*)g_0000000141E10478)
         ((Deletable_1412A0320*)((void*)g_0000000141E10478))->DeletingDestructor(1);
     {
@@ -80,6 +81,6 @@ void sub_00000001412A0320()
         if (g_0000000141F67C98)
             pAllocator->Free(g_0000000141F67C98);
     }
-    if (IgrId_reflection_)
-        ((Deletable_1412A0320*)IgrId_reflection_)->DeletingDestructor(1);
+    if ((void*)IgrId_reflection_)
+        ((Deletable_1412A0320*)((void*)IgrId_reflection_))->DeletingDestructor(1);
 }

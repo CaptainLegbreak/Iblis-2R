@@ -261,20 +261,22 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fembed_types_2eproto();   // 0x00000001412A86C0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* EmbedImage_descriptor_;   // 0x0000000141F67D18
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* EmbedImage_descriptor_;   // 0x0000000141F67D18
 struct Deletable_00000001412A8600;
 extern Deletable_00000001412A8600* EmbedImage_default_instance_;   // 0x0000000141E104B0
 extern const int g_00000001417CE558[];   // 0x00000001417CE558
-extern void* EmbedImage_reflection_;   // 0x0000000141F67D48
-extern void* Provider_descriptor_;   // 0x0000000141F67D30
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* EmbedImage_reflection_;   // 0x0000000141F67D48
+extern const ::google::protobuf::Descriptor* Provider_descriptor_;   // 0x0000000141F67D30
 extern Deletable_00000001412A8600* Provider_default_instance_;   // 0x0000000141E104A8
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* Provider_reflection_;   // 0x0000000141F67D40
-extern void* EmbedHTML_descriptor_;   // 0x0000000141F67D58
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Provider_reflection_;   // 0x0000000141F67D40
+extern const ::google::protobuf::Descriptor* EmbedHTML_descriptor_;   // 0x0000000141F67D58
 extern Deletable_00000001412A8600* EmbedHTML_default_instance_;   // 0x0000000141E104B8
 extern const int g_00000001417CE558_2[];   // 0x00000001417CE558
-extern void* EmbedHTML_reflection_;   // 0x0000000141F67D28
-extern void* EmbedInfo_descriptor_;   // 0x0000000141F67D20
+extern const ::google::protobuf::internal::GeneratedMessageReflection* EmbedHTML_reflection_;   // 0x0000000141F67D28
+extern const ::google::protobuf::Descriptor* EmbedInfo_descriptor_;   // 0x0000000141F67D20
 extern void* EmbedInfo_reflection_;   // 0x0000000141F67D50
 extern Deletable_00000001412A8600* EmbedInfo_default_instance_;   // 0x0000000141E104A0
 extern const int g_00000001417CABA8[];   // 0x00000001417CABA8
@@ -287,25 +289,25 @@ void sub_00000001412A7FC0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/embed_types.proto"));
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\embed_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    EmbedImage_descriptor_ = (void*)file->message_type(0);
+    EmbedImage_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)EmbedImage_descriptor_, (Message_140712050* const&)EmbedImage_default_instance_, (const int*)g_00000001417CE558, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    EmbedImage_reflection_ = pReflection1;
-    Provider_descriptor_ = pDescriptor1;
+    EmbedImage_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    Provider_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Provider_descriptor_, (Message_140712050* const&)Provider_default_instance_, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor3 = (void*)file->message_type(2);
-    Provider_reflection_ = pReflection3;
-    EmbedHTML_descriptor_ = pDescriptor3;
+    Provider_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    EmbedHTML_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)EmbedHTML_descriptor_, (Message_140712050* const&)EmbedHTML_default_instance_, (const int*)g_00000001417CE558_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor5 = (void*)file->message_type(3);
-    EmbedHTML_reflection_ = pReflection5;
-    EmbedInfo_descriptor_ = pDescriptor5;
+    EmbedHTML_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection5;
+    EmbedInfo_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor5;
     EmbedInfo_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)EmbedInfo_descriptor_, (Message_140712050* const&)EmbedInfo_default_instance_, (const int*)g_00000001417CABA8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x50);

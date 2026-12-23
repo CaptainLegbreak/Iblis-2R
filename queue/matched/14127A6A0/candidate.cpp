@@ -257,9 +257,11 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_account_handle_2eproto();   // 0x000000014127AA20
 // the message's descriptor, reflection, default instance and field offsets
-extern void* GameAccountHandle_descriptor_;   // 0x0000000141F67930
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* GameAccountHandle_descriptor_;   // 0x0000000141F67930
 extern void* GameAccountHandle_reflection_;   // 0x0000000141F67940
-extern void* g_0000000141E102D8;   // 0x0000000141E102D8
+struct Object_000000014127A9E0;
+extern Object_000000014127A9E0* g_0000000141E102D8;   // 0x0000000141E102D8
 extern const int g_00000001417CE558[];   // 0x00000001417CE558
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its message's reflection.
@@ -270,7 +272,7 @@ void sub_000000014127A6A0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/game_account_handle.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\game_account_handle.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    GameAccountHandle_descriptor_ = (void*)file->message_type(0);
+    GameAccountHandle_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GameAccountHandle_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)GameAccountHandle_descriptor_, (Message_140712050* const&)g_0000000141E102D8, (const int*)g_00000001417CE558, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);

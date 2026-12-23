@@ -9,7 +9,8 @@ void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescr
 
 struct Deletable_1412BF2D0;
 extern Deletable_1412BF2D0* g_0000000141E103F8;   // 0x0000000141E103F8
-extern void* BGSMessageOptions_descriptor_;   // 0x0000000141F67B98
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* BGSMessageOptions_descriptor_;   // 0x0000000141F67B98
 
 // 0x00000001412966A0
 void sub_00000001412966A0()
@@ -20,7 +21,7 @@ void sub_00000001412966A0()
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fmessage_options_2eproto();
     }
     void* pRecord = (void*)g_0000000141E103F8;
-    void* pKey = BGSMessageOptions_descriptor_;
+    void* pKey = (void*)BGSMessageOptions_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pKey, (Owned_140718EE0*)pRecord);
 }

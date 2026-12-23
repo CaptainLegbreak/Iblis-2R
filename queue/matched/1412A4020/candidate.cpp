@@ -262,12 +262,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2finvitation_types_2eproto();   // 0x00000001412A44F0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* Invitation_descriptor_;   // 0x0000000141F67CD0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* Invitation_descriptor_;   // 0x0000000141F67CD0
 struct Deletable_00000001412A4480;
 extern Deletable_00000001412A4480* Invitation_default_instance_;   // 0x0000000141E10488
 extern const int g_00000001417F1538[];   // 0x00000001417F1538
-extern void* Invitation_reflection_;   // 0x0000000141F67CC0
-extern void* InvitationParams_descriptor_;   // 0x0000000141F67CD8
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Invitation_reflection_;   // 0x0000000141F67CC0
+extern const ::google::protobuf::Descriptor* InvitationParams_descriptor_;   // 0x0000000141F67CD8
 extern void* InvitationParams_reflection_;   // 0x0000000141F67CE0
 extern Deletable_00000001412A4480* InvitationParams_default_instance_;   // 0x0000000141E10480
 extern const int g_00000001417F1558[];   // 0x00000001417F1558
@@ -280,13 +282,13 @@ void sub_00000001412A4020()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/invitation_types.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\invitation_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    Invitation_descriptor_ = (void*)file->message_type(0);
+    Invitation_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)Invitation_descriptor_, (Message_140712050* const&)Invitation_default_instance_, (const int*)g_00000001417F1538, 0x38, 0x30, 8,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x80);
     void* pDescriptor1 = (void*)file->message_type(1);
-    Invitation_reflection_ = pReflection1;
-    InvitationParams_descriptor_ = pDescriptor1;
+    Invitation_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    InvitationParams_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     void* pMemory = GeneratedMessageReflection_140712050::operator new(sizeof(GeneratedMessageReflection_140712050));
     if (pMemory)
         InvitationParams_reflection_ = new (pMemory) GeneratedMessageReflection_140712050(

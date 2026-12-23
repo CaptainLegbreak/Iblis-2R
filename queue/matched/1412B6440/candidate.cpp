@@ -257,9 +257,11 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_listener_2eproto();   // 0x00000001412B67C0
 // the message's descriptor, reflection, default instance and field offsets
-extern void* NotificationReceivedNotification_descriptor_;   // 0x0000000141F67DF0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* NotificationReceivedNotification_descriptor_;   // 0x0000000141F67DF0
 extern void* NotificationReceivedNotification_reflection_;   // 0x0000000141F67E00
-extern void* g_0000000141E104F8;   // 0x0000000141E104F8
+struct Object_00000001412B6780;
+extern Object_00000001412B6780* g_0000000141E104F8;   // 0x0000000141E104F8
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its message's reflection.
@@ -270,7 +272,7 @@ void sub_00000001412B6440()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/notification_listener.proto"));
 #line 44 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\notification_listener.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    NotificationReceivedNotification_descriptor_ = (void*)file->message_type(0);
+    NotificationReceivedNotification_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     NotificationReceivedNotification_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)NotificationReceivedNotification_descriptor_, (Message_140712050* const&)g_0000000141E104F8, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);

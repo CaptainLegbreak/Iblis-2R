@@ -12,9 +12,10 @@ struct Owned_140718EE0
 extern Deletable_14141C5A0* g_0000000141E109F0;   // 0x0000000141E109F0
 extern Deletable_14141C5A0* g_0000000141E109E8;   // 0x0000000141E109E8
 extern Deletable_14141C5A0* g_0000000141E109F8;   // 0x0000000141E109F8
-extern void* LimitedTimeEventStatus_descriptor_;   // 0x0000000141F68438
-extern void* LimitedTimeEventModifier_descriptor_;   // 0x0000000141F68400
-extern void* LimitedTimeEventIntegerParam_descriptor_;   // 0x0000000141F68430
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* LimitedTimeEventStatus_descriptor_;   // 0x0000000141F68438
+extern const ::google::protobuf::Descriptor* LimitedTimeEventModifier_descriptor_;   // 0x0000000141F68400
+extern const ::google::protobuf::Descriptor* LimitedTimeEventIntegerParam_descriptor_;   // 0x0000000141F68430
 
 void sub_000000014141C460(void* p1, void* p2);   // 0x000000014141C460
 void protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_common_2eproto();   // 0x000000014141C670
@@ -31,7 +32,7 @@ void* sub_000000014141C4F0(void* p1, void* p2)
         protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_common_2eproto();
         pFirst = g_0000000141E109F0;
     }
-    void* pFirstName = LimitedTimeEventStatus_descriptor_;
+    void* pFirstName = (void*)LimitedTimeEventStatus_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_14141C5A0* pSecond = g_0000000141E109E8;
@@ -40,7 +41,7 @@ void* sub_000000014141C4F0(void* p1, void* p2)
         protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_common_2eproto();
         pSecond = g_0000000141E109E8;
     }
-    void* pSecondName = LimitedTimeEventModifier_descriptor_;
+    void* pSecondName = (void*)LimitedTimeEventModifier_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
     Deletable_14141C5A0* pThird = g_0000000141E109F8;
@@ -49,7 +50,7 @@ void* sub_000000014141C4F0(void* p1, void* p2)
         protobuf_AddDesc_rpc_external_2fv1_2flimited_time_event_common_2eproto();
         pThird = g_0000000141E109F8;
     }
-    void* pThirdName = LimitedTimeEventIntegerParam_descriptor_;
+    void* pThirdName = (void*)LimitedTimeEventIntegerParam_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pThirdName, reinterpret_cast<Owned_140718EE0*>(pThird));
 }

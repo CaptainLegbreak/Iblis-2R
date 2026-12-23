@@ -12,9 +12,10 @@ struct Owned_140718EE0
 extern Deletable_000000014128B270* LogonCompleteNotification_default_instance_;   // 0x0000000141E10380
 extern Deletable_000000014128B270* LogonQueueUpdateNotification_default_instance_;   // 0x0000000141E10388
 extern Deletable_000000014128B270* g_0000000141E10390;   // 0x0000000141E10390
-extern void* LogonCompleteNotification_descriptor_;   // 0x0000000141F67AB8
-extern void* LogonQueueUpdateNotification_descriptor_;   // 0x0000000141F67AE8
-extern void* ExternalChallengeNotification_descriptor_;   // 0x0000000141F67AC0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* LogonCompleteNotification_descriptor_;   // 0x0000000141F67AB8
+extern const ::google::protobuf::Descriptor* LogonQueueUpdateNotification_descriptor_;   // 0x0000000141F67AE8
+extern const ::google::protobuf::Descriptor* ExternalChallengeNotification_descriptor_;   // 0x0000000141F67AC0
 
 void sub_000000014128B130(void* p1, void* p2);   // 0x000000014128B130
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_listener_2eproto();   // 0x000000014128B310
@@ -31,7 +32,7 @@ void* sub_000000014128B1C0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_listener_2eproto();
         pFirst = LogonCompleteNotification_default_instance_;
     }
-    void* pFirstName = LogonCompleteNotification_descriptor_;
+    void* pFirstName = (void*)LogonCompleteNotification_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_000000014128B270* pSecond = LogonQueueUpdateNotification_default_instance_;
@@ -40,7 +41,7 @@ void* sub_000000014128B1C0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_listener_2eproto();
         pSecond = LogonQueueUpdateNotification_default_instance_;
     }
-    void* pSecondName = LogonQueueUpdateNotification_descriptor_;
+    void* pSecondName = (void*)LogonQueueUpdateNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
     Deletable_000000014128B270* pThird = g_0000000141E10390;
@@ -49,7 +50,7 @@ void* sub_000000014128B1C0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_listener_2eproto();
         pThird = g_0000000141E10390;
     }
-    void* pThirdName = ExternalChallengeNotification_descriptor_;
+    void* pThirdName = (void*)ExternalChallengeNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pThirdName, reinterpret_cast<Owned_140718EE0*>(pThird));
 }

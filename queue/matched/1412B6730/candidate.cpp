@@ -9,7 +9,8 @@ void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescr
 
 struct Object_00000001412B6780;
 extern Object_00000001412B6780* g_0000000141E104F8;   // 0x0000000141E104F8
-extern void* NotificationReceivedNotification_descriptor_;   // 0x0000000141F67DF0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* NotificationReceivedNotification_descriptor_;   // 0x0000000141F67DF0
 
 // 0x00000001412B6730
 void sub_00000001412B6730()
@@ -20,7 +21,7 @@ void sub_00000001412B6730()
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_listener_2eproto();
     }
     void* pRecord = (void*)g_0000000141E104F8;
-    void* pKey = NotificationReceivedNotification_descriptor_;
+    void* pKey = (void*)NotificationReceivedNotification_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pKey, (Owned_140718EE0*)pRecord);
 }

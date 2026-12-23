@@ -30,18 +30,19 @@ extern Message_141272D20* g_0000000141E102C8;   // 0x0000000141E102C8
 extern Message_141272D20* g_0000000141E10288;   // 0x0000000141E10288
 extern Message_141272D20* g_0000000141E102B0;   // 0x0000000141E102B0
 extern Message_141272D20* g_0000000141E102C0;   // 0x0000000141E102C0
-extern void* ClientSdkVersionInfo_descriptor_;   // 0x0000000141F678B8
-extern void* ConnectRequest_descriptor_;   // 0x0000000141F678A8
-extern void* ConnectionMeteringContentHandles_descriptor_;   // 0x0000000141F678E0
-extern void* ConnectResponse_descriptor_;   // 0x0000000141F678E8
-extern void* BoundService_descriptor_;   // 0x0000000141F67888
-extern void* BindRequest_descriptor_;   // 0x0000000141F67878
-extern void* BindResponse_descriptor_;   // 0x0000000141F67910
-extern void* EchoRequest_descriptor_;   // 0x0000000141F678F8
-extern void* EchoResponse_descriptor_;   // 0x0000000141F67870
-extern void* DisconnectRequest_descriptor_;   // 0x0000000141F67898
-extern void* DisconnectNotification_descriptor_;   // 0x0000000141F67918
-extern void* EncryptRequest_descriptor_;   // 0x0000000141F67900
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ClientSdkVersionInfo_descriptor_;   // 0x0000000141F678B8
+extern const ::google::protobuf::Descriptor* ConnectRequest_descriptor_;   // 0x0000000141F678A8
+extern const ::google::protobuf::Descriptor* ConnectionMeteringContentHandles_descriptor_;   // 0x0000000141F678E0
+extern const ::google::protobuf::Descriptor* ConnectResponse_descriptor_;   // 0x0000000141F678E8
+extern const ::google::protobuf::Descriptor* BoundService_descriptor_;   // 0x0000000141F67888
+extern const ::google::protobuf::Descriptor* BindRequest_descriptor_;   // 0x0000000141F67878
+extern const ::google::protobuf::Descriptor* BindResponse_descriptor_;   // 0x0000000141F67910
+extern const ::google::protobuf::Descriptor* EchoRequest_descriptor_;   // 0x0000000141F678F8
+extern const ::google::protobuf::Descriptor* EchoResponse_descriptor_;   // 0x0000000141F67870
+extern const ::google::protobuf::Descriptor* DisconnectRequest_descriptor_;   // 0x0000000141F67898
+extern const ::google::protobuf::Descriptor* DisconnectNotification_descriptor_;   // 0x0000000141F67918
+extern const ::google::protobuf::Descriptor* EncryptRequest_descriptor_;   // 0x0000000141F67900
 
 void sub_0000000141272A10(void* p1, void* p2);   // 0x0000000141272A10
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();   // 0x0000000141272F40
@@ -59,7 +60,7 @@ void* sub_0000000141272AA0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();
         pInstance0 = Message_141E102B8::default_instance_;
     }
-    void* pName0 = ClientSdkVersionInfo_descriptor_;
+    void* pName0 = (void*)ClientSdkVersionInfo_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName0, static_cast<Owned_140718EE0*>(pInstance0));
     void* pInstance1 = Owner_141274DA0::default_instance_;
@@ -68,7 +69,7 @@ void* sub_0000000141272AA0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();
         pInstance1 = Owner_141274DA0::default_instance_;
     }
-    void* pName1 = ConnectRequest_descriptor_;
+    void* pName1 = (void*)ConnectRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName1, static_cast<Owned_140718EE0*>(pInstance1));
     void* pInstance2 = (void*)g_0000000141E10280;
@@ -77,7 +78,7 @@ void* sub_0000000141272AA0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();
         pInstance2 = (void*)g_0000000141E10280;
     }
-    void* pName2 = ConnectionMeteringContentHandles_descriptor_;
+    void* pName2 = (void*)ConnectionMeteringContentHandles_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName2, static_cast<Owned_140718EE0*>(pInstance2));
     void* pInstance3 = Parent_1412764C0::default_instance_;
@@ -86,7 +87,7 @@ void* sub_0000000141272AA0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();
         pInstance3 = Parent_1412764C0::default_instance_;
     }
-    void* pName3 = ConnectResponse_descriptor_;
+    void* pName3 = (void*)ConnectResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName3, static_cast<Owned_140718EE0*>(pInstance3));
     void* pInstance4 = (void*)g_0000000141E102D0;
@@ -95,7 +96,7 @@ void* sub_0000000141272AA0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();
         pInstance4 = (void*)g_0000000141E102D0;
     }
-    void* pName4 = BoundService_descriptor_;
+    void* pName4 = (void*)BoundService_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName4, static_cast<Owned_140718EE0*>(pInstance4));
     void* pInstance5 = (void*)g_0000000141E102A8;
@@ -104,7 +105,7 @@ void* sub_0000000141272AA0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();
         pInstance5 = (void*)g_0000000141E102A8;
     }
-    void* pName5 = BindRequest_descriptor_;
+    void* pName5 = (void*)BindRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName5, static_cast<Owned_140718EE0*>(pInstance5));
     void* pInstance6 = (void*)g_0000000141E102A0;
@@ -113,7 +114,7 @@ void* sub_0000000141272AA0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();
         pInstance6 = (void*)g_0000000141E102A0;
     }
-    void* pName6 = BindResponse_descriptor_;
+    void* pName6 = (void*)BindResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName6, static_cast<Owned_140718EE0*>(pInstance6));
     void* pInstance7 = Defaults_141278670::default_instance_;
@@ -122,7 +123,7 @@ void* sub_0000000141272AA0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();
         pInstance7 = Defaults_141278670::default_instance_;
     }
-    void* pName7 = EchoRequest_descriptor_;
+    void* pName7 = (void*)EchoRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName7, static_cast<Owned_140718EE0*>(pInstance7));
     void* pInstance8 = (void*)g_0000000141E102C8;
@@ -131,7 +132,7 @@ void* sub_0000000141272AA0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();
         pInstance8 = (void*)g_0000000141E102C8;
     }
-    void* pName8 = EchoResponse_descriptor_;
+    void* pName8 = (void*)EchoResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName8, static_cast<Owned_140718EE0*>(pInstance8));
     void* pInstance9 = (void*)g_0000000141E10288;
@@ -140,7 +141,7 @@ void* sub_0000000141272AA0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();
         pInstance9 = (void*)g_0000000141E10288;
     }
-    void* pName9 = DisconnectRequest_descriptor_;
+    void* pName9 = (void*)DisconnectRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName9, static_cast<Owned_140718EE0*>(pInstance9));
     void* pInstance10 = (void*)g_0000000141E102B0;
@@ -149,7 +150,7 @@ void* sub_0000000141272AA0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();
         pInstance10 = (void*)g_0000000141E102B0;
     }
-    void* pName10 = DisconnectNotification_descriptor_;
+    void* pName10 = (void*)DisconnectNotification_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName10, static_cast<Owned_140718EE0*>(pInstance10));
     void* pInstance11 = (void*)g_0000000141E102C0;
@@ -158,7 +159,7 @@ void* sub_0000000141272AA0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();
         pInstance11 = (void*)g_0000000141E102C0;
     }
-    void* pName11 = EncryptRequest_descriptor_;
+    void* pName11 = (void*)EncryptRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pName11, static_cast<Owned_140718EE0*>(pInstance11));
 }

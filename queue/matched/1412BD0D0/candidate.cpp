@@ -261,12 +261,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fservice_options_2eproto();   // 0x00000001412BD610
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* BGSServiceOptions_descriptor_;   // 0x0000000141F67E98
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* BGSServiceOptions_descriptor_;   // 0x0000000141F67E98
 struct Deletable_0000000140714120;
 extern Deletable_0000000140714120* g_0000000141E10558;   // 0x0000000141E10558
 extern const int g_00000001417F54E0[];   // 0x00000001417F54E0
-extern void* BGSServiceOptions_reflection_;   // 0x0000000141F67EB8
-extern void* SDKServiceOptions_descriptor_;   // 0x0000000141F67EA8
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* BGSServiceOptions_reflection_;   // 0x0000000141F67EB8
+extern const ::google::protobuf::Descriptor* SDKServiceOptions_descriptor_;   // 0x0000000141F67EA8
 extern void* SDKServiceOptions_reflection_;   // 0x0000000141F67EB0
 extern Deletable_0000000140714120* g_0000000141E10540;   // 0x0000000141E10540
 extern const int g_00000001417F5630[];   // 0x00000001417F5630
@@ -279,13 +281,13 @@ void sub_00000001412BD0D0()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/global_extensions/service_options.proto"));
 #line 45 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\global_extensions\\service_options.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    BGSServiceOptions_descriptor_ = (void*)file->message_type(0);
+    BGSServiceOptions_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)BGSServiceOptions_descriptor_, (Message_140712050* const&)g_0000000141E10558, (const int*)g_00000001417F54E0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor1 = (void*)file->message_type(1);
-    BGSServiceOptions_reflection_ = pReflection1;
-    SDKServiceOptions_descriptor_ = pDescriptor1;
+    BGSServiceOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    SDKServiceOptions_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     SDKServiceOptions_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)SDKServiceOptions_descriptor_, (Message_140712050* const&)g_0000000141E10540, (const int*)g_00000001417F5630, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);

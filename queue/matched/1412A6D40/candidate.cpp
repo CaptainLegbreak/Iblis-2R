@@ -9,7 +9,8 @@ void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescr
 
 struct Object_00000001412A6D90;
 extern Object_00000001412A6D90* g_0000000141E10498;   // 0x0000000141E10498
-extern void* VoiceCredentials_descriptor_;   // 0x0000000141F67D00
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* VoiceCredentials_descriptor_;   // 0x0000000141F67D00
 
 // 0x00000001412A6D40
 void sub_00000001412A6D40()
@@ -20,7 +21,7 @@ void sub_00000001412A6D40()
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fvoice_types_2eproto();
     }
     void* pRecord = (void*)g_0000000141E10498;
-    void* pKey = VoiceCredentials_descriptor_;
+    void* pKey = (void*)VoiceCredentials_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pKey, (Owned_140718EE0*)pRecord);
 }

@@ -12,9 +12,10 @@ struct Owned_140718EE0
 extern Deletable_00000001412C2E70* g_0000000141E10590;   // 0x0000000141E10590
 extern Deletable_00000001412C2E70* g_0000000141E10580;   // 0x0000000141E10580
 extern Deletable_00000001412C2E70* g_0000000141E10588;   // 0x0000000141E10588
-extern void* UnsignedIntRange_descriptor_;   // 0x0000000141F67F18
-extern void* SignedIntRange_descriptor_;   // 0x0000000141F67F30
-extern void* FloatRange_descriptor_;   // 0x0000000141F67F20
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* UnsignedIntRange_descriptor_;   // 0x0000000141F67F18
+extern const ::google::protobuf::Descriptor* SignedIntRange_descriptor_;   // 0x0000000141F67F30
+extern const ::google::protobuf::Descriptor* FloatRange_descriptor_;   // 0x0000000141F67F20
 
 void sub_00000001412C2D30(void* p1, void* p2);   // 0x00000001412C2D30
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2frange_2eproto();   // 0x00000001412C2F10
@@ -31,7 +32,7 @@ void* sub_00000001412C2DC0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2frange_2eproto();
         pFirst = g_0000000141E10590;
     }
-    void* pFirstName = UnsignedIntRange_descriptor_;
+    void* pFirstName = (void*)UnsignedIntRange_descriptor_;
     void* pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pFirstName, reinterpret_cast<Owned_140718EE0*>(pFirst));
     Deletable_00000001412C2E70* pSecond = g_0000000141E10580;
@@ -40,7 +41,7 @@ void* sub_00000001412C2DC0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2frange_2eproto();
         pSecond = g_0000000141E10580;
     }
-    void* pSecondName = SignedIntRange_descriptor_;
+    void* pSecondName = (void*)SignedIntRange_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pSecondName, reinterpret_cast<Owned_140718EE0*>(pSecond));
     Deletable_00000001412C2E70* pThird = g_0000000141E10588;
@@ -49,7 +50,7 @@ void* sub_00000001412C2DC0(void* p1, void* p2)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2frange_2eproto();
         pThird = g_0000000141E10588;
     }
-    void* pThirdName = FloatRange_descriptor_;
+    void* pThirdName = (void*)FloatRange_descriptor_;
     pRegistry = sub_0000000140A69D80();
     return sub_0000000140A6A0B0(pRegistry, pThirdName, reinterpret_cast<Owned_140718EE0*>(pThird));
 }

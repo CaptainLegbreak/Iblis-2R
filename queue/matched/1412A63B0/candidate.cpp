@@ -157,7 +157,8 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 extern const char g_00000001417F1690[];   // 0x00000001417F1690
 void sub_00000001412A6320();   // 0x00000001412A6320
 extern char g_00000001417F17D8[];   // 0x00000001417F17D8
-extern void* g_0000000141E10490;   // 0x0000000141E10490
+struct Object_00000001412A6370;
+extern Object_00000001412A6370* g_0000000141E10490;   // 0x0000000141E10490
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001412A6370();   // 0x00000001412A6370
 
@@ -204,6 +205,6 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fmessage_types_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_00000001417F1690, 153);
     InternalRegisterGeneratedFile("bgs/low/pb/client/message_types.proto", (void (*)(void*, void*))&sub_00000001412A6320);
-    g_0000000141E10490 = (void*)new Object1_1412A63B0;
+    g_0000000141E10490 = (Object_00000001412A6370*)(new Object1_1412A63B0);
     sub_0000000140A6C280(&sub_00000001412A6370);
 }

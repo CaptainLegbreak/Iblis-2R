@@ -261,12 +261,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fblock_list_listener_2eproto();   // 0x00000001412AFD30
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* BlockedPlayerAddedNotification_descriptor_;   // 0x0000000141F67DA8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* BlockedPlayerAddedNotification_descriptor_;   // 0x0000000141F67DA8
 struct Deletable_00000001412AFCC0;
 extern Deletable_00000001412AFCC0* g_0000000141E104D8;   // 0x0000000141E104D8
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* BlockedPlayerAddedNotification_reflection_;   // 0x0000000141F67DB0
-extern void* BlockedPlayerRemovedNotification_descriptor_;   // 0x0000000141F67DC0
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* BlockedPlayerAddedNotification_reflection_;   // 0x0000000141F67DB0
+extern const ::google::protobuf::Descriptor* BlockedPlayerRemovedNotification_descriptor_;   // 0x0000000141F67DC0
 extern void* BlockedPlayerRemovedNotification_reflection_;   // 0x0000000141F67DA0
 extern Deletable_00000001412AFCC0* g_0000000141E104E0;   // 0x0000000141E104E0
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
@@ -279,13 +281,13 @@ void sub_00000001412AF860()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v1/block_list_listener.proto"));
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\block_list_listener.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    BlockedPlayerAddedNotification_descriptor_ = (void*)file->message_type(0);
+    BlockedPlayerAddedNotification_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)BlockedPlayerAddedNotification_descriptor_, (Message_140712050* const&)g_0000000141E104D8, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor1 = (void*)file->message_type(1);
-    BlockedPlayerAddedNotification_reflection_ = pReflection1;
-    BlockedPlayerRemovedNotification_descriptor_ = pDescriptor1;
+    BlockedPlayerAddedNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    BlockedPlayerRemovedNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     BlockedPlayerRemovedNotification_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)BlockedPlayerRemovedNotification_descriptor_, (Message_140712050* const&)g_0000000141E104E0, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);

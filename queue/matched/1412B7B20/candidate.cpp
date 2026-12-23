@@ -261,12 +261,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_players_listener_2eproto();   // 0x00000001412B7FF0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* RecentPlayersAddedNotification_descriptor_;   // 0x0000000141F67E28
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* RecentPlayersAddedNotification_descriptor_;   // 0x0000000141F67E28
 struct Deletable_00000001412B7F80;
 extern Deletable_00000001412B7F80* g_0000000141E10500;   // 0x0000000141E10500
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* RecentPlayersAddedNotification_reflection_;   // 0x0000000141F67E20
-extern void* RecentPlayersRemovedNotification_descriptor_;   // 0x0000000141F67E18
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* RecentPlayersAddedNotification_reflection_;   // 0x0000000141F67E20
+extern const ::google::protobuf::Descriptor* RecentPlayersRemovedNotification_descriptor_;   // 0x0000000141F67E18
 extern void* RecentPlayersRemovedNotification_reflection_;   // 0x0000000141F67E08
 extern Deletable_00000001412B7F80* g_0000000141E10508;   // 0x0000000141E10508
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
@@ -279,13 +281,13 @@ void sub_00000001412B7B20()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v1/recent_players_listener.proto"));
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\recent_players_listener.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    RecentPlayersAddedNotification_descriptor_ = (void*)file->message_type(0);
+    RecentPlayersAddedNotification_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)RecentPlayersAddedNotification_descriptor_, (Message_140712050* const&)g_0000000141E10500, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor1 = (void*)file->message_type(1);
-    RecentPlayersAddedNotification_reflection_ = pReflection1;
-    RecentPlayersRemovedNotification_descriptor_ = pDescriptor1;
+    RecentPlayersAddedNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    RecentPlayersRemovedNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     RecentPlayersRemovedNotification_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)RecentPlayersRemovedNotification_descriptor_, (Message_140712050* const&)g_0000000141E10508, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);

@@ -43,22 +43,23 @@ struct Plain_14141C5A0
 };
 
 extern Deletable_14141C5A0* g_0000000141E109F0;   // 0x0000000141E109F0
-extern Deletable_14141C5A0* LimitedTimeEventStatus_reflection_;   // 0x0000000141F68428
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* LimitedTimeEventStatus_reflection_;   // 0x0000000141F68428
 extern Deletable_14141C5A0* g_0000000141E109E8;   // 0x0000000141E109E8
 extern Plain_14141C5A0* g_0000000141F68420;   // 0x0000000141F68420
-extern Deletable_14141C5A0* LimitedTimeEventModifier_reflection_;   // 0x0000000141F68410
+extern const ::google::protobuf::internal::GeneratedMessageReflection* LimitedTimeEventModifier_reflection_;   // 0x0000000141F68410
 extern Deletable_14141C5A0* g_0000000141E109F8;   // 0x0000000141E109F8
-extern Deletable_14141C5A0* LimitedTimeEventIntegerParam_reflection_;   // 0x0000000141F68418
+extern const ::google::protobuf::internal::GeneratedMessageReflection* LimitedTimeEventIntegerParam_reflection_;   // 0x0000000141F68418
 
 // Deletes the file's default instances and its owned string (a generated message file's shutdown).
 // 0x000000014141C5A0
 void sub_000000014141C5A0()
 {
     delete g_0000000141E109F0;
-    delete LimitedTimeEventStatus_reflection_;
+    delete ((Deletable_14141C5A0*)LimitedTimeEventStatus_reflection_);
     delete g_0000000141E109E8;
     delete g_0000000141F68420;
-    delete LimitedTimeEventModifier_reflection_;
+    delete ((Deletable_14141C5A0*)LimitedTimeEventModifier_reflection_);
     delete g_0000000141E109F8;
-    delete LimitedTimeEventIntegerParam_reflection_;
+    delete ((Deletable_14141C5A0*)LimitedTimeEventIntegerParam_reflection_);
 }

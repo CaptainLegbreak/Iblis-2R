@@ -30,7 +30,8 @@ struct Deletable_1412BF2D0
 };
 
 extern Deletable_1412BF2D0* g_0000000141E10560;   // 0x0000000141E10560
-extern Deletable_1412BF2D0* BGSMethodOptions_reflection_;   // 0x0000000141F67EC0
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* BGSMethodOptions_reflection_;   // 0x0000000141F67EC0
 extern void* g_0000000141E10568;   // 0x0000000141E10568
 
 // Deletes the two singletons, then frees the buffer through the default allocator.
@@ -38,7 +39,7 @@ extern void* g_0000000141E10568;   // 0x0000000141E10568
 void sub_00000001412BF2D0()
 {
     delete g_0000000141E10560;
-    delete BGSMethodOptions_reflection_;
+    delete ((Deletable_1412BF2D0*)BGSMethodOptions_reflection_);
     IAllocator* pAllocator = GetAllocator();
     if (g_0000000141E10568)
         pAllocator->Free(g_0000000141E10568);

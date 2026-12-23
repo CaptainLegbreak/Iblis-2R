@@ -261,12 +261,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_config_2eproto();   // 0x0000000141266E10
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* RPCMethodConfig_descriptor_;   // 0x0000000141F677A0
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* RPCMethodConfig_descriptor_;   // 0x0000000141F677A0
 struct Deletable_0000000141266DA0;
 extern Deletable_0000000141266DA0* g_0000000141E10228;   // 0x0000000141E10228
 extern const int g_00000001417E9AB8[];   // 0x00000001417E9AB8
-extern void* RPCMethodConfig_reflection_;   // 0x0000000141F677B0
-extern void* RPCMeterConfig_descriptor_;   // 0x0000000141F677B8
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* RPCMethodConfig_reflection_;   // 0x0000000141F677B0
+extern const ::google::protobuf::Descriptor* RPCMeterConfig_descriptor_;   // 0x0000000141F677B8
 extern void* RPCMeterConfig_reflection_;   // 0x0000000141F677C0
 extern Deletable_0000000141266DA0* g_0000000141E10220;   // 0x0000000141E10220
 extern const int g_00000001417E9A08[];   // 0x00000001417E9A08
@@ -279,13 +281,13 @@ void sub_0000000141266940()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/rpc_config.proto"));
 #line 45 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\rpc_config.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    RPCMethodConfig_descriptor_ = (void*)file->message_type(0);
+    RPCMethodConfig_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)RPCMethodConfig_descriptor_, (Message_140712050* const&)g_0000000141E10228, (const int*)g_00000001417E9AB8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
     void* pDescriptor1 = (void*)file->message_type(1);
-    RPCMethodConfig_reflection_ = pReflection1;
-    RPCMeterConfig_descriptor_ = pDescriptor1;
+    RPCMethodConfig_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    RPCMeterConfig_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     RPCMeterConfig_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)RPCMeterConfig_descriptor_, (Message_140712050* const&)g_0000000141E10220, (const int*)g_00000001417E9A08, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);

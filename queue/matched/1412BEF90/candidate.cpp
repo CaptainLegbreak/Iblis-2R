@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2fmethod_options_2eproto();   // 0x00000001412BF350
 // the message's descriptor, reflection, default instance and field offsets
-extern void* BGSMethodOptions_descriptor_;   // 0x0000000141F67EC8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* BGSMethodOptions_descriptor_;   // 0x0000000141F67EC8
 extern void* BGSMethodOptions_reflection_;   // 0x0000000141F67EC0
 struct Deletable_1412BF2D0;
 extern Deletable_1412BF2D0* g_0000000141E10560;   // 0x0000000141E10560
@@ -271,7 +272,7 @@ void sub_00000001412BEF90()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/global_extensions/method_options.proto"));
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\global_extensions\\method_options.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    BGSMethodOptions_descriptor_ = (void*)file->message_type(0);
+    BGSMethodOptions_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     BGSMethodOptions_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)BGSMethodOptions_descriptor_, (Message_140712050* const&)g_0000000141E10560, (const int*)g_00000001417F5AD0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x58);

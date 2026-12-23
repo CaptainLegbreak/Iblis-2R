@@ -158,7 +158,8 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x0000
 extern const char g_00000001417EBC00[];   // 0x00000001417EBC00
 void sub_000000014127A990();   // 0x000000014127A990
 extern const char g_00000001417EBCE8[];   // 0x00000001417EBCE8
-extern void* g_0000000141E102D8;   // 0x0000000141E102D8
+struct Object_000000014127A9E0;
+extern Object_000000014127A9E0* g_0000000141E102D8;   // 0x0000000141E102D8
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_000000014127A9E0();   // 0x000000014127A9E0
 
@@ -206,6 +207,6 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_account
     protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();
     sub_0000000140A808C0(g_00000001417EBC00, 229);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/game_account_handle.proto", (void (*)(void*, void*))&sub_000000014127A990);
-    g_0000000141E102D8 = (void*)new Object1_14127AA20;
+    g_0000000141E102D8 = (Object_000000014127A9E0*)(new Object1_14127AA20);
     sub_0000000140A6C280(&sub_000000014127A9E0);
 }

@@ -261,12 +261,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_listener_2eproto();   // 0x00000001412AE0E0
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* SubscribeNotification_descriptor_;   // 0x0000000141F67D88
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* SubscribeNotification_descriptor_;   // 0x0000000141F67D88
 struct Deletable_00000001412AE070;
 extern Deletable_00000001412AE070* SubscribeNotification_default_instance_;   // 0x0000000141E104C8
 extern const int g_000000014176F9E0[];   // 0x000000014176F9E0
-extern void* SubscribeNotification_reflection_;   // 0x0000000141F67D80
-extern void* StateChangedNotification_descriptor_;   // 0x0000000141F67D90
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeNotification_reflection_;   // 0x0000000141F67D80
+extern const ::google::protobuf::Descriptor* StateChangedNotification_descriptor_;   // 0x0000000141F67D90
 extern void* StateChangedNotification_reflection_;   // 0x0000000141F67D98
 extern Deletable_00000001412AE070* StateChangedNotification_default_instance_;   // 0x0000000141E104D0
 extern const int g_000000014176F9E0_2[];   // 0x000000014176F9E0
@@ -279,13 +281,13 @@ void sub_00000001412ADC10()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/presence_listener.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\presence_listener.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    SubscribeNotification_descriptor_ = (void*)file->message_type(0);
+    SubscribeNotification_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)SubscribeNotification_descriptor_, (Message_140712050* const&)SubscribeNotification_default_instance_, (const int*)g_000000014176F9E0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor1 = (void*)file->message_type(1);
-    SubscribeNotification_reflection_ = pReflection1;
-    StateChangedNotification_descriptor_ = pDescriptor1;
+    SubscribeNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    StateChangedNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     StateChangedNotification_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)StateChangedNotification_descriptor_, (Message_140712050* const&)StateChangedNotification_default_instance_, (const int*)g_000000014176F9E0_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);

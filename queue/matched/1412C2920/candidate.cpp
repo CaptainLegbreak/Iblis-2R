@@ -261,16 +261,18 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2frange_2eproto();   // 0x00000001412C2F10
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* UnsignedIntRange_descriptor_;   // 0x0000000141F67F18
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* UnsignedIntRange_descriptor_;   // 0x0000000141F67F18
 struct Deletable_00000001412C2E70;
 extern Deletable_00000001412C2E70* g_0000000141E10590;   // 0x0000000141E10590
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* UnsignedIntRange_reflection_;   // 0x0000000141F67F10
-extern void* SignedIntRange_descriptor_;   // 0x0000000141F67F30
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsignedIntRange_reflection_;   // 0x0000000141F67F10
+extern const ::google::protobuf::Descriptor* SignedIntRange_descriptor_;   // 0x0000000141F67F30
 extern Deletable_00000001412C2E70* g_0000000141E10580;   // 0x0000000141E10580
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
-extern void* SignedIntRange_reflection_;   // 0x0000000141F67F28
-extern void* FloatRange_descriptor_;   // 0x0000000141F67F20
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SignedIntRange_reflection_;   // 0x0000000141F67F28
+extern const ::google::protobuf::Descriptor* FloatRange_descriptor_;   // 0x0000000141F67F20
 extern void* FloatRange_reflection_;   // 0x0000000141F67F00
 extern Deletable_00000001412C2E70* g_0000000141E10588;   // 0x0000000141E10588
 extern const int g_000000014176F700[];   // 0x000000014176F700
@@ -283,19 +285,19 @@ void sub_00000001412C2920()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/global_extensions/range.proto"));
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\global_extensions\\range.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    UnsignedIntRange_descriptor_ = (void*)file->message_type(0);
+    UnsignedIntRange_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)UnsignedIntRange_descriptor_, (Message_140712050* const&)g_0000000141E10590, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    UnsignedIntRange_reflection_ = pReflection1;
-    SignedIntRange_descriptor_ = pDescriptor1;
+    UnsignedIntRange_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    SignedIntRange_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)SignedIntRange_descriptor_, (Message_140712050* const&)g_0000000141E10580, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor3 = (void*)file->message_type(2);
-    SignedIntRange_reflection_ = pReflection3;
-    FloatRange_descriptor_ = pDescriptor3;
+    SignedIntRange_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    FloatRange_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     FloatRange_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)FloatRange_descriptor_, (Message_140712050* const&)g_0000000141E10588, (const int*)g_000000014176F700, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);

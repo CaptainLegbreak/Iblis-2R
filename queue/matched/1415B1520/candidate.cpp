@@ -10,16 +10,16 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern unsigned long long g_00000001419EB838;   // 0x00000001419EB838
-extern void* g_00000001419EB828;   // 0x00000001419EB828
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
+struct State_140158B10;
+extern State_140158B10* g_00000001419EB828;   // 0x00000001419EB828
 
 // 0x00000001415B1520
 void sub_00000001415B1520()
 {
     if (!(g_00000001419EB838 & 0x8000000000000000ull))
     {
-        void* pMemory = g_00000001419EB828;
+        void* pMemory = (void*)g_00000001419EB828;
         sub_0000000140BB4BD0()->Free(pMemory);
-        g_00000001419EB828 = nullptr;
+        g_00000001419EB828 = (State_140158B10*)nullptr;
     }
 }

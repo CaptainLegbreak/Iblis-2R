@@ -257,7 +257,8 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fchannel_id_2eproto();   // 0x00000001412708C0
 // the message's descriptor, reflection, default instance and field offsets
-extern void* ChannelId_descriptor_;   // 0x0000000141F67850
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ChannelId_descriptor_;   // 0x0000000141F67850
 extern void* ChannelId_reflection_;   // 0x0000000141F67858
 struct Holder;
 extern Holder* default_instance_;   // 0x0000000141E10270
@@ -271,7 +272,7 @@ void sub_0000000141270540()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v1/channel_id.proto"));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\channel_id.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    ChannelId_descriptor_ = (void*)file->message_type(0);
+    ChannelId_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     ChannelId_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ChannelId_descriptor_, (Message_140712050* const&)default_instance_, (const int*)g_00000001417D4128, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);

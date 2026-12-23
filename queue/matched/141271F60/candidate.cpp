@@ -262,62 +262,65 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fconnection_service_2eproto();   // 0x0000000141272F40
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* ClientSdkVersionInfo_descriptor_;   // 0x0000000141F678B8
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* ClientSdkVersionInfo_descriptor_;   // 0x0000000141F678B8
 extern void* ClientSdkVersionInfo_default_instance_;   // 0x0000000141E102B8
 extern int g_0000000141749290[];   // 0x0000000141749290
-extern void* ClientSdkVersionInfo_reflection_;   // 0x0000000141F678C0
-extern void* ConnectRequest_descriptor_;   // 0x0000000141F678A8
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ClientSdkVersionInfo_reflection_;   // 0x0000000141F678C0
+extern const ::google::protobuf::Descriptor* ConnectRequest_descriptor_;   // 0x0000000141F678A8
 struct Owner_141274DA0;
 extern Owner_141274DA0* ConnectRequest_default_instance_;   // 0x0000000141E10298
 extern const int g_00000001417EB6C8[];   // 0x00000001417EB6C8
-extern void* ConnectRequest_reflection_;   // 0x0000000141F678D8
-extern void* ConnectionMeteringContentHandles_descriptor_;   // 0x0000000141F678E0
-extern void* g_0000000141E10280;   // 0x0000000141E10280
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ConnectRequest_reflection_;   // 0x0000000141F678D8
+extern const ::google::protobuf::Descriptor* ConnectionMeteringContentHandles_descriptor_;   // 0x0000000141F678E0
+struct Message_141272D20;
+extern Message_141272D20* g_0000000141E10280;   // 0x0000000141E10280
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
-extern void* ConnectionMeteringContentHandles_reflection_;   // 0x0000000141F67920
-extern void* ConnectResponse_descriptor_;   // 0x0000000141F678E8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ConnectionMeteringContentHandles_reflection_;   // 0x0000000141F67920
+extern const ::google::protobuf::Descriptor* ConnectResponse_descriptor_;   // 0x0000000141F678E8
 struct Parent_1412764C0;
 struct Message_141E10278
 {
     static Parent_1412764C0* default_instance_;   // 0x0000000141E10278
 };
 extern const int g_00000001417EBA70[];   // 0x00000001417EBA70
-extern void* ConnectResponse_reflection_;   // 0x0000000141F67928
-extern void* BoundService_descriptor_;   // 0x0000000141F67888
-extern void* g_0000000141E102D0;   // 0x0000000141E102D0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ConnectResponse_reflection_;   // 0x0000000141F67928
+extern const ::google::protobuf::Descriptor* BoundService_descriptor_;   // 0x0000000141F67888
+extern Message_141272D20* g_0000000141E102D0;   // 0x0000000141E102D0
 extern const int g_000000014176F700[];   // 0x000000014176F700
-extern void* BoundService_reflection_;   // 0x0000000141F678C8
-extern void* BindRequest_descriptor_;   // 0x0000000141F67878
-extern void* g_0000000141E102A8;   // 0x0000000141E102A8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* BoundService_reflection_;   // 0x0000000141F678C8
+extern const ::google::protobuf::Descriptor* BindRequest_descriptor_;   // 0x0000000141F67878
+extern Message_141272D20* g_0000000141E102A8;   // 0x0000000141E102A8
 extern const int g_00000001417EB4F0[];   // 0x00000001417EB4F0
-extern void* BindRequest_reflection_;   // 0x0000000141F67868
-extern void* BindResponse_descriptor_;   // 0x0000000141F67910
-extern void* g_0000000141E102A0;   // 0x0000000141E102A0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* BindRequest_reflection_;   // 0x0000000141F67868
+extern const ::google::protobuf::Descriptor* BindResponse_descriptor_;   // 0x0000000141F67910
+extern Message_141272D20* g_0000000141E102A0;   // 0x0000000141E102A0
 extern const int g_0000000141749CD4_2[];   // 0x0000000141749CD4
-extern void* BindResponse_reflection_;   // 0x0000000141F678F0
-extern void* EchoRequest_descriptor_;   // 0x0000000141F678F8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* BindResponse_reflection_;   // 0x0000000141F678F0
+extern const ::google::protobuf::Descriptor* EchoRequest_descriptor_;   // 0x0000000141F678F8
 struct Defaults_141278670;
 struct Message_141E10290
 {
     static Defaults_141278670* default_instance_;   // 0x0000000141E10290
 };
 extern const int g_00000001417D2410[];   // 0x00000001417D2410
-extern void* EchoRequest_reflection_;   // 0x0000000141F67880
-extern void* EchoResponse_descriptor_;   // 0x0000000141F67870
-extern void* g_0000000141E102C8;   // 0x0000000141E102C8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* EchoRequest_reflection_;   // 0x0000000141F67880
+extern const ::google::protobuf::Descriptor* EchoResponse_descriptor_;   // 0x0000000141F67870
+extern Message_141272D20* g_0000000141E102C8;   // 0x0000000141E102C8
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* EchoResponse_reflection_;   // 0x0000000141F67890
-extern void* DisconnectRequest_descriptor_;   // 0x0000000141F67898
-extern void* g_0000000141E10288;   // 0x0000000141E10288
+extern const ::google::protobuf::internal::GeneratedMessageReflection* EchoResponse_reflection_;   // 0x0000000141F67890
+extern const ::google::protobuf::Descriptor* DisconnectRequest_descriptor_;   // 0x0000000141F67898
+extern Message_141272D20* g_0000000141E10288;   // 0x0000000141E10288
 extern const int g_0000000141749CD4_3[];   // 0x0000000141749CD4
-extern void* DisconnectRequest_reflection_;   // 0x0000000141F678A0
-extern void* DisconnectNotification_descriptor_;   // 0x0000000141F67918
-extern void* g_0000000141E102B0;   // 0x0000000141E102B0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* DisconnectRequest_reflection_;   // 0x0000000141F678A0
+extern const ::google::protobuf::Descriptor* DisconnectNotification_descriptor_;   // 0x0000000141F67918
+extern Message_141272D20* g_0000000141E102B0;   // 0x0000000141E102B0
 extern const int g_000000014174E950[];   // 0x000000014174E950
-extern void* DisconnectNotification_reflection_;   // 0x0000000141F678D0
-extern void* EncryptRequest_descriptor_;   // 0x0000000141F67900
+extern const ::google::protobuf::internal::GeneratedMessageReflection* DisconnectNotification_reflection_;   // 0x0000000141F678D0
+extern const ::google::protobuf::Descriptor* EncryptRequest_descriptor_;   // 0x0000000141F67900
 extern void* EncryptRequest_reflection_;   // 0x0000000141F67908
-extern void* g_0000000141E102C0;   // 0x0000000141E102C0
+extern Message_141272D20* g_0000000141E102C0;   // 0x0000000141E102C0
 extern const int g_000000014173B81C[];   // 0x000000014173B81C
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
@@ -328,73 +331,73 @@ void sub_0000000141271F60()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/connection_service.proto"));
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\connection_service.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    ClientSdkVersionInfo_descriptor_ = (void*)file->message_type(0);
+    ClientSdkVersionInfo_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ClientSdkVersionInfo_descriptor_, (Message_140712050* const&)ClientSdkVersionInfo_default_instance_, (const int*)g_0000000141749290, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor1 = (void*)file->message_type(1);
-    ClientSdkVersionInfo_reflection_ = pReflection1;
-    ConnectRequest_descriptor_ = pDescriptor1;
+    ClientSdkVersionInfo_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    ConnectRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ConnectRequest_descriptor_, (Message_140712050* const&)ConnectRequest_default_instance_, (const int*)g_00000001417EB6C8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor3 = (void*)file->message_type(2);
-    ConnectRequest_reflection_ = pReflection3;
-    ConnectionMeteringContentHandles_descriptor_ = pDescriptor3;
+    ConnectRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    ConnectionMeteringContentHandles_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ConnectionMeteringContentHandles_descriptor_, (Message_140712050* const&)g_0000000141E10280, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor5 = (void*)file->message_type(3);
-    ConnectionMeteringContentHandles_reflection_ = pReflection5;
-    ConnectResponse_descriptor_ = pDescriptor5;
+    ConnectionMeteringContentHandles_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection5;
+    ConnectResponse_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ConnectResponse_descriptor_, (Message_140712050* const&)Message_141E10278::default_instance_, (const int*)g_00000001417EBA70, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x60);
     void* pDescriptor7 = (void*)file->message_type(4);
-    ConnectResponse_reflection_ = pReflection7;
-    BoundService_descriptor_ = pDescriptor7;
+    ConnectResponse_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection7;
+    BoundService_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor7;
     GeneratedMessageReflection_140712050* pReflection9 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)BoundService_descriptor_, (Message_140712050* const&)g_0000000141E102D0, (const int*)g_000000014176F700, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor9 = (void*)file->message_type(5);
-    BoundService_reflection_ = pReflection9;
-    BindRequest_descriptor_ = pDescriptor9;
+    BoundService_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection9;
+    BindRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor9;
     GeneratedMessageReflection_140712050* pReflection11 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)BindRequest_descriptor_, (Message_140712050* const&)g_0000000141E102A8, (const int*)g_00000001417EB4F0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x78);
     void* pDescriptor11 = (void*)file->message_type(6);
-    BindRequest_reflection_ = pReflection11;
-    BindResponse_descriptor_ = pDescriptor11;
+    BindRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection11;
+    BindResponse_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor11;
     GeneratedMessageReflection_140712050* pReflection13 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)BindResponse_descriptor_, (Message_140712050* const&)g_0000000141E102A0, (const int*)g_0000000141749CD4_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
     void* pDescriptor13 = (void*)file->message_type(7);
-    BindResponse_reflection_ = pReflection13;
-    EchoRequest_descriptor_ = pDescriptor13;
+    BindResponse_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection13;
+    EchoRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor13;
     GeneratedMessageReflection_140712050* pReflection15 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)EchoRequest_descriptor_, (Message_140712050* const&)Message_141E10290::default_instance_, (const int*)g_00000001417D2410, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor15 = (void*)file->message_type(8);
-    EchoRequest_reflection_ = pReflection15;
-    EchoResponse_descriptor_ = pDescriptor15;
+    EchoRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection15;
+    EchoResponse_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor15;
     GeneratedMessageReflection_140712050* pReflection17 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)EchoResponse_descriptor_, (Message_140712050* const&)g_0000000141E102C8, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor17 = (void*)file->message_type(9);
-    EchoResponse_reflection_ = pReflection17;
-    DisconnectRequest_descriptor_ = pDescriptor17;
+    EchoResponse_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection17;
+    DisconnectRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor17;
     GeneratedMessageReflection_140712050* pReflection19 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)DisconnectRequest_descriptor_, (Message_140712050* const&)g_0000000141E10288, (const int*)g_0000000141749CD4_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x20);
     void* pDescriptor19 = (void*)file->message_type(10);
-    DisconnectRequest_reflection_ = pReflection19;
-    DisconnectNotification_descriptor_ = pDescriptor19;
+    DisconnectRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection19;
+    DisconnectNotification_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor19;
     GeneratedMessageReflection_140712050* pReflection21 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)DisconnectNotification_descriptor_, (Message_140712050* const&)g_0000000141E102B0, (const int*)g_000000014174E950, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor21 = (void*)file->message_type(11);
-    DisconnectNotification_reflection_ = pReflection21;
-    EncryptRequest_descriptor_ = pDescriptor21;
+    DisconnectNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection21;
+    EncryptRequest_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor21;
     void* pMemory = GeneratedMessageReflection_140712050::operator new(sizeof(GeneratedMessageReflection_140712050));
     if (pMemory)
         EncryptRequest_reflection_ = new (pMemory) GeneratedMessageReflection_140712050(

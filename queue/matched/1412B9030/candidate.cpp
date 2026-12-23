@@ -261,31 +261,33 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fserver_2fv2_2fchannel_types_2eproto();   // 0x00000001412B9970
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* CreateChannelServerOptions_descriptor_;   // 0x0000000141F67E90
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* CreateChannelServerOptions_descriptor_;   // 0x0000000141F67E90
 struct Deletable_00000001412B9850;
 extern Deletable_00000001412B9850* CreateChannelServerOptions_default_instance_;   // 0x0000000141E10518
 extern const int g_00000001417F5068[];   // 0x00000001417F5068
-extern void* CreateChannelServerOptions_reflection_;   // 0x0000000141F67E38
-extern void* ChannelStateOptions_descriptor_;   // 0x0000000141F67E78
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* CreateChannelServerOptions_reflection_;   // 0x0000000141F67E38
+extern const ::google::protobuf::Descriptor* ChannelStateOptions_descriptor_;   // 0x0000000141F67E78
 extern Deletable_00000001412B9850* g_0000000141E10520;   // 0x0000000141E10520
 extern const int g_00000001417CE7D8[];   // 0x00000001417CE7D8
-extern void* ChannelStateOptions_reflection_;   // 0x0000000141F67E40
-extern void* ChannelStateAssignment_descriptor_;   // 0x0000000141F67E30
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelStateOptions_reflection_;   // 0x0000000141F67E40
+extern const ::google::protobuf::Descriptor* ChannelStateAssignment_descriptor_;   // 0x0000000141F67E30
 extern Deletable_00000001412B9850* ChannelStateAssignment_default_instance_;   // 0x0000000141E10510
 extern const int g_000000014176F9E0[];   // 0x000000014176F9E0
-extern void* ChannelStateAssignment_reflection_;   // 0x0000000141F67E60
-extern void* UpdateMemberStateOptions_descriptor_;   // 0x0000000141F67E50
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelStateAssignment_reflection_;   // 0x0000000141F67E60
+extern const ::google::protobuf::Descriptor* UpdateMemberStateOptions_descriptor_;   // 0x0000000141F67E50
 extern Deletable_00000001412B9850* UpdateMemberStateOptions_default_instance_;   // 0x0000000141E10530
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* UpdateMemberStateOptions_reflection_;   // 0x0000000141F67E48
-extern void* MemberStateAssignment_descriptor_;   // 0x0000000141F67E68
+extern const ::google::protobuf::internal::GeneratedMessageReflection* UpdateMemberStateOptions_reflection_;   // 0x0000000141F67E48
+extern const ::google::protobuf::Descriptor* MemberStateAssignment_descriptor_;   // 0x0000000141F67E68
 struct Message_141E10538
 {
     static Deletable_00000001412B9850* default_instance_;   // 0x0000000141E10538
 };
 extern const int g_000000014174A138_2[];   // 0x000000014174A138
-extern void* MemberStateAssignment_reflection_;   // 0x0000000141F67E70
-extern void* ActiveChannelDescription_descriptor_;   // 0x0000000141F67E80
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberStateAssignment_reflection_;   // 0x0000000141F67E70
+extern const ::google::protobuf::Descriptor* ActiveChannelDescription_descriptor_;   // 0x0000000141F67E80
 extern void* ActiveChannelDescription_reflection_;   // 0x0000000141F67E88
 extern Deletable_00000001412B9850* ActiveChannelDescription_default_instance_;   // 0x0000000141E10528
 extern const int g_000000014174A138_3[];   // 0x000000014174A138
@@ -298,37 +300,37 @@ void sub_00000001412B9030()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/server/v2/channel_types.proto"));
 #line 58 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\server\\v2\\channel_types.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    CreateChannelServerOptions_descriptor_ = (void*)file->message_type(0);
+    CreateChannelServerOptions_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)CreateChannelServerOptions_descriptor_, (Message_140712050* const&)CreateChannelServerOptions_default_instance_, (const int*)g_00000001417F5068, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x68);
     void* pDescriptor1 = (void*)file->message_type(1);
-    CreateChannelServerOptions_reflection_ = pReflection1;
-    ChannelStateOptions_descriptor_ = pDescriptor1;
+    CreateChannelServerOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    ChannelStateOptions_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ChannelStateOptions_descriptor_, (Message_140712050* const&)g_0000000141E10520, (const int*)g_00000001417CE7D8, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor3 = (void*)file->message_type(2);
-    ChannelStateOptions_reflection_ = pReflection3;
-    ChannelStateAssignment_descriptor_ = pDescriptor3;
+    ChannelStateOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
+    ChannelStateAssignment_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor3;
     GeneratedMessageReflection_140712050* pReflection5 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ChannelStateAssignment_descriptor_, (Message_140712050* const&)ChannelStateAssignment_default_instance_, (const int*)g_000000014176F9E0, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
     void* pDescriptor5 = (void*)file->message_type(3);
-    ChannelStateAssignment_reflection_ = pReflection5;
-    UpdateMemberStateOptions_descriptor_ = pDescriptor5;
+    ChannelStateAssignment_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection5;
+    UpdateMemberStateOptions_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor5;
     GeneratedMessageReflection_140712050* pReflection7 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)UpdateMemberStateOptions_descriptor_, (Message_140712050* const&)UpdateMemberStateOptions_default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor7 = (void*)file->message_type(4);
-    UpdateMemberStateOptions_reflection_ = pReflection7;
-    MemberStateAssignment_descriptor_ = pDescriptor7;
+    UpdateMemberStateOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection7;
+    MemberStateAssignment_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor7;
     GeneratedMessageReflection_140712050* pReflection9 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)MemberStateAssignment_descriptor_, (Message_140712050* const&)Message_141E10538::default_instance_, (const int*)g_000000014174A138_2, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     void* pDescriptor9 = (void*)file->message_type(5);
-    MemberStateAssignment_reflection_ = pReflection9;
-    ActiveChannelDescription_descriptor_ = pDescriptor9;
+    MemberStateAssignment_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection9;
+    ActiveChannelDescription_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor9;
     ActiveChannelDescription_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)ActiveChannelDescription_descriptor_, (Message_140712050* const&)ActiveChannelDescription_default_instance_, (const int*)g_000000014174A138_3, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);

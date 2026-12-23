@@ -261,12 +261,14 @@ struct GeneratedMessageReflection_140712050
 // protobuf_AddDesc of the file.
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fprofanity_filter_config_2eproto();   // 0x0000000141282F60
 // the messages' descriptors, reflections, default instances and field offsets
-extern void* WordFilter_descriptor_;   // 0x0000000141F67A28
+namespace google { namespace protobuf { class Descriptor; } }
+extern const ::google::protobuf::Descriptor* WordFilter_descriptor_;   // 0x0000000141F67A28
 struct Deletable_0000000141282EF0;
 extern Deletable_0000000141282EF0* g_0000000141E10340;   // 0x0000000141E10340
 extern const int g_000000014174A138[];   // 0x000000014174A138
-extern void* WordFilter_reflection_;   // 0x0000000141F67A20
-extern void* WordFilters_descriptor_;   // 0x0000000141F67A08
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern const ::google::protobuf::internal::GeneratedMessageReflection* WordFilter_reflection_;   // 0x0000000141F67A20
+extern const ::google::protobuf::Descriptor* WordFilters_descriptor_;   // 0x0000000141F67A08
 extern void* WordFilters_reflection_;   // 0x0000000141F67A18
 extern Deletable_0000000141282EF0* g_0000000141E10338;   // 0x0000000141E10338
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
@@ -279,13 +281,13 @@ void sub_0000000141282A90()
     const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("bgs/low/pb/client/profanity_filter_config.proto"));
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\profanity_filter_config.pb.cc"
     GOOGLE_CHECK(file != NULL);
-    WordFilter_descriptor_ = (void*)file->message_type(0);
+    WordFilter_descriptor_ = (const ::google::protobuf::Descriptor*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)WordFilter_descriptor_, (Message_140712050* const&)g_0000000141E10340, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
-    WordFilter_reflection_ = pReflection1;
-    WordFilters_descriptor_ = pDescriptor1;
+    WordFilter_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
+    WordFilters_descriptor_ = (const ::google::protobuf::Descriptor*)pDescriptor1;
     WordFilters_reflection_ = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)WordFilters_descriptor_, (Message_140712050* const&)g_0000000141E10338, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
