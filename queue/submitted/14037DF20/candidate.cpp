@@ -174,7 +174,7 @@ inline void PARTY_RemoveParty(D2GameStrc* pGame, unsigned short nPartyId)
 void PARTY_LeaveParty(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     D2PartyNodeStrc* pPreviousPartyNode = nullptr;
-    int nUnitGUID;
+    int nUnitGUID = -1;
     const int nType = pUnit ? (nUnitGUID = pUnit->id, pUnit->dwUnitType) : 6;
     D2_ASSERT(nType == 0);
     const unsigned short nPartyId = sub_000000014037E960(pGame, pUnit);

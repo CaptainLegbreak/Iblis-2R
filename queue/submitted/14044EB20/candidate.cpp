@@ -576,6 +576,7 @@ void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned sho
 void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x0000000140336310
 void sub_00000001404367B0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x00000001404367B0
 void SKILLS_ScaleSummonedPetStats(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pPet, Record_1401B7560* pSkillsTxt, int nSkill, int nLevel);   // 0x000000014044E7B0
+// Argument 3 of 0x14044E510 is never read, so the link dropped it, and what the original passed is not known: the 0 stands for it.
 void SKILLS_EquipMonsterFromTable(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pPet, int nSkill, int nLevel, int nMonLevel, int nUnused);   // 0x000000014044E510
 void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 
@@ -716,7 +717,7 @@ int sub_000000014044EB20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
     STATLIST_SetUnitStat(pPet, 12, GetStat(pUnit, 12, 0), 0);
     SKILLS_ScaleSummonedPetStats(pGame, pUnit, pPet, pSkillsTxt, nSkill, nLevel);
     const int nMonLevel = CapLevel(pGame->nItemsTxtVersion, GetSummonLevel(pGame->nItemsTxtVersion, nSkill, nLevel));
-    SKILLS_EquipMonsterFromTable(pGame, pUnit, pPet, nSkill, nLevel, nMonLevel, 0);
+    SKILLS_EquipMonsterFromTable(pGame, pUnit, pPet, 0, nLevel, nMonLevel, 0);
     RemoveEvents(pGame, pPet, 2);
     Event(pGame, pPet, 2, pGame->frame + 20, nullptr, 0, 0, 0);
     const short nState = pSkillsTxt->nState;

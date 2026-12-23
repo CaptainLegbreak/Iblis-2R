@@ -106,6 +106,7 @@ inline int AIUTIL_IsGettingHit(D2UnitStrc* pUnit)
     return nAiState == 3 || nAiState == 19;
 }
 D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x00000001403772D0
+// Argument 0 of 0x140339930 is never read, so the link dropped it, and what the original passed is not known: the nullptr stands for it.
 void sub_0000000140339930(void* pGame, D2UnitStrc* pUnit);   // 0x0000000140339930
 struct AiCommand
 {
@@ -158,10 +159,10 @@ void sub_00000001404974D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
         if (sub_00000001403772D0(pGame, pCommand->nTargetType, pCommand->y))
         {
             AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
-            sub_0000000140339930(pGame, pUnit);
+            sub_0000000140339930(nullptr, pUnit);
             return;
         }
-        sub_0000000140339930(pGame, pUnit);
+        sub_0000000140339930(nullptr, pUnit);
     }
     if (bCombat)
     {

@@ -619,7 +619,7 @@ inline int GetStat(D2UnitStrc* pUnit, int nStat, unsigned short nLayer)
     return sub_0000000140250F10(pStats, (nStat << 16) + nLayer, pRecord);
 }
 
-// A loop that leaves no code. The original has 16-byte alignment behind the inlined command store (as in 0x1403399D0, 0x1404849A0 and
+// Non-original: a loop that leaves no code. The original has 16-byte alignment behind the inlined command store (as in 0x1403399D0, 0x1404849A0 and
 // 0x140499580), which only a loop asks for; what that loop did is not known. Nothing here is volatile.
 static __forceinline int VanishingLoop(int n) { int i = 0; while (i < n) ++i; return i; }
 

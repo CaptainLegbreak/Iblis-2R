@@ -331,7 +331,6 @@ inline void ACT2Q5_OnSummonerActivated(D2GameStrc* pGame, D2UnitStrc* pTarget)
     if (pQuestData->nState >= 2)
         return;
     pQuestData->nStatusFlags = 0;
-    D2GameStrc* pQuestGame = pQuestData->pGame;
     pQuestData->nState = 2;
     SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_000000014040F770);
     SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_000000014040F7F0);
