@@ -3,7 +3,7 @@
 struct Shared_0000000140614050
 {
     virtual void Destroy(int nFlags);
-    std::atomic<int> nRefs;                 // 0x08
+    std::atomic<int> nRefs;                 // 0x08: the original writes this field with a lock too (0x14061D0F3 and 0x14061D107, in 0x14061D0E0)
     int n0C;                                // 0x0C
     int nLength;                            // 0x10: the length in 30 bits, and the top bit says that the characters are elsewhere
     char aPad14[0xC];
