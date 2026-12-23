@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140906270",
+ "target": "sub_0000000140906270",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::E$00::?$_Atomic_storage::load, ??B?$atomic@E@std@@QEBAEXZ, Scene_140906270::IsReady, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140906270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ca9ee57a90e8c4a347477eba7b1e7f01ae03a0fb46f727fa98c6ac3c25ad4e73",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:00:36",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:34:59Z",
+   "released": "2026-12-22 05:40:10Z",
+   "reason": "Calls 1409061D0(ctx, *ppScene, entity, registry), spins until scene->state(+0x20, reloaded)->phase byte +0xC8 == 4 (volatile), then if any item (vector +0x310/+0x318) has info->+0xC0 set: 828A30 and 55C6D0(registry, entity). Logic/shape equal; 38 bytes off from the phase byte landing in r8d (ours) vs edx (image), which shifts the loop alignment nop. Tried byte/int locals, inline getter, do/while.",
+   "compiles": 4,
+   "distance": 34,
+   "last_problem": "sub_0000000140906270: 38 byte(s) differ, first at +0x34: ours 44 0f b6 80 c8 00 00 00 / original 0f b6 90 c8 00 00 00 80",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:04:30"
+}

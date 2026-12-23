@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140905330",
+ "target": "sub_0000000140905330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_any::operator=, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, Entries_140905330::Entries_140905330, Component_140905330::Component_140905330, UComponent_140905330::?$vector::operator[], UComponent_140905330::?$vector::back, UComponent_140905330::?$vector::_Orphan_range, UComponent_140905330::?$vector::_Getal, UComponent_140905330::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], JsonValue_1406E5560::MemberEnd, JsonValue_1406E5560::begin, JsonValue_1406E5560::end, JsonIterator_140905330::JsonIterator_140905330, JsonIterator_140905330::operator->, JsonIterator_140905330::operator!=, JsonObject_1406E5560::JsonObject_1406E5560, JsonObject_1406E5560::JsonObject_1406E5560, JsonObject_1406E5560::MemberEnd, Find, emplace, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, emplace, emplace, emplace, ?0UComponent_140905330, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, forward, forward, _Unfancy, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], vtable_of, move, move, move, emplace_back, _Emplace_back_with_unused_capacity, construct, UComponent_140905330::?$reference_wrapper::get, ?0AEAUComponent_140905330, ?0UComponent_140905330, addressof, ?0AEAUComponent_140905330, forward, ?0AEAUComponent_140905330, vtable_of"
+ ],
+ "functions_verified": [
+  "0x00000001401AE050",
+  "0x0000000140905330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b3766d4dd8ce4b6b80a13e6a985f16d6c3de181c1d3368e3c266042a196c929e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:59:41",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:04:30"
+}

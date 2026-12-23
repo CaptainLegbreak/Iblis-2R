@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140279D60",
+ "target": "sub_0000000140279D60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Writer_1407CD3B0::Writer_1407CD3B0, GetLevel_140279D60, Clamp"
+ ],
+ "functions_verified": [
+  "0x0000000140279D60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ccd02a07103b9fde41337521f8f4df981067b750f374fe8b41cb98f55ca59fc1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:03:36",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 05:43:16",
+   "released": "2026-12-14 05:46:33",
+   "reason": "clamp of a byte to 0..255 kept by the original, folded by ours",
+   "compiles": 6,
+   "distance": 1003,
+   "last_problem": "sub_0000000140279D60: ours is 129 bytes, the original is 126",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:04:30"
+}
