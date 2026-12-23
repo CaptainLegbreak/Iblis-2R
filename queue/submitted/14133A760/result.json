@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014133A760",
+ "target": "Row::Next",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, Text_1413A0190::Text_1413A0190, Text_1413A0190::Text_1413A0190, Text_1413A0190::~Text_1413A0190, std::E$00::?$_Atomic_storage::load, Sink_Log::IsOverride, LogMessage_Log::LogMessage_Log, LogMessage_Log::Stream, MinLevel_Log, ??B?$Atomic@_J@@QEBA_JXZ, IsLogged_Log, operator<<, String::String, String::Append, String::Erase, String::SetLength, String::Resize, String::~String, String::String, StringBuffer::Sync, StringBuffer::GetText, StringBuffer::SetGet, StringBuffer::SetPut, StringBuffer::Restart, StringBuffer::SetText, ?6$0CN, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014133A760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "67d2bd7fa6a6e3cef152a752c6f6fd6f95bb3bda9f5ab0b6db4ce23594f5cf3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:49:46",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
