@@ -1,5 +1,8 @@
 # Seed clusters (open target functions, origin/main)
 
+Family 5 blocker: anchor 1406630B0 failed to reach EQUAL in 10 attempts (best 427/441 bytes, 119/121 instructions; stack temp and loop/arg-order codegen differences remained).
+Family 6 blocker: anchor 140FE39E0 failed to reach EQUAL in 10 attempts (best 776/765 bytes, 221/210 instructions; callee-saved register allocation, stack frame layout and flag/loop codegen differences remained).
+
 Method: pool = origin/main `build/functions.json` functions whose state is not
 `middleware`/`protected`/`missing` and whose VA is in no origin/main queue set
 (`matched`, `attempted`, `submitted`, `claimed`, `untried`, `equivalent`):
