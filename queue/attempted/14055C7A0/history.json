@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-23 04:40:23Z",
+  "released": "2026-12-23 04:50:35Z",
+  "reason": "EnTT emplace_or_replace with two 32-byte values and an empty box; ours spills the vectors to the temporary first (frame 0xA0 for 0x90)",
+  "compiles": 1,
+  "distance": 1016,
+  "last_problem": "emplace_or_replace: ours is 535 bytes, the original is 519",
+  "best": true
+ }
+]
