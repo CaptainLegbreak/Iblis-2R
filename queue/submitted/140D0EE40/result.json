@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D0EE40",
+ "target": "sub_0000000140D0EE40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetRect_140D0EE40, GetPosition_140D0EE40, FindTyped_140D0EE40"
+ ],
+ "functions_verified": [
+  "0x0000000140D0EE40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8e4e63b91c9fb70060a8dde0389638334c74b55a5956d64a696c5fff3614596c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:08:46",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 2,
+ "history": []
+}
