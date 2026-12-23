@@ -13,7 +13,7 @@ struct Object_1402019A0;
 int sub_00000001402C1610(unsigned char,Object_1402019A0*,int,int,int); // 0x00000001402C1610
 inline unsigned char Version(D2UnitStrc*u){if(!u)return 0;return u->version;}
 inline int Type(D2UnitStrc*u){if(!u)return 6;return u->type;}
-inline int Owner(D2UnitStrc*u){if(!u)return -1;return u->owner;}
+inline unsigned int Owner(D2UnitStrc*u){unsigned int n=0xFFFFFFFF;if(u)n=u->owner;return n;}   // the unit id, -1 for none
 inline Skill*Used(D2UnitStrc*u){D2_ASSERT(u);auto s=u->skills;if(!s)return nullptr;return s->used;}
 inline int PathX(Path*p){D2_ASSERT(p);return p->x;}inline int PathY(Path*p){D2_ASSERT(p);return p->y;}
 inline int X(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->path->sx;default:if(u->path)return PathX(u->path);return 0;}}
