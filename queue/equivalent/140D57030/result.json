@@ -1,0 +1,13 @@
+{
+ "va": "0x0000000140D57030",
+ "target": "SoundSettings::SoundSettings",
+ "bytes": 519,
+ "instructions": 73,
+ "states": 1,
+ "differs": "instruction order",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": null,
+ "time": "2026-12-23 21:10:15Z"
+}
