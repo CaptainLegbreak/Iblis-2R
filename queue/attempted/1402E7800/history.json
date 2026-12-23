@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:01:03Z",
+  "released": "2026-12-23 22:13:09Z",
+  "reason": "DIFF 6 bytes (588): combined_ds1.bin load request; only the register save slots are one home slot higher than the image's; see NOTES",
+  "compiles": 8,
+  "distance": 6,
+  "last_problem": "sub_00000001402E7800: 6 byte(s) differ, first at +0x6: ours 20 55 49 8d ab d8 fe ff / original 18 55 49 8d ab d8 fe ff",
+  "best": true
+ }
+]
