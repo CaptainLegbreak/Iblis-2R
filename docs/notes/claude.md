@@ -741,3 +741,5 @@ the register up, and submit.py refuses the match.
   nTop = nLow + 1;` where the image has `lea r8,[low+1]; cmp low,high; cmovl r8,high`; the usual `nTop = nLow + 1; if (nLow < nHigh) nTop = nHigh;` swaps them.
 - 2026-12-23 (chat 2r-cx7a), network code, second round: submitted 14131B160, 141385840, 14133A760, 1413AADF0, 1413455E0, 141390000, 1413433A0. Waiting for an argument review only: 14138F870 (submit queue/attempted's source once
   0x1413B2170's arguments 1 and 6 are recorded). Close: 14137A340 (two neighbours swapped), 14134B9D0 and 14135D950 (stack slots), 141336000 (18 bytes, r8 kept over 0x14132FAA0), 14138ECD0 (one store). Not started: 14139B400, 14133B7B0.
+- 2026-12-23 (chat 2r-cx7a), network code, third round: submitted 14138E890, 14132CBC0, 1413328C0 (again, with its line) and 14138F870. One difference left: 14138E510 (one register), 141339E80 (one register), 14132D060 (one test).
+  Registers or slots only: 14138FBB0, 1413785C0, 1413A9BB0, 1413553B0, 141348020, 14134B9D0, 14138ECD0. 141351550 has Arxan bytes in it (+0x27F). Not started: 14133B7B0 (9,598 bytes).

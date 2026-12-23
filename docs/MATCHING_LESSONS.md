@@ -4926,3 +4926,21 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
 - **16 bytes of frame too many for the calls you see**: look for a stack argument no caller sets. It needs a dropped-argument entry (0x1400C0180).
 - **`switch (type) { case 0: case 1: return true; default: return false; }`** gives `test; je; cmp 1; jne` (0x140413D50). An `int` index checked with
   `D2_ASSERT(n >= 0 && n < 14)` avoids a zero-extension (0x140142C20).
+
+## Network code, third round: stack slots of results, callbacks and the dnssd client (2r-cx7a, 2026-12-23)
+
+- **A text returned by a call has its slot after the log's temporaries, not before them** (0x14132CBC0): bind it to a reference, `const Text& tCommand = Text(L"...", szPath);`.
+  A named object goes to the function's own locals, a bound temporary to the temporaries, in the order they are made. Look at the order of the slots before trying anything else.
+- **A search from the end whose loop isn't turned round** (`cmp word [rdx+r8*2], r9w; je; test r8, r8; je; dec r8; jmp`): the string class's FindLastOf(set, pos, count) inlined with a
+  count of 1. The inner loop over the set disappears and leaves this shape; a loop over one character gets a copy of its test in front.
+- **`STARTUPINFO` cleared from its fifth byte on**: `T t = {}; t.cb = sizeof(t);`. `T t = { sizeof(t) };` leaves the padding after cb alone.
+- **Member addresses kept in registers (`lea r15, [rcx+0xC8]`) where the original writes `[rdi+0xC8]` everywhere** (0x1413A9BB0): a `reset()` member inlined twice. Its `this` is an address of its
+  own; the release written out at both places brings the plain offsets back.
+- **`mov byte [rsp+20h], 1; cmp byte [r9], 0; jne; mov byte [rsp+20h], 0` before one call**: two calls in the source, `if (b) Tell(n, true); else Tell(n, false);`, merged. `b ? true : false` becomes `setne`.
+- **The message pointer in rcx, not r9, up to a callback's call**: one empty loop anywhere between the test for a whole frame and the first callback (0x1413A9BB0, not solved yet).
+- **The dnssd client inlined** (0x14138E890): the operation's pointer is uninitialised (`DNSServiceOp* pNew;`) when no 0 is stored before ConnectToServer, and in create_hdr `*data_start = msg + sizeof(ipc_msg_hdr);`
+  comes after `hdr->datalen = datalen;`. DNSServiceRefSockFD returns int; keep its result in a `const unsigned long long`.
+- **A protobuf message on the stack whose destructor is called out of line**: put its string member in a `union { }`, or it is destroyed twice. The constructor's stores follow the source: payload, `_cached_size_`,
+  first number, `memset(_has_bits_, 0, sizeof(_has_bits_))`, second number gave a dword from eax beside an 8-byte zero (0x1413785C0, 0x14138FBB0).
+- **What one unit can't show**: a local passed by reference to a function that doesn't keep the address. The link knew that, kept the value in a register and gave the slot to something else afterwards
+  (0x14132D540, `lea rdx, [rsp+38h]` for two different strings).
