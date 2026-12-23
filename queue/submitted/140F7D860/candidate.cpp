@@ -194,8 +194,8 @@ __forceinline MemberInfo* AddFirst(ClassInfo* pClass, const char* szName, void* 
 
 void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
 struct Object_140F7ED60;
-struct Owner_140F7EC30;
-bool sub_0000000140F7EC30(Owner_140F7EC30*);   // 0x0000000140F7EC30
+struct Object_140F7ED60;
+bool sub_0000000140F7EC30(Object_140F7ED60*);   // 0x0000000140F7EC30
 struct Panel_140F7EC90
 {
     static bool sub_0000000140F7EC90();   // 0x0000000140F7EC90
