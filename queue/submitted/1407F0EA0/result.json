@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407F0EA0",
+ "target": "Factory_1407F0EA0::ByKey",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_0000000140614050::Data, Shared_0000000140614050::Length, Shared_0000000140614050::AddRef, Shared_0000000140614050::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Name_1407F0EA0::Name_1407F0EA0, Name_1407F0EA0::~Name_1407F0EA0, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407F0EA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "162949d0e511f27924b32a05e294a658b35cac4b61a8f6f6eb1f4bc74465b248",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:21:45",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "wider3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:13:54Z",
+   "released": "2026-12-22 12:17:56",
+   "reason": "Best source reaches 256 of 259 bytes: the only difference is the string pointer kept in rdx and the stack spill 8 bytes lower (temp at rsp+0x30, original rsp+0x38).",
+   "best": true,
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_00000001407F0EA0: ours is 256 bytes, the original is 259"
+  }
+ ]
+}
