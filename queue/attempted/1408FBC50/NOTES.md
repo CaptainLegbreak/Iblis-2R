@@ -24,3 +24,7 @@ vtable addresses in r12/r13 are swapped; ecx vs edx for the masks), and the
 ready-mask load is scheduled before the shift in ours.
 Best: sch4 form (virtual Allocate) 500 bytes; sch9 form (function pointer)
 507 bytes but fewer differing lines.
+
+## 2r-cx7a (claude), 2026-12-23 18:45:10Z
+
+One instruction out of place: the load of the ready mask (+0x3324) comes before nBit = 1u << i, in the original after it. With std::atomic_signal_fence(std::memory_order_seq_cst) between the two lines it is byte-equal; asked in docs/handoff/verifier-requests.md (18:46) whether a labelled one is allowed. Tried without it: 60 ways to write the shift and the test, getters, a mask struct, empty loops, volatile and atomic loads.
