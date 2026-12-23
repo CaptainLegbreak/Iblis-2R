@@ -9,5 +9,16 @@
   "distance": 70,
   "last_problem": "Array::Array: ours is 358 bytes, the original is 374",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:17:43Z",
+  "reason": "From 70 differing operands to 20 bytes: this is in rsi and the end pointer in rdi in the original, the other way round in ours, nothing else. What got it here: word-sized capacity, a copy template and an Assign(first, last) member. Tried 180 loop, range and call forms; walk 220 s.",
+  "compiles": 5,
+  "distance": 20,
+  "last_problem": "Array::Array: 20 byte(s) differ, first at +0x5: ours 57 48 83 ec 20 48 8b f9 / original 56 48 83 ec 20 48 8b f1",
+  "best": true
  }
 ]
