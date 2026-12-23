@@ -1,0 +1,88 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404E3800",
+ "target": "sub_00000001404E3800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Object_00000001407C68F0::~Object_00000001407C68F0, $0CA::?$FixedString::?$FixedString, Names_1404E2180::Names_1404E2180, Names_1404E2180::operator="
+ ],
+ "functions_verified": [
+  "0x00000001404E3800"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1fa",
+   "callee": "0x00000001404E3AB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x208",
+   "callee": "0x00000001404E3AB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x221",
+   "callee": "0x00000001404E3AB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x23a",
+   "callee": "0x00000001404E3AB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x253",
+   "callee": "0x00000001404E3AB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x26c",
+   "callee": "0x00000001404E3AB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cf1affe5d81947370f7a8e4201d094d7ee4828456f328c07f7c0e0b2585ab254",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:25:31",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 23:36:24Z",
+   "released": "2026-12-22 23:45:03Z",
+   "reason": "EQUAL but for dropped argument 0 (rcx) of 0x1404E3AB0, which is only proved (ltcg_proved_args.json); match.py asks for a reviewed entry in ltcg_dropped_args.json",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Object_00000001407C68F0::~Object_00000001407C68F0, $0CA::?$FixedString::?$FixedString, Names_1404E2180::Names_1404E2180, Names_1404E2180::operator=",
+   "best": true
+  }
+ ]
+}
