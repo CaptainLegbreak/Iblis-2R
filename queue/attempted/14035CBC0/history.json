@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:31:19Z",
+  "released": "2026-12-23 22:48:38Z",
+  "reason": "whole body matches but 3 spots: first packet range slot ([rsp+0x40] vs 0x20), one return-0 block placement in the minion life check, and a path=0 move in the X getter; see NOTES.md",
+  "compiles": 17,
+  "distance": 1011,
+  "last_problem": "SCMD_SendUnitLifeAndPositionUpdate: ours is 877 bytes, the original is 863",
+  "best": true
+ }
+]
