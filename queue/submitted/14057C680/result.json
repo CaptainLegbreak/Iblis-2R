@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014057C680",
+ "target": "create",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, entt::W4entity::?$allocator::allocate, entt::W4entity::?$allocator::deallocate, entt::W4entity::?$allocator::max_size, entt::W4entity::V?$allocator::?$_Normal_allocator_traits::max_size, entt::W4entity::?$vector::size, entt::W4entity::?$vector::max_size, entt::W4entity::?$vector::capacity, entt::W4entity::?$vector::operator[], entt::W4entity::?$vector::_Umove, entt::W4entity::?$vector::_Umove_if_noexcept1, entt::W4entity::?$vector::_Umove_if_noexcept, entt::W4entity::?$vector::_Destroy, entt::W4entity::?$vector::_Calculate_growth, entt::W4entity::?$vector::_Orphan_range, entt::W4entity::?$vector::_Getal, entt::W4entity::?$vector::_Getal, entt::W4entity::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_registry::generate_identifier, entt::W4entity::?$basic_registry::recycle_identifier, ?8W4entity, to_integral, emplace_back, forward, _Emplace_back_with_unused_capacity, _Unfancy, construct, _Emplace_reallocate, ?8W4entity, _Destroy_range, _Uninitialized_move, min, ?BW4entity, _Get_unwrapped, _Copy_memmove"
+ ],
+ "functions_verified": [
+  "0x000000014057C680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2acfacd8d62bc2e401bc9829aa2cbbc54b17a02bda8504d49484fe876efba7b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:06:21",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:09:08Z",
+   "released": "2026-12-22 13:15:49Z",
+   "reason": "EnTT entity create: free-list head (0xFFFFF = none) recycled with its version bits, else emplace_back of size() with the STL growth (max 0xFFFFFFFF, Xlength via 0x1401B4B70, allocator from 0x1406DC3E0 slot 1, two memcpy and _Change_array 0x14053E030). Logic matches but registers and saves differ (58): the original computes size once into rdi before the end==capacity test and reuses it for the new element and the growth, pushes rdi/r14/r15; ours recomputes and pushes rbx. Tried helper inline/forceinline, value by int/ref/unsigned, size from pEnd or end.",
+   "compiles": 1,
+   "distance": 1015,
+   "last_problem": "sub_000000014057C680: ours is 362 bytes, the original is 347",
+   "best": true
+  }
+ ]
+}

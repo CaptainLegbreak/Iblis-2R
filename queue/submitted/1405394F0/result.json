@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405394F0",
+ "target": "emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, entt::W4entity::$$BY0A::?$default_delete::operator(), entt::W4entity::?$allocator::allocate, entt::W4entity::?$allocator::deallocate, entt::W4entity::?$allocator::max_size, entt::W4entity::$$BY0A::?$unique_ptr::operator[], entt::W4entity::$$BY0A::?$unique_ptr::get, ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, entt::W4entity::$$BY0A::U?$default_delete::?$_Compressed_pair::_Get_first, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::V?$allocator::?$_Normal_allocator_traits::max_size, entt::W4entity::?$vector::push_back, entt::W4entity::?$vector::size, entt::W4entity::?$vector::max_size, entt::W4entity::?$vector::capacity, entt::W4entity::?$vector::_Umove, entt::W4entity::?$vector::_Umove_if_noexcept1, entt::W4entity::?$vector::_Umove_if_noexcept, entt::W4entity::?$vector::_Destroy, entt::W4entity::?$vector::_Calculate_growth, entt::W4entity::?$vector::_Orphan_range, entt::W4entity::?$vector::_Getal, entt::W4entity::?$vector::_Getal, entt::W4entity::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::assure, reset, ?BW4entity, to_integral, emplace_back, forward, _Emplace_back_with_unused_capacity, _Unfancy, construct, _Emplace_reallocate, exchange, _Destroy_range, _Uninitialized_move, min, _Get_unwrapped, _Copy_memmove"
+ ],
+ "functions_verified": [
+  "0x00000001405394F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d731199dbd32457f5b202210e8eaaf9b5c8faa59d22a6526a4cedf7dc5f20a5e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:06:22",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
