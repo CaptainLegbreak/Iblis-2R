@@ -1,0 +1,34 @@
+{
+ "va": "0x00000001401A94E0",
+ "target": "sub_00000001401A94E0",
+ "bytes": 934,
+ "instructions": 233,
+ "states": 57,
+ "differs": "instruction order",
+ "ltcg": [
+  {
+   "callee": "0x00000001401BB980",
+   "argument": 4
+  },
+  {
+   "callee": "0x00000001401BB980",
+   "argument": 4
+  },
+  {
+   "callee": "0x00000001407C0350",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001407C0350",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001407C0350",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "time": "2026-12-23 21:28:35Z"
+}
