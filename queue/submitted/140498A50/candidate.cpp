@@ -296,7 +296,6 @@ void sub_0000000140498A50(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
     D2UnitStrc* pTarget = pAiTickParam->pTarget;
     D2_ASSERT(pUnit);
     const unsigned int nDifficulty = pAiTickParam->nDifficulty;
-    D2AiControlStrc* pAiControl = pAiTickParam->pAiControl;
     D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;
     D2SeedStrc* pSeed = &pUnit->pSeed;
     if (pAiTickParam->pAiControl->dwAiParam[0] && pMonStatsTxt->wAiParam[5][nDifficulty])
