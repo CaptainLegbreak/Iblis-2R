@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l25r",
+  "contributor": "claude",
+  "claimed": "2026-12-23 09:07:19Z",
+  "released": "2026-12-23 09:38:27Z",
+  "reason": "claude lane 25 goes on with it: all code in place, only the version check's registers differ (+0x27..+0xBA: the original keeps a copy of the format pointer in rsi and of \"any version\" in r9)",
+  "compiles": 16,
+  "distance": 1006,
+  "last_problem": "sub_0000000140F035D0: ours is 1218 bytes, the original is 1224",
+  "best": true
+ }
+]
