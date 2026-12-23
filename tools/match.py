@@ -737,18 +737,22 @@ def run_build(va, src, img, log, build, copy=None):
     # the zeros and what they move come to a few bytes: a source further off than 64 isn't worth the three compiles
     if status == 'DIFF' and build == 'unit' and standin.ENABLED and not copy and \
             abs(standin.size(unit_obj, unit_sym) - functions().get(va, {}).get('size', 0)) <= 64:
-        try:
-            o2, zeros = standin.attempt(src, unit_obj, unit_sym, c.marker_for)
-        except standin.Refused as e:
-            o2 = None
-            problems.append('with a stand-in for the zeros passed for dropped arguments: not tried, %s' % e)
-        if o2 is not None:
+        for number in standin.numbers(img.read(int(va, 16) - BASE, functions().get(va, {}).get('size', 0))):
+            try:
+                o2, zeros = standin.attempt(src, unit_obj, unit_sym, c.marker_for, number)
+            except standin.Refused as e:
+                problems.append('with a stand-in for the zeros passed for dropped arguments: not tried, %s' % e)
+                break
+            if o2 is None:
+                break
             res = run_build(va, src, img, False, build, (o2, zeros))
             if res['status'] in ('EQUAL', 'INCONSISTENT'):
                 if log:
                     save_attempt(va, res)
                 return res
-            problems.append('with a stand-in for the zeros passed for dropped arguments: %s' % (res['problems'] or [res['status']])[0])
+            # the length without the removal says little: the line after the removal does
+            why = [x for x in res['problems'] if 'dropped-argument setup(s) removed' in x] or res['problems'] or [res['status']]
+            problems.append('with the stand-in %#x for the zeros passed for dropped arguments: %s' % (number, why[0]))
     # other marked definitions in the file are compared at their own addresses
     for k, v in defs.items():
         if va_key(v) == va:
@@ -816,7 +820,7 @@ def run_build(va, src, img, log, build, copy=None):
         c.notes.append('  restored %d D2RLoader-patched range(s): %s' % (len(restored), ', '.join(
             '%s %s (%d B)' % (r['va'], r['kind'], r['length']) for r in restored)))
     if copy and status == 'EQUAL':
-        c.notes.append('  LTCG: compiled with %#x in place of the 0 passed for %s, and its setup removed' % (standin.STANDIN, ', '.join(
+        c.notes.append('  LTCG: compiled with %#x in place of the 0 passed for %s, and its setup removed' % (copy[1][0]['number'], ', '.join(
             'arg %d of %s (%d call%s)' % (r['argument'], r['name'], r['zeros'], 's' * (r['zeros'] > 1)) for r in copy[1])))
     if status == 'EQUAL' and unit_opt_label(src):
         c.notes.append('  compiled for size: /O%s from "// iblis: opt:%s" (label opt=O%s)' % (unit_opt_label(src), unit_opt_label(src), unit_opt_label(src)))

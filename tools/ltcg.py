@@ -753,6 +753,16 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
                     or ins.operands[0].type != x86.X86_OP_IMM:
                 continue
             nd = map_new(ins.operands[0].imm) - (slot_at[old_slot[old]] + 2)
+            o = slot_at[old_slot[old]] - fsym['value']
+            # the padding of a loop this branch passes can only be seen in the image once the branch has its long form
+            # (0x14044EB20): where the image has that form here, with every byte before it equal, it is used
+            b0 = ins.bytes[0]
+            grown = want is not None and old not in short and is_short(ins) and _reaches(nd) and not _reaches(nd + 15) \
+                and want[o:o + (1 if b0 == 0xEB else 2)] == (b'\xe9' if b0 == 0xEB else bytes([0x0F, b0 + 0x10]))
+            if grown:
+                long.add(old)
+                changed = True
+                break
             if not _reaches(nd):
                 if old in short:
                     return None, []

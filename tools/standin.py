@@ -6,20 +6,28 @@ compiler sets a register to 0 with `xor r9d, r9d`, which changes the flags, so i
 shared with other uses, and other constants can be built from it. Taking the xor out afterwards leaves the rest where the zero
 had put it. A source with any other constant there gets `mov r9d, 0x100`, which stands alone and leaves no trace, but that constant
 is made up. This pass keeps the 0 in the source and compiles a second copy of the unit in which exactly those zeros are the
-number STANDIN; tools/ltcg.py then removes its setup as it removes any other, and the result is compared byte for byte.
+number; tools/ltcg.py then removes its setup as it removes any other, and the result is compared byte for byte.
+
+Two numbers are tried in turn, because the compiler has two ways to set a register to a constant:
+- STANDIN, `mov r9d, 0x2B7E1516`: it depends on nothing;
+- a small one (SMALL), which the compiler builds from a register that holds 0 at the call, `lea r9d, [rbx + 0x6B]`, when there is one.
+  It comes after the instruction that made that 0, so the moves around it can stand in another order (0x14046E1E0, 0x14044EB20).
 
 It accepts nothing that a made-up constant in the source wouldn't get accepted already: the argument's value is free, because
 the reviewed entry says that no path of the callee reads it. What is new is that the source can say 0. The pass refuses unless all of this
 holds:
 - the argument is one of the first four and in the reviewed table, never one only ltcg_prove.py proved;
-- in the preprocessed unit (so macros don't matter) the callee has no body and is only declared and called by its name; a zero is replaced
-  only where it is the whole argument (0, 0u, 0ll, nullptr, in brackets or not) of a call;
+- in the preprocessed unit (so macros don't matter) the callee is only declared and called by its name; a zero is replaced
+  only where it is the whole argument (0, 0u, 0ll, nullptr, in brackets or not) of a call. A callee may have its
+  body in the unit: the table is looked up by the callee's marker, and match.py compares every marked body at its own address, so one
+  that reads the parameter isn't equal;
 - the compiler itself confirms, in the copy, that the name is one function, not an overload set, and that the parameter is a plain
   number, enum or pointer (`Param` below), so no constructor or conversion of ours sees the number, and that no struct is returned, whose
   hidden pointer would count as an argument;
-- a control copy that differs from the other in one thing only, 0 where that one has STANDIN, gives the function's code and
+- a control copy that differs from the other in one thing only, 0 where that one has the number, gives the function's code and
   relocations exactly as the unit itself does. So the copy is the source, but for the number.
-STANDIN occurs nowhere in the original's code (tools/standin_test.py checks it), so a use of it that isn't removed can't be equal.
+STANDIN occurs nowhere in the original's code (tools/standin_test.py checks it), and the small number is one whose byte occurs nowhere in
+the original function, so a use of either that isn't removed can't be equal.
 
 attempt() makes the copy; match.py compares it as its last attempt and labels the result. Tests: tools/standin_test.py.
 """
@@ -33,6 +41,15 @@ from stackargs import Refused, _span, blank, split_list
 ENABLED = True
 
 STANDIN = 0x2B7E1516
+# numbers that fit the one-byte offset of a lea
+SMALL = (0x6B, 0x5D, 0x73, 0x57, 0x3D, 0x2F, 0x67, 0x1B)
+
+
+def numbers(original):
+    """The stand-ins to try for a function with the bytes `original`."""
+    return [STANDIN] + [n for n in SMALL if n not in original][:1]
+
+
 # the words a call can follow; any other word, or a '>', in front of the name makes it a declaration
 CALL_AFTER = ('return', 'else', 'do', 'throw', 'co_return', 'co_yield', 'co_await', 'and', 'or', 'not')
 ZERO = re.compile(r'^(?:0[uUlL]*|nullptr)$')
@@ -92,7 +109,7 @@ def variant(text, todo, value, c=False):
                 raise Refused('%s is used without a call' % name)
             items, close = split_list(code, m.end() + rest.end() - 1)
             if re.match(r'\s*(?:(?:const|noexcept|override|final|try)\b\s*)*[{:]', code[close + 1:]) and not _in_conditional(code, close):
-                raise Refused('%s has a body in this unit' % name)
+                continue        # its body: compared at its own address, so it can't read the parameter
             before = code[:m.start()].rstrip()
             word = re.search(r'\w*$', before).group(0)
             declares = word and word not in CALL_AFTER or re.search(r'[^-]>$', before)
@@ -143,8 +160,8 @@ def _body(obj, sym):
                          for off, i, kind in sec['relocs']]
 
 
-def attempt(src, obj, fsym, marker_for):
-    """(the object of the copy with STANDIN, records for the result), or (None, []) when there is nothing to do."""
+def attempt(src, obj, fsym, marker_for, number=STANDIN):
+    """(the object of the copy with `number`, records for the result), or (None, []) when there is nothing to do."""
     todo = wanted(obj, fsym, marker_for)
     if not todo:
         return None, []
@@ -179,8 +196,8 @@ def attempt(src, obj, fsym, marker_for):
         same, s0, _ = build('0')
         if _body(same, s0) != _body(obj, obj.symbols[fsym['idx']]):
             raise Refused('the preprocessed unit gives other code than the unit itself')
-        new, s1, sites = build('%#x' % STANDIN)
+        new, s1, sites = build('%#x' % number)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     names = {callee: name for name, (callee, _, _) in todo.items()}
-    return new, [dict(callee=va_key(c), name=names[c], argument=p + 1, zeros=n) for (c, p), n in sorted(sites.items())]
+    return new, [dict(callee=va_key(c), name=names[c], argument=p + 1, zeros=n, number=number) for (c, p), n in sorted(sites.items())]
