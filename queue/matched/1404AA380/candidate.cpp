@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct D2GameStrc
 {
     char unk0x00[0x106];
@@ -31,7 +33,8 @@ struct Args_1404AA380
     Source_1404AA380* pSource;              // 0x28
 };
 
-void* sub_000000014006CD90(unsigned char nType, int nId);   // 0x000000014006CD90
+struct Record_1401B7560;
+Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
 
 // 0x00000001404AA380
 void sub_00000001404AA380(D2GameStrc* pGame, void* pUnused, Args_1404AA380* pArgs)
@@ -40,7 +43,7 @@ void sub_00000001404AA380(D2GameStrc* pGame, void* pUnused, Args_1404AA380* pArg
     Source_1404AA380* pSource = pArgs->pSource;
     if (pSource && pSource->nRecordId > 0)
     {
-        Record_1404AA380* pRecord = (Record_1404AA380*)sub_000000014006CD90(pGame->nItemsTxtVersion, pSource->nRecordId);
+        Record_1404AA380* pRecord = (Record_1404AA380*)((void*)sub_000000014006CD90(pGame->nItemsTxtVersion, pSource->nRecordId));
         pTarget->nValue = (!pRecord ? 0 : pRecord->nValue) + pGame->frame;
     }
 }

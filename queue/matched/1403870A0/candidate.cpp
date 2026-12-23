@@ -36,7 +36,9 @@ struct D2QuestDataStrc
 };
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-int sub_0000000140386030(D2UnitStrc* pPlayer, D2GameStrc* pGame, int nValue);   // 0x0000000140386030
+struct Unit;
+struct Game;
+int sub_0000000140386030(Unit* unit,Game* game,unsigned short key);   // 0x0000000140386030
 
 static const int gnQuestStateMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -74,7 +76,7 @@ void sub_00000001403870A0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
         pQuestData->nState = 1;
         pQuestData->nInitNo = 2;
     }
-    else if (sub_0000000140386030(pQuestArg->pPlayer, pQuestArg->pGame, 0x201) && !pQuestData->nInitNo && pQuestData->bNotIntro)
+    else if (sub_0000000140386030((Unit*)pQuestArg->pPlayer, (Game*)pQuestArg->pGame, 0x201) && !pQuestData->nInitNo && pQuestData->bNotIntro)
     {
         pQuestData->nInitNo = 1;
     }

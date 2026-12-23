@@ -18,7 +18,9 @@ struct Unit {
     unsigned char padding[304];
     Event* events;
 };
-void sub_0000000140335020(Game*, Event*); // 0x140335020
+struct Game_140335020;
+struct Unit_140335020;
+void sub_0000000140335020(Game_140335020* pGame, Unit_140335020* pUnit);   // 0x0000000140335020
 
 // 0x14037A570
 int sub_000000014037A570(Game* game, Unit* unit)
@@ -30,7 +32,7 @@ int sub_000000014037A570(Game* game, Unit* unit)
     for (Event* event = unit->events; event; ) {
         Event* next = event->next;
         if (event->type == 14 && reinterpret_cast<void*>(&sub_000000014037A570) == event->callback)
-            sub_0000000140335020(game, event);
+            sub_0000000140335020((Game_140335020*)game, (Unit_140335020*)event);
         event = next;
     }
     return 1;

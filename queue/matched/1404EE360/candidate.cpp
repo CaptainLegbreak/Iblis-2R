@@ -17,8 +17,8 @@ struct Allocator_1404EE360
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Buffer_14134F860 { char* pData; unsigned long long nSize; };
-void sub_000000014024D890(Buffer_14134F860* pBuffer, char* pWhere, const char* pBegin, const char* pEnd); // 0x000000014024D890
+struct ByteVector_140104BA0 { char* pData; unsigned long long nSize; };
+unsigned char* sub_000000014024D890(ByteVector_140104BA0* pVector, unsigned char* pWhere, const unsigned char* pFirst, const unsigned char* pLast);   // 0x000000014024D890
 
 struct Node_1404EE360
 {
@@ -44,9 +44,9 @@ struct State_1404EE360
     char tPool[0x2F0 - 0x60];               // 0x60
     bool bFlag;                             // 0x2F0
     char pad2F1[0x2F8 - 0x2F1];
-    Buffer_14134F860 tBufferA;              // 0x2F8
+    ByteVector_140104BA0 tBufferA;              // 0x2F8
     char pad308[0x10310 - 0x308];
-    Buffer_14134F860 tBufferB;              // 0x10310
+    ByteVector_140104BA0 tBufferB;              // 0x10310
     char pad10320[0x20330 - 0x10320];
     int n20330;                             // 0x20330
 };
@@ -79,11 +79,11 @@ void sub_00000001404EE360(State_1404EE360* pState)
     sub_00000001404FD9A0((Pool_1404EE360*)pState->tPool);
     pState->bFlag = false;
 
-    Buffer_14134F860* pBuffer = &pState->tBufferA;
+    ByteVector_140104BA0* pBuffer = &pState->tBufferA;
     pBuffer->nSize = 0;
-    sub_000000014024D890(pBuffer, pBuffer->pData + pBuffer->nSize, nullptr, nullptr);
+    sub_000000014024D890(pBuffer, (unsigned char*)(pBuffer->pData + pBuffer->nSize), nullptr, nullptr);
     pBuffer = &pState->tBufferB;
     pBuffer->nSize = 0;
-    sub_000000014024D890(pBuffer, pBuffer->pData + pBuffer->nSize, nullptr, nullptr);
+    sub_000000014024D890(pBuffer, (unsigned char*)(pBuffer->pData + pBuffer->nSize), nullptr, nullptr);
     pState->n20330 = 0;
 }

@@ -10,7 +10,7 @@ StatRecord* sub_00000001400F94C0(unsigned char, int); // 0x1400F94C0
 int sub_0000000140250F10(StatList*, int, StatRecord*); // 0x140250F10
 
 int sub_0000000140256210(Unit*); // 0x140256210
-void sub_0000000140254410(Unit*, int, int, int); // 0x140254410
+void sub_0000000140254410(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
 
 // 0x140460530
 int sub_0000000140460530(Unit* unit, int amount)

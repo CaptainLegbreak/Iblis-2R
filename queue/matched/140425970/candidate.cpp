@@ -39,7 +39,9 @@ D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);  
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
-void sub_000000014035E2F0(D2ClientStrc* pClient, int nUnused, unsigned char nType, int nArg, D2BitBufferStrc* pQuestFlags);   // 0x000000014035E2F0
+struct Target_14035EB80;
+struct PayloadRef;
+void sub_000000014035E2F0(Target_14035EB80* target,void*,unsigned char type,unsigned id,PayloadRef* payload);   // 0x000000014035E2F0
 
 inline D2ClientStrc* GetClient(D2UnitStrc* pUnit)
 {
@@ -83,5 +85,5 @@ void sub_0000000140425970(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg)
     QUESTRECORD_SetQuestState(pQuestFlags, 4, 13);
     QUESTRECORD_SetQuestState(pQuestFlags, 4, 1);
     D2BitBufferStrc* pFlags = sub_000000014030DF30(pGame, pPlayer);
-    sub_000000014035E2F0(GetClient(pPlayer), 0, 6, 0, pFlags);
+    sub_000000014035E2F0((Target_14035EB80*)(GetClient(pPlayer)), 0, 6, 0, (PayloadRef*)pFlags);
 }

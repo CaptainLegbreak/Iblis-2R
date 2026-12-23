@@ -6,7 +6,7 @@ struct Unit;
 extern const char g_00000001415F6C40[]; // 0x1415F6C40
 // Canonical pre-existing file-tag object referenced by verified3B6710; content opaque (pinnedpagezero), no literal-content reconstruction claim.
 void sub_00000001403C9CA0(void*,Unit*,int,int); // 0x1403C9CA0
-void sub_000000014029D1C0(void*,int,int); // 0x14029D1C0
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 struct Unit_1401BCFE0;
 int sub_000000014029D850(Unit_1401BCFE0*,int); // 0x14029D850
 void Animation(D2UnitStrc*,const char*,int); // 0x14027FE50
@@ -17,4 +17,4 @@ inline int Dead(D2UnitStrc*u){if(!u)return 1;if(u->flags&0x10000)return 1;switch
 // Non-original labelled physical Win64 adapter: COMPLETE matched3C9CA0 ignores its firstvoid*formal entirely. Native retains actualdataset CL for thisslot; byteview changes no read/behavior, preserves ALLfour inputs, canonicaldeclaration retained.
 using EventUnregisterPhysical=void(*)(unsigned char,Unit*,int,int);
 // 0x1403AEDB0
-void sub_00000001403AEDB0(unsigned char version,D2UnitStrc*u,int state,StatList*list){D2_ASSERT(u);reinterpret_cast<EventUnregisterPhysical>(sub_00000001403C9CA0)(version,reinterpret_cast<Unit*>(u),1,state);if(!Dead(u)||!sub_000000014029D850(reinterpret_cast<Unit_1401BCFE0*>(u),state)){sub_000000014029D1C0(u,state,0);}}
+void sub_00000001403AEDB0(unsigned char version,D2UnitStrc*u,int state,StatList*list){D2_ASSERT(u);reinterpret_cast<EventUnregisterPhysical>(sub_00000001403C9CA0)(version,reinterpret_cast<Unit*>(u),1,state);if(!Dead(u)||!sub_000000014029D850(reinterpret_cast<Unit_1401BCFE0*>(u),state)){sub_000000014029D1C0((D2UnitStrc*)u, state, 0);}}

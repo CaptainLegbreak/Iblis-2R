@@ -3,7 +3,10 @@ extern char g_0000000141D0C9E8[]; // 0x141D0C9E8
 extern char g_0000000141E15D60[]; // 0x141E15D60
 // iblis: differs legacy source spelling; ABI-identical to the verified type
 extern char g_0000000141E15DF8[]; // 0x141E15DF8
-void Add(void*, void*); // 0x140901330
+struct Owner_140901330
+{
+    void Add(void* pItem);   // 0x0000000140901330
+};
 void sub_0000000140A15F10(void*, int, void*); // 0x140A15F10
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 void sub_0000000140BC8180(void*, char*); // 0x140BC8180
@@ -15,7 +18,7 @@ void sub_0000000140525EB0(void** p)
 {
     if (!p)
         return;
-    Add(g_0000000141D0B978, p[0]);
+    ((Owner_140901330*)g_0000000141D0B978)->Add(p[0]);
     sub_0000000140A15F10(g_0000000141D0C9E8, 25, p[1]);
     if (p[2])
         sub_0000000140A15F10(g_0000000141D0C9E8, 20, p[2]);

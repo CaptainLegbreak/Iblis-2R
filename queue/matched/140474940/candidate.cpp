@@ -42,7 +42,7 @@ D2StatListStrc* AllocState(int nFlags, int nExpireFrame, int nUnitType, unsigned
 void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(unsigned char, D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
 // iblis: differs the same object under the type this unit uses
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int bType);   // 0x0000000140253E30
-void sub_000000014029D1C0(void* pUnit, int nState, int bSet);   // 0x000000014029D1C0
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 void Gfx(D2UnitStrc* pUnit, int nState);   // 0x000000014029D440
 // iblis: differs the same object under the type this unit uses
 void sub_0000000140466D20(D2UnitStrc* pUnit, D2StatListStrc* pList, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);   // 0x0000000140466D20
@@ -101,7 +101,7 @@ bool sub_0000000140474940(D2GameStrc* pUnkD8, D2UnitStrc* pUnit, int nState, int
         pList->nState = nState;
         sub_0000000140255AD0(pList, SKILLS_RemoveStateAndRefreshPassives);
         Merge(pUnit, pList, 1);
-        sub_000000014029D1C0(pUnit, nState, 1);
+        sub_000000014029D1C0((D2UnitStrc*)pUnit, nState, 1);
     }
     Gfx(pUnit, nState);
     STATLIST_SetExpireFrame(pList, nExpireFrame);

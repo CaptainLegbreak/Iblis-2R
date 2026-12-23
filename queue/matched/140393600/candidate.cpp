@@ -4,7 +4,7 @@ struct D2UnitStrc{int type;char gap4[8];int mode;char gap10[0xC8];D2GameStrc*gam
 struct Unit;
 extern const char g_00000001415F6C40[]; // 0x1415F6C40
 void sub_00000001403C9CA0(void*,Unit*,int,int); // 0x1403C9CA0
-void sub_000000014029D1C0(void*,int,int); // 0x14029D1C0
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 struct Unit_1401BCFE0;
 int sub_000000014029D850(Unit_1401BCFE0*,int); // 0x14029D850
 void Animation(D2UnitStrc*,const char*,int); // 0x14027FE50
@@ -69,7 +69,7 @@ void sub_0000000140393600(unsigned char nVersion, D2UnitStrc* pUnit, int nState,
         return;
     if (CountState_140393600(pUnit, nState) != 0)
         return;
-    sub_000000014029D1C0(pUnit, nState, 0);
+    sub_000000014029D1C0((D2UnitStrc*)pUnit, nState, 0);
     Animation(pUnit, g_00000001415F6C40, 0);
     sub_000000014028F7C0(pUnit, true);
     if (pUnit->type == 0)

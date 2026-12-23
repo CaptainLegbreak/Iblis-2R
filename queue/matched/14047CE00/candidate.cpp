@@ -6,7 +6,7 @@ struct Game
     char p[0x106];
     unsigned char tableIndex;
 };
-struct Unit
+struct D2UnitStrc
 {
     int type, classId;
     char p8[0x124 - 8];
@@ -21,16 +21,18 @@ struct SkillRecord
 };
 struct Search
 {
-    Unit** data;
+    D2UnitStrc** data;
     unsigned long long count;
     long long capacity;
 };
 struct Record_1401B7560;
 Record_1401B7560* sub_000000014006CD90(unsigned char p0, int p1);   // 0x14006CD90
-int TargetXY(Game*, Unit*, int*, int*);           // 0x1403B4750
-Search* AllocSearch(Game*, Unit*, int, int, int); // 0x1403AEB70
-int Hostile(Game* p0, Unit* p1, Unit* p2, bool p3);   // 0x140379B10
-int CanApply(Game*, Unit*, Unit*);                // 0x14045A950
+int TargetXY(Game*, D2UnitStrc*, int*, int*);           // 0x1403B4750
+struct Event_1403AEB70;
+struct Game_1403AEB70;
+Event_1403AEB70* AllocSearch(Game_1403AEB70* pGame, D2UnitStrc* pUnit, int nThird, int nFirst, int nSecond);   // 0x00000001403AEB70
+int Hostile(Game* p0, D2UnitStrc* p1, D2UnitStrc* p2, bool p3);   // 0x140379B10
+int CanApply(Game*, D2UnitStrc*, D2UnitStrc*);                // 0x14045A950
 struct Event_1403EACC0;
 void ApplyState(Event_1403EACC0*); // 0x1403AEF40
 struct HeapInit_1407D0100;
@@ -49,19 +51,19 @@ extern char allocator[];  // 0x141D0B100
 // Non-original ordinary constructor boundary initializes every real48B field; no extra storage or uses.
 struct Curse
 {
-    Unit* caster;
-    Unit* target;
+    D2UnitStrc* caster;
+    D2UnitStrc* target;
     int skill, level, duration, stat, value, state;
     void* remove;
 };
-inline unsigned char Version(Unit* u)
+inline unsigned char Version(D2UnitStrc* u)
 {
     if (!u)
         return 0;
     return u->tableIndex;
 }
 // Non-original explicit publication phase uses only the actual initialized48B fields, preserving the source parameter expressions.
-inline void ApplyParams(Unit* u, Unit* target, int skill, int level)
+inline void ApplyParams(D2UnitStrc* u, D2UnitStrc* target, int skill, int level)
 {
     auto r = reinterpret_cast<SkillRecord*>(((void*)sub_000000014006CD90(Version(u), skill)));
     Curse c;
@@ -91,7 +93,7 @@ inline void FreeSearch(Search* p)
     reinterpret_cast<Allocator*>(allocator)->Free(p);
 }
 // 0x14047CE00
-int FetishAura(Game* g, Unit* u, int skill, int level)
+int FetishAura(Game* g, D2UnitStrc* u, int skill, int level)
 {
     int x, y;
     if (!TargetXY(g, u, &x, &y))
@@ -100,7 +102,7 @@ int FetishAura(Game* g, Unit* u, int skill, int level)
         u->flags |= 0x40;
     auto r = reinterpret_cast<SkillRecord*>(((void*)sub_000000014006CD90(g->tableIndex, skill)));
     int size = r->param3 + 2 * level;
-    auto search = AllocSearch(g, u, size, x, y);
+    auto search = ((Search*)AllocSearch((Game_1403AEB70*)g, u, size, x, y));
     auto end = search->data + search->count;
     for (auto it = search->data; it != end; ++it)
     {

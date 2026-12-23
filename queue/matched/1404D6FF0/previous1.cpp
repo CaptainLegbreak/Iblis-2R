@@ -1,0 +1,55 @@
+// The SpriteColoringHelper UI type: built on first use from its name, its base type and its table of properties.
+struct EnumType_000000014014D5A0
+{
+    EnumType_000000014014D5A0(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
+    ~EnumType_000000014014D5A0();   // 0x00000001406657F0
+    const void* pVtbl;
+};
+
+// Finds a type by its name.
+long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+extern char g_0000000141736848[];   // 0x0000000141736848
+
+struct SpriteColoringHelper_00000001404D6FF0 : EnumType_000000014014D5A0
+{
+    SpriteColoringHelper_00000001404D6FF0(const char* szName, long long nBase, const void* pProperties) : EnumType_000000014014D5A0(szName, nBase, pProperties)
+    {
+        pVtbl = g_0000000141736848;
+    }
+    ~SpriteColoringHelper_00000001404D6FF0()
+    {
+        pVtbl = g_0000000141736848;
+    }
+};
+
+// A property a layout file can set: where it is in the object and its type.
+struct PropertySize_1401F0850
+{
+    int nSize;                              // 0x00
+    int nCountSize;                         // 0x04
+    long long nCountOffset;                 // 0x08
+};
+struct Property_1401F0850
+{
+    const char* szName;                     // 0x00
+    int nKind;                              // 0x08
+    unsigned long long nOffset;             // 0x10
+    const void* pType;                      // 0x18
+    PropertySize_1401F0850 tSize;           // 0x20
+};
+
+// The first property's name (and what is 0 before its type) is on a zero-filled page of the image, so it isn't known.
+// 0x00000001404D6FF0
+EnumType_000000014014D5A0* sub_00000001404D6FF0()
+{
+    static Property_1401F0850 s_aProperties[] = {
+        { nullptr, 0, 0, (const void*)sub_0000000140665A70("SpriteColorRange"), { 0x18, 9, -1 } },
+        { "colorTransform", 4, 0x160, (const void*)sub_0000000140665A70("SpriteColorTransform"), { 0x48, 0x15, -1 } },
+        { "colorRangeOverride", 4, 0x748, (const void*)sub_0000000140665A70("SpriteColorRangeOverride"), { 0x40, 0x50, 0x1B48 } },
+        { "colorTransformOverride", 4, 0x1B50, (const void*)sub_0000000140665A70("SpriteColorTransformOverride"), { 0x78, 0x14, 0x24B0 } },
+        { "alwaysRefreshOverrides", 1, 0x24B4, nullptr, { 1, -1, -1 } },
+        { nullptr, 0, 0, nullptr, {} },
+    };
+    static SpriteColoringHelper_00000001404D6FF0 s_tType("SpriteColoringHelper", sub_0000000140665A70("Widget"), s_aProperties);
+    return &s_tType;
+}

@@ -26,7 +26,9 @@ struct D2QuestDataStrc
     int nQuest;                             // 0x2F0
 };
 
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+struct Owner_14030DF30;
+struct Unit_14030DF30;
+void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -38,7 +40,7 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
 // 0x000000014040FF40
 void sub_000000014040FF40(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
+    D2BitBufferStrc* pQuestFlags = ((D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)pQuestArg->pGame, (Unit_14030DF30*)pQuestArg->pPlayer));
     const int nQuest = pQuestData->nQuest;
     D2_ASSERT(pQuestFlags);
     if (!QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 0) && !QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 15) && QUESTRECORD_GetQuestState(pQuestFlags, 13, 2))

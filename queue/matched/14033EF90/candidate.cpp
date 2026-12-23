@@ -21,7 +21,8 @@ struct D2UnitStrc_14033EF90
     PlayerData_14033EF90* pPlayerData;      // 0x100
 };
 int sub_000000014033D1C0(Game* game,D2UnitStrc* unit,unsigned short x,unsigned short y,unsigned short* outX,unsigned short* outY); // 0x000000014033D1C0
-int sub_000000014033E4C0(Game* pGame, D2UnitStrc_14033EF90* pUnit, unsigned short nX, unsigned short nY, int nFlag, void* pHandler);   // 0x000000014033E4C0
+struct Path_14033E760;
+int sub_000000014033E4C0(Game* pGame, D2UnitStrc* pUnit, unsigned short nX, unsigned short nY, int bRun, Path_14033E760* pPath);   // 0x000000014033E4C0
 
 #pragma pack(push, 1)
 struct Packet_14033EF90
@@ -48,7 +49,7 @@ int sub_000000014033EF90(Game* pGame, D2UnitStrc_14033EF90* pUnit, Packet_14033E
         for (Handler_14033EF90* pHandler = pUnit->pPlayerData->pHandlers; pHandler; pHandler = pHandler->pNext)
         {
             if (*pHandler->pKind == 0 && pHandler->nSlot == -1)
-                return sub_000000014033E4C0(pGame, pUnit, nX, nY, 0, pHandler);
+                return sub_000000014033E4C0(pGame, (D2UnitStrc*)pUnit, nX, nY, 0, (Path_14033E760*)pHandler);
         }
     }
     return 1;

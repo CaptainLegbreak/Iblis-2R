@@ -12,13 +12,13 @@ struct D2GameStrc
 };
 
 
-struct Unit_0000000140441080
+struct Unit_000000014042BE30
 {
     int nType;                              // 0x000
     int nClassId;                           // 0x004
     unsigned int dwUnitId;                  // 0x008
     char _unk0x00C[0x158 - 0xC];
-    Unit_0000000140441080* pListNext;       // 0x158
+    Unit_000000014042BE30* pListNext;       // 0x158
 };
 
 struct Event_0000000140441080
@@ -54,7 +54,7 @@ __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc
     return nullptr;
 }
 }
-void sub_0000000140369690(D2GameStrc* pGame, Unit_0000000140441080* pUnit, unsigned int dwCode, int nValue1, int nValue2, int nFlag);   // 0x0000000140369690
+void sub_0000000140369690(D2GameStrc* pGame, Unit_000000014042BE30* pUnit, unsigned int dwCode, int nValue1, int nValue2, int nFlag);   // 0x0000000140369690
 
 // 0x0000000140441080
 void sub_0000000140441080(Event_0000000140441080* pEvent)
@@ -65,7 +65,7 @@ void sub_0000000140441080(Event_0000000140441080* pEvent)
     D2UnitStrc** ppList = sub_0000000140377260(0, pGame, dwUnitId);
     if (!ppList)
         return;
-    for (Unit_0000000140441080* pUnit = (Unit_0000000140441080*)*ppList; pUnit; pUnit = pUnit->pListNext)
+    for (Unit_000000014042BE30* pUnit = (Unit_000000014042BE30*)*ppList; pUnit; pUnit = pUnit->pListNext)
     {
         if (pUnit->dwUnitId == dwUnitId)
         {

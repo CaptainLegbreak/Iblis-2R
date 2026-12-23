@@ -7,7 +7,8 @@ struct Game;
 struct D2DataTablesStrc {char padding[0x2D0];int nStatesTxtRecordCount;};
 struct D2DataTablesSlotStrc {D2DataTablesStrc* pDataTables;void* pUnused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-void sub_000000014029D1C0(void* p1, int n2, int n3);   // 0x000000014029D1C0
+struct D2UnitStrc;
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 void sub_000000014042C5B0(Game*,Unit*,int); // 0x000000014042C5B0
 
 struct Event_1404A6060
@@ -35,7 +36,7 @@ void sub_00000001404A6060(Game* pGame, Unit* pUnit, Args_1404A6060* pArgs)
             D2_ASSERT(version >= 1 && version <= 3);
             if (g_aDataTables[version].pDataTables->nStatesTxtRecordCount > 12 && pUnit->stats && pUnit->stats->flags < 0
                 && (pUnit->stats->StatFlags[0] & 0x1000))
-                sub_000000014029D1C0(pUnit, 12, 0);
+                sub_000000014029D1C0((D2UnitStrc*)pUnit, 12, 0);
             break;
         }
         }

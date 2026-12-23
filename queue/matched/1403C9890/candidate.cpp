@@ -33,7 +33,7 @@ struct IdentityHashTable_C9A10
     float fMaxLoadFactor;                              // +0x18
 };
 struct sub_00000001407BBDA0_Object;
-void sub_00000001403C9A10(sub_00000001407BBDA0_Object* pMap, unsigned long long nRequested);   // 0x00000001403C9A10
+void sub_00000001403C9A10(IdentityHashTable_C9A10* pMap, unsigned long long nRequested);   // 0x00000001403C9A10
 
 struct Iterator_1403C9890
 {
@@ -61,7 +61,7 @@ InsertResult_1403C9890 IdentityHashSet_1403C9890::sub_00000001403C9890(const uns
 {
     unsigned long long nKey = nKeyRef;
     if (!ppBuckets)
-        sub_00000001403C9A10((sub_00000001407BBDA0_Object*)this, nBucketCount);
+        sub_00000001403C9A10((IdentityHashTable_C9A10*)((sub_00000001407BBDA0_Object*)this), nBucketCount);
     unsigned long long nCount = nBucketCount;
     IdentityHashNode_C9A10** ppBucket = &ppBuckets[nKey & (nCount - 1)];
     IdentityHashNode_C9A10** ppSlot = ppBucket;
@@ -82,7 +82,7 @@ InsertResult_1403C9890 IdentityHashSet_1403C9890::sub_00000001403C9890(const uns
     ++nSize;
     if ((float)nSize / (float)nBucketCount > fMaxLoadFactor)
     {
-        sub_00000001403C9A10((sub_00000001407BBDA0_Object*)this, nBucketCount * 2);
+        sub_00000001403C9A10((IdentityHashTable_C9A10*)((sub_00000001407BBDA0_Object*)this), nBucketCount * 2);
         ppBucket = &ppBuckets[nKey & (nBucketCount - 1)];
     }
     return InsertResult_1403C9890(Iterator_1403C9890(pNode, ppBucket, ppBuckets + nBucketCount), true);

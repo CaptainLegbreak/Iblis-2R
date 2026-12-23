@@ -5,7 +5,8 @@ extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern char g_00000001417320E0[];   // 0x00000001417320E0
 
 void sub_0000000140C028C0(void* pHandle);   // 0x0000000140C028C0
-void sub_00000001404CDBA0(void* pMember);   // 0x00000001404CDBA0
+struct D2Object1404CDBA0Strc;
+void sub_00000001404CDBA0(D2Object1404CDBA0Strc* pObject);   // 0x00000001404CDBA0
 
 struct Shared_00000001404D5420
 {
@@ -29,7 +30,7 @@ struct Object_00000001404D5420
 void sub_00000001404D5420(Object_00000001404D5420* pThis)
 {
     sub_0000000140C028C0(pThis->pHandle);
-    sub_00000001404CDBA0(pThis->tMember);
+    sub_00000001404CDBA0((D2Object1404CDBA0Strc*)pThis->tMember);
     pThis->pInterfaceVtbl = (void**)g_00000001417320E0;
     Shared_00000001404D5420* pShared = pThis->pShared;
     if (pShared && _InterlockedExchangeAdd(&pShared->nRefs, -1) == 1)

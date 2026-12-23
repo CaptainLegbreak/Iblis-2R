@@ -14,16 +14,16 @@ struct Grid_140303D20
     int* pRowStarts;              // 0x78
 };
 
-struct Owner_140303D20
+struct D2LevelContext
 {
     char unk0x00[0x18];
     Grid_140303D20* pGrid;        // 0x18
 };
 
-int sub_0000000140303C80(Owner_140303D20* pThis, int nKind, int nSub);   // 0x0000000140303C80
+int sub_0000000140303C80(D2LevelContext* pContext, int nType, int nValue);   // 0x0000000140303C80
 
 // 0x0000000140303D20
-bool sub_0000000140303D20(Owner_140303D20* pThis, int nColumn, int nRow, int nExpected, int nUnused, unsigned long long nPacked)
+bool sub_0000000140303D20(D2LevelContext* pThis, int nColumn, int nRow, int nExpected, int nUnused, unsigned long long nPacked)
 {
     const int nLayer = sub_0000000140303C80(pThis, (nPacked >> 20) & 0x3F, (unsigned char)(nPacked >> 8));
     if (nLayer != -5)

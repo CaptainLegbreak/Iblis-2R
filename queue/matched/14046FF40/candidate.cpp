@@ -25,7 +25,8 @@ inline Unit_14046FF40* GetOther_14046FF40(Unit_14046FF40* pUnit)
 }
 
 void sub_0000000140378760(void* pGame);   // 0x0000000140378760
-int sub_0000000140294290(void* p, int n);   // 0x0000000140294290
+struct D2UnitStrc;
+int sub_0000000140294290(D2UnitStrc* pUnit,int includeDead);   // 0x0000000140294290
 
 // Asserts the unit is present and not of type 5, then reports whether the other unit its link at 0x38 names passes
 // 0x140294290.
@@ -36,7 +37,7 @@ int sub_000000014046FF40(void* pGame, Unit_14046FF40* pUnit)
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     Unit_14046FF40* pOther = GetOther_14046FF40(pUnit);
-    if (pOther && sub_0000000140294290(pOther, 0))
+    if (pOther && sub_0000000140294290((D2UnitStrc*)pOther, 0))
         return 1;
     return 0;
 }

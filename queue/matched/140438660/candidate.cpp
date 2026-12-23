@@ -44,8 +44,9 @@ __forceinline int QUESTRECORD_GetQuestState(D2BitBufferStrc*b,int q,int state){D
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 struct Unit;struct Game;
 void* GetPlayerData(Unit*); // 0x000000014027D6D0
-void* ITEMS_FindQuestItemInInventory(void*,int,unsigned char); // 0x000000014032D450
-__forceinline D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc*g,D2UnitStrc*u,unsigned code){unsigned char diff=*(unsigned char*)((char*)g+0x104);void* inventory=GetPlayerData(reinterpret_cast<Unit*>(u));return static_cast<D2UnitStrc*>(ITEMS_FindQuestItemInInventory(inventory,static_cast<int>(code),diff));}
+struct Inventory;
+Unit*ITEMS_FindQuestItemInInventory(Inventory*pInventory,unsigned code,unsigned char diff);   // 0x000000014032D450
+__forceinline D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc*g,D2UnitStrc*u,unsigned code){unsigned char diff=*(unsigned char*)((char*)g+0x104);void* inventory=GetPlayerData(reinterpret_cast<Unit*>(u));return static_cast<D2UnitStrc*>(((void*)ITEMS_FindQuestItemInInventory((Inventory*)inventory, static_cast<int>(code), diff)));}
 unsigned short PartyId(void*,D2UnitStrc*); // 0x000000014037E960
 __forceinline unsigned short SUNIT_GetPartyId(D2UnitStrc*u){if(u){auto g=u->game;if(g&&u->type==0)return PartyId(g,u);}return 0xFFFF;}
 void IterateParty(D2GameStrc* pGame, unsigned short nPartyId, PartyCallbackFunction pCallback, void* pArgs);   // 0x000000014037E200

@@ -19,7 +19,7 @@ IMemory_1404B7DA0* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Item_1404B7DA0
 {
-    struct Unit_1404B7DA0* pUnit;                   // 0x00
+    struct D2UnitStrc* pUnit;                   // 0x00
     int nHits;                              // 0x08
     __forceinline Item_1404B7DA0() {}
     __forceinline Item_1404B7DA0(const Item_1404B7DA0& t) : pUnit(t.pUnit), nHits(t.nHits) {}
@@ -81,8 +81,8 @@ __forceinline void Vector_1404B7DA0::PushBack(const Item_1404B7DA0& tValue)
 }
 
 #include "D2Assert.h"
-struct Unit_1404B7DA0;
-static __forceinline Item_1404B7DA0* Find(Item_1404B7DA0* p, Item_1404B7DA0* pEnd, Unit_1404B7DA0* pUnit)
+struct D2UnitStrc;
+static __forceinline Item_1404B7DA0* Find(Item_1404B7DA0* p, Item_1404B7DA0* pEnd, D2UnitStrc* pUnit)
 {
     for (; p != pEnd; ++p)
         if (p->pUnit == pUnit)
@@ -102,9 +102,9 @@ struct UnitData_1404B7DA0
 struct Path_1404B7DA0
 {
     char a00[0x70];                         // 0x00
-    Unit_1404B7DA0* pTarget;                        // 0x70
+    D2UnitStrc* pTarget;                        // 0x70
 };
-struct Unit_1404B7DA0
+struct D2UnitStrc
 {
     int nType;                              // 0x00
     int n04;                                // 0x04
@@ -114,7 +114,7 @@ struct Unit_1404B7DA0
     char a18[0x20];                         // 0x18
     Path_1404B7DA0* pPath;                          // 0x38
 };
-struct Game_1404B7DA0
+struct D2GameStrc
 {
     char a00[0x106];                        // 0x000
     unsigned char nVersion;                 // 0x106
@@ -129,28 +129,28 @@ struct State_1404B7DA0
 };
 struct Context_1404B7DA0
 {
-    Unit_1404B7DA0* pUnit;                          // 0x00
+    D2UnitStrc* pUnit;                          // 0x00
     State_1404B7DA0* pState;                        // 0x08
 };
 void sub_00000001404BD5B0();   // 0x00000001404BD5B0
 void* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
 // iblis: differs the same function, seen through the types this unit names
-Unit_1404B7DA0* sub_00000001404B7B90(Game_1404B7DA0* pGame, Unit_1404B7DA0* pUnit);   // 0x00000001404B7B90
-int sub_0000000140379B10(Game_1404B7DA0* pGame, Unit_1404B7DA0* pUnit, Unit_1404B7DA0* pTarget, bool b);   // 0x0000000140379B10
+D2UnitStrc* sub_00000001404B7B90(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001404B7B90
+int sub_0000000140379B10(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, bool b);   // 0x0000000140379B10
 // iblis: differs the same function, seen through the types this unit names
-void sub_0000000140378760(Game_1404B7DA0* pGame, Unit_1404B7DA0* pUnit);   // 0x0000000140378760
+void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
 // iblis: differs the same function, seen through the types this unit names
-static __forceinline Unit_1404B7DA0* GetTarget(Unit_1404B7DA0* pUnit)
+static __forceinline D2UnitStrc* GetTarget(D2UnitStrc* pUnit)
 {
     D2_ASSERT(pUnit->nType != 5);
     if (!pUnit->pPath)
         return nullptr;
-    Unit_1404B7DA0* const p = pUnit->pPath->pTarget;
+    D2UnitStrc* const p = pUnit->pPath->pTarget;
     return p != pUnit ? p : nullptr;
 }
 
 // 0x00000001404B7DA0
-void sub_1404B7DA0(Game_1404B7DA0* pGame, void* pUnused, Unit_1404B7DA0* pUnit, Context_1404B7DA0* pContext)
+void sub_1404B7DA0(D2GameStrc* pGame, void* pUnused, D2UnitStrc* pUnit, Context_1404B7DA0* pContext)
 {
     State_1404B7DA0* const pState = pContext->pState;
     ++pState->n70;
@@ -160,7 +160,7 @@ void sub_1404B7DA0(Game_1404B7DA0* pGame, void* pUnused, Unit_1404B7DA0* pUnit, 
         return;
     if (!sub_000000014006CAE0(pGame->nVersion, pUnit->nClass))
         return;
-    Unit_1404B7DA0* pTarget = sub_00000001404B7B90(pGame, pUnit);
+    D2UnitStrc* pTarget = sub_00000001404B7B90(pGame, pUnit);
     if (!pTarget || !sub_0000000140379B10(pGame, pUnit, pTarget, true))
     {
         sub_0000000140378760(pGame, pUnit);

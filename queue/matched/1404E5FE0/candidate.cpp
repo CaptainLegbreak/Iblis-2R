@@ -5,7 +5,9 @@ struct UI
 };
 
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
-void sub_000000014065D120(void* pScreen, void* pObject);   // 0x000000014065D120
+struct Owner_14065D120;
+struct IObject_14065D120;
+void sub_000000014065D120(Owner_14065D120* pThis, IObject_14065D120* pObject);   // 0x000000014065D120
 
 struct Child_1404E5FE0
 {
@@ -26,7 +28,7 @@ struct Object_1404E5FE0
 // 0x00000001404E5FE0
 void sub_00000001404E5FE0(Object_1404E5FE0* pThis)
 {
-    sub_000000014065D120(g_0000000141EF6910->group, pThis);
+    sub_000000014065D120((Owner_14065D120*)g_0000000141EF6910->group, (IObject_14065D120*)pThis);
     Child_1404E5FE0** ppEnd = pThis->ppChildren + pThis->nChildren;
     for (Child_1404E5FE0** ppChild = pThis->ppChildren; ppChild != ppEnd; ++ppChild)
     {

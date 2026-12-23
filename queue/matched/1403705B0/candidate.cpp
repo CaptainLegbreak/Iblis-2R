@@ -156,7 +156,7 @@ static int __stdcall OBJECTS_CanPlaceObjectWithClearance(Room* pRoom, int nSizeY
     return 0;
 }
 
-void* AllocUnit(int p0, int p1, int p2, int p3, Game* p4, Room* p5, unsigned short p6, int p7, int p8, void* p9);   // 0x00000001403767C0
+void* AllocUnit(int n1, int n2, int n3, int n4, void* pGame, void* p6, short n7, int n8, int n9, void* p10);   // 0x00000001403767C0
 // Real ordinary modern10-slot allocation, confirmed freshly exact Flies371E30; all slots retained.
 // 0x00000001403705B0
 Unit* OBJECTS_CreateObject(Game* g, int classId, int sx, int sy, Room* r)
@@ -180,5 +180,5 @@ Unit* OBJECTS_CreateObject(Game* g, int classId, int sx, int sy, Room* r)
     if (i >= 5)
         return nullptr;
     D2_ASSERT(r);
-    return ((Unit*)AllocUnit(2, classId, x, y, g, r, 1, 0, 0, nullptr));
+    return ((Unit*)AllocUnit(2, classId, x, y, (void*)g, (void*)r, 1, 0, 0, nullptr));
 }

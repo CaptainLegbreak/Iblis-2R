@@ -23,7 +23,8 @@ struct Stack_1404CCDF0
     unsigned char* pTop;            // 0x38
 };
 
-void* sub_000000014006B3A0(void* pAllocator, unsigned long long nSize);   // 0x000000014006B3A0
+struct Arena_14006B3A0;
+void* sub_000000014006B3A0(Arena_14006B3A0* pArena, size_t nSize);   // 0x000000014006B3A0
 
 // Pops nCount 16-byte entries off the stack, copies them into a new block and records it in the header below them.
 // 0x00000001404CCDF0
@@ -37,7 +38,7 @@ bool sub_00000001404CCDF0(Stack_1404CCDF0* pStack, unsigned int nCount)
     pHeader->nType = 4;
     if (nCount)
     {
-        void* pData = sub_000000014006B3A0(pAllocator, nSize);
+        void* pData = sub_000000014006B3A0((Arena_14006B3A0*)pAllocator, nSize);
         pHeader->nPacked = (pHeader->nPacked & 0xFFFF000000000000) | (unsigned long long)pData;
         memcpy(pData, pTop, nSize);
     }

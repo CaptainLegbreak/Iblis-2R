@@ -36,7 +36,7 @@ struct State_1404E7510
     int nSlot;                              // 0x148
 };
 
-struct Owner_1404E7510
+struct Owner_1404E80C0
 {
     char aUnk00[0x170];
     Settings_1404E74A0* pSettings;          // 0x170
@@ -50,7 +50,7 @@ extern unsigned long long g_0000000141E157E0;   // 0x0000000141E157E0
 extern unsigned long long g_0000000141E15820;   // 0x0000000141E15820
 // iblis: differs the list's count is compared here as a 64-bit size
 
-void sub_00000001404E8130(Owner_1404E7510* pThis);   // 0x00000001404E8130
+void sub_00000001404E8130(Owner_1404E80C0* p);   // 0x00000001404E8130
 
 inline unsigned long long GetCount_1404E74A0(int nMode)
 {
@@ -58,7 +58,7 @@ inline unsigned long long GetCount_1404E74A0(int nMode)
 }
 
 // 0x00000001404E7510
-void sub_00000001404E7510(Owner_1404E7510* pThis)
+void sub_00000001404E7510(Owner_1404E80C0* pThis)
 {
     if (!GetCount_1404E74A0(pThis->pSettings->nMode))
         return;

@@ -5,7 +5,9 @@ struct D2BitBufferStrc
 {
     unsigned char* pBuffer;
 };
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+struct Owner_14030DF30;
+struct Unit_14030DF30;
+void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
 void sub_000000014036BB80(D2UnitStrc* pPlayer, int nQuestId);   // 0x000000014036BB80
 
 // QUESTRECORD_GetQuestState, inlined across files by LTCG.
@@ -19,7 +21,7 @@ inline int QuestRecord_GetBit(D2BitBufferStrc* pQuestFlags, int nQuest, int nSta
 // 0x00000001404095A0
 int sub_00000001404095A0(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
-    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pGame, pPlayer);
+    D2BitBufferStrc* pQuestFlags = ((D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)pGame, (Unit_14030DF30*)pPlayer));
     D2_ASSERT(pQuestFlags);
     if (!QuestRecord_GetBit(pQuestFlags, 9, 0) && !QuestRecord_GetBit(pQuestFlags, 9, 1))
     {

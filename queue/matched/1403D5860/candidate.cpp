@@ -1,7 +1,7 @@
 struct Unit {
     int type;
 };
-void sub_0000000140254410(Unit*, int, int, int); // 0x140254410
+void sub_0000000140254410(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
 void sub_00000001403D5290(Unit*, unsigned char, int); // 0x1403D5290
 
 // 0x1403D5860

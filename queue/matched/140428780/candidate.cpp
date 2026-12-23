@@ -14,7 +14,7 @@ struct D2BitBufferStrc
 struct Owner_14030DF30;
 struct Unit_14030DF30;
 void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
-void sub_0000000140367660(D2GameStrc* pGame, D2UnitStrc* pPlayer, uint8_t nQuest);   // 0x0000000140367660
+void sub_0000000140367660(D2GameStrc* pGame, D2UnitStrc* pPlayer, char nValue);   // 0x0000000140367660
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {

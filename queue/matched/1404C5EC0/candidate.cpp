@@ -3,7 +3,7 @@ struct Entry_140087940
     char pUnused00[0x28];
     int nTarget;
 };
-Entry_140087940* sub_00000001400893F0(int nId);   // 0x00000001400893F0
+void* sub_00000001400893F0(unsigned int nKey);   // 0x00000001400893F0
 void sub_00000001400892B0(int nId);   // 0x00000001400892B0
 struct Handle1404C5EC0
 {
@@ -27,7 +27,7 @@ Handle1404C5EC0* sub_00000001404C5EC0(D2Object1404C5EC0Strc* pObject, Handle1404
     int nId = pSource->nId;
     pSource->nId = 0;
     pObject->pOwner->bDirty = 1;
-    Entry_140087940* pEntry = sub_00000001400893F0(nId);
+    Entry_140087940* pEntry = ((Entry_140087940*)sub_00000001400893F0(nId));
     if (!pEntry)
     {
         pResult->nId = 0;

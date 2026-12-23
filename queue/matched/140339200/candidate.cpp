@@ -32,7 +32,7 @@ struct SmallRows_140339200
     SmallRow_140339200& operator[](unsigned long long i) { return pData[i]; }
 };
 // The object whose watches the callee drops.
-struct Manager_140338B60
+struct Owner
 {
     char aUnknown0000[0x5820];
     SmallRows_140339200 tSmall;                   // 0x5820
@@ -42,11 +42,11 @@ struct Manager_140338B60
     bool Remove(int nPlayer);               // 0x0000000140338B60
 };
 Row* sub_00000001403392D0(Array* pRows, Row* pWhere);   // 0x00000001403392D0
-void sub_0000000140339140(Manager_140338B60* pOwner);   // 0x0000000140339140
+void sub_0000000140339140(Owner* owner);   // 0x0000000140339140
 
 // Removes the cancelled rows of both tables, last first.
 // 0x0000000140339200
-void sub_0000000140339200(Manager_140338B60* pOwner)
+void sub_0000000140339200(Owner* pOwner)
 {
     Array& tRows = pOwner->tRows;
     for (int i = (int)tRows.size - 1; i >= 0; --i)

@@ -63,7 +63,8 @@ void sub_0000000140383C10(D2GameStrc*, D2UnitStrc*);   // 0x0000000140383C10
 // iblis: differs the same object under the type this unit uses
 void PLRMODE_BreakDepletedWeapons(D2GameStrc*, D2UnitStrc*);   // 0x0000000140383D30
 // iblis: differs the same object under the type this unit uses
-int sub_0000000140470A00(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkillId, int nSkillLevel);   // 0x0000000140470A00
+struct GamePrefix;
+int sub_0000000140470A00(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkillId, int nSkillLevel);   // 0x0000000140470A00
 void sub_0000000140470C90(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, D2SkillStrc* pSkill);   // 0x0000000140470C90
 
 inline D2SkillStrc* SKILLS_GetUsedSkillFromSkillList(D2SkillListStrc* pList)
@@ -148,7 +149,7 @@ int sub_0000000140470FB0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     Drain(pGame, pUnit, pTarget, 0, true);
     sub_0000000140383C10(pGame, pUnit);
     PLRMODE_BreakDepletedWeapons(pGame, pUnit);
-    if (sub_0000000140470A00(pGame, pUnit, pTarget, nSkillId, nSkillLevel))
+    if (sub_0000000140470A00((GamePrefix*)pGame, pUnit, pTarget, nSkillId, nSkillLevel))
     {
         sub_0000000140470C90(pGame, pUnit, nSkillId, nSkillLevel, pSkill);
     }

@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141737430[];   // 0x0000000141737430
 
 struct TutorialTooltip_00000001404E4550 : EnumType_000000014014D5A0
@@ -43,13 +43,13 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001404E4550()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("TutorialTooltipChildFormat"), { 0xB8, 0xA, 0x1A0 } },
-        { "childFormatLobby", 4, 0x8E8, (const void*)sub_0000000140665A70("TutorialTooltipChildFormat"), { 0xB8, 0xA, 0x1A4 } },
-        { "childFormatFinder", 4, 0x1018, (const void*)sub_0000000140665A70("TutorialTooltipChildFormat"), { 0xB8, 0xA, 0x1A8 } },
-        { "childFormatMode", 4, 0x1748, (const void*)sub_0000000140665A70("TutorialTooltipChildFormat"), { 0xB8, 0xA, 0x1AC } },
-        { "childFormatConsoleMainMenu", 4, 0x1E78, (const void*)sub_0000000140665A70("TutorialTooltipChildFormat"), { 0xB8, 0xA, 0x1B0 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("TutorialTooltipChildFormat"))), { 0xB8, 0xA, 0x1A0 } },
+        { "childFormatLobby", 4, 0x8E8, (const void*)((long long)sub_0000000140665A70((const char*)("TutorialTooltipChildFormat"))), { 0xB8, 0xA, 0x1A4 } },
+        { "childFormatFinder", 4, 0x1018, (const void*)((long long)sub_0000000140665A70((const char*)("TutorialTooltipChildFormat"))), { 0xB8, 0xA, 0x1A8 } },
+        { "childFormatMode", 4, 0x1748, (const void*)((long long)sub_0000000140665A70((const char*)("TutorialTooltipChildFormat"))), { 0xB8, 0xA, 0x1AC } },
+        { "childFormatConsoleMainMenu", 4, 0x1E78, (const void*)((long long)sub_0000000140665A70((const char*)("TutorialTooltipChildFormat"))), { 0xB8, 0xA, 0x1B0 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static TutorialTooltip_00000001404E4550 s_tType("TutorialTooltip", sub_0000000140665A70("Modal"), s_aProperties);
+    static TutorialTooltip_00000001404E4550 s_tType("TutorialTooltip", ((long long)sub_0000000140665A70((const char*)("Modal"))), s_aProperties);
     return &s_tType;
 }

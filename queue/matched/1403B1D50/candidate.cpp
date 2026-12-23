@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct D2UnitStrc;
 struct D2ActiveRoomStrc;
 struct D2GameStrc
@@ -12,7 +14,8 @@ struct ItemRecord_1403B1D50
 };
 
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void* sub_000000014006CD90(unsigned char nType, int nId);   // 0x000000014006CD90
+struct Record_1401B7560;
+Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
 
 typedef int (*Handler_1403B1D50)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemId, int nParam);
 extern Handler_1403B1D50 const g_000000014164C6F8[];   // 0x000000014164C6F8
@@ -22,7 +25,7 @@ int sub_00000001403B1D50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nItemId, int 
 {
     if (!pGame || !pUnit || !UNITS_GetRoom(pUnit))
         return 0;
-    ItemRecord_1403B1D50* pRecord = (ItemRecord_1403B1D50*)sub_000000014006CD90(pGame->nItemsTxtVersion, nItemId);
+    ItemRecord_1403B1D50* pRecord = (ItemRecord_1403B1D50*)((void*)sub_000000014006CD90(pGame->nItemsTxtVersion, nItemId));
     if (!pRecord)
         return 0;
     short nIndex = pRecord->nHandlerIndex;

@@ -44,8 +44,8 @@ struct Name_14051E6F0
     }
 };
 
-struct SmallVector_14059E590;
-void Assign(SmallVector_14059E590* pThis, SmallVector_14059E590* pOther);   // 0x00000001401EBDB0
+struct Array_1401EBDB0;
+void Assign(Array_1401EBDB0* pThis, Array_1401EBDB0* pOther);   // 0x00000001401EBDB0
 
 struct List_14051E6F0
 {
@@ -55,7 +55,7 @@ struct List_14051E6F0
 
     List_14051E6F0(List_14051E6F0&& tOther) : pData(nullptr), nSize(0), nCapacity(0)
     {
-        Assign(reinterpret_cast<SmallVector_14059E590*>(this), reinterpret_cast<SmallVector_14059E590*>(&tOther));
+        Assign(reinterpret_cast<Array_1401EBDB0*>(this), reinterpret_cast<Array_1401EBDB0*>(&tOther));
     }
 };
 

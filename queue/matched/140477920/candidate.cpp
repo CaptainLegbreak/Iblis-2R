@@ -133,7 +133,8 @@ static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 
 
-void sub_000000014039BF90(Game*,Unit*,Unit*,D2DamageStrc*,unsigned char); // 0x000000014039BF90
+struct Damage;
+void sub_000000014039BF90(Game* game,Unit* attacker,Unit* target,Damage* damage,unsigned char flag);   // 0x000000014039BF90
 // Complete primary SkillMonst.cpp1030 SrvSt50 QuickStrike, anchoredStarttable. Exact modern Damage180 constructor/RAII retained.
 // 0x0000000140477920
-int sub_0000000140477920(Game*g,Unit*u,int skill,int level){Unit*target=Target(g,u);if(!target)return 0;D2DamageStrc damage;sub_000000014039BF90(g,u,target,&damage,128);return 1;}
+int sub_0000000140477920(Game*g,Unit*u,int skill,int level){Unit*target=Target(g,u);if(!target)return 0;D2DamageStrc damage;sub_000000014039BF90(g, u, target, (Damage*)&damage, 128);return 1;}

@@ -2,7 +2,8 @@
 // data and size, the pointer, derived vtable.
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_0000000141736DA0[];   // 0x0000000141736DA0
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct Text_00000001404DFC70
 {
@@ -24,7 +25,7 @@ Callable_00000001404DFC70* sub_00000001404DFC70(const Callable_00000001404DFC70*
 {
     pWhere->pVtbl = g_0000000141717548;
     pWhere->bFlag = pThis->bFlag;
-    sub_000000014005CDA0(&pWhere->tText, pThis->tText.pData, pThis->tText.nSize);
+    sub_000000014005CDA0((String_140035890*)&pWhere->tText, (const char*)pThis->tText.pData, pThis->tText.nSize);
     pWhere->pContext = pThis->pContext;
     pWhere->pVtbl = g_0000000141736DA0;
     return pWhere;

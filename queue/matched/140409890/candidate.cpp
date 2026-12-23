@@ -47,7 +47,8 @@ struct Unit_14030DF30;
 void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
 void sub_00000001402AA2B0(Unit* pUnit);   // 0x00000001402AA2B0
 void* GetPlayerData(Unit*); // 0x14027D6D0
-void* ITEMS_FindQuestItemInInventory(void*, int, unsigned char); // 0x14032D450
+struct Inventory;
+Unit*ITEMS_FindQuestItemInInventory(Inventory*pInventory,unsigned code,unsigned char diff);   // 0x000000014032D450
 
 inline D2BitBufferStrc* QuestFlags(Game* pGame, Unit* pPlayer)
 {
@@ -81,7 +82,7 @@ inline void CountPlayerWithoutBook(Game* game, Unit* player)
         quest = quest->next;
     if (quest)
     {
-        if (!ITEMS_FindQuestItemInInventory(GetPlayerData(player), 544437089, game->difficulty))
+        if (!((void*)ITEMS_FindQuestItemInInventory((Inventory*)(GetPlayerData(player)), 544437089, game->difficulty)))
             ++quest->count;
     }
 }

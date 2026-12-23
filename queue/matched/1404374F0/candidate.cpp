@@ -95,7 +95,8 @@ static __declspec(noinline) void* sub_000000014027D6D0(Unit_14027D6D0* pUnit)
     return pUnit->pDefault;
 }
 
-void* ITEMS_FindQuestItemInInventory(void* pPlayerData, int nCode, unsigned char nDifficulty);   // 0x000000014032D450
+struct Inventory;
+Unit*ITEMS_FindQuestItemInInventory(Inventory*pInventory,unsigned code,unsigned char diff);   // 0x000000014032D450
 
 const unsigned int g_dwBitMasks[32] = { 0x1u, 0x2u, 0x4u, 0x8u, 0x10u, 0x20u, 0x40u, 0x80u, 0x100u, 0x200u, 0x400u, 0x800u, 0x1000u, 0x2000u, 0x4000u, 0x8000u, 0x10000u, 0x20000u, 0x40000u, 0x80000u, 0x100000u, 0x200000u, 0x400000u, 0x800000u, 0x1000000u, 0x2000000u, 0x4000000u, 0x8000000u, 0x10000000u, 0x20000000u, 0x40000000u, 0x80000000u };   // 0x000000014165ABB0
 inline int GetFlag(QuestFlags_1404374F0* pFlags, int nQuest, int nState)
@@ -103,7 +104,7 @@ inline int GetFlag(QuestFlags_1404374F0* pFlags, int nQuest, int nState)
     long long nIndex = (long long)(nQuest * 16) + nState;
     return (pFlags->aData[nIndex >> 3] & g_dwBitMasks[nIndex & 7]) != 0;
 }
-inline void* FindQuestItem(void* p, unsigned int nCode, unsigned char n) { return ITEMS_FindQuestItemInInventory(p, nCode, n); }
+inline void* FindQuestItem(void* p, unsigned int nCode, unsigned char n) { return ((void*)ITEMS_FindQuestItemInInventory((Inventory*)p, nCode, n)); }
 
 // Quest status check for event 254: true unless the player has no matching entry for the game's difficulty
 // (skipped when the quest is active and neither flag is set).

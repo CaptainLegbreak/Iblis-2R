@@ -10,8 +10,9 @@ struct Unit {
 Record_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nId); // 0x1400F94C0
 int sub_0000000140250F10(StatList*, int, StatRecord*); // 0x140250F10
 int sub_0000000140256210(Unit*); // 0x140256210
-void sub_0000000140254410(Unit*, int, int, int); // 0x140254410
-bool sub_00000001403C3040(Unit* unit); // 0x1403C3040
+void sub_0000000140254410(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
+struct Unit_140254A60;
+unsigned char sub_00000001403C3040(Unit_140254A60* unit);   // 0x00000001403C3040
 
 // 0x1403C3140
 void sub_00000001403C3140(void* pUnused1, void* pUnused2, Unit* unit, bool* pChanged)
@@ -36,6 +37,6 @@ void sub_00000001403C3140(void* pUnused1, void* pUnused2, Unit* unit, bool* pCha
         sub_0000000140254410(unit, 6, maximum, 0);
         *pChanged = true;
     }
-    if (sub_00000001403C3040(unit))
+    if (sub_00000001403C3040((Unit_140254A60*)unit))
         *pChanged = true;
 }

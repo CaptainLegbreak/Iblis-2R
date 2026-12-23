@@ -1,7 +1,7 @@
 #include "D2Assert.h"
-struct Game;
+struct D2GameStrc;
 struct D2DynamicPathStrc;
-struct Unit
+struct D2UnitStrc
 {
     int type;
     int classId;
@@ -13,12 +13,12 @@ struct Unit
     char _unk0x40[0xE4];
     unsigned int flags;
 };
-void sub_0000000140479140(Game* pGame, Unit* pUnit);   // 0x0000000140479140
+int sub_0000000140479140(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140479140
 void sub_000000014026CC80(D2DynamicPathStrc* pPath, int nFlags);   // 0x000000014026CC80
 
 // For a player unit: resets it, clears flag bits 1-3 and sets path flag 0x100. Returns whether it did.
 // 0x0000000140463700
-int sub_0000000140463700(Game* pGame, Unit* pUnit)
+int sub_0000000140463700(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     if (!pUnit || pUnit->type != 1)
     {

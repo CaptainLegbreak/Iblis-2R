@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct D2UnitStrc
 {
     unsigned int dwUnitType;        // 0x000
@@ -18,7 +20,7 @@ struct Search_1404B1E00
     Info_1404B1E00* pInfo;      // 0x08
 };
 
-int sub_000000014029D380(D2UnitStrc* pUnit, int nClass);   // 0x000000014029D380
+uint32_t sub_000000014029D380(D2UnitStrc* pUnit, int nIndex);   // 0x000000014029D380
 
 // Records the first matching player unit that passes the class check.
 // 0x00000001404B1E00

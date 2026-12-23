@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct D2UnitStrc
 {
     int dwUnitType;                         // 0x00
@@ -27,7 +29,7 @@ struct Context_140456A10
     Charges_140456A10* pCharges;            // 0x18
 };
 
-int sub_000000014029D380(D2UnitStrc* pUnit, int nId);   // 0x000000014029D380
+uint32_t sub_000000014029D380(D2UnitStrc* pUnit, int nIndex);   // 0x000000014029D380
 int sub_0000000140456180(void* pGame, void* p08, int n04, int n08);   // 0x0000000140456180
 void sub_0000000140456710(void* pGame, void* p08, D2UnitStrc* pUnit, Charges_140456A10* pCharges);   // 0x0000000140456710
 

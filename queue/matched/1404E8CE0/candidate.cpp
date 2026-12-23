@@ -88,7 +88,8 @@ extern "C" unsigned long long __cdecl strlen(const char* pText);
 #pragma intrinsic(strlen)
 struct String_14005CEC0;
 void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 struct String_140BC5440
 {
     char* pData;                            // 0x00
@@ -132,7 +133,7 @@ struct Name_1404E8CE0
         pData[nLength] = 0;
         nSize = nLength;
     }
-    __forceinline void Append(const char* pText, unsigned long long nLength) { sub_000000014005F130(this, const_cast<char*>(pText), nLength); }
+    __forceinline void Append(const char* pText, unsigned long long nLength) { sub_000000014005F130((String_140035890*)this, (const char*)(const_cast<char*>(pText)), nLength); }
     __forceinline void Append(const String_140BC5440& tText) { Append(tText.pData, tText.nSize); }
     __forceinline ~Name_1404E8CE0()
     {

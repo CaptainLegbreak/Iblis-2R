@@ -39,9 +39,12 @@ struct D2TxtRowCallback {
 
 extern void* gpMissileFunctorVTable[]; // 0x000000014172EA18
 void DATATBLS_CompileTxt(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,D2TxtRowCallback*); // 0x00000001402492B0
-void MoveMissileRows(D2TxtRowVector*,D2TxtRowVector*); // 0x0000000140266950
-void* CreateLinker(); // 0x00000001407D2ED0
-void ReadCodeBuffer(unsigned char,const char*,D2TxtRowVector*); // 0x00000001402413D0
+struct Array_140266950;
+void MoveMissileRows(Array_140266950* pThis, Array_140266950* pOther);   // 0x0000000140266950
+struct Table_00000001407D2ED0;
+Table_00000001407D2ED0* CreateLinker();   // 0x00000001407D2ED0
+struct Buffer;
+void ReadCodeBuffer(unsigned char version, const char* name, Buffer* buffer);   // 0x00000001402413D0
 // Full primary MissileTbls167 nominal callback, plus current leading dataset.
 // Legacy position/row/column are retained; this unit only takes its address.
 void MissileCalcLinker(unsigned char,const char*,void*,int,int,int,int); // 0x00000001402C1A40
@@ -220,14 +223,14 @@ void DATATBLS_LoadMissilesTxt(unsigned char version){
   {"MissileWeaponVFX",29,16,0x24,nullptr},
   {"end",0,0,0x0,nullptr},
  };
- tables->link_1170=CreateLinker();
+ tables->link_1170=((void*)CreateLinker());
  {
  D2TxtRowVector rows;D2TxtRowCallback callback(gpMissileFunctorVTable,&rows);
  DATATBLS_CompileTxt(version,"Missiles","Missiles","Missiles",fields,0x1CC,&callback);
- D2TxtRowVector result;MoveMissileRows(&result,&rows);
+ D2TxtRowVector result;MoveMissileRows((Array_140266950*)&result, (Array_140266950*)&rows);
  if(!(rows.nCapacity&0x8000000000000000ULL)){auto memory=rows.pData;auto a=FOG_GetAllocator();a->pVtbl->pfFree(a,memory);rows.pData=nullptr;}
  auto target=&tables->missiles;
- if(target!=&result){if(target->nCapacity>=0){auto memory=target->pData;auto a=FOG_GetAllocator();a->pVtbl->pfFree(a,memory);target->pData=nullptr;}MoveMissileRows(target,&result);}
+ if(target!=&result){if(target->nCapacity>=0){auto memory=target->pData;auto a=FOG_GetAllocator();a->pVtbl->pfFree(a,memory);target->pData=nullptr;}MoveMissileRows((Array_140266950*)target, (Array_140266950*)&result);}
  if(!(result.nCapacity&0x8000000000000000ULL)){auto a=FOG_GetAllocator();a->pVtbl->pfFree(a,result.pData);}
  }
  for(Size i=0;i<tables->missiles.nSize;++i){
@@ -236,5 +239,5 @@ void DATATBLS_LoadMissilesTxt(unsigned char version){
   auto&collide=*reinterpret_cast<unsigned char*>(&record->aData[0x1AB]);
   if(collide>8)collide=8;
  }
- ReadCodeBuffer(version,"misscode",&tables->missileCode);
+ ReadCodeBuffer(version, "misscode", (Buffer*)&tables->missileCode);
 }

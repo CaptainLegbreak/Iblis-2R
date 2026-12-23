@@ -158,7 +158,9 @@ int sub_0000000140449750(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
 int sub_00000001402C1610(unsigned char nItemsTxtVersion, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
 // iblis: differs the same object under the type this unit uses
 void sub_00000001403B5D90(D2UnitStrc*, D2DamageStrc*, int, int);   // 0x00000001403B5D90
-void RollElements(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5C20
+struct Unit;
+struct Damage_1403B5C20;
+int RollElements(Unit* pUnit, Damage_1403B5C20* pDamage, int nSkill, int nLevel);   // 0x00000001403B5C20
 bool sub_00000001403ACF10(D2GameStrc* pGame, D2UnitStrc* pUnit, const D2SkillsTxt* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x00000001403ACF10
 // iblis: differs the same object under the type this unit uses
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
@@ -241,7 +243,7 @@ int SKILLS_SrvDo038_FistsOfFire_BladesOfIce_ProgressiveFn2(D2GameStrc* pGame, D2
 
     D2DamageStrc damage = {};
     sub_00000001403B5D90(pUnit, &damage, nSkillId, nSkillLevel);
-    RollElements(pUnit, &damage, nSkillId, nSkillLevel);
+    RollElements((Unit*)pUnit, (Damage_1403B5C20*)&damage, nSkillId, nSkillLevel);
     damage.wResultFlags |= 1;
     damage.dwHitFlags |= 1;
     if (!sub_00000001403ACF10(pGame, pUnit, pSkillsTxtRecord, nSkillId, nSkillLevel))

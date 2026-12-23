@@ -59,11 +59,15 @@ struct D2QuestArgStrc
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
 void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014033F500
-D2ItemsTxt* sub_000000014025BCE0(uint8_t nVersion, int nItemId);   // 0x000000014025BCE0
+struct Record_14025BCE0;
+Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, uint32_t nIndex);   // 0x000000014025BCE0
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+struct Owner_14030DF30;
+struct Unit_14030DF30;
+void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
 void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x0000000140367AF0
+struct Quest;
+void QUESTS_StateDebug(Quest* quest, int state);   // 0x0000000140367AF0
 int sub_000000014043C3D0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014043C3D0
 extern int questDebug;   // 0x0000000141D70684
 
@@ -99,7 +103,7 @@ inline void SUNIT_AttachSound(D2UnitStrc* pUnit, int nSound, D2UnitStrc* pSoundU
 // 0x000000014043CE10
 void ACT3Q4_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
+    D2BitBufferStrc* pQuestFlags = ((D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)pQuestArg->pGame, (Unit_14030DF30*)pQuestArg->pPlayer));
     D2_ASSERT(pQuestFlags);
     if (QUESTRECORD_GetQuestState(pQuestFlags, 20, 0) || QUESTRECORD_GetQuestState(pQuestFlags, 20, 1))
     {
@@ -109,16 +113,16 @@ void ACT3Q4_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
     if (questDebug)
         LogQuest(pQuestData->pGame, "something acquired", 18, 4);
 
-    const uint32_t dwItemCode = sub_000000014025BCE0(pQuestArg->pGame->nItemsTxtVersion, !pQuestArg->pTarget ? -1 : pQuestArg->pTarget->dwClassId)->dwCode;
+    const uint32_t dwItemCode = ((D2ItemsTxt*)sub_000000014025BCE0(pQuestArg->pGame->nItemsTxtVersion, !pQuestArg->pTarget ? -1 : pQuestArg->pTarget->dwClassId))->dwCode;
     if (dwItemCode == ' 43g')
     {
-        QUESTS_StateDebug(pQuestData, 3);
+        QUESTS_StateDebug((Quest*)pQuestData, 3);
         QUESTS_UnitIterate(pQuestData, 3, sub_000000014043C3D0);
     }
     else if (dwItemCode == ' 43j')
     {
         QUESTS_UnitIterate(pQuestData, 1, sub_000000014043C3D0);
-        QUESTS_StateDebug(pQuestData, 1);
+        QUESTS_StateDebug((Quest*)pQuestData, 1);
         if (!QUESTRECORD_GetQuestState(pQuestFlags, 20, 6))
         {
             QUESTRECORD_SetQuestState(pQuestFlags, 20, 6);

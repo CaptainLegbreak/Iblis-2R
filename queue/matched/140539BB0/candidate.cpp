@@ -1,4 +1,4 @@
-int sub_0000000140BC5FB0(void* pFirst, void* pSecond);   // 0x0000000140BC5FB0
+int sub_0000000140BC5FB0(const char* szFirst, const char* szSecond);   // 0x0000000140BC5FB0
 
 struct sub_0000000140539BB0_Node
 {
@@ -17,7 +17,7 @@ sub_0000000140539BB0_Node* sub_0000000140539BB0(void* pThis, sub_0000000140539BB
         void* pKey = *ppKey;
         do
         {
-            if (!sub_0000000140BC5FB0(pKey, pNode->pKey))
+            if (!sub_0000000140BC5FB0((const char*)pKey, (const char*)pNode->pKey))
                 break;
             pPrev = pNode;
             pNode = pNode->pNext;

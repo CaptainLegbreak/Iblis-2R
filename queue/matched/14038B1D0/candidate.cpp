@@ -16,14 +16,15 @@ struct Game {
     QuestList* quests;
 };
 void* GetPlayerData(Unit*); // 0x14027D6D0
-void* ITEMS_FindQuestItemInInventory(void*, int, unsigned char); // 0x14032D450
+struct Inventory;
+Unit*ITEMS_FindQuestItemInInventory(Inventory*pInventory,unsigned code,unsigned char diff);   // 0x000000014032D450
 
 // 0x14038B1D0
 void sub_000000014038B1D0(Game* game, Unit* player)
 {
     unsigned char difficulty = game->difficulty;
     void* data = GetPlayerData(player);
-    if (ITEMS_FindQuestItemInInventory(data, 543515497, difficulty)) {
+    if (((void*)ITEMS_FindQuestItemInInventory((Inventory*)data, 543515497, difficulty))) {
         Quest* quest = game->quests ? game->quests->first : nullptr;
         while (quest && quest->id != 33)
             quest = quest->next;

@@ -72,7 +72,7 @@ struct D2UnitStrc
 };
 struct Game;
 void sub_000000014035FA10(Target_14035EB80* pTarget);   // 0x000000014035FA10
-void sub_00000001403667B0(Target_14035EB80* pClient, D2UnitStrc* pPlayer, D2UnitStrc* pTarget, List_1402E08A0* pMessages);   // 0x00000001403667B0
+void sub_00000001403667B0(D2UnitStrc* pUnit, D2UnitStrc* pPlayer, D2UnitStrc* pTarget, void* pExtra);   // 0x00000001403667B0
 void sub_0000000140368380(Game* pGame, Target_14035EB80* pClient);   // 0x0000000140368380
 
 #pragma pack(push, 1)
@@ -152,7 +152,7 @@ void sub_000000014036B620(Game* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget)
 {
     List_1402E08A0* pMessages = AllocateList();
     Target_14035EB80* pClient = GetClient(pPlayer);
-    sub_00000001403667B0(pClient, pPlayer, pTarget, pMessages);
+    sub_00000001403667B0((D2UnitStrc*)pClient, pPlayer, pTarget, (void*)pMessages);
     Packet_14036B620 tPacket;
     tPacket.nHeader = 0x27;
     int nType;

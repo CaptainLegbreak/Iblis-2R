@@ -46,7 +46,9 @@ struct D2QuestEventStrc
 };
 void sub_0000000140366FF0(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, D2QuestEventStrc* pEvent);   // 0x0000000140366FF0
 // iblis: differs the verified tree names the game struct both Game and D2GameStrc; this unit uses D2GameStrc like its other callees
-void sub_000000014035E2F0(D2ClientStrc* pClient, int nUnused, unsigned char nType, int nArg, D2BitBufferStrc* pQuestFlags);   // 0x000000014035E2F0
+struct Target_14035EB80;
+struct PayloadRef;
+void sub_000000014035E2F0(Target_14035EB80* target,void*,unsigned char type,unsigned id,PayloadRef* payload);   // 0x000000014035E2F0
 
 inline D2ClientStrc* GetClient(D2UnitStrc* pUnit)
 {
@@ -92,6 +94,6 @@ int sub_00000001404377F0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg)
     QUESTRECORD_SetQuestState(pQuestFlags, 17, 0);
     QUESTRECORD_SetQuestState(pQuestFlags, 17, 1);
     D2BitBufferStrc* pFlags = sub_000000014030DF30(pGame, pPlayer);
-    sub_000000014035E2F0(GetClient(pPlayer), 0, 6, 0, pFlags);
+    sub_000000014035E2F0((Target_14035EB80*)(GetClient(pPlayer)), 0, 6, 0, (PayloadRef*)pFlags);
     return 0;
 }

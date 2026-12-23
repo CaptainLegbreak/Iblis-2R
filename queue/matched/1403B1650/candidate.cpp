@@ -14,16 +14,16 @@ struct sub_00000001403B1650_Link
     sub_00000001403B1650_Target* pTarget;   // 0x18
 };
 
-struct sub_00000001403B1650_Unit
+struct D2UnitStrc
 {
     char unk0x000[0x100];
     sub_00000001403B1650_Link* pLink;       // 0x100
 };
 
-void sub_00000001403632B0(D2GameStrc* pGame, sub_00000001403B1650_Unit* pUnit, int nId, int nFlag);   // 0x00000001403632B0
+void sub_00000001403632B0(D2GameStrc*g,D2UnitStrc*u,int id,int kill);   // 0x00000001403632B0
 
 // 0x00000001403B1650
-int sub_00000001403B1650(D2GameStrc* pGame, sub_00000001403B1650_Unit* pUnit)
+int sub_00000001403B1650(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     D2_ASSERT(pUnit);
     if (pUnit->pLink && pUnit->pLink->pTarget)

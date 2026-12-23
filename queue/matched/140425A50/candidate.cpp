@@ -44,7 +44,9 @@ unsigned short PartyId(void* pUnkD8, D2UnitStrc* pPlayer);   // 0x000000014037E9
 void IterateParty(D2GameStrc* pGame, unsigned short nId, int (*pfnCallback)(D2GameStrc*, D2UnitStrc*), void* pArg);   // 0x000000014037E200
 int sub_0000000140425970(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x0000000140425970
 // iblis: differs declared as the two-argument int callback that IterateParty takes
-void sub_000000014035E2F0(D2ClientStrc* pClient, int nUnused, unsigned char nType, int nArg, D2BitBufferStrc* pQuestFlags);   // 0x000000014035E2F0
+struct Target_14035EB80;
+struct PayloadRef;
+void sub_000000014035E2F0(Target_14035EB80* target,void*,unsigned char type,unsigned id,PayloadRef* payload);   // 0x000000014035E2F0
 
 inline D2ClientStrc* GetClient(D2UnitStrc* pUnit)
 {
@@ -83,7 +85,7 @@ int sub_0000000140425A50(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     QUESTRECORD_SetQuestState(pQuestFlags, 4, 13);
     QUESTRECORD_SetQuestState(pQuestFlags, 4, 1);
     D2BitBufferStrc* pFlags = sub_000000014030DF30(pGame, pPlayer);
-    sub_000000014035E2F0(GetClient(pPlayer), 0, 6, 0, pFlags);
+    sub_000000014035E2F0((Target_14035EB80*)(GetClient(pPlayer)), 0, 6, 0, (PayloadRef*)pFlags);
     if (pPlayer && pPlayer->pUnkD8 && pPlayer->dwUnitType == 0)
     {
         unsigned short nId = PartyId(pPlayer->pUnkD8, pPlayer);

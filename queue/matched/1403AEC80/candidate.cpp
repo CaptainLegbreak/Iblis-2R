@@ -16,7 +16,8 @@ struct InlineString_403AEC80
     long long nCapacity;
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_00000001407D0100();   // 0x00000001407D0100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 extern char allocator[];   // 0x0000000141D0B100
 
 // 0x00000001403AEC80

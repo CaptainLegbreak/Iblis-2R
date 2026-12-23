@@ -29,7 +29,7 @@ union Tagged14005F1C0
 
 struct TaggedSlot14008DC40;
 
-void sub_000000014008E110(Tagged14005F1C0* pSlot, void* pSource);   // 0x000000014008E110
+unsigned long long* sub_000000014008E110(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008E110
 void sub_000000014008DC40(TaggedSlot14008DC40* pSlot);              // 0x000000014008DC40
 
 // 0x14008DBD0, inlined: move-assign.
@@ -46,7 +46,7 @@ static __forceinline void MoveAssign_1404D4E40(Tagged14005F1C0* pSlot, void* pSo
         }
         pSlot->nValue = 1;
     }
-    sub_000000014008E110(pSlot, pSource);
+    sub_000000014008E110((unsigned long long*)pSlot, (const unsigned long long*)pSource);
 }
 
 struct Slot_1404D4E40
@@ -60,7 +60,7 @@ void sub_00000001404D4E40(Slot_1404D4E40* pLeft, Slot_1404D4E40* pRight)
 {
     Slot_1404D4E40 tTemp;
     tTemp.tTag.nValue = 1;
-    sub_000000014008E110(&tTemp.tTag, pLeft);
+    sub_000000014008E110((unsigned long long*)&tTemp.tTag, (const unsigned long long*)pLeft);
     MoveAssign_1404D4E40(&pLeft->tTag, pRight);
     MoveAssign_1404D4E40(&pRight->tTag, &tTemp);
     sub_000000014008DC40((TaggedSlot14008DC40*)&tTemp);

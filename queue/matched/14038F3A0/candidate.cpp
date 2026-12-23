@@ -77,7 +77,7 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nId)
     return nullptr;
 }
 void SUNIT_IterateUnitsOfType(Game* pGame, int nType, void* pArg, void (*pfIterate)());   // 0x0000000140378CE0
-void sub_000000014036B470(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2QuestTargetStrc* pObject, int nMessage);   // 0x000000014036B470
+void sub_000000014036B470(void* unused,Unit* player,Unit* unit,unsigned short message);   // 0x000000014036B470
 void QUESTS_StateDebug(Quest* pQuestData, int nState);   // 0x0000000140367AF0
 int sub_000000014038F2E0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);   // 0x000000014038F2E0
 int sub_000000014038D2D0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014038D2D0
@@ -98,7 +98,7 @@ int OBJECTS_OperateFunction65_AncientsAltar(D2ObjOperateFnStrc* pOp, int nOperat
             SUNIT_IterateUnitsOfType(reinterpret_cast<Game*>(pOp->pGame), 0, nullptr, reinterpret_cast<void (*)()>(sub_000000014038F2E0));
         }
 
-        sub_000000014036B470(pOp->pGame, pOp->hPlayer, reinterpret_cast<D2QuestTargetStrc*>(pOp->hObject), 20002);
+        sub_000000014036B470((void*)pOp->pGame, (Unit*)pOp->hPlayer, (Unit*)(reinterpret_cast<D2QuestTargetStrc*>(pOp->hObject)), 20002);
     }
 
     if (pQuestData->bNotIntro && pQuestData->nInitNo < 4)

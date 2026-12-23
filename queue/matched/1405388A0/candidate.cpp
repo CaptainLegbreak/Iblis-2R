@@ -9,8 +9,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Member20_14057E040;
-Member20_14057E040* OwnedPair_14057DE10(Member20_14057E040* pThis, Member20_14057E040* pRight);   // 0x0000000140097000
+struct SharedPtr_140097000;
+SharedPtr_140097000* OwnedPair_14057DE10(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
 
 struct String_140088E90
 {
@@ -58,7 +58,7 @@ struct Shared_1405388A0
     }
     Shared_1405388A0& operator=(Shared_1405388A0& tRight)
     {
-        OwnedPair_14057DE10(reinterpret_cast<Member20_14057E040*>(this), reinterpret_cast<Member20_14057E040*>(&tRight));
+        OwnedPair_14057DE10(reinterpret_cast<SharedPtr_140097000*>(this), reinterpret_cast<SharedPtr_140097000*>(&tRight));
         return *this;
     }
     ~Shared_1405388A0()

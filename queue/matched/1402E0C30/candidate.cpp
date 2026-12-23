@@ -16,7 +16,8 @@ struct IAllocator_415AEB00{AllocatorVTable*pVtbl;};
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 void DATATBLS_CompileTxt(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,Callback*); // 0x00000001402492B0
 // iblis: differs current typed32B schema/40B callback views, all seven actual CompileTxt slots.
-void sub_00000001402E1C60(D2VectorStrc*,D2VectorStrc*); // 0x00000001402E1C60
+struct Array_1402E1C60;
+void sub_00000001402E1C60(Array_1402E1C60* pThis, Array_1402E1C60* pOther);   // 0x00000001402E1C60
 struct Tables{char gap[0x1578];D2VectorStrc belts;};
 struct D2DataTablesSlotStrc{Tables*table;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
@@ -106,9 +107,9 @@ void DATATBLS_LoadBeltsTxt(unsigned char version){
  {
   D2VectorStrc rows;Callback callback(g_000000014172DF30,&rows);
   DATATBLS_CompileTxt(version,"belts","belts","belts",fields,288,&callback);
-  D2VectorStrc result;sub_00000001402E1C60(&result,&rows);FreeVector(&rows);
+  D2VectorStrc result;sub_00000001402E1C60((Array_1402E1C60*)&result, (Array_1402E1C60*)&rows);FreeVector(&rows);
   auto target=&table->belts;
-  if(target!=&result){FreeVector(target);sub_00000001402E1C60(target,&result);}
+  if(target!=&result){FreeVector(target);sub_00000001402E1C60((Array_1402E1C60*)target, (Array_1402E1C60*)&result);}
   if(!(result.nCapacity&0x8000000000000000)){auto a=sub_0000000140BB4BD0();a->pVtbl->Free(a,result.pData);}
  }
  D2_ASSERT(table->belts.nSize/2==7);

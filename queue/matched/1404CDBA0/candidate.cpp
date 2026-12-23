@@ -1,6 +1,7 @@
 struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* pMemory); };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_00000001404D4D50(void* pMember);   // 0x00000001404D4D50
+struct EntryArray_1404D4D50;
+void sub_00000001404D4D50(EntryArray_1404D4D50* pArray);   // 0x00000001404D4D50
 struct D2Object1404CDBA0Strc
 {
     void* pFirstData;
@@ -18,7 +19,7 @@ struct D2Object1404CDBA0Strc
 // 0x00000001404CDBA0
 void sub_00000001404CDBA0(D2Object1404CDBA0Strc* pObject)
 {
-    sub_00000001404D4D50(pObject->pMember);
+    sub_00000001404D4D50((EntryArray_1404D4D50*)pObject->pMember);
     if (pObject->nSecondCapacity >= 0)
     {
         void* pData = pObject->pSecondData;

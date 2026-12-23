@@ -14,7 +14,7 @@ struct Packet_14034FAA0
 };
 #pragma pack(pop)
 
-void* sub_00000001403C3C30(D2UnitStrc* pUnit, int nId);   // 0x00000001403C3C30
+void* sub_00000001403C3C30(void* pClient, int nUnitId);   // 0x00000001403C3C30
 int sub_00000001403C0920(Context_14034FAA0* pContext, D2UnitStrc* pUnit, void* pItem, int nSecond, int nThird);   // 0x00000001403C0920
 
 // Handles a 13-byte packet: looks the first value up on the unit and passes it on with the other two.
@@ -24,6 +24,6 @@ int sub_000000014034FAA0(Context_14034FAA0* pContext, D2UnitStrc* pUnit, const v
     D2_ASSERT(nSize == sizeof(Packet_14034FAA0));
     Packet_14034FAA0 tPacket;
     memcpy(&tPacket, pPacket, nSize);
-    int nResult = sub_00000001403C0920(pContext, pUnit, sub_00000001403C3C30(pUnit, tPacket.nFirst), tPacket.nSecond, tPacket.nThird);
+    int nResult = sub_00000001403C0920(pContext, pUnit, sub_00000001403C3C30((void*)pUnit, tPacket.nFirst), tPacket.nSecond, tPacket.nThird);
     return nResult == 1 ? 1 : nResult;
 }

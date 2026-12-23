@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141736848[];   // 0x0000000141736848
 
 struct SpriteColoringHelper_00000001404D6FF0 : EnumType_000000014014D5A0
@@ -43,13 +43,13 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001404D6FF0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("SpriteColorRange"), { 0x18, 9, -1 } },
-        { "colorTransform", 4, 0x160, (const void*)sub_0000000140665A70("SpriteColorTransform"), { 0x48, 0x15, -1 } },
-        { "colorRangeOverride", 4, 0x748, (const void*)sub_0000000140665A70("SpriteColorRangeOverride"), { 0x40, 0x50, 0x1B48 } },
-        { "colorTransformOverride", 4, 0x1B50, (const void*)sub_0000000140665A70("SpriteColorTransformOverride"), { 0x78, 0x14, 0x24B0 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("SpriteColorRange"))), { 0x18, 9, -1 } },
+        { "colorTransform", 4, 0x160, (const void*)((long long)sub_0000000140665A70((const char*)("SpriteColorTransform"))), { 0x48, 0x15, -1 } },
+        { "colorRangeOverride", 4, 0x748, (const void*)((long long)sub_0000000140665A70((const char*)("SpriteColorRangeOverride"))), { 0x40, 0x50, 0x1B48 } },
+        { "colorTransformOverride", 4, 0x1B50, (const void*)((long long)sub_0000000140665A70((const char*)("SpriteColorTransformOverride"))), { 0x78, 0x14, 0x24B0 } },
         { "alwaysRefreshOverrides", 1, 0x24B4, nullptr, { 1, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static SpriteColoringHelper_00000001404D6FF0 s_tType("SpriteColoringHelper", sub_0000000140665A70("Widget"), s_aProperties);
+    static SpriteColoringHelper_00000001404D6FF0 s_tType("SpriteColoringHelper", ((long long)sub_0000000140665A70((const char*)("Widget"))), s_aProperties);
     return &s_tType;
 }

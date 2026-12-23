@@ -17,7 +17,9 @@ struct Widget {
     virtual WidgetType* type() = 0;
 };
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*); // 0x140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 WidgetType* sub_0000000140675C90(); // 0x140675C90
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
 
@@ -31,7 +33,7 @@ struct Panel_1406770C0
 template <WidgetType* (*pfnType)()>
 static inline Widget* FindTyped_1404EDB10(Widget* pRoot, const char* szName)
 {
-    Widget* pChild = static_cast<Widget*>(UI_FindDescendantByName(reinterpret_cast<D2Object140D33A80Strc*>(pRoot), szName));
+    Widget* pChild = static_cast<Widget*>(((void*)UI_FindDescendantByName((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(pRoot)), szName)));
     if (pChild)
     {
         WidgetType* pExpected = pfnType();

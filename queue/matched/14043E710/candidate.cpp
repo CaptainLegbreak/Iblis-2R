@@ -47,7 +47,9 @@ D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
 void* GetPlayerData(D2UnitStrc* pUnit);   // 0x000000014027D6D0
 // iblis: differs declared on the quest tree's unit type
-void* ITEMS_FindQuestItemInInventory(void* pInventory, int dwCode, unsigned char nSlot);   // 0x000000014032D450
+struct Unit;
+struct Inventory;
+Unit*ITEMS_FindQuestItemInInventory(Inventory*pInventory,unsigned code,unsigned char diff);   // 0x000000014032D450
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -71,7 +73,7 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
 inline void* QUESTS_FindPlayerItem(D2UnitStrc* pUnit, int dwCode, unsigned char nSlot)
 {
     void* pInventory = GetPlayerData(pUnit);
-    return ITEMS_FindQuestItemInInventory(pInventory, dwCode, nSlot);
+    return ((void*)ITEMS_FindQuestItemInInventory((Inventory*)pInventory, dwCode, nSlot));
 }
 
 // Quest 19 count: for a player in an act value 2 level, unless quest 18 is done, counts players carrying neither

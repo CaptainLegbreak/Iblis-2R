@@ -146,7 +146,9 @@ int sub_0000000140292CD0(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   //
 unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);   // 0x000000014039BD10
 void sub_00000001403955A0(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, int nArg5, unsigned char nSrcDam);   // 0x00000001403955A0
 // iblis: differs the same object under the type this unit uses
-void RollElements(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5C20
+struct Unit;
+struct Damage_1403B5C20;
+int RollElements(Unit* pUnit, Damage_1403B5C20* pDamage, int nSkill, int nLevel);   // 0x00000001403B5C20
 int sub_00000001402C1610(unsigned char version, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
 // iblis: differs the same object under the type this unit uses
 void sub_000000014039BF90(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2DamageStrc* pDamage, unsigned char nFlags);   // 0x000000014039BF90
@@ -239,7 +241,7 @@ int SKILLS_SrvDo122_Hunger(GamePrefix* pGame, D2UnitStrc* pUnit, int nSkillId, i
         }
 
         sub_00000001403955A0(pGame, pUnit, pTarget, &damage, 0, pSkillsTxtRecord->nHitClass);
-        RollElements(pUnit, &damage, nSkillId, nSkillLevel);
+        RollElements((Unit*)pUnit, (Damage_1403B5C20*)&damage, nSkillId, nSkillLevel);
         const int nPercent = sub_00000001402C1610(pGame->version, pUnit, pSkillsTxtRecord->dwCalc[0], nSkillId, nSkillLevel);
         damage.nTickCount += DATATBLS_ApplyRatio(damage.nTickCount, nPercent, 100);
         const int nLifeLeech = sub_00000001402C1610(pGame->version, pUnit, pSkillsTxtRecord->dwCalc[1], nSkillId, nSkillLevel);

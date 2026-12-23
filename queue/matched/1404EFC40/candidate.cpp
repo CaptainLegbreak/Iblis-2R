@@ -1,7 +1,7 @@
 // When the object is in state 3 and the given owner is its own, either restarts it through sub_00000001404EE360 (on its
 // base 8 bytes below) or, in modes 1 and 3, sets the mode at +0x20328 to 3.
-struct sub_00000001404EFC40_Base;
-void sub_00000001404EE360(sub_00000001404EFC40_Base* pBase);   // 0x00000001404EE360
+struct State_1404EE360;
+void sub_00000001404EE360(State_1404EE360* pState);   // 0x00000001404EE360
 
 struct sub_00000001404EFC40_Object
 {
@@ -23,7 +23,7 @@ void sub_00000001404EFC40(sub_00000001404EFC40_Object* pObject, void* pOwner)
         }
         else
         {
-            sub_00000001404EE360((sub_00000001404EFC40_Base*)((char*)pObject - 8));
+            sub_00000001404EE360((State_1404EE360*)((char*)pObject - 8));
         }
     }
 }

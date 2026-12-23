@@ -22,11 +22,11 @@ struct Array_1415B18B0
 
 void sub_00000001401B1C30(Element_1401B1C30* pBegin, Element_1401B1C30* pEnd);   // 0x00000001401B1C30
 
-struct Member_140533920
+struct Owner_140533920
 {
     char aData[0xC8];
 };
-void sub_0000000140533920(Member_140533920* pMember);   // 0x0000000140533920
+void sub_0000000140533920(Owner_140533920* pOwner);   // 0x0000000140533920
 
 extern void const* g_0000000141658BC0;   // 0x0000000141658BC0
 
@@ -36,7 +36,7 @@ struct Object_140530660
     void const* nFirst;                    // 0x008
     void const* nSecond;                   // 0x010
     char unk0x018[0x20];                    // 0x018
-    Member_140533920 tMember;               // 0x038
+    Owner_140533920 tMember;               // 0x038
     Array_1415B18B0 tArray;                 // 0x100
 };
 

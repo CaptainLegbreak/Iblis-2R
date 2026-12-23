@@ -17,7 +17,7 @@ struct SmallVec4_140538630
     }
 };
 
-struct SmallVec10_140538630
+struct Array_140539C80
 {
     void* pData;                        // 0x00
     unsigned long long nSize;           // 0x08
@@ -34,7 +34,7 @@ struct SmallVec10_140538630
 
 void sub_000000014053A380(SmallVec4_140538630* pThis, SmallVec4_140538630* pOther);   // 0x000000014053A380
 // iblis: differs this unit declares it on its own view of the same types
-void sub_0000000140539C80(SmallVec10_140538630* pThis, SmallVec10_140538630* pOther);   // 0x0000000140539C80
+void sub_0000000140539C80(Array_140539C80* pThis, Array_140539C80* pFrom);   // 0x0000000140539C80
 
 struct Payload_140538630
 {
@@ -54,7 +54,7 @@ struct Object_140538630
     bool b34;                           // 0x34
     Payload_140538630 tPayload;         // 0x38
     bool bHasPayload;                   // 0xF8
-    SmallVec10_140538630 tItems;        // 0x100
+    Array_140539C80 tItems;        // 0x100
 };
 
 // Move constructor: takes the fields, leaves the two moved pointers at the shared empty value, and moves the optional

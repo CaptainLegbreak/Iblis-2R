@@ -32,7 +32,8 @@ struct Curse{Unit*caster;Unit*target;int skill,level,duration,stat,value,state;v
 static_assert(sizeof(Curse)==48,"actual48B state effect");
 // non-original explicit current caller return view; actual primary returns the state list, while established declaration-only view is void. Real48B Curse roles retained.
 inline StateList* Apply(Curse*c){using Fn=StateList*(*)(Event_1403EACC0*);return reinterpret_cast<Fn>(ApplyState)(reinterpret_cast<Event_1403EACC0*>(c));}
-void AuraStats(Unit*,StateList*,const Skills*,int,int); // 0x140466D20
+struct Record;
+void AuraStats(Unit*u,StatList*list,Record*record,int skill,int level);   // 0x0000000140466D20
 // Full primary MissMode.cpp2180 plus verified93847unpaired45EF10, anchored srvhit21.
 // 0x00000001403FBD70
 int MISSMODE_SrvHit21_BattleCry(Game* game, Unit* missile, Unit* target)
@@ -69,6 +70,6 @@ int MISSMODE_SrvHit21_BattleCry(Game* game, Unit* missile, Unit* target)
     curse.callback = nullptr;
     StateList* list = Apply(&curse);
     if (list)
-        AuraStats(target, list, record, skill, level);
+        AuraStats(target, (StatList*)list, (Record*)record, skill, level);
     return 0;
 }

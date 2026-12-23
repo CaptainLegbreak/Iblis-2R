@@ -10,8 +10,8 @@ struct IAllocatorVtbl_1403DFB20
 struct IAllocator_415AEB00 { IAllocatorVtbl_1403DFB20* pVtbl; };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct sub_000000014098D230_Object;
-void sub_00000001400F9220(sub_000000014098D230_Object* pObject, unsigned long long nValue);   // 0x00000001400F9220
+struct U64HashTable_1400F9220;
+void sub_00000001400F9220(U64HashTable_1400F9220* pMap, unsigned long long nRequested);   // 0x00000001400F9220
 
 
 struct Value_1403DFB20
@@ -51,7 +51,7 @@ inline unsigned long long Hash_1403DFB20(unsigned long long n)
 Value_1403DFB20* Map_1403DFB20::Get(const unsigned long long& nKey)
 {
     if (!ppBuckets)
-        sub_00000001400F9220((sub_000000014098D230_Object*)this, nBuckets);
+        sub_00000001400F9220((U64HashTable_1400F9220*)this, nBuckets);
     Node_1403DFB20** ppSlot = &ppBuckets[Hash_1403DFB20(nKey) & (nBuckets - 1)];
     Node_1403DFB20** ppLink = ppSlot;
     for (Node_1403DFB20* p = *ppLink; p && nKey != p->nKey; p = p->pNext)
@@ -68,7 +68,7 @@ Value_1403DFB20* Map_1403DFB20::Get(const unsigned long long& nKey)
         *ppSlot = pNode;
         ++nSize;
         if ((float)nSize / (float)nBuckets > fMaxLoad)
-            sub_00000001400F9220((sub_000000014098D230_Object*)this, nBuckets * 2);
+            sub_00000001400F9220((U64HashTable_1400F9220*)this, nBuckets * 2);
     }
     return &pNode->tValue;
 }

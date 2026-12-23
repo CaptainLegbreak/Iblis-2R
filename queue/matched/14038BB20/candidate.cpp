@@ -15,7 +15,8 @@ struct Quest {
     unsigned char remaining[527];
     Quest* next;
 };
-void UNITS_GetPosition(Unit*, void*); // 0x14027E6D0
+struct Position;
+void UNITS_GetPosition(Unit* unit, Position* output);   // 0x000000014027E6D0
 
 // 0x14038BB20
 int sub_000000014038BB20(Game* game, Unit* unit)
@@ -23,7 +24,7 @@ int sub_000000014038BB20(Game* game, Unit* unit)
     if (game->quests) {
         for (Quest* quest = game->quests->first; quest; quest = quest->next) {
             if (quest->id == 33) {
-                UNITS_GetPosition(unit, quest->record);
+                UNITS_GetPosition(unit, (Position*)quest->record);
                 quest->updated = 1;
                 return 1;
             }

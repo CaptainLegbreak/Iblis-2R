@@ -76,7 +76,9 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
 }
 void* GetPlayerData(D2UnitStrc* pUnit); // 0x14027D6D0
 // iblis: differs declared on the quest tree's D2UnitStrc, the same unit type other units call Unit
-void* ITEMS_FindQuestItemInInventory(void* pPlayerData, int dwCode, unsigned char nSlot); // 0x14032D450
+struct Unit;
+struct Inventory;
+Unit*ITEMS_FindQuestItemInInventory(Inventory*pInventory,unsigned code,unsigned char diff);   // 0x000000014032D450
 
 // Quest 19, while the game runs quest 17: with neither state 0 nor state 6 set, sets state 5 when the player
 // holds item 'g33 '; otherwise sets state 4 (and state 2 unless state 3 is set) once the quest is flagged, or
@@ -93,7 +95,7 @@ int sub_000000014043A8B0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg)
         return 0;
     const unsigned char nSlot = pGame->nSlot;
     void* pPlayerData = GetPlayerData(pPlayer);
-    if (ITEMS_FindQuestItemInInventory(pPlayerData, ' 33g', nSlot))
+    if (((void*)ITEMS_FindQuestItemInInventory((Inventory*)pPlayerData, ' 33g', nSlot)))
     {
         QUESTRECORD_SetQuestState(pQuestFlags, 19, 5);
         return 0;

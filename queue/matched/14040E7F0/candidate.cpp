@@ -42,7 +42,9 @@ D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);  
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 void* GetPlayerData(D2UnitStrc* pUnit);   // 0x000000014027D6D0
 // iblis: differs declared on the quest tree's unit type
-void* ITEMS_FindQuestItemInInventory(void* pInventory, int dwCode, unsigned char nSlot);   // 0x000000014032D450
+struct Unit;
+struct Inventory;
+Unit*ITEMS_FindQuestItemInInventory(Inventory*pInventory,unsigned code,unsigned char diff);   // 0x000000014032D450
 
 static const int gnQuestStateMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
 
@@ -61,7 +63,7 @@ inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, 
 inline void* QUESTS_FindPlayerItem(D2UnitStrc* pUnit, int dwCode, unsigned char nSlot)
 {
     void* pInventory = GetPlayerData(pUnit);
-    return ITEMS_FindQuestItemInInventory(pInventory, dwCode, nSlot);
+    return ((void*)ITEMS_FindQuestItemInInventory((Inventory*)pInventory, dwCode, nSlot));
 }
 
 // Quest 12 player join: a finished quest 11 or quest 10 activates the quest. A finished quest 12 (or one at state

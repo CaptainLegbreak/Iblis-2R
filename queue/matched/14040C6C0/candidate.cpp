@@ -23,7 +23,8 @@ void QUESTS_StateDebug(Quest*, int); // 0x140367AF0
 void SUNIT_IterateUnitsOfType(Game*, int, void*, void (*)()); // 0x140378CE0
 void VisitPlayer(); // 0x14040BCD0
 void sub_000000014040C230(); // 0x14040C230
-void sub_000000014029A4E0(unsigned char, void*); // 0x14029A4E0
+struct Owner29A4E0;
+void sub_000000014029A4E0(unsigned char version,Owner29A4E0* owner);   // 0x000000014029A4E0
 
 // 0x14040C6C0
 bool sub_000000014040C6C0(Quest* quest)
@@ -35,7 +36,7 @@ bool sub_000000014040C6C0(Quest* quest)
         QUESTS_StateDebug(quest, 1);
     Game* game = quest->game;
     if (game->context->record) {
-        sub_000000014029A4E0(game->objectTableIndex, game->context->record);
+        sub_000000014029A4E0(game->objectTableIndex, (Owner29A4E0*)game->context->record);
         SUNIT_IterateUnitsOfType(game, 0, nullptr, sub_000000014040C230);
         return true;
     }

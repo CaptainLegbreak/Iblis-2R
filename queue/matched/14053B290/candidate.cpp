@@ -2,7 +2,8 @@
 // When the level is high enough: sets or clears the flag's low bit (notifying the change), then removes the entity
 // from the component's pool, telling its destroy delegates first.
 #include <vector>
-void sub_000000014091A030(unsigned int* pFlags);   // 0x000000014091A030
+struct Filter_14091A030;
+void sub_000000014091A030(Filter_14091A030* pFilter);   // 0x000000014091A030
 
 class Pool_14053AE70;
 struct Registry_14053AE70
@@ -53,7 +54,7 @@ inline void SetFlag_14053B290(unsigned int* pFlags, unsigned int nValue)
     if (*pFlags != nValue)
     {
         *pFlags = nValue;
-        sub_000000014091A030(pFlags);
+        sub_000000014091A030((Filter_14091A030*)pFlags);
     }
 }
 

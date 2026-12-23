@@ -11,10 +11,10 @@
 struct D2ActiveRoomStrc;
 struct D2DynamicPathStrc;
 struct D2FP32_16;
-struct Game_140335020;
+struct D2GameStrc;
 struct D2UnitStrc;
 
-struct Game_140335020
+struct D2GameStrc
 {
     char unk0x00[0x106];
     unsigned char nDataSet;                 // 0x106
@@ -85,17 +85,17 @@ struct D2UnitStrc
     D2TimerStrc* pLinkedUnits;                   // 0x148
 };
 
-void* sub_0000000140414D20(Game_140335020* pGame, D2UnitStrc* pUnit, void* pArg3, void* pArg4, void* pArg5, unsigned char nArg6);   // 0x0000000140414D20
+D2UnitStrc* sub_0000000140414D20(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pTargetArgs, int* pDistance, void* pSearchArgs, unsigned char nFlags);   // 0x0000000140414D20
 int sub_000000014026CF30(D2UnitStrc* pUnit);   // 0x000000014026CF30
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 int sub_00000001402ABEC0(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);   // 0x00000001402ABEC0
 const D2MonStats2Txt* sub_000000014006CB50(unsigned char nDataSet, int nClassId);   // 0x000000014006CB50
 // iblis: differs the same object under the type this unit uses
-void sub_000000014042CEE0(Game_140335020* pGame, D2UnitStrc* pUnit, unsigned char nSteps);   // 0x000000014042CEE0
+void sub_000000014042CEE0(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nSteps);   // 0x000000014042CEE0
 // iblis: differs the same object under the type this unit uses
-void sub_0000000140335020(Game_140335020* pGame, D2TimerStrc* pTimer);   // 0x0000000140335020
+void sub_0000000140335020(D2GameStrc* pGame, D2TimerStrc* pTimer);   // 0x0000000140335020
 // iblis: differs the same object under the type this unit uses
-void EVENT_SetEvent(Game_140335020* pGame, D2UnitStrc* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140336780
+void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEventType, int nExpireFrame, int nCustomId, int nCustomParam, int nUnk);   // 0x0000000140336780
 // iblis: differs the same object under the type this unit uses
 
 inline int PATH_GetYPosition(D2DynamicPathStrc* hPath)
@@ -144,7 +144,7 @@ inline int MONSTATS2_TestModeFlag(unsigned char nDataSet, int nClassId)
     return pRecord->nModeFlags & 4;
 }
 
-inline void EVENT_FreeEvents(Game_140335020* pGame, D2UnitStrc* pUnit, int nType)
+inline void EVENT_FreeEvents(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
 {
     D2TimerStrc* pTimer = pUnit->pLinkedUnits;
     while (pTimer)
@@ -165,9 +165,9 @@ inline int UNITS_GetUnitClassId(D2UnitStrc* pUnit, const char*, int)
 }
 
 // 0x000000014042C090
-void* sub_000000014042C090(Game_140335020* pGame, D2UnitStrc* pUnit, void* pArg3, void* pArg4, void* pArg5, unsigned char nArg6)
+void* sub_000000014042C090(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg3, void* pArg4, void* pArg5, unsigned char nArg6)
 {
-    if (void* pResult = sub_0000000140414D20(pGame, pUnit, pArg3, pArg4, pArg5, nArg6))
+    if (void* pResult = ((void*)sub_0000000140414D20(pGame, pUnit, pArg3, (int*)pArg4, pArg5, nArg6)))
     {
         return pResult;
     }

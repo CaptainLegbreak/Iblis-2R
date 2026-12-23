@@ -42,7 +42,7 @@ struct D2DataTablesSlotStrc
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
-void sub_000000014029D1C0(void* pUnit, int nState, int nOn);   // 0x000000014029D1C0
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
 void* sub_0000000140430830(D2GameStrc* pGame, D2UnitStrc* pUnit, int nId, int nFlag, int nValue);   // 0x0000000140430830
 
@@ -77,7 +77,7 @@ inline D2GameStrc* UNITS_GetGame(D2UnitStrc* pUnit)
 // 0x00000001404643A0
 void sub_00000001404643A0(uint8_t nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pSource)
 {
-    sub_000000014029D1C0(pUnit, nState, 0);
+    sub_000000014029D1C0((D2UnitStrc*)pUnit, nState, 0);
     int nFlag = 1;
     int nOverlay = 0x227;
     if (pSource)

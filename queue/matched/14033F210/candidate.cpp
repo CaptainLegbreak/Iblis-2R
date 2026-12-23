@@ -8,13 +8,13 @@ struct PlayerData_14033F210
     void* p08;                              // 0x08
     void* p10;                              // 0x10
 };
-struct D2UnitStrc_14033F210
+struct D2UnitStrc_14033EBC0
 {
     char pad000[0x100];
     PlayerData_14033F210* pPlayerData;            // 0x100
 };
-int sub_000000014033D020(D2GameStrc* pGame, D2UnitStrc_14033F210* pUnit, unsigned int nFirst, int nSecond);   // 0x000000014033D020
-int sub_000000014033E820(D2GameStrc* pGame, D2UnitStrc_14033F210* pUnit, unsigned int nFirst, int nSecond, void* pHandler, int nA, int nB);   // 0x000000014033E820
+int sub_000000014033D020(D2GameStrc* pGame, D2UnitStrc_14033EBC0* pUnit, unsigned int nFirst, int nSecond);   // 0x000000014033D020
+int sub_000000014033E820(D2GameStrc* pGame, D2UnitStrc_14033EBC0* pUnit, unsigned int nFirst, int nSecond, void* pHandler, int nA, int nB);   // 0x000000014033E820
 
 #pragma pack(push, 1)
 struct Packet_14033F210
@@ -26,7 +26,7 @@ struct Packet_14033F210
 #pragma pack(pop)
 
 // 0x000000014033F210
-int sub_000000014033F210(D2GameStrc* pGame, D2UnitStrc_14033F210* pUnit, Packet_14033F210* pPacket, int nSize)
+int sub_000000014033F210(D2GameStrc* pGame, D2UnitStrc_14033EBC0* pUnit, Packet_14033F210* pPacket, int nSize)
 {
     int nResult;
     if (nSize != 9)

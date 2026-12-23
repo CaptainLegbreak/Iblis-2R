@@ -189,11 +189,16 @@ D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom,
 // iblis: differs same opaque ordinary Room pointer identity and complete three-slot ABI; private room prefix has no altered fields.
 int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140292CD0
 // iblis: differs same source-known ordinary Unit pointer prefix, three formals and return unchanged.
-unsigned short SUNITDMG_GetResultFlags(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);   // 0x000000014039BD10
+struct GamePrefix;
+unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);   // 0x000000014039BD10
 int sub_00000001402C1610(unsigned char nItemsTxtVersion, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
 // iblis: differs same Unit pointer prefix and actual unsigned formula bits; all five physical slots unchanged.
-void sub_00000001403B5C20(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5C20
-void SUNITDMG_AllocCombat(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);   // 0x000000014039BF90
+struct Unit;
+struct Damage_1403B5C20;
+int sub_00000001403B5C20(Unit* pUnit, Damage_1403B5C20* pDamage, int nSkill, int nLevel);   // 0x00000001403B5C20
+struct Game;
+struct Damage;
+void SUNITDMG_AllocCombat(Game* game,Unit* attacker,Unit* target,Damage* damage,unsigned char flag);   // 0x000000014039BF90
 
 __forceinline int UNITS_GetUnitId(D2UnitStrc*u,const char*,int){D2_ASSERT(u);return u->id;}
 int PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit);   // 0x000000014026CF30
@@ -282,7 +287,7 @@ int SKILLS_SrvSt47_Jump(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int 
     if (pTarget)
     {
         D2DamageStrc damage{};
-        damage.wResultFlags = SUNITDMG_GetResultFlags(pGame, pUnit, pTarget, SKILLS_GetToHitFactor(pUnit, nSkillId, nSkillLevel), (pSkillsTxtRecord->nFlags29 & static_cast<unsigned char>(1u)) != 0, 0);
+        damage.wResultFlags = SUNITDMG_GetResultFlags((GamePrefix*)pGame, pUnit, pTarget, SKILLS_GetToHitFactor(pUnit, nSkillId, nSkillLevel), (pSkillsTxtRecord->nFlags29 & static_cast<unsigned char>(1u)) != 0, 0);
         if (damage.wResultFlags & 1)
         {
             damage.wResultFlags |= pSkillsTxtRecord->wResultFlags;
@@ -293,10 +298,10 @@ int SKILLS_SrvSt47_Jump(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int 
             }
 
             damage.dwEnDmgPct = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxtRecord->dwCalc[0], nSkillId, nSkillLevel);
-            sub_00000001403B5C20(pUnit, &damage, nSkillId, nSkillLevel);
+            sub_00000001403B5C20((Unit*)pUnit, (Damage_1403B5C20*)&damage, nSkillId, nSkillLevel);
         }
 
-        SUNITDMG_AllocCombat(pGame, pUnit, pTarget, &damage, 0x80);
+        SUNITDMG_AllocCombat((Game*)pGame, (Unit*)pUnit, (Unit*)pTarget, (Damage*)&damage, 0x80);
         pSkill->nTargetType = UNITS_GetUnitType(pTarget);
         pSkill->nTargetGUID = UNITS_GetUnitId(pTarget, __FILE__, __LINE__);
     }

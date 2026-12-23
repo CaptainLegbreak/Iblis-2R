@@ -8,18 +8,18 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Body_140533E80
+struct Object_140538630
 {
     char aData[0x2A8];
 };
-void sub_0000000140538630(Body_140533E80* pDst, Body_140533E80* pSrc);   // 0x0000000140538630
-void sub_0000000140530660(Body_140533E80* pBody);   // 0x0000000140530660
+Object_140538630* sub_0000000140538630(Object_140538630* pThis, Object_140538630* pOther);   // 0x0000000140538630
+void sub_0000000140530660(Object_140538630* pBody);   // 0x0000000140530660
 // iblis: differs the element body it destroys, seen here as this array's body type
 
 struct Element_140533E80
 {
     unsigned long long nKey;                // 0x00
-    Body_140533E80 tBody;                   // 0x08
+    Object_140538630 tBody;                   // 0x08
 };
 
 struct Array_140534FB0

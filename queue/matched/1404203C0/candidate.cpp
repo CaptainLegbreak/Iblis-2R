@@ -28,7 +28,9 @@ struct D2QuestArgStrc
     uint16_t nOption;                       // 0x30
 };
 
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+struct Owner_14030DF30;
+struct Unit_14030DF30;
+void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
 
 // Inlined across files (LTCG).
 inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -44,7 +46,7 @@ void sub_00000001404203C0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
 {
     if (pQuestArg->nMessage != 155 || pQuestArg->nOption > 1)
         return;
-    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestData->pGame, pQuestArg->pPlayer);
+    D2BitBufferStrc* pQuestFlags = ((D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)pQuestData->pGame, (Unit_14030DF30*)pQuestArg->pPlayer));
     D2_ASSERT(pQuestFlags);
     QUESTRECORD_SetQuestState(pQuestFlags, 0, 0);
 }

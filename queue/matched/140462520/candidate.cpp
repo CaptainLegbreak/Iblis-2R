@@ -126,7 +126,9 @@ int sub_00000001402C1610(unsigned char version, D2UnitStrc* pUnit, unsigned int 
 void SUNITDMG_AllocCombat(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);   // 0x000000014039BF90
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 
-void sub_00000001403B5C20(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5C20
+struct Unit;
+struct Damage_1403B5C20;
+int sub_00000001403B5C20(Unit* pUnit, Damage_1403B5C20* pDamage, int nSkill, int nLevel);   // 0x00000001403B5C20
 
 static __forceinline int DATATBLS_ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -153,7 +155,7 @@ int MaxDamage(unsigned char,D2UnitStrc*,int,int,int); // 0x0000000140293180
 int DamageBonus(D2UnitStrc*,int,D2UnitStrc*,int,int,int,int,unsigned char); // 0x0000000140394F40
 // Complete source Skills.cpp4118 + SUnitDmg.cpp3324; modern caller supplies dataset from Game for the expanded roller.
 __forceinline void Result(GamePrefix*g,D2UnitStrc*u,D2UnitStrc*t,const D2SkillsTxt*r,int skill,int level,D2DamageStrc*d){if(!(r->result&1)){d->wResultFlags=SUNITDMG_GetResultFlags(g,u,t,SKILLS_GetToHitFactor(u,skill,level),(r->nFlags29&1)!=0,0);if(d->wResultFlags&1)d->wResultFlags|=r->result;}else d->wResultFlags=r->result;}
-__forceinline void Roll(GamePrefix*g,D2UnitStrc*u,D2UnitStrc*t,int skill,int level,D2DamageStrc*d){if(SKILLS_GetSkillsTxtRecord(g->version,skill)){int lo=MinDamage(g->version,u,skill,level,0);int hi=MaxDamage(g->version,u,skill,level,0);d->nTickCount=DamageBonus(u,0,nullptr,lo,hi,0,0,128);sub_00000001403B5C20(u,d,skill,level);}}
+__forceinline void Roll(GamePrefix*g,D2UnitStrc*u,D2UnitStrc*t,int skill,int level,D2DamageStrc*d){if(SKILLS_GetSkillsTxtRecord(g->version,skill)){int lo=MinDamage(g->version,u,skill,level,0);int hi=MaxDamage(g->version,u,skill,level,0);d->nTickCount=DamageBonus(u,0,nullptr,lo,hi,0,0,128);sub_00000001403B5C20((Unit*)u, (Damage_1403B5C20*)d, skill, level);}}
 // 0x0000000140462520
 int SKILLS_SrvSt60_SuckBlood(GamePrefix*g,D2UnitStrc*u,int skill,int level){auto r=(const D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(g->version,skill);if(!r)return 0;auto t=SKILLS_GetTargetUnit(g,u);if(!t)return 0;D2DamageStrc damage{};Result(g,u,t,r,skill,level,&damage);if(damage.wResultFlags&1){damage.dwHitFlags|=2;damage.dwHitFlags|=r->hitFlags;if(r->hitClass)damage.nEffectParam=r->hitClass;Roll(g,u,t,skill,level,&damage);int percent=sub_00000001402C1610(g->version,u,r->dwCalc[0],skill,level);damage.nTickCount+=DATATBLS_ApplyRatio(damage.nTickCount,percent,100);int life=sub_00000001402C1610(g->version,u,r->dwCalc[1],skill,level);int mana=sub_00000001402C1610(g->version,u,r->dwCalc[2],skill,level);damage.life+=life;damage.mana+=mana;SUNITDMG_AllocCombat(g,u,t,&damage,128);}return 1;}
 

@@ -47,7 +47,9 @@ struct IEventSink_14035EB80
 extern char g_0000000141A04A30[];   // 0x0000000141A04A30
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-void sub_000000014035E2F0(D2ClientStrc* pClient, int nUnused, unsigned char nType, int nArg, D2BitBufferStrc* pQuestFlags);   // 0x000000014035E2F0
+struct Target_14035EB80;
+struct PayloadRef;
+void sub_000000014035E2F0(Target_14035EB80* target,void*,unsigned char type,unsigned id,PayloadRef* payload);   // 0x000000014035E2F0
 void sub_000000014035FA10(D2ClientStrc* pClient);   // 0x000000014035FA10
 // iblis: differs the target it takes is the player's client, the same object Target_14035EB80 names in the sender
 
@@ -81,7 +83,7 @@ int sub_000000014036B560(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     tPacket.nHeader = 0x89;
     tPacket.nValue = pGame->pQuestControl->n2C;
     D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pGame, pPlayer);
-    sub_000000014035E2F0(GetClient(pPlayer), 0, 6, 0, pQuestFlags);
+    sub_000000014035E2F0((Target_14035EB80*)(GetClient(pPlayer)), 0, 6, 0, (PayloadRef*)pQuestFlags);
     SendToClient(pPlayer, (const char*)&tPacket, sizeof(tPacket));
     return 0;
 }

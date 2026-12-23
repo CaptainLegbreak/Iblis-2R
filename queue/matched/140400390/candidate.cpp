@@ -1,5 +1,8 @@
 // When the lookup by the owner's type and the given id finds an entry, copies the target's base value to its current value.
-void* sub_00000001400DD730(unsigned char nType, int nId);   // 0x00000001400DD730
+#include <cstdint>
+
+struct Record_1400DD730;
+Record_1400DD730* sub_00000001400DD730(uint8_t nVersion, int nId);   // 0x00000001400DD730
 
 struct sub_0000000140400390_Owner
 {
@@ -23,6 +26,6 @@ struct sub_0000000140400390_Target
 // 0x0000000140400390
 void sub_0000000140400390(sub_0000000140400390_Owner* pOwner, sub_0000000140400390_Record* pRecord, void* pUnused, sub_0000000140400390_Target* pTarget)
 {
-    if (sub_00000001400DD730(pOwner->nType, !pRecord ? -1 : pRecord->nId))
+    if (((void*)sub_00000001400DD730(pOwner->nType, !pRecord ? -1 : pRecord->nId)))
         pTarget->nCurrent = pTarget->nBase;
 }

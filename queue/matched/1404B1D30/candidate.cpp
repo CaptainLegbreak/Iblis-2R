@@ -8,7 +8,9 @@ struct Unit {
     unsigned char reserved[328];
     Event* events;
 };
-void sub_0000000140335020(Game*, Event*); // 0x140335020
+struct Game_140335020;
+struct Unit_140335020;
+void sub_0000000140335020(Game_140335020* pGame, Unit_140335020* pUnit);   // 0x0000000140335020
 struct AiControl {
     unsigned char reserved[68];
     int state;
@@ -25,7 +27,7 @@ void sub_00000001404B1D30(Game* game, Unit* unit, AiParams* params)
     for (Event* event = unit ? unit->events : nullptr; event; ) {
         Event* next = event->next;
         if (event->type == 2)
-            sub_0000000140335020(game, event);
+            sub_0000000140335020((Game_140335020*)game, (Unit_140335020*)event);
         event = next;
     }
     if (params->control->state)

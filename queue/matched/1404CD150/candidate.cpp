@@ -1,4 +1,4 @@
-struct Arena_1404CD150
+struct Stack_1404CD0E0
 {
     char unk0x00[0x18];
     char* pCur;                             // 0x18
@@ -15,16 +15,16 @@ struct Value_1404CD150
 struct Writer_1404CD150
 {
     char unk0x00[0x20];
-    Arena_1404CD150 arena;                  // 0x20
+    Stack_1404CD0E0 arena;                  // 0x20
 };
 
-void sub_00000001404CD4F0(Arena_1404CD150* pArena);   // 0x00000001404CD4F0
+void sub_00000001404CD4F0(Stack_1404CD0E0* pStack);   // 0x00000001404CD4F0
 
 // Pushes a 16-byte integer value from the arena (signed or unsigned flags by sign) and returns true.
 // 0x00000001404CD150
 bool sub_00000001404CD150(Writer_1404CD150* pThis, int nValue)
 {
-    Arena_1404CD150* pArena = &pThis->arena;
+    Stack_1404CD0E0* pArena = &pThis->arena;
     if (pArena->pEnd - pArena->pCur < (long long)sizeof(Value_1404CD150))
         sub_00000001404CD4F0(pArena);
     Value_1404CD150* pNew = reinterpret_cast<Value_1404CD150*>(pArena->pCur);

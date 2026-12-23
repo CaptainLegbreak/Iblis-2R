@@ -24,12 +24,13 @@ struct Owner_1404CE830
     char aChild[0x8];               // 0x2D8
 };
 
-void sub_00000001404D4910(void* pChild);   // 0x00000001404D4910
+struct SharedPtr_1404D4910;
+void sub_00000001404D4910(SharedPtr_1404D4910* pThis);   // 0x00000001404D4910
 
 // 0x00000001404CE830
 void sub_00000001404CE830(Owner_1404CE830* pOwner)
 {
-    sub_00000001404D4910(pOwner->aChild);
+    sub_00000001404D4910((SharedPtr_1404D4910*)pOwner->aChild);
     Item_1404CE830** ppEnd = pOwner->ppItems + pOwner->nCount;
     for (Item_1404CE830** ppItem = pOwner->ppItems; ppItem != ppEnd; ++ppItem)
     {

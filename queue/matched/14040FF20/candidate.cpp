@@ -8,11 +8,12 @@ struct QuestEvent {
     int unused;
     int newLevel;
 };
-void sub_000000014036AF00(Quest*, QuestEvent*); // 0x14036AF00
+struct Event;
+void sub_000000014036AF00(Quest* quest, Event* event);   // 0x000000014036AF00
 
 // 0x14040FF20
 void sub_000000014040FF20(Quest* quest, QuestEvent* event)
 {
     if (quest->active && event->newLevel >= 40 && event->oldLevel == 40)
-        sub_000000014036AF00(quest, event);
+        sub_000000014036AF00(quest, (Event*)event);
 }

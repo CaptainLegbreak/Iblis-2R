@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141736E50[];   // 0x0000000141736E50
 
 struct GameListPanel_00000001404DA200 : EnumType_000000014014D5A0
@@ -56,14 +56,14 @@ EnumType_000000014014D5A0* sub_00000001404DA200()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(3, "defaultFilterTextColor"), 0x198, nullptr, { 0x28, 3, -1 } },
-        { "defaultFilterTextColor", 4, 0x10D8, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
-        { "noneFilterTextColor", 4, 0x10E8, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
-        { "shiftStatusIconPosition1", 4, 0x1098, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
-        { "shiftStatusIconPosition2", 4, 0x10A0, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { "defaultFilterTextColor", 4, 0x10D8, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "noneFilterTextColor", 4, 0x10E8, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "shiftStatusIconPosition1", 4, 0x1098, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "shiftStatusIconPosition2", 4, 0x10A0, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { "pingBucket", 0, 0x1000, nullptr, { 4, 5, 0x1014 } },
         { "sound", 3, 0x1018, nullptr, { 0x28, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static GameListPanel_00000001404DA200 s_tType("GameListPanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static GameListPanel_00000001404DA200 s_tType("GameListPanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

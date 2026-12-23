@@ -3,7 +3,7 @@ struct Game {
     unsigned int frame;
 };
 struct Unit;
-int sub_0000000140254590(Unit*, int, int); // 0x140254590
+int sub_0000000140254590(Unit* unit, int stat, unsigned short layer);   // 0x0000000140254590
 bool sub_000000014031D6B0(Game*, Unit*, int, int); // 0x14031D6B0
 void Event(Game*, Unit*, int, unsigned int, void*, int, int, int); // 0x140336310
 

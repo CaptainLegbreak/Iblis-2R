@@ -43,14 +43,15 @@ inline bool IsType_14047DE10(Unit* pUnit)
     return false;
 }
 struct D2GameStrc;
-void sub_000000014029D1C0(void*,int,int); // 0x000000014029D1C0
+struct D2UnitStrc;
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 void sub_00000001403B5940(Unit* unit);   // 0x00000001403B5940
 void SKILLS_ClampVitalsAndUpdateAnimRate(Unit* pUnit);   // 0x00000001403ACDB0
 
 // 0x000000014047DE10
 void sub_000000014047DE10(D2GameStrc* pGame, Unit* pUnit, int nValue)
 {
-    sub_000000014029D1C0(pUnit, nValue, 0);
+    sub_000000014029D1C0((D2UnitStrc*)pUnit, nValue, 0);
     if (pUnit && IsType_14047DE10(pUnit))
     {
         uint8_t nVersion = pUnit->tableIndex;
@@ -59,7 +60,7 @@ void sub_000000014047DE10(D2GameStrc* pGame, Unit* pUnit, int nValue)
         {
             Record_14047DE10* pRecord = pUnit->stats;
             if (pRecord && pRecord->n1C < 0 && (pRecord->dwFlags & 0x200000))
-                sub_000000014029D1C0(pUnit, 0x55, 0);
+                sub_000000014029D1C0((D2UnitStrc*)pUnit, 0x55, 0);
         }
     }
     sub_00000001403B5940(pUnit);

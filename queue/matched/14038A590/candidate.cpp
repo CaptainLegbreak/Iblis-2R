@@ -1,6 +1,8 @@
 struct Unit_14027D6D0;
 void* sub_000000014027D6D0(Unit_14027D6D0* pUnit);   // 0x000000014027D6D0
-void* ITEMS_FindQuestItemInInventory(void* pInventory, int dwCode, unsigned char nSlot);   // 0x000000014032D450
+struct Unit;
+struct Inventory;
+Unit*ITEMS_FindQuestItemInInventory(Inventory*pInventory,unsigned code,unsigned char diff);   // 0x000000014032D450
 
 struct Unit_14038A590
 {
@@ -68,6 +70,6 @@ void sub_000000014038A590(Owner_14038A590* pOwner, Event_14038A590* pEvent)
     pOwner->tFirst.Remove(GetUnitId_14038A590(pEvent->pUnit));
     unsigned char nSlot = pEvent->pContext->nSlot;
     void* pInventory = sub_000000014027D6D0((Unit_14027D6D0*)pEvent->pUnit);
-    if (ITEMS_FindQuestItemInInventory(pInventory, 0x20656369, nSlot))
+    if (((void*)ITEMS_FindQuestItemInInventory((Inventory*)pInventory, 0x20656369, nSlot)))
         --pOwner->nKeys;
 }

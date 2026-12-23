@@ -10,7 +10,7 @@ struct D2Tables { char gap[0x2D0]; int stateCount; };
 struct D2DataTablesSlotStrc { D2Tables* tables; void* other; };
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
 
-void sub_000000014029D1C0(void*, int, int);                 // 0x000000014029D1C0
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 struct Unit_140254A60;
 struct Entry_140254A60 { char p0[0x1C]; int flags; };
 Entry_140254A60* sub_0000000140254A60(Unit_140254A60*, int);           // 0x0000000140254A60
@@ -30,7 +30,7 @@ void sub_00000001403B31D0(Context* ctx, int id, Skill* pSkill)
     {
         if (pSkill->state < GetTables(ctx->game->dataset)->stateCount)
         {
-            sub_000000014029D1C0(ctx->unit, pSkill->state, 0);
+            sub_000000014029D1C0((D2UnitStrc*)ctx->unit, pSkill->state, 0);
             Entry_140254A60* list = sub_0000000140254A60((Unit_140254A60*)ctx->unit, pSkill->state);
             if (list)
             {

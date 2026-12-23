@@ -9,7 +9,7 @@ struct Unit {
 StatRecord* sub_00000001400F94C0(unsigned char, int); // 0x1400F94C0
 int GetTotal(StatList*, int, StatRecord*); // 0x140250F10
 int sub_0000000140256210(Unit*); // 0x140256210
-void SetStat(Unit*, int, int, int); // 0x140254410
+void SetStat(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
 void sub_00000001403C3040(Unit*);   // 0x00000001403C3040
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 

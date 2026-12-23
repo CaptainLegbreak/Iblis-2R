@@ -3,7 +3,7 @@ struct Unit {
     unsigned char reserved[296];
     unsigned int secondaryFlags;
 };
-void sub_0000000140378850(Game*, Unit*); // 0x140378850
+int sub_0000000140378850(Game* game, Unit* unit);   // 0x0000000140378850
 void sub_000000014027F7E0(Unit*, float); // 0x14027F7E0
 void sub_0000000140378920(Game*, Unit*, int); // 0x140378920
 

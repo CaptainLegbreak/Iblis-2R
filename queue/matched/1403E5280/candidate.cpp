@@ -32,7 +32,8 @@ struct Unit;
 
 void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
 void Event(Game* pGame, Unit* pUnit, int nEvent, unsigned int dwFrame, void* pArg5, int nArg6, int nArg7, int nArg8);   // 0x0000000140336310
-void sub_00000001407D0100();   // 0x00000001407D0100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 extern char allocator[];   // 0x0000000141D0B100
 
 // 0x00000001403E5280

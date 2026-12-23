@@ -15,7 +15,7 @@ struct IEventSink_14035ED40
 };
 extern char g_0000000141A04A30[];   // 0x0000000141A04A30
 
-struct Target_14035ED40
+struct Target_14035EB80
 {
     int nId;
 };
@@ -23,7 +23,7 @@ struct Target_14035ED40
 struct PlayerData_14035ED40
 {
     char unk0x00[0xF0];
-    Target_14035ED40* pTarget;                     // 0xF0
+    Target_14035EB80* pTarget;                     // 0xF0
 };
 
 struct Unit_14035ED40
@@ -33,7 +33,7 @@ struct Unit_14035ED40
     PlayerData_14035ED40* pPlayerData;             // 0x10
 };
 
-void sub_000000014035FA10(Target_14035ED40* pTarget);   // 0x000000014035FA10
+void sub_000000014035FA10(Target_14035EB80* pTarget);   // 0x000000014035FA10
 
 // Sends a fixed-length name (0xA characters) for a player unit's target to the event sink.
 // 0x000000014035ED40
@@ -41,7 +41,7 @@ void sub_000000014035ED40(void* pUnused, Unit_14035ED40* pUnit, const char* szNa
 {
     if (!pUnit || pUnit->nUnitType != 0)
         return;
-    Target_14035ED40* pTarget = pUnit->pPlayerData->pTarget;
+    Target_14035EB80* pTarget = pUnit->pPlayerData->pTarget;
     if (!pTarget)
         return;
     sub_000000014035FA10(pTarget);

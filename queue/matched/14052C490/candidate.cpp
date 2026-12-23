@@ -15,7 +15,7 @@ struct Unit_14052C490
     char unk0x00[0x18];
     Owner_14052C490* pOwner;                // 0x18
 };
-struct List_14052C490
+struct Array_1402CA6E0
 {
     Unit_14052C490** pData;                 // 0x00
     unsigned long long nCount;              // 0x08
@@ -23,11 +23,11 @@ struct List_14052C490
 struct Context_14052C490
 {
     int (*pModes)[8];                       // 0x00
-    List_14052C490* pList;                  // 0x08
+    Array_1402CA6E0* pList;                  // 0x08
     const int* pMode;                       // 0x10
 };
 
-void sub_00000001402CA6E0(List_14052C490* pList, Unit_14052C490** ppUnit);   // 0x00000001402CA6E0
+void sub_00000001402CA6E0(Array_1402CA6E0* pArray, void* const& pValue);   // 0x00000001402CA6E0
 
 template <class T, class V>
 __forceinline T* Find_14052C490(T* pFirst, T* pLast, const V& value)
@@ -44,7 +44,7 @@ __forceinline T* Find_14052C490(T* pFirst, T* pLast, const V& value)
 int sub_000000014052C490(Unit_14052C490* pUnit, const Context_14052C490* pContext)
 {
     Unit_14052C490* pSelf = pUnit;
-    List_14052C490* pList = pContext->pList;
+    Array_1402CA6E0* pList = pContext->pList;
     const int nMode = pUnit->pOwner->pGame->nMode;
     int* pModes = *pContext->pModes;
     if (nMode != *pContext->pMode)
@@ -54,6 +54,6 @@ int sub_000000014052C490(Unit_14052C490* pUnit, const Context_14052C490* pContex
     }
     Unit_14052C490** pEnd = pList->pData + pList->nCount;
     if (Find_14052C490(pList->pData, pEnd, pSelf) == pEnd)
-        sub_00000001402CA6E0(pList, &pSelf);
+        sub_00000001402CA6E0(pList, *(void*const*)(&pSelf));
     return 1;
 }

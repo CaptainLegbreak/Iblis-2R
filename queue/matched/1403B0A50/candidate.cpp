@@ -1,9 +1,12 @@
+#include <cstdint>
+
 #include "D2Assert.h"
 struct Path;struct Unit{int type;char pad4[0x34];Path*path;};struct Path{char pad[0x70];Unit*target;};struct Game{char pad[0x106];unsigned char version;};
 struct Record{char pad[0x24c];unsigned char shift;char pad24d[3];int minDamage;};
 void sub_0000000140378760(Game*,Unit*); // 0x0000000140378760
 // iblis: differs actual complete SUnit.cpp718 validation has game/unit two-slot ABI; result ignored.
-void* sub_000000014006CD90(unsigned char,int); // 0x000000014006CD90
+struct Record_1401B7560;
+Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000014006CD90
 inline Unit* Target(Game*g,Unit*u){sub_0000000140378760(g,u);D2_ASSERT(u);D2_ASSERT(u->type!=5);auto p=u->path;if(!p)return nullptr;auto target=p->target;return target!=u?target:nullptr;}
 struct DamageCallbackStorage;
 struct IAllocator_415AEB00;
@@ -132,7 +135,8 @@ static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 
 
-void sub_000000014039BF90(Game*,Unit*,Unit*,D2DamageStrc*,unsigned char); // 0x000000014039BF90
+struct Damage;
+void sub_000000014039BF90(Game* game,Unit* attacker,Unit* target,Damage* damage,unsigned char flag);   // 0x000000014039BF90
 // Full primary Skills.cpp1957 SrvSt02_Kick; actual current Damage180 class from independently exactCold12/3991D0, all true RAII retained.
 // 0x00000001403B0A50
-int sub_00000001403B0A50(Game*g,Unit*u,int skill,int level){Unit*target=Target(g,u);if(!target)return 0;auto row=(Record*)sub_000000014006CD90(g->version,skill);D2DamageStrc damage;damage.wResultFlags=9;damage.dwHitFlags=2;damage.nTickCount=row->minDamage<<row->shift;damage.nEffectParam=1;sub_000000014039BF90(g,u,target,&damage,128);return 1;}
+int sub_00000001403B0A50(Game*g,Unit*u,int skill,int level){Unit*target=Target(g,u);if(!target)return 0;auto row=(Record*)((void*)sub_000000014006CD90(g->version, skill));D2DamageStrc damage;damage.wResultFlags=9;damage.dwHitFlags=2;damage.nTickCount=row->minDamage<<row->shift;damage.nEffectParam=1;sub_000000014039BF90(g, u, target, (Damage*)&damage, 128);return 1;}

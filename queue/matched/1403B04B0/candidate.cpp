@@ -35,7 +35,7 @@ Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex);   //
 void sub_0000000140252850(unsigned char nVersion, void* pList);   // 0x0000000140252850
 void STATLIST_FreeStatList(unsigned char nVersion, List* pList);   // 0x0000000140253270
 Entry_140254A60* sub_0000000140254A60(Unit_140254A60* pUnit, int nState);   // 0x0000000140254A60
-void sub_000000014029D1C0(void* pUnit, int nState, int bSet);   // 0x000000014029D1C0
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 unsigned int sub_000000014029D380(D2UnitStrc* pUnit, int nState);   // 0x000000014029D380
 
 inline unsigned char GetVersion(D2UnitStrc* pUnit)
@@ -71,7 +71,7 @@ int sub_00000001403B04B0(D2UnitStrc* pUnit, int nState, int bSelf)
         if (!sub_000000014029D380(pUnit, i))
             continue;
         bResult = 1;
-        sub_000000014029D1C0(pUnit, i, 0);
+        sub_000000014029D1C0((D2UnitStrc*)pUnit, i, 0);
         Entry_140254A60* pList = sub_0000000140254A60((Unit_140254A60*)pUnit, i);
         if (pList)
         {

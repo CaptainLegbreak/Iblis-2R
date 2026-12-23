@@ -17,8 +17,10 @@ struct IAllocator_415AEB00{AllocatorVTable*pVtbl;};
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 void sub_00000001402492B0(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,Callback*); // 0x00000001402492B0
 // iblis: differs current typed32B schema/40B callback views, all seven actual CompileTxt slots.
-void sub_00000001402E57A0(D2VectorStrc*,D2VectorStrc*); // 0x00000001402E57A0
-void* sub_00000001407D2ED0(); // 0x00000001407D2ED0
+struct Array_1402E57A0;
+void sub_00000001402E57A0(Array_1402E57A0* pThis, Array_1402E57A0* pOther);   // 0x00000001402E57A0
+struct Table_00000001407D2ED0;
+Table_00000001407D2ED0* sub_00000001407D2ED0();   // 0x00000001407D2ED0
 struct Tables{char gap[0x530];void*soundLink;char gap2[0x1258-0x538];void*overlayLink;D2VectorStrc overlays;};
 struct D2DataTablesSlotStrc{Tables*table;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
@@ -40,13 +42,13 @@ void DATATBLS_LoadOverlayTxt(unsigned char version){
  {"WeaponStateFlags",4,0,218,nullptr},{"WeaponStateGroup",4,0,219,nullptr},{"StartSound",22,0,220,&table->soundLink},
  {"end",0,0,0,nullptr}
  };
- table->overlayLink=sub_00000001407D2ED0();
+ table->overlayLink=((void*)sub_00000001407D2ED0());
  {
   D2VectorStrc rows;Callback callback(g_000000014172EAF0,&rows);
   sub_00000001402492B0(version,"Overlay","Overlay","Overlay",fields,224,&callback);
-  D2VectorStrc result;sub_00000001402E57A0(&result,&rows);FreeVector(&rows);
+  D2VectorStrc result;sub_00000001402E57A0((Array_1402E57A0*)&result, (Array_1402E57A0*)&rows);FreeVector(&rows);
   auto target=&table->overlays;
-  if(target!=&result){FreeVector(target);sub_00000001402E57A0(target,&result);}
+  if(target!=&result){FreeVector(target);sub_00000001402E57A0((Array_1402E57A0*)target, (Array_1402E57A0*)&result);}
   if(!(result.nCapacity&0x8000000000000000)){auto a=sub_0000000140BB4BD0();a->pVtbl->Free(a,result.pData);}
  }
 }

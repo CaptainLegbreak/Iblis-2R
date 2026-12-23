@@ -158,7 +158,9 @@ const D2SkillsTxt* sub_000000014006CD90(unsigned char nItemsTxtVersion, int nSki
 // iblis: differs the same object under the type this unit uses
 void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
 int sub_0000000140293A70(unsigned char nItemsTxtVersion, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140293A70
-void RollElements(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5C20
+struct Unit;
+struct Damage_1403B5C20;
+int RollElements(Unit* pUnit, Damage_1403B5C20* pDamage, int nSkill, int nLevel);   // 0x00000001403B5C20
 void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage);   // 0x0000000140398940
 Record_1400F94C0* sub_00000001400F94C0(unsigned char nDataFlag, int nStatId);   // 0x00000001400F94C0
 int GetTotal(StatList* pStatList, int nLayer_StatId, Record_1400F94C0* pItemStatCostTxtRecord);   // 0x0000000140250F10
@@ -237,7 +239,7 @@ int SKILLS_SrvDo100_DiabCold(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId,
     }
 
     damage.dwFrzLen = sub_0000000140293A70(pGame->nItemsTxtVersion, pUnit, nSkillId, nSkillLevel);
-    RollElements(pUnit, &damage, nSkillId, nSkillLevel);
+    RollElements((Unit*)pUnit, (Damage_1403B5C20*)&damage, nSkillId, nSkillLevel);
     SUNITDMG_ExecuteEvents(pGame, pUnit, pTarget, 1, &damage);
     if (!STATLIST_UnitGetStatValue(pTarget, 6, 0))
     {

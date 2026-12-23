@@ -1,10 +1,12 @@
 // Clamps the value at +0x18F58 into [1, max(1, limit)], where the limit comes from the record for the two ids, and returns it.
-struct Record_1403DDAC0
+#include <cstdint>
+
+struct Defaults_1402C4160
 {
     int n00;                                // 0x00
     int nLimit;                             // 0x04
 };
-Record_1403DDAC0* sub_00000001402C4160(unsigned char nId1, unsigned char nId2);   // 0x00000001402C4160
+Defaults_1402C4160* sub_00000001402C4160(uint8_t nVersion, int nIndex);   // 0x00000001402C4160
 
 struct Object_1403DDAC0
 {
@@ -22,7 +24,7 @@ template <class T> inline const T& Clamp_1403DDAC0(const T& v, const T& lo, cons
 // 0x00000001403DDAC0
 int sub_00000001403DDAC0(Object_1403DDAC0* pThis)
 {
-    Record_1403DDAC0* pRecord = sub_00000001402C4160(pThis->nId1, pThis->nId2);
+    Defaults_1402C4160* pRecord = sub_00000001402C4160(pThis->nId1, pThis->nId2);
     int nLimit = pRecord ? pRecord->nLimit : 0;
     int nOne = 1;
     pThis->nValue = Clamp_1403DDAC0(pThis->nValue, nOne, Max_1403DDAC0(nOne, nLimit));

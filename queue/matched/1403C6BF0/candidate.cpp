@@ -53,7 +53,8 @@ struct Entry_140254A60
     int state;
     int id;
 };
-void sub_000000014029D1C0(void*, int, int);   // 0x000000014029D1C0
+struct D2UnitStrc;
+void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0
 Entry_140254A60* sub_0000000140254A60(Unit_140254A60*, int);   // 0x0000000140254A60
 void sub_0000000140252850(unsigned char, void*);   // 0x0000000140252850
 struct List;
@@ -72,7 +73,7 @@ void sub_00000001403C6BF0(Game* g, Unit* u, int nSkill, int nSkillState)
     Record_1401B7560* pRecord = sub_000000014006CD90(g->version, nSkillState);
     if (!pRecord || !(pRecord->nFlags & 0x20) || pRecord->nState < 0 || pRecord->nState >= StateCount(g->version))
         return;
-    sub_000000014029D1C0(u, pRecord->nState, 0);
+    sub_000000014029D1C0((D2UnitStrc*)u, pRecord->nState, 0);
     Entry_140254A60* pEntry = sub_0000000140254A60((Unit_140254A60*)u, pRecord->nState);
     if (pEntry)
     {

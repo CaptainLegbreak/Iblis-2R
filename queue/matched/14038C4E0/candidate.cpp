@@ -44,7 +44,8 @@ void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUni
 int sub_000000014038C0C0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014038C0C0
 // iblis: differs declared with the unit iterator's callback type; its third argument is unused
 int sub_000000014038C3A0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014038C3A0
-void sub_000000014038C450(D2QuestDataStrc* pQuestData);   // 0x000000014038C450
+struct State_14038C450;
+bool sub_000000014038C450(State_14038C450* pState);   // 0x000000014038C450
 
 static const int gnQuestStateMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
 
@@ -98,5 +99,5 @@ void sub_000000014038C4E0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
             return;
     }
     QUESTS_StateDebug(pQuestData, 5);
-    sub_000000014038C450(pQuestData);
+    sub_000000014038C450((State_14038C450*)pQuestData);
 }

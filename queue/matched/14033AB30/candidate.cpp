@@ -26,7 +26,8 @@ struct D2UnitStrc
     };
 };
 
-void sub_000000014033AAC0(D2UnitStrc* pUnit, uint16_t nX, int nY);   // 0x000000014033AAC0
+struct Unit_14033AAC0;
+void sub_000000014033AAC0(Unit_14033AAC0* pUnit, short n2, short n3);   // 0x000000014033AAC0
 
 inline int GetUnitX_14033AB30(D2UnitStrc* pUnit)
 {
@@ -60,5 +61,5 @@ inline int GetUnitY_14033AB30(D2UnitStrc* pUnit)
 // 0x000000014033AB30
 void sub_000000014033AB30(D2UnitStrc* pUnit)
 {
-    sub_000000014033AAC0(pUnit, GetUnitX_14033AB30(pUnit), GetUnitY_14033AB30(pUnit));
+    sub_000000014033AAC0((Unit_14033AAC0*)pUnit, GetUnitX_14033AB30(pUnit), GetUnitY_14033AB30(pUnit));
 }

@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct D2UnitStrc;
 
 struct D2RecordStrc
@@ -12,7 +14,7 @@ struct D2SearchStrc
     D2RecordStrc* pRecord;                  // 0x08
 };
 
-int sub_000000014029D380(D2UnitStrc* pUnit, int nId);   // 0x000000014029D380
+uint32_t sub_000000014029D380(D2UnitStrc* pUnit, int nIndex);   // 0x000000014029D380
 
 // 0x00000001404B1DC0
 void sub_00000001404B1DC0(void* pGame, D2UnitStrc* pUnit, D2SearchStrc* pSearch)

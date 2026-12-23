@@ -45,7 +45,9 @@ struct ClassScale_1404D2480
 };
 
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 struct EnumType_000000014014D5A0;
 EnumType_000000014014D5A0* sub_00000001404E0450();   // 0x00000001404E0450
 Character_140C02A10* sub_00000001404C9460();   // 0x00000001404C9460
@@ -66,7 +68,7 @@ struct Screen_1404D2480
 // 0x00000001404D2480
 void Screen_1404D2480::ShowPlayer()
 {
-    Widget* pChild = (Widget*)UI_FindDescendantByName((D2Object140D33A80Strc*)this, "Player");
+    Widget* pChild = (Widget*)((void*)UI_FindDescendantByName((Object_0000000140667550*)((D2Object140D33A80Strc*)this), "Player"));
     if (!pChild)
         return;
     WidgetType* pExpected = (WidgetType*)sub_00000001404E0450();

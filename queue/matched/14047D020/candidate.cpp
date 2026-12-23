@@ -140,7 +140,9 @@ void SUNITDMG_AllocCombat(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* 
 
 inline int UNITS_GetUnitType(D2UnitStrc*u){if(!u)return 6;return u->type;}
 void MONSTERMODE_UpdateModeAttackStats(D2UnitStrc* pUnit, int nMode);   // 0x000000014042DB70
-void sub_00000001403B5C20(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5C20
+struct Unit;
+struct Damage_1403B5C20;
+int sub_00000001403B5C20(Unit* pUnit, Damage_1403B5C20* pDamage, int nSkill, int nLevel);   // 0x00000001403B5C20
 void Drain(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20);   // 0x000000014039B150
 
 
@@ -184,7 +186,7 @@ int SKILLS_SrvSt29_Sacrifice(GamePrefix* pGame, D2UnitStrc* pUnit, int nSkillId,
             }
         }
 
-        sub_00000001403B5C20(pUnit, &damage, nSkillId, nSkillLevel);
+        sub_00000001403B5C20((Unit*)pUnit, (Damage_1403B5C20*)&damage, nSkillId, nSkillLevel);
         damage.dwHitFlags = 1;
         damage.wResultFlags |= pSkillsTxtRecord->wResultFlags;
         damage.dwHitFlags |= pSkillsTxtRecord->dwHitFlags;

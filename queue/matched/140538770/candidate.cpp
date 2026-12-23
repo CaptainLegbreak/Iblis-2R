@@ -22,17 +22,17 @@ public:
     long volatile nWeaks;   // 0x0C
 };
 
-struct Member20_14057E040
+struct SharedPtr_140097000
 {
     void* pObject;                          // 0x00
     RefCount_0000000140847080* pRefCount;   // 0x08
 
-    Member20_14057E040(Member20_14057E040&& tOther) : pObject(tOther.pObject), pRefCount(tOther.pRefCount)
+    SharedPtr_140097000(SharedPtr_140097000&& tOther) : pObject(tOther.pObject), pRefCount(tOther.pRefCount)
     {
         tOther.pObject = nullptr;
         tOther.pRefCount = nullptr;
     }
-    ~Member20_14057E040()
+    ~SharedPtr_140097000()
     {
         RefCount_0000000140847080* pCount = pRefCount;
         if (pCount && _InterlockedExchangeAdd(&pCount->nUses, -1) - 1 == 0)
@@ -44,7 +44,7 @@ struct Member20_14057E040
         }
     }
 };
-Member20_14057E040* OwnedPair_14057DE10(Member20_14057E040* pTo, Member20_14057E040* pFrom);   // 0x0000000140097000
+SharedPtr_140097000* OwnedPair_14057DE10(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
 
 struct String_140088E90
 {
@@ -83,10 +83,10 @@ void sub_0000000140539A60(Object_140C9D400* pThis);   // 0x0000000140539A60
 struct Item_140538770
 {
     String_1402A5050 tName;                 // 0x00
-    Member20_14057E040 tShared;             // 0xB8
+    SharedPtr_140097000 tShared;             // 0xB8
 
     Item_140538770(Item_140538770&& tOther)
-        : tName(static_cast<String_1402A5050&&>(tOther.tName)), tShared(static_cast<Member20_14057E040&&>(tOther.tShared))
+        : tName(static_cast<String_1402A5050&&>(tOther.tName)), tShared(static_cast<SharedPtr_140097000&&>(tOther.tShared))
     {
     }
     Item_140538770& operator=(Item_140538770&& tOther)
