@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-23 04:40:23Z",
+  "released": "2026-12-23 04:50:23Z",
+  "reason": "only r14 and r15 swapped (pWhere and the new array); 0x140647EB0's body has to stand in the unit",
+  "compiles": 2,
+  "distance": 1004,
+  "last_problem": "_Emplace_reallocate: ours is 507 bytes, the original is 503",
+  "best": true
+ }
+]
