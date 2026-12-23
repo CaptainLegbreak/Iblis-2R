@@ -1,0 +1,18 @@
+{
+ "va": "0x00000001400BFD00",
+ "target": "ITEM_HandleDropToGround",
+ "bytes": 484,
+ "instructions": 126,
+ "states": 26,
+ "differs": "instruction order",
+ "ltcg": [
+  {
+   "callee": "0x00000001407C0350",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 06:33:02Z"
+}
