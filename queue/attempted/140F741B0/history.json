@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "claimed": "2026-12-23 04:43:46Z",
+  "released": "2026-12-23 05:08:57Z",
+  "reason": "every member and call right; the ten inline list members keep the address of their entry array in a register in the original, so registers and stack differ; source handoff/lane11-files/classinfo/140F741B0-close.cpp",
+  "compiles": 1,
+  "distance": 1408,
+  "last_problem": "sub_0000000140F741B0: ours is 9178 bytes, the original is 9586",
+  "best": true
+ }
+]
