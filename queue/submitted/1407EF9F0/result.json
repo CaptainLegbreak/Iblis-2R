@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407EF9F0",
+ "target": "sub_00000001407EF9F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release_1407EF9F0, TextBlock_1407E5650::GetLength, TextBlock_1407E5650::GetData, EqualBytes_1407E5650, Assign_1407EF9F0, LocalRef_1407EF9F0::LocalRef_1407EF9F0, LocalRef_1407EF9F0::~LocalRef_1407EF9F0, Length_1407EF9F0, Data_1407EF9F0, Find_1407EF9F0"
+ ],
+ "functions_verified": [
+  "0x00000001407E5650",
+  "0x00000001407EF9F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x8 -> +0x10, rsi home +0x10 -> +0x18, r15 home +0x18 -> +0x20; 6 instruction(s), 4 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "e8e60acbef7c029583fc6f2e83876188d41c5f8aa03835c259ea2bd818c8ed7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:07:04",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:35:39Z",
+   "released": "2026-12-22 13:44:30Z",
+   "reason": "near miss 412/420: logic complete, prologue shrink-wrapping and register roles differ",
+   "compiles": 6,
+   "distance": 1008,
+   "last_problem": "sub_00000001407EF9F0: ours is 412 bytes, the original is 420",
+   "best": true
+  }
+ ]
+}
