@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:40:10Z",
+  "released": "2026-12-23 06:19:12Z",
+  "reason": "ours 473 bytes, original 470; the right instructions but for order and a few registers. Joins two min/max pairs with element numbers. What moved it: the result copied first (tResult = a, result through a pointer), the int branches as a helper that returns for any other kind so the select/equality tail is shared, tMin and tMax held in locals before both stores, the float branch writing min, less, same, then max, more, same, and the four vectors of the last block loaded into one-member structs {__m128 v;}. Left: (1) in the last block the original destroys the masks (andps xmm8,last; andnps xmm9,b) and copies a1/a3 for the greater-of select, ours copies tMore and tSame0 to a temporary; (2) in the kind 0x19/1 branches the copies before pcmpgtd are movdqa in the original, movaps here; (3) a0 is loaded before the type index is widened. Making every value a struct costs an extra xmm register (frame 0x78); the forms of the select helpers (operand order, by value or reference) change nothing.",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_0000000140F78CA0: ours is 473 bytes, the original is 470",
+  "best": true
+ }
+]
