@@ -1,7 +1,5 @@
 // iblis: std:c++17
 // 0x000000014068FA40  move the pending objects into the ordered list, keeping it sorted by order
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 #include <new>
 struct IMemory_140690080
 {
@@ -131,7 +129,7 @@ void Owner_14068FA40::sub_000000014068FA40()
                 pNone = 0;
             else
                 pNone = (void*)(nPending);
-            if (pNone) { _ReadWriteBarrier(); }
+            if (pNone) { for (int nOnce = 1; nOnce; --nOnce) {} }
         }
         while (pFirst != pLast)
         {
