@@ -1,0 +1,22 @@
+{
+ "va": "0x0000000140214DB0",
+ "target": "sub_0000000140214DB0",
+ "bytes": 826,
+ "instructions": 204,
+ "states": 46,
+ "differs": "register choice",
+ "ltcg": [
+  {
+   "callee": "0x00000001407C0350",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001407C0350",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "time": "2026-12-23 21:26:46Z"
+}
