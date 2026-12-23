@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:30:30Z",
+  "released": "2026-12-23 21:49:03Z",
+  "reason": "every instruction in place; registers only: the original zeroes edx at the start and tests the copied pUnit (rbx) for null, ours zeroes r10 and tests rdx; clamp forms, type forms and asmclimb tried, see NOTES.md",
+  "compiles": 14,
+  "distance": 1020,
+  "last_problem": "AITACTICS_MoveToTarget: ours is 630 bytes, the original is 609",
+  "best": true
+ }
+]
