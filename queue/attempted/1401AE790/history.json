@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:40:14Z",
+  "released": "2026-12-23 22:44:53Z",
+  "reason": "string return: original keeps the default-ctor RMW of the capacity bitfield before storing 0x9A (ours folds it) and hoists it above the 2nd comparison; also ours gets a GS cookie; see NOTES",
+  "compiles": 4,
+  "distance": 1100,
+  "last_problem": "sub_00000001401AE790: ours is 328 bytes, the original is 428",
+  "best": true
+ }
+]
