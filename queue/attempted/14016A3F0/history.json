@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:34:11Z",
+  "released": "2026-12-23 22:40:21Z",
+  "reason": "2 bytes short: best source matches all but the body location byte passed to 0x140149270. The original zero-extends it right after the join (mov al,0xff / movzx ecx,al, later mov r9d,ecx); ours keeps the byte in cl and extends at the call (movzx r9d,cl). Tried: int or unsigned char parameter, int-returning inline, locals, an inline wrapper. The sibling 0x140223730 has the same tail.",
+  "compiles": 25,
+  "distance": 1001,
+  "last_problem": "sub_000000014016A3F0: ours is 471 bytes, the original is 466",
+  "best": true
+ }
+]

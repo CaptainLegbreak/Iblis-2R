@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:40:21Z",
+  "reason": "the result of 0x14027F560 stays in r8 across the call to 0x1400A03E0 (LTCG knows that callee leaves r8 alone) and becomes the third argument of 0x140286420. 0x1400A03E0 is a 26-byte Arxan stub that cannot be matched, so its body can't stand in the unit. Same send-item tail as 0x14016A3F0 (command 0x"
+ }
+]
