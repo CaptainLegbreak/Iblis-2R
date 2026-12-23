@@ -36,7 +36,7 @@ struct D2ItemModeArgStrc
 int IsA(void* pItem, int nItemType);   // 0x0000000140273980
 Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, uint32_t nIndex);   // 0x000000014025BCE0
 int sub_000000014026FA00(D2UnitStrc* pItem);   // 0x000000014026FA00
-int sub_0000000140254600(D2UnitStrc* pUnit, int nStat, unsigned short nLayer);   // 0x0000000140254600
+int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* pUnit, int nStat, unsigned short nLayer);   // 0x0000000140254600
 
 inline int ITEMS_CheckWeaponIfTwoHanded(D2UnitStrc* pItem)
 {
@@ -70,7 +70,7 @@ void sub_000000014027C9A0(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2ItemModeArgStr
         pArg->bIsTwoHanded = 1;
     if (IsA(pItem, 0x2D))
         pArg->bIsWeapon = 1;
-    if (sub_000000014026FA00(pItem) || sub_0000000140254600(pItem, 0x7D, 0))
+    if (sub_000000014026FA00(pItem) || STATLIST_UnitGetItemStatOrSkillStatValue(pItem, 0x7D, 0))
         pArg->bIsThrowable = 1;
     if (IsA(pItem, 10))
         pArg->bIsRing = 1;
