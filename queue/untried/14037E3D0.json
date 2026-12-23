@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "time": "2026-12-23 21:59:35Z",
+  "reason": "Arxan code woven in at +0x37..+0xFC (callback pointer range check against g_141D68230, ror/xor/rol byte scrambling through image-base tables at +0x1717CC8/+0x1717CE8, null-read trap at +0xF9); the rest is PARTY_IteratePartyMembersInSameLevel. Should be state protected"
+ }
+]
