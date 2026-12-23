@@ -1,0 +1,9287 @@
+{
+ "chat": "2r-twin2",
+ "generated": "2026-12-23T04:10:22Z",
+ "method": "unmatched-vs-unmatched twin pass 3: normalized opcode token shape (size window gap 16+, token edit distance <= 5, ratio >= 0.80, token length diff <= 12) OR same direct callee set + constant pool (ratio >= 0.40), grouped by connected component, tagged target/middleware",
+ "origin_main": "63ec587f0aba71fdfea06ab2df91cb0ea435a013",
+ "candidate_count": 11272,
+ "tokenized_count": 11268,
+ "pair_count": 706,
+ "group_count": 187,
+ "target_group_count": 27,
+ "middleware_group_count": 160,
+ "groups": [
+  {
+   "name": "g001_sub",
+   "min_size": 19,
+   "max_size": 32,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014156E750",
+     "size": 19,
+     "tokens": 5,
+     "name": "__report_rangecheckfailure",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415A5510",
+     "size": 32,
+     "tokens": 7,
+     "name": "_log10_special",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014156E750",
+    "b": "0x00000001415A5510",
+    "size_a": 19,
+    "size_b": 32,
+    "token_diff": 2,
+    "ratio": 0.8333,
+    "size_gap": 13,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g002_push_sub_mov",
+   "min_size": 24,
+   "max_size": 83,
+   "count": 6,
+   "pair_count": 8,
+   "pair_kinds": {
+    "shape": 2,
+    "callee": 6
+   },
+   "members": [
+    {
+     "va": "0x0000000141570D4C",
+     "size": 24,
+     "tokens": 8,
+     "name": "_SetImageBase",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141570D64",
+     "size": 24,
+     "tokens": 8,
+     "name": "_SetThrowImageBase",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415A4DB4",
+     "size": 32,
+     "tokens": 11,
+     "name": "fegetenv",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141570FEC",
+     "size": 47,
+     "tokens": 17,
+     "name": "_IsExceptionObjectToBeDestroyed",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141570C94",
+     "size": 58,
+     "tokens": 18,
+     "name": "_CreateFrameInfo",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415702D4",
+     "size": 83,
+     "tokens": 27,
+     "name": "__FrameHandler3::CatchTryBlock",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141570D4C",
+    "b": "0x00000001415A4DB4",
+    "size_a": 24,
+    "size_b": 32,
+    "token_diff": 3,
+    "ratio": 0.8421,
+    "size_gap": 8,
+    "kind": "shape"
+   },
+   "middleware_members": 6,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=6"
+  },
+  {
+   "name": "g003_test",
+   "min_size": 29,
+   "max_size": 38,
+   "count": 6,
+   "pair_count": 8,
+   "pair_kinds": {
+    "shape": 8
+   },
+   "members": [
+    {
+     "va": "0x0000000140DB6C20",
+     "size": 29,
+     "tokens": 8,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DC9A80",
+     "size": 29,
+     "tokens": 8,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DDF2E0",
+     "size": 29,
+     "tokens": 8,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DDFE00",
+     "size": 29,
+     "tokens": 8,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DDC0C0",
+     "size": 38,
+     "tokens": 12,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DDDD00",
+     "size": 38,
+     "tokens": 12,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DB6C20",
+    "b": "0x0000000140DDC0C0",
+    "size_a": 29,
+    "size_b": 38,
+    "token_diff": 4,
+    "ratio": 0.8,
+    "size_gap": 9,
+    "kind": "shape"
+   },
+   "middleware_members": 6,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=6"
+  },
+  {
+   "name": "g004_sub_mov_mov",
+   "min_size": 33,
+   "max_size": 40,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000140DA36C0",
+     "size": 33,
+     "tokens": 9,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DAAA90",
+     "size": 33,
+     "tokens": 9,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DA87F0",
+     "size": 40,
+     "tokens": 11,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DA36C0",
+    "b": "0x0000000140DA87F0",
+    "size_a": 33,
+    "size_b": 40,
+    "token_diff": 3,
+    "ratio": 0.8,
+    "size_gap": 7,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=3"
+  },
+  {
+   "name": "g005_mov_test_je",
+   "min_size": 34,
+   "max_size": 58,
+   "count": 5,
+   "pair_count": 6,
+   "pair_kinds": {
+    "shape": 6
+   },
+   "members": [
+    {
+     "va": "0x0000000140D94D20",
+     "size": 34,
+     "tokens": 10,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140D94D50",
+     "size": 34,
+     "tokens": 10,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140D94D80",
+     "size": 34,
+     "tokens": 10,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140D94DF0",
+     "size": 49,
+     "tokens": 15,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140D94DB0",
+     "size": 58,
+     "tokens": 14,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140D94D20",
+    "b": "0x0000000140D94DB0",
+    "size_a": 34,
+    "size_b": 58,
+    "token_diff": 4,
+    "ratio": 0.8333,
+    "size_gap": 24,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=5"
+  },
+  {
+   "name": "g006_push_sub_mov_add",
+   "min_size": 35,
+   "max_size": 50,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141158F90",
+     "size": 35,
+     "tokens": 9,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x0000000141498C30",
+     "size": 50,
+     "tokens": 13,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141158F90",
+    "b": "0x0000000141498C30",
+    "size_a": 35,
+    "size_b": 50,
+    "token_diff": 4,
+    "ratio": 0.8182,
+    "size_gap": 15,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan",
+    "bgs-sdk"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=1, bgs-sdk=1"
+  },
+  {
+   "name": "g007_sub_test_jne_call",
+   "min_size": 38,
+   "max_size": 43,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x00000001415976F0",
+     "size": 38,
+     "tokens": 11,
+     "name": "_fileno",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141588A40",
+     "size": 43,
+     "tokens": 13,
+     "name": "feof",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141588A6C",
+     "size": 43,
+     "tokens": 13,
+     "name": "ferror",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141588A40",
+    "b": "0x00000001415976F0",
+    "size_a": 43,
+    "size_b": 38,
+    "token_diff": 3,
+    "ratio": 0.8333,
+    "size_gap": -5,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=3"
+  },
+  {
+   "name": "g008_sub",
+   "min_size": 40,
+   "max_size": 57,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141571CA0",
+     "size": 40,
+     "tokens": 14,
+     "name": "__vcrt_initialize",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014159631C",
+     "size": 57,
+     "tokens": 17,
+     "name": "__acrt_initialize_ptd",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141571CA0",
+    "b": "0x000000014159631C",
+    "size_a": 40,
+    "size_b": 57,
+    "token_diff": 4,
+    "ratio": 0.8387,
+    "size_gap": 17,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g009_push_sub_lea",
+   "min_size": 41,
+   "max_size": 59,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141571F48",
+     "size": 41,
+     "tokens": 12,
+     "name": "__FrameHandler3::GetUnwindTryBlock",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141571F80",
+     "size": 59,
+     "tokens": 17,
+     "name": "__FrameHandler3::SetUnwindTryBlock",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141571F48",
+    "b": "0x0000000141571F80",
+    "size_a": 41,
+    "size_b": 59,
+    "token_diff": 8,
+    "ratio": 0.6897,
+    "size_gap": 18,
+    "kind": "callee"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g010_sub_test",
+   "min_size": 62,
+   "max_size": 66,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140DCE040",
+     "size": 62,
+     "tokens": 16,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DCB9D0",
+     "size": 66,
+     "tokens": 18,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DCB9D0",
+    "b": "0x0000000140DCE040",
+    "size_a": 66,
+    "size_b": 62,
+    "token_diff": 2,
+    "ratio": 0.9412,
+    "size_gap": -4,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=2"
+  },
+  {
+   "name": "g011_push_sub_mov_lea",
+   "min_size": 64,
+   "max_size": 86,
+   "count": 10,
+   "pair_count": 33,
+   "pair_kinds": {
+    "shape": 33
+   },
+   "members": [
+    {
+     "va": "0x0000000141598590",
+     "size": 64,
+     "tokens": 17,
+     "name": "__acrt_RoInitialize",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415750AC",
+     "size": 69,
+     "tokens": 17,
+     "name": "__vcrt_FlsAlloc",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415750F4",
+     "size": 70,
+     "tokens": 17,
+     "name": "__vcrt_FlsFree",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014157513C",
+     "size": 70,
+     "tokens": 17,
+     "name": "__vcrt_FlsGetValue",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141598008",
+     "size": 70,
+     "tokens": 17,
+     "name": "__acrt_FlsFree",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141598050",
+     "size": 70,
+     "tokens": 17,
+     "name": "__acrt_FlsGetValue",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141597FC0",
+     "size": 72,
+     "tokens": 17,
+     "name": "__acrt_FlsAlloc",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141597D70",
+     "size": 78,
+     "tokens": 19,
+     "name": "__acrt_AppPolicyGetProcessTerminationMethodInternal",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141597DC0",
+     "size": 78,
+     "tokens": 19,
+     "name": "__acrt_AppPolicyGetThreadInitializationTypeInternal",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014159839C",
+     "size": 86,
+     "tokens": 21,
+     "name": "__acrt_IsValidLocaleName",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001415750AC",
+    "b": "0x0000000141597FC0",
+    "size_a": 69,
+    "size_b": 72,
+    "token_diff": 1,
+    "ratio": 0.9412,
+    "size_gap": 3,
+    "kind": "shape"
+   },
+   "middleware_members": 10,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=10"
+  },
+  {
+   "name": "g012_mov_sub_and_lea",
+   "min_size": 68,
+   "max_size": 71,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001415672B8",
+     "size": 68,
+     "tokens": 18,
+     "name": "std::G::?$ctype::do_widen",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415673EC",
+     "size": 71,
+     "tokens": 18,
+     "name": "std::_W::?$ctype::do_widen",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001415672B8",
+    "b": "0x00000001415673EC",
+    "size_a": 68,
+    "size_b": 71,
+    "token_diff": 4,
+    "ratio": 0.8333,
+    "size_gap": 3,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g013_push_sub",
+   "min_size": 68,
+   "max_size": 160,
+   "count": 3,
+   "pair_count": 3,
+   "pair_kinds": {
+    "callee": 3
+   },
+   "members": [
+    {
+     "va": "0x000000014149A0A0",
+     "size": 68,
+     "tokens": 19,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000140DCE330",
+     "size": 112,
+     "tokens": 25,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DC2C70",
+     "size": 160,
+     "tokens": 33,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DC2C70",
+    "b": "0x0000000140DCE330",
+    "size_a": 160,
+    "size_b": 112,
+    "token_diff": 8,
+    "ratio": 0.8621,
+    "size_gap": -48,
+    "kind": "callee"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "Botan",
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=1, FMOD=2"
+  },
+  {
+   "name": "g014_push_sub_mov",
+   "min_size": 74,
+   "max_size": 144,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140E2A900",
+     "size": 74,
+     "tokens": 28,
+     "name": null,
+     "module": "Granny"
+    },
+    {
+     "va": "0x000000014114A180",
+     "size": 144,
+     "tokens": 45,
+     "name": null,
+     "module": "bgs-sdk"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140E2A900",
+    "b": "0x000000014114A180",
+    "size_a": 74,
+    "size_b": 144,
+    "token_diff": 32,
+    "ratio": 0.4658,
+    "size_gap": 70,
+    "kind": "callee"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Granny",
+    "bgs-sdk"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Granny=1, bgs-sdk=1"
+  },
+  {
+   "name": "g015_sub_test_lea_mov",
+   "min_size": 77,
+   "max_size": 81,
+   "count": 4,
+   "pair_count": 3,
+   "pair_kinds": {
+    "shape": 3
+   },
+   "members": [
+    {
+     "va": "0x0000000140DCEF00",
+     "size": 77,
+     "tokens": 20,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DB58C0",
+     "size": 81,
+     "tokens": 21,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DBF360",
+     "size": 81,
+     "tokens": 20,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DC22D0",
+     "size": 81,
+     "tokens": 21,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DB58C0",
+    "b": "0x0000000140DCEF00",
+    "size_a": 81,
+    "size_b": 77,
+    "token_diff": 1,
+    "ratio": 0.9756,
+    "size_gap": -4,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=4"
+  },
+  {
+   "name": "g016_mov_push_sub_mov",
+   "min_size": 80,
+   "max_size": 81,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000141598540",
+     "size": 80,
+     "tokens": 21,
+     "name": "__acrt_LocaleNameToLCID",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141575184",
+     "size": 81,
+     "tokens": 21,
+     "name": "__vcrt_FlsSetValue",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141598098",
+     "size": 81,
+     "tokens": 21,
+     "name": "__acrt_FlsSetValue",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141575184",
+    "b": "0x0000000141598540",
+    "size_a": 81,
+    "size_b": 80,
+    "token_diff": 3,
+    "ratio": 0.9048,
+    "size_gap": -1,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=3"
+  },
+  {
+   "name": "g017_push_sub",
+   "min_size": 82,
+   "max_size": 88,
+   "count": 5,
+   "pair_count": 4,
+   "pair_kinds": {
+    "shape": 4
+   },
+   "members": [
+    {
+     "va": "0x0000000140D82780",
+     "size": 82,
+     "tokens": 21,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000141158680",
+     "size": 82,
+     "tokens": 21,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x0000000141162830",
+     "size": 82,
+     "tokens": 21,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x000000014147E580",
+     "size": 82,
+     "tokens": 21,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x00000001411619A0",
+     "size": 88,
+     "tokens": 22,
+     "name": null,
+     "module": "bgs-sdk"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140D82780",
+    "b": "0x00000001411619A0",
+    "size_a": 82,
+    "size_b": 88,
+    "token_diff": 5,
+    "ratio": 0.8372,
+    "size_gap": 6,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "Botan",
+    "FMOD",
+    "bgs-sdk"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=1, FMOD=1, bgs-sdk=3"
+  },
+  {
+   "name": "g018_mov_mov_push_push",
+   "min_size": 85,
+   "max_size": 96,
+   "count": 4,
+   "pair_count": 3,
+   "pair_kinds": {
+    "shape": 3
+   },
+   "members": [
+    {
+     "va": "0x000000014153D540",
+     "size": 85,
+     "tokens": 28,
+     "name": null,
+     "module": "NVIDIA NGX"
+    },
+    {
+     "va": "0x000000014153D5A0",
+     "size": 85,
+     "tokens": 28,
+     "name": null,
+     "module": "NVIDIA NGX"
+    },
+    {
+     "va": "0x0000000140DD92B0",
+     "size": 91,
+     "tokens": 29,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DA3B60",
+     "size": 96,
+     "tokens": 30,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DD92B0",
+    "b": "0x000000014153D540",
+    "size_a": 91,
+    "size_b": 85,
+    "token_diff": 3,
+    "ratio": 0.9474,
+    "size_gap": -6,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "FMOD",
+    "NVIDIA NGX"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=2, NVIDIA NGX=2"
+  },
+  {
+   "name": "g019_mov_push_sub_mov",
+   "min_size": 86,
+   "max_size": 99,
+   "count": 4,
+   "pair_count": 5,
+   "pair_kinds": {
+    "shape": 5
+   },
+   "members": [
+    {
+     "va": "0x0000000141159560",
+     "size": 86,
+     "tokens": 23,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x00000001411595C0",
+     "size": 86,
+     "tokens": 23,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x000000014115E700",
+     "size": 87,
+     "tokens": 23,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x0000000141139110",
+     "size": 99,
+     "tokens": 27,
+     "name": null,
+     "module": "bgs-sdk"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141159560",
+    "b": "0x000000014115E700",
+    "size_a": 86,
+    "size_b": 87,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": 1,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "bgs-sdk"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: bgs-sdk=4"
+  },
+  {
+   "name": "g020_push_sub_mov_mov",
+   "min_size": 87,
+   "max_size": 90,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141442710",
+     "size": 87,
+     "tokens": 25,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141442770",
+     "size": 90,
+     "tokens": 26,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141442710",
+    "b": "0x0000000141442770",
+    "size_a": 87,
+    "size_b": 90,
+    "token_diff": 5,
+    "ratio": 0.902,
+    "size_gap": 3,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g021_sub_mov_xor_mov",
+   "min_size": 87,
+   "max_size": 110,
+   "count": 4,
+   "pair_count": 3,
+   "pair_kinds": {
+    "shape": 3
+   },
+   "members": [
+    {
+     "va": "0x000000014144A7E0",
+     "size": 87,
+     "tokens": 18,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014144A840",
+     "size": 87,
+     "tokens": 18,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014144A8A0",
+     "size": 87,
+     "tokens": 18,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014149ADC0",
+     "size": 110,
+     "tokens": 22,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014144A7E0",
+    "b": "0x000000014149ADC0",
+    "size_a": 87,
+    "size_b": 110,
+    "token_diff": 4,
+    "ratio": 0.9,
+    "size_gap": 23,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=4"
+  },
+  {
+   "name": "g022_push_sub_mov_mov",
+   "min_size": 91,
+   "max_size": 95,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x00000001414423B0",
+     "size": 91,
+     "tokens": 26,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141442650",
+     "size": 95,
+     "tokens": 27,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x00000001414426B0",
+     "size": 95,
+     "tokens": 27,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001414423B0",
+    "b": "0x0000000141442650",
+    "size_a": 91,
+    "size_b": 95,
+    "token_diff": 2,
+    "ratio": 0.9434,
+    "size_gap": 4,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=3"
+  },
+  {
+   "name": "g023_sub_mov_xor_mov",
+   "min_size": 93,
+   "max_size": 113,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140E28780",
+     "size": 93,
+     "tokens": 20,
+     "name": null,
+     "module": "Granny"
+    },
+    {
+     "va": "0x0000000140E287E0",
+     "size": 113,
+     "tokens": 23,
+     "name": null,
+     "module": "Granny"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140E28780",
+    "b": "0x0000000140E287E0",
+    "size_a": 93,
+    "size_b": 113,
+    "token_diff": 5,
+    "ratio": 0.8372,
+    "size_gap": 20,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Granny"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Granny=2"
+  },
+  {
+   "name": "g024_push_sub_mov",
+   "min_size": 94,
+   "max_size": 96,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014112E0C0",
+     "size": 94,
+     "tokens": 23,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x00000001411586E0",
+     "size": 96,
+     "tokens": 24,
+     "name": null,
+     "module": "bgs-sdk"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014112E0C0",
+    "b": "0x00000001411586E0",
+    "size_a": 94,
+    "size_b": 96,
+    "token_diff": 5,
+    "ratio": 0.8511,
+    "size_gap": 2,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "bgs-sdk"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: bgs-sdk=2"
+  },
+  {
+   "name": "g025_push_sub_xor_test",
+   "min_size": 95,
+   "max_size": 101,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141595CD0",
+     "size": 95,
+     "tokens": 33,
+     "name": "strcpy_s",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014158B7C0",
+     "size": 101,
+     "tokens": 33,
+     "name": "wcscpy_s",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014158B7C0",
+    "b": "0x0000000141595CD0",
+    "size_a": 101,
+    "size_b": 95,
+    "token_diff": 2,
+    "ratio": 0.9394,
+    "size_gap": -6,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g026_mov_push_sub_mov",
+   "min_size": 98,
+   "max_size": 103,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014154BBC0",
+     "size": 98,
+     "tokens": 33,
+     "name": "std::D::DU?$char_traits::?$istreambuf_iterator::_Inc",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014155C0B0",
+     "size": 103,
+     "tokens": 34,
+     "name": "std::G::GU?$char_traits::?$istreambuf_iterator::_Inc",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014154BBC0",
+    "b": "0x000000014155C0B0",
+    "size_a": 98,
+    "size_b": 103,
+    "token_diff": 2,
+    "ratio": 0.9552,
+    "size_gap": 5,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g027_mov_push_sub_mov",
+   "min_size": 99,
+   "max_size": 102,
+   "count": 7,
+   "pair_count": 16,
+   "pair_kinds": {
+    "shape": 16
+   },
+   "members": [
+    {
+     "va": "0x000000014112E510",
+     "size": 99,
+     "tokens": 24,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x0000000141132F30",
+     "size": 99,
+     "tokens": 24,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x000000014112E580",
+     "size": 101,
+     "tokens": 25,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x000000014114CED0",
+     "size": 101,
+     "tokens": 25,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x0000000141167B10",
+     "size": 101,
+     "tokens": 25,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x000000014112E680",
+     "size": 102,
+     "tokens": 25,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x0000000141132EC0",
+     "size": 102,
+     "tokens": 25,
+     "name": null,
+     "module": "bgs-sdk"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014112E510",
+    "b": "0x000000014112E580",
+    "size_a": 99,
+    "size_b": 101,
+    "token_diff": 1,
+    "ratio": 0.9796,
+    "size_gap": 2,
+    "kind": "shape"
+   },
+   "middleware_members": 7,
+   "library_modules": [
+    "bgs-sdk"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: bgs-sdk=7"
+  },
+  {
+   "name": "g028_push_sub_mov_mov",
+   "min_size": 99,
+   "max_size": 107,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141467F00",
+     "size": 99,
+     "tokens": 32,
+     "name": "sub_0000000141467F00",
+     "module": "Botan"
+    },
+    {
+     "va": "0x00000001414975F0",
+     "size": 107,
+     "tokens": 34,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141467F00",
+    "b": "0x00000001414975F0",
+    "size_a": 99,
+    "size_b": 107,
+    "token_diff": 2,
+    "ratio": 0.9697,
+    "size_gap": 8,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g029_push_sub_mov",
+   "min_size": 99,
+   "max_size": 110,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014157A6F8",
+     "size": 99,
+     "tokens": 29,
+     "name": "common_vsprintf_s",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014157A764",
+     "size": 110,
+     "tokens": 32,
+     "name": "common_vsprintf_s",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014157A6F8",
+    "b": "0x000000014157A764",
+    "size_a": 99,
+    "size_b": 110,
+    "token_diff": 4,
+    "ratio": 0.918,
+    "size_gap": 11,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g030_mov_push_sub_mov",
+   "min_size": 103,
+   "max_size": 104,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000141451F10",
+     "size": 103,
+     "tokens": 28,
+     "name": "sub_0000000141451F10",
+     "module": "Botan"
+    },
+    {
+     "va": "0x00000001414529E0",
+     "size": 104,
+     "tokens": 28,
+     "name": "sub_00000001414529E0",
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014147E5E0",
+     "size": 104,
+     "tokens": 28,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141451F10",
+    "b": "0x00000001414529E0",
+    "size_a": 103,
+    "size_b": 104,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": 1,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=3"
+  },
+  {
+   "name": "g031_mov_push_sub_xor",
+   "min_size": 103,
+   "max_size": 108,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001415926B0",
+     "size": 103,
+     "tokens": 31,
+     "name": "common_initialize_environment_nolock",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141592644",
+     "size": 108,
+     "tokens": 32,
+     "name": "common_initialize_environment_nolock",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141592644",
+    "b": "0x00000001415926B0",
+    "size_a": 108,
+    "size_b": 103,
+    "token_diff": 1,
+    "ratio": 0.9841,
+    "size_gap": -5,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g032_push_sub_lea_mov",
+   "min_size": 103,
+   "max_size": 125,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape+callee": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A71910",
+     "size": 103,
+     "tokens": 28,
+     "name": "sub_0000000140A71910",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A71980",
+     "size": 125,
+     "tokens": 32,
+     "name": "sub_0000000140A71980",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A71910",
+    "b": "0x0000000140A71980",
+    "size_a": 103,
+    "size_b": 125,
+    "token_diff": 4,
+    "ratio": 0.9333,
+    "size_gap": 22,
+    "kind": "shape+callee"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g033_cmp_je_mov_push",
+   "min_size": 104,
+   "max_size": 108,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001414428C0",
+     "size": 104,
+     "tokens": 32,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x00000001414427D0",
+     "size": 108,
+     "tokens": 33,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001414427D0",
+    "b": "0x00000001414428C0",
+    "size_a": 108,
+    "size_b": 104,
+    "token_diff": 1,
+    "ratio": 0.9846,
+    "size_gap": -4,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g034_sub_mov_test_jne",
+   "min_size": 104,
+   "max_size": 111,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000141465C40",
+     "size": 104,
+     "tokens": 26,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000140A96330",
+     "size": 111,
+     "tokens": 28,
+     "name": "sub_0000000140A96330",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA7AA0",
+     "size": 111,
+     "tokens": 28,
+     "name": "sub_0000000140AA7AA0",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A96330",
+    "b": "0x0000000141465C40",
+    "size_a": 111,
+    "size_b": 104,
+    "token_diff": 2,
+    "ratio": 0.963,
+    "size_gap": -7,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "Botan",
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=1, protobuf=2"
+  },
+  {
+   "name": "g035_sub_mov",
+   "min_size": 104,
+   "max_size": 123,
+   "count": 5,
+   "pair_count": 6,
+   "pair_kinds": {
+    "shape": 6
+   },
+   "members": [
+    {
+     "va": "0x0000000140DBAE30",
+     "size": 104,
+     "tokens": 29,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DD0B60",
+     "size": 104,
+     "tokens": 29,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DB5850",
+     "size": 111,
+     "tokens": 31,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DB8D90",
+     "size": 123,
+     "tokens": 34,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DC2860",
+     "size": 123,
+     "tokens": 34,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DB8D90",
+    "b": "0x0000000140DBAE30",
+    "size_a": 123,
+    "size_b": 104,
+    "token_diff": 5,
+    "ratio": 0.9206,
+    "size_gap": -19,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=5"
+  },
+  {
+   "name": "g036_movzx_mov_movzx_mov",
+   "min_size": 105,
+   "max_size": 117,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000140E6F580",
+     "size": 105,
+     "tokens": 29,
+     "name": "sub_0000000140E6F580",
+     "module": "libvpx"
+    },
+    {
+     "va": "0x0000000140E6F130",
+     "size": 117,
+     "tokens": 33,
+     "name": "sub_0000000140E6F130",
+     "module": "libvpx"
+    },
+    {
+     "va": "0x0000000140E6F380",
+     "size": 117,
+     "tokens": 33,
+     "name": "sub_0000000140E6F380",
+     "module": "libvpx"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140E6F130",
+    "b": "0x0000000140E6F580",
+    "size_a": 117,
+    "size_b": 105,
+    "token_diff": 4,
+    "ratio": 0.9355,
+    "size_gap": -12,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "libvpx"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: libvpx=3"
+  },
+  {
+   "name": "g037_mov_push_sub_xor",
+   "min_size": 105,
+   "max_size": 123,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140AA1BC0",
+     "size": 105,
+     "tokens": 29,
+     "name": "sub_0000000140AA1BC0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A9F760",
+     "size": 123,
+     "tokens": 32,
+     "name": "sub_0000000140A9F760",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A9F760",
+    "b": "0x0000000140AA1BC0",
+    "size_a": 123,
+    "size_b": 105,
+    "token_diff": 5,
+    "ratio": 0.918,
+    "size_gap": -18,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g038_movsxd_mov_mov",
+   "min_size": 106,
+   "max_size": 109,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140B0EC70",
+     "size": 106,
+     "tokens": 30,
+     "name": "sub_0000000140B0EC70",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B0E970",
+     "size": 109,
+     "tokens": 31,
+     "name": "sub_0000000140B0E970",
+     "module": "ICU"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140B0E970",
+    "b": "0x0000000140B0EC70",
+    "size_a": 109,
+    "size_b": 106,
+    "token_diff": 1,
+    "ratio": 0.9836,
+    "size_gap": -3,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "ICU"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: ICU=2"
+  },
+  {
+   "name": "g039_push_sub_and_mov",
+   "min_size": 106,
+   "max_size": 109,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014157A7D4",
+     "size": 106,
+     "tokens": 27,
+     "name": "common_time",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014157A840",
+     "size": 109,
+     "tokens": 27,
+     "name": "common_time",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014157A7D4",
+    "b": "0x000000014157A840",
+    "size_a": 106,
+    "size_b": 109,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": 3,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g040_mov_push_sub",
+   "min_size": 107,
+   "max_size": 130,
+   "count": 7,
+   "pair_count": 6,
+   "pair_kinds": {
+    "shape": 6
+   },
+   "members": [
+    {
+     "va": "0x0000000141163DC0",
+     "size": 107,
+     "tokens": 27,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x0000000141164410",
+     "size": 119,
+     "tokens": 30,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x0000000140AA1060",
+     "size": 130,
+     "tokens": 32,
+     "name": "sub_0000000140AA1060",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA2CF0",
+     "size": 130,
+     "tokens": 32,
+     "name": "sub_0000000140AA2CF0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA3710",
+     "size": 130,
+     "tokens": 32,
+     "name": "sub_0000000140AA3710",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA4070",
+     "size": 130,
+     "tokens": 32,
+     "name": "sub_0000000140AA4070",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA4950",
+     "size": 130,
+     "tokens": 32,
+     "name": "sub_0000000140AA4950",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140AA1060",
+    "b": "0x0000000141163DC0",
+    "size_a": 130,
+    "size_b": 107,
+    "token_diff": 5,
+    "ratio": 0.9153,
+    "size_gap": -23,
+    "kind": "shape"
+   },
+   "middleware_members": 7,
+   "library_modules": [
+    "bgs-sdk",
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: bgs-sdk=2, protobuf=5"
+  },
+  {
+   "name": "g041_mov_push_sub_mov",
+   "min_size": 111,
+   "max_size": 115,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014146AE80",
+     "size": 111,
+     "tokens": 33,
+     "name": "sub_000000014146AE80",
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014144A690",
+     "size": 115,
+     "tokens": 34,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014144A690",
+    "b": "0x000000014146AE80",
+    "size_a": 115,
+    "size_b": 111,
+    "token_diff": 1,
+    "ratio": 0.9851,
+    "size_gap": -4,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g042_mov_push_sub_mov",
+   "min_size": 111,
+   "max_size": 119,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A6CAA0",
+     "size": 111,
+     "tokens": 39,
+     "name": "sub_0000000140A6CAA0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A7C3F0",
+     "size": 119,
+     "tokens": 41,
+     "name": "sub_0000000140A7C3F0",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A6CAA0",
+    "b": "0x0000000140A7C3F0",
+    "size_a": 111,
+    "size_b": 119,
+    "token_diff": 4,
+    "ratio": 0.95,
+    "size_gap": 8,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g043_mov_push_sub_xorps",
+   "min_size": 112,
+   "max_size": 114,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140AA9E60",
+     "size": 112,
+     "tokens": 28,
+     "name": "sub_0000000140AA9E60",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA9B70",
+     "size": 114,
+     "tokens": 28,
+     "name": "sub_0000000140AA9B70",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140AA9B70",
+    "b": "0x0000000140AA9E60",
+    "size_a": 114,
+    "size_b": 112,
+    "token_diff": 1,
+    "ratio": 0.9643,
+    "size_gap": -2,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g044_push_sub_mov_mov",
+   "min_size": 112,
+   "max_size": 123,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014148FD80",
+     "size": 112,
+     "tokens": 30,
+     "name": "sub_000000014148FD80",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141490CC0",
+     "size": 123,
+     "tokens": 32,
+     "name": "sub_0000000141490CC0",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014148FD80",
+    "b": "0x0000000141490CC0",
+    "size_a": 112,
+    "size_b": 123,
+    "token_diff": 2,
+    "ratio": 0.9677,
+    "size_gap": 11,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g045_mov_push_sub_mov",
+   "min_size": 113,
+   "max_size": 133,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140AF34A0",
+     "size": 113,
+     "tokens": 32,
+     "name": "sub_0000000140AF34A0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140ADC320",
+     "size": 133,
+     "tokens": 36,
+     "name": "sub_0000000140ADC320",
+     "module": "ICU"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140ADC320",
+    "b": "0x0000000140AF34A0",
+    "size_a": 133,
+    "size_b": 113,
+    "token_diff": 4,
+    "ratio": 0.9412,
+    "size_gap": -20,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "ICU"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: ICU=2"
+  },
+  {
+   "name": "g046_push_sub_mov_xor",
+   "min_size": 114,
+   "max_size": 127,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140AD0A80",
+     "size": 114,
+     "tokens": 28,
+     "name": "sub_0000000140AD0A80",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140ACF720",
+     "size": 127,
+     "tokens": 31,
+     "name": "sub_0000000140ACF720",
+     "module": "ICU"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140ACF720",
+    "b": "0x0000000140AD0A80",
+    "size_a": 127,
+    "size_b": 114,
+    "token_diff": 4,
+    "ratio": 0.9153,
+    "size_gap": -13,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "ICU"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: ICU=2"
+  },
+  {
+   "name": "g047_mov",
+   "min_size": 114,
+   "max_size": 131,
+   "count": 4,
+   "pair_count": 3,
+   "pair_kinds": {
+    "shape": 2,
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141442AB0",
+     "size": 114,
+     "tokens": 32,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014144CC40",
+     "size": 118,
+     "tokens": 33,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141490E80",
+     "size": 118,
+     "tokens": 33,
+     "name": "sub_0000000141490E80",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141445990",
+     "size": 131,
+     "tokens": 39,
+     "name": "sub_0000000141445990",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141442AB0",
+    "b": "0x000000014144CC40",
+    "size_a": 114,
+    "size_b": 118,
+    "token_diff": 3,
+    "ratio": 0.9231,
+    "size_gap": 4,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=4"
+  },
+  {
+   "name": "g048_mov_sub_mov_mov",
+   "min_size": 115,
+   "max_size": 120,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014156DC68",
+     "size": 115,
+     "tokens": 30,
+     "name": "_Towlower",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014156DCDC",
+     "size": 120,
+     "tokens": 31,
+     "name": "_Towupper",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014156DC68",
+    "b": "0x000000014156DCDC",
+    "size_a": 115,
+    "size_b": 120,
+    "token_diff": 4,
+    "ratio": 0.918,
+    "size_gap": 5,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g049_mov_mov",
+   "min_size": 115,
+   "max_size": 133,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140E9A580",
+     "size": 115,
+     "tokens": 33,
+     "name": "sub_0000000140E9A580",
+     "module": "libvpx"
+    },
+    {
+     "va": "0x0000000141550ECC",
+     "size": 133,
+     "tokens": 36,
+     "name": "std::_W::_WU?$char_traits::?$basic_string::?1??insert::<lambda_1>::operator()",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140E9A580",
+    "b": "0x0000000141550ECC",
+    "size_a": 115,
+    "size_b": 133,
+    "token_diff": 31,
+    "ratio": 0.4348,
+    "size_gap": 18,
+    "kind": "callee"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime",
+    "libvpx"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=1, libvpx=1"
+  },
+  {
+   "name": "g050_sub_cmp_mov_jg",
+   "min_size": 116,
+   "max_size": 122,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140ACE890",
+     "size": 116,
+     "tokens": 37,
+     "name": "sub_0000000140ACE890",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140ACE910",
+     "size": 122,
+     "tokens": 40,
+     "name": "sub_0000000140ACE910",
+     "module": "ICU"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140ACE890",
+    "b": "0x0000000140ACE910",
+    "size_a": 116,
+    "size_b": 122,
+    "token_diff": 3,
+    "ratio": 0.961,
+    "size_gap": 6,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "ICU"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: ICU=2"
+  },
+  {
+   "name": "g051_test_jle_mov_mov",
+   "min_size": 117,
+   "max_size": 118,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141577214",
+     "size": 117,
+     "tokens": 37,
+     "name": "write_multiple_characters",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014157728C",
+     "size": 118,
+     "tokens": 37,
+     "name": "write_multiple_characters",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141577214",
+    "b": "0x000000014157728C",
+    "size_a": 117,
+    "size_b": 118,
+    "token_diff": 2,
+    "ratio": 0.9459,
+    "size_gap": 1,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g052_mov_push_sub_mov",
+   "min_size": 118,
+   "max_size": 135,
+   "count": 4,
+   "pair_count": 3,
+   "pair_kinds": {
+    "shape": 3
+   },
+   "members": [
+    {
+     "va": "0x00000001414B5500",
+     "size": 118,
+     "tokens": 31,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141467820",
+     "size": 124,
+     "tokens": 33,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014149BD00",
+     "size": 124,
+     "tokens": 33,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141499170",
+     "size": 135,
+     "tokens": 35,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141499170",
+    "b": "0x00000001414B5500",
+    "size_a": 135,
+    "size_b": 118,
+    "token_diff": 4,
+    "ratio": 0.9394,
+    "size_gap": -17,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=4"
+  },
+  {
+   "name": "g053_mov_push_sub_mov",
+   "min_size": 119,
+   "max_size": 127,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140AED2A0",
+     "size": 119,
+     "tokens": 33,
+     "name": "sub_0000000140AED2A0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AF7D90",
+     "size": 127,
+     "tokens": 35,
+     "name": "sub_0000000140AF7D90",
+     "module": "ICU"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140AED2A0",
+    "b": "0x0000000140AF7D90",
+    "size_a": 119,
+    "size_b": 127,
+    "token_diff": 4,
+    "ratio": 0.9412,
+    "size_gap": 8,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "ICU"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: ICU=2"
+  },
+  {
+   "name": "g054_sub_movsxd_mov_mov",
+   "min_size": 121,
+   "max_size": 125,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140B0EBF0",
+     "size": 121,
+     "tokens": 34,
+     "name": "sub_0000000140B0EBF0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B0E8F0",
+     "size": 125,
+     "tokens": 35,
+     "name": "sub_0000000140B0E8F0",
+     "module": "ICU"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140B0E8F0",
+    "b": "0x0000000140B0EBF0",
+    "size_a": 125,
+    "size_b": 121,
+    "token_diff": 1,
+    "ratio": 0.9855,
+    "size_gap": -4,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "ICU"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: ICU=2"
+  },
+  {
+   "name": "g055_mov_push_sub",
+   "min_size": 124,
+   "max_size": 130,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140AF7AD0",
+     "size": 124,
+     "tokens": 36,
+     "name": "sub_0000000140AF7AD0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AD2F30",
+     "size": 130,
+     "tokens": 38,
+     "name": "sub_0000000140AD2F30",
+     "module": "ICU"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140AD2F30",
+    "b": "0x0000000140AF7AD0",
+    "size_a": 130,
+    "size_b": 124,
+    "token_diff": 3,
+    "ratio": 0.9459,
+    "size_gap": -6,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "ICU"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: ICU=2"
+  },
+  {
+   "name": "g056_push_sub_mov_test",
+   "min_size": 126,
+   "max_size": 142,
+   "count": 4,
+   "pair_count": 6,
+   "pair_kinds": {
+    "shape": 6
+   },
+   "members": [
+    {
+     "va": "0x0000000140A9BD60",
+     "size": 126,
+     "tokens": 30,
+     "name": "sub_0000000140A9BD60",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA5030",
+     "size": 130,
+     "tokens": 31,
+     "name": "sub_0000000140AA5030",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A9D0C0",
+     "size": 141,
+     "tokens": 32,
+     "name": "sub_0000000140A9D0C0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A9EB90",
+     "size": 142,
+     "tokens": 33,
+     "name": "sub_0000000140A9EB90",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A9D0C0",
+    "b": "0x0000000140AA5030",
+    "size_a": 141,
+    "size_b": 130,
+    "token_diff": 1,
+    "ratio": 0.9841,
+    "size_gap": -11,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=4"
+  },
+  {
+   "name": "g057_mov_push_sub_mov",
+   "min_size": 126,
+   "max_size": 150,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140DDFA20",
+     "size": 126,
+     "tokens": 38,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DDFAA0",
+     "size": 150,
+     "tokens": 40,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DDFA20",
+    "b": "0x0000000140DDFAA0",
+    "size_a": 126,
+    "size_b": 150,
+    "token_diff": 5,
+    "ratio": 0.8974,
+    "size_gap": 24,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=2"
+  },
+  {
+   "name": "g058_mov_mov_mov",
+   "min_size": 127,
+   "max_size": 153,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014159D3A4",
+     "size": 127,
+     "tokens": 45,
+     "name": "TranslateName",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014159C954",
+     "size": 153,
+     "tokens": 53,
+     "name": "TranslateName",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014159C954",
+    "b": "0x000000014159D3A4",
+    "size_a": 153,
+    "size_b": 127,
+    "token_diff": 32,
+    "ratio": 0.5714,
+    "size_gap": -26,
+    "kind": "callee"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g059_mov_mov_push_sub",
+   "min_size": 128,
+   "max_size": 317,
+   "count": 3,
+   "pair_count": 3,
+   "pair_kinds": {
+    "shape": 1,
+    "callee": 2
+   },
+   "members": [
+    {
+     "va": "0x00000001414559E0",
+     "size": 128,
+     "tokens": 39,
+     "name": "sub_00000001414559E0",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141455200",
+     "size": 130,
+     "tokens": 39,
+     "name": "sub_0000000141455200",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141499E00",
+     "size": 317,
+     "tokens": 91,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141455200",
+    "b": "0x00000001414559E0",
+    "size_a": 130,
+    "size_b": 128,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": -2,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=3"
+  },
+  {
+   "name": "g060_mov_push_sub_mov",
+   "min_size": 130,
+   "max_size": 136,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014147E140",
+     "size": 130,
+     "tokens": 37,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141453DE0",
+     "size": 136,
+     "tokens": 37,
+     "name": "sub_0000000141453DE0",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141453DE0",
+    "b": "0x000000014147E140",
+    "size_a": 136,
+    "size_b": 130,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": -6,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g061_sub_mov_xor_mov",
+   "min_size": 130,
+   "max_size": 142,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A9BF40",
+     "size": 130,
+     "tokens": 39,
+     "name": "sub_0000000140A9BF40",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA5290",
+     "size": 142,
+     "tokens": 43,
+     "name": "sub_0000000140AA5290",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A9BF40",
+    "b": "0x0000000140AA5290",
+    "size_a": 130,
+    "size_b": 142,
+    "token_diff": 4,
+    "ratio": 0.9512,
+    "size_gap": 12,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g062_mov_push_sub_mov",
+   "min_size": 131,
+   "max_size": 135,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014112E5F0",
+     "size": 131,
+     "tokens": 31,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x0000000141139070",
+     "size": 135,
+     "tokens": 32,
+     "name": null,
+     "module": "bgs-sdk"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014112E5F0",
+    "b": "0x0000000141139070",
+    "size_a": 131,
+    "size_b": 135,
+    "token_diff": 2,
+    "ratio": 0.9524,
+    "size_gap": 4,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "bgs-sdk"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: bgs-sdk=2"
+  },
+  {
+   "name": "g063_mov_mov_mov_push",
+   "min_size": 133,
+   "max_size": 135,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140DCDF70",
+     "size": 133,
+     "tokens": 36,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DAEC20",
+     "size": 135,
+     "tokens": 36,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DAEC20",
+    "b": "0x0000000140DCDF70",
+    "size_a": 135,
+    "size_b": 133,
+    "token_diff": 2,
+    "ratio": 0.9722,
+    "size_gap": -2,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=2"
+  },
+  {
+   "name": "g064_push_sub_or_mov",
+   "min_size": 134,
+   "max_size": 149,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141134690",
+     "size": 134,
+     "tokens": 37,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x0000000140A7E2F0",
+     "size": 149,
+     "tokens": 38,
+     "name": "sub_0000000140A7E2F0",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A7E2F0",
+    "b": "0x0000000141134690",
+    "size_a": 149,
+    "size_b": 134,
+    "token_diff": 1,
+    "ratio": 0.9867,
+    "size_gap": -15,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "bgs-sdk",
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: bgs-sdk=1, protobuf=1"
+  },
+  {
+   "name": "g065_mov_mov_mov_push",
+   "min_size": 135,
+   "max_size": 136,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001415A4A00",
+     "size": 135,
+     "tokens": 36,
+     "name": "__acrt_LCMapStringW",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014156DE14",
+     "size": 136,
+     "tokens": 36,
+     "name": "__crtLCMapStringW",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014156DE14",
+    "b": "0x00000001415A4A00",
+    "size_a": 136,
+    "size_b": 135,
+    "token_diff": 1,
+    "ratio": 0.9722,
+    "size_gap": -1,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g066_sub_mov_test_jne",
+   "min_size": 135,
+   "max_size": 138,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140AA2D80",
+     "size": 135,
+     "tokens": 34,
+     "name": "sub_0000000140AA2D80",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA10F0",
+     "size": 138,
+     "tokens": 35,
+     "name": "sub_0000000140AA10F0",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140AA10F0",
+    "b": "0x0000000140AA2D80",
+    "size_a": 138,
+    "size_b": 135,
+    "token_diff": 1,
+    "ratio": 0.9855,
+    "size_gap": -3,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g067_mov_push_sub_mov",
+   "min_size": 135,
+   "max_size": 142,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140AAA880",
+     "size": 135,
+     "tokens": 40,
+     "name": "sub_0000000140AAA880",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA96B0",
+     "size": 142,
+     "tokens": 41,
+     "name": "sub_0000000140AA96B0",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140AA96B0",
+    "b": "0x0000000140AAA880",
+    "size_a": 142,
+    "size_b": 135,
+    "token_diff": 2,
+    "ratio": 0.963,
+    "size_gap": -7,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g068_sub_mov_test_jne",
+   "min_size": 136,
+   "max_size": 140,
+   "count": 6,
+   "pair_count": 9,
+   "pair_kinds": {
+    "shape": 9
+   },
+   "members": [
+    {
+     "va": "0x0000000140AA37A0",
+     "size": 136,
+     "tokens": 35,
+     "name": "sub_0000000140AA37A0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA4100",
+     "size": 136,
+     "tokens": 35,
+     "name": "sub_0000000140AA4100",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA49E0",
+     "size": 136,
+     "tokens": 35,
+     "name": "sub_0000000140AA49E0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x00000001414658A0",
+     "size": 140,
+     "tokens": 35,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141465AA0",
+     "size": 140,
+     "tokens": 35,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141465B70",
+     "size": 140,
+     "tokens": 35,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140AA37A0",
+    "b": "0x00000001414658A0",
+    "size_a": 136,
+    "size_b": 140,
+    "token_diff": 3,
+    "ratio": 0.9429,
+    "size_gap": 4,
+    "kind": "shape"
+   },
+   "middleware_members": 6,
+   "library_modules": [
+    "Botan",
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=3, protobuf=3"
+  },
+  {
+   "name": "g069_mov_push_sub",
+   "min_size": 136,
+   "max_size": 201,
+   "count": 31,
+   "pair_count": 114,
+   "pair_kinds": {
+    "shape": 114
+   },
+   "members": [
+    {
+     "va": "0x0000000140AC3BE0",
+     "size": 136,
+     "tokens": 41,
+     "name": "sub_0000000140AC3BE0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140ADB370",
+     "size": 136,
+     "tokens": 41,
+     "name": "sub_0000000140ADB370",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140ADDED0",
+     "size": 136,
+     "tokens": 41,
+     "name": "sub_0000000140ADDED0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AEBD40",
+     "size": 136,
+     "tokens": 41,
+     "name": "sub_0000000140AEBD40",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AED4A0",
+     "size": 136,
+     "tokens": 41,
+     "name": "sub_0000000140AED4A0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AF0690",
+     "size": 136,
+     "tokens": 41,
+     "name": "sub_0000000140AF0690",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AFC9B0",
+     "size": 136,
+     "tokens": 41,
+     "name": "sub_0000000140AFC9B0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AFDAB0",
+     "size": 136,
+     "tokens": 41,
+     "name": "sub_0000000140AFDAB0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B0F1F0",
+     "size": 136,
+     "tokens": 41,
+     "name": "sub_0000000140B0F1F0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AF6270",
+     "size": 141,
+     "tokens": 41,
+     "name": "sub_0000000140AF6270",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B0E3F0",
+     "size": 141,
+     "tokens": 41,
+     "name": "sub_0000000140B0E3F0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AE9E30",
+     "size": 155,
+     "tokens": 44,
+     "name": "sub_0000000140AE9E30",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AEB8A0",
+     "size": 155,
+     "tokens": 44,
+     "name": "sub_0000000140AEB8A0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B0CFE0",
+     "size": 155,
+     "tokens": 44,
+     "name": "sub_0000000140B0CFE0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B0D520",
+     "size": 155,
+     "tokens": 44,
+     "name": "sub_0000000140B0D520",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B0D5C0",
+     "size": 155,
+     "tokens": 44,
+     "name": "sub_0000000140B0D5C0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B13140",
+     "size": 155,
+     "tokens": 44,
+     "name": "sub_0000000140B13140",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AEA9E0",
+     "size": 156,
+     "tokens": 44,
+     "name": "sub_0000000140AEA9E0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140ADB930",
+     "size": 160,
+     "tokens": 45,
+     "name": "sub_0000000140ADB930",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140ACE0D0",
+     "size": 163,
+     "tokens": 46,
+     "name": "sub_0000000140ACE0D0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B17770",
+     "size": 163,
+     "tokens": 45,
+     "name": "sub_0000000140B17770",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AF6300",
+     "size": 164,
+     "tokens": 48,
+     "name": "sub_0000000140AF6300",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AD3C10",
+     "size": 165,
+     "tokens": 46,
+     "name": "sub_0000000140AD3C10",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AF6C60",
+     "size": 165,
+     "tokens": 46,
+     "name": "sub_0000000140AF6C60",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B0D9B0",
+     "size": 165,
+     "tokens": 48,
+     "name": "sub_0000000140B0D9B0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AD3A70",
+     "size": 174,
+     "tokens": 48,
+     "name": "sub_0000000140AD3A70",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AEBA30",
+     "size": 174,
+     "tokens": 50,
+     "name": "sub_0000000140AEBA30",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B0B570",
+     "size": 181,
+     "tokens": 53,
+     "name": "sub_0000000140B0B570",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AE98F0",
+     "size": 188,
+     "tokens": 51,
+     "name": "sub_0000000140AE98F0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B0BB40",
+     "size": 198,
+     "tokens": 52,
+     "name": "sub_0000000140B0BB40",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B0B630",
+     "size": 201,
+     "tokens": 55,
+     "name": "sub_0000000140B0B630",
+     "module": "ICU"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140B0D520",
+    "b": "0x0000000140B17770",
+    "size_a": 155,
+    "size_b": 163,
+    "token_diff": 1,
+    "ratio": 0.9888,
+    "size_gap": 8,
+    "kind": "shape"
+   },
+   "middleware_members": 31,
+   "library_modules": [
+    "ICU"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: ICU=31"
+  },
+  {
+   "name": "g070_mov_mov_mov_mov",
+   "min_size": 137,
+   "max_size": 138,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014154C384",
+     "size": 137,
+     "tokens": 41,
+     "name": "std::_Stofx_v2",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014154C2F8",
+     "size": 138,
+     "tokens": 41,
+     "name": "std::_Stodx_v2",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014154C2F8",
+    "b": "0x000000014154C384",
+    "size_a": 138,
+    "size_b": 137,
+    "token_diff": 3,
+    "ratio": 0.9268,
+    "size_gap": -1,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g071_sub_mov_cmp_je",
+   "min_size": 138,
+   "max_size": 151,
+   "count": 5,
+   "pair_count": 4,
+   "pair_kinds": {
+    "shape": 4
+   },
+   "members": [
+    {
+     "va": "0x0000000140A6BF50",
+     "size": 138,
+     "tokens": 32,
+     "name": "sub_0000000140A6BF50",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A6C1F0",
+     "size": 138,
+     "tokens": 32,
+     "name": "sub_0000000140A6C1F0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A80830",
+     "size": 138,
+     "tokens": 32,
+     "name": "sub_0000000140A80830",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A94E40",
+     "size": 138,
+     "tokens": 32,
+     "name": "sub_0000000140A94E40",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A69D80",
+     "size": 151,
+     "tokens": 33,
+     "name": "sub_0000000140A69D80",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A69D80",
+    "b": "0x0000000140A6BF50",
+    "size_a": 151,
+    "size_b": 138,
+    "token_diff": 3,
+    "ratio": 0.9538,
+    "size_gap": -13,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=5"
+  },
+  {
+   "name": "g072_movsxd_mov_add_xorps",
+   "min_size": 143,
+   "max_size": 144,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140E814C0",
+     "size": 143,
+     "tokens": 36,
+     "name": "sub_0000000140E814C0",
+     "module": "libvpx"
+    },
+    {
+     "va": "0x0000000140E837D0",
+     "size": 144,
+     "tokens": 36,
+     "name": "sub_0000000140E837D0",
+     "module": "libvpx"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140E814C0",
+    "b": "0x0000000140E837D0",
+    "size_a": 143,
+    "size_b": 144,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": 1,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "libvpx"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: libvpx=2"
+  },
+  {
+   "name": "g073_mov_sub_movsxd_cmp",
+   "min_size": 145,
+   "max_size": 161,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001415999D4",
+     "size": 145,
+     "tokens": 37,
+     "name": "_commit",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141594C44",
+     "size": 161,
+     "tokens": 41,
+     "name": "_close",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141594C44",
+    "b": "0x00000001415999D4",
+    "size_a": 161,
+    "size_b": 145,
+    "token_diff": 4,
+    "ratio": 0.9487,
+    "size_gap": -16,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g074_push_sub_mov_mov",
+   "min_size": 145,
+   "max_size": 202,
+   "count": 4,
+   "pair_count": 3,
+   "pair_kinds": {
+    "shape": 2,
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001414449D0",
+     "size": 145,
+     "tokens": 40,
+     "name": "sub_00000001414449D0",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141488820",
+     "size": 145,
+     "tokens": 40,
+     "name": "sub_0000000141488820",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141465CB0",
+     "size": 149,
+     "tokens": 41,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x00000001414601B0",
+     "size": 202,
+     "tokens": 56,
+     "name": "sub_00000001414601B0",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001414449D0",
+    "b": "0x0000000141465CB0",
+    "size_a": 145,
+    "size_b": 149,
+    "token_diff": 1,
+    "ratio": 0.9877,
+    "size_gap": 4,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=4"
+  },
+  {
+   "name": "g075_mov_push_sub_mov",
+   "min_size": 147,
+   "max_size": 161,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001414B47A0",
+     "size": 147,
+     "tokens": 38,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x00000001414B52A0",
+     "size": 161,
+     "tokens": 42,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001414B47A0",
+    "b": "0x00000001414B52A0",
+    "size_a": 147,
+    "size_b": 161,
+    "token_diff": 4,
+    "ratio": 0.95,
+    "size_gap": 14,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g076_mov_push_sub_mov",
+   "min_size": 150,
+   "max_size": 151,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x000000014114CF40",
+     "size": 150,
+     "tokens": 42,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x000000014114CFE0",
+     "size": 150,
+     "tokens": 42,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x000000014112EA60",
+     "size": 151,
+     "tokens": 42,
+     "name": null,
+     "module": "bgs-sdk"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014112EA60",
+    "b": "0x000000014114CF40",
+    "size_a": 151,
+    "size_b": 150,
+    "token_diff": 5,
+    "ratio": 0.9286,
+    "size_gap": -1,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "bgs-sdk"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: bgs-sdk=3"
+  },
+  {
+   "name": "g077_push_sub_mov_test",
+   "min_size": 153,
+   "max_size": 169,
+   "count": 4,
+   "pair_count": 5,
+   "pair_kinds": {
+    "shape": 5
+   },
+   "members": [
+    {
+     "va": "0x0000000140A9C250",
+     "size": 153,
+     "tokens": 39,
+     "name": "sub_0000000140A9C250",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A9DCA0",
+     "size": 153,
+     "tokens": 39,
+     "name": "sub_0000000140A9DCA0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA6D00",
+     "size": 158,
+     "tokens": 40,
+     "name": "sub_0000000140AA6D00",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA5840",
+     "size": 169,
+     "tokens": 43,
+     "name": "sub_0000000140AA5840",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A9C250",
+    "b": "0x0000000140AA6D00",
+    "size_a": 153,
+    "size_b": 158,
+    "token_diff": 3,
+    "ratio": 0.962,
+    "size_gap": 5,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=4"
+  },
+  {
+   "name": "g078_mov_push_sub_xor",
+   "min_size": 154,
+   "max_size": 176,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A98FA0",
+     "size": 154,
+     "tokens": 36,
+     "name": "sub_0000000140A98FA0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A96A30",
+     "size": 176,
+     "tokens": 39,
+     "name": "sub_0000000140A96A30",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A96A30",
+    "b": "0x0000000140A98FA0",
+    "size_a": 176,
+    "size_b": 154,
+    "token_diff": 3,
+    "ratio": 0.96,
+    "size_gap": -22,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g079_push_sub_movdqa_mov",
+   "min_size": 155,
+   "max_size": 156,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A7DEB0",
+     "size": 155,
+     "tokens": 42,
+     "name": "sub_0000000140A7DEB0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A7DF50",
+     "size": 156,
+     "tokens": 43,
+     "name": "sub_0000000140A7DF50",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A7DEB0",
+    "b": "0x0000000140A7DF50",
+    "size_a": 155,
+    "size_b": 156,
+    "token_diff": 4,
+    "ratio": 0.9412,
+    "size_gap": 1,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g080_mov_mov_mov_push",
+   "min_size": 155,
+   "max_size": 184,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140E5BB70",
+     "size": 155,
+     "tokens": 47,
+     "name": "sub_0000000140E5BB70",
+     "module": "libvpx"
+    },
+    {
+     "va": "0x0000000140E5BAB0",
+     "size": 184,
+     "tokens": 60,
+     "name": "sub_0000000140E5BAB0",
+     "module": "libvpx"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140E5BAB0",
+    "b": "0x0000000140E5BB70",
+    "size_a": 184,
+    "size_b": 155,
+    "token_diff": 28,
+    "ratio": 0.6916,
+    "size_gap": -29,
+    "kind": "callee"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "libvpx"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: libvpx=2"
+  },
+  {
+   "name": "g081_mov_sub_movaps_movaps",
+   "min_size": 156,
+   "max_size": 167,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001415A5608",
+     "size": 156,
+     "tokens": 34,
+     "name": "_logf_special_common",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415AA82C",
+     "size": 167,
+     "tokens": 34,
+     "name": "_expf_special",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001415A5608",
+    "b": "0x00000001415AA82C",
+    "size_a": 156,
+    "size_b": 167,
+    "token_diff": 5,
+    "ratio": 0.9118,
+    "size_gap": 11,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g082_push_sub_mov_mov",
+   "min_size": 160,
+   "max_size": 213,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001414B4FF0",
+     "size": 160,
+     "tokens": 44,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141467DB0",
+     "size": 213,
+     "tokens": 59,
+     "name": "sub_0000000141467DB0",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141467DB0",
+    "b": "0x00000001414B4FF0",
+    "size_a": 213,
+    "size_b": 160,
+    "token_diff": 28,
+    "ratio": 0.699,
+    "size_gap": -53,
+    "kind": "callee"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g083_push_sub_mov_mov",
+   "min_size": 161,
+   "max_size": 171,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014116B020",
+     "size": 161,
+     "tokens": 44,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x000000014116BC90",
+     "size": 171,
+     "tokens": 46,
+     "name": null,
+     "module": "bgs-sdk"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014116B020",
+    "b": "0x000000014116BC90",
+    "size_a": 161,
+    "size_b": 171,
+    "token_diff": 2,
+    "ratio": 0.9778,
+    "size_gap": 10,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "bgs-sdk"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: bgs-sdk=2"
+  },
+  {
+   "name": "g084_mov_mov_mov_add",
+   "min_size": 163,
+   "max_size": 164,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141576FB0",
+     "size": 163,
+     "tokens": 49,
+     "name": "type_case_integer_parse_into_buffer",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415770E4",
+     "size": 164,
+     "tokens": 49,
+     "name": "type_case_integer_parse_into_buffer",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141576FB0",
+    "b": "0x00000001415770E4",
+    "size_a": 163,
+    "size_b": 164,
+    "token_diff": 4,
+    "ratio": 0.9184,
+    "size_gap": 1,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g085_sub_mov_xor_mov",
+   "min_size": 163,
+   "max_size": 165,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A6BA30",
+     "size": 163,
+     "tokens": 45,
+     "name": "sub_0000000140A6BA30",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A6BC10",
+     "size": 165,
+     "tokens": 45,
+     "name": "sub_0000000140A6BC10",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A6BA30",
+    "b": "0x0000000140A6BC10",
+    "size_a": 163,
+    "size_b": 165,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": 2,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g086_mov_mov_push_sub",
+   "min_size": 163,
+   "max_size": 165,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014157C19C",
+     "size": 163,
+     "tokens": 47,
+     "name": "process_floating_point_specifier_t",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014157C240",
+     "size": 165,
+     "tokens": 47,
+     "name": "process_floating_point_specifier_t",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014157C19C",
+    "b": "0x000000014157C240",
+    "size_a": 163,
+    "size_b": 165,
+    "token_diff": 1,
+    "ratio": 0.9787,
+    "size_gap": 2,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g087_mov_push_sub_or",
+   "min_size": 164,
+   "max_size": 167,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A7E630",
+     "size": 164,
+     "tokens": 41,
+     "name": "sub_0000000140A7E630",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000141164D00",
+     "size": 167,
+     "tokens": 41,
+     "name": null,
+     "module": "bgs-sdk"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A7E630",
+    "b": "0x0000000141164D00",
+    "size_a": 164,
+    "size_b": 167,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": 3,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "bgs-sdk",
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: bgs-sdk=1, protobuf=1"
+  },
+  {
+   "name": "g088_mov_mov_mov_push",
+   "min_size": 166,
+   "max_size": 169,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141576D94",
+     "size": 166,
+     "tokens": 42,
+     "name": "ensure_buffer_is_big_enough",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141576E3C",
+     "size": 169,
+     "tokens": 43,
+     "name": "ensure_buffer_is_big_enough",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141576D94",
+    "b": "0x0000000141576E3C",
+    "size_a": 166,
+    "size_b": 169,
+    "token_diff": 2,
+    "ratio": 0.9647,
+    "size_gap": 3,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g089_mov_push_sub_cmp",
+   "min_size": 166,
+   "max_size": 171,
+   "count": 8,
+   "pair_count": 15,
+   "pair_kinds": {
+    "shape": 15
+   },
+   "members": [
+    {
+     "va": "0x00000001415809E0",
+     "size": 166,
+     "tokens": 47,
+     "name": "isdigit",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141580A90",
+     "size": 166,
+     "tokens": 47,
+     "name": "islower",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141580BF0",
+     "size": 166,
+     "tokens": 47,
+     "name": "ispunct",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141580CA0",
+     "size": 166,
+     "tokens": 47,
+     "name": "isspace",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141580D50",
+     "size": 166,
+     "tokens": 47,
+     "name": "isupper",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141580880",
+     "size": 171,
+     "tokens": 47,
+     "name": "isalnum",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141580930",
+     "size": 171,
+     "tokens": 47,
+     "name": "isalpha",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141580B40",
+     "size": 171,
+     "tokens": 47,
+     "name": "isprint",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141580880",
+    "b": "0x00000001415809E0",
+    "size_a": 171,
+    "size_b": 166,
+    "token_diff": 2,
+    "ratio": 0.9787,
+    "size_gap": -5,
+    "kind": "shape"
+   },
+   "middleware_members": 8,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=8"
+  },
+  {
+   "name": "g090_mov_mov_push_sub",
+   "min_size": 166,
+   "max_size": 179,
+   "count": 7,
+   "pair_count": 10,
+   "pair_kinds": {
+    "shape": 10
+   },
+   "members": [
+    {
+     "va": "0x0000000141488700",
+     "size": 166,
+     "tokens": 42,
+     "name": "sub_0000000141488700",
+     "module": "Botan"
+    },
+    {
+     "va": "0x00000001414888C0",
+     "size": 166,
+     "tokens": 42,
+     "name": "sub_00000001414888C0",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141488970",
+     "size": 166,
+     "tokens": 42,
+     "name": "sub_0000000141488970",
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014148C9B0",
+     "size": 166,
+     "tokens": 42,
+     "name": "sub_000000014148C9B0",
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014148CA60",
+     "size": 166,
+     "tokens": 42,
+     "name": "sub_000000014148CA60",
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014148F420",
+     "size": 179,
+     "tokens": 45,
+     "name": "sub_000000014148F420",
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014148FDF0",
+     "size": 179,
+     "tokens": 45,
+     "name": "sub_000000014148FDF0",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141488700",
+    "b": "0x000000014148F420",
+    "size_a": 166,
+    "size_b": 179,
+    "token_diff": 3,
+    "ratio": 0.9655,
+    "size_gap": 13,
+    "kind": "shape"
+   },
+   "middleware_members": 7,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=7"
+  },
+  {
+   "name": "g091_mov_mov_push_push",
+   "min_size": 169,
+   "max_size": 181,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014147E1D0",
+     "size": 169,
+     "tokens": 49,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014146A7E0",
+     "size": 181,
+     "tokens": 49,
+     "name": "sub_000000014146A7E0",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014146A7E0",
+    "b": "0x000000014147E1D0",
+    "size_a": 181,
+    "size_b": 169,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": -12,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g092_mov_mov_mov_mov",
+   "min_size": 170,
+   "max_size": 178,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x000000014156B534",
+     "size": 170,
+     "tokens": 51,
+     "name": "std::D::DU?$char_traits::DV?$ostreambuf_iterator::?$money_put::_Rep",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415675D0",
+     "size": 175,
+     "tokens": 53,
+     "name": "_Copy_unchecked",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014156ABE8",
+     "size": 178,
+     "tokens": 53,
+     "name": "std::D::DU?$char_traits::DV?$ostreambuf_iterator::?$money_put::_Put",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014156ABE8",
+    "b": "0x000000014156B534",
+    "size_a": 178,
+    "size_b": 170,
+    "token_diff": 3,
+    "ratio": 0.9615,
+    "size_gap": -8,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=3"
+  },
+  {
+   "name": "g093_mov_mov_mov_push",
+   "min_size": 171,
+   "max_size": 182,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141598228",
+     "size": 171,
+     "tokens": 44,
+     "name": "__acrt_GetTimeFormatEx",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415980EC",
+     "size": 182,
+     "tokens": 46,
+     "name": "__acrt_GetDateFormatEx",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001415980EC",
+    "b": "0x0000000141598228",
+    "size_a": 182,
+    "size_b": 171,
+    "token_diff": 4,
+    "ratio": 0.9333,
+    "size_gap": -11,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g094_mov_mov_mov_mov",
+   "min_size": 174,
+   "max_size": 184,
+   "count": 5,
+   "pair_count": 4,
+   "pair_kinds": {
+    "shape": 4
+   },
+   "members": [
+    {
+     "va": "0x000000014155FC10",
+     "size": 174,
+     "tokens": 51,
+     "name": "std::G::GU?$char_traits::GV?$ostreambuf_iterator::?$money_put::_Rep",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014155FCC0",
+     "size": 176,
+     "tokens": 51,
+     "name": "std::G::GU?$char_traits::GV?$ostreambuf_iterator::?$num_put::_Rep",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014154DC60",
+     "size": 181,
+     "tokens": 53,
+     "name": "_Copy_unchecked",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014155E8E8",
+     "size": 184,
+     "tokens": 53,
+     "name": "std::G::GU?$char_traits::GV?$ostreambuf_iterator::?$money_put::_Put",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014155E9A0",
+     "size": 184,
+     "tokens": 53,
+     "name": "std::G::GU?$char_traits::GV?$ostreambuf_iterator::?$num_put::_Put",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014154DC60",
+    "b": "0x000000014155E8E8",
+    "size_a": 181,
+    "size_b": 184,
+    "token_diff": 3,
+    "ratio": 0.9434,
+    "size_gap": 3,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=5"
+  },
+  {
+   "name": "g095_push_sub_or_mov",
+   "min_size": 175,
+   "max_size": 191,
+   "count": 5,
+   "pair_count": 7,
+   "pair_kinds": {
+    "shape": 7
+   },
+   "members": [
+    {
+     "va": "0x0000000140A7E790",
+     "size": 175,
+     "tokens": 47,
+     "name": "sub_0000000140A7E790",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A7E840",
+     "size": 175,
+     "tokens": 47,
+     "name": "sub_0000000140A7E840",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A7EA30",
+     "size": 175,
+     "tokens": 47,
+     "name": "sub_0000000140A7EA30",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A7E6E0",
+     "size": 176,
+     "tokens": 47,
+     "name": "sub_0000000140A7E6E0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A7E390",
+     "size": 191,
+     "tokens": 48,
+     "name": "sub_0000000140A7E390",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A7E6E0",
+    "b": "0x0000000140A7E790",
+    "size_a": 176,
+    "size_b": 175,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": -1,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=5"
+  },
+  {
+   "name": "g096_mov_mov_push_mov",
+   "min_size": 176,
+   "max_size": 177,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014159E7C4",
+     "size": 176,
+     "tokens": 52,
+     "name": "_fullpath",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014159E874",
+     "size": 177,
+     "tokens": 52,
+     "name": "_wfullpath",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014159E7C4",
+    "b": "0x000000014159E874",
+    "size_a": 176,
+    "size_b": 177,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": 1,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g097_mov_push_sub_mov",
+   "min_size": 177,
+   "max_size": 179,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140AB1D30",
+     "size": 177,
+     "tokens": 45,
+     "name": "sub_0000000140AB1D30",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AB1DF0",
+     "size": 179,
+     "tokens": 45,
+     "name": "sub_0000000140AB1DF0",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140AB1D30",
+    "b": "0x0000000140AB1DF0",
+    "size_a": 177,
+    "size_b": 179,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": 2,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g098_mov_push_sub_mov",
+   "min_size": 178,
+   "max_size": 184,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141456950",
+     "size": 178,
+     "tokens": 49,
+     "name": "sub_0000000141456950",
+     "module": "Botan"
+    },
+    {
+     "va": "0x00000001414552E0",
+     "size": 184,
+     "tokens": 51,
+     "name": "sub_00000001414552E0",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001414552E0",
+    "b": "0x0000000141456950",
+    "size_a": 184,
+    "size_b": 178,
+    "token_diff": 3,
+    "ratio": 0.96,
+    "size_gap": -6,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g099_mov_cmp_jae_movsxd",
+   "min_size": 185,
+   "max_size": 200,
+   "count": 5,
+   "pair_count": 4,
+   "pair_kinds": {
+    "shape": 4
+   },
+   "members": [
+    {
+     "va": "0x0000000140AE2230",
+     "size": 185,
+     "tokens": 52,
+     "name": "sub_0000000140AE2230",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AE15C0",
+     "size": 200,
+     "tokens": 57,
+     "name": "sub_0000000140AE15C0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AE16A0",
+     "size": 200,
+     "tokens": 57,
+     "name": "sub_0000000140AE16A0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AE22F0",
+     "size": 200,
+     "tokens": 57,
+     "name": "sub_0000000140AE22F0",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140AE24E0",
+     "size": 200,
+     "tokens": 57,
+     "name": "sub_0000000140AE24E0",
+     "module": "ICU"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140AE15C0",
+    "b": "0x0000000140AE2230",
+    "size_a": 200,
+    "size_b": 185,
+    "token_diff": 5,
+    "ratio": 0.9541,
+    "size_gap": -15,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "ICU"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: ICU=5"
+  },
+  {
+   "name": "g100_mov_push_sub_movabs",
+   "min_size": 186,
+   "max_size": 203,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141445BE0",
+     "size": 186,
+     "tokens": 53,
+     "name": "sub_0000000141445BE0",
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014144CCC0",
+     "size": 203,
+     "tokens": 55,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141445BE0",
+    "b": "0x000000014144CCC0",
+    "size_a": 186,
+    "size_b": 203,
+    "token_diff": 3,
+    "ratio": 0.963,
+    "size_gap": 17,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g101_sub_xor_lea_mov",
+   "min_size": 188,
+   "max_size": 216,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140DACB50",
+     "size": 188,
+     "tokens": 31,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DC28E0",
+     "size": 216,
+     "tokens": 35,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DACB50",
+    "b": "0x0000000140DC28E0",
+    "size_a": 188,
+    "size_b": 216,
+    "token_diff": 5,
+    "ratio": 0.9091,
+    "size_gap": 28,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=2"
+  },
+  {
+   "name": "g102_mov_mov_mov_mov",
+   "min_size": 189,
+   "max_size": 190,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001415A4120",
+     "size": 189,
+     "tokens": 54,
+     "name": "__acrt_CompareStringW",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014156DD54",
+     "size": 190,
+     "tokens": 54,
+     "name": "__crtCompareStringW",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014156DD54",
+    "b": "0x00000001415A4120",
+    "size_a": 190,
+    "size_b": 189,
+    "token_diff": 1,
+    "ratio": 0.9815,
+    "size_gap": -1,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g103_mov_mov_mov_push",
+   "min_size": 192,
+   "max_size": 193,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141572520",
+     "size": 192,
+     "tokens": 56,
+     "name": "BuildCatchObjectInternal",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415725E0",
+     "size": 193,
+     "tokens": 56,
+     "name": "BuildCatchObjectInternal",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141572520",
+    "b": "0x00000001415725E0",
+    "size_a": 192,
+    "size_b": 193,
+    "token_diff": 1,
+    "ratio": 0.9821,
+    "size_gap": 1,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g104_mov_mov_mov",
+   "min_size": 193,
+   "max_size": 249,
+   "count": 3,
+   "pair_count": 3,
+   "pair_kinds": {
+    "callee": 3
+   },
+   "members": [
+    {
+     "va": "0x000000014145A380",
+     "size": 193,
+     "tokens": 56,
+     "name": "sub_000000014145A380",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141455070",
+     "size": 229,
+     "tokens": 65,
+     "name": "sub_0000000141455070",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141468740",
+     "size": 249,
+     "tokens": 71,
+     "name": "sub_0000000141468740",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141455070",
+    "b": "0x000000014145A380",
+    "size_a": 229,
+    "size_b": 193,
+    "token_diff": 17,
+    "ratio": 0.843,
+    "size_gap": -36,
+    "kind": "callee"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=3"
+  },
+  {
+   "name": "g105_push_sub_mov_movsxd",
+   "min_size": 201,
+   "max_size": 217,
+   "count": 4,
+   "pair_count": 6,
+   "pair_kinds": {
+    "shape": 6
+   },
+   "members": [
+    {
+     "va": "0x0000000140A91F10",
+     "size": 201,
+     "tokens": 54,
+     "name": "sub_0000000140A91F10",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA9020",
+     "size": 205,
+     "tokens": 55,
+     "name": "sub_0000000140AA9020",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A91FE0",
+     "size": 216,
+     "tokens": 56,
+     "name": "sub_0000000140A91FE0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A920C0",
+     "size": 217,
+     "tokens": 57,
+     "name": "sub_0000000140A920C0",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A91FE0",
+    "b": "0x0000000140AA9020",
+    "size_a": 216,
+    "size_b": 205,
+    "token_diff": 1,
+    "ratio": 0.991,
+    "size_gap": -11,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=4"
+  },
+  {
+   "name": "g106_mov_mov_mov_push",
+   "min_size": 204,
+   "max_size": 206,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140E53190",
+     "size": 204,
+     "tokens": 61,
+     "name": "sub_0000000140E53190",
+     "module": "libvpx"
+    },
+    {
+     "va": "0x0000000140E52FB0",
+     "size": 206,
+     "tokens": 61,
+     "name": "sub_0000000140E52FB0",
+     "module": "libvpx"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140E52FB0",
+    "b": "0x0000000140E53190",
+    "size_a": 206,
+    "size_b": 204,
+    "token_diff": 5,
+    "ratio": 0.9508,
+    "size_gap": -2,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "libvpx"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: libvpx=2"
+  },
+  {
+   "name": "g107_mov_mov_push_sub",
+   "min_size": 204,
+   "max_size": 212,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141596250",
+     "size": 204,
+     "tokens": 59,
+     "name": "__acrt_getptd_noexit",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415960D4",
+     "size": 212,
+     "tokens": 62,
+     "name": "__acrt_getptd",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001415960D4",
+    "b": "0x0000000141596250",
+    "size_a": 212,
+    "size_b": 204,
+    "token_diff": 5,
+    "ratio": 0.9587,
+    "size_gap": -8,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g108_push_push_sub_mov",
+   "min_size": 207,
+   "max_size": 236,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000141135370",
+     "size": 207,
+     "tokens": 55,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x0000000141136D90",
+     "size": 215,
+     "tokens": 57,
+     "name": null,
+     "module": "bgs-sdk"
+    },
+    {
+     "va": "0x00000001411369A0",
+     "size": 236,
+     "tokens": 61,
+     "name": null,
+     "module": "bgs-sdk"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141135370",
+    "b": "0x0000000141136D90",
+    "size_a": 207,
+    "size_b": 215,
+    "token_diff": 2,
+    "ratio": 0.9821,
+    "size_gap": 8,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "bgs-sdk"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: bgs-sdk=3"
+  },
+  {
+   "name": "g109_mov_mov",
+   "min_size": 208,
+   "max_size": 230,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014154D144",
+     "size": 208,
+     "tokens": 67,
+     "name": "std::D::DU?$char_traits::?$istreambuf_iterator::equal",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141567434",
+     "size": 230,
+     "tokens": 70,
+     "name": "std::G::GU?$char_traits::?$istreambuf_iterator::equal",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014154D144",
+    "b": "0x0000000141567434",
+    "size_a": 208,
+    "size_b": 230,
+    "token_diff": 5,
+    "ratio": 0.9489,
+    "size_gap": 22,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g110_mov_push_sub_xor",
+   "min_size": 211,
+   "max_size": 228,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape+callee": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014158B0B4",
+     "size": 211,
+     "tokens": 71,
+     "name": "strncpy_s",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415884D8",
+     "size": 228,
+     "tokens": 71,
+     "name": "wcsncpy_s",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001415884D8",
+    "b": "0x000000014158B0B4",
+    "size_a": 228,
+    "size_b": 211,
+    "token_diff": 5,
+    "ratio": 0.9296,
+    "size_gap": -17,
+    "kind": "shape+callee"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g111_push_push_sub_xor",
+   "min_size": 215,
+   "max_size": 224,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A90920",
+     "size": 215,
+     "tokens": 62,
+     "name": "sub_0000000140A90920",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000141158C30",
+     "size": 224,
+     "tokens": 64,
+     "name": null,
+     "module": "bgs-sdk"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A90920",
+    "b": "0x0000000141158C30",
+    "size_a": 215,
+    "size_b": 224,
+    "token_diff": 3,
+    "ratio": 0.9683,
+    "size_gap": 9,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "bgs-sdk",
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: bgs-sdk=1, protobuf=1"
+  },
+  {
+   "name": "g112_push_sub_mov_mov",
+   "min_size": 219,
+   "max_size": 228,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141455D90",
+     "size": 219,
+     "tokens": 58,
+     "name": "sub_0000000141455D90",
+     "module": "Botan"
+    },
+    {
+     "va": "0x00000001414536B0",
+     "size": 228,
+     "tokens": 60,
+     "name": "sub_00000001414536B0",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001414536B0",
+    "b": "0x0000000141455D90",
+    "size_a": 228,
+    "size_b": 219,
+    "token_diff": 4,
+    "ratio": 0.9661,
+    "size_gap": -9,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g113_push_sub_mov_movsxd",
+   "min_size": 221,
+   "max_size": 240,
+   "count": 5,
+   "pair_count": 6,
+   "pair_kinds": {
+    "shape": 6
+   },
+   "members": [
+    {
+     "va": "0x0000000140A91BB0",
+     "size": 221,
+     "tokens": 61,
+     "name": "sub_0000000140A91BB0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A91C90",
+     "size": 221,
+     "tokens": 61,
+     "name": "sub_0000000140A91C90",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA90F0",
+     "size": 226,
+     "tokens": 62,
+     "name": "sub_0000000140AA90F0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA8F30",
+     "size": 237,
+     "tokens": 65,
+     "name": "sub_0000000140AA8F30",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A91D70",
+     "size": 240,
+     "tokens": 64,
+     "name": "sub_0000000140A91D70",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A91BB0",
+    "b": "0x0000000140AA90F0",
+    "size_a": 221,
+    "size_b": 226,
+    "token_diff": 1,
+    "ratio": 0.9919,
+    "size_gap": 5,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=5"
+  },
+  {
+   "name": "g114_mov_mov_mov_mov",
+   "min_size": 227,
+   "max_size": 230,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014159E5F8",
+     "size": 227,
+     "tokens": 65,
+     "name": "DU__crt_win32_buffer_public_dynamic_resizing::?$__crt_win32_buffer::detach",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014159E6DC",
+     "size": 230,
+     "tokens": 66,
+     "name": "_WU__crt_win32_buffer_public_dynamic_resizing::?$__crt_win32_buffer::detach",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014159E5F8",
+    "b": "0x000000014159E6DC",
+    "size_a": 227,
+    "size_b": 230,
+    "token_diff": 1,
+    "ratio": 0.9924,
+    "size_gap": 3,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g115_xor_mov_mov_mov",
+   "min_size": 227,
+   "max_size": 233,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140DB7320",
+     "size": 227,
+     "tokens": 34,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DC8320",
+     "size": 233,
+     "tokens": 35,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DB7320",
+    "b": "0x0000000140DC8320",
+    "size_a": 227,
+    "size_b": 233,
+    "token_diff": 1,
+    "ratio": 0.9855,
+    "size_gap": 6,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=2"
+  },
+  {
+   "name": "g116_mov_mov_mov_push",
+   "min_size": 229,
+   "max_size": 230,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001415486D8",
+     "size": 229,
+     "tokens": 65,
+     "name": "_Reallocate_for",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141548F20",
+     "size": 230,
+     "tokens": 65,
+     "name": "_Reallocate_for",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001415486D8",
+    "b": "0x0000000141548F20",
+    "size_a": 229,
+    "size_b": 230,
+    "token_diff": 5,
+    "ratio": 0.9538,
+    "size_gap": 1,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g117_mov_push_sub_lea",
+   "min_size": 232,
+   "max_size": 244,
+   "count": 4,
+   "pair_count": 3,
+   "pair_kinds": {
+    "shape": 3
+   },
+   "members": [
+    {
+     "va": "0x0000000140B17350",
+     "size": 232,
+     "tokens": 60,
+     "name": "sub_0000000140B17350",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B17440",
+     "size": 232,
+     "tokens": 60,
+     "name": "sub_0000000140B17440",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B17530",
+     "size": 232,
+     "tokens": 60,
+     "name": "sub_0000000140B17530",
+     "module": "ICU"
+    },
+    {
+     "va": "0x0000000140B13810",
+     "size": 244,
+     "tokens": 62,
+     "name": "sub_0000000140B13810",
+     "module": "ICU"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140B13810",
+    "b": "0x0000000140B17350",
+    "size_a": 244,
+    "size_b": 232,
+    "token_diff": 2,
+    "ratio": 0.9836,
+    "size_gap": -12,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "ICU"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: ICU=4"
+  },
+  {
+   "name": "g118_mov_push_sub_mov",
+   "min_size": 233,
+   "max_size": 251,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000140A9BC70",
+     "size": 233,
+     "tokens": 56,
+     "name": "sub_0000000140A9BC70",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA4F40",
+     "size": 233,
+     "tokens": 56,
+     "name": "sub_0000000140AA4F40",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA1C30",
+     "size": 251,
+     "tokens": 60,
+     "name": "sub_0000000140AA1C30",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A9BC70",
+    "b": "0x0000000140AA1C30",
+    "size_a": 233,
+    "size_b": 251,
+    "token_diff": 4,
+    "ratio": 0.9655,
+    "size_gap": 18,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=3"
+  },
+  {
+   "name": "g119_mov_mov_mov_push",
+   "min_size": 235,
+   "max_size": 239,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141594800",
+     "size": 235,
+     "tokens": 67,
+     "name": "_write",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141589F50",
+     "size": 239,
+     "tokens": 67,
+     "name": "common_lseek",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141589F50",
+    "b": "0x0000000141594800",
+    "size_a": 239,
+    "size_b": 235,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": -4,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g120_push_push_push_sub",
+   "min_size": 238,
+   "max_size": 241,
+   "count": 8,
+   "pair_count": 19,
+   "pair_kinds": {
+    "shape": 19
+   },
+   "members": [
+    {
+     "va": "0x0000000140A748E0",
+     "size": 238,
+     "tokens": 72,
+     "name": "sub_0000000140A748E0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A75740",
+     "size": 238,
+     "tokens": 72,
+     "name": "sub_0000000140A75740",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A765A0",
+     "size": 238,
+     "tokens": 71,
+     "name": "sub_0000000140A765A0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A76CF0",
+     "size": 238,
+     "tokens": 71,
+     "name": "sub_0000000140A76CF0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A75010",
+     "size": 239,
+     "tokens": 72,
+     "name": "sub_0000000140A75010",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A75E70",
+     "size": 239,
+     "tokens": 72,
+     "name": "sub_0000000140A75E70",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A77C90",
+     "size": 239,
+     "tokens": 72,
+     "name": "sub_0000000140A77C90",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A77440",
+     "size": 241,
+     "tokens": 72,
+     "name": "sub_0000000140A77440",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A748E0",
+    "b": "0x0000000140A75010",
+    "size_a": 238,
+    "size_b": 239,
+    "token_diff": 3,
+    "ratio": 0.9583,
+    "size_gap": 1,
+    "kind": "shape"
+   },
+   "middleware_members": 8,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=8"
+  },
+  {
+   "name": "g121_sub_xor_lea_mov",
+   "min_size": 244,
+   "max_size": 253,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140DBF480",
+     "size": 244,
+     "tokens": 39,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DD5120",
+     "size": 253,
+     "tokens": 40,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DBF480",
+    "b": "0x0000000140DD5120",
+    "size_a": 244,
+    "size_b": 253,
+    "token_diff": 1,
+    "ratio": 0.9873,
+    "size_gap": 9,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=1"
+  },
+  {
+   "name": "g122_push_sub_mov_mov",
+   "min_size": 249,
+   "max_size": 292,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014145FD30",
+     "size": 249,
+     "tokens": 70,
+     "name": "sub_000000014145FD30",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141465930",
+     "size": 292,
+     "tokens": 83,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014145FD30",
+    "b": "0x0000000141465930",
+    "size_a": 249,
+    "size_b": 292,
+    "token_diff": 15,
+    "ratio": 0.902,
+    "size_gap": 43,
+    "kind": "callee"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g123_mov_push_push_push",
+   "min_size": 252,
+   "max_size": 255,
+   "count": 5,
+   "pair_count": 8,
+   "pair_kinds": {
+    "shape": 8
+   },
+   "members": [
+    {
+     "va": "0x0000000140A74F10",
+     "size": 252,
+     "tokens": 72,
+     "name": "sub_0000000140A74F10",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A75D70",
+     "size": 252,
+     "tokens": 72,
+     "name": "sub_0000000140A75D70",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A75640",
+     "size": 254,
+     "tokens": 72,
+     "name": "sub_0000000140A75640",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A764A0",
+     "size": 254,
+     "tokens": 72,
+     "name": "sub_0000000140A764A0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A77A80",
+     "size": 255,
+     "tokens": 72,
+     "name": "sub_0000000140A77A80",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A75640",
+    "b": "0x0000000140A77A80",
+    "size_a": 254,
+    "size_b": 255,
+    "token_diff": 2,
+    "ratio": 0.9722,
+    "size_gap": 1,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=5"
+  },
+  {
+   "name": "g124_mov_push_sub_mov",
+   "min_size": 253,
+   "max_size": 257,
+   "count": 4,
+   "pair_count": 4,
+   "pair_kinds": {
+    "shape": 4
+   },
+   "members": [
+    {
+     "va": "0x0000000141467B50",
+     "size": 253,
+     "tokens": 59,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x00000001414B5580",
+     "size": 253,
+     "tokens": 59,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141467710",
+     "size": 257,
+     "tokens": 60,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014149BBF0",
+     "size": 257,
+     "tokens": 60,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141467710",
+    "b": "0x0000000141467B50",
+    "size_a": 257,
+    "size_b": 253,
+    "token_diff": 1,
+    "ratio": 0.9916,
+    "size_gap": -4,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=4"
+  },
+  {
+   "name": "g125_mov_mov_push_sub",
+   "min_size": 255,
+   "max_size": 259,
+   "count": 5,
+   "pair_count": 9,
+   "pair_kinds": {
+    "shape": 9
+   },
+   "members": [
+    {
+     "va": "0x0000000140AA9740",
+     "size": 255,
+     "tokens": 65,
+     "name": "sub_0000000140AA9740",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA9BF0",
+     "size": 256,
+     "tokens": 65,
+     "name": "sub_0000000140AA9BF0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA9840",
+     "size": 257,
+     "tokens": 65,
+     "name": "sub_0000000140AA9840",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA9950",
+     "size": 259,
+     "tokens": 65,
+     "name": "sub_0000000140AA9950",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA9A60",
+     "size": 259,
+     "tokens": 65,
+     "name": "sub_0000000140AA9A60",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140AA9740",
+    "b": "0x0000000140AA9840",
+    "size_a": 255,
+    "size_b": 257,
+    "token_diff": 1,
+    "ratio": 0.9846,
+    "size_gap": 2,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=5"
+  },
+  {
+   "name": "g126_mov_push_sub_mov",
+   "min_size": 261,
+   "max_size": 270,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000140A9CFB0",
+     "size": 261,
+     "tokens": 64,
+     "name": "sub_0000000140A9CFB0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A9C140",
+     "size": 270,
+     "tokens": 66,
+     "name": "sub_0000000140A9C140",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A9DB90",
+     "size": 270,
+     "tokens": 66,
+     "name": "sub_0000000140A9DB90",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A9C140",
+    "b": "0x0000000140A9CFB0",
+    "size_a": 270,
+    "size_b": 261,
+    "token_diff": 2,
+    "ratio": 0.9846,
+    "size_gap": -9,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=3"
+  },
+  {
+   "name": "g127_push_push_push_push",
+   "min_size": 267,
+   "max_size": 273,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x000000014156B640",
+     "size": 267,
+     "tokens": 73,
+     "name": "std::D::DU?$char_traits::DV?$istreambuf_iterator::?$money_get::do_get",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415600B0",
+     "size": 273,
+     "tokens": 73,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000141560314",
+     "size": 273,
+     "tokens": 73,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001415600B0",
+    "b": "0x000000014156B640",
+    "size_a": 273,
+    "size_b": 267,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": -6,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=1"
+  },
+  {
+   "name": "g128_mov_push_push_push",
+   "min_size": 267,
+   "max_size": 277,
+   "count": 4,
+   "pair_count": 3,
+   "pair_kinds": {
+    "shape": 3
+   },
+   "members": [
+    {
+     "va": "0x00000001415617E8",
+     "size": 267,
+     "tokens": 67,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x000000014154C82C",
+     "size": 277,
+     "tokens": 70,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000141560994",
+     "size": 277,
+     "tokens": 70,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001415616D0",
+     "size": 277,
+     "tokens": 70,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014154C82C",
+    "b": "0x00000001415617E8",
+    "size_a": 277,
+    "size_b": 267,
+    "token_diff": 5,
+    "ratio": 0.9489,
+    "size_gap": -10,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [],
+   "class": "middleware",
+   "class_reason": "all members state middleware"
+  },
+  {
+   "name": "g129_mov_push_sub_mov",
+   "min_size": 272,
+   "max_size": 275,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A9A700",
+     "size": 272,
+     "tokens": 80,
+     "name": "sub_0000000140A9A700",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A98850",
+     "size": 275,
+     "tokens": 79,
+     "name": "sub_0000000140A98850",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A98850",
+    "b": "0x0000000140A9A700",
+    "size_a": 275,
+    "size_b": 272,
+    "token_diff": 1,
+    "ratio": 0.9937,
+    "size_gap": -3,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g130_mov_mov_mov_push",
+   "min_size": 273,
+   "max_size": 289,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000140DCB600",
+     "size": 273,
+     "tokens": 56,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DD7D80",
+     "size": 273,
+     "tokens": 56,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DD18E0",
+     "size": 289,
+     "tokens": 58,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DCB600",
+    "b": "0x0000000140DD18E0",
+    "size_a": 273,
+    "size_b": 289,
+    "token_diff": 2,
+    "ratio": 0.9825,
+    "size_gap": 16,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=3"
+  },
+  {
+   "name": "g131_mov_mov_mov",
+   "min_size": 274,
+   "max_size": 358,
+   "count": 4,
+   "pair_count": 5,
+   "pair_kinds": {
+    "callee": 5
+   },
+   "members": [
+    {
+     "va": "0x000000014154EAA8",
+     "size": 274,
+     "tokens": 76,
+     "name": "_Reallocate_for",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014154F0CC",
+     "size": 316,
+     "tokens": 87,
+     "name": "_Reallocate_grow_by",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014154EE38",
+     "size": 345,
+     "tokens": 97,
+     "name": "_Reallocate_grow_by",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014154ECD0",
+     "size": 358,
+     "tokens": 99,
+     "name": "_Reallocate_grow_by",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014154EE38",
+    "b": "0x000000014154F0CC",
+    "size_a": 345,
+    "size_b": 316,
+    "token_diff": 24,
+    "ratio": 0.8043,
+    "size_gap": -29,
+    "kind": "callee"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=4"
+  },
+  {
+   "name": "g132_push_push_push_push",
+   "min_size": 276,
+   "max_size": 282,
+   "count": 8,
+   "pair_count": 16,
+   "pair_kinds": {
+    "shape": 16
+   },
+   "members": [
+    {
+     "va": "0x0000000141565734",
+     "size": 276,
+     "tokens": 73,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000141565848",
+     "size": 276,
+     "tokens": 73,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000141566230",
+     "size": 276,
+     "tokens": 73,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000141566344",
+     "size": 276,
+     "tokens": 73,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000141565DD0",
+     "size": 282,
+     "tokens": 74,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000141565EEC",
+     "size": 282,
+     "tokens": 74,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001415668CC",
+     "size": 282,
+     "tokens": 74,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001415669E8",
+     "size": 282,
+     "tokens": 74,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141565734",
+    "b": "0x0000000141565DD0",
+    "size_a": 276,
+    "size_b": 282,
+    "token_diff": 2,
+    "ratio": 0.9796,
+    "size_gap": 6,
+    "kind": "shape"
+   },
+   "middleware_members": 8,
+   "library_modules": [],
+   "class": "middleware",
+   "class_reason": "all members state middleware"
+  },
+  {
+   "name": "g133_mov_push_push_push",
+   "min_size": 281,
+   "max_size": 283,
+   "count": 5,
+   "pair_count": 8,
+   "pair_kinds": {
+    "shape": 8
+   },
+   "members": [
+    {
+     "va": "0x0000000140A749D0",
+     "size": 281,
+     "tokens": 76,
+     "name": "sub_0000000140A749D0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A75830",
+     "size": 281,
+     "tokens": 76,
+     "name": "sub_0000000140A75830",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A75100",
+     "size": 282,
+     "tokens": 76,
+     "name": "sub_0000000140A75100",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A75F60",
+     "size": 282,
+     "tokens": 76,
+     "name": "sub_0000000140A75F60",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A77540",
+     "size": 283,
+     "tokens": 76,
+     "name": "sub_0000000140A77540",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A749D0",
+    "b": "0x0000000140A77540",
+    "size_a": 281,
+    "size_b": 283,
+    "token_diff": 1,
+    "ratio": 0.9868,
+    "size_gap": 2,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=5"
+  },
+  {
+   "name": "g134_mov_mov_push_sub",
+   "min_size": 282,
+   "max_size": 287,
+   "count": 5,
+   "pair_count": 4,
+   "pair_kinds": {
+    "shape": 4
+   },
+   "members": [
+    {
+     "va": "0x0000000140AA83C0",
+     "size": 282,
+     "tokens": 91,
+     "name": "sub_0000000140AA83C0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA84E0",
+     "size": 282,
+     "tokens": 91,
+     "name": "sub_0000000140AA84E0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA8600",
+     "size": 282,
+     "tokens": 91,
+     "name": "sub_0000000140AA8600",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AA8D70",
+     "size": 282,
+     "tokens": 91,
+     "name": "sub_0000000140AA8D70",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A6C600",
+     "size": 287,
+     "tokens": 93,
+     "name": "sub_0000000140A6C600",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A6C600",
+    "b": "0x0000000140AA83C0",
+    "size_a": 287,
+    "size_b": 282,
+    "token_diff": 3,
+    "ratio": 0.9783,
+    "size_gap": -5,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=5"
+  },
+  {
+   "name": "g135_mov_push_push_push",
+   "min_size": 293,
+   "max_size": 299,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x00000001414502A0",
+     "size": 293,
+     "tokens": 73,
+     "name": "sub_00000001414502A0",
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014144FEF0",
+     "size": 299,
+     "tokens": 74,
+     "name": "sub_000000014144FEF0",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141450020",
+     "size": 299,
+     "tokens": 74,
+     "name": "sub_0000000141450020",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014144FEF0",
+    "b": "0x00000001414502A0",
+    "size_a": 299,
+    "size_b": 293,
+    "token_diff": 2,
+    "ratio": 0.9796,
+    "size_gap": -6,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=3"
+  },
+  {
+   "name": "g136_push_push_push_sub",
+   "min_size": 312,
+   "max_size": 354,
+   "count": 9,
+   "pair_count": 15,
+   "pair_kinds": {
+    "shape": 15
+   },
+   "members": [
+    {
+     "va": "0x0000000141447960",
+     "size": 312,
+     "tokens": 77,
+     "name": "sub_0000000141447960",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141448660",
+     "size": 322,
+     "tokens": 79,
+     "name": "sub_0000000141448660",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141446910",
+     "size": 331,
+     "tokens": 81,
+     "name": "sub_0000000141446910",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141447FB0",
+     "size": 333,
+     "tokens": 81,
+     "name": "sub_0000000141447FB0",
+     "module": "Botan"
+    },
+    {
+     "va": "0x00000001414489A0",
+     "size": 334,
+     "tokens": 81,
+     "name": "sub_00000001414489A0",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141448C50",
+     "size": 335,
+     "tokens": 81,
+     "name": "sub_0000000141448C50",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141448510",
+     "size": 336,
+     "tokens": 81,
+     "name": "sub_0000000141448510",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141448AF0",
+     "size": 345,
+     "tokens": 83,
+     "name": "sub_0000000141448AF0",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141447E40",
+     "size": 354,
+     "tokens": 85,
+     "name": "sub_0000000141447E40",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141447FB0",
+    "b": "0x0000000141448AF0",
+    "size_a": 333,
+    "size_b": 345,
+    "token_diff": 2,
+    "ratio": 0.9878,
+    "size_gap": 12,
+    "kind": "shape"
+   },
+   "middleware_members": 9,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=9"
+  },
+  {
+   "name": "g137_mov_mov",
+   "min_size": 313,
+   "max_size": 340,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141491710",
+     "size": 313,
+     "tokens": 83,
+     "name": null,
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141491850",
+     "size": 340,
+     "tokens": 96,
+     "name": null,
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141491710",
+    "b": "0x0000000141491850",
+    "size_a": 313,
+    "size_b": 340,
+    "token_diff": 38,
+    "ratio": 0.7486,
+    "size_gap": 27,
+    "kind": "callee"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g138_mov_mov_mov_mov",
+   "min_size": 317,
+   "max_size": 322,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141573718",
+     "size": 317,
+     "tokens": 99,
+     "name": "TypeMatchHelper",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141573858",
+     "size": 322,
+     "tokens": 99,
+     "name": "TypeMatchHelper",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141573718",
+    "b": "0x0000000141573858",
+    "size_a": 317,
+    "size_b": 322,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": 5,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g139_mov_mov_mov_mov",
+   "min_size": 347,
+   "max_size": 348,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000140A7AED0",
+     "size": 347,
+     "tokens": 98,
+     "name": "sub_0000000140A7AED0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A7B030",
+     "size": 347,
+     "tokens": 98,
+     "name": "sub_0000000140A7B030",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A7B450",
+     "size": 348,
+     "tokens": 98,
+     "name": "sub_0000000140A7B450",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A7AED0",
+    "b": "0x0000000140A7B450",
+    "size_a": 347,
+    "size_b": 348,
+    "token_diff": 1,
+    "ratio": 0.9898,
+    "size_gap": 1,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=3"
+  },
+  {
+   "name": "g140_mov_cmp_mov_mov",
+   "min_size": 352,
+   "max_size": 355,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A7A6E0",
+     "size": 352,
+     "tokens": 99,
+     "name": "sub_0000000140A7A6E0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A7A840",
+     "size": 355,
+     "tokens": 100,
+     "name": "sub_0000000140A7A840",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A7A6E0",
+    "b": "0x0000000140A7A840",
+    "size_a": 352,
+    "size_b": 355,
+    "token_diff": 2,
+    "ratio": 0.9849,
+    "size_gap": 3,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g141_sub_mov_mov_cmp",
+   "min_size": 357,
+   "max_size": 365,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140EC9020",
+     "size": 357,
+     "tokens": 87,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140EC8D70",
+     "size": 365,
+     "tokens": 88,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140EC8D70",
+    "b": "0x0000000140EC9020",
+    "size_a": 365,
+    "size_b": 357,
+    "token_diff": 4,
+    "ratio": 0.9714,
+    "size_gap": -8,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g142_sub",
+   "min_size": 365,
+   "max_size": 403,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000141578738",
+     "size": 365,
+     "tokens": 98,
+     "name": null,
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x00000001415788A8",
+     "size": 365,
+     "tokens": 98,
+     "name": null,
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141578A18",
+     "size": 403,
+     "tokens": 98,
+     "name": "__crt_stdio_output::_W::_WV?$string_output_adapter::?$output_processor::state_case_size",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141578738",
+    "b": "0x0000000141578A18",
+    "size_a": 365,
+    "size_b": 403,
+    "token_diff": 4,
+    "ratio": 0.9592,
+    "size_gap": 38,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=3"
+  },
+  {
+   "name": "g143_push_push_push_push",
+   "min_size": 381,
+   "max_size": 397,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A32880",
+     "size": 381,
+     "tokens": 96,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140A30120",
+     "size": 397,
+     "tokens": 99,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A30120",
+    "b": "0x0000000140A32880",
+    "size_a": 397,
+    "size_b": 381,
+    "token_diff": 4,
+    "ratio": 0.9744,
+    "size_gap": -16,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g144_mov_mov_mov_mov",
+   "min_size": 383,
+   "max_size": 389,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001415799D4",
+     "size": 383,
+     "tokens": 117,
+     "name": "__crt_stdio_output::D::DV?$string_output_adapter::?$output_processor::type_case_integer",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141579B54",
+     "size": 389,
+     "tokens": 118,
+     "name": "__crt_stdio_output::_W::_WV?$string_output_adapter::?$output_processor::type_case_integer",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001415799D4",
+    "b": "0x0000000141579B54",
+    "size_a": 383,
+    "size_b": 389,
+    "token_diff": 4,
+    "ratio": 0.9702,
+    "size_gap": 6,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g145_mov_mov_push_push",
+   "min_size": 403,
+   "max_size": 424,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001410D96D0",
+     "size": 403,
+     "tokens": 122,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001410D9870",
+     "size": 424,
+     "tokens": 128,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001410D96D0",
+    "b": "0x00000001410D9870",
+    "size_a": 403,
+    "size_b": 424,
+    "token_diff": 8,
+    "ratio": 0.968,
+    "size_gap": 21,
+    "kind": "callee"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g146_mov_push_sub_mov",
+   "min_size": 410,
+   "max_size": 455,
+   "count": 5,
+   "pair_count": 6,
+   "pair_kinds": {
+    "shape": 3,
+    "callee": 3
+   },
+   "members": [
+    {
+     "va": "0x0000000140A6A830",
+     "size": 410,
+     "tokens": 116,
+     "name": "sub_0000000140A6A830",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A93440",
+     "size": 421,
+     "tokens": 118,
+     "name": "sub_0000000140A93440",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A6A9D0",
+     "size": 449,
+     "tokens": 129,
+     "name": "sub_0000000140A6A9D0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A937C0",
+     "size": 449,
+     "tokens": 129,
+     "name": "sub_0000000140A937C0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A935F0",
+     "size": 455,
+     "tokens": 130,
+     "name": "sub_0000000140A935F0",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A6A830",
+    "b": "0x0000000140A93440",
+    "size_a": 410,
+    "size_b": 421,
+    "token_diff": 5,
+    "ratio": 0.9744,
+    "size_gap": 11,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=5"
+  },
+  {
+   "name": "g147_mov_mov_mov_push",
+   "min_size": 412,
+   "max_size": 444,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "callee": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000140A904E0",
+     "size": 412,
+     "tokens": 118,
+     "name": "sub_0000000140A904E0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140AAF210",
+     "size": 412,
+     "tokens": 118,
+     "name": "sub_0000000140AAF210",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A90680",
+     "size": 444,
+     "tokens": 127,
+     "name": "sub_0000000140A90680",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A90680",
+    "b": "0x0000000140AAF210",
+    "size_a": 444,
+    "size_b": 412,
+    "token_diff": 17,
+    "ratio": 0.9143,
+    "size_gap": -32,
+    "kind": "callee"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=3"
+  },
+  {
+   "name": "g148_push_push_push_sub",
+   "min_size": 415,
+   "max_size": 424,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140AA56A0",
+     "size": 415,
+     "tokens": 108,
+     "name": "sub_0000000140AA56A0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A9F7E0",
+     "size": 424,
+     "tokens": 110,
+     "name": "sub_0000000140A9F7E0",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A9F7E0",
+    "b": "0x0000000140AA56A0",
+    "size_a": 424,
+    "size_b": 415,
+    "token_diff": 2,
+    "ratio": 0.9908,
+    "size_gap": -9,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g149_mov_mov_mov_mov",
+   "min_size": 417,
+   "max_size": 438,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141033270",
+     "size": 417,
+     "tokens": 108,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000141032BD0",
+     "size": 438,
+     "tokens": 113,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141032BD0",
+    "b": "0x0000000141033270",
+    "size_a": 438,
+    "size_b": 417,
+    "token_diff": 17,
+    "ratio": 0.8778,
+    "size_gap": -21,
+    "kind": "callee"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g150_mov_mov_push_push",
+   "min_size": 438,
+   "max_size": 451,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A694A0",
+     "size": 438,
+     "tokens": 108,
+     "name": "sub_0000000140A694A0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A69670",
+     "size": 451,
+     "tokens": 112,
+     "name": "sub_0000000140A69670",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A694A0",
+    "b": "0x0000000140A69670",
+    "size_a": 438,
+    "size_b": 451,
+    "token_diff": 4,
+    "ratio": 0.9818,
+    "size_gap": 13,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g151_push_push_push_sub",
+   "min_size": 450,
+   "max_size": 462,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140385BD0",
+     "size": 450,
+     "tokens": 113,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140385A00",
+     "size": 462,
+     "tokens": 116,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140385A00",
+    "b": "0x0000000140385BD0",
+    "size_a": 462,
+    "size_b": 450,
+    "token_diff": 5,
+    "ratio": 0.9782,
+    "size_gap": -12,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g152_sub_mov_mov_cmp",
+   "min_size": 454,
+   "max_size": 470,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140ECF310",
+     "size": 454,
+     "tokens": 114,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140ECEF10",
+     "size": 470,
+     "tokens": 116,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140ECEF10",
+    "b": "0x0000000140ECF310",
+    "size_a": 470,
+    "size_b": 454,
+    "token_diff": 4,
+    "ratio": 0.9739,
+    "size_gap": -16,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g153_push_push_push_push",
+   "min_size": 459,
+   "max_size": 466,
+   "count": 4,
+   "pair_count": 4,
+   "pair_kinds": {
+    "shape": 4
+   },
+   "members": [
+    {
+     "va": "0x0000000141576654",
+     "size": 459,
+     "tokens": 123,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001415769F4",
+     "size": 459,
+     "tokens": 123,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000141576820",
+     "size": 466,
+     "tokens": 124,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000141576BC0",
+     "size": 466,
+     "tokens": 124,
+     "name": null,
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141576654",
+    "b": "0x0000000141576820",
+    "size_a": 459,
+    "size_b": 466,
+    "token_diff": 3,
+    "ratio": 0.9798,
+    "size_gap": 7,
+    "kind": "shape"
+   },
+   "middleware_members": 4,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=1"
+  },
+  {
+   "name": "g154_mov_mov_mov_mov",
+   "min_size": 474,
+   "max_size": 477,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140B3B6C0",
+     "size": 474,
+     "tokens": 144,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140B3BF60",
+     "size": 477,
+     "tokens": 144,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140B3B6C0",
+    "b": "0x0000000140B3BF60",
+    "size_a": 474,
+    "size_b": 477,
+    "token_diff": 5,
+    "ratio": 0.9792,
+    "size_gap": 3,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g155_mov_mov_mov_mov",
+   "min_size": 489,
+   "max_size": 491,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A930E0",
+     "size": 489,
+     "tokens": 143,
+     "name": "sub_0000000140A930E0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A92EF0",
+     "size": 491,
+     "tokens": 143,
+     "name": "sub_0000000140A92EF0",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A92EF0",
+    "b": "0x0000000140A930E0",
+    "size_a": 491,
+    "size_b": 489,
+    "token_diff": 2,
+    "ratio": 0.986,
+    "size_gap": -2,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g156_push_push_push_push",
+   "min_size": 509,
+   "max_size": 525,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A29BE0",
+     "size": 509,
+     "tokens": 140,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140A42090",
+     "size": 525,
+     "tokens": 142,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A29BE0",
+    "b": "0x0000000140A42090",
+    "size_a": 509,
+    "size_b": 525,
+    "token_diff": 5,
+    "ratio": 0.9787,
+    "size_gap": 16,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g157_mov_mov_mov_push",
+   "min_size": 510,
+   "max_size": 513,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014157211C",
+     "size": 510,
+     "tokens": 148,
+     "name": "BuildCatchObjectHelperInternal",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014157231C",
+     "size": 513,
+     "tokens": 148,
+     "name": "BuildCatchObjectHelperInternal",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014157211C",
+    "b": "0x000000014157231C",
+    "size_a": 510,
+    "size_b": 513,
+    "token_diff": 1,
+    "ratio": 0.9932,
+    "size_gap": 3,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g158_push_push_push_push",
+   "min_size": 513,
+   "max_size": 516,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140A923E0",
+     "size": 513,
+     "tokens": 137,
+     "name": "sub_0000000140A923E0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A90F30",
+     "size": 516,
+     "tokens": 137,
+     "name": "sub_0000000140A90F30",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A90F30",
+    "b": "0x0000000140A923E0",
+    "size_a": 516,
+    "size_b": 513,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": -3,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g159_mov_mov_mov_push",
+   "min_size": 514,
+   "max_size": 534,
+   "count": 4,
+   "pair_count": 5,
+   "pair_kinds": {
+    "shape": 5
+   },
+   "members": [
+    {
+     "va": "0x0000000140663430",
+     "size": 514,
+     "tokens": 138,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140662EA0",
+     "size": 528,
+     "tokens": 140,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140C1B060",
+     "size": 528,
+     "tokens": 140,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001406628F0",
+     "size": 534,
+     "tokens": 137,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001406628F0",
+    "b": "0x0000000140662EA0",
+    "size_a": 534,
+    "size_b": 528,
+    "token_diff": 4,
+    "ratio": 0.9819,
+    "size_gap": -6,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g160_push_push_push_push",
+   "min_size": 516,
+   "max_size": 520,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140B489D0",
+     "size": 516,
+     "tokens": 143,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140B46140",
+     "size": 520,
+     "tokens": 145,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140B46140",
+    "b": "0x0000000140B489D0",
+    "size_a": 520,
+    "size_b": 516,
+    "token_diff": 4,
+    "ratio": 0.9861,
+    "size_gap": -4,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g161_push_push_push_push",
+   "min_size": 517,
+   "max_size": 528,
+   "count": 16,
+   "pair_count": 105,
+   "pair_kinds": {
+    "shape": 105
+   },
+   "members": [
+    {
+     "va": "0x0000000140A74AF0",
+     "size": 517,
+     "tokens": 127,
+     "name": "sub_0000000140A74AF0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A75950",
+     "size": 517,
+     "tokens": 127,
+     "name": "sub_0000000140A75950",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A75220",
+     "size": 518,
+     "tokens": 127,
+     "name": "sub_0000000140A75220",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A76080",
+     "size": 518,
+     "tokens": 127,
+     "name": "sub_0000000140A76080",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A79AE0",
+     "size": 518,
+     "tokens": 127,
+     "name": "sub_0000000140A79AE0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A79CF0",
+     "size": 518,
+     "tokens": 127,
+     "name": "sub_0000000140A79CF0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A767C0",
+     "size": 519,
+     "tokens": 127,
+     "name": "sub_0000000140A767C0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A76F10",
+     "size": 519,
+     "tokens": 127,
+     "name": "sub_0000000140A76F10",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A77660",
+     "size": 519,
+     "tokens": 127,
+     "name": "sub_0000000140A77660",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A74D00",
+     "size": 524,
+     "tokens": 128,
+     "name": "sub_0000000140A74D00",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A75B60",
+     "size": 524,
+     "tokens": 128,
+     "name": "sub_0000000140A75B60",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A75430",
+     "size": 526,
+     "tokens": 128,
+     "name": "sub_0000000140A75430",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A76290",
+     "size": 526,
+     "tokens": 128,
+     "name": "sub_0000000140A76290",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A77870",
+     "size": 526,
+     "tokens": 128,
+     "name": "sub_0000000140A77870",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A769D0",
+     "size": 528,
+     "tokens": 128,
+     "name": "sub_0000000140A769D0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A77120",
+     "size": 528,
+     "tokens": 128,
+     "name": "sub_0000000140A77120",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A74D00",
+    "b": "0x0000000140A75430",
+    "size_a": 524,
+    "size_b": 526,
+    "token_diff": 1,
+    "ratio": 0.9922,
+    "size_gap": 2,
+    "kind": "shape"
+   },
+   "middleware_members": 16,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=16"
+  },
+  {
+   "name": "g162_push_push_push_lea",
+   "min_size": 542,
+   "max_size": 551,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000140C16EE0",
+     "size": 542,
+     "tokens": 118,
+     "name": null,
+     "module": "D2BackendServices"
+    },
+    {
+     "va": "0x0000000140C165C0",
+     "size": 551,
+     "tokens": 121,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140C169F0",
+     "size": 551,
+     "tokens": 121,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140C165C0",
+    "b": "0x0000000140C16EE0",
+    "size_a": 551,
+    "size_b": 542,
+    "token_diff": 4,
+    "ratio": 0.9791,
+    "size_gap": -9,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g163_mov_mov_push_push",
+   "min_size": 555,
+   "max_size": 560,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001401B28F0",
+     "size": 555,
+     "tokens": 142,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001401B2B20",
+     "size": 560,
+     "tokens": 141,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001401B28F0",
+    "b": "0x00000001401B2B20",
+    "size_a": 555,
+    "size_b": 560,
+    "token_diff": 4,
+    "ratio": 0.9753,
+    "size_gap": 5,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g164_mov_mov_push_push",
+   "min_size": 560,
+   "max_size": 576,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014041F480",
+     "size": 560,
+     "tokens": 165,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140B745C0",
+     "size": 576,
+     "tokens": 167,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014041F480",
+    "b": "0x0000000140B745C0",
+    "size_a": 560,
+    "size_b": 576,
+    "token_diff": 5,
+    "ratio": 0.9759,
+    "size_gap": 16,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g165_push_push_push_sub",
+   "min_size": 561,
+   "max_size": 569,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001410CB810",
+     "size": 561,
+     "tokens": 158,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001410CAFD0",
+     "size": 569,
+     "tokens": 158,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001410CAFD0",
+    "b": "0x00000001410CB810",
+    "size_a": 569,
+    "size_b": 561,
+    "token_diff": 4,
+    "ratio": 0.9747,
+    "size_gap": -8,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g166_push_push_push_sub",
+   "min_size": 565,
+   "max_size": 573,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001410CA7D0",
+     "size": 565,
+     "tokens": 158,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001410C9F70",
+     "size": 573,
+     "tokens": 158,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001410C9F70",
+    "b": "0x00000001410CA7D0",
+    "size_a": 573,
+    "size_b": 565,
+    "token_diff": 4,
+    "ratio": 0.9747,
+    "size_gap": -8,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g167_push_push_push_push",
+   "min_size": 571,
+   "max_size": 587,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001405912E0",
+     "size": 571,
+     "tokens": 142,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140846B80",
+     "size": 587,
+     "tokens": 146,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001405912E0",
+    "b": "0x0000000140846B80",
+    "size_a": 571,
+    "size_b": 587,
+    "token_diff": 4,
+    "ratio": 0.9861,
+    "size_gap": 16,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g168_push_push_push_push",
+   "min_size": 572,
+   "max_size": 576,
+   "count": 5,
+   "pair_count": 7,
+   "pair_kinds": {
+    "shape": 7
+   },
+   "members": [
+    {
+     "va": "0x0000000140A92830",
+     "size": 572,
+     "tokens": 151,
+     "name": "sub_0000000140A92830",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A92A70",
+     "size": 572,
+     "tokens": 151,
+     "name": "sub_0000000140A92A70",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A92CB0",
+     "size": 572,
+     "tokens": 151,
+     "name": "sub_0000000140A92CB0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A925F0",
+     "size": 573,
+     "tokens": 151,
+     "name": "sub_0000000140A925F0",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140A921A0",
+     "size": 576,
+     "tokens": 152,
+     "name": "sub_0000000140A921A0",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140A925F0",
+    "b": "0x0000000140A92830",
+    "size_a": 573,
+    "size_b": 572,
+    "token_diff": 0,
+    "ratio": 1.0,
+    "size_gap": -1,
+    "kind": "shape"
+   },
+   "middleware_members": 5,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=5"
+  },
+  {
+   "name": "g169_push_push_push_push",
+   "min_size": 587,
+   "max_size": 594,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140ABAD50",
+     "size": 587,
+     "tokens": 144,
+     "name": "sub_0000000140ABAD50",
+     "module": "protobuf"
+    },
+    {
+     "va": "0x0000000140ABAAF0",
+     "size": 594,
+     "tokens": 145,
+     "name": "sub_0000000140ABAAF0",
+     "module": "protobuf"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140ABAAF0",
+    "b": "0x0000000140ABAD50",
+    "size_a": 594,
+    "size_b": 587,
+    "token_diff": 2,
+    "ratio": 0.9896,
+    "size_gap": -7,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "protobuf"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: protobuf=2"
+  },
+  {
+   "name": "g170_push_push_push_push",
+   "min_size": 601,
+   "max_size": 605,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x000000014144FC90",
+     "size": 601,
+     "tokens": 170,
+     "name": "sub_000000014144FC90",
+     "module": "Botan"
+    },
+    {
+     "va": "0x000000014144FA30",
+     "size": 605,
+     "tokens": 171,
+     "name": "sub_000000014144FA30",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014144FA30",
+    "b": "0x000000014144FC90",
+    "size_a": 605,
+    "size_b": 601,
+    "token_diff": 1,
+    "ratio": 0.9971,
+    "size_gap": -4,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g171_mov_mov_mov_push",
+   "min_size": 607,
+   "max_size": 632,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000140810530",
+     "size": 607,
+     "tokens": 173,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140810040",
+     "size": 611,
+     "tokens": 173,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001408102B0",
+     "size": 632,
+     "tokens": 177,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140810040",
+    "b": "0x0000000140810530",
+    "size_a": 611,
+    "size_b": 607,
+    "token_diff": 2,
+    "ratio": 0.9884,
+    "size_gap": -4,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [],
+   "class": "middleware",
+   "class_reason": "all members middleware shape: UCRT/vcruntime guard-dispatch thunk"
+  },
+  {
+   "name": "g172_sub_movaps_movaps_movaps",
+   "min_size": 609,
+   "max_size": 632,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001400213C0",
+     "size": 609,
+     "tokens": 110,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140021630",
+     "size": 632,
+     "tokens": 115,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001400213C0",
+    "b": "0x0000000140021630",
+    "size_a": 609,
+    "size_b": 632,
+    "token_diff": 5,
+    "ratio": 0.9778,
+    "size_gap": 23,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g173_push_push_push_push",
+   "min_size": 633,
+   "max_size": 669,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000140C194F0",
+     "size": 633,
+     "tokens": 168,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140C19800",
+     "size": 633,
+     "tokens": 168,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140661EE0",
+     "size": 669,
+     "tokens": 168,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140661EE0",
+    "b": "0x0000000140C194F0",
+    "size_a": 669,
+    "size_b": 633,
+    "token_diff": 4,
+    "ratio": 0.9881,
+    "size_gap": -36,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g174_mov_mov_mov_push",
+   "min_size": 657,
+   "max_size": 687,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "callee": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140E162B0",
+     "size": 657,
+     "tokens": 157,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140E15120",
+     "size": 687,
+     "tokens": 160,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140E15120",
+    "b": "0x0000000140E162B0",
+    "size_a": 687,
+    "size_b": 657,
+    "token_diff": 6,
+    "ratio": 0.9716,
+    "size_gap": -30,
+    "kind": "callee"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g175_mov_mov_push_push",
+   "min_size": 710,
+   "max_size": 719,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140F19BE0",
+     "size": 710,
+     "tokens": 216,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140F19910",
+     "size": 719,
+     "tokens": 218,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140F19910",
+    "b": "0x0000000140F19BE0",
+    "size_a": 719,
+    "size_b": 710,
+    "token_diff": 5,
+    "ratio": 0.9816,
+    "size_gap": -9,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g176_push_push_push_push",
+   "min_size": 719,
+   "max_size": 727,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x00000001405ADF10",
+     "size": 719,
+     "tokens": 195,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001405F66B0",
+     "size": 719,
+     "tokens": 195,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001405ACB50",
+     "size": 727,
+     "tokens": 198,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001405ACB50",
+    "b": "0x00000001405ADF10",
+    "size_a": 727,
+    "size_b": 719,
+    "token_diff": 4,
+    "ratio": 0.9873,
+    "size_gap": -8,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g177_push_push_push_push",
+   "min_size": 723,
+   "max_size": 729,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141548C4C",
+     "size": 723,
+     "tokens": 208,
+     "name": "_Getloctxt",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x000000014154DD18",
+     "size": 729,
+     "tokens": 209,
+     "name": "_Getloctxt",
+     "module": "MSVC runtime"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141548C4C",
+    "b": "0x000000014154DD18",
+    "size_a": 723,
+    "size_b": 729,
+    "token_diff": 2,
+    "ratio": 0.9928,
+    "size_gap": 6,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=2"
+  },
+  {
+   "name": "g178_push_mov_mov_mov",
+   "min_size": 727,
+   "max_size": 744,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140022DE5",
+     "size": 727,
+     "tokens": 142,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140023461",
+     "size": 744,
+     "tokens": 146,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140022DE5",
+    "b": "0x0000000140023461",
+    "size_a": 727,
+    "size_b": 744,
+    "token_diff": 4,
+    "ratio": 0.9861,
+    "size_gap": 17,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g179_sub_mov_xor_mov",
+   "min_size": 761,
+   "max_size": 793,
+   "count": 7,
+   "pair_count": 12,
+   "pair_kinds": {
+    "shape": 12
+   },
+   "members": [
+    {
+     "va": "0x0000000140185AE0",
+     "size": 761,
+     "tokens": 157,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140696C20",
+     "size": 761,
+     "tokens": 157,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140CFA210",
+     "size": 761,
+     "tokens": 157,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001401861A0",
+     "size": 793,
+     "tokens": 162,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140695850",
+     "size": 793,
+     "tokens": 162,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001406962B0",
+     "size": 793,
+     "tokens": 162,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140CDD430",
+     "size": 793,
+     "tokens": 162,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140185AE0",
+    "b": "0x00000001401861A0",
+    "size_a": 761,
+    "size_b": 793,
+    "token_diff": 5,
+    "ratio": 0.9843,
+    "size_gap": 32,
+    "kind": "shape"
+   },
+   "middleware_members": 7,
+   "library_modules": [],
+   "class": "middleware",
+   "class_reason": "all members middleware shape: UCRT/vcruntime guard-dispatch thunk"
+  },
+  {
+   "name": "g180_push_mov_mov_mov",
+   "min_size": 765,
+   "max_size": 782,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140023B0C",
+     "size": 765,
+     "tokens": 151,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001400241DC",
+     "size": 782,
+     "tokens": 155,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140023B0C",
+    "b": "0x00000001400241DC",
+    "size_a": 765,
+    "size_b": 782,
+    "token_diff": 4,
+    "ratio": 0.9869,
+    "size_gap": 17,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g181_push_push_push_push",
+   "min_size": 774,
+   "max_size": 789,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000141478260",
+     "size": 774,
+     "tokens": 205,
+     "name": "sub_0000000141478260",
+     "module": "Botan"
+    },
+    {
+     "va": "0x0000000141477F40",
+     "size": 789,
+     "tokens": 208,
+     "name": "sub_0000000141477F40",
+     "module": "Botan"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141477F40",
+    "b": "0x0000000141478260",
+    "size_a": 789,
+    "size_b": 774,
+    "token_diff": 3,
+    "ratio": 0.9927,
+    "size_gap": -15,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "Botan"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: Botan=2"
+  },
+  {
+   "name": "g182_push_push_push_push",
+   "min_size": 781,
+   "max_size": 792,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x000000014154CE34",
+     "size": 781,
+     "tokens": 221,
+     "name": "std::D::DU?$char_traits::DV?$istreambuf_iterator::?$num_get::do_get",
+     "module": "MSVC runtime"
+    },
+    {
+     "va": "0x0000000141560F9C",
+     "size": 792,
+     "tokens": 220,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000141561CD8",
+     "size": 792,
+     "tokens": 220,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x000000014154CE34",
+    "b": "0x0000000141560F9C",
+    "size_a": 781,
+    "size_b": 792,
+    "token_diff": 5,
+    "ratio": 0.9796,
+    "size_gap": 11,
+    "kind": "shape"
+   },
+   "middleware_members": 3,
+   "library_modules": [
+    "MSVC runtime"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: MSVC runtime=1"
+  },
+  {
+   "name": "g183_mov_push_push_push",
+   "min_size": 813,
+   "max_size": 845,
+   "count": 3,
+   "pair_count": 2,
+   "pair_kinds": {
+    "shape": 2
+   },
+   "members": [
+    {
+     "va": "0x0000000140836EC0",
+     "size": 813,
+     "tokens": 197,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001405AD0C0",
+     "size": 816,
+     "tokens": 198,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x00000001406452A0",
+     "size": 845,
+     "tokens": 201,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x00000001405AD0C0",
+    "b": "0x0000000140836EC0",
+    "size_a": 816,
+    "size_b": 813,
+    "token_diff": 5,
+    "ratio": 0.9873,
+    "size_gap": -3,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g184_push_push_push_push",
+   "min_size": 859,
+   "max_size": 891,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x00000001411247B0",
+     "size": 859,
+     "tokens": 202,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000141118450",
+     "size": 891,
+     "tokens": 206,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000141118450",
+    "b": "0x00000001411247B0",
+    "size_a": 891,
+    "size_b": 859,
+    "token_diff": 5,
+    "ratio": 0.9853,
+    "size_gap": -32,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g185_push_push_push_sub",
+   "min_size": 878,
+   "max_size": 909,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140C9F350",
+     "size": 878,
+     "tokens": 216,
+     "name": null,
+     "module": "D2CMP"
+    },
+    {
+     "va": "0x0000000140C9EEC0",
+     "size": 909,
+     "tokens": 217,
+     "name": null,
+     "module": "D2CMP"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140C9EEC0",
+    "b": "0x0000000140C9F350",
+    "size_a": 909,
+    "size_b": 878,
+    "token_diff": 4,
+    "ratio": 0.9885,
+    "size_gap": -31,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g186_push_push_push_lea",
+   "min_size": 950,
+   "max_size": 973,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140EED8D0",
+     "size": 950,
+     "tokens": 257,
+     "name": null,
+     "module": ""
+    },
+    {
+     "va": "0x0000000140EEDFD0",
+     "size": 973,
+     "tokens": 262,
+     "name": null,
+     "module": ""
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140EED8D0",
+    "b": "0x0000000140EEDFD0",
+    "size_a": 950,
+    "size_b": 973,
+    "token_diff": 5,
+    "ratio": 0.9904,
+    "size_gap": 23,
+    "kind": "shape"
+   },
+   "middleware_members": 0,
+   "library_modules": [],
+   "class": "target",
+   "class_reason": "no member is middleware; no library shape signals"
+  },
+  {
+   "name": "g187_cmp_movaps_addss_mov",
+   "min_size": 1133,
+   "max_size": 1143,
+   "count": 2,
+   "pair_count": 1,
+   "pair_kinds": {
+    "shape": 1
+   },
+   "members": [
+    {
+     "va": "0x0000000140DC4F90",
+     "size": 1133,
+     "tokens": 230,
+     "name": null,
+     "module": "FMOD"
+    },
+    {
+     "va": "0x0000000140DC5400",
+     "size": 1143,
+     "tokens": 232,
+     "name": null,
+     "module": "FMOD"
+    }
+   ],
+   "lead_pair": {
+    "a": "0x0000000140DC4F90",
+    "b": "0x0000000140DC5400",
+    "size_a": 1133,
+    "size_b": 1143,
+    "token_diff": 2,
+    "ratio": 0.9957,
+    "size_gap": 10,
+    "kind": "shape"
+   },
+   "middleware_members": 2,
+   "library_modules": [
+    "FMOD"
+   ],
+   "class": "middleware",
+   "class_reason": "all members state middleware; modules: FMOD=2"
+  }
+ ]
+}
