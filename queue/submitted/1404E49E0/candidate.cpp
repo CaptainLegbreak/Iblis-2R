@@ -1,4 +1,13 @@
-unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
+// FNV-1a over a string, one character a step (the compiler folds the first step into the seed at each call).
+// 0x00000001400649B0
+inline unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash)
+{
+    return *pString ? sub_00000001400649B0(pString + 1, (nHash ^ (unsigned char)*pString) * 0x100000001B3ull) : nHash;
+}
+inline unsigned long long HashName(const char* szName)
+{
+    return sub_00000001400649B0(szName, 0xCBF29CE484222325ull);
+}
 
 struct Payload_1404E49E0
 {
@@ -41,11 +50,11 @@ struct Screen_1404E49E0
 void Screen_1404E49E0::sub_00000001404E49E0(Message_1404E49E0* pMessage)
 {
     Payload_1404E49E0* pPayload = pMessage->pPayload;
-    if ((pMessage->nTarget == sub_00000001400649B0("nputMessage", 0xaf64044c86023084ull)
-            && pMessage->nAction == sub_00000001400649B0("ontrollerActionBegin", 0xaf63fe4c86022652ull)
+    if ((pMessage->nTarget == HashName("InputMessage")
+            && pMessage->nAction == HashName("ControllerActionBegin")
             && !pPayload->nRepeat)
-        || (pMessage->nTarget == sub_00000001400649B0("utorialTip", 0xaf64094c86023903ull)
-            && pMessage->nAction == sub_00000001400649B0("extTooltip", 0xaf64034c86022ed1ull))) {
+        || (pMessage->nTarget == HashName("TutorialTip")
+            && pMessage->nAction == HashName("NextTooltip"))) {
         ++nTips;
         sub_00000001404E4CC0();
         if (g_0000000141EF6910)
