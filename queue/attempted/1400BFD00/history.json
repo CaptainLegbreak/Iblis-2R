@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:20:22Z",
+  "released": "2026-12-23 05:42:01Z",
+  "reason": "one scheduling difference before the call of 0x140279650 (lea rdx before the store of [rsp+0x20], ours after); everything else equal; see NOTES",
+  "compiles": 22,
+  "distance": 1007,
+  "last_problem": "ITEM_HandleDropToGround: ours is 491 bytes, the original is 484",
+  "best": true
+ }
+]
