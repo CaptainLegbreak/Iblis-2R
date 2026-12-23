@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014141DB00",
+ "chat": "2r-9zy1",
+ "contributor": "claude",
+ "claimed": "2026-12-23 21:36:40Z",
+ "batch": "2r-9zy1-20261223133640",
+ "size": 253,
+ "name": "classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::SerializeWithCachedSizesToArray",
+ "file": "",
+ "via": "va"
+}
