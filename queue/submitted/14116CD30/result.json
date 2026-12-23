@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014116CD30",
+ "target": "HashSet_14116CD30::sub_000000014116CD30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_14116CD30::Iterator_14116CD30, InsertResult_14116CD30::InsertResult_14116CD30, Hash_14116CD30"
+ ],
+ "functions_verified": [
+  "0x000000014116CD30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a157254d205bd2fd7280bde02535487842f66b06343b4a972c70c28beedffb0d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:57:35",
+ "contributor": "claude",
+ "chat": "2r-twin2",
+ "attempts": 4,
+ "history": []
+}
