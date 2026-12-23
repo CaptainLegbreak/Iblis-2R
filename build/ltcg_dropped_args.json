@@ -3827,6 +3827,24 @@
    "sites": 6,
    "manual": true,
    "evidence": "checked 2026-12-23 by the verifier and 2r-l17k: three of the six call sites (0x140457565, 0x14045760B, 0x14045AD30) leave rcx unset after the call before; at 0x14045BC35 and 0x14047E4C9 it only holds a leftover pointer and at 0x14045ABD8 it can still be the caller's own first argument; the body writes ecx at +0x2e before any read, and the recorded definition declares the unused argument"
+  },
+  "0x0000000140FA83E0": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-l17k: neither call site (0x140FA6B90, 0x140FC754D) sets r9; the body saves r9b in its home slot and overwrites that slot with 0 at +0xbf before its address is taken or it is read; the recorded definition declares the argument"
+  },
+  "0x00000001410D8970": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-l17k: neither call site (0x14108DAD3, 0x1410D890A) stores the fifth argument's stack slot and the body never touches it; not recorded yet, so its own definition has to declare the argument"
   }
  }
 }
