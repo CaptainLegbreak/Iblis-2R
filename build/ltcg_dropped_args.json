@@ -3661,11 +3661,13 @@
   "0x0000000140399D30": {
    "name": "",
    "dropped": [
-    0
+    0,
+    1,
+    2
    ],
    "sites": 2,
    "manual": true,
-   "evidence": "never set at either of the two direct call sites and not read in the body: rcx is overwritten before its first use; no address taken"
+   "evidence": "never set at either of the two direct call sites and not read in the body: rcx is overwritten before its first use; no address taken; arguments 1 and 2 likewise: never set at either call site, rdx and r8 are overwritten before their first use"
   },
   "0x0000000140F80050": {
    "name": "",
@@ -3675,6 +3677,24 @@
    "sites": 4,
    "manual": true,
    "evidence": "never set at any of the four direct call sites and not read in the body: edx is overwritten before its first use; no address taken"
+  },
+  "0x000000014081D6F0": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "the slot [rsp+0x20] is never set at either of the two direct call sites and not read in the body; no address taken"
+  },
+  "0x0000000140339860": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 13,
+   "manual": true,
+   "evidence": "never set for the call at any of the thirteen direct call sites (where rcx was written since the last call it is left over from an address or a comparison before it) and not read in the body: rcx is overwritten before its first use; no address taken"
   }
  }
 }
