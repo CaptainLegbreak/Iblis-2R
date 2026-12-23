@@ -20,6 +20,8 @@ How it works:
 - 21:42, 2r-cx7a, `argument`: 0x1413B2170 (DNSServiceResolve) arguments 1 (flags) and 6 (the callback), for 0x14138F870 (my source is byte-equal but for these two setups). The recorded definition writes both itself: edx = 0x400
   and the callback's address are set in the body, and the argument's slot is only written, never read. The only call is 0x14138F8B4 in 0x14138F870: rdx still holds the interface number there, and nothing is stored at
   [rsp+30h]. The source passes 0 and nullptr. No other reference to the function.
+- 21:55, 2r-cx7a, `argument`: 0x1413208D0 argument 3 (the default value), for 0x14134B9D0. The recorded definition ignores it: the body has `xor r9d, r9d` at +0x36 before any use of r9, and never reads its home slot. The only call is
+  0x14134BC70, which always passes 0 (a counter starts at 0), so the 0 in my source is also the known value.
 
 ## Answered
 - 20:31, 2r-cx7a, `argument`: 0x141101950 argument 0 and 0x141101A60 argument 0. **Pass (2r-c104, 20:40), in the table.**
