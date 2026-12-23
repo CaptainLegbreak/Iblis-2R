@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 19:49:30Z",
+  "released": "2026-12-23 20:00:07Z",
+  "reason": "Waits for the home-slot change 57c6cbcd3c: EQUAL with it in a scratch copy (r14 and the two-byte packet change home slots together), two halts' dropped text argument as reviewed. Source kept.",
+  "compiles": 4,
+  "distance": 1014,
+  "last_problem": "sub_0000000140391430: ours is 463 bytes, the original is 449",
+  "best": true
+ }
+]
