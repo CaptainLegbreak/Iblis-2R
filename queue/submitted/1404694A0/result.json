@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404694A0",
+ "target": "sub_00000001404694A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::getObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, DATATBLS_GetDataTables, UNITS_GetItemsTxtVersion, DUNGEON_IsTownLevel, UNITS_IsInTown, SKILLS_Calc, D2GAME_EVENTS_DeleteWithParam, OptionalArea::OptionalArea, SKILLS_GetPeriodicDelay, SKILLS_RemoveState"
+ ],
+ "functions_verified": [
+  "0x00000001404694A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x552",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8499617fd282f4d4d37005af13a08fde0e4df5fb387b94c1c97bd619fb776e1e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:00:53",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": []
+}
