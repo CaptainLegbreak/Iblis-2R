@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F9EC30",
+ "target": "sub_0000000140F9EC30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocateObject, operator new, MemberList::MemberList, ClassInfo::ClassInfo, NewClassInfo, MemberInfo::Apply, MemberInfo::ApplyHere, MemberInfo::Apply, MemberInfo::Category, MemberInfo::Apply, Handler::Handler, Handler::Handler, Handler::Set, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, Settings::With, Entry::Entry, EntryArray::EntryArray, EntryArray::Grown, EntryArray::PushBack, EntryArray::~EntryArray, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::Join, IntSettings::With, IntSettings::With, IntSettings::~IntSettings, Vec4::Vec4, Entries4::~Entries4, Vec4Settings::Vec4Settings, Vec4Settings::With, Vec4Settings::~Vec4Settings, AddFirst, Add, Add"
+ ],
+ "functions_verified": [
+  "0x00000001407EED70",
+  "0x0000000140F9EC30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c23ea302698be2a8f2b609fff4827d5ce46fc9090bcadfd311e33f2ee53f4a71",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 15:36:15",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l11q",
+   "contributor": "claude",
+   "claimed": "2026-12-23 04:43:46Z",
+   "released": "2026-12-23 05:08:57Z",
+   "reason": "4 lines off: two loads in the inlined 0x140F072E0 join have base and index the other way round ([rcx+r15]); source handoff/lane11-files/classinfo/140F9EC30-close.cpp",
+   "compiles": 1,
+   "distance": 4,
+   "last_problem": "sub_0000000140F9EC30: 4 byte(s) differ, first at +0xa6e: ours 49 8b 04 0f 48 89 44 24 / original 4a 8b 04 39 48 89 44 24",
+   "best": true
+  }
+ ]
+}

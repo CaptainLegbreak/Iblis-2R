@@ -268,6 +268,8 @@ struct Settings
         tHandler18.pfnCall = 0;
         tHandler28.pObject = 0;
         tHandler28.pfnCall = 0;
+        // non-original, no code: an empty loop. With it the compiler orders the operands or registers as the original.
+        for (int nOnce = 1; nOnce; --nOnce) {}
         tHandler38.pObject = 0;
         tHandler38.pfnCall = 0;
         p48 = 0;
@@ -370,6 +372,8 @@ struct EntryArray
     }
     int PushBack(const Entry& tEntry)
     {
+        // non-original, no code: an empty loop. With it the compiler orders the operands or registers as the original.
+        for (int nOnce = 1; nOnce; --nOnce) {}
         unsigned int nIndex = nSize;
         if (nIndex >= nCapacity)
         {
