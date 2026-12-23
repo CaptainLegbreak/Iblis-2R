@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A8A90",
+ "target": "sub_00000001413A8A90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, String_140035890::String_140035890, RefCount_1413A8A90::RefCount_1413A8A90, RefCount_1413A8A90::DeleteThis, WeakRef_1413A8A90::WeakRef_1413A8A90, WeakRef_1413A8A90::~WeakRef_1413A8A90, SharedRef_1413A8A90::SharedRef_1413A8A90, String_140088E90::String_140088E90, String_140088E90::~String_140088E90, Address_13463A0::~Address_13463A0, RefCount_1405587A0::IncrefNz, RefCount_1405587A0::Release, WeakRef_1413A7BD0::WeakRef_1413A7BD0, Ref_1413A7BD0::Ref_1413A7BD0, Ref_1413A7BD0::~Ref_1413A7BD0, Callable_1413A8A90::Callable_1413A8A90, Callable_1413A8A90::Target, Callable_1413A8A90::operator(), Session_1413A8A90::Session_1413A8A90, Make_1413A8A90, Make_1413A8A90, ?0AEBUWeakRef_1413A7BD0, ?0AEAPEAUServer_1413A74C0"
+ ],
+ "functions_verified": [
+  "0x00000001413A7BD0",
+  "0x00000001413A8A90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0b18ded9f1edba9731a5c96ceb1bf62775974525de61ecd63fc6bc7636c5c54e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 15:03:24",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
