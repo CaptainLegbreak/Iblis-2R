@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014037E620",
+ "target": "PARTY_ShareGoldDrop",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AsUnit, STATLIST_UnitGetStatValue, DUNGEON_GetLevelIdFromRoom, SUNIT_GetPartyId, PARTY_FindParty, SUNIT_GetServerUnit, PARTY_CountLivingUnits, PARTY_GetLivingUnitsInSameLevel, PARTY_CalculatePickAndDrop, PLRTRADE_AddGold"
+ ],
+ "functions_verified": [
+  "0x0000000140377260",
+  "0x000000014037E620"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x327",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c482a18d8ade3454bf9a7085a1f5724a29247cecbee30c45b776dea13609f162",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:15:32",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
