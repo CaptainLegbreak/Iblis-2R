@@ -1,0 +1,1 @@
+cd /home/claude/iblis-2r; python3 /root/tt/pgodis.py work/$1/candidate.obj 0x$1 2>&1 | sed 's/\[rip[^]]*\]/[rip]/g; s/call    0x[0-9a-f]*/call/g; s/call    -\?0x[0-9a-f]*/call/g' | awk -F'|' '{a=substr($1,3); gsub(/ +$/,"",a); gsub(/^ +/,"",$2); gsub(/ +$/,"",$2); if (a!=$2) print a " | " $2}'

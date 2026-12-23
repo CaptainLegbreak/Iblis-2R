@@ -4211,3 +4211,20 @@ Rules, open reviews and scripts: `docs/handoff/verifier.md`.
 - **Lock, clear, unlock with swapped registers**: call EnterCriticalSection and LeaveCriticalSection directly and keep the pointer in a local; a guard class changes the registers (0x1410EBC90).
 - **A field read again right after a conditional store to it**: pass the whole string by const reference to a small inline function (0x1410E9350).
 - **`movaps xmm, mask; andps xmm, [p]`**: `_mm_and_ps(mask, pPoint[i])` with an index; a moving pointer loads the point first (0x141030010).
+
+## Fresh functions, libraries and last differences (2r-l12x, 2026-12-23)
+
+Each of these made at least one function equal; the address is an example.
+
+- **Try `// iblis: std:c++17` as soon as the structure is right.** It changes how an allocator call is set up (`mov rcx, rax` first, table in rax) and finished a function that
+  several chats had left at three instructions (0x1404F0C70, 0x141339270).
+- **An allocator or other global whose load moves above stores through pointers**: the link knew that nobody takes its address. Declare it `static` with its marker (0x1405874F0).
+- **An argument's home slot reused for a saved register or a temporary**: copy the parameter into a local first and use the copy.
+- **memset by its own name**, not by address, or small clears are not inlined; small constant tables as `static const` in the file, not `extern`.
+- **A flag and the text next to it in a nested struct with its own Init** keep their stores interleaved; written one after the other in the outer constructor they swap (0x140D386A0).
+- **EASTL adjust_heap** with top, size and position as three parameters settles r8 and r9 (0x140B74950).
+- **A size subtracted twice**: the count of 1 as a constant the compiler learns late, `size_t k_ = 1; size_t& k = k_;` (0x1404CD4F0).
+- **A value loaded before a branch where ours loads it inside**: copy it into a local struct that holds a one-element array (0x14138B680).
+- **Packet handlers**: `D2_ASSERT(nPacketSize == sizeof(Packet)); Packet tPacket = *pPacket;` with a packed struct, then the unit by its id (0x140353560).
+
+Unfinished sources, scripts, more forms and next steps: `docs/handoff/lane12.md`.
