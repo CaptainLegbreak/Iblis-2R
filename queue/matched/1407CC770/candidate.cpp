@@ -5,7 +5,7 @@
 struct _RTL_SRWLOCK;
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
-extern char g_0000000141E2A0D8[];   // 0x0000000141E2A0D8
+extern _RTL_SRWLOCK g_0000000141E2A0D8;   // 0x0000000141E2A0D8
 
 struct IAllocator_415AEB00
 {
@@ -129,11 +129,11 @@ inline Iterator_1407CC770 Find_1407CC770(Iterator_1407CC770 tFirst, Iterator_140
 // 0x00000001407CC770
 const char* sub_00000001407CC770(const char* szText)
 {
-    AcquireSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141E2A0D8);
+    AcquireSRWLockExclusive(&g_0000000141E2A0D8);
     Iterator_1407CC770 tFound = Find_1407CC770(g_0000000141BBC168.pNext, &g_0000000141BBC168, szText);
     if (tFound == Iterator_1407CC770(&g_0000000141BBC168))
         tFound = Insert_1407CC770(g_0000000141BBC168.pNext, Inner_14051EDB0(szText));
     const char* szResult = (*tFound).pData;
-    ReleaseSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141E2A0D8);
+    ReleaseSRWLockExclusive(&g_0000000141E2A0D8);
     return szResult;
 }

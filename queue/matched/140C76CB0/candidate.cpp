@@ -25,7 +25,8 @@ inline IAllocator* GetAllocator_140C76CB0()
     return g_pAllocator;
 }
 
-extern const char g_00000001417364A8[];   // 0x00000001417364A8
+struct RecordVtbl_1404DF480;
+extern const RecordVtbl_1404DF480 g_00000001417364A8;   // 0x00000001417364A8
 
 template <unsigned long long N>
 struct FixedString_140C76CB0
@@ -84,7 +85,7 @@ struct Record_140C76CB0 : RecordBase_140C76CB0
     char pad0x120[0x20];                    // 0x120
     FixedVector_140C76CB0<8> tEntries;      // 0x140
 
-    Record_140C76CB0() : RecordBase_140C76CB0(g_00000001417364A8) {}
+    Record_140C76CB0() : RecordBase_140C76CB0(&g_00000001417364A8) {}
 };
 
 struct Deletable_140C76CB0

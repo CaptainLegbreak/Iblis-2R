@@ -11,7 +11,8 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 #include <new>
 
-extern const char g_00000001417364A8[];   // 0x00000001417364A8
+struct RecordVtbl_1404DF480;
+extern const RecordVtbl_1404DF480 g_00000001417364A8;   // 0x00000001417364A8
 
 struct String_140035890;
 struct View_1404D54C0;
@@ -118,7 +119,7 @@ struct Base_1404DF860
     Base_1404DF860(const Base_1404DF860& tOther)
         : n08(tOther.n08), n10(tOther.n10), n18(tOther.n18), n20(tOther.n20), n28(tOther.n28)
     {
-        pVtbl = reinterpret_cast<const RecordVtbl_1404DF480*>(g_00000001417364A8);
+        pVtbl = &g_00000001417364A8;
     }
 };
 struct Record_1404DF860 : Base_1404DF860

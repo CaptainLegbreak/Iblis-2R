@@ -6,11 +6,12 @@
 extern "C" __declspec(dllimport) void __stdcall InitializeSRWLock(void* pSRWLock);
 int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
 void sub_00000001415B9DD0();   // 0x00000001415B9DD0
-extern char g_0000000141E2A0D8[];   // 0x0000000141E2A0D8
+struct _RTL_SRWLOCK;
+extern _RTL_SRWLOCK g_0000000141E2A0D8;   // 0x0000000141E2A0D8
 
 // 0x000000014003F080
 void sub_000000014003F080()
 {
-    InitializeSRWLock(g_0000000141E2A0D8);
+    InitializeSRWLock(&g_0000000141E2A0D8);
     atexit(sub_00000001415B9DD0);
 }

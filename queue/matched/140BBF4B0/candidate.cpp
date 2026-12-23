@@ -109,8 +109,8 @@ struct FactoryCache_140BBF4B0
     void** Call(void** ppResult);
 };
 extern FactoryCache_140BBF4B0 g_00000001420935D0;   // 0x00000001420935D0
-extern char g_00000001420935E0[];   // 0x00000001420935E0
-extern char g_00000001420935F0[];   // 0x00000001420935F0
+extern SLIST_ENTRY g_00000001420935E0;   // 0x00000001420935E0
+extern SLIST_HEADER g_00000001420935F0;   // 0x00000001420935F0
 
 inline void* Invoke(D2Object140BBEC50Strc* const& pFactory)
 {
@@ -146,7 +146,7 @@ void** FactoryCache_140BBF4B0::Call(void** ppResult)
         if (_InterlockedCompareExchangePointer((void* volatile*)&g_00000001420935D0.pObject, pLeft, nullptr) == nullptr)
         {
             pObject = nullptr;
-            InterlockedPushEntrySList((SLIST_HEADER*)g_00000001420935F0, (SLIST_ENTRY*)g_00000001420935E0);
+            InterlockedPushEntrySList(&g_00000001420935F0, &g_00000001420935E0);
             pLeft = nullptr;
         }
         *ppResult = Invoke(g_00000001420935D0.pObject);

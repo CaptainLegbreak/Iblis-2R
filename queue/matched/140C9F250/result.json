@@ -22,5 +22,17 @@
  "attempts": 2,
  "history": [],
  "verifier": "legbreak",
- "verified": "2026-12-20 03:59:18"
+ "verified": "2026-12-20 03:59:18",
+ "reworks": [
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

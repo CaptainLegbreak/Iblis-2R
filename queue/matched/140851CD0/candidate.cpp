@@ -42,14 +42,14 @@ extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* SRWL
 struct Registry_14064ACE0;
 void sub_0000000140BBDAF0(Registry_14064ACE0* pRegistry, void* pEntry);   // 0x0000000140BBDAF0
 extern Registry_14064ACE0* g_0000000141D0B5E0;   // 0x0000000141D0B5E0
-extern char g_0000000141D0B5E8[];   // 0x0000000141D0B5E8
+extern _RTL_SRWLOCK g_0000000141D0B5E8;   // 0x0000000141D0B5E8
 
 // Returns a block to the shared registry under its lock.
 inline void FreeLocked_140851CD0(void* pMemory)
 {
-    AcquireSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
+    AcquireSRWLockExclusive(&g_0000000141D0B5E8);
     sub_0000000140BBDAF0(g_0000000141D0B5E0, pMemory);
-    ReleaseSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
+    ReleaseSRWLockExclusive(&g_0000000141D0B5E8);
 }
 
 // A chained hash table: its bucket count and bucket array.

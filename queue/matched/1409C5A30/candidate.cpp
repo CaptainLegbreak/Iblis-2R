@@ -1,6 +1,6 @@
 struct Registry_140A15F10;
 void sub_0000000140A15F10(Registry_140A15F10* pThis, int nId, void* pPayload);   // 0x0000000140A15F10
-extern char g_0000000141D0C9E8[];   // 0x0000000141D0C9E8
+extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
 extern const char g_00000001417617E0[];   // 0x00000001417617E0
 
 struct sub_0000000140104820_Buffer
@@ -47,7 +47,7 @@ static __forceinline void ReleaseResource(void*& pResource)
 {
     if (pResource)
     {
-        sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 11, pResource);
+        sub_0000000140A15F10(&g_0000000141D0C9E8, 11, pResource);
         pResource = nullptr;
     }
 }
@@ -76,7 +76,7 @@ Object_1409C5A30::~Object_1409C5A30()
         for (; p != pEnd; ++p)
         {
             if (*p)
-                sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 11, *p);
+                sub_0000000140A15F10(&g_0000000141D0C9E8, 11, *p);
         }
         pList->nCount = 0;
     }

@@ -5,7 +5,7 @@ struct Owner_1409010A0
     void Add(void* pItem);   // 0x00000001409010A0
 };
 extern char g_0000000141D0B978[];   // 0x0000000141D0B978
-extern char g_0000000141D0C9E8[];   // 0x0000000141D0C9E8
+extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
 extern void* g_0000000141DEAF30;   // 0x0000000141DEAF30
 
 struct Releaser_1409C1660
@@ -43,7 +43,7 @@ void sub_00000001409C1660(Resources_1409C1660* pResources)
         }
         if (pResources->aPayloads[i])
         {
-            sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 2, pResources->aPayloads[i]);
+            sub_0000000140A15F10(&g_0000000141D0C9E8, 2, pResources->aPayloads[i]);
             pResources->aPayloads[i] = nullptr;
         }
         List_1409C1660* pList = &pResources->aLists[i];
@@ -52,7 +52,7 @@ void sub_00000001409C1660(Resources_1409C1660* pResources)
         for (; p != pEnd; ++p)
         {
             if (*p)
-                sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 2, *p);
+                sub_0000000140A15F10(&g_0000000141D0C9E8, 2, *p);
         }
         pList->nCount = 0;
         if (pResources->aObjects[i])

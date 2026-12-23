@@ -9,7 +9,7 @@ struct Owner_140901330
 {
     void Add(void* pItem);   // 0x0000000140901330
 };
-extern char g_0000000141D0C9E8[];   // 0x0000000141D0C9E8
+extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
 extern char g_0000000141D0B978[];   // 0x0000000141D0B978
 extern long g_0000000141E4AFCC;   // 0x0000000141E4AFCC
 
@@ -48,12 +48,12 @@ void sub_000000014084C910(Resource_14084C910* pThis)
     if (pThis->pExternal && g_0000000141EFC168)
         g_0000000141EFC168->Release(pThis->pExternal);
     if (pThis->pCurrent)
-        sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 0x19, pThis->pCurrent);
+        sub_0000000140A15F10(&g_0000000141D0C9E8, 0x19, pThis->pCurrent);
     void* pPending = pThis->pPending;
     if (pPending && pPending != pThis->pCurrent)
-        sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 0x19, pPending);
+        sub_0000000140A15F10(&g_0000000141D0C9E8, 0x19, pPending);
     if (pThis->pPayload)
-        sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 0x14, pThis->pPayload);
+        sub_0000000140A15F10(&g_0000000141D0C9E8, 0x14, pThis->pPayload);
     pThis->pHandle = nullptr;
     pThis->pExternal = nullptr;
     pThis->pCurrent = nullptr;

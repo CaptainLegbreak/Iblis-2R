@@ -11,7 +11,7 @@ struct Registry_14064ACE0;
 void sub_0000000140BBDAF0(Registry_14064ACE0* pRegistry, void* pEntry);   // 0x0000000140BBDAF0
 
 extern Registry_14064ACE0* g_0000000141D0B5E0;   // 0x0000000141D0B5E0
-extern char g_0000000141D0B5E8[];   // 0x0000000141D0B5E8
+extern _RTL_SRWLOCK g_0000000141D0B5E8;   // 0x0000000141D0B5E8
 
 struct IAllocator_415AEB00
 {
@@ -52,9 +52,9 @@ struct PoolBuffer_1408522E0
         if (tBuffer.nCapacity >= 0)
         {
             void* pMemory = tBuffer.pData;
-            AcquireSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
+            AcquireSRWLockExclusive(&g_0000000141D0B5E8);
             sub_0000000140BBDAF0(g_0000000141D0B5E0, pMemory);
-            ReleaseSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
+            ReleaseSRWLockExclusive(&g_0000000141D0B5E8);
             tBuffer.pData = nullptr;
         }
     }

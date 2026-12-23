@@ -11,7 +11,8 @@ struct Face_1409ECF20
     GotoTableFn_1409ECF20 pfnGotoTable;       // 0x2A0
 };
 
-extern const char g_000000014165F690[];   // 0x000000014165F690
+struct FT_Frame_Field_FT;
+extern const FT_Frame_Field_FT g_000000014165F690;   // 0x000000014165F690
 struct FT_Frame_Field_FT;
 typedef int FT_Error;
 struct FT_StreamRec_FT;
@@ -26,7 +27,7 @@ int sub_00000001409ECF20(Face_1409ECF20* pFace, FT_StreamRec_FT* pStream)
     if (nError)
         goto Exit;
 
-    if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165F690, pFace->aTable)) != 0)
+    if ((nError = sub_00000001409D9810(pStream, &g_000000014165F690, pFace->aTable)) != 0)
         goto Exit;
 
 Exit:

@@ -54,7 +54,8 @@ struct Registration_14016C970
     Map_1400893F0 tClasses;                     // 0x10
 };
 
-extern char g_00000001419EA018[];   // 0x00000001419EA018
+struct BlzHashTable;
+extern BlzHashTable g_00000001419EA018;   // 0x00000001419EA018
 extern Registration_14016C970** g_00000001419EA020;   // 0x00000001419EA020
 
 struct Iterator_14016C970
@@ -91,7 +92,7 @@ bool UI_HasAdvancedStashRegistrationForItemClass(unsigned int nClass)
         return false;
     Iterator_14016C970 it;
     it.ppBucket = g_00000001419EA020;
-    it.ppEnd = g_00000001419EA020 + *reinterpret_cast<unsigned long long*>(g_00000001419EA018);
+    it.ppEnd = g_00000001419EA020 + *reinterpret_cast<unsigned long long*>(&g_00000001419EA018);
     it.pNode = *it.ppBucket;
     if (!it.pNode)
     {

@@ -18,7 +18,8 @@ struct Face_1409EDA80
     GotoTableFn_1409EDA80 pfnGotoTable;     // 0x2A0
 };
 
-extern const char g_00000001416600B0[];   // 0x00000001416600B0
+struct FT_Frame_Field_FT;
+extern const FT_Frame_Field_FT g_00000001416600B0;   // 0x00000001416600B0
 struct FT_Frame_Field_FT;
 typedef int FT_Error;
 struct FT_StreamRec_FT;
@@ -47,7 +48,7 @@ int sub_00000001409EDA80(Face_1409EDA80* pFace, FT_StreamRec_FT* pStream, unsign
         pHeader = (HoriHeader_1409EDA80*)((char*)pFace + 0x138);
     }
 
-    if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_00000001416600B0, pHeader)) != 0)
+    if ((nError = sub_00000001409D9810(pStream, &g_00000001416600B0, pHeader)) != 0)
         goto Fail;
 
     pHeader->long_metrics = nullptr;

@@ -34,6 +34,16 @@
     "0x0000000140C03910"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

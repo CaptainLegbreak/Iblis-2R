@@ -61,5 +61,17 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-22 08:23:42"
+ "verified": "2026-12-22 08:23:42",
+ "reworks": [
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

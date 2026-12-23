@@ -18,7 +18,7 @@ void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 
 struct Registry_140A15F10;
 void sub_0000000140A15F10(Registry_140A15F10* a1, int a2, void* a3);   // 0x0000000140A15F10
-extern char g_0000000141D0C9E8[];   // 0x0000000141D0C9E8
+extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
 extern const char g_0000000141761930[];   // 0x0000000141761930
 
 // An array on the renderer's own allocator.
@@ -113,7 +113,7 @@ struct Resource_1409CA400
     ~Resource_1409CA400()
     {
         if (pObject)
-            sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 0x1B, pObject);
+            sub_0000000140A15F10(&g_0000000141D0C9E8, 0x1B, pObject);
     }
 };
 

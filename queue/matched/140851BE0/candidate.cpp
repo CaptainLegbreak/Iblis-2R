@@ -22,7 +22,7 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-extern char g_0000000141D0B5E8[];   // 0x0000000141D0B5E8
+extern _RTL_SRWLOCK g_0000000141D0B5E8;   // 0x0000000141D0B5E8
 
 // A path with a 0x9A-character buffer of its own; the capacity's top bit marks that buffer.
 struct Payload_1402A5F60
@@ -93,9 +93,9 @@ unsigned long long sub_0000000140851BE0(void* pMap, const Payload_1402A5F60& tKe
         return 0;
     Node_140851AC0* pNext = pNode->pNext;
     pNode->tPair.~Pair_140851AC0();
-    AcquireSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
+    AcquireSRWLockExclusive(&g_0000000141D0B5E8);
     sub_0000000140BBDAF0((Control_140BBD210*)g_0000000141D0B5E0, pNode);
-    ReleaseSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
+    ReleaseSRWLockExclusive(&g_0000000141D0B5E8);
     *ppLink = pNext;
     --g_0000000141D0B620;
     return 1;

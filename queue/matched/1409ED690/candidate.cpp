@@ -27,10 +27,11 @@ struct Face_1409ED690
     GotoTableFn_1409ED690 pfnGotoTable;     // 0x2A0
 };
 
-extern const char g_000000014165F830[];   // 0x000000014165F830
-extern const char g_000000014165F818[];   // 0x000000014165F818
-extern const char g_000000014165FD28[];   // 0x000000014165FD28
-extern const char g_000000014165F9C8[];   // 0x000000014165F9C8
+struct FT_Frame_Field_FT;
+extern const FT_Frame_Field_FT g_000000014165F830;   // 0x000000014165F830
+extern const FT_Frame_Field_FT g_000000014165F818;   // 0x000000014165F818
+extern const FT_Frame_Field_FT g_000000014165FD28;   // 0x000000014165FD28
+extern const FT_Frame_Field_FT g_000000014165F9C8;   // 0x000000014165F9C8
 struct FT_Frame_Field_FT;
 typedef int FT_Error;
 struct FT_StreamRec_FT;
@@ -48,7 +49,7 @@ int sub_00000001409ED690(Face_1409ED690* pFace, FT_StreamRec_FT* pStream)
         goto Exit;
 
     os2 = &pFace->os2;
-    if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165F830, os2)) != 0)
+    if ((nError = sub_00000001409D9810(pStream, &g_000000014165F830, os2)) != 0)
         goto Exit;
 
     os2->ulCodePageRange1 = 0;
@@ -63,17 +64,17 @@ int sub_00000001409ED690(Face_1409ED690* pFace, FT_StreamRec_FT* pStream)
 
     if (os2->version >= 0x0001)
     {
-        if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165F818, os2)) != 0)
+        if ((nError = sub_00000001409D9810(pStream, &g_000000014165F818, os2)) != 0)
             goto Exit;
 
         if (os2->version >= 0x0002)
         {
-            if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165FD28, os2)) != 0)
+            if ((nError = sub_00000001409D9810(pStream, &g_000000014165FD28, os2)) != 0)
                 goto Exit;
 
             if (os2->version >= 0x0005)
             {
-                if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165F9C8, os2)) != 0)
+                if ((nError = sub_00000001409D9810(pStream, &g_000000014165F9C8, os2)) != 0)
                     goto Exit;
             }
         }

@@ -38,7 +38,7 @@ struct Object_1407C8F40;
 void sub_0000000140BBDAF0(Control_140BBD210* pControl, void* pMemory);   // 0x0000000140BBDAF0
 void* sub_000000014064B670(sub_000000014064B710_Object* pPool, void* pOld, unsigned long long nSize, long long nKind);   // 0x000000014064B670
 Object_1407C8F40* sub_00000001407C8F40(Object_1407C8F40* pMemory);   // 0x00000001407C8F40
-extern char g_0000000141D0B0D0[];   // 0x0000000141D0B0D0
+extern sub_000000014064B710_Object g_0000000141D0B0D0;   // 0x0000000141D0B0D0
 extern void* g_0000000141D0B0F0;   // 0x0000000141D0B0F0
 extern _RTL_SRWLOCK g_0000000141D0B0F8;   // 0x0000000141D0B0F8
 
@@ -58,7 +58,7 @@ public:
             ReleaseSRWLockExclusive(&g_0000000141D0B0F8);
             return 0;
         }
-        return sub_000000014064B670(reinterpret_cast<sub_000000014064B710_Object*>(g_0000000141D0B0D0), originalPtr, newSize, 1);
+        return sub_000000014064B670(&g_0000000141D0B0D0, originalPtr, newSize, 1);
     }
 };
 

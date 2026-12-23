@@ -67,7 +67,7 @@ struct Table_140C9F250
 
 extern _RTL_SRWLOCK g_0000000141D22698;   // 0x0000000141D22698
 extern char g_0000000141D226A0[];   // 0x0000000141D226A0
-extern char g_0000000141D226C0[];   // 0x0000000141D226C0
+extern List_140C9F8A0 g_0000000141D226C0;   // 0x0000000141D226C0
 
 // Under the registry lock, empties its string table and its list.
 // 0x0000000140C9F250
@@ -75,6 +75,6 @@ void sub_0000000140C9F250()
 {
     AcquireSRWLockExclusive(&g_0000000141D22698);
     reinterpret_cast<Table_140C9F250*>(g_0000000141D226A0)->Clear();
-    sub_0000000140C9F8A0(reinterpret_cast<List_140C9F8A0*>(g_0000000141D226C0));
+    sub_0000000140C9F8A0(&g_0000000141D226C0);
     ReleaseSRWLockExclusive(&g_0000000141D22698);
 }

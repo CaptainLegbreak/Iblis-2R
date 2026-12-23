@@ -3,7 +3,8 @@
 void sub_00000001407E3970(void* pObject);   // 0x00000001407E3970
 int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
 void sub_00000001415BB390();   // 0x00000001415BB390
-extern char g_000000014208D7B0[2592];   // 0x000000014208D7B0
+struct Ref_1408D1CF0;
+extern Ref_1408D1CF0 g_000000014208D7B0;   // 0x000000014208D7B0
 
 // non-original: the compiler's `vector constructor iterator' (??_H), written out so it inlines here as in ??__E
 inline void VectorConstructorIterator(void* pArray, unsigned long long nSize, unsigned long long nCount, void (*pfnCtor)(void*))
@@ -18,6 +19,6 @@ inline void VectorConstructorIterator(void* pArray, unsigned long long nSize, un
 // 0x0000000140040410
 void sub_0000000140040410()
 {
-    VectorConstructorIterator(g_000000014208D7B0, 8, 324, sub_00000001407E3970);
+    VectorConstructorIterator(&g_000000014208D7B0, 8, 324, sub_00000001407E3970);
     atexit(sub_00000001415BB390);
 }

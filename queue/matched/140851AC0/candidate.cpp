@@ -12,7 +12,7 @@ struct Control_140BBD210;
 void* sub_0000000140BBD990(Control_140BBD210* pControl, unsigned long long nAlign, unsigned long long nSize);   // 0x0000000140BBD990
 struct Registry_14064ACE0;
 extern Registry_14064ACE0* g_0000000141D0B5E0;   // 0x0000000141D0B5E0
-extern char g_0000000141D0B5E8[];   // 0x0000000141D0B5E8
+extern _RTL_SRWLOCK g_0000000141D0B5E8;   // 0x0000000141D0B5E8
 
 // A path with a 0x9A-character buffer of its own; the capacity's top bit marks that buffer.
 struct Payload_1402A5F60
@@ -61,9 +61,9 @@ extern unsigned long long g_0000000141D0B620;   // 0x0000000141D0B620
 
 inline void* Allocate_140851AC0(unsigned long long nSize, unsigned long long nAlign)
 {
-    AcquireSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
+    AcquireSRWLockExclusive(&g_0000000141D0B5E8);
     void* pMemory = sub_0000000140BBD990((Control_140BBD210*)g_0000000141D0B5E0, nAlign, nSize);
-    ReleaseSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
+    ReleaseSRWLockExclusive(&g_0000000141D0B5E8);
     return pMemory;
 }
 

@@ -1,6 +1,6 @@
 struct Registry_140A15F10;
 void sub_0000000140A15F10(Registry_140A15F10* pThis, int nId, void* pPayload);   // 0x0000000140A15F10
-extern char g_0000000141D0C9E8[];   // 0x0000000141D0C9E8
+extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
 void sub_000000014084CCB0(void* pResource);   // 0x000000014084CCB0
 
 // An owning pointer released through 0x14084CCB0.
@@ -42,11 +42,11 @@ Owner_140982910::~Owner_140982910()
     for (int i = 0; i < 6; ++i)
     {
         if (aSlots[i].pA)
-            sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 0x11, aSlots[i].pA);
+            sub_0000000140A15F10(&g_0000000141D0C9E8, 0x11, aSlots[i].pA);
         if (aSlots[i].pB)
-            sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 0x19, aSlots[i].pB);
+            sub_0000000140A15F10(&g_0000000141D0C9E8, 0x19, aSlots[i].pB);
         if (aSlots[i].pC)
-            sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 0x14, aSlots[i].pC);
+            sub_0000000140A15F10(&g_0000000141D0C9E8, 0x14, aSlots[i].pC);
         aSlots[i].pA = nullptr;
         aSlots[i].pB = nullptr;
         aSlots[i].pC = nullptr;

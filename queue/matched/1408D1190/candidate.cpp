@@ -71,7 +71,7 @@ struct Cell_1408D1190
     float fScale;          // 0x18
     char unk1C[4];
 };
-extern char g_0000000141E4BF50[];   // 0x0000000141E4BF50
+extern Cell_1408D1190 g_0000000141E4BF50;   // 0x0000000141E4BF50
 
 struct Size_1408D1190
 {
@@ -94,7 +94,7 @@ inline void SetSize(int nWidth, int nHeight)
 void sub_00000001408D1190(const Size_1408D1190* pSize, float fScale)
 {
     Holder_1408D1190 tCurrent((*(Shared_140144890**)&g_0000000141E4EC70));
-    for (Cell_1408D1190* pCell = ((Cell_1408D1190*)g_0000000141E4BF50); pCell != ((Cell_1408D1190*)g_0000000141E4BF50) + 324; ++pCell)
+    for (Cell_1408D1190* pCell = (&g_0000000141E4BF50); pCell != (&g_0000000141E4BF50) + 324; ++pCell)
     {
         Pair_1408D1190 tWords = {};
         pCell->tWords = tWords;

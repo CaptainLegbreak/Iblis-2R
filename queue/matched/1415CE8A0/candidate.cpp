@@ -9,7 +9,8 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-extern char g_0000000141D20F20[];   // 0x0000000141D20F20
+struct String_140035890;
+extern String_140035890 g_0000000141D20F20;   // 0x0000000141D20F20
 extern long long g_0000000141D20F30;   // 0x0000000141D20F30
 
 // 0x00000001415CE8A0

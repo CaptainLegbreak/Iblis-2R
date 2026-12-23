@@ -13,7 +13,8 @@ struct Delegate_140F0F2C0
     void (*pfnInvoke)(void (*pfnCallback)());
 };
 
-extern char g_0000000141EBB160[];   // 0x0000000141EBB160
+struct SharedLock_14093E9A0;
+extern SharedLock_14093E9A0 g_0000000141EBB160;   // 0x0000000141EBB160
 extern char g_0000000141EBB150[];   // 0x0000000141EBB150
 
 struct SharedLock_14093E9A0;
@@ -31,7 +32,7 @@ bool sub_0000000140F14C40()
     call.pfnInvoke = sub_0000000140F14CC0;
     call.pfnCallback = sub_0000000140F14BF0;
     Guard_14093E9A0 guard;
-    sub_000000014093E9A0(&guard, (SharedLock_14093E9A0*)g_0000000141EBB160);
+    sub_000000014093E9A0(&guard, &g_0000000141EBB160);
     unsigned char nResult;
     sub_0000000140F0F2C0((Array_140F0F2C0*)g_0000000141EBB150, (Index_140F0F2C0*)&nResult, (const Delegate_140F0F2C0*)&call);
     _mm_mfence();

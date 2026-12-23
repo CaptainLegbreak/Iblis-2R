@@ -27,7 +27,8 @@ inline IAllocator* GetAllocator()
 
 void sub_0000000140A15F10(void* a1, int a2, void* a3);   // 0x0000000140A15F10
 // iblis: differs called with the registry's address only, as 0x14098C480 does
-extern char g_0000000141D0C9E8[];   // 0x0000000141D0C9E8
+struct Registry_140A15F10;
+extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
 
 // A buffer handed back to the registry (kind 0x1B) when destroyed.
 struct Buffer_1409CCB20
@@ -39,7 +40,7 @@ struct Buffer_1409CCB20
     ~Buffer_1409CCB20()
     {
         if (pData)
-            sub_0000000140A15F10(g_0000000141D0C9E8, 0x1B, pData);
+            sub_0000000140A15F10(&g_0000000141D0C9E8, 0x1B, pData);
     }
 };
 

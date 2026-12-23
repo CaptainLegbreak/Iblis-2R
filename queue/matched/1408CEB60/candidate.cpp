@@ -82,7 +82,7 @@ struct FixedVector_1408CEB60 : Vector_00000001408D2E10
     bool IsFull() const { return nSize == nCapacity; }
 };
 
-extern char g_000000014208E1D0[9288];   // 0x000000014208E1D0
+extern FixedVector_1408CEB60 g_000000014208E1D0;   // 0x000000014208E1D0
 extern int g_0000000141F70410;   // 0x0000000141F70410
 
 // The position, by reference.
@@ -96,7 +96,7 @@ struct Position_1408CEB60
 bool sub_00000001408CEB60(Position_1408CEB60 tPosition, Function_1408CEB60 tFunction)
 {
     const int nList = g_0000000141F70410;
-    FixedVector_1408CEB60* const pLists = (FixedVector_1408CEB60*)g_000000014208E1D0;
+    FixedVector_1408CEB60* const pLists = &g_000000014208E1D0;
     if (pLists[nList].nSize == pLists[nList].nCapacity)
         return false;
     FixedVector_1408CEB60& tList = pLists[nList]; tList.PushBack(Entry_1408D2E10(*tPosition.p, tFunction));

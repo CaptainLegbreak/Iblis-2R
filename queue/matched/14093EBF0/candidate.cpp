@@ -49,13 +49,13 @@ static __forceinline unsigned long long HashKey(long long nKey)
     return h ^ (h >> 33);
 }
 
-extern char g_0000000142091C38[];   // 0x0000000142091C38
+extern BlzIntHashTable g_0000000142091C38;   // 0x0000000142091C38
 
 // Rehashes the global int map at 0x142091C38; the map argument is unused.
 // 0x000000014093EBF0
 void sub_000000014093EBF0(BlzIntHashTable* pUnused, unsigned long long nRequested)
 {
-    BlzIntHashTable* pMap = reinterpret_cast<BlzIntHashTable*>(g_0000000142091C38);
+    BlzIntHashTable* pMap = &g_0000000142091C38;
     // BC_ASSERT(requested <= max_bucket_count()): compiled out of the retail build
 
     const float fSize = (float)pMap->nSize;

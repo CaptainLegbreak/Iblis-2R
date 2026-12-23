@@ -38,7 +38,7 @@ extern Shared_00000001415BB330* g_0000000141E4BF48;   // 0x0000000141E4BF48
 void sub_00000001408CFB80();   // 0x00000001408CFB80
 
 // 324 references.
-extern char g_000000014208D7B0[2592];   // 0x000000014208D7B0
+extern Ref_1408D1CF0 g_000000014208D7B0;   // 0x000000014208D7B0
 
 // A 0x20-byte slot whose first word is a reference.
 struct Slot_1408D1290
@@ -55,7 +55,7 @@ void sub_00000001408D1290()
     if (g_0000000141E4BF48)
         sub_00000001408CFB80();
     unsigned long long nCount = 324;
-    Ref_1408D1CF0* pRef = reinterpret_cast<Ref_1408D1CF0*>(g_000000014208D7B0);
+    Ref_1408D1CF0* pRef = &g_000000014208D7B0;
     for (unsigned long long n = nCount; n; --n)
     {
         Ref_1408D1CF0* pThis = pRef;

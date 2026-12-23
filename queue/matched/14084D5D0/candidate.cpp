@@ -16,7 +16,7 @@ struct Control_140BBD210;
 void* sub_0000000140BBD990(Control_140BBD210* pRegistry, Size nAlign, Size nSize);   // 0x0000000140BBD990
 void sub_0000000140BBDAF0(Control_140BBD210* pRegistry, void* pEntry);   // 0x0000000140BBDAF0
 extern Registry_14064ACE0* g_0000000141D0B5E0;   // 0x0000000141D0B5E0
-extern char g_0000000141D0B5E8[];   // 0x0000000141D0B5E8
+extern _RTL_SRWLOCK g_0000000141D0B5E8;   // 0x0000000141D0B5E8
 
 
 struct CharVector_14084D5D0
@@ -42,16 +42,16 @@ struct Object_14084D5D0
 // Takes a block from the shared pool, or gives it back, under the pool's lock.
 inline void* Allocate(Size nSize)
 {
-    AcquireSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
+    AcquireSRWLockExclusive(&g_0000000141D0B5E8);
     void* pMemory = sub_0000000140BBD990((Control_140BBD210*)g_0000000141D0B5E0, 1, nSize);
-    ReleaseSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
+    ReleaseSRWLockExclusive(&g_0000000141D0B5E8);
     return pMemory;
 }
 inline void Free(void* pMemory)
 {
-    AcquireSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
+    AcquireSRWLockExclusive(&g_0000000141D0B5E8);
     sub_0000000140BBDAF0((Control_140BBD210*)g_0000000141D0B5E0, pMemory);
-    ReleaseSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141D0B5E8);
+    ReleaseSRWLockExclusive(&g_0000000141D0B5E8);
 }
 
 // Copies [pFirst, pLast) over existing characters and returns the end of the copy.

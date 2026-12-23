@@ -8,7 +8,8 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 extern int g_0000000141EF9B1C;            // 0x0000000141EF9B1C
 extern void* g_0000000141E2A1A8;          // 0x0000000141E2A1A8
-extern char g_0000000141E2A1B0[];         // 0x0000000141E2A1B0
+struct _RTL_SRWLOCK;
+extern _RTL_SRWLOCK g_0000000141E2A1B0;   // 0x0000000141E2A1B0
 extern char g_0000000141E2A1B8[];         // 0x0000000141E2A1B8
 extern FILE* g_0000000141EFBF50[20];      // 0x0000000141EFBF50
 
@@ -21,13 +22,13 @@ void sub_00000001407D04B0()
     unsigned long nStart = GetTickCount();
     while (GetTickCount() - nStart < 1000)
     {
-        AcquireSRWLockExclusive(g_0000000141E2A1B0);
+        AcquireSRWLockExclusive(&g_0000000141E2A1B0);
         if (!g_0000000141E2A1A8)
         {
-            ReleaseSRWLockExclusive(g_0000000141E2A1B0);
+            ReleaseSRWLockExclusive(&g_0000000141E2A1B0);
             break;
         }
-        ReleaseSRWLockExclusive(g_0000000141E2A1B0);
+        ReleaseSRWLockExclusive(&g_0000000141E2A1B0);
         Sleep(10);
     }
 

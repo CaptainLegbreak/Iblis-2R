@@ -1,5 +1,6 @@
 extern const char g_00000001417320E0[];   // 0x00000001417320E0
-extern const char g_00000001417364A8[];   // 0x00000001417364A8
+struct RecordVtbl_1404DF480;
+extern const RecordVtbl_1404DF480 g_00000001417364A8;   // 0x00000001417364A8
 
 struct String_1404D4C60
 {
@@ -71,7 +72,7 @@ struct Base_1404DF860
 // non-original: an empty base that sets the derived vptr after the base and before the members, as the real class does.
 struct SetVtbl_1404DF860
 {
-    explicit SetVtbl_1404DF860(Base_1404DF860* pBase) { pBase->pVtbl = g_00000001417364A8; }
+    explicit SetVtbl_1404DF860(Base_1404DF860* pBase) { pBase->pVtbl = &g_00000001417364A8; }
 };
 
 // The record's own data after the base part.

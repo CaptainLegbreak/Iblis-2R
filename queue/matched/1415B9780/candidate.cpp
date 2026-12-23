@@ -2,11 +2,12 @@
 
 void Member_140079D20(void* pObject);   // 0x0000000140085E30
 // iblis: differs the callee only receives this object's address here
-extern char g_0000000141BBFDB8[];   // 0x0000000141BBFDB8
+struct BlzHashTable;
+extern BlzHashTable g_0000000141BBFDB8;   // 0x0000000141BBFDB8
 // iblis: differs used here only by address
 
 // 0x00000001415B9780
 void sub_00000001415B9780()
 {
-    Member_140079D20(g_0000000141BBFDB8);
+    Member_140079D20(&g_0000000141BBFDB8);
 }

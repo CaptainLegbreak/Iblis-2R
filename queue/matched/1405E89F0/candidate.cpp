@@ -171,7 +171,7 @@ extern unsigned long long g_0000000141A49608;   // 0x0000000141A49608
 extern unsigned long long g_0000000141D706D8;   // 0x0000000141D706D8
 extern unsigned long long g_0000000141EEE5D8;   // 0x0000000141EEE5D8
 extern char g_0000000141D0B978[];   // 0x0000000141D0B978
-extern char g_0000000141D0C9E8[];   // 0x0000000141D0C9E8
+extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
 extern char g_0000000141E16AB0[];   // 0x0000000141E16AB0
 
 // Drops the least recently used entries of a cache until it is within its budget, or all of them.
@@ -183,8 +183,8 @@ void sub_00000001405E89F0(bool bAll)
     while ((bAll || g_0000000141EEE5D8 > g_0000000141D706D8) && g_00000001419F93C8.nCount != 0)
     {
         Entry_1405E89F0* pEntry = ((EntryNode_1405E89F0*)g_00000001419F93C8.head.pPrev)->pEntry;
-        sub_0000000140A15F10(reinterpret_cast<Registry_140A15F10*>(g_0000000141D0C9E8), 11, pEntry->pTexture);
-        sub_0000000140A15F10(reinterpret_cast<Registry_140A15F10*>(g_0000000141D0C9E8), 25, pEntry->pBuffer);
+        sub_0000000140A15F10(&g_0000000141D0C9E8, 11, pEntry->pTexture);
+        sub_0000000140A15F10(&g_0000000141D0C9E8, 25, pEntry->pBuffer);
         reinterpret_cast<Owner_140901330*>(g_0000000141D0B978)->Add(pEntry->pView);
         g_0000000141EEE5D8 -= pEntry->nBytes;
         if (String_1405E89F0* pText = pEntry->pText)

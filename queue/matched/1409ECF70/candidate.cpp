@@ -30,8 +30,9 @@ struct Face_1409ECF70
     GotoTableFn_1409ECF70 pfnGotoTable;      // 0x2A0
 };
 
-extern const char g_000000014165FEA8[];   // 0x000000014165FEA8
-extern const char g_000000014165FD48[];   // 0x000000014165FD48
+struct FT_Frame_Field_FT;
+extern const FT_Frame_Field_FT g_000000014165FEA8;   // 0x000000014165FEA8
+extern const FT_Frame_Field_FT g_000000014165FD48;   // 0x000000014165FD48
 struct FT_Frame_Field_FT;
 typedef int FT_Error;
 struct FT_StreamRec_FT;
@@ -50,7 +51,7 @@ int sub_00000001409ECF70(Face_1409ECF70* pFace, FT_StreamRec_FT* pStream)
     if (nError)
         goto Exit;
 
-    if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165FEA8, pMaxProfile)) != 0)
+    if ((nError = sub_00000001409D9810(pStream, &g_000000014165FEA8, pMaxProfile)) != 0)
         goto Exit;
 
     pMaxProfile->nMaxPoints = 0;
@@ -69,7 +70,7 @@ int sub_00000001409ECF70(Face_1409ECF70* pFace, FT_StreamRec_FT* pStream)
 
     if (pMaxProfile->nVersion >= 0x10000L)
     {
-        if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165FD48, pMaxProfile)) != 0)
+        if ((nError = sub_00000001409D9810(pStream, &g_000000014165FD48, pMaxProfile)) != 0)
             goto Exit;
 
         if (pMaxProfile->nMaxFunctionDefs < 64)

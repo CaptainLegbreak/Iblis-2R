@@ -66,7 +66,8 @@ struct Call_140FA60C0
     Owner_140FA7000_140FA6480* pCallback;
     void (* volatile pfnInvoke)(Owner_140FA7000_140FA6480* pOwner);
 };
-extern char g_0000000141EBB628[];   // 0x0000000141EBB628
+struct SharedLock_14093E9A0;
+extern SharedLock_14093E9A0 g_0000000141EBB628;   // 0x0000000141EBB628
 extern char g_0000000141EBB618;   // 0x0000000141EBB618
 void sub_000000014093E9A0(Guard_140FA60C0* pGuard, void* pMutex);   // 0x000000014093E9A0
 // iblis: differs the guard is only constructed here (its returned pointer is unused) on the lock at g_141EBB628, which this unit reads as raw storage
@@ -145,7 +146,7 @@ Object_140FA60C0::Object_140FA60C0()
     tCall.pfnInvoke = sub_0000000140FA6480;
     tCall.pCallback = (Owner_140FA7000_140FA6480*)sub_00000001403264A0(this);
     Guard_140FA60C0 tGuard;
-    sub_000000014093E9A0(&tGuard, g_0000000141EBB628);
+    sub_000000014093E9A0(&tGuard, &g_0000000141EBB628);
     Index_140F0F2C0 tIndex;
     sub_0000000140F0F2C0((Array_140F0F2C0*)&g_0000000141EBB618, &tIndex, (const Delegate_140F0F2C0*)&tCall);
     _mm_mfence();

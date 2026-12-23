@@ -19,7 +19,7 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Registry_140A15F10;
 void sub_0000000140A15F10(Registry_140A15F10* pThis, int nId, void* pPayload);   // 0x0000000140A15F10
-extern char g_0000000141D0C9E8[];   // 0x0000000141D0C9E8
+extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
 
 union Tagged14005F1C0
 {
@@ -48,7 +48,7 @@ struct EntryList_140986F80
     {
         Entry_140986F80* pEnd = pData + nCount;
         for (Entry_140986F80* p = pData; p != pEnd; ++p)
-            sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, nKind, p->pPayload);
+            sub_0000000140A15F10(&g_0000000141D0C9E8, nKind, p->pPayload);
         nCount = 0;
     }
 };
@@ -127,7 +127,7 @@ struct Map_140986F80
             Buffer_140986F80& tBuffer = (*it).tBuffer;
             void** pEnd = tBuffer.pData + tBuffer.nSize;
             for (void** p = tBuffer.pData; p != pEnd; ++p)
-                sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, nKind, *p);
+                sub_0000000140A15F10(&g_0000000141D0C9E8, nKind, *p);
         }
     }
 

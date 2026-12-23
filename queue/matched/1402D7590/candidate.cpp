@@ -9,7 +9,7 @@ extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(RTL_SRWL
 struct sub_0000000140BC7BB0_Object;
 void* sub_0000000140BC8000(sub_0000000140BC7BB0_Object* pPool);   // 0x0000000140BC8000
 extern RTL_SRWLOCK g_0000000141E154E8;   // 0x0000000141E154E8
-extern char g_0000000141E15450[];   // 0x0000000141E15450
+extern sub_0000000140BC7BB0_Object g_0000000141E15450;   // 0x0000000141E15450
 
 struct Entry1402D7590
 {
@@ -41,7 +41,7 @@ void sub_00000001402D7590(D2Object1402D7620Strc* pObject)
     if (pObject->nType == 3 && !pObject->pEntry)
     {
         AcquireSRWLockExclusive(&g_0000000141E154E8);
-        Entry1402D7590* pEntry = (Entry1402D7590*)sub_0000000140BC8000((sub_0000000140BC7BB0_Object*)g_0000000141E15450);
+        Entry1402D7590* pEntry = (Entry1402D7590*)sub_0000000140BC8000(&g_0000000141E15450);
         ReleaseSRWLockExclusive(&g_0000000141E154E8);
         memset(pEntry, 0, sizeof(Entry1402D7590));
         pEntry->nFirst = -1;

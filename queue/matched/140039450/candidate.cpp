@@ -4,11 +4,11 @@ struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
 void sub_00000001415B7560();   // 0x00000001415B7560
-extern char g_0000000141A88B18[];   // 0x0000000141A88B18
+extern String_140035890 g_0000000141A88B18;   // 0x0000000141A88B18
 
 // 0x0000000140039450
 void sub_0000000140039450()
 {
-    sub_000000014005CDA0((String_140035890*)g_0000000141A88B18, "Lobby", 5);
+    sub_000000014005CDA0(&g_0000000141A88B18, "Lobby", 5);
     atexit(sub_00000001415B7560);
 }

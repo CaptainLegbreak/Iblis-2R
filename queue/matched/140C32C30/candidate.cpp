@@ -46,7 +46,7 @@ struct ClientChatService_140C123F0
 {
     void CloseStream(Stream_140C123F0* pStream);   // 0x0000000140C123F0
 };
-extern char g_0000000141D1E848[];   // 0x0000000141D1E848
+extern Stream_140C123F0 g_0000000141D1E848;   // 0x0000000141D1E848
 
 struct Sender_140C32C30
 {
@@ -72,7 +72,7 @@ void sub_0000000140C32C30(Session_140C32C30* pSession, Target_140C342C0* pTarget
 {
     sub_0000000140C342C0(reinterpret_cast<Source_140C342C0*>(pSession), pTarget);
     pSession->tShared.Reset();
-    reinterpret_cast<ClientChatService_140C123F0*>(reinterpret_cast<char*>(sub_0000000140C062C0()) + 0x50BAC0)->CloseStream(reinterpret_cast<Stream_140C123F0*>(g_0000000141D1E848));
+    reinterpret_cast<ClientChatService_140C123F0*>(reinterpret_cast<char*>(sub_0000000140C062C0()) + 0x50BAC0)->CloseStream(&g_0000000141D1E848);
     Sender_140C32C30* pSender = reinterpret_cast<Sender_140C32C30*>(&g_0000000141A24A90);
     if (pSession->nState == 1)
         pSender->Slot3();

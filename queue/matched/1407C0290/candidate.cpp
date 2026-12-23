@@ -39,7 +39,7 @@ struct Queue_1407C0290 : QueueData_1407C0290
 };
 extern Queue_1407C0290 g_0000000141E2A190;   // 0x0000000141E2A190
 // iblis: differs the queue is the whole deque here (its map pointer first), where 0x1407D19D0 names only the map
-extern char g_0000000141E2A1B0[];   // 0x0000000141E2A1B0
+extern _RTL_SRWLOCK g_0000000141E2A1B0;   // 0x0000000141E2A1B0
 extern int g_0000000141EF87C4;   // 0x0000000141EF87C4
 extern bool g_0000000141EF9E2C;   // 0x0000000141EF9E2C
 extern int g_0000000141EF9B1C;   // 0x0000000141EF9B1C
@@ -58,9 +58,9 @@ void sub_00000001407C0290()
     WaitForSingleObject(g_0000000141EFA9F8, 0xFFFFFFFF);
     CloseHandle(g_0000000141EFA9F8);
     g_0000000141EFA9F8 = nullptr;
-    AcquireSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141E2A1B0);
+    AcquireSRWLockExclusive(&g_0000000141E2A1B0);
     g_0000000141E2A190 = Queue_1407C0290();
     g_0000000141EF9B1C = 0;
-    ReleaseSRWLockExclusive((_RTL_SRWLOCK*)g_0000000141E2A1B0);
+    ReleaseSRWLockExclusive(&g_0000000141E2A1B0);
     g_0000000141EF87C4 = 0;
 }

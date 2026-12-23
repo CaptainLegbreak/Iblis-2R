@@ -1,4 +1,5 @@
-extern const char g_00000001417D5930[];   // 0x00000001417D5930
+struct MessageVtbl_140C587F0;
+extern const MessageVtbl_140C587F0 g_00000001417D5930;   // 0x00000001417D5930
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* p0);   // 0x0000000140724520
 void sub_0000000140A7CCF0(void* p0);   // 0x0000000140A7CCF0
@@ -40,7 +41,7 @@ static __forceinline void CopyFrom(Message_00000001411DB9A0* pThis, const Messag
 void sub_0000000140C587F0(Message_00000001411DB9A0* pThis, Message_00000001411DB9A0* pOther)
 {
     Message_00000001411DB9A0 tTemp;
-    tTemp.pVtbl = reinterpret_cast<const MessageVtbl_140C587F0*>(g_00000001417D5930);
+    tTemp.pVtbl = &g_00000001417D5930;
     tTemp.nMetadata = 0;
     tTemp.aRepeated[0] = 0;
     tTemp.aRepeated[1] = 0;
@@ -54,7 +55,7 @@ void sub_0000000140C587F0(Message_00000001411DB9A0* pThis, Message_00000001411DB
     (&tTemp)->MergeFrom(*(const Message_00000001411DB9A0*)pThis);
     CopyFrom(pThis, pOther);
     CopyFrom(pOther, &tTemp);
-    tTemp.pVtbl = reinterpret_cast<const MessageVtbl_140C587F0*>(g_00000001417D5930);
+    tTemp.pVtbl = &g_00000001417D5930;
     sub_0000000140724520(reinterpret_cast<Array_140724520*>(&tTemp.aRepeated));
     sub_0000000140A7CCF0(&tTemp.nMetadata);
 }
