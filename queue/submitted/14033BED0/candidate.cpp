@@ -34,9 +34,9 @@ struct D2UnitStrc
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
     char _unk0x008[0x88 - 0x08];
-    D2StatListStrc* pStatListEx;            // 0x88
+    D2StatListStrc* stats;            // 0x88
     char _unk0x090[0xD8 - 0x90];
-    D2GameStrc* pGame;                      // 0xD8
+    D2GameStrc* pUnkD8;                      // 0xD8
     char _unk0x0E0[0x1BD - 0xE0];
     unsigned char nDataSet;                 // 0x1BD
 };
@@ -55,7 +55,7 @@ inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned sh
 {
     if (!pUnit)
         return 0;
-    D2StatListStrc* pStatList = pUnit->pStatListEx;
+    D2StatListStrc* pStatList = pUnit->stats;
     if (!pStatList)
         return 0;
     D2ItemStatCostTxt* pRecord = SKILLS_GetItemStatCostTxtRecord(pUnit->nDataSet, nStatId);
@@ -67,7 +67,7 @@ inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned sh
 inline D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* pUnit, int nState)
 {
     D2_ASSERT(pUnit);
-    D2StatListStrc* pEx = pUnit->pStatListEx;
+    D2StatListStrc* pEx = pUnit->stats;
     if (pEx && pEx->dwFlags < 0 && nState)
     {
         for (D2StatListStrc* p = pEx->first; p; p = p->pNext)
@@ -110,7 +110,7 @@ unsigned char sub_000000014033BED0(D2UnitStrc* pUnit)
     nFrameMultiplier += STATLIST_UnitGetStatValue(pUnit, 26, 0);
     // non-original, no code: an empty loop, which gives the sum above its register
     for (int nOnce = 1; nOnce; --nOnce) {}
-    const long long nPercent = 100 * (nMana + (long long)nFrameMultiplier * (STATLIST_GetListExpireFrame(pManaPotStatList) - pUnit->pGame->dwGameFrame)) / nMaxMana;
+    const long long nPercent = 100 * (nMana + (long long)nFrameMultiplier * (STATLIST_GetListExpireFrame(pManaPotStatList) - pUnit->pUnkD8->dwGameFrame)) / nMaxMana;
     if (nPercent < 0)
         return 0;
     return (unsigned char)(nPercent > 100 ? 100 : nPercent);
