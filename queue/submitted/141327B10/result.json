@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141327B10",
+ "target": "sub_0000000141327B10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, IosBase::IosBase, IosBase::Init, InStream::InStream, InStream::~InStream, StringInStream::StringInStream, StringInStream::~StringInStream, ??_GStringInStream@@QEAAPEAXI@Z, Peek, Get"
+ ],
+ "functions_verified": [
+  "0x0000000141327B10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "efde4417543a7a60c0ca234dba5efade0996b69426791904d24e53015e409193",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:10:06",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 2,
+ "history": []
+}
