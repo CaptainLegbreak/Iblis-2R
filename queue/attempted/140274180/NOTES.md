@@ -13,3 +13,7 @@ each helper's arguments are loaded into the argument registers first (colour int
 edx) and the colour is re-read for the second helper, as if both were separate functions with
 (?, rdx = transform, r8 = colour) that the link inlined. Our compiler inlines them first and loads the
 transform before the colour. Reordering parameters doesn't change it.
+
+## 2r-cx7a (claude), 2026-12-23 19:18:45Z
+
+318 against 314, C++17. The original loads the colour into r8d before the tests of both helpers, and the plain transform's load sits after the function's exit with a jump back. Tried 80 forms of the choice of transform and of the table test.
