@@ -23,7 +23,7 @@ struct UIntHashTable_14008B260
     unsigned long long nSize;                       // +0x10
     float fMaxLoadFactor;                           // +0x18
 };
-void sub_140843860(UIntHashTable_14008B260* pTable, unsigned long long nBucketCount);   // 0x0000000140843860
+void sub_0000000140843860(UIntHashTable_14008B260* pTable, unsigned long long nBucketCount);   // 0x0000000140843860
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Node_140842A40
@@ -48,7 +48,7 @@ struct Emplaced_140842A40
 inline Emplaced_140842A40 TryEmplace_140842A40(Map_140842A40* pMap, const unsigned int& nKeyRef)
 {
     if (!pMap->ppBuckets)
-        sub_140843860(pMap, pMap->nBucketCount);
+        sub_0000000140843860(pMap, pMap->nBucketCount);
     unsigned int nKey = nKeyRef;
     unsigned long long nHash = nKey;
     nHash *= 0xff51afd7ed558ccdull;
@@ -72,12 +72,12 @@ inline Emplaced_140842A40 TryEmplace_140842A40(Map_140842A40* pMap, const unsign
         Node_140842A40* pNode = (Node_140842A40*)pfnAlloc(pAllocator, sizeof(Node_140842A40), 0x10);
         pNode->pNext = *ppBucket;
         pNode->nKey = nKeyRef;
-        pNode->pValue = nullptr;
+        pNode->pValue = 0;
         *ppBucket = (UIntHashNode_14008B260*)pNode;
-        ++pMap->nSize;
         const unsigned long long nBuckets = pMap->nBucketCount;
+        ++pMap->nSize;
         if (static_cast<float>(pMap->nSize) / static_cast<float>(nBuckets) > pMap->fMaxLoadFactor)
-            sub_140843860(nullptr, nBuckets * 2);
+            sub_0000000140843860(nullptr, nBuckets * 2);
         tResult.pNode = pNode;
         tResult.bInserted = true;
         return tResult;
@@ -87,7 +87,7 @@ inline Emplaced_140842A40 TryEmplace_140842A40(Map_140842A40* pMap, const unsign
     return tResult;
 }
 
-// Returns the value for the key, adding a null at the front of its bucket when the key is new (and doubling the
+// Returns the value for the key, adding a zero at the front of its bucket when the key is new (and doubling the
 // buckets when the map gets too full).
 // 0x0000000140842A40
 void*& Map_140842A40::sub_0000000140842A40(const unsigned int& nKeyRef)

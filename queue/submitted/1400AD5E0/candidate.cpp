@@ -11,28 +11,28 @@ struct Allocator_1400AD5E0
 {
     AllocatorVtbl_1400AD5E0* pVtbl;         // 0x00
 };
-struct IntHashNode_14008B260
+struct UIntHashNode_14008B260
 {
-    IntHashNode_14008B260* pNext;                  // +0x00
-    int nKey;                              // +0x08
+    UIntHashNode_14008B260* pNext;                  // +0x00
+    int nKey;                                       // +0x08
 };
-struct IntHashTable_14008B260
+struct UIntHashTable_14008B260
 {
     unsigned long long nBucketCount;                // +0x00
-    IntHashNode_14008B260** ppBuckets;             // +0x08
+    UIntHashNode_14008B260** ppBuckets;             // +0x08
     unsigned long long nSize;                       // +0x10
     float fMaxLoadFactor;                           // +0x18
 };
-void sub_00000001400AD760(IntHashTable_14008B260* pTable, unsigned long long nBucketCount);   // 0x00000001400AD760
+void sub_00000001400AD760(UIntHashTable_14008B260* pTable, unsigned long long nBucketCount);   // 0x00000001400AD760
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Node_1400AD5E0
 {
-    IntHashNode_14008B260* pNext;          // 0x00
-    int nKey;                      // 0x08
+    UIntHashNode_14008B260* pNext;          // 0x00
+    int nKey;                               // 0x08
     int nValue;                             // 0x0C
 };
-struct Map_1400AD5E0 : IntHashTable_14008B260
+struct Map_1400AD5E0 : UIntHashTable_14008B260
 {
     int& sub_00000001400AD5E0(const int& nKey);
 };
@@ -50,22 +50,22 @@ inline Emplaced_1400AD5E0 TryEmplace_1400AD5E0(Map_1400AD5E0* pMap, const int& n
     if (!pMap->ppBuckets)
         sub_00000001400AD760(pMap, pMap->nBucketCount);
     int nKey = nKeyRef;
-    unsigned long long nHash = (long long)nKey;
+    unsigned long long nHash = nKey;
     nHash ^= nHash >> 33;
     nHash *= 0xff51afd7ed558ccdull;
     nHash ^= nHash >> 33;
     nHash *= 0xc4ceb9fe1a85ec53ull;
     nHash ^= nHash >> 33;
-    IntHashNode_14008B260** ppBucket = &pMap->ppBuckets[nHash & (pMap->nBucketCount - 1)];
-    IntHashNode_14008B260** ppSlot = ppBucket;
-    for (IntHashNode_14008B260* pNode = *ppSlot; pNode; pNode = *ppSlot)
+    UIntHashNode_14008B260** ppBucket = &pMap->ppBuckets[nHash & (pMap->nBucketCount - 1)];
+    UIntHashNode_14008B260** ppSlot = ppBucket;
+    for (UIntHashNode_14008B260* pNode = *ppSlot; pNode; pNode = *ppSlot)
     {
-        if (nKey == pNode->nKey)
+        if (nKey == (int)pNode->nKey)
             break;
         ppSlot = &pNode->pNext;
     }
     Emplaced_1400AD5E0 tResult;
-    IntHashNode_14008B260* pFound = *ppSlot;
+    UIntHashNode_14008B260* pFound = *ppSlot;
     if (!pFound)
     {
         Allocator_1400AD5E0* pAllocator = (Allocator_1400AD5E0*)sub_0000000140BB4BD0();
@@ -74,7 +74,7 @@ inline Emplaced_1400AD5E0 TryEmplace_1400AD5E0(Map_1400AD5E0* pMap, const int& n
         pNode->pNext = *ppBucket;
         pNode->nKey = nKeyRef;
         pNode->nValue = 0;
-        *ppBucket = (IntHashNode_14008B260*)pNode;
+        *ppBucket = (UIntHashNode_14008B260*)pNode;
         ++pMap->nSize;
         if (static_cast<float>(pMap->nSize) / static_cast<float>(pMap->nBucketCount) > pMap->fMaxLoadFactor)
             sub_00000001400AD760(nullptr, pMap->nBucketCount * 2);
