@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141376990",
+ "target": "sub_0000000141376990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_141376990::Text_141376990, Text_141376990::~Text_141376990, Key_141376990::Key_141376990, Key_141376990::~Key_141376990, Value_141376990::Value_141376990, Value_141376990::~Value_141376990, Pair_141376990::Pair_141376990, Pair_141376990::~Pair_141376990, Iterator_141376990::operator++, Iterator_141376990::operator*, Iterator_141376990::operator!=, Predicate_141376990::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000141376990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8076b22bf274b191891efd3aa790a80e5be11c2605285de2573eb0cc237b3b0a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 21:17:25",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
