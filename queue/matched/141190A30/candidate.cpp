@@ -220,13 +220,13 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
 
 struct Message_141190A30;
 bool sub_0000000140711F50(CodedInput_14122C5C0* input, uint32* value);   // 0x0000000140711F50
-struct Sub_141190A30_4;
-struct Repeated_141190A30_4
+struct Message_14118DE90;
+struct RepeatedPtrField_141191AD0
 {
     void* aWords[3];
 };
-Sub_141190A30_4* sub_0000000141191AD0(Repeated_141190A30_4* pField);   // 0x0000000141191AD0
-bool sub_000000014118DE90(CodedInput_14122C5C0* input, Sub_141190A30_4* value);   // 0x000000014118DE90
+Message_14118DE90* sub_0000000141191AD0(RepeatedPtrField_141191AD0* pField);   // 0x0000000141191AD0
+bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
 
 // A generated protobuf message (2.x).
 struct Message_141190A30
@@ -235,7 +235,7 @@ struct Message_141190A30
     void* pUnknownFields;                   // 0x08
     uint32 aHasBits[1];                     // 0x10
     int nCachedSize;                        // 0x14
-    Repeated_141190A30_4 tField4;   // 0x18
+    RepeatedPtrField_141191AD0 tField4;   // 0x18
     uint32 nField3;   // 0x30
 
     bool MergePartialFromCodedStream(CodedInputStream* input);

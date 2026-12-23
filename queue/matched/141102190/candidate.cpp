@@ -1,6 +1,6 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BE578[];   // 0x00000001417BE578
-void* sub_000000014006B8F0(void* pDest, const void* pSource);   // 0x000000014006B8F0
+unsigned long long* sub_000000014006B8F0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014006B8F0
 
 struct Captures_141102190
 {
@@ -8,7 +8,7 @@ struct Captures_141102190
     void* pTail;                       // 0x38
     void CopyFrom(const Captures_141102190& tOther)
     {
-        sub_000000014006B8F0(tObject, tOther.tObject);
+        ((void*)sub_000000014006B8F0((unsigned long long*)tObject, (const unsigned long long*)tOther.tObject));
         pTail = tOther.pTail;
     }
 };

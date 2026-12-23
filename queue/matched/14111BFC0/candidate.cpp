@@ -1,7 +1,7 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BF550[];   // 0x00000001417BF550
 
-void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 
 struct Bound_14111BFC0
 {

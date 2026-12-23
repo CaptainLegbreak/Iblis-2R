@@ -2,8 +2,10 @@ extern void* g_0000000141717548[];   // 0x0000000141717548
 extern const char g_00000001417E4238[];   // 0x00000001417E4238
 extern void* g_00000001417BF370[];   // 0x00000001417BF370
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 struct Value_14111CD70
 {
@@ -37,11 +39,11 @@ Callable_14111CD70* sub_000000014111CD70(const Callable_14111CD70* pThis, Callab
 {
     pWhere->pVtbl = g_0000000141717548;
     pWhere->nId = pThis->nId;
-    sub_000000014005CDA0(pWhere->aText, (const void*)pThis->aText[0], pThis->aText[1]);
+    sub_000000014005CDA0((String_140035890*)pWhere->aText, (const char*)((const void*)pThis->aText[0]), pThis->aText[1]);
     pWhere->pContext = pThis->pContext;
     unsigned long long* pCount = &pWhere->nValue;
     *pCount = 1;
-    sub_00000001400781C0(pCount, &pThis->nValue);
+    sub_00000001400781C0((Storage_1400781C0*)pCount, (Storage_1400781C0*)&pThis->nValue);
     Value_14111CD70* pValue = &pWhere->tValue;
     pValue->pVtable = g_00000001417E4238;
     pValue->p08 = nullptr;

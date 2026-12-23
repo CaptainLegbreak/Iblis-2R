@@ -1,7 +1,8 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BF490[];   // 0x00000001417BF490
 
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 struct sub_000000014111CAB0_Callable
 {
@@ -17,7 +18,7 @@ sub_000000014111CAB0_Callable* sub_000000014111CAB0(const sub_000000014111CAB0_C
     pWhere->pContext = pThis->pContext;
     unsigned long long* pValue = &pWhere->nValue;
     *pValue = 1;
-    sub_00000001400781C0(pValue, &pThis->nValue);
+    sub_00000001400781C0((Storage_1400781C0*)pValue, (Storage_1400781C0*)&pThis->nValue);
     pWhere->pVtbl = g_00000001417BF490;
     return pWhere;
 }

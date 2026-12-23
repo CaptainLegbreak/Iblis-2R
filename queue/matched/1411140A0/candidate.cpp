@@ -28,23 +28,23 @@ struct Handler_1411140A0
 };
 
 struct Lambda_1411140A0;
-struct Function_1411140A0
+struct Payload_1413832F0
 {
     unsigned long long nTag;                // 0x00
     char aStorage[32];                      // 0x08: the inline object
 
-    Function_1411140A0(Lambda_1411140A0&& t);
-    Function_1411140A0(const Function_1411140A0& tOther)
+    Payload_1413832F0(Lambda_1411140A0&& t);
+    Payload_1413832F0(const Payload_1413832F0& tOther)
     {
         nTag = 1;
         sub_00000001400781C0((Storage_1400781C0*)this, (Storage_1400781C0*)&tOther);
     }
-    Function_1411140A0(Function_1411140A0&& tOther)
+    Payload_1413832F0(Payload_1413832F0&& tOther)
     {
         nTag = 1;
         sub_000000014008F8C0(&nTag, &tOther.nTag);
     }
-    __forceinline ~Function_1411140A0()
+    __forceinline ~Payload_1413832F0()
     {
         Handler_1411140A0* p = (*(const unsigned char*)&nTag & 1) ? (Handler_1411140A0*)(nTag & ~1ULL) : (Handler_1411140A0*)this;
         if (p)
@@ -59,7 +59,7 @@ struct Requester_1411140A0;
 struct Lambda_1411140A0
 {
     Requester_1411140A0* pThis;             // 0x00
-    Function_1411140A0 tReply;              // 0x08
+    Payload_1413832F0 tReply;              // 0x08
 };
 
 extern void* g_0000000141717548[];   // 0x0000000141717548
@@ -82,7 +82,7 @@ struct Callable_1411140A0 : CallableBase_1411140A0
     }
 };
 
-inline Function_1411140A0::Function_1411140A0(Lambda_1411140A0&& t)
+inline Payload_1413832F0::Payload_1413832F0(Lambda_1411140A0&& t)
 {
     nTag = 1;
     IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
@@ -113,14 +113,14 @@ struct Metadata_14006B5E0
 };
 
 // The request message: a has-bit and one pointer field.
-struct Request_1411140A0 : Base_14006B5E0
+struct IMessage_141249950 : Base_14006B5E0
 {
     Metadata_14006B5E0 tMetadata;           // 0x08
     unsigned int aHasBits[1];               // 0x10
     int nCachedSize;                        // 0x14
     void* pValue;                           // 0x18
 
-    Request_1411140A0(void* p) : Base_14006B5E0(g_00000001417E4108)
+    IMessage_141249950(void* p) : Base_14006B5E0(g_00000001417E4108)
     {
         aHasBits[0] = 0;
         nCachedSize = 0;
@@ -131,7 +131,7 @@ struct Request_1411140A0 : Base_14006B5E0
             pValue = p;
         }
     }
-    ~Request_1411140A0() { pVtbl = g_00000001417E4108; }
+    ~IMessage_141249950() { pVtbl = g_00000001417E4108; }
 };
 
 struct Context_1411140A0
@@ -151,20 +151,21 @@ struct Owner_1411140A0
     char tChannel[8];                       // 0xC0
 };
 
-void sub_0000000141249950(unsigned int nId, void* pChannel, Request_1411140A0* pRequest, const Function_1411140A0* pReply);   // 0x0000000141249950
+struct String_14120A9B0;
+void sub_0000000141249950(unsigned int nConnection, const String_14120A9B0& sTarget, const IMessage_141249950* pRequest, const Payload_1413832F0& tCallback);   // 0x0000000141249950
 
 struct Requester_1411140A0
 {
     char pad00[0x08];
     Owner_1411140A0* pOwner;                // 0x08
 
-    void Send(Function_1411140A0 tReply, void* pValue);
+    void Send(Payload_1413832F0 tReply, void* pValue);
 };
 
 // 0x00000001411140A0
-void Requester_1411140A0::Send(Function_1411140A0 tReply, void* pValue)
+void Requester_1411140A0::Send(Payload_1413832F0 tReply, void* pValue)
 {
-    Request_1411140A0 tRequest(pValue);
-    Function_1411140A0 tCallable(Lambda_1411140A0{ this, tReply });
-    sub_0000000141249950(pOwner->pContext->pId->nId, pOwner->tChannel, &tRequest, &tCallable);
+    IMessage_141249950 tRequest(pValue);
+    Payload_1413832F0 tCallable(Lambda_1411140A0{ this, tReply });
+    sub_0000000141249950(pOwner->pContext->pId->nId, *(const String_14120A9B0*)pOwner->tChannel, (const IMessage_141249950*)&tRequest, *(const Payload_1413832F0*)(&tCallable));
 }

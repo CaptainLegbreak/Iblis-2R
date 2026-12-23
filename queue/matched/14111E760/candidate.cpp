@@ -1,6 +1,6 @@
 // Copy constructor: the first member is copied by its own helper, then the item list at +0x28 is cleared and
 // filled from the source's list.
-void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 
 struct Item_1407245B0
 {
@@ -10,30 +10,30 @@ struct Item_1407245B0
     virtual void Reset();
 };
 
-struct List_1407245B0
+struct RepeatedPtrField_14110CA40
 {
+    void MergeFrom(const RepeatedPtrField_14110CA40& other);   // 0x000000014110CA40
     Item_1407245B0** ppItems;   // 0x00
     int nCount;                 // 0x08
     int nUnk0C;                 // 0x0C
     int nUnk10;                 // 0x10
 
-    List_1407245B0()
+    RepeatedPtrField_14110CA40()
         : ppItems(nullptr), nCount(0), nUnk0C(0), nUnk10(0)
     {
     }
 
-    List_1407245B0& operator=(const List_1407245B0& tOther);
+    RepeatedPtrField_14110CA40& operator=(const RepeatedPtrField_14110CA40& tOther);
 };
 
-void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
-void MergeFrom(List_1407245B0* pThis, const List_1407245B0* pOther);   // 0x000000014110CA40
+void sub_00000001407245B0(RepeatedPtrField_14110CA40* pThis);   // 0x00000001407245B0
 
-inline List_1407245B0& List_1407245B0::operator=(const List_1407245B0& tOther)
+inline RepeatedPtrField_14110CA40& RepeatedPtrField_14110CA40::operator=(const RepeatedPtrField_14110CA40& tOther)
 {
     if (&tOther != this)
     {
         sub_00000001407245B0(this);
-        MergeFrom(this, &tOther);
+        this->MergeFrom(*(const RepeatedPtrField_14110CA40*)(&tOther));
     }
     return *this;
 }
@@ -54,7 +54,7 @@ struct Message_000000014111E760
 {
     Tagged_000000014111E760 tObject;        // 0x00
     char aUnk08[0x28 - 0x08];
-    List_1407245B0 tList;                   // 0x28
+    RepeatedPtrField_14110CA40 tList;                   // 0x28
 
     Message_000000014111E760(const Message_000000014111E760& tOther);
 };

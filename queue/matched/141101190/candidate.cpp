@@ -17,7 +17,8 @@ struct Owner_141101190
     char tName[0x08];                       // 0x170
 };
 
-void sub_00000001410FFDD0(void* pThis, int nValue);   // 0x00000001410FFDD0
+struct Owner_1410FFDD0;
+void sub_00000001410FFDD0(Owner_1410FFDD0* pOwner, int nReason);   // 0x00000001410FFDD0
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 void sub_00000001410FE430(Owner_141101190* pThis, void* pArg, Deletable_141101190** ppPending);   // 0x00000001410FE430
 
@@ -37,7 +38,7 @@ void sub_0000000141101190(Owner_141101190* pThis, void* pArg, const Text_1411011
 {
     if (!pName->nLength)
     {
-        sub_00000001410FFDD0(pThis, 0x4B);
+        sub_00000001410FFDD0((Owner_1410FFDD0*)pThis, 0x4B);
         return;
     }
     sub_0000000140069E00(pThis->tName, pName->pText, pName->nLength);

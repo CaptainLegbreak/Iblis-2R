@@ -2,7 +2,8 @@ void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 extern char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_000000014111F010(void* pThis);   // 0x000000014111F010
+struct Object14111F010;
+void sub_000000014111F010(Object14111F010* pObject);   // 0x000000014111F010
 
 struct sub_000000014111EFB0_Obj
 {
@@ -23,5 +24,5 @@ void sub_000000014111EFB0(sub_000000014111EFB0_Obj* pThis)
     *(const void* volatile*)&pThis->pFirstVtbl = g_00000001417CBF80;
     sub_0000000140A7CCF0(pThis->aFirst);
     pThis->pFirstVtbl = g_000000014176C5F0;
-    sub_000000014111F010(pThis);
+    sub_000000014111F010((Object14111F010*)pThis);
 }

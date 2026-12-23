@@ -7,7 +7,7 @@ struct Object_000000014111CB60
     long long nState;
 };
 
-void sub_000000014008F8C0(Object_000000014111CB60* pThis, const Object_000000014111CB60* pOther);   // 0x000000014008F8C0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 
 struct Callable_000000014111CB60
 {
@@ -22,7 +22,7 @@ Callable_000000014111CB60* sub_000000014111CB60(const Callable_000000014111CB60*
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pValue = pThis->pValue;
     pWhere->tObject.nState = 1;
-    sub_000000014008F8C0(&pWhere->tObject, &pThis->tObject);
+    sub_000000014008F8C0((unsigned long long*)&pWhere->tObject, (const unsigned long long*)&pThis->tObject);
     pWhere->pVtbl = g_00000001417BFA70;
     return pWhere;
 }

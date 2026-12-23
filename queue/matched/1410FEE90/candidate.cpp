@@ -15,7 +15,8 @@ struct Object_1411018B0
     Object_1411018B0* pNext;            // 0x00
 };
 Object_1411018B0* sub_00000001411018B0(Object_1411018B0* p);   // 0x00000001411018B0
-void sub_00000001410FFDD0(void* pThis, int nValue);   // 0x00000001410FFDD0
+struct Owner_1410FFDD0;
+void sub_00000001410FFDD0(Owner_1410FFDD0* pOwner, int nReason);   // 0x00000001410FFDD0
 
 struct Worker_1410FEE90
 {
@@ -88,7 +89,7 @@ void sub_00000001410FEE90(Session_1410FEE90* pSession, void*, int nValue)
     Owner_1410FEE90* pOwner = pSession->pOwner;
     pOwner->n118 = 0;
     pOwner->tWorker.Stop();
-    sub_00000001410FFDD0(pSession, nValue);
+    sub_00000001410FFDD0((Owner_1410FFDD0*)pSession, nValue);
     Request_1410FEE90* pRequest = pSession->pRequest;
     pSession->pRequest = 0;
     if (pRequest)

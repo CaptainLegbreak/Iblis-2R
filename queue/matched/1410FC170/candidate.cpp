@@ -1,4 +1,5 @@
-void sub_00000001411B3370(void* pTo, const void* pFrom);   // 0x00000001411B3370
+struct sub_00000001411B3370_Msg;
+sub_00000001411B3370_Msg* sub_00000001411B3370(sub_00000001411B3370_Msg* m, const sub_00000001411B3370_Msg* pFrom);   // 0x00000001411B3370
 struct Payload_14113D830
 {
     void* aData[2];
@@ -36,7 +37,7 @@ struct Event1410FC170
 __forceinline void CopyBound_1410FC170(Bound_1410FC170* pTo, const Bound_1410FC170* pFrom)
 {
     new (&pTo->tHead) Payload_14113D830(pFrom->tHead);
-    sub_00000001411B3370(pTo->tBody, pFrom->tBody);
+    sub_00000001411B3370((sub_00000001411B3370_Msg*)pTo->tBody, (const sub_00000001411B3370_Msg*)pFrom->tBody);
     pTo->nTail = pFrom->nTail;
 }
 

@@ -1,9 +1,15 @@
 // Written by port/gen2.py from the disassembly.
 
-void Callable_141125480(void* p1, void* p2);   // 0x0000000141125480
+#include <new>
+
+struct Bound_141125480;
+struct Callable_141125480
+{
+    Callable_141125480(const Bound_141125480& other);   // 0x0000000141125480
+};
 
 // 0x0000000141125170
 void sub_0000000141125170(char* pThis, void* pOther)
 {
-    Callable_141125480(pOther, pThis + 8);
+    new (pOther) Callable_141125480(*(const Bound_141125480*)(pThis + 8));
 }

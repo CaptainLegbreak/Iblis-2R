@@ -3,8 +3,9 @@ extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 extern void* g_00000001417BEBC8[];   // 0x00000001417BEBC8
 
 #pragma pack(push, 4)
-struct Object_00000001410F4E20
+struct Message_00000001411765B0
 {
+    void MergeFrom(const Message_00000001411765B0& from);   // 0x00000001411765B0
     void** volatile pVtbl;   // volatile stands in for the compiler-written vptr store
     void* pFirst;   // 0x08
     int nCount;   // 0x10
@@ -13,7 +14,6 @@ struct Object_00000001410F4E20
 };
 #pragma pack(pop)
 
-void MergeFrom(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
 
 struct Payload_1413832F0
 {
@@ -32,7 +32,7 @@ struct Callable_14110DFE0
 {
     void** pVtbl;                           // 0x00
     void* pContext;                         // 0x08
-    Object_00000001410F4E20 tObject;        // 0x10
+    Message_00000001411765B0 tObject;        // 0x10
     char unk0x34[0x38 - 0x34];
     Payload_1413832F0 tPayload;             // 0x38
 };
@@ -43,13 +43,13 @@ Callable_14110DFE0* sub_000000014110DFE0(const Callable_14110DFE0* pThis, Callab
 {
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pContext = pThis->pContext;
-    Object_00000001410F4E20* pObject = &pWhere->tObject;
+    Message_00000001411765B0* pObject = &pWhere->tObject;
     pObject->pVtbl = g_00000001417CBF80;
     pObject->pFirst = 0;
     pObject->pSecond = 0;
     pObject->pThird = 0;
     pObject->nCount = 0;
-    MergeFrom(pObject, &pThis->tObject);
+    pObject->MergeFrom(*(const Message_00000001411765B0*)(&pThis->tObject));
     new (&pWhere->tPayload) Payload_1413832F0(pThis->tPayload);
     pWhere->pVtbl = g_00000001417BEBC8;
     return pWhere;

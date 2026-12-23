@@ -1,17 +1,17 @@
 // Applies a configuration: copies its settings message into the member at +0xC0 (the default instance's when it
 // has none) unless the configuration says to keep them, then passes the configuration to every handler.
-struct Settings_14113D4B0
+struct Message_000000014128A660
 {
+    void MergeFrom(const Message_000000014128A660& from);   // 0x000000014128A660
     virtual void Slot00();
     virtual void Slot08();
     virtual void Slot10();
     virtual void Clear();                   // 0x18
 };
-void MergeFrom(Settings_14113D4B0* pThis, const Settings_14113D4B0* pFrom);   // 0x000000014128A660
 struct Config_14113D4B0
 {
     char aUnk00[0x18];
-    Settings_14113D4B0* pSettings;          // 0x18
+    Message_000000014128A660* pSettings;          // 0x18
     int nKeep;                              // 0x20
 };
 extern Config_14113D4B0* g_0000000141E10380;   // 0x0000000141E10380
@@ -39,21 +39,21 @@ struct Owner_14113D4B0
     Slot_14113D4B0* pSlots;                 // 0x90
     unsigned long long nSlots;              // 0x98
     char aUnkA0[0x20];
-    Settings_14113D4B0 tSettings;           // 0xC0
+    Message_000000014128A660 tSettings;           // 0xC0
 };
 // 0x000000014113D4B0
 void sub_000000014113D4B0(Owner_14113D4B0* pThis, void* pContext, const Config_14113D4B0* pConfig)
 {
     if (!pConfig->nKeep)
     {
-        const Settings_14113D4B0* pFrom = pConfig->pSettings;
-        Settings_14113D4B0* pTarget = &pThis->tSettings;
+        const Message_000000014128A660* pFrom = pConfig->pSettings;
+        Message_000000014128A660* pTarget = &pThis->tSettings;
         if (!pFrom)
             pFrom = g_0000000141E10380->pSettings;
         if (pFrom != pTarget)
         {
             pTarget->Clear();
-            MergeFrom(pTarget, pFrom);
+            pTarget->MergeFrom(*(const Message_000000014128A660*)pFrom);
         }
     }
     for (unsigned long long i = 0; i < pThis->nSlots; ++i)

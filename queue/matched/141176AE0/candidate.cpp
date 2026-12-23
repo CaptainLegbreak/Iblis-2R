@@ -1,5 +1,7 @@
 // A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
 // tools/pbgen.py from the fields the original reads).
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"
@@ -9,7 +11,9 @@
 
 bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140753F60
 class Helper_0000000140C60AA0;
-bool sub_000000014118DE90(::google::protobuf::io::CodedInputStream* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
+struct CodedInput_14122C5C0;
+struct Message_14118DE90;
+bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
 bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
 
 // the message whose vtable at slot 0 has 0x0000000141176780 (its deleting destructor)
@@ -112,7 +116,7 @@ bool Object_141176780::MergePartialFromCodedStream(::google::protobuf::io::Coded
       case 3: {
         if (tag == 26) {
          parse_field3:
-          DO_(sub_000000014118DE90(input, mutable_field3()));
+          DO_(sub_000000014118DE90((CodedInput_14122C5C0*)input, (Message_14118DE90*)(mutable_field3())));
         } else {
           goto handle_unusual;
         }

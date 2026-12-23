@@ -40,19 +40,19 @@ struct Object_1411712F0
     }
 };
 
-struct Message_141189CB0
+struct Message_141189DB0
 {
     char pad00[0x18];
     Object_1411712F0* pObj;
     int n20;
 };
 
-void sub_0000000141189DB0(Message_141189CB0* pThis);   // 0x0000000141189DB0
+void sub_0000000141189DB0(Message_141189DB0* pThis);   // 0x0000000141189DB0
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 // 0x00000001411712F0
-Object_1411712F0* sub_00000001411712F0(Message_141189CB0* pThis)
+Object_1411712F0* sub_00000001411712F0(Message_141189DB0* pThis)
 {
     if (pThis->n20 != 1)
     {

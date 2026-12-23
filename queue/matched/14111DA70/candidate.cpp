@@ -1,4 +1,4 @@
-void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern const char g_00000001417E3C48[];   // 0x00000001417E3EA8
 extern void* g_00000001417BF6D0[];   // 0x00000001417BF4C0

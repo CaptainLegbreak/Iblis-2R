@@ -1,0 +1,56 @@
+extern void* g_0000000141717548[];   // 0x0000000141717548
+extern const char g_00000001417E4400[];   // 0x00000001417E4400
+extern void* g_00000001417BF4F0[];   // 0x00000001417BF4F0
+
+void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+
+struct Value_14111D1B0
+{
+    void MergeFrom(const Value_14111D1B0* pOther);   // 0x000000014123F4B0
+
+    const void* pVtable;                    // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+    void* p20;                              // 0x20
+    int n28;                                // 0x28
+    int n2C;                                // 0x2C
+    void* p30;                              // 0x30
+};
+
+struct Callable_14111D1B0
+{
+    void** pVtbl;                           // 0x00
+    int nId;                                // 0x08
+    char unk0x0C[0x10 - 0x0C];
+    unsigned long long aText[5];            // 0x10  string: data 0x10, length 0x18
+    void* pContext;                         // 0x38
+    unsigned long long nValue;              // 0x40
+    char unk0x48[0x68 - 0x48];
+    Value_14111D1B0 tValue;                       // 0x68
+};
+
+// Copies the callable into pWhere: the id, the text, the context, the value and the held value.
+// 0x000000014111D1B0
+Callable_14111D1B0* sub_000000014111D1B0(const Callable_14111D1B0* pThis, Callable_14111D1B0* pWhere)
+{
+    pWhere->pVtbl = g_0000000141717548;
+    pWhere->nId = pThis->nId;
+    sub_000000014005CDA0(pWhere->aText, (const void*)pThis->aText[0], pThis->aText[1]);
+    pWhere->pContext = pThis->pContext;
+    unsigned long long* pCount = &pWhere->nValue;
+    *pCount = 1;
+    sub_00000001400781C0(pCount, &pThis->nValue);
+    Value_14111D1B0* pValue = &pWhere->tValue;
+    pValue->pVtable = g_00000001417E4400;
+    pValue->p08 = nullptr;
+    pValue->p18 = nullptr;
+    pValue->p20 = nullptr;
+    pValue->n28 = 0;
+    pValue->p10 = nullptr;
+    pValue->p30 = nullptr;
+    pValue->MergeFrom(&pThis->tValue);
+    pWhere->pVtbl = g_00000001417BF4F0;
+    return pWhere;
+}

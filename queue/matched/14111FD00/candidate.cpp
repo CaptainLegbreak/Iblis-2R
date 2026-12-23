@@ -6,7 +6,8 @@ inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
     (void)nSize;
     return pWhere;
 }
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 struct Message_141175800
 {
     void** pVtbl;                           // 0x00
@@ -60,7 +61,7 @@ struct Event14111FD00
 __forceinline void CopyBound_14111FD00(Bound_14111FD00* pTo, const Bound_14111FD00* pFrom)
 {
     new (&pTo->tMember) Member_14111E7C0(pFrom->tMember);
-    sub_000000014005CDA0(pTo->aFirst, (const void*)pFrom->aFirst[0], pFrom->aFirst[1]);
+    sub_000000014005CDA0((String_140035890*)pTo->aFirst, (const char*)((const void*)pFrom->aFirst[0]), pFrom->aFirst[1]);
     Message_1411765B0* pObject = &pTo->tObject;
     pObject->pVtbl = g_00000001417CBF80;
     pObject->pMetadata = nullptr;
@@ -77,7 +78,7 @@ __forceinline void CopyBound_14111FD00(Bound_14111FD00* pTo, const Bound_14111FD
     pValue->n18 = 0;
     memset(pValue->aHasBits, 0, sizeof(pValue->aHasBits));
     pValue->MergeFrom(&pFrom->tValue);
-    sub_000000014005CDA0(pTo->aSecond, (const void*)pFrom->aSecond[0], pFrom->aSecond[1]);
+    sub_000000014005CDA0((String_140035890*)pTo->aSecond, (const char*)((const void*)pFrom->aSecond[0]), pFrom->aSecond[1]);
     pTo->pTail = pFrom->pTail;
 }
 

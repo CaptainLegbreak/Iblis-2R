@@ -2,9 +2,10 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BF250[];   // 0x00000001417BF250
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
-void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 
 struct Callable_000000014111BEB0
 {
@@ -21,7 +22,7 @@ Callable_000000014111BEB0* sub_000000014111BEB0(const Callable_000000014111BEB0*
 {
     pWhere->pVtbl = g_0000000141717548;
     pWhere->nValue = pThis->nValue;
-    sub_000000014005CDA0(&pWhere->pData, pThis->pData, pThis->nSize);
+    sub_000000014005CDA0((String_140035890*)&pWhere->pData, (const char*)pThis->pData, pThis->nSize);
     pWhere->nObject = 1;
     sub_000000014008F8C0(&pWhere->nObject, &pThis->nObject);
     pWhere->pVtbl = g_00000001417BF250;

@@ -153,17 +153,17 @@ struct Metadata_141124440
     __forceinline ~Metadata_141124440() { sub_0000000140A7CCF0(this); }
 };
 // The empty message that goes out as the answer.
-struct Message_141124440
+struct IMessage_141261B30
 {
     void** pVtbl;                           // 0x00
     Metadata_141124440 tMetadata;            // 0x08
     unsigned int has_bits[1];               // 0x10
     int nCachedSize;                        // 0x10
 
-    __forceinline Message_141124440() : pVtbl(g_00000001417E88C0), tMetadata() { nCachedSize = 0; memset(has_bits, 0, sizeof(has_bits)); }
-    __forceinline Message_141124440(const Message_141124440& from) : pVtbl(g_00000001417E88C0), tMetadata() { nCachedSize = 0; memset(has_bits, 0, sizeof(has_bits)); MergeFrom(from); }
-    __forceinline ~Message_141124440() { pVtbl = g_00000001417E88C0; }
-    void MergeFrom(const Message_141124440& from);   // 0x000000014125FA00
+    __forceinline IMessage_141261B30() : pVtbl(g_00000001417E88C0), tMetadata() { nCachedSize = 0; memset(has_bits, 0, sizeof(has_bits)); }
+    __forceinline IMessage_141261B30(const IMessage_141261B30& from) : pVtbl(g_00000001417E88C0), tMetadata() { nCachedSize = 0; memset(has_bits, 0, sizeof(has_bits)); MergeFrom(from); }
+    __forceinline ~IMessage_141261B30() { pVtbl = g_00000001417E88C0; }
+    void MergeFrom(const IMessage_141261B30& from);   // 0x000000014125FA00
 };
 struct Client_141124440;
 void sub_00000001411245F0(void* pClient, const int* pValue, void* pUnused3);   // 0x00000001411245F0
@@ -172,8 +172,8 @@ struct Placeholder_141124440 { __forceinline Placeholder_141124440() {} __forcei
 // std::bind(&handler, pClient, _1, _2, message): the arguments are laid out last one first.
 struct Bound3_141124440
 {
-    Message_141124440 tMessage;
-    __forceinline Bound3_141124440(const Message_141124440& m) : tMessage(m) {}
+    IMessage_141261B30 tMessage;
+    __forceinline Bound3_141124440(const IMessage_141261B30& m) : tMessage(m) {}
     __forceinline Bound3_141124440(Bound3_141124440&& o) : tMessage(o.tMessage) {}
 };
 struct Bound0_141124440 : Bound3_141124440
@@ -181,7 +181,7 @@ struct Bound0_141124440 : Bound3_141124440
     alignas(8) Placeholder_141124440 tSecond;
     alignas(8) Placeholder_141124440 tFirst;
     Client_141124440* pClient;
-    __forceinline Bound0_141124440(Client_141124440* const& p, const Message_141124440& m) : Bound3_141124440(m), pClient(p) {}
+    __forceinline Bound0_141124440(Client_141124440* const& p, const IMessage_141261B30& m) : Bound3_141124440(m), pClient(p) {}
     __forceinline Bound0_141124440(Bound0_141124440&& o) : Bound3_141124440(static_cast<Bound3_141124440&&>(o)), pClient(o.pClient) {}
 };
 typedef void (*Handler_141124440)(void*, const int*, void*);
@@ -189,7 +189,7 @@ struct Binder_141124440
 {
     Handler_141124440 pfn;
     Bound0_141124440 tBound;
-    __forceinline Binder_141124440(Handler_141124440 p, Client_141124440* const& pClient, const Message_141124440& m) : pfn(p), tBound(pClient, m) {}
+    __forceinline Binder_141124440(Handler_141124440 p, Client_141124440* const& pClient, const IMessage_141261B30& m) : pfn(p), tBound(pClient, m) {}
     __forceinline Binder_141124440(Binder_141124440&& o) : pfn(o.pfn), tBound(static_cast<Bound0_141124440&&>(o.tBound)) {}
     __forceinline Binder_141124440(Handler_141124440 p, Binder_141124440& o) : pfn(p), tBound(static_cast<Bound0_141124440&&>(o.tBound)) {}
 };
@@ -258,7 +258,8 @@ struct Client_141124440
 
     void Start(const Header_141124440& tHeader, const Text_141124440& tText);
 };
-void sub_0000000141261B30(unsigned int nService, void* pText, Message_141124440* pMessage, Payload_1413832F0* pCallback);   // 0x0000000141261B30
+struct String_14120A9B0;
+void sub_0000000141261B30(unsigned int nConnection, const String_14120A9B0& sTarget, const IMessage_141261B30* pRequest, const Payload_1413832F0& tCallback);   // 0x0000000141261B30
 
 // Takes over the address and the text, then sends an empty request over the client's connection; the answer goes to the bound handler.
 // 0x0000000141124440
@@ -266,7 +267,7 @@ void Client_141124440::Start(const Header_141124440& tHeader, const Text_1411244
 {
     tAddress.CopyFrom(tHeader.pAddress ? *tHeader.pAddress : *g_0000000141E0F938->pAddress);
     sub_0000000140069E00(aText, tText.pData, tText.nSize);
-    Message_141124440 tMessage;
+    IMessage_141261B30 tMessage;
     Payload_1413832F0 tHandler(Binder_141124440(&sub_00000001411245F0, this, tMessage));
-    sub_0000000141261B30(pConnection->pSession->pChannel->nService, aText, &tMessage, &tHandler);
+    sub_0000000141261B30(pConnection->pSession->pChannel->nService, *(const String_14120A9B0*)aText, (const IMessage_141261B30*)&tMessage, *(const Payload_1413832F0*)(&tHandler));
 }

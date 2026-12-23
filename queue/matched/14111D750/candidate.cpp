@@ -1,5 +1,6 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
-void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417E3BB0[];   // 0x00000001417E3BB0
 extern void* g_00000001417BF430[];   // 0x00000001417BF430
@@ -36,7 +37,7 @@ struct Event14111D750
 __forceinline void CopyBound_14111D750(Bound_14111D750* pTo, const Bound_14111D750* pFrom)
 {
     pTo->nId = pFrom->nId;
-    sub_000000014005CDA0(pTo->aText, (const void*)pFrom->aText[0], pFrom->aText[1]);
+    sub_000000014005CDA0((String_140035890*)pTo->aText, (const char*)((const void*)pFrom->aText[0]), pFrom->aText[1]);
     pTo->nValue = pFrom->nValue;
     unsigned long long* pCount = &pTo->nCount;
     *pCount = 1;

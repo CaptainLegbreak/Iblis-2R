@@ -2,8 +2,9 @@ extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417E4EB8[];   // 0x00000001417E4EB8
 extern void* g_00000001417BF2B0[];   // 0x00000001417BF2B0
 
-struct Inner_14111AA30
+struct Message_0000000141247310
 {
+    void MergeFrom(const Message_0000000141247310& from);   // 0x0000000141247310
     void** pVtbl;                           // 0x00
     void* p08;                              // 0x08
     void* p10;                              // 0x10
@@ -13,13 +14,12 @@ struct Inner_14111AA30
     int n30;                                // 0x30
 };
 
-void MergeFrom(Inner_14111AA30* pDest, const Inner_14111AA30* pSrc);   // 0x0000000141247310
 
 struct Callable_14111AA30
 {
     void** volatile pVtbl;                  // 0x00
     void* pObject;                          // 0x08
-    Inner_14111AA30 tInner;                       // 0x10
+    Message_0000000141247310 tInner;                       // 0x10
 };
 
 // Clones the callable into pWhere: copies the bound object, default-builds the inner member, copies it over, then sets the final vtable.
@@ -28,7 +28,7 @@ Callable_14111AA30* sub_000000014111AA30(const Callable_14111AA30* pThis, Callab
 {
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pObject = pThis->pObject;
-    Inner_14111AA30* pInner = &pWhere->tInner;
+    Message_0000000141247310* pInner = &pWhere->tInner;
     pInner->pVtbl = g_00000001417E4EB8;
     pInner->p08 = nullptr;
     pInner->p20 = nullptr;
@@ -36,7 +36,7 @@ Callable_14111AA30* sub_000000014111AA30(const Callable_14111AA30* pThis, Callab
     pInner->n30 = 0;
     pInner->p10 = nullptr;
     pInner->p18 = nullptr;
-    MergeFrom(pInner, &pThis->tInner);
+    pInner->MergeFrom(*(const Message_0000000141247310*)(&pThis->tInner));
     pWhere->pVtbl = g_00000001417BF2B0;
     return pWhere;
 }

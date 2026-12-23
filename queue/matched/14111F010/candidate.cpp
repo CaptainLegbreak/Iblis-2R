@@ -14,7 +14,8 @@ struct sub_0000000140069E80_Slot
     }
 };
 void sub_000000014005F1C0(sub_0000000140069E80_Slot* pSlot);   // 0x000000014005F1C0
-void sub_0000000140724520(void* pMember);   // 0x0000000140724520
+struct Array_140724520;
+void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
 struct Object14111F010
 {
     sub_0000000140069E80_Slot tSlot;
@@ -34,7 +35,7 @@ void sub_000000014111F010(Object14111F010* pObject)
         char* pBuffer = pObject->pBuffer;
         sub_0000000140BB4BD0()->Free(pBuffer);
     }
-    sub_0000000140724520(pObject->tList);
+    sub_0000000140724520((Array_140724520*)pObject->tList);
     IOwned14111F010* pOwned;
     if (*(unsigned char*)&pObject->tSlot.nTagged & 1)
     {

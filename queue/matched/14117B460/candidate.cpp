@@ -218,24 +218,24 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
     return false;
 }
 
-struct Message_14117B460;
+struct Message_141170780;
 struct Value_14111E8B0;
 struct Owner_14111E8B0;
 struct Message_14118E940;
 Value_14111E8B0* sub_000000014111E8B0(Owner_14111E8B0* pThis);   // 0x000000014111E8B0
 bool sub_000000014118E940(CodedInput_14122C5C0* input, Message_14118E940* value);   // 0x000000014118E940
-struct Sub_14117B460_3;
+struct SubMessage_141170640;
 struct Message_141179EA0;
-Sub_14117B460_3* sub_0000000141170640(Message_14117B460* pThis);   // 0x0000000141170640
+SubMessage_141170640* sub_0000000141170640(Message_141170780* pThis);   // 0x0000000141170640
 bool sub_000000014118EB50(CodedInput_14122C5C0* input, Message_141179EA0* value);   // 0x000000014118EB50
 struct SubMessage_1411706D0;
 struct Message_1411706D0;
 struct Message_141178960;
 SubMessage_1411706D0* sub_00000001411706D0(Message_1411706D0* pThis);   // 0x00000001411706D0
 bool sub_000000014118EC70(CodedInput_14122C5C0* input, Message_141178960* value);   // 0x000000014118EC70
-struct Sub_14117B460_5;
+struct SubMessage_141170780;
 struct Message_14117AB40;
-Sub_14117B460_5* sub_0000000141170780(Message_14117B460* pThis);   // 0x0000000141170780
+SubMessage_141170780* sub_0000000141170780(Message_141170780* pThis);   // 0x0000000141170780
 bool sub_000000014118ED90(CodedInput_14122C5C0* input, Message_14117AB40* value);   // 0x000000014118ED90
 struct SubMessage_141170810;
 struct Message_141170810;
@@ -244,7 +244,7 @@ SubMessage_141170810* sub_0000000141170810(Message_141170810* pThis);   // 0x000
 bool sub_000000014118EEB0(CodedInput_14122C5C0* input, Message_141179880* value);   // 0x000000014118EEB0
 
 // A generated protobuf message (2.x).
-struct Message_14117B460
+struct Message_141170780
 {
     const void* pVtbl;                      // 0x00
     void* pUnknownFields;                   // 0x08
@@ -252,9 +252,9 @@ struct Message_14117B460
     int nCachedSize;                        // 0x14
     unsigned long long nField1;   // 0x18
     Value_14111E8B0* pField2;   // 0x20
-    Sub_14117B460_3* pField3;   // 0x28
+    SubMessage_141170640* pField3;   // 0x28
     SubMessage_1411706D0* pField4;   // 0x30
-    Sub_14117B460_5* pField5;   // 0x38
+    SubMessage_141170780* pField5;   // 0x38
     SubMessage_141170810* pField6;   // 0x40
     unsigned long long nField7;   // 0x48
 
@@ -263,7 +263,7 @@ struct Message_14117B460
 
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
 // 0x000000014117B460
-bool Message_14117B460::MergePartialFromCodedStream(CodedInputStream* input)
+bool Message_141170780::MergePartialFromCodedStream(CodedInputStream* input)
 {
     uint32 tag;
     for (;;)

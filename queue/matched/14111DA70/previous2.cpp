@@ -1,0 +1,51 @@
+void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+extern void* g_0000000141717548[];   // 0x0000000141717548
+extern const char g_00000001417E3C48[];   // 0x00000001417E3EA8
+extern void* g_00000001417BF6D0[];   // 0x00000001417BF4C0
+
+struct Value_1412416D0
+{
+    void MergeFrom(const Value_1412416D0* pOther);   // 0x00000001412425C0
+
+    void** pVtable;                         // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    void* p18;                              // 0x18
+};
+
+struct Bound_14111DAF0
+{
+    Value_1412416D0 tValue;                 // 0x00
+    unsigned long long nValue;              // 0x20
+    char unk0x28[0x48 - 0x28];
+    void* pTail;                            // 0x48
+};
+struct Event14111DAF0
+{
+    void** pVTable;                         // 0x00
+    Bound_14111DAF0 tBound;                 // 0x08
+};
+
+__forceinline void CopyBound_14111DAF0(Bound_14111DAF0* pTo, const Bound_14111DAF0* pFrom)
+{
+    Value_1412416D0* pValue = &pTo->tValue;
+    pValue->pVtable = (void**)g_00000001417E3C48;
+    pValue->p08 = nullptr;
+    pValue->p10 = nullptr;
+    pValue->p18 = nullptr;
+    pValue->MergeFrom(&pFrom->tValue);
+    unsigned long long* pCount = &pTo->nValue;
+    *pCount = 1;
+    sub_000000014008F8C0(pCount, &pFrom->nValue);
+    pTo->pTail = pFrom->pTail;
+}
+
+// Constructor from the bound values: copies the held value, the count and a pointer, then sets the final vtable.
+// 0x000000014111DA70
+Event14111DAF0* sub_000000014111DA70(Event14111DAF0* pEvent, const Bound_14111DAF0* pSource)
+{
+    pEvent->pVTable = g_0000000141717548;
+    CopyBound_14111DAF0(&pEvent->tBound, pSource);
+    pEvent->pVTable = g_00000001417BF6D0;
+    return pEvent;
+}

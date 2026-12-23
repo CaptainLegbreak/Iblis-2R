@@ -7,7 +7,8 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
 extern char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000141114250(void* pThis);   // 0x0000000141114250
+struct Object141114250;
+void sub_0000000141114250(Object141114250* pObject);   // 0x0000000141114250
 
 struct sub_0000000141121790_Obj
 {
@@ -32,5 +33,5 @@ void sub_0000000141121790(sub_0000000141121790_Obj* pThis)
     *(const void* volatile*)&pThis->pMemberVtbl = (const void*)g_00000001417CBD98;
     sub_0000000140A7CCF0(pThis->aMember);
     *(const void* volatile*)&pThis->pMemberVtbl = (const void*)g_000000014176C5F0;
-    sub_0000000141114250(pThis);
+    sub_0000000141114250((Object141114250*)pThis);
 }

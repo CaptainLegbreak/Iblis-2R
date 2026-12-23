@@ -1,19 +1,19 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417C56F8[];   // 0x00000001417C56F8
 
-struct Inner_14113B060
+struct Entry_14113AF80
 {
     void* aData[12];
 };
 
-void sub_000000014113AF80(Inner_14113B060* pTo, const Inner_14113B060* pFrom);   // 0x000000014113AF80
+Entry_14113AF80* sub_000000014113AF80(Entry_14113AF80* pTo, const Entry_14113AF80* pFrom);   // 0x000000014113AF80
 
 struct Callable_14113B060
 {
     void** pVtbl;           // 0x00
     void* pContext;         // 0x08
     short nFlags;           // 0x10
-    Inner_14113B060 tInner;        // 0x18
+    Entry_14113AF80 tInner;        // 0x18
     void* pTail;            // 0x78
 };
 

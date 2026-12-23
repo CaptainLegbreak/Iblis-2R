@@ -17,8 +17,12 @@ struct Payload_1413832F0
 
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BE030[];   // 0x00000001417BE030
-void Message_00000001411B2EE0(void* pTo, const void* pFrom);   // 0x00000001411B2BA0
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct Message_00000001411B2EE0
+{
+    Message_00000001411B2EE0(const Message_00000001411B2EE0& from);   // 0x00000001411B2BA0
+};
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct Text_00000001410FBA10
 {
@@ -41,8 +45,8 @@ Callable_00000001410FBA10* sub_00000001410FBA10(const Callable_00000001410FBA10*
 {
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pContext = pThis->pContext;
-    Message_00000001411B2EE0(pWhere->tFirst, pThis->tFirst);
-    sub_000000014005CDA0(&pWhere->tText, pThis->tText.pData, pThis->tText.nSize);
+    new (pWhere->tFirst) Message_00000001411B2EE0(*(const Message_00000001411B2EE0*)pThis->tFirst);
+    sub_000000014005CDA0((String_140035890*)&pWhere->tText, (const char*)pThis->tText.pData, pThis->tText.nSize);
     new (&pWhere->tPayload) Payload_1413832F0(pThis->tPayload);
     pWhere->pVtbl = g_00000001417BE030;
     return pWhere;

@@ -3,8 +3,9 @@ extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 extern void* g_00000001417BEBC8[];   // 0x00000001417BEBC8
 
 #pragma pack(push, 4)
-struct Object_00000001410F4E20
+struct Message_00000001411765B0
 {
+    void MergeFrom(const Message_00000001411765B0& from);   // 0x00000001411765B0
     void** volatile pVtbl;   // volatile stands in for the compiler-written vptr store
     void* pFirst;   // 0x08
     int nCount;   // 0x10
@@ -13,7 +14,6 @@ struct Object_00000001410F4E20
 };
 #pragma pack(pop)
 
-void MergeFrom(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
 
 struct Payload_14113D830
 {
@@ -31,7 +31,7 @@ inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
 struct Bound_14110F1D0
 {
     unsigned long long nId;                 // 0x00
-    Object_00000001410F4E20 tObject;        // 0x08
+    Message_00000001411765B0 tObject;        // 0x08
     char unk0x2C[0x30 - 0x2C];
     Payload_14113D830 tPayload;             // 0x30
 };
@@ -44,13 +44,13 @@ struct Event14110F1D0
 __forceinline void CopyBound_14110F1D0(Bound_14110F1D0* pTo, const Bound_14110F1D0* pFrom)
 {
     pTo->nId = pFrom->nId;
-    Object_00000001410F4E20* pObject = &pTo->tObject;
+    Message_00000001411765B0* pObject = &pTo->tObject;
     pObject->pVtbl = g_00000001417CBF80;
     pObject->pFirst = 0;
     pObject->pSecond = 0;
     pObject->pThird = 0;
     pObject->nCount = 0;
-    MergeFrom(pObject, &pFrom->tObject);
+    pObject->MergeFrom(*(const Message_00000001411765B0*)(&pFrom->tObject));
     new (&pTo->tPayload) Payload_14113D830(pFrom->tPayload);
 }
 

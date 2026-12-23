@@ -13,8 +13,10 @@ struct DefaultAllocator
 extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-void sub_0000000141145900(void* a0);   // 0x0000000141145900
-void sub_0000000141145AE0(void* pObject);   // 0x0000000141145AE0
+struct Table_141145900;
+void sub_0000000141145900(Table_141145900* pThis);   // 0x0000000141145900
+struct Table_141145AE0;
+void sub_0000000141145AE0(Table_141145AE0* pThis);   // 0x0000000141145AE0
 
 // Tears down the owned object, then frees it through the default allocator (created on first use).
 // 0x0000000141118D60
@@ -23,8 +25,8 @@ void sub_0000000141118D60(void** ppObject)
     void* pObject = *ppObject;
     if (pObject)
     {
-        sub_0000000141145900(pObject);
-        sub_0000000141145AE0(pObject);
+        sub_0000000141145900((Table_141145900*)pObject);
+        sub_0000000141145AE0((Table_141145AE0*)pObject);
         IAllocator* pAllocator = g_pAllocator;
         if (!pAllocator)
         {

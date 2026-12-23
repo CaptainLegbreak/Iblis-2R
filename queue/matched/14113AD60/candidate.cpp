@@ -25,7 +25,8 @@ struct Buffer_14113AD60
     }
 };
 
-void sub_000000014084BAD0(void* pObject);   // 0x000000014084BAD0
+struct Table_14084BAD0;
+void sub_000000014084BAD0(Table_14084BAD0* pThis);   // 0x000000014084BAD0
 
 // An entry member with its own out-of-line destructor.
 struct Member14084BAD0_14113AD60
@@ -34,7 +35,7 @@ struct Member14084BAD0_14113AD60
 
     ~Member14084BAD0_14113AD60()
     {
-        sub_000000014084BAD0((void*)this);
+        sub_000000014084BAD0((Table_14084BAD0*)((void*)this));
     }
 };
 

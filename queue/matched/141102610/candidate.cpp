@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BE4E8[];   // 0x00000001417BE4E8
 
@@ -16,7 +17,7 @@ struct Event141102610
 
 __forceinline void CopyBound_141102610(Bound_141102610* pTo, const Bound_141102610* pFrom)
 {
-    sub_000000014005CDA0(pTo->aText0, (const void*)pFrom->aText0[0], pFrom->aText0[1]);
+    sub_000000014005CDA0((String_140035890*)pTo->aText0, (const char*)((const void*)pFrom->aText0[0]), pFrom->aText0[1]);
     pTo->p28 = pFrom->p28;
 }
 

@@ -1,17 +1,17 @@
 // Sends the two notifications (ids 0xC20832AFC0000001 and ...02) to the target behind channel nChannel, then
 // clears the pending flag and destroys the 0x58-byte entries in place, leaving the array empty.
 
-struct Key_141123970
+struct Key_1410F8740
 {
     unsigned long long nValue;
 };
 
-struct Target_141123970;
-void sub_000000014114DC20(Target_141123970* pTarget, const Key_141123970* pKey);   // 0x000000014114DC20
+struct Target_1410F8740;
+void sub_000000014114DC20(Target_1410F8740* pTarget, const Key_1410F8740* pKey);   // 0x000000014114DC20
 
 struct Channel_141123970
 {
-    virtual Target_141123970* GetTarget();
+    virtual Target_1410F8740* GetTarget();
 };
 
 struct Reply_14123A930;
@@ -58,9 +58,9 @@ struct Owner_141123970
     {
         if (Channel_141123970* pChannel = g_0000000141EBC5B8.pSink->GetChannel(nChannel))
         {
-            if (Target_141123970* pTarget = pChannel->GetTarget())
+            if (Target_1410F8740* pTarget = pChannel->GetTarget())
             {
-                Key_141123970 tKey;
+                Key_1410F8740 tKey;
                 tKey.nValue = nId;
                 sub_000000014114DC20(pTarget, &tKey);
             }

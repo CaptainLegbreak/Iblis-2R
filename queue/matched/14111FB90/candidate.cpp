@@ -67,8 +67,9 @@ struct Message_140C31730
     }
 };
 
-struct RepeatedPtrField_14015C740
+struct Array_140A692E0
 {
+    void Reserve(int nMinimum);   // 0x0000000140A692E0
     void** ppElements;   // 0x00
     int nSize;                 // 0x08
     int nAllocated;            // 0x0C
@@ -76,16 +77,15 @@ struct RepeatedPtrField_14015C740
 };
 
 // RepeatedPtrFieldBase::Reserve(): grows the element array.
-void Reserve(RepeatedPtrField_14015C740* pField, int nCapacity);   // 0x0000000140A692E0
 
 // Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x000000014111FB90
-Message_140C31730* sub_000000014111FB90(RepeatedPtrField_14015C740* pField)
+Message_140C31730* sub_000000014111FB90(Array_140A692E0* pField)
 {
     if (pField->nSize < pField->nAllocated)
         return static_cast<Message_140C31730*>(pField->ppElements[pField->nSize++]);
     if (pField->nAllocated == pField->nCapacity)
-        Reserve(pField, pField->nCapacity + 1);
+        pField->Reserve(pField->nCapacity + 1);
     Message_140C31730* pMessage = new Message_140C31730;
     ++pField->nAllocated;
     pField->ppElements[pField->nSize++] = pMessage;

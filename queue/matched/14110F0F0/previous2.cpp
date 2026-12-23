@@ -1,0 +1,65 @@
+extern void* g_0000000141717548[];   // 0x0000000141717548
+extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
+extern void* g_00000001417BEB08[];   // 0x00000001417BEB08
+
+#pragma pack(push, 4)
+struct Object_00000001410F4E20
+{
+    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr store
+    void* pFirst;   // 0x08
+    int nCount;   // 0x10
+    void* pSecond;   // 0x14
+    void* pThird;   // 0x1C
+};
+#pragma pack(pop)
+
+void MergeFrom(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
+
+struct Payload_14113D830
+{
+    void* aData[2];
+
+    Payload_14113D830(const Payload_14113D830& other);   // 0x000000014006B8F0
+};
+typedef unsigned long long size_t;
+inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
+{
+    (void)nSize;
+    return pWhere;
+}
+
+struct Bound_14110F0F0
+{
+    unsigned long long nId;                 // 0x00
+    Object_00000001410F4E20 tObject;        // 0x08
+    char unk0x2C[0x30 - 0x2C];
+    Payload_14113D830 tPayload;             // 0x30
+};
+struct Event14110F0F0
+{
+    void** pVTable;                         // 0x00
+    Bound_14110F0F0 tBound;                 // 0x08
+};
+
+__forceinline void CopyBound_14110F0F0(Bound_14110F0F0* pTo, const Bound_14110F0F0* pFrom)
+{
+    pTo->nId = pFrom->nId;
+    Object_00000001410F4E20* pObject = &pTo->tObject;
+    pObject->pVtbl = g_00000001417CBF80;
+    pObject->pFirst = 0;
+    pObject->pSecond = 0;
+    pObject->pThird = 0;
+    pObject->nCount = 0;
+    MergeFrom(pObject, &pFrom->tObject);
+    new (&pTo->tPayload) Payload_14113D830(pFrom->tPayload);
+}
+
+// Constructor from the bound values: copies the id, the object (starting empty) and the payload, then sets the final vtable.
+// 0x000000014110F0F0
+Event14110F0F0* sub_000000014110F0F0(Event14110F0F0* pEvent, const Bound_14110F0F0* pSource)
+{
+    pEvent->pVTable = g_0000000141717548;
+    CopyBound_14110F0F0(&pEvent->tBound, pSource);
+    pEvent->pVTable = g_00000001417BEB08;
+    return pEvent;
+}

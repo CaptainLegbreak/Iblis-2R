@@ -19,7 +19,8 @@ struct Node_0000000141147F90
     unsigned char aValue[0x08];             // 0x28
 };
 
-void sub_0000000141147BC0(void* pValue);   // 0x0000000141147BC0
+struct Object_141147BC0;
+void sub_0000000141147BC0(Object_141147BC0* pObject);   // 0x0000000141147BC0
 
 void sub_0000000141147F90(void* pTree, Node_0000000141147F90* pNode);   // 0x0000000141147F90
 
@@ -36,7 +37,7 @@ void sub_0000000141147D50(Tree_0000000141147D50* pTree)
     {
         sub_0000000141147F90(pTree, pNode->pRight);
         Node_0000000141147F90* pNext = pNode->pLeft;
-        sub_0000000141147BC0(pNode->aValue);
+        sub_0000000141147BC0((Object_141147BC0*)pNode->aValue);
         sub_0000000140BB4BD0()->Free(pNode);
         pNode = pNext;
     }

@@ -2,18 +2,18 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BFA70[];   // 0x00000001417BFA70
 
-struct Object_000000014111CBB0
+struct Storage_1400781C0
 {
     long long nState;
 };
 
-void sub_00000001400781C0(Object_000000014111CBB0* pThis, const Object_000000014111CBB0* pOther);   // 0x00000001400781C0
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 struct Callable_000000014111CBB0
 {
     void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
     void* pValue;
-    Object_000000014111CBB0 tObject;
+    Storage_1400781C0 tObject;
 };
 
 // 0x000000014111CBB0
@@ -22,7 +22,7 @@ Callable_000000014111CBB0* sub_000000014111CBB0(const Callable_000000014111CBB0*
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pValue = pThis->pValue;
     pWhere->tObject.nState = 1;
-    sub_00000001400781C0(&pWhere->tObject, &pThis->tObject);
+    sub_00000001400781C0(&pWhere->tObject, (Storage_1400781C0*)&pThis->tObject);
     pWhere->pVtbl = g_00000001417BFA70;
     return pWhere;
 }

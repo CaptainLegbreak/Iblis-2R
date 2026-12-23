@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 struct Payload_1413832F0
 {
     void* aData[2];
@@ -16,8 +17,9 @@ extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 extern void* g_00000001417BEAD8[];   // 0x00000001417BEAD8
 
 #pragma pack(push, 4)
-struct Object_00000001410F4E20
+struct Message_00000001411765B0
 {
+    void MergeFrom(const Message_00000001411765B0& from);   // 0x00000001411765B0
     void** volatile pVtbl;   // volatile stands in for the compiler-written vptr store
     void* pFirst;   // 0x08
     int nCount;   // 0x10
@@ -26,7 +28,6 @@ struct Object_00000001410F4E20
 };
 #pragma pack(pop)
 
-void MergeFrom(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
 
 struct OptionalValue_14110CF20
 {
@@ -37,7 +38,7 @@ struct OptionalValue_14110CF20
 struct Bound_14110CF20
 {
     unsigned long long nId;                 // 0x00
-    Object_00000001410F4E20 tObject;        // 0x08
+    Message_00000001411765B0 tObject;        // 0x08
     char unk0x2C[0x30 - 0x2C];
     unsigned long long aText[5];            // 0x30  string: data 0x30, length 0x38
     OptionalValue_14110CF20 tOptional;      // 0x58
@@ -60,14 +61,14 @@ __forceinline void CopyOptional_14110CF20(OptionalValue_14110CF20* pTo, const Op
 __forceinline void CopyBound_14110CF20(Bound_14110CF20* pTo, const Bound_14110CF20* pFrom)
 {
     pTo->nId = pFrom->nId;
-    Object_00000001410F4E20* pObject = &pTo->tObject;
+    Message_00000001411765B0* pObject = &pTo->tObject;
     pObject->pVtbl = g_00000001417CBF80;
     pObject->pFirst = 0;
     pObject->pSecond = 0;
     pObject->pThird = 0;
     pObject->nCount = 0;
-    MergeFrom(pObject, &pFrom->tObject);
-    sub_000000014005CDA0(pTo->aText, (const void*)pFrom->aText[0], pFrom->aText[1]);
+    pObject->MergeFrom(*(const Message_00000001411765B0*)(&pFrom->tObject));
+    sub_000000014005CDA0((String_140035890*)pTo->aText, (const char*)((const void*)pFrom->aText[0]), pFrom->aText[1]);
     CopyOptional_14110CF20(&pTo->tOptional, &pFrom->tOptional);
     new (&pTo->tPayload) Payload_1413832F0(pFrom->tPayload);
 }

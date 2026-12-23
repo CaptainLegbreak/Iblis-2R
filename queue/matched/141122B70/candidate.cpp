@@ -1,4 +1,4 @@
-void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
 typedef unsigned long long size_t;

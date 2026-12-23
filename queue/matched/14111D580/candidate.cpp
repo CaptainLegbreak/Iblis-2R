@@ -1,4 +1,5 @@
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 struct Value_14111D580;
 typedef void (*Handler_14111D580)(void* pTarget, Value_14111D580* pValue);
@@ -28,6 +29,6 @@ void sub_000000014111D580(Callable_14111D580* pThis)
     Handler_14111D580 pfnHandler = pThis->pfnHandler;
     Value_14111D580 tValue;
     tValue.nKind = 1;
-    sub_00000001400781C0(&tValue.nKind, &pThis->tValue.nKind);
+    sub_00000001400781C0((Storage_1400781C0*)&tValue.nKind, (Storage_1400781C0*)&pThis->tValue.nKind);
     pfnHandler(pTarget, &tValue);
 }

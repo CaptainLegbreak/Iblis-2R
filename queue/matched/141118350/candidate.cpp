@@ -12,7 +12,7 @@ struct Handler_141118350
     virtual void Destroy(int nFlags);
 };
 // A callable (blz::function): the target inline, or a heap pointer with the low bit set.
-struct Function_141118350
+struct Function_14008F8C0
 {
     unsigned long long nTag;                // 0x00
     unsigned long long aStorage[4];         // 0x08
@@ -21,7 +21,7 @@ struct Function_141118350
     {
         return (*(const unsigned char*)&nTag & 1) ? (Handler_141118350*)(nTag & ~1ull) : (Handler_141118350*)this;
     }
-    ~Function_141118350()
+    ~Function_14008F8C0()
     {
         if (Handler_141118350* p = Get())
         {
@@ -62,19 +62,19 @@ struct Source_141118350
     }
 };
 
-struct Owner_141118350
+struct Owner_141112610
 {
+    void sub_0000000141112610(const Function_14008F8C0& tCallback);   // 0x0000000141112610
     char pad000[0x2A8];
     Message_0000000141175800 tSettings;     // 0x2A8
 };
-void sub_0000000141112610(Owner_141118350* pOwner, Function_141118350* pCallback);   // 0x0000000141112610
 
 // 0x0000000141118350
-void sub_0000000141118350(Owner_141118350* pOwner, const Source_141118350* pSource)
+void sub_0000000141118350(Owner_141112610* pOwner, const Source_141118350* pSource)
 {
     pOwner->tSettings.CopyFrom(pSource->settings());
-    Function_141118350 tCallback;
+    Function_14008F8C0 tCallback;
     tCallback.aStorage[0] = (unsigned long long)pOwner;
     tCallback.nTag = (unsigned long long)g_00000001417BF920;
-    sub_0000000141112610(pOwner, &tCallback);
+    pOwner->sub_0000000141112610(*(const Function_14008F8C0*)(&tCallback));
 }

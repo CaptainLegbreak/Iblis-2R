@@ -30,7 +30,8 @@ struct Array_141123190;
 void sub_0000000141123190(Array_141123190* pArray);   // 0x0000000141123190
 struct Array_140C579E0;
 void sub_0000000140C579E0(Array_140C579E0* pArray);   // 0x0000000140C579E0
-void sub_0000000140900760(void* pObject);   // 0x0000000140900760
+struct Map_140900760;
+void sub_0000000140900760(Map_140900760* pMap);   // 0x0000000140900760
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 struct Lock_141123050
@@ -78,7 +79,7 @@ struct MemberD_141123050
 {
     char data[0x20];
 
-    __forceinline ~MemberD_141123050() { sub_0000000140900760((void*)this); }
+    __forceinline ~MemberD_141123050() { sub_0000000140900760((Map_140900760*)((void*)this)); }
 };
 struct Base_141123050
 {

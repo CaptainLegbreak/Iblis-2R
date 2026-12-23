@@ -1,3 +1,5 @@
+#include <new>
+
 struct IAllocator
 {
     virtual void Slot0();
@@ -24,7 +26,10 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void* Message_14117C650(void* pMemory);   // 0x000000014117C650
+struct Message_14117C650
+{
+    Message_14117C650();   // 0x000000014117C650
+};
 
 // 0x000000014117C9D0
 void* sub_000000014117C9D0()
@@ -32,7 +37,7 @@ void* sub_000000014117C9D0()
     void* pMemory = GetAllocator()->Alloc(0x80, 0x10);
     if (pMemory)
     {
-        return Message_14117C650(pMemory);
+        return ((void*)new (pMemory) Message_14117C650());
     }
     return nullptr;
 }

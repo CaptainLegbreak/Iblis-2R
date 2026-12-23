@@ -28,8 +28,9 @@ inline IAllocator* GetAllocator()
 extern const char g_00000001417C5B70[];   // 0x00000001417C5B70
 extern const char g_0000000141732180[];   // 0x0000000141732180
 
-struct Object_141142F20
+struct FileBuffer_141143220
 {
+    FileBuffer_141143220* Close();   // 0x0000000141143220
     const void* pVtbl;              // 0x00
     char pad08[0x40];               // 0x08
     void* pBuffer;                  // 0x48
@@ -37,14 +38,13 @@ struct Object_141142F20
     bool bOwnsBuffer;               // 0x59
 };
 
-void Close(Object_141142F20* pObject);   // 0x0000000141143220
 
 // 0x0000000141142F20
 // Destructor body: runs the cleanup at 0x141143220, frees the buffer when owned, then drops to the base vtable.
-void sub_0000000141142F20(Object_141142F20* pObject)
+void sub_0000000141142F20(FileBuffer_141143220* pObject)
 {
     pObject->pVtbl = g_00000001417C5B70;
-    Close(pObject);
+    pObject->Close();
     if (pObject->bOwnsBuffer)
     {
         void* pBuffer = pObject->pBuffer;

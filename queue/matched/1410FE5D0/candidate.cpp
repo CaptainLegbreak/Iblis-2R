@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct String_1410FE5D0
 {
@@ -9,7 +10,7 @@ struct String_1410FE5D0
 
 inline void Assign_1410FE5D0(String_1410FE5D0* pTarget, const String_1410FE5D0* pSource)
 {
-    sub_000000014005CDA0(pTarget, pSource->pData, pSource->nSize);
+    sub_000000014005CDA0((String_140035890*)pTarget, (const char*)pSource->pData, pSource->nSize);
 }
 
 struct Record_1410FE5D0

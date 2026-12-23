@@ -28,23 +28,23 @@ struct Handler_141113D20
 };
 
 struct Lambda_141113D20;
-struct Function_141113D20
+struct Payload_1413832F0
 {
     unsigned long long nTag;                // 0x00
     char aStorage[32];                      // 0x08: the inline object
 
-    Function_141113D20(Lambda_141113D20&& t);
-    Function_141113D20(const Function_141113D20& tOther)
+    Payload_1413832F0(Lambda_141113D20&& t);
+    Payload_1413832F0(const Payload_1413832F0& tOther)
     {
         nTag = 1;
         sub_00000001400781C0((Storage_1400781C0*)this, (Storage_1400781C0*)&tOther);
     }
-    Function_141113D20(Function_141113D20&& tOther)
+    Payload_1413832F0(Payload_1413832F0&& tOther)
     {
         nTag = 1;
         sub_000000014008F8C0(&nTag, &tOther.nTag);
     }
-    __forceinline ~Function_141113D20()
+    __forceinline ~Payload_1413832F0()
     {
         Handler_141113D20* p = (*(const unsigned char*)&nTag & 1) ? (Handler_141113D20*)(nTag & ~1ULL) : (Handler_141113D20*)this;
         if (p)
@@ -59,7 +59,7 @@ struct Requester_141113D20;
 struct Lambda_141113D20
 {
     Requester_141113D20* pThis;             // 0x00
-    Function_141113D20 tReply;              // 0x08
+    Payload_1413832F0 tReply;              // 0x08
 };
 
 extern void* g_0000000141717548[];   // 0x0000000141717548
@@ -82,7 +82,7 @@ struct Callable_141113D20 : CallableBase_141113D20
     }
 };
 
-inline Function_141113D20::Function_141113D20(Lambda_141113D20&& t)
+inline Payload_1413832F0::Payload_1413832F0(Lambda_141113D20&& t)
 {
     nTag = 1;
     IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
@@ -118,9 +118,9 @@ struct SubMessage_141113D20
 };
 
 // The request message: a has-bit, a sub-message and a 64-bit field.
-struct Request_141113D20 : Base_14006B5E0
+struct IMessage_141249EB0 : Base_14006B5E0
 {
-    static Request_141113D20* default_instance_;   // 0x0000000141E10038
+    static IMessage_141249EB0* default_instance_;   // 0x0000000141E10038
 
     Metadata_14006B5E0 tMetadata;           // 0x08
     unsigned int aHasBits[1];               // 0x10
@@ -128,7 +128,7 @@ struct Request_141113D20 : Base_14006B5E0
     SubMessage_141113D20* pHeader;          // 0x18
     unsigned long long nValue;              // 0x20
 
-    Request_141113D20(unsigned long long p) : Base_14006B5E0(g_00000001417E3E10)
+    IMessage_141249EB0(unsigned long long p) : Base_14006B5E0(g_00000001417E3E10)
     {
         aHasBits[0] = 0;
         nCachedSize = 0;
@@ -140,7 +140,7 @@ struct Request_141113D20 : Base_14006B5E0
             nValue = p;
         }
     }
-    ~Request_141113D20()
+    ~IMessage_141249EB0()
     {
         pVtbl = g_00000001417E3E10;
         if (this != default_instance_)
@@ -165,20 +165,21 @@ struct Owner_141113D20
     char tChannel[8];                       // 0xC0
 };
 
-void sub_0000000141249EB0(unsigned int nId, void* pChannel, Request_141113D20* pRequest, const Function_141113D20* pReply);   // 0x0000000141249EB0
+struct String_14120A9B0;
+void sub_0000000141249EB0(unsigned int nConnection, const String_14120A9B0& sTarget, const IMessage_141249EB0* pRequest, const Payload_1413832F0& tCallback);   // 0x0000000141249EB0
 
 struct Requester_141113D20
 {
     char pad00[0x08];
     Owner_141113D20* pOwner;                // 0x08
 
-    void Send(Function_141113D20 tReply, unsigned long long nValue);
+    void Send(Payload_1413832F0 tReply, unsigned long long nValue);
 };
 
 // 0x0000000141113D20
-void Requester_141113D20::Send(Function_141113D20 tReply, unsigned long long nValue)
+void Requester_141113D20::Send(Payload_1413832F0 tReply, unsigned long long nValue)
 {
-    Request_141113D20 tRequest(nValue);
-    Function_141113D20 tCallable(Lambda_141113D20{ this, tReply });
-    sub_0000000141249EB0(pOwner->pContext->pId->nId, pOwner->tChannel, &tRequest, &tCallable);
+    IMessage_141249EB0 tRequest(nValue);
+    Payload_1413832F0 tCallable(Lambda_141113D20{ this, tReply });
+    sub_0000000141249EB0(pOwner->pContext->pId->nId, *(const String_14120A9B0*)pOwner->tChannel, (const IMessage_141249EB0*)&tRequest, *(const Payload_1413832F0*)(&tCallable));
 }

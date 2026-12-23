@@ -8,7 +8,8 @@ union Tagged14005F1C0
     unsigned long long nValue;
 };
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
-void sub_0000000140724520(void* pMember);   // 0x0000000140724520
+struct Array_140724520;
+void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 extern const char g_00000001417D2968[];   // 0x00000001417D2968
@@ -25,8 +26,8 @@ struct Message141103020
     ~Message141103020()
     {
         pVtbl = g_00000001417D2968;
-        sub_0000000140724520(tList1);
-        sub_0000000140724520(tList0);
+        sub_0000000140724520((Array_140724520*)tList1);
+        sub_0000000140724520((Array_140724520*)tList0);
         sub_0000000140A7CCF0(&pMetadata);
         pVtbl = g_000000014176C5F0;
     }

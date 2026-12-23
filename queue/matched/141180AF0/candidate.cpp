@@ -272,13 +272,13 @@ __forceinline ProtoString_1413B9650* NewString()
 
 bool sub_0000000140A7CB80(CodedInput_14122C5C0* pInput, ProtoString_1413B9650* pValue);   // 0x0000000140A7CB80
 bool sub_0000000140A93B50(const char* pData, int nSize);   // 0x0000000140A93B50
-struct Sub_141180AF0_10;
-struct Repeated_141180AF0_10
+struct Message_14118F770;
+struct RepeatedPtrField_141191A20
 {
     void* aWords[3];
 };
-Sub_141180AF0_10* sub_0000000141191A20(Repeated_141180AF0_10* pField);   // 0x0000000141191A20
-bool sub_000000014118F770(CodedInput_14122C5C0* input, Sub_141180AF0_10* value);   // 0x000000014118F770
+Message_14118F770* sub_0000000141191A20(RepeatedPtrField_141191A20* pField);   // 0x0000000141191A20
+bool sub_000000014118F770(CodedInput_14122C5C0* input, Message_14118F770* value);   // 0x000000014118F770
 static inline bool ReadBool(CodedInputStream* input, bool* value)
 {
     unsigned long long temp;
@@ -303,7 +303,7 @@ struct Message_141180AF0
     bool bField7;   // 0x1B
     uint32 nField9;   // 0x1C
     ProtoString_1413B9650* pField8;   // 0x20
-    Repeated_141180AF0_10 tField10;   // 0x28
+    RepeatedPtrField_141191A20 tField10;   // 0x28
     unsigned long long nField12;   // 0x40
     uint32 nField11;   // 0x48
 

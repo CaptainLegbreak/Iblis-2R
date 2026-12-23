@@ -138,12 +138,12 @@ template <typename F> struct Callable_1410FBD80 : CallableBase_1410FBD80, F
 
 union SmallObjectHolder;
 // The request message.
-struct Message_1410FBD80
+struct IMessage_14122F800
 {
     unsigned char aData[0x30];
 
-    Message_1410FBD80(const Message_1410FBD80& other);   // 0x00000001411B1B10
-    ~Message_1410FBD80();   // 0x00000001411B1B70
+    IMessage_14122F800(const IMessage_14122F800& other);   // 0x00000001411B1B10
+    ~IMessage_14122F800();   // 0x00000001411B1B70
 };
 struct Client_1410FBD80;
 void sub_00000001410FB6E0(void* pClient, const int* pValue, void* pUnused3, void* pMessage, SmallObjectHolder* pHolder);   // 0x00000001410FB6E0
@@ -158,8 +158,8 @@ struct Bound4_1410FBD80
 };
 struct Bound3_1410FBD80 : Bound4_1410FBD80
 {
-    Message_1410FBD80 tMessage;
-    __forceinline Bound3_1410FBD80(const Message_1410FBD80& m, const Payload_1413832F0& t) : Bound4_1410FBD80(t), tMessage(m) {}
+    IMessage_14122F800 tMessage;
+    __forceinline Bound3_1410FBD80(const IMessage_14122F800& m, const Payload_1413832F0& t) : Bound4_1410FBD80(t), tMessage(m) {}
     __forceinline Bound3_1410FBD80(Bound3_1410FBD80&& o) : Bound4_1410FBD80(static_cast<Bound4_1410FBD80&&>(o)), tMessage(o.tMessage) {}
 };
 struct Bound0_1410FBD80 : Bound3_1410FBD80
@@ -167,14 +167,14 @@ struct Bound0_1410FBD80 : Bound3_1410FBD80
     alignas(8) Placeholder_1410FBD80 tSecond;
     alignas(8) Placeholder_1410FBD80 tFirst;
     Client_1410FBD80* pClient;
-    __forceinline Bound0_1410FBD80(Client_1410FBD80* const& p, const Message_1410FBD80& m, const Payload_1413832F0& t) : Bound3_1410FBD80(m, t), pClient(p) {}
+    __forceinline Bound0_1410FBD80(Client_1410FBD80* const& p, const IMessage_14122F800& m, const Payload_1413832F0& t) : Bound3_1410FBD80(m, t), pClient(p) {}
     __forceinline Bound0_1410FBD80(Bound0_1410FBD80&& o) : Bound3_1410FBD80(static_cast<Bound3_1410FBD80&&>(o)), pClient(o.pClient) {}
 };
 struct Binder_1410FBD80
 {
     void (*pfn)(void*, const int*, void*, void*, SmallObjectHolder*);
     Bound0_1410FBD80 tBound;
-    __forceinline Binder_1410FBD80(void (*p)(void*, const int*, void*, void*, SmallObjectHolder*), Client_1410FBD80* const& pClient, const Message_1410FBD80& m, const Payload_1413832F0& t) : pfn(p), tBound(pClient, m, t) {}
+    __forceinline Binder_1410FBD80(void (*p)(void*, const int*, void*, void*, SmallObjectHolder*), Client_1410FBD80* const& pClient, const IMessage_14122F800& m, const Payload_1413832F0& t) : pfn(p), tBound(pClient, m, t) {}
     __forceinline Binder_1410FBD80(Binder_1410FBD80&& o) : pfn(o.pfn), tBound(static_cast<Bound0_1410FBD80&&>(o.tBound)) {}
 };
 template <> void Callable_1410FBD80<Binder_1410FBD80>::Destroy(int nFlags);   // 0x00000001410FC250
@@ -203,15 +203,15 @@ struct Client_1410FBD80
     void* p00;                              // 0x00
     Connection_1410FBD80* pConnection;          // 0x08
 };
-struct Options_1410FBD80;
-void sub_000000014122F800(unsigned int nService, Options_1410FBD80* pOptions, Message_1410FBD80* pMessage, Payload_1413832F0* pCallback);   // 0x000000014122F800
+struct String_14120A9B0;
+void sub_000000014122F800(unsigned int nConnection, const String_14120A9B0& sTarget, const IMessage_14122F800* pRequest, const Payload_1413832F0& tCallback);   // 0x000000014122F800
 
 // The deferred call: a client, its request and the callback that gets the answer.
 struct Call_1410FBD80
 {
     void* pVtbl;                            // 0x00
     Client_1410FBD80* pClient;                  // 0x08
-    Message_1410FBD80 tMessage;                 // 0x10
+    IMessage_14122F800 tMessage;                 // 0x10
     unsigned char aOptions[0x28];           // 0x40
     Payload_1413832F0 tCallback;            // 0x68
 
@@ -223,5 +223,5 @@ struct Call_1410FBD80
 void Call_1410FBD80::Run()
 {
     Payload_1413832F0 tHandler(Binder_1410FBD80(&sub_00000001410FB6E0, pClient, tMessage, tCallback));
-    sub_000000014122F800(pClient->pConnection->pSession->pChannel->nService, (Options_1410FBD80*)aOptions, &tMessage, &tHandler);
+    sub_000000014122F800(pClient->pConnection->pSession->pChannel->nService, *(const String_14120A9B0*)((String_14120A9B0*)aOptions), (const IMessage_14122F800*)&tMessage, *(const Payload_1413832F0*)(&tHandler));
 }

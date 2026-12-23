@@ -52,7 +52,12 @@ struct UnknownFieldSet_141194720
 };
 
 struct Message_1411979D0;
-void sub_00000001411979D0(Message_1411979D0* pThis);   // 0x00000001411979D0
+namespace bgs { namespace protocol { 
+struct Variant
+{
+    void Clear();   // 0x00000001411979D0
+};
+}}
 
 struct GrandChild_141194720
 {
@@ -91,7 +96,7 @@ struct Child_141194720
             if (HasBit(0) && pFirst)
                 pFirst->Clear();
             if (HasBit(1) && pSecond)
-                sub_00000001411979D0(pSecond);
+                ((bgs::protocol::Variant*)pSecond)->Clear();
         }
         memset(aHasBits, 0, sizeof(aHasBits));
         tUnknown.Clear();

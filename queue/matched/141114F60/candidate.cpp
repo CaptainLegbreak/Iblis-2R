@@ -55,7 +55,7 @@ extern "C" int __cdecl _purecall();   // 0x000000014156F44C
 // lives in the slot itself.
 struct Check_141114F60;
 struct CheckImpl_141114F60;
-struct Function_14008F8C0
+struct Payload_1413832F0
 {
     unsigned long long nValue;
     unsigned long long aInline[4];
@@ -64,24 +64,24 @@ struct Function_14008F8C0
     {
         return (*(unsigned char*)&nValue & 1) ? (FunctionImplBase*)(nValue & ~1ull) : (FunctionImplBase*)this;
     }
-    Function_14008F8C0(Function_14008F8C0&& tOther) : nValue(1)
+    Payload_1413832F0(Payload_1413832F0&& tOther) : nValue(1)
     {
         sub_000000014008F8C0(&nValue, &tOther.nValue);
     }
-    Function_14008F8C0(const Function_14008F8C0& tOther) : nValue(1)
+    Payload_1413832F0(const Payload_1413832F0& tOther) : nValue(1)
     {
         sub_00000001400781C0((Storage_1400781C0*)&nValue, (Storage_1400781C0*)&tOther.nValue);
     }
-    Function_14008F8C0(CheckImpl_141114F60*, Check_141114F60 tCallable);
+    Payload_1413832F0(CheckImpl_141114F60*, Check_141114F60 tCallable);
     template <class Impl, class Callable>
-    Function_14008F8C0(Impl*, Callable&& tCallable) : nValue(1)
+    Payload_1413832F0(Impl*, Callable&& tCallable) : nValue(1)
     {
         void* pWhere = (sizeof(Impl) <= 0x28 && alignof(Impl) <= 8) ? (void*)this : AllocPayload_14008F8C0(sizeof(Impl));
         if (pWhere != this)
             nValue = (unsigned long long)pWhere | 1;
         ::new (pWhere) Impl(static_cast<Callable&&>(tCallable));
     }
-    ~Function_14008F8C0()
+    ~Payload_1413832F0()
     {
         FunctionImplBase* pObject = Get();
         if (pObject)
@@ -104,10 +104,10 @@ struct KeptCallback_141114F60
     void* pInline2;
     void* pInline3;
 
-    KeptCallback_141114F60(Function_14008F8C0&& tOther) : nValue(1) { sub_000000014008F8C0(&nValue, &tOther.nValue); }
-    KeptCallback_141114F60(const Function_14008F8C0& tOther) : nValue(1) { sub_00000001400781C0((Storage_1400781C0*)&nValue, (Storage_1400781C0*)&tOther.nValue); }
+    KeptCallback_141114F60(Payload_1413832F0&& tOther) : nValue(1) { sub_000000014008F8C0(&nValue, &tOther.nValue); }
+    KeptCallback_141114F60(const Payload_1413832F0& tOther) : nValue(1) { sub_00000001400781C0((Storage_1400781C0*)&nValue, (Storage_1400781C0*)&tOther.nValue); }
     KeptCallback_141114F60(KeptCallback_141114F60&& tOther) : nValue(1) { sub_000000014008F8C0(&nValue, &tOther.nValue); }
-    ~KeptCallback_141114F60() { ((Function_14008F8C0*)this)->~Function_14008F8C0(); }
+    ~KeptCallback_141114F60() { ((Payload_1413832F0*)this)->~Payload_1413832F0(); }
 };
 
 // The unknown fields start empty.
@@ -175,7 +175,7 @@ struct CheckImpl_141114F60 : FunctionImplBase, Check_141114F60
 	void* GetCallable() override;   // 0x000000014005F300
 };
 
-__forceinline Function_14008F8C0::Function_14008F8C0(CheckImpl_141114F60*, Check_141114F60 tCallable) : nValue(1)
+__forceinline Payload_1413832F0::Payload_1413832F0(CheckImpl_141114F60*, Check_141114F60 tCallable) : nValue(1)
 {
     ::new (this) CheckImpl_141114F60(tCallable);
 }
@@ -185,7 +185,7 @@ struct __declspec(align(8)) Pending_141114F60
     unsigned long long nId;                     // +0x00
     KeptCallback_141114F60 tCallback;           // +0x08
 
-    Pending_141114F60(unsigned long long n, const Function_14008F8C0& f) : nId(n), tCallback(f) {}
+    Pending_141114F60(unsigned long long n, const Payload_1413832F0& f) : nId(n), tCallback(f) {}
     Pending_141114F60(Pending_141114F60&& o) : nId(o.nId), tCallback(static_cast<KeptCallback_141114F60&&>(o.tCallback)) {}
 };
 struct PendingImpl_141114F60 : FunctionImplBase, Pending_141114F60
@@ -223,7 +223,7 @@ struct __declspec(align(8)) Call_141114F60
     KeptCallback_141114F60 tCallback;           // +0x20
     Owner_141114F60* pOwner;                    // +0x48
 
-    Call_141114F60(const FriendRequest_141114F60& m, Function_14008F8C0&& f, Owner_141114F60* p) : tRequest(m), tCallback(static_cast<Function_14008F8C0&&>(f)), pOwner(p) {}
+    Call_141114F60(const FriendRequest_141114F60& m, Payload_1413832F0&& f, Owner_141114F60* p) : tRequest(m), tCallback(static_cast<Payload_1413832F0&&>(f)), pOwner(p) {}
     ~Call_141114F60();   // 0x0000000141115330
 };
 struct HeldCall_141114F60
@@ -258,16 +258,16 @@ void sub_0000000140C2D740(Array_C2D740* pArray, unsigned long long nCapacity);  
 
 struct Jobs_141114F60
 {
-    Function_14008F8C0* pData;                  // 0x00
+    Payload_1413832F0* pData;                  // 0x00
     unsigned long long nSize;                   // 0x08
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
 
-    __forceinline void PushBack(const Function_14008F8C0& tJob)
+    __forceinline void PushBack(const Payload_1413832F0& tJob)
     {
         if (nSize == nCapacity)
             sub_0000000140C2D740((Array_C2D740*)this, nCapacity + 1);
-        ::new (pData + nSize) Function_14008F8C0(tJob);
+        ::new (pData + nSize) Payload_1413832F0(tJob);
         ++nSize;
     }
 };
@@ -288,7 +288,9 @@ struct Client_141114F60
     Services_141114F60* pServices;              // 0xB8
     char tContext[8];                           // 0xC0
 };
-void sub_000000014124AD70(int nService, void* pContext, const FriendRequest_141114F60* pRequest, const Function_14008F8C0* pCallback);   // 0x000000014124AD70
+struct String_14124AD70;
+struct IMessage_14124AD70;
+void sub_000000014124AD70(unsigned int nConnection, const String_14124AD70& sTarget, const IMessage_14124AD70* pRequest, const Payload_1413832F0& tCallback);   // 0x000000014124AD70
 
 struct Owner_141114F60
 {
@@ -301,36 +303,36 @@ struct Owner_141114F60
     _RTL_SRWLOCK tJobLock;                      // 0x3B8
     Jobs_141114F60 tJobs;                       // 0x3C0
 
-    __forceinline void WithState(const Function_14008F8C0& tVisitor)
+    __forceinline void WithState(const Payload_1413832F0& tVisitor)
     {
         Lock_141114F60 tLock(&tStateLock);
-        const_cast<Function_14008F8C0&>(tVisitor).Get()->Invoke(pState);
+        const_cast<Payload_1413832F0&>(tVisitor).Get()->Invoke(pState);
     }
-    __forceinline void AddJob(const Function_14008F8C0& tJob)
+    __forceinline void AddJob(const Payload_1413832F0& tJob)
     {
         Lock_141114F60 tLock(&tJobLock);
         tJobs.PushBack(tJob);
     }
-    void sub_0000000141114F60(unsigned long long nId, Function_14008F8C0 tCallback);
+    void sub_0000000141114F60(unsigned long long nId, Payload_1413832F0 tCallback);
 };
 
 // Sends a friends request for nId, or queues it when the state is not ready for it yet.
 // 0x0000000141114F60
-void Owner_141114F60::sub_0000000141114F60(unsigned long long nId, Function_14008F8C0 tCallback)
+void Owner_141114F60::sub_0000000141114F60(unsigned long long nId, Payload_1413832F0 tCallback)
 {
     bool bReady = true;
     __declspec(align(16)) Check_141114F60 tCheck = {this, &nId, &bReady};
-    WithState(Function_14008F8C0((CheckImpl_141114F60*)nullptr, tCheck));
+    WithState(Payload_1413832F0((CheckImpl_141114F60*)nullptr, tCheck));
     if (!bReady)
     {
-        Function_14008F8C0 tJob((PendingImpl_141114F60*)nullptr, Pending_141114F60(nId, tCallback));
+        Payload_1413832F0 tJob((PendingImpl_141114F60*)nullptr, Pending_141114F60(nId, tCallback));
         AddJob(tJob);
         return;
     }
     FriendRequest_141114F60 tRequest;
     tRequest.set_18(nId);
     {
-        Function_14008F8C0 tJob((CallImpl_141114F60*)nullptr, Call_141114F60(tRequest, static_cast<Function_14008F8C0&&>(tCallback), this));
-        sub_000000014124AD70(pClient->pServices->pService->nId, pClient->tContext, &tRequest, &tJob);
+        Payload_1413832F0 tJob((CallImpl_141114F60*)nullptr, Call_141114F60(tRequest, static_cast<Payload_1413832F0&&>(tCallback), this));
+        sub_000000014124AD70(pClient->pServices->pService->nId, *(const String_14124AD70*)pClient->tContext, (const IMessage_14124AD70*)&tRequest, *(const Payload_1413832F0*)(&tJob));
     }
 }

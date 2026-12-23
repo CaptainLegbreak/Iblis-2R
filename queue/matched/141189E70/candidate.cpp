@@ -60,13 +60,13 @@ struct Message_141189E70
     void Clear();
 };
 
-struct Message_141189CB0;
-void sub_0000000141189DB0(Message_141189CB0* pThis);   // 0x0000000141189DB0
+struct Message_141189DB0;
+void sub_0000000141189DB0(Message_141189DB0* pThis);   // 0x0000000141189DB0
 
 // 0x0000000141189E70
 void Message_141189E70::Clear()
 {
-    sub_0000000141189DB0(reinterpret_cast<Message_141189CB0*>(this));
+    sub_0000000141189DB0(reinterpret_cast<Message_141189DB0*>(this));
     memset(&nHasBits, 0, sizeof(nHasBits));
     tUnknown.Clear();
 }

@@ -2,8 +2,10 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BF250[];   // 0x00000001417BF250
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 struct Callable_000000014111BF10
 {
@@ -20,9 +22,9 @@ Callable_000000014111BF10* sub_000000014111BF10(const Callable_000000014111BF10*
 {
     pWhere->pVtbl = g_0000000141717548;
     pWhere->nValue = pThis->nValue;
-    sub_000000014005CDA0(&pWhere->pText, pThis->pText, pThis->nLength);
+    sub_000000014005CDA0((String_140035890*)&pWhere->pText, (const char*)pThis->pText, pThis->nLength);
     pWhere->nState = 1;
-    sub_00000001400781C0(&pWhere->nState, &pThis->nState);
+    sub_00000001400781C0((Storage_1400781C0*)&pWhere->nState, (Storage_1400781C0*)&pThis->nState);
     pWhere->pVtbl = g_00000001417BF250;
     return pWhere;
 }

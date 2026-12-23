@@ -6,7 +6,8 @@ struct Object_000000014111CB00
     void* aData[4];
 };
 
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 void sub_00000001411137E0(void* pTarget, void* pFirst, void* pSecond, Object_000000014111CB00* pObject);   // 0x00000001411137E0
 
 struct Callable_000000014111CB00
@@ -22,6 +23,6 @@ void sub_000000014111CB00(Callable_000000014111CB00* pThis, void* pFirst, void* 
     void* pTarget = pThis->pValue;
     Object_000000014111CB00 tCopy;
     tCopy.nState = 1;
-    sub_00000001400781C0(&tCopy.nState, &pThis->tObject.nState);
+    sub_00000001400781C0((Storage_1400781C0*)&tCopy.nState, (Storage_1400781C0*)&pThis->tObject.nState);
     sub_00000001411137E0(pTarget, pFirst, pSecond, &tCopy);
 }

@@ -17,7 +17,8 @@ extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 
-void sub_0000000141114250(void* pMember);   // 0x0000000141114250
+struct Object141114250;
+void sub_0000000141114250(Object141114250* pObject);   // 0x0000000141114250
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
@@ -43,7 +44,7 @@ Holder_141122CF0* sub_0000000141122CF0(Holder_141122CF0* pObject, unsigned int n
     reinterpret_cast<const void**>(pMetadata)[-1] = g_00000001417CBD98;
     sub_0000000140A7CCF0(pMetadata);
     reinterpret_cast<const void**>(pMetadata)[-1] = g_000000014176C5F0;
-    sub_0000000141114250(pObject->aFields);
+    sub_0000000141114250((Object141114250*)pObject->aFields);
     if (nFlags & 1)
     {
         IAllocator* pAllocator = g_pAllocator;

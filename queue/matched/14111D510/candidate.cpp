@@ -1,7 +1,8 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BF7C0[];   // 0x00000001417BF7C0
 
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 struct Member_14111D510
 {
@@ -12,7 +13,7 @@ struct Member_14111D510
     void CopyConstruct(const Member_14111D510& tOther)
     {
         uTagged = 1;
-        sub_00000001400781C0(&uTagged, &tOther.uTagged);
+        sub_00000001400781C0((Storage_1400781C0*)&uTagged, (Storage_1400781C0*)&tOther.uTagged);
         p28 = tOther.p28;
     }
 };

@@ -19,7 +19,8 @@ struct Owner_14111C7E0
     void* pTarget;                  // 0x40
 };
 
-void sub_00000001400781C0(unsigned long long* pValue, unsigned long long const* pSource);   // 0x00000001400781C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 // 0x000000014111C7E0
 void sub_000000014111C7E0(Owner_14111C7E0* pOwner)
@@ -28,6 +29,6 @@ void sub_000000014111C7E0(Owner_14111C7E0* pOwner)
     Callback_14111C7E0 pfnCallback = pOwner->pfnCallback;
     Value_14111C7E0 value;
     value.nKind = 1;
-    sub_00000001400781C0((unsigned long long*)&value, (unsigned long long const*)pOwner->aSource);
+    sub_00000001400781C0((Storage_1400781C0*)((unsigned long long*)&value), (Storage_1400781C0*)((unsigned long long const*)pOwner->aSource));
     pfnCallback(pTarget, pOwner->pArg, &value);
 }

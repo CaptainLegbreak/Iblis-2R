@@ -1,3 +1,5 @@
+#include <new>
+
 #include "D2R/Allocator.h"
 struct IAllocator_415AEB00;
 struct IAllocatorVtbl_85FD60
@@ -47,7 +49,7 @@ extern "C" int __cdecl _purecall();   // 0x000000014156F44C
 
 // A type-erased callable: bit 0 set means the slot holds a heap pointer (1 alone is empty); clear means the object
 // lives in the slot itself.
-struct Function_14008F8C0
+struct Payload_1413832F0
 {
     unsigned long long nValue;
     unsigned long long aInline[4];
@@ -56,19 +58,19 @@ struct Function_14008F8C0
     {
         return (*(unsigned char*)&nValue & 1) ? (FunctionImplBase*)(nValue & ~1ull) : (FunctionImplBase*)this;
     }
-    Function_14008F8C0(Function_14008F8C0&& tOther)
+    Payload_1413832F0(Payload_1413832F0&& tOther)
     {
         sub_000000014006B8F0(&nValue, &tOther.nValue);
     }
     template <class Impl, class Callable>
-    Function_14008F8C0(Impl*, Callable&& tCallable) : nValue(1)
+    Payload_1413832F0(Impl*, Callable&& tCallable) : nValue(1)
     {
         void* pWhere = (sizeof(Impl) <= 0x28 && alignof(Impl) <= 8) ? (void*)this : AllocPayload_14008F8C0(sizeof(Impl));
         if (pWhere != this)
             nValue = (unsigned long long)pWhere | 1;
         ::new (pWhere) Impl(static_cast<Callable&&>(tCallable));
     }
-    ~Function_14008F8C0()
+    ~Payload_1413832F0()
     {
         FunctionImplBase* pObject = Get();
         if (pObject)
@@ -173,7 +175,7 @@ struct Message_000000014119D330
     }
 };
 
-struct Message_00000001411ECF80
+struct IMessage_141233D60
 {
     void** pVtbl;                               // 0x00
     Metadata_141109920 internal_metadata;       // 0x08
@@ -183,7 +185,7 @@ struct Message_00000001411ECF80
     Message_000000014119D330* f_20;             // 0x20
     unsigned long long f_28;                    // 0x28
 
-    __forceinline Message_00000001411ECF80() : pVtbl((void**)g_00000001417D9C08)
+    __forceinline IMessage_141233D60() : pVtbl((void**)g_00000001417D9C08)
     {
         nCachedSize = 0;
         f_18 = nullptr;
@@ -191,7 +193,7 @@ struct Message_00000001411ECF80
         f_28 = 0;
         memset(has_bits, 0, sizeof(has_bits));
     }
-    void MergeFrom(const Message_00000001411ECF80& from);   // 0x00000001411ECF80
+    void MergeFrom(const IMessage_141233D60& from);   // 0x00000001411ECF80
     Message_00000001411765B0* mutable_18()
     {
         has_bits[0] |= 1;
@@ -218,7 +220,7 @@ struct Message_1411EC8A0
 };
 
 // The request as the call builds it; its destructor is inlined.
-struct Request_141109920 : Message_00000001411ECF80
+struct Request_141109920 : IMessage_141233D60
 {
     __forceinline ~Request_141109920()
     {
@@ -244,16 +246,16 @@ struct Kept_141109920
     void* f_20;                                 // 0x20
     unsigned long long f_28;                    // 0x28
 
-    Kept_141109920(const Message_00000001411ECF80& from) : pVtbl((void**)g_00000001417D9C08), internal_metadata(nullptr)
+    Kept_141109920(const IMessage_141233D60& from) : pVtbl((void**)g_00000001417D9C08), internal_metadata(nullptr)
     {
         has_bits = 0;
         nCachedSize = 0;
         f_18 = nullptr;
         f_20 = nullptr;
         f_28 = 0;
-        ((Message_00000001411ECF80*)this)->MergeFrom(from);
+        ((IMessage_141233D60*)this)->MergeFrom(from);
     }
-    Kept_141109920(const Kept_141109920& from) : Kept_141109920((const Message_00000001411ECF80&)from) {}
+    Kept_141109920(const Kept_141109920& from) : Kept_141109920((const IMessage_141233D60&)from) {}
     ~Kept_141109920();   // 0x00000001411EC8A0
 };
 
@@ -292,9 +294,9 @@ struct KeptCallback_141109920
     void* pInline2;
     void* pInline3;
 
-    KeptCallback_141109920(Function_14008F8C0&& tOther) { sub_000000014006B8F0(&nValue, &tOther.nValue); }
+    KeptCallback_141109920(Payload_1413832F0&& tOther) { sub_000000014006B8F0(&nValue, &tOther.nValue); }
     KeptCallback_141109920(KeptCallback_141109920&& tOther) { sub_000000014006B8F0(&nValue, &tOther.nValue); }
-    ~KeptCallback_141109920() { ((Function_14008F8C0*)this)->~Function_14008F8C0(); }
+    ~KeptCallback_141109920() { ((Payload_1413832F0*)this)->~Payload_1413832F0(); }
 };
 
 struct __declspec(align(8)) Callable_141109920
@@ -303,7 +305,7 @@ struct __declspec(align(8)) Callable_141109920
     Kept_141109920 tRequest;                    // +0x08
     KeptCallback_141109920 tCallback;                 // +0x38
 
-    Callable_141109920(Owner_141109920* p, const Message_00000001411ECF80& m, Function_14008F8C0&& f) : pOwner(p), tRequest(m), tCallback(static_cast<Function_14008F8C0&&>(f)) {}
+    Callable_141109920(Owner_141109920* p, const IMessage_141233D60& m, Payload_1413832F0&& f) : pOwner(p), tRequest(m), tCallback(static_cast<Payload_1413832F0&&>(f)) {}
     Callable_141109920(Callable_141109920&& o) : pOwner(o.pOwner), tRequest(o.tRequest), tCallback(static_cast<KeptCallback_141109920&&>(o.tCallback)) {}
 };
 
@@ -319,7 +321,7 @@ struct FunctionImpl_141109920 : FunctionImplBase, Callable_141109920
 };
 
 extern const int g_00000001416D2B74;   // 0x00000001416D2B74
-void sub_0000000141233D60(int nService, const Message_00000001411ECF80* pRequest, const Function_14008F8C0* pCallback);   // 0x0000000141233D60
+void sub_0000000141233D60(unsigned int nConnection, const IMessage_141233D60* pRequest, const Payload_1413832F0& tCallback);   // 0x0000000141233D60
 
 struct Owner_141109920
 {
@@ -334,12 +336,12 @@ struct Owner_141109920
         Lock_141109920 tLock((_RTL_CRITICAL_SECTION*)tSection);
         return !tAccount.Equals(Message_00000001411765B0());
     }
-    void sub_0000000141109920(const Message_00000001411765B0& tTarget, const Message_000000014119D330& tValue, unsigned long long nValue, Function_14008F8C0&& tCallback);
+    void sub_0000000141109920(const Message_00000001411765B0& tTarget, const Message_000000014119D330& tValue, unsigned long long nValue, Payload_1413832F0&& tCallback);
 };
 
 // Sends a channel request for the logged-in account; without one the callback gets the error at once.
 // 0x0000000141109920
-void Owner_141109920::sub_0000000141109920(const Message_00000001411765B0& tTarget, const Message_000000014119D330& tValue, unsigned long long nValue, Function_14008F8C0&& tCallback)
+void Owner_141109920::sub_0000000141109920(const Message_00000001411765B0& tTarget, const Message_000000014119D330& tValue, unsigned long long nValue, Payload_1413832F0&& tCallback)
 {
     if (!HasAccount())
     {
@@ -351,7 +353,7 @@ void Owner_141109920::sub_0000000141109920(const Message_00000001411765B0& tTarg
     tRequest.mutable_20()->CopyFrom(tValue);
     tRequest.set_28(nValue);
     {
-        Function_14008F8C0 tJob((FunctionImpl_141109920*)nullptr, Callable_141109920(this, tRequest, static_cast<Function_14008F8C0&&>(tCallback)));
-        sub_0000000141233D60(pClient->pServices->pService->nId, &tRequest, &tJob);
+        Payload_1413832F0 tJob((FunctionImpl_141109920*)nullptr, Callable_141109920(this, tRequest, static_cast<Payload_1413832F0&&>(tCallback)));
+        sub_0000000141233D60(pClient->pServices->pService->nId, &tRequest, *(const Payload_1413832F0*)(&tJob));
     }
 }

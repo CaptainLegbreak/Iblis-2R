@@ -17,7 +17,10 @@ struct Payload_14113D830
 
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BE0A0[];   // 0x00000001417BE0A0
-void Message_00000001411B2EE0(void* pTo, const void* pFrom);   // 0x00000001411B2BA0
+struct Message_00000001411B2EE0
+{
+    Message_00000001411B2EE0(const Message_00000001411B2EE0& from);   // 0x00000001411B2BA0
+};
 
 struct Inner_00000001410FC090
 {
@@ -29,7 +32,7 @@ struct Inner_00000001410FC090
     void CopyFrom(const Inner_00000001410FC090& tOther)
     {
         new (&tPayload) Payload_14113D830(tOther.tPayload);
-        Message_00000001411B2EE0(tSecond, tOther.tSecond);
+        new (tSecond) Message_00000001411B2EE0(*(const Message_00000001411B2EE0*)tOther.tSecond);
         pTail = tOther.pTail;
     }
 };

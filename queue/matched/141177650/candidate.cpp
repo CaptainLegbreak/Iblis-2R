@@ -9,7 +9,9 @@
 class Message_14118E2B0;
 bool sub_000000014118E2B0(::google::protobuf::io::CodedInputStream* input, Message_14118E2B0* value);   // 0x000000014118E2B0
 class Helper_0000000140C60AA0;
-bool sub_000000014118DE90(::google::protobuf::io::CodedInputStream* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
+struct CodedInput_14122C5C0;
+struct Message_14118DE90;
+bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
 
 // the message whose vtable at slot 0 has 0x0000000141177480 (its deleting destructor)
 class Object_141177480 : public ::google::protobuf::Message
@@ -57,7 +59,7 @@ bool Object_141177480::MergePartialFromCodedStream(::google::protobuf::io::Coded
       case 2: {
         if (tag == 18) {
          parse_field2:
-          DO_(sub_000000014118DE90(input, mutable_field2()));
+          DO_(sub_000000014118DE90((CodedInput_14122C5C0*)input, (Message_14118DE90*)(mutable_field2())));
         } else {
           goto handle_unusual;
         }

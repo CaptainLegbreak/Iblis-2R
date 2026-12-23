@@ -16,7 +16,9 @@ struct RepeatedPtrField_14015C740
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-bool sub_000000014118DE90(::google::protobuf::io::CodedInputStream* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
+struct CodedInput_14122C5C0;
+struct Message_14118DE90;
+bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
 class Sub_141190A30_4;
 Sub_141190A30_4* sub_0000000141191AD0(RepeatedPtrField_14015C740* pField);   // 0x0000000141191AD0
 // iblis: differs Sub_141190A30_4 and Helper_0000000140C60AA0 are one message: Add() makes what the reader reads
@@ -68,7 +70,7 @@ bool Object_141185280::MergePartialFromCodedStream(::google::protobuf::io::Coded
       case 4: {
         if (tag == 34) {
          parse_field4:
-          DO_(sub_000000014118DE90(input, add_field4()));
+          DO_(sub_000000014118DE90((CodedInput_14122C5C0*)input, (Message_14118DE90*)(add_field4())));
         } else {
           goto handle_unusual;
         }
