@@ -5,7 +5,7 @@ struct EnumType_000000014014D5A0
     EnumType_000000014014D5A0* pBase;       // 0x10
 };
 
-EnumType_000000014014D5A0* sub_00000001401F2B80();   // 0x00000001401F2B80
+__declspec(noalias) EnumType_000000014014D5A0* sub_00000001401F2B80();   // 0x00000001401F2B80
 
 struct IntPoint_1401A0520
 {
@@ -33,11 +33,11 @@ struct Unit
 struct Record_14025BCE0
 {
     char pad[0x11E];
-    unsigned char width;                    // 0x11E
-    unsigned char height;                   // 0x11F
+    unsigned char nWidth;                   // 0x11E
+    unsigned char nHeight;                  // 0x11F
 };
 
-Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, uint32_t nIndex);   // 0x000000014025BCE0
+__declspec(noalias) Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, uint32_t nIndex);   // 0x000000014025BCE0
 
 struct Widget_1401A0520;
 
@@ -70,11 +70,11 @@ struct UI
 
 extern UI* g_0000000141EF6910;              // 0x0000000141EF6910
 extern char g_0000000141EBE4B7;             // 0x0000000141EBE4B7
-extern IntPoint_1401A0520 g_0000000141EDADD0;   // 0x0000000141EDADD0
+extern void* g_0000000141EDADD0;   // 0x0000000141EDADD0
 
-Unit* sub_00000001401F38F0(Widget_1401A0520* pWidget, int nIndex);
-void sub_00000001401A0690(void* pCursor, int nFlags);
-void sub_00000001401A0330(int nX, int nY, void* pCursor, void* pArg, int nFlag);
+__declspec(noalias) Unit* sub_00000001401F38F0(Widget_1401A0520* pWidget, int nIndex);   // 0x00000001401F38F0
+__declspec(noalias) void sub_00000001401A0690(void* pCursor, int nFlags);   // 0x00000001401A0690
+__declspec(noalias) void sub_00000001401A0330(int nX, int nY, void* pCursor, void* pArg, int nFlag);   // 0x00000001401A0330
 
 struct DefaultSize_1401A0520
 {
@@ -82,11 +82,13 @@ struct DefaultSize_1401A0520
     unsigned char aPad[3];
 };
 
+// non-original: noalias on the declarations above stands in for what the whole-program build knew about the callees
 // 0x00000001401A0520
 void sub_00000001401A0520(void* pCursor, IntPoint_1401A0520 tCell, DefaultSize_1401A0520 tDefault)
 {
-    int nX = g_0000000141EDADD0.x;
-    int nY = g_0000000141EDADD0.y;
+    IntPoint_1401A0520* pMouse = (IntPoint_1401A0520*)&g_0000000141EDADD0;
+    int nX = pMouse->x;
+    int nY = pMouse->y;
     if (g_0000000141EBE4B7)
     {
         Widget_1401A0520* pWidget = g_0000000141EF6910->group->pFocused;
@@ -112,8 +114,8 @@ void sub_00000001401A0520(void* pCursor, IntPoint_1401A0520 tCell, DefaultSize_1
         Record_14025BCE0* pRecord;
         if (pItem && pItem->type == 4 && (pRecord = sub_000000014025BCE0(pItem->tableIndex, pItem->dwClassId)) != nullptr)
         {
-            nWidth = pRecord->width;
-            nHeight = pRecord->height;
+            nWidth = pRecord->nWidth;
+            nHeight = pRecord->nHeight;
         }
         else
         {
