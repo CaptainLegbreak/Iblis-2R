@@ -4718,3 +4718,14 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
 - **A global read between two groups of stores to an object**: the first group in an inline member that also reads the global and returns it (0x140D7ECE0).
 - **`jne` to the loop's end against `jne` over the call**: `continue;` against an `if` around it. An aligned listing hides this, since it drops branch targets (0x140D593E0).
 - **A slot of the stack shared by three small locals**, which our compiler keeps apart: one union for them (0x140D593E0).
+- **Both vtable stores of a stream's destructor stay** (`mov [rsp+rcx+30h], rax`, then `mov [base], rax`) though the stream is dead: ours drops the last one when the stream's scope ends before the
+  function does. Build it in raw storage at function scope, `alignas(16) char aRoom[sizeof(Stream)]` with placement new, and call its destructor by hand (0x141328790 with alignas(8), 0x1413328C0). No
+  volatile. Where the stream lives until the end of the function, a plain struct around it is enough and also puts the String's test behind the stores (0x14136B350).
+- **A register that the prologue saves and nothing uses, and parameters kept only on the stack** (0x141341930, a logger's constructor): `pRegistry->Add(this)` went through an inline member of the
+  base class (`Listen()`). The pointer to the base object was a value of its own there. That one change fixed every register of 2,148 bytes.
+- **The address of a member kept in r13 across a loop** (`lea r13, [r14+88h]` ... `mov [r13], rbx; mov [r13+8], r12`): the member's class holds three plain fields that its constructor sets one by one,
+  not a nested class for the two sizes (0x1410483C0).
+- **A text's pointer read once and reused for the free, across calls that get the text's address**: the link knew that they don't change it. Read it into a local before the calls and free that local
+  (0x1413328C0, `LookupKey`).
+- **A stack slot that a call's result shares with a later temporary**: the callee's body was known to the link. Define it in the unit, static and noinline (0x140F00BB0; open for 0x1414FF840, which needs 0x1414F8C80).
+- A constructor whose arguments go through `Make(const Args&...)` evaluates them in the other order than one with `Make(Args...)` (0x141341930).
