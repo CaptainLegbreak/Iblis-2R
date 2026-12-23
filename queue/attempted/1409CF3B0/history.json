@@ -19,5 +19,15 @@
   "compiles": 4,
   "distance": null,
   "last_problem": "Pass_1409CF3B0::Pass_1409CF3B0+0x9c: g_00000001419ADDE0 is marked 0x1419adde0 but the original uses 0x12a2af9db. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look th"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:17:37Z",
+  "reason": "Only the order around the second interface call: the service is loaded before the list is built in the original, after the resource in ours. Tried the list as a temporary, a named list, helpers taking the handle and the resource, in C++14 and C++17; walk 200 s.",
+  "compiles": 9,
+  "distance": 1004,
+  "last_problem": "Pass_1409CF3B0::Pass_1409CF3B0+0x9c: g_00000001419ADDE0 is marked 0x1419adde0 but the original uses 0x12a2af9db. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look th"
  }
 ]

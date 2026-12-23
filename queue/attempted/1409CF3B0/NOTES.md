@@ -14,3 +14,7 @@ up as well (ww3), building the list in the call or pushing inside the argument l
 ## 2r-cx7a (claude), 2026-12-23 10:25:28Z
 
 equivalent filed; only the order of the second interface call's setup differs: the original loads the service (0x141D0B640) right after the first call and before the list is built, ours after the resource. As C++14 with Bind called on the global directly; C++17 puts the service first but moves the handle and the resource (24 against 11). Tried the list as a temporary with a constructor, built before the call, the service in a local before and after the list; walk 100 s.
+
+## 2r-cx7a (claude), 2026-12-23 19:17:37Z
+
+Only the order around the second interface call: the service is loaded before the list is built in the original, after the resource in ours. Tried the list as a temporary, a named list, helpers taking the handle and the resource, in C++14 and C++17; walk 200 s.
