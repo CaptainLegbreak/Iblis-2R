@@ -14,7 +14,7 @@ inline int Dead(Unit*u){if(!u)return true;if(u->flags&0x10000)return true;switch
 // 0x0000000140383EB0
 int sub_0000000140383EB0(Game*game,Unit*unit,int action,int frame){
  auto skill=Used(unit);if(!skill)return 2;
- frame<<=8;int value=(unsigned char)unit->frame+frame;unit->frame=value;unit->frameRemainder=value;
+ int value=(frame<<8)+(unit->frame&0xFF);unit->frame=value;unit->frameRemainder=value;
  const unsigned flags=Flags(skill);int check=1;
  if(flags&1){sub_0000000140378760(game,unit);if(sub_0000000140378850(game,unit)==2){Flags(skill,flags|2);check=0;}}
  if(!check||!(unit->flags&0x40)&&(action==1||action==2))sub_00000001403B2C20(game,unit);
