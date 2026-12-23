@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 09:56:05Z",
+  "released": "2026-12-23 10:00:05Z",
+  "reason": "Six places, all in the sixteen-at-a-time loop: the original mixes the loads with the andps (load, load, and, load, and, load, and, store, and, store), ours does the four loads first. Tried arrays, blocks, integer loads, operand order.",
+  "compiles": 1,
+  "distance": 32,
+  "last_problem": "sub_0000000140ED43C0: 32 byte(s) differ, first at +0x9: ours c2 0a c1 4d 8b c8 a8 0f / original c1 0a c2 4d 8b c8 a8 0f",
+  "best": true
+ }
+]
