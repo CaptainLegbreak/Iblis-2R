@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014053CC70",
+ "target": "resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, std::_Container_base0::_Orphan_all, entt::W4entity::$$BY0A::?$default_delete::operator(), entt::W4entity::$$BY0A::V?$unique_ptr::?$allocator::allocate, entt::W4entity::$$BY0A::V?$unique_ptr::?$allocator::deallocate, entt::W4entity::$$BY0A::V?$unique_ptr::?$allocator::max_size, entt::W4entity::$$BY0A::?$unique_ptr::~?$unique_ptr, entt::W4entity::$$BY0A::?$unique_ptr::get_deleter, entt::W4entity::$$BY0A::?$unique_ptr::release, entt::W4entity::$$BY0A::U?$default_delete::?$_Compressed_pair::_Get_first, ??_G?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEAAPEAXI@Z, entt::W4entity::$$BY0A::V?$unique_ptr::V?$allocator::?$_Normal_allocator_traits::max_size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::max_size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Ufill, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Umove_if_noexcept1, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Umove_if_noexcept, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Destroy, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Calculate_growth, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Change_array, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Orphan_range, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Getal, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::_Getal, entt::W4entity::$$BY0A::V?$unique_ptr::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::$$BY0A::V?$unique_ptr::V?$allocator::?$_Compressed_pair::_Get_first, _Resize_reallocate, _Resize, min, _Destroy_range, _Unfancy, destroy, ?0U?$default_delete, _Uninitialized_value_construct_n, _Uninitialized_move, entt::W4entity::$$BY0A::V?$unique_ptr::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, entt::W4entity::$$BY0A::V?$unique_ptr::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, entt::W4entity::$$BY0A::V?$unique_ptr::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, _Get_unwrapped, move, _Emplace_back, construct, forward, construct, ?0U?$default_delete, forward, ?0U?$default_delete, ?0$$V, exchange, forward"
+ ],
+ "functions_verified": [
+  "0x000000014053CC70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3844ca4d0984db24ee0b3644c57728c99979c25d920ebf0933306e287999b1c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:08:41",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}

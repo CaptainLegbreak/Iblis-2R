@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014083A250",
+ "target": "emplace_back",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, CountedRef::CountedRef, Object_1405B6F60::Object_1405B6F60, UObject_1405B6F60::?$allocator::allocate, UObject_1405B6F60::?$allocator::max_size, UObject_1405B6F60::V?$allocator::?$_Normal_allocator_traits::max_size, UObject_1405B6F60::?$vector::max_size, UObject_1405B6F60::?$vector::capacity, UObject_1405B6F60::?$vector::_Umove, UObject_1405B6F60::?$vector::_Umove_if_noexcept, UObject_1405B6F60::?$vector::_Calculate_growth, UObject_1405B6F60::?$vector::_Change_array, UObject_1405B6F60::?$vector::_Orphan_range, UObject_1405B6F60::?$vector::_Getal, UObject_1405B6F60::?$vector::_Getal, UObject_1405B6F60::V?$allocator::?$_Compressed_pair::_Get_first, UObject_1405B6F60::V?$allocator::?$_Compressed_pair::_Get_first, _Emplace_reallocate, forward, construct, min, _Emplace_back_with_unused_capacity, _Unfancy"
+ ],
+ "functions_verified": [
+  "0x000000014083A250"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x18b",
+   "callee": "0x000000014083B200",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x155",
+   "callee": "0x0000000140835860",
+   "name": "",
+   "argument": 1,
+   "hoisted": true,
+   "calls": [
+    "+0x16e"
+   ],
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x155",
+   "callee": "0x000000014083B200",
+   "name": "",
+   "argument": 1,
+   "hoisted": true,
+   "calls": [
+    "+0x178"
+   ],
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7503aab563da40dc1ee4e158aeee9e0471ddb2bf357b6f8c0c53865d7fcb9abf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:08:42",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
