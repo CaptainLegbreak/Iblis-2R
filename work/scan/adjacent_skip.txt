@@ -1,0 +1,5 @@
+# Adjacent-scan skip list: pairs with no common structure after attempt 1.
+# Format: open VA, reason, seed matched-neighbour VA.
+140872F80 no-common-structure seed=140872ED0
+1400AED90 no-common-structure seed=1400AECD0
+140D08B40 no-common-structure seed=140D08A70

@@ -1,7 +1,7 @@
 # Adjacent open functions to matched functions (Round 16)
 
-Generated: 2026-12-23T17:30:38Z  
-Origin/main: `d0f7320626ab554a6f45fa2030e9e1507fc5bf2b`  
+Generated: 2026-12-23T17:38:56Z  
+Origin/main: `d543793f4c3b5e390f241b436bddc1ec6aadb82a`  
 Functions source: `origin/main:build/functions.json` (57333 functions, 40202 matched, 6998 open)  
 Distance: nearest matched function before and after each open function, within 0x400 bytes. Skip-file VAs removed (2 open skipped).  
 Pair count within 0x400: **5902**  
@@ -34,6 +34,38 @@ Matched groups covering open neighbours: **4673**
 | 18 | `140A1D3C0` | 465 | `140A1D3B0` | 5 | 0x10 (16) | before | game |
 | 19 | `14091B560` | 469 | `14091B550` | 5 | 0x10 (16) | before | freetype_1409 |
 | 20 | `140C321A0` | 476 | `140C32190` | 11 | 0x10 (16) | before | game |
+
+## Round 17 usefulness filters (from the 5,902 base pairs)
+
+- Filter 1, matched neighbour size >= 64 B: **4913** pairs survive
+- Filter 2, matched neighbour size 0.5x to 1.5x open target size: **1155** pairs survive
+- Filter 3, distance within 0x200: **562** pairs survive
+- Filter 4, prefer the after neighbour when both directions qualify: **523** pairs survive (39 before pairs dropped)
+
+## Top 20 useful pairs by distance, then open body size
+
+| # | Open VA | Open B | Neighbour VA | Neighbour B | Distance | Direction | Family |
+|---:|---|---:|---|---:|---:|---|---|
+| 1 | `140EBF670` | 65 | `140EBF6C0` | 85 | 0x50 (80) | after | game |
+| 2 | `140954B80` | 109 | `140954BF0` | 94 | 0x70 (112) | after | freetype_1409 |
+| 3 | `140EBABD0` | 119 | `140EBAC50` | 178 | 0x80 (128) | after | game |
+| 4 | `140EA66B0` | 326 | `140EA6600` | 174 | 0xb0 (176) | before | game |
+| 5 | `140872F80` | 339 | `140872ED0` | 170 | 0xb0 (176) | before | game |
+| 6 | `1400AED90` | 332 | `1400AECD0` | 184 | 0xc0 (192) | before | game |
+| 7 | `140D08B40` | 348 | `140D08A70` | 198 | 0xd0 (208) | before | game |
+| 8 | `1407EB2F0` | 375 | `1407EB220` | 200 | 0xd0 (208) | before | game |
+| 9 | `1400FD190` | 322 | `1400FD0B0` | 209 | 0xe0 (224) | before | game |
+| 10 | `140F7C750` | 343 | `140F7C670` | 213 | 0xe0 (224) | before | game |
+| 11 | `140145530` | 402 | `140145450` | 209 | 0xe0 (224) | before | game |
+| 12 | `140B253B0` | 423 | `140B252D0` | 216 | 0xe0 (224) | before | game |
+| 13 | `140C9D560` | 425 | `140C9D480` | 224 | 0xe0 (224) | before | game |
+| 14 | `141435120` | 322 | `141435030` | 232 | 0xf0 (240) | before | game |
+| 15 | `140C548E0` | 361 | `140C547F0` | 235 | 0xf0 (240) | before | game |
+| 16 | `140C21640` | 372 | `140C21550` | 232 | 0xf0 (240) | before | game |
+| 17 | `1400FB650` | 377 | `1400FB560` | 229 | 0xf0 (240) | before | game |
+| 18 | `1403A3BF0` | 438 | `1403A3B00` | 230 | 0xf0 (240) | before | game |
+| 19 | `140B349A0` | 440 | `140B348B0` | 233 | 0xf0 (240) | before | game |
+| 20 | `140077D60` | 452 | `140077C70` | 230 | 0xf0 (240) | before | game |
 
 ## Matched groups with open neighbours
 

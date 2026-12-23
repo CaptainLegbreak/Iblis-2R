@@ -109,6 +109,16 @@ def main():
         for k in ks:
             queue_of.setdefault(k, []).append(q)
     skip_keys = read_skip_keys()
+    adj_skip = set()
+    adj_skip_path = os.path.join(ROOT, 'work', 'scan', 'adjacent_skip.txt')
+    if os.path.exists(adj_skip_path):
+        for line in open(adj_skip_path, encoding='utf-8', errors='replace'):
+            s = line.split('#')[0].strip()
+            if s:
+                tok = s.split()[0].lower().replace('0x', '').upper().lstrip('0')
+                if tok:
+                    adj_skip.add(tok)
+    skip_keys = skip_keys | adj_skip
     matched = queues['matched']
 
     rows = []
@@ -200,6 +210,23 @@ def main():
         })
     group_list.sort(key=lambda g: (g['neighbors'][0]['distance'], g['matched_va']))
 
+    # Round 17 usefulness filters, applied sequentially to the base pairs.
+    f1 = [p for p in pairs if p['matched_size'] >= 64]
+    f2 = [p for p in f1 if 0.5 * p['open_size'] <= p['matched_size'] <= 1.5 * p['open_size']]
+    f3 = [p for p in f2 if p['distance'] <= 0x200]
+    by_open = collections.defaultdict(list)
+    for p in f3:
+        by_open[p['open_key']].append(p)
+    f4 = []
+    dropped_before = 0
+    for p in f3:
+        if p['direction'] == 'before' and any(q['direction'] == 'after' for q in by_open[p['open_key']]):
+            dropped_before += 1
+            continue
+        f4.append(p)
+    f4.sort(key=lambda p: (p['distance'], p['open_size'], int(p['open_key'], 16), p['direction']))
+    useful_top20 = list(f4[:20])
+
     doc = {
         'chat': '2r-dup', 'round': 16,
         'generated': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
@@ -215,6 +242,16 @@ def main():
         'pair_count_within_0x100': sum(1 for p in pairs if p['distance'] <= 0x100),
         'open_functions_within_0x100': len(within100),
         'matched_groups_count': len(group_list),
+        'usefulness_filter_counts': {
+            'base_pairs': len(pairs),
+            'matched_size_ge_64': len(f1),
+            'neighbor_0.5x_to_1.5x_open_size': len(f2),
+            'distance_le_0x200': len(f3),
+            'prefer_after_when_both_qualify': len(f4),
+            'dropped_before_pairs': dropped_before,
+        },
+        'useful_pairs': f4,
+        'top20_useful': useful_top20,
         'top20': top20,
         'pairs': pairs,
         'matched_groups': group_list,
@@ -236,6 +273,18 @@ def main():
              '| # | Open VA | Open B | Nearest matched VA | Matched B | Distance | Direction | Family |',
              '|---:|---|---:|---|---:|---:|---|---|']
     for i, p in enumerate(top20, 1):
+        lines.append('| %d | `%s` | %d | `%s` | %d | 0x%x (%d) | %s | %s |' % (
+            i, p['open_key'], p['open_size'], p['matched_key'], p['matched_size'],
+            p['distance'], p['distance'], p['direction'], p['family']))
+    lines += ['', '## Round 17 usefulness filters (from the 5,902 base pairs)', '',
+              '- Filter 1, matched neighbour size >= 64 B: **%d** pairs survive' % len(f1),
+              '- Filter 2, matched neighbour size 0.5x to 1.5x open target size: **%d** pairs survive' % len(f2),
+              '- Filter 3, distance within 0x200: **%d** pairs survive' % len(f3),
+              '- Filter 4, prefer the after neighbour when both directions qualify: **%d** pairs survive (%d before pairs dropped)' % (len(f4), dropped_before), '',
+              '## Top 20 useful pairs by distance, then open body size', '',
+              '| # | Open VA | Open B | Neighbour VA | Neighbour B | Distance | Direction | Family |',
+              '|---:|---|---:|---|---:|---:|---|---|']
+    for i, p in enumerate(useful_top20, 1):
         lines.append('| %d | `%s` | %d | `%s` | %d | 0x%x (%d) | %s | %s |' % (
             i, p['open_key'], p['open_size'], p['matched_key'], p['matched_size'],
             p['distance'], p['distance'], p['direction'], p['family']))
