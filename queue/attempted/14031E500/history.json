@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:41:37Z",
+  "released": "2026-12-23 21:46:13Z",
+  "reason": "equal but for the skill id shift: original 'mov ecx,dword [tables+0x14F0]; sar esi,cl' on the zero-extended layer, ours 'movzx ecx,byte; shr' (our compiler knows the u16 is non-negative); an int copy of the layer gives sar but moves the level register. See NOTES",
+  "compiles": 47,
+  "distance": 1001,
+  "last_problem": "D2GAME_RechargeItem: ours is 500 bytes, the original is 489",
+  "best": true
+ }
+]
