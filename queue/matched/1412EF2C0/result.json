@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001412EF2C0",
  "target": "do_search_mark",
  "problems": [],
@@ -42,5 +42,7 @@
    "distance": null,
    "last_problem": "sub_00000001412EF2C0: ours ends after 76 bytes, but the original continues (next byte c3)"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:40:44"
 }

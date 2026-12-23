@@ -1,13 +1,13 @@
 {
- "status": "EQUAL",
- "va": "0x00000001412ECCA0",
- "target": "check_opcode_types",
+ "status": "MATCHED",
+ "va": "0x00000001412EDC90",
+ "target": "init_frame",
  "problems": [
   "bodies not compared (no marker and not used by the target): bracketend"
  ],
  "functions_verified": [
   "0x00000001412ECB30",
-  "0x00000001412ECCA0"
+  "0x00000001412EDC90"
  ],
  "restored": [],
  "ltcg": [],
@@ -15,7 +15,7 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "1cf837db4453307934aff24863371553a8c301ecba3c241c4aed700082116d96",
+ "source_sha256": "d7dadb827faab20893f5ab9cb51532fe18f071ad03df1aca4b4e67b75058ef4f",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
@@ -24,5 +24,7 @@
  "contributor": "claude",
  "chat": "2r-l23w",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:40:44"
 }

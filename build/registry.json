@@ -2229,7 +2229,7 @@
 "0x00000001416D4F40": {
 "name": "g_00000001416D4F40",
 "proto": "unsigned char[]",
-"source": "declarations in 15 unit(s)",
+"source": "declarations in 20 unit(s)",
 "text": "extern const unsigned char g_00000001416D4F40[];"
 },
 "0x00000001416D4F80": {
@@ -281535,7 +281535,7 @@
 "text": "int sub_00000001412E8CF0(Compiler_1412E8730* pCompiler, unsigned char nRex, unsigned char nOpcode, long long nImm);"
 },
 "0x00000001412E8D80": {
-"name": "sub_00000001412E8D80",
+"name": "emit_x86_instruction",
 "proto": "unsigned char*(Compiler_1412E8730*,int,int,long long,int,long long)",
 "source": "declarations in 19 unit(s)",
 "text": "sljit_ub* sub_00000001412E8D80(Compiler_1412E8730* compiler, sljit_si size, sljit_si a, sljit_sw imma, sljit_si b, sljit_sw immb);"
@@ -281597,7 +281597,7 @@
 "0x00000001412E9F00": {
 "name": "sub_00000001412E9F00",
 "proto": "int(Compiler_1412EC4A0*,int,int,long long,int,long long)",
-"source": "declarations in 25 unit(s)",
+"source": "declarations in 28 unit(s)",
 "text": "int sub_00000001412E9F00(Compiler_1412EC4A0* pCompiler, int nOp, int nDst, long long nDstw, int nSrc, long long nSrcw);"
 },
 "0x00000001412EA510": {
@@ -281637,10 +281637,10 @@
 "text": "sljit_s32 sub_00000001412EB720(Compiler_1412E8730* compiler, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);"
 },
 "0x00000001412EB9A0": {
-"name": "sub_00000001412EB9A0",
-"proto": "int(Compiler_1412E8730*,unsigned char,int,long long,int,long long,int,long long)",
-"source": "declarations in 1 unit(s)",
-"text": "sljit_s32 sub_00000001412EB9A0(Compiler_1412E8730* compiler, sljit_u8 mode, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);"
+"name": "emit_shift",
+"proto": "int(sljit_compiler*,unsigned char,int,long long,int,long long,int,long long)",
+"source": "definition in 0x00000001412EB9A0",
+"text": "sljit_s32 emit_shift(struct sljit_compiler *compiler, sljit_u8 mode, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);"
 },
 "0x00000001412EBD80": {
 "name": "sub_00000001412EBD80",
@@ -281696,11 +281696,23 @@
 "source": "definition in 0x00000001412ECB30",
 "text": "const unsigned char* sub_00000001412ECB30(Compile_1412ECB30* pCompile, const unsigned char* pCode);"
 },
+"0x00000001412ECCA0": {
+"name": "check_opcode_types",
+"proto": "int(compiler_common*,unsigned char*,unsigned char*)",
+"source": "definition in 0x00000001412ECCA0",
+"text": "BOOL check_opcode_types(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend);"
+},
 "0x00000001412ECFF0": {
 "name": "sub_00000001412ECFF0",
 "proto": "int(unsigned char const*)",
 "source": "definition in 0x00000001412ECFF0",
 "text": "int sub_00000001412ECFF0(const unsigned char* pCode);"
+},
+"0x00000001412ED2A0": {
+"name": "get_class_iterator_size",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001412ED330": {
 "name": "sub_00000001412ED330",
@@ -281713,6 +281725,24 @@
 "proto": "int(Common_1412ED9D0*,unsigned char*,unsigned char*,int,int*)",
 "source": "definition in 0x00000001412ED9D0",
 "text": "int sub_00000001412ED9D0(Common_1412ED9D0* common, pcre_uchar* cc, pcre_uchar* ccend, BOOL recursive, BOOL* needs_control_head);"
+},
+"0x00000001412EDC90": {
+"name": "init_frame",
+"proto": "void(compiler_common*,unsigned char*,unsigned char*,int,int,int)",
+"source": "definition in 0x00000001412EDC90",
+"text": "void init_frame(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, int stackpos, int stacktop, BOOL recursive);"
+},
+"0x00000001412EE2B0": {
+"name": "get_private_data_copy_length",
+"proto": "int(compiler_common*,unsigned char*,unsigned char*,int)",
+"source": "definition in 0x00000001412EE2B0",
+"text": "int get_private_data_copy_length(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, BOOL needs_control_head);"
+},
+"0x00000001412EE560": {
+"name": "copy_private_data",
+"proto": "void(compiler_common*,unsigned char*,unsigned char*,int,int,int,int)",
+"source": "definition in 0x00000001412EE560",
+"text": "void copy_private_data(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, BOOL save, int stackptr, int stacktop, BOOL needs_control_head);"
 },
 "0x00000001412EECC0": {
 "name": "sub_00000001412EECC0",
@@ -281743,6 +281773,12 @@
 "proto": "void(Common_1412EF060*,int)",
 "source": "definition in 0x00000001412EF060",
 "text": "void sub_00000001412EF060(Common_1412EF060* common, int length);"
+},
+"0x00000001412EF2C0": {
+"name": "do_search_mark",
+"proto": "long long SLJIT_CALL(long long*,unsigned char const*)",
+"source": "definition in 0x00000001412EF2C0",
+"text": "sljit_sw SLJIT_CALL do_search_mark(sljit_sw *current, const pcre_uchar *skip_arg);"
 },
 "0x00000001412EF310": {
 "name": "sub_00000001412EF310",
@@ -281803,6 +281839,12 @@
 "proto": "void(Common_1412F03C0*,int)",
 "source": "definition in 0x00000001412F03C0",
 "text": "void sub_00000001412F03C0(Common_1412F03C0* common, BOOL full_read);"
+},
+"0x00000001412F0510": {
+"name": "read_char_range",
+"proto": "void(compiler_common*,unsigned int,unsigned int,int)",
+"source": "definition in 0x00000001412F0510",
+"text": "void read_char_range(compiler_common *common, sljit_u32 min, sljit_u32 max, BOOL update_str_ptr);"
 },
 "0x00000001412F0CC0": {
 "name": "sub_00000001412F0CC0",
