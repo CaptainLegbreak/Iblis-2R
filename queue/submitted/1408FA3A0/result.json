@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408FA3A0",
+ "target": "sub_00000001408FA3A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, IncrementIfNonZero_140090FE0, Handle_1408FA3A0::Handle_1408FA3A0, HandleArray_1408FA3A0::Assign, CopyHandles_1408FA3A0"
+ ],
+ "functions_verified": [
+  "0x00000001408FA3A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "49c9ffab52bc5086cf530abab65f07b4094dcd3a27e3e4d62933bb0352a91a02",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:32:13",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:36:57Z",
+   "released": "2026-12-21 03:43:12Z",
+   "reason": "structure right (363/379): rsi/r14 swap, allocator vcall via r9 vs rax, copy loop offsets (original reads src via dst+offset); see NOTES",
+   "compiles": 4,
+   "distance": 1007,
+   "last_problem": "sub_00000001408FA3A0: ours is 363 bytes, the original is 379",
+   "best": true
+  }
+ ]
+}
