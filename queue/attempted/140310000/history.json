@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:50Z",
+  "released": "2026-12-23 21:29:56Z",
+  "reason": "everything in D2R order (GetServerUnit with noinline 0x140377260 keeping r8, unsigned > 0x7FFFFFFF test, 5-arg drop-piles, inlined SetStatOrResetGold); left: pUnit in rbx and nValue in edi where the original has rdi/ebx, and the pile loop's `cmp eax,1; jl` vs our `test eax,eax; jle` with a pointer walk; see NOTES.md",
+  "compiles": 18,
+  "distance": 1008,
+  "last_problem": "PLAYER_DropGold: ours is 635 bytes, the original is 622",
+  "best": true
+ }
+]

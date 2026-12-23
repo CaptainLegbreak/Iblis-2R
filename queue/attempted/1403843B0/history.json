@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:50Z",
+  "released": "2026-12-23 21:29:56Z",
+  "reason": "all but the inlined DATATBLS_ApplyRatio block (+0x14D..+0x209): after `if (nManaMultiplier < 1) nManaMultiplier = 1;` our compiler knows nValue >= 1 and emits unsigned compares and `mul`; the original keeps the signed forms (jle/jge, imul + sar/shr fix-up). Tried <=0, std::max, a local copy in the helper, both ApplyRatio body orders; see NOTES.md",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "EVENTS_ManaRegen: ours is 815 bytes, the original is 808",
+  "best": true
+ }
+]
