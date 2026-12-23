@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x0000000141071DC0",
+  "chat": "2r-dup",
+  "contributor": "buffy",
+  "reason": "141071DC0 (duplicate group g1260, 217 B; seed attempted 141057370): both attempts DIFF. Ours 216 B (60 ins); target 217 B (60 ins). Exact diff: the 60-instruction sequence is the same after register normalisation, but ours keeps the bool result in dil (mov dil,1 at +0x86, movzx edi,al at +0xB7, movzx eax,dil at +0xBF), while the target uses r10b/r10d (41 b2 01 at +0x86, 44 0f b6 d0 at +0xB7, 41 0f b6 c2 at +0xBF), one byte longer and shifting the branches and last call by +1; second attempt with a noinline callee stub still produced 216 B with the same dil/r10 difference. The remaining gap is LTCG register allocation across the last call. Released.",
+  "released": "2026-12-23T15:59:54Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:59:54",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000141071DC0: ours is 216 bytes, the original is 217"
+   },
+   {
+    "time": "2026-12-23 07:59:54",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000141071DC0: ours is 216 bytes, the original is 217"
+   }
+  ]
+ }
+]
