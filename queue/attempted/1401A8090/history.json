@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:28:59Z",
+  "released": "2026-12-23 22:34:57Z",
+  "reason": "two-branch light colours: original stores the args per branch and tail-merges the call; ours merges at IR level or keeps two copies; also 0x140097E80 arg 3 (r9) is LTCG-dropped (request filed); see NOTES",
+  "compiles": 10,
+  "distance": 1011,
+  "last_problem": "sub_00000001401A8090: ours is 424 bytes, the original is 328",
+  "best": true
+ }
+]
