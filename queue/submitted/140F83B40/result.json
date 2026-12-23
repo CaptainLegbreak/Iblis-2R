@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F83B40",
+ "target": "Handler_140F83B40::Reload",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Free_140F83B40, Shared_0000000140614050::Shared_0000000140614050, Shared_0000000140614050::Count, Shared_0000000140614050::AddRef, Shared_0000000140614050::Drop, Shared_0000000140614050::Kill, Shared_0000000140614050::Release, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_140F83B40::Data, Text_140F83B40::Length, Name_140F83B40::Name_140F83B40, UText_140F83B40::?$Ref_140F83B40::?$Ref_140F83B40, UText_140F83B40::?$Ref_140F83B40::~?$Ref_140F83B40, Name_140F83B40::Data, Name_140F83B40::IsEmpty, Name_140F83B40::Hash, Name_140F83B40::Length, Name_140F83B40::~Name_140F83B40, CallbackList_140F84220::CallbackList_140F84220, ResourceTop_140F83B40::ResourceTop_140F83B40, ResourceLists_140F83B40::ResourceLists_140F83B40, ResourceBase_140F83B40::ResourceBase_140F83B40, D::?$Array_140F83B40::?$Array_140F83B40, D::?$Array_140F83B40::Swap, Resource_140F83B40::Resource_140F83B40, Resource_140F83B40::Take, Resource_140F83B40::Swap, Swap_140F83B40, UResource_140F83B40::?$Ref_140F83B40::?$Ref_140F83B40, UResource_140F83B40::?$Ref_140F83B40::?$Ref_140F83B40, UResource_140F83B40::?$Ref_140F83B40::~?$Ref_140F83B40, UResource_140F83B40::?$Ref_140F83B40::Clear, Allocate_140F83B40, TextBlock_1407E5650::GetLength, TextBlock_1407E5650::GetData, EqualBytes_1407E5650, Table_140F83B40::FindNode, Path_140F83B40::Path_140F83B40, Path_140F83B40::~Path_140F83B40, Section_140F83B40::Lock, Section_140F83B40::Unlock, Guard_140F83B40::Guard_140F83B40, Guard_140F83B40::~Guard_140F83B40, New_140F83B40, Handler_140F83B40::Section, Handler_140F83B40::FindLocked, Swap_140F83B40, Swap_140F83B40, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x00000001407E5650",
+  "0x0000000140F83B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "82d0c01d8c2d8ed90f5cb59236c97047978f0d65a1a2bfa1ef18d27fa469e313",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:11:17",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": []
+}
