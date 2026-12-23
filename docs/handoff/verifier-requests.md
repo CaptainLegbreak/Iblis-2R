@@ -66,6 +66,8 @@ How it works:
   reads it or calls anything. None of the 11 calls sets rdx for it: 0x1403F567B, 0x1403F59A3, 0x1403FADC4, 0x1403FC3A7, 0x1404045FA and 0x140405474 don't touch it after the call before, and 0x1403F7E02, 0x1403F81E6,
   0x1403F867F, 0x1403FE4A8 and 0x1403FF2C1 hold what the inlined coordinate switch left (a compared type or the path). No jumps, address uses or pointers. The callee isn't recorded yet, and its definition has to declare the argument.
 - 14:57, 2r-l26c, about my `tool` line of 14:11 (lane26-standin): it now frees 0x14045EA70, 0x14044CD20 and 0x1403F5550 too (2,247 bytes; the last also needs the argument above), so six functions with the three named there.
+- 15:07, 2r-l26c, `argument`: 0x1404739D0 argument 0 (the game in 1.14d; the submitted definition declares it as an 8-byte union), for 0x140473C20. The body stores rcx to its home slot at +0xF, writes a two-part point over it at +0xA2 and
+  +0xB3 and reads only that. One call, 0x140473D4C in 0x140473C20, which sets rdx, r8, r9 and the stack argument after the call before and leaves rcx. No jumps, address uses or pointers.
 
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.
