@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403873A0",
+ "target": "sub_00000001403873A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2GAME_SpawnMonster, QUESTS_GetQuestData, MONSTERS_GetAiControl"
+ ],
+ "functions_verified": [
+  "0x00000001403873A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7b",
+   "callee": "0x000000014036AF70",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x94",
+   "callee": "0x000000014036AF70",
+   "name": "",
+   "argument": 7,
+   "removed": "mov dword ptr [rsp + 0x30], 5",
+   "bytes": "c744243005000000"
+  },
+  {
+   "at": "+0x7d",
+   "callee": "0x000000014036AF70",
+   "name": "",
+   "argument": 8,
+   "removed": "mov dword ptr [rsp + 0x38], 1",
+   "bytes": "c744243801000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "703538030cacbd68569174ea91ddec80a2b244728798839620feaa1f30c8025e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:33:36",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 3,
+ "history": []
+}
