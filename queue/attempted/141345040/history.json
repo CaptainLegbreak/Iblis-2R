@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "TcpClientImpl_141345040::OnSocketConnected+0x87: g_00000001417F9E60 is marked 0x1417f9e60 but the original uses 0x16588da13. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this o",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:43:47Z",
+  "released": "2026-12-23 11:01:31Z",
+  "reason": "C++17 brings the calls closer (41 to 26); left is the stack layout: the original has the weak reference at [rsp+30], the bound callback at [rsp+58] and builds the callback's captured values straight in place ([rsp+40]..[rsp+50]), ours builds them at [rsp+58].. first. walk 60 s: nothing.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "TcpClientImpl_141345040::OnSocketConnected+0x87: g_00000001417F9E60 is marked 0x1417f9e60 but the original uses 0x16588da13. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this o"
  }
 ]

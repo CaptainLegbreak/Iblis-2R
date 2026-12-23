@@ -11,3 +11,7 @@ before the arguments, as in the original). best.cpp is then the same code with t
 swapped (original: function at rsp+0x30, name at rsp+0x58; ours the other way round) and the callable's field
 stores scheduled earlier. Tried a factory returning the function, an implicit name conversion, the function as a
 block-scoped local (worse), and automut (no gain).
+
+## 2r-cx7a (claude), 2026-12-23 11:01:31Z
+
+C++17 brings the calls closer (41 to 26); left is the stack layout: the original has the weak reference at [rsp+30], the bound callback at [rsp+58] and builds the callback's captured values straight in place ([rsp+40]..[rsp+50]), ours builds them at [rsp+58].. first. walk 60 s: nothing.
