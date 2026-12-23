@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 19:27:54Z",
+  "released": "2026-12-23 19:46:18Z",
+  "reason": "326 of 336 bytes. The original loads the first layer into xmm1 and takes count and format out of it with psrldq, and holds the format in eax; ours reads them back from the stack. Calls and branches are right.",
+  "compiles": 1,
+  "distance": 1010,
+  "last_problem": "sub_0000000141056FB0: ours is 326 bytes, the original is 336",
+  "best": true
+ }
+]

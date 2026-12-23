@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 19:27:54Z",
+  "released": "2026-12-23 19:46:18Z",
+  "reason": "Right size (334) without c++17, 17 instructions differ: the key's copy goes to r9's home slot and rbp/rbx to the frame in the original, ours the other way round; the original tests the resource again before the second AddRef and works out the load arguments before both.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140844310+0x50: sub_00000001405A0E50 is marked 0x1405a0e50 but the original uses 0xcdcd4339. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]

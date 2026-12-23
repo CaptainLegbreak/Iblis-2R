@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 19:27:54Z",
+  "released": "2026-12-23 19:46:18Z",
+  "reason": "Right but for the frame (0x60 for 0x50) and one split path: 0x1405686E0 has two more arguments (3 in r9 and 4 on the stack) that both call sites leave out; with them declared the frame is right. Needs that entry reviewed. noalias on 0x1405686E0 and 0x140097000 gives the reload order.",
+  "compiles": 1,
+  "distance": 1013,
+  "last_problem": "sub_00000001405681E0: ours is 324 bytes, the original is 337",
+  "best": true
+ }
+]
