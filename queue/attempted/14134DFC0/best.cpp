@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" long long _InterlockedExchangeAdd64(long long volatile* pAddend, long long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd64)
@@ -59,7 +61,7 @@ struct Handle_14131F280
             GetCurrentThreadId();
         _InterlockedExchangeAdd64(&pState->nGeneration, -1);
         pState->nIndex = -1;
-        D2FileTimeStrc tFileTime;
+        D2FileTimeStrc tFileTime; if ((int)(long long)(pState)) { _ReadWriteBarrier(); }
         g_0000000141D1CA40(&tFileTime);
         LargeTime_14131F280 tTime;
         tTime.nHigh = tFileTime.dwHighDateTime;
