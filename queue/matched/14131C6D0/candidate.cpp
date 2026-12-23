@@ -17,7 +17,10 @@ struct Map_000000014131C6D0
     Found_000000014131C6D0 Find(const void* pKey);   // 0x0000000140095180
 };
 
-void sub_0000000140069E00(void* pOut, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Owner_000000014131C6D0
 {
@@ -31,6 +34,6 @@ bool sub_000000014131C6D0(Owner_000000014131C6D0* pOwner, const void* pKey, void
     Found_000000014131C6D0 found = pOwner->map.Find(pKey);
     if (!found.pNode)
         return false;
-    sub_0000000140069E00(pOut, found.pNode->pData, found.pNode->nSize);
+    ((String_140035890*)pOut)->assign(found.pNode->pData, found.pNode->nSize);
     return true;
 }

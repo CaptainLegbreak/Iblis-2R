@@ -10,14 +10,17 @@ struct sub_000000014135A460_Object
     sub_000000014135A460_String tVersion;
 };
 
-void sub_0000000140069E00(void* pString, const char* szText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // 0x000000014135A460
 sub_000000014135A460_String* sub_000000014135A460(sub_000000014135A460_Object* pObject)
 {
     if (!pObject->tVersion.nLength)
     {
-        sub_0000000140069E00(&pObject->tVersion, "0.2.0", 5);
+        ((String_140035890*)(&pObject->tVersion))->assign("0.2.0", 5);
     }
 
     return &pObject->tVersion;

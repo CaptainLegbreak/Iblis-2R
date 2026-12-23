@@ -15,6 +15,7 @@ void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned
 
 struct String_140035890
 {
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
     char* pData;                                     // 0x00
     unsigned long long nSize;                        // 0x08
     unsigned long long nCapacity;                    // 0x10  top bit: pData is the local buffer
@@ -42,7 +43,6 @@ struct View_14131F0A0
 
 const View_14131F0A0* sub_00000001404C4530(const String_140035890* pText, const View_14131F0A0* pPrefix, const View_14131F0A0* pSuffix);   // 0x00000001404C4530
 // iblis: differs open callee; prototype read from this call site
-void sub_0000000140069E00(void* pString, const char* pData, unsigned long long nLength);   // 0x0000000140069E00
 
 struct Map_140C03CC0;
 struct String_140CA9E50;
@@ -84,8 +84,8 @@ Ref_14131F0A0* sub_000000014131F0A0(Ref_14131F0A0* pResult, const View_14131F0A0
         char* pProperties = pPanel->tProperties;
         String_140035890 sKey("name", 4);
         String_140C03CC0* pEntry = sub_0000000140C03CC0((Map_140C03CC0*)pProperties, (const String_140CA9E50*)&sKey);
-        sub_0000000140069E00(pEntry, pShort->pData, pShort->nSize);
+        ((String_140035890*)pEntry)->assign(pShort->pData, pShort->nSize);
     }
-    sub_0000000140069E00(pResult->pPanel->sStyle, "Stats.Generic", 0xD);
+    ((String_140035890*)(pResult->pPanel->sStyle))->assign("Stats.Generic", 0xD);
     return pResult;
 }

@@ -12,12 +12,12 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct String_140035890;
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 struct String_140035890
 {
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
     char* pData;                    // 0x00
     unsigned long long nSize;       // 0x08
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
@@ -173,6 +173,6 @@ void Handler_14125E0C0::sub_000000014125E0C0(Packet_14125E0C0* pPacket)
     }
     Error_14125E0C0 tError(pPacket->pHeader->nStatus);
     if (pPacket->pHeader->HasDetail())
-        sub_0000000140069E00(&tError.sDetail, pPacket->pHeader->pDetail->pData, pPacket->pHeader->pDetail->nSize);
+        ((String_140035890*)(&tError.sDetail))->assign(pPacket->pHeader->pDetail->pData, pPacket->pHeader->pDetail->nSize);
     fnDone(tError, tResponse);
 }

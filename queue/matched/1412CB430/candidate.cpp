@@ -145,7 +145,10 @@ OutStream_1407C1EE0* sub_00000001407C1EE0(OutStream_1407C1EE0* pStream, int nVal
 inline OutStream& operator<<(OutStream& tStream, int nValue) { return *(OutStream*)sub_00000001407C1EE0((OutStream_1407C1EE0*)&tStream, nValue); }
 int atoi(const char* szText);   // 0x00000001415762C0
 struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
+struct String_140035890
+{
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 // iblis: differs most callers use this name; one names it as its own type's assignment
 template <int N> __forceinline void Assign(String& tText, const char (&szText)[N]) { sub_0000000140069E00(&tText, szText, N - 1); }
@@ -180,15 +183,15 @@ void sub_00000001412CB430(Connection_1412CB430* pThis, const StringView& tStatus
         StringInOutStream& tStream = tText_.tStream;
         tStream << pThis->nStatus;
         String tVersion("HTTP/1.1 ", 9);
-        sub_000000014005F130((String_140035890*)&tHeader, (const char*)((void*)tVersion.pData), tVersion.nSize);
+        ((String_140035890*)&tHeader)->append((const char*)((void*)tVersion.pData), tVersion.nSize);
         {
         String tCode = tStream.tBuffer.GetText();
-        sub_000000014005F130((String_140035890*)&tHeader, (const char*)((void*)tCode.pData), tCode.nSize);
+        ((String_140035890*)&tHeader)->append((const char*)((void*)tCode.pData), tCode.nSize);
         }
         if (tStatus.nSize)
         {
-            sub_000000014005F130((String_140035890*)&tHeader, (const char*)((void*)" "), 1);
-            sub_000000014005F130((String_140035890*)&tHeader, (const char*)((void*)tStatus.pData), tStatus.nSize);
+            ((String_140035890*)&tHeader)->append((const char*)((void*)" "), 1);
+            ((String_140035890*)&tHeader)->append((const char*)((void*)tStatus.pData), tStatus.nSize);
         }
         break;
     }

@@ -12,6 +12,7 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                    // 0x00
     unsigned long long nSize;       // 0x08
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
@@ -37,7 +38,6 @@ struct String_140035890
 };
 
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
 
 extern "C" __declspec(dllimport) int __stdcall GetComputerNameW(wchar_t* lpBuffer, unsigned long* nSize);
 extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int CodePage, unsigned long dwFlags, const wchar_t* lpWideCharStr, int cchWideChar, char* lpMultiByteStr, int cbMultiByte, const char* lpDefaultChar, int* lpUsedDefaultChar);
@@ -57,7 +57,7 @@ String_140035890* sub_0000000141378B80(String_140035890* pResult)
 
     unsigned long long nLength = WideCharToMultiByte(0xFDE9, 0, aName, nNameSize, 0, 0, 0, 0);
     String_140035890 tName;
-    sub_000000014005CEC0(&tName, nLength);
+    (&tName)->reserve(nLength);
     if (nLength)
         memset(tName.pData, 0, nLength);
     tName.pData[(int)nLength] = 0;

@@ -18,13 +18,16 @@ struct Map_141358BF0
 {
     Value_141358BF0* Get(const unsigned long long& nKey);   // 0x0000000141358BF0
 };
-void sub_0000000140069E00(void* pString, const char* szText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // 0x0000000141358B20
 String_141358B20* sub_0000000141358B20(Object_141358B20* pThis, String_141358B20* pOut, void* pKey, unsigned long long nIndex)
 {
     sub_00000001413588B0(pOut);
     void* pEntry = sub_000000014130E910(pThis->tTable, pKey);
-    sub_0000000140069E00(((void*)((Map_141358BF0*)pEntry)->Get(*(const unsigned long long*)(&nIndex))), pOut->pData, pOut->nSize);
+    ((String_140035890*)(((void*)((Map_141358BF0*)pEntry)->Get(*(const unsigned long long*)(&nIndex)))))->assign(pOut->pData, pOut->nSize);
     return pOut;
 }

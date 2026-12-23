@@ -6,6 +6,7 @@ extern "C" unsigned long long strlen(const char*);
 // A string with its own storage.
 struct String_140035890
 {
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     long long nCapacity;                    // 0x10
@@ -161,13 +162,12 @@ struct JsonValue_14136C180
     ~JsonValue_14136C180();                 // 0x00000001415369E0
     const JsonValue_14136C180& operator[](const char* szKey) const;   // 0x00000001415374F0
 };
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 __forceinline void Assign_14136B850(void* pString, const char* szText)
 {
     if (*szText)
-        sub_0000000140069E00(pString, szText, strlen(szText));
+        ((String_140035890*)pString)->assign(szText, strlen(szText));
     else
-        sub_0000000140069E00(pString, szText, 0);
+        ((String_140035890*)pString)->assign(szText, 0);
 }
 struct Agent_14136B850
 {

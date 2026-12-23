@@ -70,12 +70,15 @@ struct UnknownFieldSet_14129B4B0
 
 extern ProtoString_1413B9650* g_0000000141E10408;   // 0x0000000141E10408
 
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 inline void ProtoString_1413B9650::Assign(const ProtoString_1413B9650& tOther)
 {
     if (this != &tOther)
-        sub_0000000140069E00(this, tOther.pData, tOther.nSize);
+        ((String_140035890*)this)->assign(tOther.pData, tOther.nSize);
 }
 
 struct ExtensionSet_14129B4B0

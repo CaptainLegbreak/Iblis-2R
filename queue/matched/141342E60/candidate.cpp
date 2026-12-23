@@ -55,6 +55,7 @@ struct StreamBufIterator_141342E60
 
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                    // 0x00
     unsigned long long nSize;       // 0x08
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
@@ -63,12 +64,11 @@ struct String_140035890
     void Append(char cChar);
 };
 
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nLength);   // 0x000000014005CEC0
 
 inline void String_140035890::Append(char cChar)
 {
     unsigned long long nNewSize = nSize + 1;
-    sub_000000014005CEC0(this, nNewSize);
+    this->reserve(nNewSize);
     pData[nSize] = cChar;
     pData[nNewSize] = 0;
     nSize = nNewSize;

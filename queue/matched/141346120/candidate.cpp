@@ -10,7 +10,10 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // Blizzard's string: text, length, capacity (top bit: the text is in the local buffer), local buffer.
 struct TextView_14131BB40
@@ -75,7 +78,7 @@ Address_141346120 sub_0000000141346120(const TextView_14131BB40* pText)
     TextView_14131BB40* pParts = tParts.pData;
     Address_141346120 tAddress;
     tAddress.nKind = 2;
-    sub_0000000140069E00(&tAddress.tHost, pParts[0].pData, pParts[0].nSize);
+    ((String_140035890*)(&tAddress.tHost))->assign(pParts[0].pData, pParts[0].nSize);
     if (tParts.nSize > 1)
         tAddress.nPort = sub_0000000140BC4EB0((const char**)&pParts[1]);
     return tAddress;

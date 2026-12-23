@@ -156,15 +156,18 @@ struct Digest_1413A95B0
 };
 Digest_1413A95B0 sub_00000001414D0A30(const char* pData, unsigned long long nSize);   // 0x00000001414D0A30
 struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
-__forceinline String& operator+(String&& t, const char* sz) { sub_000000014005F130((String_140035890*)&t, (const char*)((void*)sz), 36); return t; }
+struct String_140035890
+{
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
+__forceinline String& operator+(String&& t, const char* sz) { (&((String_140035890*)&t)->append((const char*)((void*)sz), 36)); return t; }
 __forceinline Digest_1413A95B0 Sha1(const String& t) { return sub_00000001414D0A30(t.pData, t.nSize); }
 // The answer to a web socket's key.
 // 0x00000001413A95B0
 String sub_00000001413A95B0(const StringView& tClientKey)
 {
     String tKey(tClientKey.pData, tClientKey.nSize);
-    sub_000000014005F130((String_140035890*)&tKey, (const char*)((void*)"258EAFA5-E914-47DA-95CA-C5AB0DC85B11"), 36);
+    ((String_140035890*)&tKey)->append((const char*)((void*)"258EAFA5-E914-47DA-95CA-C5AB0DC85B11"), 36);
     Digest_1413A95B0 tDigest = Sha1(tKey);
     LocalStream tLocal;
     StringStream& tStream = tLocal.tStream;

@@ -10,20 +10,20 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength); // 0x0000000140069E00
+struct StringView;
+void sub_000000014005CDA0(StringView* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 // Blizzard's string: the capacity's top bit is set while the text is in aBuffer.
-struct String_140035890
+struct StringView
 {
+    StringView& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bLocal : 1;
     char aBuffer[16];                       // 0x18
 
-    String_140035890()
+    StringView()
     {
         nSize = 0;
         aBuffer[0] = 0;
@@ -31,11 +31,11 @@ struct String_140035890
         nCapacity = 15;
         bLocal = 1;
     }
-    explicit String_140035890(const char* szText)
+    explicit StringView(const char* szText)
     {
         sub_000000014005CDA0(this, szText, 0);
     }
-    ~String_140035890()
+    ~StringView()
     {
         if (!bLocal)
         {
@@ -46,9 +46,9 @@ struct String_140035890
 };
 
 struct Source_1412C8000;
-bool sub_00000001412C8000(Source_1412C8000* pSource, String_140035890* pValue); // 0x00000001412C8000
+bool sub_00000001412C8000(Source_1412C8000* pSource, StringView* pValue); // 0x00000001412C8000
 
-struct Field_1412CB280
+struct Connection_1412CB430
 {
     char pad00[0x78];
     char tName[0x50];               // 0x78
@@ -58,18 +58,18 @@ struct Field_1412CB280
 
     void sub_00000001412CB280(Source_1412C8000* pSource);
 };
-void sub_00000001412CB430(Field_1412CB280* pField, const String_140035890& tValue); // 0x00000001412CB430
+void sub_00000001412CB430(Connection_1412CB430* pThis, const StringView& tStatus);   // 0x00000001412CB430
 
 // 0x00000001412CB280
-void Field_1412CB280::sub_00000001412CB280(Source_1412C8000* pSource)
+void Connection_1412CB430::sub_00000001412CB280(Source_1412C8000* pSource)
 {
-    String_140035890 tValue;
+    StringView tValue;
     if (!sub_00000001412C8000(pSource, &tValue))
     {
         nKind = 8;
         nSize = 400;
-        sub_00000001412CB430(this, String_140035890(""));
+        sub_00000001412CB430(this, StringView(""));
     }
     else
-        sub_0000000140069E00(tName, tValue.pData, tValue.nSize);
+        ((StringView*)tName)->assign(tValue.pData, tValue.nSize);
 }

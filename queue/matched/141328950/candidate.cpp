@@ -10,7 +10,10 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct D2FileTimeStrc
 {
@@ -81,8 +84,8 @@ struct Owner_141328950
 void sub_0000000141328950(Owner_141328950* pOwner, const StringView_141328950* pName)
 {
     String_141328950 tName;
-    sub_0000000140069E00(&tName, pName->pData, pName->nSize);
-    sub_0000000140069E00(&pOwner->pSession->tName, tName.pData, tName.nSize);
+    ((String_140035890*)(&tName))->assign(pName->pData, pName->nSize);
+    ((String_140035890*)(&pOwner->pSession->tName))->assign(tName.pData, tName.nSize);
     pOwner->pSession->nState = -1;
     D2FileTimeStrc ft;
     g_0000000141D1CA40(&ft);

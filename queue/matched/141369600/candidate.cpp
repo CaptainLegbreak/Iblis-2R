@@ -8,6 +8,7 @@ extern void* g_00000001417FEEC0[];   // 0x00000001417FEEC0
 
 struct String_140035890
 {
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
     char* pData;                    // 0x00
     unsigned long long nSize;       // 0x08
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
@@ -15,7 +16,6 @@ struct String_140035890
 };
 
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 
 struct IAllocator_415AEB00
 {
@@ -113,7 +113,7 @@ void Loader_141369600::sub_0000000141369600(void* pRequest, const char* szPath)
     Optional_141369600 tOptions;
     String_140035890 sPath;
     sub_000000014005CDA0(&sPath, "/game/", 6);
-    sub_000000014005F130((String_140035890*)&sPath, (const char*)((void*)szPath), szPath[0] != 0 ? strlen(szPath) : 0);
+    ((String_140035890*)&sPath)->append((const char*)((void*)szPath), szPath[0] != 0 ? strlen(szPath) : 0);
     bLoading = true;
     alignas(16) Capture14136C160 tCapture = { this, pRequest };
     Function_141369600 tDone(tCapture);
