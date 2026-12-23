@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-23 20:00:16Z",
+  "released": "2026-12-23 23:56:03Z",
+  "reason": "only the coin roll: the image reuses the unit type's register as the constant 1, see NOTES.md",
+  "compiles": 6,
+  "distance": 1024,
+  "last_problem": "sub_0000000140472400: ours is 1624 bytes, the original is 1600",
+  "best": true
+ }
+]
