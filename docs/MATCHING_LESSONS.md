@@ -4368,3 +4368,20 @@ Each closed at least one of the PopcornFX functions that load a resource or swap
 - **A temporary for a `const&` that the original releases through the known pointer**: build the entry by hand, AddRef, call, then Release the pointer you already hold (0x140FA92E0).
 
 Unfinished sources, scripts and next steps: `docs/handoff/lane15.md`.
+
+## Null tests that stay, 32-bit minus one, conditions through a helper (2r-8osc, 2026-12-23)
+
+- **A null test the original keeps although every path there has a pointer** (one byte off: a `je` that goes to the test instead of past it):
+  `if (pFound > nullptr)` for the caller's test, with the search written as plain nested loops that return the pointer (0x140233480). `if (pFound)`
+  is threaded away on one path or on all of them, whatever the search looks like (30 shapes tried).
+- **`cmp ecx, -1` where ours compares with the register that holds strlen's -1**: compare unsigned, `nId != 0xFFFFFFFFu`. The 32-bit constant is not the
+  64-bit one, so the two aren't shared (0x140233480). The same goes for a `mov r12d, 0FFFFFFFFh` kept over calls.
+- **`cmp qword ptr [g], 0; sete al; test al, al; je`** in a chain of conditions: put the whole chain in an inline helper with early returns whose last line is
+  `return IsIdle();`, itself `return !g;` (0x140D44A00). A barrier does it too, but the verifier refuses barriers.
+- **Two registers swapped over a saved time**: make the deadline a small struct with `bool HasPassed() const { return Now() >= nTime; }` (0x140233480).
+- **A two-int point the original builds in memory** (`mov [slot],edx; add ecx,..; mov [slot+4],ecx; mov rax,[slot]`) where ours has `shl rdx,20h; or rdx,rax`: an empty
+  loop between the two member stores of a local point (0x140CAE8C0).
+- **A callback made from an aggregate is copied once too often**: give the captured struct its own constructors, so the temporary is built in the parameter's
+  place; if copy and move are two functions with their own addresses, use two block types (0x140D44A00).
+- 0x140069E00 is `String_140035890::assign` in the tree now: declare it as that member.
+

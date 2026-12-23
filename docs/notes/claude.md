@@ -710,3 +710,5 @@ the register up, and submit.py refuses the match.
     2r-c104's first run recorded the last three before it had read the handoff.
   - **The function list of c7adaba471 is accepted.** For all 189 added functions: a direct call or jump from listed code, padding after the end, whole instructions with a jump
     table at most behind them, no overlap, no library or protected neighbour, nothing recorded for the two dropped.
+- (2r-8osc, 2026-12-23) My mistake: 0x140D44A00 went in with a hand-written `_ReadWriteBarrier()`, which the verifier refuses. A version without it
+  matches (the helper with early returns in the lessons' section of today); I submit it as soon as the function is open again.
