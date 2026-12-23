@@ -20,5 +20,16 @@
   "distance": 1015,
   "last_problem": "Record_140649E90::sub_0000000140649E90: ours is 419 bytes, the original is 404",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:19:05Z",
+  "reason": "403 against 404 with a copy template and Assign(first, last). Left: this array in rsi, the other in rdi, the record in r14 in the original; ours differs, and with it the borrowed-array path. walk 230 s.",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "Record_140649E90::sub_0000000140649E90: ours is 403 bytes, the original is 404",
+  "best": true
  }
 ]

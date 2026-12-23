@@ -1,75 +1,76 @@
 // iblis: std:c++17
-struct AllocatorObject_140649E90;
-struct AllocatorVtbl_140649E90
+#include <new>
+struct IAllocator_415AEB00
 {
-    void* pfnSlot0;
-    void* (*pfnAllocate)(AllocatorObject_140649E90* pThis, unsigned long long nSize, unsigned long long nAlignment);
-    void* pfnSlot2;
-    void* pfnSlot3;
-    void (*pfnFree)(AllocatorObject_140649E90* pThis, void* pMemory);
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-struct AllocatorObject_140649E90
-{
-    AllocatorVtbl_140649E90* pVtbl;
-};
-AllocatorObject_140649E90* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-// iblis: differs the allocator's vtable is spelled out, as in the grow helper's unit
-
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct Pair_140649E90
 {
     float fFirst;
     float fSecond;
 };
 
+template <class T>
+inline T* CopyRange(const T* pFirst, const T* pLast, T* pDest)
+{
+    for (; pFirst != pLast; ++pFirst, ++pDest)
+        new (pDest) T(*pFirst);
+    return pDest;
+}
 struct Array_140649E90
 {
     Pair_140649E90* pData;                         // 0x00
     unsigned long long nCount;                     // 0x08
     unsigned long long nCapacityBits;              // 0x10: capacity, top bit set when the storage is borrowed
 
+    Pair_140649E90* begin() { return pData; }
     unsigned long long Capacity() const { return nCapacityBits & 0x7FFFFFFFFFFFFFFF; }
     bool IsOwned() const { return (long long)nCapacityBits >= 0; }
+    bool NeedsStorage(unsigned long long n) const { const unsigned long long nBits = nCapacityBits; return n > (nBits & 0x7FFFFFFFFFFFFFFF) || (long long)nBits >= 0; }
 
     void Assign(const Pair_140649E90* pFirst, const Pair_140649E90* pLast)
     {
-        unsigned long long nNewCount = pLast - pFirst;
-        if (nNewCount > Capacity() || IsOwned())
+        const unsigned long long n = pLast - pFirst;
+        if (IsOwned() || n > Capacity())
         {
-            AllocatorObject_140649E90* pAllocator = sub_0000000140BB4BD0();
-            void* (*pfnAllocate)(AllocatorObject_140649E90*, unsigned long long, unsigned long long) = pAllocator->pVtbl->pfnAllocate;
-            pData = (Pair_140649E90*)pfnAllocate(pAllocator, nNewCount * sizeof(Pair_140649E90), 0x10);
-            nCapacityBits = nNewCount & 0x7FFFFFFFFFFFFFFF;
+            pData = (Pair_140649E90*)sub_0000000140BB4BD0()->Allocate(n * sizeof(Pair_140649E90), 16);
+            nCapacityBits = n & 0x7FFFFFFFFFFFFFFF;
         }
-        Pair_140649E90* pDest = pData;
-        while (pFirst != pLast)
-            *pDest++ = *pFirst++;
-        nCount = nNewCount;
+            CopyRange(pFirst, pLast, pData);
+        nCount = n;
     }
 
     Array_140649E90& operator=(Array_140649E90&& tOther)
     {
-        if (this == &tOther)
-            return *this;
-        if (IsOwned())
+        if (this != &tOther)
         {
-            void* pOld = pData;
-            AllocatorObject_140649E90* pAllocator = sub_0000000140BB4BD0();
-            pAllocator->pVtbl->pfnFree(pAllocator, pOld);
-            pData = nullptr;
+            if (IsOwned())
+            {
+            Pair_140649E90* const pOld = pData;
+            sub_0000000140BB4BD0()->Free(pOld);
+                pData = nullptr;
+            }
+            if (tOther.IsOwned())
+            {
+                nCapacityBits &= 0x7FFFFFFFFFFFFFFF;
+                pData = tOther.pData;
+                nCount = tOther.nCount;
+                nCapacityBits = tOther.nCapacityBits & 0x7FFFFFFFFFFFFFFF;
+                tOther.nCapacityBits &= 0x8000000000000000;
+                tOther.pData = nullptr;
+                tOther.nCount = 0;
+            }
+            else
+            {
+                nCount = 0;
+                Assign(tOther.pData, tOther.pData + tOther.nCount);
+            }
         }
-        if (tOther.IsOwned())
-        {
-            nCapacityBits &= 0x7FFFFFFFFFFFFFFF;
-            pData = tOther.pData;
-            nCount = tOther.nCount;
-            nCapacityBits = tOther.nCapacityBits & 0x7FFFFFFFFFFFFFFF;
-            tOther.nCapacityBits &= 0x8000000000000000;
-            tOther.pData = nullptr;
-            tOther.nCount = 0;
-            return *this;
-        }
-        nCount = 0;
-        Assign(tOther.pData, tOther.pData + tOther.nCount);
         return *this;
     }
 };
