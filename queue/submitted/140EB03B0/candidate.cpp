@@ -1,0 +1,50 @@
+#include <xmmintrin.h>
+
+// Fills a stream of three floats: compare for less or equal of the value (first) and each entry, entry by entry.
+// pSrc is 16-byte aligned, pEnd is the end of pDst; the last incomplete vector is written float by float.
+// 0x0000000140EB03B0
+void sub_0000000140EB03B0(const float* pSrc, const float* pValue, float* pDst, float* pEnd)
+{
+    const __m128 tAll = _mm_loadu_ps(pValue);
+    const __m128 tValue0 = _mm_shuffle_ps(tAll, tAll, _MM_SHUFFLE(0, 2, 1, 0));
+    const __m128 tValue1 = _mm_shuffle_ps(tAll, tAll, _MM_SHUFFLE(1, 0, 2, 1));
+    const __m128 tValue2 = _mm_shuffle_ps(tAll, tAll, _MM_SHUFFLE(2, 1, 0, 2));
+    float* const pLast = pEnd - 12;
+    for (; pDst <= pLast; pSrc += 12, pDst += 12)
+    {
+        __m128 x[3];
+        x[0] = _mm_load_ps(pSrc);
+        x[1] = _mm_load_ps(pSrc + 4);
+        x[2] = _mm_load_ps(pSrc + 8);
+        x[0] = _mm_cmple_ps(tValue0, x[0]);
+        x[1] = _mm_cmple_ps(tValue1, x[1]);
+        x[2] = _mm_cmple_ps(tValue2, x[2]);
+        _mm_storeu_ps(pDst, x[0]);
+        _mm_storeu_ps(pDst + 4, x[1]);
+        _mm_storeu_ps(pDst + 8, x[2]);
+    }
+    switch ((int)(pEnd - pDst))
+    {
+    case 9:
+    {
+        _mm_storeu_ps(pDst, _mm_cmple_ps(tValue0, _mm_load_ps(pSrc)));
+        _mm_storeu_ps(pDst + 4, _mm_cmple_ps(tValue1, _mm_load_ps(pSrc + 4)));
+        _mm_store_ss(&pDst[8], _mm_cmple_ss(_mm_set_ss(pValue[2]), _mm_set_ss(pSrc[8])));
+        break;
+    }
+    case 6:
+    {
+        _mm_storeu_ps(pDst, _mm_cmple_ps(tValue0, _mm_load_ps(pSrc)));
+        _mm_store_ss(&pDst[4], _mm_cmple_ss(_mm_set_ss(pValue[1]), _mm_set_ss(pSrc[4])));
+        _mm_store_ss(&pDst[5], _mm_cmple_ss(_mm_set_ss(pValue[2]), _mm_set_ss(pSrc[5])));
+        break;
+    }
+    case 3:
+    {
+        _mm_store_ss(&pDst[0], _mm_cmple_ss(_mm_set_ss(pValue[0]), _mm_set_ss(pSrc[0])));
+        _mm_store_ss(&pDst[1], _mm_cmple_ss(_mm_set_ss(pValue[1]), _mm_set_ss(pSrc[1])));
+        _mm_store_ss(&pDst[2], _mm_cmple_ss(_mm_set_ss(pValue[2]), _mm_set_ss(pSrc[2])));
+        break;
+    }
+    }
+}
