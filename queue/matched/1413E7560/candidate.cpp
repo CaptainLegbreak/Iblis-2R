@@ -25,7 +25,7 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern char g_0000000141808AC8[];   // 0x0000000141808AC8
+extern const char g_0000000141808AC8[];   // 0x0000000141808AC8
 
 struct sub_00000001413E7560_String
 {
@@ -50,7 +50,7 @@ struct sub_00000001413E7560_Object
     void* p30;                             // 0x30
 
     sub_00000001413E7560_Object()
-        : pVtbl(g_0000000141808AC8), p30(0)
+        : pVtbl((char*)g_0000000141808AC8), p30(0)
     {
     }
     // The class's allocation through the default allocator; it returns null on failure.

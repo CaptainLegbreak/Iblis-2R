@@ -3,10 +3,10 @@ extern "C" unsigned long long __readgsqword(unsigned long Offset);
 extern "C" __declspec(noreturn) void __fastfail(unsigned int Code);
 #pragma intrinsic(__fastfail)
 
-typedef void (*GuardCheckFn)(void*);
+typedef void (*GuardCheck_00000001415DD258)(void*);
 
 void sub_000000014005F410();   // 0x000000014005F410
-extern GuardCheckFn g_00000001415DD258;   // 0x00000001415DD258
+extern GuardCheck_00000001415DD258 g_00000001415DD258;   // 0x00000001415DD258
 
 // 0x0000000141571CF0
 void sub_0000000141571CF0(void* pContext)

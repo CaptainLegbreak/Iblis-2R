@@ -1,11 +1,11 @@
-class Object_00000001413F3CA0
+class IProvider
 {
 public:
-    virtual ~Object_00000001413F3CA0();
+    virtual ~IProvider();
 };
-extern Object_00000001413F3CA0* g_0000000141E10858;   // 0x0000000141E10858
+extern IProvider* g_0000000141E10858;   // 0x0000000141E10858
 // iblis: differs this unit deletes the object through its virtual destructor, so it needs the class type
-extern Object_00000001413F3CA0* g_0000000141E10860;   // 0x0000000141E10860
+extern IProvider* g_0000000141E10860;   // 0x0000000141E10860
 // iblis: differs this unit deletes the object through its virtual destructor, so it needs the class type
 
 // 0x00000001413F3CA0

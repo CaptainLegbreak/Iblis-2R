@@ -54,7 +54,7 @@ struct ProtoString_1413B9650
 // The shared empty string.
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
-extern const char g_000000014180C370[];   // 0x000000014180C370
+extern void* g_000000014180C370[];   // 0x000000014180C370
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
@@ -117,7 +117,7 @@ Message_141411CB0::~Message_141411CB0()
     ProtoString_1413B9650* pOld = pText;
     if (pOld != g_0000000141DEAF58)
     {
-        pVtbl = g_000000014180C370;
+        pVtbl = (const char*)g_000000014180C370;
         if (pOld)
         {
             pOld->~ProtoString_1413B9650();
@@ -125,5 +125,5 @@ Message_141411CB0::~Message_141411CB0()
         }
     }
     else
-        pVtbl = g_000000014180C370;
+        pVtbl = (const char*)g_000000014180C370;
 }

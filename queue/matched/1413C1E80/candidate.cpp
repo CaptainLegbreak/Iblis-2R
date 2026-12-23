@@ -7,7 +7,7 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 
-extern const char g_000000014178E200[];   // 0x000000014178E200
+extern char g_000000014178E200[];   // 0x000000014178E200
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct Array_140746DE0

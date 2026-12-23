@@ -11,7 +11,7 @@ struct _Mbstatet_14139D070
     unsigned short _State;
 };
 
-extern _Mbstatet_14139D070 g_0000000141F71B00;   // 0x0000000141F71B00
+extern unsigned long long g_0000000141F71B00;   // 0x0000000141F71B00
 // iblis: differs it is the filebuf initial state, an _Mbstatet (8 bytes) copied whole into _State
 
 struct FileBuf_14139D070
@@ -88,7 +88,7 @@ void FileBuf_14139D070::_Init(_iobuf* _File, int _Which)
         int* _Nw = _Nr;
         _BaseInit(_Pb, _Pn, _Nr, _Pb, _Pn, _Nw);
     }
-    _State = g_0000000141F71B00;
+    _State = (*(_Mbstatet_14139D070*)&g_0000000141F71B00);
     _Myfile = _File;
     _Pcvt = nullptr;
 }

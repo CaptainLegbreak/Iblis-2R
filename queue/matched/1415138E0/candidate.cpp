@@ -9,7 +9,7 @@
 
 struct Field3Message_1415138E0;
 struct Deletable_00000001415115F0;
-extern Deletable_00000001415115F0* g_0000000141E11310;   // 0x0000000141E11310
+extern Deletable_00000001415115F0* Context_ProgramInfo_SdkInfo_default_instance_;   // 0x0000000141E11310
 int sub_0000000141514270(const void* pThis);   // 0x0000000141514270
 
 class Object_1415138E0 : public ::google::protobuf::MessageLite
@@ -24,7 +24,7 @@ public:
     {
         const void* pField = pField3_;
         if (!pField)
-            pField = *reinterpret_cast<void**>(reinterpret_cast<char*>(g_0000000141E11310) + 0x48);
+            pField = *reinterpret_cast<void**>(reinterpret_cast<char*>(Context_ProgramInfo_SdkInfo_default_instance_) + 0x48);
         return pField;
     }
     inline const ::google::protobuf::string& unknown_fields() const { return _unknown_fields_; }

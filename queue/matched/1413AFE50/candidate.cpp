@@ -18,7 +18,7 @@ struct Object
 {
     const void* pVtbl;
 };
-extern const char g_000000014171B3F0[];   // 0x000000014171B3F0
+extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 void Member_140079D20(void* pObject);   // 0x0000000140085E30
 // iblis: differs only the object in rcx is passed here; the other unit gives it four parameters
 

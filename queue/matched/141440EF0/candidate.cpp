@@ -1,4 +1,4 @@
-extern void* g_0000000141754148[];   // 0x0000000141754148
+extern char g_0000000141754148[];   // 0x0000000141754148
 // iblis: differs legacy source spelling; ABI-identical to the verified type
 void sub_00000001407C3A90(void* pMemory, unsigned long long nSize);   // 0x00000001407C3A90
 struct String_141440EF0
@@ -20,5 +20,5 @@ struct Object_141440EF0 { void** pVtbl; void* p8; String_141440EF0 tName; };
 void sub_0000000141440EF0(Object_141440EF0* pObject)
 {
     pObject->tName.~String_141440EF0();
-    pObject->pVtbl = g_0000000141754148;
+    pObject->pVtbl = (void**)g_0000000141754148;
 }

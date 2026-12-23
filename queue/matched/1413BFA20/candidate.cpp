@@ -48,20 +48,20 @@ public:
     virtual void Delete(unsigned int nFlags);
 };
 
-struct Message_1413BFA20 : Base_1413BFA20
+struct Deletable_00000001413BE6B0 : Base_1413BFA20
 {
     char aPad20[0x18];
     Child_1413BFA20* pChild38;              // 0x38
     Child_1413BFA20* pChild40;              // 0x40
 
-    ~Message_1413BFA20();
+    ~Deletable_00000001413BE6B0();
 };
-extern Message_1413BFA20* g_0000000141E10618;   // 0x0000000141E10618
+extern Deletable_00000001413BE6B0* TerrorZonesEnabledPerGameMode_default_instance_;   // 0x0000000141E10618
 // iblis: differs the default instance, compared against this message
 
-inline Message_1413BFA20::~Message_1413BFA20()
+inline Deletable_00000001413BE6B0::~Deletable_00000001413BE6B0()
 {
-    if (this == g_0000000141E10618)
+    if (this == TerrorZonesEnabledPerGameMode_default_instance_)
         pVtbl = g_0000000141805898;
     else
     {
@@ -75,9 +75,9 @@ inline Message_1413BFA20::~Message_1413BFA20()
 
 // The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
 // 0x00000001413BFA20
-Message_1413BFA20* sub_00000001413BFA20(Message_1413BFA20* pMessage, unsigned int nFlags)
+Deletable_00000001413BE6B0* sub_00000001413BFA20(Deletable_00000001413BE6B0* pMessage, unsigned int nFlags)
 {
-    pMessage->~Message_1413BFA20();
+    pMessage->~Deletable_00000001413BE6B0();
     if (nFlags & 1)
     {
         GetAllocator()->Free(pMessage);

@@ -22,7 +22,7 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern const char g_00000001418000F0[];   // 0x00000001418000F0
+extern void* g_00000001418000F0[];   // 0x00000001418000F0
 // iblis: differs this unit's own view of the types; same registers and sizes
 struct ProtoString_1413B9650;
 // the shared empty string
@@ -63,7 +63,7 @@ struct Message_14140F720
     Message_14140F720()
     {
         SharedCtor();
-        pVtbl = g_00000001418000F0;
+        pVtbl = (const char*)g_00000001418000F0;
     }
     void SharedCtor()
     {

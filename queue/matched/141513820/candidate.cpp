@@ -26,7 +26,7 @@ inline void WriteMessage_141513820(int nField, const SubMessage_141513820& tValu
     tValue.SerializeWithCachedSizes(pOutput);
 }
 
-struct Message_141513820
+struct Deletable_00000001415115F0
 {
     void* pVtbl;                            // 0x00
     void* pUnknownData;                     // 0x08
@@ -43,19 +43,19 @@ struct Message_141513820
         return (nHasBits >> nBit) & 1;
     }
 };
-extern Message_141513820* g_0000000141E11310;   // 0x0000000141E11310
+extern Deletable_00000001415115F0* Context_ProgramInfo_SdkInfo_default_instance_;   // 0x0000000141E11310
 // iblis: differs read here as this message type to reach its default field 3
 
 // SerializeWithCachedSizes (lite): fields 1 and 2 (strings), field 3 (message, the default instance's when unset),
 // then the unknown-field bytes.
 // 0x0000000141513820
-void sub_0000000141513820(Message_141513820* pThis, void* pOutput)
+void sub_0000000141513820(Deletable_00000001415115F0* pThis, void* pOutput)
 {
     if (pThis->HasBit(0))
         sub_0000000140A7C730(1, pThis->pField1, pOutput);
     if (pThis->HasBit(1))
         sub_0000000140A7C730(2, pThis->pField2, pOutput);
     if (pThis->HasBit(2))
-        WriteMessage_141513820(3, pThis->pField3 != nullptr ? *pThis->pField3 : *g_0000000141E11310->pField3, pOutput);
+        WriteMessage_141513820(3, pThis->pField3 != nullptr ? *pThis->pField3 : *Context_ProgramInfo_SdkInfo_default_instance_->pField3, pOutput);
     sub_0000000140A6B840(pOutput, pThis->pUnknownData, pThis->nUnknownSize);
 }

@@ -2,7 +2,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
 
 // A string held by pointer: text buffer and length.
-struct String_14140A980
+struct ProtoString_1413B9650
 {
     char* pData;                        // 0x00
     unsigned long long nSize;           // 0x08
@@ -14,11 +14,11 @@ struct String_14140A980
     }
 };
 
-extern String_14140A980* g_0000000141DEAF58;   // 0x0000000141DEAF58
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 // iblis: differs the shared empty string is read here through this unit's own string view
 
 // Clears a string field unless it still points at the shared empty default.
-inline void ClearField_14140A980(String_14140A980* pField, const String_14140A980* pDefault)
+inline void ClearField_14140A980(ProtoString_1413B9650* pField, const ProtoString_1413B9650* pDefault)
 {
     if (pField != pDefault)
         pField->Clear();
@@ -28,14 +28,14 @@ inline void ClearField_14140A980(String_14140A980* pField, const String_14140A98
 struct Child_14140A980
 {
     const void* pVtbl;                  // 0x00
-    String_14140A980 tUnknownFields;    // 0x08
+    ProtoString_1413B9650 tUnknownFields;    // 0x08
     char aUnknown18[0x18];
     unsigned nHasBits;                  // 0x30
     int nCachedSize;                    // 0x34
-    String_14140A980* pName;            // 0x38
+    ProtoString_1413B9650* pName;            // 0x38
     long long nValue;                   // 0x40
 
-    void Clear(const String_14140A980* pDefault)
+    void Clear(const ProtoString_1413B9650* pDefault)
     {
         unsigned nBits = nHasBits;
         if (nBits & 3)
@@ -53,12 +53,12 @@ struct Child_14140A980
 struct Msg_14140A980
 {
     const void* pVtbl;                  // 0x00
-    String_14140A980 tUnknownFields;    // 0x08
+    ProtoString_1413B9650 tUnknownFields;    // 0x08
     char aUnknown18[0x18];
     unsigned nHasBits;                  // 0x30
     int nCachedSize;                    // 0x34
     long long nFirst;                   // 0x38
-    String_14140A980* pText;            // 0x40
+    ProtoString_1413B9650* pText;            // 0x40
     Child_14140A980* pChild;            // 0x48
     int nSecond;                        // 0x50
 };
@@ -69,7 +69,7 @@ void sub_000000014140A980(Msg_14140A980* pThis)
 {
     if (pThis->nHasBits & 0xF)
     {
-        const String_14140A980* pDefault = g_0000000141DEAF58;
+        const ProtoString_1413B9650* pDefault = g_0000000141DEAF58;
         pThis->nFirst = 0;
         pThis->nSecond = 0;
         if ((unsigned char)(pThis->nHasBits >> 2) & 1)

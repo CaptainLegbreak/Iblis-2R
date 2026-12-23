@@ -259,7 +259,7 @@ static IProvider* g_0000000141E10788;   // 0x0000000141E10788
 extern const char g_0000000141807110[];   // 0x0000000141807110
 static void* g_0000000141E10758;   // 0x0000000141E10758
 static IProvider* g_0000000141E10718;   // 0x0000000141E10718
-extern const char g_0000000141806F90[];   // 0x0000000141806F90
+extern void* g_0000000141806F90[];   // 0x0000000141806F90
 static IProvider* g_0000000141E10770;   // 0x0000000141E10770
 extern const char g_0000000141807050[];   // 0x0000000141807050
 static IProvider* g_0000000141E10750;   // 0x0000000141E10750
@@ -411,7 +411,7 @@ struct Object13_1413D20D0
     unsigned aHasBits[1];
     int nCachedSize;
     Object13_1413D20D0()
-        : pVtbl(g_0000000141806F90)
+        : pVtbl((const char*)g_0000000141806F90)
     {
         
         nCachedSize = 0;

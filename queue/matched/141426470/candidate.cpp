@@ -1,9 +1,9 @@
-struct D2UnknownIface
+struct IProvider
 {
-    virtual ~D2UnknownIface();
+    virtual ~IProvider();
 };
 
-extern D2UnknownIface* g_0000000141E10A60;          // 0x0000000141E10A60
+extern IProvider* g_0000000141E10A60;          // 0x0000000141E10A60
 
 // 0x0000000141426470
 void sub_0000000141426470()

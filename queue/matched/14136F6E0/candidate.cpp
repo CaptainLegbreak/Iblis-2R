@@ -12,7 +12,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-extern const char g_00000001417FB418[];   // 0x00000001417FB418
+extern void* g_00000001417FB418[];   // 0x00000001417FB418
 
 // The unknown fields, kept as a string with a 16-byte inline buffer (top bit of the capacity: inline).
 struct LiteString_14136F6E0
@@ -48,13 +48,13 @@ struct Message_14136F6E0
     int nCachedSize;                       // 0x34
 
     Message_14136F6E0()
-        : pVtbl(g_00000001417FB418)
+        : pVtbl((const char*)g_00000001417FB418)
     {
         SharedCtor();
     }
     ~Message_14136F6E0()
     {
-        pVtbl = g_00000001417FB418;
+        pVtbl = (const char*)g_00000001417FB418;
     }
     void SharedCtor()
     {

@@ -1,5 +1,5 @@
-typedef void* (*sub_00000001414340D0_Fn)(void* pContext, void* p);
-extern sub_00000001414340D0_Fn g_0000000141F68440;   // 0x0000000141F68440
+typedef void* (*sub_0000000140AEDEC0_AllocFn)(void* pContext, void* p);
+extern sub_0000000140AEDEC0_AllocFn g_0000000141F68440;   // 0x0000000141F68440
 // iblis: differs legacy source spelling; ABI-identical to the verified type
 extern void* g_0000000141F68450;   // 0x0000000141F68450
 void* sub_0000000141585E48(void* p);   // 0x0000000141585E48

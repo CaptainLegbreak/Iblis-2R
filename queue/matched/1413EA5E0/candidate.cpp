@@ -40,7 +40,7 @@ struct SubMessage_1413EA5E0
     virtual void* Delete(unsigned int nFlags);
 };
 struct Message_1413EAA70;
-extern Message_1413EAA70* default_instance_;   // 0x0000000141E107F0
+extern Message_1413EAA70* CharacterTemplateRequest_default_instance_;   // 0x0000000141E107F0
 
 // The base message: its destructor leaves the base vtable.
 struct Base_1413EA5E0
@@ -72,7 +72,7 @@ struct Message_1413EA5E0 : Base_1413EA5E0
         }
         else
             pVtbl = g_000000014180BE18;
-        if ((void*)this != (void*)default_instance_)
+        if ((void*)this != (void*)CharacterTemplateRequest_default_instance_)
         {
             if (p38)
                 p38->Delete(1);

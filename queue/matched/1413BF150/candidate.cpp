@@ -78,21 +78,21 @@ public:
     virtual void Delete(unsigned int nFlags);
 };
 
-struct Message_1413BF150 : Base_1413BF150
+struct Deletable_00000001413BE6B0 : Base_1413BF150
 {
     char aPad20[0x18];
     Child_1413BF150* pChild38;              // 0x38
     Child_1413BF150* pChild40;              // 0x40
 
     Child_1413BF150* pChild48;              // 0x48
-    ~Message_1413BF150() noexcept;
+    ~Deletable_00000001413BE6B0() noexcept;
 };
-extern Message_1413BF150* g_0000000141E10628;   // 0x0000000141E10628
+extern Deletable_00000001413BE6B0* TerrorZonesEnabledPerDifficulty_default_instance_;   // 0x0000000141E10628
 // iblis: differs the default instance, compared against this message
 
-inline Message_1413BF150::~Message_1413BF150() noexcept
+inline Deletable_00000001413BE6B0::~Deletable_00000001413BE6B0() noexcept
 {
-    if (this == g_0000000141E10628)
+    if (this == TerrorZonesEnabledPerDifficulty_default_instance_)
         pVtbl = g_00000001418057D8;
     else
     {
@@ -108,9 +108,9 @@ inline Message_1413BF150::~Message_1413BF150() noexcept
 
 // The scalar deleting destructor: destroys the message and frees it when bit 0 of nFlags is set.
 // 0x00000001413BF150
-Message_1413BF150* sub_00000001413BF150(Message_1413BF150* pMessage, unsigned int nFlags) noexcept
+Deletable_00000001413BE6B0* sub_00000001413BF150(Deletable_00000001413BE6B0* pMessage, unsigned int nFlags) noexcept
 {
-    pMessage->~Message_1413BF150();
+    pMessage->~Deletable_00000001413BE6B0();
     if (nFlags & 1)
     {
         operator delete(pMessage, sizeof(*pMessage));

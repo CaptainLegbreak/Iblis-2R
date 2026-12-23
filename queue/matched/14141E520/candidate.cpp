@@ -1,11 +1,11 @@
 // Deletes two global objects through their virtual destructors (an atexit destructor of a pair of owned globals).
-struct Deletable_000000014141E520
+struct IProvider
 {
-    virtual ~Deletable_000000014141E520();
+    virtual ~IProvider();
 };
 
-extern Deletable_000000014141E520* g_0000000141E10A00;   // 0x0000000141E10A00
-extern Deletable_000000014141E520* g_0000000141E10A08;   // 0x0000000141E10A08
+extern IProvider* g_0000000141E10A00;   // 0x0000000141E10A00
+extern IProvider* g_0000000141E10A08;   // 0x0000000141E10A08
 
 // 0x000000014141E520
 void sub_000000014141E520()

@@ -33,7 +33,7 @@ struct ProtoString_1413B9650
 
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_0000000141809B88[];   // 0x0000000141809B88
+extern char g_0000000141809B88[];   // 0x0000000141809B88
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520

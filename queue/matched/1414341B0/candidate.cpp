@@ -6,7 +6,7 @@ typedef signed char int8_t;
 typedef unsigned int uint32_t;
 typedef int int32_t;
 
-extern const uint16_t g_00000001416FA0B0[];   // 0x00000001416FA0B0
+extern const unsigned short g_00000001416FA0B0[];   // 0x00000001416FA0B0
 
 #define UTRIE2_SHIFT_1 11
 #define UTRIE2_SHIFT_2 5
@@ -43,6 +43,6 @@ extern const uint16_t g_00000001416FA0B0[];   // 0x00000001416FA0B0
 // 0x00000001414341B0
 int8_t sub_00000001414341B0(UChar32 c)
 {
-    uint32_t props = g_00000001416FA0B0[_UTRIE2_INDEX_FROM_CP(g_00000001416FA0B0, 0x1138, 0x110000, 0x5128, c)];
+    uint32_t props = ((const uint16_t*)g_00000001416FA0B0)[_UTRIE2_INDEX_FROM_CP((const uint16_t*)g_00000001416FA0B0, 0x1138, 0x110000, 0x5128, c)];
     return (int8_t)(props & 0x1f);
 }

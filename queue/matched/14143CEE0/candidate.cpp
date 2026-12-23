@@ -12,7 +12,7 @@ struct Library_14143CEE0
     void* pProc;            // 0x08
 };
 
-extern Library_14143CEE0 g_0000000142622188;   // 0x0000000142622188
+extern HINSTANCE__* g_0000000142622188;   // 0x0000000142622188
 // iblis: differs the slot as a whole (handle and the pointer after it), cleared with one 16-byte store
 
 void sub_00000001415DB390();   // 0x00000001415DB390
@@ -32,5 +32,5 @@ struct Initializer_14143CEE0
 Library_14143CEE0* sub_000000014143CEE0()
 {
     static Initializer_14143CEE0 s_tInit;
-    return &g_0000000142622188;
+    return ((Library_14143CEE0*)&g_0000000142622188);
 }

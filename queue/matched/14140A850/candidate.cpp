@@ -70,19 +70,19 @@ struct Base_000000014140A850
     ~Base_000000014140A850() { pVtbl = g_000000014176C5F0; }
 };
 
-struct Message_000000014140A850 : Base_000000014140A850
+struct IProvider : Base_000000014140A850
 {
     ProtoString_1413B9650 tUnknownFields;    // 0x08
     char aUnk30[0x10];                              // 0x30
     ProtoString_1413B9650* pText;            // 0x40
     IMessage_000000014140A850* pChild;              // 0x48
-    ~Message_000000014140A850();
+    ~IProvider();
 };
 
-extern Message_000000014140A850* g_0000000141E108E8;   // 0x0000000141E108E8
+extern IProvider* g_0000000141E108E8;   // 0x0000000141E108E8
 // iblis: differs the message's default instance, only compared by address here; typed as this message so the comparison needs no cast
 
-inline Message_000000014140A850::~Message_000000014140A850()
+inline IProvider::~IProvider()
 {
     ProtoString_1413B9650* pString = pText;
     if (pString == g_0000000141DEAF58)
@@ -103,7 +103,7 @@ inline Message_000000014140A850::~Message_000000014140A850()
 }
 
 // 0x000000014140A850
-void sub_000000014140A850(Message_000000014140A850* pThis)
+void sub_000000014140A850(IProvider* pThis)
 {
-    pThis->~Message_000000014140A850();
+    pThis->~IProvider();
 }

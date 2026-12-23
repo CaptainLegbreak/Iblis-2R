@@ -1,7 +1,7 @@
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
-struct String_14140DE10
+struct ProtoString_1413B9650
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
@@ -13,17 +13,17 @@ struct String_14140DE10
     }
 };
 
-extern String_14140DE10* g_0000000141DEAF58;   // 0x0000000141DEAF58
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
 struct Writer_14140DE10
 {
     void* pVtbl;                            // 0x00
-    String_14140DE10 text;                  // 0x08
+    ProtoString_1413B9650 text;                  // 0x08
     char unk0x18[0x30 - 0x18];
     unsigned int nFlags;                    // 0x30
     void* pPending;                         // 0x38
     unsigned long long nPending;            // 0x40
-    String_14140DE10* pOutput;              // 0x48
+    ProtoString_1413B9650* pOutput;              // 0x48
 };
 
 // 0x000000014140DE10

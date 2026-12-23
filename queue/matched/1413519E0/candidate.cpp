@@ -16,7 +16,7 @@ template<class T> struct Atomic
         return t;
     }
 };
-extern Atomic<long long> g_0000000141EBD620;   // 0x0000000141EBD620
+extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
 // iblis: differs the same global, seen through the types this unit names
 
 struct IAllocator_415AEB00
@@ -128,7 +128,7 @@ struct Client_1413519E0
 
 inline int Client_1413519E0::GetPort()
 {
-    if (pSettings && pSettings->IsLogging() && g_0000000141EBD620)
+    if (pSettings && pSettings->IsLogging() && (*(Atomic<long long>*)&g_0000000141EBD620))
         GetCurrentThreadId();
     return pSettings->nPort;
 }

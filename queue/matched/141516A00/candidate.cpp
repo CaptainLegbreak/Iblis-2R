@@ -38,7 +38,7 @@ inline InlineString16::InlineString16()
     pData[0] = 0;
 }
 
-extern char g_0000000141820868[];   // 0x0000000141820868
+extern const char g_0000000141820868[];   // 0x0000000141820868
 
 struct sub_00000001415167D0_Msg;
 void sub_00000001415167D0(sub_00000001415167D0_Msg* pObject);   // 0x00000001415167D0
@@ -49,7 +49,7 @@ struct Object_141516A00
     InlineString16 tName;                   // 0x08
     char unk0x30[0xA8 - 0x30];
 
-    Object_141516A00() : pVtbl(g_0000000141820868)
+    Object_141516A00() : pVtbl((char*)g_0000000141820868)
     {
         sub_00000001415167D0((sub_00000001415167D0_Msg*)this);
     }

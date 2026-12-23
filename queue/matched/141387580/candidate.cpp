@@ -1,6 +1,6 @@
 // Sends a named request for an entry: builds the message from the name and the session's own string, and sends it with
 // an empty callback under the entry's text; reports not ready (13) or an unknown entry (7) instead.
-extern const char g_000000014180A0A8[];     // 0x0000000141800ED8
+extern const char g_0000000141800ED8[];     // 0x0000000141800ED8
 
 // A callable slot: 1 alone is empty.
 struct IPayload_14008F8C0 { virtual void Destroy(int nFlags); };
@@ -46,7 +46,7 @@ struct Message_141387580
     __forceinline Message_141387580()
     {
         sub_0000000141426720((D2Message141426720Strc*)this);
-        pVtbl = g_000000014180A0A8;
+        pVtbl = g_0000000141800ED8;
     }
     __forceinline ~Message_141387580() { sub_0000000141426780((Message_141426780*)this); }
 };

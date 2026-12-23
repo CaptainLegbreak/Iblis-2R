@@ -30,7 +30,7 @@ inline void WriteUInt32_14140C090(int nField, unsigned int nValue, void* pOutput
     sub_0000000140A6BA30(pOutput, nValue);
 }
 
-struct Message_14140C090
+struct IProvider
 {
     void* pVtbl;                 // 0x00
     void* pUnknownData;          // 0x08
@@ -50,19 +50,19 @@ struct Message_14140C090
     void SerializeWithCachedSizes(void* pOutput);
 };
 
-extern Message_14140C090* g_0000000141E108A8;   // 0x0000000141E108A8
+extern IProvider* NewInviteRequest_default_instance_;   // 0x0000000141E108A8
 // iblis: differs default instance pointer; field read needs this message type
 
 // Writes field 1 as a 64-bit varint, field 2 as a nested message and field 3 as a 32-bit varint when present, then
 // the unknown fields.
 // 0x000000014140C090
-void Message_14140C090::SerializeWithCachedSizes(void* pOutput)
+void IProvider::SerializeWithCachedSizes(void* pOutput)
 {
     if (HasBit(0))
         WriteUInt64_14140C090(1, nField1, pOutput);
     if (HasBit(1))
     {
-        IMessage_14140C090* pMessage = pSub ? pSub : g_0000000141E108A8->pSub;
+        IMessage_14140C090* pMessage = pSub ? pSub : NewInviteRequest_default_instance_->pSub;
         sub_0000000140A6BA30(pOutput, 0x12);
         sub_0000000140A6BA30(pOutput, pMessage->GetCachedSize());
         pMessage->SerializeWithCachedSizes(pOutput);

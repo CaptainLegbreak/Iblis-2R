@@ -166,7 +166,8 @@ struct Default_141E10670
     char pad[0x38];
     void* f_38;
 };
-extern Default_141E10670* g_0000000141E10670;   // 0x0000000141E10670
+struct IProvider;
+extern IProvider* CookieUpdateRequest_default_instance_;   // 0x0000000141E10670
 // iblis: differs typed view of the global message; the verified declarations use IProvider*
 struct Message_00000001413C6580
 {
@@ -195,7 +196,7 @@ void Message_00000001413CE5C0::MergeFrom(const Message_00000001413CE5C0& from)
         if (from.has_38())
         {
             void* pSub = sub_00000001413C5000(this);
-            void* pArg = from.f_38 ? from.f_38 : g_0000000141E10670->f_38;
+            void* pArg = from.f_38 ? from.f_38 : ((Default_141E10670*)CookieUpdateRequest_default_instance_)->f_38;
             reinterpret_cast<Message_00000001413C6580*>(pSub)->MergeFrom(pArg);
         }
     }

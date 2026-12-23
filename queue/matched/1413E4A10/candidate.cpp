@@ -166,7 +166,8 @@ struct Default_141E10798
     char pad[0x38];
     void* f_38;
 };
-extern Default_141E10798* g_0000000141E10798;   // 0x0000000141E10798
+struct IObject;
+extern IObject* SetLimitedTimeEventStatusRequest_default_instance_;   // 0x0000000141E10798
 // iblis: differs typed view of the global message; the verified declarations use IObject*
 struct SubMerge_14141D0A0
 {
@@ -195,7 +196,7 @@ void Message_00000001413E4A10::MergeFrom(const Message_00000001413E4A10& from)
         if (from.has_38())
         {
             void* pSub = sub_00000001413E3F80(this);
-            void* pArg = from.f_38 ? from.f_38 : g_0000000141E10798->f_38;
+            void* pArg = from.f_38 ? from.f_38 : ((Default_141E10798*)SetLimitedTimeEventStatusRequest_default_instance_)->f_38;
             reinterpret_cast<SubMerge_14141D0A0*>(pSub)->MergeFrom(pArg);
         }
     }

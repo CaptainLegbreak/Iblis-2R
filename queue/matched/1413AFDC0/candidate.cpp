@@ -27,7 +27,7 @@ inline IAllocator* GetAllocator()
 }
 
 extern const char g_0000000141803728[];   // 0x0000000141803728
-extern const char g_000000014171B3F0[];   // 0x000000014171B3F0
+extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 // The linker folded two identical tables onto one address; the code still loads each separately.
 extern const char g_000000014171B3F0_Second[];   // 0x000000014171B3F0
 struct Owner_1413AFDC0

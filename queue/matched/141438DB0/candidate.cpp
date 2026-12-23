@@ -4,12 +4,12 @@ struct List_141438CE0
     List_141438CE0* pChild;     // 0x08
 };
 
-typedef void (*FreeHook_0000000141438DB0)(void* pContext, void* pBlock);
+typedef void (*FreeFn140AF0C60)(void* pContext, void* pBlock);
 
 void sub_0000000141438CE0(List_141438CE0* pList);   // 0x0000000141438CE0
 void sub_000000014157AA04(void* p);   // 0x000000014157AA04
 // iblis: differs the block to free is passed in rcx here; other units call it with no argument
-extern FreeHook_0000000141438DB0 g_0000000141F68458;   // 0x0000000141F68458
+extern FreeFn140AF0C60 g_0000000141F68458;   // 0x0000000141F68458
 extern void* g_0000000141F68450;   // 0x0000000141F68450
 
 // 0x0000000141438DB0

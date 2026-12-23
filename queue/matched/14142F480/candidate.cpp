@@ -33,7 +33,7 @@ struct ProtoString_1413B9650
 
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001418116A8[];   // 0x00000001418116A8
+extern char g_00000001418116A8[];   // 0x00000001418116A8
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // The base message: its destructor leaves the base vtable.

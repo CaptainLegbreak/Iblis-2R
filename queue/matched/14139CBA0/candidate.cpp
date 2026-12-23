@@ -12,10 +12,10 @@ struct _Mbstatet_14139D070
     unsigned short _State;
 };
 
-extern _Mbstatet_14139D070 g_0000000141F71B00;   // 0x0000000141F71B00
+extern unsigned long long g_0000000141F71B00;   // 0x0000000141F71B00
 // iblis: differs it is the filebuf initial state, an _Mbstatet (8 bytes) copied whole into _State
 
-extern const char g_0000000141802B48[];   // 0x0000000141802B48
+extern void* g_0000000141802B48[];   // 0x0000000141802B48
 // iblis: differs this unit declares it on its own view of the same types
 
 struct FileBuf_14139CBA0
@@ -84,7 +84,7 @@ struct FileBuf_14139CBA0
     {
         _Closef = _Which == 1;
         _Wrotesome = false;
-        _BaseInitState(g_0000000141F71B00);
+        _BaseInitState((*(_Mbstatet_14139D070*)&g_0000000141F71B00));
         _Pcvt = nullptr;
     }
     void _Reset_back()
@@ -114,7 +114,7 @@ inline void FileBuf_14139CBA0::close()
 // 0x000000014139CBA0
 void sub_000000014139CBA0(FileBuf_14139CBA0* pThis)
 {
-    pThis->pVtbl = g_0000000141802B48;
+    pThis->pVtbl = (const char*)g_0000000141802B48;
     if (pThis->_Myfile)
         pThis->_Reset_back();
     if (pThis->_Closef)

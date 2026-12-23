@@ -212,7 +212,7 @@ struct SubMessage_1413CDEC0
 struct Message_00000001413CDEC0;
 struct IProvider;
 struct IProvider;
-extern IProvider* default_instance_;   // 0x0000000141E10678
+extern IProvider* SessionUpdateRequest_default_instance_;   // 0x0000000141E10678
 
 struct Message_00000001413CDEC0
 {
@@ -238,7 +238,7 @@ struct Message_00000001413CDEC0
             sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
         }
     }
-    const SubMessage_1413CDEC0& get_40() const { return f_40 != nullptr ? *f_40 : *reinterpret_cast<const Message_00000001413CDEC0*>(default_instance_)->f_40; }
+    const SubMessage_1413CDEC0& get_40() const { return f_40 != nullptr ? *f_40 : *reinterpret_cast<const Message_00000001413CDEC0*>(SessionUpdateRequest_default_instance_)->f_40; }
     SubMessage_1413CDEC0* mutable_40()
     {
         has_bits |= 2u;

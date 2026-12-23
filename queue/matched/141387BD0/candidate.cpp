@@ -126,22 +126,22 @@ __forceinline void Vector_141387BD0::PushBack(const Entry_141387BD0& tValue)
     ++nSize;
 }
 
-struct Pool_141387BD0
+struct IAllocator
 {
     const void* const* pVtbl;               // 0x00
 };
 struct PoolTable_141387BD0
 {
     void* pSlot0;                           // 0x00
-    void* (*pAllocate)(Pool_141387BD0* pThis, unsigned long long nSize, unsigned long long nAlignment);   // 0x08
+    void* (*pAllocate)(IAllocator* pThis, unsigned long long nSize, unsigned long long nAlignment);   // 0x08
 };
-extern Pool_141387BD0* g_pAllocator;   // 0x0000000141F2E780
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 // iblis: differs the same global, seen through the types this unit names
-extern Pool_141387BD0 g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 // iblis: differs the same global, seen through the types this unit names
-extern const void* const g_0000000141788AB8[];   // 0x0000000141788AB8
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 // iblis: differs the same global, seen through the types this unit names
-extern const void* const g_00000001417320F0[];   // 0x00000001417320F0
+extern const char g_00000001417320F0[];   // 0x00000001417320F0
 // iblis: differs the same global, seen through the types this unit names
 extern const void* const g_0000000141800E70[];   // 0x0000000141800E70
 struct String_140CA9E50;
@@ -214,20 +214,20 @@ struct Block_141387BD0 : Counts_141387BD0
 {
     Object_141387BD0 tObject;                       // 0x10
 
-    __forceinline Block_141387BD0() : tObject((pVtbl = g_00000001417320F0, memset(static_cast<void*>(&tObject), 0, sizeof(tObject)), 0)) {}
+    __forceinline Block_141387BD0() : tObject((pVtbl = (const void* const*)g_00000001417320F0, memset(static_cast<void*>(&tObject), 0, sizeof(tObject)), 0)) {}
 };
-static __forceinline Pool_141387BD0* Pool()
+static __forceinline IAllocator* Pool()
 {
     if (!g_pAllocator)
     {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_DefaultAllocator.pVtbl = (const void* const*)g_0000000141788AB8;
         g_pAllocator = &g_DefaultAllocator;
     }
     return g_pAllocator;
 }
-__forceinline void* operator new(size_t nSize, Pool_141387BD0* pPool) noexcept
+__forceinline void* operator new(size_t nSize, IAllocator* pPool) noexcept
 {
-    void* (*const pAllocate)(Pool_141387BD0*, unsigned long long, unsigned long long) = reinterpret_cast<const PoolTable_141387BD0*>(pPool->pVtbl)->pAllocate;
+    void* (*const pAllocate)(IAllocator*, unsigned long long, unsigned long long) = reinterpret_cast<const PoolTable_141387BD0*>(pPool->pVtbl)->pAllocate;
     return pAllocate(pPool, nSize, 16);
 }
 static __forceinline Shared_141387BD0 Make()

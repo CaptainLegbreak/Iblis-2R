@@ -19,7 +19,7 @@ struct IMessage_1413DE820
     virtual int GetCachedSize();
 };
 
-struct Record_1413DE820
+struct IProvider
 {
     char aUnk000[0x8];
     void* pData;          // 0x08
@@ -29,15 +29,15 @@ struct Record_1413DE820
     char aUnk031[0x7];
     IMessage_1413DE820* pChild;  // 0x38
 };
-extern Record_1413DE820* g_0000000141E10708;   // 0x0000000141E10708
+extern IProvider* GameMatchmakeResponse_default_instance_;   // 0x0000000141E10708
 // iblis: differs the default instance of this message, read for its child when the object has none
 
 // 0x00000001413DE820
-void sub_00000001413DE820(Record_1413DE820* pRecord, void* pTarget)
+void sub_00000001413DE820(IProvider* pRecord, void* pTarget)
 {
     if (pRecord->nFlags & 1)
     {
-        IMessage_1413DE820* pChild = pRecord->pChild ? pRecord->pChild : g_0000000141E10708->pChild;
+        IMessage_1413DE820* pChild = pRecord->pChild ? pRecord->pChild : GameMatchmakeResponse_default_instance_->pChild;
         sub_0000000140A6BA30(pTarget, 10);
         sub_0000000140A6BA30(pTarget, pChild->GetCachedSize());
         pChild->Serialize(pTarget);

@@ -36,7 +36,7 @@ struct Owner_000000014131F210;
 void sub_000000014131F210(Owner_000000014131F210* pThis);   // 0x000000014131F210
 extern const char g_0000000141800DC0[];   // 0x0000000141800DC0
 extern const char g_0000000141800DA8[];   // 0x0000000141800DA8
-extern const char g_000000014171B3F0[];   // 0x000000014171B3F0
+extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 
 // The object the tagged slot holds, inline or on the heap; slot 0 is its destructor.
 struct Held_0000000141385AE0

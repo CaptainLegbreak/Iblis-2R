@@ -1,0 +1,72 @@
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+
+// The inlined operator delete: installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+
+extern const char g_00000001418207A8[];   // 0x00000001418207A8
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
+
+struct Buffer_141519D50
+{
+    void* pData;            // 0x00
+    long long nSize;        // 0x08
+    long long nCapacity;    // 0x10, negative: storage not owned
+    ~Buffer_141519D50()
+    {
+        if (nCapacity >= 0)
+        {
+            void* pMemory = pData;
+            sub_0000000140BB4BD0()->Free(pMemory);
+        }
+    }
+};
+
+struct Object_141519D50
+{
+    const void* pVtbl;          // 0x00
+    Buffer_141519D50 tBuffer;   // 0x08
+};
+
+// Scalar deleting destructor: sets its own vtable, frees the owned buffer, restores the base vtable, then frees itself on bit 0.
+// 0x0000000141519D50
+Object_141519D50* sub_0000000141519D50(Object_141519D50* pThis, unsigned int nFlags)
+{
+    pThis->pVtbl = g_00000001418207A8;
+    pThis->tBuffer.~Buffer_141519D50();
+    pThis->pVtbl = g_000000014176C5F0;
+    if (nFlags & 1)
+        GetAllocator()->Free(pThis);
+    return pThis;
+}

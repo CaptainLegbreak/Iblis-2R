@@ -56,7 +56,7 @@ struct Target_141393D10
     virtual void Destroy(bool bFree) = 0;
 };
 
-extern const char g_00000001417193F0[];   // 0x00000001417193F0
+extern void* g_00000001417193F0[];   // 0x00000001417193F0
 
 // A small-buffer callable: word 0 is the vtable of an inline target, or a heap pointer tagged with bit 0.
 struct Function_141393D10
@@ -139,7 +139,7 @@ void Request_141393D10::Clear()
     }
     sub_0000000140095230(&tValues, String_141393D10("game_info", sizeof("game_info") - 1));
     {
-        Function_141393D10 tOnDone(g_00000001417193F0);
+        Function_141393D10 tOnDone((const char*)g_00000001417193F0);
         pService->SetAttributes(pChannel, pOwner, &tAttributes, tOnDone);
     }
 }

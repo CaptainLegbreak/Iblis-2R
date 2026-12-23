@@ -1,5 +1,5 @@
-typedef void (*sub_00000001415428D0Fn)(void* p);
-extern sub_00000001415428D0Fn g_0000000141D653F0;   // 0x0000000141D653F0
+typedef void (*PFNFree_1415409F0)(void* p);
+extern PFNFree_1415409F0 g_0000000141D653F0;   // 0x0000000141D653F0
 void sub_000000014157AA04(void* p);   // 0x000000014157AA04
 // iblis: differs it frees the block passed in rcx (operator delete), which the units declaring it void() leave out
 

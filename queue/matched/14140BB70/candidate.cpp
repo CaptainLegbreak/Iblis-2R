@@ -43,7 +43,7 @@ struct SubMessage_14140BB70
     virtual void* DeletingDestructor(unsigned int nFlags);
 };
 
-struct Message_14140BB70
+struct IProvider
 {
     const void* pVtbl;                      // 0x00
     char* pUnknownData;                     // 0x08 (unknown fields: a string)
@@ -53,16 +53,16 @@ struct Message_14140BB70
     SubMessage_14140BB70* pSub;              // 0x40
 };
 
-extern Message_14140BB70* g_0000000141E108A8;   // 0x0000000141E108A8
+extern IProvider* NewInviteRequest_default_instance_;   // 0x0000000141E108A8
 // iblis: differs default instance pointer; this message's type is needed for the comparison
 
 // Scalar deleting destructor (lite message): deletes the sub-message unless this is the default instance,
 // frees the unknown-field string, falls back to MessageLite's vtable and frees the object when asked.
 // 0x000000014140BB70
-Message_14140BB70* sub_000000014140BB70(Message_14140BB70* pThis, unsigned int nFlags)
+IProvider* sub_000000014140BB70(IProvider* pThis, unsigned int nFlags)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pThis != g_0000000141E108A8)
+    if (pThis != NewInviteRequest_default_instance_)
     {
         pThis->pVtbl = g_000000014180BB18;
         if (pThis->pSub)

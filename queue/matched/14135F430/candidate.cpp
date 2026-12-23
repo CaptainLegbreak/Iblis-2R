@@ -31,7 +31,7 @@ struct Category_14135F430
     char pad10[0x18];
     Sink_14135F430* pSink;                 // 0x28
 };
-extern Category_14135F430* g_0000000141EBD570;   // 0x0000000141EBD570
+extern char g_0000000141EBD570[];   // 0x0000000141EBD570
 // iblis: differs the others only pass its address
 extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
 bool sub_0000000141329AE0();   // 0x0000000141329AE0
@@ -64,7 +64,7 @@ struct LogMessage_14135F430
 };
 inline int MinLevel_14135F430()
 {
-    Category_14135F430* pCategory = g_0000000141EBD570;
+    Category_14135F430* pCategory = (*(Category_14135F430**)g_0000000141EBD570);
     if (pCategory->pSink && pCategory->pSink->IsOverride() && g_0000000141EBD620)
         GetCurrentThreadId();
     return pCategory->pSink->nMinLevel.load();
@@ -79,6 +79,6 @@ inline bool IsLogged_14135F430(int nLevel)
 bool sub_000000014135F430()
 {
     if (IsLogged_14135F430(4))
-        sub_0000000140326C60(LogMessage_14135F430(g_0000000141EBD570, 4, "", 0).Stream(), "OnCertValidationFailed", sizeof("OnCertValidationFailed") - 1);
+        sub_0000000140326C60(LogMessage_14135F430((*(Category_14135F430**)g_0000000141EBD570), 4, "", 0).Stream(), "OnCertValidationFailed", sizeof("OnCertValidationFailed") - 1);
     return false;
 }

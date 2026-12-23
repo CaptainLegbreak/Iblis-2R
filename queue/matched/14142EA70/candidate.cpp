@@ -2,7 +2,7 @@
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
-struct sub_000000014142EA70_String
+struct ProtoString_1413B9650
 {
     char* pData;               // +0x00
     unsigned long long nSize;  // +0x08
@@ -14,12 +14,12 @@ struct sub_000000014142EA70_String
     }
 };
 
-extern sub_000000014142EA70_String* g_0000000141DEAF58;   // 0x0000000141DEAF58
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
 struct sub_000000014142EA70_Message
 {
     void* pVtbl;                                  // +0x00
-    sub_000000014142EA70_String tUnknown;           // +0x08
+    ProtoString_1413B9650 tUnknown;           // +0x08
     char unk0x18[0x18];
     unsigned int aHasBits[1];                      // +0x30
 
@@ -29,7 +29,7 @@ struct sub_000000014142EA70_Message
     }
     char unk0x34[0x04];
     long long nValue;                              // +0x38
-    sub_000000014142EA70_String* pName;             // +0x40
+    ProtoString_1413B9650* pName;             // +0x40
     int nCount;                                    // +0x48
 };
 

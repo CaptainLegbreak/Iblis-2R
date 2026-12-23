@@ -43,7 +43,7 @@ struct SubMessage_1413E4390
     virtual void* DeletingDestructor(unsigned int nFlags);
 };
 
-struct Message_1413E4390
+struct IObject
 {
     const void* pVtbl;                      // 0x00
     char* pUnknownData;                     // 0x08 (unknown fields: a string)
@@ -53,16 +53,16 @@ struct Message_1413E4390
     SubMessage_1413E4390* pSub;              // 0x38
 };
 
-extern Message_1413E4390* g_0000000141E10798;   // 0x0000000141E10798
+extern IObject* SetLimitedTimeEventStatusRequest_default_instance_;   // 0x0000000141E10798
 // iblis: differs default instance pointer; this message's type is needed for the comparison
 
 // Scalar deleting destructor (lite message): deletes the sub-message unless this is the default instance,
 // frees the unknown-field string, falls back to MessageLite's vtable and frees the object when asked.
 // 0x00000001413E4390
-Message_1413E4390* sub_00000001413E4390(Message_1413E4390* pThis, unsigned int nFlags)
+IObject* sub_00000001413E4390(IObject* pThis, unsigned int nFlags)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pThis != g_0000000141E10798)
+    if (pThis != SetLimitedTimeEventStatusRequest_default_instance_)
     {
         pThis->pVtbl = g_0000000141807E30;
         if (pThis->pSub)

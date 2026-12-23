@@ -2,7 +2,7 @@ extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-extern long long g_0000000141EBD620;   // 0x0000000141EBD620
+extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
 
 struct Node_14133E890
 {
@@ -18,7 +18,7 @@ struct Node_14133E890
     {
         if (HasFlag(4))
         {
-            long long nChecker = *static_cast<volatile long long*>(&g_0000000141EBD620);   // non-original: volatile keeps the load into a register
+            long long nChecker = *static_cast<volatile long long*>((long long*)&g_0000000141EBD620);   // non-original: volatile keeps the load into a register
             if (nChecker)
                 GetCurrentThreadId();
         }

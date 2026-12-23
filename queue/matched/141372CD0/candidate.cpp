@@ -235,8 +235,8 @@ struct StringPiece
     StringPiece(const String& tText) : pText(tText.pData), nLength((int)tText.nSize) {}
 };
 extern char g_00000001416EC0E8[];   // 0x00000001416EC0E8
-typedef void (*FreeFunction)(void* pContext, void* pMemory);
-extern FreeFunction g_0000000141F68458;   // 0x0000000141F68458
+typedef void (*FreeFn140AF0C60)(void* pContext, void* pMemory);
+extern FreeFn140AF0C60 g_0000000141F68458;   // 0x0000000141F68458
 extern void* g_0000000141F68450;   // 0x0000000141F68450
 extern "C" void __cdecl free(void* pMemory);   // 0x000000014157AA04
 // iblis: differs a few files declare it without its argument

@@ -37,11 +37,11 @@ struct Category_1413ABC80
     char pad10[0x18];
     Sink_1413ABC80* pSink;                 // 0x28
 };
-extern Category_1413ABC80* g_0000000141EBD570;   // 0x0000000141EBD570
+extern char g_0000000141EBD570[];   // 0x0000000141EBD570
 // iblis: differs the others only pass its address
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
-extern long long g_0000000141EBD620;   // 0x0000000141EBD620
+extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
 // The original's atomic read: a plain one between two barriers.
 template <class T> __forceinline T LoadAtomic(const T& tValue)
 {
@@ -80,8 +80,8 @@ struct LogMessage_1413ABC80
 };
 inline int MinLevel_1413ABC80()
 {
-    Category_1413ABC80* pCategory = g_0000000141EBD570;
-    if (pCategory->pSink && pCategory->pSink->IsOverride() && LoadAtomic(g_0000000141EBD620))
+    Category_1413ABC80* pCategory = (*(Category_1413ABC80**)g_0000000141EBD570);
+    if (pCategory->pSink && pCategory->pSink->IsOverride() && LoadAtomic((*(long long*)&g_0000000141EBD620)))
         GetCurrentThreadId();
     return LoadAtomic(pCategory->pSink->nMinLevel);
 }
@@ -98,7 +98,7 @@ template <int N> inline sub_0000000140326C60_Stream& operator<<(sub_000000014032
 {
     return *sub_0000000140326C60(&tStream, szText, N - 1);
 }
-#define LOG_ERROR_1413ABC80 if (IsLogged_1413ABC80(4)) *LogMessage_1413ABC80(g_0000000141EBD570, 4, "", 0).Stream()
+#define LOG_ERROR_1413ABC80 if (IsLogged_1413ABC80(4)) *LogMessage_1413ABC80((*(Category_1413ABC80**)g_0000000141EBD570), 4, "", 0).Stream()
 
 
 struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* pMemory); };
@@ -181,7 +181,7 @@ struct Variable_1413ABC80
 
     __forceinline void Check() const
     {
-        if (pLimit && pLimit->IsOverride() && LoadAtomic(g_0000000141EBD620))
+        if (pLimit && pLimit->IsOverride() && LoadAtomic((*(long long*)&g_0000000141EBD620)))
             GetCurrentThreadId();
     }
     __forceinline unsigned long long Get() const { Check(); return pLimit->nValue; }

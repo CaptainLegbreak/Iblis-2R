@@ -43,7 +43,7 @@ struct SubMessage_1413CE150
     virtual void* DeletingDestructor(unsigned int nFlags);
 };
 
-struct Message_1413CE150
+struct IProvider
 {
     const void* pVtbl;                      // 0x00
     char* pUnknownData;                     // 0x08 (unknown fields: a string)
@@ -53,16 +53,16 @@ struct Message_1413CE150
     SubMessage_1413CE150* pSub;              // 0x38
 };
 
-extern Message_1413CE150* g_0000000141E10670;   // 0x0000000141E10670
+extern IProvider* CookieUpdateRequest_default_instance_;   // 0x0000000141E10670
 // iblis: differs default instance pointer; this message's type is needed for the comparison
 
 // Scalar deleting destructor (lite message): deletes the sub-message unless this is the default instance,
 // frees the unknown-field string, falls back to MessageLite's vtable and frees the object when asked.
 // 0x00000001413CE150
-Message_1413CE150* sub_00000001413CE150(Message_1413CE150* pThis, unsigned int nFlags)
+IProvider* sub_00000001413CE150(IProvider* pThis, unsigned int nFlags)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pThis != g_0000000141E10670)
+    if (pThis != CookieUpdateRequest_default_instance_)
     {
         pThis->pVtbl = g_00000001418063E0;
         if (pThis->pSub)

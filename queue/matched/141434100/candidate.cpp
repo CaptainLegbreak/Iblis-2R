@@ -1,12 +1,12 @@
-typedef void* (*Fn_141434100_Alloc)(void* pContext, unsigned long long nSize);
+typedef void* (*sub_0000000140AEDEC0_AllocFn)(void* pContext, unsigned long long nSize);
 typedef void* (*Fn_141434100_Realloc)(void* pContext, void* pBlock, unsigned long long nSize);
-typedef void (*Fn_141434100_Free)(void* pContext, void* pBlock);
+typedef void (*FreeFn140AF0C60)(void* pContext, void* pBlock);
 
 extern char g_00000001416EC0E8[];   // 0x00000001416EC0E8
 extern void* g_0000000141F68450;   // 0x0000000141F68450
-extern Fn_141434100_Alloc g_0000000141F68440;   // 0x0000000141F68440
+extern sub_0000000140AEDEC0_AllocFn g_0000000141F68440;   // 0x0000000141F68440
 extern Fn_141434100_Realloc g_0000000141F68448;   // 0x0000000141F68448
-extern Fn_141434100_Free g_0000000141F68458;   // 0x0000000141F68458
+extern FreeFn140AF0C60 g_0000000141F68458;   // 0x0000000141F68458
 
 void sub_0000000141585E48();   // 0x0000000141585E48
 // iblis: differs returns the allocated block in rax; the verified tree has a void wrapper

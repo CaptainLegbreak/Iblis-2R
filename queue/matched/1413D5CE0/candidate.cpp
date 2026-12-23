@@ -2,7 +2,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
 
 // A string held by pointer: text buffer and length.
-struct String_1413D5CE0
+struct ProtoString_1413B9650
 {
     char* pData;                        // 0x00
     unsigned long long nSize;           // 0x08
@@ -14,11 +14,11 @@ struct String_1413D5CE0
     }
 };
 
-extern String_1413D5CE0* g_0000000141DEAF58;   // 0x0000000141DEAF58
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 // iblis: differs the shared empty string is read here through this unit's own string view
 
 // Clears a string field unless it still points at the shared empty default.
-inline void ClearField_1413D5CE0(String_1413D5CE0* pField, const String_1413D5CE0* pDefault)
+inline void ClearField_1413D5CE0(ProtoString_1413B9650* pField, const ProtoString_1413B9650* pDefault)
 {
     if (pField != pDefault)
         pField->Clear();
@@ -28,14 +28,14 @@ inline void ClearField_1413D5CE0(String_1413D5CE0* pField, const String_1413D5CE
 struct Msg_1413D5CE0
 {
     const void* pVtbl;                  // 0x00
-    String_1413D5CE0 tUnknownFields;    // 0x08
+    ProtoString_1413B9650 tUnknownFields;    // 0x08
     char aUnknown18[0x18];
     unsigned nHasBits;                  // 0x30
     int nCachedSize;                    // 0x34
     long long nFirst;                   // 0x38
-    String_1413D5CE0* pSecond;          // 0x40
-    String_1413D5CE0* pThird;           // 0x48
-    String_1413D5CE0* pFourth;          // 0x50
+    ProtoString_1413B9650* pSecond;          // 0x40
+    ProtoString_1413B9650* pThird;           // 0x48
+    ProtoString_1413B9650* pFourth;          // 0x50
     long long nFifth;                   // 0x58
     int nSixth;                         // 0x60
     int nSeventh;                       // 0x64
@@ -47,7 +47,7 @@ void sub_00000001413D5CE0(Msg_1413D5CE0* pThis)
 {
     if ((unsigned char)pThis->nHasBits)
     {
-        const String_1413D5CE0* pDefault = g_0000000141DEAF58;
+        const ProtoString_1413B9650* pDefault = g_0000000141DEAF58;
         memset(&pThis->nFifth, 0, sizeof(pThis->nFifth) + sizeof(pThis->nSixth));
         pThis->nFirst = 0;
         if ((unsigned char)(pThis->nHasBits >> 1) & 1)

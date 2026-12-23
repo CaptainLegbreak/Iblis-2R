@@ -212,7 +212,7 @@ struct SubMessage_1413DE960
 struct Message_00000001413DE960;
 struct IProvider;
 struct IProvider;
-extern IProvider* default_instance_;   // 0x0000000141E10708
+extern IProvider* GameMatchmakeResponse_default_instance_;   // 0x0000000141E10708
 
 struct Message_00000001413DE960
 {
@@ -223,7 +223,7 @@ struct Message_00000001413DE960
     SubMessage_1413DE960* f_38;                  // 0x38
 
     bool has_38() const { return (has_bits & 1u) != 0; }
-    const SubMessage_1413DE960& get_38() const { return f_38 != nullptr ? *f_38 : *reinterpret_cast<const Message_00000001413DE960*>(default_instance_)->f_38; }
+    const SubMessage_1413DE960& get_38() const { return f_38 != nullptr ? *f_38 : *reinterpret_cast<const Message_00000001413DE960*>(GameMatchmakeResponse_default_instance_)->f_38; }
     SubMessage_1413DE960* mutable_38()
     {
         has_bits |= 1u;

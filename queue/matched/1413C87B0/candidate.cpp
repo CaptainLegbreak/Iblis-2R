@@ -1,4 +1,5 @@
-extern void* g_0000000141DEAF58;   // 0x0000000141DEAF58
+struct ProtoString_1413B9650;
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 // iblis: differs legacy source spelling; ABI-identical to the verified type
 void sub_0000000140713320();   // 0x0000000140713320
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
@@ -27,7 +28,7 @@ struct Message_1413C87B0
 void Message_1413C87B0::SharedCtor()
 {
     sub_0000000140713320();
-    void* pEmpty = g_0000000141DEAF58;
+    void* pEmpty = (void*)g_0000000141DEAF58;
     pValue30 = nullptr;
     pText38 = pEmpty;
     pValue40 = nullptr;

@@ -1,6 +1,6 @@
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
-extern const char g_000000014180C370[];   // 0x000000014180C370
+extern void* g_000000014180C370[];   // 0x000000014180C370
 
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
@@ -27,7 +27,7 @@ struct Base_141411B60
 {
     const void* pVtbl;
 
-    Base_141411B60() { pVtbl = g_000000014180C370; }
+    Base_141411B60() { pVtbl = (const char*)g_000000014180C370; }
 };
 
 struct Object_141411B60 : Base_141411B60

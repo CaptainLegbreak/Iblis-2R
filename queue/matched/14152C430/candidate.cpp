@@ -13,7 +13,7 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 extern void* g_0000000141821B10[];   // 0x0000000141821B10
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 struct D2Object14152C430Strc
 {
@@ -36,5 +36,5 @@ void sub_000000014152C430(D2Object14152C430Strc* pObject)
         void* pData = pObject->pData;
         sub_0000000140BB4BD0()->Free(pData);
     }
-    *(const void* volatile*)&pObject->pVTable = (const void*)g_000000014176C5F0;
+    *(const void* volatile*)&pObject->pVTable = (const void*)((char*)g_000000014176C5F0);
 }

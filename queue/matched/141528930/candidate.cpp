@@ -37,8 +37,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-extern char g_0000000141821848[];   // 0x0000000141821848
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_0000000141821848[];   // 0x0000000141821848
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 struct Buffer_141528930
 {
@@ -68,9 +68,9 @@ struct Object_141528930
 // 0x0000000141528930
 Object_141528930* sub_0000000141528930(Object_141528930* pThis, unsigned nFlags)
 {
-    pThis->pVtbl = g_0000000141821848;
+    pThis->pVtbl = (char*)g_0000000141821848;
     pThis->tBuffer.~Buffer_141528930();
-    pThis->pVtbl = g_000000014176C5F0;
+    pThis->pVtbl = (char*)g_000000014176C5F0;
     if (nFlags & 1)
         GetAllocator()->Free(pThis);
     return pThis;

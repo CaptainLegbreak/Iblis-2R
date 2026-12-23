@@ -109,7 +109,7 @@ void sub_00000001413FCC00(Owner_1413B3150* pMessage, ITransport_1413B3EE0* pTran
 void sub_00000001413FCF00(Object_1413B4DE0* pMessage);   // 0x00000001413FCF00
 void sub_00000001413FD0A0(Owner_1413B3150* pMessage, ITransport_1413B3EE0* pTransport, Callback_1413FBC70* pCallback);   // 0x00000001413FD0A0
 void sub_00000001413FD3A0(Object_1413B4DE0* pMessage);   // 0x00000001413FD3A0
-extern char g_000000014180A990[];   // 0x000000014180A990
+extern const char g_000000014180A990[];   // 0x000000014180A990
 
 // What every service has: its id and transport, and the call that announces its names.
 struct ServiceBase_1413FBC70
@@ -125,7 +125,7 @@ struct ServiceBase_1413FBC70
             pTransport = p;
         else
             pTransport = nullptr;
-        pVtbl = (void**)g_000000014180A990;
+        pVtbl = (void**)((char*)g_000000014180A990);
         pTransport->AddService(ServiceInfo_1413FBC70{ n, String_140035890("d2rservicesconnection", 21), String_140035890("classic.protocol.v1.d2r_connection.D2rServicesConnection", 56), String_140035890("", 0), false });
     }
 };

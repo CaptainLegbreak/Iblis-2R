@@ -9,7 +9,7 @@ long sub_000000014153EDF0(int nId);   // 0x000000014153EDF0
 struct Slot_14153F350;
 int sub_000000014153F350(int nId, Slot_14153F350** ppSlot, bool bUsedOnly);   // 0x000000014153F350
 
-extern char g_0000000141D4ADF2;   // 0x0000000141D4ADF2
+extern bool g_0000000141D4ADF2;   // 0x0000000141D4ADF2
 
 struct DeviceSlot_14153DAD0
 {
@@ -41,7 +41,7 @@ struct DeviceInfo_14153DAD0
 // 0x000000014153DAD0
 int sub_000000014153DAD0(int nId, DeviceInfo_14153DAD0* pInfo)
 {
-    if (!g_0000000141D4ADF2)
+    if (!(*(char*)&g_0000000141D4ADF2))
         return 0x80920005;
     if (!pInfo)
         return 0x80920001;

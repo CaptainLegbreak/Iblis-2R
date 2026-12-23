@@ -37,7 +37,7 @@ struct Category_14138DD20
     char pad10[0x18];
     Sink_14138DD20* pSink;                 // 0x28
 };
-extern Category_14138DD20* g_0000000141EBD570;   // 0x0000000141EBD570
+extern char g_0000000141EBD570[];   // 0x0000000141EBD570
 // iblis: differs the others only pass its address
 extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
 bool sub_0000000141329AE0();   // 0x0000000141329AE0
@@ -70,7 +70,7 @@ struct LogMessage_14138DD20
 };
 inline int MinLevel_14138DD20()
 {
-    Category_14138DD20* pCategory = g_0000000141EBD570;
+    Category_14138DD20* pCategory = (*(Category_14138DD20**)g_0000000141EBD570);
     if (pCategory->pSink && pCategory->pSink->IsOverride() && g_0000000141EBD620)
         GetCurrentThreadId();
     return pCategory->pSink->nMinLevel.load();
@@ -88,7 +88,7 @@ template <int N> inline sub_0000000140326C60_Stream& operator<<(sub_000000014032
 {
     return *sub_0000000140326C60(&tStream, szText, N - 1);
 }
-#define LOG_ERROR_14138DD20 if (IsLogged_14138DD20(4)) *LogMessage_14138DD20(g_0000000141EBD570, 4, "", 0).Stream()
+#define LOG_ERROR_14138DD20 if (IsLogged_14138DD20(4)) *LogMessage_14138DD20((*(Category_14138DD20**)g_0000000141EBD570), 4, "", 0).Stream()
 
 struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* pMemory); };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0

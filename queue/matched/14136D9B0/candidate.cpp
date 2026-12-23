@@ -3,7 +3,7 @@
 void String_000000014005D060(void* pTo, void* pFrom);   // 0x000000014005D060
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern char g_0000000141761718[];   // 0x00000001417FF030
+extern void* g_00000001417FF030[];   // 0x00000001417FF030
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 // 0x000000014136D9B0
@@ -11,6 +11,6 @@ void** sub_000000014136D9B0(void** pThis, void** pWhere)
 {
     pWhere[0] = g_0000000141717548;
     String_000000014005D060(&pWhere[1], &pThis[1]);
-    pWhere[0] = g_0000000141761718;
+    pWhere[0] = (char*)g_00000001417FF030;
     return pWhere;
 }

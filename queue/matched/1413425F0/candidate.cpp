@@ -115,7 +115,7 @@ struct LocalStream
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
-extern long long g_0000000141EBD620;   // 0x0000000141EBD620
+extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
 // The original's atomic read: a plain one between two barriers.
 __forceinline long long LoadAtomic(const long long* pValue)
 {
@@ -158,7 +158,7 @@ struct Registries_1413425F0
 
     __forceinline ISource_1413425F0* Current()
     {
-        if (LoadAtomic(&g_0000000141EBD620))
+        if (LoadAtomic((long long*)&g_0000000141EBD620))
             GetCurrentThreadId();
         return tSources.Last();
     }

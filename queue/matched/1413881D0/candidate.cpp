@@ -13,7 +13,7 @@ union Tagged14005F1C0
 };
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 
-extern const char g_0000000141800E00[];   // 0x0000000141800E00
+extern void* g_0000000141800E00[];   // 0x0000000141800E00
 // iblis: differs this unit declares it on its own view of the same types
 
 struct Session_141386F30;
@@ -97,7 +97,7 @@ void Handler_1413881D0::sub_00000001413881D0(void* pSender, const bool* pbValue)
         // non-original: __restrict, gives the original's order of loads and stores
         Owner_1413881D0* __restrict pTarget = pOwner;
         Function_1413881D0* pCallback = (Function_1413881D0*)tStorage.abStorage;
-        pTarget->pService->Request(pTarget->pKey, pTarget->pArg, static_cast<Function_1413881D0&&>(*new (pCallback) Function_1413881D0(g_0000000141800E00, pTarget)));
+        pTarget->pService->Request(pTarget->pKey, pTarget->pArg, static_cast<Function_1413881D0&&>(*new (pCallback) Function_1413881D0((const char*)g_0000000141800E00, pTarget)));
         pCallback->Destroy();
     }
     else if (pOwner->bActive)

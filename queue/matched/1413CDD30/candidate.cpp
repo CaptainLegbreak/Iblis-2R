@@ -18,7 +18,7 @@ void sub_0000000140A7CA10(int nField, const void* pValue, void* pOutput);   // 0
 void sub_0000000140A6BA30(void* pOutput, int nValue);   // 0x0000000140A6BA30
 void sub_0000000140A6B840(void* pOutput, void* pData, int nSize);   // 0x0000000140A6B840
 
-struct Message_1413CDD30
+struct IProvider
 {
     void* pVtbl;                 // 0x00
     void* pUnknownData;          // 0x08
@@ -37,17 +37,17 @@ struct Message_1413CDD30
     void SerializeWithCachedSizes(void* pOutput);
 };
 
-extern Message_1413CDD30* g_0000000141E10678;   // 0x0000000141E10678
+extern IProvider* SessionUpdateRequest_default_instance_;   // 0x0000000141E10678
 // iblis: differs default instance pointer; field read needs this message type
 
 // 0x00000001413CDD30
-void Message_1413CDD30::SerializeWithCachedSizes(void* pOutput)
+void IProvider::SerializeWithCachedSizes(void* pOutput)
 {
     if (HasBit(0))
         sub_0000000140A7CA10(1, pField1, pOutput);
     if (HasBit(1))
     {
-        IMessage_1413CDD30* pMessage = pSub ? pSub : g_0000000141E10678->pSub;
+        IMessage_1413CDD30* pMessage = pSub ? pSub : SessionUpdateRequest_default_instance_->pSub;
         sub_0000000140A6BA30(pOutput, 0x12);
         sub_0000000140A6BA30(pOutput, pMessage->GetCachedSize());
         pMessage->SerializeWithCachedSizes(pOutput);

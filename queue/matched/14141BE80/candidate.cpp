@@ -43,7 +43,7 @@ struct LiteString_14141BE80
     }
 };
 
-extern const char g_000000014180D168[];   // 0x000000014180D168
+extern void* g_000000014180D168[];   // 0x000000014180D168
 
 // A generated protobuf (2.x) message, 0x40 bytes.
 struct Message_14141BE80
@@ -56,7 +56,7 @@ struct Message_14141BE80
     int n3C;                                   // 0x3C
 
     Message_14141BE80()
-        : pVtbl(g_000000014180D168)
+        : pVtbl((const char*)g_000000014180D168)
     {
         SharedCtor();
     }

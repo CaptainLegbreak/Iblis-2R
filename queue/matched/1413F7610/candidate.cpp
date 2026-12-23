@@ -1,10 +1,10 @@
-struct IProvider
+struct Deletable_00000001413F4F50
 {
     virtual void Slot0();
     virtual void Get(void* pOut);
 };
 void protobuf_AddDesc_rpc_external_2fv1_2fhttp_proxy_2eproto();   // 0x00000001413F4FA0
-extern IProvider* g_0000000141E10868;   // 0x0000000141E10868
+extern Deletable_00000001413F4F50* g_0000000141E10868;   // 0x0000000141E10868
 
 // 0x00000001413F7610
 void* sub_00000001413F7610(void* pThis, void* pOut)

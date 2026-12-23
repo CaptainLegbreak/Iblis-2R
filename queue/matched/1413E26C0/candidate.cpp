@@ -70,24 +70,24 @@ struct SubMessage_1413E26C0
 {
     virtual ~SubMessage_1413E26C0();
 };
-class Message_1413E26C0;
-extern Message_1413E26C0* g_0000000141E10708;   // 0x0000000141E10708
+class IProvider;
+extern IProvider* GameMatchmakeResponse_default_instance_;   // 0x0000000141E10708
 // iblis: differs it is the message's default instance
 
 // The generated response message.
-class Message_1413E26C0 : public MessageLite_1413E26C0   // vtable 0x0000000141807290
+class IProvider : public MessageLite_1413E26C0   // vtable 0x0000000141807290
 {
 public:
-    Message_1413E26C0() { SharedCtor(); }
+    IProvider() { SharedCtor(); }
     void SharedCtor()
     {
         nCachedSize = 0;
         pField38 = nullptr;
         memset(aHasBits, 0, sizeof(aHasBits));
     }
-    ~Message_1413E26C0()
+    ~IProvider()
     {
-        if (this != g_0000000141E10708)
+        if (this != GameMatchmakeResponse_default_instance_)
             delete pField38;
     }
     void* Destroy(unsigned int nFlags) override;   // 0x00000001413DE420
@@ -153,11 +153,11 @@ void sub_00000001413E26C0(Callback_1413E26C0* pCallback, Status_1413E26C0 tStatu
 {
     if (pCallback->IsEmpty())
         sub_00000001413995E0("ASSERT(callback)", "D:\\jenkins\\workspace\\diablo2_pipeline\\src\\lib\\Rpc\\include\\Rpc\\Transport.h", 0x114);
-    if (IsSameType_1413E26C0(*pResponse, Message_1413E26C0()))
+    if (IsSameType_1413E26C0(*pResponse, IProvider()))
         (*pCallback)(tStatus, *pResponse);
     else
     {
         _ReadWriteBarrier();   // keeps the heap-bit test in this branch, where the original has it
-        (*pCallback)(Status_1413E26C0(0, 2), Message_1413E26C0());
+        (*pCallback)(Status_1413E26C0(0, 2), IProvider());
     }
 }

@@ -156,7 +156,7 @@ struct Deletable_000000014141ADF0;
 struct IProvider;
 
 void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
-extern const char g_000000014180D168[];   // 0x000000014180D168
+extern void* g_000000014180D168[];   // 0x000000014180D168
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static Deletable_000000014141ADF0* g_0000000141E109D8;   // 0x0000000141E109D8
 extern const char g_000000014180D1C8[];   // 0x000000014180D1C8
@@ -188,7 +188,7 @@ struct Object1_14141AE30
     int n38;
     int n3C;
     Object1_14141AE30()
-        : pVtbl(g_000000014180D168)
+        : pVtbl((const char*)g_000000014180D168)
     {
         
         n34 = 0;

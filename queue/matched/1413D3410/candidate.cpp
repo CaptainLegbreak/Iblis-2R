@@ -1,16 +1,16 @@
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 
-struct String_00000001413D3410 { char* pData; unsigned long long nSize; };
-extern String_00000001413D3410* g_0000000141DEAF58;   // 0x0000000141DEAF58
+struct ProtoString_1413B9650 { char* pData; unsigned long long nSize; };
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
 struct Message_00000001413D3410
 {
     void* pVtable;
-    String_00000001413D3410 tUnknownFields;
+    ProtoString_1413B9650 tUnknownFields;
     char pad18[0x30 - 0x18];
     unsigned int aHasBits[1];
     char pad34[4];
-    String_00000001413D3410* pName;
+    ProtoString_1413B9650* pName;
     int nValue;
 };
 
@@ -22,7 +22,7 @@ void sub_00000001413D3410(Message_00000001413D3410* pMessage)
     {
         if (nHasBits & 1)
         {
-            String_00000001413D3410* pName = pMessage->pName;
+            ProtoString_1413B9650* pName = pMessage->pName;
             if (pName != g_0000000141DEAF58)
             {
                 pName->pData[0] = 0;
