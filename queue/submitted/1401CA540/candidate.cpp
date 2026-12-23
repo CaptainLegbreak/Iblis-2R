@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // 0x00000001401CA540  apply a position to the object, re-apply its saved one when it is the player's current slot
 // (or when forced), and refresh its target's "matches the setting" flag
 struct OptionalInt_140CD1830
@@ -13,11 +14,13 @@ struct Target_1401CA540
     int bMatches;                       // 0x90
 };
 
+inline int Wrap(int n) { return n < 6 ? n : n - 6; }
+
 struct Object
 {
     char pad000[0x6E8];
-    int nSavedSecond;                   // 0x6E8
-    int nSavedFirst;                    // 0x6EC
+    int n6E8;                   // 0x6E8
+    int n6EC;                    // 0x6EC
     char pad6F0[0xA88 - 0x6F0];
     int nSetting;                       // 0xA88
     char padA8C[0xB00 - 0xA8C];
@@ -26,6 +29,8 @@ struct Object
     int nSlot;                          // 0xB18
     char padB1C[0xC98 - 0xB1C];
     bool bForce;                        // 0xC98
+
+    bool IsSlot(int n) const { return nSlot != -1 && Wrap(n) == nSlot; }
 };
 
 void sub_000000014066DD50(Object* pObject, int nFirst, int nSecond, const OptionalInt_140CD1830& tThird, const OptionalInt_140CD1830& tFourth);   // 0x000000014066DD50
@@ -36,13 +41,18 @@ struct PlayerSlot_1401CA540
     int nIndex;                         // 0x1C
     char pad20[0xB8 - 0x20];
 };
+struct Slots_1401CA540
+{
+    PlayerSlot_1401CA540 aSlots[8];     // 0x00
+    PlayerSlot_1401CA540& operator[](unsigned int i) { return aSlots[i]; }
+};
 struct Registry_1400D4F90
 {
     char pad000[0xD28];
-    PlayerSlot_1401CA540 aSlots[8];     // 0xD28
+    Slots_1401CA540 tSlots;     // 0xD28
 };
 Registry_1400D4F90* sub_00000001400D4F90();   // 0x00000001400D4F90
-extern int g_0000000141EBE5EC;   // 0x0000000141EBE5EC
+extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 
 struct Value_1401CA540
 {
@@ -96,10 +106,10 @@ extern void* g_0000000141EF6918;   // 0x0000000141EF6918
 void sub_00000001401CA540(Object* pObject, int nFirst, int nSecond)
 {
     sub_000000014066DD50(pObject, nFirst, nSecond, OptionalInt_140CD1830(), OptionalInt_140CD1830());
-    int nIndex = sub_00000001400D4F90()->aSlots[g_0000000141EBE5EC].nIndex;
+    const int nIndex = sub_00000001400D4F90()->tSlots[(unsigned int)g_PlayerIndex].nIndex;
     int nSlot = pObject->nSlot;
-    if ((nSlot != -1 && (nIndex < 6 ? nIndex : nIndex - 6) == nSlot) || pObject->bForce)
-        sub_000000014066DD50(pObject, pObject->nSavedFirst, pObject->nSavedSecond, OptionalInt_140CD1830(), OptionalInt_140CD1830());
+    if ((nSlot != -1 && (nIndex >= 6 ? nIndex - 6 : nIndex) == nSlot) || pObject->bForce)
+        sub_000000014066DD50(pObject, pObject->n6EC, pObject->n6E8, OptionalInt_140CD1830(), OptionalInt_140CD1830());
     if (Target_1401CA540* pTarget = pObject->pTarget)
         pTarget->bMatches = static_cast<const Map_1401CA540*>(g_0000000141EF6918)->GetInt(0x7D8F57E3857C067Dull) == pObject->nSetting;
 }
