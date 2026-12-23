@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:36:01Z",
+  "released": "2026-12-23 21:56:54Z",
+  "reason": "two LogMessage objects share one stack slot in the original (frame 0x178) and have one each in ours (0x278); they share it in ours only when the local LogSource's destructor has no branch. Everything else is in place",
+  "compiles": 9,
+  "distance": 1032,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x84; padded the loop heads again for their new place): SdkLogger::Write: ours is 1012 bytes, the original is 957",
+  "best": true
+ }
+]
