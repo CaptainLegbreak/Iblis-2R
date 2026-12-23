@@ -400,6 +400,18 @@ def _pad_bytes(at, align, lead):
     return 0 if lead and n >= max(8, lead) else n
 
 
+def _bare_pad(at, image):
+    """The padding before a loop head at offset `at` that has none in our object: what aligns it to 16 bytes, and only
+    where `image`, the original's bytes from `at` on, has exactly that padding there."""
+    n = -at % 16
+    return n if n and image[:n] == NOPS_FOR(n) else 0
+
+
+def _reaches(distance):
+    """Whether a branch reaches that far in its short form."""
+    return -0x80 <= distance <= 0x7F
+
+
 # the multi-byte nops MSVC pads with, by length
 _NOPS = {1: '90', 2: '6690', 3: '0f1f00', 4: '0f1f4000', 5: '0f1f440000', 6: '660f1f440000', 7: '0f1f8000000000',
          8: '0f1f840000000000', 9: '660f1f840000000000', 10: '66660f1f840000000000', 11: '6666660f1f840000000000'}
@@ -630,14 +642,10 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
                 old_slot[a] = len(layout) - 1
             continue
         if ins.address in bare and want is not None:
-            n = -at % 16
-            o = at - fsym['value']
-            if n and want[o:o + n] == NOPS_FOR(n):
-                if os.environ.get('LTCG_DEBUG'):
-                    print('ltcg: padded loop head %#x with %d' % (ins.address, n), file=sys.stderr)
-                layout.append((None, None, NOPS_FOR(n)))
-                at += n
-                old_slot[ins.address] = len(layout)
+            # whether it is padded is decided in the layout below, once the branches before it have their final length
+            at += _bare_pad(at, want[at - fsym['value']:])
+            layout.append((None, None, ('bare',)))
+            old_slot[ins.address] = len(layout)
         if ins.address in padded:
             continue
         if ins.address in repl:
@@ -648,17 +656,35 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
         at += ins.size
 
     # removing dropped-argument bytes can bring a rel32 branch inside the rel8 range; like LTCG, re-layout and
-    # shorten such branches to their shortest form before comparing
+    # shorten such branches to their shortest form before comparing. The padding before a loop can also push the target
+    # of a short branch out of reach: that branch then has no other form than the long one
     slot_at = []
-    for _ in range(len(insns) + 2):
+    long = set()        # short branches whose target is now out of their reach: written in the 6 (or 5) byte form
+
+    def pad_size(at, payload):
+        return _bare_pad(at, want[at - fsym['value']:]) if payload[0] == 'bare' else _pad_bytes(at, *payload[1:])
+
+    def branch_size(old, ins):
+        if old in short:
+            return 2
+        if old in long:
+            return 5 if ins.bytes[0] == 0xEB else 6
+        return ins.size
+
+    def is_short(ins):
+        b0 = ins.bytes
+        return ins.size == 2 and (b0[0] == 0xEB or 0x70 <= b0[0] <= 0x7F)
+
+    settled = False
+    for _ in range(2 * len(insns) + 4):
         slot_at = [fsym['value']] * (len(layout) + 1)
         at = fsym['value']
         for i, (old, ins, payload) in enumerate(layout):
             slot_at[i] = at
             if ins is not None:
-                at += 2 if old in short else ins.size
+                at += branch_size(old, ins)
             elif isinstance(payload, tuple):
-                at += _pad_bytes(at, *payload[1:])
+                at += pad_size(at, payload)
             else:
                 at += len(payload)
         slot_at[len(layout)] = at
@@ -692,11 +718,28 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
             o = slot_at[old_slot[old]] - fsym['value']
             if want is not None and want[o:o + len(b0) - 4] == b0[:-4]:
                 continue        # the image kept this one long (0x140254C70), as the compiler does near the limit
-            if -128 <= nd < 128:
+            if _reaches(nd):
                 short.add(old)
                 changed = True
+        if changed:
+            continue
+        # a short branch that no longer reaches its target gets its long form, one at a time from the top
+        for old, ins, payload in layout:
+            if ins is None or old is None or old in long or not (old in short or is_short(ins)) or not ins.operands \
+                    or ins.operands[0].type != x86.X86_OP_IMM:
+                continue
+            nd = map_new(ins.operands[0].imm) - (slot_at[old_slot[old]] + 2)
+            if not _reaches(nd):
+                if old in short:
+                    return None, []
+                long.add(old)
+                changed = True
+                break
         if not changed:
+            settled = True
             break
+    if not settled:
+        return None, []
 
     pos = {a: slot_at[old_slot[a]] for a in old_slot}
     pos[end] = slot_at[len(layout)]
@@ -720,7 +763,7 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
     for old, ins, payload in layout:
         if ins is None:
             if isinstance(payload, tuple):
-                payload = NOPS_FOR(_pad_bytes(at, *payload[1:]))
+                payload = NOPS_FOR(pad_size(at, payload))
             out += payload
             at += len(payload)
             continue
@@ -734,6 +777,12 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
                 return None, []
             out += bytes([op, nd & 0xFF])
             at += 2
+            continue
+        if old in long:
+            b0 = bytes(ins.bytes)
+            op = b'\xe9' if b0[0] == 0xEB else bytes([0x0F, 0x80 + (b0[0] - 0x70)])
+            out += op + struct.pack('<i', new(ins.operands[0].imm) - (new(old) + len(op) + 4))
+            at += len(op) + 4
             continue
         b = bytearray(ins.bytes)
         if not relocated and (ins.group(capstone.CS_GRP_JUMP) or ins.group(capstone.CS_GRP_CALL)) and ins.operands                 and ins.operands[0].type == x86.X86_OP_IMM:
