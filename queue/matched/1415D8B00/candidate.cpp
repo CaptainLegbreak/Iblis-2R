@@ -1,6 +1,6 @@
-extern void* const g_00000001417CC7D0[];   // 0x00000001417CC7D0
+extern char g_00000001417CC7D0[];   // 0x00000001417CC7D0
 // iblis: differs legacy source spelling; ABI-identical to the verified type
-extern void* const g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 // iblis: differs legacy source spelling; ABI-identical to the verified type
 
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
@@ -12,7 +12,7 @@ extern char g_0000000142621E98[];   // 0x0000000142621E98
 // 0x00000001415D8B00
 void sub_00000001415D8B00()
 {
-    g_0000000142621E90 = g_00000001417CC7D0;
+    g_0000000142621E90 = (void* const*)g_00000001417CC7D0;
     sub_0000000140A7CCF0(g_0000000142621E98);
-    g_0000000142621E90 = g_000000014176C5F0;
+    g_0000000142621E90 = (void* const*)g_000000014176C5F0;
 }
