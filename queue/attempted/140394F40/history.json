@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:15:27Z",
+  "released": "2026-12-23 21:40:19Z",
+  "reason": "all instructions present; left: frame 0x50 vs 0x40 (original keeps r12/r14/r15 in the rcx/r8/r9 home slots and three ints at rsp+0x30..0x38) and register swaps (stat111/stat185 in r14/r15, nDamagePercent esi vs r14, the shared 100 in r14 vs esi); dex bonus becomes cmovne where the original branches. Shape and what was tried in NOTES.md (STATLIST_UnitGetStatValue inlined, D2_ASSERT(pUnit) after the bGetStats block, stats 111/185/186, percents 25/18/17, sub_140392DD0 roll, ApplyRatio(nResult, nSrcDam, 128) assigned back)",
+  "compiles": 22,
+  "distance": 1002,
+  "last_problem": "SUNITDMG_ApplyDamageBonuses: ours is 1628 bytes, the original is 1623",
+  "best": true
+ }
+]

@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "time": "2026-12-23 21:40:19Z",
+  "reason": "lane keeps claims small (owner's rule 2026-12-23); 2.6 KB, five callees open (0x1402AD9B0, 0x140379F40, 0x1403DC570, 0x1403DCA10, 0x14042FF30), chaos sanctum check now walks a quest list at pGame+0x21D8"
+ }
+]
