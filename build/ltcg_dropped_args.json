@@ -3789,6 +3789,15 @@
    "manual": true,
    "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): its one call site (0x140363AE8) does not store the stack slot; the callee never touches it"
   },
+  "0x0000000140D4ED70": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): the member function never reads its this pointer (it overwrites rcx before the first read); 0x140D4E1B0 calls it right after another call without setting rcx, and 0x140D4E500 passes its own rcx through untouched"
+  },
   "0x000000014032D130": {
    "name": "",
    "dropped": [
