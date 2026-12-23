@@ -4865,3 +4865,14 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
 - **Four pointers cleared in rising order after the block size**: `for (int i = 0; i < 4; ++i) a08[i] = nullptr; nBlock = 1;` (0x14131B160).
 - **Constructor parameters read late**, one from the stack: an inline member that takes them by const reference (0x141385840).
 - Open: two log messages in the branches of one `if` share a slot only while the function has no local whose destructor has a branch (0x14135D950).
+
+### Monster lane notes (2r-l37k, 2026-12-23)
+
+- **An alignment nop before straight member copies** (`nop word ptr [rax+rax]` where a move assignment's vector part rejoins, with no
+  loop there): the first members after the join are an array (`unsigned short a[4]`), not four named fields. Its copy loop is unrolled,
+  but the label keeps the loop's alignment, and the epilogue restores move with it (0x140257B90).
+- **A constant kept in a callee-saved register and later overwritten** (`mov r14d,-1; mov edx,r14d; test rsi,rsi; je; mov edx,[rsi+4]`,
+  then `mov r14d,[rsi+4]` far below): a local `int nClassId = -1;` that the first use leaves alone (`GetClassId(pUnit)` inline) and a
+  later `if (pUnit) nClassId = pUnit->dwClassId;` assigns before its own use (0x1403AB7C0).
+- **`cmovb ebx, eax` / `movzx eax, bl` for a clamped table index**: `const unsigned char n = x >= 5 ? 0 : x;`. `x < 5 ? x : 0` gives
+  the inverted `cmovae` (0x1403AB7C0).
