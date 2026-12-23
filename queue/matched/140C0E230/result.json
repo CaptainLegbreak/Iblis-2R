@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140C0E230",
  "target": "AccountStorage_140C0E230::sub_0000000140C0E230",
  "problems": [
@@ -23,5 +23,7 @@
  "contributor": "claude",
  "chat": "2r-l18v",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:34:15"
 }

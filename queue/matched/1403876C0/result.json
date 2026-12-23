@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001403876C0",
  "target": "ACT5Q2_Callback11_ScrollMessage",
  "problems": [
@@ -32,5 +32,7 @@
  "contributor": "claude",
  "chat": "2r-8osc",
  "attempts": 2,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:34:15"
 }

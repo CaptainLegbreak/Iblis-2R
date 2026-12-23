@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-20 00:47:24",
+  "released": "2026-12-20 00:57:36",
+  "reason": "same size; 12 bytes of register choice in the bucket walk; notes in NOTES.md",
+  "compiles": 19,
+  "distance": 12,
+  "last_problem": "sub_00000001410F1760: 12 byte(s) differ, first at +0x104: ours 8d 34 cb 48 8b c8 48 85 / original 8b f8 48 8d 34 cb 48 85",
+  "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 00:34:15",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it.",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

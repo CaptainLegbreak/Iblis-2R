@@ -71,6 +71,14 @@
 "0x0000000140C0DE20"
 ]
 },
+"AccountStorage_140C0E000": {
+"pSession": [
+11000,
+8,
+"Session_140C0E000* pSession;",
+"0x0000000140C0E000"
+]
+},
 "Achievement_1407C5730": {
 "nDone": [
 8,
@@ -4089,6 +4097,20 @@
 8,
 "void* p60;",
 "0x0000000140FC6EA0"
+]
+},
+"Argument_1408C2B60": {
+"nKey": [
+8,
+4,
+"int nKey;",
+"0x00000001408C2B60"
+],
+"pComponent": [
+0,
+8,
+"const Component_140899CB0* pComponent;",
+"0x00000001408C2B60"
 ]
 },
 "Argument_140BD19A0": {
@@ -57879,6 +57901,14 @@
 "0x0000000140386650"
 ]
 },
+"D2Act5Quest2Strc": {
+"bQualKehkActivated": [
+132,
+1,
+"unsigned char bQualKehkActivated;",
+"0x00000001403876C0"
+]
+},
 "D2Act5Quest3Strc": {
 "bNihlathakLeftTown": [
 136,
@@ -58025,6 +58055,12 @@
 8,
 "D2GameStrc* pGame;",
 "0x000000014033A0A0"
+],
+"pMapAI": [
+120,
+8,
+"D2MapAIStrc* pMapAI;",
+"0x00000001403873A0"
 ],
 "pMinionList": [
 112,
@@ -60359,6 +60395,26 @@
 "0x00000001403C6630"
 ]
 },
+"D2GSPacketSrv5D": {
+"nFlags": [
+2,
+1,
+"unsigned char nFlags;",
+"0x00000001403876C0"
+],
+"nHeader": [
+0,
+1,
+"unsigned char nHeader;",
+"0x00000001403876C0"
+],
+"nQuestId": [
+1,
+1,
+"unsigned char nQuestId;",
+"0x00000001403876C0"
+]
+},
 "D2GameStrc": {
 "actII": [
 400,
@@ -61251,6 +61307,14 @@
 8,
 "D2LogicalSubsetStrc** ppSubsets;",
 "0x00000001402E72C0"
+]
+},
+"D2MapAIStrc": {
+"pPosition": [
+8,
+8,
+"void* pPosition;",
+"0x00000001403873A0"
 ]
 },
 "D2Message1413CD780Strc": {
@@ -66106,7 +66170,7 @@
 0,
 8,
 "D2QuestDataStrc* pFirst;",
-"0x000000014038F3A0"
+"0x00000001403873A0"
 ],
 "pQuestFlags": [
 16,
@@ -66248,6 +66312,12 @@
 "unsigned char bNotIntro;",
 "0x000000014036BF40"
 ],
+"bPathTaken": [
+63,
+1,
+"bool bPathTaken;",
+"0x00000001403873A0"
+],
 "bPending245": [
 41,
 1,
@@ -66265,6 +66335,12 @@
 1,
 "uint8_t bPending254;",
 "0x000000014043C690"
+],
+"bPlaced": [
+61,
+1,
+"bool bPlaced;",
+"0x00000001403873A0"
 ],
 "bQuest17Done": [
 40,
@@ -66440,6 +66516,12 @@
 "int nLinkedQuest;",
 "0x0000000140426D50"
 ],
+"nMonsterGUID": [
+56,
+4,
+"int nMonsterGUID;",
+"0x00000001403873A0"
+],
 "nMonsterId": [
 44,
 4,
@@ -66571,6 +66653,12 @@
 8,
 "D2GameStrc* pGame;",
 "0x00000001403669E0"
+],
+"pMapAI": [
+32,
+8,
+"D2MapAIStrc* pMapAI;",
+"0x00000001403873A0"
 ],
 "pRoom": [
 104,
@@ -66776,13 +66864,13 @@
 0,
 128,
 "int dwPlayerGUIDs[32];",
-"0x0000000140408900"
+"0x00000001403876C0"
 ],
 "nGUIDCount": [
 128,
 2,
 "unsigned short nGUIDCount;",
-"0x0000000140408900"
+"0x00000001403876C0"
 ]
 },
 "D2QuestInfoStrc": {
@@ -69367,6 +69455,12 @@
 4,
 "unsigned int dwFlagEx;",
 "0x0000000140077BB0"
+],
+"dwFlags2": [
+292,
+4,
+"unsigned int dwFlags2;",
+"0x00000001403873A0"
 ],
 "dwOwnerGUID": [
 300,
@@ -88135,6 +88229,20 @@
 4,
 "int nKey;",
 "0x00000001408C28A0"
+]
+},
+"Entry_1408C2B60": {
+"nEntity": [
+4,
+4,
+"entt::entity nEntity;",
+"0x00000001408C2B60"
+],
+"nKey": [
+0,
+4,
+"int nKey;",
+"0x00000001408C2B60"
 ]
 },
 "Entry_1408C2CE0": {
@@ -120959,6 +121067,34 @@
 8,
 "void** ppPayload;",
 "0x00000001413B0BB0"
+]
+},
+"Infos_140C0E000": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x0000000140C0E000"
+],
+"pData": [
+0,
+8,
+"Request_140C0E000* pData;",
+"0x0000000140C0E000"
+]
+},
+"Infos_140C0E230": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x0000000140C0E230"
+],
+"pData": [
+0,
+8,
+"Request_140C0E230* pData;",
+"0x0000000140C0E230"
 ]
 },
 "Infos_140C43270": {
@@ -236982,7 +237118,7 @@
 3496,
 1,
 "bool bHasValue;",
-"0x0000000140C45F90"
+"0x0000000140C0E230"
 ],
 "tValue": [
 0,
@@ -240944,11 +241080,23 @@
 ]
 },
 "Owner_140367870": {
+"fState": [
+20,
+1,
+"unsigned char fState;",
+"0x00000001403876C0"
+],
 "nKind": [
 752,
 4,
 "int nKind;",
 "0x0000000140367870"
+],
+"nQuestId": [
+0,
+4,
+"int nQuestId;",
+"0x00000001403876C0"
 ],
 "nState": [
 19,
@@ -240956,11 +241104,29 @@
 "unsigned char nState;",
 "0x0000000140367870"
 ],
+"nStatusFlags": [
+28,
+1,
+"unsigned char nStatusFlags;",
+"0x00000001403876C0"
+],
 "pGame": [
 8,
 8,
 "Game_140367870* pGame;",
 "0x0000000140367870"
+],
+"tQuestDataEx": [
+32,
+456,
+"D2Act5Quest2Strc tQuestDataEx;",
+"0x00000001403876C0"
+],
+"tQuestPlayerGUIDs": [
+488,
+132,
+"D2QuestGUIDStrc tQuestPlayerGUIDs;",
+"0x00000001403876C0"
 ]
 },
 "Owner_1403682F0": {
@@ -303047,6 +303213,22 @@
 "0x0000000140C0DE20"
 ]
 },
+"Session_140C0E000": {
+"tStore": [
+240,
+1,
+"Store_140C0E000 tStore;",
+"0x0000000140C0E000"
+]
+},
+"Session_140C0E230": {
+"tStore": [
+240,
+1,
+"Store_140C0E230 tStore;",
+"0x0000000140C0E230"
+]
+},
 "Session_140C1CCB0": {
 "tName": [
 192,
@@ -321950,67 +322132,67 @@
 24,
 4,
 "int n18;",
-"0x0000000140430680"
+"0x00000001403873A0"
 ],
 "n1C": [
 28,
 4,
 "int n1C;",
-"0x0000000140430680"
+"0x00000001403873A0"
 ],
 "n20": [
 32,
 4,
-"int n20;",
-"0x0000000140430680"
+"unsigned int n20;",
+"0x00000001403873A0"
 ],
 "n2C": [
 44,
 4,
 "int n2C;",
-"0x0000000140430680"
+"0x00000001403873A0"
 ],
 "n30": [
 48,
 2,
-"short n30;",
-"0x0000000140430680"
+"unsigned short n30;",
+"0x00000001403873A0"
 ],
 "nX": [
 36,
 4,
 "int nX;",
-"0x0000000140430680"
+"0x00000001403873A0"
 ],
 "nY": [
 40,
 4,
 "int nY;",
-"0x0000000140430680"
+"0x00000001403873A0"
 ],
 "p10": [
 16,
 8,
 "void* p10;",
-"0x0000000140430680"
+"0x00000001403873A0"
 ],
 "p38": [
 56,
 8,
 "void* p38;",
-"0x0000000140430680"
+"0x00000001403873A0"
 ],
 "pGame": [
 0,
 8,
 "D2GameStrc* pGame;",
-"0x0000000140430680"
+"0x00000001403873A0"
 ],
 "pRoom": [
 8,
 8,
 "D2ActiveRoomStrc* pRoom;",
-"0x0000000140430680"
+"0x00000001403873A0"
 ]
 },
 "SpawnArgs_140430680_1403705B0": {
@@ -322089,6 +322271,26 @@
 8,
 "D2ActiveRoomStrc* pRoom;",
 "0x0000000140437150"
+]
+},
+"SpawnPoint_1403873A0": {
+"pGame": [
+0,
+8,
+"D2GameStrc* pGame;",
+"0x00000001403873A0"
+],
+"pRoom": [
+16,
+8,
+"D2ActiveRoomStrc* pRoom;",
+"0x00000001403873A0"
+],
+"tCoord": [
+40,
+8,
+"D2CoordStrc tCoord;",
+"0x00000001403873A0"
 ]
 },
 "Spec_1403EF500": {
@@ -341343,6 +341545,20 @@
 "0x0000000140C05A70"
 ]
 },
+"String_140C0E000": {
+"nSize": [
+8,
+8,
+"unsigned long long nSize;",
+"0x0000000140C0E000"
+],
+"pData": [
+0,
+8,
+"char* pData;",
+"0x0000000140C0E000"
+]
+},
 "String_140C17E80": {
 "aBuffer": [
 24,
@@ -347073,6 +347289,20 @@
 8,
 "unsigned long long nEntries;",
 "0x00000001408C25F0"
+]
+},
+"Table_1408C2B60": {
+"pEntries": [
+16,
+8,
+"Entry_1408C2B60* pEntries;",
+"0x00000001408C2B60"
+],
+"pRegistry": [
+8,
+8,
+"entt::registry* pRegistry;",
+"0x00000001408C2B60"
 ]
 },
 "Table_1408C2CE0": {
