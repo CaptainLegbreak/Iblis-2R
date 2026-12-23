@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:26:43Z",
+  "released": "2026-12-23 22:32:16Z",
+  "reason": "Logic and jump table right; left: tail-duplicated state-test exits, frame 0x40 vs 0x30, qword reads of the rectangle copy. See NOTES.md",
+  "compiles": 12,
+  "distance": 1008,
+  "last_problem": "Lambda_14031F750::operator(): ours is 624 bytes, the original is 644",
+  "best": true
+ }
+]
