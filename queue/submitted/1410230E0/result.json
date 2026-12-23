@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410230E0",
+ "target": "sub_00000001410230E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Index_141031CD0::Index_141031CD0, Index_141031CD0::Index_141031CD0, Index_141031CD0::operator==, Index_141031CD0::Valid, Place_141031CD0::GetElement, Place_141031CD0::GetStorage, Handles_141031CD0::Find, Decode, GetStream, UV3::?$View_141031CD0::?$View_141031CD0, UV3::?$View_141031CD0::?$View_141031CD0, UV3::?$View_141031CD0::operator[], Search_14102A790::Search_14102A790, Cache_1410230E0::GetKeys, Cache_1410230E0::GetSize, VanishingLoop, Free, Allocate, Reallocate, Entry_140FBD770::~Entry_140FBD770, Entry_140FBD770::Allocate2, Entry_140FBD770::Grow, ??_GEntry_140FBD770@@QEAAPEAXI@Z, Array_140FBD460::SetCapacity, Array_140FBD460::Reserve, Array_140FBD460::Add, Array_140FBD460::Remove, Result_140FBD770::Clear, Take, GetCache, FindId, Fill, UV3::?$Span_141027730::GetSize, UV3::?$Span_141027730::GetEnd, Advance, Advance, As"
+ ],
+ "functions_verified": [
+  "0x0000000140FBD460",
+  "0x0000000140FBD770",
+  "0x0000000141022680",
+  "0x00000001410230E0",
+  "0x0000000141031F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c3d7f3e6b2de68ac2da3095d9f1ff9e9f50ef102efa91000fa193005c6ce3dc3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:29:10",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 4,
+ "history": []
+}
