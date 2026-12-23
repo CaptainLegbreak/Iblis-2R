@@ -1,0 +1,12 @@
+// Atexit destructor: tears down two adjacent globals, written as a plain function.
+void sub_0000000140069240(void* pObject);   // 0x0000000140069240
+void sub_00000001406657F0(void* pObject);   // 0x00000001406657F0
+extern char g_00000001420607C8[];   // 0x00000001420607C8
+extern char g_00000001420607A0[];   // 0x00000001420607A0
+
+// 0x00000001415B7990
+void sub_00000001415B7990()
+{
+    sub_0000000140069240(g_00000001420607C8);
+    sub_00000001406657F0(g_00000001420607A0);
+}

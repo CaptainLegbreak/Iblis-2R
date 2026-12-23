@@ -8,19 +8,19 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Element_1415B6320
+struct Element_140651A90
 {
     char aData[0x98];
 };
 
 struct Array_1415B6320
 {
-    Element_1415B6320* pData;
+    Element_140651A90* pData;
     unsigned long long nCount;
     unsigned long long nCapacity;   // top bit set: storage not owned
 };
 
-void sub_0000000140651A90(Element_1415B6320* pBegin, Element_1415B6320* pEnd);   // 0x0000000140651A90
+void sub_0000000140651A90(Element_140651A90* pFirst, Element_140651A90* pLast);   // 0x0000000140651A90
 extern Array_1415B6320 g_0000000141A86620;   // 0x0000000141A86620
 
 // At-exit destructor of a global array.
