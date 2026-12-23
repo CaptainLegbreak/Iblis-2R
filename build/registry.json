@@ -9783,7 +9783,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 2071 unit(s)",
+"source": "declarations in 2072 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BA8": {
@@ -15743,6 +15743,12 @@
 "proto": "char[]",
 "source": "declarations in 3 unit(s)",
 "text": "extern const char g_00000001417CCF50[];"
+},
+"0x00000001417CD080": {
+"name": "g_00000001417CD080",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char g_00000001417CD080[];"
 },
 "0x00000001417CE1B0": {
 "name": "g_00000001417CE1B0",
@@ -29931,7 +29937,7 @@
 "0x0000000141D0CF58": {
 "name": "g_0000000141D0CF58",
 "proto": "ProtobufLogHandler_ProtoMerge*",
-"source": "declarations in 752 unit(s)",
+"source": "declarations in 753 unit(s)",
 "text": "extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58;"
 },
 "0x0000000141D0CF90": {
@@ -39399,13 +39405,13 @@
 "0x0000000141DEAADA": {
 "name": "g_0000000141DEAADA",
 "proto": "bool",
-"source": "declarations in 183 unit(s)",
+"source": "declarations in 184 unit(s)",
 "text": "extern bool g_0000000141DEAADA;"
 },
 "0x0000000141DEAADB": {
 "name": "g_0000000141DEAADB",
 "proto": "bool",
-"source": "declarations in 183 unit(s)",
+"source": "declarations in 184 unit(s)",
 "text": "extern bool g_0000000141DEAADB;"
 },
 "0x0000000141DEAAF0": {
@@ -39447,13 +39453,13 @@
 "0x0000000141DEAF58": {
 "name": "g_0000000141DEAF58",
 "proto": "ProtoString_1413B9650*",
-"source": "declarations in 1125 unit(s)",
+"source": "declarations in 1126 unit(s)",
 "text": "extern ProtoString_1413B9650* g_0000000141DEAF58;"
 },
 "0x0000000141DEAF70": {
 "name": "g_0000000141DEAF70",
 "proto": "int",
-"source": "declarations in 752 unit(s)",
+"source": "declarations in 753 unit(s)",
 "text": "extern int g_0000000141DEAF70;"
 },
 "0x0000000141DEAF88": {
@@ -40665,7 +40671,7 @@
 "0x0000000141E0F8E0": {
 "name": "g_0000000141E0F8E0",
 "proto": "void*",
-"source": "declarations in 13 unit(s)",
+"source": "declarations in 14 unit(s)",
 "text": "extern void* g_0000000141E0F8E0;"
 },
 "0x0000000141E0F8E8": {
@@ -40803,134 +40809,134 @@
 "0x0000000141E0F998": {
 "name": "default_instance_",
 "proto": null,
-"source": "declarations in 0 unit(s)",
+"source": "declarations in 1 unit(s)",
 "text": null
 },
 "0x0000000141E0F9A0": {
 "name": "default_instance_",
 "proto": "MemberDescription*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "static MemberDescription* MemberDescription_default_instance_;"
 },
 "0x0000000141E0F9A8": {
 "name": "default_instance_",
 "proto": "D2Object140C60CA0Strc*",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "extern D2Object140C60CA0Strc* ChannelInvitation_default_instance_;"
 },
 "0x0000000141E0F9B0": {
 "name": "default_instance_",
 "proto": "Message*",
-"source": "declarations in 2 unit(s)",
-"text": "static Message* default_instance_;"
+"source": "declarations in 3 unit(s)",
+"text": "static struct Message* g_0000000141E0F9B0;"
 },
 "0x0000000141E0F9B8": {
 "name": "default_instance_",
 "proto": "Message*",
-"source": "declarations in 24 unit(s)",
+"source": "declarations in 25 unit(s)",
 "text": "extern Message* ChannelId_default_instance_;"
 },
 "0x0000000141E0F9C0": {
 "name": "default_instance_",
 "proto": "D2Object140C60C80Strc*",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "extern D2Object140C60C80Strc* ChannelDescription_default_instance_;"
 },
 "0x0000000141E0F9C8": {
 "name": "default_instance_",
 "proto": "Message*",
-"source": "declarations in 3 unit(s)",
-"text": "static Message* default_instance_;"
+"source": "declarations in 4 unit(s)",
+"text": "static struct Message* g_0000000141E0F9C8;"
 },
 "0x0000000141E0F9D0": {
 "name": "default_instance_",
 "proto": "ChannelMessage*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "static ChannelMessage* ChannelMessage_default_instance_;"
 },
 "0x0000000141E0F9D8": {
 "name": "default_instance_",
 "proto": "AttributeAssignment*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "static AttributeAssignment* AttributeAssignment_default_instance_;"
 },
 "0x0000000141E0F9E0": {
 "name": "default_instance_",
 "proto": "Object_1411A67E0*",
-"source": "declarations in 2 unit(s)",
-"text": "extern Object_1411A67E0* default_instance_;"
+"source": "declarations in 3 unit(s)",
+"text": "static struct Object_1411A67E0* g_0000000141E0F9E0;"
 },
 "0x0000000141E0F9E8": {
 "name": "default_instance_",
 "proto": "Suggestion*",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "static Suggestion* Suggestion_default_instance_;"
 },
 "0x0000000141E0F9F0": {
 "name": "g_0000000141E0F9F0",
 "proto": "void*",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern void* g_0000000141E0F9F0;"
 },
 "0x0000000141E0F9F8": {
 "name": "g_0000000141E0F9F8",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* g_0000000141E0F9F8;"
 },
 "0x0000000141E0FA00": {
 "name": "UniqueChannelType_default_instance_",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* UniqueChannelType_default_instance_;"
 },
 "0x0000000141E0FA08": {
 "name": "default_instance_",
 "proto": "FindChannelOptions*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "static FindChannelOptions* FindChannelOptions_default_instance_;"
 },
 "0x0000000141E0FA10": {
 "name": "SendMessageOptions_default_instance_",
 "proto": "void*",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern void* SendMessageOptions_default_instance_;"
 },
 "0x0000000141E0FA18": {
 "name": "default_instance_",
 "proto": "SendSuggestionOptions*",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "static SendSuggestionOptions* SendSuggestionOptions_default_instance_;"
 },
 "0x0000000141E0FA20": {
 "name": "default_instance_",
 "proto": "CreateChannelOptions*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "static CreateChannelOptions* CreateChannelOptions_default_instance_;"
 },
 "0x0000000141E0FA28": {
 "name": "PublicChannelState_default_instance_",
 "proto": "void*",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern void* PublicChannelState_default_instance_;"
 },
 "0x0000000141E0FA30": {
 "name": "default_instance_",
 "proto": "GetPublicChannelTypesOptions*",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "static GetPublicChannelTypesOptions* GetPublicChannelTypesOptions_default_instance_;"
 },
 "0x0000000141E0FA38": {
 "name": "default_instance_",
 "proto": "CreateMemberOptions*",
-"source": "declarations in 5 unit(s)",
+"source": "declarations in 6 unit(s)",
 "text": "static CreateMemberOptions* CreateMemberOptions_default_instance_;"
 },
 "0x0000000141E0FA40": {
 "name": "default_instance_",
 "proto": "Message_1411A8B20*",
-"source": "declarations in 5 unit(s)",
-"text": "extern Message_1411A8B20* SendInvitationOptions_default_instance_;"
+"source": "declarations in 6 unit(s)",
+"text": "static struct Message_1411A8B20* g_0000000141E0FA40;"
 },
 "0x0000000141E0FA48": {
 "name": "g_0000000141E0FA48",
@@ -42057,8 +42063,8 @@
 "0x0000000141E10020": {
 "name": "g_0000000141E10020",
 "proto": "Deletable_0000000141236740*",
-"source": "declarations in 4 unit(s)",
-"text": "extern Deletable_0000000141236740* g_0000000141E10020;"
+"source": "declarations in 5 unit(s)",
+"text": "static struct Deletable_0000000141236740* g_0000000141E10020;"
 },
 "0x0000000141E10028": {
 "name": "g_0000000141E10028",
@@ -42471,8 +42477,8 @@
 "0x0000000141E10248": {
 "name": "g_0000000141E10248",
 "proto": "Deletable_000000014126A160*",
-"source": "declarations in 7 unit(s)",
-"text": "extern Deletable_000000014126A160* g_0000000141E10248;"
+"source": "declarations in 8 unit(s)",
+"text": "static struct Deletable_000000014126A160* g_0000000141E10248;"
 },
 "0x0000000141E10250": {
 "name": "Address_default_instance_",
@@ -45063,7 +45069,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 391 unit(s)",
+"source": "declarations in 392 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_aDataTables[4];"
 },
 "0x0000000141E14C70": {
@@ -64713,7 +64719,7 @@
 "0x0000000141F25B98": {
 "name": "g_0000000141F25B98",
 "proto": "void*",
-"source": "declarations in 753 unit(s)",
+"source": "declarations in 754 unit(s)",
 "text": "extern void* g_0000000141F25B98;"
 },
 "0x0000000141F25BB0": {
@@ -65151,13 +65157,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_DefaultAllocator",
 "proto": "DefaultAllocator",
-"source": "declarations in 2098 unit(s)",
+"source": "declarations in 2099 unit(s)",
 "text": "extern DefaultAllocator g_DefaultAllocator;"
 },
 "0x0000000141F2E780": {
 "name": "g_pAllocator",
 "proto": "IAllocator*",
-"source": "declarations in 2098 unit(s)",
+"source": "declarations in 2099 unit(s)",
 "text": "extern IAllocator* g_pAllocator;"
 },
 "0x0000000141F2E788": {
@@ -66660,6 +66666,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* PublicChannelState_reflection_;"
 },
+"0x0000000141F66638": {
+"name": "g_0000000141F66638",
+"proto": "IProvider*",
+"source": "declarations in 1 unit(s)",
+"text": "static struct IProvider* g_0000000141F66638;"
+},
 "0x0000000141F66640": {
 "name": "MemberDescription_reflection_",
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
@@ -66713,6 +66725,12 @@
 "proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 1 unit(s)",
 "text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UniqueChannelType_reflection_;"
+},
+"0x0000000141F66688": {
+"name": "g_0000000141F66688",
+"proto": "IProvider*",
+"source": "declarations in 1 unit(s)",
+"text": "static struct IProvider* g_0000000141F66688;"
 },
 "0x0000000141F66690": {
 "name": "SendSuggestionOptions_reflection_",
@@ -72419,6 +72437,12 @@
 "proto": "bool",
 "source": "declarations in 1 unit(s)",
 "text": "extern bool g_0000000141F71A40;"
+},
+"0x0000000141F71A42": {
+"name": "g_0000000141F71A42",
+"proto": "bool",
+"source": "declarations in 1 unit(s)",
+"text": "extern bool g_0000000141F71A42;"
 },
 "0x0000000141F71A44": {
 "name": "g_0000000141F71A44",
@@ -107606,6 +107630,12 @@
 "source": "definition in 0x00000001401C0200",
 "text": "int Self_1401C0200::sub_00000001401C0200(int id, int level);"
 },
+"0x00000001401C0400": {
+"name": "sub_00000001401C0400",
+"proto": "int(D2UnitStrc*,int,int)",
+"source": "definition in 0x00000001401C0400",
+"text": "int sub_00000001401C0400(D2UnitStrc* pUnit, int nSkill, int nLevel);"
+},
 "0x00000001401C0B80": {
 "name": "sub_00000001401C0B80",
 "proto": "int(Unit*,int,int)",
@@ -135106,9 +135136,9 @@
 },
 "0x000000014055EFE0": {
 "name": "sub_000000014055EFE0",
-"proto": "Component_140909330&(Pool_1405922D0&,Registry_1405922D0&,unsigned int)",
-"source": "declarations in 2 unit(s)",
-"text": "Component_140909330& sub_000000014055EFE0(Pool_1405922D0& tPool, Registry_1405922D0& tRegistry, unsigned int nEntity);"
+"proto": "Record_1405BB400&(entt :: sigh_storage_mixin<entt :: storage_adapter_mixin<entt :: basic_storage<entt :: entity,Record_1405BB400>>>&,entt :: registry&,entt :: entity)",
+"source": "definition in 0x000000014055EFE0",
+"text": "Record_1405BB400& sub_000000014055EFE0(Storage_14055EFE0& tStorage, entt::registry& tRegistry, const entt::entity nEntity);"
 },
 "0x0000000140560E90": {
 "name": "sub_0000000140560E90",
@@ -197231,13 +197261,13 @@
 "0x0000000140A69D80": {
 "name": "sub_0000000140A69D80",
 "proto": "void*()",
-"source": "declarations in 379 unit(s)",
+"source": "declarations in 380 unit(s)",
 "text": "void* sub_0000000140A69D80();"
 },
 "0x0000000140A69E20": {
 "name": "sub_0000000140A69E20",
 "proto": "void(void*,char const*,void(*)(void*,void*))",
-"source": "declarations in 130 unit(s)",
+"source": "declarations in 131 unit(s)",
 "text": "void sub_0000000140A69E20(void* pFactory, const char* szFile, void (*pfnRegister)(void*, void*));"
 },
 "0x0000000140A6A0B0": {
@@ -197327,13 +197357,13 @@
 "0x0000000140A6BF50": {
 "name": "sub_0000000140A6BF50",
 "proto": "void()",
-"source": "declarations in 752 unit(s)",
+"source": "declarations in 753 unit(s)",
 "text": "void sub_0000000140A6BF50();"
 },
 "0x0000000140A6C280": {
 "name": "sub_0000000140A6C280",
 "proto": "void(void(*)())",
-"source": "declarations in 190 unit(s)",
+"source": "declarations in 191 unit(s)",
 "text": "void sub_0000000140A6C280(void (*pfnShutdown)());"
 },
 "0x0000000140A6C3E0": {
@@ -197621,7 +197651,7 @@
 "0x0000000140A808C0": {
 "name": "sub_0000000140A808C0",
 "proto": "void(void const*,int)",
-"source": "declarations in 130 unit(s)",
+"source": "declarations in 131 unit(s)",
 "text": "void sub_0000000140A808C0(const void* pEncoded, int nSize);"
 },
 "0x0000000140A80A00": {
@@ -255896,11 +255926,23 @@
 "source": "definition in 0x000000014119B4F0",
 "text": "void* sub_000000014119B4F0(void* p1, void* p2);"
 },
-"0x000000014119BDC0": {
-"name": "protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto",
+"0x000000014119B960": {
+"name": "sub_000000014119B960",
 "proto": "void()",
-"source": "declarations in 7 unit(s)",
-"text": "void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fchannel_types_2eproto();"
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014119B960();"
+},
+"0x000000014119BDC0": {
+"name": "sub_000000014119BDC0",
+"proto": "void()",
+"source": "definition in 0x000000014119BDC0",
+"text": "void sub_000000014119BDC0();"
+},
+"0x000000014119CC90": {
+"name": "bgs::protocol::channel::v2::ChannelId::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x000000014119CD20": {
 "name": "bgs::protocol::channel::v2::ChannelId::New",
@@ -255962,6 +256004,12 @@
 "source": "definition in 0x000000014119D510",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::ChannelId::GetMetadata() const;"
 },
+"0x000000014119D540": {
+"name": "bgs::protocol::channel::v2::UniqueChannelType::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x000000014119D630": {
 "name": "sub_000000014119D630",
 "proto": "Msg_000000014119D630*()",
@@ -256009,6 +256057,12 @@
 "proto": ":: google :: protobuf :: Metadata() const",
 "source": "definition in 0x000000014119DCB0",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::UniqueChannelType::GetMetadata() const;"
+},
+"0x000000014119DCE0": {
+"name": "bgs::protocol::channel::v2::RoleAssignment::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x000000014119DD40": {
 "name": "sub_000000014119DD40",
@@ -256076,6 +256130,12 @@
 "source": "definition in 0x000000014119E5D0",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::RoleAssignment::GetMetadata() const;"
 },
+"0x000000014119E600": {
+"name": "bgs::protocol::channel::v2::AttributeAssignment::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x000000014119E6A0": {
 "name": "bgs::protocol::channel::v2::AttributeAssignment::New",
 "proto": "bgs :: protocol :: channel :: v2 :: AttributeAssignment*() const",
@@ -256130,6 +256190,12 @@
 "source": "definition in 0x000000014119ED10",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::AttributeAssignment::GetMetadata() const;"
 },
+"0x000000014119ED40": {
+"name": "bgs::protocol::channel::v2::CreateMemberOptions::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x000000014119EDE0": {
 "name": "bgs::protocol::channel::v2::CreateMemberOptions::New",
 "proto": "bgs :: protocol :: channel :: v2 :: CreateMemberOptions*() const",
@@ -256183,6 +256249,12 @@
 "proto": ":: google :: protobuf :: Metadata() const",
 "source": "definition in 0x000000014119F550",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::CreateMemberOptions::GetMetadata() const;"
+},
+"0x000000014119F580": {
+"name": "bgs::protocol::channel::v2::Member::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x000000014119F5E0": {
 "name": "Message_14119F5E0::~Message_14119F5E0",
@@ -256322,6 +256394,12 @@
 "source": "definition in 0x00000001411A1490",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::CreateChannelOptions::GetMetadata() const;"
 },
+"0x00000001411A14C0": {
+"name": "bgs::protocol::channel::v2::PublicChannelType::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x00000001411A1630": {
 "name": "sub_00000001411A1630",
 "proto": "Msg_00000001411A1630*()",
@@ -256369,6 +256447,12 @@
 "proto": ":: google :: protobuf :: Metadata() const",
 "source": "definition in 0x00000001411A1E00",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::PublicChannelType::GetMetadata() const;"
+},
+"0x00000001411A1E30": {
+"name": "bgs::protocol::channel::v2::GetPublicChannelTypesOptions::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001411A1EC0": {
 "name": "bgs::protocol::channel::v2::GetPublicChannelTypesOptions::New",
@@ -256423,6 +256507,12 @@
 "proto": ":: google :: protobuf :: Metadata() const",
 "source": "definition in 0x00000001411A24C0",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::GetPublicChannelTypesOptions::GetMetadata() const;"
+},
+"0x00000001411A24F0": {
+"name": "bgs::protocol::channel::v2::FindChannelOptions::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001411A2610": {
 "name": "sub_00000001411A2610",
@@ -256484,6 +256574,12 @@
 "source": "definition in 0x00000001411A3220",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::FindChannelOptions::GetMetadata() const;"
 },
+"0x00000001411A3250": {
+"name": "bgs::protocol::channel::v2::SendMessageOptions::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x00000001411A3350": {
 "name": "sub_00000001411A3350",
 "proto": "Message_1411A3350*()",
@@ -256537,6 +256633,12 @@
 "proto": ":: google :: protobuf :: Metadata() const",
 "source": "definition in 0x00000001411A3B70",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::SendMessageOptions::GetMetadata() const;"
+},
+"0x00000001411A3BA0": {
+"name": "bgs::protocol::channel::v2::ChannelMessage::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001411A3CB0": {
 "name": "sub_00000001411A3CB0",
@@ -256796,6 +256898,12 @@
 "source": "definition in 0x00000001411A7B00",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::ChannelDescription::GetMetadata() const;"
 },
+"0x00000001411A7B30": {
+"name": "bgs::protocol::channel::v2::ChannelMembershipState::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x00000001411A7BC0": {
 "name": "bgs::protocol::channel::v2::ChannelMembershipState::New",
 "proto": "bgs :: protocol :: channel :: v2 :: ChannelMembershipState*() const",
@@ -256850,6 +256958,12 @@
 "source": "definition in 0x00000001411A83D0",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::ChannelMembershipState::GetMetadata() const;"
 },
+"0x00000001411A8400": {
+"name": "bgs::protocol::channel::v2::ChannelSlot::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x00000001411A8470": {
 "name": "bgs::protocol::channel::v2::ChannelSlot::New",
 "proto": "bgs :: protocol :: channel :: v2 :: ChannelSlot*() const",
@@ -256903,6 +257017,12 @@
 "proto": ":: google :: protobuf :: Metadata() const",
 "source": "definition in 0x00000001411A8AF0",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::ChannelSlot::GetMetadata() const;"
+},
+"0x00000001411A8B20": {
+"name": "bgs::protocol::channel::v2::SendInvitationOptions::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001411A8BE0": {
 "name": "bgs::protocol::channel::v2::SendInvitationOptions::New",
@@ -256964,6 +257084,12 @@
 "source": "definition in 0x00000001411A9550",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::SendInvitationOptions::GetMetadata() const;"
 },
+"0x00000001411A9580": {
+"name": "bgs::protocol::channel::v2::MemberDescription::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x00000001411A9690": {
 "name": "sub_00000001411A9690",
 "proto": "Msg_1412A2300*()",
@@ -257023,6 +257149,12 @@
 "proto": ":: google :: protobuf :: Metadata() const",
 "source": "definition in 0x00000001411AA020",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::MemberDescription::GetMetadata() const;"
+},
+"0x00000001411AA050": {
+"name": "bgs::protocol::channel::v2::ChannelInvitation::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001411AA0B0": {
 "name": "sub_00000001411AA0B0",
@@ -257090,6 +257222,12 @@
 "source": "definition in 0x00000001411AB000",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::ChannelInvitation::GetMetadata() const;"
 },
+"0x00000001411AB030": {
+"name": "bgs::protocol::channel::v2::SendSuggestionOptions::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x00000001411AB0F0": {
 "name": "bgs::protocol::channel::v2::SendSuggestionOptions::New",
 "proto": "bgs :: protocol :: channel :: v2 :: SendSuggestionOptions*() const",
@@ -257143,6 +257281,12 @@
 "proto": ":: google :: protobuf :: Metadata() const",
 "source": "definition in 0x00000001411AB8A0",
 "text": "::google::protobuf::Metadata bgs::protocol::channel::v2::SendSuggestionOptions::GetMetadata() const;"
+},
+"0x00000001411AB8D0": {
+"name": "bgs::protocol::channel::v2::Suggestion::`scalar deleting destructor'",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x00000001411AB990": {
 "name": "bgs::protocol::channel::v2::Suggestion::New",
@@ -288695,7 +288839,7 @@
 "0x00000001413B1610": {
 "name": "deliver_request",
 "proto": "int(ipc_msg_hdr*,_DNSServiceOp_t*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "int deliver_request(ipc_msg_hdr* hdr, DNSServiceOp* sdr);"
 },
 "0x00000001413B19B0": {
@@ -288715,6 +288859,12 @@
 "proto": "void(DNSServiceOp*,CallbackHeader const*,char const*,char const*)",
 "source": "definition in 0x00000001413B1FB0",
 "text": "void handle_resolve_response(DNSServiceOp* const sdr, const CallbackHeader* const cbh, const char* data, const char* const end);"
+},
+"0x00000001413B2170": {
+"name": "DNSServiceResolve",
+"proto": "int(_DNSServiceOp_t**,unsigned int,unsigned int,char const*,char const*,char const*,void*,void*)",
+"source": "definition in 0x00000001413B2170",
+"text": "int DNSServiceResolve(DNSServiceOp** sdRef, unsigned int, unsigned int interfaceIndex, const char* name, const char* regtype, const char* domain, void* pfnReply, void* context);"
 },
 "0x00000001413B2580": {
 "name": "handle_addrinfo_response",
@@ -309413,7 +309563,7 @@
 "0x0000000141571240": {
 "name": "memset",
 "proto": "void*(void*,int,unsigned long long)",
-"source": "declarations in 15 unit(s)",
+"source": "declarations in 16 unit(s)",
 "text": "void* memset(void*, int, size_t);"
 },
 "0x00000001415714E0": {

@@ -165870,7 +165870,7 @@ struct Record_1401B7560
     // overlapping member at 0x114: int nPetMax; (from 0x000000014044CA20)
     // overlapping member at 0x162: short nOverlay; (from 0x00000001402012A0)
     // overlapping member at 0x164: short nSound; (from 0x00000001402012A0)
-    // overlapping member at 0x16C: int clientCalc; (from 0x00000001401C2FA0)
+    // overlapping member at 0x16C: int clientCalc; (from 0x00000001401C0400)
     // overlapping member at 0x184: short nValue; (from 0x00000001401B7560)
     // overlapping member at 0x190: int aCalc[4]; (from 0x00000001401FA950)
     // overlapping member at 0x210: int nPointsCalc; (from 0x0000000140CCF180)
@@ -196883,7 +196883,7 @@ struct Tables
     char MonPlaceRows[0x18];                         // +0xFF0  0x000000014023DC40: RowVector<2> MonPlaceRows;
     void* MonPlaceLinker;                            // +0x1008  0x000000014023DC40
     char _unk0x1010[0x150];
-    int missileCount;                                // +0x1160  0x00000001401C2FA0
+    int missileCount;                                // +0x1160  0x00000001401C0400
 };
 
 struct Tables14022AD20
