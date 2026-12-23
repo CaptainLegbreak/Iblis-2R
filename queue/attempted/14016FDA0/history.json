@@ -19,5 +19,15 @@
   "compiles": 3,
   "distance": 1008,
   "last_problem": "sub_000000014016FDA0: ours is 180 bytes, the original is 172"
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 00:39:00Z",
+  "released": "2026-12-23 04:00:52Z",
+  "reason": "the comparer 0x14016F3F0 stores and reads its first argument's slot, but no caller sets it: an uninitialised value the link knew about; every spelling of it loads or clears ecx here",
+  "compiles": 2,
+  "distance": 1020,
+  "last_problem": "sub_000000014016FDA0: ours is 192 bytes, the original is 172"
  }
 ]

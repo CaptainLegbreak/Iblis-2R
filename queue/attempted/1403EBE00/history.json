@@ -9,5 +9,16 @@
   "distance": 1023,
   "last_problem": "OBJECTS_OperateFunction_WeaponRack: ours is 307 bytes, the original is 284",
   "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 00:39:00Z",
+  "released": "2026-12-23 04:00:52Z",
+  "reason": "equal once 0x14032CB20 arguments 3 and 4 are in the dropped table (tested on a local copy); source in d2r/lane12/wip/1403EBE00.waits-arg.cpp. The twin 0x14032C900 has the same entry",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "OBJECTS_OperateFunction_WeaponRack: ours is 308 bytes, the original is 284",
+  "best": true
  }
 ]
