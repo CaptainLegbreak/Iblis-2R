@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:30:10Z",
+  "released": "2026-12-23 21:51:00Z",
+  "reason": "equal but for the create call's setup: our compiler hoists `xor edx,edx` for the dropped zero arguments of 0x14032D130. stackargs.py's variant makes the body equal, but its 0x40 frame gets the plain epilogue where the image's 0x60 frame has `lea r11,[rsp+60h] ... mov rsp,r11`; room() does not rewrite that epilogue form (tool question). See NOTES.md",
+  "compiles": 7,
+  "distance": 1010,
+  "last_problem": "PLAYER_CreateStartItemStack: ours is 609 bytes, the original is 579",
+  "best": true
+ }
+]
