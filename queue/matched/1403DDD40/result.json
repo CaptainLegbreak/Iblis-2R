@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403DDD40",
+ "target": "sub_00000001403DDD40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetMonsterData"
+ ],
+ "functions_verified": [
+  "0x00000001403DDD40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e777656d91b199323c4b314bf38f34be23d105e6877f1b793646b9f6cd72cbfe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:59:52",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 13:55:21",
+   "released": "2026-12-14 13:57:34",
+   "reason": "struct copy shape: original extracts the last int with psrldq 0xc in a 0x60 frame; ours shifts a qword",
+   "compiles": 12,
+   "distance": 1005,
+   "last_problem": "sub_00000001403DDD40: ours is 139 bytes, the original is 134",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:02:06"
+}

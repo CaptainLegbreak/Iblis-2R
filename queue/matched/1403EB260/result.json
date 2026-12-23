@@ -1,0 +1,69 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403EB260",
+ "target": "OBJECTS_OperateFunction68_EvilUrn",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitMode, SEED_RollRandomNumber, DUNGEON_GetLevelIdFromRoom, MONSTERS_TestModeFlag2"
+ ],
+ "functions_verified": [
+  "0x00000001403EB260"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x183",
+   "callee": "0x00000001403DB9C0",
+   "name": "sub_00000001403DB9C0",
+   "argument": 6,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x183",
+   "callee": "0x00000001403DB9C0",
+   "name": "sub_00000001403DB9C0",
+   "argument": 7,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x183",
+   "callee": "0x00000001403DB9C0",
+   "name": "sub_00000001403DB9C0",
+   "argument": 8,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f5524183d49180757b26efcf529e6eb9a5da10739f51297035edec669ab9a924",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:55:53",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:54:56Z",
+   "released": "2026-12-22 20:16:00Z",
+   "reason": "only the call to 0x1403DB9C0 differs (plus one schedule step around it): the original stores neither argument 5, 6 nor 7 ([rsp+0x28], [rsp+0x30], [rsp+0x38]) and keeps the word 0 at [rsp+0x40]; ours stores zeros in all three. Everything else is instruction for instruction equal",
+   "compiles": 5,
+   "distance": 1012,
+   "last_problem": "OBJECTS_OperateFunction68_EvilUrn: ours is 452 bytes, the original is 440",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:02:06"
+}
