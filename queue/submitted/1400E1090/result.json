@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400E1090",
+ "target": "sub_00000001400E1090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Initializer_1400E1090::Initializer_1400E1090, GetWatchers_1400E1090"
+ ],
+ "functions_verified": [
+  "0x00000001400E1090"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x140",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "moved the static guard's initialiser inline at +0x70 (54 bytes)",
+  "the initialiser at +0x72 shares the unwind entry around it"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cb4fa9bfc75924b6e836dd19576905bbca4c2f38741fa8a088b2229e4b7f35db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": "exe",
+ "tls_unneeded": false,
+ "time": "2026-12-23 19:22:41",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}
