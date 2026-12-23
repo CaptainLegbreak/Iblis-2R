@@ -1,4 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-19 17:52:05
-
-Complete primary Missile.cpp7017 SpawnOwnerSubMissile, real one incoming formal (known table explicitly casts this function). Three faithful bodies365→351→351/native354. Actual extra-field local initialized-1 then conditionalread fixes ALL descriptor/getter publication bytes; explicit value snapshot between GetTargetX and SetTargetX inert. Defined Win64 uintptr adjusted-member helper preserves both actual data-null and adjusted-address-wrap guards; actual targetX+30 source member has adequate object extent. Remaining ONLY missing MOV RCX,RAX immediately afterCreate and equivalent source/destination pointer operand roles through getter/setter tail; every other instruction aligns, no arithmetic/CFG gap. All152B descriptor, Create second0, owner, origin,missile177,skill/level/castId accurate. No padding/qualifiers/fakeuses/extraops/bodyclobber claims. Stop bounded instead of generic returnpointer register steering.
