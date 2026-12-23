@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 00:14:10Z",
+  "released": "2026-12-23 00:36:19Z",
+  "reason": "right logic and nearly the right blocks (785 bytes against 801); the original keeps the game table's pointer (0x141EDBBD0) in r15 through the whole loop, loaded before it and again after the client loop and the erase; ours loads it only where it is used, which moves every other register",
+  "compiles": 6,
+  "distance": 1016,
+  "last_problem": "sub_000000014030C890: ours is 785 bytes, the original is 801",
+  "best": true
+ }
+]
