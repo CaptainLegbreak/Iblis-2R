@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 09:48:08Z",
+  "released": "2026-12-23 09:55:56Z",
+  "reason": "One byte: lea rcx,[rdi+rbx] at +0x194 has base and index the other way round. std::vector::_Emplace_reallocate of a 128-byte record (copy 0x1406FC7C0, move 0x1401B03A0, destructor 0x1401B0410). Tried ten forms of the move loop, five of the growth body and 700 walked edits.",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "_Emplace_reallocate: 1 byte(s) differ, first at +0x197: ours 3b 48 8b d7 e8 00 00 00 / original 1f 48 8b d7 e8 30 16 ab",
+  "best": true
+ }
+]

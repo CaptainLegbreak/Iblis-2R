@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 09:48:08Z",
+  "released": "2026-12-23 09:55:56Z",
+  "reason": "EnTT emplace like 0x1406EF2D0 with a 208-byte component (0x1405AD6A0 constructs, 0x1405C0A00 moves, 0x1405BBA90 changes the array). The logic is exact; the original spills the insert index to [rsp+0x50] and keeps the new size in r13, ours keeps the index and recomputes the size. Tried order of the sizes, named pointers, the library's own body, copies of the two callees in the unit.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "emplace: ours is 426 bytes, the original is 435",
+  "best": true
+ }
+]

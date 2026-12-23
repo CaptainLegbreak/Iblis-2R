@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 09:48:08Z",
+  "released": "2026-12-23 09:55:56Z",
+  "reason": "The loop body is exact (int arrays of one drive the operand order: __m128i x[1]). Left: the opening. The original loads nCount into eax first and uses it for both branches (lea r8d,[rax+rax*2]; imul eax,r8d; mov edx,eax), copies the strides into r9 and r11, and starts the loop with lea r8,[r10+8]. Tried 230 forms: count and strides as 32 and 64 bit, strided helper, end pointer passed in, early return and else.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140ED17B0: ours ends after 185 bytes, but the original continues (next byte 44)"
+ }
+]
