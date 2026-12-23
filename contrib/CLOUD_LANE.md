@@ -23,6 +23,26 @@ is the owner's call), and runs the self-test (0x14002CA70 must reproduce byte fo
 only from `which wine64` is harmless: Debian puts it at `/usr/lib/wine/wine64`. The sandbox is lost when its session
 ends, so a new session repeats steps 1 and 2.
 
+## Lane checklist update (2026-12-23): read this before the older checklists below
+
+What changed since the 2026-12-13 checklist, checked in a fresh cloud session on 2026-12-23:
+
+- **The image must be the pages-filled one.** `build/config.json` now wants sha256 `67053568…` (README, "Image").
+  The split archive `d2r95032.7z.001/.002` that lanes 1 to 10 were given holds the old dump-derived copy (`88ea0272…`),
+  and `setup.py` refuses it. Ask the owner to attach the filled image (`d2r95032-filled.pe`, split into parts under
+  about 9 MB, as before) to the lane's chat, and check its hash before anything else.
+- **Bootstrap is quick now.** With the right image, `env -u TMPDIR contrib/bootstrap_cloud.sh ~/image/d2r95032.pe claude`
+  took about 80 seconds in all, the toolset download included (cl 19.28.29924, self-test 0x14002CA70 byte for byte).
+  `TMPDIR` must still be unset for Wine.
+- **Chat ids.** Lanes `2r-l1` to `2r-l27` have all been used, several by chats still running. A new lane takes a lane
+  number above 30 (`2r-l31k`, `2r-l32k`, ...); check `grep -r <id> queue` prints nothing and `board.py` doesn't list it.
+- **What to claim.** The size advice below (`--fresh --min-size 50 --max-size 200`) is out of date: under 300 bytes
+  nearly everything is done or tried. Follow AGENTS.md "Families first" and "Pace" (owner, 2026-12-21 and 22): plain
+  `grind.py`, count KB, stay in one area with `claim.py --area <area>` (`--areas` lists them), and look at which areas
+  other chats hold first (`board.py --open 10`, then the areas of their claims).
+- **Never import `claim.py` from Python** (for example to reach its helpers): its top level runs and claims a batch,
+  and pushes it. Use `tools/workqueue.py` for helpers such as `areas()`.
+
 ## Lane checklist (2026-12-13, lane 1, chat `2r-l1m2`)
 
 What a fresh cloud session needs, in order. Verified end to end: image hash, self-test, and 0x140C31CA0 matched
