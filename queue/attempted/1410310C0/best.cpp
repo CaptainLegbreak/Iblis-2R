@@ -19,9 +19,11 @@ struct CellKey_14102AF00
 
 __forceinline bool operator==(const CellKey_14102AF00& a, const CellKey_14102AF00& b)
 {
-    for (unsigned int i = 0; i < 3; ++i)
+    const int* q = &b.x;
+    const int* p = &a.x;
+    for (unsigned int i = 0; i < 3; ++i, ++p, ++q)
     {
-        if ((&a.x)[i] != (&b.x)[i])
+        if (*p != *q)
             return false;
     }
     return true;
@@ -55,23 +57,21 @@ struct PointGrid_14102AF00
     {
         return _mm_min_ps(_mm_max_ps(v, _mm_loadu_ps(aMinimum)), _mm_loadu_ps(aMaximum));
     }
-    int FindCell(const CellKey_14102AF00& tKey, unsigned int nMask) const;
+    const CellSlot_14102AF00* FindCell(const CellKey_14102AF00& tKey, unsigned int nMask) const;
 };
 
 struct Vec_1410310C0
 {
-    union { float a[2]; long long n; };
-
-    Vec_1410310C0() {}
-    Vec_1410310C0(const Vec_1410310C0& t) : n(t.n) {}
-    Vec_1410310C0& operator=(const Vec_1410310C0& t) { n = t.n; return *this; }
+    int x;
+    int y;
 };
 // An index into an array; the shared invalid one means "none".
 struct Index_1410310C0
 {
     int nValue;
 };
-extern int g_0000000141D38140;   // 0x0000000141D38140
+extern Index_1410310C0 g_0000000141D38140;   // 0x0000000141D38140
+// iblis: differs the invalid index is an index object, not a plain int
 // Where an element lives: which storage, and its place there.
 struct Place_1410310C0
 {
@@ -103,7 +103,7 @@ struct View_1410310C0
 
     inline View_1410310C0() : pData(nullptr), nStride(0) {}
     inline View_1410310C0(const void* p, unsigned int c, unsigned int s) : pData((const char*)p), nStride(s) {}
-    inline T operator[](unsigned int nIndex) const { return *(const T*)(pData + nStride * nIndex); }
+    inline const T& operator[](unsigned int nIndex) const { return *(const T*)(pData + nIndex * nStride); }
 };
 
 __forceinline bool IsStrideOk(unsigned int n, unsigned int nSize) { return !n || n >= nSize; }
@@ -137,7 +137,7 @@ struct Storages_1410310C0
     template<class T>
     inline View_1410310C0<T> GetStream(int nStorage, Index_1410310C0 tStream) const
     {
-        if (tStream.nValue != g_0000000141D38140)
+        if (tStream.nValue != g_0000000141D38140.nValue)
             return ppStorages[nStorage]->pStreams[(unsigned int)tStream.nValue].template As<T>();
         return View_1410310C0<T>();
     }
@@ -153,10 +153,10 @@ struct Object_1410322D0
     float fScale;                           // 0x04
     char unk0x08[0x18];
     const Handles_1410310C0* pRefs;         // 0x20
-    char unk0x38[0x10];
+    char unk0x28[0x10];
     const Storages_1410310C0* pSource;      // 0x38
     Index_1410310C0 tStream;                // 0x40
-    char unk0x54[4];
+    char unk0x44[4];
     Vec_1410310C0* pPositions;              // 0x48
     float* pDistances;                      // 0x50
     unsigned int nPending;                  // 0x58
@@ -165,16 +165,14 @@ struct Object_1410322D0
     {
         // The distance is worked out on splatted values; only the first lane is stored.
         const __m128 vFirst = _mm_load_ss(&fScale);
-        const __m128 vScale = _mm_shuffle_ps(vFirst, vFirst, 0);
         const size_t n = nPending;
         pPositions[n] = tPosition;
         nPending = (unsigned int)n + 1;
         pDistances[n] = _mm_cvtss_f32(_mm_mul_ss(_mm_sqrt_ss(_mm_shuffle_ps(vDistanceSq, vDistanceSq, 0)), vFirst));
     }
 };
-void sub_0000000141032F50(Object_1410322D0* pObject, int nPending);   // 0x0000000141032F50
 void sub_00000001410322D0(Object_1410322D0* pObject);   // 0x00000001410322D0
-
+void sub_0000000141032F50(Object_1410322D0* pObject, int nPending);   // 0x0000000141032F50
 __forceinline unsigned int FloatBits_14102AF00(float f)
 {
     return (unsigned int)_mm_cvtsi128_si32(_mm_castps_si128(_mm_set_ss(f)));
@@ -248,7 +246,7 @@ __forceinline unsigned int Hash_14102AF00(CellKey_14102AF00 tKey)
     return ((unsigned int)tKey.y * 0x12740A5u) ^ ((unsigned int)tKey.z * 0x4F9FFB7u) ^ ((unsigned int)tKey.x * 0x466F45Du);
 }
 
-__forceinline int PointGrid_14102AF00::FindCell(const CellKey_14102AF00& tKey, unsigned int nMask) const
+__forceinline const CellSlot_14102AF00* PointGrid_14102AF00::FindCell(const CellKey_14102AF00& tKey, unsigned int nMask) const
 {
     unsigned int nHash = Hash_14102AF00(tKey);
     nHash &= nMask;
@@ -257,27 +255,22 @@ __forceinline int PointGrid_14102AF00::FindCell(const CellKey_14102AF00& tKey, u
     while (!(pSlot->tKey == tKey))
     {
         if (pSlot->nCell < 0)
-            return -1;
+            return nullptr;
         ++nStep;
         nHash += nStep;
         nHash &= nMask;
         pSlot = &pSlots[nHash];
     }
-    return pSlot->nCell;
+    if (pSlot->nCell < 0)
+        return nullptr;
+    return pSlot;
 }
 
 struct CellBound_14102AF00
 {
-    int a[4];
+    int x; int y; int z; int w;
 };
 
-struct CellRange_14102AF00
-{
-    CellKey_14102AF00 tKey;                 // 0x00
-    int nUnused;                            // 0x0C
-    CellBound_14102AF00 tHigh;              // 0x10
-    CellBound_14102AF00 tLow;               // 0x20
-};
 
 struct Float4
 {
@@ -317,28 +310,31 @@ void sub_00000001410310C0(const PointGrid_14102AF00* pGrid, const Vector3_140932
         const Float4 vPosition(Load3_14102AF00(pPosition));
         const Float4 vCell = Float4(_mm_load1_ps(&pGrid->fInverseCellSize)) * vPosition;
         const Float4 vRadius(pGrid->fInverseCellSize * fRadius);
-        CellRange_14102AF00 tRange;
+        CellKey_14102AF00 tKey;
+        CellBound_14102AF00 tLow;
+        CellBound_14102AF00 tHigh;
         const Float4 vLow = Clamp(pGrid, vCell - vRadius);
         const Float4 vHigh = Clamp(pGrid, vRadius + vCell);
-        Store(&tRange.tLow, FloorToInt(vLow));
-        Store(&tRange.tHigh, FloorToInt(vHigh));
-        for (tRange.tKey.z = tRange.tLow.a[2]; tRange.tKey.z <= tRange.tHigh.a[2] && tRange.tKey.z >= tRange.tLow.a[2]; ++tRange.tKey.z)
+        Store(&tLow, FloorToInt(vLow));
+        Store(&tHigh, FloorToInt(vHigh));
+        for (tKey.z = tLow.z; tKey.z <= tHigh.z && tKey.z >= tLow.z; ++tKey.z)
         {
-            for (tRange.tKey.y = tRange.tLow.a[1]; tRange.tKey.y <= tRange.tHigh.a[1] && tRange.tKey.y >= tRange.tLow.a[1]; ++tRange.tKey.y)
+            for (tKey.y = tLow.y; tKey.y <= tHigh.y && tKey.y >= tLow.y; ++tKey.y)
             {
-                for (tRange.tKey.x = tRange.tLow.a[0]; tRange.tKey.x <= tRange.tHigh.a[0] && tRange.tKey.x >= tRange.tLow.a[0]; ++tRange.tKey.x)
+                for (tKey.x = tLow.x; tKey.x <= tHigh.x && tKey.x >= tLow.x; ++tKey.x)
                 {
-                    int nCell = pGrid->FindCell(tRange.tKey, nMask);
-                    if (nCell < 0)
+                    const CellSlot_14102AF00* pSlot = pGrid->FindCell(tKey, nMask);
+                    if (!pSlot)
                         continue;
+                    const int nCell = pSlot->nCell;
                     const Cell_14102AF00& tCell = pGrid->pCells[(unsigned int)nCell];
-                    const __m128 vRadiusSq = _mm_load_ss(&pSink->fRadiusSq);
-                    unsigned int nPending = pSink->nPending;
                     const __m128* pPoint = tCell.pPoints;
                     const unsigned int nPoints = tCell.nPoints;
+                    const __m128 vRadiusSq = _mm_load_ss(&pSink->fRadiusSq);
+                    unsigned int nPending = pSink->nPending;
                     for (unsigned int i = 0; i < nPoints; ++i, ++pPoint)
                     {
-                        __m128 v = _mm_sub_ps(_mm_and_ps(_mm_loadu_ps((const float*)pPoint), Mask3_14102AF00()), vPosition.m);
+                        __m128 v = _mm_sub_ps(_mm_and_ps(Mask3_14102AF00(), *pPoint), vPosition.m);
                         v = _mm_mul_ps(v, v);
                         const __m128 vDistance = _mm_add_ss(_mm_add_ss(v, _mm_shuffle_ps(v, v, 0x55)), _mm_movehl_ps(v, v));
                         if (_mm_ucomigt_ss(vRadiusSq, vDistance))
