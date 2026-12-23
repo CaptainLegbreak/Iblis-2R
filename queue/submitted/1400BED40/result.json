@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400BED40",
+ "target": "sub_00000001400BED40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): InventoryPtr_1400BED40::Reset, InventoryPtr_1400BED40::operator->, UNITS_InitStaticPath, UNITS_Announce, ITEMS_HasInventoryValue, ITEMS_HasInventory, ITEMS_SetFlag, ITEMS_AllocInventory"
+ ],
+ "functions_verified": [
+  "0x00000001400BED40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1b5",
+   "callee": "0x00000001402537A0",
+   "name": "",
+   "argument": 2,
+   "removed": "mov edx, 0x2b7e1516",
+   "bytes": "ba16157e2b"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [
+  {
+   "callee": "0x00000001402537A0",
+   "name": "sub_00000001402537A0",
+   "argument": 2,
+   "zeros": 1,
+   "number": 729683222
+  }
+ ],
+ "imports": {},
+ "source_sha256": "7124d9e77fc6cec5374aa3beeba1267be4f61c4f8f0bef6b1d2d91815ff47882",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:46:20",
+ "contributor": "claude",
+ "chat": "2r-l24p",
+ "attempts": 2,
+ "history": []
+}
