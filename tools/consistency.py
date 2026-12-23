@@ -318,9 +318,17 @@ def build():
     return reg
 
 
+_REGISTRY = {}
+
+
 def registry():
+    """The registry, read again only when its file changed (a tool that judges many units asks for it each time)."""
     try:
-        return json.load(open(REGISTRY))
+        st = os.stat(REGISTRY)
+        key = (st.st_mtime_ns, st.st_size)
+        if _REGISTRY.get('key') != key:
+            _REGISTRY.update(key=key, reg=json.load(open(REGISTRY)))
+        return _REGISTRY['reg']
     except (OSError, ValueError):
         return dict(functions={}, data={})
 

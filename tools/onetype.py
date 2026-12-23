@@ -64,7 +64,7 @@ def survey():
             n = max(names[va], key=lambda x: (not placeholder(x), names[va][x], x))
         if n in ('data', 'value', 'instance', 'allocator', 'empty_string_', 'default_instance_'):      # says nothing on its own
             n = max(names[va], key=lambda x: (names[va][x], x))
-        if placeholder(n):
+        if re.fullmatch(r'g_[0-9A-Fa-f]+', n):
             n = 'g_%016X' % int(va, 16)
         generic = n in ('data', 'value', 'instance', 'allocator', 'empty_string_', 'default_instance_')
         for v, t1, n1 in where[va]:
