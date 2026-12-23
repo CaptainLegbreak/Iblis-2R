@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140292F40",
+ "target": "SKILLS_GetMinPhysDamage",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATLIST_UnitGetStatValue, SKILLS_GetWeaponDamage, DATATBLS_ApplyRatio"
+ ],
+ "functions_verified": [
+  "0x0000000140292F40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4c",
+   "callee": "0x0000000140292E00",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9",
+   "tail": true
+  },
+  {
+   "at": "+0x46",
+   "callee": "0x0000000140292E00",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0",
+   "tail": true
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "84ec3a6b06b057164d98904642e127a080e24fb4795208a9d3721140950b2275",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 07:16:30",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 7,
+ "history": []
+}
