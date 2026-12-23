@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-23 00:43:14Z",
+  "released": "2026-12-23 05:28:01Z",
+  "reason": "19 bytes left: rbx and rsi are swapped between the key and the recovered block, and the byte loop must walk the recovered block (load of the expected byte first, then the recovered one).",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_00000001414D08F0+0xac: sub_00000001414D06E0 is marked 0x1414d06e0 but the original uses 0x101d2099f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
+  "best": true
+ }
+]
