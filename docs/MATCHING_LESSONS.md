@@ -4598,3 +4598,23 @@ More from the same evening:
 - **`lea rax, [local]; cmovge rax, rdx; mov edi, [rax]`** for a minimum: hold `std::min`'s result as `const int&` and put an empty loop before it is read (0x140CA8B20, open).
 - **Which locals share a stack slot**: a helper's locals all live in one scope at the place where it is inlined. Blocks in the target itself share; locals declared at the top of it don't.
 
+
+## Lists of widgets, per-arm returns and small points (2r-8osc, 2026-12-23, fifth)
+
+- **`setae al` (or `setg al`) after two arms have merged, then `test al, al`**: each arm returns the whole comparison, `if (nOrientation == 2) return a >= b * f;
+  return c >= d * f;`, in an inline function. Written with the values picked first and compared once, the result is a jump (0x1406AF4E0).
+- **A member the original compares in memory and reads again later, where ours loads it into a register once and again on the path with calls**: the first test is an
+  inline function with two returns (`if (p->nWay == 2) return true; return false;`) (0x1406AF4E0).
+- **An array's size read again after a loop that compares with it**: read it behind the loop through a reference to the array as one of const entries
+  (`Array<const T>&`); a getter, a copy or an empty loop doesn't do it (0x1406B09C0).
+- **`mov rax,[p]; mov [x],eax; shr rax,20h; mov [y],eax`** for a returned point: copy it once more into a local (`const Point t = tFrom;`) before its members are used. A
+  function's points by value, each through such a copy, give the packed form with `mov r10,[rax]; ...; shr r10,20h` as well (0x1406B1600).
+- **Two loads, then two stores of a point's members**: `const int nX = tFrom.nX; const int nY = tFrom.nY;` first (0x1406B09C0).
+- **The order of two loads in a sum the compiler sorts by offset**: read the first one into a local and add it through a const reference (0x1406B09C0, 0x1406B1600).
+- **One register pair left in an index**: `long long n = nLast - 1;` as the member of a local class, used through a const reference (0x1406B09C0).
+- **An empty loop at the head of a loop's body** kept the compiler from holding 0 in a register for the whole function (0x1406AF4E0).
+- **`mov rcx,[rax]; mov r9,[rcx+8]; mov rcx,rax; call r9`** for a virtual call right after the object was fetched by a call: `// iblis: std:c++17` gives it from the plain source.
+- **A string read through its constructor's result** (`call String; mov rsi, rax; mov rbx,[rax]`): the helper takes the string by value and the class has a declared move
+  constructor nobody calls, so the copy is elided (0x140CA4000).
+- **The default allocator's static, inlined twice**: without volatile the first copy has `lea rcx,[guard]` before the stores (0x140CA4000).
+- **Growth of the game's arrays** with `cmovae rbx, half` over 1: it is still `n = cap + cap / 2; if (n < cap + 1) n = cap + 1;`, the compiler takes `cap` out (0x1406AF4E0).
