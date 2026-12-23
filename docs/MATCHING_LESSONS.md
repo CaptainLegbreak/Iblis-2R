@@ -3943,3 +3943,14 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
   0x1403E6290, 0x14042CEE0).
 - **Two constants stored as one 16-byte constant**: `_mm_storeu_si128` with `_mm_set_epi64x` (labelled; 0x14035D530, not finished).
 - For functions with a switch, a diff that stops at the first `$LN` label hides the rest: compare to the end of the section.
+
+## 2026-12-22, chat 2r-8osc: temporaries bound to a reference, and what 0x14066E050 / 0x14066E0F0 opened
+
+- **Stack slots in another order than ours** (0x140CE2C50, solved): an object returned by value and bound to a reference (`T&& t = f();` or
+  `const T& t = f();`) gets a temporary's slot, above the named locals; `T t = f();` and `T t(args)` get a named one, below. When only `[rbp-x]` offsets of whole
+  objects are swapped, try this before anything else. The reverse holds for a raw buffer: a class with an empty constructor instead of a char array (0x1404D2C30).
+- **`mov rax,[obj+n]; mov rcx,[rax]` for `*obj->pp` as the first argument**: declare the callee as a member function (`(*obj->pp)->f(x)`); the plain function loads both into rcx.
+- **A callback class whose storage array is a direct member** is placed with the buffers (high); inside a union it is not.
+- **Both bodies of the button functions in the unit** solved 0x14068BA70, 0x140CF2430, 0x140D55C40, 0x140D43D70 and 0x140CE2C50 at once or nearly. Copy the namespaces from
+  `queue/*/0000000140D55C40`-style units (search for `Known_14066E050`). About 40 more callers are untried.
+- **A flag stored after two branches** (0x140CF2430): store it in each branch; as a function's result it is stored after the next test is read.
