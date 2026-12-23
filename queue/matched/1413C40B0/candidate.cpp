@@ -15,9 +15,13 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
-void sub_00000001413C47C0(void* pTo, const void* pFrom);   // 0x00000001413C47C0
+struct RepeatedPtrField_1413C47C0
+{
+    void MergeFrom(const RepeatedPtrField_1413C47C0& other);   // 0x00000001413C47C0
+};
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
 extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
@@ -97,7 +101,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -151,7 +155,7 @@ struct ProtoString_Typed
     char aBuffer[16];
     void Append(const ProtoString_Typed& from)
     {
-        sub_000000014005F130(this, from.pData, from.nSize);
+        sub_000000014005F130((String_140035890*)this, (const char*)from.pData, from.nSize);
     }
 };
 struct Message_1413C40B0
@@ -168,6 +172,6 @@ void Message_1413C40B0::MergeFrom(const Message_1413C40B0& from)
 {
 #line 1148 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\generic_resource.pb.cc"
     GOOGLE_CHECK_NE(&from, this);
-    sub_00000001413C47C0(&field_38, &from.field_38);
+    ((RepeatedPtrField_1413C47C0*)(&field_38))->MergeFrom(*(const RepeatedPtrField_1413C47C0*)(&from.field_38));
     field_8.Append(from.field_8);
 }

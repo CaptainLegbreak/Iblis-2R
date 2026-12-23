@@ -69,18 +69,19 @@ struct Message_141382CA0
     }
 };
 
-struct RepeatedPtrField_14015C740{Message_141382CA0** data;int index,count,capacity;};
-void Reserve(RepeatedPtrField_14015C740*,int); // 0x0000000140A692E0
+struct Array_140A692E0{
+    void Reserve(int nMinimum);   // 0x0000000140A692E0
+Message_141382CA0** data;int index,count,capacity;};
 
 // RepeatedPtrField::Add: reuses a cleared element when one is left, otherwise grows the array if it is full and
 // appends a new message.
 // 0x0000000141382CA0
-Message_141382CA0* sub_0000000141382CA0(RepeatedPtrField_14015C740* pool)
+Message_141382CA0* sub_0000000141382CA0(Array_140A692E0* pool)
 {
     if (pool->index < pool->count)
         return pool->data[pool->index++];
     if (pool->count == pool->capacity)
-        Reserve(pool, pool->capacity + 1);
+        pool->Reserve(pool->capacity + 1);
     auto raw = (Message_141382CA0*)GetAllocator()->Allocate(0x40, 16);
     Message_141382CA0* object = raw ? new (raw) Message_141382CA0 : nullptr;
     ++pool->count;

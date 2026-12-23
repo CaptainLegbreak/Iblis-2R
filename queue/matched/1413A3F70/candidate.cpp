@@ -1,4 +1,7 @@
-void Restart(void* p);   // 0x000000014131F280
+struct Handle_14131F280
+{
+    unsigned long long* Restart();   // 0x000000014131F280
+};
 
 struct sub_00000001413A3F70Owner
 {
@@ -17,5 +20,5 @@ void sub_00000001413A3F70(sub_00000001413A3F70Strc* p)
 {
     char* pObj = p->pOwner->p148;
     if (pObj)
-        Restart(pObj + 0xA0);
+        ((Handle_14131F280*)(pObj + 0xA0))->Restart();
 }

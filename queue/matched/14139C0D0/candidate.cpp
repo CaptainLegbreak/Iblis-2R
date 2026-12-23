@@ -2,22 +2,23 @@
 struct FILE;
 extern "C" int setvbuf(FILE* pFile, char* pBuffer, int nMode, unsigned long long nSize);
 
-struct FileBuf_14139C0D0
+struct _iobuf;
+struct FileBuf_14139D070
 {
+    void _Init(_iobuf* _File, int _Which);   // 0x000000014139D070
     char unk0x00[0x80];
     FILE* pFile;                            // 0x80
 
-    FileBuf_14139C0D0* SetBuf(char* pBuffer, long long nCount);
+    FileBuf_14139D070* SetBuf(char* pBuffer, long long nCount);
 };
 
-void _Init(FileBuf_14139C0D0* pThis, FILE* pFile, int nMode);   // 0x000000014139D070
 
 // 0x000000014139C0D0
-FileBuf_14139C0D0* FileBuf_14139C0D0::SetBuf(char* pBuffer, long long nCount)
+FileBuf_14139D070* FileBuf_14139D070::SetBuf(char* pBuffer, long long nCount)
 {
     int nMode = pBuffer == nullptr && nCount == 0 ? 4 : 0;
     if (pFile == nullptr || setvbuf(pFile, pBuffer, nMode, nCount) != 0)
         return nullptr;
-    _Init(this, pFile, 1);
+    this->_Init((_iobuf*)pFile, 1);
     return this;
 }

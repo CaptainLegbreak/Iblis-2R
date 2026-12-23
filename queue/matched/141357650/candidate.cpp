@@ -1,5 +1,5 @@
 // A string stream buffer: the get and put areas are reached through pointers to the pointers and counts.
-struct StringBuf_141357650
+struct Object_1413578A0
 {
     const void* pVtbl;                  // 0x00
     char aUnknown08[0x10];
@@ -18,11 +18,11 @@ struct StringBuf_141357650
 
 extern const char g_00000001417FAAB8[];   // 0x00000001417FAAB8
 void sub_00000001407C3A90(void* pMemory, unsigned long long nSize);   // 0x00000001407C3A90
-void sub_00000001413578A0(StringBuf_141357650* pBuf);   // 0x00000001413578A0
+void sub_00000001413578A0(Object_1413578A0* pObject);   // 0x00000001413578A0
 
 // Destroys the buffer: frees the text it allocated, clears both areas, then runs the base destructor.
 // 0x0000000141357650
-void sub_0000000141357650(StringBuf_141357650* pBuf)
+void sub_0000000141357650(Object_1413578A0* pBuf)
 {
     pBuf->pVtbl = g_00000001417FAAB8;
     if (pBuf->nState & 1)

@@ -29,7 +29,7 @@ struct Sentry_14139CE30
     bool bOk;                               // 0x08
 };
 
-void sub_000000014139CC90(char* pMember);   // 0x000000014139CC90
+Ostream_14139CE30* sub_000000014139CC90(Ostream_14139CE30* pThis);   // 0x000000014139CC90
 
 // Output sentry constructor: locks the stream buffer, flushes a tied stream when the stream is good, and records
 // whether the stream is good.
@@ -51,7 +51,7 @@ Sentry_14139CE30* sub_000000014139CE30(Sentry_14139CE30* pThis, Ostream_14139CE3
         pThis->bOk = true;
         return pThis;
     }
-    sub_000000014139CC90(reinterpret_cast<char*>(pTie));
+    sub_000000014139CC90((Ostream_14139CE30*)(reinterpret_cast<char*>(pTie)));
     pThis->bOk = pStream->Ios()->nState == 0;
     return pThis;
 }

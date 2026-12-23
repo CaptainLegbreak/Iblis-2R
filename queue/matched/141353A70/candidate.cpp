@@ -8,11 +8,14 @@ struct PairKeyedIntOwner
     char aMap[0x10];            // 0x110 (PairKeyedIntMap)
 };
 
-int* sub_0000000141357D10(PairKeyedIntMap* pMap, const unsigned long long* pKey);   // 0x0000000141357D10
+struct Map_141357D10
+{
+    void** sub_0000000141357D10(const unsigned long long& nKeyRef);   // 0x0000000141357D10
+};
 
 // 0x0000000141353A70
 void sub_0000000141353A70(PairKeyedIntOwner* pOwner, unsigned int nHigh, unsigned int nLow, int nValue)
 {
     unsigned long long nKey = ((unsigned long long)nHigh << 32) | nLow;
-    *sub_0000000141357D10((PairKeyedIntMap*)pOwner->aMap, &nKey) = nValue;
+    *((int*)((Map_141357D10*)((PairKeyedIntMap*)pOwner->aMap))->sub_0000000141357D10(*(const unsigned long long*)(&nKey))) = nValue;
 }

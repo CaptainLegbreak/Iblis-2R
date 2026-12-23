@@ -59,7 +59,8 @@ struct MemberV_141368B20
 
 struct D2BucketTable;
 void Member_140079D20(D2BucketTable* pTable);   // 0x0000000140085E30
-void sub_000000014131F210(void* pMember);   // 0x000000014131F210
+struct Owner_000000014131F210;
+void sub_000000014131F210(Owner_000000014131F210* pThis);   // 0x000000014131F210
 
 struct MemberA_141368B20
 {
@@ -71,7 +72,7 @@ struct MemberB_141368B20
 {
     char data[0x10];
 
-    __forceinline ~MemberB_141368B20() { sub_000000014131F210((void*)this); }
+    __forceinline ~MemberB_141368B20() { sub_000000014131F210((Owner_000000014131F210*)((void*)this)); }
 };
 struct Base_141368B20
 {

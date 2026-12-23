@@ -25,7 +25,10 @@ struct Buffer_1413A8500
     }
 };
 
-void sub_00000001413A6840(void* pObject);   // 0x00000001413A6840
+struct Object_1413A6840
+{
+    ~Object_1413A6840();   // 0x00000001413A6840
+};
 
 // An entry member with its own out-of-line destructor.
 struct Member1413A6840_1413A8500
@@ -34,7 +37,7 @@ struct Member1413A6840_1413A8500
 
     ~Member1413A6840_1413A8500()
     {
-        sub_00000001413A6840((void*)this);
+        ((Object_1413A6840*)((void*)this))->~Object_1413A6840();
     }
 };
 

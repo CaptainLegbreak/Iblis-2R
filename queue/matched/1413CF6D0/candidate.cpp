@@ -1,3 +1,5 @@
+#include <new>
+
 struct IAllocator
 {
     virtual void Slot0();
@@ -24,7 +26,10 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void* Object_1413CF4D0(void* pMemory);   // 0x00000001413CF4D0
+struct Object_1413CF4D0
+{
+    Object_1413CF4D0();   // 0x00000001413CF4D0
+};
 
 // Allocates a 0x60-byte object from the engine allocator and constructs it.
 // 0x00000001413CF6D0
@@ -32,6 +37,6 @@ void* sub_00000001413CF6D0()
 {
     void* pMemory = GetAllocator()->Alloc(0x60, 0x10);
     if (pMemory)
-        return Object_1413CF4D0(pMemory);
+        return ((void*)new (pMemory) Object_1413CF4D0());
     return nullptr;
 }

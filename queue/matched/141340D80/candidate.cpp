@@ -10,14 +10,15 @@ struct sub_0000000141340D80_Self
     bool bPending;                                   // +0x120
 };
 
-void sub_000000014081FE40(void* pObject);   // 0x000000014081FE40
+struct Connection_140822BE0;
+void sub_000000014081FE40(Connection_140822BE0* pConnection);   // 0x000000014081FE40
 
 // 0x0000000141340D80
 void sub_0000000141340D80(sub_0000000141340D80_Self* pSelf)
 {
     if (pSelf->pObject && pSelf->bPending)
     {
-        sub_000000014081FE40(pSelf->pObject);
+        sub_000000014081FE40((Connection_140822BE0*)pSelf->pObject);
         pSelf->bPending = false;
     }
 }

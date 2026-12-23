@@ -1,0 +1,7 @@
+void sub_0000000141390BB0(void* a1, unsigned char a2);   // 0x0000000141390BB0
+
+// 0x00000001413924D0
+void sub_00000001413924D0(char* p1)
+{
+    sub_0000000141390BB0(*(void**)(p1 + 0x8), *(unsigned char*)(p1 + 0x10));
+}

@@ -9,15 +9,16 @@
 bool sub_00000001413D2BF0(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413D2BF0
 // iblis: differs uses the header's CodedInputStream so the inline ReadMessageNoVirtual matches
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_1413E0160
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-void* sub_00000001413E0160(RepeatedPtrField_14015C740* pField);   // 0x00000001413E0160
-::google::protobuf::string* sub_0000000140690780(RepeatedPtrField_14015C740* pField);   // 0x0000000140690780
+struct Message_1413E0160;
+Message_1413E0160* sub_00000001413E0160(RepeatedPtrField_1413E0160* pField);   // 0x00000001413E0160
+::google::protobuf::string* sub_0000000140690780(RepeatedPtrField_1413E0160* pField);   // 0x0000000140690780
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -85,9 +86,9 @@ struct Message_1413DF240
     char pad10[0x20];
     unsigned int _has_bits_[1];
     int _cached_size_;
-    RepeatedPtrField_14015C740 field1_;
-    RepeatedPtrField_14015C740 field2_;
-    inline Msg_00000001413D2BF0* add_field1() { return reinterpret_cast<Msg_00000001413D2BF0*>(sub_00000001413E0160(&field1_)); }
+    RepeatedPtrField_1413E0160 field1_;
+    RepeatedPtrField_1413E0160 field2_;
+    inline Msg_00000001413D2BF0* add_field1() { return reinterpret_cast<Msg_00000001413D2BF0*>(((void*)sub_00000001413E0160(&field1_))); }
     inline ::google::protobuf::string* add_field2() { return sub_0000000140690780(&field2_); }
     inline int field2_size() const { return field2_.nSize; }
     inline const ::google::protobuf::string& field2(int index) const {

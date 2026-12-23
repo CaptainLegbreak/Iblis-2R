@@ -24,7 +24,8 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void* sub_00000001413DD530(void* pMemory);   // 0x00000001413DD530
+struct D2Message1413DD530Strc;
+void* sub_00000001413DD530(D2Message1413DD530Strc* pObject);   // 0x00000001413DD530
 
 // Allocates a 0x80-byte object through the global allocator and constructs it.
 // 0x00000001413DD6D0
@@ -32,6 +33,6 @@ void* sub_00000001413DD6D0()
 {
     void* pMemory = GetAllocator()->Alloc(0x80, 16);
     if (pMemory)
-        return sub_00000001413DD530(pMemory);
+        return sub_00000001413DD530((D2Message1413DD530Strc*)pMemory);
     return nullptr;
 }

@@ -25,7 +25,8 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void sub_000000014131F210(void* p0);   // 0x000000014131F210
+struct Owner_000000014131F210;
+void sub_000000014131F210(Owner_000000014131F210* pThis);   // 0x000000014131F210
 extern const char g_0000000141717530[];   // 0x0000000141717530
 
 // Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
@@ -33,15 +34,15 @@ extern const char g_0000000141717530[];   // 0x0000000141717530
 // 0x0000000141343B70
 void* sub_0000000141343B70(void* pObject, unsigned int nFlags)
 {
-    sub_000000014131F210(reinterpret_cast<char*>(pObject) + 0x88);
-    sub_000000014131F210(reinterpret_cast<char*>(pObject) + 0x78);
-    sub_000000014131F210(reinterpret_cast<char*>(pObject) + 0x68);
-    sub_000000014131F210(reinterpret_cast<char*>(pObject) + 0x58);
-    sub_000000014131F210(reinterpret_cast<char*>(pObject) + 0x48);
-    sub_000000014131F210(reinterpret_cast<char*>(pObject) + 0x38);
-    sub_000000014131F210(reinterpret_cast<char*>(pObject) + 0x28);
-    sub_000000014131F210(reinterpret_cast<char*>(pObject) + 0x18);
-    sub_000000014131F210(reinterpret_cast<char*>(pObject) + 0x8);
+    sub_000000014131F210((Owner_000000014131F210*)(reinterpret_cast<char*>(pObject) + 0x88));
+    sub_000000014131F210((Owner_000000014131F210*)(reinterpret_cast<char*>(pObject) + 0x78));
+    sub_000000014131F210((Owner_000000014131F210*)(reinterpret_cast<char*>(pObject) + 0x68));
+    sub_000000014131F210((Owner_000000014131F210*)(reinterpret_cast<char*>(pObject) + 0x58));
+    sub_000000014131F210((Owner_000000014131F210*)(reinterpret_cast<char*>(pObject) + 0x48));
+    sub_000000014131F210((Owner_000000014131F210*)(reinterpret_cast<char*>(pObject) + 0x38));
+    sub_000000014131F210((Owner_000000014131F210*)(reinterpret_cast<char*>(pObject) + 0x28));
+    sub_000000014131F210((Owner_000000014131F210*)(reinterpret_cast<char*>(pObject) + 0x18));
+    sub_000000014131F210((Owner_000000014131F210*)(reinterpret_cast<char*>(pObject) + 0x8));
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_0000000141717530;
     if (nFlags & 1)
     {

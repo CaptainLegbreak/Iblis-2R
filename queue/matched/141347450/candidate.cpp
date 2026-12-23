@@ -12,7 +12,8 @@ struct Record_141347450
     unsigned short nFlags;                  // 0x34
 };
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 class Source_141347450
 {
@@ -34,7 +35,7 @@ Record_141347450 Source_141347450::GetRecord() const
 {
     Record_141347450 tRecord;
     tRecord.nId = nId;
-    sub_000000014005CDA0(&tRecord.tName, pName, nNameLength);
+    sub_000000014005CDA0((String_140035890*)&tRecord.tName, (const char*)pName, nNameLength);
     tRecord.nValue = nValue;
     tRecord.nFlags = nFlags;
     return tRecord;

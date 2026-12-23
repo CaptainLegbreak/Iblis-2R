@@ -17,8 +17,8 @@ struct ProtoString_1413B9650
 
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
-struct sub_00000001413CD960_SubMessage;
-void sub_00000001413CBB10(sub_00000001413CD960_SubMessage* pThis);   // 0x00000001413CBB10
+struct Message_1413CBB10;
+void sub_00000001413CBB10(Message_1413CBB10* pThis);   // 0x00000001413CBB10
 
 struct sub_00000001413CD960_Message
 {
@@ -33,7 +33,7 @@ struct sub_00000001413CD960_Message
     }
     char unk0x34[0x04];
     ProtoString_1413B9650* pName;            // +0x38
-    sub_00000001413CD960_SubMessage* pChild;       // +0x40
+    Message_1413CBB10* pChild;       // +0x40
 };
 
 // 0x00000001413CD960

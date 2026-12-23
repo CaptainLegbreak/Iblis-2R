@@ -5,16 +5,19 @@
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 
-bool sub_00000001413B96A0(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413B96A0
+struct Message_1413B96A0;
+struct CodedInputStream;
+bool sub_00000001413B96A0(Message_1413B96A0* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413B96A0
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_1413BC990
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-void* sub_00000001413BC990(RepeatedPtrField_14015C740* pField);   // 0x00000001413BC990
+struct Message_1413BC990;
+Message_1413BC990* sub_00000001413BC990(RepeatedPtrField_1413BC990* pField);   // 0x00000001413BC990
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -71,7 +74,7 @@ struct Msg_00000001413B96A0
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_00000001413B96A0(this, input);
+        return sub_00000001413B96A0((Message_1413B96A0*)this, input);
     }
 };
 
@@ -82,10 +85,10 @@ struct Message_1413BBE10
     char pad10[0x20];
     unsigned int _has_bits_[1];
     int _cached_size_;
-    RepeatedPtrField_14015C740 field1_;
+    RepeatedPtrField_1413BC990 field1_;
     ::google::protobuf::uint64 field2_;
     inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline Msg_00000001413B96A0* add_field1() { return reinterpret_cast<Msg_00000001413B96A0*>(sub_00000001413BC990(&field1_)); }
+    inline Msg_00000001413B96A0* add_field1() { return reinterpret_cast<Msg_00000001413B96A0*>(((void*)sub_00000001413BC990(&field1_))); }
 };
 // 0x00000001413BBE10
 bool sub_00000001413BBE10(Message_1413BBE10* pThis, ::google::protobuf::io::CodedInputStream* input)

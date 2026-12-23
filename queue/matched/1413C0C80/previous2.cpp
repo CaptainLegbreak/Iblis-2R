@@ -1,0 +1,231 @@
+// iblis: std:c++17
+struct CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(noreturn) void __cdecl abort();
+
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+void sub_0000000140A6BF50();   // 0x0000000140A6BF50
+
+struct ProtobufMessage_ProtoMerge
+{
+};
+
+void sub_0000000140A70290(const ProtobufMessage_ProtoMerge& from, ProtobufMessage_ProtoMerge* pTo);   // 0x0000000140A70290
+
+extern void* g_0000000141F25B98;   // 0x0000000141F25B98
+extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
+
+struct ProtobufMutex_ProtoMerge
+{
+    CRITICAL_SECTION* pInternal;
+
+    void Lock()
+    {
+        EnterCriticalSection(pInternal);
+    }
+
+    void Unlock()
+    {
+        LeaveCriticalSection(pInternal);
+    }
+};
+
+struct ProtobufMutexLock_ProtoMerge
+{
+    ProtobufMutex_ProtoMerge* pMutex;
+
+    explicit ProtobufMutexLock_ProtoMerge(ProtobufMutex_ProtoMerge* pMutex_)
+        : pMutex(pMutex_)
+    {
+        pMutex->Lock();
+    }
+
+    ~ProtobufMutexLock_ProtoMerge()
+    {
+        pMutex->Unlock();
+    }
+};
+
+struct ProtoString_ProtoMerge
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+
+    ProtoString_ProtoMerge()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000full;
+        *pData = 0;
+    }
+
+    ~ProtoString_ProtoMerge()
+    {
+        if ((long long)nCapacity >= 0)
+        {
+            char* pDataCopy = pData;
+            sub_0000000140BB4BD0()->Free(pDataCopy);
+        }
+    }
+};
+
+struct LogMessage_ProtoMerge
+{
+    int level_;
+    const char* filename_;
+    int line_;
+    ProtoString_ProtoMerge message_;
+
+    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+        : level_(nLevel), filename_(szFile), line_(nLine)
+    {
+    }
+
+    ~LogMessage_ProtoMerge()
+    {
+    }
+
+    template <unsigned int N>
+    LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
+    {
+        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        return *this;
+    }
+
+    void Finish();
+};
+
+struct LogFinisher_ProtoMerge
+{
+    void operator=(LogMessage_ProtoMerge& tMessage)
+    {
+        tMessage.Finish();
+    }
+};
+
+typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
+                                           const ProtoString_ProtoMerge& tMessage);
+extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58;   // 0x0000000141D0CF58
+
+inline void LogMessage_ProtoMerge::Finish()
+{
+    bool suppress = false;
+
+    if (level_ != 3)
+    {
+        sub_0000000140A6BF50();
+        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141F25B98));
+        suppress = g_0000000141DEAF70 > 0;
+    }
+
+    if (!suppress)
+    {
+        g_0000000141D0CF58(level_, filename_, line_, message_);
+    }
+
+    if (level_ == 3)
+    {
+        abort();
+    }
+}
+
+#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
+#define GOOGLE_CHECK(EXPRESSION) \
+    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+
+struct Message_00000001413BFF30;
+struct Default_141E10620
+{
+    unsigned char pad_0[0x60];
+    Message_00000001413BFF30* f_60;
+    static void* default_instance_;   // 0x0000000141E10620
+};
+
+struct Message_00000001413BFF30
+{
+    void MergeFrom(const Message_00000001413BFF30& from);   // 0x00000001413BFF30
+};
+struct RepeatedPtrField_140735B70
+{
+    void MergeFrom(const RepeatedPtrField_140735B70& other);   // 0x0000000140735B70
+};
+struct RepeatedHead_1413C0C80
+{
+    void** elements;
+    int current_size;
+    int total_size;
+};
+struct Message_1413BE600;
+struct Owner_1413BE600;
+Message_1413BE600* sub_00000001413BE600(Owner_1413BE600* pThis);   // 0x00000001413BE600
+
+struct Message_1413C0C80
+{
+    unsigned char head[8];                      // 0x00
+    void* unknown_fields_data;                  // 0x08
+    __int64 unknown_fields_size;                // 0x10
+    unsigned char pad_18[0x18];
+    unsigned int has_bits[1];                   // 0x30
+    unsigned char pad_34[0x4];
+    RepeatedHead_1413C0C80 f_38;                // 0x38
+    int f_48;                                   // 0x48
+    bool f_4C;                                  // 0x4C
+    unsigned char pad_4D[0x3];
+    RepeatedHead_1413C0C80 f_50;                // 0x50
+    Message_00000001413BFF30* f_60;             // 0x60
+    int f_68;                                   // 0x68
+
+    bool has_48() const { return (has_bits[0] & 0x1u) != 0; }
+    bool has_4C() const { return (has_bits[0] & 0x8u) != 0; }
+    bool has_68() const { return (has_bits[0] & 0x10u) != 0; }
+    bool has_60() const { return (has_bits[0] & 0x20u) != 0; }
+    void set_48(int value) { has_bits[0] |= 0x1u; f_48 = value; }
+    void set_4C(bool value) { has_bits[0] |= 0x8u; f_4C = value; }
+    void set_68(int value) { has_bits[0] |= 0x10u; f_68 = value; }
+    const Message_00000001413BFF30& get_60() const { return f_60 ? *f_60 : *((Default_141E10620*)Default_141E10620::default_instance_)->f_60; }
+
+    void MergeFrom(const Message_1413C0C80& from);
+};
+
+// protobuf's generated MergeFrom: takes every field that is set in the other message.
+// 0x00000001413C0C80
+void Message_1413C0C80::MergeFrom(const Message_1413C0C80& from)
+{
+#line 1107 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\terror_zones.pb.cc"
+    GOOGLE_CHECK_NE(&from, this);
+    ((RepeatedPtrField_140735B70*)&f_38)->MergeFrom(*(const RepeatedPtrField_140735B70*)&from.f_38);
+    ((RepeatedPtrField_140735B70*)&f_50)->MergeFrom(*(const RepeatedPtrField_140735B70*)&from.f_50);
+    if (from.has_bits[0] & 0xFFu)
+    {
+        if (from.has_48())
+        {
+            set_48(from.f_48);
+        }
+        if (from.has_4C())
+        {
+            set_4C(from.f_4C);
+        }
+        if (from.has_68())
+        {
+            set_68(from.f_68);
+        }
+        if (from.has_60())
+        {
+            ((Message_00000001413BFF30*)sub_00000001413BE600((Owner_1413BE600*)this))->MergeFrom(from.get_60());
+        }
+    }
+    sub_000000014005F130(&unknown_fields_data, from.unknown_fields_data, from.unknown_fields_size);
+}

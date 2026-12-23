@@ -1,4 +1,6 @@
 // a custom protobuf parser: unknowns go to a CodedOutput text stream (drafted by work/pbcgen.py)
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
@@ -7,8 +9,12 @@
 #include "google/protobuf/wire_format.h"
 
 bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-bool sub_00000001413C7130(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413C7130
-void* sub_00000001413C4E90(void* pThis);   // 0x00000001413C4E90
+struct Message_1413C7130;
+struct CodedInputStream;
+bool sub_00000001413C7130(Message_1413C7130* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413C7130
+struct Message_1413C4E90;
+struct Owner_1413C4E90;
+Message_1413C4E90* sub_00000001413C4E90(Owner_1413C4E90* pThis);   // 0x00000001413C4E90
 bool sub_000000014071FC60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::int32* value);   // 0x000000014071FC60
 
 // the string output stream's function table
@@ -61,7 +67,7 @@ struct Msg_00000001413C7130
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_00000001413C7130(this, input);
+        return sub_00000001413C7130((Message_1413C7130*)this, input);
     }
 };
 
@@ -105,7 +111,7 @@ struct Message_1413C7A00
       }
       return field5_;
     }
-    inline Msg_00000001413C7130* mutable_field6() { return reinterpret_cast<Msg_00000001413C7130*>(sub_00000001413C4E90(this)); }
+    inline Msg_00000001413C7130* mutable_field6() { return reinterpret_cast<Msg_00000001413C7130*>(((void*)sub_00000001413C4E90((Owner_1413C4E90*)this))); }
 };
 // 0x00000001413C7A00
 bool sub_00000001413C7A00(Message_1413C7A00* pThis, ::google::protobuf::io::CodedInputStream* input)

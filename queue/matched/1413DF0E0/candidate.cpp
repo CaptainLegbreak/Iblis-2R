@@ -10,8 +10,12 @@ struct IAllocator_415AEB00
 extern const char g_00000001418072F0[];   // 0x00000001418072F0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140724520(void* pMember);   // 0x0000000140724520
-void sub_0000000140746DE0(void* pMember);   // 0x0000000140746DE0
+struct Array_140724520;
+void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
+struct Array_140746DE0
+{
+    ~Array_140746DE0();   // 0x0000000140746DE0
+};
 
 struct String_1413DF0E0
 {
@@ -32,13 +36,13 @@ struct String_1413DF0E0
 struct Member38_1413DF0E0
 {
     char aData[0x18];
-    ~Member38_1413DF0E0() { sub_0000000140724520(this); }
+    ~Member38_1413DF0E0() { sub_0000000140724520((Array_140724520*)this); }
 };
 
 struct Member50_1413DF0E0
 {
     char aData[0x18];
-    ~Member50_1413DF0E0() { sub_0000000140746DE0(this); }
+    ~Member50_1413DF0E0() { ((Array_140746DE0*)this)->~Array_140746DE0(); }
 };
 
 struct Base_1413DF0E0

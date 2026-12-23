@@ -5,16 +5,19 @@
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 
-bool sub_00000001413B9F80(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413B9F80
+struct Message_1413B9F80;
+struct CodedInputStream;
+bool sub_00000001413B9F80(Message_1413B9F80* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413B9F80
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_1413BC8A0
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-void* sub_00000001413BC8A0(RepeatedPtrField_14015C740* pField);   // 0x00000001413BC8A0
+struct Message_1413BC8A0;
+Message_1413BC8A0* sub_00000001413BC8A0(RepeatedPtrField_1413BC8A0* pField);   // 0x00000001413BC8A0
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -71,7 +74,7 @@ struct Msg_00000001413B9F80
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_00000001413B9F80(this, input);
+        return sub_00000001413B9F80((Message_1413B9F80*)this, input);
     }
 };
 
@@ -82,8 +85,8 @@ struct Message_1413BAC80
     char pad10[0x20];
     unsigned int _has_bits_[1];
     int _cached_size_;
-    RepeatedPtrField_14015C740 field1_;
-    inline Msg_00000001413B9F80* add_field1() { return reinterpret_cast<Msg_00000001413B9F80*>(sub_00000001413BC8A0(&field1_)); }
+    RepeatedPtrField_1413BC8A0 field1_;
+    inline Msg_00000001413B9F80* add_field1() { return reinterpret_cast<Msg_00000001413B9F80*>(((void*)sub_00000001413BC8A0(&field1_))); }
 };
 // 0x00000001413BAC80
 bool sub_00000001413BAC80(Message_1413BAC80* pThis, ::google::protobuf::io::CodedInputStream* input)

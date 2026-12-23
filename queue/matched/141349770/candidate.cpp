@@ -60,7 +60,8 @@ struct Locked_141349770
     }
 };
 
-void sub_000000014081FE40(void* pOwner);   // 0x000000014081FE40
+struct Connection_140822BE0;
+void sub_000000014081FE40(Connection_140822BE0* pConnection);   // 0x000000014081FE40
 
 // A weak reference to the listener.
 struct WeakPtr_141349770
@@ -87,5 +88,5 @@ void sub_0000000141349770(Object_141349770* pThis)
         if (tLocked.pObject)
             tLocked.pObject->Notify();
     }
-    sub_000000014081FE40(pThis->pOwner);
+    sub_000000014081FE40((Connection_140822BE0*)pThis->pOwner);
 }

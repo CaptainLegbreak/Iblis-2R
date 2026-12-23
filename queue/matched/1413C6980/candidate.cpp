@@ -10,7 +10,8 @@ struct IAllocator_415AEB00
 extern const char g_0000000141806860[];   // 0x0000000141806860
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140724520(void* pMember);   // 0x0000000140724520
+struct Array_140724520;
+void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
 
 struct Object_1413C6980
 {
@@ -28,7 +29,7 @@ struct Object_1413C6980
 void sub_00000001413C6980(Object_1413C6980* pObject)
 {
     pObject->pVtbl = g_0000000141806860;
-    sub_0000000140724520(pObject->tMember);
+    sub_0000000140724520((Array_140724520*)pObject->tMember);
     if (pObject->nId >= 0)
     {
         void* pHandle = pObject->pHandle;

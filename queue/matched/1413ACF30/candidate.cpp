@@ -5,7 +5,8 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 void sub_0000000140821320();   // 0x0000000140821320
 void sub_0000000140820280();   // 0x0000000140820280
-void sub_000000014131F210(void* pMember);   // 0x000000014131F210
+struct Owner_000000014131F210;
+void sub_000000014131F210(Owner_000000014131F210* pThis);   // 0x000000014131F210
 struct D2BucketTable;
 void Member_140079D20(D2BucketTable* pTable);   // 0x0000000140085E30
 struct Object_14138D370;
@@ -27,7 +28,7 @@ struct MemberC_1413ACF30
 {
     char data[0x10];
 
-    __forceinline ~MemberC_1413ACF30() { sub_000000014131F210((void*)this); }
+    __forceinline ~MemberC_1413ACF30() { sub_000000014131F210((Owner_000000014131F210*)((void*)this)); }
 };
 struct Vector_1413ACF30
 {

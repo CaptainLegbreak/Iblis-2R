@@ -10,9 +10,9 @@ struct IAllocator_415AEB00
 extern const char g_00000001418071D0[];   // 0x00000001418071D0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140724520(void* pMember);   // 0x0000000140724520
-struct Object_1413D3A50;
-void SharedDtor(Object_1413D3A50* pObject);   // 0x00000001413D3AC0
+struct Array_140724520;
+void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
+struct Message_1413D3AC0;
 
 struct String_1413D3A50
 {
@@ -33,7 +33,7 @@ struct String_1413D3A50
 struct Member_1413D3A50
 {
     char aData[0x20];
-    ~Member_1413D3A50() { sub_0000000140724520(this); }
+    ~Member_1413D3A50() { sub_0000000140724520((Array_140724520*)this); }
 };
 
 struct Base_1413D3A50
@@ -42,23 +42,24 @@ struct Base_1413D3A50
     ~Base_1413D3A50() { pVtbl = g_000000014176C5F0; }
 };
 
-struct Object_1413D3A50 : Base_1413D3A50
+struct Message_1413D3AC0 : Base_1413D3A50
 {
+    void SharedDtor();   // 0x00000001413D3AC0
     String_1413D3A50 tName;            // 0x08
     char aUnk20[0x28];                 // 0x20
     Member_1413D3A50 tFirst;           // 0x48
     Member_1413D3A50 tSecond;          // 0x68
-    ~Object_1413D3A50()
+    ~Message_1413D3AC0()
     {
         pVtbl = g_00000001418071D0;
-        SharedDtor(this);
+        this->SharedDtor();
     }
 };
 
 // Destructor body: runs the object's own teardown, destroys the two members, frees the name string's heap storage,
 // then resets the vtable to the base's.
 // 0x00000001413D3A50
-void sub_00000001413D3A50(Object_1413D3A50* pObject)
+void sub_00000001413D3A50(Message_1413D3AC0* pObject)
 {
-    pObject->~Object_1413D3A50();
+    pObject->~Message_1413D3AC0();
 }

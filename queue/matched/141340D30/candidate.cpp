@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct Info_141340D30 { int nId; char pad4[4]; char aName[0x28]; int nValue; unsigned short nFlags; };
 struct Object_141340D30
@@ -17,7 +18,7 @@ struct Object_141340D30
 Info_141340D30* sub_0000000141340D30(const Object_141340D30* pObject, Info_141340D30* pInfo)
 {
     pInfo->nId = pObject->nId;
-    sub_000000014005CDA0(pInfo->aName, pObject->pName, pObject->nNameSize);
+    sub_000000014005CDA0((String_140035890*)pInfo->aName, (const char*)pObject->pName, pObject->nNameSize);
     pInfo->nValue = pObject->nValue;
     pInfo->nFlags = pObject->nFlags;
     return pInfo;

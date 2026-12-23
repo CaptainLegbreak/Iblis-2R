@@ -36,9 +36,9 @@ struct alignas(16) Node_141346DE0
     Handle_14090FB40* Value() { return (Handle_14090FB40*)aValue; }
 };
 
-struct QueueNode_141349E30;
-struct Queue_141346BB0;
-void sub_000000014134A530(Queue_141346BB0* pHead, QueueNode_141349E30* pNode);   // 0x000000014134A530
+struct Node_14134A530;
+struct Owner_14134A530;
+void sub_000000014134A530(Owner_14134A530* pThis, Node_14134A530* pNode);   // 0x000000014134A530
 
 struct Queue_141346DE0
 {
@@ -72,7 +72,7 @@ bool Queue_141346DE0::sub_0000000141346DE0(Handle_14090FB40* pOut)
                 if (_InterlockedCompareExchange128((long long volatile*)&this->tHead, tHead.nTag + 1, (long long)tNext.pNode, (long long*)&tHead))
                 {
                     Node_141346DE0* pOld = tHead.pNode;
-                    sub_000000014134A530((Queue_141346BB0*)this, (QueueNode_141349E30*)pOld);
+                    sub_000000014134A530((Owner_14134A530*)this, (Node_14134A530*)pOld);
                     return true;
                 }
             }

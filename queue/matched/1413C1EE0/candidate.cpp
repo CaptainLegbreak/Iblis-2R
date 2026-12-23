@@ -1,4 +1,6 @@
 // Allocates a 0x68-byte object through the default allocator and constructs it, or returns null when the allocation fails.
+#include <new>
+
 struct IAllocator
 {
     virtual void Slot0();
@@ -15,7 +17,10 @@ extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
-void* Object_00000001413C1E10(void* pMemory);   // 0x00000001413C1E10
+struct Object_00000001413C1E10
+{
+    Object_00000001413C1E10();   // 0x00000001413C1E10
+};
 
 // Installs the default allocator on first use (inlined into each caller).
 inline IAllocator* GetAllocator()
@@ -34,7 +39,7 @@ void* sub_00000001413C1EE0()
     void* pMemory = GetAllocator()->Alloc(0x68, 16);
     if (pMemory)
     {
-        return Object_00000001413C1E10(pMemory);
+        return ((void*)new (pMemory) Object_00000001413C1E10());
     }
     return 0;
 }

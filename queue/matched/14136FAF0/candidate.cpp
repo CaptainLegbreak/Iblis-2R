@@ -22,11 +22,12 @@ struct Owner_14136FAF0
     char aMap[0x8];                 // 0x70
 };
 
-void* sub_00000001413717E0(void* pMap, void* pKey);   // 0x00000001413717E0
+struct Map_1413717E0;
+void* sub_00000001413717E0(const Map_1413717E0* pMap, unsigned long long nKey);   // 0x00000001413717E0
 
 // 0x000000014136FAF0
 void* sub_000000014136FAF0(Owner_14136FAF0* pOwner, void* pKey)
 {
     Guard_14136FAF0 guard(pOwner->pLock);
-    return sub_00000001413717E0(pOwner->aMap, pKey);
+    return sub_00000001413717E0((const Map_1413717E0*)pOwner->aMap, (unsigned long long)pKey);
 }

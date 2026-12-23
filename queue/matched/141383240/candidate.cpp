@@ -24,7 +24,8 @@ inline bool IncrementIfNonZero_0000000140359280(RefCount_0000000140359280* pRep)
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417FFC38[];   // 0x00000001417FFC38
 
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 struct Ref_141383240
 {
@@ -59,7 +60,7 @@ Callable_141383240* sub_0000000141383240(const Callable_141383240* pThis, Callab
     Lock_141383240(&pWhere->tSecond, &pThis->tSecond);
     unsigned long long* pCount = &pWhere->nValue;
     *pCount = 1;
-    sub_00000001400781C0(pCount, &pThis->nValue);
+    sub_00000001400781C0((Storage_1400781C0*)pCount, (Storage_1400781C0*)&pThis->nValue);
     pWhere->pVtbl = g_00000001417FFC38;
     return pWhere;
 }

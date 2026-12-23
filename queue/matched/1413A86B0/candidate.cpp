@@ -26,7 +26,10 @@ extern const char g_0000000141802F50[];   // 0x0000000141802F50
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
-void Restart(void* p);   // 0x000000014131F280
+struct Handle_14131F280
+{
+    unsigned long long* Restart();   // 0x000000014131F280
+};
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
@@ -77,8 +80,8 @@ struct Watcher_1413A86B0
         bDone = false;
         if (pHost->pTables)
         {
-            Restart(pHost->pTables + 0xC0);
-            Restart(pHost->pTables + 0xD0);
+            ((Handle_14131F280*)(pHost->pTables + 0xC0))->Restart();
+            ((Handle_14131F280*)(pHost->pTables + 0xD0))->Restart();
         }
     }
 };

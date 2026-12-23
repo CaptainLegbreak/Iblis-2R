@@ -11,9 +11,9 @@ struct RefCount_00000001413A2FF0
     volatile long nWeaks;   // 0x0C
 };
 
-struct Table_1413A2CB0 { char _unk0x00[0x20]; };
+struct Map_1413A2CB0 { char _unk0x00[0x20]; };
 struct Map_1413A2EA0 { char _unk0x00[0x20]; };
-void sub_00000001413A2CB0(Table_1413A2CB0* pTable);   // 0x00000001413A2CB0
+void sub_00000001413A2CB0(Map_1413A2CB0* pMap);   // 0x00000001413A2CB0
 void sub_00000001413A2EA0(Map_1413A2EA0* pMap);   // 0x00000001413A2EA0
 
 struct Object_1413A2FF0
@@ -23,8 +23,8 @@ struct Object_1413A2FF0
     RefCount_00000001413A2FF0* pRep;        // 0x18
     char _unk0x20[0x08];
     Map_1413A2EA0 tMap;                     // 0x28
-    Table_1413A2CB0 tFirst;                 // 0x48
-    Table_1413A2CB0 tSecond;                // 0x68
+    Map_1413A2CB0 tFirst;                 // 0x48
+    Map_1413A2CB0 tSecond;                // 0x68
 };
 
 // Destroys the members in reverse order, then drops the shared reference at +0x10.

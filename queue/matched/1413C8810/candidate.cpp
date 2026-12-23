@@ -12,8 +12,9 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern const char g_0000000141806320[];   // 0x0000000141806320
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
-struct Object_1413C8810
+struct Message_1413C8870
 {
+    void SharedDtor();   // 0x00000001413C8870
     const void* pVtbl;
     void* pBlock;                           // 0x08
     char unk0x10[0x18 - 0x10];
@@ -22,15 +23,17 @@ struct Object_1413C8810
     char tMember68[8];                      // 0x68
 };
 
-void SharedDtor(Object_1413C8810* pThis);   // 0x00000001413C8870
-void sub_0000000140746DE0(void* pMember);   // 0x0000000140746DE0
+struct Array_140746DE0
+{
+    ~Array_140746DE0();   // 0x0000000140746DE0
+};
 
 // 0x00000001413C8810
-void sub_00000001413C8810(Object_1413C8810* pThis)
+void sub_00000001413C8810(Message_1413C8870* pThis)
 {
     pThis->pVtbl = g_0000000141806320;
-    SharedDtor(pThis);
-    sub_0000000140746DE0(pThis->tMember68);
+    pThis->SharedDtor();
+    ((Array_140746DE0*)(pThis->tMember68))->~Array_140746DE0();
     if (pThis->nBlockSize >= 0)
     {
         void* pBlock = pThis->pBlock;

@@ -2,7 +2,8 @@
 // copied, derived vtable.
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417FF7B8[];   // 0x00000001417FF7B8
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct Callable_141376FF0
 {
@@ -19,7 +20,7 @@ Callable_141376FF0* sub_0000000141376FF0(const Callable_141376FF0* pThis, Callab
 {
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pOwner = pThis->pOwner;
-    sub_000000014005CDA0(&pWhere->pData, pThis->pData, pThis->nSize);
+    sub_000000014005CDA0((String_140035890*)&pWhere->pData, (const char*)pThis->pData, pThis->nSize);
     pWhere->pTarget = pThis->pTarget;
     pWhere->pVtbl = g_00000001417FF7B8;
     return pWhere;

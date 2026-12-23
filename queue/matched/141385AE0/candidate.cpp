@@ -32,7 +32,8 @@ union Tagged14005F1C0
 };
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 void sub_0000000141386530(void* a0);   // 0x0000000141386530
-void sub_000000014131F210(void* pMember);   // 0x000000014131F210
+struct Owner_000000014131F210;
+void sub_000000014131F210(Owner_000000014131F210* pThis);   // 0x000000014131F210
 extern const char g_0000000141800DC0[];   // 0x0000000141800DC0
 extern const char g_0000000141800DA8[];   // 0x0000000141800DA8
 extern const char g_000000014171B3F0[];   // 0x000000014171B3F0
@@ -74,7 +75,7 @@ Object_0000000141385AE0* sub_0000000141385AE0(Object_0000000141385AE0* pObject, 
     pObject->pSecondVtbl = g_0000000141800DA8;
     sub_0000000141386530(pObject);
     DestroyHeld(&pObject->tTagged);
-    sub_000000014131F210(pObject->aMember30);
+    sub_000000014131F210((Owner_000000014131F210*)pObject->aMember30);
     pObject->pSecondVtbl = g_000000014171B3F0;
     if (nFlags & 1)
         GetAllocator()->Free(pObject);

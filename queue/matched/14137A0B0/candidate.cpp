@@ -1,6 +1,7 @@
 // Accessor shape read from the disassembly.
 
-void sub_000000014137C150(void* a0);   // 0x000000014137C150
+struct Owner_14137C150;
+void sub_000000014137C150(Owner_14137C150* pThis);   // 0x000000014137C150
 
 struct sub_000000014137A0B0_Object
 {
@@ -11,5 +12,5 @@ struct sub_000000014137A0B0_Object
 // 0x000000014137A0B0
 void sub_000000014137A0B0(sub_000000014137A0B0_Object* pObject)
 {
-    sub_000000014137C150(pObject->pInner);
+    sub_000000014137C150((Owner_14137C150*)pObject->pInner);
 }

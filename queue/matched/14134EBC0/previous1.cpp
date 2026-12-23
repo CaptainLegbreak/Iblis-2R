@@ -1,0 +1,38 @@
+extern void* g_0000000141717548[];   // 0x0000000141717548
+extern void* g_00000001417FA118[];   // 0x00000001417FA118
+
+void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+
+struct Bound_14134EBC0
+{
+    unsigned long long nValue;              // 0x00
+    char unk0x08[0x28 - 0x08];
+    void* p28;                           // 0x28
+    void* p30;                           // 0x30
+};
+
+struct Callable_14134EBC0
+{
+    void** pVtbl;                           // 0x00
+    Bound_14134EBC0 tBound;                      // 0x08
+};
+
+__forceinline void CopyBound_14134EBC0(Bound_14134EBC0* pTo, const Bound_14134EBC0* pFrom)
+{
+    unsigned long long* pCount = &pTo->nValue;
+    *pCount = 1;
+    sub_00000001400781C0(pCount, &pFrom->nValue);
+    pTo->p28 = pFrom->p28;
+    pTo->p30 = pFrom->p30;
+}
+
+// Copies the callable into pWhere: the bound value and its captured fields.
+// 0x000000014134EBC0
+Callable_14134EBC0* sub_000000014134EBC0(const Callable_14134EBC0* pThis, Callable_14134EBC0* pWhere)
+{
+    const Bound_14134EBC0* pFrom = &pThis->tBound;
+    pWhere->pVtbl = g_0000000141717548;
+    CopyBound_14134EBC0(&pWhere->tBound, pFrom);
+    pWhere->pVtbl = g_00000001417FA118;
+    return pWhere;
+}

@@ -15,7 +15,8 @@ struct Object_14138E270
 
 struct Map_140545710;
 void sub_0000000140545710(Map_140545710* pMap);   // 0x0000000140545710
-void sub_000000014131F210(void* pMember);        // 0x000000014131F210
+struct Owner_000000014131F210;
+void sub_000000014131F210(Owner_000000014131F210* pThis);   // 0x000000014131F210
 
 struct Node_140545710;
 struct Map_140545710
@@ -42,7 +43,7 @@ struct Object_141390B20 : Object_14138E270
     struct Member
     {
         char data[0x10];
-        ~Member() { sub_000000014131F210(this); }
+        ~Member() { sub_000000014131F210((Owner_000000014131F210*)this); }
     } tMember;
     bool b20;
     bool bDirty;

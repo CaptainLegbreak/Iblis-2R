@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pOut, const void* p, unsigned long long n); // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct Unk1413684C0Text
 {
@@ -18,6 +19,6 @@ struct Unk1413684C0
 Unk1413684C0Text Unk1413684C0::GetText() const
 {
     Unk1413684C0Text tText;
-    sub_000000014005CDA0(&tText, pText, nLength);
+    sub_000000014005CDA0((String_140035890*)&tText, (const char*)pText, nLength);
     return tText;
 }

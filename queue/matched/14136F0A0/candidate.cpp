@@ -9,9 +9,9 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Member_141335840;
-struct Member_141349680;
+struct Map_141349680;
 void sub_0000000141335840(Member_141335840* pThis);   // 0x0000000141335840
-void sub_0000000141349680(Member_141349680* pThis);   // 0x0000000141349680
+void sub_0000000141349680(Map_141349680* pMap);   // 0x0000000141349680
 extern const char g_000000014178BE90[];   // 0x000000014178BE90
 
 struct Buffer_14136F0A0
@@ -36,10 +36,10 @@ struct Member_141335840
     ~Member_141335840() { sub_0000000141335840(this); }
 };
 
-struct Member_141349680
+struct Map_141349680
 {
     char pad[0x8];
-    ~Member_141349680() { sub_0000000141349680(this); }
+    ~Map_141349680() { sub_0000000141349680(this); }
 };
 
 struct Object_14136F0A0
@@ -49,14 +49,14 @@ struct Object_14136F0A0
     Buffer_14136F0A0 tFirst;                // 0x18
     Member_141335840 tSecond;               // 0x30
     Buffer_14136F0A0 tThird;                // 0x50
-    Member_141349680 tFourth;               // 0x68
+    Map_141349680 tFourth;               // 0x68
 };
 
 // Destructor: destroys the members in reverse order, then the base resets the vtable.
 // 0x000000014136F0A0
 void sub_000000014136F0A0(Object_14136F0A0* pThis)
 {
-    pThis->tFourth.~Member_141349680();
+    pThis->tFourth.~Map_141349680();
     pThis->tThird.~Buffer_14136F0A0();
     pThis->tSecond.~Member_141335840();
     pThis->tFirst.~Buffer_14136F0A0();

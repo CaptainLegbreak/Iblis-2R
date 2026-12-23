@@ -8,16 +8,16 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Entry_14130D120
+struct Owner_141313C50
 {
+    ~Owner_141313C50();   // 0x0000000141313C50
     char aData[0x68];
 };
 
-void sub_0000000141313C50(Entry_14130D120* pElement);   // 0x0000000141313C50
 
 struct Array_14138DF20
 {
-    Entry_14130D120* pData;               // 0x00
+    Owner_141313C50* pData;               // 0x00
     long long nSize;                        // 0x08
     long long nCapacity;                    // 0x10  negative: the buffer is not owned
 };
@@ -26,10 +26,10 @@ struct Array_14138DF20
 // 0x000000014138DF20
 void sub_000000014138DF20(Array_14138DF20* pArray)
 {
-    Entry_14130D120* pEnd = pArray->pData + pArray->nSize;
-    for (Entry_14130D120* pElement = pArray->pData; pElement != pEnd; ++pElement)
+    Owner_141313C50* pEnd = pArray->pData + pArray->nSize;
+    for (Owner_141313C50* pElement = pArray->pData; pElement != pEnd; ++pElement)
     {
-        sub_0000000141313C50(pElement);
+        pElement->~Owner_141313C50();
     }
     if (pArray->nCapacity >= 0)
     {

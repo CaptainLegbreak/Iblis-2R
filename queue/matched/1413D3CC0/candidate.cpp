@@ -24,7 +24,8 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void* sub_00000001413D3950(void* pMemory);   // 0x00000001413D3950
+struct Message_1413D3950;
+Message_1413D3950* sub_00000001413D3950(Message_1413D3950* pThis);   // 0x00000001413D3950
 
 // Allocates a 0xa8-byte object from the engine allocator and constructs it.
 // 0x00000001413D3CC0
@@ -32,6 +33,6 @@ void* sub_00000001413D3CC0()
 {
     void* pMemory = GetAllocator()->Alloc(0xa8, 0x10);
     if (pMemory)
-        return sub_00000001413D3950(pMemory);
+        return ((void*)sub_00000001413D3950((Message_1413D3950*)pMemory));
     return nullptr;
 }

@@ -23,12 +23,12 @@ struct String_1413C8B50
     char szBuffer[16];                      // 0x18
 };
 
-struct Object_1413C8B50;
-void SharedCtor(Object_1413C8B50* pObject);   // 0x00000001413C87B0
+struct Message_1413C87B0;
 
-struct Object_1413C8B50
+struct Message_1413C87B0
 {
-    Object_1413C8B50() : pVtbl(g_0000000141806320)
+    void SharedCtor();   // 0x00000001413C87B0
+    Message_1413C87B0() : pVtbl(g_0000000141806320)
     {
         tName.pData = tName.szBuffer;
         tName.nSize = 0;
@@ -37,7 +37,7 @@ struct Object_1413C8B50
         p68 = 0;
         p70 = 0;
         n78 = 0;
-        SharedCtor(this);
+        this->SharedCtor();
     }
 
     const void* pVtbl;                      // 0x00
@@ -55,7 +55,7 @@ extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 // Allocates the object from the default allocator and constructs it: an empty inline string, an empty array, then the
 // rest through 0x1413C87B0.
 // 0x00000001413C8B50
-Object_1413C8B50* sub_00000001413C8B50()
+Message_1413C87B0* sub_00000001413C8B50()
 {
     IAllocator* pAllocator = g_pAllocator;
     if (!pAllocator)
@@ -64,5 +64,5 @@ Object_1413C8B50* sub_00000001413C8B50()
         pAllocator = (IAllocator*)&g_DefaultAllocator;
         g_pAllocator = pAllocator;
     }
-    return new (pAllocator->Alloc(sizeof(Object_1413C8B50), 0x10)) Object_1413C8B50();
+    return new (pAllocator->Alloc(sizeof(Message_1413C87B0), 0x10)) Message_1413C87B0();
 }

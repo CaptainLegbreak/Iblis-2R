@@ -1,5 +1,8 @@
 // Source by chat 2r-8hy5 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
-void Restart(void* p);   // 0x000000014131F280
+struct Handle_14131F280
+{
+    unsigned long long* Restart();   // 0x000000014131F280
+};
 
 struct Channel_141352380
 {
@@ -48,7 +51,7 @@ int Writer_141352380::Write(const void* const* ppData, const unsigned long long*
         pLink->pChannel->Write(pData, nSize);
         nWritten = (int)nSize;
         if (nWritten > 0)
-            Restart(pSession->tActivity);
+            ((Handle_14131F280*)(pSession->tActivity))->Restart();
     }
     else
     {

@@ -13,7 +13,11 @@ struct Object_141358B20
 
 void sub_00000001413588B0(String_141358B20* pOut);   // 0x00000001413588B0
 void* sub_000000014130E910(void* pTable, void* pKey);   // 0x000000014130E910
-void* sub_0000000141358BF0(void* pEntry, unsigned long long* pIndex);   // 0x0000000141358BF0
+struct Value_141358BF0;
+struct Map_141358BF0
+{
+    Value_141358BF0* Get(const unsigned long long& nKey);   // 0x0000000141358BF0
+};
 void sub_0000000140069E00(void* pString, const char* szText, unsigned long long nLength);   // 0x0000000140069E00
 
 // 0x0000000141358B20
@@ -21,6 +25,6 @@ String_141358B20* sub_0000000141358B20(Object_141358B20* pThis, String_141358B20
 {
     sub_00000001413588B0(pOut);
     void* pEntry = sub_000000014130E910(pThis->tTable, pKey);
-    sub_0000000140069E00(sub_0000000141358BF0(pEntry, &nIndex), pOut->pData, pOut->nSize);
+    sub_0000000140069E00(((void*)((Map_141358BF0*)pEntry)->Get(*(const unsigned long long*)(&nIndex))), pOut->pData, pOut->nSize);
     return pOut;
 }

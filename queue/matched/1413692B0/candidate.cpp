@@ -11,7 +11,7 @@ struct IAllocator_415AEB00
 #include <emmintrin.h>
 
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_000000014005F130(void* pString, void* pText, long long nLength);   // 0x000000014005F130
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 
 // The default allocator.
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
@@ -105,7 +105,7 @@ void Loader_1413692B0::sub_00000001413692B0(void* pRequest, const char* pName)
     {
         Path_1413692B0 tPath;
         sub_000000014005CDA0((String_140035890*)&tPath, "/game/", 6);
-        sub_000000014005F130(&tPath, (void*)pName, *pName ? strlen(pName) : 0);
+        sub_000000014005F130((String_140035890*)&tPath, (const char*)((void*)pName), *pName ? strlen(pName) : 0);
         bBusy = true;
         sub_0000000141369AB0((String_140035890*)&tPath, &Options_1413692B0(), true, &Callback_1413692B0(Capture_1413692B0{ this, pRequest }));
     }

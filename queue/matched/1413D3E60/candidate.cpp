@@ -1,4 +1,6 @@
 // a custom protobuf parser: unknowns go to a CodedOutput text stream (drafted by work/pbcgen.py)
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
@@ -9,17 +11,19 @@
 bool sub_00000001413D2BF0(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413D2BF0
 // iblis: differs uses the header's CodedInputStream so the inline ReadMessageNoVirtual matches
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_140C759A0
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-void* sub_00000001413DFED0(RepeatedPtrField_14015C740* pField);   // 0x00000001413DFED0
+struct Message_1413DFED0;
+Message_1413DFED0* sub_00000001413DFED0(RepeatedPtrField_140C759A0* pField);   // 0x00000001413DFED0
 class Message_1413D3450;
 bool sub_00000001413DFBB0(::google::protobuf::io::CodedInputStream* input, Message_1413D3450* value);   // 0x00000001413DFBB0
-Message_1413D3450* sub_0000000140C759A0(RepeatedPtrField_14015C740* pField);   // 0x0000000140C759A0
+struct Message_140C759A0;
+Message_140C759A0* sub_0000000140C759A0(RepeatedPtrField_140C759A0* pField);   // 0x0000000140C759A0
 bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
 
 // the string output stream's function table
@@ -85,9 +89,9 @@ struct Message_1413D3E60
     int _cached_size_;
     ::google::protobuf::string* field2_;
     ::google::protobuf::string* field3_;
-    RepeatedPtrField_14015C740 field4_;
+    RepeatedPtrField_140C759A0 field4_;
     ::google::protobuf::string* field6_;
-    RepeatedPtrField_14015C740 field7_;
+    RepeatedPtrField_140C759A0 field7_;
     ::google::protobuf::uint32 field9_;
     ::google::protobuf::uint32 field10_;
     ::google::protobuf::string* field12_;
@@ -123,7 +127,7 @@ struct Message_1413D3E60
       }
       return field3_;
     }
-    inline Msg_00000001413D2BF0* add_field4() { return reinterpret_cast<Msg_00000001413D2BF0*>(sub_00000001413DFED0(&field4_)); }
+    inline Msg_00000001413D2BF0* add_field4() { return reinterpret_cast<Msg_00000001413D2BF0*>(((void*)sub_00000001413DFED0(&field4_))); }
     inline const ::google::protobuf::string& field6() const { return *field6_; }
     inline ::google::protobuf::string* mutable_field6() {
       set_has_field6();
@@ -133,7 +137,7 @@ struct Message_1413D3E60
       }
       return field6_;
     }
-    inline Message_1413D3450* add_field7() { return sub_0000000140C759A0(&field7_); }
+    inline Message_1413D3450* add_field7() { return ((Message_1413D3450*)sub_0000000140C759A0(&field7_)); }
     inline const ::google::protobuf::string& field12() const { return *field12_; }
     inline ::google::protobuf::string* mutable_field12() {
       set_has_field12();

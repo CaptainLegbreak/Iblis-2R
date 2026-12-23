@@ -13,8 +13,8 @@ struct AllocatorRaw_141349500
     AllocatorVtbl_141349500* pVtbl;         // 0x00
 };
 
-struct Hash_1405BBDA0;
-void sub_000000014134A150(Hash_1405BBDA0* pObject, unsigned long long nValue);   // 0x000000014134A150
+struct U64HashTable_14134A150;
+void sub_000000014134A150(U64HashTable_14134A150* pMap, unsigned long long nRequested);   // 0x000000014134A150
 
 struct Pair_141349500
 {
@@ -55,7 +55,7 @@ struct Map_141349500
 Pair_141349500* Map_141349500::sub_0000000141349500(const unsigned long long& nKeyRef)
 {
     if (!ppBuckets)
-        sub_000000014134A150((Hash_1405BBDA0*)this, nBucketCount);
+        sub_000000014134A150((U64HashTable_14134A150*)this, nBucketCount);
     Node_141349500** ppBucket = &ppBuckets[Hash_141349500(nKeyRef) & (nBucketCount - 1)];
     Node_141349500** ppSlot = ppBucket;
     for (Node_141349500* pCur = *ppSlot; pCur; pCur = *ppSlot)
@@ -77,7 +77,7 @@ Pair_141349500* Map_141349500::sub_0000000141349500(const unsigned long long& nK
         *ppBucket = pNode;
         ++nSize;
         if ((float)nSize / (float)nBucketCount > fMaxLoadFactor)
-            sub_000000014134A150((Hash_1405BBDA0*)this, nBucketCount * 2);
+            sub_000000014134A150((U64HashTable_14134A150*)this, nBucketCount * 2);
     }
     return &pNode->tValue;
 }

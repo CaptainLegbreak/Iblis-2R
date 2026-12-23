@@ -14,7 +14,8 @@ struct Delegate_000000014134F810
     }
 };
 
-void sub_00000001404D4910(void* pPart);   // 0x00000001404D4910
+struct SharedPtr_1404D4910;
+void sub_00000001404D4910(SharedPtr_1404D4910* pThis);   // 0x00000001404D4910
 
 struct Owner_000000014134F810
 {
@@ -33,5 +34,5 @@ void sub_000000014134F810(Owner_000000014134F810* pThis)
     if (pDelegate->Get(bHeap))
         pDelegate->Get(bHeap)->Invoke();
     pThis->bActive = false;
-    sub_00000001404D4910(pThis->aPart);
+    sub_00000001404D4910((SharedPtr_1404D4910*)pThis->aPart);
 }

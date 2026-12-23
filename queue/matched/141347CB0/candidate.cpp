@@ -204,12 +204,12 @@ __forceinline Holder_141347CB0* MakeHolder_141347CB0(const char* const& pData, c
     void* pMemory = Allocate_141347CB0(GetAllocator(), sizeof(Holder_141347CB0), 16);
     return pMemory ? new (pMemory) Holder_141347CB0(pData, nSize) : nullptr;
 }
-struct Shared_141347CB0
+struct Handle_14090FB40
 {
     Packet_141347CB0* pObject;             // 0x00
     Counts_141347CB0* pCounts;             // 0x08
 
-    __forceinline Shared_141347CB0(Packet_141347CB0* p, Counts_141347CB0* c) : pObject(p), pCounts(c)
+    __forceinline Handle_14090FB40(Packet_141347CB0* p, Counts_141347CB0* c) : pObject(p), pCounts(c)
     {
         if (p)
         {
@@ -223,12 +223,15 @@ struct Shared_141347CB0
         }
     }
 };
-struct Value_141349C00;
+struct Queue_141346C30;
 struct Map_141349C00
 {
-    Value_141349C00* Get(const unsigned long long& nKey);   // 0x0000000141349C00
+    Queue_141346C30* Get(const unsigned long long& nKey);   // 0x0000000141349C00
 };
-void Push(Value_141349C00* pQueue, const Shared_141347CB0* pPacket);   // 0x0000000141346C30
+struct Queue_141346C30
+{
+    void Push(const Handle_14090FB40& tValue);   // 0x0000000141346C30
+};
 struct Bytes_141347CB0
 {
     const char* pData;                      // 0x00
@@ -255,12 +258,12 @@ void Channel_141347CB0::OnReceived(unsigned long long nConnection, const Bytes_1
     }
     tMutex.Lock();
     {
-        Value_141349C00* pQueue = tQueues.Get(nConnection);
+        Queue_141346C30* pQueue = tQueues.Get(nConnection);
         unsigned int nSize = tBytes.nSize;
         const char* pData = tBytes.pData;
         Holder_141347CB0* pHolder = MakeHolder_141347CB0(pData, nSize);
-        Shared_141347CB0 tPacket(&pHolder->tObject, pHolder);
-        Push(pQueue, &tPacket);
+        Handle_14090FB40 tPacket(&pHolder->tObject, pHolder);
+        pQueue->Push(*(const Handle_14090FB40*)(&tPacket));
         // non-original: the release is written out; the original's reference releases from its registers here
         if (pHolder)
             pHolder->Release();
