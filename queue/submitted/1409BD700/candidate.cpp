@@ -1,5 +1,7 @@
 // Reads a widget's settings from its property table: when the first switch is on, a 16-byte value's first half, a small
 // number and a second switch; then the last switch.
+template<class T> __forceinline T ReadOnce(const T& r) { const T n = r; for (int nOnce = 1; nOnce; --nOnce) {} return n; }
+template<class T> __forceinline T Snapshot(const T& v) { T r = v; const T& q = r; return q; }
 struct Value_1409AE5C0
 {
     int nValue;                             // 0x00
@@ -95,7 +97,8 @@ void sub_00000001409BD700(Widget_1409BD700* pWidget, const Source_1409BD700* pSo
     {
         pWidget->wFlags |= 4;
         const Value_1409AE5C0 tValue = GetValue(pSource->pTable, g_0000000141EBB070);
-        pWidget->n184 = *(volatile const unsigned long long*)&tValue;
+        struct Half { char a[8]; };
+        (Half&)pWidget->n184 = (const Half&)tValue;
         pWidget->b18C = (unsigned char)sub_00000001409AE5C0(pSource->pTable, g_0000000141EBAF64);
         pWidget->b18D = GetBool(pSource->pTable, g_0000000141E53438);
     }
