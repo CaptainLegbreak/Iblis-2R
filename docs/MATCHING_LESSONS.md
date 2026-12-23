@@ -4775,6 +4775,20 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
   `Next()` is `if (pNode) pNode = pNode->pNext; if (!pNode) SkipEmpty();`, with the loop on `it.pNode`.
 - **`mov r11d,-1; test p,p; je; mov r11d,[p+8]`** for a unit id: `inline int GetUnitId(Unit* p) { int n = -1; if (p) n = p->nId; return n; }`.
   `p ? p->nId : -1` puts the -1 in a block of its own (0x14016BCB0, 0x140169EB0).
+- **An address relative to the image base** (`lea rax,[rip-...]` to 0x140000000; `add rbx,rax`): `(char*)&__ImageBase + nOffset` with
+  `extern "C" IMAGE_DOS_HEADER __ImageBase;` and the offset as `unsigned long long` (an `unsigned int` offset moves the registers),
+  0x140080190.
+- **A quest bit test that reads `test byte [p+i],1` for state 0** while the other states load `g_dwBitMasks[n & 7]`: define the mask
+  array in the unit with its initializer and marker, as 0x1404212F0 does, so the compiler folds `g_dwBitMasks[0]` (0x140184B00).
+- **Two out-parameters whose scaled copies share their slots** (`[rsp+50h]` read, the scaled min stored to `[rsp+54h]`, the scaled max
+  back into `[rsp+50h]`): `int nScaledMin = nMin * p / 128; nMin = nMax * p / 128;` and pass `&nScaledMin, &nMin`. Separate scaled
+  locals, blocks or a helper all keep four slots (0x1402092C0).
+- **`mov rcx,rax; xor eax,eax; test rcx,rcx; je` before an optional call** (the result defaults to null in rax): an inline helper
+  `T* p = nullptr; if (pInventory) p = Get(pInventory); return p;` called with the first call's result. A ternary or an `if` in the
+  caller tests rax directly (0x1402064A0).
+- **A rbx save in the rdx home slot (`mov [rsp+10h],rbx`) in a one-argument function**: give it an unused second parameter
+  (0x1401A3BA0, 0x1402069A0 moved its saves to `[rsp+18h]`/`[rsp+20h]` the same way with forceinline flag checks).
+
 
 ## Missile getters and the server missile helpers (2r-l39k, 2026-12-23)
 
