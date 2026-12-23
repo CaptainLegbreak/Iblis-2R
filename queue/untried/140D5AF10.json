@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 10:32:29Z",
   "reason": "Large FMOD sound-creation routine (eight pushes, 0xD8 exinfo memset, rolloff switch); set aside for the small SoundEngine wrappers."
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "time": "2026-12-23 21:11:45Z",
+  "reason": "read only"
  }
 ]

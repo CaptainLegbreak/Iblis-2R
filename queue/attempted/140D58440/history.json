@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 20:42:52Z",
+  "released": "2026-12-23 21:11:45Z",
+  "reason": "10 bytes: a second return tail in ours, and the found node in rcx where the original has rdx",
+  "compiles": 25,
+  "distance": 1001,
+  "last_problem": "sub_0000000140D58440: ours is 584 bytes, the original is 574",
+  "best": true
+ }
+]

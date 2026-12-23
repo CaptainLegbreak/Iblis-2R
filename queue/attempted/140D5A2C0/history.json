@@ -9,5 +9,16 @@
   "distance": 1032,
   "last_problem": "List_140D5A2C0::FindIndex: ours is 340 bytes, the original is 372",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 20:24:28Z",
+  "released": "2026-12-23 21:11:45Z",
+  "reason": "equivalent: eax and ecx swapped in the two copy loops",
+  "compiles": 25,
+  "distance": 13,
+  "last_problem": "sub_0000000140D5A2C0: 13 byte(s) differ, first at +0xa9: ours b8 00 01 00 00 48 85 d2 / original b9 00 01 00 00 48 85 d2",
+  "best": true
  }
 ]

@@ -2,59 +2,65 @@
 extern "C" int __cdecl strcmp(const char* a, const char* b);
 #pragma intrinsic(strcmp)
 
-struct Entry_140D5A2C0
+struct ChannelGroup
 {
-    char pad00[0x78];
+    char unk0x00[0x78];
     const char* szName;                     // 0x78
 };
-
-struct Slot_140D5A2C0
+struct GroupPtr
 {
-    Entry_140D5A2C0* pEntry;
-    void* pExtra;
+    ChannelGroup* pGroup;                   // 0x00
+    void* pRep;                             // 0x08
 };
-
-inline void CopyName_140D5A2C0(char* pDest, const char* pSrc, unsigned int nMax)
+inline void CopyText(char* szTo, const char* szFrom, int& nSize)
 {
-    if (!pSrc)
-        pSrc = "(null)";
-    while (nMax--)
+    char c;
+    do
     {
-        if (!(*pDest++ = *pSrc++))
+        if (nSize-- == 0)
             break;
-    }
+        c = *szFrom;
+        ++szFrom;
+        *szTo = c;
+        ++szTo;
+    } while (c);
 }
-
-// A list of named entries that can look an entry up by name.
-struct List_140D5A2C0
+// FMOD::ChannelGroup::getName.
+inline int GetName(ChannelGroup* pGroup, char* szName, int nSize)
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual bool IsReady();
-    char pad08[0x150];
-    Slot_140D5A2C0* pSlots;                 // 0x158
-    unsigned long long nSlots;              // 0x160
-
-    bool FindIndex(int* pIndex, String_140035890 tName);
+    if (!pGroup)
+        return 0x24;
+    int nLeft = nSize;
+    const char* szFrom = pGroup->szName;
+    if (szFrom)
+        CopyText(szName, szFrom, nLeft);
+    else
+        CopyText(szName, "(null)", nLeft);
+    return 0;
+}
+struct Owner_140D593E0
+{
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual bool IsInitialized();           // 0x28
+    char unk0x008[0x150];
+    GroupPtr* pGroups;                      // 0x158
+    unsigned long long nGroups;             // 0x160
 };
 
+// Finds the group of sounds that has a name.
 // 0x0000000140D5A2C0
-bool List_140D5A2C0::FindIndex(int* pIndex, String_140035890 tName)
+bool sub_0000000140D5A2C0(Owner_140D593E0* pOwner, int* pnGroup, String_140035890 sName)
 {
-    if (!IsReady())
+    if (!pOwner->IsInitialized())
         return false;
     bool bFound = false;
-    for (unsigned int i = 0; i < nSlots && !bFound; ++i)
+    for (unsigned int nGroup = 0; nGroup < pOwner->nGroups && !bFound; ++nGroup)
     {
         char szName[0x100] = {};
-        if (Entry_140D5A2C0* pEntry = pSlots[i].pEntry)
-            CopyName_140D5A2C0(szName, pEntry->szName, sizeof(szName));
-        if (!strcmp(szName, tName.pData))
+        GetName(pOwner->pGroups[nGroup].pGroup, szName, sizeof(szName));
+        if (strcmp(szName, sName.pData) == 0)
         {
-            *pIndex = i;
+            *pnGroup = nGroup;
             bFound = true;
         }
     }
