@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-23 09:28:59",
+ "time": "2026-12-23 09:30:07",
  "files": {
   "tools/batch_test.py": "1a3e92cd1c7f081ec6ecb13644dcf80ff98f89795a7f7235edd8a880a6515496",
   "tools/board.py": "e58e14420eb9ee4531623771e8ffc15faa56461de238e73fb111e347a66fc3ec",
@@ -103,7 +103,7 @@
   "Source/Include/D2R/BlzString.h": "f6f6b36cb8e1175363b230f82e810f85703d5c085f893a5024fcb9221b992fb3",
   "Source/Include/D2R/BlzVector.h": "f4b15fd1b63d47fe8b3fa72553702278dc38a8a1200db13368da319792ca8af2",
   "Source/Include/D2R/SkillLevel.h": "ebcf2466e5ad6f192a1138b6ac173b49c1f9d3f5b5a6da8cb97cc4b530646e72",
-  "Source/Include/D2R/Structs.h": "9247a3cac568f12dad7853d653e50d08616ecfe70b1a0a5f8edb0253a6796ee6",
+  "Source/Include/D2R/Structs.h": "cbb013a93978b64fbf06a8f3d6450a879d0fbe038f83ca364aec9980b35bf1f8",
   "Source/Include/FreeType/cmap14.h": "7c2fb806f438d03004b89592097988e21fb5127e70485f43a204c34a4532ac85",
   "Source/Include/FreeType/cmap14decl.h": "4e9309b251b49c6c34c63e0d39b466c38829c9b07248758ad7b4ef69b2a7d2f9",
   "Source/Include/FreeType/cmap14rec.h": "b09b5bf6150bd0e19e4b68f43d932bc99775e88039c5a6497f9033978def75a2",
@@ -197,7 +197,7 @@
   "Source/Include/google/protobuf/wire_format_lite_inl.h": "593c084993aea54740752a5d1bdba1650ad52f5d51100c1a97d8f08730dcca72",
   "Source/Include/google/protobuf/wire_format_lite_ltcg.h": "6c1bb58d20521da0bb7677d16a237df624a94c66aec7904fa3b429cde0321bf2",
   "Source/Include/google/protobuf/wire_format_ltcg.h": "f09466f740687095510d1d4bc120fb215ad53fd6a72bd83179241ef55b7c0355",
-  "build/config.json": "edaee05caf55b86f6741717cce68db6bfc2b4d1a1d51ceed22b965bb63bd5936",
+  "build/config.json": "67a7369eb87f56baab1291c3fa87fb59fb678aff4ef9cbde568cb054f3188fa4",
   "build/toolchain.sha256": "36ea89f7185017cee44aafbb844327cef98630972034218bd2381b94892f9a19",
   "build/library_functions.json": "9cbdc54ed11df8a156385162ebc4587e389a2ea30fbb8c90e71505b94319f073"
  }

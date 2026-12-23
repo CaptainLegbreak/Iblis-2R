@@ -43455,7 +43455,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 451 unit(s)",
+"source": "declarations in 452 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_aDataTables[4];"
 },
 "0x0000000141E14C70": {
@@ -121007,7 +121007,7 @@
 "0x0000000140379F40": {
 "name": "sub_0000000140379F40",
 "proto": "void(Unit_14045B500*,int,int)",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "void sub_0000000140379F40(Unit_14045B500* pUnit, int n2, int n3);"
 },
 "0x000000014037A2E0": {
@@ -128947,6 +128947,12 @@
 "proto": "bool(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int)",
 "source": "definition in 0x0000000140452640",
 "text": "bool sub_0000000140452640(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkillId);"
+},
+"0x0000000140453320": {
+"name": "sub_0000000140453320",
+"proto": "void(D2GameStrc*,D2UnitStrc*,D2UnitStrc*)",
+"source": "definition in 0x0000000140453320",
+"text": "void sub_0000000140453320(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUnit);"
 },
 "0x00000001404535B0": {
 "name": "sub_00000001404535B0_ApplyBloodOathHit",
