@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:59Z",
+  "released": "2026-12-23 21:30:41Z",
+  "reason": "same size; 0x1401249A0's verified unit is the template. Left: target lookup 0x14006DD30(data+0x34, data+0x30 default 6): original hoists `mov edx,6` before the null tests and re-runs the whole second pointer getter when the +0x30 pointer test fails; ours threads it or keeps the 6 in the fail paths (see NOTES)",
+  "compiles": 44,
+  "distance": 1002,
+  "last_problem": "sub_0000000140124DD0: ours is 742 bytes, the original is 752",
+  "best": true
+ }
+]
