@@ -28,25 +28,31 @@ struct D2ObjectsTxt
     int dwFrameCnt[8];                               // +0x98
 };
 
-struct D2SkillsTxt {short id;};
+struct D2SkillsTxt {short nSkillId;};
 struct D2SkillStrc {D2SkillsTxt* txt;D2SkillStrc* next;int mode;char gap[0x44-0x14];unsigned owner;};
-struct D2SkillListStrc {D2SkillStrc* first;};
+struct D2SkillListStrc {D2SkillStrc* pFirstSkill;};
 struct D2UnitStrc {int type;unsigned classId;int id;unsigned mode;char gap[0x100-0x10];D2SkillListStrc* skills;};
 struct D2SeedStrc {unsigned low,high;};
 // Actual Codex/verified93847 accessors adapted to observed retail members; BC diagnostics absent in retail.
 inline unsigned UNITS_GetUnitMode(const D2UnitStrc* u){return u?u->mode:0;}
-inline int UNITS_GetUnitType(D2UnitStrc* u){return u?u->type:6;}
-inline int UNITS_GetUnitId(D2UnitStrc* u,const char*,int){return u?u->id:-1;}
-inline D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* u,int id,unsigned owner){auto* list=u->skills;if(!list)return nullptr;for(auto* p=list->first;p;p=p->next)if(p->txt->id==id&&p->owner==owner)return p;return nullptr;}
+inline int UNITS_GetUnitType(D2UnitStrc* u){if(!u)return 6;return u->type;}
+inline unsigned int UNITS_GetUnitId(D2UnitStrc* u,const char*,int) { unsigned int nId = -1; if (u) nId = u->id; return nId; }
+inline D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* u,int id,int owner){if(!u||!u->skills)return nullptr;for(auto* p=u->skills->pFirstSkill;p;p=p->next){if(p->txt->nSkillId==id&&p->owner==owner)return p;}return nullptr;}
 inline int SKILLS_GetSkillMode(D2SkillStrc* s){return s?s->mode:0;}
 inline unsigned SEED_RollLimitedRandomNumber(D2SeedStrc* s,unsigned n){unsigned long long seed=(unsigned long long)s->low*0x6AC690C5u+s->high;s->low=(unsigned)seed;s->high=(unsigned)(seed>>32);return (unsigned)seed%n;}
-void sub_000000014027F320(D2UnitStrc*,int); // 0x000000014027F320
-const D2ObjectsTxt* sub_000000014029C050(unsigned char,int); // 0x000000014029C050
+void UNITS_ChangeAnimMode(D2UnitStrc*,int); // 0x000000014027F320
+struct D2TxtRecord_000000014029C050;
+D2TxtRecord_000000014029C050* sub_000000014029C050(unsigned char, unsigned int); // 0x000000014029C050
 void StartModeID(D2GameStrc*,D2UnitStrc*,D2SkillStrc*,int,int,int,int,int); // 0x0000000140385130
-void sub_0000000140336310(D2GameStrc*,D2UnitStrc*,int,int,void*,int,int,int); // 0x0000000140336310
-unsigned short sub_0000000140336F00(D2ObjOperateFnStrc*); // 0x0000000140336F00
-void sub_00000001403EECE0(D2ObjOperateFnStrc*,int); // 0x00000001403EECE0
-void sub_00000001403E6F90(D2ObjOperateFnStrc*,short); // 0x00000001403E6F90
+struct Game;
+struct Unit;
+void Event(Game*, Unit*, int, unsigned int, void*, int, int, int); // 0x0000000140336310
+struct Context;
+unsigned short OBJRGN_GetTrapMonsterId(Context*); // 0x0000000140336F00
+struct Context3EB720;
+void Drop(Context3EB720*, int); // 0x00000001403EECE0
+struct Context;
+void sub_00000001403E6F90(Context*, short); // 0x00000001403E6F90
 // 0x00000001403EBF20
 int OBJECTS_OperateFunction05_Barrel(D2ObjOperateFnStrc* pOp, int nOperate)
 {
@@ -63,19 +69,19 @@ int OBJECTS_OperateFunction05_Barrel(D2ObjOperateFnStrc* pOp, int nOperate)
         StartModeID(pOp->pGame, pOp->hPlayer, pSkill, SKILLS_GetSkillMode(pSkill), 2, nObjectGUID, 0, 0);
     }
 
-    sub_000000014027F320(pOp->hObject, 1);
-    if (SEED_RollLimitedRandomNumber(pOp->pSeed, 10000) & 0xFFFFE000)
+    UNITS_ChangeAnimMode(pOp->hObject, 1);
+    if (SEED_RollLimitedRandomNumber(pOp->pSeed, 10000) >= 0x2000)
     {
-        sub_00000001403E6F90(pOp, (short)sub_0000000140336F00(pOp));
+        sub_00000001403E6F90(reinterpret_cast<Context*>(pOp), (short)OBJRGN_GetTrapMonsterId(reinterpret_cast<Context*>(pOp)));
     }
 
     if ((unsigned int)SEED_RollLimitedRandomNumber(pOp->pSeed, 100) <= 20)
     {
-        sub_00000001403EECE0(pOp, 0);
+        Drop(reinterpret_cast<Context3EB720*>(pOp), 0);
     }
 
-    const D2ObjectsTxt* pObjectsTxtRecord = sub_000000014029C050(pOp->pGame->nDataSet, pOp->nObjectIdx);
-    sub_0000000140336310(pOp->pGame, pOp->hObject, 1, pOp->pGame->dwGameFrame + 1 + ((unsigned int)pObjectsTxtRecord->dwFrameCnt[1] >> 8), nullptr, 0, 0, 0);
+    const D2ObjectsTxt* pObjectsTxtRecord = reinterpret_cast<D2ObjectsTxt const*>(sub_000000014029C050(pOp->pGame->nDataSet, pOp->nObjectIdx));
+    Event(reinterpret_cast<Game*>(pOp->pGame), reinterpret_cast<Unit*>(pOp->hObject), 1, pOp->pGame->dwGameFrame + 1 + ((unsigned int)pObjectsTxtRecord->dwFrameCnt[1] >> 8), nullptr, 0, 0, 0);
     D2_ASSERT(UNITS_GetUnitMode(pOp->hObject) != 0);
     return 1;
 }

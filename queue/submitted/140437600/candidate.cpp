@@ -42,7 +42,8 @@ inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, 
 {
     static const int gnMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
     const int nBit = nQuest * 16 + nState;
-    pQuestFlags->pBuffer[nBit >> 3] |= gnMasks[nBit & 7];
+    unsigned char* pBits = pQuestFlags->pBuffer;
+    pBits[nBit >> 3] |= gnMasks[nBit & 7];
 }
 
 #define Get(s) QUESTRECORD_GetQuestState(pQuestFlags, 17, (s))
@@ -60,10 +61,15 @@ int sub_0000000140437600(Game* game, Unit* player)
             quest = quest->next;
         if (quest)
         {
-            if (quest->nInitNo == 2)
+            switch (quest->nInitNo)
+            {
+            case 2:
                 QUESTRECORD_SetQuestState(pQuestFlags, 17, 2);
-            else if (quest->nInitNo == 3)
+                break;
+            case 3:
                 QUESTRECORD_SetQuestState(pQuestFlags, 17, 2);
+                break;
+            }
         }
     }
     return 0;

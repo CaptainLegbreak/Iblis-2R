@@ -7,8 +7,12 @@ struct Quest{int id,pad4;Game*game;unsigned char act,notIntro,active,last,state;
 using Iterate=int(*)(Game*,Unit*,void*);
 void SUNIT_IterateUnitsOfType(Game*,int,Unit*,Iterate); // 0x0000000140378CE0
 // iblis: differs equivalent ordinary game/unit prefix, full actual fourformals retained.
-int Status(Game*,Unit*,void*); // 0x000000014043DB80
-int Update(Game*,Unit*,void*); // 0x000000014043D940
+struct D2GameStrc;
+struct D2UnitStrc;
+int Status(D2GameStrc*, D2UnitStrc*); // 0x000000014043DB80
+struct D2GameStrc;
+struct D2UnitStrc;
+int Update(D2GameStrc*, D2UnitStrc*, long long); // 0x000000014043D940
 int sub_00000001402CA820(Bits_1402CA820*,int,int); // 0x00000001402CA820
 void QUESTS_StateDebug(Quest*,int); // 0x0000000140367AF0
 // iblis: differs equivalent actual quest prefix, only two retail used formals; opaque unchanged diagnostic dependency.
@@ -20,4 +24,4 @@ inline int Global(Game*g,int id,int flag){D2_ASSERT(g->control->initialized);ret
 // Non-original equivalent switch spells the primary final state4/5 branch without changing the diagnostic dependency.
 // Actual Codex a3q5.cpp582/005BB550 +supportedunpaired5E98C0, source-identified council registration. No network/protection body reconstruction.
 // 0x000000014043E3A0
-void ACT3Q5_SpawnCouncil(Game*game,Unit*unit){auto q=GetQuest(game,19);if(!q||!q->notIntro)return;auto ex=&q->extra;ex->spawned=1;if(ex->count>=6)return;const int id=UnitId(unit);for(int i=0;i<ex->count;++i)if(ex->ids[i]==id)return;ex->ids[ex->count]=id;++ex->count;ex->left=ex->count;if(q->state<=1){if(q->last!=1){q->status=0;UnitIterate(q,1,nullptr,Status,true);}}else{if(q->last!=3){q->status=0;UnitIterate(q,3,nullptr,Status,true);}}switch(Global(q->game,17,13)){default:QUESTS_StateDebug(q,5);break;case 1:QUESTS_StateDebug(q,4);break;}SUNIT_IterateUnitsOfType(q->game,0,nullptr,Update);}
+void ACT3Q5_SpawnCouncil(Game*game,Unit*unit){auto q=GetQuest(game,19);if(!q||!q->notIntro)return;auto ex=&q->extra;ex->spawned=1;if(ex->count>=6)return;const int id=UnitId(unit);for(int i=0;i<ex->count;++i)if(ex->ids[i]==id)return;ex->ids[ex->count]=id;++ex->count;ex->left=ex->count;if(q->state<=1){if(q->last!=1){q->status=0;UnitIterate(q,1,nullptr,reinterpret_cast<int(*)(Game*, Unit*, void*)>(Status),true);}}else{if(q->last!=3){q->status=0;UnitIterate(q,3,nullptr,reinterpret_cast<int(*)(Game*, Unit*, void*)>(Status),true);}}if(Global(q->game,17,13)==1){QUESTS_StateDebug(q,4);SUNIT_IterateUnitsOfType(q->game,0,nullptr,reinterpret_cast<int(*)(Game*, Unit*, void*)>(Update));return;}QUESTS_StateDebug(q,5);SUNIT_IterateUnitsOfType(q->game,0,nullptr,reinterpret_cast<int(*)(Game*, Unit*, void*)>(Update));}

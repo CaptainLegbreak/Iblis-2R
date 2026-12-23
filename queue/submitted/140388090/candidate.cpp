@@ -33,7 +33,7 @@ struct D2QuestDataStrc
     char unkCC[0x1E8-0xCC];
     PlayerList players;
     char unk26C[0x280-0x26C];
-    void* callback2;
+    void* pfCallback;
     char unk288[0x2F0-0x288];
     int nQuest;                             // 0x2F0
 };
@@ -67,28 +67,33 @@ found:
 
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
 // iblis: differs declared on the quest tree's game and unit types, with the three-argument unit callback it calls
-inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
+__forceinline int BITMANIP_GetBitState(unsigned char* p, long long bit)
 {
     static const int gnMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
-    const long long nBit = (long long)(nQuest * 16) + nState;
-    return (pQuestFlags->pBuffer[nBit >> 3] & gnMasks[nBit & 7]) != 0;
+    return p[bit >> 3] & gnMasks[(int)bit & 7];
+}
+inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
+{
+    unsigned char* pBits = pQuestFlags->pBuffer;
+    int nBase = 16 * nQuest;
+    return BITMANIP_GetBitState(pBits, (long long)nBase + nState) != 0;
 }
 
 
 int sub_0000000140387520(D2GameStrc*,D2UnitStrc*); // 0x140387520
-int sub_0000000140387610(D2GameStrc*,D2UnitStrc*,void*); // 0x140387610
+int sub_0000000140387610(D2GameStrc*, D2UnitStrc*); // 0x140387610
 inline void UnitIterate(D2QuestDataStrc*q,unsigned char state){q->nStatusFlags=0;q->nState=state;SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,reinterpret_cast<SUNIT_IterateCallback>(sub_0000000140387520));}
 // Complete primary Codex a5q2.cpp ACT5Q2_Callback03_ChangedLevel, D2R embedded extension fields.
 // 0x140388090
 void sub_0000000140388090(D2QuestDataStrc*q,D2QuestArgStrc*e){
  const int old=e->nOldLevel;
- if((unsigned)(e->nNewLevel-111)<=1){
+ const int level=e->nNewLevel;if(level==111||level==112){
  if(q->bNotIntro && q->nKilledWussies<5){
  bool started=false;
  if(q->nInitNo==1||q->nInitNo==2){QUESTS_StateDebug(q,3);started=true;}
- if(!q->nState){UnitIterate(q,1);q->callback2=nullptr;}
+ if(!q->nState){UnitIterate(q,1);q->pfCallback=nullptr;}
  else if(!started)return;
- SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,sub_0000000140387610);return;
+ SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_0000000140387610));return;
  }}
  if(old==109){
  sub_000000014036AF00(q,e);
@@ -98,8 +103,8 @@ void sub_0000000140388090(D2QuestDataStrc*q,D2QuestArgStrc*e){
  D2_ASSERT(f);
  if(QUESTRECORD_GetQuestState(f,quest,0)==1||QUESTRECORD_GetQuestState(f,quest,1)==1)return;
  QUESTS_StateDebug(q,3);
- SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,sub_0000000140387610);
+ SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_0000000140387610));
  if(q->nState || !q->bNotIntro || q->nKilledWussies>=5)return;
- UnitIterate(q,1);q->callback2=nullptr;
+ UnitIterate(q,1);q->pfCallback=nullptr;
  }
 }
