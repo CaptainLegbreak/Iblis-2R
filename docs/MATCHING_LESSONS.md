@@ -4228,3 +4228,15 @@ Each of these made at least one function equal; the address is an example.
 - **Packet handlers**: `D2_ASSERT(nPacketSize == sizeof(Packet)); Packet tPacket = *pPacket;` with a packed struct, then the unit by its id (0x140353560).
 
 Unfinished sources, scripts, more forms and next steps: `docs/handoff/lane12.md`.
+
+## Shared texts, format structs and calls the compiler can see through (2r-l16f, 2026-12-23)
+
+- **A pointer that stays in a register over a call that got the address of its holder** (`mov rdi,[rbp-28h]; test rdi,rdi; ... call; lock xadd [rdi+8]`): the compiler saw that
+  the callee doesn't write it. Copy the matched callee in as `static __declspec(noinline)`; `__declspec(noalias)` on a declaration doesn't do it (0x140818040, 0x140F03000).
+- **A stack cookie that the original lacks, with a local struct over 8 bytes and no pointer in it**: give the struct a constructor of its own (0x140F03000).
+- **`mov dword ptr [..], 1010101h`** is four bools set one after the other: `t.b0 = t.b1 = t.b2 = t.b3 = true;`. A bool test chain with `and ecx, eax` and one `test`
+  at the end is `b0 & b1 & b2 & b3 & (n == 0)`.
+- **A frame 16 bytes larger than ours with the locals at the same places**: a callee has a fifth and sixth argument that nobody sets. Look whether it uses
+  [entry rsp+28h] and [entry rsp+30h] as scratch, then ask for the unused argument entries.
+- **A reference count read again after `lock xadd`**: `if (p && p->Drop()) p->Delete();`. Read once: `if (p) p->Release();` (0x1407E32A0).
+- **Text view with the pointer read first**: the null in an `else`, not set before (0x140F692B0). More in `docs/handoff/lane16/levers.md`.

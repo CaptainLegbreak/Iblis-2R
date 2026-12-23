@@ -1,0 +1,4 @@
+S=open('/tmp/x.cpp').read(); O='nIndex = _BitScanForward(&nLast, nMask) ? nLast : 32;'; assert O in S
+def gen():
+    for k,r in enumerate(['nIndex = !_BitScanForward(&nLast, nMask) ? 32 : nLast;','nIndex = _BitScanForward(&nLast, nMask) == 0 ? 32 : nLast;','const bool bNone = !_BitScanForward(&nLast, nMask);\n        nIndex = bNone ? 32 : nLast;','unsigned int n = 32;\n        if (_BitScanForward(&nLast, nMask))\n            n = nLast;\n        nIndex = n;','_BitScanForward(&nLast, nMask);\n        nIndex = nMask ? nLast : 32;','_BitScanForward(&nLast, nMask);\n        nIndex = nMask == 0 ? 32 : nLast;','const unsigned char bAny = _BitScanForward(&nLast, nMask);\n        nIndex = nLast;\n        if (!bAny)\n            nIndex = 32;','if (_BitScanForward(&nLast, nMask))\n            nIndex = nLast;\n        else\n            nIndex = 32u;']):
+        yield str(k),S.replace(O,r)
