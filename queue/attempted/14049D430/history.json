@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ai7z",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:54:27Z",
+  "released": "2026-12-23 20:23:25Z",
+  "reason": "whole AI written from the 1.14d body and equal to +0x5E0; left: in the block for a target in range but not in melee, the 75 % roll and the `nDistance < 9` roll are computed in r9 in the original and rcx in ours, so our 50 % roll merges with the melee one (original keeps both); tried 10 roll helpers singly and in pairs, five branch shapes, walk.py 300 s (NOTES.md)",
+  "compiles": 970,
+  "distance": 1002,
+  "last_problem": "sub_000000014049D430: ours is 2676 bytes, the original is 2711",
+  "best": true
+ }
+]
