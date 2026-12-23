@@ -1989,7 +1989,7 @@
 "0x00000001416CEA60": {
 "name": "g_00000001416CEA60",
 "proto": "__m128",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "extern const __m128 g_00000001416CEA60;"
 },
 "0x00000001416CEA70": {
@@ -8991,7 +8991,7 @@
 "0x00000001417708F0": {
 "name": "g_00000001417708F0",
 "proto": "void const*[]",
-"source": "declarations in 124 unit(s)",
+"source": "declarations in 126 unit(s)",
 "text": "extern const void* const g_00000001417708F0[];"
 },
 "0x0000000141772408": {
@@ -25731,7 +25731,7 @@
 "0x00000001419F085F": {
 "name": "then_trap_opcode",
 "proto": "unsigned char[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern pcre_uchar then_trap_opcode[1];"
 },
 "0x00000001419F0968": {
@@ -26625,7 +26625,7 @@
 "0x0000000141A87F18": {
 "name": "g_0000000141A87F18",
 "proto": "IAllocator_00000001415B6610",
-"source": "declarations in 623 unit(s)",
+"source": "declarations in 624 unit(s)",
 "text": "extern IAllocator_00000001415B6610 g_0000000141A87F18;"
 },
 "0x0000000141A87F40": {
@@ -28353,7 +28353,7 @@
 "0x0000000141D1CA38": {
 "name": "g_0000000141D1CA38",
 "proto": "long long(*)()",
-"source": "declarations in 70 unit(s)",
+"source": "declarations in 71 unit(s)",
 "text": "extern FrequencyGetter g_0000000141D1CA38;"
 },
 "0x0000000141D1CA40": {
@@ -43449,7 +43449,7 @@
 "0x0000000141E14998": {
 "name": "g_0000000141E14998",
 "proto": "bool",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern bool g_0000000141E14998;"
 },
 "0x0000000141E149A0": {
@@ -61740,6 +61740,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern int g_0000000141EDB0A4;"
 },
+"0x0000000141EDB0B0": {
+"name": "g_0000000141EDB0B0",
+"proto": "void*",
+"source": "declarations in 1 unit(s)",
+"text": "extern void* g_0000000141EDB0B0;"
+},
 "0x0000000141EDB0B8": {
 "name": "g_0000000141EDB0B8",
 "proto": "int",
@@ -61749,7 +61755,7 @@
 "0x0000000141EDB0C0": {
 "name": "g_0000000141EDB0C0",
 "proto": "void*",
-"source": "declarations in 19 unit(s)",
+"source": "declarations in 20 unit(s)",
 "text": "extern void* g_0000000141EDB0C0;"
 },
 "0x0000000141EDB0C8": {
@@ -61983,13 +61989,13 @@
 "0x0000000141EF6910": {
 "name": "g_0000000141EF6910",
 "proto": "UI*",
-"source": "declarations in 377 unit(s)",
+"source": "declarations in 379 unit(s)",
 "text": "extern UI* g_0000000141EF6910;"
 },
 "0x0000000141EF6918": {
 "name": "g_0000000141EF6918",
 "proto": "void*",
-"source": "declarations in 62 unit(s)",
+"source": "declarations in 63 unit(s)",
 "text": "extern void* g_0000000141EF6918;"
 },
 "0x0000000141EF6938": {
@@ -63849,7 +63855,7 @@
 "0x0000000141F2E780": {
 "name": "g_pAllocator",
 "proto": "IAllocator*",
-"source": "declarations in 2133 unit(s)",
+"source": "declarations in 2139 unit(s)",
 "text": "extern IAllocator* g_pAllocator;"
 },
 "0x0000000141F2E788": {
@@ -105953,7 +105959,7 @@
 "0x0000000140197540": {
 "name": "sub_0000000140197540",
 "proto": "void()",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x0000000140197540",
 "text": "void sub_0000000140197540();"
 },
 "0x00000001401976F0": {
@@ -199049,7 +199055,7 @@
 "0x0000000140A6B840": {
 "name": "sub_0000000140A6B840",
 "proto": "void(void*,void*,int)",
-"source": "declarations in 47 unit(s)",
+"source": "declarations in 49 unit(s)",
 "text": "void sub_0000000140A6B840(void* pTarget, void* pData, int nSize);"
 },
 "0x0000000140A6B9B0": {
@@ -199253,7 +199259,7 @@
 "0x0000000140A7C0B0": {
 "name": "sub_0000000140A7C0B0",
 "proto": "bool(:: google :: protobuf :: io :: CodedInputStream*,unsigned int,CodedOutput_1413D2BF0*)",
-"source": "declarations in 124 unit(s)",
+"source": "declarations in 126 unit(s)",
 "text": "bool sub_0000000140A7C0B0(::google::protobuf::io::CodedInputStream* pInput, unsigned int nTag, CodedOutput_1413D2BF0* pUnknown);"
 },
 "0x0000000140A7C380": {
@@ -199325,7 +199331,7 @@
 "0x0000000140A7D050": {
 "name": "sub_0000000140A7D050",
 "proto": "void(void*,void*,long long)",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "void sub_0000000140A7D050(void* a1, void* a2, __int64 a3);"
 },
 "0x0000000140A7D770": {
@@ -221159,8 +221165,8 @@
 "0x0000000140CFE850": {
 "name": "sub_0000000140CFE850",
 "proto": "void(sub_0000000140CFE800_Widget*,sub_0000000140CFE800_Event*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000140CFE850(sub_0000000140CFE800_Widget*, sub_0000000140CFE800_Event*);"
+"source": "definition in 0x0000000140CFE850",
+"text": "void sub_0000000140CFE850(sub_0000000140CFE800_Widget* pThis, sub_0000000140CFE800_Event* pEvent);"
 },
 "0x0000000140CFE920": {
 "name": "sub_0000000140CFE920",
@@ -221219,7 +221225,7 @@
 "0x0000000140CFF4D0": {
 "name": "sub_0000000140CFF4D0",
 "proto": "void(sub_0000000140CFE800_Widget*,sub_0000000140CFE800_Event*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void sub_0000000140CFF4D0(sub_0000000140CFE800_Widget*, sub_0000000140CFE800_Event*);"
 },
 "0x0000000140CFF680": {
@@ -231347,8 +231353,8 @@
 "0x0000000140ED2090": {
 "name": "sub_0000000140ED2090",
 "proto": "void(float*,float const*,unsigned int)",
-"source": "declarations in 4 unit(s)",
-"text": "void sub_0000000140ED2090(float* pOut, const float* pIn, unsigned int nCount);"
+"source": "definition in 0x0000000140ED2090",
+"text": "void sub_0000000140ED2090(float* pDst, const float* pSrc, unsigned int nCount);"
 },
 "0x0000000140ED2270": {
 "name": "sub_0000000140ED2270",
@@ -231359,8 +231365,8 @@
 "0x0000000140ED2620": {
 "name": "sub_0000000140ED2620",
 "proto": "void(float*,float const*,unsigned int)",
-"source": "declarations in 4 unit(s)",
-"text": "void sub_0000000140ED2620(float* pOut, const float* pIn, unsigned int nCount);"
+"source": "definition in 0x0000000140ED2620",
+"text": "void sub_0000000140ED2620(float* pDst, const float* pSrc, unsigned int nCount);"
 },
 "0x0000000140ED2700": {
 "name": "sub_0000000140ED2700",
@@ -257920,9 +257926,9 @@
 },
 "0x0000000141189EE0": {
 "name": "sub_0000000141189EE0",
-"proto": "bool(Message_141189EE0*,CodedInput_14122C5C0*)",
-"source": "declarations in 2 unit(s)",
-"text": "bool sub_0000000141189EE0(Message_141189EE0* pThis, CodedInput_14122C5C0* pInput);"
+"proto": "bool(Message_141189EE0*,:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141189EE0",
+"text": "bool sub_0000000141189EE0(Message_141189EE0* pThis, ::google::protobuf::io::CodedInputStream* input);"
 },
 "0x000000014118A110": {
 "name": "Message_14118A280::SerializeWithCachedSizes",
@@ -276104,6 +276110,12 @@
 "source": "definition in 0x000000014126D940",
 "text": "void Message_14126D940::Clear();"
 },
+"0x000000014126DB40": {
+"name": "sub_000000014126DB40",
+"proto": "bool(Message_14126DB40*,:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x000000014126DB40",
+"text": "bool sub_000000014126DB40(Message_14126DB40* pThis, ::google::protobuf::io::CodedInputStream* input);"
+},
 "0x000000014126E6F0": {
 "name": "Message_14126F060::SerializeWithCachedSizes",
 "proto": "void(:: google :: protobuf :: io :: CodedOutputStream*) const",
@@ -276403,6 +276415,12 @@
 "proto": "void()",
 "source": "definition in 0x0000000141274180",
 "text": "void Message_141274180::Clear();"
+},
+"0x0000000141274340": {
+"name": "sub_0000000141274340",
+"proto": "bool(Message_141274340*,:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141274340",
+"text": "bool sub_0000000141274340(Message_141274340* pThis, ::google::protobuf::io::CodedInputStream* input);"
 },
 "0x00000001412746E0": {
 "name": "bgs::protocol::connection::v1::ConnectRequest::SerializeWithCachedSizes",
@@ -277419,10 +277437,10 @@
 "text": "void bgs::protocol::session::v2::client::BenefactorId::Clear();"
 },
 "0x0000000141280DB0": {
-"name": "bgs::protocol::session::v2::client::BenefactorId::MergePartialFromCodedStream",
-"proto": "bool(Message_14127B6D0*,CodedInput_14122C5C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool MergePartialFromCodedStream(Message_14127B6D0* pThis, CodedInput_14122C5C0* pInput);"
+"name": "sub_0000000141280DB0",
+"proto": "bool(Message_141280DB0*,:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141280DB0",
+"text": "bool sub_0000000141280DB0(Message_141280DB0* pThis, ::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141280F90": {
 "name": "bgs::protocol::session::v2::client::BenefactorId::SerializeWithCachedSizes",
@@ -280958,6 +280976,12 @@
 "source": "definition in 0x00000001412B3580",
 "text": "void bgs::protocol::Role::Clear();"
 },
+"0x00000001412B3660": {
+"name": "sub_00000001412B3660",
+"proto": "bool(Message_1412B3660*,:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001412B3660",
+"text": "bool sub_00000001412B3660(Message_1412B3660* pThis, ::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001412B3B10": {
 "name": "Message_1412B3B10::SerializeWithCachedSizes",
 "proto": "void(:: google :: protobuf :: io :: CodedOutputStream*) const",
@@ -283097,7 +283121,7 @@
 "0x0000000141303B80": {
 "name": "compile_then_trap_matchingpath",
 "proto": "void(compiler_common*,unsigned char*,unsigned char*,backtrack_common*)",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x0000000141303B80",
 "text": "void compile_then_trap_matchingpath(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, backtrack_common *parent);"
 },
 "0x0000000141303D90": {
@@ -299042,6 +299066,12 @@
 "source": "definition in 0x00000001413F0750",
 "text": "void sub_00000001413F0750(Message_1413F0750* pMessage);"
 },
+"0x00000001413F07D0": {
+"name": "sub_00000001413F07D0",
+"proto": "bool(Message_1413F07D0*,:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x00000001413F07D0",
+"text": "bool sub_00000001413F07D0(Message_1413F07D0* pThis, ::google::protobuf::io::CodedInputStream* input);"
+},
 "0x00000001413F0F70": {
 "name": "Message_1413F0F70::SerializeWithCachedSizes",
 "proto": "void(:: google :: protobuf :: io :: CodedOutputStream*) const",
@@ -302947,6 +302977,12 @@
 "proto": "void(Message_141414900*)",
 "source": "definition in 0x0000000141414900",
 "text": "void sub_0000000141414900(Message_141414900* pMessage);"
+},
+"0x0000000141414990": {
+"name": "sub_0000000141414990",
+"proto": "bool(Message_141414990*,:: google :: protobuf :: io :: CodedInputStream*)",
+"source": "definition in 0x0000000141414990",
+"text": "bool sub_0000000141414990(Message_141414990* pThis, ::google::protobuf::io::CodedInputStream* input);"
 },
 "0x0000000141415130": {
 "name": "Message_141415130::SerializeWithCachedSizes",

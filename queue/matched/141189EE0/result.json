@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141189EE0",
  "target": "sub_0000000141189EE0",
  "problems": [
@@ -36,5 +36,7 @@
    "last_problem": "Object_141189EE0::MergePartialFromCodedStream+0x27: g_DefaultAllocator is marked 0x141f2e6b8 but the original uses 0x141788ab8",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 13:59:25"
 }
