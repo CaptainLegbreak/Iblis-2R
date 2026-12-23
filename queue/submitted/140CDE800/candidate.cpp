@@ -202,10 +202,14 @@ struct String_140035890
             sub_0000000140BB4BD0()->Free(pOld);
         }
     }
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 };
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-// iblis: differs the same object under the type this unit uses
+// non-original name: assigns the text to the string at pString.
+__forceinline void AssignText(void* pString, const char* pText, unsigned long long nLength)
+{
+    static_cast<String_140035890*>(pString)->assign(pText, nLength);
+}
 void* sub_000000014005EDE0(void* pThis, const char* szFormat, ...);   // 0x000000014005EDE0
 __forceinline String_140035890::String_140035890(const char* szText)
 {
@@ -235,15 +239,15 @@ struct Widget
 {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Update();                  // +0x10
+    virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
     virtual void Slot6();
     virtual void Slot7();
     virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
+    virtual void SetVisible(bool bVisible); // +0x48
+    virtual void SetEnabled(bool bEnabled); // +0x50
     virtual WidgetType* GetType();          // +0x58
     char unk0x08[0x48];
     bool bVisible;                          // 0x050
@@ -252,10 +256,6 @@ struct Widget
     unsigned long long nChildren;           // 0x060
     char unk0x68[0x512];
     bool bDisabled;                         // 0x57A
-    char unk0x57B[0x48D];
-    String_140035890 tTooltip;              // 0xA08
-
-    void SetTooltip(const String_140035890& tText) { sub_0000000140069E00(&tTooltip, tText.pData, tText.nSize); }
 };
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
 struct TextBoxWidget
@@ -265,101 +265,115 @@ struct TextBoxWidget
 
     void sub_00000001406770C0();   // 0x00000001406770C0
 };
-WidgetType* sub_000000014066C0A0();   // 0x000000014066C0A0
-WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
-extern int g_PlayerIndex;   // 0x0000000141EBE5EC
-struct StatRecord;
-struct StatList;
-struct Unit
+struct UI
 {
-    char unk0x000[0x88];
-    StatList* stats;                        // 0x088
-    char unk0x090[0x12D];
-    unsigned char tableIndex;               // 0x1BD
+    char unk0x00[0xB9];
+    bool bGamepad;                          // 0x0B9
 };
-Unit* sub_0000000140073B10(int nId);   // 0x0000000140073B10
-void* GetPlayerData(Unit* pUnit);   // 0x000000014027D6D0
-bool sub_00000001401EA0F0(Widget* root);   // 0x00000001401EA0F0
-bool sub_00000001401EBB30(Widget* root);   // 0x00000001401EBB30
-void* sub_00000001401EB9D0(bool bScaled);   // 0x00000001401EB9D0
-struct Record_1400F94C0;
-Record_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nId);   // 0x00000001400F94C0
-int sub_0000000140250F10(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x0000000140250F10
-int sub_000000014019EB10(char* szBuffer, const char* szFormat, ...);   // 0x000000014019EB10
-struct Items_1401E8E10
+extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
+struct Panel_14068FC60
 {
-    void** pData;                           // 0x00
-    unsigned long long nCount;              // 0x08
-    unsigned long long nCapacity;           // 0x10: the top bit is set when the storage is not owned
+    char unk0x00[0x51];
+    bool bOpen;                             // 0x51
 };
-struct Array_1401EBDB0;
-void sub_00000001401EBDB0(Array_1401EBDB0* pThis, Array_1401EBDB0* pOther);   // 0x00000001401EBDB0
-struct Array_14016CB00;
-int sub_000000014016CB00(Array_14016CB00* pArray);   // 0x000000014016CB00
-struct Inventory;
-struct Storage;
-struct Array_1400959F0;
-struct PointerArray_285B30;
-void sub_00000001401E7E90(Widget* pPanel);   // 0x00000001401E7E90
-void sub_00000001401EA770(Widget* pPanel);   // 0x00000001401EA770
-void sub_00000001401E7F90(Widget* pPanel);   // 0x00000001401E7F90
+Panel_14068FC60* sub_000000014068FC60(UI* pUI, const char* szName);   // 0x000000014068FC60
+// iblis: differs the same object under the type this unit uses
+extern float g_0000000141EDE590;   // 0x0000000141EDE590
+extern int g_0000000141EC1690;   // 0x0000000141EC1690
+extern int g_00000001419F525C;   // 0x00000001419F525C
+extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
+extern unsigned long long g_00000001419EB7F8;   // 0x00000001419EB7F8
+bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
+struct Panel_0000000140CDDEA0;
+int sub_0000000140CDDF20(Panel_0000000140CDDEA0* pPanel);   // 0x0000000140CDDF20
+void sub_000000014066D170(void* pObject);   // 0x000000014066D170
+union _LARGE_INTEGER { long long QuadPart; };
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(_LARGE_INTEGER* lpPerformanceCount);
+typedef long long (*FrequencyGetter)();
+extern FrequencyGetter g_0000000141D1CA38;   // 0x0000000141D1CA38
 
-struct OldArray
+// Inlined across files (LTCG).
+inline unsigned long long TIME_GetNanoseconds()
 {
-    void** pData;                           // 0x00
-    unsigned long long nCount;              // 0x08
-    unsigned long long nCapacity;           // 0x10
-
-    OldArray(const OldArray&);
-    __forceinline ~OldArray()
-    {
-        if (!(nCapacity & 0x8000000000000000ull))
-        {
-            void* pOld = pData;
-            sub_0000000140BB4BD0()->Free(pOld);
-            pData = nullptr;
-        }
-    }
-};
-struct PlayerArray
-{
-    void** pData;                           // 0x00
-    unsigned long long nCount;              // 0x08
-    unsigned long long nCapacity;           // 0x10
-
-    __forceinline PlayerArray() {}
-    __forceinline void Clear()
-    {
-        pData = nullptr;
-        nCount = 0;
-        nCapacity = 0;
-    }
-    __forceinline void Take(OldArray&& tOther) { sub_00000001401EBDB0(reinterpret_cast<Array_1401EBDB0*>(this), reinterpret_cast<Array_1401EBDB0*>(&tOther)); }
-    __forceinline PlayerArray(OldArray&& tOther) : pData(nullptr), nCount(0), nCapacity(0) { Take(static_cast<OldArray&&>(tOther)); }
-    __forceinline PlayerArray(void* pOther) : pData(nullptr), nCount(0), nCapacity(0) { sub_00000001401EBDB0(reinterpret_cast<Array_1401EBDB0*>(this), reinterpret_cast<Array_1401EBDB0*>(pOther)); }
-    __forceinline ~PlayerArray()
-    {
-        if (!(nCapacity & 0x8000000000000000ull))
-            sub_0000000140BB4BD0()->Free(pData);
-    }
-};
-Array_1400959F0* sub_0000000140285A40(Array_1400959F0* out, Inventory* inv);   // 0x0000000140285A40
-// iblis: differs the third parameter is only the callee's cursor; nothing is passed for it
-PointerArray_285B30* sub_0000000140285B30(PointerArray_285B30* self, Storage* source);   // 0x0000000140285B30
-
-inline Widget* UI_CastWidget(Widget* pWidget, WidgetType* (*pfnType)())
-{
-    if (pWidget)
-    {
-        WidgetType* pWanted = pfnType();
-        for (WidgetType* pType = pWidget->GetType(); pType; pType = pType->pParent)
-        {
-            if (pType == pWanted)
-                return pWidget;
-        }
-    }
-    return nullptr;
+    _LARGE_INTEGER tCounter;
+    QueryPerformanceCounter(&tCounter);
+    const unsigned long long nCounter = tCounter.QuadPart;
+    const unsigned long long nFrequency = g_0000000141D1CA38();
+    const unsigned long long nWhole = nCounter / nFrequency;
+    const unsigned long long nPart = nCounter % nFrequency;
+    return nWhole * 1000000000 + nPart * 1000000000 / nFrequency;
 }
+struct D2UIPointStrc
+{
+    int nX;                                 // 0x00
+    int nY;                                 // 0x04
+
+    D2UIPointStrc() = default;
+    D2UIPointStrc(int nNewX, int nNewY) : nX(nNewX), nY(nNewY) {}
+    D2UIPointStrc operator-() const { return D2UIPointStrc(-nX, -nY); }
+};
+inline D2UIPointStrc operator+(const D2UIPointStrc& a, const D2UIPointStrc& b) { return D2UIPointStrc(a.nX + b.nX, a.nY + b.nY); }
+struct D2UIRectStrc
+{
+    D2UIPointStrc tPosition;                // 0x00
+    D2UIPointStrc tSize;                    // 0x08
+
+    D2UIRectStrc() = default;
+    D2UIRectStrc(int nX, int nY, int nWidth, int nHeight) : tPosition(nX, nY), tSize(nWidth, nHeight) {}
+};
+struct Portrait
+{
+    char unk0x000[0x50];
+    bool bActive;                           // 0x050
+    char unk0x051[0xF3];
+    bool bRunning;                          // 0x144
+};
+struct Panel_140CDE800
+{
+    char unk0x000[0x52];
+    bool bFitToParent;                      // 0x052
+    char unk0x053[0x1D];
+    D2UIRectStrc tRect;                     // 0x070
+    char unk0x080[0x4F9];
+    bool bHovered;                          // 0x579
+    bool bDisabled;                         // 0x57A
+    char unk0x57B[0x51D];
+    bool bActive;                           // 0xA98
+    char unk0xA99[3];
+    D2UIPointStrc tHireOffset;              // 0xA9C
+    D2UIPointStrc tHireExtra;               // 0xAA4
+    D2UIPointStrc tMapOffset;               // 0xAAC
+    D2UIPointStrc tMapExtra;                // 0xAB4
+    char unk0xABC[0x34];
+    String_140035890 aNames[8];             // 0xAF0
+    char unk0xC30[8];
+    D2UIPointStrc tChatOffset;              // 0xC38
+    char unk0xC40[0x10];
+    Widget* pText;                          // 0xC50
+    bool bHireMoved;                        // 0xC58
+    bool bMapMoved;                         // 0xC59
+    bool bChatMoved;                        // 0xC5A
+    unsigned int nState;                    // 0xC5C
+    Portrait* pPortrait;                    // 0xC60
+    unsigned long long nStarted;            // 0xC68
+
+    D2UIRectStrc GetPlace() const
+    {
+        if (bFitToParent)
+            return D2UIRectStrc(0, 0, 0, 0);
+        return tRect;
+    }
+    void SetPosition(int nX, int nY)
+    {
+        tRect.tPosition.nX = nX;
+        tRect.tPosition.nY = nY;
+    }
+    void MoveBy(const D2UIPointStrc& tOffset)
+    {
+        const D2UIRectStrc tPlace = GetPlace();
+        SetPosition(tPlace.tPosition.nX + tOffset.nX, tPlace.tPosition.nY + tOffset.nY);
+    }
+};
 
 inline void SetDisabled(Widget* pButton, bool bDisabled)
 {
@@ -370,110 +384,149 @@ inline void SetDisabled(Widget* pButton, bool bDisabled)
         Known_14066E0F0::sub_000000014066E0F0((Known_14066E0F0::Control*)(pButton));
 }
 
-inline void UpdateChildren(Widget* pThis)
+inline bool UI_IsGamepad()
 {
-    if (!pThis->bVisible)
-        return;
-    Widget** const ppEnd = pThis->ppChildren + pThis->nChildren;
-    for (Widget** ppChild = pThis->ppChildren; ppChild != ppEnd; ++ppChild)
-    {
-        if ((*ppChild)->bVisible)
-            (*ppChild)->Update();
-    }
+    if (g_0000000141EF6910)
+        return g_0000000141EF6910->bGamepad;
+    return g_0000000141EDE590 > 0.0f;
+}
+inline Panel_14068FC60* UI_GetPanel(const char* szName)
+{
+    return g_0000000141EF6910 ? sub_000000014068FC60(g_0000000141EF6910, szName) : nullptr;
+}
+inline void ShowText(Widget* pText, bool bShow)
+{
+    pText->SetVisible(bShow);
+    pText->SetEnabled(bShow);
 }
 
-__forceinline void SetText(TextBoxWidget* pTextBox, const char* szText)
+inline D2UIPointStrc Copy(const D2UIPointStrc& tPoint)
 {
-    sub_0000000140069E00(&pTextBox->tText, szText, *szText ? strlen(szText) : 0);
-    pTextBox->sub_00000001406770C0();
+    return tPoint;
 }
-inline int STATLIST_UnitGetStatValue(Unit* pUnit, int nStatId, unsigned short nLayer)
+inline D2UIPointStrc Copy2(const D2UIPointStrc& tPoint)
 {
-    StatList* pStatList = pUnit->stats;
-    if (!pStatList)
-        return 0;
-    Record_1400F94C0* pRecord = sub_00000001400F94C0(pUnit->tableIndex, nStatId);
-    if (!pRecord)
-        return 0;
-    return sub_0000000140250F10(pStatList, (nStatId << 16) | nLayer, reinterpret_cast<StatRecord*>(pRecord));
+    D2UIPointStrc tResult = tPoint;
+    const D2UIPointStrc& tRef = tResult;
+    return tRef;
 }
-struct RawArray
+inline D2UIPointStrc Copy3(D2UIPointStrc tPoint)
 {
-    void** pData;
-    unsigned long long nCount;
-    unsigned long long nCapacity;
-};
-inline int Assign(PlayerArray* pTo, void* pFrom)
-{
-    sub_00000001401EBDB0(reinterpret_cast<Array_1401EBDB0*>(pTo), reinterpret_cast<Array_1401EBDB0*>(pFrom));
-    return 0;
+    return tPoint;
 }
-inline void FreeOld(int, RawArray* pOld)
+struct Held { D2UIPointStrc t; };
+inline D2UIPointStrc Copy4(const D2UIPointStrc& tPoint)
 {
-    if (!(pOld->nCapacity & 0x8000000000000000ull))
+    Held tHeld;
+    tHeld.t = tPoint;
+    const Held& tRef = tHeld;
+    return tRef.t;
+}
+inline D2UIPointStrc Back(const D2UIPointStrc& tPoint)
+{
+    const D2UIPointStrc tBack(-tPoint.nX, -tPoint.nY);
+    return tBack;
+}
+inline D2UIPointStrc Back2(const D2UIPointStrc& tPoint)
+{
+    D2UIPointStrc tBack;
+    tBack.nX = -tPoint.nX;
+    tBack.nY = -tPoint.nY;
+    const D2UIPointStrc& tRef = tBack;
+    return tRef;
+}
+inline D2UIPointStrc Back3(const D2UIPointStrc& tPoint)
+{
+    Held tHeld;
+    tHeld.t.nX = -tPoint.nX;
+    tHeld.t.nY = -tPoint.nY;
+    return tHeld.t;
+}
+
+// Keeps the skill panel clear of the other panels, and shows the name and the timer of what it stands for.
+// 0x0000000140CDE800
+void sub_0000000140CDE800(Panel_140CDE800* pThis, long long nUnused2, long long nUnused3, long long nUnused4)
+{
+    const int nMode = g_0000000141EC1690;
+    Panel_14068FC60* pHire = UI_GetPanel("HireMenuPanel");
+    const bool bHire = UI_IsGamepad() && pHire && pHire->bOpen;
+    const bool bMoveHire = (nMode == 2 || bHire) && pThis->bActive;
+    const int nBig = g_00000001419F525C;
+    if (pThis->bHireMoved != bMoveHire)
     {
-        void* pData = pOld->pData;
-        sub_0000000140BB4BD0()->Free(pData);
-        pOld->pData = nullptr;
+        D2UIPointStrc tOffset = pThis->tHireOffset;
+        if (nBig)
+            tOffset = tOffset + pThis->tHireExtra;
+        pThis->MoveBy(!bMoveHire ? Copy(-tOffset) : tOffset);
+        pThis->bHireMoved = bMoveHire;
     }
-}
-inline int GetSharedGold(PlayerArray* pStashes, Widget* pThis, RawArray& tFirst, RawArray& tSecond)
-{
-    if (sub_00000001401EBB30(pThis))
+    // non-original: the flag lives in an unused argument's home, which only changes two scratch registers below
+    bool& bMoveMap = *reinterpret_cast<bool*>(&nUnused4);
+    bMoveMap = nMode == 1 && pThis->bActive;
+    if (pThis->bMapMoved != bMoveMap)
     {
-        pStashes->Clear();
-        FreeOld(Assign(pStashes, sub_0000000140285B30(reinterpret_cast<PointerArray_285B30*>(&tFirst), static_cast<Storage*>(GetPlayerData(sub_0000000140073B10(g_PlayerIndex))))), &tFirst);
+        D2UIPointStrc tOffset = pThis->tMapOffset;
+        if (nBig)
+            tOffset = tOffset + pThis->tMapExtra;
+        pThis->MoveBy(!bMoveMap ? Copy(-tOffset) : tOffset);
+        pThis->bMapMoved = bMoveMap;
+    }
+    const bool bMoveChat = sub_00000001400A03E0(6) && pThis->bActive;
+    if (pThis->bChatMoved != bMoveChat)
+    {
+        pThis->MoveBy(bMoveChat ? pThis->tChatOffset : Copy(-pThis->tChatOffset));
+        pThis->bChatMoved = bMoveChat;
+    }
+    pThis->nState = sub_0000000140CDDF20(reinterpret_cast<Panel_0000000140CDDEA0*>(pThis));
+    if (pThis->nState)
+    {
+        if (!g_0000000141EBE4B7)
+            pThis->bDisabled = false;
+        Known_14066E0F0::sub_000000014066E0F0((Known_14066E0F0::Control*)(reinterpret_cast<Widget*>(pThis)));
     }
     else
     {
-        sub_0000000140073B10(g_PlayerIndex);
-        Inventory* pInventory = static_cast<Inventory*>(GetPlayerData(sub_0000000140073B10(g_PlayerIndex)));
-        pStashes->Clear();
-        FreeOld(Assign(pStashes, sub_0000000140285A40(reinterpret_cast<Array_1400959F0*>(&tSecond), pInventory)), &tSecond);
+        SetDisabled(reinterpret_cast<Widget*>(pThis), true);
+        if (pThis->pPortrait && pThis->pPortrait->bActive)
+            pThis->pPortrait->bRunning = false;
+        pThis->bHovered = false;
     }
-    return sub_000000014016CB00(reinterpret_cast<Array_14016CB00*>(pStashes));
-}
-
-// Shows the gold of the stash tab that is open, the most it can hold, and whether some can be taken out.
-// 0x00000001401E8E10
-void sub_00000001401E8E10(Widget* pThis)
-{
-    Unit* pPlayer = sub_0000000140073B10(g_PlayerIndex);
-    if (Widget* pMax = UI_CastWidget(UI_FindDescendantByName(pThis, "gold_max"), sub_0000000140675C90))
-        SetText(reinterpret_cast<TextBoxWidget*>(pMax), static_cast<const char*>(sub_00000001401EB9D0(sub_00000001401EA0F0(pThis) == 1)));
-    int nShown;
-    RawArray tFirst;
+    if (static_cast<unsigned int>(pThis->nState) < 8)
     {
-        RawArray tSecond;
-        int nGold = 0;
-        if (!sub_00000001401EA0F0(pThis))
+        if (pThis->bActive && pThis->pText)
         {
-            if (pPlayer)
-                nGold = STATLIST_UnitGetStatValue(pPlayer, 15, 0);
+            if (pThis->bDisabled)
+            {
+                pThis->pText->SetVisible(false);
+                pThis->pText->SetEnabled(false);
+            }
+            else
+            {
+            TextBoxWidget* pText = reinterpret_cast<TextBoxWidget*>(pThis->pText);
+            const String_140035890& tName = pThis->aNames[pThis->nState];
+            AssignText(&pText->tText, tName.pData, tName.nSize);
+            pText->sub_00000001406770C0();
+            pThis->pText->SetVisible(true);
+            pThis->pText->SetEnabled(true);
+            }
         }
-        else if (sub_00000001401EA0F0(pThis) == 1)
+        else if (pThis->pText)
         {
-            PlayerArray tStashes;
-            nGold = GetSharedGold(&tStashes, pThis, tFirst, tSecond);
-        }
-        nShown = nGold >= 0 ? nGold : 0;
-        if (Widget* pAmount = UI_CastWidget(UI_FindDescendantByName(pThis, "gold_amount"), sub_0000000140675C90))
-        {
-            char szGold[24];
-            sub_000000014019EB10(szGold, "%u", nShown);
-            SetText(reinterpret_cast<TextBoxWidget*>(pAmount), szGold);
+            pThis->pText->SetVisible(false);
+            pThis->pText->SetEnabled(false);
         }
     }
-    if (Widget* pWithdraw = UI_CastWidget(UI_FindDescendantByName(pThis, "gold_withdraw"), sub_000000014066C0A0))
+    else
+        pThis->nState = 0;
+    if (pThis->pPortrait && pThis->pPortrait->bActive)
     {
-        pWithdraw->SetTooltip(String_140035890(Localize({ "disabledGoldWithdraw", 20 })));
-        if (nShown == 0)
-            SetDisabled(pWithdraw, true);
-        else
-            SetDisabled(pWithdraw, false);
+        if (g_0000000141EBE4B7)
+        {
+            if (g_00000001419EB7F8 <= 0)
+                pThis->pPortrait->bRunning = false;
+        }
+        else if ((TIME_GetNanoseconds() - pThis->nStarted) / 1000000000.0f >= 60.0f)
+            pThis->pPortrait->bRunning = false;
     }
-    sub_00000001401E7E90(pThis);
-    sub_00000001401EA770(pThis);
-    sub_00000001401E7F90(pThis);
-    UpdateChildren(pThis);
+    sub_000000014066D170(pThis);
 }

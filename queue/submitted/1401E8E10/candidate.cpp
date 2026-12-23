@@ -1,6 +1,5 @@
 // iblis: std:c++17
 // The link knew which registers these two leave alone.
-#include "D2R/Allocator.h"
 #include <cstring>
 #include <emmintrin.h>
 namespace Known_14066E050
@@ -203,10 +202,14 @@ struct String_140035890
             sub_0000000140BB4BD0()->Free(pOld);
         }
     }
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 };
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-// iblis: differs the same object under the type this unit uses
+// non-original name: assigns the text to the string at pString.
+__forceinline void AssignText(void* pString, const char* pText, unsigned long long nLength)
+{
+    static_cast<String_140035890*>(pString)->assign(pText, nLength);
+}
 void* sub_000000014005EDE0(void* pThis, const char* szFormat, ...);   // 0x000000014005EDE0
 __forceinline String_140035890::String_140035890(const char* szText)
 {
@@ -236,103 +239,118 @@ struct Widget
 {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
+    virtual void Update();                  // +0x10
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
     virtual void Slot6();
     virtual void Slot7();
     virtual void Slot8();
-    virtual void SetVisible(bool bVisible); // +0x48
-    virtual void SetEnabled(bool bEnabled); // +0x50
+    virtual void Slot9();
+    virtual void Slot10();
     virtual WidgetType* GetType();          // +0x58
-    const char* szName;                     // 0x008
-    char unk0x10[0x40];
+    char unk0x08[0x48];
     bool bVisible;                          // 0x050
     char unk0x51[7];
     Widget** ppChildren;                    // 0x058
     unsigned long long nChildren;           // 0x060
     char unk0x68[0x512];
     bool bDisabled;                         // 0x57A
+    char unk0x57B[0x48D];
+    String_140035890 tTooltip;              // 0xA08
+
+    void SetTooltip(const String_140035890& tText) { AssignText(&tTooltip, tText.pData, tText.nSize); }
 };
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
-unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
-struct IAllocator_00000001415B6610;
-extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
-struct Event_140233DF0
+struct TextBoxWidget
 {
-    unsigned long long nManager;            // 0x00
-    unsigned long long nEvent;              // 0x08
-    void* pData;                            // 0x10
-    bool bFlag;                             // 0x18
+    char unk0x00[0x88];
+    String_140035890 tText;                 // 0x88
+
+    void sub_00000001406770C0();   // 0x00000001406770C0
 };
-struct D2CharacterInfo
+WidgetType* sub_000000014066C0A0();   // 0x000000014066C0A0
+WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
+extern int g_PlayerIndex;   // 0x0000000141EBE5EC
+struct StatRecord;
+struct StatList;
+struct Unit
 {
-    char unk0x000[0x122];
-    unsigned short wSaveFlags;              // 0x122
-    unsigned char nLevel;                   // 0x124
+    char unk0x000[0x88];
+    StatList* stats;                        // 0x088
+    char unk0x090[0x12D];
+    unsigned char tableIndex;               // 0x1BD
 };
-D2CharacterInfo* sub_00000001404C9460();   // 0x00000001404C9460
-// iblis: differs the same object under the type this unit uses
-void sub_000000014067BB50(Widget* pObject, unsigned char nMode);   // 0x000000014067BB50
-// iblis: differs the same object under the type this unit uses
-WidgetType* sub_000000014067B4F0();   // 0x000000014067B4F0
-struct Buffer_1406577E0;
-void sub_00000001406577E0(Buffer_1406577E0* pBuffer, const void* pSource, unsigned long long nSize);   // 0x00000001406577E0
-void* sub_00000001404C3B50(unsigned short wKey, void* pDefault);   // 0x00000001404C3B50
-extern void* g_00000001419F0968;   // 0x00000001419F0968
-struct Color
+Unit* sub_0000000140073B10(int nId);   // 0x0000000140073B10
+void* GetPlayerData(Unit* pUnit);   // 0x000000014027D6D0
+bool sub_00000001401EA0F0(Widget* root);   // 0x00000001401EA0F0
+bool sub_00000001401EBB30(Widget* root);   // 0x00000001401EBB30
+void* sub_00000001401EB9D0(bool bScaled);   // 0x00000001401EB9D0
+struct Record_1400F94C0;
+Record_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nId);   // 0x00000001400F94C0
+int sub_0000000140250F10(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x0000000140250F10
+int sub_000000014019EB10(char* szBuffer, const char* szFormat, ...);   // 0x000000014019EB10
+struct Items_1401E8E10
 {
-    float r, g, b, a;
+    void** pData;                           // 0x00
+    unsigned long long nCount;              // 0x08
+    unsigned long long nCapacity;           // 0x10: the top bit is set when the storage is not owned
 };
-struct Entry_1404EC460
+struct Array_1401EBDB0;
+void sub_00000001401EBDB0(Array_1401EBDB0* pThis, Array_1401EBDB0* pOther);   // 0x00000001401EBDB0
+struct Array_14016CB00;
+int sub_000000014016CB00(Array_14016CB00* pArray);   // 0x000000014016CB00
+struct Inventory;
+struct Storage;
+struct Array_1400959F0;
+struct PointerArray_285B30;
+void sub_00000001401E7E90(Widget* pPanel);   // 0x00000001401E7E90
+struct Panel_1401EA770;
+void sub_00000001401EA770(Panel_1401EA770* pPanel);   // 0x00000001401EA770
+void sub_00000001401E7F90(Widget* pPanel);   // 0x00000001401E7F90
+
+struct OldArray
 {
-    int nId;                                // 0x00
-    int nLevel;                             // 0x04
-    unsigned short wName;                   // 0x08
-};
-struct EntryList_1404EC460
-{
-    Entry_1404EC460* pEntries;              // 0x00
-    unsigned long long nEntries;            // 0x08
+    void** pData;                           // 0x00
+    unsigned long long nCount;              // 0x08
     unsigned long long nCapacity;           // 0x10
+
+    OldArray(const OldArray&);
+    __forceinline ~OldArray()
+    {
+        if (!(nCapacity & 0x8000000000000000ull))
+        {
+            void* pOld = pData;
+            sub_0000000140BB4BD0()->Free(pOld);
+            pData = nullptr;
+        }
+    }
 };
-extern EntryList_1404EC460 g_0000000141E15C20[9];   // 0x0000000141E15C20
-struct Quest_140CB8070
+struct PlayerArray
 {
-    char unk0x00[8];
-    const unsigned short* pNames;           // 0x08
-    int nLevel;                             // 0x10
-    int nId;                                // 0x14
+    void** pData;                           // 0x00
+    unsigned long long nCount;              // 0x08
+    unsigned long long nCapacity;           // 0x10
+
+    __forceinline PlayerArray() {}
+    __forceinline void Clear()
+    {
+        pData = nullptr;
+        nCount = 0;
+        nCapacity = 0;
+    }
+    __forceinline void Take(OldArray&& tOther) { sub_00000001401EBDB0(reinterpret_cast<Array_1401EBDB0*>(this), reinterpret_cast<Array_1401EBDB0*>(&tOther)); }
+    __forceinline PlayerArray(OldArray&& tOther) : pData(nullptr), nCount(0), nCapacity(0) { Take(static_cast<OldArray&&>(tOther)); }
+    __forceinline PlayerArray(void* pOther) : pData(nullptr), nCount(0), nCapacity(0) { sub_00000001401EBDB0(reinterpret_cast<Array_1401EBDB0*>(this), reinterpret_cast<Array_1401EBDB0*>(pOther)); }
+    __forceinline ~PlayerArray()
+    {
+        if (!(nCapacity & 0x8000000000000000ull))
+            sub_0000000140BB4BD0()->Free(pData);
+    }
 };
-extern const Quest_140CB8070 g_0000000141621E30[0x29];   // 0x0000000141621E30
-struct QuestTab
-{
-    char unk0x000[0x7D4];
-    Color tColor;                           // 0x7D4
-    char unk0x7E4[0x178];
-    Color tDisabledColor;                   // 0x95C
-};
-struct QuestToggle
-{
-    char unk0x000[0x90];
-    unsigned long long nTooltip;            // 0x090
-    char unk0x098[0x4C0];
-    Event_140233DF0 tMessage;               // 0x558
-    char unk0x578[0x468];
-    String_140035890 tTitle;                // 0x9E0
-};
-struct Panel_1404ECD00
-{
-    char unk0x000[0x388];
-    int nTab;                               // 0x388
-    char unk0x38C[8];
-    Color tDisabledColor;                   // 0x394
-    char unk0x3A4[0x10];
-    Color tColor;                           // 0x3B4
-    char unk0x3C4[0x1C];
-    Widget* apTabs[9];                      // 0x3E0
-};
+Array_1400959F0* sub_0000000140285A40(Array_1400959F0* out, Inventory* inv);   // 0x0000000140285A40
+// iblis: differs the third parameter is only the callee's cursor; nothing is passed for it
+PointerArray_285B30* sub_0000000140285B30(PointerArray_285B30* self, Storage* source);   // 0x0000000140285B30
 
 inline Widget* UI_CastWidget(Widget* pWidget, WidgetType* (*pfnType)())
 {
@@ -357,161 +375,110 @@ inline void SetDisabled(Widget* pButton, bool bDisabled)
         Known_14066E0F0::sub_000000014066E0F0((Known_14066E0F0::Control*)(pButton));
 }
 
-inline const Quest_140CB8070* QUESTS_GetRecord(int nId)
+inline void UpdateChildren(Widget* pThis)
 {
-    if (nId < 0x29 && g_0000000141621E30[nId].nId == nId)
-        return &g_0000000141621E30[nId];
-    return nullptr;
-}
-inline bool IsSameName(const char* szLeft, const char* szRight)
-{
-    int nLeft = (unsigned char)*szLeft++;
-    unsigned char cRight = (unsigned char)*szRight++;
-    int nRight = cRight;
-    while (nLeft)
+    if (!pThis->bVisible)
+        return;
+    Widget** const ppEnd = pThis->ppChildren + pThis->nChildren;
+    for (Widget** ppChild = pThis->ppChildren; ppChild != ppEnd; ++ppChild)
     {
-        if (nLeft != nRight)
-            return false;
-        char cLeft = *szLeft++;
-        nLeft = (unsigned char)cLeft;
-        nRight = (unsigned char)*szRight++;
+        if ((*ppChild)->bVisible)
+            (*ppChild)->Update();
     }
-    return nLeft == nRight;
-}
-inline Widget* FindChild(Widget* pWidget, const char* szName)
-{
-    Widget** ppChild = pWidget->ppChildren;
-    Widget** ppEnd = ppChild + pWidget->nChildren;
-    for (; ppChild != ppEnd; ++ppChild)
-    {
-        Widget* pChild = *ppChild;
-        if (IsSameName(pChild->szName, szName))
-            return pChild;
-    }
-    return nullptr;
-}
-inline Widget* GetChild(Widget* pWidget, int nChild, unsigned long long nCount)
-{
-    if (nChild < 0 || static_cast<unsigned int>(nChild) >= nCount)
-        return nullptr;
-    return pWidget->ppChildren[nChild];
-}
-inline Widget* GetChild(Widget* pWidget, int nChild)
-{
-    if (nChild < 0 || static_cast<unsigned int>(nChild) >= pWidget->nChildren)
-        return nullptr;
-    return pWidget->ppChildren[nChild];
-}
-inline void MoveMessage(Event_140233DF0* pTo, Event_140233DF0* pFrom)
-{
-    pTo->nManager = pFrom->nManager;
-    pTo->nEvent = pFrom->nEvent;
-    void* pOld = pTo->pData;
-    pTo->pData = pFrom->pData;
-    if (pOld)
-        reinterpret_cast<IAllocator*>(&g_0000000141A87F18)->Free(pOld);
-    pTo->bFlag = pFrom->bFlag;
-}
-inline void SetTitle(QuestToggle* pToggle, const String_140035890& tText)
-{
-    sub_0000000140069E00(&pToggle->tTitle, tText.pData, tText.nSize);
 }
 
-inline QuestToggle* AsToggle(Widget* pButton)
+__forceinline void SetText(TextBoxWidget* pTextBox, const char* szText)
 {
-    return reinterpret_cast<QuestToggle*>(pButton);
+    AssignText(&pTextBox->tText, szText, *szText ? strlen(szText) : 0);
+    pTextBox->sub_00000001406770C0();
 }
-// A hash handed on through a small class (non-original: it settles the registers as the original has them).
-__forceinline unsigned long long ValueOf(unsigned long long nHash)
+inline int STATLIST_UnitGetStatValue(Unit* pUnit, int nStatId, unsigned short nLayer)
 {
-    struct { unsigned long long n; } tHash;
-    tHash.n = nHash;
-    const unsigned long long& nResult = tHash.n;
-    return nResult;
+    StatList* pStatList = pUnit->stats;
+    if (!pStatList)
+        return 0;
+    Record_1400F94C0* pRecord = sub_00000001400F94C0(pUnit->tableIndex, nStatId);
+    if (!pRecord)
+        return 0;
+    return sub_0000000140250F10(pStatList, (nStatId << 16) | nLayer, reinterpret_cast<StatRecord*>(pRecord));
+}
+struct RawArray
+{
+    void** pData;
+    unsigned long long nCount;
+    unsigned long long nCapacity;
+};
+inline int Assign(PlayerArray* pTo, void* pFrom)
+{
+    sub_00000001401EBDB0(reinterpret_cast<Array_1401EBDB0*>(pTo), reinterpret_cast<Array_1401EBDB0*>(pFrom));
+    return 0;
+}
+inline void FreeOld(int, RawArray* pOld)
+{
+    if (!(pOld->nCapacity & 0x8000000000000000ull))
+    {
+        void* pData = pOld->pData;
+        sub_0000000140BB4BD0()->Free(pData);
+        pOld->pData = nullptr;
+    }
+}
+inline int GetSharedGold(PlayerArray* pStashes, Widget* pThis, RawArray& tFirst, RawArray& tSecond)
+{
+    if (sub_00000001401EBB30(pThis))
+    {
+        pStashes->Clear();
+        FreeOld(Assign(pStashes, sub_0000000140285B30(reinterpret_cast<PointerArray_285B30*>(&tFirst), static_cast<Storage*>(GetPlayerData(sub_0000000140073B10(g_PlayerIndex))))), &tFirst);
+    }
+    else
+    {
+        sub_0000000140073B10(g_PlayerIndex);
+        Inventory* pInventory = static_cast<Inventory*>(GetPlayerData(sub_0000000140073B10(g_PlayerIndex)));
+        pStashes->Clear();
+        FreeOld(Assign(pStashes, sub_0000000140285A40(reinterpret_cast<Array_1400959F0*>(&tSecond), pInventory)), &tSecond);
+    }
+    return sub_000000014016CB00(reinterpret_cast<Array_14016CB00*>(pStashes));
 }
 
-// Fills the quest tabs of the game finder: which tab is open, and every quest's button with what it selects and its name.
-// 0x00000001404ECD00
-void sub_00000001404ECD00(Panel_1404ECD00* pThis)
+// Shows the gold of the stash tab that is open, the most it can hold, and whether some can be taken out.
+// 0x00000001401E8E10
+void sub_00000001401E8E10(Widget* pThis)
 {
-    D2CharacterInfo* pCharacter = sub_00000001404C9460();
-    const bool bNew = pCharacter && pCharacter->nLevel == 1;
-    for (int i = 0; i < 9; ++i)
+    Unit* pPlayer = sub_0000000140073B10(g_PlayerIndex);
+    if (Widget* pMax = UI_CastWidget(UI_FindDescendantByName(pThis, "gold_max"), sub_0000000140675C90))
+        SetText(reinterpret_cast<TextBoxWidget*>(pMax), static_cast<const char*>(sub_00000001401EB9D0(sub_00000001401EA0F0(pThis) == 1)));
+    int nShown;
+    RawArray tFirst;
     {
-        Widget* pTab = pThis->apTabs[i];
-        if (!pTab)
-            continue;
-        sub_000000014067BB50(pTab, 0);
-        QuestTab* pColors = reinterpret_cast<QuestTab*>(pTab);
-        Color tNew;
-        if (bNew && i == 5)
+        RawArray tSecond;
+        int nGold = 0;
+        if (!sub_00000001401EA0F0(pThis))
         {
-            SetDisabled(pTab, true);
-            pColors->tDisabledColor = pThis->tDisabledColor;
-            tNew = pThis->tDisabledColor;
+            if (pPlayer)
+                nGold = STATLIST_UnitGetStatValue(pPlayer, 15, 0);
         }
+        else if (sub_00000001401EA0F0(pThis) == 1)
+        {
+            PlayerArray tStashes;
+            nGold = GetSharedGold(&tStashes, pThis, tFirst, tSecond);
+        }
+        nShown = nGold >= 0 ? nGold : 0;
+        if (Widget* pAmount = UI_CastWidget(UI_FindDescendantByName(pThis, "gold_amount"), sub_0000000140675C90))
+        {
+            char szGold[24];
+            sub_000000014019EB10(szGold, "%u", nShown);
+            SetText(reinterpret_cast<TextBoxWidget*>(pAmount), szGold);
+        }
+    }
+    if (Widget* pWithdraw = UI_CastWidget(UI_FindDescendantByName(pThis, "gold_withdraw"), sub_000000014066C0A0))
+    {
+        pWithdraw->SetTooltip(String_140035890(Localize({ "disabledGoldWithdraw", 20 })));
+        if (nShown == 0)
+            SetDisabled(pWithdraw, true);
         else
-        {
-            SetDisabled(pTab, false);
-            tNew = pThis->tColor;
-        }
-        QuestTab* pColorsCopy = pColors;
-        QuestTab*& pTarget = pColorsCopy;
-        pTarget->tColor = tNew;
-        Widget* pFound = FindChild(pTab, "Container");
-        Widget*& pContainer = pFound;
-        if (!pContainer)
-            continue;
-        pContainer->SetVisible(i == pThis->nTab);
-        pContainer->SetEnabled(i == pThis->nTab);
-        unsigned long long nCount = pContainer->nChildren;
-        int k = 0;
-        int j = k;
-        if (nCount)
-        {
-            long long nAt = 0;
-            do
-            {
-            Widget* pButton = UI_CastWidget(GetChild(pContainer, static_cast<int>(nAt), nCount), sub_000000014067B4F0);
-            if (pButton)
-            {
-            {
-                const unsigned long long nEvent = sub_00000001400649B0("electQuest", 0xaf640e4c86024182ull);
-                const unsigned long long nManager = sub_00000001400649B0("ameFinder", 0xaf63fa4c86021f86ull);
-                Event_140233DF0 tEvent;
-                tEvent.pData = nullptr;
-                tEvent.nManager = nManager;
-                tEvent.nEvent = nEvent;
-                tEvent.bFlag = false;
-                sub_00000001406577E0(reinterpret_cast<Buffer_1406577E0*>(&tEvent), &j, 4);
-                QuestToggle* pCopy = AsToggle(pButton);
-                QuestToggle*& pTarget = pCopy;
-                pTarget->tMessage.nManager = tEvent.nManager;
-                pTarget->tMessage.nEvent = ValueOf(tEvent.nEvent);
-                void* pOld = pTarget->tMessage.pData;
-                pTarget->tMessage.pData = tEvent.pData;
-                if (pOld)
-                    reinterpret_cast<IAllocator*>(&g_0000000141A87F18)->Free(pOld);
-                pTarget->tMessage.bFlag = tEvent.bFlag;
-            }
-            sub_000000014067BB50(pButton, 0);
-            k = j;
-            const Entry_1404EC460 tEntry = g_0000000141E15C20[i].pEntries[k];
-            unsigned short wName = tEntry.wName;
-            if (wName == 0xE8D && tEntry.nId != 42)
-                wName = QUESTS_GetRecord(tEntry.nId)->pNames[0];
-            if (wName != 0xE8D && !AsToggle(pButton)->nTooltip)
-                SetTitle(AsToggle(pButton), String_140035890(static_cast<const char*>(sub_00000001404C3B50(wName, g_00000001419F0968))));
-            if (bNew && tEntry.nLevel == 0x37)
-                SetDisabled(pButton, true);
-            else
-                SetDisabled(pButton, false);
-            }
-                nCount = pContainer->nChildren;
-                ++k;
-                nAt = k;
-                j = k;
-            } while (static_cast<unsigned long long>(nAt) < nCount);
-        }
+            SetDisabled(pWithdraw, false);
     }
+    sub_00000001401E7E90(pThis);
+    sub_00000001401EA770(reinterpret_cast<Panel_1401EA770*>(pThis));
+    sub_00000001401E7F90(pThis);
+    UpdateChildren(pThis);
 }

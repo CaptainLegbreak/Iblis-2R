@@ -1,8 +1,7 @@
+// The empty loops in this unit are not original: they leave no code and only settle the order of instructions.
 // iblis: std:c++17
 // The link knew which registers these two leave alone.
-// The helpers defined inline have no call here: the link inlined them.
-
-#include "D2Assert.h"
+#include "D2R/Allocator.h"
 #include <cstring>
 #include <emmintrin.h>
 namespace Known_14066E050
@@ -205,10 +204,14 @@ struct String_140035890
             sub_0000000140BB4BD0()->Free(pOld);
         }
     }
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 };
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-// iblis: differs the same object under the type this unit uses
+// non-original name: assigns the text to the string at pString.
+__forceinline void AssignText(void* pString, const char* pText, unsigned long long nLength)
+{
+    static_cast<String_140035890*>(pString)->assign(pText, nLength);
+}
 void* sub_000000014005EDE0(void* pThis, const char* szFormat, ...);   // 0x000000014005EDE0
 __forceinline String_140035890::String_140035890(const char* szText)
 {
@@ -239,14 +242,14 @@ struct Widget
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
-    virtual void Refresh();                 // +0x18
+    virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
     virtual void Slot6();
     virtual void Slot7();
     virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
+    virtual void SetVisible(bool bVisible); // +0x48
+    virtual void SetEnabled(bool bEnabled); // +0x50
     virtual WidgetType* GetType();          // +0x58
     char unk0x08[0x48];
     bool bVisible;                          // 0x050
@@ -264,77 +267,74 @@ struct TextBoxWidget
 
     void sub_00000001406770C0();   // 0x00000001406770C0
 };
-struct StatList
+unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
+struct Event_140233DF0
 {
-    char unk0x00[0x1C];
-    int flags;                              // 0x1C (negative: an extended list)
-    char unk0x20[0xB10];
-    unsigned int StatFlags[1];              // 0xB30 one bit per states.txt row
+    unsigned long long nManager;            // 0x00
+    unsigned long long nEvent;              // 0x08
+    void* pData;                            // 0x10
+    bool bFlag;                             // 0x18
 };
-struct D2UnitStrc
+struct D2CharacterInfo
 {
-    int dwUnitType;                         // 0x00
-    char unk0x04[0x84];
-    StatList* stats;                        // 0x88
-    char unk0x90[0x12D];
-    unsigned char tableIndex;               // 0x1BD
+    char unk0x000[0x122];
+    unsigned short wSaveFlags;              // 0x122
+    unsigned char nLevel;                   // 0x124
 };
-struct D2DataTablesStrc
-{
-    char unk0x000[0x2D0];
-    int nFlagCount;                         // 0x2D0
-};
-struct D2DataTablesSlotStrc
-{
-    D2DataTablesStrc* pDataTables;
-    void* pUnused08;
-};
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
-
-// STATES_CheckState, inlined by LTCG.
-__forceinline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
-{
-    const int nType = pUnit ? pUnit->dwUnitType : 6;
-    switch (nType)
-    {
-    case 0:
-    case 1:
-    case 3:
-    {
-        const unsigned char nVersion = pUnit->tableIndex;
-        D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-        if (nState < g_aDataTables[nVersion].pDataTables->nFlagCount)
-        {
-            StatList* pStatList = pUnit->stats;
-            if (pStatList && pStatList->flags < 0)
-                return pStatList->StatFlags[nState >> 5] & (1 << (nState & 31));
-        }
-        break;
-    }
-    }
-    return 0;
-}
-D2UnitStrc* sub_0000000140073B10(int nId);   // 0x0000000140073B10
-extern int g_PlayerIndex;   // 0x0000000141EBE5EC
-void sub_000000014067BB50(Widget* pObject, unsigned char nMode);   // 0x000000014067BB50
+D2CharacterInfo* sub_00000001404C9460();   // 0x00000001404C9460
 // iblis: differs the same object under the type this unit uses
-struct Unlocks_1402DED20;
-float sub_00000001402DED20(const Unlocks_1402DED20* pUnlocks, unsigned char nKind);   // 0x00000001402DED20
-struct FillPanel_140674F70
+struct UI;
+extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
+struct Panel_14068FC60
 {
-    void SetFill(float fNewFill);   // 0x0000000140674F70
+    char unk0x00[0x51];
+    bool bOpen;                             // 0x51
 };
-struct Entry_140CC6DF0
+Panel_14068FC60* sub_000000014068FC60(UI* pUI, const char* szName);   // 0x000000014068FC60
+// iblis: differs the same object under the type this unit uses
+extern int g_0000000141D706B0;   // 0x0000000141D706B0
+extern unsigned long long g_0000000141E15820;   // 0x0000000141E15820
+// iblis: differs a count of 64 bits here
+extern unsigned long long g_0000000141E157E0;   // 0x0000000141E157E0
+// iblis: differs a count of 64 bits here
+bool sub_000000014008C7B0();   // 0x000000014008C7B0
+struct Registry_140C062C0
 {
-    char unk0x000[0x558];
-    unsigned char nReward;                  // 0x558
-    char unk0x559[7];
-    Unlocks_1402DED20* pChronicle;          // 0x560
-    Widget* pBar;                           // 0x568
-    TextBoxWidget* pPercent;                // 0x570
-    char unk0x578[0x10];
-    Widget* pReward;                        // 0x588
+    char unk0x000000[0x516410];
+    bool b516410;                          // 0x516410
+    char unk0x516411[7];
+    bool b516418;                           // 0x516418
 };
+Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
+struct Point
+{
+    int nX;
+    int nY;
+};
+struct Button_1404D1110
+{
+    char unk0x000[0x70];
+    Point tPosition;                        // 0x070
+    char unk0x078[0x378];
+    bool bAlone;                            // 0x3F0
+    char unk0x3F1[0x327];
+    TextBoxWidget tLabel;                   // 0x718
+
+};
+struct Panel_1404D2C30
+{
+    char unk0x000[0x178];
+    Widget* pJoin;                          // 0x178
+    Widget* pLobby;                         // 0x180
+    char unk0x188[0x104];
+    Point aPositions[2];                    // 0x28C
+};
+void sub_00000001404D4680(Panel_1404D2C30* pThis, bool bEnable);   // 0x00000001404D4680
+struct Holder_14019B7E0;
+struct Entry_14019B7E0;
+void sub_000000014019B7E0(Holder_14019B7E0* pHolder, Entry_14019B7E0* pSource);   // 0x000000014019B7E0
 
 inline void SetDisabled(Widget* pButton, bool bDisabled)
 {
@@ -345,60 +345,112 @@ inline void SetDisabled(Widget* pButton, bool bDisabled)
         Known_14066E0F0::sub_000000014066E0F0((Known_14066E0F0::Control*)(pButton));
 }
 
-inline void SetText(TextBoxWidget* pTextBox, const char* szText)
+__forceinline void SetText(TextBoxWidget* pTextBox, const char* szText)
 {
-    sub_0000000140069E00(&pTextBox->tText, szText, *szText ? strlen(szText) : 0);
+    AssignText(&pTextBox->tText, szText, *szText ? strlen(szText) : 0);
     pTextBox->sub_00000001406770C0();
 }
-__forceinline bool HasState(int nState)
+inline bool UI_IsPanelOpen(const char* szName)
 {
-    return STATES_CheckState(sub_0000000140073B10(g_PlayerIndex), nState) != 0;
+    if (!g_0000000141EF6910)
+        return false;
+    Panel_14068FC60* pPanel = sub_000000014068FC60(g_0000000141EF6910, szName);
+    return pPanel && pPanel->bOpen;
+}
+inline void SetPosition(Widget* pWidget, Point tPosition)
+{
+    reinterpret_cast<Button_1404D1110*>(pWidget)->tPosition.nX = tPosition.nX;
+    reinterpret_cast<Button_1404D1110*>(pWidget)->tPosition.nY = tPosition.nY;
+}
+inline bool IsJoining()
+{
+    Registry_140C062C0* pRegistry = sub_0000000140C062C0();
+    return !pRegistry->b516418 && pRegistry->b516410;
+}
+inline bool CanPlay(const D2CharacterInfo* pCharacter)
+{
+    return pCharacter->nLevel < 3 || (pCharacter->nLevel == 3 && sub_000000014008C7B0());
+}
+__forceinline void SetLabel(Widget* pButton, StringView tKey)
+{
+    struct { Button_1404D1110* p; } tButton = { reinterpret_cast<Button_1404D1110*>(pButton) };
+    Button_1404D1110*& pLabeled = tButton.p;
+    for (int nOnce = 1; nOnce; --nOnce) {}   // non-original: only settles the registers and the order of the stores
+    const char* szText = sub_00000001404C3C50(&tKey);
+    AssignText(&pLabeled->tLabel.tText, szText, *szText ? strlen(szText) : 0);
+    pLabeled->tLabel.sub_00000001406770C0();
+}
+__forceinline void SetMessage(Widget* pButton, unsigned long long nManager, unsigned long long nEvent)
+{
+    Event_140233DF0 tEvent;
+    for (int nOnce = 1; nOnce; --nOnce) {}   // non-original: only settles the registers and the order of the stores
+    tEvent.pData = nullptr;
+    tEvent.bFlag = true;
+    tEvent.nManager = nManager;
+    tEvent.nEvent = nEvent;
+    sub_000000014019B7E0(reinterpret_cast<Holder_14019B7E0*>(pButton), reinterpret_cast<Entry_14019B7E0*>(&tEvent));
+    if (tEvent.pData)
+        reinterpret_cast<IAllocator*>(&g_0000000141A87F18)->Free(tEvent.pData);
 }
 
-// Shows how far a chronicle reward is, and whether the player has it switched on.
-// 0x0000000140CC6DF0
-void sub_0000000140CC6DF0(Entry_140CC6DF0* pThis)
+// Sets up the main menu's play and lobby buttons for playing alone, online, or joining a game.
+// 0x00000001404D1110
+void sub_00000001404D1110(Panel_1404D2C30* pThis)
 {
-    if (!pThis->pChronicle || pThis->nReward == 3)
-        return;
-    const float fProgress = sub_00000001402DED20(pThis->pChronicle, pThis->nReward);
-    if (pThis->pBar)
+    const bool bOnline = g_0000000141D706B0 == 1;
+    const bool b516410 = IsJoining();
+    const bool bTwoButtons = bOnline || b516410;
+    bool bCanPlay = true;
+    if (pThis->pJoin)
     {
-        reinterpret_cast<FillPanel_140674F70*>(pThis->pBar)->SetFill(fProgress);
-        pThis->pBar->Refresh();
-    }
-    if (pThis->pPercent)
-    {
-        String_140035890 tText;
-        sub_000000014005EDE0(&tText, Localize({ "ChronicleEntryCompletePercent", 29 }), static_cast<int>(fProgress * 100.0f));
-        SetText(pThis->pPercent, tText.pData);
-    }
-    if (pThis->pReward)
-    {
-        if (static_cast<int>(fProgress))
-            SetDisabled(pThis->pReward, false);
+        if (b516410)
+        {
+            if (!UI_IsPanelOpen("BlockingPanel"))
+                SetLabel(pThis->pJoin, { "strbuttonjoingame", 17 });
+        }
         else
-            SetDisabled(pThis->pReward, true);
-        switch (pThis->nReward)
+            SetLabel(pThis->pJoin, { "PlayButton", 10 });
+        SetPosition(pThis->pJoin, pThis->aPositions[bTwoButtons ? 0 : 1]);
+        D2CharacterInfo* pCharacter = sub_00000001404C9460();
+        if (!pCharacter || !pCharacter->nLevel || !(bOnline ? g_0000000141E157E0 : g_0000000141E15820))
+            bCanPlay = false;
+        if (!bOnline && b516410)
+            bCanPlay = false;
+        else if (bCanPlay && pCharacter)
+            bCanPlay = CanPlay(pCharacter);
+        sub_00000001404D4680(pThis, bCanPlay);
+        if (pThis->pLobby)
+            reinterpret_cast<Button_1404D1110*>(pThis->pJoin)->bAlone = !reinterpret_cast<Panel_14068FC60*>(pThis->pLobby)->bOpen;
+    }
+    if (pThis->pLobby)
+    {
+        pThis->pLobby->SetVisible(bTwoButtons);
+        pThis->pLobby->SetEnabled(bTwoButtons);
+        if (b516410)
         {
-        case 0:
+            if (!UI_IsPanelOpen("BlockingPanel"))
+            {
+                SetLabel(pThis->pLobby, { "ControllerPromptCancelJoin", 26 });
+                const unsigned long long nEvent = sub_00000001400649B0("ancelJoin", 0xaf63fe4c86022652ull);
+                const unsigned long long nManager = sub_00000001400649B0("ainMenuHD", 0xaf64004c860229b8ull);
+                SetMessage(pThis->pLobby, nManager, nEvent);
+            }
+        }
+        else if (bOnline)
         {
-            Widget* pReward = pThis->pReward;
-            sub_000000014067BB50(pReward, HasState(0xDB));
-            break;
+            SetLabel(pThis->pLobby, { "LobbyButton", 11 });
+            const unsigned long long nEvent = sub_00000001400649B0("oLobby", 0xaf64094c86023903ull);
+            const unsigned long long nManager = sub_00000001400649B0("rontEndNavigation", 0xaf63fb4c86022139ull);
+            SetMessage(pThis->pLobby, nManager, nEvent);
         }
-        case 1:
-        {
-            Widget* pReward = pThis->pReward;
-            sub_000000014067BB50(pReward, HasState(0xDA));
-            break;
-        }
-        case 2:
-        {
-            Widget* pReward = pThis->pReward;
-            sub_000000014067BB50(pReward, HasState(0xDC));
-            break;
-        }
-        }
+        if ((sub_00000001404C9460() || b516410) && bCanPlay)
+            SetDisabled(pThis->pLobby, false);
+        else
+            SetDisabled(pThis->pLobby, true);
+    }
+    if (Widget* pDivider = UI_FindDescendantByName(reinterpret_cast<Widget*>(pThis), "Divider"))
+    {
+        pDivider->SetVisible(bTwoButtons);
+        pDivider->SetEnabled(bTwoButtons);
     }
 }

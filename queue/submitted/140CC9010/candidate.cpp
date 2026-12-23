@@ -166,6 +166,107 @@ static __declspec(noinline) void sub_000000014066E0F0(Control* pObject)
 }
 }
 
+#include <math.h>
+namespace Known_1406B1C80
+{
+namespace
+{
+struct D2UIPointStrc
+{
+    int nX;                                            // +0x00
+    int nY;                                            // +0x04
+
+    D2UIPointStrc() = default;
+    D2UIPointStrc(int nNewX, int nNewY) : nX(nNewX), nY(nNewY) {}
+};
+
+struct D2UIRectStrc
+{
+    D2UIPointStrc tPosition;                           // +0x00
+    D2UIPointStrc tSize;                               // +0x08
+
+    D2UIRectStrc() = default;
+    D2UIRectStrc(int nX, int nY, int nWidth, int nHeight) : tPosition(nX, nY), tSize(nWidth, nHeight) {}
+};
+
+struct D2UIWidgetStrc
+{
+    char _unk0x00[0x30];
+    D2UIWidgetStrc* pParent;                           // +0x30
+    char _unk0x38[0x1A];
+    bool bFitToParent;                                 // +0x52
+    char _unk0x53[0x1D];
+    D2UIRectStrc tRect;                                // +0x70
+
+    D2UIRectStrc GetRect() const;
+};
+
+// The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
+// did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
+// 0x0000000140667940
+__declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
+{
+    if (bFitToParent)
+    {
+        const D2UIRectStrc tParentRect = pParent->GetRect();
+        return D2UIRectStrc(0, 0, tParentRect.tSize.nX, tParentRect.tSize.nY);
+    }
+
+    return tRect;
+}
+}
+
+// GetRect, as LTCG inlined it into its callers one level deep.
+inline D2UIRectStrc GetRectInlined_1406AFFA0(const D2UIWidgetStrc* pWidget)
+{
+    if (pWidget->bFitToParent)
+    {
+        const D2UIRectStrc tParentRect = pWidget->pParent->GetRect();
+        return D2UIRectStrc(0, 0, tParentRect.tSize.nX, tParentRect.tSize.nY);
+    }
+
+    return pWidget->tRect;
+}
+
+struct Splitter_1406AFFA0 : D2UIWidgetStrc
+{
+    char _unk0x80[0xD8 - 0x80];
+    D2UIWidgetStrc* pOther;                            // +0xD8
+    int nOrientation;                                  // +0xE0
+};
+
+namespace
+{
+// Returns how much larger the widget is than its linked widget, in height for orientation 2 and in width otherwise.
+// The verified getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG did.
+// 0x00000001406AFFA0
+__declspec(noinline) int sub_00000001406AFFA0(Splitter_1406AFFA0* pWidget)
+{
+    if (pWidget->nOrientation == 2)
+    {
+        int nHeight = GetRectInlined_1406AFFA0(pWidget).tSize.nY;
+        return nHeight - GetRectInlined_1406AFFA0(pWidget->pOther).tSize.nY;
+    }
+    return GetRectInlined_1406AFFA0(pWidget).tSize.nX - GetRectInlined_1406AFFA0(pWidget->pOther).tSize.nX;
+}
+}
+
+// GetRect where only the position is wanted: a widget that fits its parent is at the origin.
+inline D2UIRectStrc GetPlace_1406B1C80(const D2UIWidgetStrc* pWidget)
+{
+    if (pWidget->bFitToParent)
+        return D2UIRectStrc(0, 0, 0, 0);
+    return pWidget->tRect;
+}
+
+// Where the linked widget stands, as a share of the room it can move in.
+// 0x00000001406B1C80
+static __declspec(noinline) float sub_00000001406B1C80(Splitter_1406AFFA0* pWidget)
+{
+    int nPosition = pWidget->nOrientation == 2 ? GetPlace_1406B1C80(pWidget->pOther).tPosition.nY : GetPlace_1406B1C80(pWidget->pOther).tPosition.nX;
+    return fabsf((float)nPosition / (float)sub_00000001406AFFA0(pWidget));
+}
+}
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -202,10 +303,14 @@ struct String_140035890
             sub_0000000140BB4BD0()->Free(pOld);
         }
     }
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 };
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-// iblis: differs the same object under the type this unit uses
+// non-original name: assigns the text to the string at pString.
+__forceinline void AssignText(void* pString, const char* pText, unsigned long long nLength)
+{
+    static_cast<String_140035890*>(pString)->assign(pText, nLength);
+}
 void* sub_000000014005EDE0(void* pThis, const char* szFormat, ...);   // 0x000000014005EDE0
 __forceinline String_140035890::String_140035890(const char* szText)
 {
@@ -226,12 +331,20 @@ inline const char* Localize(const StringView& tKey)
 {
     return sub_00000001404C3C50(&tKey);
 }
-struct WidgetType
+struct OptionalInt_140CD1830
 {
-    char unk0x00[0x10];
-    WidgetType* pParent;                    // 0x10
+    int nValue;                             // 0x00
+    bool bHasValue;                         // 0x04
+
+    OptionalInt_140CD1830() : bHasValue(false) {}
+    int ValueOr(int nOther) const { return bHasValue ? nValue : nOther; }
 };
 struct Widget
+{
+    char unk0x000[0x57A];
+    bool bDisabled;                         // 0x57A
+};
+struct ListWidget
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -244,16 +357,23 @@ struct Widget
     virtual void Slot8();
     virtual void Slot9();
     virtual void Slot10();
-    virtual WidgetType* GetType();          // +0x58
-    char unk0x08[0x48];
-    bool bVisible;                          // 0x050
-    char unk0x51[7];
-    Widget** ppChildren;                    // 0x058
-    unsigned long long nChildren;           // 0x060
-    char unk0x68[0x512];
-    bool bDisabled;                         // 0x57A
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void AddItem(int nItem);        // +0x98
+    virtual void SlotA0();
+    virtual void SlotA8();
+    virtual void Clear();                   // +0xB0
+    char unk0x08[0xB8];
+    struct Owner_688CF0* pScrollBar;        // 0x0C0
+    char unk0xC8[0x50];
+    OptionalInt_140CD1830 tSelected;        // 0x118
 };
-Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
 struct TextBoxWidget
 {
     char unk0x00[0x88];
@@ -261,40 +381,25 @@ struct TextBoxWidget
 
     void sub_00000001406770C0();   // 0x00000001406770C0
 };
-WidgetType* sub_000000014066C0A0();   // 0x000000014066C0A0
-WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
-WidgetType* sub_0000000140666BF0();   // 0x0000000140666BF0
-bool sub_00000001401EBB30(Widget* root);   // 0x00000001401EBB30
-struct Unit;
-Unit* sub_0000000140073B10(int nId);   // 0x0000000140073B10
-struct Unit_14027D6D0;
-void* sub_000000014027D6D0(Unit_14027D6D0* pUnit);   // 0x000000014027D6D0
-struct Storage;
-long long sub_0000000140285C60(Storage* storage);   // 0x0000000140285C60
-unsigned int sub_0000000140285710();   // 0x0000000140285710
-// iblis: differs the same object under the type this unit uses
-int sub_000000014019EB10(char* szBuffer, const char* szFormat, ...);   // 0x000000014019EB10
-extern int g_PlayerIndex;   // 0x0000000141EBE5EC
-struct Stash_1401EAB50
+struct Profile_140CC9010
 {
-    char unk0x000[0x168];
-    long long nSharedPage;                  // 0x168
-    long long nPreviousPage;                // 0x170
+    char unk0x00[8];
+    int nRules;                             // 0x08
 };
-
-inline Widget* UI_CastWidget(Widget* pWidget, WidgetType* (*pfnType)())
+struct Object_140CC84C0
 {
-    if (pWidget)
-    {
-        WidgetType* pWanted = pfnType();
-        for (WidgetType* pType = pWidget->GetType(); pType; pType = pType->pParent)
-        {
-            if (pType == pWanted)
-                return pWidget;
-        }
-    }
-    return nullptr;
-}
+    char unk0x000[0x170];
+    Profile_140CC9010* pProfile;            // 0x170
+    char unk0x178[0x10];
+    TextBoxWidget* pHint;                   // 0x188
+    ListWidget* pRules;                     // 0x190
+    char unk0x198[0x20];
+    Widget* pAdd;                           // 0x1B8
+};
+void sub_0000000140CC9220(Object_140CC84C0* pThis, bool bProfile, bool bRules);   // 0x0000000140CC9220
+void sub_00000001406B1890(ListWidget* pOwner, int nIndex, int nArg3, int nArg4);   // 0x00000001406B1890
+// iblis: differs the same object under the type this unit uses
+void sub_0000000140688CF0(Owner_688CF0* p, float ratio, bool manual);   // 0x0000000140688CF0
 
 inline void SetDisabled(Widget* pButton, bool bDisabled)
 {
@@ -305,52 +410,61 @@ inline void SetDisabled(Widget* pButton, bool bDisabled)
         Known_14066E0F0::sub_000000014066E0F0((Known_14066E0F0::Control*)(pButton));
 }
 
-inline long long GetPageCount(Stash_1401EAB50* pThis)
+inline void SetText(TextBoxWidget* pTextBox, const String_140035890& tText)
 {
-    if (sub_00000001401EBB30(reinterpret_cast<Widget*>(pThis)))
-        return sub_0000000140285C60(static_cast<Storage*>(sub_000000014027D6D0(reinterpret_cast<Unit_14027D6D0*>(sub_0000000140073B10(g_PlayerIndex)))));
-    sub_0000000140073B10(g_PlayerIndex);
-    return sub_0000000140285710();
-}
-inline long long GetPage(Stash_1401EAB50* pThis)
-{
-    return sub_00000001401EBB30(reinterpret_cast<Widget*>(pThis)) ? pThis->nPreviousPage : pThis->nSharedPage;
-}
-inline void SetText(TextBoxWidget* pTextBox, const char* szText)
-{
-    sub_0000000140069E00(&pTextBox->tText, szText, *szText ? strlen(szText) : 0);
+    AssignText(&pTextBox->tText, tText.pData, tText.nSize);
     pTextBox->sub_00000001406770C0();
 }
 
-// Shows which shared stash page is open, and which of the two arrows can be used.
-// 0x00000001401EAB50
-void sub_00000001401EAB50(Stash_1401EAB50* pThis)
+inline const char* Loc(StringView tKey)
 {
-    Widget* pNavigation = UI_CastWidget(UI_FindDescendantByName(reinterpret_cast<Widget*>(pThis), "StashNavigation"), sub_0000000140666BF0);
-    if (!pNavigation)
+    return sub_00000001404C3C50(&tKey);
+}
+inline const char* Loc(const char* szKey, unsigned long long nKey)
+{
+    return Loc(StringView{ szKey, nKey });
+}
+
+inline int GetRuleCount(const Profile_140CC9010* pProfile)
+{
+    if (!pProfile)
+        return 0;
+    return pProfile->nRules;
+}
+
+// Fills the list with the chosen profile's rules, or says why it is empty.
+// 0x0000000140CC9010
+void sub_0000000140CC9010(Object_140CC84C0* pThis)
+{
+    if (!pThis->pRules || !pThis->pHint)
         return;
-    if (Widget* pText = UI_CastWidget(UI_FindDescendantByName(pNavigation, "CurrentSharedStashText"), sub_0000000140675C90))
+    const int nSelected = pThis->pRules->tSelected.ValueOr(-1);
+    pThis->pRules->Clear();
+    const int nRules = GetRuleCount(pThis->pProfile);
+    if (pThis->pAdd)
     {
-        const long long nPages = GetPageCount(pThis);
-        const long long nPage = GetPage(pThis);
-        char szText[24];
-        const char* szFormat = Localize({ "SharedStashPage", 15 });
-        sub_000000014019EB10(szText, szFormat, nPage + 1, nPages);
-        SetText(reinterpret_cast<TextBoxWidget*>(pText), szText);
-    }
-    if (Widget* pLeft = UI_CastWidget(UI_FindDescendantByName(pNavigation, "StashLeftArrow"), sub_000000014066C0A0))
-    {
-        if (GetPage(pThis))
-            SetDisabled(pLeft, false);
+        if (static_cast<unsigned int>(nRules) >= 32)
+            SetDisabled(pThis->pAdd, true);
         else
-            SetDisabled(pLeft, true);
+            SetDisabled(pThis->pAdd, false);
     }
-    if (Widget* pRight = UI_CastWidget(UI_FindDescendantByName(pNavigation, "StashRightArrow"), sub_000000014066C0A0))
+    if (nRules > 0)
     {
-        const int nLast = static_cast<int>(GetPageCount(pThis)) - 1;
-        if (GetPage(pThis) != nLast)
-            SetDisabled(pRight, false);
-        else
-            SetDisabled(pRight, true);
+        sub_0000000140CC9220(pThis, true, true);
+        for (int i = 0; i < nRules; ++i)
+            pThis->pRules->AddItem(i);
+        sub_00000001406B1890(pThis->pRules, nSelected, 0, 2);
+        ListWidget* pRules = pThis->pRules;
+        if (Owner_688CF0* pScrollBar = pRules->pScrollBar)
+        {
+            const float fRatio = Known_1406B1C80::sub_00000001406B1C80((Known_1406B1C80::Splitter_1406AFFA0*)pRules);
+            sub_0000000140688CF0(pScrollBar, fRatio, true);
+        }
+    }
+    else
+    {
+        const Profile_140CC9010* pProfile = pThis->pProfile;
+        sub_0000000140CC9220(pThis, pProfile != nullptr, false);
+        SetText(pThis->pHint, String_140035890(pProfile ? Loc("ProfileNoRules", 14) : Loc("NoProfileSelected", 17)));
     }
 }
