@@ -3788,6 +3788,18 @@
    "sites": 1,
    "manual": true,
    "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): its one call site (0x140363AE8) does not store the stack slot; the callee never touches it"
+  },
+  "0x000000014032D130": {
+   "name": "",
+   "dropped": [
+    6,
+    8,
+    9,
+    10
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): D2MOO's item creation has 11 parameters; none of the 6 call sites stores the 7th, 9th, 10th or 11th, though their frames keep the room; the callee touches only the slots of the 5th, 6th and 8th"
   }
  }
 }
