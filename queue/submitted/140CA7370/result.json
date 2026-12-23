@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CA7370",
+ "target": "sub_0000000140CA7370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Block_140CA7370::GetTrackNumber, BlockEntry_140CA7370::EOS, BlockEntry_140CA7370::GetIndex, Cluster_1407E08E0::EOS, Cluster_1407E08E0::GetFirst, Cluster_1407E08E0::GetNext"
+ ],
+ "functions_verified": [
+  "0x0000000140CA7370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0b22383c46f46dc22e42e3e93a5dce104ae1cf53b5b4f82365415346f680e2ad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:28:27",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
