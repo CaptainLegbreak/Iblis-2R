@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:28:20Z",
+  "released": "2026-12-23 06:04:42Z",
+  "reason": "4 bytes left (after the dropped halt arguments): only the order of two cold assert blocks. In the original the block of \"type == 0\" comes before the block of the null check, as in 17 other quest functions that loop over the three difficulties and are all open; no form of the asserts, helper or loop changes it.",
+  "compiles": 106,
+  "distance": 1014,
+  "last_problem": "sub_0000000140424C80: ours is 362 bytes, the original is 341",
+  "best": true
+ }
+]
