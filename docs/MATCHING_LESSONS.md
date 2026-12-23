@@ -3980,6 +3980,11 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
   `SKILLS_CapSkillLevel(nLevel, pDataTables)`** (your data tables struct needs `pLimit_1500` at 0x1500, the verified tree's name for it): it does the second read as volatile, which the
   owner allowed on 2026-12-22 for this check only. Never write the volatile yourself, and don't use the header for another limit. With it 0x140448AE0 and
   0x140448DD0, both stuck there, came out equal. `if (!pUnit || !pSkill) return 0;` first is the shape that worked in the caller's helper.
+- **Two saved registers swapped, one of them the unit parameter** (rbx/rdi, rsi/rdi), everything else equal: take the parameter as a one-member struct
+  (`struct UnitArg { D2UnitStrc* p; };`, labelled non-original; it comes in the same register), and if that isn't enough hold the level or the skill in one as well.
+  This settled 0x14048AD80 and 0x1403B2C20. A local copy of the parameter in such a struct did nothing.
+- **A skill id read before the skill list is tested**: `const short nSkillId = ...;` as a local in the caller, not as the helper's argument (0x14048A1B0).
+- **A level read into a register that is tested after the table look-up**: use the whole `SKILLS_GetSkillLevel` helper even where its bonus part folds away (0x1403AE650).
 - **Arguments a callee never reads, set in ours and not in the original**: check them, list them in `build/ltcg_dropped_args.json`, and pass `nullptr` or 0 (with a
   comment). Passing the real values keeps them alive and turns the saved registers round (0x140292F40, 0x140293180 with 0x140292E00).
 - **A value held in r8 across a call** (0x14031CD70): the callee's verified body in the unit as `static __declspec(noinline)`.
