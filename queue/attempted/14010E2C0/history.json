@@ -19,5 +19,16 @@
   "distance": null,
   "last_problem": "the bytes match, but the source has something the original cannot have had: line 42: warning C4702: unreachable code",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:51:28Z",
+  "released": "2026-12-23 05:56:16Z",
+  "reason": "bytes match only with a barrier and an unreachable use, which the verifier refuses; clean form is 264 to 262, second parameter in r11d instead of edx, see NOTES",
+  "compiles": 40,
+  "distance": 0,
+  "last_problem": "sub_000000014010E2C0: ours is 264 bytes, the original is 262",
+  "best": true
  }
 ]
