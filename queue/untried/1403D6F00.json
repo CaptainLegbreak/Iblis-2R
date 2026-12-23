@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "time": "2026-12-23 18:57:12Z",
+  "reason": "functions freed by the merged checker change go first; back for this family later"
+ }
+]
