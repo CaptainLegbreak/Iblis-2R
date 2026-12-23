@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-17 06:16:28
-
-Compatibility: authenticated original image through mandatory guarded runner, recovered pages excluded. Five bounded probes: ordinary104B Value move construction (170B), increment ordering inert170, nested Prefix40/Owners64 move191, preincrement source before placement move162, labelled ownership-field byte cursor162. Native165 uses RAX cursor atfirst+28 then+68 and RCX scalar transfers, source162 uses RCX whole-value cursor/R9 snapshot/RAX scalar and loop alignment. Final source restores valid placement construction preincrement form; diagnostic flat assignment cursor not retained. Field word8+block32+eight nulled ownership words64 all grounded; no padding or fake uses. Need genuine nested owner type/lifetime or late cursor mechanism, not repeated equivalent increments.
