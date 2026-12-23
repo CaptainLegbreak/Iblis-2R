@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E4430",
+ "target": "Table_1407E4430::sub_00000001407E4430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ROTL64, getblock64, fmix64, Entry_1407E4430::operator=, Data_1407E4430, Len_1407E4430, Table_1407E4430::Insert"
+ ],
+ "functions_verified": [
+  "0x00000001407E4430",
+  "0x00000001407E73C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f3b816c18bf30481a28a2c4fce3357e34472c88f64dba1cf32cda29cd945f61b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:09:48",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:33:29Z",
+   "released": "2026-12-22 10:40:35Z",
+   "reason": "header dword read twice and index/probe registers swapped (264 vs 269 B)",
+   "compiles": 11,
+   "distance": 1005,
+   "last_problem": "Table_1407E4430::Insert: ours is 264 bytes, the original is 269",
+   "best": true
+  }
+ ]
+}
