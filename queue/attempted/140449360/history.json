@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-23 04:39:36Z",
+  "released": "2026-12-23 05:15:34Z",
+  "reason": "already submitted by chat 2r-l18v; mine was equal too, nothing left to do",
+  "compiles": 11,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): STATLIST_GetStatValue, DATATBLS_GetDataTables",
+  "best": true
+ }
+]
