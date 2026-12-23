@@ -104,7 +104,7 @@ struct Context_140A34ED0
 // 0x0000000140A34ED0
 void Context_140A34ED0::sub_0000000140A34ED0(unsigned int nSet, unsigned int nRange, unsigned int nFirst,
                                              unsigned int nCount, const Binding_140A34ED0* pBindings)
-{ const Binding_140A34ED0* l_pBindings = pBindings; unsigned int l_nRange = nRange; unsigned int l_nCount = nCount; unsigned int c_nSet = nSet; unsigned int& l_nSet = c_nSet; struct PW_nFirst { unsigned int v; }; PW_nFirst l_nFirst; l_nFirst.v = nFirst;
+{ const Binding_140A34ED0* l_pBindings = pBindings; unsigned int l_nCount = nCount; unsigned int c_nSet = nSet; unsigned int& l_nSet = c_nSet; struct PW_nFirst { unsigned int v; }; PW_nFirst l_nFirst; l_nFirst.v = nFirst;
     Device_140A34ED0* pDevice = pRenderer->pDevice;
     U64 nS = l_nSet; const Range_140A34ED0& tRange = pSets[nS].pRanges[nRange]; const Set_140A34ED0& tSet = pSets[nS];
     unsigned int nKind = tRange.nType - 7;
