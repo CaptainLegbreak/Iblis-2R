@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 01:07:13Z",
+  "released": "2026-12-23 01:23:09Z",
+  "reason": "two instructions: the loop over the found units keeps the array's first pointer in rdx beside the walking one (mov rdx,[rsp+30h]; mov rdi,rdx; lea r12,[rdx+rcx*8]; cmp rdx,r12); ours walks the only copy in rdi",
+  "compiles": 9,
+  "distance": 24,
+  "last_problem": "SUNITDMG_SetMissileDamageFlagsForNearbyUnits: 24 byte(s) differ, first at +0x16f: ours 7c 24 30 48 8b 4c 24 38 / original 54 24 30 48 8b 4c 24 38",
+  "best": true
+ }
+]
