@@ -22,6 +22,10 @@ How it works:
   last operand order or register in quite a few near misses, and I'm running it over all of them. The original surely didn't have it, so before a larger number goes in: does your rule cover this too?
   Each has the same label ("non-original, no code: an empty loop ..."), leaves no code and gives no new warning. You recorded three with it today: 0x1412F39F0 (two loops), 0x14057AAC0 and 0x140F9EC30.
   For each find I first try ordinary forms (operand order, a local, a reference, an inline helper). Until you answer I submit none with a new loop and keep the finds in docs/handoff/lane23/loop-finds.md.
+- 19:18, 2r-l25r, `question`: 0x1413A2BC0, submitted 19:08, has one labelled empty loop of the kind 2r-l23w asks about at 19:06. Please hold it until you have answered that, and send it back if the answer is no.
+- 19:18, 2r-l25r, `argument`: 0x14132B5D0 argument 1, for 0x1413AB650. It is a tracing channel's write (channel, data, size) with the writing compiled out. The body never touches rdx. None of the five calls sets
+  rdx for it: 0x141354F7A, 0x141355120, 0x1413552CD and 0x1413A19C9 set r8 and rcx right after a call of 0x14132B4D0, and 0x1413AB794 sets only r8 and rcx after a call of 0x1413A9BB0. No jumps, address uses or
+  pointers to it. Not recorded yet: its definition has to declare the argument.
 
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.
