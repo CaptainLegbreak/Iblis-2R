@@ -55,6 +55,11 @@
 #ifndef IBLIS_MSG_SIZE
 #define IBLIS_MSG_SIZE inline
 #endif
+// Writers of one field: the compiler decides, unless a unit says link-time code generation inlined them (__forceinline) or
+// kept some (IBLIS_KEPT_<type>, the copies of wire_format_lite_array_ltcg.h).
+#ifndef IBLIS_WRITER
+#define IBLIS_WRITER inline
+#endif
 #ifndef IBLIS_MSG_TOARRAY
 #define IBLIS_MSG_TOARRAY inline
 #endif
@@ -662,99 +667,111 @@ inline uint8* WireFormatLite::WriteEnumNoTagToArray(int value,
   return io::CodedOutputStream::WriteVarint32SignExtendedToArray(value, target);
 }
 
-inline uint8* WireFormatLite::WriteInt32ToArray(int field_number,
+IBLIS_WRITER uint8* WireFormatLite::WriteInt32ToArray(int field_number,
                                                 int32 value,
                                                 uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_VARINT, target);
   return WriteInt32NoTagToArray(value, target);
 }
-inline uint8* WireFormatLite::WriteInt64ToArray(int field_number,
+#if !defined(IBLIS_KEPT_UInt64)
+IBLIS_WRITER uint8* WireFormatLite::WriteInt64ToArray(int field_number,
                                                 int64 value,
                                                 uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_VARINT, target);
   return WriteInt64NoTagToArray(value, target);
 }
-#ifndef IBLIS_WRITE_TO_ARRAY_BODIES
-inline uint8* WireFormatLite::WriteUInt32ToArray(int field_number,
+#endif
+#if !defined(IBLIS_WRITE_TO_ARRAY_BODIES) && !defined(IBLIS_KEPT_UInt32)
+IBLIS_WRITER uint8* WireFormatLite::WriteUInt32ToArray(int field_number,
                                                  uint32 value,
                                                  uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_VARINT, target);
   return WriteUInt32NoTagToArray(value, target);
 }
 #endif
-#ifndef IBLIS_WRITE_TO_ARRAY_BODIES
-inline uint8* WireFormatLite::WriteUInt64ToArray(int field_number,
+#if !defined(IBLIS_WRITE_TO_ARRAY_BODIES) && !defined(IBLIS_KEPT_UInt64)
+IBLIS_WRITER uint8* WireFormatLite::WriteUInt64ToArray(int field_number,
                                                  uint64 value,
                                                  uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_VARINT, target);
   return WriteUInt64NoTagToArray(value, target);
 }
 #endif
-inline uint8* WireFormatLite::WriteSInt32ToArray(int field_number,
+IBLIS_WRITER uint8* WireFormatLite::WriteSInt32ToArray(int field_number,
                                                  int32 value,
                                                  uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_VARINT, target);
   return WriteSInt32NoTagToArray(value, target);
 }
-inline uint8* WireFormatLite::WriteSInt64ToArray(int field_number,
+IBLIS_WRITER uint8* WireFormatLite::WriteSInt64ToArray(int field_number,
                                                  int64 value,
                                                  uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_VARINT, target);
   return WriteSInt64NoTagToArray(value, target);
 }
-inline uint8* WireFormatLite::WriteFixed32ToArray(int field_number,
+#if !defined(IBLIS_KEPT_Fixed32)
+IBLIS_WRITER uint8* WireFormatLite::WriteFixed32ToArray(int field_number,
                                                   uint32 value,
                                                   uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_FIXED32, target);
   return WriteFixed32NoTagToArray(value, target);
 }
-inline uint8* WireFormatLite::WriteFixed64ToArray(int field_number,
+#endif
+#if !defined(IBLIS_KEPT_Fixed64)
+IBLIS_WRITER uint8* WireFormatLite::WriteFixed64ToArray(int field_number,
                                                   uint64 value,
                                                   uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_FIXED64, target);
   return WriteFixed64NoTagToArray(value, target);
 }
-inline uint8* WireFormatLite::WriteSFixed32ToArray(int field_number,
+#endif
+#if !defined(IBLIS_KEPT_Fixed32)
+IBLIS_WRITER uint8* WireFormatLite::WriteSFixed32ToArray(int field_number,
                                                    int32 value,
                                                    uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_FIXED32, target);
   return WriteSFixed32NoTagToArray(value, target);
 }
-inline uint8* WireFormatLite::WriteSFixed64ToArray(int field_number,
+#endif
+#if !defined(IBLIS_KEPT_Fixed64)
+IBLIS_WRITER uint8* WireFormatLite::WriteSFixed64ToArray(int field_number,
                                                    int64 value,
                                                    uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_FIXED64, target);
   return WriteSFixed64NoTagToArray(value, target);
 }
-inline uint8* WireFormatLite::WriteFloatToArray(int field_number,
+#endif
+IBLIS_WRITER uint8* WireFormatLite::WriteFloatToArray(int field_number,
                                                 float value,
                                                 uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_FIXED32, target);
   return WriteFloatNoTagToArray(value, target);
 }
-inline uint8* WireFormatLite::WriteDoubleToArray(int field_number,
+#if !defined(IBLIS_KEPT_Double)
+IBLIS_WRITER uint8* WireFormatLite::WriteDoubleToArray(int field_number,
                                                  double value,
                                                  uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_FIXED64, target);
   return WriteDoubleNoTagToArray(value, target);
 }
-#ifndef IBLIS_WRITE_TO_ARRAY_BODIES
-inline uint8* WireFormatLite::WriteBoolToArray(int field_number,
+#endif
+#if !defined(IBLIS_WRITE_TO_ARRAY_BODIES) && !defined(IBLIS_KEPT_Bool)
+IBLIS_WRITER uint8* WireFormatLite::WriteBoolToArray(int field_number,
                                                bool value,
                                                uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_VARINT, target);
   return WriteBoolNoTagToArray(value, target);
 }
 #endif
-inline uint8* WireFormatLite::WriteEnumToArray(int field_number,
+IBLIS_WRITER uint8* WireFormatLite::WriteEnumToArray(int field_number,
                                                int value,
                                                uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_VARINT, target);
   return WriteEnumNoTagToArray(value, target);
 }
 
-#ifndef IBLIS_WRITE_TO_ARRAY_BODIES
-inline uint8* WireFormatLite::WriteStringToArray(int field_number,
+#if !defined(IBLIS_WRITE_TO_ARRAY_BODIES) && !defined(IBLIS_KEPT_String)
+IBLIS_WRITER uint8* WireFormatLite::WriteStringToArray(int field_number,
                                                  const string& value,
                                                  uint8* target) {
   // String is for UTF-8 text only
@@ -765,12 +782,14 @@ inline uint8* WireFormatLite::WriteStringToArray(int field_number,
   return io::CodedOutputStream::WriteStringWithSizeToArray(value, target);
 }
 #endif
-inline uint8* WireFormatLite::WriteBytesToArray(int field_number,
+#if !defined(IBLIS_KEPT_String)
+IBLIS_WRITER uint8* WireFormatLite::WriteBytesToArray(int field_number,
                                                 const string& value,
                                                 uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
   return io::CodedOutputStream::WriteStringWithSizeToArray(value, target);
 }
+#endif
 
 
 inline uint8* WireFormatLite::WriteGroupToArray(int field_number,

@@ -7,8 +7,11 @@
   protogen.py --all --commit  replace the verified sources that a generated one matches as well (recorded in
                               result.json "reworks", like tools/modernize.py); open functions are left in work/ to submit
 
+A serializer, ByteSize or parser is drafted from what the original calls (tailored()): a field writer or message helper it calls
+was kept out of line, one it does not call was inlined, down to a sub-message's own function.
+
 It writes drafts and nothing else: match.py judges each one. A function no variant matches keeps its source."""
-import argparse, itertools, json, os, re, shutil, sys, time
+import argparse, collections, glob, itertools, json, os, re, shutil, sys, time
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
@@ -85,7 +88,142 @@ def callees(va):
     return list(dict.fromkeys(re.findall(r'->::([\w:]+)::Clear\(\)', text)))
 
 
-def draft(va, variant, inline=()):
+WRITERS = {0x140719C70: 'UInt32', 0x140711FE0: 'UInt64', 0x14071CC80: 'Bool', 0x140713C40: 'String', 0x140A6C720: 'Fixed32', 0x140A6C790: 'Fixed64', 0x140A93C50: 'Double'}
+
+
+def calls(va):
+    """The functions the original calls (or jumps to), in order."""
+    import capstone
+    cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    a, n = int(va_key(va), 16), functions()[va_key(va)]['size']
+    out = [int(i.op_str, 16) for i in cs.disasm(IMG.read(a - BASE, n), a) if i.mnemonic in ('call', 'jmp') and i.op_str.startswith('0x')]
+    return [t for t in out if not a <= t < a + n]
+
+
+HELPER = {'SerializeWithCachedSizesToArray': 'WriteMessageNoVirtualToArray', 'ByteSize': 'MessageSizeNoVirtual',
+          'MergePartialFromCodedStream': 'ReadMessageNoVirtual'}
+ALIAS = {'UInt32': 'UInt32', 'UInt64': 'UInt64', 'Int64': 'UInt64', 'Bool': 'Bool', 'String': 'String', 'Bytes': 'String', 'Fixed32': 'Fixed32',
+         'SFixed32': 'Fixed32', 'Fixed64': 'Fixed64', 'SFixed64': 'Fixed64', 'Double': 'Double'}
+LIBRARY = {0x140A6CCA0, 0x140A6B9B0, 0x140A6BAE0, 0x140A6CFB0, 0x140A6BCC0}
+KEPT_HELPERS = {}
+
+
+def kept_helpers(fn):
+    """The out-of-line copies of a message helper: message class -> (address, its declaration)."""
+    if fn not in KEPT_HELPERS:
+        out = KEPT_HELPERS[fn] = {}
+        for d, _, fs in os.walk(PROTO):
+            for f in fs:
+                if f.endswith('.ltcg.h'):
+                    for m in re.finditer(r'^(template <>)\n([^\n]*WireFormatLite::%s< ::([\w:]+)>[^\n]*//\s*(0x[0-9A-F]{16}))' % fn,
+                                         open(os.path.join(d, f), encoding='utf-8').read(), re.M):
+                        out[m.group(3)] = (int(m.group(4), 16), m.group(1) + '\n' + m.group(2))
+        for f in glob.glob(os.path.join(Q, 'matched', '*', 'candidate.cpp')) + [os.path.join(WORK, '_protogen', short(v), 'candidate.cpp') for v in EQUAL]:
+            text = open(f, encoding='utf-8', errors='replace').read() if os.path.exists(f) else ''
+            for m in re.finditer(r'^(template <>)\n([^\n]*WireFormatLite::%s< ::([\w:]+)>[^\n]*//\s*(0x[0-9A-F]{16}))' % fn, text, re.M) if 'template <>' in text else ():
+                out.setdefault(m.group(3), (int(m.group(4), 16), m.group(1) + '\n' + m.group(2)))
+    return KEPT_HELPERS[fn]
+
+
+EQUAL = []
+
+
+def tailored(va):
+    """What the original's calls say about the sub-messages: a list of (declarations of the helpers it calls, the sub-messages
+    whose own function was inlined here, innermost first). Calls nobody has a name for are helpers of the sub-messages left over,
+    in order: more than one way to pair them gives more than one answer."""
+    e = NAMES['functions'][va_key(va)]
+    kind = e['name'].split('::')[-1]
+    fn, called = HELPER[kind], calls(va)
+    known = kept_helpers(fn)
+    own = {f['name'].rsplit('::', 1)[0]: int(a, 16) for a, f in NAMES['functions'].items() if f.get('name', '').endswith('::' + kind)}
+    explained = {a for a, _ in known.values()} | set(own.values()) | set(WRITERS) | LIBRARY
+    new = [a for a in dict.fromkeys(called) if a not in explained]
+    new = [a for a in new if functions().get(va_key(a), {}).get('state') != 'middleware']
+
+    def subs(c):
+        m = BY_CLASS[c]
+        cc = open(os.path.join(PROTO, m['file'][:-6] + '.pb.cc'), encoding='utf-8').read()
+        text = function_text(cc, c.split('::')[-1], kind)[1] or ''
+        used = re.findall(fn + r'\(\s*(?:\d+,\s*)?this->(\w+)\(|' + fn + r'\(\s*(?:\d+,\s*)?input,\s*(?:mutable_|add_)(\w+)\(', text)
+        by = {}
+        for t, f in fields_of(m):
+            by.setdefault(f, t)
+        return [t for t in dict.fromkeys(by.get(x or y) for x, y in used) if t in BY_CLASS]
+
+    def sort(cs):
+        """(kept, open question, inlined)"""
+        kept = [t for t in cs if t in known and known[t][0] in called]
+        direct = [t for t in cs if t not in kept and own.get(t) in called]
+        rest = [t for t in cs if t not in kept and t not in direct]
+        return kept, [t for t in rest if t not in known], [t for t in rest if t in known]
+
+    kept, left, inlined = sort(subs(e['name'].rsplit('::', 1)[0]))
+    out = []
+    for pick in itertools.islice(itertools.combinations(left, min(len(new), len(left))), 6):
+        decls = {t: known[t][1] for t in kept}
+        for t, a in zip(pick, new):
+            d = next(iter(known.values()))[1]
+            old = re.search(r'< ::([\w:]+)>', d).group(1)
+            decls[t] = re.sub(r'0x[0-9A-F]{16}', '0x%016X' % a, d.replace('::' + old, '::' + t))
+        done, todo = [], [t for t in left if t not in pick] + inlined
+        for _ in range(3):
+            more = []
+            for t in todo:
+                if t not in done:
+                    done.insert(0, t)
+                    k, q, i = sort(subs(t))
+                    decls.update({x: known[x][1] for x in k})
+                    more += [x for x in q + i if x not in decls]
+            todo = more
+        out.append((list(decls.values()), done))
+    return out
+
+
+FIELDS = {}
+
+
+def fields_of(m):
+    """(message class, field name) of a message's sub-message fields, from its .pb.h."""
+    if m['cls'] not in FIELDS:
+        hd = open(os.path.join(PROTO, m['file'][:-6] + '.pb.h'), encoding='utf-8').read()
+        c = m['cls'].split('::')[-1]
+        FIELDS[m['cls']] = list(dict.fromkeys(re.findall(r'^inline (?:const )?::([\w:]+)[&*] %s::(?:mutable_|add_)?(\w+)\(' % c, hd, re.M)))
+        FIELDS[m['cls']] = [x for x in FIELDS[m['cls']] if not x[1].startswith('release_')]
+    return FIELDS[m['cls']]
+
+
+def read_once(text, c, again=()):
+    """A ByteSize or serializer that reads default_instance_ once for the sub-messages of a field group (or of the function,
+    where there are no groups), as link-time code generation did: it knew that no function called here changes it. After a call it
+    knew nothing of, the original reads it again: `again` names those sub-messages."""
+    cls = c.split('::')[-1]
+    subs = {f for t, f in fields_of(BY_CLASS[c]) if t in BY_CLASS}
+    fresh = {f for t, f in fields_of(BY_CLASS[c]) if t in again}
+    use = re.compile(r'this->(\w+)\(\)')
+    lines, out = text.split('\n'), []
+    group = [i for i, l in enumerate(lines) if re.match(r'^  if \(_has_bits_\[.*0xffu', l)] or [0]
+    for a, b in zip(group, group[1:] + [len(lines)]):
+        at = [i for i in range(a, b) if any(m.group(1) in subs for m in use.finditer(lines[i]))]
+        if len(at) < 2:
+            continue
+        i = at[0]
+        while not re.match(r'^ *if \(has_', lines[i]):
+            i -= 1
+        while lines[i - 1].strip().startswith('//'):
+            i -= 1
+        pad = re.match(r' *', lines[i]).group(0)
+        for j in at:
+            if j != at[-1] and any(m.group(1) in fresh for m in use.finditer(lines[j])):
+                k = next(k for k in range(j, b) if lines[k] == pad + '}')
+                lines[k] = pad + '  default_instance = default_instance_;\n' + lines[k]
+            lines[j] = use.sub(lambda m: '(%s_ != NULL ? *%s_ : *default_instance->%s_)' % ((m.group(1),) * 3) if m.group(1) in subs else m.group(0), lines[j])
+        lines[i] = '%s// read once here, as the image does (LTCG); protoc has this->x() below\n%sconst %s* default_instance = default_instance_;\n%s' % (
+            pad, pad, cls, lines[i])
+    return '\n'.join(lines)
+
+
+def draft(va, variant, inline=(), decls=None, once=False, direct=False):
     va = va_key(va)
     e = NAMES['functions'][va]
     msg = NAMES['messages'][e['message']]
@@ -106,7 +244,10 @@ def draft(va, variant, inline=()):
     if name in ('MergeFrom', 'GetMetadata'):
         out += ['#include "google/protobuf/generated_message_reflection.h"', '#include "google/protobuf/reflection_ops.h"']
     out += ['#include "google/protobuf/generated_ltcg.h"']
-    if spec:
+    if decls:
+        out += ['', 'namespace google {', 'namespace protobuf {', 'namespace internal {', ''] + list(decls) + \
+               ['', '}  // namespace internal', '}  // namespace protobuf', '}  // namespace google']
+    elif spec:
         out.append('#include "%s.ltcg.h"' % base)
     out.append('')
     parts = []
@@ -130,6 +271,11 @@ def draft(va, variant, inline=()):
         if local and name in ('New', '~'):
             text = local_default(text, cls)
         text = qualify(text, ns, cls, n)
+        if once:
+            text = read_once(text, q, once if once is not True else ())
+        if direct:          # the copies themselves: through a member the compiler picks other registers
+            text = re.sub(r'WireFormatLite::Write(%s)ToArray' % '|'.join(k for k in ALIAS if 'IBLIS_KEPT_' + ALIAS[k] in defs),
+                          lambda m: 'WireFormatLite_Write%sToArray' % ALIAS[m.group(1)], text)
         if mark:
             out.append('// ' + va)
         if n == 'MergeFrom':
@@ -153,10 +299,11 @@ def draft(va, variant, inline=()):
             out += ['// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)',
                     '%s::%s::%s() {}' % (ns, cls, cls), '', '// %s thunk vdtor:%s' % (va, q), '']
     else:
-        for c in inline:        # a sub-message's own Clear, which link-time code generation inlined here
+        for c in inline:        # a sub-message's own function, which link-time code generation inlined here
             f = BY_CLASS[c]['file'][:-6]
             sns, scls = c.rsplit('::', 1)
             text = function_text(open(os.path.join(PROTO, f + '.pb.cc'), encoding='utf-8').read(), scls, name)[1]
+            text = read_once(text, c, once if once is not True else ()) if once else text
             out += ['// %s.pb.cc, inlined here by link-time code generation' % f.split('/')[-1],
                     '__forceinline ' + qualify(text, sns, scls, name), '']
         add(name, mark=True)
@@ -203,15 +350,34 @@ def work(va):
                     for a in NEW if not (b[2] == 0 and a[2] and known is not None and b != ([], 0, 0) and 'IBLIS_DTOR ' + NOINLINE not in b[0])]
         if known is None:
             return va, kind, 'WAITS', 'its class\'s deleting destructor has no matching variant yet, and the vtable holds it'
-    jobs = [(v, ()) for v in variants]
+    if kind == 'SerializeWithCachedSizesToArray':          # its calls say which field writers were kept; the others were inlined
+        kept = ['IBLIS_KEPT_' + WRITERS[t] for t in dict.fromkeys(calls(va)) if t in WRITERS]
+        variants = variants + [(['IBLIS_WRITER ' + FORCE] + kept + d, a, b) for d, a, b in variants if 'IBLIS_PLAIN' not in d]
+    jobs = [(v, (), None) for v in variants]
+    if kind in HELPER:
+        try:
+            w = ['IBLIS_WRITER ' + FORCE] + kept if kind.startswith('Serialize') else []
+            bases = [w, []] if kind != 'MergePartialFromCodedStream' else [['IBLIS_PLAIN'], [], ['IBLIS_READ']]
+            ways = tailored(va)
+            helped = lambda decls: tuple(re.search(r'< ::([\w:]+)>', d).group(1) for d in decls)
+            for b in bases:
+                for decls, subs in ways:
+                    for o in ((True, helped(decls), False) if kind != 'MergePartialFromCodedStream' else (False,)):
+                        for straight in ((False, True) if len(b) > 1 else (False,)):
+                            if o == ():
+                                continue
+                            jobs.append(((b + MSG(FORCE), 1, 0), tuple(subs), decls, o, straight))
+            jobs += [((b + MSG(FORCE), 1, 1), tuple(subs), decls, False, False) for b in bases for decls, subs in ways]
+        except (KeyError, ValueError, AttributeError, StopIteration) as x:
+            print(va, 'not tailored: %s: %s' % (type(x).__name__, x), flush=True)
     if kind == 'Clear':
         subs = [c for c in callees(va) if c in BY_CLASS][:4]
-        jobs += [(v, pick) for v in variants for n in range(1, len(subs) + 1) for pick in itertools.combinations(subs, n)]
-    order = sorted(range(len(jobs)), key=lambda i: i not in HINTS.get(va, ()))
+        jobs += [(v, pick, None) for v in variants for n in range(1, len(subs) + 1) for pick in itertools.combinations(subs, n)]
+    order = sorted(range(len(jobs)), key=lambda i: (i not in HINTS.get(va, ()), kind in HELPER and jobs[i][2] is None))
     for i in order[:TRIES or None]:
-        v, inline = jobs[i]
+        v, inline, decls, *how = jobs[i]
         try:
-            text = draft(va, v, inline)
+            text = draft(va, v, inline, decls, *how)
         except (KeyError, ValueError, AttributeError) as x:
             return va, kind, 'NO_DRAFT', '%s: %s' % (type(x).__name__, x)
         open(path, 'w', encoding='utf-8').write(text)
@@ -284,6 +450,8 @@ def main():
         old = {r[0]: r for r in map(json.loads, open(log))}
         old = {k: r for k, r in old.items() if r[2] == 'EQUAL' or r[2] != 'WAITS' and not a.retry}
     os.makedirs(os.path.dirname(log), exist_ok=True)
+    if os.path.exists(log):
+        EQUAL[:] = [k for k, r in {r[0]: r for r in map(json.loads, open(log))}.items() if r[2] == 'EQUAL']
     msg = lambda va: NAMES['functions'][va_key(va)]['message']
     is_dtor = lambda va: NAMES['functions'][va_key(va)].get('kind') == 'deleting destructor'
     if a.va:            # New needs its class's destructor

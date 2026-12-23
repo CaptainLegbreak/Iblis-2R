@@ -12,3 +12,5 @@ Work folder: `PB_WORK` (default `work/protobuf`, git-ignored).
 5. `pball.py` compiles every file under each inlining profile and compares every known function. `pbharvest.py` reads the
    addresses of all symbols from those that agree (`sym.json`). Run `pbprep.py` again: it now writes the `x.ltcg.h`.
 6. `pbinstall.py` puts the result in Source/Proto and Source/Include, addresses marked.
+
+`Source/Include/google/protobuf` has switches added since step 6 (`IBLIS_KEPT_*`, `IBLIS_WRITER`): keep them when installing again.

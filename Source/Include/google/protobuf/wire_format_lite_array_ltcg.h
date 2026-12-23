@@ -200,6 +200,12 @@ __declspec(noinline) uint8* WireFormatLite_WriteFixed32ToArray(int field_number,
   return Inline_WriteFixed32ToArray(field_number, value, target);
 }
 
+// WireFormatLite::WriteFixed64ToArray.
+// 0x0000000140A6C790
+__declspec(noinline) uint8* WireFormatLite_WriteFixed64ToArray(int field_number, uint64 value, uint8* target) {
+  return Inline_WriteFixed64ToArray(field_number, value, target);
+}
+
 // WireFormatLite::WriteDoubleToArray.
 // 0x0000000140A93C50
 __declspec(noinline) uint8* WireFormatLite_WriteDoubleToArray(int field_number, double value, uint8* target) {
@@ -207,6 +213,55 @@ __declspec(noinline) uint8* WireFormatLite_WriteDoubleToArray(int field_number, 
 }
 
 }  // namespace
+
+// The writers a unit says were kept: a call to the copy above.
+#ifdef IBLIS_KEPT_UInt32
+__forceinline uint8* WireFormatLite::WriteUInt32ToArray(int field_number, uint32 value, uint8* target) {
+  return WireFormatLite_WriteUInt32ToArray(field_number, value, target);
+}
+#endif
+#ifdef IBLIS_KEPT_UInt64
+__forceinline uint8* WireFormatLite::WriteUInt64ToArray(int field_number, uint64 value, uint8* target) {
+  return WireFormatLite_WriteUInt64ToArray(field_number, value, target);
+}
+__forceinline uint8* WireFormatLite::WriteInt64ToArray(int field_number, int64 value, uint8* target) {
+  return WireFormatLite_WriteUInt64ToArray(field_number, value, target);
+}
+#endif
+#ifdef IBLIS_KEPT_Bool
+__forceinline uint8* WireFormatLite::WriteBoolToArray(int field_number, bool value, uint8* target) {
+  return WireFormatLite_WriteBoolToArray(field_number, value, target);
+}
+#endif
+#ifdef IBLIS_KEPT_String
+__forceinline uint8* WireFormatLite::WriteStringToArray(int field_number, const string& value, uint8* target) {
+  return WireFormatLite_WriteStringToArray(field_number, value, target);
+}
+__forceinline uint8* WireFormatLite::WriteBytesToArray(int field_number, const string& value, uint8* target) {
+  return WireFormatLite_WriteStringToArray(field_number, value, target);
+}
+#endif
+#ifdef IBLIS_KEPT_Fixed32
+__forceinline uint8* WireFormatLite::WriteFixed32ToArray(int field_number, uint32 value, uint8* target) {
+  return WireFormatLite_WriteFixed32ToArray(field_number, value, target);
+}
+__forceinline uint8* WireFormatLite::WriteSFixed32ToArray(int field_number, int32 value, uint8* target) {
+  return WireFormatLite_WriteFixed32ToArray(field_number, value, target);
+}
+#endif
+#ifdef IBLIS_KEPT_Fixed64
+__forceinline uint8* WireFormatLite::WriteFixed64ToArray(int field_number, uint64 value, uint8* target) {
+  return WireFormatLite_WriteFixed64ToArray(field_number, value, target);
+}
+__forceinline uint8* WireFormatLite::WriteSFixed64ToArray(int field_number, int64 value, uint8* target) {
+  return WireFormatLite_WriteFixed64ToArray(field_number, value, target);
+}
+#endif
+#ifdef IBLIS_KEPT_Double
+__forceinline uint8* WireFormatLite::WriteDoubleToArray(int field_number, double value, uint8* target) {
+  return WireFormatLite_WriteDoubleToArray(field_number, value, target);
+}
+#endif
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
