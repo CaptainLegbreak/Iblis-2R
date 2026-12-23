@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:34:46Z",
+  "released": "2026-12-23 23:22:15Z",
+  "reason": "same size (1062), registers only, 46 bytes, first at +0x54: this in r14 (ours rsi), the operation in rsi, the loop's two registers. The message's string member sits in a union so its own destructor, called out of line, isn't run twice; _has_bits_[0]=0 and _cached_size_=0 after the empty-string call give the single 8-byte store. A 300 s random walk: 28 to 27. equiv.py stops at the empty string (7 places)",
+  "compiles": 6,
+  "distance": 46,
+  "last_problem": "FoundService::sub_000000014138FBB0: 46 byte(s) differ, first at +0x54: ours 48 8b f1 48 b8 0f 00 00 / original 4c 8b f1 48 b8 0f 00 00",
+  "best": true
+ }
+]
