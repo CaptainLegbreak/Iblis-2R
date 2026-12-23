@@ -38,8 +38,8 @@ def read(rva, n):
 img.read = read
 
 
-def noted(obj, fsym, img, va):
-    out = normalise(obj, fsym, img, va)
+def noted(obj, fsym, img, va, *more):
+    out = normalise(obj, fsym, img, va, *more)
     notes.append(out[1])
     return out
 
@@ -95,11 +95,11 @@ for what, changes in {
 
 def edited(where):
     """match.py with our object's bytes changed too, just before the pass sees it."""
-    def go(obj, fsym, img, va):
+    def go(obj, fsym, img, va, *more):
         o = copy.copy(obj)
         o.sections = [dict(s) for s in obj.sections]
         where(o, fsym)
-        return noted(o, fsym, img, va)
+        return noted(o, fsym, img, va, *more)
     homeslot.normalise = go
 
 

@@ -10,9 +10,10 @@ as unknowns, and must leave the same registers and the same bytes outside the ho
 1. No pair that does something else is accepted, and enough pairs that do the same are.
 2. Must be refused: a 4-byte access to the upper half of a slot that a saved register moves into or out of, a 16-byte access
    that reaches into one, and a local whose second slot would have to go somewhere else.
-3. A pushed register kept in a home slot is a local and may move. Must be refused: the same with a register saved without a
-   push, with a saved register swapped into its slot, with an unwind record that is missing or not understood, and with a
-   record of either side, or a chained part, that saves a register in one of the slots.
+3. A pushed register kept in a home slot is a local and may move, also a register saved elsewhere without a push, and also when
+   it changes places with a saved register. Must be refused: the same with a register that is neither pushed nor saved, with an
+   unwind record that is missing or not understood, and with a record of either side, or a chained part, that saves a register
+   in one of the slots.
 """
 import collections, os, random, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -209,8 +210,8 @@ def main():
             for what, a, b, want in (
                     ('a pushed register in another slot', P + L(7, 8), P + L(7, 16), 'equal'),
                     ('a pushed register in another slot, and a save', S(3, 24) + P + L(7, 8) + R(3, 24), S(3, 24) + P + L(7, 16) + R(3, 24), 'equal'),
-                    ('a saved register in another slot', S(3, 24) + P + L(3, 8) + R(3, 24), S(3, 24) + P + L(3, 16) + R(3, 24), 'refused'),
-                    ('a saved register swapped with a pushed one', S(3, 8) + P + L(7, 16) + R(3, 8), S(3, 16) + P + L(7, 8) + R(3, 16), 'refused'),
+                    ('a saved register in another slot', S(3, 24) + P + L(3, 8) + R(3, 24), S(3, 24) + P + L(3, 16) + R(3, 24), 'equal'),
+                    ('a saved register swapped with a pushed one', S(3, 8) + P + L(7, 16) + R(3, 8), S(3, 16) + P + L(7, 8) + R(3, 16), 'equal'),
                     ('a register that is neither saved nor pushed', P + L(5, 8), P + L(5, 16), 'refused')):
                 got, why = judge(a, b, frame)
                 if got != want:

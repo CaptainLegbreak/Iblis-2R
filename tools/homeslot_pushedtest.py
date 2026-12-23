@@ -35,8 +35,8 @@ def read(rva, n):
     return bytes(b)
 
 
-def noted(obj, fsym, img, va):
-    out = normalise(obj, fsym, img, va)
+def noted(obj, fsym, img, va, *more):
+    out = normalise(obj, fsym, img, va, *more)
     notes.append(out[1])
     return out
 
