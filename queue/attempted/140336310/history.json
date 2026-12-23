@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:30:30Z",
+  "released": "2026-12-23 21:41:33Z",
+  "reason": "Arxan anti-tamper woven in at +0x13D..+0x24A (callback range check, ror/xor/rol byte scrambling through image-base tables, add/sub junk): should be state protected; the Codex body covers the rest",
+  "compiles": 1,
+  "distance": 1261,
+  "last_problem": "EVENT_ScheduleTimer: ours is 587 bytes, the original is 848",
+  "best": true
+ }
+]
