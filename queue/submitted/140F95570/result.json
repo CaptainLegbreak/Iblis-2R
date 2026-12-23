@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F95570",
+ "target": "sub_0000000140F95570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocateObject, operator new, ClassInfo::ClassInfo, NewClassInfo, MemberInfo::Apply, MemberInfo::Apply, Handler::Set, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, EntryArray::EntryArray, EntryArray::~EntryArray, SwitchSettings::SwitchSettings, SwitchSettings::With, SwitchSettings::~SwitchSettings, AddFirst, Add"
+ ],
+ "functions_verified": [
+  "0x00000001407EED70",
+  "0x0000000140F95570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7f89f60bb53ac8e9404551b51665543fcf7f5deb3cb2f3597265aff005805d2d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:02:19",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 2,
+ "history": []
+}
