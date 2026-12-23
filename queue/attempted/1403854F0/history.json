@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 09:41:13Z",
+  "released": "2026-12-23 09:47:59Z",
+  "reason": "9 bytes: two registers swapped (the original keeps pGame in rbp and the client in rsi). Equal only when 0x140336310's fourth argument is passed as a small class with a constructor, which guesses a parameter type; references, local copies, inline order and an inline event wrapper don't move it.",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_00000001403854F0: ours is 374 bytes, the original is 367",
+  "best": true
+ }
+]
