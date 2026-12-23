@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EC4A30",
+ "target": "sub_0000000140EC4A30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Op_140EC4A30"
+ ],
+ "functions_verified": [
+  "0x0000000140EC4A30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "527f30cd1eff79c9c181bed8c5e2d7262782951c33658c4b2d1326e259ead7e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 10:08:20",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 2,
+ "history": []
+}
