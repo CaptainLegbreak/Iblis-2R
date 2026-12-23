@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141032D90",
+ "target": "Sink_141032D90::Flush",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Span_141032D90::Span_141032D90, Input_141032D90::Input_141032D90, Vec_141032D90::operator*, Vec_141032D90::operator+=, Find, Sample, Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141032D90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a7a90dd43838e105a62d275e2f732dd3db75af2897b3bda3da57f50611ea418b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:21:31",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": []
+}
