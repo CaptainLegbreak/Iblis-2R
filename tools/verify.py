@@ -92,7 +92,7 @@ def check(va):
     os.makedirs(tmp)
     shutil.copy(os.path.join(d, 'candidate.cpp'), tmp)
     try:
-        r = match.run(va, os.path.join(tmp, 'candidate.cpp'), img, log=False)
+        r = match.run_verifier(va, os.path.join(tmp, 'candidate.cpp'), img)
     except Exception as e:          # a tool error is a rejection with the reason, not a crash of the whole run
         r = dict(status='ERROR', problems=['verifier error: %s' % e])
     shutil.rmtree(tmp, ignore_errors=True)
@@ -169,7 +169,7 @@ def apply():
             ad = os.path.join(Q, 'attempted', short(va))
             os.makedirs(ad, exist_ok=True)
             hp = os.path.join(ad, 'history.json')
-            hist = (json.load(open(hp)) if os.path.exists(hp) else prev.get('history', []))
+            hist = read_history(hp, keep=True) or prev.get('history', [])
             hist.append(dict(chat=prev.get('chat'), contributor=prev.get('contributor'), claimed='',
                              released=time.strftime('%Y-%m-%d %H:%M:%S'), compiles=prev.get('attempts', 0),
                              distance=None, last_problem=(r['problems'] or [r['status']])[0][:300],

@@ -193,6 +193,9 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   `Source/Include/D2Assert.h` and write `D2_ASSERT(expr);` where those calls are. No `#line`. Most sites have no
   `lea rdx, ""` (LTCG dropped the unused message argument): `match.py` removes that setup itself and says so
   (`LTCG: removed ...`, `build/ltcg_dropped_args.json`); keep the full macro.
+- **A constant 0 for an argument the callee never reads** (reviewed table only): write the 0. `match.py` compiles the unit once more with a number in
+  its place that leaves no trace when its setup is removed, and says so (`LTCG: compiled with 0x2b7e1516 in place of ...`, or a small number, `tools/standin.py`).
+  Don't put a made-up constant in the source to get the order right.
 - **Link-time code generation.** The retail build was compiled with /GL and linked with /LTCG (3,238 LTCG objects in
   its Rich header). `match.py` judges the unit compiled on its own; `match.py --ltcg`
   also shows what /GL and the linker's code generation make of it, as a diagnostic (such a match is not accepted: the
@@ -270,6 +273,10 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   only under C++17 in Iblis-Resurrected; try the other standard when the order of a virtual call's loads differs).
   Code from a C library (sljit/PCRE and the like) declares `// iblis: lang:c` instead and is compiled as C: write it
   as the library publishes it (C's `!` is an int, so no `(int)!` workarounds).
+- `// iblis: tls:exe` on a line of its own compiles the unit with /GA, the compiler's switch for code that goes into an .exe: a static's
+  guard, or any other thread-local variable, is then read as `mov rcx, [rax]` and not through `_tls_index`. Use it only where the
+  source isn't equal without it (`match.py` says so, `submit.py` checks it): `tools/pgo.py` folds most guards by itself, but not one in a
+  loop or one whose instructions moved (0x140132DA0). It is refused in a unit that reads nothing thread-local.
 - `// iblis: opt:s` is closed to new use (owner, 2026-12-22): it was only ever needed by Microsoft library code built
   for size, so it stays only for the four library functions already verified with it (build/config.json
   toolchain.opt_levels_units), and match.py refuses it in any other unit. `#pragma optimize` stays forbidden.

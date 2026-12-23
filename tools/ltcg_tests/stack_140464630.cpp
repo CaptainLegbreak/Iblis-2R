@@ -111,7 +111,7 @@ struct D2SkillsTxt
 };
 
 struct D2ActiveRoomStrc;
-struct D2RoomPositionStrc
+struct D2AuraPositionStrc
 {
     D2ActiveRoomStrc* pRoom;                // 0x00
     int nX;                                 // 0x08
@@ -147,7 +147,7 @@ struct Unit;
 struct Damage_1403B5C20;
 int sub_00000001403B5C20(Unit* pUnit, Damage_1403B5C20* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5C20
 int sub_00000001403AD540(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);   // 0x00000001403AD540
-void sub_00000001403ACFE0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, int nUnused9, int nUnused10);   // 0x00000001403ACFE0
+void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AuraPositionStrc tPosition, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags, const char* szFile, int nLine);   // 0x00000001403ACFE0
 
 inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit)
 {
@@ -157,13 +157,13 @@ inline void UNITS_SetUnitFlag40(D2UnitStrc* pUnit)
 
 inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, const D2CoordStrc& tCoord, int nRange, unsigned int dwFilter, AuraCallback pfCallback, void* pArgs, int nFlags)
 {
-    D2RoomPositionStrc tPosition;
+    D2AuraPositionStrc tPosition;
     tPosition.pRoom = UNITS_GetRoom(pUnit);
     tPosition.nX = tCoord.nX;
     tPosition.nY = tCoord.nY;
     // the image stores neither of the last two arguments (the callee writes both slots before it reads them); what was
-    // passed isn't known, 0 and 1 are what the solved callers of the same helper use
-    sub_00000001403ACFE0(pGame, pUnit, tPosition, nRange, dwFilter, pfCallback, pArgs, nFlags, 0, 0);
+    // passed isn't known
+    SKILLS_IterateAuraTargets(pGame, pUnit, tPosition, nRange, dwFilter, pfCallback, pArgs, nFlags, nullptr, 0);
 }
 
 inline void SKILLS_DamageArea(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nRange, D2DamageStrc* pDamage, int nFlags, const D2OptionalAreaStrc& tArea)
