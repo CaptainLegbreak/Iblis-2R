@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014014D100",
+ "target": "sub_000000014014D100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashTable_1400ACF00::Hash, HashTable_1400ACF00::Find, SOUNDHDR_GetSoundRecord, SOUNDINST_IsTypeOneSound, SOUNDINST_StopSongs"
+ ],
+ "functions_verified": [
+  "0x00000001400ACE70",
+  "0x00000001400ACF00",
+  "0x000000014014D100"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xde",
+   "callee": "0x00000001400ACF00",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dfa75669bf5ee355328fb2ef74a4cf042693a447a673838881cf781f4eb5a3cc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:27:16",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": []
+}
