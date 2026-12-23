@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 08:05:14Z",
+  "released": "2026-12-23 08:23:33Z",
+  "reason": "the source is right, tools/ltcg.py is not: it takes out the dropped third argument of 0x1404367B0 (xor r8d, r8d) and moves the loop head's padding from 2 to 5 bytes, and then the je over the loop (+0x164) no longer reaches its target in one byte. strip() returns nothing in that case; the compiler makes the jump long, as the image has it. With strip() growing such a jump (tried locally, not committed, the judge is the owner's) match.py says EQUAL, unwind data included.",
+  "compiles": 10,
+  "distance": 0,
+  "last_problem": "SUNITNPC_ResurrectHireling+0xfb: sub_00000001404367B0 is marked 0x1404367b0 but the original uses 0x1006f2c1f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look ther",
+  "best": true
+ }
+]
