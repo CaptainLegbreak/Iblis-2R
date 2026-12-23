@@ -3802,3 +3802,41 @@ atomically. Its recorded body has compiler barriers; a changed copy of it counts
 - **A range walked until the first difference, then both ends tested** (0x14041CF60): `std::mismatch(...) == std::make_pair(end1, end2)`.
 - **`cdqe` where ours has `movsxd rcx, eax` in a quest flag's set** (0x1403876C0): the setter has its own `D2_ASSERT(pQuestFlags)`, folded away but still felt.
 - **A static helper's stack slot, register or global that survives a call**: plain `noinline` tells the compiler nothing, `static` does (0x140377260, 0x14041ABB0).
+
+## Stream searches with a kept table, and the block pool behind them (2r-iyeu, 2026-12-23)
+
+The family: 0x1410230E0, 0x141023510, 0x141022880, 0x141022CB0, 0x141023F10, 0x141024380, 0x1410247D0 and 0x141023960 (one rank), 0x141025660, 0x141025BA0,
+0x141024BD0, 0x141025110, 0x141026770, 0x141026CB0, 0x1410271F0 and 0x1410260E0 (a range of ranks), 0x140FBD460 and 0x140FBD770 (the pool).
+
+**The body of a callee in the unit**
+- A callee's solved body as `static __declspec(noinline)` gives the caller its real register clobbers. How that body is written matters to the caller too: 0x140FBD770
+  matches by itself in many ways, but its callers read `pContext->pTable` again after the call only when the body reads its first parameter through a reference
+  (`Table* const& pTable = pThis;`). A lambda that takes the parameter by reference does that too, but breaks the body itself.
+- A local whose address goes to callees shares its stack slot with others only when all of those callees are visible and don't let the pointer escape.
+- A type id passed as a one-member struct instead of an int changes the callee's registers (0x140FBD770, 0x140FBD460).
+
+**Vanishing loops**: a helper that adds up 0..n-1 is worked out late, so it leaves no code but settles the order of things.
+- A check on it (`if (VanishingLoop(2) != 1)` and a write that never runs) at two places at once solved 0x140FBD460, where no single place did.
+- `nIndex | VanishingLoop(1)` as an array index stops the compiler from moving the index's zero extension out of a loop; that one move had changed every register
+  of 0x141023960 (38 lines to 4). In 0x1410260E0 `(unsigned long long)n & 0xFFFFFFFF` did it (141 to 26); there the `|` gives a sign extension.
+- `(nIndex | nZero) * nStride` turns `imul ecx, r10d` into `imul r10d, ecx`. Take `nZero` outside the loop: made inside it, a `nop` stays behind.
+
+**Two writes that must stay apart**: `*pOut = x; return; } *pOut = 0;` on an int is merged into one store. `*(unsigned int*)pOut = 0` in one of them keeps both.
+
+**Registers and order**
+- A value held in a one-member struct and read through a `const unsigned int&` keeps its load where it is written instead of at the first use.
+- A variable that holds the shared invalid index, as an index object and set again at the end of the block, gives the second load of the global (0x1410230E0).
+  With `operator!=` on plain numbers it took ecx, as an object eax.
+- One spilled local (the end of a row) in a one-member struct with a reference has a lower priority for registers; the 8 byte and the int types want it plain.
+- `return true;` at the end of each arm of a big forced-inline helper gives one save region for the late registers and one restore block.
+- Copying a key's position through a local by value stores the third float first; `const volatile unsigned int*` on one read keeps a second load of a search's result.
+- An index in a one-member struct, read from the size before the array changes, gives the order of a growing array's `Add`.
+- An unused parameter that is assigned as a local puts that value in the parameter's home slot (0x141025660).
+- A parameter read through a `const volatile T*` parameter takes r8 ahead of the copy of `this` (0x140B4D070, 0x140B4D170).
+- A grown size worked out behind a `const unsigned int&` to the count keeps `lea ecx, [rdi+1]` and `lea edx, [rcx+8]` apart (0x140EECED0).
+
+**Values**
+- `memset(&x, 0, 8)` gives `xor eax, eax; mov [x], rax`; two int members set to 0 side by side become one 8 byte store of the function's shared zero.
+- A one-float struct copies with movss, a plain float through an int register. `Zero()` that returns a local by value gives the default of the int pair and triple.
+- `mov al, 1` before a free and again after it: the result is set by the release helper on both ways.
+- 0x140FBD460 matches as C++14 only; with `std:c++17` it is 12 lines off.

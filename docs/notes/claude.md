@@ -501,6 +501,8 @@ no direct call site writes the register between the previous call or branch and 
   the register of that index
 - 0x140BC0B70 argument 0: 0 of 3 direct call sites set it; frees 0x140BBA000
 - 0x140D59830 argument 0: 0 of 7 direct call sites set it; frees 0x140D5C1B0, 0x140D5BFE0, 0x140D5C360
+- 0x140EEF0D0 argument 0 (added by 2r-iyeu; read on no path of the callee, checked by hand, ltcg_prove.py not run): frees 0x140EECED0, and probably its
+  family 0x140EED590, 0x140EEDC90, 0x140EEE3A0
 
 Sources: `queue/attempted/<VA>/best.cpp`; for 0x140416160, 0x140416680 and 0x1406CDBD0 run `contrib/splice_callees.py <VA> --write` on it first.
 A callee's body as `static __declspec(noinline)` in the unit does not free such a function: the compiler still sets
