@@ -1093,6 +1093,68 @@
 "0x0000000140442320"
 ]
 },
+"AiTargetArgs_14048B040": {
+"nDistance": [
+24,
+4,
+"int nDistance;",
+"0x000000014048B040"
+],
+"nInRange": [
+64,
+4,
+"int nInRange;",
+"0x000000014048B040"
+],
+"nMinions": [
+60,
+4,
+"int nMinions;",
+"0x000000014048B040"
+],
+"nNear": [
+52,
+4,
+"int nNear;",
+"0x000000014048B040"
+],
+"nNearOwner": [
+56,
+4,
+"int nNearOwner;",
+"0x000000014048B040"
+],
+"nOwnerDistance": [
+28,
+4,
+"int nOwnerDistance;",
+"0x000000014048B040"
+],
+"pNearest": [
+0,
+8,
+"D2UnitStrc* pNearest;",
+"0x000000014048B040"
+],
+"pNearestToOwner": [
+8,
+8,
+"D2UnitStrc* pNearestToOwner;",
+"0x000000014048B040"
+],
+"pOwner": [
+40,
+8,
+"D2UnitStrc* pOwner;",
+"0x000000014048B040"
+],
+"pSpecial": [
+16,
+8,
+"D2UnitStrc* pSpecial;",
+"0x000000014048B040"
+]
+},
 "AiTick_140441150": {
 "nDistance": [
 32,
@@ -137839,30 +137901,6 @@
 8,
 "void** pVtbl;",
 "0x000000014110A490"
-]
-},
-"Kept_141114AD0": {
-"pVtbl": [
-0,
-8,
-"void** pVtbl;",
-"0x0000000141114AD0"
-]
-},
-"Kept_141114F60": {
-"pVtbl": [
-0,
-8,
-"void** pVtbl;",
-"0x0000000141114F60"
-]
-},
-"Kept_141115390": {
-"pVtbl": [
-0,
-8,
-"void** pVtbl;",
-"0x0000000141115390"
 ]
 },
 "Key140264100": {
@@ -285413,6 +285451,12 @@
 2,
 "short wCltMissileC;",
 "0x00000001401FD300"
+],
+"wSrvMissile": [
+104,
+2,
+"short wSrvMissile;",
+"0x0000000140460290"
 ],
 "wTgtSound": [
 352,

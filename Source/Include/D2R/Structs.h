@@ -249,6 +249,7 @@ struct AiSkills_140488240;
 struct AiState;
 struct AiStaticPath42D620;
 struct AiTacticsTargetSearch;
+struct AiTargetArgs_14048B040;
 struct AiTick_140441150;
 struct AiTick_140483F60;
 struct AiTick_140488240;
@@ -10952,9 +10953,6 @@ struct Kept_141109240;
 struct Kept_141109920;
 struct Kept_141109E60;
 struct Kept_14110A490;
-struct Kept_141114AD0;
-struct Kept_141114F60;
-struct Kept_141115390;
 struct Key140264100;
 struct KeyArray_140C17C70;
 struct KeyConfig_1401592F0;
@@ -31010,6 +31008,22 @@ struct AiTacticsTargetSearch
     int nDistance;                                   // +0x18  0x0000000140442320
     char _unk0x1C[0xC];
     D2UnitStrc* pExcludedUnit;                       // +0x28  0x0000000140442320
+};
+
+struct AiTargetArgs_14048B040
+{
+    D2UnitStrc* pNearest;                            // +0x00  0x000000014048B040
+    D2UnitStrc* pNearestToOwner;                     // +0x08  0x000000014048B040
+    D2UnitStrc* pSpecial;                            // +0x10  0x000000014048B040
+    int nDistance;                                   // +0x18  0x000000014048B040
+    int nOwnerDistance;                              // +0x1C  0x000000014048B040
+    char _unk0x20[0x8];
+    D2UnitStrc* pOwner;                              // +0x28  0x000000014048B040
+    char _unk0x30[0x4];
+    int nNear;                                       // +0x34  0x000000014048B040
+    int nNearOwner;                                  // +0x38  0x000000014048B040
+    int nMinions;                                    // +0x3C  0x000000014048B040
+    int nInRange;                                    // +0x40  0x000000014048B040
 };
 
 struct AiTick_140441150
@@ -101539,21 +101553,6 @@ struct Kept_14110A490
     void** pVtbl;                                    // +0x00  0x000000014110A490
 };
 
-struct Kept_141114AD0
-{
-    void** pVtbl;                                    // +0x00  0x0000000141114AD0
-};
-
-struct Kept_141114F60
-{
-    void** pVtbl;                                    // +0x00  0x0000000141114F60
-};
-
-struct Kept_141115390
-{
-    void** pVtbl;                                    // +0x00  0x0000000141115390
-};
-
 struct Key140264100
 {
     char _unk0x00[0x4];
@@ -169379,6 +169378,7 @@ struct Record_1401B7560
     // overlapping member at 0x36: unsigned char nAnimFrame; (from 0x00000001402012A0)
     // overlapping member at 0x4E: short srvDo; (from 0x00000001401BC4F0)
     // overlapping member at 0x64: unsigned char nKind; (from 0x00000001404491E0)
+    // overlapping member at 0x68: short wSrvMissile; (from 0x0000000140460290)
     // overlapping member at 0x74: short wAuraStat[6]; (from 0x0000000140448AE0)
     // overlapping member at 0x84: int auraRange; (from 0x00000001400D9480)
     // overlapping member at 0x88: int dwAuraStatCalc[6]; (from 0x000000014044E7B0)

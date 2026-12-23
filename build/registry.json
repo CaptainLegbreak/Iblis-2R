@@ -26097,7 +26097,7 @@
 "0x0000000141A04A30": {
 "name": "g_0000000141A04A30",
 "proto": "char[]",
-"source": "declarations in 55 unit(s)",
+"source": "declarations in 56 unit(s)",
 "text": "extern char g_0000000141A04A30[];"
 },
 "0x0000000141A24A90": {
@@ -43449,7 +43449,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 449 unit(s)",
+"source": "declarations in 451 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_aDataTables[4];"
 },
 "0x0000000141E14C70": {
@@ -111311,7 +111311,7 @@
 "0x0000000140256520": {
 "name": "sub_0000000140256520",
 "proto": "int(D2UnitStrc*,D2UnitStrc*)",
-"source": "declarations in 3 unit(s)",
+"source": "declarations in 4 unit(s)",
 "text": "int sub_0000000140256520(D2UnitStrc*,D2UnitStrc*);"
 },
 "0x0000000140256800": {
@@ -112772,6 +112772,12 @@
 "source": "definition in 0x000000014027DAD0",
 "text": "int sub_000000014027DAD0(D2UnitStrc* pUnit);"
 },
+"0x000000014027DB30": {
+"name": "sub_000000014027DB30",
+"proto": "int(D2UnitStrc*)",
+"source": "declarations in 1 unit(s)",
+"text": "int sub_000000014027DB30(D2UnitStrc* pUnit);"
+},
 "0x000000014027DB50": {
 "name": "sub_000000014027DB50",
 "proto": "void(D2UnitStrc*)",
@@ -113069,7 +113075,7 @@
 "0x00000001402826C0": {
 "name": "Weapon",
 "proto": "void*(void*)",
-"source": "declarations in 16 unit(s)",
+"source": "declarations in 17 unit(s)",
 "text": "void* Weapon(void*);"
 },
 "0x0000000140282A30": {
@@ -119900,11 +119906,23 @@
 "source": "definition in 0x000000014035AA10",
 "text": "void sub_000000014035AA10(Target_14035EB80* t, D2UnitStrc_14035AA10* u, unsigned short id, int first, int last);"
 },
+"0x000000014035AB10": {
+"name": "sub_000000014035AB10",
+"proto": "void(Target_14035EB80*,int,int,int,int,unsigned char,int,int,unsigned char)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014035AB10(Target_14035EB80* pTarget, int nUnitId, int nUnitType, int n10, int n14, unsigned char n18, int n1C, int n20, unsigned char n24);"
+},
 "0x000000014035AE10": {
 "name": "sub_000000014035AE10",
 "proto": "void(Target_14035EB80*,unsigned char,int,unsigned short,int)",
 "source": "definition in 0x000000014035AE10",
 "text": "void sub_000000014035AE10(Target_14035EB80* target,unsigned char type,int id,unsigned short token,int value);"
+},
+"0x000000014035C020": {
+"name": "sub_000000014035C020",
+"proto": "void(Target_14035EB80*,D2UnitStrc*,unsigned short,unsigned char,int)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014035C020(Target_14035EB80* pTarget, D2UnitStrc* pUnit, unsigned short nSkillId, unsigned char nSkillLevel, int nBonus);"
 },
 "0x000000014035C180": {
 "name": "sub_000000014035C180",
@@ -123068,6 +123086,12 @@
 "source": "definition in 0x00000001403BAFB0",
 "text": "void sub_00000001403BAFB0(D2UnitStrc* pUnit, int nParam1, unsigned short nParam2, int nParam3);"
 },
+"0x00000001403BB070": {
+"name": "SUNITMSG_SendQueuedMessages",
+"proto": "void(D2UnitStrc*,D2ClientStrc*)",
+"source": "definition in 0x00000001403BB070",
+"text": "void SUNITMSG_SendQueuedMessages(D2UnitStrc* pUnit, D2ClientStrc* pClient);"
+},
 "0x00000001403BB6B0": {
 "name": "sub_00000001403BB6B0",
 "proto": "void(Obj_1403BB6B0*)",
@@ -124576,9 +124600,9 @@
 },
 "0x00000001403F0F70": {
 "name": "sub_00000001403F0F70",
-"proto": null,
-"source": "declarations in 1 unit(s)",
-"text": null
+"proto": "void(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,int,int,int,int,int,int)",
+"source": "declarations in 2 unit(s)",
+"text": "void sub_00000001403F0F70(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,int,int,int,int,int,int);"
 },
 "0x00000001403F11A0": {
 "name": "CreateSubs",
@@ -129170,6 +129194,12 @@
 "source": "definition in 0x000000014045FFB0",
 "text": "int SKILLS_SrvDo062_BonePrison(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);"
 },
+"0x0000000140460290": {
+"name": "sub_0000000140460290",
+"proto": "int(D2GameStrc*,D2UnitStrc*,int,int)",
+"source": "definition in 0x0000000140460290",
+"text": "int sub_0000000140460290(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);"
+},
 "0x0000000140460530": {
 "name": "sub_0000000140460530",
 "proto": "int(Unit*,int)",
@@ -129963,10 +129993,10 @@
 "text": "int sub_000000014047F0C0(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);"
 },
 "0x0000000140480940": {
-"name": "SKILLS_RollWeaponPhysicalDamage",
+"name": "sub_0000000140480940",
 "proto": "int(D2UnitStrc*)",
-"source": "declarations in 1 unit(s)",
-"text": "int SKILLS_RollWeaponPhysicalDamage(D2UnitStrc* pUnit);"
+"source": "definition in 0x0000000140480940",
+"text": "int sub_0000000140480940(D2UnitStrc* pUnit);"
 },
 "0x0000000140480BE0": {
 "name": "SKILLS_SrvSt35_Vengeance",
@@ -130075,6 +130105,12 @@
 "proto": "int(D2UnitStrc*,D2UnitStrc*)",
 "source": "definition in 0x000000014048AF60",
 "text": "int sub_000000014048AF60(D2UnitStrc*source,D2UnitStrc*unit);"
+},
+"0x000000014048B040": {
+"name": "sub_000000014048B040",
+"proto": "int(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,AiTargetArgs_14048B040*)",
+"source": "definition in 0x000000014048B040",
+"text": "int sub_000000014048B040(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, AiTargetArgs_14048B040* pArgs);"
 },
 "0x000000014048B2F0": {
 "name": "sub_000000014048B2F0",
