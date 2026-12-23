@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014132CBC0",
+ "target": "sub_000000014132CBC0_IsAllowed",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, std::E$00::?$_Atomic_storage::load, Sink_Log::IsOverride, LogMessage_Log::LogMessage_Log, LogMessage_Log::Stream, MinLevel_Log, ??B?$Atomic@_J@@QEBA_JXZ, IsLogged_Log, operator<<, Array_A2CEF0::Array_A2CEF0, Array_A2CEF0::~Array_A2CEF0, Array_A2CEF0::operator=, Array_A2CEF0::FindLastOf, Array_A2CEF0::RFind, Array_A2CEF0::Left, ?6$0DC, ?6$0DH, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014132CBC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {
+  "CreateProcessW": "0x00000001415DC4D8",
+  "GetExitCodeProcess": "0x00000001415DC540"
+ },
+ "source_sha256": "5a42cb34b9e884c98517fa6f4128d25ab62631ec22ebb2b43014b86a7cb1860c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 14:57:52",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
