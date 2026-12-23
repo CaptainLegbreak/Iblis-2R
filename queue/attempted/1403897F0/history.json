@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:22:04Z",
+  "released": "2026-12-23 19:34:39Z",
+  "reason": "waits on calls that leave out an unused argument",
+  "compiles": 5,
+  "distance": 1021,
+  "last_problem": "sub_00000001403897F0: ours is 644 bytes, the original is 623",
+  "best": true
+ }
+]
