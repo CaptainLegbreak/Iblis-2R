@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:55:19Z",
+  "released": "2026-12-23 22:59:02Z",
+  "reason": "(SKILLDESC_AppendManaCost, D2R form) logic and calls done in the best source: label id passed in, short nMana, the value path and the label-decimal path as inline helpers, 0x140203EC0 and 0x140203F90 for the others. Left: (1) block placement of the shared tail `append(x); append(newline)`: ours keeps the copy in the value path and the decimal path jumps back to it, the image keeps it in the decimal path; (2) the image moves pSkillsTxt and nLevel to r10/r11 so nValue loads straight into r8.",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_0000000140204D50: ours is 605 bytes, the original is 619",
+  "best": true
+ }
+]

@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:59:02Z",
+  "reason": "std::_Pop_heap_hole_by_index over unit ids (a comparator that reads byte 0x11F, then 0x11E, of each item's record via 0x14006DD30 and 0x14025BCE0); the comparator's uninitialized bytes start from the predicate's own stack byte. 0x1403B7E10 is a matched template of the heap step."
+ }
+]
