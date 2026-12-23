@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 09:08:43Z",
+  "released": "2026-12-23 09:57:44Z",
+  "reason": "equivalent (filed): before the first call to 0x1403B6880 the three moves mov r8d,ebp / xor edx,edx / mov rcx,rbx stand one slot later than in the original, because the unused argument 3 is still set there when the compiler orders them.",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "sub_0000000140446C30: ours is 888 bytes, the original is 881",
+  "best": true
+ }
+]

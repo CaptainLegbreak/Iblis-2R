@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 09:08:43Z",
+  "released": "2026-12-23 09:57:44Z",
+  "reason": "13 lines differ, all in one block; source is lane 17's, 1,100 search edits found nothing.",
+  "compiles": 1,
+  "distance": 1015,
+  "last_problem": "sub_0000000140453AD0: ours is 936 bytes, the original is 921",
+  "best": true
+ }
+]
