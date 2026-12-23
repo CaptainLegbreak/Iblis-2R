@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:16:41Z",
+  "released": "2026-12-23 10:33:46Z",
+  "reason": "one variable: the result is a byte in r14b that is not threaded (xor r14b,r14b at +0x15 ... mov r14b,1 at +0x1FA, one shared return at +0x207); ours keeps the shape only with an int (r14d), and then pThis/pPanel/old value sit in rsi/rbp/r15d instead of rdi/r15/ebp",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_0000000140D10EE0: ours is 537 bytes, the original is 534",
+  "best": true
+ }
+]
