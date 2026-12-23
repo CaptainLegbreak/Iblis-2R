@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 20:00:27Z",
+  "released": "2026-12-23 20:17:18Z",
+  "reason": "428 of 426 bytes, 15 lines, all in the two loops that pass *item.pointer to slot 0x240: the original loads the pointer into rax and keeps the context chain in rcx, ours loads it into r8 and the chain into rax. About 30 spellings of the item, the handle and the call give the same code.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "Effect_1409AA730::sub_00000001409AA730: ours is 428 bytes, the original is 426",
+  "best": true
+ }
+]

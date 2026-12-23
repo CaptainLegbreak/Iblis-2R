@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 20:00:27Z",
+  "released": "2026-12-23 20:17:18Z",
+  "reason": "432 of 432 bytes, 9 lines: the address of each string's own buffer is in rdx and rax, ours in rcx both times (a 63+1 bit capacity written twice gives rdx and rax but adds 16 bytes of frame), and lea rcx,[r14+0xA0] comes one instruction earlier.",
+  "compiles": 1,
+  "distance": 54,
+  "last_problem": "Store_1407CB6D0::sub_00000001407CB8B0: 54 byte(s) differ, first at +0xcb: ours 4f 18 48 89 0f 48 b8 1f / original 57 18 4c 89 47 08 48 b8",
+  "best": true
+ }
+]

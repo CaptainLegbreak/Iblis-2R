@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 20:00:27Z",
+  "released": "2026-12-23 20:17:18Z",
+  "reason": "348 of 365 bytes. Block order, frame register and most registers agree (Reserve with its own call for capacity 0, spans in an inner scope, 0x1407EA3C0's verified body in the unit). Left: the original restores its registers and tail-calls the free hook, ours calls it (removing the memcpy in the unit brings the tail call back); the old count goes through edx then esi, ours through edi.",
+  "compiles": 1,
+  "distance": 1017,
+  "last_problem": "sub_0000000140F7EEE0: ours is 348 bytes, the original is 365",
+  "best": true
+ }
+]
