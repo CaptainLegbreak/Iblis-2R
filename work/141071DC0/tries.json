@@ -90,5 +90,49 @@
   "change": "initialized b=false and set true in !nKind branch",
   "first_offset": "+0x46",
   "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 11,
+  "change": "b from !pObject->nKind",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 11,
+  "change": "b from nKind == 0",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e83",
+  "round": 11,
+  "change": "b from pObject argument",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 11,
+  "change": "b from tRange memory",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
  }
 ]

@@ -146,9 +146,9 @@ static __forceinline unsigned int GetSize_1410C03D0(const Size_1410C03D0* pSize)
 // 0x00000001410C03D0
 Ref_1410C0580 sub_00000001410C03D0(const Ref_1410C0580& tFrom, Size_1410C03D0* pSize, void* pUnused, int nKind)
 {
+    unsigned int nSize = GetSize_1410C03D0(pSize);
     Ref_1410C0580 tSource(tFrom);
     long nUses = tFrom.pBlock->nUses;
-    unsigned int nSize = GetSize_1410C03D0(pSize);
     if (nUses != 1)
     {
         tSource = AllocateColor_1410C03D0(nSize);

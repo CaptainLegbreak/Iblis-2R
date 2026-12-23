@@ -66,5 +66,49 @@
   "change": "changed first long long to long",
   "first_offset": "+0x10",
   "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141042039 -> 0x14104203a",
+  "round": 11,
+  "change": "swap pObject and pRegistry",
+  "first_offset": "+0x10",
+  "size_diff": 1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "instruction length 7 -> 5; displacement size 4 -> 1; operand 0 type 1 -> 3; operand 1 type 3 -> 1",
+  "round": 11,
+  "change": "move pDead before pObject",
+  "first_offset": "+0x6",
+  "size_diff": -21,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "remove pDead (probe)",
+  "round": 11,
+  "change": "remove pDead (probe)",
+  "first_offset": null,
+  "size_diff": null,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141042039 -> 0x14104203a",
+  "round": 11,
+  "change": "move pShared declaration before sub call",
+  "first_offset": "+0x10",
+  "size_diff": -6,
+  "kept": false
  }
 ]

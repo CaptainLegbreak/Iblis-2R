@@ -66,5 +66,49 @@
   "change": "trailing space in first struct (no codegen)",
   "first_offset": "+0x12",
   "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "swap tSamplers and tViews initializers",
+  "round": 11,
+  "change": "swap tSamplers and tViews initializers",
+  "first_offset": null,
+  "size_diff": null,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "move tCompute before tGraphics",
+  "round": 11,
+  "change": "move tCompute before tGraphics",
+  "first_offset": null,
+  "size_diff": null,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "split tError declaration/assignment",
+  "round": 11,
+  "change": "split tError declaration/assignment",
+  "first_offset": null,
+  "size_diff": null,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "reorder tError initialization probe",
+  "round": 11,
+  "change": "reorder tError initialization probe",
+  "first_offset": null,
+  "size_diff": null,
+  "kept": false
  }
 ]
