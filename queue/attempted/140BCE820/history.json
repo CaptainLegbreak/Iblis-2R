@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140BCE820+0x8d: g_000000014165C98C is marked 0x14165c98c but the original uses 0x12195edf6",
   "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:33:03Z",
+  "released": "2026-12-23 05:49:54Z",
+  "reason": "Same length now, only the result register: retail moves the call's result to ecx and has 122 in eax (mov ecx,eax; mov eax,7Ah; test ecx,ecx; cmovne eax,[g]), ours has the 122 in ecx and moves it to eax at the end. 220 forms of the select and the single result variable, 1000 asmclimb trials.",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_0000000140BCE820+0x8d: g_000000014165C98C is marked 0x14165c98c but the original uses 0x12195edf6. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]
