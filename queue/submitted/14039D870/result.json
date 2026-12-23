@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014039D870",
+ "target": "SUNITDMG_DistributeExperience",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATLIST_GetUnitBaseStat, SUNIT_GetPartyId, SUNITDMG_AddPlayerExperience, SUNITDMG_DistributePartyExperience, SUNIT_IsLiving"
+ ],
+ "functions_verified": [
+  "0x000000014039D870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8678b494f8c4200299f4713f242f135a68a7c60fc60089bdceae48022a05fad0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:29:24",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
