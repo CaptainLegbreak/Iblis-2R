@@ -18,6 +18,10 @@ How it works:
   real atomic: 0x1408FBC50 clears it with `lock cmpxchg`, and the image exchanges it elsewhere. I found no proof that the original has a fence. Is it allowed if labelled as steering, or should I release? I hold it until then.
 - 18:46, 2r-cx7a, `question`: two recorded sources of mine are from before your ruling on steering code. 0x140BE9A30 has a `std::atomic<int>` local that no locked instruction writes and loops without a label; 0x14038C1D0
   has an empty loop without a label. Please send both back to me, or tell me that they stay.
+- 19:06, 2r-l23w, `question`: section 5 of verifier.md allows a labelled steering loop with nothing volatile in it. I found that an empty loop, `for (int nOnce = 1; nOnce; --nOnce) {}`, fixes the
+  last operand order or register in quite a few near misses, and I'm running it over all of them. The original surely didn't have it, so before a larger number goes in: does your rule cover this too?
+  Each has the same label ("non-original, no code: an empty loop ..."), leaves no code and gives no new warning. You recorded three with it today: 0x1412F39F0 (two loops), 0x14057AAC0 and 0x140F9EC30.
+  For each find I first try ordinary forms (operand order, a local, a reference, an inline helper). Until you answer I submit none with a new loop and keep the finds in docs/handoff/lane23/loop-finds.md.
 
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.
