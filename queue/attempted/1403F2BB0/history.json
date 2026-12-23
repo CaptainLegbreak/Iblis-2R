@@ -9,5 +9,16 @@
   "distance": 1031,
   "last_problem": "MISSMODE_SrvDo09_BatLightningBolt: ours is 545 bytes, the original is 514",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:55:26Z",
+  "released": "2026-12-23 22:57:30Z",
+  "reason": "DIFF 508 vs 514: the unsigned class id and early-return getters took it from 137 to 96 differing lines",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "MISSMODE_SrvDo09_BatLightningBolt: ours is 508 bytes, the original is 514",
+  "best": true
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 57,
   "last_problem": "MISSMODE_SrvHit12_ChainLightning_LightningStrike: ours is 878 bytes, the original is 885",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:55:26Z",
+  "released": "2026-12-23 22:57:30Z",
+  "reason": "DIFF same size: the missile data pointer sits in rcx in the original (rdx in ours), so skill and level load in the other order and the range clamp becomes a cmov",
+  "compiles": 9,
+  "distance": 57,
+  "last_problem": "MISSMODE_SrvHit12_ChainLightning_LightningStrike: ours is 895 bytes, the original is 885"
  }
 ]

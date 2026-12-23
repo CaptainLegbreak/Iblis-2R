@@ -5,9 +5,9 @@ struct Record_1400DD730{char pad[0x3A];short sub;char pad3C[0x20];int param[3];c
 Record_1400DD730* sub_00000001400DD730(unsigned char,int); // 0x00000001400DD730
 int sub_00000001403F17D0(Game*,Unit*); // 0x00000001403F17D0
 // iblis: differs source-proven ordinary game/unit prefix and real collisionhandler int result, full twoformals retained.
-inline int Level(Unit*u){if(u&&u->type==3&&u->data)return u->data->level;return 0;}
-inline int SkillId(Unit*u){if(u&&u->type==3&&u->data)return u->data->skill;return 0;}
-inline int ClassId(Unit*u){if(!u)return -1;return u->classId;}
+inline int Level(Unit*u){if(!u||u->type!=3)return 0;auto d=u->data;if(!d)return 0;return d->level;}
+inline int SkillId(Unit*u){if(!u||u->type!=3)return 0;auto d=u->data;if(!d)return 0;return d->skill;}
+inline unsigned ClassId(Unit*u){return !u?0xFFFFFFFF:(unsigned)u->classId;}
 Unit* Server(Game*,int,int); // 0x00000001403772D0
 // iblis: differs actual source-known game/unit pointers and pointer result, all3formals retained.
 inline Unit* Owner(Game*g,Unit*u){if(!u||!(u->flagsEx&0x400))return nullptr;return Server(g,u->ownerType,u->ownerId);}

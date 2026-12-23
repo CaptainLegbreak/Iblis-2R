@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "MISSMODE_SrvDo12_DiabWallMaker: ours is 587 bytes, the original is 579",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:55:26Z",
+  "released": "2026-12-23 22:57:30Z",
+  "reason": "DIFF same instructions: pGame and the wall's y swap rsi/rbp; filed EQUIVALENT after the unsigned class id and early-return getters (2r-l39k)",
+  "compiles": 4,
+  "distance": 1006,
+  "last_problem": "MISSMODE_SrvDo12_DiabWallMaker: ours is 586 bytes, the original is 579"
  }
 ]

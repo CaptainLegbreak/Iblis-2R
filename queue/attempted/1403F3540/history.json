@@ -9,5 +9,16 @@
   "distance": 1049,
   "last_problem": "MISSMODE_SrvDo13_BoneWallMaker: ours is 1105 bytes, the original is 1056",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:55:26Z",
+  "released": "2026-12-23 22:57:30Z",
+  "reason": "DIFF 1084 vs 1056: unsigned class id and getters applied (291 differing lines), larger structure left as it was",
+  "compiles": 2,
+  "distance": 1028,
+  "last_problem": "MISSMODE_SrvDo13_BoneWallMaker: ours is 1084 bytes, the original is 1056",
+  "best": true
  }
 ]

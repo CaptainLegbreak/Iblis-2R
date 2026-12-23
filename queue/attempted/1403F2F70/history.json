@@ -9,5 +9,15 @@
   "distance": 1060,
   "last_problem": "MISSMODE_SrvDo11_FingerMageSpider: ours is 800 bytes, the original is 888",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:55:26Z",
+  "released": "2026-12-23 22:57:30Z",
+  "reason": "DIFF 948 vs 888: the class id and getter changes made no difference here",
+  "compiles": 2,
+  "distance": 1060,
+  "last_problem": "MISSMODE_SrvDo11_FingerMageSpider: ours is 950 bytes, the original is 888"
  }
 ]

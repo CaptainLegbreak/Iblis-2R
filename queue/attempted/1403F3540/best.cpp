@@ -12,7 +12,7 @@ Unit* GetServerUnit(Game*,int,int); // 0x1403772D0
 // iblis: differs actual canonical Game/Unit source-supported prefix aliases.
 int HandleCollision(Game*,Unit*); // 0x1403F17D0
 // Primary MissMode.cpp ordinary collision/update wrapper remains opaque.
-inline int ClassId(Unit*u){if(!u)return -1;return u->classId;}
+inline unsigned ClassId(Unit*u){return !u?0xFFFFFFFF:(unsigned)u->classId;}
 inline const MissilesTxt* MissileRecord(Game*g,Unit*u){return reinterpret_cast<const MissilesTxt*>(GetMissileRecord(g->version,ClassId(u)));}
 inline bool HasFlagEx(Unit*u,unsigned flag){D2_ASSERT(u);return (u->flagsEx&flag)!=0;}
 inline Unit* Owner(Game*g,Unit*u){if(!u)return nullptr;if(!HasFlagEx(u,0x400))return nullptr;return GetServerUnit(g,u->ownerType,u->ownerId);}
@@ -20,8 +20,8 @@ inline DynamicPath* Path(Unit*u){D2_ASSERT(u);D2_ASSERT(u->type!=5);return u->pa
 inline int NewSubtile(DynamicPath*p){if(!p)return 0;return p->flags&8;}
 inline int X(Unit*u){D2_ASSERT(u);switch(u->type){case 2:case 4:case 5:return u->fixed->x;default:if(u->path)return u->path->x;return 0;}}
 inline int Y(Unit*u){D2_ASSERT(u);switch(u->type){case 2:case 4:case 5:return u->fixed->y;default:if(u->path)return u->path->y;return 0;}}
-inline int Skill(Unit*u){if(u&&u->type==3&&u->missile)return u->missile->skill;return 0;}
-inline int Level(Unit*u){if(u&&u->type==3&&u->missile)return u->missile->level;return 0;}
+inline int Skill(Unit*u){if(!u||u->type!=3)return 0;auto d=u->missile;if(!d)return 0;return d->skill;}
+inline int Level(Unit*u){if(!u||u->type!=3)return 0;auto d=u->missile;if(!d)return 0;return d->level;}
 
 extern "C" void* __cdecl memset(void*,int,unsigned long long);
 struct Minion{int id;Minion*next;};
