@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E9270",
+ "target": "sub_00000001407E9270",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_1407E9270::Id, Text_1407E9270::Id2"
+ ],
+ "functions_verified": [
+  "0x00000001407E9270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b94c29d79293f9a9ae9c40dd3c0208b23e3bcd4cf19b6e73d58ce860414e5533",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:12:09",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": []
+}
