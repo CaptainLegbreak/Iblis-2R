@@ -805,7 +805,8 @@ def _merge_unwind(o2, fsym, notes, moved):
         d, codes, k = xs['data'], [], 0
         flags, count = d[a] >> 3, d[a + 2]
         if flags & 3:
-            return None         # a handler: its entry is not only saves
+            # a handler: its entry is not only saves. Two entries chained to that same entry still agree.
+            return [('entry', x['sec'], a)] if depth else None
         while k < count:
             op, arg = d[a + 5 + 2 * k] & 15, d[a + 5 + 2 * k] >> 4
             n = {1: 3 if arg else 2, 4: 2, 5: 3, 8: 2, 9: 3}.get(op, 1)
@@ -820,7 +821,16 @@ def _merge_unwind(o2, fsym, notes, moved):
         if info(sx, off) == info(sx2, off2):
             return True
         a, b = saves(sx, off), saves(sx2, off2)
-        return a is not None and a == b
+        if a is None or b is None:
+            return False
+        # UWOP_SAVE_NONVOL names its own place, so the order in which a list gives such saves doesn't matter, as long as no
+        # register is in it twice: the block at the end of the function lists them in the order it met them (0x140C62870)
+        def key(codes):
+            own = [c for c in codes if c[0] in (4, 5)]
+            if len({c[1] for c in own}) != len(own):
+                return codes
+            return [c for c in codes if c[0] not in (4, 5)] + sorted(own)
+        return key(a) == key(b)
 
     ents = []
     for si, sx in enumerate(o2.sections):

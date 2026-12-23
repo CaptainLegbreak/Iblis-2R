@@ -12,7 +12,8 @@
    reads, when the read between them uses one, and when a register isn't a volatile one.
 6. With rule=True, every loop head is padded as tools/ltcg.py's _pad_bytes says.
 7. The moved initialiser's unwind entry goes when the entry around it restores the same registers through another number of
-   chain links; it stays when the register or its slot differs, when a save is missing, and when an entry has a handler.
+   chain links, or lists the same saves in another order; it stays when the register or its slot differs, when a save is missing,
+   when a register is in the list twice in another order, and when an entry other than the function's own has a handler.
 """
 import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -147,10 +148,11 @@ for lead in range(0, 16):
         fails.append('6: a loop head at %d: %s, expected %s' % (at % 16, (code(u, rule=True) or b'').hex(), want.hex()))
 
 
-def merged(inner, outer, handler=False):
+def merged(inner, outer, handler=False, root=False):
     """Does _merge_unwind drop the entry at +0x20..+0x30, which lies inside the one at +0x10..+0x40? inner, outer: its chain,
-    each link a list of unwind codes (2 bytes op/info, 2 bytes operand), ending at the function's own entry (sub rsp, 20h)."""
-    xdata, xrel, at = bytearray(b'\x01\x04\x01\x00\x04\x32\x00\x00'), [], {}
+    each link a list of unwind codes (2 bytes op/info, 2 bytes operand), ending at the function's own entry (sub rsp, 20h), which
+    has a handler when `root` is set."""
+    xdata, xrel, at = bytearray(bytes([0x19 if root else 0x01]) + b'\x04\x01\x00\x04\x32\x00\x00'), [], {}
     def link(chain):
         """The offset of the info for chain[0], its parents laid out first."""
         up = link(chain[1:]) if len(chain) > 1 else 0
@@ -178,6 +180,10 @@ for name, inner, outer, kw, want in (
         ('the same save, one link more', [[], [RBX]], [[RBX]], {}, True),
         ('the same save, two links more', [[], [], [RBX]], [[RBX]], {}, True),
         ('the same two saves, cut elsewhere', [[RSI], [RBX]], [[RSI, RBX]], {}, True),
+        ('the same two saves in another order', [[RSI, RBX]], [[RBX, RSI]], {}, True),
+        ('another order, one register twice', [[RBX, RBX2]], [[RBX2, RBX]], {}, False),
+        ('another order, another slot', [[RSI, RBX]], [[RBX2, RSI]], {}, False),
+        ('the function\'s own entry has a handler', [[RSI, RBX]], [[RBX, RSI]], dict(root=True), True),
         ('written the same', [[RBX]], [[RBX]], {}, True),
         ('another slot', [[], [RBX2]], [[RBX]], {}, False),
         ('another register', [[], [RSI]], [[RBX]], {}, False),
