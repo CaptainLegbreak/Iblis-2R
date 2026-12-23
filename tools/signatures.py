@@ -236,7 +236,9 @@ def fix_one(text, problem, reg):
             cast[i] = b
     wide = lambda t: pointerish(t) or bool(re.search(r'long long|__int64', t))
     ret = old[0].replace(' ', '') != new[0].replace(' ', '') and (pointerish(old[0]) or pointerish(new[0])) and old[0] != 'void'
-    if ret and not (wide(new[0]) and wide(old[0])):
+    # a pointer here, a reference to the same object there
+    ref = ret and new[0].endswith('&') and pointerish(old[0]) and (named(old[0]) == named(new[0]) or re.sub(r'\W', '', old[0]) == 'void')
+    if ret and not ref and not (wide(new[0]) and wide(old[0])):
         return None
     if new[0] == 'void' and old[0] != 'void':
         return None                                       # the unit uses a result the definition doesn't give
@@ -268,7 +270,7 @@ def fix_one(text, problem, reg):
             r = '%s->%s(%s)' % (this, fname, ', '.join(a[1:]))
         else:
             r = '%s(%s)' % (name, ', '.join(a))
-        return '((%s)%s)' % (spell(old[0]), r) if ret else r
+        return '(&%s)' % r if ref else '((%s)%s)' % (spell(old[0]), r) if ret else r
 
     start = sum(len(l) + 1 for l in lines[:ln])
     span = (start, start + len(lines[ln]))
@@ -278,6 +280,9 @@ def fix_one(text, problem, reg):
     if re.search(r'(?<![\w>.:~])%s\b(?!\s*\()' % re.escape(name), re.sub(r'//[^\n]*', '', body)):
         return None
     new_text = rewrite_calls(text, name, call, span)
+    if ref:                                               # nobody takes the address of a result nobody reads
+        new_text = re.sub(r'(?m)^([ \t]*)\(&(\S.*)\);', lambda x: x.group(1) + x.group(2) + ';' if closing(x.group(0), x.group(0).index('(&')) ==
+                          len(x.group(0)) - 2 else x.group(0), new_text)
     have = declared_types(new_text)
     if member:
         if cls[-1] in have and re.search(r'\b(?:struct|class)\s+%s\b[^;{]*\{' % re.escape(cls[-1]), new_text):
