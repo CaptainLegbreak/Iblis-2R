@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x00000001402BB710",
+  "chat": "2r-mn",
+  "contributor": "buffy",
+  "reason": "1402BB710 vs matched 1402ADE20: both attempts DIFF. Plain 250 B, LTCG 243 B (63 ins); target 2170 B (334 ins). Exact diff: target starts with mov r11,rsp/push rbp, accesses monster class records and at +0x75B loads DataTables as the log category before calling 0x140bd1c10 and logging the duplicate monpet monster class message at +0x76B; ours writes 0xFFFF0000 to the reference field and logs Unknown monster name. Usage check: SAME use as a log category, but DIFFERENT logic - monpet duplicate check vs reference-field fill. False neighbour. Released.",
+  "released": "2026-12-23T15:42:42Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:42:42",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001402BB710: ours is 250 bytes, the original is 2170"
+   },
+   {
+    "time": "2026-12-23 07:42:42",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001402BB710: ours is 250 bytes, the original is 2170"
+   }
+  ]
+ }
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x0000000140762620",
+  "chat": "2r-mn",
+  "contributor": "buffy",
+  "reason": "140762620 vs matched 14003DDC0: both attempts DIFF. PGO layout 548 B, plain 552 B (71 ins); target 1594 B (186 ins). Exact diff: target writes a full RigidBody property descriptor table (initial field name index at +0x3D, then transform/linearVelocity/angularVelocity/sweep, and awakeIndex at +0x34E, followed by revision/toiCount/debugBin etc.); ours builds a static 11-field Field table with index/awakeIndex only. Usage check: SAME use as physics field descriptor names, but DIFFERENT field set and function (target has about 30 fields). False neighbour. Released.",
+  "released": "2026-12-23T15:42:42Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:42:42",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (441 bytes)): sub_0000000140762620: ours is 548 bytes, the original is 1594"
+   },
+   {
+    "time": "2026-12-23 07:42:42",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (441 bytes)): sub_0000000140762620: ours is 548 bytes, the original is 1594"
+   }
+  ]
+ }
+]

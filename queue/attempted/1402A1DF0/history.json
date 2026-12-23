@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x00000001402A1DF0",
+  "chat": "2r-mn",
+  "contributor": "buffy",
+  "reason": "1402A1DF0 vs matched 1402A1020: both attempts DIFF. Plain 1446 B, LTCG 1439 B (233 ins); target 2420 B (457 ins). Exact diff: target initializes a Txt schema table with Type at +0x2C, File at +0x3F, CheckAll at +0x4D, BordType at +0x5B, GridSize at +0x69, Dt1Mask at +0x77, then Prob0/Trials0/Max0...; ours initializes the other Txt schema with File1..File6 and Dt1Mask at a different offset and ends at end. Usage check: SAME use as Txt schema field names, but DIFFERENT table and field list. False neighbour. Released.",
+  "released": "2026-12-23T15:42:42Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:42:42",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001402A1DF0: ours is 1446 bytes, the original is 2420"
+   },
+   {
+    "time": "2026-12-23 07:42:42",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001402A1DF0: ours is 1446 bytes, the original is 2420"
+   }
+  ]
+ }
+]

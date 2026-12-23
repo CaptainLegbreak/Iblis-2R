@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x0000000140CE3DE0",
+  "chat": "2r-mn",
+  "contributor": "buffy",
+  "reason": "140CE3DE0 vs matched 1400A3F20: both attempts DIFF. PGO layout 317 B, plain 339 B (66 ins); target 4688 B (1070 ins). Exact diff: target saves rbx/rsi/rdi and allocates 0x110 stack, localizes Contrast at +0x35 and calls setting getter 0x1400A4520 at +0x4C, does the same for Perspective/VSync/Sharpening, and localizes Gamma at +0x757 then calls 0x1400A3F20 at +0x768; ours is only the static Gamma setting getter. Usage check: SAME settings-table context but DIFFERENT role - target is the aggregator that calls the matched getter; not the same function. False neighbour. Released.",
+  "released": "2026-12-23T15:42:42Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:42:42",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "with the PGO layout (folded _tls_index to 0 at +0x16; gave the index register to the guard read at +0x1c; moved the static guard's initialiser inline at +0x30 (107 bytes)): sub_0000000140CE3DE0: ours is 317 bytes, the original is 4688"
+   },
+   {
+    "time": "2026-12-23 07:42:42",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "with the PGO layout (folded _tls_index to 0 at +0x16; gave the index register to the guard read at +0x1c; moved the static guard's initialiser inline at +0x30 (107 bytes)): sub_0000000140CE3DE0: ours is 317 bytes, the original is 4688"
+   }
+  ]
+ }
+]

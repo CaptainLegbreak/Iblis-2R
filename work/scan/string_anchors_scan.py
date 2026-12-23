@@ -5,8 +5,8 @@ rare when it appears in at most 3 open targets and at most 3 matched functions.
 Rank open targets by rare-string count, then by body size. For each open target,
 list the matched functions that share a rare string, with the shared strings.
 
-Skips functions in the released skip files, queue-held functions, and known
-library modules (protobuf, FMOD, Botan, ICU, libvpx, NGX, bgs-sdk, FreeType,
+Skips functions in the released skip files (matched_neighbours_skip.txt and
+string_anchors_skip.txt), queue-held functions, and known library modules (protobuf, FMOD, Botan, ICU, libvpx, NGX, bgs-sdk, FreeType,
 UCRT/MSVC runtime, Granny).
 
 Writes work/scan/string_anchors.json and work/scan/string_anchors.md.
@@ -88,6 +88,7 @@ def read_modules():
 def skip_vas():
     skip = set()
     paths = [os.path.join(ROOT, 'work', 'scan', 'matched_neighbours_skip.txt'),
+             os.path.join(ROOT, 'work', 'scan', 'string_anchors_skip.txt'),
              os.path.join(ROOT, 'tools', 'skip_list.txt')]
     for p in paths:
         if not os.path.exists(p):
@@ -334,7 +335,7 @@ def main():
         'chat': '2r-mn',
         'generated': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'origin_main': origin_sha,
-        'rule': 'open targets = state not middleware/protected/missing, size >= 16, not in origin queue matched/attempted/submitted/claimed/untried/equivalent, not in work/scan/matched_neighbours_skip.txt, tools/skip_list.txt or wide4 DO_NOT_TOUCH. Rare string = referenced printable string appearing in <= 3 open targets and <= 3 matched functions (queue/matched, state not middleware/protected/missing, size >= 16). Matched candidates exclude known modules. Rank: rare-string count descending, then open body size ascending.',
+        'rule': 'open targets = state not middleware/protected/missing, size >= 16, not in origin queue matched/attempted/submitted/claimed/untried/equivalent, not in work/scan/matched_neighbours_skip.txt, work/scan/string_anchors_skip.txt, tools/skip_list.txt or wide4 DO_NOT_TOUCH. Rare string = referenced printable string appearing in <= 3 open targets and <= 3 matched functions (queue/matched, state not middleware/protected/missing, size >= 16). Matched candidates exclude known modules. Rank: rare-string count descending, then open body size ascending.',
         'known_modules': ['protobuf', 'FMOD', 'Botan', 'ICU', 'libvpx', 'NGX/NVIDIA NGX', 'bgs-sdk', 'FreeType (0x1409 block)', 'UCRT/MSVC runtime', 'Granny'],
         'counts': {
             'open_functions_total': len(open_all),

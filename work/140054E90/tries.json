@@ -1,0 +1,14 @@
+[
+ {
+  "time": "2026-12-23 07:42:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "with the PGO layout (folded _tls_index to 0 at +0x19; gave the index register to the guard read at +0x28; padded the loop heads again for their new place): sub_0000000140054E90: ours is 985 bytes, the original is 1194"
+ },
+ {
+  "time": "2026-12-23 07:42:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "with the PGO layout (folded _tls_index to 0 at +0x19; gave the index register to the guard read at +0x28; padded the loop heads again for their new place): sub_0000000140054E90: ours is 985 bytes, the original is 1194"
+ }
+]

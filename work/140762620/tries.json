@@ -1,0 +1,14 @@
+[
+ {
+  "time": "2026-12-23 07:42:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (441 bytes)): sub_0000000140762620: ours is 548 bytes, the original is 1594"
+ },
+ {
+  "time": "2026-12-23 07:42:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (441 bytes)): sub_0000000140762620: ours is 548 bytes, the original is 1594"
+ }
+]
