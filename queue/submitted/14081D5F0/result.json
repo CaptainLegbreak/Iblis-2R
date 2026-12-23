@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014081D5F0",
+ "target": "sub_000000014081D5F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014081D5F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x51",
+   "callee": "0x000000014081D6F0",
+   "name": "",
+   "argument": 5,
+   "removed": "mov qword ptr [rsp + 0x20], 0",
+   "bytes": "48c744242000000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "094eb104bfa14f60523bf4b9d97943f3ec51a25e082571effbdcc2a684917ead",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:23:50",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l8q4",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:13:01",
+   "released": "2026-12-14 05:17:25",
+   "reason": "tail call: ours ends in jmp to ctor 0x14081D6F0 with a 0x20 frame, original calls it with a 0x30 frame (115 vs 116 B); likely a 5th stack arg dropped by LTCG, not in ltcg_dropped_args.json; tried 9 source forms, see NOTES",
+   "compiles": 14,
+   "distance": 1001,
+   "last_problem": "sub_000000014081D5F0: ours is 115 bytes, the original is 116",
+   "best": true
+  }
+ ]
+}

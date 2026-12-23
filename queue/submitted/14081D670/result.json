@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014081D670",
+ "target": "sub_000000014081D670",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator"
+ ],
+ "functions_verified": [
+  "0x000000014081D670"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x51",
+   "callee": "0x000000014081D6F0",
+   "name": "",
+   "argument": 5,
+   "removed": "mov qword ptr [rsp + 0x20], 0",
+   "bytes": "48c744242000000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "91ea0e4aa995ef02ecbe16c457ecd8226e743a7621556e6e19837f40aee191e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:23:52",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 01:31:17",
+   "released": "2026-12-14 01:38:03",
+   "reason": "original makes a real call from a 0x30 frame; ours tail-calls the ctor",
+   "compiles": 10,
+   "distance": 1001,
+   "last_problem": "sub_000000014081D670: ours is 118 bytes, the original is 119",
+   "best": true
+  }
+ ]
+}
