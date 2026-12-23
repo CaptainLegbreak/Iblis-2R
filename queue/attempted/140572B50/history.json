@@ -1,0 +1,33 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:05:16Z",
+  "released": "2026-12-22 10:07:37Z",
+  "reason": "1 byte; callee's dropped rcx is not in the reviewed table",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "Owner_140572B50::Add: ours is 227 bytes, the original is 228",
+  "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:26:15Z",
+  "released": "2026-12-23 10:42:54Z",
+  "reason": "as C++17 everything is equal but argument 0 (rcx) of 0x14054D280: the original never sets it (3 call sites: 0x14055BCF0 area, 0x140572BB4, 0x1405B4190 area; the argument is already in ltcg_proved_args.json), ours keeps this in r10 across the lock loop and moves it back. Needs the entry in ltcg_dropped_args.json, and the saved copy mov r10,rcx dropped with it. The last count test (lea eax,[rdi-1]; test eax,eax) comes from a helper that returns the new count: long n = _InterlockedExchangeAdd(&nWeaks, -1); return n - 1;",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "Owner_140572B50::Add: ours is 232 bytes, the original is 228"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 18:27:06",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the bytes match, but the unit carries unused helper templates with _ReadWriteBarrier() (SampleA_E, SampleB_E), like 0x140909900 did: it is equal without them (tried), so delete them, say in a comment that the loops that vanish (VanishingLoop, nOnce) are non-original, and resubmit",
+  "reason": "verifier (claude) sent it back: the bytes match, but the unit carries unused helper templates with _ReadWriteBarrier() (SampleA_E, SampleB_E), like 0x140909900 did: it is equal without them (tried), so delete them, say in a comment that the loops that vanish (VanishingLoop, nOnce) are non-original, and resubmit"
+ }
+]
