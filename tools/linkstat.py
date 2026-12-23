@@ -97,6 +97,24 @@ def main():
     have = {int(x, 16) for x in L}
     fn = {int(v, 16) if isinstance(v, str) else v: f['state'] for v, f in functions().items()}
     c, joined, bad = collections.Counter(), 0, collections.Counter()
+    # a variable: do all units give it one decorated name (one definition would serve them), and is its start value known
+    img = Image(settings()['image'])
+    names = collections.defaultdict(collections.Counter)
+    for r in R:
+        for t, s, call, inside, add in r['refs']:
+            if t not in fn and not inside:
+                names[t - add][s] += 1
+    raw = {n: (BASE + va, rs, vs) for n, va, vs, rp, rs in img.secs}
+
+    def storage(t):
+        for n, (at, rs, vs) in raw.items():
+            if at <= t < at + max(rs, vs):
+                return 'read-only' if n == '.rdata' else 'starts at zero' if n == '.data' and t >= at + rs else \
+                    'start value not in the image' if n == '.data' else n
+        return 'import or other'
+    data = collections.Counter()
+    for t, k in names.items():
+        data[storage(t), 'one name' if len(k) == 1 else 'several names'] += 1
     for r in R:
         ok = True
         for t, s, call, inside, add in r['refs']:
@@ -116,16 +134,19 @@ def main():
                 k = 'data the unit makes itself (strings, constants)' if inside else 'data declared, defined nowhere'
             c[k] += 1
             ok &= k in ('function: verified, same name', 'function: runtime or library',
-                        'data the unit makes itself (strings, constants)')
+                        'data the unit makes itself (strings, constants)', 'data, one name, starts at zero')
         joined += ok and r['state'] == 'placed'
     print('units', len(R), dict(st))
     print('bytes', dict(by))
     print('references', sum(c.values()))
     for k, n in c.most_common():
         print('  %8d  %s' % (n, k))
-    print('units whose every reference would link by name today:', joined)
+    print('variables')
+    for (st_, nm), n in data.most_common():
+        print('  %8d  %s, %s' % (n, st_, nm))
+    print('units whose every reference would link by name, with each zero-initialised variable of one name defined:', joined)
     if a.json:
-        json.dump(dict(state=st, bytes=by, refs=c, joined=joined, worst=[('%X' % t, n) for t, n in bad.most_common(200)]),
+        json.dump(dict(state=st, bytes=by, refs=c, joined=joined, variables={'%s, %s' % k: n for k, n in data.items()}, worst=[('%X' % t, n) for t, n in bad.most_common(200)]),
                   open(a.json, 'w'), indent=1)
 
 
