@@ -9,5 +9,16 @@
   "distance": 1023,
   "last_problem": "sub_000000014012B2C0: ours is 379 bytes, the original is 356",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:26:15Z",
+  "released": "2026-12-23 10:43:31Z",
+  "reason": "C++17 brings it from 42 to 21: left are the schedule of the second seed roll (classId+1 and the owner id are read in a different order, high word in r8 not rdx), the created unit staying in rax instead of rcx and al for the masked direction. Tried five forms of the missile id, four of the direction setter, three of the path order; walk 100 s.",
+  "compiles": 3,
+  "distance": 1021,
+  "last_problem": "sub_000000014012B2C0: ours is 377 bytes, the original is 356",
+  "best": true
  }
 ]

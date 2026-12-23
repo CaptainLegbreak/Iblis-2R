@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include "D2Assert.h"
 struct Data{char gap[0xC];short skill,level;};
 struct Path{char gap[0x48];unsigned flags;char gap4C[0x34];float direction,newDirection;};
