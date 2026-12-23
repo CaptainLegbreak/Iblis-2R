@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:31:22Z",
+  "reason": "0x488-byte frame with a large stack message and three open callees (0x14026D7E0, 0x1402DBD70, 0x1402DBE10)"
+ }
+]

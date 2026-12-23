@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:31:22Z",
+  "reason": "needs the type-erased callable with vtable 0x1417337E8 and two open callees (0x140296960, 0x1402DD4B0)"
+ }
+]

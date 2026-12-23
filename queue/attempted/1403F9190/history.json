@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:07:59Z",
+  "released": "2026-12-23 22:31:22Z",
+  "reason": "DIFF 783 vs 818: all but the no-target branch matches; the original keeps a second path copy for the X/Y getters and an assert ours folds away (NOTES.md)",
+  "compiles": 24,
+  "distance": 1003,
+  "last_problem": "sub_00000001403F9190: ours is 799 bytes, the original is 818",
+  "best": true
+ }
+]
