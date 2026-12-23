@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014038FAE0",
  "target": "ACT5Q6_UnitIterate_CreateLastPortal",
  "problems": [
@@ -52,5 +52,7 @@
    "last_problem": "ACT5Q6_UnitIterate_CreateLastPortal: ours is 458 bytes, the original is 448",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:10:29"
 }

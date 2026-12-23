@@ -6722,6 +6722,7 @@ struct Entry_1404CA6C0;
 struct Entry_1404CA8D0;
 struct Entry_1404D4D50;
 struct Entry_1404DBAA0;
+struct Entry_1404E91A0;
 struct Entry_1404EC460;
 struct Entry_1405194A0;
 struct Entry_14051D470;
@@ -19456,6 +19457,7 @@ struct ProfilePanel_140CC5D00;
 struct ProfilerThreadBlock_5C00;
 struct ProgressBar_1401F23D0;
 struct Progress_140927860;
+struct Prompt_1404E8A40;
 struct Property_1402CFA10;
 struct Property_1407F7F80;
 struct Property_1407F80C0;
@@ -21462,6 +21464,7 @@ struct SaveFile_1407CA0E0;
 struct SaveIndicator_14065D9F0;
 struct SaveMount_1407C9F30;
 struct SaveSystem_1407B7C10;
+struct SavedGame_1404E8A40;
 struct ScalarArray_141220720;
 struct Scalar_141033920;
 struct Scalar_141033940;
@@ -66320,7 +66323,8 @@ struct D2SkillHolderStrc
 struct D2SkillListStrc
 {
     D2SkillStrc* pFirstSkill;                        // +0x00  0x00000001402012A0
-    char _unk0x08[0x10];
+    char _unk0x08[0x8];
+    void* pRightSkill;                               // +0x10  0x000000014045ED80
     D2SkillStrc* pUsedSkill;                         // +0x18  0x00000001401BA680
 };
 
@@ -66667,7 +66671,7 @@ struct D2TreeNodeStrc
 struct D2TxtRecord_000000014029C050
 {
     char data[0x168];                                // +0x00  0x00000001404401F0
-    // overlapping member at 0x98: int dwFrameCnt[8]; (from 0x0000000140439E80)
+    // overlapping member at 0x98: int dwFrameCnt[8]; (from 0x000000014038FAE0)
     // overlapping member at 0x9C: unsigned int dwFrameCnt1; (from 0x00000001403E6EC0)
     // overlapping member at 0x100: unsigned char nMode1; (from 0x00000001403E6EC0)
     // overlapping member at 0x131: unsigned char nRestore; (from 0x000000014037BC90)
@@ -66753,8 +66757,12 @@ struct D2UnitStaticPathStrc
 {
     D2ActiveRoomStrc* pRoom;                         // +0x00  0x00000001404A6AD0
     char _unk0x08[0x8];
-    int nX;                                          // +0x10  0x00000001403CFB30
-    int nY;                                          // +0x14  0x00000001403CFB30
+    union
+    {
+        int nX;                                      // +0x10  0x00000001403CFB30
+        D2CoordStrc tCoord;                          // +0x10  0x000000014038FAE0
+    };
+    // overlapping member at 0x14: int nY; (from 0x00000001403CFB30)
 };
 
 struct InventoryPtr_14037AD50
@@ -66860,6 +66868,7 @@ struct D2UnitStrc
     {
         Skills* pHolder;                             // +0x100  0x00000001401BC4F0
         sub_00000001403B1650_Link* pLink;            // +0x100  0x00000001403B1650
+        D2SkillListStrc* pSkills;                    // +0x100  0x000000014045ED80
     };
     char _unk0x108[0x10];
     uint32_t dwDropItemCode;                         // +0x118  0x00000001404099D0
@@ -75411,6 +75420,12 @@ struct Entry_1404CA6C0
     char _unk0x30[0xF0];
     Block_1404CAB30 tBlock;                          // +0x120  0x00000001404CA6C0
     unsigned long long nValue;                       // +0x538  0x00000001404CA6C0
+};
+
+struct Entry_1404E91A0
+{
+    char _unk0x00[0x38];
+    int nState;                                      // +0x38  0x00000001404E8A40
 };
 
 struct Entry_1404EC460
@@ -163250,6 +163265,14 @@ struct Progress_140927860
     float fTotal;                                    // +0x3C  0x0000000140927860
 };
 
+struct Prompt_1404E8A40
+{
+    bool bAccepted;                                  // +0x00  0x00000001404E8A40
+    char _unk0x01[0x7];
+    Owner_1404E74A0* pOwner;                         // +0x08  0x00000001404E8A40
+    const char* szError;                             // +0x10  0x00000001404E8A40
+};
+
 struct Property_1402CFA10
 {
     char _unk0x00[0x8];
@@ -175325,6 +175348,13 @@ struct SaveSystem_1407B7C10
     long volatile nMode;                             // +0x380  0x00000001407B7C10
 };
 
+struct SavedGame_1404E8A40
+{
+    char _unk0x00[0x8];
+    unsigned long long nId;                          // +0x08  0x00000001404E8A40
+    char szName[0x10];                               // +0x10  0x00000001404E8A40
+};
+
 struct Scalar_141033920
 {
     float fValue;                                    // +0x00  0x0000000141033920
@@ -186884,10 +186914,10 @@ struct Stats_141320320
 
 struct Stats_1413205C0
 {
-    double dAverage;                                 // +0x00  0x00000001413205C0
-    double dMin;                                     // +0x08  0x00000001413205C0
-    double dMax;                                     // +0x10  0x00000001413205C0
-    double dTotal;                                   // +0x18  0x00000001413205C0
+    double dAverage;                                 // +0x00  0x000000014131F8B0
+    double dMin;                                     // +0x08  0x000000014131F8B0
+    double dMax;                                     // +0x10  0x000000014131F8B0
+    double dTotal;                                   // +0x18  0x000000014131F8B0
 };
 
 struct Stats_141320860

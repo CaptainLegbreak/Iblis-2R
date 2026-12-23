@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014045ED80",
  "target": "SKILLS_RelocateRevivedTarget",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "SKILLS_RelocateRevivedTarget: 11 byte(s) differ, first at +0x1c: ours e9 49 8b f8 49 8b c8 e8 / original f1 49 8b f8 49 8b c8 e8",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:10:29"
 }

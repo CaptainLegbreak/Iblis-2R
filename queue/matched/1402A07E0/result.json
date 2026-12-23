@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402A07E0",
  "target": "DATATBLS_LoadLevelTypesTxt",
  "problems": [
@@ -64,5 +64,7 @@
    "last_problem": "DATATBLS_LoadLevelTypesTxt: ours is 2124 bytes, the original is 2102",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:10:29"
 }

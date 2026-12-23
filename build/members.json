@@ -67802,6 +67802,12 @@
 "D2SkillStrc* pFirstSkill;",
 "0x00000001402012A0"
 ],
+"pRightSkill": [
+16,
+8,
+"void* pRightSkill;",
+"0x000000014045ED80"
+],
 "pUsedSkill": [
 24,
 8,
@@ -68814,7 +68820,7 @@
 152,
 32,
 "int dwFrameCnt[8];",
-"0x0000000140439E80"
+"0x000000014038FAE0"
 ],
 "dwFrameCnt1": [
 156,
@@ -69121,6 +69127,12 @@
 8,
 "D2ActiveRoomStrc* pRoom;",
 "0x00000001404A6AD0"
+],
+"tCoord": [
+16,
+8,
+"D2CoordStrc tCoord;",
+"0x000000014038FAE0"
 ]
 },
 "D2UnitStrc": {
@@ -69555,6 +69567,12 @@
 8,
 "void* pSequence;",
 "0x0000000140140EC0"
+],
+"pSkills": [
+256,
+8,
+"D2SkillListStrc* pSkills;",
+"0x000000014045ED80"
 ],
 "pSoundSync": [
 184,
@@ -86155,6 +86173,14 @@
 40,
 "String_140035890 tName;",
 "0x00000001404CA6C0"
+]
+},
+"Entry_1404E91A0": {
+"nState": [
+56,
+4,
+"int nState;",
+"0x00000001404E8A40"
 ]
 },
 "Entry_1404EC460": {
@@ -271077,6 +271103,26 @@
 "0x0000000140927860"
 ]
 },
+"Prompt_1404E8A40": {
+"bAccepted": [
+0,
+1,
+"bool bAccepted;",
+"0x00000001404E8A40"
+],
+"pOwner": [
+8,
+8,
+"Owner_1404E74A0* pOwner;",
+"0x00000001404E8A40"
+],
+"szError": [
+16,
+8,
+"const char* szError;",
+"0x00000001404E8A40"
+]
+},
 "Property_1402CFA10": {
 "nMax": [
 12,
@@ -299723,6 +299769,20 @@
 "0x00000001407B7C10"
 ]
 },
+"SavedGame_1404E8A40": {
+"nId": [
+8,
+8,
+"unsigned long long nId;",
+"0x00000001404E8A40"
+],
+"szName": [
+16,
+16,
+"char szName[0x10];",
+"0x00000001404E8A40"
+]
+},
 "Scalar_141033920": {
 "fValue": [
 0,
@@ -325540,25 +325600,25 @@
 0,
 8,
 "double dAverage;",
-"0x00000001413205C0"
+"0x000000014131F8B0"
 ],
 "dMax": [
 16,
 8,
 "double dMax;",
-"0x00000001413205C0"
+"0x000000014131F8B0"
 ],
 "dMin": [
 8,
 8,
 "double dMin;",
-"0x00000001413205C0"
+"0x000000014131F8B0"
 ],
 "dTotal": [
 24,
 8,
 "double dTotal;",
-"0x00000001413205C0"
+"0x000000014131F8B0"
 ]
 },
 "Stats_141320860": {

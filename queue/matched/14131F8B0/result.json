@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014131F8B0",
  "target": "Owner_14131F8B0::sub_000000014131F8B0",
  "problems": [
@@ -46,5 +46,7 @@
    "last_problem": "the bytes match and the barrier sits only in the copied-in 0x1413205C0, which is allowed, but only with a label. Please resubmit with one comment on AtomicLoad: non-original, stands for the atomic load of the byte at +0x179, evidence: 0x141329220 exchanges that same byte with a locked write (std::at",
    "reason": "verifier (claude) could not reproduce the submission"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:10:29"
 }
