@@ -3985,3 +3985,21 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
   and its body must be in the unit, or every temporary gets a stack slot of its own. A handler's copy constructor clears both fields before it sets them.
 - **An infinite start value** stored as four `mov dword` from eax is `_mm_cvtss_f32(_mm_castsi128_ps(_mm_cvtsi32_si128(0x7F800000)))` inlined, the twin of 0x140EDB560.
 - **`movdqu` where ours has `movdqa`** on the settings' cleared handlers: leave out `alignas(16)` on every settings struct. Some functions need it, some don't.
+
+## PopcornFX named tables, their registries and the reload functions (2r-n5kt, 2026-12-23)
+
+- **Counted objects** (0x140F3DD50): `__declspec(novtable)` structs, the table pointer stored by a small base struct in between. A count set with a
+  relaxed `std::atomic<int>` store, then a plain `n0C = 0`, keeps the two dword stores apart.
+- **A register that is saved and never used** comes from a local copy the compiler takes out late. In a destructor write
+  `if (pShared) pShared->Release();` without a local. In a lock guard it's the other way round: `EnterCriticalSection(pSection)` through the member,
+  not through the constructor's parameter, gives that spare register its place in front of the others (0x140F3D290).
+- **Bucket lookup** with `mov ecx,[n]; dec ecx; mov r10d,eax; mov rax,[buckets]; and rcx,r10`: the hash is kept as `const unsigned long long`, compared
+  as `(unsigned int)nHash`. With `unsigned int` ours loads the buckets first. A second test of the node after the loop: `while (p && !(…)) p = p->pPrevious; return p;`.
+- **Text checks of a node** go through a local (`const Text* p = tText.pShared; if (p) return p->Length(); return 0;`), and `HashOf(Data(), Length())`
+  as an inline helper asks for the length first.
+- **Registry constructors** (0x140F3C030, 0x140F826A0, 0x14108CE90): define every callee that gets the temporary's address in the unit, and define the two
+  memory hooks `static` together with their recorded setter 0x1407E6270, so that the hook's load moves above the stores.
+- **Name lookups** 0x1407F0C90, 0EA0, 0FB0, 10A0, 14D0: 0x1407F0DA0's unit is the template.
+- **An out-pointer declaration** (`T* f(T* pOut, …)` with a named local) in place of a return by value frees or keeps home slots (0x140904DC0).
+- **A virtual call's load form** can depend on the language version: try `// iblis: std:c++17`. `push_back` instantiated by itself:
+  `template void std::vector<T>::push_back(T&&);` (0x1408C64F0).
