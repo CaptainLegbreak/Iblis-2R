@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-23 22:18:47Z",
+  "reason": "not started: 9.6 KB, 26 settings and then the telemetry header's protobuf messages; the settings part follows 0x1413433A0"
+ }
+]
