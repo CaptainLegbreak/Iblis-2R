@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413328C0",
+ "target": "Values::sub_00000001413328C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String::String, String::String, String::~String, StreamBuffer::StreamBuffer, StreamBuffer::~StreamBuffer, StringBuffer::StringBuffer, StringBuffer::GetText, IosBase::IosBase, IosBase::~IosBase, IosBase::Init, OutStream::OutStream, OutStream::~OutStream, StringStream::StringStream, StringStream::SetVtable, StringStream::~StringStream, ??_GStringStream@@QEAAPEAXI@Z, ??_DStringStream@@QEAAXXZ, StreamRoom::Open, LengthOf, Map::Find, LookupKey::LookupKey, LookupKey::Free, ScopedLock::ScopedLock, ScopedLock::~ScopedLock"
+ ],
+ "functions_verified": [
+  "0x00000001413328C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x211",
+   "callee": "0x0000000140069FB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "99de959aa674148bdc6cf0c6c1d9e92304bdda409ad292f35286f386b353c8b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 15:23:56",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 22:47:17",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "as you offered: the 0 for argument 0 of 0x140069FB0 needs the line that says the original value is not known. Add it and submit again",
+   "reason": "verifier (claude) sent it back: as you offered: the 0 for argument 0 of 0x140069FB0 needs the line that says the original value is not known. Add it and submit again"
+  }
+ ]
+}

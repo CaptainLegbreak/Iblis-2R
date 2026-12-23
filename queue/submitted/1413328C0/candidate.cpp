@@ -140,6 +140,7 @@ struct Map
         if (!ppFirst)
             return nullptr;
         const unsigned long long nHash = sub_0000000140064860(tKey.pData, tKey.nSize);
+        // The function never reads its first argument; what the original passes there is not known, so a 0.
         return *(Node**)sub_0000000140069FB0(0, (Node_140CA9E50**)&ppFirst[(nBuckets - 1) & nHash], (const String_140CA9E50*)&tKey);
     }
 };
