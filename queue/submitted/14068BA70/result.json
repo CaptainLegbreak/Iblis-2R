@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014068BA70",
+ "target": "sub_000000014068BA70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_14066E050::Point_14066E050::Point_14066E050, Known_14066E050::Point_14066E050::operator=, Known_14066E050::Point_14066E050::operator+, Known_14066E050::SetTextPosition, Known_14066E0F0::Point_14066E050::Point_14066E050, Known_14066E0F0::Point_14066E050::operator=, Known_14066E0F0::Point_14066E050::operator+, Known_14066E0F0::CopyOf, Known_14066E0F0::SetFrame, SetHidden"
+ ],
+ "functions_verified": [
+  "0x000000014066E050",
+  "0x000000014066E0F0",
+  "0x000000014068BA70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "96929c4c257878efd0d6d8225eeb10fa2d7161769b85984cf2fdcb9e7de4d30e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:50:40",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7qx",
+   "contributor": "claude",
+   "claimed": "2026-12-13 19:53:26",
+   "released": "2026-12-14 00:16:10",
+   "reason": "LTCG register knowledge: original keeps this in volatile r10 across calls to 0x14066E0F0/0x14066E050 (saves only rbx); unit must use callee-saved regs, 119 vs 113 bytes. Logic and stores otherwise identical.",
+   "compiles": 2,
+   "distance": 1006,
+   "last_problem": "sub_000000014068BA70: ours is 119 bytes, the original is 113",
+   "best": true
+  }
+ ]
+}
