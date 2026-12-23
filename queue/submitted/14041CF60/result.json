@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014041CF60",
+ "target": "sub_000000014041CF60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UAgreedItem_14041CF60::?$Array_14041CF60::?$Array_14041CF60, UAgreedItem_14041CF60::?$Array_14041CF60::~?$Array_14041CF60, UAgreedItem_14041CF60::?$Array_14041CF60::begin, UAgreedItem_14041CF60::?$Array_14041CF60::end, IsFree_14041CF60::IsFree_14041CF60, SortRange, SortRange, IsSameItem, AreSameItems, UTradeItem_14041CF60::?$Array_14041CF60::?$Array_14041CF60, UTradeItem_14041CF60::?$Array_14041CF60::~?$Array_14041CF60, UTradeItem_14041CF60::?$Array_14041CF60::begin, UTradeItem_14041CF60::?$Array_14041CF60::end, mismatch, make_pair, ?8PEAUTradeItem_14041CF60, back_inserter, UTradeItem_14041CF60::U?$Array_14041CF60::?$back_insert_iterator::?$back_insert_iterator, Sort, Sort, _Adl_verify_range, _Get_unwrapped, _Get_unwrapped, _Idl_distance, _Get_unwrapped_n, _Seek_wrapped, _Seek_wrapped, ?0AEAPEAUTradeItem_14041CF60, forward, forward, ?0PEAUTradeItem_14041CF60, addressof, forward, forward"
+ ],
+ "functions_verified": [
+  "0x000000014041CF60",
+  "0x000000014041ECA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4a, +0x73",
+   "callee": "0x000000014041EFA0",
+   "name": "sub_000000014041EFA0",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bbd125dde23d790141ca43c529caa90d3b3676f5dd5602433d784db9699d4d78",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:01:38",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 00:14:10Z",
+   "released": "2026-12-23 00:18:35Z",
+   "reason": "EQUAL (715 bytes) once the fifth argument of 0x14041EFA0 (stack slot rsp+20h, std::copy_if's empty predicate) is in build/ltcg_dropped_args.json: checked with a local entry; nothing else differs",
+   "compiles": 10,
+   "distance": 0,
+   "last_problem": "sub_000000014041CF60: ours is 731 bytes, the original is 715",
+   "best": true
+  }
+ ]
+}

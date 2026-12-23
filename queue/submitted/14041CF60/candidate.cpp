@@ -96,6 +96,7 @@ struct Less_14041CF60
 };
 typedef std::back_insert_iterator<TradeItems_14041CF60> TradeItemInserter;
 TradeItemInserter* sub_000000014041EFA0(TradeItemInserter* pResult, const TradeItem_14041CF60* pFirst, const TradeItem_14041CF60* pLast, TradeItemInserter tOut, IsFree_14041CF60 tIsFree);   // 0x000000014041EFA0
+// iblis: differs the same object under the type this unit uses
 void sub_000000014041F6B0(TradeItem_14041CF60* pFirst, TradeItem_14041CF60* pLast, long long nIdeal, Less_14041CF60 tLess);   // 0x000000014041F6B0
 void sub_000000014041F480(AgreedItem_14041CF60* pFirst, AgreedItem_14041CF60* pLast, long long nIdeal, Less_14041CF60 tLess);   // 0x000000014041F480
 
