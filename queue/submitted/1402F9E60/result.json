@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402F9E60",
+ "target": "DRLGROOMTILE_AddTilePresetUnits",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, SKILLDESC_ValidateMonsterId, DRLGROOMTILE_FindTilePresetUnitIndex"
+ ],
+ "functions_verified": [
+  "0x00000001402F9E60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x209",
+   "callee": "0x00000001402CA5D0",
+   "name": "sub_00000001402CA5D0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x245",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (r15 home +0x18 -> +0x20; 2 instruction(s), 2 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a1326ed40745cb0cd7b5f2ad20945d2abe105afbe163bd46ee9ef4cd5688220f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 23:42:38",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:32:27Z",
+   "released": "2026-12-23 21:50:48Z",
+   "reason": "bytes EQUAL (602): DRLGROOMTILE_AddTilePresetUnits; candidate matches as it stands once argument 0 of 0x1402CA5D0 is in build/ltcg_dropped_args.json (none of its 3 call sites sets rcx; requested in docs/MATCHING_LESSONS.md); see NOTES",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, SKILLDESC_ValidateMonsterId, DRLGROOMTILE_FindTilePresetUnitIndex",
+   "best": true
+  }
+ ]
+}
