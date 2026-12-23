@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "claimed": "2026-12-23 04:57:44Z",
+  "released": "2026-12-23 05:32:15Z",
+  "reason": "one reload apart (472 for 462 bytes): the second text's release reads it again and the first text is loaded before it, ours; lane 16 comes back to it. Source /mnt/project-files/d2r/lane16/near/140F3B860.cpp",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "sub_0000000140F3B860: ours is 472 bytes, the original is 462",
+  "best": true
+ }
+]

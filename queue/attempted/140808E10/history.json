@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_0000000140808E10: ours is 278 bytes, the original is 271",
   "best": true
+ },
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "claimed": "2026-12-23 04:57:44Z",
+  "released": "2026-12-23 05:32:15Z",
+  "reason": "right but for rsi/rdi and the message pointer in rcx for rdx (272 for 271 bytes); lane 16 comes back to it. Source /mnt/project-files/d2r/lane16/near/140808E10.cpp",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_0000000140808E10: ours is 272 bytes, the original is 271",
+  "best": true
  }
 ]
