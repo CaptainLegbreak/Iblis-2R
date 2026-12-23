@@ -29,5 +29,15 @@
   "distance": 1006,
   "last_problem": "sub_0000000140FE6460: ours is 1005 bytes, the original is 999",
   "best": true
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:20:10Z",
+  "released": "2026-12-23 05:59:55Z",
+  "reason": "logic complete, register choice and spills differ (id pointer and count spilled in the original); 36 more forms tried, see NOTES.md",
+  "compiles": 38,
+  "distance": 1006,
+  "last_problem": "sub_0000000140FE6460: ours is 1005 bytes, the original is 999"
  }
 ]
