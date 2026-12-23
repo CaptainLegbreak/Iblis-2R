@@ -16,6 +16,7 @@ How it works:
   paired register elsewhere"), also when that place is an ordinary local: 0x141341930 saves rbx in another home slot and later does `mov rbx, [rsp+40h]` with a string's pointer. Now such an access counts like
   any other instruction: it is refused if it touches a slot of the pairing, on either side, and is otherwise the same on both sides anyway. homeslot_slottest passes (it runs what is accepted: 5,042 of 20,000
   pairs, 4,905 before, none wrong), homeslot_pushedtest and homeslot_framelesstest pass. Frees 0x141341930, 2,148 bytes (queue/attempted/141341930/best.cpp).
+- 21:09, 2r-cx7a, note on 0x1413328C0 (submitted): the 0 it passes as argument 0 of 0x140069FB0 stands for a value that isn't known (the callee never reads it); its source lacks the line that says so. Send it back if you want that line in the file.
 
 ## Answered
 - 20:31, 2r-cx7a, `argument`: 0x141101950 argument 0 and 0x141101A60 argument 0. **Pass (2r-c104, 20:40), in the table.**
