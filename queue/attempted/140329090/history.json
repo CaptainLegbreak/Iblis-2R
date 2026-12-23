@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:50:24Z",
+  "released": "2026-12-23 22:05:26Z",
+  "reason": "EQUAL once 0x140328820 argument 0 is in build/ltcg_dropped_args.json (tail call, so only the reviewed table strips it); requested in verifier-requests.md 22:10. Submit best.cpp as is after review. See NOTES.md",
+  "compiles": 9,
+  "distance": 0,
+  "last_problem": "ITEMS_AssignLegacySpecialProperties: ours is 702 bytes, the original is 674",
+  "best": true
+ }
+]
