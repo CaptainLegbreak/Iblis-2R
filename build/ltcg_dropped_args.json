@@ -4316,6 +4316,15 @@
    "sites": 3,
    "manual": true,
    "evidence": "The body never reads the incoming rcx: the first touch, at +0x20, writes it, and the only branch before that goes straight to the ret. Of the three calls, 0x14014D050 and 0x14014D071 hold a leftover value that the code before them compared, and 0x14014D1DE a leftover pointer whose field was just tested; no jumps, address uses or pointers to it. Checked by the verifier."
+  },
+  "0x000000014044E510": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads the incoming r9: the first call, at +0x40, comes before any use, and nothing touches r9 before it. None of the three calls, 0x1403A9D87, 0x14044ED40 in 0x14044EB20 and 0x14045CFA8 in 0x14045C8F0, sets r9 after the call before it (12, 31 and 12 instructions); no jumps, address uses or pointers to it. The recorded definition declares it (the skill id). Checked by the verifier."
   }
  }
 }
