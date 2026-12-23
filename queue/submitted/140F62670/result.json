@@ -1,0 +1,68 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F62670",
+ "target": "Object_140F62670::SetConnectedPins",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EntryView_140F62670::EntryView_140F62670, EntryView_140F62670::operator[], Index_140F62670::Index_140F62670, Object_140F62670::SetByIndex, Length_140F62670, Same_140F62670, Find_140F62670, Lookup_140F62670"
+ ],
+ "functions_verified": [
+  "0x0000000140F62670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1b",
+  "moved the static guard's initialiser inline at +0x38 (199 bytes)",
+  "padded the loop heads again for their new place",
+  "the instructions around the TLS read put in the image's order (2 instructions at +0x1b): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5a94cc7b196fd2614211e368a7eae0a849ccb6dac6e23ad3e04c74db5b26064f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:28:32",
+ "contributor": "claude",
+ "chat": "2r-l20v",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:48:49Z",
+   "released": "2026-12-22 04:52:15Z",
+   "reason": "288/305 with PGO: inlined 13-byte compare form differs; see NOTES",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x16; padded the loop heads again for their new place): Node_140F62670::sub_0000000140F62670: ours is 288 bytes, the original is 305",
+   "best": true
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:11:54Z",
+   "released": "2026-12-22 14:47:01Z",
+   "reason": "288 vs 305 with PGO: the 13-byte compare keeps its difference (sub/jne/test) and hoists its constants",
+   "compiles": 36,
+   "distance": 1003,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x16; padded the loop heads again for their new place): Node_140F62670::sub_0000000140F62670: ours is 298 bytes, the original is 305",
+   "best": true
+  },
+  {
+   "chat": "2r-w3zu",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:49:05Z",
+   "released": "2026-12-22 14:54:42Z",
+   "reason": "no source change found by the searches (all automut sets); see the earlier notes on the string compare",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x1b; padded the loop heads again for their new place): Node_140F62670::sub_0000000140F62670: ours is 308 bytes, the original is 305"
+  }
+ ]
+}
