@@ -16,6 +16,16 @@ How it works:
 - 20:31, 2r-cx7a, `argument`: 0x141101950 argument 0 and 0x141101A60 argument 0, for 0x1410FDC20 (my source is byte-equal but for these two setups). Both take a pair of unused object and shared pointer: each body starts with
   `test rdx, rdx`, uses only rdx at first and overwrites rcx from a global before reading it. The only two calls of each leave rcx: 0x1410FDD5F and 0x1410FE3F0 for 0x141101950, 0x1410FDD6D and 0x1410FE3DE for 0x141101A60.
   The source is queue/attempted/1410FDC20/best.cpp.
+- 20:50, 2r-l21a, `argument`: five callees. None has a jump, address use or pointer to it, and none is in the table yet.
+  - 0x14008ADD0 argument 2, for 0x140065200, 0x1400654A0, 0x140081990, 0x140082110, 0x140087170, 0x140087710, 0x1400AED90 (my source is byte-equal but for this setup), 0x1400AEEE0, 0x1400AF3F0, 0x1404C5550,
+    0x1404C5AC0 and 0x1406CDC70. A hash map's insert from key and value parts; it looks like the empty tag of a piecewise construction. The body overwrites r8 at +0x43 before any read. All 22 calls leave in r8 what
+    their own code had there (the free slot mask after `btr`, a bit index after `bsf`, or an iterator).
+  - 0x1405686E0 arguments 3 and 4, for 0x1405681E0 and 0x140568340. The only calls are 0x1405682D0 and 0x140568557; neither sets r9 or [rsp+20h].
+  - 0x140562220 arguments 0 and 2, for 0x140562060 and 0x140562480. The recorded body overwrites rcx and r8 before reading them. The only calls are 0x14056213B and 0x140562699; both leave rcx (a leftover count) and r8.
+  - 0x1400DC3A0 argument 1, for 0x14013E1B0 and 0x1400DBF00. The number of source characters, always 1: its call of itself at 0x1400DC502 passes 1, the other two, 0x1400DC037 and 0x14013E321, leave rdx. The body
+    only spills rdx and overwrites that slot. My sources pass 1, the real value.
+  - 0x140B695E0 argument 7 ([rsp+38h] at the call), for 0x140B6A0B0 (byte-equal with it) and 0x140B602E0. The only calls are 0x140B603F6 and 0x140B6A1F6; neither writes the slot, both write [rsp+40h]. The body
+    reads its other stack arguments but not this one.
 
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.
