@@ -760,6 +760,51 @@ def unit_opt_label(src):
         return None
 
 
+TLS_LINE = re.compile(r'^\s*//\s*iblis:\s*tls:(\S+)\s*$', re.M)
+
+
+def unit_tls(src):
+    """'exe' when the unit declares a line  // iblis: tls:exe  (compiled with /GA, "optimize for a Windows application"), or
+    None: the project flags alone. /GA tells the compiler that the code goes into the .exe, whose own thread-local block is
+    number 0, so a thread-local read, and with it the guard of every function-local static, comes out as
+        mov rax, gs:[58h] ; mov rcx, [rax]
+    as the image has it, and not through _tls_index. tools/pgo.py makes that form out of the longer one and can't where the guard
+    stands in a loop or the instructions around it moved. It isn't a project flag: 12 of 1,315 recorded functions with a guard
+    are equal only without it (docs/handoff/lane14/application-switch/README.md). Only models in toolchain.tls_models are
+    accepted; match.py refuses the line in a unit that reads nothing thread-local (tls_refusal)."""
+    m = TLS_LINE.findall(open(src, encoding='utf-8', errors='replace').read())
+    if not m:
+        return None
+    allowed = CFG['toolchain'].get('tls_models', [])
+    if len(set(m)) > 1 or m[0] not in allowed:
+        raise DirectiveRefused('%s: "// iblis: tls:%s" is not one of the accepted models (%s)' % (src, '/'.join(sorted(set(m))), ', '.join(allowed) or 'none'))
+    return m[0]
+
+
+def unit_tls_label(src):
+    """unit_tls for reporting: None too when the directive is refused (the compile has already failed for it then)."""
+    try:
+        return unit_tls(src)
+    except DirectiveRefused:
+        return None
+
+
+def tls_refusal(src, obj):
+    """Why the line  // iblis: tls:exe  makes no sense in the unit `src` compiled to `obj` (an Obj), or None."""
+    if not unit_tls_label(src):
+        return None
+    kinds, names = set(), set()
+    for sec in obj.sections:
+        if sec['name'].startswith('.text'):
+            kinds |= {k for _, _, k in sec['relocs']}
+            names |= {obj.symbols[i]['name'] for _, i, _ in sec['relocs'] if i in obj.symbols}
+    if '_tls_index' in names:
+        return '"// iblis: tls:exe" had no effect: the object still reads _tls_index'
+    if 'SECREL' not in kinds:
+        return '"// iblis: tls:exe" does nothing here: no function of the unit reads a thread-local variable or the guard of a static. Remove the line'
+    return None
+
+
 def system_includes():
     """The toolset's own header folders, pinned in build/config.json toolchain.system_headers: MSVC's include folder
     beside cl.exe (<MSVC>/bin/HostX64/x64/cl.exe) and the Windows SDK's ucrt, shared and um, beside the toolset (the
@@ -806,6 +851,8 @@ def unit_flags(src):
     opt = unit_opt(src)
     if opt:
         extra += ['/O' + opt]
+    if unit_tls(src):
+        extra += ['/GA']
     return extra
 
 

@@ -270,6 +270,10 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   only under C++17 in Iblis-Resurrected; try the other standard when the order of a virtual call's loads differs).
   Code from a C library (sljit/PCRE and the like) declares `// iblis: lang:c` instead and is compiled as C: write it
   as the library publishes it (C's `!` is an int, so no `(int)!` workarounds).
+- `// iblis: tls:exe` on a line of its own compiles the unit with /GA, the compiler's switch for code that goes into an .exe: a static's
+  guard, or any other thread-local variable, is then read as `mov rcx, [rax]` and not through `_tls_index`. Use it only where the
+  source isn't equal without it (`match.py` says so, `submit.py` checks it): `tools/pgo.py` folds most guards by itself, but not one in a
+  loop or one whose instructions moved (0x140132DA0). It is refused in a unit that reads nothing thread-local.
 - `// iblis: opt:s` is closed to new use (owner, 2026-12-22): it was only ever needed by Microsoft library code built
   for size, so it stays only for the four library functions already verified with it (build/config.json
   toolchain.opt_levels_units), and match.py refuses it in any other unit. `#pragma optimize` stays forbidden.
