@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001415321B0",
+ "target": "StyledStreamWriter_1415321B0::writeArrayValue",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, _Convert_size, std::_Container_base0::_Orphan_all, std::_Fake_proxy_ptr_impl::_Fake_proxy_ptr_impl, std::_Fake_proxy_ptr_impl::_Release, std::DH::?$_Narrow_char_traits::length, std::DH::?$_Narrow_char_traits::assign, std::D::?$allocator::?$allocator, std::D::?$allocator::deallocate, std::D::U?$_Simple_types::?$_String_val::?$_String_val, std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Myptr, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Bxty::_Bxty, std::D::U?$_Simple_types::?$_String_val::_Bxty::~_Bxty, std::D::U?$_Simple_types::?$_String_val::~?$_String_val, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::operator+=, std::D::DU?$char_traits::?$basic_string::append, std::D::DU?$char_traits::?$basic_string::append, std::D::DU?$char_traits::?$basic_string::assign, std::D::DU?$char_traits::?$basic_string::data, std::D::DU?$char_traits::?$basic_string::length, std::D::DU?$char_traits::?$basic_string::size, std::D::DU?$char_traits::?$basic_string::resize, std::D::DU?$char_traits::?$basic_string::_Eos, std::D::DU?$char_traits::?$basic_string::_Tidy_init, std::D::DU?$char_traits::?$basic_string::_Tidy_deallocate, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::~?$_Compressed_pair, std::D::DU?$char_traits::V?$basic_string::V?$allocator::?$_Default_allocator_traits::max_size, std::D::DU?$char_traits::V?$basic_string::?$vector::reserve, std::D::DU?$char_traits::V?$basic_string::?$vector::clear, std::D::DU?$char_traits::V?$basic_string::?$vector::empty, std::D::DU?$char_traits::V?$basic_string::?$vector::max_size, std::D::DU?$char_traits::V?$basic_string::?$vector::capacity, std::D::DU?$char_traits::V?$basic_string::?$vector::operator[], std::D::DU?$char_traits::V?$basic_string::?$vector::_Destroy, std::D::DU?$char_traits::V?$basic_string::?$vector::_Getal, std::D::DU?$char_traits::V?$basic_string::?$vector::_Getal, std::D::DU?$char_traits::V?$basic_string::V?$allocator::?$_Compressed_pair::_Get_first, std::D::DU?$char_traits::V?$basic_string::V?$allocator::?$_Compressed_pair::_Get_first, _Destroy_range, ?6DU?$char_traits, JsonValue_14136C180::isArray, JsonValue_14136C180::isObject, StyledStreamWriter_1415321B0::isMultineArray, StyledStreamWriter_1415321B0::pushValue, StyledStreamWriter_1415321B0::writeIndent, StyledStreamWriter_1415321B0::writeWithIndent, StyledStreamWriter_1415321B0::indent, StyledStreamWriter_1415321B0::unindent, ?0$$V, _Unfancy, min, _Destroy_in_place, StyledStreamWriter_1415321B0::?0??writeArrayValue::dtor$0, StyledStreamWriter_1415321B0::?0??writeArrayValue::dtor$1, StyledStreamWriter_1415321B0::?0??writeArrayValue::dtor$2"
+ ],
+ "functions_verified": [
+  "0x00000001407C3540",
+  "0x00000001415321B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "537b6b37d37af7c8d114e54c7e1ec893c756dee55b05bb19cc02759aa1e3720b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:32:22",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
