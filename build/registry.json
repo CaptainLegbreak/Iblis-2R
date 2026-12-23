@@ -45387,13 +45387,13 @@
 "0x0000000141E15610": {
 "name": "g_0000000141E15610",
 "proto": "sub_0000000140BC7BB0_Object",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "extern sub_0000000140BC7BB0_Object g_0000000141E15610;"
 },
 "0x0000000141E156A8": {
 "name": "g_0000000141E156A8",
 "proto": "_RTL_SRWLOCK",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern _RTL_SRWLOCK g_0000000141E156A8;"
 },
 "0x0000000141E156B0": {
@@ -116563,6 +116563,12 @@
 "proto": "void(unsigned char,Room*)",
 "source": "definition in 0x00000001402CA3E0",
 "text": "void sub_00000001402CA3E0(unsigned char version,Room* room);"
+},
+"0x00000001402CA5D0": {
+"name": "sub_00000001402CA5D0",
+"proto": "Node*(void*,Owner*,int,int,int,int,int)",
+"source": "definition in 0x00000001402CA5D0",
+"text": "Node* sub_00000001402CA5D0(void*, Owner* owner, int d, int b, int a, int c, int e);"
 },
 "0x00000001402CA680": {
 "name": "sub_00000001402CA680",
@@ -206687,7 +206693,7 @@
 "0x0000000140BC8000": {
 "name": "sub_0000000140BC8000",
 "proto": "void*(sub_0000000140BC7BB0_Object*)",
-"source": "declarations in 18 unit(s)",
+"source": "declarations in 19 unit(s)",
 "text": "void* sub_0000000140BC8000(sub_0000000140BC7BB0_Object*);"
 },
 "0x0000000140BC8180": {
