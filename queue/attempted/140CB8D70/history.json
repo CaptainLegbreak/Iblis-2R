@@ -19,5 +19,16 @@
   "distance": null,
   "last_problem": "the bytes match, so keep this source. It goes back only because of the `_ReadWriteBarrier()` in its own String_140035890 constructor, which is a helper of this source and has no address: it only steers the compiler, and a barrier is allowed only in a copied-in callee, labelled, where the original re",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:56:29Z",
+  "released": "2026-12-23 06:03:46Z",
+  "reason": "9 bytes: mov rax,rbx comes one store too early without the refused barrier; forms tried in NOTES",
+  "compiles": 18,
+  "distance": 0,
+  "last_problem": "Object_140CB8D70::Object_140CB8D70: 9 byte(s) differ, first at +0x11f: ours 48 8b c3 89 bb d0 02 00 / original 89 bb d0 02 00 00 48 8b",
+  "best": true
  }
 ]
