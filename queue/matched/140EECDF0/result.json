@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140EECDF0",
  "target": "View_140EECDF0::sub_0000000140EECDF0",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "Record_140EECDF0::GetField+0xd: g_0000000141D38140 is marked 0x141d38140 but the original uses 0x18dc8594d",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:39:08"
 }

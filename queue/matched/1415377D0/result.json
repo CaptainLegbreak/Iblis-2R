@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001415377D0",
  "target": "JsonValue_14136C180::setComment",
  "problems": [
@@ -36,5 +36,7 @@
    "last_problem": "sub_00000001415377D0: ours is 3 bytes, the original is 200",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:39:08"
 }

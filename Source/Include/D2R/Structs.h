@@ -7970,6 +7970,7 @@ struct Field_140C5C0F0;
 struct Field_140C5C3C0;
 struct Field_140C81110;
 struct Field_140EDEE40;
+struct Field_140EECDF0;
 struct Field_14113AE30;
 struct Field_1412CB280;
 struct Field_141372840;
@@ -10761,6 +10762,7 @@ struct Key_00000001410F32E0;
 struct Key_100AE0;
 struct Key_1400B4B80;
 struct Key_1400FDF80;
+struct Key_140111130;
 struct Key_14018A2F0;
 struct Key_1401ED200;
 struct Key_140386300;
@@ -11017,6 +11019,7 @@ struct Layout_140E1C340;
 struct Layout_140E1CF20;
 struct Layout_140E1DA10;
 struct Layout_140EDEE40;
+struct Layout_140EECDF0;
 struct Layout_140FCFE50;
 struct Layout_140FE1FF0;
 struct Layout_14100B700;
@@ -18122,6 +18125,7 @@ struct Pair_00000001410EA340;
 struct Pair_0000000141119990;
 struct Pair_00000001415DAF50;
 struct Pair_1400F9010;
+struct Pair_140111130;
 struct Pair_1401B01C0;
 struct Pair_1401B03A0;
 struct Pair_1402F4F10;
@@ -21387,6 +21391,7 @@ struct Row_140D2FC40;
 struct Row_140E1A870;
 struct Row_140EDB480;
 struct Row_140EDEE40;
+struct Row_140EECDF0;
 struct Row_140F087D0;
 struct Row_140F08820;
 struct Row_140F86130;
@@ -24058,6 +24063,7 @@ struct Storage_140B6B3D0;
 struct Storage_140B6B480;
 struct Storage_140B6F3D0;
 struct Storage_140EDEE40;
+struct Storage_140EECDF0;
 struct Storage_1410C0A40;
 struct Storage_1410C1790;
 struct Storage_1410C17E0;
@@ -26311,6 +26317,7 @@ struct Value_0000000141339E30;
 struct Value_1400647C0;
 struct Value_14008D2C0;
 struct Value_140095950;
+struct Value_140111130;
 struct Value_140166900;
 struct Value_14016E920;
 struct Value_1401EDBE0;
@@ -26459,6 +26466,7 @@ struct Value_140CF2D80;
 struct Value_140D33230;
 struct Value_140D57B70;
 struct Value_140EDEE40;
+struct Value_140EECDF0;
 struct Value_140F47F40;
 struct Value_140F48300;
 struct Value_140F6BF30;
@@ -27212,6 +27220,7 @@ struct View_140D3D990;
 struct View_140D49D70;
 struct View_140D54BD0;
 struct View_140EDEE40;
+struct View_140EECDF0;
 struct View_140EFAA70;
 struct View_140FBC500;
 struct View_140FCBAA0;
@@ -83538,6 +83547,12 @@ struct Field_140EDEE40
     unsigned int type;                               // +0x04  0x0000000140EDEE40
 };
 
+struct Field_140EECDF0
+{
+    unsigned int kind;                               // +0x00  0x0000000140EECDF0
+    unsigned int type;                               // +0x04  0x0000000140EECDF0
+};
+
 struct Field_14113AE30
 {
     const char* szName;                              // +0x00  0x000000014113AE30
@@ -98025,8 +98040,8 @@ struct Result_14090D890
 
 struct View_140111C30
 {
-    const char* pText;                               // +0x00  0x0000000140111C30
-    unsigned long long nLength;                      // +0x08  0x0000000140111C30
+    const char* pText;                               // +0x00  0x0000000140111130
+    unsigned long long nLength;                      // +0x08  0x0000000140111130
 };
 
 struct Job_14090D890
@@ -99041,6 +99056,11 @@ struct Key_1400B4B80
 struct Key_1400FDF80
 {
     char aName[0x20];                                // +0x00  0x00000001400AB3B0
+};
+
+struct Key_140111130
+{
+    char _unk0x00[0xB8];                           // size only, from 0x0000000140111130
 };
 
 struct Key_14018A2F0
@@ -100731,6 +100751,18 @@ struct Layout_140EDEE40
     Row_140EDEE40* rows;                             // +0x40  0x0000000140EDEE40
     char _unk0x48[0x8];
     char* dense;                                     // +0x50  0x0000000140EDEE40
+};
+
+struct Layout_140EECDF0
+{
+    char _unk0x00[0x28];
+    Field_140EECDF0* fields;                         // +0x28  0x0000000140EECDF0
+    char _unk0x30[0x8];
+    unsigned int rowCount;                           // +0x38  0x0000000140EECDF0
+    char _unk0x3C[0x4];
+    Row_140EECDF0* rows;                             // +0x40  0x0000000140EECDF0
+    char _unk0x48[0x8];
+    char* dense;                                     // +0x50  0x0000000140EECDF0
 };
 
 struct Layout_140FCFE50
@@ -156198,6 +156230,17 @@ struct Pair_1400F9010
     Owned_1400F9010 tValue;                          // +0x08  0x00000001400F9010
 };
 
+struct Value_140111130
+{
+    char _unk0x00[0x40];                           // size only, from 0x0000000140111130
+};
+
+struct Pair_140111130
+{
+    Key_140111130 tKey;                              // +0x00  0x0000000140111130
+    Value_140111130 tValue;                          // +0xB8  0x0000000140111130
+};
+
 struct Pair_1402F4F10
 {
     void* pFirst;                                    // +0x00  0x00000001402F4F10
@@ -175132,6 +175175,13 @@ struct Row_140EDEE40
     unsigned int id;                                 // +0x10  0x0000000140EDEE40
 };
 
+struct Row_140EECDF0
+{
+    long long* offsets;                              // +0x00  0x0000000140EECDF0
+    char _unk0x08[0x8];
+    unsigned int id;                                 // +0x10  0x0000000140EECDF0
+};
+
 struct Row_140F087D0
 {
     float x;                                         // +0x00  0x0000000140F087D0
@@ -191569,6 +191619,12 @@ struct Storage_140EDEE40
     char* bytes;                                     // +0x10  0x0000000140EDEE40
 };
 
+struct Storage_140EECDF0
+{
+    char _unk0x00[0x10];
+    char* bytes;                                     // +0x10  0x0000000140EECDF0
+};
+
 struct Storage_1410C0A40
 {
     char _unk0x00[0x10];
@@ -204328,6 +204384,12 @@ struct Value_140EDEE40
     unsigned int kind;                               // +0x0C  0x0000000140EDEE40
 };
 
+struct Value_140EECDF0
+{
+    char _unk0x00[0xC];
+    unsigned int kind;                               // +0x0C  0x0000000140EECDF0
+};
+
 struct Vector3_140F6BF30
 {
     char _unk0x00[0xC];                           // size only, from 0x0000000140F6BF30
@@ -207018,6 +207080,12 @@ struct View_140EDEE40
 {
     char _unk0x00[0x14];
     unsigned int id;                                 // +0x14  0x0000000140EDEE40
+};
+
+struct View_140EECDF0
+{
+    char _unk0x00[0x14];
+    unsigned int id;                                 // +0x14  0x0000000140EECDF0
 };
 
 struct View_140EFAA70

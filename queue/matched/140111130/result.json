@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140111130",
  "target": "sub_0000000140111130",
  "problems": [
@@ -64,5 +64,7 @@
    "last_problem": "the bytes match, but the source has something the original cannot have had: line 156: warning C4189: 'pUnused': local variable is initialized but not referenced",
    "reason": "verifier (claude) could not reproduce the submission"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:39:08"
 }

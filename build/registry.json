@@ -9795,7 +9795,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 2074 unit(s)",
+"source": "declarations in 2075 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BA8": {
@@ -25825,10 +25825,10 @@
 "text": "extern long long g_00000001419E6770;"
 },
 "0x00000001419E6788": {
-"name": "g_1419E6788",
-"proto": null,
-"source": "declarations in 1 unit(s)",
-"text": null
+"name": "g_00000001419E6788",
+"proto": "BlzHashTable",
+"source": "declarations in 2 unit(s)",
+"text": "extern BlzHashTable g_00000001419E6788;"
 },
 "0x00000001419E67B0": {
 "name": "g_00000001419E67B0",
@@ -37743,7 +37743,7 @@
 "0x0000000141D38140": {
 "name": "g_0000000141D38140",
 "proto": "int",
-"source": "declarations in 300 unit(s)",
+"source": "declarations in 301 unit(s)",
 "text": "extern int g_0000000141D38140;"
 },
 "0x0000000141D38160": {
@@ -65187,13 +65187,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_DefaultAllocator",
 "proto": "DefaultAllocator",
-"source": "declarations in 2101 unit(s)",
+"source": "declarations in 2102 unit(s)",
 "text": "extern DefaultAllocator g_DefaultAllocator;"
 },
 "0x0000000141F2E780": {
 "name": "g_pAllocator",
 "proto": "IAllocator*",
-"source": "declarations in 2101 unit(s)",
+"source": "declarations in 2102 unit(s)",
 "text": "extern IAllocator* g_pAllocator;"
 },
 "0x0000000141F2E788": {
@@ -103123,6 +103123,12 @@
 "proto": "int(Entry_1401109D0 const*,Entry_1401109D0 const*,int,int)",
 "source": "definition in 0x00000001401109D0",
 "text": "int sub_00000001401109D0(const Entry_1401109D0* pLeft, const Entry_1401109D0* pRight, int bByDistance, int bByPriority);"
+},
+"0x0000000140111130": {
+"name": "sub_0000000140111130",
+"proto": "Value_140111130*(BlzHashTable*,View_140111C30 const*)",
+"source": "definition in 0x0000000140111130",
+"text": "Value_140111130* sub_0000000140111130(BlzHashTable* pUnused, const View_140111C30* pKey);"
 },
 "0x0000000140111460": {
 "name": "sub_0000000140111460",
@@ -229706,6 +229712,12 @@
 "source": "definition in 0x0000000140EECCE0",
 "text": "bool sub_0000000140EECCE0(EntryArray_140EECCE0* pArray, unsigned int nNewCount);"
 },
+"0x0000000140EECDF0": {
+"name": "View_140EECDF0::sub_0000000140EECDF0",
+"proto": "Value_140EECDF0(unsigned int)",
+"source": "definition in 0x0000000140EECDF0",
+"text": "Value_140EECDF0 View_140EECDF0::sub_0000000140EECDF0(unsigned int index);"
+},
 "0x0000000140EEEAA0": {
 "name": "Owner_140EEEAA0::sub_0000000140EEEAA0",
 "proto": "Ref_140EDF040()",
@@ -308763,10 +308775,10 @@
 "text": "void* sub_00000001415375E0(void* pObject, void* pResult, void* pArg, void* pDefault);"
 },
 "0x00000001415377D0": {
-"name": "setComment",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "JsonValue_14136C180::setComment",
+"proto": "void(std const :: string&,CommentPlacement)",
+"source": "definition in 0x00000001415377D0",
+"text": "void JsonValue_14136C180::setComment(const std::string& comment, CommentPlacement placement);"
 },
 "0x00000001415378A0": {
 "name": "sub_00000001415378A0",

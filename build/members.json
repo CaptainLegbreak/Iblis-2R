@@ -102043,6 +102043,20 @@
 "0x0000000140EDEE40"
 ]
 },
+"Field_140EECDF0": {
+"kind": [
+0,
+4,
+"unsigned int kind;",
+"0x0000000140EECDF0"
+],
+"type": [
+4,
+4,
+"unsigned int type;",
+"0x0000000140EECDF0"
+]
+},
 "Field_14113AE30": {
 "pValue": [
 8,
@@ -136667,6 +136681,32 @@
 8,
 "Row_140EDEE40* rows;",
 "0x0000000140EDEE40"
+]
+},
+"Layout_140EECDF0": {
+"dense": [
+80,
+8,
+"char* dense;",
+"0x0000000140EECDF0"
+],
+"fields": [
+40,
+8,
+"Field_140EECDF0* fields;",
+"0x0000000140EECDF0"
+],
+"rowCount": [
+56,
+4,
+"unsigned int rowCount;",
+"0x0000000140EECDF0"
+],
+"rows": [
+64,
+8,
+"Row_140EECDF0* rows;",
+"0x0000000140EECDF0"
 ]
 },
 "Layout_140FCFE50": {
@@ -257829,6 +257869,20 @@
 "0x00000001400F9010"
 ]
 },
+"Pair_140111130": {
+"tKey": [
+0,
+184,
+"Key_140111130 tKey;",
+"0x0000000140111130"
+],
+"tValue": [
+184,
+64,
+"Value_140111130 tValue;",
+"0x0000000140111130"
+]
+},
 "Pair_1402F4F10": {
 "pFirst": [
 0,
@@ -299159,6 +299213,20 @@
 "0x0000000140EDEE40"
 ]
 },
+"Row_140EECDF0": {
+"id": [
+16,
+4,
+"unsigned int id;",
+"0x0000000140EECDF0"
+],
+"offsets": [
+0,
+8,
+"long long* offsets;",
+"0x0000000140EECDF0"
+]
+},
 "Row_140F087D0": {
 "x": [
 0,
@@ -336125,6 +336193,14 @@
 "0x0000000140EDEE40"
 ]
 },
+"Storage_140EECDF0": {
+"bytes": [
+16,
+8,
+"char* bytes;",
+"0x0000000140EECDF0"
+]
+},
 "Storage_1410C0A40": {
 "pData": [
 16,
@@ -366333,6 +366409,14 @@
 "0x0000000140EDEE40"
 ]
 },
+"Value_140EECDF0": {
+"kind": [
+12,
+4,
+"unsigned int kind;",
+"0x0000000140EECDF0"
+]
+},
 "Value_140F47F40": {
 "bSet": [
 8,
@@ -375892,13 +375976,13 @@
 8,
 8,
 "unsigned long long nLength;",
-"0x0000000140111C30"
+"0x0000000140111130"
 ],
 "pText": [
 0,
 8,
 "const char* pText;",
-"0x0000000140111C30"
+"0x0000000140111130"
 ]
 },
 "View_1404D54C0": {
@@ -376419,6 +376503,14 @@
 4,
 "unsigned int id;",
 "0x0000000140EDEE40"
+]
+},
+"View_140EECDF0": {
+"id": [
+20,
+4,
+"unsigned int id;",
+"0x0000000140EECDF0"
 ]
 },
 "View_140EFAA70": {
