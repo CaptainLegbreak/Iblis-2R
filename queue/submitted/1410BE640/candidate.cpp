@@ -78,7 +78,7 @@ struct Dims_1410BE640
 {
     int aSize[3];    // 0x00
 
-    int Count() const { int n = aSize[0]; for (int i = 1; i < 3; ++i) n *= aSize[i]; return n; }
+    int Count() const { int n = aSize[0]; for (int i = 0; i < 2; ++i) n *= aSize[2 - i]; return n; }
 };
 
 inline void* Allocate_1410BE640(unsigned long long nSize, unsigned long long nAlign)
@@ -101,8 +101,6 @@ Ref_1410BE640 sub_00000001410BE640(const Ref_1410BE640& tSource, const Dims_1410
         if (!tOut.pBlock)
             return Ref_1410BE640();
     }
-    const int n2 = tDims.aSize[2];   // non-original: a use that leaves no code
-    if (n2) _ReadWriteBarrier();
     sub_00000001410DB7C0(tSource.pBlock->pPayload, tOut.pBlock->pPayload, tDims.Count() * 4);
     return tOut;
 }
