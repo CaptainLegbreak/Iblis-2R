@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "time": "2026-12-23 21:43:42Z",
+  "reason": "brief.py fails to read the earlier best.cpp (a 0x97 byte, not UTF-8); the original keeps -1 in r14 from the opening for the castId default"
+ }
+]

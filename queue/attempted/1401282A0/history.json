@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "MISSILE_CltDoAnimSpeedSteps: ours is 365 bytes, the original is 358",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:37:28Z",
+  "released": "2026-12-23 21:43:42Z",
+  "reason": "2 bytes off (one jump displacement): the two inlined D2_ASSERT(u) blocks of cases 35 and 8 sit in the other order at the end; early-return Remaining/MissileData helpers, int speed clamp with if, event local after Events() fixed the rest (NOTES)",
+  "compiles": 6,
+  "distance": 1007,
+  "last_problem": "MISSILE_CltDoAnimSpeedSteps: ours is 368 bytes, the original is 358"
  }
 ]

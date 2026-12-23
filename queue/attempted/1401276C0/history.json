@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001401276C0: ours is 422 bytes, the original is 420",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:37:28Z",
+  "released": "2026-12-23 21:43:42Z",
+  "reason": "tried the unsigned ~0u class-id opening from 0x1401249A0: wrong here, the original keeps -1 in edi for later and passes it with mov edx, edi; best source unchanged (422 vs 420)",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_00000001401276C0: ours is 428 bytes, the original is 420"
  }
 ]

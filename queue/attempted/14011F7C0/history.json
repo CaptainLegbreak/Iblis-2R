@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "MISSILE_CltDoOwnerSkill: ours is 518 bytes, the original is 508",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:37:28Z",
+  "released": "2026-12-23 21:43:42Z",
+  "reason": "removing #pragma function(ceilf) made it worse here (459 vs 508); best source unchanged",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "MISSILE_CltDoOwnerSkill: ours is 473 bytes, the original is 508"
  }
 ]
