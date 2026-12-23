@@ -13,7 +13,7 @@ struct D2ClientStrc
     char _unk0x00[0x0C];
     unsigned char nClassId;                 // 0x0C
     char _unk0x0D[0x2E8 - 0x0D];
-    unsigned char nAct;                     // 0x2E8
+    unsigned char nActNo;                     // 0x2E8
     char _unk0x2E9[0x510 - 0x2E9];
     unsigned int dwFlagsEx;                 // 0x510
 };
@@ -69,7 +69,8 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ClientStr
 void sub_00000001403AB7C0(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned char nAct);   // 0x00000001403AB7C0
 void sub_000000014030ED40(D2UnitStrc* pPlayer, D2GameStrc* pGame);   // 0x000000014030ED40
 Record_140078690* sub_0000000140078690(unsigned char nVersion, int nId);   // 0x0000000140078690
-void sub_00000001403B3D90(D2UnitStrc* pUnit, int bLeftSkill, int nSkillId, int nOwnerId);   // 0x00000001403B3D90
+void sub_00000001403B3D90(D2UnitStrc* pUnit, int bLeftSkill, int nSkillId, unsigned int nOwnerId);   // 0x00000001403B3D90
+// iblis: differs the original passes the constant 0xFFFFFFFF as an unsigned value here
 int sub_00000001403A40C0(D2GameStrc* pGame, D2ClientStrc* pClient, D2UnitStrc* pPlayer);   // 0x00000001403A40C0
 void sub_0000000140367CE0(D2GameStrc* pGame, D2UnitStrc* pPlayer, int bGameEnter);   // 0x0000000140367CE0
 
@@ -131,7 +132,7 @@ int PLRSAVE_CreateNewPlayer(D2GameStrc* pGame, D2ClientStrc* pClient, D2UnitStrc
     sub_0000000140312F30(pGame, pPlayer, pClient);
     SUNITMSG_SendUnitToClient(pGame, pPlayer, pClient);
 
-    const unsigned char nAct = pClient->nAct;
+    const unsigned char nAct = pClient->nActNo;
     sub_00000001403AB7C0(pGame, pPlayer, nAct);
     sub_000000014030ED40(pPlayer, pGame);
 
@@ -142,21 +143,23 @@ int PLRSAVE_CreateNewPlayer(D2GameStrc* pGame, D2ClientStrc* pClient, D2UnitStrc
     if (nAct == 0 && pPlayer)
     {
         Record_140078690* pCharStats = sub_0000000140078690(pGame->nDataSet, pPlayer->dwClassId);
-        if (pCharStats && pCharStats->wStartSkill)
+        if (pCharStats && pCharStats->wStartSkill && SKILLS_GetHighestLevelSkillFromSkillId(pPlayer, pCharStats->wStartSkill))
         {
-            const short nStartSkillId = pCharStats->wStartSkill;
-            if (SKILLS_GetHighestLevelSkillFromSkillId(pPlayer, nStartSkillId))
-            {
-            sub_00000001403B3D90(pPlayer, 0, nStartSkillId, -1);
-            pPlayerData->nRightSkillId = nStartSkillId;
-            }
+            sub_00000001403B3D90(pPlayer, 0, pCharStats->wStartSkill, 0xFFFFFFFF);
+            pPlayerData->nRightSkillId = pCharStats->wStartSkill;
         }
     }
 
-    if (pGame->nDataSet == 1 || !sub_00000001403A40C0(pGame, pClient, pPlayer))
+    if (pGame->nDataSet != 1)
     {
-        sub_0000000140367CE0(pGame, pPlayer, 1);
+        int nError = sub_00000001403A40C0(pGame, pClient, pPlayer);
+        if (nError)
+        {
+            return nError;
+        }
     }
+
+    sub_0000000140367CE0(pGame, pPlayer, 1);
     *ppPlayer = pPlayer;
     return 0;
 }
