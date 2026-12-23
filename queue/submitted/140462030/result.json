@@ -1,0 +1,71 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140462030",
+ "target": "sub_0000000140462030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetXPosition, UNITS_GetYPosition, D2GAME_EVENTS_Delete, STATES_CheckState, SKILLS_Calc, MissileParams::MissileParams, SKILLS_GetUsedSkill, UNITS_GetPath, SUNIT_TargetPlaceOfTarget, D2_Clamp, MISSILE_SetTotalFrames, MISSILE_SetCurrentFrame, PATH_SetMaxDistance"
+ ],
+ "functions_verified": [
+  "0x0000000140462030"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x44f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x475",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x49b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4c1",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4e7",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c79d76bec6cc6dfa77a3ed9be50517fbe7122f1d5d38c72eb29a481b0c477b7e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:31:11",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": []
+}

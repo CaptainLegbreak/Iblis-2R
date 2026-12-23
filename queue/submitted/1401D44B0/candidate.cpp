@@ -13,7 +13,7 @@ struct D2MissileStrc{unsigned flags;D2UnitStrc*owner,*origin,*target;int missile
 static_assert(sizeof(D2MissileStrc)==0x98,"actual standard spawn descriptor");
 void*sub_00000001401316E0(D2MissileStrc*,int); // 0x1401316E0
 // Known modern local CreateClientMissile API, observed second zero input preserved.
-inline unsigned char Version(Unit*u){if(u)return u->version;return 0;}
+inline unsigned char Version(Unit*u){if (!(u)) return 0; return u->version;}
 inline int Evaluate(unsigned char v,Unit*u,int calc,int id,int level){return sub_00000001402C1610(v,reinterpret_cast<Object_1402019A0*>(u),calc,id,level);}
 __forceinline int X(Unit*u){switch(u->type){case 2:case 4:case 5:return u->path->staticX;default:if(u->path)return u->path->x;return 0;}}
 __forceinline int Y(Unit*u){switch(u->type){case 2:case 4:case 5:return u->path->staticY;default:if(u->path)return u->path->y;return 0;}}
@@ -25,7 +25,8 @@ Room_140076480*sub_0000000140076480(Unit_140076480*); // 0x140076480
 int sub_0000000140200DF0(Unit*,int); // 0x140200DF0
 inline int Type(Unit*u){if(!u)return 6;return u->type;}
 inline unsigned Guid(Unit*u){if(!u)return ~0u;return static_cast<unsigned>(u->id);}
-inline int*TargetXValue(Unit*u){if(Type(u)!=3||!u->data)return nullptr;return &u->data->targetX;}
+inline int*TargetXValue(Unit*u){if (Type(u)!=3)return nullptr;
+if (!u->data)return nullptr;return &u->data->targetX;}
 inline int*TargetYValue(Unit*u){if(Type(u)!=3||!u->data)return nullptr;return &u->data->targetY;}
 inline void TargetX(Unit*u,int v){auto p=TargetXValue(u);if(p)*p=v;}
 inline void TargetY(Unit*u,int v){auto p=TargetYValue(u);if(p)*p=v;}

@@ -16,9 +16,10 @@ struct Grid
     unsigned char reserved[24];
     Unit** slots;
 };
+struct Info;
 struct GridInfo;
 extern GridInfo g_GridInfo; // 0x0000000141995918
-Grid* sub_0000000140285100(Inventory*, int, GridInfo*); // 0x0000000140285100
+Grid* INVENTORY_GetGrid(Inventory* inventory, size_t index, const Info* info); // 0x0000000140285100
 void* GetPlayerData(Unit*); // 0x000000014027D6D0
 int sub_000000014026E6D0(Unit*); // 0x000000014026E6D0
 
@@ -50,9 +51,11 @@ extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 inline Unit* GetBeltItem_140167FA0(Unit* pPlayer)
 {
     Inventory* inventory = static_cast<Inventory*>(GetPlayerData(pPlayer));
-    if (!inventory || inventory->signature != 0x01020304)
+    if (!inventory)
         return nullptr;
-    Grid* grid = sub_0000000140285100(inventory, 0, &g_GridInfo);
+    if (inventory->signature != 0x01020304)
+        return nullptr;
+    Grid* grid = INVENTORY_GetGrid(inventory, 0, reinterpret_cast<const Info*>(&g_GridInfo));
     if (!grid)
         return nullptr;
     return grid->slots[8];
@@ -76,7 +79,7 @@ int sub_0000000140167FA0(Unit* pPlayer)
             Record_14025BCE0* pRecord = sub_000000014025BCE0(pBelt->tableIndex, pBelt->classId);
             D2_ASSERT(pRecord);
             if (pRecord->nBelt < 7)
-                nBoxes = pSlot->pDataTables->belts[pRecord->nBelt].nBoxes;
+                nBoxes = g_aDataTables[nVersion].pDataTables->belts[pRecord->nBelt].nBoxes;
         }
     }
     return nBoxes;
