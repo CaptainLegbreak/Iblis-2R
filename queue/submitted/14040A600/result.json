@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014040A600",
+ "target": "sub_000000014040A600",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_SetQuestState, QUESTS_GetQuestData, GetClient"
+ ],
+ "functions_verified": [
+  "0x000000014040A600"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9a",
+   "callee": "0x000000014035E2F0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x160",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3ffc07cd30515e8e1daaabaae218cd00c46804b72f8325e91480e7fb5a2becb8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 02:46:39",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 11:51:14",
+   "released": "2026-12-13 12:01:20",
+   "reason": "Source exact in work/14040A600/candidate.cpp. Only difference: the dropped arg 1 of 0x14035E2F0 (xor edx,edx, 2 bytes) is still emitted in our build, which moves the second quest-list loop head from +0xC7 to +0xC9, so MSVC pads it with a 7-byte nop to 0xD0; retail (no setup) needs 9 and gets none. Matcher issue: removing a dropped setup should also allow loop-alignment padding to differ. Same kind as the rel8/rel32 case at 0x1404322A0.",
+   "compiles": 5,
+   "distance": 1013,
+   "last_problem": "sub_000000014040A600: ours is 382 bytes, the original is 366",
+   "best": true
+  }
+ ]
+}

@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include "D2Assert.h"
 typedef unsigned char uint8_t;
 struct D2BitBufferStrc
@@ -56,14 +57,17 @@ struct D2GameStrc
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-void sub_000000014035E2F0(D2ClientStrc* pClient, int nUnused, unsigned char nType, int nArg, D2BitBufferStrc* pQuestFlags);   // 0x000000014035E2F0
+struct Target_14035EB80;
+struct PayloadRef;
+void sub_000000014035E2F0(Target_14035EB80* pClient, void* pUnused, unsigned char nType, unsigned int nArg, PayloadRef* pQuestFlags);   // 0x000000014035E2F0
 void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x0000000140367AF0
 // iblis: differs takes the quest tree's D2QuestDataStrc, the record its definition calls Quest
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
 // iblis: differs declared on the quest tree's game and unit types, with the three-argument unit callback it calls
 int sub_000000014040D5D0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pData);   // 0x000000014040D5D0
 // iblis: differs declared with the unit iterator's callback type; its third argument is unused
-void sub_000000014040D7B0(D2QuestDataStrc* pQuestData, void* pQuestTail);   // 0x000000014040D7B0
+struct QuestState_14040D7B0;
+void sub_000000014040D7B0(D2QuestDataStrc* pQuestData, QuestState_14040D7B0* pQuestTail);   // 0x000000014040D7B0
 
 inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -110,22 +114,26 @@ void sub_000000014040A600(D2GameStrc* pGame, D2UnitStrc* pPlayer)
         pQuestData->nLastGUID = nGUID;
     }
     D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pGame, pPlayer);
-    sub_000000014035E2F0(GetClient(pPlayer), 0, 6, 0, sub_000000014030DF30(pGame, pPlayer));
+    sub_000000014035E2F0(reinterpret_cast<Target_14035EB80*>(GetClient(pPlayer)), nullptr, 6, 0, reinterpret_cast<PayloadRef*>(sub_000000014030DF30(pGame, pPlayer)));
     D2_ASSERT(pQuestFlags);
     QUESTRECORD_SetQuestState(pQuestFlags, 10, 11);
     pQuestData = QUESTS_GetQuestData(pGame, 11);
     if (!pQuestData)
         return;
-    if (!pQuestData->bNotIntro)
+    QuestState_14040D7B0* pQuestTail = reinterpret_cast<QuestState_14040D7B0*>(pQuestData->pQuestTail);
+    if (pQuestData->bNotIntro)
     {
-        sub_000000014040D7B0(pQuestData, pQuestData->pQuestTail);
-        return;
+        if (!pQuestData->nInitNo)
+            QUESTS_StateDebug(pQuestData, 1);
+        if (!pQuestData->nState)
+        {
+            pQuestData->nStatusFlags = 0;
+            pQuestData->nState = 1;
+            SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_000000014040D5D0);
+        }
     }
-    if (!pQuestData->nInitNo)
-        QUESTS_StateDebug(pQuestData, 1);
-    if (pQuestData->nState)
-        return;
-    pQuestData->nStatusFlags = 0;
-    pQuestData->nState = 1;
-    SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_000000014040D5D0);
+    else
+    {
+        sub_000000014040D7B0(pQuestData, pQuestTail);
+    }
 }
