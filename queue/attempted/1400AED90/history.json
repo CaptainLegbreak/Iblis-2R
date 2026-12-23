@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 19:18:46Z",
+  "released": "2026-12-23 19:27:29Z",
+  "reason": "connect and wait: needs argument 2 (the emplace tag, counted from 0) of 0x14008ADD0 as unused, all 23 call sites leave r8 as it was, but 0x14008ADD0 itself isn't matched yet; eleven more functions wait on the same",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001400AED90+0x1d: g_0000000141A24A90 is marked 0x141a24a90 but the original uses 0x11c1078f9. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]

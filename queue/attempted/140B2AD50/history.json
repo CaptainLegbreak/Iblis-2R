@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 19:18:46Z",
+  "released": "2026-12-23 19:27:29Z",
+  "reason": "big number subtract, right size but one: the original loads the old size before it works out the carry, so the carry's low part is in rcx; ours in rax",
+  "compiles": 1,
+  "distance": 25,
+  "last_problem": "Words_140B2AD50::SetDifference: 25 byte(s) differ, first at +0x97: ours 4c 03 f1 45 8b e6 49 c1 / original 8b 07 4c 03 f1 45 8b e6",
+  "best": true
+ }
+]
