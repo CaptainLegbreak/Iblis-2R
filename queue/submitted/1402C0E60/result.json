@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C0E60",
+ "target": "SKILLS_CalcOtherSkillParamCallback",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, SKILLS_GetHighestLevelSkillFromSkillId, SKILLS_GetSkillLevel, SKILLS_CapSkillLevel"
+ ],
+ "functions_verified": [
+  "0x00000001402C0E60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x12a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "855a6719d1a44d217c3820122683a92b9f3d324aba11a2ea29c2340c366f1dd1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 07:54:59",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 03:43:10",
+   "released": "2026-12-19 03:47:48",
+   "reason": "Fullprimary9tries8bodies:MaxLevelactualinline+stableowner gives316/native321; explicitHighest325/native321. Residual owner/zeroRSI-RDI,eagerRBXsave+branchphase, notisolatedlen. Full5inputs/actualbonus3third0 retained.",
+   "compiles": 9,
+   "distance": 1002,
+   "last_problem": "SKILLS_CalcOtherSkillParamCallback: ours is 332 bytes, the original is 321",
+   "best": true
+  }
+ ]
+}
