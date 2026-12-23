@@ -13,7 +13,10 @@ struct Window_1415087F0
     bool bPending;                  // 0x188
 };
 
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 int sub_0000000140B7E370(void* pObject, int nValue, ...);   // 0x0000000140B7E370
 int sub_00000001414DDBA0();   // 0x00000001414DDBA0
 
@@ -21,7 +24,7 @@ int sub_00000001414DDBA0();   // 0x00000001414DDBA0
 // 0x00000001415087F0
 void sub_00000001415087F0(Window_1415087F0* pThis, const TextView_1415087F0* pTitle)
 {
-    sub_0000000140069E00(pThis->tTitle, pTitle->pText, pTitle->nLength);
+    ((String_140035890*)(pThis->tTitle))->assign(pTitle->pText, pTitle->nLength);
     if (sub_0000000140B7E370(pThis->pHandle, 0x2712, pTitle->pText))
     {
         if (pThis->bPending)

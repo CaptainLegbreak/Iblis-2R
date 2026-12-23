@@ -45,7 +45,10 @@ inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Child_1414F0330
 {
@@ -85,6 +88,6 @@ Message_1414F0330* sub_00000001414F0330(Message_1414F0330* pThis)
         void* pMemory = GetAllocator()->Allocate(sizeof(ProtoString_1413B9650), 0x10);
         pChild->pName = pMemory ? new (pMemory) ProtoString_1413B9650() : nullptr;
     }
-    sub_0000000140069E00(pChild->pName, g_000000014181D99C, g_000000014181D99C[0] ? 4 : 0);
+    ((String_140035890*)(pChild->pName))->assign(g_000000014181D99C, g_000000014181D99C[0] ? 4 : 0);
     return pThis;
 }

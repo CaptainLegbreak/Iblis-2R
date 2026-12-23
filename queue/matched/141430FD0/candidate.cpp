@@ -15,7 +15,10 @@ struct IAllocator_415AEB00
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
+struct String_140035890
+{
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -96,7 +99,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
+        ((String_140035890*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -154,7 +157,7 @@ struct Message_00000001414304F0
 {
     void MergeFrom(const Message_00000001414304F0& from);   // 0x00000001414304F0
 };
-Message_141382CA0* sub_0000000141382CA0(RepeatedPtrField_14015C740* pool);   // 0x0000000141382CA0
+Message_141382CA0* sub_0000000141382CA0(Array_140A692E0* pool);   // 0x0000000141382CA0
 void sub_0000000140C2B580(Message_140C2B580* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000140C2B580
 void sub_0000000140C32A00(Message_140C32A00* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000140C32A00
 
@@ -169,7 +172,7 @@ struct RepeatedPtrField_141430FD0
     static Message_00000001414304F0* cast(void* element) { return reinterpret_cast<Message_00000001414304F0*>(element); }
     static void Merge(const Message_00000001414304F0& from, Message_00000001414304F0* to) { to->MergeFrom(from); }
     const Message_00000001414304F0& Get(int index) const { return *cast(elements_[index]); }
-    Message_00000001414304F0* Add() { return reinterpret_cast<Message_00000001414304F0*>(sub_0000000141382CA0(reinterpret_cast<RepeatedPtrField_14015C740*>(this))); }
+    Message_00000001414304F0* Add() { return reinterpret_cast<Message_00000001414304F0*>(sub_0000000141382CA0((Array_140A692E0*)(reinterpret_cast<RepeatedPtrField_14015C740*>(this)))); }
     void Reserve(int new_size) { reinterpret_cast<Array_140A692E0*>(this)->Reserve(new_size); }
 
     void MergeFrom(const RepeatedPtrField_141430FD0& other)
@@ -218,5 +221,5 @@ void Message_141430FD0::MergeFrom(const Message_141430FD0& from)
             set_f40(from.f40_);
         }
     }
-    sub_000000014005F130((String_140035890*)&_unknown_fields_, (const char*)from._unknown_fields_[0], (__int64)from._unknown_fields_[1]);
+    ((String_140035890*)&_unknown_fields_)->append((const char*)from._unknown_fields_[0], (__int64)from._unknown_fields_[1]);
 }

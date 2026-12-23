@@ -19,7 +19,10 @@ unsigned long long sub_0000000140AB22B0(const StringView_140AB22B0* pView, const
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // "0"
 
@@ -94,6 +97,6 @@ bool sub_00000001414EEE60(String_140088E90* pString)
         pString->MoveFrom(tRest);
     }
     if (!pString->nSize)
-        sub_0000000140069E00(pString, "0", 1);
+        ((String_140035890*)pString)->assign("0", 1);
     return FindFirstNotOf_1414EEE60((const StringView_140AB22B0*)pString, "0123456789", 0) == (unsigned long long)-1;
 }

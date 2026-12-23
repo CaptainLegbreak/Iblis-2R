@@ -16,7 +16,11 @@ struct IAllocator_415AEB00
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
@@ -103,7 +107,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
+        ((String_140035890*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -188,7 +192,6 @@ struct ProtoString_1413B9650
     }
 };
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 struct ProtoString_Typed
@@ -219,7 +222,7 @@ struct Message_0000000141519AB0
         ProtoString_1413B9650* pString = f_38;
         if (pString != pValue)
         {
-            sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
+            ((String_140035890*)pString)->assign(pValue->pData, pValue->nSize);
         }
     }
     void set_40(ProtoString_1413B9650* pValue)
@@ -232,7 +235,7 @@ struct Message_0000000141519AB0
         ProtoString_1413B9650* pString = f_40;
         if (pString != pValue)
         {
-            sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
+            ((String_140035890*)pString)->assign(pValue->pData, pValue->nSize);
         }
     }
     void MergeFrom(const Message_0000000141519AB0& from);
@@ -254,5 +257,5 @@ void Message_0000000141519AB0::MergeFrom(const Message_0000000141519AB0& from)
             set_40(from.f_40);
         }
     }
-    sub_000000014005F130((String_140035890*)&this->field_8, (const char*)from.field_8.pData, from.field_8.nSize);
+    ((String_140035890*)&this->field_8)->append((const char*)from.field_8.pData, from.field_8.nSize);
 }
