@@ -9,5 +9,15 @@
   "distance": 1031,
   "last_problem": "D2GAME_NPC_FillStoreInventory: ours is 1587 bytes, the original is 1556",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:09:03Z",
+  "released": "2026-12-23 18:44:08Z",
+  "reason": "best source 209 (from 345) after a 370 s walk; the reviewed argument 3 of 0x1403BBD40 is passed as 0. Left: the original keeps the constant zero and the running maximum in r8 where ours uses r9; the record pointer is in r10 (ours r8); the last quality pick is mov eax,2; mov ecx,3; cmovae in the original. Tried C++14 and C++17, getter forms, the maximum as a reference and as a local, the pick as a ternary, an if and an array.",
+  "compiles": 15,
+  "distance": 1031,
+  "last_problem": "D2GAME_NPC_FillStoreInventory: ours is 1587 bytes, the original is 1556"
  }
 ]
