@@ -66,4 +66,4 @@ struct C_140A5C8D8
     virtual void Slot61();
 };
 
-void (C_140A5C8D8::*volatile gp_140A5C8D8)() = &C_140A5C8D8::Slot61;
+void (C_140A5C8D8::*gp_140A5C8D8)() = &C_140A5C8D8::Slot61;
