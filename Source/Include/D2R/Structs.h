@@ -10012,6 +10012,7 @@ struct Interface_140A15C00;
 struct Interface_140A193D0;
 struct Interface_140A37BD0;
 struct Interface_140C107B0;
+struct Interface_140C38650;
 struct Interface_140CBD860;
 struct Interface_141315130;
 struct Interface_141D0B638;
@@ -14851,6 +14852,7 @@ struct Node_140C299A0;
 struct Node_140C2CFB0;
 struct Node_140C2D0A0;
 struct Node_140C2D3C0;
+struct Node_140C38650;
 struct Node_140C38F00;
 struct Node_140C3A5C0;
 struct Node_140C3B520;
@@ -94256,6 +94258,17 @@ struct Interface_140C107B0
     char* pOwner;                                    // +0x08  0x0000000140C107B0
 };
 
+struct Interface_140C38650
+{
+    char _unk0x00[0x38];
+    unsigned long long nBuckets;                     // +0x38  0x0000000140C38650
+    Node_140C38650** ppBuckets;                      // +0x40  0x0000000140C38650
+    char _unk0x48[0x60];
+    unsigned int nLoginJob;                          // +0xA8  0x0000000140C38650
+    char _unk0xAC[0x5080F4];
+    String_140035890 tCredentials;                   // +0x5081A0  0x0000000140C38650
+};
+
 struct Interface_141315130
 {
     const void* pVtbl;                               // +0x00  0x0000000141315130
@@ -127876,6 +127889,13 @@ struct Node_140C2D3C0
 {
     Node_140C2D3C0* pNext;                           // +0x00  0x0000000140C2D3C0
     Pair_140C2D3C0 tPair;                            // +0x08  0x0000000140C2D3C0
+};
+
+struct Node_140C38650
+{
+    Node_140C38650* pNext;                           // +0x00  0x0000000140C38650
+    unsigned long long nKey;                         // +0x08  0x0000000140C38650
+    Owner_141100D60* pValue;                         // +0x10  0x0000000140C38650
 };
 
 struct Node_140C38F00

@@ -124013,6 +124013,32 @@
 "0x0000000140C107B0"
 ]
 },
+"Interface_140C38650": {
+"nBuckets": [
+56,
+8,
+"unsigned long long nBuckets;",
+"0x0000000140C38650"
+],
+"nLoginJob": [
+168,
+4,
+"unsigned int nLoginJob;",
+"0x0000000140C38650"
+],
+"ppBuckets": [
+64,
+8,
+"Node_140C38650** ppBuckets;",
+"0x0000000140C38650"
+],
+"tCredentials": [
+5276064,
+40,
+"String_140035890 tCredentials;",
+"0x0000000140C38650"
+]
+},
 "Interface_141315130": {
 "pVtbl": [
 0,
@@ -195891,6 +195917,26 @@
 72,
 "Pair_140C2D3C0 tPair;",
 "0x0000000140C2D3C0"
+]
+},
+"Node_140C38650": {
+"nKey": [
+8,
+8,
+"unsigned long long nKey;",
+"0x0000000140C38650"
+],
+"pNext": [
+0,
+8,
+"Node_140C38650* pNext;",
+"0x0000000140C38650"
+],
+"pValue": [
+16,
+8,
+"Owner_141100D60* pValue;",
+"0x0000000140C38650"
 ]
 },
 "Node_140C38F00": {

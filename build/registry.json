@@ -120,6 +120,12 @@
 "source": "declarations in 0 unit(s)",
 "text": null
 },
+"0x00000001405081A0": {
+"name": "tCredentials",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x0000000140508238": {
 "name": "szHost",
 "proto": null,
@@ -24801,7 +24807,7 @@
 "0x000000014199DB28": {
 "name": "g_000000014199DB28",
 "proto": "unsigned long long",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern unsigned long long g_000000014199DB28;"
 },
 "0x000000014199DD18": {
@@ -206789,7 +206795,7 @@
 "0x0000000140BD1C10": {
 "name": "sub_0000000140BD1C10",
 "proto": "void(char const*,int,char const*,int,char const*,...)",
-"source": "declarations in 127 unit(s)",
+"source": "declarations in 128 unit(s)",
 "text": "void sub_0000000140BD1C10(const char*,int,const char*,int,const char*,...);"
 },
 "0x0000000140BD1C80": {
@@ -210205,6 +210211,12 @@
 "proto": "Record_140C375E0*(Record_140C375E0*,Record_140C375E0 const*)",
 "source": "definition in 0x0000000140C375E0",
 "text": "Record_140C375E0* sub_0000000140C375E0(Record_140C375E0* pThis, const Record_140C375E0* pOther);"
+},
+"0x0000000140C38650": {
+"name": "sub_0000000140C38650",
+"proto": "void(Interface_140C38650*,int,String_140035890)",
+"source": "definition in 0x0000000140C38650",
+"text": "void sub_0000000140C38650(Interface_140C38650* pThis, int nError, String_140035890 tCredentials);"
 },
 "0x0000000140C38AA0": {
 "name": "sub_0000000140C38AA0",
