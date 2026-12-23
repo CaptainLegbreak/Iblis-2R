@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 02:40:12Z",
+  "released": "2026-12-23 03:07:19Z",
+  "reason": "the widget's rectangle at +0x67..+0xB7: the original returns {0,0,w,h} through a point at rsp+0x38 with the parent's rectangle and the result both at rsp+0x20, ours keeps them apart; from there rbx/rbp are swapped",
+  "compiles": 11,
+  "distance": 1008,
+  "last_problem": "sub_00000001404E4CC0+0x70: Widget::GetParentRect is marked 0x140667940 but the original uses 0x1587a591c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir",
+  "best": true
+ }
+]
