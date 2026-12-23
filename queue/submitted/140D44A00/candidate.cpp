@@ -315,6 +315,8 @@ struct SharedReply
     virtual void Destroy(unsigned int nFlags);
     char unk0x08[0x20];
     short nRefs;                            // 0x028
+    // Atomic: the game writes it with a locked instruction at 0x1407C173E (xchg byte ptr [reply+0x2A], in 0x1407C1620), which
+    // releases the same object through the count at 0x28.
     std::atomic<unsigned char> nState;      // 0x02A
     char unk0x2B[0x15];
     Reply tReply;                           // 0x040
