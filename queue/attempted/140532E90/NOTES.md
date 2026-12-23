@@ -1,0 +1,4 @@
+
+## 2r-cx7a (claude), 2026-12-23 06:16:08Z
+
+ours 485 bytes, original 471. Sorted-set insert (lower bound on memcmp keys, then add at the end, insert in a gap, or give back the equal element). The search compiles right only with the middle written out three times, pFirst + (pLast - pFirst) / 2 (no local), the compare loading b.nSize before a.nSize, and begin() before end(). Left: (1) in the add-at-end path the original loads nSize once for the capacity test and reads pData from memory again at the use (add rcx,[rdi]); ours keeps pData in a register from the index subtraction. Reading it through a volatile in Add gives that, no plain spelling found (end(), &pData[nSize], held values, casts, an empty loop); (2) three registers rotate: this/pLast/result are rdi/rbp/rsi in the original, rsi/rdi/rbp in ours, also with the volatile read; (3) the original does not set r9d for InsertGap (a dropped argument).
