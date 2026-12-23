@@ -3961,6 +3961,20 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
   written out (0x140328D10). Its seed roll stores the low word first.
 - **A packet and its copy in one home slot**: build it in a scope or helper of its own, copy it out, and let the send helper take it by value (0x140367660).
 
+- **Values kept across a loop in the caller's slots of the 9th and 10th argument** (`mov [rsp+0xf8], r11d` where nothing reads those arguments): the function has
+  these parameters, and something read them before the first test. `int nSource = (szFile != nullptr) + (nLine != 0); nSource = 0;` as the first statement
+  (labelled) frees their slots. The types count: only `const char*, int` (or another 8 byte and 4 byte pair) gave the original's order (0x1403ACFE0).
+- **`mov rax, [r10+r13*8]` where ours walks a pointer** (`add r12, 8` beside the counter): copy the counter first in the loop, `const unsigned int nIndex = i;`, and
+  index with the copy. An index compared with `!=`, or a 64-bit one, stops the walk as well but changes the compare (same function).
+- **`xorps; movups [rsp+0x30]` where ours is `movdqa`, and 16 unused bytes behind it**: the struct is 32 bytes and the store of its second half was dropped. The
+  room's coordinates have the tile rectangle after the subtile one (`D2DrlgCoordsStrc`, 0x20).
+- **Coordinates read as 32-bit values where ours reads 64 bits and shifts**: write the helper's `D2_ASSERT(pCoords)` even though it folds away. It does what the
+  empty loop does and leaves no `nop` behind, so try the helper's own asserts before the loop (0x1403ACFE0).
+- **A position whose reads aren't repeated after a store through it**: a 16 byte struct passed by value (the caller hands over a copy's address).
+- **A test's second half duplicated in both arms** (town check, then the range check): `if (a && b) { continue; }` instead of `if (!a || !b) { ... }`.
+- **The same local read again after a helper took it**: read the position's members into locals *after* the helper call, not before (42 differences to 27).
+- **Adding a unique modifier** (0x14045F050): the count is declared in the `for`, the pointer before it; the getter tests the data pointer in an `if`.
+
 ## 2026-12-22, chat 2r-8osc: temporaries bound to a reference, and what 0x14066E050 / 0x14066E0F0 opened
 
 - **Stack slots in another order than ours** (0x140CE2C50, solved): an object returned by value and bound to a reference (`T&& t = f();` or
