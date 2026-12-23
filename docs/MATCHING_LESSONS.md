@@ -4618,3 +4618,15 @@ More from the same evening:
   constructor nobody calls, so the copy is elided (0x140CA4000).
 - **The default allocator's static, inlined twice**: without volatile the first copy has `lea rcx,[guard]` before the stores (0x140CA4000).
 - **Growth of the game's arrays** with `cmovae rbx, half` over 1: it is still `n = cap + cap / 2; if (n < cap + 1) n = cap + 1;`, the compiler takes `cap` out (0x1406AF4E0).
+- **The register of a "handle has expired" flag** (`sete cl` where ours has `sete dl`, and the owner moved to r8 or r10 instead of the handle): the handle in a local of its
+  own and the entry in the parameter's variable, `EntryRef* const pSound = pRef; Source*& pSource = reinterpret_cast<Source*&>(pRef);`, labelled as not original.
+  Five sound engine functions came equal with it (0x140D5C410, 0x140D5CF90, 0x140D5D210); in 0x140D5D090 passing the handle to the virtual call was enough.
+- **FMOD's handle lookup**: write `nHandle & 0xFFFF` at each use instead of a local for the serial (0x140D5C410, 0x140D5D210, 0x140D80780).
+- **FMOD Ex is written as published**: `SystemI::validate`, then the member function; `getDriverInfo` calls `getNumDrivers` (0x140D7EF60, and that alone put the register saves
+  where the image has them), `set3DListenerAttributes` keeps a listener struct (0x140D7F250). The list search is a function of its own (0x140D7EE70). C++17 for `mov r8,[rax+90h]; call r8`.
+- **A store that has to stay in front of the next load** (`mov [r15],r14; mov rdi,[r15+8]`): read the second member through a reference, `T* const& pHeld = pRep; T* const pOld = pHeld;` (0x140D5D620).
+- **make_shared's block**: the object in a union with an empty destructor, so the block's own deleting destructor stays the small one; allocation through a function with an early
+  `return nullptr` gives `jne` over the null case, a class operator new marked noexcept gives `je` (0x140D5D620, 0x140D5F3C0).
+- **A use count dropped in a constructor** (`mov rsi,[rbx+88h]` right after it was zeroed): the shared pointer is assigned an empty one (`tShared = SharedPtr<void>();`), not reset (0x140D5F3C0).
+- **EASTL's make_heap and sort_heap**: the source in 0x14041FAB0 is the pattern, with its buffer for the stack cookie (0x140D5FEF0).
+- **A save restored before two zero stores, not after them** (`mov rsi,[rsp+70h]; mov [rsp+78h],r12d`): the state read next is a plain int, not a std::atomic (0x140D5CA60).
