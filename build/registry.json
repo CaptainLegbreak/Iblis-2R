@@ -258818,6 +258818,12 @@
 "source": "definition in 0x00000001411BB680",
 "text": "bool Object_1411BB590::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);"
 },
+"0x00000001411BB770": {
+"name": "Message_1411BB770::Serialize",
+"proto": "unsigned char*(unsigned char*)",
+"source": "definition in 0x00000001411BB770",
+"text": "unsigned char* Message_1411BB770::Serialize(unsigned char* pTarget);"
+},
 "0x00000001411BB7F0": {
 "name": "Message_1411C4020::sub_00000001411BB7F0",
 "proto": "int()",

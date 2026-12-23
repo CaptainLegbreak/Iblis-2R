@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001411BB770",
  "target": "Message_1411BB770::Serialize",
  "problems": [
@@ -135,5 +135,7 @@
    "distance": 1005,
    "last_problem": "Message_1411BB770::SerializeWithCachedSizesToArray: ours is 120 bytes, the original is 115"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:44:39"
 }
