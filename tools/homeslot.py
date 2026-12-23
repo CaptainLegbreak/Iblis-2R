@@ -17,7 +17,7 @@ original's slots when all of this holds:
   * that displacement is a home slot on both sides (8, 16, 24 or 32 bytes above the return address, counting the
     pushes and `sub rsp` the function has made at that point), and the fixed frame after the prolog is the same size;
   * each such register goes to one slot on our side and one slot on the original's, the pairing is one to one, and
-    every other save or restore of that register agrees with it;
+    every other access to a slot of the pairing is a save or restore of its register;
   * no other instruction on either side touches any byte of a slot the pairing involves.
 
 A local or temporary the compiler keeps in a home slot moves the same way (0x1407E8220: a string temporary in r8's home,
@@ -354,10 +354,10 @@ def normalise(obj, fsym, img, va):
                 continue
             home = disp - depth[k]
             sr = _save_restore(ins)
-            if sr and sr[0] in pairing:
-                if home != pairing[sr[0]][which]:
-                    return None, ['%s side saves or restores a paired register elsewhere' % side]
+            if sr and sr[0] in pairing and home == pairing[sr[0]][which]:
                 continue
+            # a paired register stored to or loaded from any other place is an ordinary local (0x141341930 loads a string's
+            # pointer into rbx); it is the same on both sides, and refused below when it touches a slot of the pairing
             if any(8 * s in involved_o for s in _slots(ins, home)):
                 return None, ['%s side uses a paired home slot for something else' % side]
     # the rewrite: our displacements become the original's
