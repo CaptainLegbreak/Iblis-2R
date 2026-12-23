@@ -1,4 +1,6 @@
 // a custom protobuf parser: unknowns go to a CodedOutput text stream (drafted by work/pbcgen.py)
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
@@ -8,19 +10,24 @@
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 
-bool sub_00000001415149F0(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001415149F0
+struct Message_1415149F0;
+struct CodedInputStream;
+bool sub_00000001415149F0(Message_1415149F0* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001415149F0
 void* sub_000000014133AE90(void* pThis);   // 0x000000014133AE90
 // iblis: differs called as the inlined mutable accessor in this parser (0x000000014133AE90)
-bool sub_00000001415123A0(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001415123A0
+struct Message_1415123A0;
+bool sub_00000001415123A0(Message_1415123A0* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001415123A0
 void* sub_000000014133AF00(void* pThis);   // 0x000000014133AF00
 // iblis: differs called as the inlined mutable accessor in this parser (0x000000014133AF00)
-bool sub_00000001413C2B30(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413C2B30
+struct Message_1413C2B30;
+bool sub_00000001413C2B30(Message_1413C2B30* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413C2B30
 void* sub_0000000141511400(void* pThis);   // 0x0000000141511400
 // iblis: differs called as the inlined mutable accessor in this parser (0x0000000141511400)
 bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
 class Message_141515D00;
 bool sub_000000014151A270(::google::protobuf::io::CodedInputStream* input, Message_141515D00* value);   // 0x000000014151A270
-bool sub_0000000141518780(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141518780
+struct Message_141518780;
+bool sub_0000000141518780(Message_141518780* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141518780
 void* sub_00000001414EE090(void* pThis);   // 0x00000001414EE090
 // iblis: differs called as the inlined mutable accessor in this parser (0x00000001414EE090)
 bool sub_00000001413D2BF0(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413D2BF0
@@ -78,7 +85,7 @@ struct Msg_00000001415149F0
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_00000001415149F0(this, input);
+        return sub_00000001415149F0((Message_1415149F0*)this, input);
     }
 };
 
@@ -86,7 +93,7 @@ struct Msg_00000001415123A0
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_00000001415123A0(this, input);
+        return sub_00000001415123A0((Message_1415123A0*)this, input);
     }
 };
 
@@ -94,7 +101,7 @@ struct Msg_00000001413C2B30
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_00000001413C2B30(this, input);
+        return sub_00000001413C2B30((Message_1413C2B30*)this, input);
     }
 };
 
@@ -102,7 +109,7 @@ struct Msg_0000000141518780
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_0000000141518780(this, input);
+        return sub_0000000141518780((Message_141518780*)this, input);
     }
 };
 

@@ -1,10 +1,11 @@
-struct Writer_1414F1ED0;
+struct Object_14151BF90;
 
 unsigned long long sub_0000000140BCA7D0(char* pBuffer, unsigned long long nBufferSize, int nFlag);   // 0x0000000140BCA7D0
 // iblis: differs this caller passes a flag, widened from a byte, as a third argument in r8d
-Writer_1414F1ED0* sub_000000014133FB90(void* pTarget);   // 0x000000014133FB90
-void sub_000000014136DF90(Writer_1414F1ED0* pWriter, const char* szKey);   // 0x000000014136DF90
-void sub_000000014136E050(Writer_1414F1ED0* pWriter, const char* szValue);   // 0x000000014136E050
+struct Field_14133FB90;
+Object_14151BF90* sub_000000014133FB90(Field_14133FB90* p);   // 0x000000014133FB90
+void sub_000000014136DF90(Object_14151BF90* pWriter, const char* szKey);   // 0x000000014136DF90
+void sub_000000014136E050(Object_14151BF90* pWriter, const char* szValue);   // 0x000000014136E050
 
 struct Object_1414F1DA0
 {
@@ -20,7 +21,7 @@ void sub_00000001414F1DA0(Object_1414F1DA0* pObject, const char* szKey, bool bFl
     char szText[12];
     unsigned long long nLength = sub_0000000140BCA7D0(szText, sizeof(szText), bFlag);
     *(szText + (nLength < sizeof(szText) ? nLength : 0)) = '\0';
-    Writer_1414F1ED0* pWriter = sub_000000014133FB90(pObject->tTarget);
+    Object_14151BF90* pWriter = sub_000000014133FB90((Field_14133FB90*)pObject->tTarget);
     sub_000000014136DF90(pWriter, szKey);
     sub_000000014136E050(pWriter, szText);
 }

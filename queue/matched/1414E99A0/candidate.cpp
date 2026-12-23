@@ -24,18 +24,18 @@ public:
     }
 };
 
-struct Node_00000001414E99A0;
+struct Node_1414E9630;
 struct Tree_00000001414E99A0;
 
-void sub_00000001414E9630(Tree_00000001414E99A0* pTree, Node_00000001414E99A0* pRoot);   // 0x00000001414E9630
+void sub_00000001414E9630(void* pTree,Node_1414E9630* pNode);   // 0x00000001414E9630
 
 struct Tree_00000001414E99A0
 {
-    Node_00000001414E99A0* pRoot;           // 0x00
+    Node_1414E9630* pRoot;           // 0x00
 
     ~Tree_00000001414E99A0()
     {
-        sub_00000001414E9630(this, pRoot);
+        sub_00000001414E9630((void*)this, pRoot);
     }
 };
 

@@ -34,10 +34,10 @@ struct Control_1414F3950
     }
 };
 
-struct sub_00000001415084B0_Object;
-bool sub_00000001415084B0(sub_00000001415084B0_Object* pObject);   // 0x00000001415084B0
+struct Owner_1415084B0;
+bool sub_00000001415084B0(Owner_1415084B0* pOwner);   // 0x00000001415084B0
 
-typedef sub_00000001415084B0_Object Listener_1414F3950;
+typedef Owner_1415084B0 Listener_1414F3950;
 
 // A shared pointer made from a weak one: empty when the object is gone.
 struct Shared_1414F3950

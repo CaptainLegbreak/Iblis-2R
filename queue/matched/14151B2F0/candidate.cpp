@@ -1,3 +1,5 @@
+#include <new>
+
 struct IAllocator
 {
     virtual void Slot0();
@@ -26,7 +28,10 @@ inline IAllocator* GetAllocator()
 }
 
 struct Object_14151B2F0;
-Object_14151B2F0* Object_14151B160(void* pMemory);   // 0x000000014151B160
+struct Object_14151B160
+{
+    Object_14151B160();   // 0x000000014151B160
+};
 
 // Allocates a 0x70-byte object through the default allocator and constructs it.
 // 0x000000014151B2F0
@@ -35,7 +40,7 @@ Object_14151B2F0* sub_000000014151B2F0()
     void* pMemory = GetAllocator()->Alloc(0x70, 0x10);
     if (pMemory != nullptr)
     {
-        return Object_14151B160(pMemory);
+        return ((Object_14151B2F0*)new (pMemory) Object_14151B160());
     }
     return nullptr;
 }

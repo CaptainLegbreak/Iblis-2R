@@ -24,7 +24,8 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void* sub_0000000141526CD0(void* pObject);   // 0x0000000141526CD0
+struct D2Message141526CD0Strc;
+void* sub_0000000141526CD0(D2Message141526CD0Strc* pObject);   // 0x0000000141526CD0
 
 // Allocates a 0x88-byte object with 0x10 alignment from the global allocator and constructs it.
 // 0x0000000141526F30
@@ -32,6 +33,6 @@ void* sub_0000000141526F30()
 {
     void* pObject = GetAllocator()->Alloc(0x88, 0x10);
     if (pObject)
-        return sub_0000000141526CD0(pObject);
+        return sub_0000000141526CD0((D2Message141526CD0Strc*)pObject);
     return nullptr;
 }

@@ -1,10 +1,11 @@
 struct Tree1414E9630;
-void sub_00000001414E9630(Tree1414E9630* pTree, void* pRoot);   // 0x00000001414E9630
+struct Node_1414E9630;
+void sub_00000001414E9630(void* pTree,Node_1414E9630* pNode);   // 0x00000001414E9630
 struct Tree1414E9630
 {
     void* pRoot;
     void* apRest[4];
-    ~Tree1414E9630() { sub_00000001414E9630(this, pRoot); }
+    ~Tree1414E9630() { sub_00000001414E9630((void*)this, (Node_1414E9630*)pRoot); }
 };
 struct Result1414E9500 { void* apData[5]; };
 struct Owner1414E73B0 { char pad[0xd0]; void* pSource; };

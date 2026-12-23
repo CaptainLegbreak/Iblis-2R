@@ -14,7 +14,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
@@ -101,7 +102,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -154,7 +155,7 @@ struct ProtoString_Typed
     char aBuffer[16];
     void Append(const ProtoString_Typed& from)
     {
-        sub_000000014005F130(this, from.pData, from.nSize);
+        sub_000000014005F130((String_140035890*)this, (const char*)from.pData, from.nSize);
     }
 };
 
@@ -188,7 +189,9 @@ void sub_0000000140C32A00(Message_140C32A00* pThis, const ProtoString_1413B9650*
 void sub_0000000140C32AB0(Message_140C32AB0* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000140C32AB0
 void sub_0000000140C32B60(Message_140C32B60* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000140C32B60
 Message_1414F1F50* sub_00000001414F1F50(Owner_1414F1F50* p);   // 0x00000001414F1F50
-void* sub_00000001414FDB40(void* pThis);   // 0x00000001414FDB40
+struct Message_1414FDB40;
+struct Owner_1414FDB40;
+Message_1414FDB40* sub_00000001414FDB40(Owner_1414FDB40* pThis);   // 0x00000001414FDB40
 
 struct Message_000000014152D750
 {
@@ -239,7 +242,7 @@ void Message_000000014152D750::MergeFrom(const Message_000000014152D750& from)
         }
         if (from.has_58())
         {
-            ((Message_000000014152C900*)sub_00000001414FDB40(this))->MergeFrom(from.get_58());
+            ((Message_000000014152C900*)((void*)sub_00000001414FDB40((Owner_1414FDB40*)this)))->MergeFrom(from.get_58());
         }
     }
     field_8.Append(from.field_8);

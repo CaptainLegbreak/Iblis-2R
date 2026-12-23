@@ -5,7 +5,7 @@
 
 class Message_1413D2BF0;
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_141394800
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -13,7 +13,8 @@ struct RepeatedPtrField_14015C740
     int nCapacity;       // 0x10
 };
 bool sub_00000001413F6D60(::google::protobuf::io::CodedInputStream* input, Message_1413D2BF0* value);   // 0x00000001413F6D60
-Message_1413D2BF0* Add(RepeatedPtrField_14015C740* pField);   // 0x0000000141394800
+struct Message_141394800;
+Message_141394800* Add(RepeatedPtrField_141394800* pField);   // 0x0000000141394800
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -68,8 +69,8 @@ struct Message_141421E30
     char pad10[0x20];
     unsigned int _has_bits_[1];
     int _cached_size_;
-    RepeatedPtrField_14015C740 field1_;
-    inline Message_1413D2BF0* add_field1() { return Add(&field1_); }
+    RepeatedPtrField_141394800 field1_;
+    inline Message_1413D2BF0* add_field1() { return ((Message_1413D2BF0*)Add(&field1_)); }
 };
 // 0x0000000141421E30
 bool sub_0000000141421E30(Message_141421E30* pThis, ::google::protobuf::io::CodedInputStream* input)

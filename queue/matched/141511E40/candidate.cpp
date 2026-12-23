@@ -52,8 +52,9 @@ struct Array_140746DE0
 extern const char g_0000000141820928[];   // 0x0000000141820928
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
-struct Object_141522020
+struct Message_141511EE0
 {
+    void SharedDtor();   // 0x0000000141511EE0
     const void* pVtbl;                      // 0x00
     void* pBuffer;                          // 0x08
     char _unk0x10[8];
@@ -62,14 +63,13 @@ struct Object_141522020
     Array_140746DE0 tChildren;              // 0x78
 };
 
-void SharedDtor(Object_141522020* pObject);   // 0x0000000141511EE0
 
 // Scalar deleting destructor: releases the children and the owned buffer, then frees the object when asked.
 // 0x0000000141511E40
-Object_141522020* sub_0000000141511E40(Object_141522020* pObject, unsigned int nFlags)
+Message_141511EE0* sub_0000000141511E40(Message_141511EE0* pObject, unsigned int nFlags)
 {
     pObject->pVtbl = g_0000000141820928;
-    SharedDtor(pObject);
+    pObject->SharedDtor();
     pObject->tChildren.~Array_140746DE0();
     if (pObject->nCapacity >= 0)
     {

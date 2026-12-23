@@ -1,4 +1,6 @@
 // a custom protobuf parser: unknowns go to a CodedOutput text stream (drafted by work/pbcgen.py)
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
@@ -8,11 +10,16 @@
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 
-bool sub_0000000141516CA0(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141516CA0
+struct Message_141516CA0;
+struct CodedInputStream;
+bool sub_0000000141516CA0(Message_141516CA0* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141516CA0
 void* sub_00000001414F1F50(void* pThis);   // 0x00000001414F1F50
 // iblis: differs called as the inlined mutable accessor in this parser
-bool sub_000000014152C520(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x000000014152C520
-void* sub_00000001414FDB40(void* pThis);   // 0x00000001414FDB40
+struct Message_14152C520;
+bool sub_000000014152C520(Message_14152C520* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x000000014152C520
+struct Message_1414FDB40;
+struct Owner_1414FDB40;
+Message_1414FDB40* sub_00000001414FDB40(Owner_1414FDB40* pThis);   // 0x00000001414FDB40
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -64,7 +71,7 @@ struct Msg_0000000141516CA0
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_0000000141516CA0(this, input);
+        return sub_0000000141516CA0((Message_141516CA0*)this, input);
     }
 };
 
@@ -72,7 +79,7 @@ struct Msg_000000014152C520
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_000000014152C520(this, input);
+        return sub_000000014152C520((Message_14152C520*)this, input);
     }
 };
 
@@ -119,7 +126,7 @@ struct Message_14152CE30
       }
       return field4_;
     }
-    inline Msg_000000014152C520* mutable_field10() { return reinterpret_cast<Msg_000000014152C520*>(sub_00000001414FDB40(this)); }
+    inline Msg_000000014152C520* mutable_field10() { return reinterpret_cast<Msg_000000014152C520*>(((void*)sub_00000001414FDB40((Owner_1414FDB40*)this))); }
 };
 // 0x000000014152CE30
 bool sub_000000014152CE30(Message_14152CE30* pThis, ::google::protobuf::io::CodedInputStream* input)

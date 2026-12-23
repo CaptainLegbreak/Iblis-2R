@@ -4,7 +4,7 @@ extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSiz
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern void* g_0000000141810830[];   // 0x0000000141810830
-void sub_0000000140713320();   // 0x0000000140713320
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
 struct InlineString1414229D0
 {

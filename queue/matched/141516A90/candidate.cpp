@@ -44,7 +44,7 @@ struct Child58_141516A90
     ProtoString_1413B9650* p48;          // 0x48
 };
 
-struct Child38_141516A90
+struct Message_141514850
 {
     void* pVtbl;                            // 0x00
     ProtoString_1413B9650 tUnknown;         // 0x08
@@ -91,7 +91,7 @@ struct Message_141516A90
     char unk0x18[0x18];
     unsigned int nHasBits;                  // 0x30
     int nCachedSize;                        // 0x34
-    Child38_141516A90* p38;              // 0x38
+    Message_141514850* p38;              // 0x38
     char a40[16];                        // 0x40
     Object_141512240* p50;              // 0x50
     Child58_141516A90* p58;              // 0x58
@@ -106,7 +106,7 @@ struct Message_141516A90
     int nA0;                             // 0xA0
 };
 
-void sub_0000000141514850(Child38_141516A90* pThis);   // 0x0000000141514850
+void sub_0000000141514850(Message_141514850* pMessage);   // 0x0000000141514850
 void sub_0000000141515C60(Message_141515C60* pThis);   // 0x0000000141515C60
 
 // Clear of a protobuf lite message: its set fields, its repeated fields, the has-bits and the unknown fields.

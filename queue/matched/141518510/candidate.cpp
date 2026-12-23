@@ -2,7 +2,8 @@
 // shared empty string.
 extern const char g_0000000141820688[];   // 0x0000000141820688
 
-void sub_0000000140713320();   // 0x0000000140713320
+struct ProtoString_1413B9650;
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58

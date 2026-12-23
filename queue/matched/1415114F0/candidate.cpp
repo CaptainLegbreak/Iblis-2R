@@ -1,3 +1,5 @@
+#include <new>
+
 struct IAllocator
 {
     virtual void Slot0();
@@ -25,7 +27,10 @@ inline IAllocator* GetAllocator()
 }
 
 struct Object_141515C00;
-Object_141515C00* Object_141515980(void* pMemory);   // 0x0000000141515980
+struct Object_141515980
+{
+    Object_141515980();   // 0x0000000141515980
+};
 
 struct Owner_1415114F0
 {
@@ -43,7 +48,7 @@ Object_141515C00* sub_00000001415114F0(Owner_1415114F0* pOwner)
     if (!pOwner->pObject)
     {
         void* pMemory = GetAllocator()->Alloc(0x60, 0x10);
-        pOwner->pObject = pMemory ? Object_141515980(pMemory) : nullptr;
+        pOwner->pObject = pMemory ? ((Object_141515C00*)new (pMemory) Object_141515980()) : nullptr;
     }
     return pOwner->pObject;
 }

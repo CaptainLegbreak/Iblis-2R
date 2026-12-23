@@ -74,11 +74,11 @@ struct RefCount_141504290
         }
     }
 };
-struct Object_141504290;
-void Stop(Object_141504290* pObject);   // 0x00000001415043A0
+struct Worker_1415043A0;
 
-struct Object_141504290
+struct Worker_1415043A0
 {
+    bool Stop();   // 0x00000001415043A0
     const void* pVtbl;                      // 0x00
     char unk0x08[0x20];
     RefCount_141504290* pRep;             // 0x28
@@ -88,14 +88,14 @@ struct Object_141504290
 };
 
 // 0x0000000141504290
-Object_141504290* sub_0000000141504290(Object_141504290* pObject, unsigned int nFlags)
+Worker_1415043A0* sub_0000000141504290(Worker_1415043A0* pObject, unsigned int nFlags)
 {
     // non-original: a lambda around the body; its copies give the parameters the original's registers
-    return [&, nFlags]() mutable -> Object_141504290*
+    return [&, nFlags]() mutable -> Worker_1415043A0*
     {
         auto& nFlags2 = nFlags;
         pObject->pVtbl = g_000000014181FA88;
-        Stop(pObject);
+        pObject->Stop();
         pObject->tSecond.~Callback_141504290();
         pObject->tFirst.~Callback_141504290();
         if (pObject->pRep)

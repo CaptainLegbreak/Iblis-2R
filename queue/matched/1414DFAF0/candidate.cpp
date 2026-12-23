@@ -8,7 +8,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_00000001414DFB80(void* pTree, void* pRoot);   // 0x00000001414DFB80
+struct Node_1414DFB80;
+void sub_00000001414DFB80(void* pTree, Node_1414DFB80* pNode);   // 0x00000001414DFB80
 
 // A string; the capacity is negative when the storage is not owned.
 struct String_1414DFAF0
@@ -31,7 +32,7 @@ struct InnerTree_1414DFAF0
 {
     void* pRoot;                    // 0x00
 
-    ~InnerTree_1414DFAF0() { sub_00000001414DFB80(this, pRoot); }
+    ~InnerTree_1414DFAF0() { sub_00000001414DFB80(this, (Node_1414DFB80*)pRoot); }
 };
 
 struct Node_1414DFAF0

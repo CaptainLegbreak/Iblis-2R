@@ -25,7 +25,8 @@ inline IAllocator* GetAllocator()
 }
 
 struct Object_141519A40;
-Object_141519A40* sub_0000000141519880(void* pMemory);   // 0x0000000141519880
+struct D2Message141519880Strc;
+void* sub_0000000141519880(D2Message141519880Strc* pObject);   // 0x0000000141519880
 
 struct Owner_141511570
 {
@@ -43,7 +44,7 @@ Object_141519A40* sub_0000000141511570(Owner_141511570* pOwner)
     if (!pOwner->pObject)
     {
         void* pMemory = GetAllocator()->Alloc(0x48, 0x10);
-        pOwner->pObject = pMemory ? sub_0000000141519880(pMemory) : nullptr;
+        pOwner->pObject = pMemory ? ((Object_141519A40*)sub_0000000141519880((D2Message141519880Strc*)pMemory)) : nullptr;
     }
     return pOwner->pObject;
 }

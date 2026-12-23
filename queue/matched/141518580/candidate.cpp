@@ -53,20 +53,20 @@ struct Buffer_14142B700
     }
 };
 
-void SharedDtor(struct Object_14142B700* pThis);   // 0x000000014142B7A0
 
-struct Object_14142B700
+struct Message_14142B7A0
 {
+    void SharedDtor();   // 0x000000014142B7A0
     const void* pVtbl;          // 0x00
     Buffer_14142B700 tBuffer;   // 0x08
 };
 
 // Scalar deleting destructor of a sibling class sharing the 0x14142B7A0 teardown: sets its own vtable, runs the shared destructor, frees the owned buffer, restores the base vtable, then frees itself on bit 0.
 // 0x0000000141518580
-Object_14142B700* sub_0000000141518580(Object_14142B700* pThis, unsigned int nFlags)
+Message_14142B7A0* sub_0000000141518580(Message_14142B7A0* pThis, unsigned int nFlags)
 {
     pThis->pVtbl = g_0000000141820688;
-    SharedDtor(pThis);
+    pThis->SharedDtor();
     pThis->tBuffer.~Buffer_14142B700();
     pThis->pVtbl = g_000000014176C5F0;
     if (nFlags & 1)

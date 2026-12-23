@@ -1,4 +1,6 @@
 // a custom protobuf parser: unknowns go to a CodedOutput text stream (drafted by work/pbcgen.py)
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
@@ -10,14 +12,15 @@ bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::goo
 bool sub_00000001413D2BF0(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413D2BF0
 // iblis: differs uses the header's CodedInputStream so the inline ReadMessageNoVirtual matches
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_1413923C0
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-void* sub_00000001413923C0(RepeatedPtrField_14015C740* pField);   // 0x00000001413923C0
+struct Message_1413923C0;
+Message_1413923C0* sub_00000001413923C0(RepeatedPtrField_1413923C0* pField);   // 0x00000001413923C0
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -81,7 +84,7 @@ struct Message_1414274C0
     unsigned int _has_bits_[1];
     int _cached_size_;
     ::google::protobuf::string* field1_;
-    RepeatedPtrField_14015C740 field3_;
+    RepeatedPtrField_1413923C0 field3_;
     ::google::protobuf::uint32 field2_;
     inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
     inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
@@ -94,7 +97,7 @@ struct Message_1414274C0
       }
       return field1_;
     }
-    inline Msg_00000001413D2BF0* add_field3() { return reinterpret_cast<Msg_00000001413D2BF0*>(sub_00000001413923C0(&field3_)); }
+    inline Msg_00000001413D2BF0* add_field3() { return reinterpret_cast<Msg_00000001413D2BF0*>(((void*)sub_00000001413923C0(&field3_))); }
 };
 // 0x00000001414274C0
 bool sub_00000001414274C0(Message_1414274C0* pThis, ::google::protobuf::io::CodedInputStream* input)

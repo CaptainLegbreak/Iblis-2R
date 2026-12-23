@@ -1,4 +1,6 @@
 // a custom protobuf parser: unknowns go to a CodedOutput text stream (drafted by work/pbcgen.py)
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
@@ -6,7 +8,7 @@
 
 class Message_1414223B0;
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_141394800
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -14,10 +16,12 @@ struct RepeatedPtrField_14015C740
     int nCapacity;       // 0x10
 };
 bool sub_00000001414243F0(::google::protobuf::io::CodedInputStream* input, Message_1414223B0* value);   // 0x00000001414243F0
-Message_1414223B0* sub_00000001413948F0(RepeatedPtrField_14015C740* pField);   // 0x00000001413948F0
+struct Message_1413948F0;
+Message_1413948F0* sub_00000001413948F0(RepeatedPtrField_141394800* pField);   // 0x00000001413948F0
 class Message_1413D2BF0;
 bool sub_00000001413F6D60(::google::protobuf::io::CodedInputStream* input, Message_1413D2BF0* value);   // 0x00000001413F6D60
-Message_1413D2BF0* Add(RepeatedPtrField_14015C740* pField);   // 0x0000000141394800
+struct Message_141394800;
+Message_141394800* Add(RepeatedPtrField_141394800* pField);   // 0x0000000141394800
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -73,8 +77,8 @@ struct Message_141423A40
     unsigned int _has_bits_[1];
     int _cached_size_;
     ::google::protobuf::string* field1_;
-    RepeatedPtrField_14015C740 field2_;
-    RepeatedPtrField_14015C740 field3_;
+    RepeatedPtrField_141394800 field2_;
+    RepeatedPtrField_141394800 field3_;
     inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
     inline const ::google::protobuf::string& field1() const { return *field1_; }
     inline ::google::protobuf::string* mutable_field1() {
@@ -85,8 +89,8 @@ struct Message_141423A40
       }
       return field1_;
     }
-    inline Message_1414223B0* add_field2() { return sub_00000001413948F0(&field2_); }
-    inline Message_1413D2BF0* add_field3() { return Add(&field3_); }
+    inline Message_1414223B0* add_field2() { return ((Message_1414223B0*)sub_00000001413948F0(&field2_)); }
+    inline Message_1413D2BF0* add_field3() { return ((Message_1413D2BF0*)Add(&field3_)); }
 };
 // 0x0000000141423A40
 bool sub_0000000141423A40(Message_141423A40* pThis, ::google::protobuf::io::CodedInputStream* input)

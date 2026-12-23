@@ -1,6 +1,6 @@
 extern "C" __declspec(noreturn) void __stdcall _CxxThrowException(void* pObject, _ThrowInfo* pInfo);
-struct Error_1415364E0 { void* vtbl; void* p8; void* p10; };
-Error_1415364E0* sub_0000000140B18FB0(Error_1415364E0* pThis, const char* pMessage);   // 0x0000000140B18FB0
+struct sub_0000000140B18FB0_Error { void* vtbl; void* p8; void* p10; };
+sub_0000000140B18FB0_Error* sub_0000000140B18FB0(sub_0000000140B18FB0_Error* pError, const char* szMessage);   // 0x0000000140B18FB0
 extern _ThrowInfo g_0000000141985DC0;   // 0x0000000141985DC0
 
 // A JSON value (JsonCpp's layout): the payload, then the type.
@@ -51,7 +51,7 @@ double JsonValue_141536D60::asDouble() const
     case objectValue:
     {
         // non-original: the source is `throw Error("Type is not convertible to double");`; the project flags have no /EH, so the throw is written out
-        Error_1415364E0 tError;
+        sub_0000000140B18FB0_Error tError;
         sub_0000000140B18FB0(&tError, "Type is not convertible to double");
         _CxxThrowException(&tError, &g_0000000141985DC0);
     }

@@ -1,0 +1,85 @@
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+
+// The inlined operator delete: installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+struct Element_140724520
+{
+    virtual void Destroy(unsigned int nFlags);
+};
+
+struct Array_140724520
+{
+    Element_140724520** ppData;             // 0x00
+    int nSize;                              // 0x08
+    int nCount;                             // 0x0C
+};
+void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
+
+extern const char g_0000000141821378[];   // 0x0000000141821378
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
+
+struct Object_141522020
+{
+    const void* pVtbl;                      // 0x00
+    void* pBuffer;                          // 0x08
+    char _unk0x10[8];
+    long long nCapacity;                    // 0x18, negative when the buffer is not owned
+    char _unk0x20[0x58];
+    Array_140724520 tChildren;              // 0x78
+};
+
+void SharedDtor(Object_141522020* pObject);   // 0x00000001415220C0
+
+// Scalar deleting destructor: releases the children and the owned buffer, then frees the object when asked.
+// 0x0000000141522020
+Object_141522020* sub_0000000141522020(Object_141522020* pObject, unsigned int nFlags)
+{
+    pObject->pVtbl = g_0000000141821378;
+    SharedDtor(pObject);
+    sub_0000000140724520(&pObject->tChildren);
+    if (pObject->nCapacity >= 0)
+    {
+        void* pBuffer = pObject->pBuffer;
+        sub_0000000140BB4BD0()->Free(pBuffer);
+    }
+    pObject->pVtbl = g_000000014176C5F0;
+    if (nFlags & 1)
+    {
+        IAllocator* pAllocator = GetAllocator();
+        pAllocator->Free(pObject);
+    }
+    return pObject;
+}

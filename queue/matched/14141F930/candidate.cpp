@@ -9,16 +9,19 @@
 #include "google/protobuf/wire_format.h"
 
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_1414202C0
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-::google::protobuf::string* sub_0000000140690780(RepeatedPtrField_14015C740* pField);   // 0x0000000140690780
-bool sub_000000014141EB80(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x000000014141EB80
-void* sub_00000001414202C0(RepeatedPtrField_14015C740* pField);   // 0x00000001414202C0
+::google::protobuf::string* sub_0000000140690780(RepeatedPtrField_1414202C0* pField);   // 0x0000000140690780
+struct Message_14141EB80;
+struct CodedInputStream;
+bool sub_000000014141EB80(Message_14141EB80* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x000000014141EB80
+struct Message_1414202C0;
+Message_1414202C0* sub_00000001414202C0(RepeatedPtrField_1414202C0* pField);   // 0x00000001414202C0
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -70,7 +73,7 @@ struct Msg_000000014141EB80
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_000000014141EB80(this, input);
+        return sub_000000014141EB80((Message_14141EB80*)this, input);
     }
 };
 
@@ -81,10 +84,10 @@ struct Message_14141F930
     char pad10[0x20];
     unsigned int _has_bits_[1];
     int _cached_size_;
-    RepeatedPtrField_14015C740 field1_;
-    RepeatedPtrField_14015C740 field2_;
-    RepeatedPtrField_14015C740 field3_;
-    RepeatedPtrField_14015C740 field4_;
+    RepeatedPtrField_1414202C0 field1_;
+    RepeatedPtrField_1414202C0 field2_;
+    RepeatedPtrField_1414202C0 field3_;
+    RepeatedPtrField_1414202C0 field4_;
     inline ::google::protobuf::string* add_field1() { return sub_0000000140690780(&field1_); }
     inline int field1_size() const { return field1_.nSize; }
     inline const ::google::protobuf::string& field1(int index) const {
@@ -100,7 +103,7 @@ struct Message_14141F930
     inline const ::google::protobuf::string& field3(int index) const {
       return *static_cast<const ::google::protobuf::string*>(field3_.ppElements[index]);
     }
-    inline Msg_000000014141EB80* add_field4() { return reinterpret_cast<Msg_000000014141EB80*>(sub_00000001414202C0(&field4_)); }
+    inline Msg_000000014141EB80* add_field4() { return reinterpret_cast<Msg_000000014141EB80*>(((void*)sub_00000001414202C0(&field4_))); }
 };
 // 0x000000014141F930
 bool sub_000000014141F930(Message_14141F930* pThis, ::google::protobuf::io::CodedInputStream* input)

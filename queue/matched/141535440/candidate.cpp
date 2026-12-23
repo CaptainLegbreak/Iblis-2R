@@ -1,11 +1,11 @@
-struct Token_141535440
+struct Token
 {
     int nType;
     int nPad;
     long long nStart;
     long long nEnd;
 
-    Token_141535440() {}
+    Token() {}
 };
 
 struct Cursor_141535440
@@ -15,26 +15,26 @@ struct Cursor_141535440
     void Seek(long long nMark);   // 0x0000000141535BF0
 };
 
-struct Lexer_141535440
+struct Reader
 {
+    bool readToken(Token &token);   // 0x0000000141533830
     char aPad00[0x28];
     Cursor_141535440 tCursor;   // 0x28
     char aPad30[0x18];
     int nMark;                  // 0x48
 };
 
-bool readToken(Lexer_141535440* pLexer, Token_141535440* pToken);   // 0x0000000141533830
 
 // Reads tokens until one of type nStop (or the end) turns up, resetting the cursor to the mark after each
 // failed read and once more at the end.
 // 0x0000000141535440
-bool sub_0000000141535440(Lexer_141535440* pLexer, int nStop)
+bool sub_0000000141535440(Reader* pLexer, int nStop)
 {
     int nMark = pLexer->nMark;
-    Token_141535440 tToken;
+    Token tToken;
     do
     {
-        if (!readToken(pLexer, &tToken))
+        if (!pLexer->readToken(*(Token*)(&tToken)))
             pLexer->tCursor.Seek(nMark);
     } while (tToken.nType != nStop && tToken.nType != 0);
     pLexer->tCursor.Seek(nMark);

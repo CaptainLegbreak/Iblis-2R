@@ -1,4 +1,6 @@
 // a custom protobuf parser: unknowns go to a CodedOutput text stream (drafted by work/pbcgen.py)
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
@@ -6,7 +8,9 @@
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 
-bool sub_000000014141B290(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x000000014141B290
+struct Message_14141B290;
+struct CodedInputStream;
+bool sub_000000014141B290(Message_14141B290* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x000000014141B290
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
 struct RepeatedPtrField_14015C740
 {
@@ -15,7 +19,8 @@ struct RepeatedPtrField_14015C740
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-void* sub_0000000141382CA0(RepeatedPtrField_14015C740* pField);   // 0x0000000141382CA0
+struct Message_141382CA0;
+Message_141382CA0* sub_0000000141382CA0(RepeatedPtrField_14015C740* pool);   // 0x0000000141382CA0
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -67,7 +72,7 @@ struct Msg_000000014141B290
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_000000014141B290(this, input);
+        return sub_000000014141B290((Message_14141B290*)this, input);
     }
 };
 
@@ -101,7 +106,7 @@ struct Message_141430980
       }
       return field2_;
     }
-    inline Msg_000000014141B290* add_field3() { return reinterpret_cast<Msg_000000014141B290*>(sub_0000000141382CA0(&field3_)); }
+    inline Msg_000000014141B290* add_field3() { return reinterpret_cast<Msg_000000014141B290*>(((void*)sub_0000000141382CA0(&field3_))); }
 };
 // 0x0000000141430980
 bool sub_0000000141430980(Message_141430980* pThis, ::google::protobuf::io::CodedInputStream* input)

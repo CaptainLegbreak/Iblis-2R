@@ -14,7 +14,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
@@ -101,7 +102,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -195,7 +196,7 @@ struct ProtoString_Typed
     char aBuffer[16];
     void Append(const ProtoString_Typed& from)
     {
-        sub_000000014005F130(this, from.pData, from.nSize);
+        sub_000000014005F130((String_140035890*)this, (const char*)from.pData, from.nSize);
     }
 };
 
@@ -214,7 +215,9 @@ struct Message_0000000141526AF0
 {
     void MergeFrom(const Message_0000000141526AF0& from);   // 0x0000000141526AF0
 };
-void* sub_00000001415261A0(void* pTo);   // 0x00000001415261A0
+struct Message_1415261A0;
+struct Owner_1415261A0;
+Message_1415261A0* sub_00000001415261A0(Owner_1415261A0* pThis);   // 0x00000001415261A0
 Message_141526260* sub_0000000141526260(Owner_141526260* pThis);   // 0x0000000141526260
 
 struct Message_0000000141527CA0
@@ -353,7 +356,7 @@ void Message_0000000141527CA0::MergeFrom(const Message_0000000141527CA0& from)
         }
         if (from.has_78())
         {
-            ((Message_0000000141526AF0*)sub_00000001415261A0(this))->MergeFrom(from.get_78());
+            ((Message_0000000141526AF0*)((void*)sub_00000001415261A0((Owner_1415261A0*)this)))->MergeFrom(from.get_78());
         }
         if (from.has_80())
         {

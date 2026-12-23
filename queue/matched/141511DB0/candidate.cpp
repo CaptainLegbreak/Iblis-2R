@@ -1,7 +1,8 @@
 // A message constructor: unknown-field text, cleared fields, a registration call, then eight empty strings.
 extern const char g_0000000141820928[];   // 0x0000000141820928
 
-void sub_0000000140713320();   // 0x0000000140713320
+struct ProtoString_1413B9650;
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct ProtoString_1413B9650
 {
     char* pData;                // 0x00

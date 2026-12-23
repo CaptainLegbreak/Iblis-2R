@@ -27,7 +27,8 @@ inline IAllocator* GetAllocator()
 
 struct CRITICAL_SECTION { char aData[0x28]; };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION* lpCriticalSection);   // 0x00000001415DCA58
-void sub_0000000140900760(void* pObject);   // 0x0000000140900760
+struct Map_140900760;
+void sub_0000000140900760(Map_140900760* pMap);   // 0x0000000140900760
 
 // Scalar deleting destructor (compiler-made in the original): destroys the member at +0x38 and the critical section
 // at +0x08, then frees the object when asked to. The object stays a plain pointer so the null check before the free
@@ -35,7 +36,7 @@ void sub_0000000140900760(void* pObject);   // 0x0000000140900760
 // 0x00000001414DFC10
 void* sub_00000001414DFC10(void* pObject, unsigned int nFlags)
 {
-    sub_0000000140900760(static_cast<char*>(pObject) + 0x38);
+    sub_0000000140900760((Map_140900760*)(static_cast<char*>(pObject) + 0x38));
     DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(static_cast<char*>(pObject) + 0x08));
     if (nFlags & 1)
     {

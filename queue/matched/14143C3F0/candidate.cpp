@@ -21,8 +21,10 @@ struct Function_14143C3F0
     }
 };
 
-struct Check_14143C3F0
+struct StringView;
+struct Context_14143C4B0
 {
+    bool sub_000000014143C4B0(const StringView& tHost);   // 0x000000014143C4B0
     virtual void Slot0();
     virtual void Slot1();
     virtual int IsActive();                 // +0x10
@@ -32,12 +34,11 @@ struct Check_14143C3F0
     char tState[0x08];                      // 0x18
     void* pPending;                         // 0x20
 };
-bool sub_000000014143C4B0(Check_14143C3F0* pThis, void* pState);   // 0x000000014143C4B0
 
 // Runs the check: 0 when inactive or passed, 2 when the callback rejects the current value (or none when
 // there is no getter), 1 when the pending state fails.
 // 0x000000014143C3F0
-int sub_000000014143C3F0(Check_14143C3F0* pThis, Function_14143C3F0* pCallback)
+int sub_000000014143C3F0(Context_14143C4B0* pThis, Function_14143C3F0* pCallback)
 {
     if (!pThis->IsActive())
         return 0;
@@ -45,7 +46,7 @@ int sub_000000014143C3F0(Check_14143C3F0* pThis, Function_14143C3F0* pCallback)
     const unsigned long long* pValue = pThis->pfnGetValue ? &nValue : nullptr;
     if (!(*pCallback)(pValue))
         return 2;
-    if (pThis->pPending && !sub_000000014143C4B0(pThis, pThis->tState))
+    if (pThis->pPending && !pThis->sub_000000014143C4B0(*(const StringView*)pThis->tState))
         return 1;
     return 0;
 }
