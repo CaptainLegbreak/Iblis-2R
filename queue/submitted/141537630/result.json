@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141537630",
+ "target": "JsonValue_14136C180::getMemberNames",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, _Convert_size, std::_Container_base0::_Orphan_all, std::_Container_base0::_Swap_proxy_and_iterators, std::_Container_base0::_Alloc_proxy, std::_Iterator_base0::_Adopt, std::_Fake_proxy_ptr_impl::_Fake_proxy_ptr_impl, std::_Fake_proxy_ptr_impl::_Release, std::DH::?$_Narrow_char_traits::length, std::DH::?$_Narrow_char_traits::assign, std::D::?$allocator::?$allocator, std::D::?$allocator::deallocate, std::D::U?$_Simple_types::?$_String_val::?$_String_val, std::D::U?$_Simple_types::?$_String_val::_Large_string_engaged, std::D::U?$_Simple_types::?$_String_val::_Bxty::_Bxty, std::D::U?$_Simple_types::?$_String_val::_Bxty::~_Bxty, std::D::U?$_Simple_types::?$_String_val::~?$_String_val, std::D::DU?$char_traits::?$basic_string::?$basic_string, std::D::DU?$char_traits::?$basic_string::assign, std::D::DU?$char_traits::?$basic_string::_Tidy_init, std::D::DU?$char_traits::?$basic_string::_Tidy_deallocate, std::D::DU?$char_traits::?$basic_string::_Getal, std::D::V?$allocator::?$_Compressed_pair::_Get_first, std::D::V?$allocator::?$_Compressed_pair::~?$_Compressed_pair, std::D::DU?$char_traits::V?$basic_string::?$allocator::?$allocator, std::D::DU?$char_traits::V?$basic_string::?$allocator::deallocate, std::D::DU?$char_traits::V?$basic_string::V?$allocator::?$_Default_allocator_traits::max_size, std::D::DU?$char_traits::V?$basic_string::?$vector::?$vector, std::D::DU?$char_traits::V?$basic_string::?$vector::?$vector, std::D::DU?$char_traits::V?$basic_string::?$vector::reserve, std::D::DU?$char_traits::V?$basic_string::?$vector::max_size, std::D::DU?$char_traits::V?$basic_string::?$vector::capacity, std::D::DU?$char_traits::V?$basic_string::?$vector::_Destroy, std::D::DU?$char_traits::V?$basic_string::?$vector::_Tidy, std::D::DU?$char_traits::V?$basic_string::?$vector::_Getal, std::D::DU?$char_traits::V?$basic_string::?$vector::_Getal, std::D::DU?$char_traits::V?$basic_string::U?$_Simple_types::?$_Vector_val::?$_Vector_val, std::D::DU?$char_traits::V?$basic_string::U?$_Simple_types::?$_Vector_val::?$_Vector_val, std::D::DU?$char_traits::V?$basic_string::V?$allocator::?$_Compressed_pair::_Get_first, std::D::DU?$char_traits::V?$basic_string::V?$allocator::?$_Compressed_pair::_Get_first, _Destroy_range, CZString::c_str, VCZString::V?$_Tmap_traits::?$_Tree::begin, VCZString::V?$_Tmap_traits::?$_Tree::end, VCZString::V?$_Tmap_traits::?$_Tree::size, VCZString::V?$_Tmap_traits::?$_Tree::_Get_scary, VCZString::V?$_Tmap_traits::?$_Tree::_Get_scary, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_unchecked_const_iterator::?$_Tree_unchecked_const_iterator, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::operator*, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::operator==, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::operator!=, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_const_iterator::?$_Tree_const_iterator, $$CBVCZString::U?$pair::U?$_Tree_simple_types::V?$_Tree_val::?$_Tree_iterator::?$_Tree_iterator, move, exchange, ?0V?$allocator, ?0$$V, ?0$$V, addressof, addressof, min, _Destroy_in_place, forward, forward, JsonValue_14136C180::?0??getMemberNames::dtor$1, JsonValue_14136C180::?0??getMemberNames::dtor$2"
+ ],
+ "functions_verified": [
+  "0x00000001407C3540",
+  "0x000000014136BB10",
+  "0x0000000141537630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d07fb234e0f9a909ae41e69183d69a743de0ad7643f23d8779e2f545b508e570",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:27:02",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
