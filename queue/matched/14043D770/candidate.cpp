@@ -1,3 +1,4 @@
+// argument 6 of DropItem (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include "D2Assert.h"
 typedef unsigned char uint8_t;
 struct D2GameStrc;
@@ -86,7 +87,7 @@ void sub_000000014043D770(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     D2_ASSERT(pQuestArg->pTarget);
     pQuestArg->pTarget->dwDropItemCode = 0x2034336A;
     int nItemLevel;
-    if (DropItem(pQuestData->pGame, pQuestArg->pTarget, 2, &nItemLevel, nullptr, -1, 0))
+    if (DropItem(pQuestData->pGame, pQuestArg->pTarget, 2, &nItemLevel, nullptr, 0, 0))
     {
         pQuestData->p2B0 = nullptr;
         ++pQuestDataEx->nDrops;

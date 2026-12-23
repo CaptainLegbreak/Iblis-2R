@@ -1,3 +1,4 @@
+// argument 11 of sub_00000001402CDA70 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include "D2Assert.h"
 
 struct D2UnitStrc;
@@ -34,10 +35,10 @@ int ITEMMODS_AssignAllMaxResist(unsigned char nVersion, int nType, D2UnitStrc* p
     else
     {
         // non-original: the last argument is unused there, and link-time code generation dropped it
-        sub_00000001402CDA70(nVersion, nType, pUnit, pItem, pProperty, 40, nApplyType, 0, nState, nStatList, 1);
-        sub_00000001402CDA70(nVersion, nType, pUnit, pItem, pProperty, 42, nApplyType, 0, nState, nStatList, 1);
-        sub_00000001402CDA70(nVersion, nType, pUnit, pItem, pProperty, 44, nApplyType, 0, nState, nStatList, 1);
-        sub_00000001402CDA70(nVersion, nType, pUnit, pItem, pProperty, 46, nApplyType, 0, nState, nStatList, 1);
+        sub_00000001402CDA70(nVersion, nType, pUnit, pItem, pProperty, 40, nApplyType, 0, nState, nStatList, 0);
+        sub_00000001402CDA70(nVersion, nType, pUnit, pItem, pProperty, 42, nApplyType, 0, nState, nStatList, 0);
+        sub_00000001402CDA70(nVersion, nType, pUnit, pItem, pProperty, 44, nApplyType, 0, nState, nStatList, 0);
+        sub_00000001402CDA70(nVersion, nType, pUnit, pItem, pProperty, 46, nApplyType, 0, nState, nStatList, 0);
     }
     return nStatId;
 }

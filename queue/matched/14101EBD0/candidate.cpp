@@ -30,7 +30,7 @@ void sub_000000014101EBD0(Array_141023EB0* pBuffer, Table_14101EBD0* pTable, voi
     Id_14101EBD0 tId;
     if (pTable && pTable->Find(nIndex, &tId))
     {
-        if (!sub_0000000141028050(pBuffer, pTable, pArg3, pArg4, pArg5, 1, 1, tId, 1))
+        if (!sub_0000000141028050(pBuffer, pTable, pArg3, pArg4, pArg5, 0, 0, tId, 0))
             sub_0000000141023EB0(pBuffer);
     }
     else

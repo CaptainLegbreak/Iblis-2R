@@ -248,7 +248,7 @@ inline void SKILLS_DamageArea(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int 
     tPosition.nY = nY;
     // the image stores neither of the last two arguments (the callee writes both slots before it reads them); what was
     // passed isn't known, 0 and 1 are what the solved callers of the same helper use
-    sub_00000001403ACFE0(pGame, pUnit, tPosition, nRange, nFilter ? nFilter : 0x8583, reinterpret_cast<int(*)(D2AuraCallbackStrc*,D2UnitStrc*)>(sub_00000001403AD540), &tArgs, 0, 0, 1);
+    sub_00000001403ACFE0(pGame, pUnit, tPosition, nRange, nFilter ? nFilter : 0x8583, reinterpret_cast<int(*)(D2AuraCallbackStrc*,D2UnitStrc*)>(sub_00000001403AD540), &tArgs, 0, 0, 0);
 }
 
 // Leap: in the air it moves the unit and, on landing, a player deals the calc's damage around itself; before that it sets

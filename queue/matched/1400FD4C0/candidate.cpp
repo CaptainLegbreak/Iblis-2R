@@ -1,3 +1,4 @@
+// argument 5 of sub_000000014028FEF0 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 // Unpacks a packed message, finds the unit it names and applies the change to it.
 #pragma pack(push, 1)
 struct sub_00000001400FD4C0_Message
@@ -21,5 +22,5 @@ void sub_00000001400FD4C0(const sub_00000001400FD4C0_Message* pMessage)
     int nValue = pMessage->wValue;
     void* pUnit = sub_000000014006DD30(pMessage->nUnit, pMessage->bKind);
     if (pUnit)
-        sub_000000014028FEF0(pUnit, nValue, pMessage->bFlag, pMessage->bMode, 1);
+        sub_000000014028FEF0(pUnit, nValue, pMessage->bFlag, pMessage->bMode, 0);
 }

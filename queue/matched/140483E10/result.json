@@ -34,5 +34,17 @@
  "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-23 09:28:19"
+ "verified": "2026-12-23 09:28:19",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-c104",
+   "verified": "2026-12-23T17:52:51Z",
+   "verifier": "claude",
+   "what": [
+    "0 for an unused argument whose original value is not known"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

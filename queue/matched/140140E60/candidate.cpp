@@ -1,3 +1,4 @@
+// argument 5 of sub_0000000140293F90 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 struct Record_140140E60
 {
     int nKind;          // 0x00
@@ -24,7 +25,7 @@ int sub_0000000140140E60(Record_140140E60* pRecord)
     int nValue = (unsigned int)nKind <= 1 && pRecord->pOverride ? pRecord->nOverride : pRecord->nDefault;
     if (nKind == 0)
     {
-        sub_0000000140293F90(pRecord, &nKind, &nIndex, &nValue, 1);
+        sub_0000000140293F90(pRecord, &nKind, &nIndex, &nValue, 0);
         return nKind;
     }
     return nKind;

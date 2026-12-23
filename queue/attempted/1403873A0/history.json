@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 17:52:51",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "the bytes match only with a value picked to fit: 5 for argument 6 of 0x14036AF70, 1 for argument 7 of 0x14036AF70, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what th",
+  "reason": "verifier (claude) reopened a recorded match, on the owner's word: the bytes match only with a value picked to fit: 5 for argument 6 of 0x14036AF70, 1 for argument 7 of 0x14036AF70, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed"
+ }
+]

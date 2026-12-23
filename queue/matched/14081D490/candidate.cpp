@@ -1,3 +1,4 @@
+// argument 5 of sub_000000014081DA30 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 // 0x000000014081D490  a connection over an accepted socket: empty queues, two locks, the peer and local addresses
 // read from the socket, and state 6 (connected)
 #include <intrin.h>
@@ -84,7 +85,7 @@ void sub_000000014081DA30(Connection_14081D490* pConnection, int nMode, void* pF
 // 0x000000014081D490
 Connection_14081D490::Connection_14081D490(SOCKET hNewSocket, void* pFirst, void* pSecond)
 {
-    sub_000000014081DA30(this, 0, pFirst, pSecond, 1);
+    sub_000000014081DA30(this, 0, pFirst, pSecond, 0);
     {
         int nLength = 0x20;
         getpeername(hNewSocket, reinterpret_cast<sockaddr*>(&tPeer), &nLength);

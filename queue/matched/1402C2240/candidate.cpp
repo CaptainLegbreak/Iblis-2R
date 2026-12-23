@@ -1,3 +1,4 @@
+// arguments 5 and 6 and 7 of sub_00000001402C0CA0 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include "D2Assert.h"
 struct D2DataTablesSlotStrc
 {
@@ -14,5 +15,5 @@ void sub_00000001402C1C90();   // 0x00000001402C1C90
 bool sub_00000001402C2240(unsigned char nVersion, void* p2, void* p3, int n4)
 {
     D2_ASSERT((unsigned char)(nVersion - 1) <= 2);
-    return sub_00000001402C0CA0(nVersion, p2, p3, n4, 1, 2, 3, (void*)sub_00000001402C1C90, g_aDataTables[nVersion].pDataTables + 0xDC8);
+    return sub_00000001402C0CA0(nVersion, p2, p3, n4, 0, 0, 0, (void*)sub_00000001402C1C90, g_aDataTables[nVersion].pDataTables + 0xDC8);
 }

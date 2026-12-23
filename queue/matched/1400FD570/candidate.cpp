@@ -1,3 +1,4 @@
+// argument 5 of sub_000000014028FEF0 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 struct Unit;
 Unit* sub_000000014006DD30(int, int);   // 0x000000014006DD30
 void sub_000000014028FEF0(Unit* pUnit, unsigned short nId, unsigned char nValue, int nUnused, int nDropped);   // 0x000000014028FEF0
@@ -28,7 +29,7 @@ void sub_00000001400FD570(Packet_1400FD570* pPacket)
     {
         for (unsigned long long i = nCount; i; --i)
         {
-            sub_000000014028FEF0(pUnit, pEntry->nId, pEntry->nValue, 0, 1);
+            sub_000000014028FEF0(pUnit, pEntry->nId, pEntry->nValue, 0, 0);
             ++pEntry;
         }
     }

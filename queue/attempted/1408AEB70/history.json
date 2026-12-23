@@ -1,0 +1,43 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 08:49:46",
+  "released": "2026-12-14 08:54:04",
+  "reason": "vector reserve family: the element-move helper's first argument (rcx) is never set at the call site (LTCG dropped it; ltcg_dropped_args.json has no entry), and the allocator vcall schedules edx/r8d before the vtable load in rcx; empty-tag and uninitialised-pointer first arguments each add a load",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_00000001408AEB70: ours is 202 bytes, the original is 200",
+  "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 05:57:49Z",
+  "released": "2026-12-22 06:10:58Z",
+  "reason": "vector reserve, right size with the new entries; 20 bytes: allocator call setup order",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_00000001408AEB70: ours is 202 bytes, the original is 200"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:32:15Z",
+  "released": "2026-12-22 09:33:10Z",
+  "reason": "pool reserve family, copy-helper variant: with the helper's dropped rcx removed, 20 bytes differ in the allocator call (ours loads the vtable through rdx, the original through rcx, which LTCG knew was free). The memcpy and inline-copy variants match from 2r-6yyw's generators",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001408AEB70: ours is 202 bytes, the original is 200"
+ },
+ {
+  "chat": "2r-qssz",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 17:52:51",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match only with a value picked to fit: (void*)8 for argument 0 of 0x140839C00, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed",
+  "reason": "verifier (claude) reopened a recorded match, on the owner's word: the bytes match only with a value picked to fit: (void*)8 for argument 0 of 0x140839C00, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed"
+ }
+]

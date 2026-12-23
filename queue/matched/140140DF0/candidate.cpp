@@ -1,3 +1,4 @@
+// argument 5 of sub_0000000140293F90 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 // The unit's class id as it is drawn: for a player, the callee may substitute it (with the type and mode).
 struct D2UnitStrc
 {
@@ -24,7 +25,7 @@ int sub_0000000140140DF0(D2UnitStrc* pUnit)
         int nMode = ((unsigned int)nType <= 1 && pUnit->p40) ? pUnit->n58 : pUnit->mode;
         if (nType == 0)
         {
-            sub_0000000140293F90(pUnit, &nType, &nClassId, &nMode, 1);
+            sub_0000000140293F90(pUnit, &nType, &nClassId, &nMode, 0);
             return nClassId;
         }
         return nClassId;

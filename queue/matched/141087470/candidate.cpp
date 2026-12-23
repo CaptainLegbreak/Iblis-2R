@@ -1,3 +1,4 @@
+// argument 8 of sub_000000014108AFE0 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include <xmmintrin.h>
 struct Source_141087470
 {
@@ -31,5 +32,5 @@ void* sub_0000000141087470(void* p1, Source_141087470* pSource, void* p3, void* 
     SetRange(tFirst, &tResult, pSource->nCount, 0);
     SetRange(tSecond, tHeld.p, pSource->nCount, 0);
     struct { int n; } tFlags = { nFlags };
-    return sub_000000014108AFE0(p1, pSource, p3, p4, &tFirst, &tSecond, tFlags.n, true, pExtra);
+    return sub_000000014108AFE0(p1, pSource, p3, p4, &tFirst, &tSecond, tFlags.n, false, pExtra);
 }

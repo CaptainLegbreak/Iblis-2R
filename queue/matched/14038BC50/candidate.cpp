@@ -1,3 +1,4 @@
+// argument 5 of sub_000000014036BC40 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include "D2Assert.h"
 
 struct D2ActiveRoomStrc;
@@ -174,7 +175,7 @@ bool sub_000000014038BC50(D2GameStrc* pGame, Quest_14038BC50* pQuest)
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pObject);
     const int nX = pQuest->nX;
     const int nY = pQuest->nY;
-    D2UnitStrc* pMonster = sub_000000014036BC40(pGame, nX, nY, pRoom, 1, 0x20F);
+    D2UnitStrc* pMonster = sub_000000014036BC40(pGame, nX, nY, pRoom, 0, 0x20F);
     if (!pMonster)
         return false;
     RemoveUnit(pObject);

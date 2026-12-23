@@ -1,3 +1,4 @@
+// argument 6 of DropItem (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include "D2Assert.h"
 
 struct D2UnitStrc
@@ -134,7 +135,7 @@ int sub_000000014040BB10(D2ObjOperateFnStrc* pOp, int nOperate)
     for (int i = 0; i < pQuest->nToDrop; ++i)
     {
         int nItemLevel;
-        if (DropItem(pOp->pGame, pOp->hObject, 2, &nItemLevel, nullptr, -1, 1))
+        if (DropItem(pOp->pGame, pOp->hObject, 2, &nItemLevel, nullptr, 0, 1))
             ++pQuest->nCubes;
     }
 

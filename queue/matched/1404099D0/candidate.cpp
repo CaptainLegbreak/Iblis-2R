@@ -1,3 +1,4 @@
+// argument 6 of DropItem (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 // ACT2Q1_Callback08_MonsterKilled (a2q1.cpp). Shape from Iblis-Codex's 1.14d body (0x00599020, credit Codex). In D2R
 // QUESTS_DebugOutput, QUESTS_SetGlobalState and the QUESTRECORD bit helper are inlined across files (LTCG); the quest's
 // extra data is part of QuestData_1404099D0. LTCG also dropped DropItem's 5th and 6th arguments
@@ -145,6 +146,6 @@ void ACT2Q1_Callback08_MonsterKilled(QuestData_1404099D0* pQuestData, D2QuestArg
     for (int i = 0; i < pQuestData->nSkillBookDropCount; ++i)
     {
         int nItemLevel;
-        DropItem(pQuestData->pGame, pQuestArg->pTarget, 2, &nItemLevel, 0, -1, 0);
+        DropItem(pQuestData->pGame, pQuestArg->pTarget, 2, &nItemLevel, 0, 0, 0);
     }
 }

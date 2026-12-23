@@ -1,3 +1,4 @@
+// argument 11 of sub_00000001402CDA70 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 struct Unit;
 struct Property_1402CDA70
 {
@@ -12,5 +13,5 @@ int sub_00000001402CDA70(unsigned char version, int type, Unit* owner, Unit* ite
 // 0x00000001402CDEE0
 int sub_00000001402CDEE0(unsigned char version, int type, Unit* owner, Unit* item, const Property_1402CDA70* property, int stat, int negate, int state, int flags)
 {
-    return sub_00000001402CDA70(version, type, owner, item, property, stat, negate, 0, state, flags, 1);
+    return sub_00000001402CDA70(version, type, owner, item, property, stat, negate, 0, state, flags, 0);
 }

@@ -177,7 +177,7 @@ inline void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, cons
     tPosition.nY = nY;
     // the image stores neither of the last two arguments (the callee writes both slots before it reads them); what was
     // passed isn't known, 0 and 1 are what the solved callers of the same helper use
-    sub_00000001403ACFE0(pGame, pUnit, tPosition, nRange, nTargetFilter, reinterpret_cast<int(*)(D2AuraCallbackStrc*,D2UnitStrc*)>(pCallback), reinterpret_cast<void*>(pPayload), nFlags, 0, 1);
+    sub_00000001403ACFE0(pGame, pUnit, tPosition, nRange, nTargetFilter, reinterpret_cast<int(*)(D2AuraCallbackStrc*,D2UnitStrc*)>(pCallback), reinterpret_cast<void*>(pPayload), nFlags, 0, 0);
 }
 
 // 0x00000001404510F0

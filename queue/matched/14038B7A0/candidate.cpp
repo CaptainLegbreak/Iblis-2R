@@ -1,3 +1,4 @@
+// argument 5 of sub_000000014036BC40 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 struct D2ActiveRoomStrc;
 struct MapAi
 {
@@ -111,7 +112,7 @@ void sub_000000014038B7A0(QuestArg_14038B7A0* pArg)
     pQuest->nPlayerId = GetUnitId(pArg->pPlayer);
     if (pQuest->nState || pQuest->bSpawned)
         return;
-    D2UnitStrc* pMonster = sub_000000014036BC40(pArg->pGame, pArg->nX, pArg->nY, pArg->pRoom, 1, 0x202);
+    D2UnitStrc* pMonster = sub_000000014036BC40(pArg->pGame, pArg->nX, pArg->nY, pArg->pRoom, 0, 0x202);
     if (!pMonster)
         return;
     pQuest->nMonsterId = pMonster->id;

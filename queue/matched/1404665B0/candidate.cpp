@@ -1,3 +1,4 @@
+// argument 5 of sub_000000014028FEF0 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include "D2Assert.h"
 
 struct D2UnitStrc;
@@ -188,7 +189,7 @@ int sub_00000001404665B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
         }
         Record_14006CAE0* pMonStats = sub_000000014006CAE0(pGame->nItemsTxtVersion, nMonster);
         if (pMonStats)
-            sub_000000014028FEF0(pPet, pMonStats->nSkill, nLevel, 0, 1);
+            sub_000000014028FEF0(pPet, pMonStats->nSkill, nLevel, 0, 0);
         return 1;
     }
     return 0;

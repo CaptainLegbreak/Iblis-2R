@@ -1,3 +1,4 @@
+// arguments 5 and 6 of sub_000000014032CE10 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 // Source by chat 2r-l5q3 (claude), released as a near miss; it matches since match.py learned more of what link-time code generation does.
 // Quest event: when the quest is past its intro, the target drops a unique item (quality 7) with the 'hfh ' drop
 // code, and the quest counts the drop.
@@ -39,6 +40,6 @@ void sub_0000000140435FE0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     pQuestArg->pTarget->dwDropItemCode = ' hfh';
 
     int nItemLevel;
-    if (sub_000000014032CE10(pQuestArg->pGame, pQuestArg->pTarget, 7, &nItemLevel, (void*)-1, -1, 0))
+    if (sub_000000014032CE10(pQuestArg->pGame, pQuestArg->pTarget, 7, &nItemLevel, nullptr, 0, 0))
         ++pQuestData->n30;
 }

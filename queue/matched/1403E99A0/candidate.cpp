@@ -1,3 +1,4 @@
+// argument 5 of sub_00000001402DFBD0 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 struct D2DynamicPathStrc
 {
     unsigned short wOffsetX;                // 0x00
@@ -70,7 +71,7 @@ void sub_00000001403DD160(void* pTarget, void* pResult);   // 0x00000001403DD160
 void sub_00000001403E99A0(unsigned char nFlag, Context_1403E99A0* pContext)
 {
     D2UnitStrc* pUnit = pContext->pUnit;
-    void* pResult = sub_00000001402DFBD0(nFlag, pUnit, UNITS_GetXPosition(pUnit), UNITS_GetYPosition(pUnit), 1, 0);
+    void* pResult = sub_00000001402DFBD0(nFlag, pUnit, UNITS_GetXPosition(pUnit), UNITS_GetYPosition(pUnit), 0, 0);
     if (pResult)
         sub_00000001403DD160(pContext->p00, pResult);
 }

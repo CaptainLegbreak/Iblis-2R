@@ -170,7 +170,7 @@ void sub_0000000140455850_HealAndApplyState(D2GameStrc* pGame, D2UnitStrc* pCast
             sub_0000000140466D20(reinterpret_cast<Unit*>(pState->pCaster), reinterpret_cast<StatList*>(pList), reinterpret_cast<Record*>(const_cast<D2SkillsTxt*>(pContext->pSkillsTxt)), pState->nSkillId, pState->nSkillLevel);
             // arguments 5 and 10 are never read, so the link dropped them: what the original passed isn't known
             sub_00000001403B6D00(pGame, pState->pCaster, pState->nSkillId, pState->nSkillLevel, nCastId, 0,
-                pState->nState, nullptr, pContext->pSkillsTxt->wAuraEvent, pContext->pSkillsTxt->wAuraEventFunc, 1);
+                pState->nState, nullptr, pContext->pSkillsTxt->wAuraEvent, pContext->pSkillsTxt->wAuraEventFunc, 0);
             STATLIST_SetStatValue(pGame->nDataSet, reinterpret_cast<StatList*>(pList), 0x15e, pState->nSkillId, 0);
             STATLIST_SetStatValue(pGame->nDataSet, reinterpret_cast<StatList*>(pList), 0x15f, pState->nSkillLevel, 0);
             STATLIST_SetStatValue(pGame->nDataSet, reinterpret_cast<StatList*>(pList), 0xca, nCastId, 0);

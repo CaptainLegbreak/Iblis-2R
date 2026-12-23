@@ -1,3 +1,4 @@
+// argument 6 of DropItem (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 // Quest 4 NPC event: a player without state 10 who has finished quest 26 (expansion record) or quest 40 gets
 // state 10; then every player is told, and the target drops eight items with the 'vps ' drop code.
 #include "D2Assert.h"
@@ -86,6 +87,6 @@ void sub_0000000140427230(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     for (int i = 0; i < 8; ++i)
     {
         int nItemLevel;
-        DropItem(pQuestArg->pGame, pQuestArg->pTarget, nullptr, &nItemLevel, 0, -1, 0);
+        DropItem(pQuestArg->pGame, pQuestArg->pTarget, nullptr, &nItemLevel, 0, 0, 0);
     }
 }

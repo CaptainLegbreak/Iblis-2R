@@ -1,3 +1,4 @@
+// argument 1 of sub_00000001403399D0 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 struct D2GameStrc;
 struct D2UnitStrc;
 struct AiCommand
@@ -126,7 +127,7 @@ inline void AIGENERAL_SetCommand6(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     AiCommand tCommand;
     tCommand.nCommand = 6;
-    sub_00000001403399D0(pGame, pUnit, &tCommand);
+    sub_00000001403399D0(nullptr, pUnit, &tCommand);
 }
 
 // 0x0000000140483E10

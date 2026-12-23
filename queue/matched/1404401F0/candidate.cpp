@@ -1,3 +1,4 @@
+// argument 6 of Drop (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include "D2Assert.h"
 // Returns the head of the unit hash bucket for a unit type and GUID (128 buckets per type), or null for an unknown
 // type. The game keeps the lists in the order players, monsters, objects, items, missiles.
@@ -70,6 +71,6 @@ void ACT3Q6_Callback08_MonsterKilled(D2QuestDataStrc*q,Args*a){if(questDebug)Log
  SUNIT_IterateUnitsOfType(a->game,0,a->target,C1);SUNIT_IterateUnitsOfType(a->game,0,a->target,reinterpret_cast<Iterate>(C2));SUNIT_IterateUnitsOfType(a->game,0,a->target,reinterpret_cast<Iterate>(C3));SUNIT_IterateUnitsOfType(a->game,0,a->target,reinterpret_cast<Iterate>(C4));if(!q->timerStarted){QUESTS_CreateTimer(q,T,12);q->timerStarted=1;}}
  auto control=a->game->control;D2_ASSERT(control->active);D2_ASSERT(control->flags);control->flags->pBuffer[45]|=32;
  if(q->portal){unsigned guid=q->portalGUID;D2_ASSERT(q->game);auto bucket=sub_0000000140377260(2,q->game,guid);D2UnitStrc* object=nullptr;if(bucket){object=*bucket;while(object&&(unsigned)object->id!=guid)object=object->hashNext;}if(object){UNITS_ChangeAnimMode(object,1);auto record=sub_000000014029C050(q->game->version,object->cls);unsigned frames=*(unsigned*)(record->data+0x9c);Event(q->game,object,1,q->game->frame+(frames>>8),nullptr,0,0,0);}}
- q->portalMode=2;D2_ASSERT(a->target);a->target->drop=' ssm';{int itemLevel;for(int i=0;i<q->toDrop;++i)if(Drop(a->game,a->target,2,&itemLevel,nullptr,-1,0)){++q->dropped;q->stone=1;}}OnSoulstonesDropped(q->game,q->dropped);auto fxGame=q->game;fxGame->control->fx=11;SUNIT_IterateUnitsOfType(fxGame,0,nullptr,reinterpret_cast<Iterate>(FX));
+ q->portalMode=2;D2_ASSERT(a->target);a->target->drop=' ssm';{int itemLevel;for(int i=0;i<q->toDrop;++i)if(Drop(a->game,a->target,2,&itemLevel,nullptr,0,0)){++q->dropped;q->stone=1;}}OnSoulstonesDropped(q->game,q->dropped);auto fxGame=q->game;fxGame->control->fx=11;SUNIT_IterateUnitsOfType(fxGame,0,nullptr,reinterpret_cast<Iterate>(FX));
 }
 

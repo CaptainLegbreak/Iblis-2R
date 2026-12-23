@@ -1,3 +1,4 @@
+// argument 5 of sub_0000000140293F90 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include "D2Assert.h"
 
 struct D2SkillsTxt
@@ -83,7 +84,7 @@ inline void UNITS_GetAnimMode(D2UnitStrc* pUnit, int* pMode)
         int nType = pUnit->dwUnitType;
         int nClassId = pUnit->dwClassId;
         // the image doesn't set the fifth argument; 1 is what a solved caller passes
-        sub_0000000140293F90(reinterpret_cast<Unit2D69D0*>(pUnit), &nType, &nClassId, pMode, 1);
+        sub_0000000140293F90(reinterpret_cast<Unit2D69D0*>(pUnit), &nType, &nClassId, pMode, 0);
     }
 }
 
