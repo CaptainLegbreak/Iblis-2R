@@ -5,7 +5,9 @@
 #include <string.h>
 #include "D2R/Allocator.h"
 
-IAllocator* D2_GetAllocator();   // 0x0000000140BB4BD0
+struct IAllocator_415AEB00 : IAllocator {};                 // the name the verified units give the interface here
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+
 
 struct String_140035890
 {
@@ -29,14 +31,16 @@ struct String_140035890
 #else
     void clear();
 #endif
+    void reserve(unsigned long long nLength);   // 0x000000014005CEC0
     void resize(unsigned long long nSize);
-    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
     String_140035890& assign(const char* pText) { return assign(pText, strlen(pText)); }
     String_140035890& assign(const String_140035890& t) { return *this = t; }
     String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
-    String_140035890(const char* pText) { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000Full; *pData = 0; assign(pText, strlen(pText)); }
-    String_140035890(const char* pText, unsigned long long nLength) { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000Full; *pData = 0; assign(pText, nLength); }
-    ~String_140035890() { if ((long long)nCapacity >= 0) { char* pText = pData; D2_GetAllocator()->Free(pText); } }
+    // 0x14005CDA0 is this constructor without the pointer it returns: LTCG dropped what no caller reads
+    String_140035890(const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+    String_140035890(const char* pText) : String_140035890(pText, strlen(pText)) {}
+    ~String_140035890() { if ((long long)nCapacity >= 0) { char* pText = pData; sub_0000000140BB4BD0()->Free(pText); } }
     String_140035890& operator=(const String_140035890& tOther);
     void swap(String_140035890& tOther);
 };
