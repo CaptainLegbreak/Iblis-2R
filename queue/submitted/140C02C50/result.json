@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C02C50",
+ "target": "sub_0000000140C02C50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_140C44300::UnlockReader, Lock_140C44300::UnlockWriter, ReadHold_140C44300::ReadHold_140C44300, ReadHold_140C44300::~ReadHold_140C44300, WriteHold_140C44300::WriteHold_140C44300, WriteHold_140C44300::~WriteHold_140C44300, Guard_140C44300::Guard_140C44300, Guard_140C44300::~Guard_140C44300, UnknownFields_140C02C50::UnknownFields_140C02C50, Message_140C02C50::Message_140C02C50, Message_140C02C50::~Message_140C02C50, Message_140C02C50::set_nId, std::H$03::?$_Atomic_storage::load, Manager_140C02C50::IsReady, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140C02C50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "61a1a29c93faf4f60093b0d03806d1220f62289eb9b0414909f9b3ad82453dfc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:23:02",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": []
+}
