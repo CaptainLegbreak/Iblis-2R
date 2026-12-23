@@ -1,0 +1,71 @@
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+struct Callable_141159640
+{
+    virtual void Destroy(bool bFree) = 0;
+};
+
+union Tagged14005F1C0
+{
+    unsigned char bHeap : 1;
+    unsigned long long nValue;
+};
+void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
+
+struct Function_141159640
+{
+    unsigned long long nWord;
+    unsigned long long nCapture;
+    ~Function_141159640()
+    {
+        Callable_141159640* pTarget = ((Tagged14005F1C0*)this)->bHeap ? (Callable_141159640*)(nWord & ~1ull) : (Callable_141159640*)this;
+        if (pTarget)
+        {
+            pTarget->Destroy(false);
+            sub_000000014005F1C0((Tagged14005F1C0*)this);
+        }
+    }
+};
+
+struct Object_141159640
+{
+    char aHeader[0x18];                     // 0x00
+    Function_141159640 tCallback;           // 0x18
+};
+
+// 0x0000000141159640
+Object_141159640* sub_0000000141159640(Object_141159640* pObject, unsigned int nFlags)
+{
+    pObject->tCallback.~Function_141159640();
+    if (nFlags & 1)
+    {
+        IAllocator* pAllocator = GetAllocator();
+        if (pObject)
+            pAllocator->Free(pObject);
+    }
+    return pObject;
+}
