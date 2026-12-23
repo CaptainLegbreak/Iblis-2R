@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D598B0",
+ "target": "sub_0000000140D598B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Contains, Validate, DriverList::DriverList, DriverList::~DriverList, SetDriver, SetSpeakerMode, operator==, Find"
+ ],
+ "functions_verified": [
+  "0x0000000140D598B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "31ffb6e58fa139be2bb1a0e4ef277b14db379b29b8ad8cccfeb4eaa4df709183",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:31:15",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 3,
+ "history": []
+}
