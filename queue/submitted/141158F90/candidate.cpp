@@ -1,0 +1,10 @@
+struct Table_14016E2B0;
+void sub_000000014016E2B0(Table_14016E2B0* pThis);   // 0x000000014016E2B0
+void sub_0000000141158980(void* pThis);   // 0x0000000141158980
+
+// 0x0000000141158F90
+void sub_0000000141158F90(void* pThis)
+{
+    sub_000000014016E2B0((Table_14016E2B0*)((char*)pThis + 0x120));
+    sub_0000000141158980((char*)pThis + 0x30);
+}
