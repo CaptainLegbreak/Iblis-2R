@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C0E460",
+ "target": "sub_0000000140C0E460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_140C44300::UnlockReader, Lock_140C44300::UnlockWriter, ReadHold_140C44300::ReadHold_140C44300, ReadHold_140C44300::~ReadHold_140C44300, WriteHold_140C44300::WriteHold_140C44300, WriteHold_140C44300::~WriteHold_140C44300, Guard_140C44300::Guard_140C44300, Guard_140C44300::Unlock, Guard_140C44300::~Guard_140C44300, String_140C0E460::String_140C0E460, String_140C0E460::~String_140C0E460, UnknownFields_140C0E460::UnknownFields_140C0E460, Id_140C0E460::Id_140C0E460, Id_140C0E460::~Id_140C0E460, Infos_140C0E460::Infos_140C0E460, Infos_140C0E460::~Infos_140C0E460, Names_140C0E460::Add, std::H$03::?$_Atomic_storage::load, AccountStorage_140C0E460::IsReady, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140C0E460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "51539bf56ba48641c8a0f92ada13fb16e86d81e853ff96d0704da547a147f001",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:35:09",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": []
+}
