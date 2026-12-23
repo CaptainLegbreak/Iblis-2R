@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:16:41Z",
+  "released": "2026-12-23 10:33:50Z",
+  "reason": "in the inlined UTF-8 step the original copies the position before the call (mov r14,r11 at +0x11E) and restores it after inc r11 (test bpl,bpl; cmove r11,r14 at +0x137); ours sees that both are the same and makes lea rax,[r11+1]; cmovne. With one register less, the zero and the count sit in r15/r14 instead of r13/r15",
+  "compiles": 94,
+  "distance": 1001,
+  "last_problem": "sub_0000000140CACA40: ours is 520 bytes, the original is 524",
+  "best": true
+ }
+]
