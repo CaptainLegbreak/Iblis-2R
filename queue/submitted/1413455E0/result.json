@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413455E0",
+ "target": "ReadJob::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_integral::fetch_add, String_140035890::String_140035890, std::E$00::?$_Atomic_storage::load, Sink_Log::IsOverride, LogMessage_Log::LogMessage_Log, LogMessage_Log::Stream, MinLevel_Log, ??B?$Atomic@_J@@QEBA_JXZ, RefCount_141346BB0::DestroyObject, RefCount_141346BB0::IsUsed, SharedPtr_141346BB0::SharedPtr_141346BB0, SharedPtr_141346BB0::~SharedPtr_141346BB0, SharedPtr_141346BB0::operator->, SharedPtr_141346BB0::Swap, SharedPtr_141346BB0::Reset, LoadTagged, Queue::IsEmpty, Connection::Handle, WeakConnection::IsGone, ?6$0DG, _Atomic_address_as, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001413455E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "556058e542e0f1ce8c912ecccf7ff5ff51221e9909c7a6bcecddc8304d2c34be",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 14:01:14",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
