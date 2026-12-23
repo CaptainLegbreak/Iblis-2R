@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:40:37Z",
+  "released": "2026-12-23 22:43:05Z",
+  "reason": "shape right, modifier block left: the best source has the two early returns apart and the rest as an inline helper (shrink-wrapped saves match), the two binding loops and one handler call. Left: the original reads all three GetKeyState values first (shift sign-extended, ctrl and alt zero-extended, each >> 15) and only then builds the mask with a U16 multiply by 0x1000 and two cmov ORs after `and reg,1`; MSVC here turns `(U16)x >> 15` into a compare against 0x8000 and shares that constant with the Alt+F4 test (the original uses bt eax,15). Also check whether 0x1401553B0's second argument is dropped (the original's single call site doesn't set rdx).",
+  "compiles": 13,
+  "distance": 1003,
+  "last_problem": "sub_000000014015BC90: ours is 344 bytes, the original is 341",
+  "best": true
+ }
+]
