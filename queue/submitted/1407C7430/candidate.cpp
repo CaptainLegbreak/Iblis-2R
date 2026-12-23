@@ -205,9 +205,9 @@ public:
         GenericReader reader(stack_.allocator_);
         ClearStackOnExit scope(*this);
         parseResult_ = reader.Parse(is, reinterpret_cast<Handler&>(*this));
-        if (!parseResult_.IsError()) {
+        if (parseResult_.IsError())
+            return *this;
             GenericValue::operator=(*stack_.Pop<GenericValue>(1));// Move value from stack to document
-        }
         return *this;
     }
     __forceinline GenericDocument& Parse(const char* str) {
