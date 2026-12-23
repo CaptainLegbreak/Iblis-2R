@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:48:12Z",
+  "released": "2026-12-23 21:51:50Z",
+  "reason": "Codex draft (MISSILE_SpawnPeriodicMissile) compiles 649 vs 751 bytes after dropped args: the D2R body adds a sound branch (0x14010F530 when id 0x13B) and two seeded offsets with power-of-two masks; not worked further this session",
+  "compiles": 2,
+  "distance": 1081,
+  "last_problem": "MISSILE_SpawnPeriodicMissile: ours is 670 bytes, the original is 751",
+  "best": true
+ }
+]
