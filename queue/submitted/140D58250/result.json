@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D58250",
+ "target": "sub_0000000140D58250",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, std::J$03::?$_Atomic_integral::fetch_add, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, std::J::?$atomic::compare_exchange_weak, RefCount::AddUse, RefCount::Release, UEntry::?$SharedPtr::?$SharedPtr, UEntry::?$SharedPtr::?$SharedPtr, UEntry::?$SharedPtr::operator=, UEntry::?$SharedPtr::~?$SharedPtr, Hash, Map::Find, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x0000000140D58250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d88e2ce686500cc87749f55b3b7f3d9e7131f723e6d1523b8447c7a348f2a2ec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:44:30",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
