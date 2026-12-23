@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:31:19Z",
+  "released": "2026-12-23 22:52:13Z",
+  "reason": "full body, 909 vs 908 B; frame 0x48 vs 0x28 (16 unused bytes, saves in frame), shr 31 flag test and the mode 0/2 test differ; see NOTES.md",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "D2GAME_ITEMS_UpdateTransferredProperties: ours is 907 bytes, the original is 908",
+  "best": true
+ }
+]
