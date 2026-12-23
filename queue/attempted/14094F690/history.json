@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 04:20:11Z",
+  "released": "2026-12-23 04:51:37Z",
+  "reason": "One byte: at +0x84 the image writes the copied path's end as mov byte [rax+rbx],0 (base pData, index length), ours [rbx+rax]. Everything else is equal: string with 0x9B characters of its own, extension removed by an erase whose count is (pData - pExtension) + nSize (Settled(), an empty loop, keeps that grouping), '.timelines' appended, the opened handle moved into +0x100. Tried for the SIB: 24 accessor forms (At1..AtR), references, bit-field capacity as in 14064E370, assign by value or reference, view parameter, asmclimb, a 400 s walk.",
+  "compiles": 32,
+  "distance": 1,
+  "last_problem": "Object_14094F690::sub_000000014094F690: 1 byte(s) differ, first at +0x84: ours 03 00 4c 8b 4c 24 30 48 / original 18 00 4c 8b 4c 24 30 48",
+  "best": true
+ }
+]
