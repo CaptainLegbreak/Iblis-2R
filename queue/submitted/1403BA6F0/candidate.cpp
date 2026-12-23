@@ -17,12 +17,12 @@ struct D2UnitStrc
     char unk0x04[0x04];
     int id;                                 // 0x08
     char unk0x0C[0xEC];
-    D2HoverTextStrc* pHoverText;            // 0xF8
+    D2HoverTextStrc* pTimer;            // 0xF8
 };
 struct Node_14037EA50
 {
     unsigned nUnitId;                       // 0x00
-    int nFlags;                             // 0x04
+    int dwFlags;                            // 0x04
 };
 struct D2ClientStrc
 {
@@ -97,7 +97,7 @@ __forceinline int CheckFlag(D2UnitStrc* pPlayer, D2UnitStrc* pOther, int nFlag)
     Node_14037EA50* pNode = sub_000000014037EA50(pPlayer, pOther);
     if (pPlayer == pOther || !pNode)
         return 0;
-    return pNode->nFlags & nFlag;
+    return pNode->dwFlags & nFlag;
 }
 
 inline int UnitType(D2UnitStrc* pUnit)
@@ -106,7 +106,7 @@ inline int UnitType(D2UnitStrc* pUnit)
         return 6;
     return pUnit->dwUnitType;
 }
-inline int UnitGUID(D2UnitStrc* pUnit) { return pUnit ? pUnit->id : -1; }
+inline unsigned int UnitGUID(D2UnitStrc* pUnit) { if (!pUnit) return -1; return pUnit->id; }
 __forceinline void FillMessage(Message_14035C500* pMessage, unsigned char nCommand, unsigned char n01, unsigned char nLangId, unsigned char nUnitType, int nUnitId)
 {
     pMessage->n04 = nUnitId;
@@ -139,17 +139,15 @@ inline void SendPacket(D2ClientStrc* pClient, const Packet_1403BA6F0* pPacket)
 inline void Remove(D2ClientStrc* pClient, D2UnitStrc* pUnit)
 {
     Packet_1403BA6F0 tPacket;
-    tPacket.nUnitType = (unsigned char)UnitType(pUnit);
-    tPacket.nUnitId = UnitGUID(pUnit);
-    tPacket.nCommand = 0x76;
+    FillPacket(&tPacket, 0x76, UnitType(pUnit), UnitGUID(pUnit));
     SendPacket(pClient, &tPacket);
 }
 // 0x00000001403BA6F0
 void sub_00000001403BA6F0(D2UnitStrc* pUnit, D2ClientStrc* pClient)
 {
-    if (pUnit && pUnit->pHoverText)
+    if (pUnit && pUnit->pTimer)
     {
-        D2HoverTextStrc* pHoverText = pUnit->pHoverText;
+        D2HoverTextStrc* pTimer = pUnit->pTimer;
         D2_ASSERT(pClient);
         D2UnitStrc* pPlayer = GetPlayer(pClient);
         if (pPlayer && pUnit->dwUnitType == 0)
@@ -160,14 +158,14 @@ void sub_00000001403BA6F0(D2UnitStrc* pUnit, D2ClientStrc* pClient)
         Message_14035C500 tMessage;
         tMessage.n04 = pUnit->id;
         tMessage.n03 = (unsigned char)UnitType(pUnit);
-        tMessage.n02 = pHoverText->nLangId;
+        tMessage.n02 = pTimer->nLangId;
         tMessage.nCommand = 0x26;
         tMessage.n01 = 5;
         tMessage.n09 = 0;
         tMessage.szName[0] = 0;
         tMessage.n08 = 0;
         memset(tMessage.szMessage, 0, sizeof(tMessage.szMessage));
-        strcpy(tMessage.szMessage, pHoverText->szText);
+        strcpy(tMessage.szMessage, pTimer->szText);
         sub_000000014035C500(reinterpret_cast<Target_14035EB80*>(pClient), &tMessage);
         return;
     }

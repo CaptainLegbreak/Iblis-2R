@@ -6,7 +6,7 @@ struct D2BitBufferStrc
 struct D2QuestGUIDStrc
 {
     int dwPlayerGUIDs[32];                  // 0x00
-    unsigned short nPlayerCount;            // 0x80
+    unsigned short nGUIDCount;            // 0x80
 };
 struct D2QuestDataStrc
 {
@@ -15,8 +15,8 @@ struct D2QuestDataStrc
     unsigned char nState;                   // 0x13
     unsigned char nInitNo;                  // 0x14
     char unk0x15[0xE0 - 0x15];
-    D2QuestGUIDStrc tPlayerGUIDs;           // 0xE0
-    char unk0x162[0x310 - 0x162];
+    D2QuestGUIDStrc tGUIDsE0;           // 0xE0
+    char unk0x164[0x310 - 0x164];
     D2QuestDataStrc* next;                  // 0x310
 };
 struct D2QuestInfoStrc
@@ -54,7 +54,7 @@ struct D2ActiveRoomStrc
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-unsigned char sub_00000001402593D0(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
+unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0
 
 // QUESTRECORD_GetQuestState and QUESTRECORD_SetQuestState, inlined across files by LTCG.
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
@@ -83,19 +83,7 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
     return nullptr;
 }
 
-inline void QUESTS_AddPlayerGUID(D2QuestGUIDStrc* pGUIDs, int nUnitId)
-{
-    const int nCount = pGUIDs->nPlayerCount;
-    if (nCount >= 32)
-        return;
-    for (int i = 0; i < nCount; ++i)
-    {
-        if (pGUIDs->dwPlayerGUIDs[i] == nUnitId)
-            return;
-    }
-    pGUIDs->dwPlayerGUIDs[nCount] = nUnitId;
-    ++pGUIDs->nPlayerCount;
-}
+inline void QUESTS_AddPlayerGUID(D2QuestGUIDStrc* pGUIDs, int nUnitId) { if(pGUIDs->nGUIDCount>=32)return;for(int i=0;i<pGUIDs->nGUIDCount;++i){if(pGUIDs->dwPlayerGUIDs[i]==nUnitId)return;}pGUIDs->dwPlayerGUIDs[pGUIDs->nGUIDCount]=nUnitId;++pGUIDs->nGUIDCount; }
 
 // Quest 4: with neither of the first two states set, sets state 14 and adds the player to the game's quest 4
 // player list.
@@ -108,6 +96,6 @@ int sub_0000000140424BA0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg)
         return 0;
     QUESTRECORD_SetQuestState(pQuestFlags, 4, 14);
     D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pGame, 4);
-    QUESTS_AddPlayerGUID(&pQuestData->tPlayerGUIDs, !pPlayer ? -1 : pPlayer->dwUnitId);
+    QUESTS_AddPlayerGUID(&pQuestData->tGUIDsE0, !pPlayer ? -1 : pPlayer->dwUnitId);
     return 0;
 }

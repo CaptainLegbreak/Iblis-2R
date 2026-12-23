@@ -71,25 +71,8 @@ inline void QUESTS_SetGlobalState(D2GameStrc* pGame, int nQuest, int nState)
 }
 
 // QUESTS_AddPlayerGUID: adds a GUID to a list of at most 32, once.
-inline void QUESTS_AddPlayerGUID(D2QuestGUIDStrc* pGUIDs, int nGUID)
-{
-    const int nCount = pGUIDs->nGUIDCount;
-    if (nCount >= 32)
-        return;
-    int i = 0;
-    if (nCount)
-    {
-        const int* pGUID = pGUIDs->dwPlayerGUIDs;
-        do
-        {
-            if (*pGUID == nGUID)
-                return;
-        }
-        while (++pGUID, ++i < nCount);
-    }
-    pGUIDs->dwPlayerGUIDs[nCount] = nGUID;
-    ++pGUIDs->nGUIDCount;
-}
+inline void QUESTS_AddPlayerGUID(D2QuestGUIDStrc* g, int id) { if(g->nGUIDCount>=32)return;for(int i=0;i<g->nGUIDCount;++i){if(g->dwPlayerGUIDs[i]==id)return;}g->dwPlayerGUIDs[g->nGUIDCount]=id;++g->nGUIDCount; }
+inline int UNITS_GetUnitId(D2UnitStrc* pUnit) { int nId = -1; if (pUnit) nId = pUnit->dwUnitId; return nId; }
 
 // Quest 8 callback 11: on 201/253 sets the player's state 0 and state 13 in the game's shared record; on 244/125
 // adds the player to the quest's GUID list.
@@ -109,6 +92,6 @@ void sub_0000000140408900(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     }
     else if (nMessage == 244 && nOption == 125)
     {
-        QUESTS_AddPlayerGUID(&pQuestData->tGUIDs, !pQuestArg->pPlayer ? -1 : pQuestArg->pPlayer->dwUnitId);
+        QUESTS_AddPlayerGUID(&pQuestData->tGUIDs, UNITS_GetUnitId(pQuestArg->pPlayer));
     }
 }

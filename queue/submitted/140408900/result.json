@@ -1,0 +1,64 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140408900",
+ "target": "sub_0000000140408900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_SetQuestState, QUESTS_SetGlobalState, QUESTS_AddPlayerGUID, UNITS_GetUnitId"
+ ],
+ "functions_verified": [
+  "0x0000000140408900"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xda",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x100",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x126",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b63184441dcf440718a36bcd5c6c6328249ea26f856413b4a208545c155c3269",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:13:56",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 11:04:04",
+   "released": "2026-12-13 11:10:57",
+   "reason": "Quest 8 callback 11 (pfCallback slot 0x2C8): 201/253 sets player 8:0 and global 8:13; 244/125 adds player GUID to the list at +0x20 (count +0xA0, max 32). Only the GUID count register differs (retail r10d, ours r8d) with an int i + pointer do-while; all else equal.",
+   "compiles": 12,
+   "distance": 1021,
+   "last_problem": "sub_0000000140408900: ours is 324 bytes, the original is 303",
+   "best": true
+  }
+ ]
+}
