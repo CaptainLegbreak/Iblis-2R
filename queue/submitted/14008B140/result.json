@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014008B140",
+ "target": "sub_000000014008B140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Assign_14008B140, Copy_14008B140"
+ ],
+ "functions_verified": [
+  "0x000000014008B140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "603442a1774789d82f9e6b815d96f8fa289b416e706adc30b5efd807c6f96ed8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 01:57:06",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-20 02:39:29",
+   "released": "2026-12-20 02:42:49",
+   "reason": "allocate call: vtable in r9 not rax (1 byte, shifts loop alignment); body otherwise matches",
+   "compiles": 12,
+   "distance": 1004,
+   "last_problem": "sub_000000014008B140: ours is 202 bytes, the original is 186",
+   "best": true
+  }
+ ]
+}

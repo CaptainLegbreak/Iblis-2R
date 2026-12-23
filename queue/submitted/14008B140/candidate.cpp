@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include <new>
 using U64 = unsigned long long;
 struct IAllocator_415AEB00
@@ -27,6 +28,12 @@ struct SmallVector_14008B140
     Item_14008B140 aLocal[128];             // 0x18
 };
 
+template<class T> inline Item_14008B140* Copy_14008B140(const T* pFirst, const T* pLast, T* pDest)
+{
+    for (; pFirst != pLast; ++pFirst, ++pDest)
+        new (pDest) T(*pFirst);
+    return pDest;
+}
 inline void Assign_14008B140(SmallVector_14008B140* pThis, const Item_14008B140* pFirst, const Item_14008B140* pLast)
 {
     U64 nCount = pLast - pFirst;
@@ -39,8 +46,7 @@ inline void Assign_14008B140(SmallVector_14008B140* pThis, const Item_14008B140*
         pThis->pData = pDest;
         pThis->nCapacity = nCount & 0x7fffffffffffffffull;
     }
-    for (; pFirst != pLast; ++pFirst, ++pDest)
-        new (pDest) Item_14008B140(*pFirst);
+    Copy_14008B140(pFirst, pLast, pDest);
     pThis->nSize = nCount;
 }
 
