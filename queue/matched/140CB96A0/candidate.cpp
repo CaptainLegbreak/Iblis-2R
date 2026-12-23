@@ -28,7 +28,6 @@ return static_cast<const D2UIPointStrc&>(result);}
 
 }
 
-
 extern "C" unsigned long long __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
 struct Point { int x, y; };
@@ -39,7 +38,6 @@ Widget* sub_00000001401E3850();   // 0x00000001401E3850
 void sub_0000000140679B60(Widget* pTooltip, const char* szName, Rect_140673810 tRect, void* pText, const char* szExtra);   // 0x0000000140679B60
 struct TipWidget_140673810;
 void sub_0000000140673810(TipWidget_140673810* pWidget);   // 0x0000000140673810
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Hover_140CB96A0
 {
@@ -98,7 +96,7 @@ void TipButton_140CB96A0::Update()
         {
             Widget* pTooltip = sub_00000001401E3850();
             if (pTooltip)
-                sub_0000000140679B60(pTooltip, szText, tRect, tTipText, g_00000001415F6C40);
+                sub_0000000140679B60(pTooltip, szText, tRect, tTipText, "");
         }
     }
 }

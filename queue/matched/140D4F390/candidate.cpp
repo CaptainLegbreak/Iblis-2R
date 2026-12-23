@@ -25,8 +25,6 @@ Widget* sub_000000014068FC60(UI* pUI, const char* szName);   // 0x000000014068FC
 WidgetType* sub_0000000140D4DD00();   // 0x0000000140D4DD00
 // iblis: differs this caller compares the returned type pointer with each widget ancestor; the void wrapper ignores it
 
-extern const char g_000000014179E810[];   // 0x000000014179E810
-
 struct Box_140D4F390
 {
     int aValues[4];
@@ -82,7 +80,7 @@ void sub_0000000140D4F390(Owner_140D4F390* pOwner)
 {
     if (!g_0000000141EF6910)
         return;
-    OptionsPanel_140D4F390* pPanel = static_cast<OptionsPanel_140D4F390*>(FindTyped_140D4F390<sub_0000000140D4DD00>(g_000000014179E810));
+    OptionsPanel_140D4F390* pPanel = static_cast<OptionsPanel_140D4F390*>(FindTyped_140D4F390<sub_0000000140D4DD00>("CharacterOptionsPanel"));
     if (!pPanel)
         return;
     pOwner->pFirstTarget->tBox = pOwner->pFirstSource->bAlternate ? pPanel->tAlternate : pPanel->tNormal;

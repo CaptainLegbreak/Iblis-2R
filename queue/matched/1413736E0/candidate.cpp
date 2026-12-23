@@ -12,8 +12,6 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 struct Text_1413736E0
 {
     char* pData;
@@ -41,7 +39,6 @@ struct RequestSource;
 struct RequestContext;
 void sub_0000000141375830(RequestSource* pSource, RequestBody* pBody, RequestTarget* pTarget, void* pExtra, bool bFlag, RequestContext* pContext);   // 0x0000000141375830
 
-
 struct OnceRequest
 {
     char unk0x00[0x8];          // 0x00
@@ -59,7 +56,7 @@ int sub_00000001413736E0(OnceRequest* pRequest, void* pExtra)
         return 0;
     pRequest->bStarted = true;
     RequestSource* pSource = pRequest->pSource;
-    Text_1413736E0 tContext(g_00000001415F6C40, 0);
+    Text_1413736E0 tContext("", 0);
     sub_0000000141375830(pSource, (RequestBody*)pRequest->aBody, pRequest->pTarget, pExtra, true, (RequestContext*)&tContext);
     return 0;
 }

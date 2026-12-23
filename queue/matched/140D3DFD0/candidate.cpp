@@ -58,7 +58,6 @@ struct Panel_140D3DFD0 : Widget
     unsigned long long nTime;         // 0x218
 };
 
-extern const char g_000000014171EA38[];   // 0x000000014171EA38
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
 WidgetType* sub_000000014066C0A0();   // 0x000000014066C0A0
 // iblis: differs this caller compares the returned type pointer with each widget ancestor; the void wrapper ignores it
@@ -90,7 +89,7 @@ inline Widget* FindTyped_140D3DFD0(Panel_140D3DFD0* pPanel, const char* szName)
 // 0x0000000140D3DFD0
 void sub_0000000140D3DFD0(Panel_140D3DFD0* pPanel)
 {
-    Button_140D3DFD0* pConfirm = (Button_140D3DFD0*)FindTyped_140D3DFD0<sub_000000014066C0A0>(pPanel, g_000000014171EA38);
+    Button_140D3DFD0* pConfirm = (Button_140D3DFD0*)FindTyped_140D3DFD0<sub_000000014066C0A0>(pPanel, "Confirm");
     if (pConfirm)
     {
         pPanel->pConfirm = pConfirm;

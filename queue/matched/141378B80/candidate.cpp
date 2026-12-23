@@ -38,7 +38,6 @@ struct String_140035890
 
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 extern "C" __declspec(dllimport) int __stdcall GetComputerNameW(wchar_t* lpBuffer, unsigned long* nSize);
 extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int CodePage, unsigned long dwFlags, const wchar_t* lpWideCharStr, int cchWideChar, char* lpMultiByteStr, int cbMultiByte, const char* lpDefaultChar, int* lpUsedDefaultChar);
@@ -52,7 +51,7 @@ String_140035890* sub_0000000141378B80(String_140035890* pResult)
     unsigned long nNameSize = 0xFF;
     if (!GetComputerNameW(aName, &nNameSize))
     {
-        sub_000000014005CDA0(pResult, g_00000001415F6C40, 0);
+        sub_000000014005CDA0(pResult, "", 0);
         return pResult;
     }
 

@@ -185,7 +185,6 @@ struct KeptImpl_1410FF6A0 : FunctionImplBase, Kept_1410FF6A0
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 // The empty text.
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Text_1410FF6A0
 {
@@ -245,7 +244,7 @@ struct Owner_1410FFDD0
     __forceinline void Send()
     {
         void* pTarget = this->pTarget;
-        sub_000000014113F8E0(pTarget, (char*)this + 0x58, (char*)pListener + 8, (char*)pListener + 0x30, (const Request_1411024A0*)&(const Text_1410FF6A0&)Text_1410FF6A0(g_00000001415F6C40, 0), &(const Function_14008F8C0&)Function_14008F8C0((CallbackImpl_1410FF6A0*)nullptr, BoundCallback_1410FF6A0(&sub_00000001410FF830, this)));
+        sub_000000014113F8E0(pTarget, (char*)this + 0x58, (char*)pListener + 8, (char*)pListener + 0x30, (const Request_1411024A0*)&(const Text_1410FF6A0&)Text_1410FF6A0("", 0), &(const Function_14008F8C0&)Function_14008F8C0((CallbackImpl_1410FF6A0*)nullptr, BoundCallback_1410FF6A0(&sub_00000001410FF830, this)));
     }
 
     void SetStateKnown(int nTo) { pListener->SetState(nId, nTo); nId = nTo; }

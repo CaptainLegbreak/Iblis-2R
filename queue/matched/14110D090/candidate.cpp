@@ -1,5 +1,3 @@
-extern const char g_00000001416D2B78[];   // 0x00000001416D2B78
-
 class Target_000000014110D090
 {
 public:
@@ -31,5 +29,5 @@ void sub_000000014110D090(Message_000000014110D090* pMessage, const int* pValue)
         pMessage->tTarget.Get()->Apply(pValue);
         return;
     }
-    pMessage->tTarget.Get()->Apply(g_00000001416D2B78);
+    pMessage->tTarget.Get()->Apply("");
 }

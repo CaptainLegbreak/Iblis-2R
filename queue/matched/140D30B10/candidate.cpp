@@ -16,7 +16,6 @@ struct Widget {
     virtual void slot10() = 0;
     virtual WidgetType* type() = 0;
 };
-extern const char g_0000000141741100[]; // 0x141741100
 struct UI;
 extern UI* g_0000000141EF6910; // 0x141EF6910
 Widget* sub_000000014068FC60(UI*, const char*); // 0x14068FC60
@@ -27,7 +26,7 @@ inline Widget* FindFocus_140D30B10()
 {
     if (g_0000000141EF6910)
     {
-        Widget* pChild = sub_000000014068FC60(g_0000000141EF6910, g_0000000141741100);
+        Widget* pChild = sub_000000014068FC60(g_0000000141EF6910, "LadderPanel");
         if (pChild)
         {
             WidgetType* pExpected = sub_0000000140D2E510();

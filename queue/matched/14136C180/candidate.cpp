@@ -44,8 +44,6 @@ struct Client_14136C180
     bool bBusy;                             // 0x50
 };
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 struct Request_14136C180
 {
     char pad0[8];
@@ -64,7 +62,7 @@ void Request_14136C180::OnResponse(const Status_14136C180* pStatus, const JsonVa
     pClient->bBusy = false;
     if (tStatus.nValue)
     {
-        reinterpret_cast<Listener_14136C180*>(&pClient->pListener)->OnFailed(nRequest, tStatus, g_00000001415F6C40);
+        reinterpret_cast<Listener_14136C180*>(&pClient->pListener)->OnFailed(nRequest, tStatus, "");
         return;
     }
     ReadLocales(tRoot);
@@ -82,6 +80,6 @@ void Request_14136C180::ReadLocales(const JsonValue_14136C180& tRoot)
     {
         Status_14136C180 tParse;
         tParse.nValue = 0xA00000009ull;   // code 9, category 10
-        reinterpret_cast<Listener_14136C180*>(&pClient->pListener)->OnFailed(nRequest, tParse, g_00000001415F6C40);
+        reinterpret_cast<Listener_14136C180*>(&pClient->pListener)->OnFailed(nRequest, tParse, "");
     }
 }

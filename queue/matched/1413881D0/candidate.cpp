@@ -15,7 +15,6 @@ void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 
 extern const char g_0000000141800E00[];   // 0x0000000141800E00
 // iblis: differs this unit declares it on its own view of the same types
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Session_141386F30;
 void sub_0000000141386F30(Session_141386F30* pThis);   // 0x0000000141386F30
@@ -105,6 +104,6 @@ void Handler_1413881D0::sub_00000001413881D0(void* pSender, const bool* pbValue)
         sub_0000000141386F30((Session_141386F30*)pOwner);
     else
     {
-        pOwner->tNotifier.Show(MakeMessageId_1413881D0(9, 5), g_00000001415F6C40);
+        pOwner->tNotifier.Show(MakeMessageId_1413881D0(9, 5), "");
     }
 }

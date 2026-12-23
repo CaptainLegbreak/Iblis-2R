@@ -6,7 +6,6 @@ void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 extern int g_0000000141D38140;   // 0x0000000141D38140
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 // The characters of a shared text, after their count and length. The count is a std::atomic<int>: the original changes it
 // with lock inc [p+8] and lock xadd [p+8].
 struct Shared_0000000140614050
@@ -52,7 +51,6 @@ struct SharedRef_0000000140614050
     Shared_0000000140614050* pShared;       // 0x00
 };
 __declspec(noalias) void sub_000000014061D0E0(SharedRef_0000000140614050* pRef, Shared_0000000140614050* pShared);   // 0x000000014061D0E0
-
 
 // Holds a counted object.
 struct Ref_140FE2730
@@ -238,7 +236,6 @@ struct Call_1408B6BD0;
 typedef void (*Handler_1408B6BD0)(void* pContext, void* pCode, void* pData, void* pSize, void* pUser, void* pResult);
 void sub_00000001408B6BD0(Call_1408B6BD0* pCall, void* pUnused, Handler_1408B6BD0 pHandler);   // 0x00000001408B6BD0
 
-
 // Links the script functions that read an animation path at a time, for one particle and for many, to their code.
 // 0x0000000140FE2730
 bool sub_0000000140FE2730()
@@ -247,7 +244,7 @@ bool sub_0000000140FE2730()
     const TextView_141083170 tScope("samplerAnimPath", 15);
     for (unsigned int nWay = 0; nWay < 2; ++nWay)
     {
-        const char* szEnd = nWay ? "_pCtxI" : g_00000001415F6C40;
+        const char* szEnd = nWay ? "_pCtxI" : "";
         Binding_141083170 tBinding;
         for (unsigned int i = 0; i < 2; ++i)
         {

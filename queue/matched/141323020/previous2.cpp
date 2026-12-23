@@ -1,0 +1,425 @@
+// Creates a console variable by name, or returns the one that already exists; a second log source under the same name
+// is an error.
+#include "D2R/Allocator.h"
+
+extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
+#pragma intrinsic(_InterlockedCompareExchange)
+extern "C" long _InterlockedExchangeAdd(long volatile* pDest, long nValue);
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_InterlockedExchangeAdd, _ReadWriteBarrier)
+
+struct String_140035890
+{
+    char* pData;                    // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
+    char aBuffer[16];               // 0x18
+};
+struct String_140088E90
+{
+    char* pData;                    // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10
+    char aBuffer[16];               // 0x18
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+};
+struct String_0000000140BC1560
+{
+    char* pData;                    // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10
+    char aBuffer[16];               // 0x18
+    String_0000000140BC1560(const char* szFormat, ...);   // 0x0000000140BC1560
+};
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+long long sub_000000014005EF30(char* pThis);   // 0x000000014005EF30
+unsigned long long sub_000000014005F220(const char* pText, unsigned long long nTextSize, const char* pNeedle, unsigned long long nStart, unsigned long long nNeedleSize);   // 0x000000014005F220
+[[noreturn]] void sub_00000001413995E0(const char* szExpression, const char* szFile, int nLine);   // 0x00000001413995E0
+// iblis: differs its matched body ignores the three arguments every caller passes
+extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
+
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+
+struct RefCount_141323020
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void DestroyObject();   // slot 2
+    virtual void DestroySelf();     // slot 3
+    volatile long nUses;            // 0x08
+    volatile long nWeaks;           // 0x0C
+};
+inline bool TryAddRef(RefCount_141323020* pRep)
+{
+    _ReadWriteBarrier();   // an atomic load
+    long nCount = pRep->nUses;
+    while (nCount != 0)
+    {
+        long nOld = _InterlockedCompareExchange(&pRep->nUses, nCount + 1, nCount);
+        if (nOld == nCount)
+            return true;
+        nCount = nOld;
+    }
+    return false;
+}
+// A type-erased callable: bit 0 set means a heap pointer, clear means the object lives here.
+struct ICallable_141323020
+{
+    virtual void Destroy(int nFlags);
+    virtual void Invoke(void* pA, const bool* pB, const char* pC);
+};
+struct Function_141323020
+{
+    union { unsigned long long nValue; unsigned char bOnHeap : 1; };
+    char aStorage[0x20];
+    ICallable_141323020* Get()
+    {
+        return bOnHeap ? (ICallable_141323020*)(nValue & ~1ull) : (ICallable_141323020*)this;
+    }
+    void operator()(void* pA, bool bPlain, char nZero) { Get()->Invoke(pA, &bPlain, &nZero); }
+};
+struct IParser_141323020
+{
+    virtual void Destroy(int nFlags);
+    virtual void Invoke(const String_140035890* pText);
+};
+struct ParseFunction_141323020
+{
+    union { unsigned long long nValue; unsigned char bOnHeap : 1; };
+    char aStorage[0x20];
+    IParser_141323020* Get()
+    {
+        return bOnHeap ? (IParser_141323020*)(nValue & ~1ull) : (IParser_141323020*)this;
+    }
+    void operator()(const String_140035890& tText) { const String_140035890* p = &tText; Get()->Invoke(p); }
+};
+struct CVar_141323020
+{
+    char _unk0x00[0xB0];
+    int nFlags;                             // 0xB0
+    char _unk0xB4[0x128 - 0xB4];
+    Function_141323020 tPrint;              // 0x128
+    ParseFunction_141323020 tParse;         // 0x150
+    char _unk0x178[8];
+};
+// A shared pointer; copying one takes a reference only while the object is still alive.
+struct Shared_141323020
+{
+    CVar_141323020* pObject;
+    RefCount_141323020* pRep;
+    Shared_141323020() : pObject(0), pRep(0) {}
+    Shared_141323020(CVar_141323020* p, RefCount_141323020* r) : pObject(p), pRep(r) {}
+    Shared_141323020(const Shared_141323020& tOther) : pObject(tOther.pObject), pRep(tOther.pRep)
+    {
+        if (pRep && !TryAddRef(pRep))
+            pObject = 0;
+    }
+    Shared_141323020(Shared_141323020&& tOther) : pObject(tOther.pObject), pRep(tOther.pRep)
+    {
+        tOther.pObject = 0;
+        tOther.pRep = 0;
+    }
+    __forceinline ~Shared_141323020()
+    {
+        if (pRep && _InterlockedExchangeAdd(&pRep->nUses, -1) == 1)
+        {
+            RefCount_141323020* pCount = pRep;
+            pCount->DestroyObject();
+            const long nLeft = _InterlockedExchangeAdd(&pCount->nWeaks, -1);
+            if (nLeft - 1 == 0)
+                pRep->DestroySelf();
+        }
+    }
+    void Swap(Shared_141323020& tOther)
+    {
+        CVar_141323020* p = pObject; pObject = tOther.pObject; *(CVar_141323020* volatile*)&tOther.pObject = p;
+        RefCount_141323020* r = *(RefCount_141323020* volatile*)&tOther.pRep; tOther.pRep = pRep; pRep = r;
+    }
+    __forceinline void Assign(const Shared_141323020& tOther) { Shared_141323020(tOther).Swap(*this); }
+    __forceinline void Assign(Shared_141323020&& tOther) { Shared_141323020((Shared_141323020&&)tOther).Swap(*this); }
+};
+struct Key_140095180 { const char* data; unsigned long long size; };
+struct VarNode_141323020
+{
+    void* pNext;                            // 0x00
+    char aKey[0x28];                        // 0x08
+    Shared_141323020 tVar;                  // 0x30
+};
+struct DefaultNode_141323020
+{
+    void* pNext;                            // 0x00
+    char aKey[0x28];                        // 0x08
+    String_140035890 tText;                 // 0x30
+};
+struct OverrideNode_141323020
+{
+    void* pNext;                            // 0x00
+    char aKey[0x28];                        // 0x08
+    String_140088E90 tOld;                  // 0x30
+    String_140035890 tText;                 // 0x58
+};
+struct Iterator_140095180
+{
+    void* node;
+    void** bucket;
+    void** end;
+    Iterator_140095180(void* n, void** b, void** e) : node(n), bucket(b), end(e) {}
+};
+struct Map_140095180
+{
+    unsigned long long capacity;
+    void** buckets;
+    unsigned long long count;
+    float fMaxLoad;
+    Iterator_140095180 Find(const Key_140095180& key) const;   // 0x0000000140095180
+};
+Shared_141323020* sub_0000000141324C40(Map_140095180* pMap, const Key_140095180* pKey);   // 0x0000000141324C40
+struct Array_70DF20;
+struct SharedPtr_140548190;
+void sub_000000014070DF20(Array_70DF20* p, SharedPtr_140548190* source);   // 0x000000014070DF20
+
+// A string built from a literal and freed when it goes away.
+struct Text_1413253D0 : String_140035890
+{
+    Text_1413253D0(const char* p, unsigned long long n) { sub_000000014005CDA0(this, p, n); }
+    ~Text_1413253D0()
+    {
+        if (!(nCapacity & 0x8000000000000000))
+        {
+            char* pOld = pData;
+            sub_0000000140BB4BD0()->Free(pOld);
+        }
+    }
+};
+struct Stats_141320320
+{
+    double dAverage;                    // 0x00
+    double dMin;                        // 0x08
+    double dMax;                        // 0x10
+    double dTotal;                      // 0x18
+};
+struct Stats_141320D30;
+void sub_0000000141320D30(const int* pValue, Stats_141320D30* pStats, int nMode);   // 0x0000000141320D30
+union Tagged14005F1C0
+{
+    unsigned char bHeap : 1;
+    unsigned long long nValue;
+};
+void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
+struct PayloadSlot_14111A250;
+void sub_000000014111A250(PayloadSlot_14111A250* pThis, PayloadSlot_14111A250* pOther);   // 0x000000014111A250
+// A function object made from a method bound to its variable.
+struct Bound_1413253D0
+{
+    union { unsigned long long nValue; const void* pVtbl; unsigned char bOnHeap : 1; };
+    void* pOwner;
+    char aRest[0x18];
+    Bound_1413253D0(const void* pTable, void* p) { pVtbl = pTable; pOwner = p; }
+    ICallable_141323020* Get() { return bOnHeap ? (ICallable_141323020*)(nValue & ~1ull) : (ICallable_141323020*)this; }
+    ~Bound_1413253D0()
+    {
+        ICallable_141323020* p = Get();
+        if (p)
+        {
+            p->Destroy(0);
+            sub_000000014005F1C0((Tagged14005F1C0*)this);
+        }
+    }
+};
+extern void* g_00000001417F7198[];   // 0x00000001417F7198
+extern void* g_00000001417F75D8[];   // 0x00000001417F75D8
+extern void* g_00000001417F7770[];   // 0x00000001417F7770
+extern void* g_00000001417F7858[];   // 0x00000001417F7858
+
+// What every console variable holds.
+struct VarBase_1413253D0
+{
+    const void* pVtbl;                      // 0x00
+    char _unk0x08[0xB0 - 0x08];
+    int nFlags;                             // 0xB0
+    char _unk0xB4[4];
+    Stats_141320320 tStats;                 // 0xB8
+    char _unk0xD8[0x120 - 0xD8];
+    int nMode;                              // 0x120
+    char _unk0x124[4];
+    Function_141323020 tPrint;              // 0x128
+    ParseFunction_141323020 tParse;         // 0x150
+    VarBase_1413253D0(const Key_140095180& tName, const Key_140095180& tHelp, const String_140035890& tType, const String_140035890& tKind, int nFlags);   // 0x000000014131EE40
+};
+// The variable's flags; a class of its own that is copied into the constructor's argument.
+struct Flags_1413253D0
+{
+    int n;
+    Flags_1413253D0(const Flags_1413253D0& tOther) : n(tOther.n) {}
+};
+// A console variable of one type: its value and its default.
+struct Var_1413253D0 : VarBase_1413253D0
+{
+    int nValue;
+    int nDefault;
+    __forceinline Var_1413253D0(const Key_140095180& tName, const Key_140095180& tHelp, int n, Flags_1413253D0 tFlags)
+        : VarBase_1413253D0(tName, tHelp, Text_1413253D0("s32", 3), Text_1413253D0("s32", 3), tFlags.n)
+    {
+        nDefault = n;
+        nValue = n;
+        pVtbl = g_00000001417F7770;
+        sub_0000000141320D30((const int*)&nDefault, (Stats_141320D30*)&tStats, nMode);
+        { Bound_1413253D0 t(g_00000001417F75D8, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tPrint); }
+        { Bound_1413253D0 t(g_00000001417F7858, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tParse); }
+    }
+};
+// The reference counts with the variable behind them.
+struct Block_141323020
+{
+    const void* pVtbl;                      // 0x00
+    long nUses;                             // 0x08
+    long nWeaks;                            // 0x0C
+    Var_1413253D0 tVar;                     // 0x10
+    __forceinline Block_141323020(const Key_140095180& tName, const Key_140095180& tHelp, const int& nValue, const Flags_1413253D0& tFlags)
+        : pVtbl(g_00000001417F7198), nUses(1), nWeaks(1), tVar(tName, tHelp, nValue, tFlags) {}
+};
+// Builds the variable and its reference counts in the memory given.
+// 0x00000001413253D0
+static __declspec(noinline) RefCount_141323020* sub_00000001413253D0(void* pBlock, const Key_140095180* pName, const Key_140095180* pHelp, const int* pValue, const int* pFlags)
+{
+    Block_141323020* p = (Block_141323020*)pBlock;
+    p->Block_141323020::Block_141323020(*pName, *pHelp, *pValue, *(const Flags_1413253D0*)pFlags);
+    return (RefCount_141323020*)p;
+}
+
+struct Writer1403265B0
+{
+    const void* pVTable;            // 0x00
+    char* _unk0x08;                 // 0x08
+    char* _unk0x10;                 // 0x10
+    char* _unk0x18;                 // 0x18
+    char* pStart;                   // 0x20
+    char* pCursor;                  // 0x28
+    char* _unk0x30;                 // 0x30
+    char* pBuffer;                  // 0x38
+    unsigned long long nLength;     // 0x40
+    long long nCapacity;            // 0x48
+    char aInline[16];               // 0x50
+    int nMode;                      // 0x60
+};
+void sub_00000001403265B0(Writer1403265B0* pWriter);   // 0x00000001403265B0
+extern const int g_0000000141732028[];   // 0x0000000141732028
+extern const char g_0000000141732118[];   // 0x0000000141732118
+extern const char g_0000000141792910[];   // 0x0000000141792910
+extern const char g_0000000141732110[];   // 0x0000000141732110
+struct StreamBase_14150F240
+{
+    const void* pVTable;            // 0x00
+    Writer1403265B0* pBuf;          // 0x08
+    int nState;                     // 0x10
+};
+struct StringStream_14150F240
+{
+    const int* pVbTable;            // 0x00
+    Writer1403265B0 tWriter;        // 0x08
+    StreamBase_14150F240 tBase;     // 0x70
+};
+
+struct VarArray_141323020
+{
+    char aData[0x18];
+    __forceinline void Push(Shared_141323020&& tVar) { sub_000000014070DF20((Array_70DF20*)this, (SharedPtr_140548190*)&tVar); }
+    __forceinline void PushV(Shared_141323020 tVar) { sub_000000014070DF20((Array_70DF20*)this, (SharedPtr_140548190*)&tVar); }
+};
+struct Registry_141323020
+{
+    char _unk0x00[8];
+    Map_140095180 tDefaults;        // 0x08
+    Map_140095180 tOverrides;       // 0x28
+    bool bChecked;                  // 0x48
+    char _unk0x49[0x68 - 0x49];
+    VarArray_141323020 aVars;               // 0x68
+    Map_140095180 tVars;            // 0x80
+
+    void sub_0000000141323020(const Key_140095180& tName, const Key_140095180& tHelp, int nValue, int nFlags, Shared_141323020& tOut);
+};
+
+// 0x0000000141323020
+void Registry_141323020::sub_0000000141323020(const Key_140095180& tName, const Key_140095180& tHelp, int nValue, int nFlags, Shared_141323020& tOut)
+{
+    {
+        VarNode_141323020* pFound;
+        {
+            Iterator_140095180 itFound = tVars.Find(tName);
+            pFound = (VarNode_141323020*)itFound.node;
+        }
+        if (pFound)
+        {
+            if (bChecked && sub_000000014005F220(tName.data, tName.size, "Log.Source.", 0, 11) != 0)
+            {
+                String_0000000140BC1560 tMessage("Duplicate var found: %s", sub_000000014005EF30((char*)&tName));
+                sub_00000001413995E0(g_00000001415F6C40, g_00000001415F6C40, 0);
+            }
+            tOut.Assign(pFound->tVar);
+            return;
+        }
+    }
+
+    void* pMemory = GetAllocator()->Allocate(0x190, 0x10);
+    Block_141323020* pBlock = !pMemory ? 0 : (Block_141323020*)sub_00000001413253D0(pMemory, &tName, &tHelp, &nValue, &nFlags);
+    tOut.Assign(Shared_141323020((CVar_141323020*)&pBlock->tVar, (RefCount_141323020*)pBlock));
+
+    Iterator_140095180 itDefault = tDefaults.Find(tName);
+    if (itDefault.node)
+        tOut.pObject->tParse(((DefaultNode_141323020*)itDefault.node)->tText);
+
+    Iterator_140095180 itOverride = tOverrides.Find(tName);
+    OverrideNode_141323020* pOverride = (OverrideNode_141323020*)itOverride.node;
+    if (pOverride)
+    {
+        StringStream_14150F240 tStream;
+        tStream.pVbTable = g_0000000141732028;
+        tStream.tBase.pBuf = &tStream.tWriter;
+        tStream.tBase.pVTable = g_0000000141792910;
+        tStream.tBase.nState = 0;
+        Writer1403265B0* pWriter = &tStream.tWriter;
+        pWriter->pVTable = g_0000000141732118;
+        pWriter->_unk0x08 = nullptr;
+        pWriter->_unk0x10 = nullptr;
+        pWriter->_unk0x18 = nullptr;
+        pWriter->pStart = nullptr;
+        pWriter->pCursor = nullptr;
+        pWriter->_unk0x30 = nullptr;
+        pWriter->nLength = 0;
+        pWriter->pBuffer = pWriter->aInline;
+        pWriter->nCapacity = 0x800000000000000F;
+        pWriter->pBuffer[0] = 0;
+        pWriter->nMode = 0x10;
+        Function_141323020* pf = &tOut.pObject->tPrint;
+        (*pf)(&tStream, true, 0);
+        tOut.pObject->tParse(pOverride->tText);
+        String_140035890 tText;
+        unsigned long long nLength = pWriter->pCursor - pWriter->pStart;
+        if (nLength > pWriter->nLength)
+        {
+            pWriter->pBuffer[nLength] = 0;
+            pWriter->nLength = nLength;
+        }
+        sub_000000014005CDA0(&tText, pWriter->pBuffer, pWriter->nLength);
+        pOverride->tOld.MoveFrom((String_140088E90&)tText);
+        if (!(tText.nCapacity & 0x8000000000000000))
+        {
+            char* pData = tText.pData;
+            sub_0000000140BB4BD0()->Free(pData);
+        }
+        sub_00000001403265B0(pWriter);
+        *(const void* volatile*)((char*)&tStream + tStream.pVbTable[1]) = g_0000000141732110;
+    }
+    tOut.pObject->nFlags = 0;
+    sub_0000000141324C40(&tVars, &tName)->Assign(tOut);
+    VarArray_141323020* p = &aVars;
+    p->Push(Shared_141323020(tOut));
+}

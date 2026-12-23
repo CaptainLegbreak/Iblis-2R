@@ -27,7 +27,6 @@ struct String_140035890
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
     char aBuffer[16];               // 0x18
 };
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct String_140088E90;
 // Sends one request with the given method name, body and owner.
@@ -37,7 +36,7 @@ void sub_0000000141337050(void* pClient, void* pUrl, String_140088E90* pMethod, 
 // 0x0000000141336970
 void sub_0000000141336970(void* pClient, void* pUrl, void* pHeaders, void* pCallback)
 {
-    String_140035890 tBody(g_00000001415F6C40, 0);
+    String_140035890 tBody("", 0);
     String_140035890 tMethod("DELETE", 6);
     sub_0000000141337050(pClient, pUrl, (String_140088E90*)&tMethod, &tBody, pHeaders, pCallback, nullptr);
 }

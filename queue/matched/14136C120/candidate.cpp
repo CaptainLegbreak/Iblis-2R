@@ -23,8 +23,6 @@ struct Owner_14136C120
     void* pContext;                 // 0x10
 };
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 // 0x000000014136C120
 void sub_000000014136C120(Owner_14136C120* pOwner, void** ppItem)
 {
@@ -32,7 +30,7 @@ void sub_000000014136C120(Owner_14136C120* pOwner, void** ppItem)
     pOwner->pTarget->bFlag = false;
     if (pItem)
     {
-        pOwner->pTarget->tListener.Slot1(pOwner->pContext, pItem, g_00000001415F6C40);
+        pOwner->pTarget->tListener.Slot1(pOwner->pContext, pItem, "");
     }
     else
     {

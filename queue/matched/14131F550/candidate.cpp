@@ -40,8 +40,6 @@ struct View_14131F550
     unsigned long long nSize;
 };
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 const View_14131F550* sub_00000001404C4530(const String_140035890* pText, const View_14131F550* pPrefix, const View_14131F550* pSuffix);   // 0x00000001404C4530
 // iblis: differs open callee; prototype read from this call site
 void sub_0000000140069E00(void* pString, const char* pData, unsigned long long nLength);   // 0x0000000140069E00
@@ -79,7 +77,7 @@ Ref_14131F550* sub_000000014131F550(Ref_14131F550* pResult, const View_14131F550
     sub_0000000141320630(pFactory, pName, pParent, nullptr, 0x18, pResult);
     {
         String_140035890 sName(pName->pData, pName->nSize);
-        const View_14131F550 tSuffix = { g_00000001415F6C40, 0 };
+        const View_14131F550 tSuffix = { "", 0 };
         const View_14131F550 tPrefix = { "Stats.", 6 };
         const View_14131F550* pShort = sub_00000001404C4530(&sName, &tPrefix, &tSuffix);
         Panel_14131F550* pPanel = pResult->pPanel;

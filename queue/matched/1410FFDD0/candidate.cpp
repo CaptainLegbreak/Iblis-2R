@@ -27,7 +27,6 @@ struct String_140035890
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
     char aBuffer[16];               // 0x18
 };
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Listener_1410FFDD0;
 typedef void (*NotifyFn_1410FFDD0)(Listener_1410FFDD0* pThis, int nId, int nReason, String_140035890* pText);
@@ -60,7 +59,7 @@ void sub_00000001410FFDD0(Owner_1410FFDD0* pOwner, int nReason)
     pOwner->pListener = nullptr;
     NotifyFn_1410FFDD0 pfnNotify = pListenerHeld.v->pVtbl->pfnNotify;
     {
-        String_140035890 tText(g_00000001415F6C40, 0);
+        String_140035890 tText("", 0);
         pfnNotify(pListenerHeld.v, pOwner->nId, nReason, &tText);
     }
     pListenerHeld.v->pVtbl->pfnDeletingDestructor(pListenerHeld.v, 1);

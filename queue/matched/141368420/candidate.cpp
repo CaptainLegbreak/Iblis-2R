@@ -1,5 +1,3 @@
-extern char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 struct Unk141368420Sink
 {
     virtual void Slot0();
@@ -22,5 +20,5 @@ struct Unk141368420
 // 0x0000000141368420
 void sub_0000000141368420(Unk141368420* pThis)
 {
-    pThis->pOwner->tSink.Write(0x600000009, g_00000001415F6C40);
+    pThis->pOwner->tSink.Write(0x600000009, "");
 }

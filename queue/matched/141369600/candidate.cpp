@@ -4,7 +4,6 @@
 extern "C" unsigned long long __cdecl strlen(const char* pString);
 #pragma intrinsic(strlen)
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 extern void* g_00000001417FEEC0[];   // 0x00000001417FEEC0
 
 struct String_140035890
@@ -103,12 +102,12 @@ void Loader_141369600::sub_0000000141369600(void* pRequest, const char* szPath)
     Guard_14135FCF0 tGuard(pLock);
     if (bLoading)
     {
-        tSink.OnError(pRequest, 0x50000000Eull, g_00000001415F6C40);
+        tSink.OnError(pRequest, 0x50000000Eull, "");
         return;
     }
     if (!szPath)
     {
-        tSink.OnError(pRequest, 0x500000007ull, g_00000001415F6C40);
+        tSink.OnError(pRequest, 0x500000007ull, "");
         return;
     }
     Optional_141369600 tOptions;

@@ -1,5 +1,4 @@
 // iblis: std:c++17
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct IAllocator_415AEB00
 {
@@ -135,7 +134,7 @@ void Request_141393D10::Clear()
     Guard_141393D10 tGuard(pLock);
     if (!bReady)
     {
-        tSink.OnError(0x50000000Cull, g_00000001415F6C40);
+        tSink.OnError(0x50000000Cull, "");
         return;
     }
     sub_0000000140095230(&tValues, String_141393D10("game_info", sizeof("game_info") - 1));

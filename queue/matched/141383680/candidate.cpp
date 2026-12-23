@@ -15,7 +15,6 @@ struct Host141383680
     Settings141383680 settings;   // 0x210
 };
 
-extern char g_0000000141800968[];   // 0x0000000141800968
 void sub_000000014137D2A0(void* pTimer, int nFlags, unsigned short nPort, void* pAddress, void* pCallback); // 0x000000014137D2A0
 
 struct Upnp141383680
@@ -33,6 +32,6 @@ struct Upnp141383680
 // 0x0000000141383680
 void sub_0000000141383680(Upnp141383680* pThis)
 {
-    pThis->pHost->settings.Get(pThis->pKey, 3, g_0000000141800968, "Upnp.Timeout");
+    pThis->pHost->settings.Get(pThis->pKey, 3, "\tFailed. UPNP Timed-out.", "Upnp.Timeout");
     sub_000000014137D2A0(pThis->aTimer, 0, pThis->nPort, pThis->aAddress, pThis->aCallback);
 }

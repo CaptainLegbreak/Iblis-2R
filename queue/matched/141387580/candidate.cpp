@@ -1,6 +1,5 @@
 // Sends a named request for an entry: builds the message from the name and the session's own string, and sends it with
 // an empty callback under the entry's text; reports not ready (13) or an unknown entry (7) instead.
-extern const char g_00000001415F6C40[];     // 0x00000001415F6C40
 extern const char g_000000014180A0A8[];     // 0x0000000141800ED8
 
 // A callable slot: 1 alone is empty.
@@ -133,13 +132,13 @@ void Service_141387580::sub_0000000141387580(unsigned long long nKey, const char
     Guard_141387580 tGuard(pLock);
     if (!bReady)
     {
-        tErrors.Report(0x50000000Dull, g_00000001415F6C40);
+        tErrors.Report(0x50000000Dull, "");
         return;
     }
     Node_141387580* pNode = Find(nKey);
     if (!pNode)
     {
-        tErrors.Report(0x500000007ull, g_00000001415F6C40);
+        tErrors.Report(0x500000007ull, "");
         return;
     }
     Message_141387580 tMessage;

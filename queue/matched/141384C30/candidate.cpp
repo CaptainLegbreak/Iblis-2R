@@ -1,6 +1,5 @@
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Source_141384C30
 {
@@ -31,7 +30,7 @@ void* sub_0000000141384C30(Object_141384C30* pObject, void* pOut)
     }
     else
     {
-        sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_00000001415F6C40, 0);
+        sub_000000014005CDA0((String_140035890*)pOut, "", 0);
     }
 
     return pOut;

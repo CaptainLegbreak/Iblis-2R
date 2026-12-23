@@ -2,11 +2,10 @@
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_00000001418055D0[];   // 0x00000001418055D0
 
 // 0x00000001413C0E60
 void* sub_00000001413C0E60(void* pThis, void* pOut)
 {
-    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_00000001418055D0, 67);
+    sub_000000014005CDA0((String_140035890*)pOut, "classic.protocol.external.v1.terror_zones.TerrorZonesMessageRequest", 67);
     return pOut;
 }

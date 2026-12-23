@@ -2,11 +2,10 @@
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_0000000141808310[];   // 0x0000000141808310
 
 // 0x00000001413E6560
 void* sub_00000001413E6560(void* pThis, void* pOut)
 {
-    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_0000000141808310, 62);
+    sub_000000014005CDA0((String_140035890*)pOut, "classic.protocol.external.v1.character.CreateCharacterResponse", 62);
     return pOut;
 }

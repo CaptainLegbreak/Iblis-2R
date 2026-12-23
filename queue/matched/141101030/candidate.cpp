@@ -39,7 +39,6 @@ struct View_141101030
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 // The empty text.
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Text_141101030
 {
@@ -95,7 +94,7 @@ struct Launcher_141101030
 // the original (link-time code generation folded them into 0x141133390 and dropped them); the values here only keep the order.
 static __forceinline Text_141101030 WriteEmpty(Launcher_141101030* pLauncher)
 {
-    Text_141101030 tValue(g_00000001415F6C40, 0);
+    Text_141101030 tValue("", 0);
     sub_0000000141133390(String_0000000140BC1560("%s%s", "Software\\Blizzard Entertainment\\Battle.net\\Launch Options\\", pLauncher->szProduct), Text_141101030("WEB_TOKEN", 9), tValue, tValue.nSize, (int)tValue.nSize, (int)tValue.nSize);
     return tValue;
 }

@@ -1,8 +1,5 @@
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 struct Object_14135A490;
 bool sub_000000014135A490(void* pObject);   // 0x000000014135A490
-
 
 struct ILock_14135FCF0
 {
@@ -60,7 +57,7 @@ void Request_14135FCF0::Complete(void* pRequest, void* pResult)
     Guard_14135FCF0 tGuard(pLock);
     if (!bReady)
     {
-        tSink.OnError(pRequest, 0x50000000Cull, g_00000001415F6C40);
+        tSink.OnError(pRequest, 0x50000000Cull, "");
         return;
     }
     pPending = nullptr;

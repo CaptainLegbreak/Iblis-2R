@@ -36,7 +36,6 @@ long long sub_000000014005EF30(char* pThis);   // 0x000000014005EF30
 unsigned long long sub_000000014005F220(const char* pText, unsigned long long nTextSize, const char* pNeedle, unsigned long long nStart, unsigned long long nNeedleSize);   // 0x000000014005F220
 [[noreturn]] void sub_00000001413995E0(const char* szExpression, const char* szFile, int nLine);   // 0x00000001413995E0
 // iblis: differs its matched body ignores the three arguments every caller passes
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct IAllocator_415AEB00
 {
@@ -361,7 +360,7 @@ void Registry_1413234B0::sub_00000001413234B0(const Key_140095180& tName, const 
             if (bChecked && sub_000000014005F220(tName.data, tName.size, "Log.Source.", 0, 11) != 0)
             {
                 String_0000000140BC1560 tMessage("Duplicate var found: %s", sub_000000014005EF30((char*)&tName));
-                sub_00000001413995E0(g_00000001415F6C40, g_00000001415F6C40, 0);
+                sub_00000001413995E0("", "", 0);
             }
             tOut.Assign(pFound->tVar);
             return;

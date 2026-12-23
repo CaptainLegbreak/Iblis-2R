@@ -2,11 +2,10 @@
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_0000000141805950[];   // 0x0000000141805950
 
 // 0x00000001413C44C0
 void* sub_00000001413C44C0(void* pThis, void* pOut)
 {
-    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_0000000141805950, 74);
+    sub_000000014005CDA0((String_140035890*)pOut, "classic.protocol.external.v1.generic_resource.SetAvailableResourcesRequest", 74);
     return pOut;
 }

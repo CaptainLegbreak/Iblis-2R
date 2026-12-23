@@ -18,7 +18,6 @@ struct Widget {
     unsigned char reserved[0x168];
     Widget* pSelected0x170;
 };
-extern const char g_000000014179FB80[]; // 0x14179FB80
 struct D2Object140D33A80Strc;
 struct Entry_0000000140667550;
 struct Object_0000000140667550;
@@ -29,7 +28,7 @@ WidgetType* sub_0000000140675C90(); // 0x140675C90
 // 0x140D55840
 void sub_0000000140D55840(Widget* root)
 {
-    Widget* child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), g_000000014179FB80)));
+    Widget* child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), "ElapsedTimeText")));
     if (child) {
         WidgetType* expected = sub_0000000140675C90();
         for (WidgetType* type = child->type(); type; type = type->parent) {

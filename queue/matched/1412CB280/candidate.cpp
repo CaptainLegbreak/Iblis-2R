@@ -13,7 +13,6 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength); // 0x0000000140069E00
-extern const char g_00000001415F6C40[]; // 0x00000001415F6C40
 
 // Blizzard's string: the capacity's top bit is set while the text is in aBuffer.
 struct String_140035890
@@ -69,7 +68,7 @@ void Field_1412CB280::sub_00000001412CB280(Source_1412C8000* pSource)
     {
         nKind = 8;
         nSize = 400;
-        sub_00000001412CB430(this, String_140035890(g_00000001415F6C40));
+        sub_00000001412CB430(this, String_140035890(""));
     }
     else
         sub_0000000140069E00(tName, tValue.pData, tValue.nSize);

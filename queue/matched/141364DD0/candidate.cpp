@@ -1,5 +1,3 @@
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 struct Listener_141364DD0
 {
     virtual void Slot00();
@@ -51,7 +49,7 @@ struct Owner_141364DD0
 // 0x0000000141364DD0
 void sub_0000000141364DD0(Owner_141364DD0* pOwner, const Event_141364DD0* pEvent)
 {
-    pOwner->listener.Notify(0x300000000ull + pEvent->nId, g_00000001415F6C40);
+    pOwner->listener.Notify(0x300000000ull + pEvent->nId, "");
     pOwner->bPending = false;
     pOwner->pView->Refresh();
 }

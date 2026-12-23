@@ -1,6 +1,5 @@
 void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Source_141384CB0
 {
@@ -31,7 +30,7 @@ void* sub_0000000141384CB0(Object_141384CB0* pObject, void* pOut)
     }
     else
     {
-        sub_000000014005CDA0(pOut, g_00000001415F6C40, 0);
+        sub_000000014005CDA0(pOut, "", 0);
     }
 
     return pOut;

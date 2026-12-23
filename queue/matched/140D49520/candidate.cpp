@@ -30,7 +30,6 @@ struct Widget {
 };
 Widget* UI_FindDescendantByName(Widget*, const char*); // 0x140667600
 WidgetType* sub_00000001406C5290();   // 0x00000001406C5290
-extern const char g_000000014179E8C0[];   // 0x000000014179E8C0
 int sub_0000000140D495B0();   // 0x0000000140D495B0
 bool sub_000000014008C7B0();   // 0x000000014008C7B0
 void sub_0000000140D49310(Widget* pPanel, bool bValue);   // 0x0000000140D49310
@@ -57,5 +56,5 @@ static inline Widget* FindTyped_140D49520(Widget* pRoot, const char* szName)
 // 0x0000000140D49520
 void sub_0000000140D49520(Widget* pThis)
 {
-    bool b; if (FindTyped_140D49520<sub_00000001406C5290>(pThis, g_000000014179E8C0)) b = !IsLocked(); else b = false; sub_0000000140D49310(pThis, b);
+    bool b; if (FindTyped_140D49520<sub_00000001406C5290>(pThis, "GameVersionDropdown")) b = !IsLocked(); else b = false; sub_0000000140D49310(pThis, b);
 }

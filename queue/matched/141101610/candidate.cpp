@@ -117,7 +117,6 @@ void sub_000000014005CEC0(String_140035890* pString, unsigned long long nLength)
 struct Param2_140069E00 { unsigned long long value; };
 String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
 String_140035890* sub_000000014005F070(String_140035890* pString, unsigned long long nAt, const char* pText, unsigned long long nCount);   // 0x000000014005F070
-extern const char g_0000000141722C70[];   // 0x0000000141722C70
 
 // A string with room for 16 characters of its own.
 struct Locale_141101610
@@ -213,6 +212,6 @@ void Owner_1410FFDD0::sub_0000000141101610(bool bFirst)
     sub_000000014005CEC0((String_140035890*)&tLocale, 5);
     sub_0000000140069E00((String_140035890*)&tLocale, tName.pData, Param2_140069E00{ tName.nSize });
     if (tLocale.nSize >= 4)
-        sub_000000014005F070((String_140035890*)&tLocale, 2, g_0000000141722C70, 1);
+        sub_000000014005F070((String_140035890*)&tLocale, 2, "-", 1);
     pListener->LogIn((char*)this + 0x58, bFirst, &tLocale, Function_14008F8C0((KeptImpl_141101610*)nullptr, Kept_141101610{ this }));
 }

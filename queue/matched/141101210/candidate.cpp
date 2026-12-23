@@ -127,7 +127,6 @@ struct CallbackImpl_141101210 : FunctionImplBase, BoundCallback_141101210
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 // The empty text.
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Text_141101210
 {
@@ -211,5 +210,5 @@ void Owner_1410FFDD0::sub_0000000141101210(const Name_141101210& tText)
     sub_0000000140069E00((String_140035890*)tName, tText.pData, Param2_140069E00{ tText.nSize });
     SetState(9);
     void* pRunner = this->pRunner;
-    sub_000000014113BC90(pRunner, tName, &(const Function_14008F8C0&)Function_14008F8C0((CallbackImpl_141101210*)nullptr, BoundCallback_141101210(&sub_00000001410FFDC0, this)), &(const Text_141101210&)Text_141101210(g_00000001415F6C40, 0));
+    sub_000000014113BC90(pRunner, tName, &(const Function_14008F8C0&)Function_14008F8C0((CallbackImpl_141101210*)nullptr, BoundCallback_141101210(&sub_00000001410FFDC0, this)), &(const Text_141101210&)Text_141101210("", 0));
 }

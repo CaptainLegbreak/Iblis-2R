@@ -1,5 +1,3 @@
-
-
 struct IAllocator_415AEB00;
 struct IAllocatorVtbl_85FD60
 {
@@ -23,7 +21,6 @@ struct String_14005CEC0
 void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
 struct String_140035890;
 String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // A formatted string: data, size and capacity, with the top bit set when the storage is not owned.
 struct Text_140CB1730
@@ -58,7 +55,7 @@ void sub_0000000140CB1730(void* pThis, bool bValue, String_14005CEC0* pOut)
     if (!bValue)
         return;
     bool bArg = bValue;
-    AppendText_140CB1730(pOut, sub_00000001401AAD70(bValue, &bArg, 1, 0, g_00000001415F6C40));
+    AppendText_140CB1730(pOut, sub_00000001401AAD70(bValue, &bArg, 1, 0, ""));
     unsigned long long nSize = pOut->nSize + 1;
     sub_000000014005CEC0(pOut, nSize);
     pOut->pData[pOut->nSize] = '\n';

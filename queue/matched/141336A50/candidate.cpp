@@ -21,7 +21,6 @@ struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 // Sends one request with the given method name, body and owner.
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 void sub_0000000141337050(void* pClient, void* pUrl, String_140088E90* pMethod, void* pBody, void* pHeaders, void* pCallback, void* pOwner);   // 0x0000000141337050
 
 inline void Destroy_141336A50(String_140088E90& tString)
@@ -38,7 +37,7 @@ inline void Destroy_141336A50(String_140088E90& tString)
 void sub_0000000141336A50(void* pClient, void* pUrl, void* pOwner, void* pHeaders, void* pCallback)
 {
     String_140088E90 tBody;
-    sub_000000014005CDA0((String_140035890*)&tBody, g_00000001415F6C40, 0);
+    sub_000000014005CDA0((String_140035890*)&tBody, "", 0);
     String_140088E90 tMethod;
     sub_000000014005CDA0((String_140035890*)&tMethod, "DELETE", 6);
     sub_0000000141337050(pClient, pUrl, &tMethod, &tBody, pHeaders, pCallback, pOwner);

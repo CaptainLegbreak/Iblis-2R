@@ -1,5 +1,4 @@
 // Per-format flags (bit 0: block compressed) and bytes per pixel for uncompressed formats.
-extern const unsigned char g_00000001416D1D30[]; // 0x00000001416D1D30
 extern const unsigned char g_00000001416D1D58[]; // 0x00000001416D1D58
 
 struct Extent_14104E930
@@ -19,7 +18,7 @@ inline unsigned int Max_14104E930(const unsigned int& a, unsigned int b)
 // 0x000000014104E930
 unsigned int sub_000000014104E930(int nFormat, const Extent_14104E930* pExtent)
 {
-    if (g_00000001416D1D30[nFormat] & 1)
+    if (""[nFormat] & 1)
     {
         unsigned int nWidth = pExtent->nWidth;
         unsigned int nHeight = pExtent->nHeight;

@@ -22,8 +22,6 @@ struct String_140088E90
     void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
 };
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 // A string with its characters inline while short; the top bit of the nCapacity word marks it as not owned.
 struct String_140035890
 {
@@ -80,7 +78,7 @@ void sub_000000014113BB10(Stream_14113BB10* pThis)
 {
     StringBuf_14113BB10* pBuf = pThis->pBuf;
     String_140035890 tEmpty;
-    sub_000000014005CDA0(&tEmpty, g_00000001415F6C40, 0);
+    sub_000000014005CDA0(&tEmpty, "", 0);
     ((String_140088E90*)(&pBuf->tText))->MoveFrom(*(String_140088E90*)(&tEmpty));
     unsigned int nMode = pBuf->nMode;
     if (nMode & 8)

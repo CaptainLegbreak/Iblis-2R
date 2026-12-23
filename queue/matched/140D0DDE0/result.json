@@ -43,6 +43,16 @@
     "callees' signatures"
    ],
    "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:14:11Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous3.cpp"
   }
  ]
 }

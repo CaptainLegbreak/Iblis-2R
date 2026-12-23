@@ -6,7 +6,6 @@ union Tagged14005F1C0
 };
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 extern void* g_00000001417F8A78[];   // 0x00000001417F8A78
 
 struct ILock_141333950
@@ -107,12 +106,12 @@ bool Session_141333950::sub_0000000141333950()
         return true;
     if (!pDevice->IsReady())
     {
-        tErrors.Report(0x50000000Aull, g_00000001415F6C40);
+        tErrors.Report(0x50000000Aull, "");
         return false;
     }
     if (!pConfig->bEnabled)
     {
-        tErrors.Report(0x500000012ull, g_00000001415F6C40);
+        tErrors.Report(0x500000012ull, "");
         return false;
     }
     pDevice->Start(pTarget, pConfig->pSettings, Function_141333950(this));

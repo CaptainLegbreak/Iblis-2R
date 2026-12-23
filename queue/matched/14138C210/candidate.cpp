@@ -1,5 +1,3 @@
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 class Sink_14138C210
 {
 public:
@@ -38,10 +36,10 @@ void sub_000000014138C210(Owner_14138C210* pOwner, const bool* pEnabled, const u
     else if (pOwner->pTarget->bEnabled)
     {
         pOwner->pTarget->bEnabled = false;
-        pOwner->pTarget->tSink.Fail(0x500000012, g_00000001415F6C40);
+        pOwner->pTarget->tSink.Fail(0x500000012, "");
     }
     else
     {
-        pOwner->pTarget->tSink.Fail(0x500000011, g_00000001415F6C40);
+        pOwner->pTarget->tSink.Fail(0x500000011, "");
     }
 }

@@ -28,8 +28,6 @@ struct Address_13463A0{unsigned int type;unsigned int pad4;const char*name;unsig
 // 0x00000001413463A0
 static __declspec(noinline) String_140035890*sub_00000001413463A0(Address_13463A0*p,String_140035890*out){switch(p->type){case 1:case 4:sub_000000014005CDA0(out,p->name,p->length);break;case 3:new(out) String_0000000140BC1560("[%s]:%d",p->name,(unsigned int)p->port);break;case 2:{auto ip=p->ipv4;if(!ip&&p->length)new(out) String_0000000140BC1560("%s:%d",p->name,(unsigned int)p->port);else new(out) String_0000000140BC1560("%u.%u.%u.%u:%u",ip&255,(ip>>8)&255,(ip>>16)&255,ip>>24,(unsigned int)p->port);break;}default:sub_000000014005CDA0(out,"[Unknown Type]",14);break;}return out;}
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 // The network address as returned by value: a type, then the host name.
 struct Address_141350A60
 {
@@ -94,6 +92,6 @@ String_140035890* sub_0000000141350A60(Object_141350A60* pThis, String_140035890
         }
     }
     else
-        sub_000000014005CDA0(pOut, g_00000001415F6C40, 0);
+        sub_000000014005CDA0(pOut, "", 0);
     return pOut;
 }

@@ -4,7 +4,6 @@ extern "C" __declspec(dllimport) int __stdcall WSAGetLastError(void);
 
 void sub_00000001413B0D60(void* pUnused, const char* pFormat, ...);   // 0x00000001413B0D60
 char* sub_00000001413B30B0(unsigned int nError);   // 0x00000001413B30B0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 #define syslog sub_00000001413B0D60
 #define LOG_WARNING ((void*)0x1388)
@@ -23,7 +22,7 @@ int sub_00000001413B0E20(dnssd_sock_t sd, char* buf, size_t len)
             syslog(LOG_WARNING, "dnssd_clientstub write_all(%d) failed %ld/%ld %d %s", sd,
                    (long)num_written, (long)len,
                    (num_written < 0) ? dnssd_errno                 : 0,
-                   (num_written < 0) ? dnssd_strerror(dnssd_errno) : g_00000001415F6C40);
+                   (num_written < 0) ? dnssd_strerror(dnssd_errno) : "");
             return -1;
         }
         buf += num_written;

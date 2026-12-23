@@ -2,11 +2,10 @@
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_00000001418053E0[];   // 0x00000001418053E0
 
 // 0x00000001413BD670
 void* sub_00000001413BD670(void* pThis, void* pOut)
 {
-    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_00000001418053E0, 22);
+    sub_000000014005CDA0((String_140035890*)pOut, "classic.protocol.Empty", 22);
     return pOut;
 }

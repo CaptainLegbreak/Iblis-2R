@@ -3,8 +3,6 @@
 // that code (with an empty message). Either way hands the result to the context's sink, clears its busy flag and
 // tells its listener.
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 struct Status_1413B0BB0
 {
     unsigned int nMajor;                    // 0x00
@@ -109,7 +107,7 @@ void Request_1413B0BB0::Finish(const Status_1413B0BB0* pStatus, const Info_1413B
     {
         pResult->SetDone(false);
         pResult->SetError(*pStatus);
-        ((Handler_1413B0BB0*)pContext->tHandler)->OnError(pArg, pStatus->Code(), g_00000001415F6C40);
+        ((Handler_1413B0BB0*)pContext->tHandler)->OnError(pArg, pStatus->Code(), "");
     }
     pContext->pSink->Take(pResult);
     pContext->bBusy = false;

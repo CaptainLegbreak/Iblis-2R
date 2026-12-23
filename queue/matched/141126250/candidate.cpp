@@ -24,7 +24,6 @@ struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 // iblis: differs the result is unused here
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 struct String_140035890
 {
     char* pData;                            // 0x00
@@ -33,7 +32,7 @@ struct String_140035890
     unsigned long long bNotOwned : 1;
     char aBuffer[16];                       // 0x18
 
-    String_140035890() { sub_000000014005CDA0(this, g_00000001415F6C40, 0); }
+    String_140035890() { sub_000000014005CDA0(this, "", 0); }
     ~String_140035890()
     {
         if (!bNotOwned)

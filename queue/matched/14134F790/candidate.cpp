@@ -18,7 +18,6 @@ struct String_14134F790
 };
 
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 void sub_000000014134FCF0(void* pThis, String_14134F790* pText);   // 0x000000014134FCF0
 
 // Passes an empty string to 0x14134FCF0, then frees the string's storage if it owns any.
@@ -26,7 +25,7 @@ void sub_000000014134FCF0(void* pThis, String_14134F790* pText);   // 0x00000001
 void sub_000000014134F790(void* pThis)
 {
     String_14134F790 tText;
-    sub_000000014005CDA0(reinterpret_cast<String_140035890*>(&tText), g_00000001415F6C40, 0);
+    sub_000000014005CDA0(reinterpret_cast<String_140035890*>(&tText), "", 0);
     sub_000000014134FCF0(pThis, &tText);
     if (!(tText.nCapacity & 0x8000000000000000))
     {

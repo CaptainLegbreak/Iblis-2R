@@ -24,8 +24,6 @@ struct String_140088E90
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 struct Text_141319EE0
 {
     char* pData;                            // 0x00
@@ -68,10 +66,10 @@ struct Text_141319EE0
 // 0x0000000141319EE0
 Text_141319EE0 sub_0000000141319EE0()
 {
-    Text_141319EE0 tText(g_00000001415F6C40, 0);
+    Text_141319EE0 tText("", 0);
     if (tText.nSize)
         return static_cast<Text_141319EE0&&>(tText);
-    tText = Text_141319EE0(g_00000001415F6C40, 0);
+    tText = Text_141319EE0("", 0);
     // non-original: both returns are the same; the repeated check gives the original's two copies of the return
     if (tText.nSize)
         return static_cast<Text_141319EE0&&>(tText);

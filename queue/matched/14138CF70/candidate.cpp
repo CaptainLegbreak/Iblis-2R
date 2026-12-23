@@ -15,7 +15,6 @@ struct Connection_14138CF70
 };
 // volatile: the original loads the pointer into a register and tests it instead of comparing memory with 0.
 extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
-extern const char g_00000001418021E8[];   // 0x00000001418021E8
 unsigned long long sub_000000014005F220(const char* pText, unsigned long long nTextSize, const char* pNeedle, unsigned long long nStart, unsigned long long nNeedleSize);   // 0x000000014005F220
 
 // The default port for the connection's address: 443 when it starts with "wss://", otherwise 1119.
@@ -26,7 +25,7 @@ unsigned short sub_000000014138CF70(Connection_14138CF70* pConnection)
     if (pClient && (bool)((pClient->nFlags >> 4) & 1) && g_0000000141EBD620)
         GetCurrentThreadId();
     pClient = pConnection->pClient;
-    if (sub_000000014005F220(pClient->pUrl, pClient->nUrlSize, g_00000001418021E8, 0, 6) == 0)
+    if (sub_000000014005F220(pClient->pUrl, pClient->nUrlSize, "wss://", 0, 6) == 0)
         return 443;
     return 1119;
 }

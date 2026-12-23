@@ -202,8 +202,6 @@ struct Source_141387BD0
     char aPad08[0x58];                      // 0x08
     Map_141387BD0 tTexts;                   // 0x60
 };
-extern const char g_00000001417F8990[];   // 0x00000001417F8990
-extern const char g_00000001417F89AC[];   // 0x00000001417F89AC
 struct Counts_141387BD0
 {
     const void* const* pVtbl;               // 0x00
@@ -260,6 +258,6 @@ void Owner_141387BD0::Set(void* pKey, const Source_141387BD0* pSource)
     Object_141387BD0* const pObject = static_cast<Object_141387BD0*>(pSlot->pObject);
     Map_141387BD0 tTexts(pSource->tTexts);
     pObject->p08 = pSource->p00;
-    pObject->t10 = tTexts[String_141387BD0(g_00000001417F8990, 9)];
-    pObject->t38 = tTexts[String_141387BD0(g_00000001417F89AC, 4)];
+    pObject->t10 = tTexts[String_141387BD0("toon_name", 9)];
+    pObject->t38 = tTexts[String_141387BD0("guid", 4)];
 }

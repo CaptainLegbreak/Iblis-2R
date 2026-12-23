@@ -3,8 +3,6 @@ extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize)
 void* sub_0000000141585E48(unsigned long long nSize);   // 0x0000000141585E48
 // iblis: differs the verified declaration is a placeholder void(); this jump thunk to the allocator takes a size and returns the block
 
-extern const char g_0000000141717B68[];   // 0x0000000141717B68
-
 typedef unsigned int SizeType;
 
 // rapidjson 1.1 CrtAllocator
@@ -25,7 +23,7 @@ struct StringRef_141144E90
     SizeType length;                        // 0x08
 
     StringRef_141144E90(const char* str, SizeType len)
-        : s(str ? str : g_0000000141717B68), length(len) {}
+        : s(str ? str : ""), length(len) {}
 };
 
 // rapidjson 1.1 GenericValue<UTF8<>, CrtAllocator> data, 48-bit pointers

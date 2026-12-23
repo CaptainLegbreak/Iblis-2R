@@ -22,7 +22,6 @@ long long sub_0000000140675C90();   // 0x0000000140675C90
 // iblis: differs this caller uses the value it leaves
 long long sub_0000000140681A50();   // 0x0000000140681A50
 // iblis: differs this caller uses the value it leaves
-extern const char g_000000014171EA38[];   // 0x000000014171EA38
 long long sub_000000014066C0A0();   // 0x000000014066C0A0
 // iblis: differs this caller uses the value it leaves
 
@@ -61,7 +60,7 @@ Label_140CF0B04:
     pValue1 = nullptr;
 Label_140CF0B48:
     *(long long **)((long long)pObject + 0x1b8) = pValue1;
-    pValue1 = (long long *)(UI_FindDescendantByName((Widget *)pObject, (char const *)((void *)g_000000014171EA38)));
+    pValue1 = (long long *)(UI_FindDescendantByName((Widget *)pObject, (char const *)((void *)"Confirm")));
     if (pValue1 != nullptr)
     {
         nValue1 = sub_000000014066C0A0();

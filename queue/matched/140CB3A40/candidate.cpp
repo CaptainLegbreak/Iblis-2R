@@ -30,9 +30,6 @@ struct Panel_140CEC490 : Widget
     Widget* pConfirm;         // 0x1E0
 };
 
-extern const char g_0000000141794458[];   // 0x0000000141794458
-extern const char g_000000014171EA38[];   // 0x000000014171EA38
-
 void sub_0000000140CEC490(Panel_140CEC490* pThis);   // 0x0000000140CEC490
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
 WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
@@ -60,6 +57,6 @@ inline Widget* FindTyped_140CB3A40(Panel_140CEC490* pPanel, const char* szName)
 void sub_0000000140CB3A40(Panel_140CEC490* pPanel)
 {
     sub_0000000140CEC490(pPanel);
-    pPanel->pCodeTextBox = FindTyped_140CB3A40<sub_0000000140675C90>(pPanel, g_0000000141794458);
-    pPanel->pConfirm = FindTyped_140CB3A40<sub_000000014066C0A0>(pPanel, g_000000014171EA38);
+    pPanel->pCodeTextBox = FindTyped_140CB3A40<sub_0000000140675C90>(pPanel, "ProfileCodeTextBox");
+    pPanel->pConfirm = FindTyped_140CB3A40<sub_000000014066C0A0>(pPanel, "Confirm");
 }

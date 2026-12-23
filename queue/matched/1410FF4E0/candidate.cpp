@@ -165,7 +165,6 @@ struct CallbackImpl_1410FF4E0 : FunctionImplBase, BoundCallback_1410FF4E0
     void* GetCallable() override;   // 0x000000014005F300
 };
 
-
 struct Owner_1410FFDD0;
 typedef void (*AnswerHandler_1410FF4E0T)(Owner_1410FFDD0*, bool, const struct Answer_1410FF4E0&);
 // The placeholders of the callback's arguments and the owner, in the order std::tuple stores them.
@@ -198,7 +197,6 @@ struct AnswerImpl_1410FF4E0 : FunctionImplBase, BoundAnswer_1410FF4E0
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 // The empty text.
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Text_1410FF4E0
 {
@@ -260,7 +258,7 @@ struct Owner_1410FFDD0
     __forceinline void Send()
     {
         void* pTarget = this->pTarget;
-        sub_000000014113F8E0(pTarget, (char*)this + 0x58, (char*)pListener + 8, (char*)pListener + 0x30, &(const Text_1410FF4E0&)Text_1410FF4E0(g_00000001415F6C40, 0), &(const Function_14008F8C0&)Function_14008F8C0((CallbackImpl_1410FF4E0*)nullptr, BoundCallback_1410FF4E0(&sub_00000001410FF830, this)));
+        sub_000000014113F8E0(pTarget, (char*)this + 0x58, (char*)pListener + 8, (char*)pListener + 0x30, &(const Text_1410FF4E0&)Text_1410FF4E0("", 0), &(const Function_14008F8C0&)Function_14008F8C0((CallbackImpl_1410FF4E0*)nullptr, BoundCallback_1410FF4E0(&sub_00000001410FF830, this)));
     }
 
     void SetStateKnown(int nTo) { pListener->SetState(nId, nTo); nId = nTo; }

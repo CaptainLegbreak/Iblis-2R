@@ -7,7 +7,6 @@ extern "C" int* __cdecl _errno(void);
 
 void sub_00000001413B0D60(void* pUnused, const char* pFormat, ...);   // 0x00000001413B0D60
 char* sub_00000001413B30B0(unsigned int nError);   // 0x00000001413B30B0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 #define syslog sub_00000001413B0D60
 #define LOG_WARNING ((void*)0x1388)
@@ -37,7 +36,7 @@ int sub_00000001413B0ED0(dnssd_sock_t sd, char* buf, int len)
                 syslog(LOG_WARNING, "dnssd_clientstub read_all(%d) failed %ld/%ld %d %s", sd,
                        (long)num_read, (long)len,
                        (num_read < 0) ? dnssd_errno                 : 0,
-                       (num_read < 0) ? dnssd_strerror(dnssd_errno) : g_00000001415F6C40);
+                       (num_read < 0) ? dnssd_strerror(dnssd_errno) : "");
             return (num_read < 0 && dnssd_errno == dnssd_EWOULDBLOCK) ? -2 : -1;
         }
         buf += num_read;

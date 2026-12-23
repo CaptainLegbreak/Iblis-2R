@@ -32,7 +32,6 @@ union Tagged14005F1C0
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 struct PayloadSlot_14111A250;
 void sub_000000014111A250(PayloadSlot_14111A250* pThis, PayloadSlot_14111A250* pOther);   // 0x000000014111A250
-extern const char g_00000001417F7B4C[];   // 0x00000001417F7B4C
 extern void* g_00000001417F7198[];   // 0x00000001417F7198
 extern void* g_00000001417F7AC8[];   // 0x00000001417F7AC8
 extern void* g_00000001417F7428[];   // 0x00000001417F7428
@@ -94,7 +93,7 @@ struct Var_1413251F0 : VarBase_1413251F0
     unsigned int nValue;                          // 0x178
     unsigned int nDefault;
     __forceinline Var_1413251F0(const Key_1413251F0& tName, const Key_1413251F0& tHelp, unsigned int n, Flags_1413251F0 tFlags)
-        : VarBase_1413251F0(tName, tHelp, Text_1413251F0(g_00000001417F7B4C, 3), Text_1413251F0(g_00000001417F7B4C, 3), tFlags.n)
+        : VarBase_1413251F0(tName, tHelp, Text_1413251F0("u32", 3), Text_1413251F0("u32", 3), tFlags.n)
     {
         pVtbl = g_00000001417F7AC8;
         nDefault = n;

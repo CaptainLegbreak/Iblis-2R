@@ -186,7 +186,6 @@ extern const char g_00000001417E88C0[];   // 0x00000001417E88C0
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static Deletable_000000014125F150* g_0000000141E101E8;   // 0x0000000141E101E8
 extern const char g_00000001417E8828[];   // 0x00000001417E8828
-extern const char g_00000001417E89F0[];   // 0x00000001417E89F0
 static Deletable_000000014125F150* g_0000000141E101E0;   // 0x0000000141E101E0
 extern const char g_00000001417E8958[];   // 0x00000001417E8958
 static Deletable_000000014125F150* g_0000000141E101F0;   // 0x0000000141E101F0
@@ -207,7 +206,6 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     void* pFactory = sub_0000000140A69D80();
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
-
 
 struct Object1_14125F2A0
 {
@@ -251,7 +249,7 @@ struct Object3_14125F2A0
     int nCachedSize;
     Object3_14125F2A0()
     {
-        pVtbl = g_00000001417E89F0;
+        pVtbl = "@";
         p08 = nullptr;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

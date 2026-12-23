@@ -24,8 +24,6 @@ struct ILock_1413692B0
     virtual void Unlock();               // slot 2
 };
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 // Where the loader reports a failed request.
 struct ErrorSink_1413692B0
 {
@@ -95,11 +93,11 @@ void Loader_1413692B0::sub_00000001413692B0(void* pRequest, const char* pName)
     Guard_1413692B0 tGuard(pLock);
     if (bBusy)
     {
-        tErrors.Report(pRequest, 0x50000000Eull, g_00000001415F6C40);
+        tErrors.Report(pRequest, 0x50000000Eull, "");
     }
     else if (!pName)
     {
-        tErrors.Report(pRequest, 0x500000007ull, g_00000001415F6C40);
+        tErrors.Report(pRequest, 0x500000007ull, "");
     }
     else
     {

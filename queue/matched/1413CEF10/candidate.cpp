@@ -2,11 +2,10 @@
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_0000000141805F18[];   // 0x0000000141805F18
 
 // 0x00000001413CEF10
 void* sub_00000001413CEF10(void* pThis, void* pOut)
 {
-    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_0000000141805F18, 45);
+    sub_000000014005CDA0((String_140035890*)pOut, "classic.protocol.v1.d2r_connection.ClientPing", 45);
     return pOut;
 }
