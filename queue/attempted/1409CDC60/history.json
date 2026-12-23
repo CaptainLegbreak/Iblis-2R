@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 15:35:10Z",
+  "released": "2026-12-23 18:53:46Z",
+  "reason": "equal but for the home slots of rbx and rsi (one lower in the original), restored through r11, which tools/homeslot.py doesn't accept yet; waits for the drafted change with 0x1409B0960",
+  "compiles": 1,
+  "distance": 4,
+  "last_problem": "sub_00000001409CDC60: 4 byte(s) differ, first at +0x4: ours 18 48 89 74 24 20 55 57 / original 10 48 89 74 24 18 55 57",
+  "best": true
+ }
+]
