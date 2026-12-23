@@ -13401,6 +13401,44 @@
 "0x000000014044D9D0"
 ]
 },
+"Average_14102C560": {
+"fCount": [
+12,
+4,
+"float fCount;",
+"0x000000014102C560"
+],
+"fRadiusSq": [
+0,
+4,
+"float fRadiusSq;",
+"0x000000014102C560"
+],
+"pRefs": [
+16,
+8,
+"const Handles_14102C560* pRefs;",
+"0x000000014102C560"
+],
+"pSource": [
+24,
+8,
+"const Storages_14102C560* pSource;",
+"0x000000014102C560"
+],
+"tStream": [
+32,
+4,
+"Index_14102C560 tStream;",
+"0x000000014102C560"
+],
+"tSum": [
+4,
+4,
+"Vec_14102C560 tSum;",
+"0x000000014102C560"
+]
+},
 "Axis_140983AB0": {
 "nCount": [
 8,
@@ -23391,6 +23429,50 @@
 16,
 "Vector_1409163B0 tMin;",
 "0x0000000140966100"
+]
+},
+"Bounds_14102DAD0": {
+"fRadiusSq": [
+0,
+4,
+"float fRadiusSq;",
+"0x000000014102DAD0"
+],
+"nCount": [
+20,
+4,
+"unsigned int nCount;",
+"0x000000014102DAD0"
+],
+"pRefs": [
+24,
+8,
+"const Handles_14102DAD0* pRefs;",
+"0x000000014102DAD0"
+],
+"pSource": [
+32,
+8,
+"const Storages_14102DAD0* pSource;",
+"0x000000014102DAD0"
+],
+"tMax": [
+12,
+8,
+"Vec_14102DAD0 tMax;",
+"0x000000014102DAD0"
+],
+"tMin": [
+4,
+8,
+"Vec_14102DAD0 tMin;",
+"0x000000014102DAD0"
+],
+"tStream": [
+40,
+4,
+"Index_14102DAD0 tStream;",
+"0x000000014102DAD0"
 ]
 },
 "Bounds_14105E090": {
@@ -40263,6 +40345,146 @@
 16,
 "int a[4];",
 "0x0000000141030010"
+]
+},
+"CellCorner_14102BC70": {
+"x": [
+0,
+4,
+"int x;",
+"0x000000014102BC70"
+],
+"y": [
+4,
+4,
+"int y;",
+"0x000000014102BC70"
+],
+"z": [
+8,
+4,
+"int z;",
+"0x000000014102BC70"
+]
+},
+"CellCorner_14102C0E0": {
+"x": [
+0,
+4,
+"int x;",
+"0x000000014102C0E0"
+],
+"y": [
+4,
+4,
+"int y;",
+"0x000000014102C0E0"
+],
+"z": [
+8,
+4,
+"int z;",
+"0x000000014102C0E0"
+]
+},
+"CellCorner_14102C560": {
+"x": [
+0,
+4,
+"int x;",
+"0x000000014102C560"
+],
+"y": [
+4,
+4,
+"int y;",
+"0x000000014102C560"
+],
+"z": [
+8,
+4,
+"int z;",
+"0x000000014102C560"
+]
+},
+"CellCorner_14102C9C0": {
+"x": [
+0,
+4,
+"int x;",
+"0x000000014102C9C0"
+],
+"y": [
+4,
+4,
+"int y;",
+"0x000000014102C9C0"
+],
+"z": [
+8,
+4,
+"int z;",
+"0x000000014102C9C0"
+]
+},
+"CellCorner_14102CDD0": {
+"x": [
+0,
+4,
+"int x;",
+"0x000000014102CDD0"
+],
+"y": [
+4,
+4,
+"int y;",
+"0x000000014102CDD0"
+],
+"z": [
+8,
+4,
+"int z;",
+"0x000000014102CDD0"
+]
+},
+"CellCorner_14102D200": {
+"x": [
+0,
+4,
+"int x;",
+"0x000000014102D200"
+],
+"y": [
+4,
+4,
+"int y;",
+"0x000000014102D200"
+],
+"z": [
+8,
+4,
+"int z;",
+"0x000000014102D200"
+]
+},
+"CellCorner_14102DAD0": {
+"x": [
+0,
+4,
+"int x;",
+"0x000000014102DAD0"
+],
+"y": [
+4,
+4,
+"int y;",
+"0x000000014102DAD0"
+],
+"z": [
+8,
+4,
+"int z;",
+"0x000000014102DAD0"
 ]
 },
 "CellKey_14102A790": {
@@ -237015,12 +237237,144 @@
 "0x0000000141030010"
 ]
 },
+"Object_1410325A0": {
+"fCount": [
+36,
+4,
+"float fCount;",
+"0x000000014102D200"
+],
+"fRadiusSq": [
+0,
+4,
+"float fRadiusSq;",
+"0x000000014102D200"
+],
+"pRefs": [
+40,
+8,
+"const Handles_14102D200* pRefs;",
+"0x000000014102D200"
+],
+"pSource": [
+48,
+8,
+"const Storages_14102D200* pSource;",
+"0x000000014102D200"
+],
+"tStream": [
+56,
+4,
+"Index_14102D200 tStream;",
+"0x000000014102D200"
+],
+"tSum": [
+4,
+16,
+"Vec_14102D200 tSum;",
+"0x000000014102D200"
+]
+},
+"Object_141032640": {
+"fCount": [
+28,
+4,
+"float fCount;",
+"0x000000014102CDD0"
+],
+"fRadiusSq": [
+0,
+4,
+"float fRadiusSq;",
+"0x000000014102CDD0"
+],
+"pRefs": [
+32,
+8,
+"const Handles_14102CDD0* pRefs;",
+"0x000000014102CDD0"
+],
+"pSource": [
+40,
+8,
+"const Storages_14102CDD0* pSource;",
+"0x000000014102CDD0"
+],
+"tStream": [
+48,
+4,
+"Index_14102CDD0 tStream;",
+"0x000000014102CDD0"
+],
+"tSum": [
+4,
+12,
+"Vec_14102CDD0 tSum;",
+"0x000000014102CDD0"
+]
+},
+"Object_1410326D0": {
+"fCount": [
+20,
+4,
+"float fCount;",
+"0x000000014102C9C0"
+],
+"fRadiusSq": [
+0,
+4,
+"float fRadiusSq;",
+"0x000000014102C9C0"
+],
+"pRefs": [
+24,
+8,
+"const Handles_14102C9C0* pRefs;",
+"0x000000014102C9C0"
+],
+"pSource": [
+32,
+8,
+"const Storages_14102C9C0* pSource;",
+"0x000000014102C9C0"
+],
+"tStream": [
+40,
+4,
+"Index_14102C9C0 tStream;",
+"0x000000014102C9C0"
+],
+"tSum": [
+4,
+8,
+"Vec_14102C9C0 tSum;",
+"0x000000014102C9C0"
+]
+},
 "Object_141032740": {
+"fRadiusSq": [
+0,
+4,
+"float fRadiusSq;",
+"0x000000014102C0E0"
+],
 "fWeight": [
 36,
 4,
 "float fWeight;",
-"0x0000000141032740"
+"0x000000014102C0E0"
+],
+"pRefs": [
+40,
+8,
+"const Handles_14102C0E0* pRefs;",
+"0x000000014102C0E0"
+],
+"pSource": [
+48,
+8,
+"const Storages_14102C0E0* pSource;",
+"0x000000014102C0E0"
 ],
 "tResult": [
 20,
@@ -237028,11 +237382,17 @@
 "Quaternion_141032370 tResult;",
 "0x0000000141032740"
 ],
+"tStream": [
+56,
+4,
+"Index_14102C0E0 tStream;",
+"0x000000014102C0E0"
+],
 "tSum": [
 4,
 16,
-"Quaternion_141032370 tSum;",
-"0x0000000141032740"
+"Vec_14102C0E0 tSum;",
+"0x000000014102C0E0"
 ]
 },
 "Object_1410449D0": {
@@ -271090,37 +271450,37 @@
 24,
 16,
 "float aMaximum[4];",
-"0x0000000141030010"
+"0x000000014102BC70"
 ],
 "aMinimum": [
 8,
 16,
 "float aMinimum[4];",
-"0x0000000141030010"
+"0x000000014102BC70"
 ],
 "fInverseCellSize": [
 4,
 4,
 "float fInverseCellSize;",
-"0x0000000141030010"
+"0x000000014102BC70"
 ],
 "nPoints": [
 100,
 4,
 "unsigned int nPoints;",
-"0x0000000141030010"
+"0x000000014102BC70"
 ],
 "nSlots": [
 96,
 4,
 "unsigned int nSlots;",
-"0x0000000141030010"
+"0x000000014102BC70"
 ],
 "pCells": [
 104,
 8,
 "const Cell_14102AF00* pCells;",
-"0x0000000141030010"
+"0x000000014102BC70"
 ]
 },
 "PointI_14028BD30": {
@@ -271457,6 +271817,44 @@
 4,
 "Index_14102AF00 tIndex;",
 "0x000000014102AF00"
+]
+},
+"Point_141032800": {
+"fCount": [
+28,
+4,
+"float fCount;",
+"0x000000014102BC70"
+],
+"fRadiusSq": [
+0,
+4,
+"float fRadiusSq;",
+"0x000000014102BC70"
+],
+"pRefs": [
+32,
+8,
+"const Handles_14102BC70* pRefs;",
+"0x000000014102BC70"
+],
+"pSource": [
+40,
+8,
+"const Storages_14102BC70* pSource;",
+"0x000000014102BC70"
+],
+"tStream": [
+48,
+4,
+"Index_14102BC70 tStream;",
+"0x000000014102BC70"
+],
+"tSum": [
+4,
+12,
+"Vec_14102BC70 tSum;",
+"0x000000014102BC70"
 ]
 },
 "PointerArray_000000014008DEC0": {
@@ -285449,6 +285847,24 @@
 4,
 "int nCalc;",
 "0x0000000140295640"
+],
+"nCalc0x1A8": [
+424,
+4,
+"int nCalc0x1A8;",
+"0x0000000140459340"
+],
+"nCalc0x1AC": [
+428,
+4,
+"int nCalc0x1AC;",
+"0x0000000140459340"
+],
+"nCalc0x1B0": [
+432,
+4,
+"int nCalc0x1B0;",
+"0x0000000140459340"
 ],
 "nElement": [
 644,
@@ -320113,6 +320529,20 @@
 "0x00000001401BC4F0"
 ]
 },
+"SkillAndLevel": {
+"nSkillId": [
+0,
+4,
+"int nSkillId;",
+"0x0000000140459340"
+],
+"nSkillLevel": [
+4,
+4,
+"int nSkillLevel;",
+"0x0000000140459340"
+]
+},
 "SkillAuraStats": {
 "aStat": [
 16,
@@ -346985,6 +347415,14 @@
 8,
 "char* pData;",
 "0x000000014101A300"
+]
+},
+"Stream_14102DAD0": {
+"nCount": [
+8,
+4,
+"unsigned int nCount;",
+"0x000000014102DAD0"
 ]
 },
 "Stream_14103D160": {
@@ -379635,6 +380073,14 @@
 8,
 "Elem_1408B0070* pEnd;",
 "0x00000001408B0070"
+]
+},
+"Vec_14102DAD0": {
+"v": [
+0,
+8,
+"float v[2];",
+"0x000000014102DAD0"
 ]
 },
 "Vec_141030010": {
