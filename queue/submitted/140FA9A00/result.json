@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FA9A00",
+ "target": "Handler_140FA9A00::Reload",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_140FA9A00, Shared_0000000140614050::Count, Shared_0000000140614050::AddRef, Shared_0000000140614050::Drop, Shared_0000000140614050::Kill, Shared_0000000140614050::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_140FA9A00::Data, Text_140FA9A00::Length, Name_140FA9A00::Name_140FA9A00, UText_140FA9A00::?$Ref_140FA9A00::?$Ref_140FA9A00, UText_140FA9A00::?$Ref_140FA9A00::~?$Ref_140FA9A00, Name_140FA9A00::Data, Name_140FA9A00::IsEmpty, Name_140FA9A00::Hash, Name_140FA9A00::Length, Name_140FA9A00::~Name_140FA9A00, Resource_140FA9A00::Take, UResource_140FA9A00::?$Ref_140FA9A00::?$Ref_140FA9A00, UResource_140FA9A00::?$Ref_140FA9A00::?$Ref_140FA9A00, UResource_140FA9A00::?$Ref_140FA9A00::~?$Ref_140FA9A00, UResource_140FA9A00::?$Ref_140FA9A00::Clear, Allocate_140FA9A00, TextBlock_1407E5650::GetLength, TextBlock_1407E5650::GetData, EqualBytes_1407E5650, Table_140FA9A00::FindNode, Path_140FA9A00::Path_140FA9A00, Path_140FA9A00::~Path_140FA9A00, Section_140FA9A00::Lock, Section_140FA9A00::Unlock, Guard_140FA9A00::Guard_140FA9A00, Guard_140FA9A00::~Guard_140FA9A00, New_140FA9A00, Handler_140FA9A00::Section, Handler_140FA9A00::FindLocked, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407E5650",
+  "0x0000000140FA9A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "560cdf070c7697bea5cfc1c88314a4cf17dc813e2b599e88bbb0b5fba142e605",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:35:29",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 3,
+ "history": []
+}
