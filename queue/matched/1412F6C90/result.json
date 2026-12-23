@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412F6C90",
+ "target": "do_utf_caselesscmp",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412F6C90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "89719b4e78f021106ca62c95098667f5bd6601a8878916072d254f90b8122549",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:54:57",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:36:35",
+   "released": "2026-12-19 21:41:03",
+   "reason": "PCRE 8.38 do_utf_caselesscmp. 620 vs 624: same code except the second UTF-8 decode's 5-byte case, where the original ORs the last byte in after the high bits (one extra mov) and swaps edx/ecx in the first decode. Tried int casts, const, operand order and an inline decode helper.",
+   "compiles": 11,
+   "distance": 1004,
+   "last_problem": "sub_00000001412F6C90: ours is 620 bytes, the original is 624",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

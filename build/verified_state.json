@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-23 09:44:05",
+ "time": "2026-12-23 11:38:52",
  "files": {
   "tools/batch_test.py": "1a3e92cd1c7f081ec6ecb13644dcf80ff98f89795a7f7235edd8a880a6515496",
   "tools/board.py": "e58e14420eb9ee4531623771e8ffc15faa56461de238e73fb111e347a66fc3ec",
@@ -19,6 +19,7 @@
   "tools/d2r93847_compiled.py": "1787716d96a8aa8749796b253b2f1fb52a65a4606e4296a15b800a8a9df98ecb",
   "tools/d2r93847_pairs.py": "6c76da0fbe116215b902b8808df0d48369bc4ac895619397f9b38b92f6b0ccee",
   "tools/datadefs.py": "8bd7632f90f566eeecac5e7d1d74a235d25767ab7b56f0e7d5abb05bcfccc54a",
+  "tools/defsig.py": "b57b1ed1e6d15db52f9fe226ded8756601ae7256ed0763f0666bc15fbaad341a",
   "tools/enttmeta.py": "39896bc0ae45792740a7222753cb504f7cc0004acec89ec7d6ce27a7a7fd46e6",
   "tools/equiv.py": "f159428ae19a0e2976784d50d0c9c0869b90a05038bcbb99638ff602ef774565",
   "tools/equiv_test.py": "b3802cfdee07365c1c5959754cc6a6947b283030c1aed9a76f020aeda743376e",

@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412F1DB0",
+ "target": "mainloop_entry",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_alloc_memory, sljit_set_label, sljit_set_current_flags, set_jumps, add_jump"
+ ],
+ "functions_verified": [
+  "0x00000001412F10F0",
+  "0x00000001412F1DB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x124",
+   "callee": "0x00000001412EC570",
+   "name": "",
+   "argument": 4,
+   "removed": "xor r9d, r9d",
+   "bytes": "4533c9",
+   "loads": [
+    "lea edx, [r9 + 0x20] -> ba20000000",
+    "lea r8d, [r9 + 1] -> 448d42e1"
+   ]
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8de1347284ef2e9c7f493cdabeaa5f41a19b70114be08b1dd3ad90dbb63d7b96",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 10:07:03",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

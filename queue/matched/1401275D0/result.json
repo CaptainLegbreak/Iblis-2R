@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401275D0",
+ "target": "MISSILE_CltHitBurstNoUnit",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner, GetRecord, Skill, Level"
+ ],
+ "functions_verified": [
+  "0x00000001401275D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7adf07e6bdb45b86935e173f0b0157578051f15dcb94b70533bae09a5bece1e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 01:57:03",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 17:36:05",
+   "released": "2026-12-19 17:41:10",
+   "reason": "Complete Hit57 primary4 bodies235/205/230/250 vs233; perStep capture/Level data pointer and setup phases persist, all8 SpawnBurst slots retained",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "MISSILE_CltHitBurstNoUnit: ours is 250 bytes, the original is 233",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

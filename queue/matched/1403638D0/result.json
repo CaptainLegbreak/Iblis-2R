@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403638D0",
+ "target": "sub_00000001403638D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Client, SendSmall"
+ ],
+ "functions_verified": [
+  "0x00000001403638D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8b2f743bdcc96f40de0bde5eea990bbabff6fb194735a4601ddecabb162ae6f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 02:24:29",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 05:30:41",
+   "released": "2026-12-17 05:33:53",
+   "reason": "299/298B best: native eager widepayload and shared RBX/cookie frame versus smallbranch-shrunk RBXsave and duplicated epilogue; three probes.",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_00000001403638D0: ours is 314 bytes, the original is 298",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

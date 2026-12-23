@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014102AAD0",
+ "target": "sub_000000014102AAD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator==, PointGrid_14102AF00::FindCell, Array_1407E61B0::Resize, Reserve, FloatBits_14102AF00, IsFinite_14102AF00, Mask3_14102AF00, Mask1_14102AF00, Load3_14102AF00, Hash_14102AF00, Float4::Float4, Float4::Float4, Float4::Min, Float4::Max, operator+, operator-, operator*, LoadFloat4, Int4::Int4, FloorToInt, Store, Clamp"
+ ],
+ "functions_verified": [
+  "0x00000001407E8030",
+  "0x0000000140932EE0",
+  "0x000000014102AAD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x18 -> +0x8; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "1601966968739c4ac4fc3316b4f598a36dffe66374edb247574ad82f264d1efe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:47:17",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

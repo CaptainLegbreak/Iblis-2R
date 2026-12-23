@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404A94D0",
+ "target": "sub_00000001404A94D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_ChangeModeAndTargetUnit, AITACTICS_ChangeModeAndTargetCoordinates, AITHINK_Die"
+ ],
+ "functions_verified": [
+  "0x00000001404A94D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "daa0b3d953727b403b353fdd99f4fd1d6ce83b927d06dcfd4021dac86019ad55",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:56:44",
+ "contributor": "claude",
+ "chat": "2r-l19c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EBF780",
+ "target": "sub_0000000140EBF780",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Op_140EBF780"
+ ],
+ "functions_verified": [
+  "0x0000000140EBF780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d56848990ab80cc0836b5d290c51df98a8e66f6a49eb159be7989f2d9966fc4f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 10:08:19",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

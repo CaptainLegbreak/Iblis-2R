@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404E3C10",
+ "target": "sub_00000001404E3C10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TextLabel::GetText, UI_CastWidget, HasText, IsSet, HasLink"
+ ],
+ "functions_verified": [
+  "0x00000001404E3C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a86b4fa7558cf09085d0510f37eb50009ace6b9b15c3a1f53e73c811499c185b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 01:52:08",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

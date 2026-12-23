@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BE9A30",
+ "target": "sub_0000000140BE9A30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Load_barrier, VanishingLoop, std::H$03::?$_Atomic_storage::?$_Atomic_storage, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_integral::?$_Atomic_integral, std::H::?$_Atomic_integral_facade::?$_Atomic_integral_facade, std::H::?$atomic::?$atomic, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140BE9A30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "17bb978c484578d4cc6fe79ab651a47175c1ff4780260f6b172b99f7b84d0d29",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 02:10:51",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:21:52Z",
+   "released": "2026-12-22 13:24:10Z",
+   "reason": "Minidump thread proc (LOGMANAGER_DbgHelpThreadProc-style), 371 vs 373, logic complete in candidate: volatile int local = 0 read once, ERRORMANAGER_SetMiniDumpThreadName(), then loop { Wait(g_1F2E940); req = g_1F2E970; if !req break; packed(4) MINIDUMP_EXCEPTION_INFORMATION {thread id, pointers, 0}; user stream {0x1000, strlen(comment)+1, comment} when the comment (read once into a local) is set, count 0/1; EnterCS(g_1F3E9B8); written = gpfnMiniDumpWriteDump ? pfn(g_1D1CAC0 process, GetCurrentProcessId(), file, 0x40, pointers ? &exc : 0, &streams, 0) != 0 : false; req->bWritten; LeaveCS; SetEvent(g_1F3E9F0) }; return 0. Left: register/save layout. The original keeps zero in r14 and the request in rsi (pushes rsi, r14; shrink-wrapped rbx/rbp into rcx/r8 homes, rdi into a frame slot) and the volatile int in rdx's home; ours zero ebp, request rdi. Three unused params put the volatile in the right slot (+0x98) but the saves still differ.",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "sub_0000000140BE9A30: ours is 358 bytes, the original is 373",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

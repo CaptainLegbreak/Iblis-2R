@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014151D4E0",
+ "target": "sub_000000014151D4E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, google::protobuf::io::CodedInputStream::ReadVarint32, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::ReadVarint32Fallback, google::protobuf::io::CodedInputStream::ReadVarint32Slow, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, ReadPrimitive, ReadPrimitive, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::WriteVarint32, CodedOutput_1413D2BF0::Refresh, Message_14151D4E0::mutable_field1, Message_14151D4E0::mutable_field2, Message_14151D4E0::mutable_field6, Message_14151D4E0::mutable_field7, Message_14151D4E0::mutable_field102, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140A6AFF0",
+  "0x0000000140A6B9B0",
+  "0x000000014151D4E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "999b7c6ed4364f4a3d42cc3f3e383dfcdf87484a2cb7deaaff71258c2c606fde",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 10:20:38",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:23:16Z",
+   "released": "2026-12-22 01:25:18Z",
+   "reason": "protobuf draft from tools/pbtoarray.py, all modes: ValueError: no caller of 0x14151D4E0 shows what its message is",
+   "compiles": 5,
+   "distance": 3183,
+   "last_problem": "sub_000000014151D4E0: ours is 3 bytes, the original is 2186",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412E6340",
+ "target": "set_start_bits",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): _pcre_ord2utf"
+ ],
+ "functions_verified": [
+  "0x00000001412E6340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5b288a8dadd072502b022d4120d560482aa61b13e9c941877c5bc31a64cb51cb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:57:12",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

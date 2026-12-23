@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140451500",
+ "target": "sub_0000000140451500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, GameFunction::GameFunction, SUNIT_SetFlagEx, SKILLS_GetSrvMissile, D2GAME_CreateMissile, MISSILES_GetFrames"
+ ],
+ "functions_verified": [
+  "0x0000000140451500"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2bc",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b3f907cf321ca77fff33b3dc73248016be4ddf2f78325a560d7ecc796df8c4df",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:59:21",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

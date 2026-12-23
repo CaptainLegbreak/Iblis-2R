@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F8E960",
+ "target": "sub_0000000140F8E960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocateObject, operator new, Place::Place, MemberList::MemberList, ClassInfo::ClassInfo, NewClassInfo, MemberInfo::Apply, MemberInfo::Apply, MemberInfo::Category, MemberInfo::Apply, MemberInfo::Apply, Handler::Handler, Handler::Set, RawMethod::RawMethod, Method::Method, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, EntryArray::EntryArray, SwitchSettings::SwitchSettings, SwitchSettings::With, NumberSettings::NumberSettings, NumberSettings::NumberSettings, NumberSettings::With, NumberSettings::With, IntSettings::IntSettings, IntSettings::With, Vec4::Vec4, Vec4::Vec4, Vec4Settings::Vec4Settings, Vec4Settings::Vec4Settings, Vec4Settings::With, Vec4Settings::With, LowestVec4, Vec2::Vec2, Vec2Settings::Vec2Settings, Vec2Settings::Vec2Settings, Vec2Settings::With, Vec2Settings::With, AddFirst, Add, Add, Add"
+ ],
+ "functions_verified": [
+  "0x0000000140F07210",
+  "0x0000000140F07260",
+  "0x0000000140F072B0",
+  "0x0000000140F6BC30",
+  "0x0000000140F6BE80",
+  "0x0000000140F8E960"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "35906d3678eb0492c5dc7ac340780734089a1c7e2f0aaf66a120d37b08c065d7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 10:07:06",
+ "contributor": "claude",
+ "chat": "2r-l20v",
+ "attempts": 8,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}
