@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403B6D00",
+ "target": "sub_00000001403B6D00",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403B6D00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x51",
+   "callee": "0x00000001403C9CA0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rdx",
+   "bytes": "488bca"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a78864ce78cc0c2e7e9464029de94ac635cf31666fdebcc6f4e8f0416678f792",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:11:42",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 19:56:19",
+   "released": "2026-12-16 20:02:20",
+   "reason": "233B six-byte savedregister cycle gameR14/arg3R12/arg4R15 vsR12/R15/R14. Gates,lambda,C++17 inert; intloop231. Allcalls/branchesexact. SourceinNOTES.",
+   "compiles": 5,
+   "distance": 6,
+   "last_problem": "sub_00000001403B6D00: 6 byte(s) differ, first at +0x19: ours f9 45 8b e0 48 8b ea 4c / original f1 45 8b f8 48 8b ea 4c",
+   "best": true
+  }
+ ]
+}
