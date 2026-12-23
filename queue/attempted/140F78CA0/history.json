@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "sub_0000000140F78CA0: ours is 473 bytes, the original is 470",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 06:54:14Z",
+  "released": "2026-12-23 06:55:18Z",
+  "reason": "ours 472 bytes, original 470; closer than the last attempt (instruction score 29 against 50). New: Load and LoadF taking the __m128 by value (not by reference), the max stored before the min in the float branch, less/min/more/max in the 0x19 branch, and an empty loop after the float branch and before the last two stores (its nop is ours alone). Left: the last block rotates xmm2-xmm5 (a1 is xmm4 in the original, xmm5 here) and destroys the masks where ours destroys the values (andps xmm8,xmm2); the copies before pcmpgtd in the kind 1 branch are movdqa, ours movaps; store order of the two vectors in the float branch. Operand order and statement order inside the select helpers (150 mixes) change nothing: MSVC sorts them.",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_0000000140F78CA0: ours is 472 bytes, the original is 470",
+  "best": true
  }
 ]
