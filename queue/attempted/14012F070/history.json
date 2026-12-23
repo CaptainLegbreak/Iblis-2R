@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:44:01Z",
+  "released": "2026-12-23 21:47:26Z",
+  "reason": "3 bytes short: all but the skill/level getters match; the original copies the data pointer (mov rax, rcx) and reads the level through rax in a block shared with the second getter, ours reads it through rcx (6 getter forms tried; NOTES). Same cause as 0x140124DD0",
+  "compiles": 9,
+  "distance": 1003,
+  "last_problem": "sub_000000014012F070: ours is 550 bytes, the original is 553",
+  "best": true
+ }
+]
