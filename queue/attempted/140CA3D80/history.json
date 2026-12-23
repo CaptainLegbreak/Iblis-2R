@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:08:45Z",
+  "released": "2026-12-23 18:49:36Z",
+  "reason": "code equal; the unwind entries are cut at other places (5 on our side, 3 on the original): the original's root entry covers the save of r15 at +0x8C, ours starts a chained one there. A tool question, in docs/notes/claude.md",
+  "compiles": 45,
+  "distance": 54,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x121 (51 bytes); moved the static guard's initialiser inline at +0x18e (51 bytes)): sub_0000000140CA3D80: 5 unwind entries on our side, 3 on the original",
+  "best": true
+ }
+]
