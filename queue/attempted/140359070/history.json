@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x0000000140359070",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "140359070 vs matched 140358E50: both attempts DIFF. Attempt 1 = 422 B ours / 415 B after LTCG vs 419 B target; attempt 2 (call adapted to 0x1403BEB30 with 16-byte extra at Request+0x30) = 550 B / 543 after LTCG. Exact diff: target calls 0x1403BEB30 with 11 args (n2D capped at 0xff when >=5, Point16 at Request+0x25, pointer to 16-byte extra copied from +0x30, n19, split n2F bits); attempt 1 calls 0x1403BD7B0 instead and is 4 bytes short after LTCG. Released.",
+  "released": "2026-12-23T15:21:50Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:21:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140359070: ours is 422 bytes, the original is 419"
+   },
+   {
+    "time": "2026-12-23 07:21:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140359070: ours is 550 bytes, the original is 419"
+   }
+  ]
+ }
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x0000000140280BD0",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "140280BD0 vs matched 140471AB0: attempt 1 COMPILE_ERROR (renamed declaration collided with the callee bool sub_140280BD0 after the bool/int rename); attempt 2 DIFF (464 B ours vs 439 B target; 450 B after LTCG). Exact diff: target is the bool grid/item check sub_140280BD0 itself (calls 0x14027D6D0, 0x140286D50, 0x140285100, 0x140286B70, 0x140273EC0, 0x14025BCE0 and returns al 0/1); matched 140471AB0 is its caller, the weapon-rating function. Released.",
+  "released": "2026-12-23T15:21:50Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:21:50",
+    "status": "COMPILE_ERROR",
+    "distance": null,
+    "first_problem": "bool sub_0000000140280BD0(Unit*) overloaded with int definition"
+   },
+   {
+    "time": "2026-12-23 07:21:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140280BD0: ours is 464 bytes, the original is 439"
+   }
+  ]
+ }
+]

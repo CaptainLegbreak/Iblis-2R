@@ -26,7 +26,7 @@ import capstone  # noqa: E402
 CHAT = '2r-mn'
 OUT = 'work/scan/matched_neighbours.json'
 CACHE = os.path.join(os.environ.get('TEMP', 'C:/Users/Capta/AppData/Local/Temp'), 'mn_cache.pkl')
-MAX_SIZE_GAP = 60
+MAX_SIZE_GAP = 12
 MIN_SIZE, MAX_SIZE = 16, 4000
 MIN_TOKENS = 4
 CALLEE_JACCARD = 0.5
@@ -330,6 +330,14 @@ def main():
             same_consts = (fo['consts'] == fm['consts'])
             same_strings = (fo['strings'] == fm['strings'])
             same_refs = (fo['data_refs'] == fm['data_refs'])
+            if not same_strings:
+                continue
+            if len(fo['data_refs']) != len(fm['data_refs']):
+                continue
+            if module.get(ok) and module.get(mk) and module.get(ok) != module.get(mk):
+                continue
+            if not (shared_c > 0 or (fo['strings'] and same_strings)):
+                continue
             gap = abs(size[mk] - so)
             pairs.append({
                 'open': '0x' + ok.rjust(16, '0'),
@@ -340,6 +348,8 @@ def main():
                 'same_consts': same_consts,
                 'same_strings': same_strings,
                 'same_refs': same_refs,
+                'open_refs': len(fo['data_refs']),
+                'matched_refs': len(fm['data_refs']),
                 'callee_jaccard': round(cj, 3),
                 'const_jaccard': round(kj, 3),
                 'open_state': state.get(ok),
@@ -356,10 +366,8 @@ def main():
                 'matched_strings': len(fm['strings']),
             })
     pairs.sort(key=lambda p: (
-        0 if p['same_callees'] else 1,
+        p['open_size'],
         p['size_gap'],
-        0 if p['same_strings'] else 1,
-        0 if p['same_refs'] else 1,
         -p['callee_jaccard'],
         -p['const_jaccard'],
         int(p['open_key'], 16),
@@ -383,7 +391,7 @@ def main():
         'chat': CHAT,
         'generated': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'origin_main': d['sha'],
-        'method': 'open target functions (state not middleware/protected/missing, not in origin queue matched/attempted/submitted/claimed/untried/equivalent, not on any work/scan released list) paired with origin queue/matched functions of size within %d bytes, callee-set Jaccard >= %.2f and constant-set Jaccard >= %.2f, with at least one shared callee or two shared constants; rank: same non-empty callee set, smallest size gap, same string set, same relocation set, then Jaccard' % (
+        'method': 'open target functions (state not middleware/protected/missing, not in origin queue matched/attempted/submitted/claimed/untried/equivalent, not on any work/scan released list) paired with origin queue/matched functions with size gap <= %d bytes, same string set, same relocation count, same area (shared callee family or non-empty same string set, and no differing known module), callee-set Jaccard >= %.2f and constant-set Jaccard >= %.2f, with at least one shared callee or two shared constants; sorted smallest open body first, then smallest size gap' % (
             MAX_SIZE_GAP, CALLEE_JACCARD, CONST_JACCARD),
         'counts': {
             'matched_candidates': len(d['matched_rows']),
@@ -418,7 +426,7 @@ def main():
     lines.append('- pairs with identical string set: %d' % c['same_string_set_pairs'])
     lines.append('- pairs with identical relocation set: %d' % c['same_relocation_set_pairs'])
     lines.append('')
-    lines.append('Rank: identical callee set first, then smallest size gap, then identical string set, then identical relocation set.')
+    lines.append('Rank: smallest open body first, then smallest size gap.')
     lines.append('')
     lines.append('| Rank | Open VA | Open B | Matched VA | Matched B | Gap | Same callees | Callee J | Const J | Same strings | Same relocs | Open state |')
     lines.append('|---:|---|---:|---|---:|---:|---|---:|---:|---|---|---|')

@@ -1,0 +1,1 @@
+1412C70A0 vs matched 141254B10: both attempts DIFF (435 B ours vs 442 B target). Exact diff: target is a destructor with vtable 0x1417F6858 that releases fields +0x178/+0x228/+0x1D8/+0x200/+0x1C0/+0x1A0 and calls 0x1412C6D30; ours is protobuf SharedDtor destroying strings p28/p58/p60 and owned objects p18/p20/p48/p50/p68. False neighbour. Released.

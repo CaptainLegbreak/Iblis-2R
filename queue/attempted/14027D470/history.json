@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x000000014027D470",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "14027D470 vs matched 1403DF4D0: both attempts DIFF (411 B ours vs 389 B target; 397 B after LTCG). Exact diff: target is an item-table lookup that calls 0x140273980 with 0x12 and 0x16, reads g_aDataTables[pUnit->tableIndex].pDataTables (+0x1690/+0x1698, stride 32) and returns dword +0xC or +0x8; ours is the client position fill that inlines GetPlayer/GetX/GetY/GetLevelCount. False neighbour. Released.",
+  "released": "2026-12-23T15:21:50Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:21:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_000000014027D470: ours is 411 bytes, the original is 389"
+   },
+   {
+    "time": "2026-12-23 07:21:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_000000014027D470: ours is 411 bytes, the original is 389"
+   }
+  ]
+ }
+]

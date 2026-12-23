@@ -1,0 +1,1 @@
+140A37C50 vs matched 140A37FB0: both attempts DIFF (446 B ours vs 434 B target; 110 vs 118 instructions). Exact diff: same CopyTexture family, but target uses an rbp frame/stack-cookie layout (push rbp first, locals at rbp-0x69/-0x59/-0x49/-0x41/-0x31) and more stack temporaries around the Box/CopyLocation setup; ours uses rsp-relative locals. Released.

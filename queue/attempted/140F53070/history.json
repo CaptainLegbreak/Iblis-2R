@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x0000000140F53070",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "140F53070 vs matched 1409C2700: both attempts DIFF (391 B ours vs 397 B target). Exact diff: target resizes an 8-byte shared-ref array at [rcx] (size [rcx+8], capacity [rcx+0xc]) using alloc/free hooks 0x141DE7260/0x141DE7278 and returns bool; ours is the object destructor dropping five Ref members at 0x120..0x140 and calling 0x1409B3810. False neighbour. Released.",
+  "released": "2026-12-23T15:21:50Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:21:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140F53070: ours is 391 bytes, the original is 397"
+   },
+   {
+    "time": "2026-12-23 07:21:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140F53070: ours is 391 bytes, the original is 397"
+   }
+  ]
+ }
+]
