@@ -1,0 +1,13 @@
+{
+ "va": "0x0000000140A163A0",
+ "target": "Owner_140A163A0::Owner_140A163A0",
+ "bytes": 795,
+ "instructions": 160,
+ "states": 22,
+ "differs": "instruction order",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "time": "2026-12-23 20:11:41Z"
+}
