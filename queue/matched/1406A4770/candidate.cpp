@@ -50,7 +50,6 @@ struct Iterator_1406A4770
 };
 
 NameMap_140666760* sub_00000001406BA5A0();   // 0x00000001406BA5A0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // Returns the name of the table entry with the given id, or an empty string.
 // 0x00000001406A4770
@@ -61,5 +60,5 @@ const char* sub_00000001406A4770(void* pUnused, int nId)
         if (it.pNode->nId == nId)
             return it.pNode->pName;
     }
-    return g_00000001415F6C40;
+    return "";
 }

@@ -19,7 +19,6 @@ struct Widget_1406C62C0 {
     unsigned char reserved[73];
     bool active;
 };
-extern const char g_00000001417465A0[]; // 0x1417465A0
 struct UI;
 extern UI* g_0000000141EF6910; // 0x141EF6910
 extern Widget_1406C62C0* g_0000000141EF6E18; // 0x141EF6E18
@@ -34,7 +33,7 @@ Widget_1406C62C0* sub_00000001406C62C0(Widget_1406C62C0* root)
 {
     if (!g_0000000141EF6910)
         return nullptr;
-    Widget_1406C62C0* child = sub_000000014068FC60(g_0000000141EF6910, g_00000001417465A0);
+    Widget_1406C62C0* child = sub_000000014068FC60(g_0000000141EF6910, "DropdownListContents");
     if (!child)
         return nullptr;
     WidgetType* expected = sub_00000001406C55A0();

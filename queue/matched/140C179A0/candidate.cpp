@@ -83,9 +83,6 @@ struct Owner_140C179A0
 void* sub_00000001412D58A0(const char* pPattern, int nOptions, int* pnError, const char** ppError, int* pnErrorAt, const unsigned char* pTables);   // 0x00000001412D58A0
 // iblis: differs the same function, seen through the types this unit names
 void sub_0000000140BD1C10(const char* pFile, int nLevel, const char* pChannel, int nLine, const char* pFormat, ...);   // 0x0000000140BD1C10
-extern const char g_000000014178CE88[];   // 0x000000014178CE88
-extern const char g_00000001417174C0[];   // 0x00000001417174C0
-extern const char g_000000014178CCC0[];   // 0x000000014178CCC0
 
 // 0x0000000140C179A0
 void Owner_140C179A0::Compile(const char** ppPatterns, unsigned int nCount)
@@ -97,7 +94,7 @@ void Owner_140C179A0::Compile(const char** ppPatterns, unsigned int nCount)
         int nErrorAt;
         void* pPattern = sub_00000001412D58A0(ppPatterns[i], 0x801, nullptr, &pError, &nErrorAt, nullptr);
         if (!pPattern)
-            sub_0000000140BD1C10(g_000000014178CE88, 4, g_00000001417174C0, 0, g_000000014178CCC0, ppPatterns[i], pError);
+            sub_0000000140BD1C10("ClientChatService", 4, "<>", 0, "Failed to compile regex pattern \"%s\" error: \"%s\"", ppPatterns[i], pError);
         else
             tPatterns.PushBack(pPattern);
     }

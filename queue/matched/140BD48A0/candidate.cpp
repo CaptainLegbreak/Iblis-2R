@@ -1,7 +1,6 @@
 #include <string.h>
 
 char* sub_000000014156F6E4(const char* pString, int nCharacter);   // 0x000000014156F6E4
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Guid_140BD48A0 { unsigned char aData[16]; };
 
@@ -33,7 +32,7 @@ template <unsigned long long N>
 inline const char* GetFileName(const char (&szPath)[N])
 {
     if (!memchr(szPath, 0, N))
-        return g_00000001415F6C40;
+        return "";
     const char* pSlash = sub_000000014156F6E4(szPath, '/');
     const char* pBackslash = sub_000000014156F6E4(szPath, '\\');
     if (!pSlash || (pBackslash && pSlash < pBackslash))

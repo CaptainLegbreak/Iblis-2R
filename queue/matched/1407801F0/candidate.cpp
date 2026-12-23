@@ -5,10 +5,7 @@ using FreeFunction=void(*)(void*);
 extern FreeFunction g_0000000141EF86A0; // 0x0000000141EF86A0
 using AllocFunction=void*(*)(int,int,const char*,int,const char*);
 extern AllocFunction g_0000000141EF8698; // 0x0000000141EF8698
-extern const char g_00000001415F6C40[]; // 0x00000001415F6C40
 struct Array{void* data;int capacity,size;};
 // 0x00000001407801F0
-void sub_00000001407801F0(Array* self,int size){self->size=size;if(self->capacity<size){auto freeFunction=g_0000000141EF86A0;auto data=self->data;self->capacity=size;if(freeFunction)freeFunction(data);else sub_0000000140BB4BD0()->Free(data);int bytes=static_cast<int>(static_cast<unsigned>(self->capacity)*0x90u);if(g_0000000141EF8698)self->data=g_0000000141EF8698(bytes,16,g_00000001415F6C40,0,g_00000001415F6C40);else self->data=sub_0000000140BB4BD0()->Alloc(static_cast<long long>(bytes),16);}}
-
-
+void sub_00000001407801F0(Array* self,int size){self->size=size;if(self->capacity<size){auto freeFunction=g_0000000141EF86A0;auto data=self->data;self->capacity=size;if(freeFunction)freeFunction(data);else sub_0000000140BB4BD0()->Free(data);int bytes=static_cast<int>(static_cast<unsigned>(self->capacity)*0x90u);if(g_0000000141EF8698)self->data=g_0000000141EF8698(bytes,16,"",0,"");else self->data=sub_0000000140BB4BD0()->Alloc(static_cast<long long>(bytes),16);}}
 

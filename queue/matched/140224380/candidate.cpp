@@ -9,7 +9,6 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // The empty text's string: the capacity's top bit marks its own buffer.
 struct Text_140224380
@@ -113,7 +112,7 @@ void sub_0000000140224380(Owner_140224380* pThis)
     if (pThis->bExtra)
         sub_0000000140670F90((Handler_140670F90*)pPanel, 2);
     {
-        Text_140224380 tText(g_00000001415F6C40, 0);
+        Text_140224380 tText("", 0);
         Entry_140224380 tEntry(0xE000, tText);
         ((Owner_140671260*)pPanel)->sub_0000000140671260(&tEntry.tKey);
     }

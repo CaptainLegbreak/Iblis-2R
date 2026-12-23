@@ -56,8 +56,6 @@ struct String_000000014005D060
     }
 };
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 union Tagged14005F1C0
 {
     unsigned char bHeap : 1;
@@ -154,6 +152,6 @@ struct Object_140C01BE0
 // 0x0000000140C01BE0
 void Object_140C01BE0::sub_0000000140C01BE0()
 {
-    Message_140C01BE0 tMessage(String_140035890(g_00000001415F6C40, 0), tText, pFirst, pSecond);
+    Message_140C01BE0 tMessage(String_140035890("", 0), tText, pFirst, pSecond);
     sub_0000000140C062C0()->tDispatcher.Send(tMessage);
 }

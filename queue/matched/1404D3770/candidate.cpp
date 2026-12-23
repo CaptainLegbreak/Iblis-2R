@@ -13,7 +13,6 @@ struct ItemRef_1404C9C90
 extern Selection_1404C9C90 g_0000000141E157C8;   // 0x0000000141E157C8
 extern Selection_1404C9C90 g_0000000141E157F0;   // 0x0000000141E157F0
 extern int g_0000000141D706B0;   // 0x0000000141D706B0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Setting_00000001400A4060;
 Setting_00000001400A4060* sub_00000001401D61B0();   // 0x00000001401D61B0
@@ -57,8 +56,8 @@ void Context_1404D3770::Use(int nArg)
     sub_00000001404C94D0(nArg, ItemRef_1404C9C90{ nMode != 1, tSelection.nIndex });
     if (g_0000000141D706B0 != 1)
         return;
-    Text_1404D3770 tFirst = { g_00000001415F6C40, 0 };
-    Text_1404D3770 tSecond = { g_00000001415F6C40, 0 };
+    Text_1404D3770 tFirst = { "", 0 };
+    Text_1404D3770 tSecond = { "", 0 };
     const bool bFirst = sub_0000000140823E40(sub_00000001401D61B0()) != 0;
     const int nCount = sub_0000000140823E40(sub_00000001401D5E40()) ? sub_0000000140823E40(sub_00000001401D6090()) : 99;
     auto nFourth = sub_0000000140823E40(sub_00000001401D5F60());

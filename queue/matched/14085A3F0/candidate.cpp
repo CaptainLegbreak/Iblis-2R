@@ -12,7 +12,6 @@ typedef void* (*Realloc_0000000141041C90)(void* pMemory, unsigned long long nSiz
 extern Realloc_0000000141041C90 g_0000000141DE7260;   // 0x0000000141DE7260
 void* sub_00000001407E2E00(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2E00
 extern int g_0000000141D38140;   // 0x0000000141D38140
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 // The characters of a shared text, after their count and length. The count is a std::atomic<int>: the original changes it
 // with lock inc [p+8] and lock xadd [p+8].
 struct Shared_0000000140614050
@@ -326,5 +325,5 @@ void sub_000000014085A3F0()
     tDeclaration.tGiven.Add(Given_14085A3F0(Make("UIDHandle"), 6));
     tDeclaration.tTaken.Add(Value_14085A3F0(Make("KillImmediate"), 5, *(const Index_14085A3F0*)&g_0000000141D38140));
     HeldText_14085A3F0 tSignature(tDeclaration);
-    Link(TextView_141083170(g_00000001415F6C40, 0), TextView_141083170(tSignature.tText), Binding_141083170{ (void*)&sub_00000001408B6BB0, (void*)&sub_00000001409845F0, g_0000000141D38140 });
+    Link(TextView_141083170("", 0), TextView_141083170(tSignature.tText), Binding_141083170{ (void*)&sub_00000001408B6BB0, (void*)&sub_00000001409845F0, g_0000000141D38140 });
 }

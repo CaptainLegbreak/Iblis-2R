@@ -16,7 +16,6 @@ struct Widget {
     virtual void slot10() = 0;
     virtual WidgetType* type() = 0;
 };
-extern const char g_000000014173D240[]; // 0x14173D240
 struct D2Object140D33A80Strc;
 struct Entry_0000000140667550;
 struct Object_0000000140667550;
@@ -27,7 +26,7 @@ WidgetType* sub_00000001406771B0(); // 0x1406771B0
 // 0x14065AEE0
 Widget* sub_000000014065AEE0(Widget* root)
 {
-    Widget* child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), g_000000014173D240)));
+    Widget* child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), "MessageText")));
     if (!child)
         return nullptr;
     WidgetType* expected = sub_00000001406771B0();

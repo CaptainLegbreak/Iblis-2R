@@ -14,13 +14,12 @@ extern AllocHook_14076D540 g_0000000141EF8698;   // 0x0000000141EF8698
 // iblis: differs the hook takes the size as an int here (retail passes it in ecx, not a sign-extended rcx)
 typedef void (*FreeHook_14076D490)(void* pMemory);
 extern FreeHook_14076D490 g_0000000141EF86A0;   // 0x0000000141EF86A0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 typedef void* (__thiscall *AllocateFunction_1407842C0)(IAllocator_415AEB00*, unsigned long long, unsigned long long);
 static inline void* AllocMemory(int nSize)
 {
     if (g_0000000141EF8698)
-        return g_0000000141EF8698(nSize, 16, g_00000001415F6C40, 0, g_00000001415F6C40);
+        return g_0000000141EF8698(nSize, 16, "", 0, "");
     IAllocator_415AEB00* const pAllocator = sub_0000000140BB4BD0();
     const AllocateFunction_1407842C0 pfnAllocate = (*(AllocateFunction_1407842C0**)pAllocator)[1];
     return pfnAllocate(pAllocator, nSize, 16);

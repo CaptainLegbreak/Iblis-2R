@@ -64,7 +64,6 @@ struct String_140035890
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 struct Param2_140069E00 { unsigned long long value; };
 String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct LocalString_14067E7B0 : String_140035890
 {
@@ -149,7 +148,7 @@ void Panel_14067E7B0::sub_000000014067E7B0()
             sub_0000000140069E00(&tLabel, pBox->tText.pData, Param2_140069E00{ pBox->tText.nSize });
         else
         {
-            LocalString_14067E7B0 tEmpty(g_00000001415F6C40, 0);
+            LocalString_14067E7B0 tEmpty("", 0);
             sub_0000000140069E00(&tLabel, tEmpty.pData, Param2_140069E00{ tEmpty.nSize });
         }
     }

@@ -1,6 +1,5 @@
 // Pushes a 16-byte string value from the arena, copying the characters (an empty string for null) with the
 // writer's allocator, and returns true.
-extern char g_0000000141717B68[];   // 0x0000000141717B68
 
 struct Stack_1404CD0E0
 {
@@ -48,7 +47,7 @@ bool sub_00000001404CCF10(Writer_1404CCF10* pThis, const char* pText, unsigned i
     pStack->pStackTop += sizeof(Value_1404CCF10);
     void* pAllocator = pThis->pAllocator;
     *pNew = Value_1404CCF10();
-    tRef.pText = pText ? pText : g_0000000141717B68;
+    tRef.pText = pText ? pText : "";
     Value_14006BEB0::SetStringRaw(pNew, &tRef, pAllocator);
     return true;
 }

@@ -35,7 +35,6 @@ char* sub_0000000140C062C0();   // 0x0000000140C062C0
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 
 // Format: "Error %lu: %s|account=%lu:%lu|game account=%lu:%lu\n"
-extern const char g_0000000141792240[];   // 0x0000000141792240
 
 struct Request_140C7B740
 {
@@ -70,6 +69,6 @@ void sub_0000000140C7B740(Session_140C7B740* pSession, unsigned long long nError
     }
     pSession->nState = 2;
     pSession->nError = nError;
-    sub_0000000140BCE050(String_0000000140BC1560(g_0000000141792240, nError, szText, pSession->nAccountHigh, pSession->nAccountLow,
+    sub_0000000140BCE050(String_0000000140BC1560("Error %lu: %s|account=%lu:%lu|game account=%lu:%lu\n", nError, szText, pSession->nAccountHigh, pSession->nAccountLow,
         pSession->nGameAccountHigh, pSession->nGameAccountLow).pData);
 }

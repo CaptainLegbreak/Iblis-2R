@@ -120,7 +120,6 @@ struct Object_14013F7D0;
 void* sub_000000014013FD80();   // 0x000000014013FD80
 Buffer* sub_000000014013F7D0(Object_14013F7D0* pObject);   // 0x000000014013F7D0
 OptionalDocument_1401864C0 sub_00000001401866B0(const Buffer* pFilter);   // 0x00000001401866B0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // The current loot filter as JSON text; empty when it can't be written as a document.
 // 0x00000001401864C0
@@ -128,7 +127,7 @@ String_1401864C0 sub_00000001401864C0()
 {
     OptionalDocument_1401864C0 tDocument = sub_00000001401866B0(sub_000000014013F7D0(static_cast<Object_14013F7D0*>(sub_000000014013FD80())));
     if (!tDocument.bHasValue)
-        return String_1401864C0(g_00000001415F6C40, 0);
+        return String_1401864C0("", 0);
     StringBuffer_1401864C0 tText;
     PrettyWriter_140095C90 tWriter(tText);
     tDocument.Get().Accept(tWriter);

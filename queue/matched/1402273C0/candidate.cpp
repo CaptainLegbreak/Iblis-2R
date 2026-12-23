@@ -7,13 +7,12 @@ struct EnumType_000000014014D5A0
 };
 
 void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
-extern const char g_000000014171DF28[];   // 0x000000014171DF28
 extern const char g_0000000141F6C9C0[];   // 0x0000000141F6C9C0
 extern const char g_0000000141722868[];   // 0x0000000141722868
 
 struct HoradricCubePanel_00000001402273C0 : EnumType_000000014014D5A0
 {
-    HoradricCubePanel_00000001402273C0() : EnumType_000000014014D5A0("HoradricCubePanel", ((long long)sub_0000000140665A70((const char*)g_000000014171DF28)), g_0000000141F6C9C0)
+    HoradricCubePanel_00000001402273C0() : EnumType_000000014014D5A0("HoradricCubePanel", ((long long)sub_0000000140665A70("Panel")), g_0000000141F6C9C0)
     {
         pVtbl = g_0000000141722868;
     }

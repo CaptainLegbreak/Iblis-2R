@@ -11,7 +11,6 @@ struct Registry_140B36D20
 // iblis: differs here the callback's result is used (it is the allocator's realloc hook)
 Registry_140B36D20* sub_0000000140B2F040();   // 0x0000000140B2F040
 // iblis: differs its first use as this registry; the accessor returns the shared object
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Node_140B47630
 {
@@ -58,7 +57,7 @@ unsigned int sub_0000000140B47630(Owner_140B47630* pThis, const int* pValue)
     sub_0000000140B489D0(reinterpret_cast<Map_140B47630*>(pThis->aMap), &tResult, &nKey);
     Node_140B47630* pNode = tResult.pNode;
     Registry_140B36D20* pRegistry = sub_0000000140B2F040();
-    int* pValues = static_cast<int*>(pRegistry->pfnRegister(pRegistry->pContext, nullptr, (void*)0x20, (void*)4, false, g_00000001415F6C40, 0));
+    int* pValues = static_cast<int*>(pRegistry->pfnRegister(pRegistry->pContext, nullptr, (void*)0x20, (void*)4, false, "", 0));
     pNode->pValues = pValues;
     pNode->nCapacity = 8;
     pValues[0] = *pValue;

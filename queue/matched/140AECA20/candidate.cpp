@@ -12,7 +12,6 @@ struct Object_140AECA20
     char _unk0x08[0x50];
     char aMember[0x8];     // 0x58
 };
-extern char g_00000001416EC0E8[];   // 0x00000001416EC0E8
 
 // 0x0000000140AECA20
 Object_140AECA20* sub_0000000140AECA20(Object_140AECA20* pThis)
@@ -20,7 +19,7 @@ Object_140AECA20* sub_0000000140AECA20(Object_140AECA20* pThis)
     sub_0000000140AD59F0(pThis->aMember);
     if (pThis->pOwned)
         sub_0000000141435120(pThis->pOwned);
-    if (pThis != (Object_140AECA20*)g_00000001416EC0E8)
+    if (pThis != (Object_140AECA20*)"")
     {
         if (g_0000000141F68458)
             g_0000000141F68458(g_0000000141F68450, pThis);

@@ -30,7 +30,6 @@ struct String_140035890
 };
 
 // The empty string.
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Owner_140C2F860
 {
@@ -57,7 +56,7 @@ void sub_0000000140C2F860(State_140C2F860* pState, const int* pError)
     Owner_140C2F860* pOwner = pState->pOwner;
     {
         String_140035890 tEmpty;
-        sub_000000014005CDA0(&tEmpty, g_00000001415F6C40, 0);
+        sub_000000014005CDA0(&tEmpty, "", 0);
         sub_0000000140069E00(pOwner->sText, tEmpty.pData, tEmpty.nSize);
     }
     pState->nState = *pError ? 6 : 0;

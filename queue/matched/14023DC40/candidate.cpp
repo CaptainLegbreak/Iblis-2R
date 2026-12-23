@@ -19,7 +19,6 @@ void sub_00000001400BCAF0(D2VectorStrc*,D2VectorStrc*); // 0x00000001400BCAF0
 // iblis: differs identical physical row-vector prefix for the proved 4/52/2-byte records.
 void sub_000000014024BEB0(D2VectorStrc*,Size); // 0x000000014024BEB0
 // iblis: differs actual 140-byte act-info vector uses this identical 24-byte vector prefix.
-extern char g_00000001415F6C40[]; // 0x00000001415F6C40
 extern void* g_0000000141725DC0[]; // 0x0000000141725DC0
 extern void* g_0000000141725E40[]; // 0x0000000141725E40
 extern void* g_0000000141725F20[]; // 0x0000000141725F20
@@ -115,83 +114,83 @@ void DATATBLS_LoadSomeTxts(unsigned char version){
   {"end", 0, 0, 0, nullptr},
  };
  table->bodylocsLinker=((void*)CreateLinker());
- table->bodylocsRows=Load<4>(version,"bodylocs",g_00000001415F6C40,g_00000001415F6C40,bodylocsFields,g_0000000141725F20);
+ table->bodylocsRows=Load<4>(version,"bodylocs","","",bodylocsFields,g_0000000141725F20);
  D2BinFieldStrc StorePageFields[]={
   {"code", 10, 0, 0, &table->StorePageLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->StorePageLinker=((void*)CreateLinker());
- table->StorePageRows=Load<4>(version,"StorePage",g_00000001415F6C40,g_00000001415F6C40,StorePageFields,g_0000000141725F20);
+ table->StorePageRows=Load<4>(version,"StorePage","","",StorePageFields,g_0000000141725F20);
  D2BinFieldStrc ElemTypesFields[]={
   {"code", 10, 0, 0, &table->ElemTypesLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->ElemTypesLinker=((void*)CreateLinker());
- table->ElemTypesRows=Load<4>(version,"ElemTypes",g_00000001415F6C40,g_00000001415F6C40,ElemTypesFields,g_0000000141725F20);
+ table->ElemTypesRows=Load<4>(version,"ElemTypes","","",ElemTypesFields,g_0000000141725F20);
  D2BinFieldStrc HitClassFields[]={
   {"code", 10, 0, 0, &table->HitClassLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->HitClassLinker=((void*)CreateLinker());
- table->HitClassRows=Load<4>(version,"HitClass",g_00000001415F6C40,"hitclass",HitClassFields,g_0000000141725F20);
+ table->HitClassRows=Load<4>(version,"HitClass","","hitclass",HitClassFields,g_0000000141725F20);
  D2BinFieldStrc colorsFields[]={
   {"code", 10, 0, 0, &table->colorsLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->colorsLinker=((void*)CreateLinker());
- table->colorsRows=Load<4>(version,"colors",g_00000001415F6C40,g_00000001415F6C40,colorsFields,g_0000000141725F20);
+ table->colorsRows=Load<4>(version,"colors","","",colorsFields,g_0000000141725F20);
  D2BinFieldStrc MonModeFields[]={
   {"code", 10, 0, 0, &table->MonModeLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->MonModeLinker=((void*)CreateLinker());
- table->MonModeRows=Load<4>(version,"MonMode",g_00000001415F6C40,g_00000001415F6C40,MonModeFields,g_0000000141725F20);
+ table->MonModeRows=Load<4>(version,"MonMode","","",MonModeFields,g_0000000141725F20);
  D2BinFieldStrc PlrModeFields[]={
   {"code", 10, 0, 0, &table->PlrModeLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->PlrModeLinker=((void*)CreateLinker());
- table->PlrModeRows=Load<4>(version,"PlrMode",g_00000001415F6C40,g_00000001415F6C40,PlrModeFields,g_0000000141725F20);
+ table->PlrModeRows=Load<4>(version,"PlrMode","","",PlrModeFields,g_0000000141725F20);
  D2BinFieldStrc monaiFields[]={
   {"AI", 17, 0, 0, &table->monaiLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->monaiLinker=((void*)CreateLinker());
- table->monaiRows=Load<2>(version,"monai",g_00000001415F6C40,g_00000001415F6C40,monaiFields,g_0000000141725DC0);
+ table->monaiRows=Load<2>(version,"monai","","",monaiFields,g_0000000141725DC0);
  D2BinFieldStrc MonPlaceFields[]={
   {"code", 17, 0, 0, &table->MonPlaceLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->MonPlaceLinker=((void*)CreateLinker());
- table->MonPlaceRows=Load<2>(version,"MonPlace",g_00000001415F6C40,g_00000001415F6C40,MonPlaceFields,g_0000000141725DC0);
+ table->MonPlaceRows=Load<2>(version,"MonPlace","","",MonPlaceFields,g_0000000141725DC0);
  D2BinFieldStrc skillcalcFields[]={
   {"code", 10, 0, 0, &table->skillcalcLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->skillcalcLinker=((void*)CreateLinker());
- table->skillcalcRows=Load<4>(version,"skillcalc",g_00000001415F6C40,g_00000001415F6C40,skillcalcFields,g_0000000141725F20);
+ table->skillcalcRows=Load<4>(version,"skillcalc","","",skillcalcFields,g_0000000141725F20);
  D2BinFieldStrc misscalcFields[]={
   {"code", 10, 0, 0, &table->misscalcLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->misscalcLinker=((void*)CreateLinker());
- table->misscalcRows=Load<4>(version,"misscalc",g_00000001415F6C40,g_00000001415F6C40,misscalcFields,g_0000000141725F20);
+ table->misscalcRows=Load<4>(version,"misscalc","","",misscalcFields,g_0000000141725F20);
  D2BinFieldStrc moncalcFields[]={
   {"code", 10, 0, 0, &table->moncalcLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->moncalcLinker=((void*)CreateLinker());
- table->moncalcRows=Load<4>(version,"moncalc",g_00000001415F6C40,g_00000001415F6C40,moncalcFields,g_0000000141725F20);
+ table->moncalcRows=Load<4>(version,"moncalc","","",moncalcFields,g_0000000141725F20);
  D2BinFieldStrc skillsFields[]={
   {"skill", 17, 0, 0, &table->skillsLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->skillsLinker=((void*)CreateLinker());
- table->skillsRows=Load<2>(version,"skills",g_00000001415F6C40,g_00000001415F6C40,skillsFields,g_0000000141725DC0);
+ table->skillsRows=Load<2>(version,"skills","","",skillsFields,g_0000000141725DC0);
  D2BinFieldStrc eventsFields[]={
   {"event", 17, 0, 0, &table->eventsLinker},
   {"end", 0, 0, 0, nullptr},
  };
  table->eventsLinker=((void*)CreateLinker());
- table->eventsRows=Load<2>(version,"events",g_00000001415F6C40,g_00000001415F6C40,eventsFields,g_0000000141725DC0);
+ table->eventsRows=Load<2>(version,"events","","",eventsFields,g_0000000141725DC0);
 }

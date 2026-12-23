@@ -1,5 +1,4 @@
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Text_140674620
 {
@@ -26,7 +25,7 @@ void sub_0000000140674620(Owner_140674620* pThis, const Text_140674620* pText)
     {
         Slot_140674620* pSlot = pThis->aSlots;
         for (int i = 4; i > 0; --i, ++pSlot)
-            sub_0000000140069E00(pSlot, g_00000001415F6C40, 0);
+            sub_0000000140069E00(pSlot, "", 0);
         pThis->bSet = 0;
     }
     else

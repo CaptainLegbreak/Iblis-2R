@@ -19,13 +19,12 @@ struct Panel {
     unsigned char reserved[416];
     Widget* child;
 };
-extern const char g_000000014173D970[]; // 0x14173D970
 
 // 0x14065C360
 void sub_000000014065C360(Panel* panel)
 {
     auto root = reinterpret_cast<D2Object140D33A80Strc*>(panel);
-    panel->child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)root, g_000000014173D970)));
+    panel->child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)root, "FocusIndicator")));
     if (panel->child)
         panel->child->setState(false);
 }

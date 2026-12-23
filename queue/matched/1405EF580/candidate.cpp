@@ -1,6 +1,5 @@
 // 0x00000001405EF580  loads an object when the setting allows it, then hands it to one of two loaders
 int sub_0000000141575480(const char*,const char*); // 0x0000000141575480
-extern const char g_0000000141755380[];   // 0x0000000141755380
 
 struct Setting_1405EF580
 {
@@ -11,7 +10,7 @@ struct Setting_1405EF580
 
     bool IsOn() const
     {
-        return nValue || !sub_0000000141575480(szValue, g_0000000141755380) || !sub_0000000141575480(szValue, "true");
+        return nValue || !sub_0000000141575480(szValue, "t") || !sub_0000000141575480(szValue, "true");
     }
 };
 extern Setting_1405EF580* g_0000000141E16B70;   // 0x0000000141E16B70

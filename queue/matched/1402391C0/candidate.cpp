@@ -4,7 +4,6 @@
 
 unsigned long long sub_0000000140238060(char* pBuffer, const char* pText, unsigned long long nSize);   // 0x0000000140238060
 _iobuf* sub_0000000140BBA8F0(const char* szPath, const char* szMode);   // 0x0000000140BBA8F0
-extern const char g_0000000141718A84[];   // 0x0000000141718A84
 
 struct Log_1402391C0
 {
@@ -46,7 +45,7 @@ bool Log_1402391C0::sub_00000001402391C0(const char* szText)
     char szLine[0x100];
     bool bResult = false;
     StrCopy_1402391C0(szLine, sizeof(szLine), szText);
-    sub_0000000140238060(szLine, g_0000000141718A84, sizeof(szLine));
+    sub_0000000140238060(szLine, "\n", sizeof(szLine));
 
     pFile = sub_0000000140BBA8F0(szPath, "at+");
     if (pFile)

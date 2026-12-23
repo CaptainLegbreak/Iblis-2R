@@ -16,10 +16,7 @@ inline bool CurrentEnabled(){return g_0000000141EDE5C4!=0;}
 // The verified 0x140522D40, inlined here.
 inline void SetEnabled_140522D40(bool enabled){if(CurrentEnabled()==enabled)return;if(enabled){int mode=g_0000000141E168C4;g_0000000141EDE5C4=1;if(static_cast<unsigned>(mode-1)>1)g_0000000141EDE5C4=0;}else g_0000000141EDE5C4=0;auto slice=g_0000000141E15EC8.Allocate(32,256);auto destination=slice.data;std::memcpy(destination,g_0000000141EDE5A8,16);std::memcpy(destination+16,g_0000000141EDE5A8+4,16);auto renderer=sub_0000000140520050();auto device=&renderer->holder->device;device->pVtbl->Upload(device,1,slice.handle,slice.offset,slice.size);}
 
-
-
 int sub_0000000141575480(const char*,const char*); // 0x0000000141575480
-extern const char g_0000000141755380[];   // 0x0000000141755380
 
 struct Setting_1405EF580
 {
@@ -30,7 +27,7 @@ struct Setting_1405EF580
 
     bool IsOn() const
     {
-        return nValue || !sub_0000000141575480(szValue, g_0000000141755380) || !sub_0000000141575480(szValue, "true");
+        return nValue || !sub_0000000141575480(szValue, "t") || !sub_0000000141575480(szValue, "true");
     }
 };
 extern Setting_1405EF580* g_0000000141E16B70;   // 0x0000000141E16B70

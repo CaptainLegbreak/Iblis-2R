@@ -14,7 +14,6 @@ struct Binding
 extern Binding g_00000001419E95F0[138];   // 0x00000001419E95F0
 // iblis: differs Typed packed10B binding array view of prior erased char[] storage; native action0/key4/mode6 and138 entries establish the layout.
 extern Binding g_00000001419E7830[138];   // 0x00000001419E7830
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 extern void* g_00000001419F0968;   // 0x00000001419F0968
 void* sub_00000001404C3B50(unsigned short wKey, void* pDefault);   // 0x00000001404C3B50
 
@@ -49,5 +48,5 @@ void* sub_000000014015B640(unsigned action, unsigned mode)
     case 0x4000:
         return sub_00000001404C3B50(0xed4, g_00000001419F0968);
     }
-    return (void*)g_00000001415F6C40;
+    return (void*)"";
 }

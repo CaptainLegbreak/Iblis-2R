@@ -18,7 +18,6 @@ struct TimedPanel : Widget {
 };
 struct UI;
 extern UI* g_0000000141EF6910; // 0x0000000141EF6910
-extern const char g_000000014173CE18[]; // 0x000000014173CE18
 Widget* sub_000000014068FC60(UI*, const char*); // 0x000000014068FC60
 typedef __int64 (*FrequencyGetter)();
 extern FrequencyGetter g_0000000141D1CA38; // 0x0000000141D1CA38
@@ -35,7 +34,7 @@ void sub_0000000140691BC0(TimedPanel* panel)
     __int64 elapsed = static_cast<__int64>(now - panel->timestamp) / 1000000;
     if (elapsed >= panel->delay * 1000.0f) {
         if (panel->mode == 2 && g_0000000141EF6910) {
-            Widget* other = sub_000000014068FC60(g_0000000141EF6910, g_000000014173CE18);
+            Widget* other = sub_000000014068FC60(g_0000000141EF6910, "ConfirmationModal");
             if (other && other->visible)
                 return;
         }

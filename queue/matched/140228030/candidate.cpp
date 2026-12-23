@@ -25,7 +25,6 @@ struct Widget {
     unsigned char gap[88];
     unsigned char mode;
 };
-extern const char g_0000000141720588[]; // 0x141720588
 struct D2Object140D33A80Strc;
 struct Entry_0000000140667550;
 struct Object_0000000140667550;
@@ -36,7 +35,7 @@ WidgetType* sub_000000014021EF60(); // 0x14021EF60
 // 0x140228030
 void sub_0000000140228030(Widget* root, Unit* unit)
 {
-    Widget* child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), g_0000000141720588)));
+    Widget* child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), "grid")));
     if (!child)
         return;
     WidgetType* expected = sub_000000014021EF60();

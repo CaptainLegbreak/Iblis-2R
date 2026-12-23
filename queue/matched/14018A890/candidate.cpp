@@ -18,7 +18,6 @@ struct Widget {
     unsigned char reserved[136];
     int value;
 };
-extern const char g_000000014171E070[]; // 0x14171E070
 Widget* UI_FindDescendantByName(Widget*, const char*); // 0x140667600
 WidgetType* sub_000000014066BE80(); // 0x14066BE80
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
@@ -26,7 +25,7 @@ WidgetType* sub_000000014066BE80(); // 0x14066BE80
 // 0x14018A890
 void sub_000000014018A890(Widget* root, int value)
 {
-    Widget* child = UI_FindDescendantByName(root, g_000000014171E070);
+    Widget* child = UI_FindDescendantByName(root, "Background");
     if (!child)
         return;
     WidgetType* expected = sub_000000014066BE80();

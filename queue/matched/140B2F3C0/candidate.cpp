@@ -56,7 +56,6 @@ Hooks_140B40DC0* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
 // iblis: differs callers use the adapter through its allocator interface (Free at slot 4, pfnAlloc and pContext at 0x08/0x10)
 Hooks_140B40DC0* sub_0000000140B2F040();   // 0x0000000140B2F040
 // iblis: differs this unit's own types for the same values
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 extern const char g_0000000141777FE8[];   // 0x0000000141777FE8
 
 struct Owner_0000000140B2E550;
@@ -163,7 +162,7 @@ inline Flavors_140B2F3C0* ReadFlavors_140B2F3C0(const Text_140B2F3C0& tText)
 {
     Owner_0000000140B2E550* pOwner = (Owner_0000000140B2E550*)sub_0000000140B2F0D0();
     Hooks_140B40DC0* pHooks = sub_0000000140B2F0D0();
-    Doc_140B2F3C0* pDoc = (Doc_140B2F3C0*)pHooks->pfnAlloc(pHooks->pContext, 0, sizeof(Doc_140B2F3C0), 8, true, g_00000001415F6C40, 0);
+    Doc_140B2F3C0* pDoc = (Doc_140B2F3C0*)pHooks->pfnAlloc(pHooks->pContext, 0, sizeof(Doc_140B2F3C0), 8, true, "", 0);
     pDoc->Doc_140B2F3C0::Doc_140B2F3C0(pOwner);
     Flavors_140B2F3C0* pResult = &pDoc->tFlavors;
     if (!reinterpret_cast<Reader_140B2E5D0*>(pDoc)->Read(tText.pData, tText.nSize))
@@ -201,7 +200,7 @@ void sub_0000000140BC6E70(char* szOut, unsigned long long nSize, const char* szB
 Install_140B2F3C0* sub_0000000140B2F3C0(const char* szInstallPath)
 {
     Hooks_140B40DC0* pHooks = sub_0000000140B2F0D0();
-    Install_140B2F3C0* pInstall = (Install_140B2F3C0*)pHooks->pfnAlloc(pHooks->pContext, 0, sizeof(Install_140B2F3C0), 8, true, g_00000001415F6C40, 0);
+    Install_140B2F3C0* pInstall = (Install_140B2F3C0*)pHooks->pfnAlloc(pHooks->pContext, 0, sizeof(Install_140B2F3C0), 8, true, "", 0);
     pInstall->Install_140B2F3C0::Install_140B2F3C0();
     if (szInstallPath == nullptr || *szInstallPath == 0)
         return pInstall;

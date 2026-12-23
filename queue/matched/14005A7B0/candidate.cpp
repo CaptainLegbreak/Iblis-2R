@@ -34,7 +34,6 @@ void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned
 void sub_00000001413297D0(void* pObject, String_140035890* pName, int nFlags);   // 0x00000001413297D0
 void sub_00000001415DADD0();   // 0x00000001415DADD0
 extern char g_0000000141EBD570[];   // 0x0000000141EBD570
-extern const char g_0000000141717490[];   // 0x0000000141717490
 
 // Static initializer: builds the "Main" object from its name, then registers its destructor.
 // 0x000000014005A7B0
@@ -42,7 +41,7 @@ void sub_000000014005A7B0()
 {
     {
         String_140035890 tName;
-        sub_000000014005CDA0(&tName, g_0000000141717490, 4);
+        sub_000000014005CDA0(&tName, "Main", 4);
         sub_00000001413297D0(g_0000000141EBD570, &tName, 1);
     }
     atexit(sub_00000001415DADD0);

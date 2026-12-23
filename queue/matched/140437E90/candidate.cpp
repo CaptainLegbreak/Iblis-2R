@@ -22,7 +22,6 @@ struct QuestEvent {
     Unit* player;
 };
 extern int questDebug; // 0x141D70684
-extern const char pickupMessage[]; // 0x141733DB0
 void LogQuest(D2GameStrc*, const char*, int, int); // 0x14033F500
 void VisitPlayer(); // 0x140437580
 struct D2UnitStrc;
@@ -44,7 +43,7 @@ void ACT3Q1_Callback04_ItemPickedUp(Quest* quest, QuestEvent* event)
     if (!quest->active)
         return;
     if (questDebug)
-        LogQuest(quest->game, pickupMessage, 13, 4);
+        LogQuest(quest->game, "tome acquired", 13, 4);
     quest->flags = 0;
     quest->status = 2;
     SUNIT_IterateUnitsOfType(quest->game, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,D2UnitStrc*,void*)>(VisitPlayer));

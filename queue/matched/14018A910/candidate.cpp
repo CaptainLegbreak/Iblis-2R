@@ -21,7 +21,6 @@ struct Panel_14018A910 {
 };
 struct UI;
 extern UI* g_0000000141EF6910; // 0x141EF6910
-extern const char g_0000000141719518[]; // 0x141719518
 Widget* sub_000000014068FC60(UI*, const char*); // 0x14068FC60
 
 // 0x14018A910
@@ -35,7 +34,7 @@ void sub_000000014018A910(Panel_14018A910* panel)
         panel->second->setVisible(false);
         panel->second->setEnabled(false);
     }
-    Widget* other = g_0000000141EF6910 ? sub_000000014068FC60(g_0000000141EF6910, g_0000000141719518) : nullptr;
+    Widget* other = g_0000000141EF6910 ? sub_000000014068FC60(g_0000000141EF6910, "UISwitcher") : nullptr;
     Widget* selected = other && other->visible ? panel->second : panel->first;
     if (selected) {
         selected->setVisible(true);

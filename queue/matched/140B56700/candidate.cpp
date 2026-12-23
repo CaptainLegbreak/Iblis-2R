@@ -92,7 +92,6 @@ struct Hooks_140B40DC0
 };
 Hooks_140B40DC0* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
 // iblis: differs this unit's own types for the same values
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct SizedFile_140B56700 : File_140B56700
 {
@@ -178,7 +177,7 @@ __forceinline unsigned char Load_140B56700(IndexFile_140B56700* pThis, const cha
         return 8;
     }
     Hooks_140B40DC0* pHooks = sub_0000000140B2F0D0();
-    pThis->pTables = pHooks->pfnAlloc(pHooks->pContext, 0, nTablesSize, 16, true, g_00000001415F6C40, 0);
+    pThis->pTables = pHooks->pfnAlloc(pHooks->pContext, 0, nTablesSize, 16, true, "", 0);
     const SystemError_140B56700 tError = pThis->tFile.ReadAt(nPagesSize, pThis->pTables, nTablesSize, &nRead);
     if (tError.nCode != 0 || nRead != nTablesSize)
     {

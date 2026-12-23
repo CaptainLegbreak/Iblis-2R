@@ -3,7 +3,6 @@ struct Unit{char pad[0x1bd];unsigned char version;};struct StatList;
 struct Record{char pad[0xBA];short passiveStat[14];char padD6[2];int passiveCalc[14];};
 struct Tables{char pad[0x1298];int statCount;};struct D2DataTablesSlotStrc{Tables* tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
-extern const char g_00000001415F6C40[]; // 0x00000001415F6C40
 struct Record_1401B7560;
 Record_1401B7560* sub_000000014006CD90(unsigned char,int); // 0x000000014006CD90
 struct Record_1400F94C0;
@@ -37,5 +36,5 @@ void sub_0000000140466EB0(Unit*u,StatList*list,Record*record,int skill,int level
             }
         }
     }
-    Animation(u, g_00000001415F6C40, 0);
+    Animation(u, "", 0);
 }

@@ -16,7 +16,6 @@ extern FreeHook_14076D540 g_0000000141EF86A0;   // 0x0000000141EF86A0
 typedef void* (*AllocHook_14076D540)(int nSize, int nAlign, const char* pName, int nLine, const char* pFile);
 extern AllocHook_14076D540 g_0000000141EF8698;   // 0x0000000141EF8698
 // iblis: differs the hook takes the size as an int here (retail passes it in ecx, not a sign-extended rcx)
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 extern char g_0000000141F6FE58;   // 0x0000000141F6FE58
 
 static inline void FreeMemory(void* pMemory)
@@ -53,7 +52,7 @@ void SmallVector_140795730::PushBack(const Element_140795730& tElement)
         int nBytes = nCapacity * (int)sizeof(Element_140795730);
         Element_140795730* pNew;
         if (pfnAllocHook)
-            pNew = (Element_140795730*)pfnAllocHook(nBytes, 16, g_00000001415F6C40, 0, g_00000001415F6C40);
+            pNew = (Element_140795730*)pfnAllocHook(nBytes, 16, "", 0, "");
         else
         {
             IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();

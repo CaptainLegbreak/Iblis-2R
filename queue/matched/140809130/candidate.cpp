@@ -13,7 +13,6 @@ extern "C" int _mm_movemask_epi8(__m128i vValue);
 extern "C" unsigned char _BitScanForward(unsigned long* pIndex, unsigned long nMask);
 #pragma intrinsic(_BitScanForward)
 
-
 static inline int StringLength(const char* pText)
 {
     if (!pText)
@@ -61,7 +60,6 @@ unsigned int sub_000000014080B450(char* pBuffer, const char* szFormat, ...);   /
 // iblis: differs the line is a plain 0x80-byte char array here, the same storage its ShortText wraps
 
 // What follows each component: ")" after the last one, ", " between them.
-extern const char g_0000000141756F70[];   // 0x0000000141756F70
 
 // 0x0000000140809130
 bool sub_0000000140809130(Owner_140809130* pOwner, const char* pValues, unsigned int nStride, const char* szType,
@@ -83,8 +81,8 @@ bool sub_0000000140809130(Owner_140809130* pOwner, const char* pValues, unsigned
         if (nLength >= 0x7D)
             return false;
         nLast = nLength;
-        szLine[nLength] = g_0000000141756F70[nCount * 2];
-        szLine[nLength + 1] = g_0000000141756F70[nCount * 2 + 1];
+        szLine[nLength] = ")"[nCount * 2];
+        szLine[nLength + 1] = ")"[nCount * 2 + 1];
         nLength += 2;
     } while (nCount);
     if (bSingle)

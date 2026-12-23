@@ -16,7 +16,6 @@ struct Widget {
     virtual void slot10() = 0;
     virtual WidgetType* type() = 0;
 };
-extern const char g_0000000141740350[]; // 0x141740350
 struct D2Object140D33A80Strc;
 struct Entry_0000000140667550;
 struct Object_0000000140667550;
@@ -27,7 +26,7 @@ WidgetType* sub_0000000140688240(); // 0x140688240
 // 0x1406C6DF0
 Widget* sub_00000001406C6DF0(Widget* root)
 {
-    Widget* child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), g_0000000141740350)));
+    Widget* child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), "ScrollController")));
     if (!child)
         return nullptr;
     WidgetType* expected = sub_0000000140688240();

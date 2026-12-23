@@ -7,13 +7,12 @@ struct EnumType_000000014014D5A0
 };
 
 void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
-extern const char g_000000014171FEC8[];   // 0x000000014171FEC8
 extern const char g_0000000141F6C988[];   // 0x0000000141F6C988
 extern const char g_00000001417218F0[];   // 0x00000001417218F0
 
 struct ImbueSocketWidget_00000001401F67D0 : EnumType_000000014014D5A0
 {
-    ImbueSocketWidget_00000001401F67D0() : EnumType_000000014014D5A0("ImbueSocketWidget", ((long long)sub_0000000140665A70((const char*)g_000000014171FEC8)), g_0000000141F6C988)
+    ImbueSocketWidget_00000001401F67D0() : EnumType_000000014014D5A0("ImbueSocketWidget", ((long long)sub_0000000140665A70("InventoryItemWidget")), g_0000000141F6C988)
     {
         pVtbl = g_00000001417218F0;
     }

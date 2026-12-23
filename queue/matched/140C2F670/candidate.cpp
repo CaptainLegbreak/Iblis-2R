@@ -41,7 +41,6 @@ struct String_140035890
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
     char aBuffer[16];               // 0x18
 };
-extern const char g_000000014178E340[];   // 0x000000014178E340
 struct String_0000000140BC1560 : String_140035890
 {
     String_0000000140BC1560(const char* szFormat, ...);   // 0x0000000140BC1560
@@ -84,7 +83,7 @@ void sub_0000000140C2F670(Record_140C2F670* pRecord, int nError, void* pUnused, 
     pRecord->nTime = nNow;
     if (nError)
     {
-        sub_0000000140BCE050(String_0000000140BC1560(g_000000014178E340, nError).pData);
+        sub_0000000140BCE050(String_0000000140BC1560("Failed to create BGS session - %u\n", nError).pData);
         pRecord->nState = 6;
     }
     else

@@ -137,7 +137,6 @@ void sub_0000000140159190(Queue_140159190* pQueue, const Entries_140159190* pEnt
 String_140159B30 sub_00000001404C61E0();   // 0x00000001404C61E0
 // iblis: differs the string comes back by value, which passes the same hidden pointer as the verified view's argument
 int sub_00000001400E7CB0(void* pFirst, void* pSecond, const char* szFormat, ...);   // 0x00000001400E7CB0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 extern char g_00000001419E95F0[];   // 0x00000001419E95F0
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 struct sub_000000014002CEB0_Element { char szName[0x3F]; };
@@ -164,7 +163,7 @@ void sub_0000000140159B30()
     File_140159B30 tFile = static_cast<File_140159B30&&>(bOwnFolder ? static_cast<Store_140159B30*>(sub_00000001407CA910())->sub_00000001407CB8B0(nPlayer, szPlayer) : static_cast<Store_140159B30*>(sub_00000001407CA910())->sub_00000001407CB8B0(nPlayer, "Settings"));
     const char* const szEnding = bOwnFolder ? ".key" : ".keyo";
     char szPath[0x30C];
-    FormatName(szPath, sizeof(szPath), szPlayer, !bOwnFolder ? sub_00000001404C61E0().pData : g_00000001415F6C40, szEnding);
+    FormatName(szPath, sizeof(szPath), szPlayer, !bOwnFolder ? sub_00000001404C61E0().pData : "", szEnding);
     sub_0000000140090F10(&tFile, tFile);
     Target_140090FE0* const pContents = tFile.pContents;
     sub_0000000140159190(reinterpret_cast<Queue_140159190*>(sub_00000001407C9A20(pContents, szPath, false)), reinterpret_cast<const Entries_140159190*>(g_00000001419E95F0));

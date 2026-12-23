@@ -7,13 +7,12 @@ struct EnumType_000000014014D5A0
 };
 
 void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
-extern const char g_000000014171DF28[];   // 0x000000014171DF28
 extern const char g_0000000141D27F60[];   // 0x0000000141D27F60
 extern const char g_000000014171E2C0[];   // 0x000000014171E2C0
 
 struct LoadScreenPanel_000000014018B780 : EnumType_000000014014D5A0
 {
-    LoadScreenPanel_000000014018B780() : EnumType_000000014014D5A0("LoadScreenPanel", ((long long)sub_0000000140665A70((const char*)g_000000014171DF28)), g_0000000141D27F60)
+    LoadScreenPanel_000000014018B780() : EnumType_000000014014D5A0("LoadScreenPanel", ((long long)sub_0000000140665A70("Panel")), g_0000000141D27F60)
     {
         pVtbl = g_000000014171E2C0;
     }

@@ -8,7 +8,6 @@ struct Quest {
     unsigned char reserved[4];
     unsigned char state;
 };
-extern const char stateFormat[]; // 0x1417325D0
 extern int questDebug; // 0x141D70684
 void FormatState(char*, const char*, ...); // 0x1400A3B10
 void LogQuest(Game*, const char*, int, int); // 0x14033F500
@@ -20,7 +19,7 @@ void QUESTS_StateDebug(Quest* quest, int state)
 {
     char message[128];
     quest->state = static_cast<unsigned char>(state);
-    FormatState(message, stateFormat, state);
+    FormatState(message, "changing state to %d\n", state);
     if (questDebug)
         LogQuest(quest->game, message, static_cast<int>(strlen(message)), 4);
 }

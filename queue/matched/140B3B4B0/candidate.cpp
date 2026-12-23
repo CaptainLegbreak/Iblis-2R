@@ -14,7 +14,6 @@ struct ArrayOwner_140B3B4B0
 };
 
 void sub_0000000140B1BA90(Array_140B1BA90* pArray, unsigned int nMinCapacity);   // 0x0000000140B1BA90
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // 0x0000000140B3B4B0
 bool sub_0000000140B3B4B0(ArrayOwner_140B3B4B0* pOwner)
@@ -22,7 +21,7 @@ bool sub_0000000140B3B4B0(ArrayOwner_140B3B4B0* pOwner)
     Array_140B1BA90* pArray = &pOwner->entries;
     if (pArray->nCount == pArray->nCapacity)
         sub_0000000140B1BA90(pArray, pArray->nCount + 1);
-    pArray->pData[pArray->nCount] = g_00000001415F6C40;
+    pArray->pData[pArray->nCount] = "";
     ++pArray->nCount;
     return true;
 }

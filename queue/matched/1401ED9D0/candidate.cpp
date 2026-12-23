@@ -7,13 +7,12 @@ struct EnumType_000000014014D5A0
 };
 
 void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
-extern const char g_000000014171DF28[];   // 0x000000014171DF28
 extern const char g_0000000141D289C0[];   // 0x0000000141D289C0
 extern const char g_0000000141720E98[];   // 0x0000000141720E98
 
 struct NotificationPanel_00000001401ED9D0 : EnumType_000000014014D5A0
 {
-    NotificationPanel_00000001401ED9D0() : EnumType_000000014014D5A0("NotificationPanel", ((long long)sub_0000000140665A70((const char*)g_000000014171DF28)), g_0000000141D289C0)
+    NotificationPanel_00000001401ED9D0() : EnumType_000000014014D5A0("NotificationPanel", ((long long)sub_0000000140665A70("Panel")), g_0000000141D289C0)
     {
         pVtbl = g_0000000141720E98;
     }

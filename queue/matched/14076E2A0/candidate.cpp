@@ -16,7 +16,6 @@ extern FreeHook_14076D540 g_0000000141EF86A0;   // 0x0000000141EF86A0
 typedef void* (*AllocHook_14076D540)(int nSize, int nAlign, const char* pName, int nLine, const char* pFile);
 extern AllocHook_14076D540 g_0000000141EF8698;   // 0x0000000141EF8698
 // iblis: differs the hook takes the size as an int here (retail passes it in ecx, not a sign-extended rcx)
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 static inline void FreeMemory_14076D540(void* pMemory)
 {
@@ -29,7 +28,7 @@ static inline void FreeMemory_14076D540(void* pMemory)
 static inline void* AllocMemory_14076D540(int nSize)
 {
     if (g_0000000141EF8698)
-        return g_0000000141EF8698(nSize, 16, g_00000001415F6C40, 0, g_00000001415F6C40);
+        return g_0000000141EF8698(nSize, 16, "", 0, "");
     IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
     void* (*pfnAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (*(void* (***)(IAllocator_415AEB00*, unsigned long long, unsigned long long))pAllocator)[1];
     return pfnAlloc(pAllocator, (long long)nSize, 16);
@@ -65,7 +64,7 @@ void IntArray_14076E2A0::PushBack(const int& nValue)
         int nBytes = nNewCapacity * 4;
         int* pNew;
         if (pfnAllocHook)
-            pNew = static_cast<int*>(pfnAllocHook(nBytes, 16, g_00000001415F6C40, 0, g_00000001415F6C40));
+            pNew = static_cast<int*>(pfnAllocHook(nBytes, 16, "", 0, ""));
         else
         {
             IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();

@@ -13,7 +13,6 @@ struct Adapter_140B2F0D0
 };
 
 Adapter_140B2F0D0* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Entry_140B4AD50
 {
@@ -26,7 +25,7 @@ unsigned int sub_0000000140B4AD50(Entry_140B4AD50** ppData, unsigned int nCount)
 {
     unsigned int nCapacity = nCount * 2;
     Adapter_140B2F0D0* pHooks = sub_0000000140B2F0D0();
-    Entry_140B4AD50* pNew = (Entry_140B4AD50*)pHooks->pfnAlloc(pHooks->pContext, 0, nCapacity * sizeof(Entry_140B4AD50), 8, true, g_00000001415F6C40, 0);
+    Entry_140B4AD50* pNew = (Entry_140B4AD50*)pHooks->pfnAlloc(pHooks->pContext, 0, nCapacity * sizeof(Entry_140B4AD50), 8, true, "", 0);
     memcpy(pNew, *ppData, nCount * sizeof(Entry_140B4AD50));
     Entry_140B4AD50* pOld = *ppData;
     sub_0000000140B2F0D0()->Free(pOld);

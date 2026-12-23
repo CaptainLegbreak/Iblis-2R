@@ -27,7 +27,6 @@ struct Widget {
     unsigned char gap[88];
     unsigned char mode;
 };
-extern const char g_0000000141720BF8[]; // 0x141720BF8
 struct D2Object140D33A80Strc;
 void* sub_0000000140667550(D2Object140D33A80Strc*, const char*); // 0x140667550
 // iblis: differs this unit's own view of the types; same registers and sizes
@@ -36,7 +35,7 @@ WidgetType* sub_000000014021EF60(); // 0x14021EF60
 
 inline Widget* FindUnitWidget(Widget* root)
 {
-    Widget* child = static_cast<Widget*>(sub_0000000140667550(reinterpret_cast<D2Object140D33A80Strc*>(root), g_0000000141720BF8));
+    Widget* child = static_cast<Widget*>(sub_0000000140667550(reinterpret_cast<D2Object140D33A80Strc*>(root), "horadriccube_grid"));
     // non-original: a test the compiler removes; it only keeps the original's instruction order
     if (child)
         _ReadWriteBarrier();

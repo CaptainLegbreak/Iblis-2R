@@ -25,7 +25,6 @@ struct Block_140A17350
 {
     long long nIndex;                           // 0x00
 };
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 Block_140A17350* sub_0000000140A16F60(Pool_140A17350* pPool, long long nCount, unsigned int nAlignment, const char* szName);   // 0x0000000140A16F60
 // iblis: differs it hands back the block it took, and the pool, count and alignment are known here
 void sub_0000000140A17350(Pool_140A17350* pPool, Block_140A17350* pBlock);   // 0x0000000140A17350
@@ -44,7 +43,7 @@ struct DescriptorHeap_140A23D50
     char padC0[0xF8 - 0xC0];
     unsigned int nIncrement;                    // 0xF8
 
-    Block_140A17350* AllocBlock() { return sub_0000000140A16F60((Pool_140A17350*)this, 1, 1, g_00000001415F6C40); }
+    Block_140A17350* AllocBlock() { return sub_0000000140A16F60((Pool_140A17350*)this, 1, 1, ""); }
     bool Alloc(Descriptor_140A23D50& t)
     {
         Block_140A17350* p = AllocBlock();

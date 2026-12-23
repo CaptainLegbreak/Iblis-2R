@@ -93,7 +93,6 @@ struct StringStream : OutStream   // vtable 0x0000000141792910
     StringBuffer tBuffer;   // 0x08
 };
 
-
 struct InStream : virtual IosBase   // vtable 0x0000000141732030
 {
     explicit InStream(StreamBuffer* p) : nRead(0) { Init(p); }
@@ -234,7 +233,6 @@ struct StringPiece
 
     StringPiece(const String& tText) : pText(tText.pData), nLength((int)tText.nSize) {}
 };
-extern char g_00000001416EC0E8[];   // 0x00000001416EC0E8
 typedef void (*FreeFunction)(void* pContext, void* pMemory);
 extern FreeFunction g_0000000141F68458;   // 0x0000000141F68458
 extern void* g_0000000141F68450;   // 0x0000000141F68450
@@ -242,7 +240,7 @@ extern "C" void __cdecl free(void* pMemory);   // 0x000000014157AA04
 // iblis: differs a few files declare it without its argument
 inline void uprv_free(void* pMemory)
 {
-    if (pMemory != g_00000001416EC0E8)
+    if (pMemory != "")
     {
         if (g_0000000141F68458)
             g_0000000141F68458(g_0000000141F68450, pMemory);

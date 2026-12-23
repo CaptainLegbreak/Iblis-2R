@@ -6,7 +6,6 @@ typedef void (*Free_140B96770)(void* pMemory);
 extern Free_140B96770 gpfn_0000000141997548;   // 0x0000000141997548
 typedef char* (*Strdup_140B96770)(const char* szString);
 extern Strdup_140B96770 gpfn_0000000141997938;   // 0x0000000141997938
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct StringBuffer_140B96770
 {
@@ -56,5 +55,5 @@ char* sub_0000000140B96770(const char* szFormat, va_list args)
     StringBuffer_140B96770* pDone = (StringBuffer_140B96770*)tWriter.pStream;
     if (pDone->nLength)
         return pDone->pData;
-    return gpfn_0000000141997938(g_00000001415F6C40);
+    return gpfn_0000000141997938("");
 }

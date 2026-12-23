@@ -1,5 +1,4 @@
 void sub_0000000140069E00(void* pString, const char* szText, unsigned long long nLength);   // 0x0000000140069E00
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Record_140C34240
 {
@@ -25,12 +24,12 @@ struct Record_140C34240
 void sub_0000000140C34240(Record_140C34240* pThis)
 {
 	pThis->n68 = 0;
-	sub_0000000140069E00(pThis->aString70, g_00000001415F6C40, 0);
+	sub_0000000140069E00(pThis->aString70, "", 0);
 	pThis->nA0 = 0;
 	pThis->pBuffer[0] = 0;
 	pThis->nLength = 0;
 	pThis->nD0 = 0;
-	sub_0000000140069E00(pThis->aStringD8, g_00000001415F6C40, 0);
+	sub_0000000140069E00(pThis->aStringD8, "", 0);
 	pThis->n100 = 0;
 	pThis->n104 = 0;
 }

@@ -14,7 +14,6 @@ extern FreeHook_14076D540 g_0000000141EF86A0;   // 0x0000000141EF86A0
 typedef void* (*AllocHook_14076D540)(int nSize, int nAlign, const char* pName, int nLine, const char* pFile);
 extern AllocHook_14076D540 g_0000000141EF8698;   // 0x0000000141EF8698
 // iblis: differs the hook takes the size as an int here (retail passes it in ecx, not a sign-extended rcx)
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 static inline void FreeMemory_140791B70(void* pMemory)
 {
@@ -27,7 +26,7 @@ static inline void FreeMemory_140791B70(void* pMemory)
 static __forceinline void* AllocMemory_140791B70(int nSize)
 {
     if (g_0000000141EF8698)
-        return g_0000000141EF8698(nSize, 16, g_00000001415F6C40, 0, g_00000001415F6C40);
+        return g_0000000141EF8698(nSize, 16, "", 0, "");
     return sub_0000000140BB4BD0()->Allocate((long long)nSize, 16);
 }
 

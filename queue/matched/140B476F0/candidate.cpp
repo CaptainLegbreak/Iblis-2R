@@ -19,7 +19,6 @@ struct Registry_140B36D20
 };
 Registry_140B36D20* sub_0000000140B2F040();   // 0x0000000140B2F040
 // iblis: differs this unit's own view of the types; same registers and sizes
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // The registry's own allocator interface (its vtable is the registry's first word).
 struct Allocator_140B3DC00
@@ -91,7 +90,7 @@ void sub_0000000140B476F0(Owner_140B476F0* pThis, unsigned int nKey, const int* 
         {
             unsigned int nCapacity = pEntry->nCapacity * 2;
             Registry_140B36D20* pRegistry = sub_0000000140B2F040();
-            int* pData = (int*)pRegistry->pfnAlloc(pRegistry->pContext, 0, nCapacity * sizeof(int), 4, false, g_00000001415F6C40, 0);
+            int* pData = (int*)pRegistry->pfnAlloc(pRegistry->pContext, 0, nCapacity * sizeof(int), 4, false, "", 0);
             memcpy(pData, pEntry->pData, pEntry->nCapacity * 4);
             void* pOld = pEntry->pData;
             ((Allocator_140B3DC00*)sub_0000000140B2F040())->Free(pOld);

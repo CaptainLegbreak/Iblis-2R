@@ -34,7 +34,6 @@ void STATLIST_FreeStatList(unsigned char nVersion, sub_00000001402533C0_Data* pS
 // iblis: differs its definition names the stat list type List, declared here as other callers do
 void sub_000000014027FE50(Unit_1400C5930* pUnit, const char* szText, int nArg);   // 0x000000014027FE50
 // iblis: differs the unit is this unit's own record type; the other declarations call it Unit
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // The unit's stat list for state 54, searched in its own lists and then its stats.
 static D2StatListStrc* FindState54(D2StatListExStrc* pStatListEx)
@@ -68,5 +67,5 @@ void sub_00000001400C5930(Unit_1400C5930* pUnit)
     sub_0000000140252850(pUnit->nVersion, pList);
     if (pList->dwFlags >= 0)
         STATLIST_FreeStatList(nVersion, (sub_00000001402533C0_Data*)pList);
-    sub_000000014027FE50(pUnit, g_00000001415F6C40, 0);
+    sub_000000014027FE50(pUnit, "", 0);
 }

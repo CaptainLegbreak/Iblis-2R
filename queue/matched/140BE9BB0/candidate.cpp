@@ -29,7 +29,6 @@ extern "C" __declspec(dllimport) BOOL __stdcall CloseHandle(HANDLE hObject);
 typedef struct HINSTANCE__* HMODULE;
 extern HMODULE ghDbgHelp;   // 0x0000000141F2E908
 bool ERRORMANAGER_LoadDbgHelp();   // 0x0000000140BE9650
-extern const char g_00000001415F6C40[]; // 0x00000001415F6C40
 
 // The request the dump thread reads.
 struct DumpRequest_140BE9BB0
@@ -74,7 +73,7 @@ bool sub_0000000140BE9BB0(const char* szPath, void* pUnused, void* pExceptionPoi
     DumpRequest_140BE9BB0 tRequest;
     tRequest.hFile = hFile;
     tRequest.dwThreadId = GetCurrentThreadId();
-    tRequest.szComment = g_00000001415F6C40;
+    tRequest.szComment = "";
     g_0000000141F2E970 = &tRequest;
     tRequest.pExceptionPointers = pExceptionPointers;
     tRequest.bWritten = false;

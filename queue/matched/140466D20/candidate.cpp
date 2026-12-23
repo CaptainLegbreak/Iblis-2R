@@ -3,7 +3,6 @@ struct Unit{char pad[0x1bd];unsigned char version;};struct StatList;
 struct Record{char pad[0x74];short auraStat[6];char pad80[8];int auraCalc[6];};
 struct Tables{char pad[0x1298];int statCount;};struct D2DataTablesSlotStrc{Tables* tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
-extern const char g_00000001415F6C40[]; // 0x00000001415F6C40
 void* sub_000000014006CD90(unsigned char,int); // 0x000000014006CD90
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 struct Record_1400F94C0;
@@ -21,5 +20,5 @@ void sub_0000000140466D20(Unit*u,StatList*list,Record*record,int skill,int level
  if(!u)return;if(!list)return;unsigned char version=u->version;
  if(!record)record=(Record*)sub_000000014006CD90(version,skill);if(!record)return;
  for(long long i=0;i<6;++i){int stat=record->auraStat[i];if(stat>=0&&stat<StatCount(version)&&sub_00000001400F94C0(version,stat)){int value=sub_00000001402C1610(version,u,record->auraCalc[i],skill,level);if(value){STATLIST_SetStatValue(version,list,stat,value,0);if(stat==68)STATLIST_SetStatValue(version,list,69,value,0);}}}
- sub_000000014027FE50(u,g_00000001415F6C40,0);
+ sub_000000014027FE50(u,"",0);
 }

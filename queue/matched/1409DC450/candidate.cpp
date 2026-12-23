@@ -94,7 +94,6 @@ static inline FT_Pointer ft_module_get_service(FT_Module module, const char* ser
     return result;
 }
 
-
 // FreeType FT_ServiceDescRec
 struct FT_ServiceDescRec_FT
 {
@@ -124,8 +123,6 @@ static inline FT_Pointer ft_service_list_lookup(FT_ServiceDesc service_descripto
     return result;
 }
 
-
-
 // FreeType FT_FaceRec, only driver
 struct FT_FaceRec_Drv_FT
 {
@@ -149,9 +146,6 @@ struct FT_Service_TTCMapsRec_FT
     FT_Error (*get_cmap_info)(FT_CharMap charmap, TT_CMapInfo_FT* cmap_info);
 };
 
-extern const char g_000000014165F370[];   // 0x000000014165F370
-extern const char g_000000014165E290[];   // 0x000000014165E290
-
 // FreeType cff_get_cmap_info (cffdrivr.c)
 // 0x00000001409DC450
 FT_Error sub_00000001409DC450(FT_CharMap charmap, TT_CMapInfo_FT* cmap_info)
@@ -162,7 +156,7 @@ FT_Error sub_00000001409DC450(FT_CharMap charmap, TT_CMapInfo_FT* cmap_info)
     FT_FaceRec_Drv_FT* face = cmap->face;
     FT_Library library = face->driver->library;
 
-    if (cmap->clazz != g_000000014165F370 && cmap->clazz != g_000000014165E290)
+    if (cmap->clazz != " " && cmap->clazz != "(")
     {
         FT_Module sfnt = FT_Get_Module(library, "sfnt");
         FT_Service_TTCMapsRec_FT* service =

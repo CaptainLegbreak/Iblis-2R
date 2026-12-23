@@ -26,7 +26,6 @@ struct QuestEvent {
 };
 
 extern int questDebug; // 0x141D70684
-extern const char killMessage[]; // 0x1417339F8
 void LogQuest(D2GameStrc*, const char*, int, int); // 0x14033F500
 void QUESTS_StateDebug(Quest*, int); // 0x140367AF0
 void QUESTS_CreateTimer(Quest*, bool (*)(D2GameStrc*, Quest*), int); // 0x1403669E0
@@ -52,7 +51,7 @@ void ACT2Q5_Callback08_MonsterKilled(Quest* quest, QuestEvent* event)
 {
     if (quest->active) {
         if (questDebug)
-            LogQuest(quest->game, killMessage, 25, 4);
+            LogQuest(quest->game, "killed summoner for quest", 25, 4);
         QUESTS_StateDebug(quest, 2);
         if (!quest->timerStarted) {
             quest->timerStarted = true;

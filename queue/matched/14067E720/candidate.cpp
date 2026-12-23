@@ -28,7 +28,6 @@ struct Widget_14067E720 {
     unsigned char space[16];
     int savedValue;
 };
-extern const char g_0000000141721DF0[]; // 0x141721DF0
 Widget_14067E720* UI_FindDescendantByName(Widget_14067E720*, const char*); // 0x140667600
 // iblis: differs matched before the verified tree settled this declaration
 WidgetType* sub_0000000140675C90(); // 0x140675C90
@@ -41,7 +40,7 @@ Widget_14067E720* sub_000000014067E300(Widget_14067E720*); // 0x14067E300
 void sub_000000014067E720(Widget_14067E720* root)
 {
     root->pending = false;
-    Widget_14067E720* child = UI_FindDescendantByName(root, g_0000000141721DF0);
+    Widget_14067E720* child = UI_FindDescendantByName(root, "TextBox");
     if (child) {
         WidgetType* expected = sub_0000000140675C90();
         for (WidgetType* type = child->type(); type; type = type->parent) {

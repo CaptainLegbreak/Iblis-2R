@@ -16,7 +16,6 @@ struct Widget {
     virtual void slot10() = 0;
     virtual WidgetType* type() = 0;
 };
-extern const char g_000000014173F388[]; // 0x14173F388
 struct UI;
 extern UI* g_0000000141EF6910; // 0x141EF6910
 Widget* sub_000000014068FC60(UI*, const char*); // 0x14068FC60
@@ -28,7 +27,7 @@ Widget* sub_00000001406790C0()
 {
     if (!g_0000000141EF6910)
         return nullptr;
-    Widget* child = sub_000000014068FC60(g_0000000141EF6910, g_000000014173F388);
+    Widget* child = sub_000000014068FC60(g_0000000141EF6910, "ChroniclePanel");
     if (!child)
         return nullptr;
     WidgetType* expected = sub_0000000140CA8560();

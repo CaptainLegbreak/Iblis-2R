@@ -72,7 +72,6 @@ struct SlotState_1403E5120;
 void sub_00000001403E5120(D2UnitStrc* pUnit, int nSlot, SlotState_1403E5120* pState);   // 0x00000001403E5120
 int sub_00000001403E4A40(D2GameStrc* pGame, ModeChange* pChange, int nFlags);   // 0x00000001403E4A40
 // iblis: differs other callers use the result; this one discards it
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 static inline bool IsFrozen_1403AAB10(Owner_1403AAB10* pOwner)
 {
@@ -118,7 +117,7 @@ void sub_00000001403AAB10(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY)
     Record_14006CAE0* pRecord = sub_000000014006CAE0(pGame->nItemsTxtVersion, (short)nClass);
     SetAnimSpeed_1403AAB10(pRecord->nVelocity * 256, pUnit);
 
-    Animation((Unit*)pUnit, g_00000001415F6C40, 0);
+    Animation((Unit*)pUnit, "", 0);
     ModeChange tChange;
     sub_00000001403E5120(pUnit, nMode, (SlotState_1403E5120*)&tChange);
     tChange.x = nX;

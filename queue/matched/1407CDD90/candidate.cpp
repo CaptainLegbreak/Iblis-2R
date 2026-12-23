@@ -46,7 +46,6 @@ void sub_00000001400B07D0(const char* szFormat, ...);   // 0x00000001400B07D0
 void sub_0000000140069E00(void* pString, const char* szText, unsigned long long nLength);   // 0x0000000140069E00
 void sub_00000001407CDAA0(CVar_1407CDD90* pCVar);   // 0x00000001407CDAA0
 // iblis: differs the same console variable, declared here with the fields this reset uses (CVar_1407CF1B0 elsewhere)
-extern const char g_0000000141755338[];   // 0x0000000141755338
 
 // 0x00000001407CDD90
 void sub_00000001407CDD90()
@@ -67,5 +66,5 @@ void sub_00000001407CDD90()
         sub_00000001407CDAA0(*ppCVar);
         ++nReset;
     }
-    sub_00000001400B07D0(g_0000000141755338, nReset, (int)sub_00000001407CDA10()->nCount);
+    sub_00000001400B07D0("Reset (%d/%d) CVars to their default values\n", nReset, (int)sub_00000001407CDA10()->nCount);
 }

@@ -18,7 +18,6 @@ struct Widget {
     unsigned char unk0x008[0xA80];
     bool bOn;                              // 0xA88
 };
-extern const char g_0000000141720AA8[]; // 0x141720AA8
 Widget* UI_FindDescendantByName(Widget*, const char*); // 0x140667600
 WidgetType* sub_000000014067B4F0(); // 0x14067B4F0
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
@@ -35,7 +34,7 @@ static __forceinline bool IsA(Widget* child, WidgetType* expected)
 // 0x00000001401EBB30
 bool sub_00000001401EBB30(Widget* root)
 {
-    Widget* child = UI_FindDescendantByName(root, g_0000000141720AA8);
+    Widget* child = UI_FindDescendantByName(root, "ShowPreviousLadderSeasonToggle");
     bool result = false;
     if (child)
     {

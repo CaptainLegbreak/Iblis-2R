@@ -6,8 +6,6 @@ typedef struct Request_0000000140C709F0 Request_0000000140C709F0;
 typedef struct Handler_0000000140C709F0 Handler_0000000140C709F0;
 typedef struct RpcStatus_0000000140C709F0 RpcStatus_0000000140C709F0;
 
-extern const char g_00000001415F6C40[];   // 0x00000001415f6c40
-
 struct RpcResult_0000000140C709F0
 {
     char pad00[0x10];
@@ -52,7 +50,7 @@ void sub_0000000140C709F0(Handler_0000000140C709F0* pThis, const RpcStatus_00000
     {
         pRequest = pThis->pRequest;
         SetError(pRequest->pResult, tStatus);
-        pMessage = g_00000001415F6C40;
+        pMessage = "";
     }
     else
     {

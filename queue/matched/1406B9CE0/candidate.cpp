@@ -6,7 +6,6 @@ public:
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern void* g_0000000141745468[];   // 0x0000000141745468
-extern const char g_000000014173EB8C[];   // 0x000000014173EB8C
 
 struct Base_1406B9CE0
 {
@@ -49,7 +48,7 @@ struct Object_1406B9CE0 : Scaled_1406B9CE0
     }
 
     __forceinline Object_1406B9CE0(void* pFirst, void* pSecond)
-        : Scaled_1406B9CE0(pFirst, pSecond), tControl(g_000000014173EB8C, this), bSet(false), pBegin(nullptr), pEnd(nullptr), pCapacity(nullptr), bOn(true)
+        : Scaled_1406B9CE0(pFirst, pSecond), tControl("Text", this), bSet(false), pBegin(nullptr), pEnd(nullptr), pCapacity(nullptr), bOn(true)
     {
     }
 };

@@ -26,7 +26,6 @@ struct D2Object140D33A80Strc;
 struct Entry_0000000140667550;
 struct Object_0000000140667550;
 Entry_0000000140667550* sub_0000000140667550(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
-extern const char g_0000000141722840[]; // 0x141722840
 void sub_000000014067C070(Widget*, bool); // 0x14067C070
 WidgetType* sub_000000014067BD20(); // 0x14067BD20
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
@@ -34,7 +33,7 @@ WidgetType* sub_000000014067BD20(); // 0x14067BD20
 // 0x1402287F0
 void sub_00000001402287F0(Widget* root, bool enabled)
 {
-    Widget* child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), g_0000000141722840)));
+    Widget* child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(root)), "flourish")));
     if (!child)
         return;
     WidgetType* expected = sub_000000014067BD20();

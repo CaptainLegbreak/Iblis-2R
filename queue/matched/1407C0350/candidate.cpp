@@ -13,7 +13,6 @@ struct Network_1407C0350
     void* pClient;                          // 0x10
 };
 extern Network_1407C0350* g_0000000141DEA290;   // 0x0000000141DEA290
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // 0x00000001407C0350
 void FOG_DisplayHalt(int nCategory, const char* szMessage, const char* pReturnAddress, int nLine)
@@ -21,6 +20,6 @@ void FOG_DisplayHalt(int nCategory, const char* szMessage, const char* pReturnAd
     sub_0000000140821320();
     if (g_0000000141DEA290->pClient)
         sub_0000000140822F80(g_0000000141DEA290->pClient);
-    ERRORMANAGER_RaiseErrorReport(nCategory, g_00000001415F6C40, nLine, "Unrecoverable internal error %p", pReturnAddress);
+    ERRORMANAGER_RaiseErrorReport(nCategory, "", nLine, "Unrecoverable internal error %p", pReturnAddress);
     sub_00000001407D04B0();
 }

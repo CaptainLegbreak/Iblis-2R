@@ -11,8 +11,6 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 struct String_140088E90
 {
     char* pData;                            // 0x00
@@ -63,7 +61,7 @@ void Panel_1406770C0::sub_00000001406770C0()
     }
     else
     {
-        sub_0000000140069E00(&tText, g_00000001415F6C40, 0);
+        sub_0000000140069E00(&tText, "", 0);
         b1F7 = false;
     }
 }

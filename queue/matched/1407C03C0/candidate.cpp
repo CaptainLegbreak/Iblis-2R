@@ -20,8 +20,6 @@ extern "C" size_t strlen(const char* szText);
 
 extern int gbWritingCrashReport;                                               // 0x0000000141EF818C
 extern volatile size_t gnSourcePathLength;                                   // 0x0000000141F6FE60
-extern const char g_00000001415F6C40[];                                      // 0x00000001415F6C40
-extern const char g_0000000141753ED0[];                                      // 0x0000000141753ED0
 void sub_00000001407D03D0(const char* szLogName, const char* szFormat, ...); // 0x00000001407D03D0
 
 // Logs a source location when logging is on: strips the build's source-root prefix from the file name (its length
@@ -38,7 +36,7 @@ int sub_00000001407C03C0(const char* szFile, int nLine, const char* szMessage)
             gnSourcePathLength = nRootLength;
         }
         const char* szShort = strlen(szFile) > nRootLength ? (&AtA(szFile, nRootLength)) : szFile;
-        sub_00000001407D03D0(g_00000001415F6C40, g_0000000141753ED0, szShort, nLine, szMessage);
+        sub_00000001407D03D0("", "\n***** ENCOUNTERED ERROR DURING ERROR HANDLING!!!\n%s,%d\n%s\n*****", szShort, nLine, szMessage);
         return 1;
     }
     return 0;

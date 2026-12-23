@@ -2,7 +2,6 @@ int sub_00000001400BCC00(char* szBuffer, const char* szFormat, ...);   // 0x0000
 int sub_00000001400E7CB0(void* pFirst, void* pSecond, const char* szFormat, ...);   // 0x00000001400E7CB0
 int sub_00000001407B85E0(char* szBuffer, const char* szFormat, ...);   // 0x00000001407B85E0
 
-extern const char g_0000000141718A84[];   // 0x0000000141718A84
 // "\n"
 extern const char* const g_00000001416714C8[5];   // 0x00000001416714C8
 // the result categories' names
@@ -38,5 +37,5 @@ void sub_0000000140A153A0(void* pFirst, void* pSecond, unsigned char nSeverity, 
     else
         szContextText[0] = 0;
     sub_00000001400E7CB0(pFirst, pSecond, "prism: %s%s: %s%s%s", nSeverity < 3 ? g_0000000141671468[nSeverity] : "Unknown",
-                         szResult, szContextText, szMessage, g_0000000141718A84);
+                         szResult, szContextText, szMessage, "\n");
 }

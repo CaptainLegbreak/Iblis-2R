@@ -23,7 +23,6 @@ struct Callback {
     Widget* owner;
     __int64 a, b, c, d;
 };
-extern const char g_000000014173CE40[]; // 0x14173CE40
 extern void* g_0000000141744580[]; // 0x141744580
 Widget* UI_FindDescendantByName(Widget*, const char*); // 0x140667600
 WidgetType* sub_00000001406AEE40(); // 0x1406AEE40
@@ -35,7 +34,7 @@ void sub_0000000140657BF0(Owner_140657BF0* pOwner, Erased_140657BF0* pNew);   //
 // 0x1406AC2D0
 void sub_00000001406AC2D0(Widget* root)
 {
-    Widget* child = UI_FindDescendantByName(root, g_000000014173CE40);
+    Widget* child = UI_FindDescendantByName(root, "OptionsList");
     if (child) {
         WidgetType* expected = sub_00000001406AEE40();
         for (WidgetType* type = child->type(); type; type = type->parent) {

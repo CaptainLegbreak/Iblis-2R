@@ -10,7 +10,6 @@ struct Hooks_140B40DC0
 };
 Hooks_140B40DC0* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
 // iblis: differs callers use the adapter through its allocator interface (Free at slot 4, pfnAlloc and pContext at 0x08/0x10)
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 extern const char g_00000001417780B0[];   // 0x00000001417780B0
 
 struct Owner_0000000140B2E550;
@@ -101,7 +100,7 @@ Tail_140B3B8A0* sub_0000000140B3B8A0(const char* pSource, unsigned int nLength)
 {
     Owner_0000000140B2E550* pOwner = (Owner_0000000140B2E550*)sub_0000000140B2F0D0();
     Hooks_140B40DC0* pHooks = sub_0000000140B2F0D0();
-    Doc_140B3B8A0* pDoc = (Doc_140B3B8A0*)pHooks->pfnAlloc(pHooks->pContext, 0, sizeof(Doc_140B3B8A0), 8, true, g_00000001415F6C40, 0);
+    Doc_140B3B8A0* pDoc = (Doc_140B3B8A0*)pHooks->pfnAlloc(pHooks->pContext, 0, sizeof(Doc_140B3B8A0), 8, true, "", 0);
     pDoc->Doc_140B3B8A0::Doc_140B3B8A0(pOwner);
     Tail_140B3B8A0* pResult = &pDoc->tTail;
     if (!reinterpret_cast<Reader_140B2E5D0*>(pDoc)->Read(pSource, nLength))

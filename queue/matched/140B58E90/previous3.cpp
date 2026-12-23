@@ -1,0 +1,23 @@
+#include <cstring>
+
+struct Adapter_140B2F040
+{
+    void* p0;
+    void* (*pfnAlloc)(void* pContext, void* pMemory, unsigned long long nSize, unsigned long long nAlign, bool bFlag, const char* szTag, int nExtra);
+    void* pContext;
+};
+
+Adapter_140B2F040* sub_0000000140B2F040();   // 0x0000000140B2F040
+
+extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
+
+
+// Allocates a zeroed array of nCount elements of nSize bytes.
+// 0x0000000140B58E90
+void* sub_0000000140B58E90(unsigned long long nCount, unsigned long long nSize)
+{
+    Adapter_140B2F040* pHooks = sub_0000000140B2F040();
+    void* pMemory = pHooks->pfnAlloc(pHooks->pContext, nullptr, nCount * nSize, 0x10, false, g_00000001415F6C40, 0);
+    memset(pMemory, 0, nCount * nSize);
+    return pMemory;
+}

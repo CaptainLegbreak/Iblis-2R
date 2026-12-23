@@ -23,7 +23,6 @@ struct Object_140657920;
 Object_140657920* sub_0000000140657920(Object_140657920* pThis, void* pArg1, void* pArg2); // 0x0000000140657920
 
 extern void* g_000000014173D308[];      // 0x000000014173D308
-extern const char g_00000001415F6C40[]; // 0x00000001415F6C40
 
 struct Object_140657A60
 {
@@ -79,7 +78,7 @@ Object_140657A60* sub_0000000140657A60(Object_140657A60* pThis, void* pArg1, voi
     pThis->nE0 = 2;
     pThis->bE4 = false;
     pThis->pE8 = nullptr;
-    sub_000000014005CDA0(&pThis->tName, g_00000001415F6C40, 0);
+    sub_000000014005CDA0(&pThis->tName, "", 0);
     Put_L(pThis->b11C, false);
     pThis->p120 = nullptr;
     pThis->p128 = nullptr;

@@ -1,8 +1,6 @@
 int sub_0000000140183B50(char* szBuffer, const char* szFormat, ...);   // 0x0000000140183B50
 void sub_0000000140BCE050(const char* szText);   // 0x0000000140BCE050
 
-extern const char g_0000000141768900[];   // 0x0000000141768900
-
 // A resource handle: type and subtype nibbles, then two 11-bit fields.
 struct Handle_140A4AC70
 {
@@ -40,7 +38,7 @@ void sub_0000000140A4AC70(Context_140A4AC70* pContext, unsigned long long nUnbou
         if (nUnboundMask & (1ull << pBinding->nSlot))
         {
             char szMessage[0x400];
-            sub_0000000140183B50(szMessage, g_0000000141768900, "RW hazard detection: unbound CS SRV",
+            sub_0000000140183B50(szMessage, "%s firstMip=%d, lastMip=%d, firstArraySlice=%d, lastArraySlice=%d, slot=%d\n", "RW hazard detection: unbound CS SRV",
                                  pBinding->tHandle.nType, pBinding->tHandle.nSubtype, pBinding->tHandle.nIndex,
                                  pBinding->tHandle.nGeneration, pBinding->nSlot);
             sub_0000000140BCE050(szMessage);

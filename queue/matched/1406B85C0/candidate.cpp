@@ -15,8 +15,6 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-
 struct Registry_140C062C0;
 Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 struct Manager;
@@ -141,7 +139,7 @@ struct Object_1406B85C0
 // 0x00000001406B85C0
 void Object_1406B85C0::sub_00000001406B85C0(Owner* pKey)
 {
-    String_1406B85C0 sValue(g_00000001415F6C40, 0);
+    String_1406B85C0 sValue("", 0);
     Manager* pManager = (Manager*)sub_0000000140C062C0();
     bool bFound = sub_0000000140C09180(pManager, pKey, (String_140035890*)&sValue);
     sub_0000000140656250(Callback_1404D3620(Lambda_1406B85C0(this, bFound, sValue)));

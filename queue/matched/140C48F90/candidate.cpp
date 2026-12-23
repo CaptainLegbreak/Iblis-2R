@@ -12,7 +12,6 @@ struct String_140035890
 };
 
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Unk1400DB600
 {
@@ -47,12 +46,12 @@ struct Object_140C48F90
 // 0x0000000140C48F90
 Object_140C48F90::Object_140C48F90()
 {
-    sub_000000014005CDA0(&tName, g_00000001415F6C40, 0);
+    sub_000000014005CDA0(&tName, "", 0);
     n28 = 0;
     b2C = false;
     n2E = 0;
     b30 = false;
-    sub_000000014005CDA0(&tLabel, g_00000001415F6C40, 0);
+    sub_000000014005CDA0(&tLabel, "", 0);
     p60 = nullptr;
     p68 = nullptr;
     b70 = false;

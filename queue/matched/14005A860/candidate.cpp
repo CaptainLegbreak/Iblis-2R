@@ -34,7 +34,6 @@ void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned
 void sub_00000001413297D0(void* pObject, String_140035890* pName, int nFlags);   // 0x00000001413297D0
 void sub_00000001415DAE50();   // 0x00000001415DAE50
 extern char g_0000000141EBD5A8[];   // 0x0000000141EBD5A8
-extern const char g_00000001417F93F8[];   // 0x00000001417F93F8
 
 // Static initializer: builds the "Telemetry" object from its name, then registers its destructor.
 // 0x000000014005A860
@@ -42,7 +41,7 @@ void sub_000000014005A860()
 {
     {
         String_140035890 tName;
-        sub_000000014005CDA0(&tName, g_00000001417F93F8, 9);
+        sub_000000014005CDA0(&tName, "Telemetry", 9);
         sub_00000001413297D0(g_0000000141EBD5A8, &tName, 1);
     }
     atexit(sub_00000001415DAE50);

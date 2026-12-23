@@ -42,7 +42,6 @@ struct String_140035890
 struct Log_140BEA420 { void* p0; void* pStream; };
 void sub_0000000140BC1690(String_140035890* pString, const char* pFormat, void* pArgs);   // 0x0000000140BC1690
 void sub_0000000140BEA420(Log_140BEA420* pLog, const char* szFormat, ...);   // 0x0000000140BEA420
-extern const char g_0000000141718A84[];   // 0x0000000141718A84
 
 struct Writer_1407BC950 { Log_140BEA420* pLog; };
 
@@ -54,7 +53,7 @@ void sub_00000001407BC950(Writer_1407BC950* self, const char* szFormat, ...)
     String_140035890 tText;
     sub_0000000140BC1690(&tText, szFormat, args);
     sub_0000000140BEA420(self->pLog, "%s", tText.pData);
-    sub_0000000140BEA420(self->pLog, g_0000000141718A84);
+    sub_0000000140BEA420(self->pLog, "\n");
     if (self->pLog->pStream)
         fflush(static_cast<_iobuf*>(self->pLog->pStream));
 }

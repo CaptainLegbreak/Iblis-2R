@@ -6,7 +6,6 @@ struct Quest {
     bool active;
 };
 extern int questDebug; // 0x141D70684
-extern const char pickupMessage[]; // 0x141733B78
 void LogQuest(D2GameStrc*, const char*, int, int); // 0x14033F500
 void VisitPlayer(); // 0x140423AF0
 struct D2UnitStrc;
@@ -25,7 +24,7 @@ D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pAr
 void ACT1Q4_Callback04_ItemPickedUp(Quest* quest, void* event)
 {
     if (questDebug)
-        LogQuest(quest->game, pickupMessage, 25, 4);
+        LogQuest(quest->game, "cairn stone item acquired", 25, 4);
     if (quest->active)
         SUNIT_IterateUnitsOfType(quest->game, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,D2UnitStrc*,void*)>(VisitPlayer));
 }
