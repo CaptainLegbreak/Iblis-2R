@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_00000001405AF4C0: ours is 239 bytes, the original is 242",
   "best": true
+ },
+ {
+  "chat": "2r-l27b",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:35:15Z",
+  "released": "2026-12-23 19:39:51Z",
+  "reason": "one store 0.r2 stands before the addps instead of after it; lane 27 is still on it",
+  "compiles": 1,
+  "distance": 8,
+  "last_problem": "Visit_1405AF4C0::Step: 8 byte(s) differ, first at +0x73: ours 41 0f 11 70 20 0f 58 d8 / original 0f 58 d8 41 0f 11 70 20",
+  "best": true
  }
 ]

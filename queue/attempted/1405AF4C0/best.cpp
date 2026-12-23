@@ -1,77 +1,67 @@
-// Advances a translation animation by the frame time: lerps the transform's translation row between the two keys
-// and, when the transform tracks history (mask 0xFFFFF), shifts the current and previous matrices down; removes the
-// animation component once its time has reached its duration.
-#include <xmmintrin.h>
+#include <emmintrin.h>
 
+struct Matrix_1405AF4C0
+{
+    __m128 r0, r1, r2, r3;
+};
+struct First_1405AF4C0
+{
+    float aLocal[16];                           // 0x00
+    float aWorld[16];                           // 0x40
+    float aPrevious[16];                        // 0x80
+    unsigned int nParent;                       // 0xC0
+    char unk0xC4[0xC];
+
+    void SetLocal(const Matrix_1405AF4C0& tMatrix)
+    {
+        *(Matrix_1405AF4C0*)aLocal = tMatrix;
+        if ((nParent & 0xFFFFF) == 0xFFFFF)
+        {
+            struct Copy { float a[16]; };
+            *(Copy*)aPrevious = *(const Copy*)aWorld;
+            *(Matrix_1405AF4C0*)aWorld = tMatrix;
+        }
+    }
+};
+// A move from one place to another.
+struct __declspec(align(16)) Second_1405AF4C0
+{
+    __m128 vTo;                                 // 0x00
+    __m128 vFrom;                               // 0x10
+    float fDuration;                            // 0x20
+    float fElapsed;                             // 0x24
+};
+struct Pack_1405AF4C0
+{
+    Second_1405AF4C0* pSecond;                        // 0x00
+    First_1405AF4C0* pFirst;                          // 0x08
+    unsigned int nEntity;                       // 0x10
+};
 struct Registry_1408342B0;
 void sub_000000014058EE40(Registry_1408342B0* pRegistry, unsigned int nEntity);   // 0x000000014058EE40
 
-struct Float4x4_1405AF4C0
+inline float Min_1405AF4C0(float a, float b) { return a < b ? a : b; }
+
+struct Visit_1405AF4C0
 {
-    __m128 r[4];
+    float fStep;                                // 0x00
+    Registry_1408342B0** ppRegistry;            // 0x08
+
+    void Step(const Pack_1405AF4C0& tPack) const;
 };
 
-struct Transforms_1405AF4C0
-{
-    Float4x4_1405AF4C0 tCurrent;            // 0x00
-    Float4x4_1405AF4C0 tPrevious;           // 0x40
-    Float4x4_1405AF4C0 tOlder;              // 0x80
-    unsigned int nMask;                     // 0xC0
-};
-
-struct Animation_1405AF4C0
-{
-    __m128 vEnd;                            // 0x00
-    __m128 vStart;                          // 0x10
-    float fDuration;                        // 0x20
-    float fTime;                            // 0x24
-};
-
-struct Context_1405AF4C0
-{
-    float fDeltaTime;                       // 0x00
-    Registry_1408342B0** ppRegistry;        // 0x08
-};
-
-struct Args_1405AF4C0
-{
-    Animation_1405AF4C0* pAnimation;        // 0x00
-    Transforms_1405AF4C0* pTransforms;      // 0x08
-    unsigned int nEntity;                   // 0x10
-};
-
+// Moves an object along its way by a step; the move is taken off the object at its end.
 // 0x00000001405AF4C0
-void sub_00000001405AF4C0(Context_1405AF4C0* pContext, Args_1405AF4C0* pArgs)
+void Visit_1405AF4C0::Step(const Pack_1405AF4C0& tPack) const
 {
-    Animation_1405AF4C0* pAnimation = pArgs->pAnimation;
-    Transforms_1405AF4C0* pTransforms = pArgs->pTransforms;
-    unsigned int nEntity = pArgs->nEntity;
-    pAnimation->fTime += pContext->fDeltaTime;
-    float t = pAnimation->fTime / pAnimation->fDuration;
-    t = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(t), _mm_set_ss(1.0f)));
-    __m128 r0 = _mm_loadu_ps((float*)&pTransforms->tCurrent.r[0]);
-    __m128 r1 = _mm_loadu_ps((float*)&pTransforms->tCurrent.r[1]);
-    __m128 r2 = _mm_loadu_ps((float*)&pTransforms->tCurrent.r[2]);
-    __m128 r3 = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(1.0f - t), pAnimation->vStart), _mm_mul_ps(_mm_set1_ps(t), pAnimation->vEnd));
-    _mm_storeu_ps((float*)&pTransforms->tCurrent.r[0], r0);
-    _mm_storeu_ps((float*)&pTransforms->tCurrent.r[1], r1);
-    _mm_storeu_ps((float*)&pTransforms->tCurrent.r[2], r2);
-    _mm_storeu_ps((float*)&pTransforms->tCurrent.r[3], r3);
-    if ((pTransforms->nMask & 0xFFFFF) == 0xFFFFF)
-    {
-        __m128 p0 = _mm_loadu_ps((float*)&pTransforms->tPrevious.r[0]);
-        __m128 p1 = _mm_loadu_ps((float*)&pTransforms->tPrevious.r[1]);
-        _mm_storeu_ps((float*)&pTransforms->tOlder.r[0], p0);
-        __m128 p2 = _mm_loadu_ps((float*)&pTransforms->tPrevious.r[2]);
-        _mm_storeu_ps((float*)&pTransforms->tOlder.r[1], p1);
-        __m128 p3 = _mm_loadu_ps((float*)&pTransforms->tPrevious.r[3]);
-        _mm_storeu_ps((float*)&pTransforms->tPrevious.r[0], r0);
-        _mm_storeu_ps((float*)&pTransforms->tPrevious.r[1], r1);
-        _mm_storeu_ps((float*)&pTransforms->tOlder.r[2], p2);
-        _mm_storeu_ps((float*)&pTransforms->tPrevious.r[2], r2);
-        _mm_storeu_ps((float*)&pTransforms->tOlder.r[3], p3);
-        _mm_storeu_ps((float*)&pTransforms->tPrevious.r[3], r3);
-    }
-    if (pAnimation->fTime >= pAnimation->fDuration)
-        sub_000000014058EE40(*pContext->ppRegistry, nEntity);
+    Second_1405AF4C0& tMove = *tPack.pSecond;
+    First_1405AF4C0& tObject = *tPack.pFirst;
+    const unsigned int nEntity = tPack.nEntity;
+    tMove.fElapsed += fStep;
+    const float fPart = Min_1405AF4C0(tMove.fElapsed / tMove.fDuration, 1.0f);
+    Matrix_1405AF4C0 tMatrix = *(const Matrix_1405AF4C0*)tObject.aLocal;
+    tMatrix.r3 = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(1.0f - fPart), tMove.vFrom), _mm_mul_ps(_mm_set1_ps(fPart), tMove.vTo));
+    tObject.SetLocal(tMatrix);
+    if (tMove.fElapsed >= tMove.fDuration)
+        sub_000000014058EE40(*ppRegistry, nEntity);
 }
