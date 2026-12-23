@@ -4,7 +4,6 @@ struct Unit{char gap[0x100];SkillList*skills;};struct Game{char gap[0x106];unsig
 struct Level{char gap[0x1f8];int id;};struct Drlg{char gap[0x90];Level*level;};struct RoomEx{char gap[0x18];Drlg*drlg;};
 struct Tables{char gap[0x2D0];int count;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs canonical16Bslot actual signed DWORDstatecount2D0.
 void* GetSkill(unsigned char,int); // 0x000000014006CD90
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 RoomEx* UNITS_GetRoom(Unit*); // 0x000000014027EBF0

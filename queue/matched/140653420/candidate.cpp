@@ -1,6 +1,5 @@
 struct Point{int unknown,x,y;};struct UI{char unknown[0xB8];bool active;char gap[0xD0-0xB9];void* panel;};
-extern void* g_0000000141EDADD0;   // 0x0000000141EDADD0
-// iblis: differs actual two adjacent DWORD coordinates read separately, same as verified15F160; older void* packs pair.
+extern int g_0000000141EDADD0;   // 0x0000000141EDADD0
 extern int g_0000000141EDADD4; // 0x0000000141EDADD4
 extern char g_0000000141EBE4B7; // 0x0000000141EBE4B7
 extern bool g_0000000141EDADCC; // 0x0000000141EDADCC

@@ -8,7 +8,8 @@ struct Heap_1406929F0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 struct Object_140688160
 {
     ~Object_140688160();   // 0x0000000140688160
@@ -23,7 +24,7 @@ char* sub_00000001406881D0(char* pThis, unsigned int nFlags)
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            reinterpret_cast<Heap_1406929F0*>(g_0000000141A87F18)->Free(pThis);
+            reinterpret_cast<Heap_1406929F0*>((char*)&g_0000000141A87F18)->Free(pThis);
         else
             sub_000000014005F410(pThis, 0x5c8);
     }

@@ -171,7 +171,6 @@ struct ChangeArray
     unsigned long long nCapacity;   // 0x10
 };
 extern ChangeArray g_0000000141E169A8;   // 0x0000000141E169A8
-// iblis: differs the whole array is one object here; the other unit only frees its first member
 
 struct ScopedLock
 {

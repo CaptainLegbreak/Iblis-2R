@@ -4,7 +4,6 @@ struct D2UnitStrc{char gap[0x100];SkillList*skills;char gap108[0x24];int context
 struct Level{char gap[0x1f8];int id;};struct Drlg{char gap[0x90];Level*level;};struct RoomEx{char gap[0x18];Drlg*drlg;};
 struct Tables{char gap[0x2D0];int count;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs canonical16Bslot actual signed DWORDstatecount2D0.
 void* GetSkill(unsigned char,int); // 0x000000014006CD90
 // iblis: differs the same object under the type this unit uses
 RoomEx* UNITS_GetRoom(D2UnitStrc*); // 0x000000014027EBF0

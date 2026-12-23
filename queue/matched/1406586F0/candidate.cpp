@@ -4,7 +4,8 @@ struct sub_00000001406AF190_Heap
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
 
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern const char g_000000014173D468[];   // 0x000000014173D468
 
 struct Object_140657A60;
@@ -22,7 +23,7 @@ struct Derived_1406586F0
 // 0x00000001406586F0
 Derived_1406586F0* sub_00000001406586F0(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<sub_00000001406AF190_Heap*>(g_0000000141A87F18)->Alloc(sizeof(Derived_1406586F0), 4);
+    void* pMemory = reinterpret_cast<sub_00000001406AF190_Heap*>((char*)&g_0000000141A87F18)->Alloc(sizeof(Derived_1406586F0), 4);
     if (pMemory)
     {
         Derived_1406586F0* pObject = (Derived_1406586F0*)pMemory;

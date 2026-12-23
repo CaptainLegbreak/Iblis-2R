@@ -5,7 +5,6 @@ struct Object {char pad[0x2e0];Game* game;unsigned char current;unsigned char pr
 struct Tables {char pad[0x108];int count;};
 struct D2DataTablesSlotStrc {Tables* pDataTables;void* pUnused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs typed table count108 view.
 inline int Count(Game* game){auto version=game->version;D2_ASSERT(version>=1 && version<=3);return g_aDataTables[version].pDataTables->count;}
 // 0x00000001403332D0
 void sub_00000001403332D0(Object* object,unsigned char index) {

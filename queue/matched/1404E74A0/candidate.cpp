@@ -27,17 +27,13 @@ struct Owner_1404E74A0
 };
 
 extern void** g_0000000141E157D8;   // 0x0000000141E157D8
-// iblis: differs the list's storage is read here as an array of pointers
-extern unsigned long long g_0000000141E157E0;   // 0x0000000141E157E0
-// iblis: differs the list's count is compared here as a 64-bit size
+extern int g_0000000141E157E0;   // 0x0000000141E157E0
 extern void** g_0000000141E15818;   // 0x0000000141E15818
-// iblis: differs the list's storage is read here as an array of pointers
-extern unsigned long long g_0000000141E15820;   // 0x0000000141E15820
-// iblis: differs the list's count is compared here as a 64-bit size
+extern int g_0000000141E15820;   // 0x0000000141E15820
 
 inline unsigned long long GetCount_1404E74A0(int nMode)
 {
-    return !nMode ? g_0000000141E157E0 : g_0000000141E15820;
+    return !nMode ? (*(unsigned long long*)&g_0000000141E157E0) : (*(unsigned long long*)&g_0000000141E15820);
 }
 
 inline void* GetEntry_1404E74A0(int nMode, unsigned long long nIndex)

@@ -30,7 +30,6 @@ struct DataTables_1400AB780
     unsigned long long nRows;               // 0x1268
 };
 extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
-// iblis: differs the same global, seen through the types this unit names
 
 struct Item_14051B710
 {

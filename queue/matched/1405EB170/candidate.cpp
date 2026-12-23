@@ -20,7 +20,8 @@ struct Array_1405EB170
 };
 
 extern _RTL_SRWLOCK g_0000000141E16B48;   // 0x0000000141E16B48
-extern char g_0000000141E16AB0[];   // 0x0000000141E16AB0
+struct sub_0000000140BC7BB0_Object;
+extern sub_0000000140BC7BB0_Object g_0000000141E16AB0;   // 0x0000000141E16AB0
 void sub_0000000140BC8180(void* pList, char* pEntry);   // 0x0000000140BC8180
 
 // Frees the entry's buffer, then removes the entry from the shared list under its lock.
@@ -33,6 +34,6 @@ void sub_00000001405EB170(void* pUnused, Array_1405EB170* pEntry)
         sub_0000000140BB4BD0()->Free(pData);
     }
     AcquireSRWLockExclusive(&g_0000000141E16B48);
-    sub_0000000140BC8180(g_0000000141E16AB0, reinterpret_cast<char*>(pEntry));
+    sub_0000000140BC8180((char*)&g_0000000141E16AB0, reinterpret_cast<char*>(pEntry));
     ReleaseSRWLockExclusive(&g_0000000141E16B48);
 }

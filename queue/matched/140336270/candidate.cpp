@@ -1,11 +1,12 @@
 struct HeapAllocator { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void*); };
-extern char allocator[]; // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 inline void FreeHeap(void* pMemory)
 {
     sub_00000001407D0100();
-    if (pMemory) reinterpret_cast<HeapAllocator*>(allocator)->Free(pMemory);
+    if (pMemory) reinterpret_cast<HeapAllocator*>((char*)&allocator)->Free(pMemory);
 }
 struct D2GameNode { char unknown[0xBB88]; D2GameNode* pNext; };
 struct D2GameControl { char unknown[0x1438]; D2GameNode* pHead; };

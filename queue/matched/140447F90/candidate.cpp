@@ -136,7 +136,6 @@ void* SKILLS_GetSkillsTxtRecord(unsigned char version, int nSkill);   // 0x00000
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 struct Tables{char gap[0x2D0];int stateCount;char gap2D4[0xFC4];int statCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs actual16Bslots/signedDWORDstate2D0/stat1298counts.
 inline Tables* Table(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables;}
 inline int sub_00000001402141A0(unsigned char v){return Table(v)->stateCount;}
 inline int sub_00000001402141E0(unsigned char v){return Table(v)->statCount;}

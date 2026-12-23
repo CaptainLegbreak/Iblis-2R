@@ -3,7 +3,8 @@ struct Allocator_1404E5B20
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern const char g_00000001417376C8[];   // 0x00000001417376C8
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
@@ -89,6 +90,6 @@ inline Object_1404E5B20* Construct_1404E5B20(Object_1404E5B20* pThis, void* pFir
 // 0x00000001404E5B20
 Object_1404E5B20* sub_00000001404E5B20(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<Allocator_1404E5B20*>(g_0000000141A87F18)->Alloc(0x208, 4);
+    void* pMemory = reinterpret_cast<Allocator_1404E5B20*>((char*)&g_0000000141A87F18)->Alloc(0x208, 4);
     return pMemory ? Construct_1404E5B20((Object_1404E5B20*)pMemory, pFirst, pSecond) : 0;
 }

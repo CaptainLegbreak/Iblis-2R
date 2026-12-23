@@ -23,7 +23,6 @@ struct __declspec(align(16)) Tables_14051A070
     __forceinline Tables_14051A070() {}
 };
 extern Tables_14051A070 g_0000000141F963C0;   // 0x0000000141F963C0
-// iblis: differs the tables behind the address, aligned as here; the unit that frees them takes it as bytes
 void sub_00000001415B4450();   // 0x00000001415B4450
 struct Initializer_14051A070
 {

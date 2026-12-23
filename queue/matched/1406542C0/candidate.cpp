@@ -39,7 +39,8 @@ struct UI
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 
 // the allocator, declared opaque so its virtual call is not devirtualized (as 0x1406577E0)
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // Posts the IMECloseCandidates event to the input message and returns whether the UI handled it.
 // 0x00000001406542C0
@@ -56,6 +57,6 @@ bool sub_00000001406542C0(const void* pEvent)
     if (g_0000000141EF6910)
         g_0000000141EF6910->Post(&tMessage);
     if (tMessage.pData)
-        reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(tMessage.pData);
+        reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Free(tMessage.pData);
     return g_0000000141EF6910 ? g_0000000141EF6910->pending : false;
 }

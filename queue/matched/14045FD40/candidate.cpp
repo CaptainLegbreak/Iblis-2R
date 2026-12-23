@@ -58,7 +58,6 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
-// iblis: differs the same records under the type names this unit uses
 struct D2SummonArgStrc
 {
     unsigned long long dwFlags;             // 0x00

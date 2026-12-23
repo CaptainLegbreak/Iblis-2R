@@ -43,7 +43,8 @@ struct Allocator_140690FC0
     virtual void Free(void* pMemory);
 };
 // the allocator, declared opaque so its virtual call is not devirtualized (as 0x1406577E0)
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Widget_140656180;
 struct Manager_140656180;
@@ -68,7 +69,7 @@ void sub_0000000140656180(Widget_140656180* pWidget)
         if (g_0000000141EF6910)
             g_0000000141EF6910->Post(&tMessage);
         if (tMessage.pData)
-            reinterpret_cast<Allocator_140690FC0*>(g_0000000141A87F18)->Free(tMessage.pData);
+            reinterpret_cast<Allocator_140690FC0*>((char*)&g_0000000141A87F18)->Free(tMessage.pData);
     }
     if (Manager_140656180* pManager = ((Manager_140656180*)sub_0000000140657640()))
         sub_0000000140692720((Widget*)pManager, (const char*)pWidget);

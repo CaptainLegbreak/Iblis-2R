@@ -8,7 +8,6 @@ struct D2GameStrc {char pad[0x106];unsigned char version;char pad107[0x2230-0x10
 struct Tables {char pad[0x1300];int count;};
 struct D2DataTablesSlotStrc {Tables* pDataTables;void* pUnused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs typed pet-type count view at1300.
 inline int Count(unsigned char version){D2_ASSERT(version>=1 && version<=3);return g_aDataTables[version].pDataTables->count;}
 inline PlayerData* GetPlayerData(D2UnitStrc* unit){D2_ASSERT(unit);D2_ASSERT(unit->dwUnitType==0);return unit->pPlayerData;}
 static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int,D2GameStrc*,unsigned);

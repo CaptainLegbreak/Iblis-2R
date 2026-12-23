@@ -5,7 +5,8 @@ struct Allocator_14066BF20
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern void* g_000000014171FB28[];   // 0x000000014171FB28
 struct Owner_1401F2170
 {
@@ -55,6 +56,6 @@ inline Object_14066BF20* Construct_14066BF20(Object_14066BF20* pThis, void* pFir
 // 0x000000014066BF20
 Object_14066BF20* sub_000000014066BF20(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<Allocator_14066BF20*>(g_0000000141A87F18)->Alloc(0x140, 4);
+    void* pMemory = reinterpret_cast<Allocator_14066BF20*>((char*)&g_0000000141A87F18)->Alloc(0x140, 4);
     return pMemory ? Construct_14066BF20((Object_14066BF20*)pMemory, pFirst, pSecond) : 0;
 }

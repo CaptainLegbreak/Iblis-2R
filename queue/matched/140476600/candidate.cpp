@@ -168,7 +168,6 @@ struct SkillList{char gap[0x18];D2SkillStrc*used;};
 struct Stats{char gap[0x1c];int flags;};
 struct Tables{char gap[0x2d0];int count;};struct D2DataTablesSlotStrc{Tables*t;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
-// iblis: differs same sixteen-byte canonical table slots, actual DWORD state-count2D0 view only.
 void Validate(D2GameStrc*,D2UnitStrc*); // 0x0000000140378760
 // iblis: differs actual two observed gameplay validation formals; opaque body unchanged.
 __forceinline unsigned char DataSet(D2UnitStrc*u){D2_ASSERT(u);if(u)return u->version;return 0;}

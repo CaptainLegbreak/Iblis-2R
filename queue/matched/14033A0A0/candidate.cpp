@@ -33,7 +33,8 @@ struct D2UnitStrc
 D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nUnitType, int nUnitGUID);   // 0x00000001403772D0
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 struct Allocator_14033A0A0
 {
     virtual void Slot0();
@@ -57,7 +58,7 @@ inline D2AiControlStrc* AIGENERAL_GetAiControlFromUnit(D2UnitStrc* pUnit)
 inline void FreeMinion(D2MinionListStrc* pNode)
 {
     sub_00000001407D0100();
-    ((Allocator_14033A0A0*)allocator)->Free(pNode);
+    ((Allocator_14033A0A0*)((char*)&allocator))->Free(pNode);
 }
 inline void AIUTIL_ToggleAiControlFlag(D2AiControlStrc* pAiControl, unsigned short nFlag, int bSet)
 {

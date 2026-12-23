@@ -49,7 +49,6 @@ struct D2DataTablesSlotStrc
     void* pUnused;
 };
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs typed pet-type count view at1300.
 inline int Count(unsigned char version)
 {
     D2_ASSERT(version >= 1 && version <= 3);

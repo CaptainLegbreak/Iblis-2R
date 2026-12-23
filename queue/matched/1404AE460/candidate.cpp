@@ -8,7 +8,6 @@ struct Count{char pad[0x34];int value;};
 struct Tables{char pad[0xf98];int count;};
 struct D2DataTablesSlotStrc{Tables* tables;void* other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x141E14C40
-// iblis: differs Observed monster-record count atF98 in version table prefix.
 inline int GetBaseId(Game* game,Unit* unit){int id=unit->id;auto record=sub_000000014006CAE0(unit->version,id);if(record)id=record->base;if(id>=0){unsigned char version=game->version;D2_ASSERT(version>=1&&version<=3);if(id<g_aDataTables[version].tables->count)return id;}return -1;}
 // non-original: the parameter as a one-member struct passed by value, which gives the original's home slots
 struct Param2_1404AE460 { Unit* value; };

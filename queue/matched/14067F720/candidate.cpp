@@ -17,7 +17,7 @@ struct Panel : Widget {
     unsigned char padding[272];
     void* saved;
 };
-extern void* g_0000000141EDADD0; // 0x141EDADD0
+extern int g_0000000141EDADD0;   // 0x0000000141EDADD0
 
 // 0x14067F720
 void sub_000000014067F720(Panel* panel)
@@ -27,5 +27,5 @@ void sub_000000014067F720(Panel* panel)
         if (child->active)
             child->invoke();
     }
-    panel->saved = g_0000000141EDADD0;
+    panel->saved = (*(void**)&g_0000000141EDADD0);
 }

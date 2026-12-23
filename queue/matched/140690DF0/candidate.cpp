@@ -13,7 +13,6 @@ struct IAllocator_00000001415B6610
     virtual void Free(void* pMemory);
 };
 extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
-// iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
 
 struct NamedEvent_140690DF0
 {
@@ -32,7 +31,6 @@ struct UI
     virtual void Send(NamedEvent_140690DF0* pEvent);
 };
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
-// iblis: differs here the interface is called through its vtable
 
 // 0x0000000140690DF0
 void sub_0000000140690DF0()

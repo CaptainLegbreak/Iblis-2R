@@ -50,7 +50,8 @@ struct IHeap_14035C2D0
     virtual void Slot3();
     virtual void Free(void* pMemory);                                          // 0x20
 };
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct StringRange_14035EB80
 {
@@ -91,7 +92,7 @@ struct Packet_14035C2D0
 static inline IHeap_14035C2D0* GetHeap_14035C2D0()
 {
     sub_00000001407D0100();
-    return reinterpret_cast<IHeap_14035C2D0*>(allocator);
+    return reinterpret_cast<IHeap_14035C2D0*>((char*)&allocator);
 }
 
 

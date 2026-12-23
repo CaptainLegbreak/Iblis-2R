@@ -94,7 +94,6 @@ unsigned short sub_00000001404EDC90(int nQuest);   // 0x00000001404EDC90
 extern void* g_00000001419F0968;   // 0x00000001419F0968
 // The filter the player typed, or _N for quest N.
 extern String_140035890 g_00000001419F50A8;   // 0x00000001419F50A8
-// iblis: differs the same object under the type this unit uses
 
 struct WidgetType
 {

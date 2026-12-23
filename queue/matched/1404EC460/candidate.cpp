@@ -36,7 +36,6 @@ struct EntryList_1404EC460
     unsigned long long nCapacity;           // 0x10
 };
 extern EntryList_1404EC460 g_0000000141E15C20[9];   // 0x0000000141E15C20
-// iblis: differs the same object under the type this unit uses
 struct Quest_140CB8070
 {
     char unk0x00[0x10];

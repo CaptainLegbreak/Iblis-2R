@@ -42,7 +42,8 @@ struct Pool_140688160
 {
     PoolVtbl_140688160* pVtbl;
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // Holds a resource from the global pool and gives it back when destroyed.
 struct PoolHandle_140688160
@@ -52,7 +53,7 @@ struct PoolHandle_140688160
     ~PoolHandle_140688160()
     {
         if (pResource)
-            reinterpret_cast<Pool_140688160*>(g_0000000141A87F18)->pVtbl->Release(reinterpret_cast<Pool_140688160*>(g_0000000141A87F18), pResource);
+            reinterpret_cast<Pool_140688160*>((char*)&g_0000000141A87F18)->pVtbl->Release(reinterpret_cast<Pool_140688160*>((char*)&g_0000000141A87F18), pResource);
     }
 };
 

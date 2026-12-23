@@ -5,7 +5,7 @@ struct sub_00000001403EAC80_Unit
     void* pUnkD8;                           // 0xD8
 };
 
-struct TableEntry_1403EACC0
+struct Entry
 {
     int nValue;                             // 0x00
     char pad0x04[0x0C];
@@ -37,7 +37,7 @@ struct Params_1403EACC0
     int nValue;                             // 0x0C
 };
 
-extern TableEntry_1403EACC0 g_ShrineTable[];   // 0x000000014164D80C
+extern Entry g_ShrineTable[];   // 0x000000014164D80C
 
 void sub_00000001403EAC80(void* pGame, sub_00000001403EAC80_Unit* pUnit);   // 0x00000001403EAC80
 void ApplyState(Event_1403EACC0* pEvent);   // 0x00000001403AEF40

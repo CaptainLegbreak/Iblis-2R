@@ -16,9 +16,7 @@ struct ItemRef_1404C9C90
 };
 
 extern void** g_0000000141E157D8;   // 0x0000000141E157D8
-// iblis: differs the list's storage is read here as an array of pointers
 extern void** g_0000000141E15818;   // 0x0000000141E15818
-// iblis: differs the list's storage is read here as an array of pointers
 extern unsigned long long g_0000000141E157E0;   // 0x0000000141E157E0
 // iblis: differs read here as a 64-bit count (cmp qword); the int declarations only touch its low half
 extern unsigned long long g_0000000141E15820;   // 0x0000000141E15820

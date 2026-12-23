@@ -150,7 +150,6 @@ struct Unk1415B6460
     bool bSet;                              // 0x10
 };
 extern Unk1415B6460 g_0000000141F9BFF0;   // 0x0000000141F9BFF0
-// iblis: differs the whole object, its flag included, is set up here
 extern void* g_000000014173CD88[];   // 0x000000014173CD88
 void sub_00000001415B6460();   // 0x00000001415B6460
 extern "C" int __cdecl atexit(void (__cdecl* pFunction)());

@@ -43,7 +43,8 @@ inline Widget* FindTyped_140680CF0(Widget* pPanel, const char* szName)
 
 unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
 struct IAllocator141A87F18 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* pMemory); };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 struct Entry_140680AD0
 {
     unsigned long long pFirst;              // 0x00
@@ -82,7 +83,7 @@ void sub_0000000140680CF0(Panel_140680CF0* pThis)
         tMessage.pSecond = nAction;
         sub_0000000140680AD0(reinterpret_cast<Holder_140680AD0*>(pList), &tMessage);
         if (tMessage.pOwned)
-            ((IAllocator141A87F18*)g_0000000141A87F18)->Free(tMessage.pOwned);
+            ((IAllocator141A87F18*)((char*)&g_0000000141A87F18))->Free(tMessage.pOwned);
         sub_0000000140681720(reinterpret_cast<Widget_140681720*>(pThis), false);
     }
     else

@@ -91,7 +91,6 @@ struct Vector_14064B380
     unsigned long long bNotOwned : 1;
 };
 extern Vector_14064B380 g_0000000141A85EF0;   // 0x0000000141A85EF0
-// iblis: differs the whole array; the other unit names only its data pointer
 
 // Two pointers owned together; moving takes both and clears them in the source.
 struct OwnedPair_14057DE10

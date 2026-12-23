@@ -27,7 +27,6 @@ struct Vector_1415B6230
     unsigned long long nSize;               // 0x08
 };
 extern Vector_1415B6230 g_0000000141E28FA0;   // 0x0000000141E28FA0
-// iblis: differs only the data and size of the shared vector are needed here
 extern SRWLOCK g_0000000141EF68F8;   // 0x0000000141EF68F8
 extern volatile char g_0000000141E28F19;   // 0x0000000141E28F19
 

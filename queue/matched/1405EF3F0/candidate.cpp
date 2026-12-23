@@ -31,7 +31,6 @@ struct Setting_1405EF580
     }
 };
 extern Setting_1405EF580* g_0000000141E16B70;   // 0x0000000141E16B70
-// iblis: differs the setting object is typed here to read its value and flag; 0x140037260 only stores it
 extern float g_0000000141EDE590;   // 0x0000000141EDE590
 
 struct Object_140CA0490;

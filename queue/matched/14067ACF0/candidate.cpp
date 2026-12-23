@@ -37,14 +37,14 @@ static __forceinline unsigned long long HashKey(long long nKey)
     return h ^ (h >> 33);
 }
 
-extern char g_0000000141A888A0[];   // 0x0000000141A888A0
+extern unsigned long long g_0000000141A888A0;   // 0x0000000141A888A0
 void sub_000000014067B0A0(BlzIntHashTable* pUnused, unsigned long long nRequested);   // 0x000000014067B0A0
 bool sub_000000014067AE00();   // 0x000000014067AE00
 
 // 0x000000014067ACF0
 Value_14067ACF0* sub_000000014067ACF0(BlzIntHashTable* pUnused, const int* pKey)
 {
-    BlzIntHashTable* pMap = reinterpret_cast<BlzIntHashTable*>(g_0000000141A888A0);
+    BlzIntHashTable* pMap = reinterpret_cast<BlzIntHashTable*>((char*)&g_0000000141A888A0);
     if (!pMap->ppBuckets)
         sub_000000014067B0A0(pUnused, pMap->nBucketCount);
     const int nKey = *pKey;

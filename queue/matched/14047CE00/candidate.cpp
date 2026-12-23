@@ -47,7 +47,7 @@ struct Allocator
 };
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x140BB4BD0
-extern char allocator[];  // 0x141D0B100
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 // Non-original ordinary constructor boundary initializes every real48B field; no extra storage or uses.
 struct Curse
 {
@@ -90,7 +90,7 @@ inline void FreeSearch(Search* p)
         ((Allocator*)sub_0000000140BB4BD0())->Free(data);
         p->data = nullptr;
     }
-    reinterpret_cast<Allocator*>(allocator)->Free(p);
+    reinterpret_cast<Allocator*>((char*)&allocator)->Free(p);
 }
 // 0x14047CE00
 int FetishAura(Game* g, D2UnitStrc* u, int skill, int level)

@@ -12,7 +12,6 @@ int sub_00000001403B4430(Game*,Unit*,Room*,int,int,int,Unit**,int,int,int); // 0
 // iblis: differs same ten-slot ordinary portal entry as exact34DF00, consumed prefix views only.
 struct Act{int town;char gap[0x88];};struct Tables{char gap[0x100];Act*acts;};struct D2DataTablesSlotStrc{Tables*t;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
-// iblis: differs same sixteen-byte bank and actual Act table100/stride8C.
 __forceinline int LevelId(Room*r){if(!r)return 0;return r->ex->level->id;}
 __forceinline Tables*GetTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].t;}
 __forceinline int Town(unsigned char v,unsigned char act){auto tables=GetTables(v);return tables->acts[act].town;}

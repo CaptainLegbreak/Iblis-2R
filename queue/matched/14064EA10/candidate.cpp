@@ -63,8 +63,8 @@ struct Map_140518110
 extern _RTL_SRWLOCK g_0000000141A86538;   // 0x0000000141A86538
 extern char g_0000000141A86540[];   // 0x0000000141A86540
 // iblis: differs the whole map (bucket count, buckets, count); other units name its fields one by one
-extern char g_0000000141A86560[];   // 0x0000000141A86560
-// iblis: differs the list's head; other units only take its address
+struct List_14064F090;
+extern List_14064F090 g_0000000141A86560;   // 0x0000000141A86560
 
 // Under the table's lock: finds the entry for *pKey, unlinks its list node and erases it. Returns whether it was there.
 // 0x000000014064EA10
@@ -76,7 +76,7 @@ bool sub_000000014064EA10(void* pUnused, const unsigned long long* pKey)
     Iterator_140518110 tIt = (*(Map_140518110*)g_0000000141A86540).Find(*pKey);
     if (tIt.pNode)
     {
-        sub_000000014064F130((Node_1407BBEB0**)g_0000000141A86560, tIt.pNode->pEntry);
+        sub_000000014064F130((Node_1407BBEB0**)((char*)&g_0000000141A86560), tIt.pNode->pEntry);
         (*(Map_140518110*)g_0000000141A86540).Erase(tIt);
         bFound = true;
     }

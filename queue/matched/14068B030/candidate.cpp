@@ -4,7 +4,8 @@ void sub_0000000140682510(void*); // 0x0000000140682510
 void sub_000000014005F410(void*,unsigned long long); // 0x000000014005F410
 // iblis: differs the deleting-destructor branch passes memory and size, even though the verified no-op stub ignores them.
 extern const char g_0000000141740528[]; // 0x0000000141740528
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 struct IAllocator_415AEB00 { virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*); };
 struct Component_14068B030 { const void* pVTable; };
 struct Object_14068B030 {
@@ -23,7 +24,7 @@ Object_14068B030* sub_000000014068B030(Object_14068B030* pObject,unsigned int nF
  pObject->bActive=false;
  sub_0000000140682510(pObject);
  if(nFlags&1){
-  if(!(nFlags&4))((IAllocator_415AEB00*)g_0000000141A87F18)->Free(pObject);
+  if(!(nFlags&4))((IAllocator_415AEB00*)((char*)&g_0000000141A87F18))->Free(pObject);
   else sub_000000014005F410(pObject,0x2820);
  }
  return pObject;

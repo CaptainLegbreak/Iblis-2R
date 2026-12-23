@@ -35,7 +35,6 @@ D2UnitStrc* sub_0000000140360920(D2GameStrc*,D2ActiveRoomStrc*,int,int,int,int,u
 struct D2DataTablesStrc{char gap[0xf98];int monsterCount;};
 struct D2DataTablesSlotStrc{D2DataTablesStrc* pDataTables;void* unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs real sameversion-slot tableprefix exposing observedDWORDmonsterCountF98, canonical16Bslot layoutunchanged.
 inline int MonsterCount(unsigned char version){D2_ASSERT(version>=1&&version<=3);return g_aDataTables[version].pDataTables->monsterCount;}
 // 0x00000001403F8C40
 int sub_00000001403F8C40(D2GameStrc*g,D2UnitStrc*u,D2UnitStrc*){auto rec=sub_00000001400DD730(g->version,ClassId(u));if(!rec)return 1;int id=rec->hitParam[0];if(id>=0&&id<MonsterCount(g->version)){int mode=1;if(rec->hitParam[1]>=0&&rec->hitParam[1]<16)mode=rec->hitParam[1];int y=GetY(u);int x=GetX(u);auto room=UNITS_GetRoom(u);sub_0000000140360920(g,room,id,x,y,mode,0);}return 1;}

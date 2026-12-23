@@ -25,7 +25,6 @@ extern List_1405EABA0 g_0000000141A03E68;   // 0x0000000141A03E68
 
 struct Registry_140A15F10;
 extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
-// iblis: differs the listener registry that 0x140A15F10 works on; the other units only take its address as bytes
 void sub_0000000140A15F10(Registry_140A15F10* pRegistry, int nKind, void* pResource);   // 0x0000000140A15F10
 
 struct Resource_140663DD0

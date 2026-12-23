@@ -9,7 +9,6 @@ extern const char g_000000014174F758[];   // 0x000000014174F758
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 struct Deletable_0000000140744FA0;
 extern Deletable_0000000140744FA0* ChangedInputMethod_default_instance_;   // 0x0000000141DDCE38
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // A member with an out-of-line destructor.

@@ -3,7 +3,6 @@ struct Registry_140A15F10;
 extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
 struct sub_0000000140BC7BB0_Object;
 extern sub_0000000140BC7BB0_Object g_0000000141E15D60;   // 0x0000000141E15D60
-// iblis: differs legacy source spelling; ABI-identical to the verified type
 extern char g_0000000141E15DF8[]; // 0x141E15DF8
 struct Owner_140901330
 {

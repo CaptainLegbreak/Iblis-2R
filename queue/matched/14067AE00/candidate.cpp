@@ -1,6 +1,5 @@
 extern unsigned long long g_0000000141A888B0;   // 0x0000000141A888B0
 extern unsigned long long g_0000000141A888A0;   // 0x0000000141A888A0
-// iblis: differs the global hash map object starts here; this unit only reads its first word (the bucket count) and passes its address
 extern float g_0000000141A888B8;   // 0x0000000141A888B8
 struct BlzIntHashTable;
 void sub_000000014067B0A0(BlzIntHashTable* pMap, unsigned long long nBuckets);   // 0x000000014067B0A0

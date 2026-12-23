@@ -9,6 +9,7 @@ struct Room{char gap0[0x88];TileGrid*tiles;};
 struct D2AllocatorStrc{virtual void Slot0();virtual void*Alloc(U64,U64);};
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100(); // 0x1407D0100
-extern char allocator[]; // 0x141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 // 0x1402FB7D0
-void DRLGROOMTILE_AllocTileGrid(Room*r){if(!r->tiles){sub_00000001407D0100();void*memory=reinterpret_cast<D2AllocatorStrc*>(allocator)->Alloc(sizeof(TileGrid),16);r->tiles=::new(memory)TileGrid();}}
+void DRLGROOMTILE_AllocTileGrid(Room*r){if(!r->tiles){sub_00000001407D0100();void*memory=reinterpret_cast<D2AllocatorStrc*>((char*)&allocator)->Alloc(sizeof(TileGrid),16);r->tiles=::new(memory)TileGrid();}}

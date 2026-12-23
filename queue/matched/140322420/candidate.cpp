@@ -14,7 +14,6 @@ inline Unit* Next(Unit* u){if(u->type!=4)return nullptr;auto data=u->itemData;if
 struct Tables {char pad[0x2d0];int count;};
 struct D2DataTablesSlotStrc {Tables* pDataTables;void* pUnused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs typed signed state-count view at2D0.
 inline bool State(Unit* u){if(!u)return false;switch(u->type){case 0:case 1:case 3:break;default:return false;}auto v=u->version;D2_ASSERT(v>=1&&v<=3);if(g_aDataTables[v].pDataTables->count<=209)return false;auto stats=u->stats;return stats&&stats->flags<0&&(stats->state&0x20000)!=0;}
 // 0x0000000140322420
 Unit* sub_0000000140322420(Unit* u,int id){if(!State(u))return nullptr;auto inv=InventoryOf(u);if(!inv||inv->signature!=0x1020304)return nullptr;for(auto item=inv->first;item;item=Next(item)){if(static_cast<unsigned>(id)==item->id){auto record=sub_000000014025BCE0(item->version,item->id);if(!record->usage)return nullptr;auto data=item->itemData;if(data->usage==99)return nullptr;++data->usage;return item;}}return nullptr;}

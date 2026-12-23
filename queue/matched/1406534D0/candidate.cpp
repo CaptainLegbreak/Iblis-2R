@@ -6,7 +6,8 @@ void sub_000000014015F160(int x,int y); // 0x000000014015F160
 struct Message{unsigned long long target,action;void*data;bool flag;};
 struct UI{void**table;char gap8[0xB0];bool bFlag;};
 extern UI* g_0000000141EF6910; // 0x0000000141EF6910
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern bool g_0000000141EF690D; // 0x0000000141EF690D
 int sub_000000014015FE80(); // 0x000000014015FE80
 void sub_00000001400A1E60(); // 0x00000001400A1E60
@@ -47,7 +48,7 @@ bool sub_00000001406534D0(const MouseButtonEvent_1406534D0* pEvent)
     if (m.data)
     {
         using Free = void(*)(void*,void*);
-        auto a = reinterpret_cast<void***>(g_0000000141A87F18);
+        auto a = reinterpret_cast<void***>((char*)&g_0000000141A87F18);
         reinterpret_cast<Free>((*a)[4])(a, m.data);
     }
     if (g_0000000141EF6910)

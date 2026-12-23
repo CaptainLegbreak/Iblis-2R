@@ -65,7 +65,6 @@ struct Global_1405F2AE0
     Entry_1405F2AE0 aEntries[65];    // 0x7EC8
 };
 extern Global_1405F2AE0 g_0000000141E16BB0; // 0x0000000141E16BB0
-// iblis: differs the global seen as its typed layout; char[] elsewhere only takes its address
 
 // 0x00000001405F2AE0
 void sub_00000001405F2AE0(const String_1405F2AE0& tName, int nSlot)

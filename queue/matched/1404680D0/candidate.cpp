@@ -10,7 +10,6 @@ struct Game{char pad[0x106];unsigned char version;};
 struct Tables{char pad[0x2d0];int count;};
 struct D2DataTablesSlotStrc{Tables* tables;void* other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x141E14C40
-// iblis: differs Observed record-count prefix2D0.
 unsigned sub_000000014029D380(D2UnitStrc*,int); // 0x14029D380
 // iblis: differs Actual independently EQUAL submitted29D380 returns unsigned; prior int declarations consume only its truth value, as does this caller.
 // 0x1404680D0

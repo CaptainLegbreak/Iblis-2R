@@ -7,7 +7,8 @@ void sub_000000014015F160(int x,int y); // 0x000000014015F160
 struct Message{unsigned long long target,action;void*data;bool flag;};
 struct UI{void**table;char gap8[0xB0];bool bFlag;};
 extern UI* g_0000000141EF6910; // 0x0000000141EF6910
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern bool g_0000000141EDADCC; // 0x0000000141EDADCC
 
 // A mouse button event (0x38 bytes); only the position is read here.
@@ -42,7 +43,7 @@ bool sub_0000000140653930(const MouseButtonEvent_140653930* pEvent)
     if (m.data)
     {
         using Free = void(*)(void*,void*);
-        auto a = reinterpret_cast<void***>(g_0000000141A87F18);
+        auto a = reinterpret_cast<void***>((char*)&g_0000000141A87F18);
         reinterpret_cast<Free>((*a)[4])(a, m.data);
     }
     return g_0000000141EF6910 ? g_0000000141EF6910->bFlag : false;

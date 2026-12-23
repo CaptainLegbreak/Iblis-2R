@@ -18,7 +18,7 @@ struct InlineString_403AEC80
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-extern char allocator[];   // 0x0000000141D0B100
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 // 0x00000001403AEC80
 void sub_00000001403AEC80(void* pOwner, InlineString_403AEC80* pString)
@@ -32,6 +32,6 @@ void sub_00000001403AEC80(void* pOwner, InlineString_403AEC80* pString)
             sub_0000000140BB4BD0()->Free(pMemory);
             pString->pData = nullptr;
         }
-        reinterpret_cast<IAllocator_415AEB00*>(allocator)->Free(pString);
+        reinterpret_cast<IAllocator_415AEB00*>((char*)&allocator)->Free(pString);
     }
 }

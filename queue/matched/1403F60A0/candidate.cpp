@@ -50,7 +50,6 @@ void UNITS_SetOverlay(Unit*,int); // 0x0000000140281300
 // Actualcurrenttwoformaloverlay operation, no fabricatedunusedthirdslot.
 struct Tables{char pad[0x1268];int overlayCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs only the overlay count of the tables is laid out here
 // Actual source-known overlaycount accessor force-inlined where retail expands its assert/tablebody; no alternatecallee logic.
 __forceinline int OverlayCount(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->overlayCount;}
 inline int Stat(Unit*u,int stat){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto row=Cost(u->version,stat);if(!row)return 0;return GetTotal(list,stat<<16,row);}

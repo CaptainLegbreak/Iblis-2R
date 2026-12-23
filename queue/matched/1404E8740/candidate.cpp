@@ -36,9 +36,7 @@ struct Owner_1404E80C0
 void sub_00000001404E80C0(Owner_1404E80C0*); // 0x1404E80C0
 void sub_00000001404E8130(Owner_1404E80C0*); // 0x1404E8130
 extern int g_0000000141E15820;   // 0x0000000141E15820
-// iblis: differs The conditional selection reads a 64-bit count.
 extern int g_0000000141E157E0;   // 0x0000000141E157E0
-// iblis: differs The conditional selection reads a 64-bit count.
 
 // 0x00000001404E8740
 void sub_00000001404E8740(Owner_1404E80C0* p)

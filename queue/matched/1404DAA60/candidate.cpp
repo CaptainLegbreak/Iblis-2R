@@ -296,7 +296,6 @@ extern Optional<int> g_0000000141E15BF8;   // 0x0000000141E15BF8
 extern Optional<unsigned long long> g_0000000141E15C00;   // 0x0000000141E15C00
 extern Optional<int> g_0000000141E15C10;   // 0x0000000141E15C10
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
-// iblis: differs the same object under the type this unit uses
 
 inline Widget* UI_CastWidget(Widget* pWidget, WidgetType* (*pfnType)())
 {

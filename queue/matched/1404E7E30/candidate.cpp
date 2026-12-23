@@ -2,7 +2,8 @@
 #include <cstring>
 
 unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Event_140CCA320
 {
@@ -36,7 +37,7 @@ inline void Send(Event_140CCA320* pMessage)
     if (pReceiver)
         pReceiver->Send(pMessage);
     if (pMessage->pData)
-        reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pMessage->pData);
+        reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Free(pMessage->pData);
 }
 
 struct Item_140D37580
@@ -106,9 +107,7 @@ void sub_00000001404CA030(unsigned int nAct);   // 0x00000001404CA030
 void sub_00000001404E8250(Owner_1404E80C0* p);   // 0x00000001404E8250
 
 extern int g_0000000141E157E0;   // 0x0000000141E157E0
-// iblis: differs the list's count is compared here as a 64-bit size
 extern int g_0000000141E15820;   // 0x0000000141E15820
-// iblis: differs the list's count is compared here as a 64-bit size
 extern bool g_0000000141D6738D;   // 0x0000000141D6738D
 extern bool g_0000000141D6738E;   // 0x0000000141D6738E
 extern bool g_0000000141D6738F;   // 0x0000000141D6738F

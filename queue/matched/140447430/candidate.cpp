@@ -9,7 +9,6 @@ void* GetSkill(unsigned char,int); // 0x000000014006CD90
 struct Tables{char pad[0x1158];void* missiles;unsigned long long missileCount;char pad1168[0x100];unsigned long long overlayCount;};
 struct D2DataTablesSlotStrc{Tables* pDataTables;void* unused;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
-// iblis: differs source-known typed missile/overlay table prefix, actual slot ABI retained.
 inline Tables* DataTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].pDataTables;}
 inline int OverlayCount(unsigned char v){return static_cast<int>(DataTables(v)->overlayCount);}
 // Actual complete180-byte damage/list/callback model from independently EQUAL454660; shared ordinary gameplay record and real05F1C0 cleanup retained.

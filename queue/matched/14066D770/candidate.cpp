@@ -54,7 +54,6 @@ extern int g_00000001419E95C0;   // 0x00000001419E95C0
 extern float g_00000001419E95C8;   // 0x00000001419E95C8
 extern ModeInfo_14066D770 g_00000001419E9DF0[];   // 0x00000001419E9DF0
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
-// iblis: differs this unit declares it on its own view of the same types
 
 void sub_00000001406681E0(void* p);   // 0x00000001406681E0
 // iblis: differs this unit declares it on its own view of the same types

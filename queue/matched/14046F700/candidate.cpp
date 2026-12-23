@@ -3,7 +3,6 @@ struct Unit{char gap[0x124];unsigned flags,flagsEx;int context;};
 struct Game{char gap[0x106];unsigned char version;};
 struct Tables{char gap[0x1160];int missileCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs actual sixteen-byte slots and source-known current DWORD count1160.
 void* GetSkill(unsigned char,int); // 0x000000014006CD90
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 int Progressive(Unit*,int); // 0x00000001404495E0

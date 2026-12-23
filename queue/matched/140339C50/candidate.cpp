@@ -55,7 +55,8 @@ D2UnitStrc*sub_00000001403772D0(D2GameStrc*,int,int); // 0x00000001403772D0
 struct HeapInit_1407D0100;
 HeapInit_1407D0100*sub_00000001407D0100(); // 0x00000001407D0100
 // iblis: differs actual initializer return is unused; legacy callers declared void.
-extern char allocator[]; // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 struct Allocator_339{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
 inline int UnitType_339(D2UnitStrc*u){return u?u->dwUnitType:6;}
 // Actual Codex AiGeneral.cpp GetAiControl/GetMinionOwner source; physical D2R field offsets are observed.
@@ -63,7 +64,7 @@ inline D2AiControlStrc*Control_339(D2UnitStrc*u){if(!u||u->dwUnitType!=1)return 
 inline D2UnitStrc*Owner_339(D2UnitStrc*u){auto control=Control_339(u);if(control&&control->pGame)return sub_00000001403772D0(control->pGame,control->dwOwnerTypeEx,control->dwOwnerGUIDEx);return nullptr;}
 // D2R adds clearing low owner flags when detaching; other owner-field writes follow actual Codex/D2MOO behavior.
 inline void Reset_339(D2UnitStrc*u,D2GameStrc*game){if(UnitType_339(u)==1){auto control=Control_339(u);control->nAiFlags&=0xfffcu;control->dwOwnerGUIDEx=-1;control->dwOwnerTypeEx=1;control->pGame=game;}}
-inline void Free_339(D2MinionList_339*node){sub_00000001407D0100();reinterpret_cast<Allocator_339*>(allocator)->Free(node);}
+inline void Free_339(D2MinionList_339*node){sub_00000001407D0100();reinterpret_cast<Allocator_339*>((char*)&allocator)->Free(node);}
 // Actual Codex AiGeneral FreeMinionList shape, with observed D2R unlink-before-reset and owner-flag clearing.
 // 0x0000000140339C50
 void sub_0000000140339C50(D2UnitStrc*unit){auto owner=Owner_339(unit);if(UnitType_339(owner)!=1)return;auto control=Control_339(owner);auto node=control->pMinionList;D2MinionList_339*previous=nullptr;const int guid=unit->dwUnitId;auto game=control->pGame;for(;node;node=node->pNext){if(node->dwMinionGUID==guid){if(previous)previous->pNext=node->pNext;else control->pMinionList=node->pNext;auto minion=Resolve_339(game,1,node->dwMinionGUID);Reset_339(minion,game);Free_339(node);return;}previous=node;}}

@@ -37,7 +37,6 @@ int Evaluate(unsigned char,D2UnitStrc*,unsigned,int,int); // 0x00000001402C1610
 // iblis: differs same actual gameplay unitprefix and unsigned formula-bit view; fullfiveformals.
 struct Tables{char gap[0x1160];int missileCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs physical16Bslot/currentDWORDmissilecount1160, versionassert unchanged.
 inline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->missileCount;}
 // 0x00000001404702E0
 int SKILLS_SrvDo074_DoubleThrow(D2GameStrc*g,D2UnitStrc*u,int skill,int level){auto row=(const Skill*)GetSkill(g->version,skill);if(!row)return 0;auto weapon=(D2UnitStrc*)Weapon(u);if(!weapon)return 0;int missile=MissileType(weapon);if(missile<=0||missile>=Count(g->version))return 0;D2UnitStrc*created;if(IsA(weapon,38))created=sub_00000001403AFAF0(g,missile,u,skill,level,Context(u),0,0,0,0,1);else created=sub_00000001403AF750(g,missile,u,skill,level,Context(u),0,0,0,0,1);if(created){int damage=Evaluate(g->version,u,row->calc[0],skill,level);int hit=sub_0000000140294340(u,weapon,0,0,nullptr);sub_00000001402544F0(created,25,damage);sub_00000001402544F0(created,19,hit);}return 1;}

@@ -122,7 +122,6 @@ struct Vector_1415B6230
     }
 };
 extern Vector_1415B6230 g_0000000141E28FA0;   // 0x0000000141E28FA0
-// iblis: differs the same object seen through this vector element
 
 // Appends an element, which may be one of the vector's own, to the one vector every caller uses.
 // 0x000000014064E7C0

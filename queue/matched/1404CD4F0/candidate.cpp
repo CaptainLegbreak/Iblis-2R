@@ -39,7 +39,6 @@ void sub_0000000140BBDAF0(Control_140BBD210* pControl, void* pMemory);   // 0x00
 void* sub_000000014064B670(sub_000000014064B710_Object* pPool, void* pOld, unsigned long long nSize, long long nKind);   // 0x000000014064B670
 Object_1407C8F40* sub_00000001407C8F40(Object_1407C8F40* pMemory);   // 0x00000001407C8F40
 extern sub_000000014064B710_Object g_0000000141D0B0D0;   // 0x0000000141D0B0D0
-// iblis: differs its verified user 0x000000014064B670 takes it as this object
 extern void* g_0000000141D0B0F0;   // 0x0000000141D0B0F0
 extern _RTL_SRWLOCK g_0000000141D0B0F8;   // 0x0000000141D0B0F8
 

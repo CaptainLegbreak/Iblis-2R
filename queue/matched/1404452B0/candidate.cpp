@@ -78,7 +78,6 @@ D2UnitStrc* Create(D2GameStrc*, D2MissileStrc*);   // 0x0000000140407790
 
 struct Tables{char gap[0x1160];int count;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs canonical16Bslots/currentDWORDmissilecount1160.
 __forceinline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->count;}
 __forceinline int CLIENTS_GetUnitX(const D2UnitStrc* pUnit)
 {

@@ -66,7 +66,6 @@ __forceinline void Vector_1405EA580::PushBack(const Item_1405EA580& tValue)
 }
 
 extern Vector_1405EA580 g_0000000141A455F0;   // 0x0000000141A455F0
-// iblis: differs the same global, seen as the array it is
 
 // 0x00000001405EA580
 void AddItemUnlessNull(void* pItem)

@@ -3,7 +3,8 @@
 unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
 struct Buffer_1406577E0;
 void sub_00000001406577E0(Buffer_1406577E0* pBuffer, const void* pSource, unsigned long long nSize);   // 0x00000001406577E0
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Event_140656CC0
 {
@@ -40,7 +41,7 @@ inline void Send(Event_140656CC0* pMessage)
     if (pReceiver)
         pReceiver->Send(pMessage);
     if (pMessage->pData)
-        reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pMessage->pData);
+        reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Free(pMessage->pData);
 }
 
 bool sub_00000001400BD230(bool);   // 0x00000001400BD230
@@ -50,7 +51,6 @@ void sub_000000014068C7E0(UI* pUI);   // 0x000000014068C7E0
 struct Table_1670A0;
 void sub_00000001401670A0(Table_1670A0* p, unsigned long long key);   // 0x00000001401670A0
 extern void* g_0000000141EF6918;   // 0x0000000141EF6918
-// iblis: differs the table this unit passes on
 bool sub_00000001400A1550(bool bA, bool bB);   // 0x00000001400A1550
 struct Object_140167190
 {
@@ -126,7 +126,7 @@ bool sub_0000000140656CC0(int nMethod)
                 {
                     reinterpret_cast<Manager_140656CC0*>(pReceiver)->Send(&tEvent);
                     if (tEvent.pData)
-                        reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(tEvent.pData);
+                        reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Free(tEvent.pData);
                     SetDirty_140656CC0(true);
                 }
                 if (bController != bWasController)

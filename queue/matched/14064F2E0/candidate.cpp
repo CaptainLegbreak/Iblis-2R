@@ -39,7 +39,6 @@ unsigned long long sub_0000000140064860(const void* pKey, unsigned long long nKe
 
 struct HashTable_14064E4A0;
 extern HashTable_14064E4A0 g_0000000141A865B8;   // 0x0000000141A865B8
-// iblis: differs the rehash template takes the table struct base, not the verified scalar global
 
 // Rehashes the global map at 0x141A865B8.
 // 0x14064F2E0

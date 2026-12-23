@@ -22,12 +22,9 @@ void sub_000000014064F090(List_14064F090* pThis);   // 0x000000014064F090
 
 extern _RTL_SRWLOCK g_0000000141A86538;   // 0x0000000141A86538
 extern unsigned long long g_0000000141A86540;   // 0x0000000141A86540
-// iblis: differs the bucket count; other units only take its address
 extern Node_14064EF40** g_0000000141A86548;   // 0x0000000141A86548
-// iblis: differs the bucket array, declared void* elsewhere
 extern unsigned long long g_0000000141A86550;   // 0x0000000141A86550
 extern List_14064F090 g_0000000141A86560;   // 0x0000000141A86560
-// iblis: differs the list object; other units only take its address
 
 // Empties the global table under its lock: frees every node in every bucket, then clears the list.
 // 0x000000014064EF40

@@ -1,7 +1,6 @@
 #include "D2Assert.h"
 struct Unit;struct Path{char gap[0x70];Unit*target;};struct Ai{char gap[0x60];void*game;int id,type;};struct Monster{char gap[0x38];Ai*ai;};struct Used{char gap[0x30];int target;};struct List{char gap[0x18];Used*used;};struct Unit{int type,classId,id;char gapc[4];Monster*g_aDataTables;char gap18[0x20];Path*path;char gap40[0xc0];List*skills;};struct Game{char gap[0x106];unsigned char version;};struct Pet{char gap[4];unsigned char flags;char rest[0xc3];};struct Tables{char gap[0x12f8];Pet*rows;unsigned long long count;};struct D2DataTablesSlotStrc{Tables*t;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs actual same16Bslots with full petvector pointer12F8/QWORDcount1300.
 void Validate(Game*,Unit*); // 0x0000000140378760
 // iblis: differs realordinary game/unit2formal validation.
 struct D2UnitStrc;struct D2GameStrc;

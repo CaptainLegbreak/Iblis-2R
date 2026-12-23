@@ -3,7 +3,6 @@
 // Non-original observed AI/skill/path flag prefixes. Function-pointer comparisons are identity only, never calls.
 struct SkillData{char pad[0x14];unsigned flags;};struct Skills{char pad[0x18];SkillData* active;};struct Path{char pad[0x48];unsigned flags;};struct Unit{int type;char p4[8];int mode;char p10[0x28];Path* path;char p40[0xc0];Skills* skills;};struct Game;typedef int(*ModeFn_140384AF0)(Game*,Unit*,int,int);
 extern ModeFn_140384AF0 g_000000014164C220[]; // 0x000000014164C220
-// iblis: differs ModeFn_140384AF0 is exactly the canonical int(*)(Game*,Unit*,int,int) typedef, retained so the marker parser can identify this array.
 int sub_00000001403808F0(Game*,Unit*,int,int); // 0x00000001403808F0
 int sub_0000000140383EB0(Game*,Unit*,int,int); // 0x0000000140383EB0
 int sub_00000001403E1A30(Unit*,int); // 0x00000001403E1A30

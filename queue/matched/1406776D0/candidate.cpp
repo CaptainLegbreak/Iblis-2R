@@ -14,7 +14,8 @@ struct D2AllocatorStrc
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlignment);
 };
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct Extra_1406776D0
 {
@@ -64,7 +65,7 @@ Unit_1406776D0* sub_00000001406776D0(Array_1400959F0* pItems, unsigned char nCod
         if (!pUnit->pExtra)
         {
             sub_00000001407D0100();
-            pUnit->pExtra = new (((D2AllocatorStrc*)allocator)->Alloc(sizeof(Extra_1406776D0), 0x10)) Extra_1406776D0();
+            pUnit->pExtra = new (((D2AllocatorStrc*)((char*)&allocator))->Alloc(sizeof(Extra_1406776D0), 0x10)) Extra_1406776D0();
         }
         sub_00000001402537A0((Unit_140213940*)pUnit, nullptr, 0, 0);
     }

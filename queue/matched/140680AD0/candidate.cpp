@@ -1,5 +1,6 @@
 struct IAllocator141A87F18 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* pMemory); };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Entry_140680AD0
 {
@@ -25,6 +26,6 @@ void sub_0000000140680AD0(Holder_140680AD0* pHolder, Entry_140680AD0* pSource)
     void* pOld = pHolder->tEntry.pOwned;
     pHolder->tEntry.pOwned = pOwned;
     if (pOld)
-        ((IAllocator141A87F18*)g_0000000141A87F18)->Free(pOld);
+        ((IAllocator141A87F18*)((char*)&g_0000000141A87F18))->Free(pOld);
     pHolder->tEntry.bFlag = pSource->bFlag;
 }

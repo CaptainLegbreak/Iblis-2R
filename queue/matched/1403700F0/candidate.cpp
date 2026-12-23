@@ -14,7 +14,6 @@ __forceinline unsigned Limited(Seed*s,int max){if(max<=0)return 0;unsigned v=(un
 __forceinline unsigned Range(Seed*s,int min,int max){return Limited(s,max-min)+min;}
 struct Act{int town;char gap4[0x88];};struct Tables{char gap[0x100];Act*acts;};struct D2DataTablesSlotStrc{Tables*t;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
-// iblis: differs same actual sixteen-byte bank slots and Act table pointer100; no flags/settings modifications.
 unsigned char DATATBLS_GetActFromLevel(unsigned char,int); // 0x00000001402593D0
 void Block(Unit*,Room*,int,int); // 0x000000014027EAC0
 // iblis: differs same ordinary Unit/Room identities and all four real collision slots.

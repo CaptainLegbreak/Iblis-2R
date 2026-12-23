@@ -83,7 +83,6 @@ struct D2QuestDataStrc
 typedef int (*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
 extern int g_dwBitMasks[];   // 0x000000014165ABB0
-// iblis: differs the same object under the type this unit uses
 extern int questDebug;   // 0x0000000141D70684
 
 unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x00000001402593D0

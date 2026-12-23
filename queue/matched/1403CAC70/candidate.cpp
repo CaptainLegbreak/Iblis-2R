@@ -5,7 +5,6 @@ struct Context {char pad[0x10];D2GameStrc* game;int value;char pad1c[0xa4];unsig
 struct Tables {char pad[0x1208];int* counts;char gap[0x10];int stride;int pad1224;short* values;};
 struct D2DataTablesSlotStrc {Tables* pDataTables;void* pUnused08;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs typed view of the table fields at1208,1220,1228 proved by this function.
 int sub_00000001402728E0(Unit*); // 0x00000001402728E0
 unsigned short sub_0000000140275C80(Unit*); // 0x0000000140275C80
 void sub_00000001403CA010(Unit*,int,int); // 0x00000001403CA010

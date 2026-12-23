@@ -32,7 +32,6 @@ struct Vector_1405EA960
     }
 };
 extern Vector_1405EA960 g_0000000141A49640;   // 0x0000000141A49640
-// iblis: differs the same global, seen through the types this unit names
 
 __forceinline void Reserve_1405EA960(Vector_1405EA960& t, unsigned long long nWanted)
 {

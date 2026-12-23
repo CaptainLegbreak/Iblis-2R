@@ -7,7 +7,8 @@ public:
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct sub_000000014067E290_Obj;
 void sub_000000014067E290(sub_000000014067E290_Obj* pThis);   // 0x000000014067E290
@@ -23,7 +24,7 @@ void* sub_000000014067E230(void* pObject, unsigned int nFlags)
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            reinterpret_cast<Allocator_14067E230*>(g_0000000141A87F18)->Free(pObject);
+            reinterpret_cast<Allocator_14067E230*>((char*)&g_0000000141A87F18)->Free(pObject);
         else
             sub_000000014005F410(pObject, 0x830);
     }

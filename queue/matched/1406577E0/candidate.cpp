@@ -11,7 +11,8 @@ public:
     virtual void Free(void* pMemory);
 };
 
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Buffer_1406577E0
 {
@@ -24,7 +25,7 @@ struct Buffer_1406577E0
 void sub_00000001406577E0(Buffer_1406577E0* pBuffer, const void* pSource, unsigned long long nSize)
 {
     // the allocator is declared opaque so the virtual call is not devirtualized
-    IAllocator_1406577E0* pAllocator = reinterpret_cast<IAllocator_1406577E0*>(g_0000000141A87F18);
+    IAllocator_1406577E0* pAllocator = reinterpret_cast<IAllocator_1406577E0*>((char*)&g_0000000141A87F18);
     void* pNew = pAllocator->Alloc(nSize, 1);
     void* pOld = pBuffer->pData;
     pBuffer->pData = pNew;

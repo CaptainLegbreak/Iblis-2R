@@ -46,9 +46,7 @@ struct Owner_1404E80C0
 };
 
 extern int g_0000000141E157E0;   // 0x0000000141E157E0
-// iblis: differs the list's count is compared here as a 64-bit size
 extern int g_0000000141E15820;   // 0x0000000141E15820
-// iblis: differs the list's count is compared here as a 64-bit size
 
 void sub_00000001404E8130(Owner_1404E80C0* p);   // 0x00000001404E8130
 

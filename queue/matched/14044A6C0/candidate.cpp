@@ -46,7 +46,6 @@ int sub_00000001402C1610(unsigned char,D2UnitStrc*,int,int,int); // 0x0000000140
 struct D2DataTablesStrc{char gap[0x1160];int missileCount;};
 struct D2DataTablesSlotStrc{D2DataTablesStrc* pDataTables;void* unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs actual canonical16Bslot, observed signed missile-count prefix1160 retained as exact443D90.
 inline int MissileCount(unsigned char version){D2_ASSERT(version>=1&&version<=3);return g_aDataTables[version].pDataTables->missileCount;}
 inline void SetSkillFlag(D2UnitStrc*u){if(u)u->flags|=0x40;}
 

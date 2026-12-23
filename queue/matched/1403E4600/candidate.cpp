@@ -12,7 +12,6 @@ extern ModeEntry_1403E4600 g_000000014164D3C0; // 0x000000014164D3C0
 extern ModeEntry_1403E4600 g_000000014164D4E0; // 0x000000014164D4E0
 extern ModeEntry_1403E4600 g_000000014164D500; // 0x000000014164D500
 extern ModeEntry_1403E4600 g_000000014164D520; // 0x000000014164D520
-// iblis: differs from partial caller declarations: complete source-known Unit/32-byte callback-record views.
 // 0x00000001403E4600
 ModeEntry_1403E4600* sub_00000001403E4600(Unit_1403E4600* unit, int mode)
 {

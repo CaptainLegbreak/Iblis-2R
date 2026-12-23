@@ -9,7 +9,6 @@ Record_1401B7560* sub_000000014006CD90(unsigned char,int); // 0x000000014006CD90
 struct Tables{char gap0[0x2d0];int stateCount;char gap2d4[0xfc4];int statCostCount;};
 struct D2DataTablesSlotStrc{Tables*data;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs same canonical16B slotprefix and actual readonly signed count fields2D0/1298.
 struct StatList;struct StatRecord;struct Record_1400F94C0;
 StatList* sub_0000000140254A60(D2UnitStrc*,int); // 0x0000000140254A60
 // iblis: differs actual ordinary GetStatListFromUnitAndState two-slot ABI with opaque same statlistpointer result/prefix as fullmatchedEntry pointer.

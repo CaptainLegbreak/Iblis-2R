@@ -131,7 +131,6 @@ struct Vector3 { float x, y, z; };
 struct Property;
 struct Shared_1415B5060;
 extern Shared_1415B5060* g_0000000141E16A20;   // 0x0000000141E16A20
-// iblis: differs only its address matters here: the property that this overload is always called with
 struct Target;
 // One of several kinds of value, with the kind's index behind it.
 struct Value
@@ -176,7 +175,6 @@ struct ChangeArray
     unsigned long long nCapacity;   // 0x10
 };
 extern ChangeArray g_0000000141E169A8;   // 0x0000000141E169A8
-// iblis: differs the whole array is one object here; the other unit only frees its first member
 
 struct ScopedLock
 {

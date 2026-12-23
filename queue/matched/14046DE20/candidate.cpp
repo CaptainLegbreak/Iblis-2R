@@ -75,7 +75,6 @@ D2UnitStrc* sub_00000001403AE2C0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, i
 int sub_00000001404495E0(D2UnitStrc* pUnit, int nSkillId);   // 0x00000001404495E0
 struct Tables{char gap[0x1160];int count;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs canonical16Bslots/currentDWORDcount1160.
 inline int sub_00000001401B89A0_GetMissilesTxtCount(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->count;}
 D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pParams); // 0x0000000140407790
 inline void sub_00000001403BD8A0(D2UnitStrc*u,int n){if(u&&u->dwUnitType==3){auto d=u->data;if(d){auto p=reinterpret_cast<int*>(reinterpret_cast<unsigned long long>(d)+0x30);if(p)*p=n;}}}

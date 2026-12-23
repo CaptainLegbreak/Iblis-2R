@@ -72,7 +72,8 @@ struct HeapAllocator_140336CC0
     virtual void Slot3();
     virtual void Free(void*);
 };
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 inline int Town(Room_140336CC0* r)
 {
@@ -120,7 +121,7 @@ void OBJECTS_InitFunction17_Waypoint(Op_140336CC0* p)
                 sub_0000000140336310(p->game, p->object, 1, p->game->frame + (record->frames >> 8), nullptr, 0, 0, 0);
             }
             sub_00000001407D0100();
-            reinterpret_cast<HeapAllocator_140336CC0*>(allocator)->Free(node);
+            reinterpret_cast<HeapAllocator_140336CC0*>((char*)&allocator)->Free(node);
             control->first = nullptr;
             return;
         }

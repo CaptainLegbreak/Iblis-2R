@@ -7,7 +7,8 @@ public:
     virtual void v3();
     virtual void free(void* p);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Object_1406683D0
 {
@@ -27,7 +28,7 @@ inline void Delete_140668310(Object_1406683D0* pObject)
     if (pObject)
     {
         pObject->Destroy(0);
-        ((Heap*)g_0000000141A87F18)->free(pObject);
+        ((Heap*)((char*)&g_0000000141A87F18))->free(pObject);
     }
 }
 

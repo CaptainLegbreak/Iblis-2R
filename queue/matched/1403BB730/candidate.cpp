@@ -19,7 +19,6 @@ struct DefaultAllocator
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-// iblis: differs the allocator's slot is read into a register before the call, which a C++ virtual call does not give
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()

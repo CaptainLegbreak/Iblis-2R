@@ -4,7 +4,6 @@ struct D2GameStrc{char pad[0x106];unsigned char version;};
 struct Skill{char pad[0x68];short missile;char pad6A[0x126];unsigned calc[4];};
 struct Tables{char pad[0x1160];int missileCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs source-proven tableprefix atactualDWORD1160, same four16-byte slots/versionindex; no unsupported narrowcast/assert added.
 void* GetSkill(unsigned char,int); // 0x000000014006CD90
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 int Evaluate(unsigned char,D2UnitStrc*,unsigned,int,int); // 0x00000001402C1610

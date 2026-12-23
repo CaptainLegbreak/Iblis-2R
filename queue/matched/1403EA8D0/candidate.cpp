@@ -4,7 +4,6 @@ struct Op{Game*game;Unit*object;Unit*player;};
 struct Record{unsigned char code;char pad[3];int arg0,arg1,duration;};
 struct Entry{int state;char gap[12];};
 extern Entry g_ShrineTable[]; // 0x000000014164D80C
-// iblis: differs same16-byte state-column view; state at0 and remaining12 bytes are the other rows columns, identical to existing TableEntry_1403EACC0.
 struct Curse{Unit*unit;Unit*target;int skill,level,duration,stat,value,state;void(*remove)(void*,Unit*);};
 StatList* ApplyState(Curse*); // 0x00000001403AEF40
 // iblis: differs full same48-byte curse physical entry, opaque ordinary state-effect application.

@@ -10,7 +10,8 @@ public:
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct IAllocator_415AEB00
 {
@@ -42,7 +43,7 @@ void sub_000000014065AE60(Array_14065AE60* pThis)
     for (Entry_14065AE60* pEntry = pThis->pEntries, *pEnd = pThis->pEntries + pThis->nCount; pEntry != pEnd; ++pEntry)
     {
         if (pEntry->pBuffer)
-            reinterpret_cast<Allocator_1406735B0*>(g_0000000141A87F18)->Free(pEntry->pBuffer);
+            reinterpret_cast<Allocator_1406735B0*>((char*)&g_0000000141A87F18)->Free(pEntry->pBuffer);
     }
     if (pThis->nCapacity >= 0)
     {

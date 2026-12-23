@@ -5,7 +5,7 @@ struct HIMC__;
 extern "C" __declspec(dllimport) int __stdcall ImmNotifyIME(HIMC__* hIMC, unsigned long dwAction, unsigned long dwIndex, unsigned long dwValue);
 extern "C" __declspec(dllimport) HIMC__* __stdcall ImmAssociateContext(HWND__* hWnd, HIMC__* hIMC);
 
-extern void* g_0000000141F26598;        // 0x0000000141F26598
+extern HWND__* g_0000000141F26598;   // 0x0000000141F26598
 extern HIMC__* g_0000000141F2E788;      // 0x0000000141F2E788
 extern bool g_0000000141F2E67F;         // 0x0000000141F2E67F
 
@@ -54,7 +54,7 @@ void sub_0000000140683FB0(Panel_140683FB0* pThis)
         ImmNotifyIME(g_0000000141F2E788, 0x15, 4, 0);   // NI_COMPOSITIONSTR, CPS_CANCEL
         if (g_0000000141F2E67F)
         {
-            ImmAssociateContext(static_cast<HWND__*>(g_0000000141F26598), nullptr);
+            ImmAssociateContext(static_cast<HWND__*>((void*)g_0000000141F26598), nullptr);
             g_0000000141F2E67F = false;
         }
     }

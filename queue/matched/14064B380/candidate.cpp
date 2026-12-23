@@ -94,7 +94,6 @@ struct Vector_14064B380
     unsigned long long bNotOwned : 1;
 };
 extern Vector_14064B380 g_0000000141A85EF0;   // 0x0000000141A85EF0
-// iblis: differs the whole array; the other unit names only its data pointer
 
 // Appends an element to the global array, which may be one of its own; link-time code generation put the array in for the
 // method's own pointer.

@@ -20,7 +20,8 @@ struct IHeap_1404E47D0
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 inline void* operator new(unsigned long long nSize, IHeap_1404E47D0* pHeap) noexcept
 {
@@ -66,5 +67,5 @@ struct Object_1404E47D0 : Base_1404E47D0
 // 0x00000001404E47D0
 Object_1404E47D0* sub_00000001404E47D0(void* pOwner, void* pFirst, void* pSecond)
 {
-    return new (reinterpret_cast<IHeap_1404E47D0*>(g_0000000141A87F18)) Object_1404E47D0(pFirst, pSecond);
+    return new (reinterpret_cast<IHeap_1404E47D0*>((char*)&g_0000000141A87F18)) Object_1404E47D0(pFirst, pSecond);
 }

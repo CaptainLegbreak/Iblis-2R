@@ -114,7 +114,6 @@ struct D2DataTablesSlotStrc
     void* unknown;
 };
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs: complete source caller Unit/Game views; all physical arguments unchanged.
 void sub_0000000140378920(Game*, Unit*, int);                          // 0x0000000140378920
 void EVENT_SetEvent(Game*, Unit*, int, unsigned, int, int, int); // 0x0000000140336780
 // Event.cpp518 actual inlined earliest-positive frame traversal.

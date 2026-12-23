@@ -132,7 +132,6 @@ struct EventLocal{unsigned char type;char gap[0x37];EventLocal*next;};
 struct Tables{char gap[0x2D0];int stateCount;char gap2D4[0xE8C];int missileCount;};
 struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs canonical16Bslots actual DWORDstate/missile counts2D0/1160.
 inline int sub_00000001401B89A0_GetMissilesTxtCount(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->missileCount;}
 inline D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc*u){D2_ASSERT(u);if(!u->skills)return nullptr;return u->skills->used;}
 inline bool STATES_CheckState(D2UnitStrc*u,int state){if(!u)return false;switch(u->dwUnitType){case 0:case 1:case 3:break;default:return false;}auto v=u->version;D2_ASSERT(v>=1&&v<=3);if(state>=g_aDataTables[v].tables->stateCount)return false;auto stats=u->stats;return stats&&stats->flags<0&&(stats->state&(1u<<state))!=0;}

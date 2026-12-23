@@ -172,7 +172,8 @@ extern unsigned long long g_0000000141D706D8;   // 0x0000000141D706D8
 extern unsigned long long g_0000000141EEE5D8;   // 0x0000000141EEE5D8
 extern char g_0000000141D0B978[];   // 0x0000000141D0B978
 extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
-extern char g_0000000141E16AB0[];   // 0x0000000141E16AB0
+struct sub_0000000140BC7BB0_Object;
+extern sub_0000000140BC7BB0_Object g_0000000141E16AB0;   // 0x0000000141E16AB0
 
 // Drops the least recently used entries of a cache until it is within its budget, or all of them.
 // 0x00000001405E89F0
@@ -195,6 +196,6 @@ void sub_00000001405E89F0(bool bAll)
         g_00000001419F93C8.PopBack();
         reinterpret_cast<Map_1405E89F0*>(&g_0000000141A49608)->Erase(pEntry->tKey);
         pEntry->tKey.Free();
-        reinterpret_cast<Pool_1405E89F0*>(g_0000000141E16AB0)->Free(pEntry);
+        reinterpret_cast<Pool_1405E89F0*>((char*)&g_0000000141E16AB0)->Free(pEntry);
     }
 }

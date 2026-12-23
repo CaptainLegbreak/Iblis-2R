@@ -91,7 +91,6 @@ struct LockedHandle_14064A880
 
 extern Handle_14064A880 g_0000000141E28F00;   // 0x0000000141E28F00
 extern _RTL_SRWLOCK_STUB g_0000000141E28F10;       // 0x0000000141E28F10
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 // 0x000000014064A880
 LockedHandle_14064A880 sub_000000014064A880()

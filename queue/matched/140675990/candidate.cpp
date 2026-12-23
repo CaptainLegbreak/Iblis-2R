@@ -80,7 +80,7 @@ void sub_000000014065CCD0(void* p, bool b);   // 0x000000014065CCD0
 void sub_000000014015FA50(void* p);   // 0x000000014015FA50
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 extern unsigned char g_0000000141EDADCD;   // 0x0000000141EDADCD
-extern void* g_0000000141EDADD0;   // 0x0000000141EDADD0
+extern int g_0000000141EDADD0;   // 0x0000000141EDADD0
 
 // Screen closing: sends its pending message, hands the screen to the UI owner, makes its cached widget the owner's
 // selection, drops one reference on the shared slots, restores the cursor when in game, then calls slot 7 of each
@@ -114,7 +114,7 @@ void sub_0000000140675990(Screen_140675990* pScreen)
     if (g_0000000141EBE4B7 && pScreen->b178)
     {
         g_0000000141EDADCD = 1;
-        sub_000000014015FA50(g_0000000141EDADD0);
+        sub_000000014015FA50((*(void**)&g_0000000141EDADD0));
         sub_000000014065CCD0(g_0000000141EF6910->group, true);
         pScreen->b178 = false;
     }

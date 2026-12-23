@@ -112,7 +112,6 @@ void sub_00000001404E2DD0(Panel_1404E2B70* pThis);   // 0x00000001404E2DD0
 bool sub_000000014008D160();   // 0x000000014008D160
 struct HWND__;
 extern HWND__* g_0000000141F26598;   // 0x0000000141F26598
-// iblis: differs the same object under the type this unit uses
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(HWND__* hWnd, int nCmdShow);
 
 struct StringView_1401EB9D0
@@ -125,7 +124,8 @@ struct StringView_1401EB9D0
 };
 const char* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
 // iblis: differs the same object under the type this unit uses
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // An empty button callback: no target, and its storage is freed through the UI heap if one was allocated.
 struct MessageOptions_140D4BA40
@@ -139,7 +139,7 @@ struct MessageOptions_140D4BA40
     ~MessageOptions_140D4BA40()
     {
         if (pBuffer)
-            reinterpret_cast<IAllocator_415AEB00*>(g_0000000141A87F18)->Free(pBuffer);
+            reinterpret_cast<IAllocator_415AEB00*>((char*)&g_0000000141A87F18)->Free(pBuffer);
     }
 };
 void sub_0000000140656520(const char* szText, const char* szButton, MessageOptions_140D4BA40* pOptions);   // 0x0000000140656520

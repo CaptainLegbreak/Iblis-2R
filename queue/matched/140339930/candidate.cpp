@@ -1,5 +1,6 @@
 struct HeapAllocator { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void*); };
-extern char allocator[]; // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 struct D2AiNode { D2AiNode* pNext; D2AiNode* pPrevious; };
@@ -22,5 +23,5 @@ void sub_0000000140339930(void* pUnused, D2UnitStrc* pUnit)
     }
     else { pAi->pTail = nullptr; pAi->pHead = nullptr; }
     sub_00000001407D0100();
-    reinterpret_cast<HeapAllocator*>(allocator)->Free(pNode);
+    reinterpret_cast<HeapAllocator*>((char*)&allocator)->Free(pNode);
 }

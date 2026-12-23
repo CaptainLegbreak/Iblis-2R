@@ -6,16 +6,16 @@ public:
     virtual void Slot0();
     virtual void* Alloc(long long nSize, int nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern void* g_00000001417367E8[];   // 0x00000001417367E8
-// iblis: differs the panel's vtable, only its address is used here
 void* sub_0000000140666EE0(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140666EE0
 // iblis: differs the base widget constructor, called on raw memory with its two arguments passed through untyped
 
 struct UIAlloc_1404D7270 {};
 inline void* operator new(unsigned long long nSize, UIAlloc_1404D7270) noexcept
 {
-    return reinterpret_cast<Allocator_00000001404D7270*>(g_0000000141A87F18)->Alloc(nSize, 4);
+    return reinterpret_cast<Allocator_00000001404D7270*>((char*)&g_0000000141A87F18)->Alloc(nSize, 4);
 }
 inline void operator delete(void*, UIAlloc_1404D7270) noexcept {}
 

@@ -61,7 +61,6 @@ struct OptionalString_14008DFC0
 void sub_000000014008DFC0(OptionalString_14008DFC0* pLeft, OptionalString_14008DFC0* pRight);   // 0x000000014008DFC0
 
 extern OptionalString_14008DFC0 g_0000000141E15830;   // 0x0000000141E15830
-// iblis: differs the optional text this setter swaps into (one other unit declares only its address)
 
 struct Owner_1404CA4A0
 {

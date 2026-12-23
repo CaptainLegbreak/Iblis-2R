@@ -4,7 +4,8 @@ public:
     virtual void v0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern void* g_000000014173FCF8[];   // 0x000000014173FCF8
 
 void* sub_0000000140680400(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140680400
@@ -13,7 +14,7 @@ void* sub_0000000140680400(void* pMemory, void* pFirst, void* pSecond);   // 0x0
 // 0x0000000140680C00
 void* sub_0000000140680C00(void* pOwner, void* pFirst, void* pSecond)
 {
-    void* pMemory = ((Heap_140680C00*)g_0000000141A87F18)->Alloc(0x12D0, 4);
+    void* pMemory = ((Heap_140680C00*)((char*)&g_0000000141A87F18))->Alloc(0x12D0, 4);
     if (pMemory)
     {
         sub_0000000140680400(pMemory, pFirst, pSecond);

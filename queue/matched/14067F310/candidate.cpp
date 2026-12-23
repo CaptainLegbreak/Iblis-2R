@@ -7,8 +7,7 @@ void sub_000000014067FF80(Owner_67FF80* owner);   // 0x000000014067FF80
 struct ListView_14067F310;
 struct Player_140CF9570;
 void sub_00000001406B2320(Player_140CF9570* pView);   // 0x00000001406B2320
-extern void* g_0000000141EDADD0;   // 0x0000000141EDADD0
-// iblis: differs the cursor position the game keeps there, read as its two coordinates
+extern int g_0000000141EDADD0;   // 0x0000000141EDADD0
 
 struct Data_14067F310
 {
