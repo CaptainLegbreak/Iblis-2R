@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F9CFF0",
+ "target": "sub_0000000140F9CFF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length_140F9CFF0, Data1_140F9CFF0, Data_140F9CFF0, HasText_140F9CFF0"
+ ],
+ "functions_verified": [
+  "0x0000000140F9CFF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "446ffb24ca789d3bd67b5914b384c7fb5f4ebbeb703cd969b7aeffaa5aba05c4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:14:07",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 11:25:13",
+   "released": "2026-12-14 11:26:58",
+   "reason": "LTCG late inlining: string flags reloaded three times",
+   "compiles": 4,
+   "distance": 1003,
+   "last_problem": "sub_0000000140F9CFF0: ours is 129 bytes, the original is 132",
+   "best": true
+  }
+ ]
+}
