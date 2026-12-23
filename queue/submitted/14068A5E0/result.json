@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014068A5E0",
+ "target": "Selector_14068A5E0::Select",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Length_14068A5E0, String_14068A5E0::String_14068A5E0, String_14068A5E0::~String_14068A5E0, Localize_14068A5E0, Equals_14068A5E0"
+ ],
+ "functions_verified": [
+  "0x000000014068A5E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "35ab1045517e84898153599a4214ab2cb65c2aba5b0e5caf5065801759888449",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:23:59",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 2,
+ "history": []
+}
