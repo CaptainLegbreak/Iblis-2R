@@ -701,8 +701,8 @@ the register up, and submit.py refuses the match.
 - (2r-c104, 2026-12-23) **For whoever verifies**: `Source/Include/D2R/SkillLevel.h` is new and holds one volatile read. The owner allowed it on 2026-12-22 (chat
   2r-c104) for the cap on a skill's level only (`cmp r,[max]; jl; mov r,[max]`, limit at data tables +0x1500; about 100 open functions). Its `static_assert` ties it to
   that member. Units that include it are fine; any other hand-written volatile or barrier stays refused. It is a shared file, so verify.py stops once for a review of the change.
-- (2r-c104, 2026-12-23) **2r-c104 is the verifier now** (owner, 2026-12-23), under the rules in docs/handoff/verifier.md. Another verify loop still records at the
-  same time; only one should. Until the owner has settled which, 2r-c104 doesn't start a run when someone else verified in the last 30 minutes.
+- (2r-c104, 2026-12-23) **2r-c104 is the verifier now** (owner, 2026-12-23), under the rules in docs/handoff/verifier.md. It's the only one: the other loop stopped at 09:44.
+  Requests go in docs/handoff/verifier-requests.md. 2r-c104 checks the queue about every two hours and sends back, with the reason, what breaks a rule or disagrees with the tree.
   - **Reopened on the owner's word (2026-12-23), sources in queue/attempted/:** 0x140B56DE0, 0x1414E9B70, 0x1409F7A50, 0x1409F8080, 0x140A0FB00 (`__restrict` without evidence), 0x1405AD0C0,
     0x1410F1760 (volatile that only steers the order of stores), 0x14041CF60 (argument 4 of 0x14041EFA0 failed its review). Don't submit or record them again until that is gone.
     **Any verifier:** tools/verify.py doesn't check these rules itself; `--hold` such submissions.
