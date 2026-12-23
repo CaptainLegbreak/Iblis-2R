@@ -4791,3 +4791,26 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
 - Ring/fan helpers that fill a D2MissileStrc: compute owner, skill and level into locals before the memset when the original does
   (0x1403FA980). The verified tree names: unit +0xE8 nOwnerType, +0xEC nOwnerId, +0x128 secondaryFlags, +0x12C dwOwnerGUID (the cast id),
   D2MissileStrc +0x68 castId, +0x70 nInitFunc, g_ringX/g_ringY at 0x14171C7E0/0x14171C400.
+
+## Heap sorts, medians and constructors (2026-12-23, seventh)
+
+Ten more functions of the quicksort family matched by these. The shapes are in `0x140A1C4D0` (heap sort with the step inlined), `0x140C588E0`
+(step called), `0x140A1C270` (median of nine inlined) and `0x140915720` (the whole sort).
+
+- **A constructor changes how a small class is passed around.** The same bytes, a different result:
+  - In a function with a stack cookie the compiler copies a parameter out of its home slot. A parameter whose class has a constructor
+    (`Less(char c) : cUnused(c) {}`, an iterator's `Iterator(T* p)`) is left alone, so its home slot is free for a saved register. Frame 10h too
+    big, or one push too many: try it on each class parameter (0x1407B8710, 0x140C58390, 0x1414F0BF0).
+  - A comparison of 16 bytes or more with its own copy constructor (`Less(const Less& t) : tContext(t.tContext) {}`) is really copied at each by-value
+    step (`movups xmm6, [r8]` at the top, a copy per use). Without it the copies are propagated away (0x140A1C4D0). The comparison function was also
+    `__declspec(noalias)` there: that is what lets the copy move out of the loop.
+- **The heap's loop counts down before the value is destroyed**: `for (;;) { T tValue(...); Adjust(...); if (nHole == 0) break; --nHole; }`, not
+  `--nHole` in the `for` header (the `dec`/`sub` sit before the destructor's test).
+- **A move's stores have an order of their own.** The string's move constructor matched only with the source's size and capacity reset first, then its
+  pointer, then the terminator through that pointer (0x1400888E0). The wrong order moves the base register's offset in a loop by one field, which looks
+  like a loop problem. Shuffling independent assignments by script found it in 30 compiles; do that before anything clever.
+- **A parameter used again.** When a local lives in a parameter's stack slot, keep the parameter in a `const` local and give the local as a reference to
+  the parameter (`T*& pLeft = pSlot;`): 0x140915720.
+- **Reading a type off its copy.** `movsd` of 8 bytes and `mov` of 4 side by side is a 12-byte struct (three floats); 8 bytes through `rax` twice, not
+  `movups`, is two separate 8-byte members. A local struct over 8 bytes with no pointer in it gives its function a stack cookie.
+- **A comparison through a function pointer** loads the pointer first (`mov rax, [r12]` before the arguments): copy it to a local, then call.
