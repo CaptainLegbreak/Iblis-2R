@@ -39,9 +39,12 @@ inline bool Compare_140549040(const void* pLeft, const void* pRight)
 
 // The manager of a type-erased float stored in place: copies the value (0, 1), compares (3), hands out
 // its address (4, 5), makes a reference to it (6, 7) and describes the type (8).
+struct MetaAny_140548580;
+
 // 0x0000000140549040
-void* sub_0000000140549040(int nOp, Storage_140549040* pSrc, void* pDst)
+void* sub_0000000140549040(int nOp, const MetaAny_140548580* pAny, void* pDst)
 {
+    Storage_140549040* pSrc = (Storage_140549040*)pAny;
     float* pValue = &pSrc->fValue;
     switch (nOp)
     {

@@ -36,9 +36,15 @@ struct Unit_14035ED40
 void sub_000000014035FA10(Target_14035EB80* pTarget);   // 0x000000014035FA10
 
 // Sends a fixed-length name (0xA characters) for a player unit's target to the event sink.
+struct D2GameStrc;
+struct D2UnitStrc;
+
 // 0x000000014035ED40
-void sub_000000014035ED40(void* pUnused, Unit_14035ED40* pUnit, const char* szName)
+void sub_000000014035ED40(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg)
 {
+    void* pUnused = (void*)pGame;
+    Unit_14035ED40* pUnit = (Unit_14035ED40*)pPlayer;
+    const char* szName = (const char*)pArg;
     if (!pUnit || pUnit->nUnitType != 0)
         return;
     Target_14035EB80* pTarget = pUnit->pPlayerData->pTarget;

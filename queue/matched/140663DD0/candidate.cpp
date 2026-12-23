@@ -58,8 +58,9 @@ struct Ref_140663DD0
 // Drops the reference: a registered resource is unregistered and released at once; otherwise it gives up one reference,
 // and the last one queues it on the pending list. Then releases the owner and clears the reference.
 // 0x0000000140663DD0
-void sub_0000000140663DD0(Ref_140663DD0* pThis)
+void sub_0000000140663DD0(void* pMember)
 {
+    Ref_140663DD0* pThis = (Ref_140663DD0*)pMember;
     Resource_140663DD0* pResource = pThis->pResource;
     if (pResource)
     {

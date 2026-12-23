@@ -41,8 +41,10 @@ __declspec(noalias) void sub_00000001408241E0(Object_140824160* pObject);   // 0
 // Passes nInput through the first callable and its result through the second, stores the result, updates the
 // object and finishes with sub_00000001408241E0.
 // 0x0000000140824160
-void sub_0000000140824160(Object_140824160* pObject, int nInput)
-{ int c_nInput = nInput; int& l_nInput = c_nInput;
+void sub_0000000140824160(void* pObjectArg, int nInput)
+{
+    Object_140824160* pObject = (Object_140824160*)pObjectArg;
+ int c_nInput = nInput; int& l_nInput = c_nInput;
     Holder_140824160* pSecond = &pObject->tSecond;
     int nFirst = GetFunction_140824160(&pObject->tFirst)->Call(&l_nInput);
     pObject->nValue = GetFunction_140824160(pSecond)->Call(&nFirst);

@@ -53,9 +53,12 @@ inline bool Compare_1406FCC60(const void* pLeft, const void* pRight)
 
 // The manager of a type-erased four-float vector stored in place: copies the value (0, 1), compares (3), hands out
 // its address (4, 5), makes a reference to it (6, 7) and describes the type (8).
+struct MetaAny_140548580;
+
 // 0x00000001406FCC60
-void* sub_00000001406FCC60(int nOp, Storage_1406FCC60* pSrc, void* pDst)
+void* sub_00000001406FCC60(int nOp, const MetaAny_140548580* pAny, void* pDst)
 {
+    Storage_1406FCC60* pSrc = (Storage_1406FCC60*)pAny;
     Vector4_1406FCC60* pValue = &pSrc->tValue;
     switch (nOp)
     {

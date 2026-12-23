@@ -69,8 +69,10 @@ struct Guard_140A17350
 // Frees a block back to its pool: unlinks it from its chunk, parks it on the pool's free list, then releases
 // the chunk once it is empty or remembers it as the emptiest chunk.
 // 0x0000000140A17350
-void sub_0000000140A17350(Pool_140A17350* pPool, Block_140A17350* pBlock)
+void sub_0000000140A17350(char* pIndex, void* pKey)
 {
+    Pool_140A17350* pPool = (Pool_140A17350*)pIndex;
+    Block_140A17350* pBlock = (Block_140A17350*)pKey;
     if (!pBlock)
         return;
 

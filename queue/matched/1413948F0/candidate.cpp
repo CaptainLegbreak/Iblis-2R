@@ -101,9 +101,12 @@ void Reserve(RepeatedPtrField_1413948F0* pField, int nCapacity);   // 0x00000001
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 
 // Add(): reuses a cleared element when one is left, otherwise appends a new message.
+struct RepeatedPtrField_141394800;
+
 // 0x00000001413948F0
-Message_1413948F0* sub_00000001413948F0(RepeatedPtrField_1413948F0* pField)
+Message_1413948F0* sub_00000001413948F0(RepeatedPtrField_141394800* pFieldArg)
 {
+    RepeatedPtrField_1413948F0* pField = (RepeatedPtrField_1413948F0*)pFieldArg;
     if (pField->nSize < pField->nAllocated)
         return pField->ppElements[pField->nSize++];
     if (pField->nAllocated == pField->nCapacity)

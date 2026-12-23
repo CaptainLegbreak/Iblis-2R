@@ -15,9 +15,16 @@ bool sub_0000000140294F00(Unit_140473240* pUnit, void* pArg);   // 0x00000001402
 void sub_000000014026B2A0(Path_140473240* pPath, Unit_140473240* pUnit, void* pArg3, int nArg4);   // 0x000000014026B2A0
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 
+struct D2GameStrc;
+struct D2SkillStrc;
+struct D2UnitStrc;
+
 // 0x0000000140473240
-int sub_0000000140473240(void* pGame, Unit_140473240* pUnit, void* pArg)
+int sub_0000000140473240(D2GameStrc* pGameArg, D2UnitStrc* pUnitArg, D2SkillStrc* pSkill)
 {
+    void* pGame = (void*)pGameArg;
+    Unit_140473240* pUnit = (Unit_140473240*)pUnitArg;
+    void* pArg = (void*)pSkill;
     if (sub_0000000140294F00(pUnit, pArg))
     {
         D2_ASSERT(pUnit);

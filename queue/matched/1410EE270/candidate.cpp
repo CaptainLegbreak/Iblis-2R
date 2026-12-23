@@ -81,9 +81,12 @@ struct Array_140A692E0
 };
 
 // Add(): reuses a cleared element when one is left, otherwise appends a new message.
+struct RepeatedPtrField_14015C740;
+
 // 0x00000001410EE270
-Message_1410EE270* sub_00000001410EE270(RepeatedPtrField_1410EE270* pField)
+Message_1410EE270* sub_00000001410EE270(RepeatedPtrField_14015C740* pFieldArg)
 {
+    RepeatedPtrField_1410EE270* pField = (RepeatedPtrField_1410EE270*)pFieldArg;
     if (pField->nSize < pField->nAllocated)
         return pField->ppElements[pField->nSize++];
     if (pField->nAllocated == pField->nCapacity)

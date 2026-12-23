@@ -49,9 +49,12 @@ inline bool Compare_1405C7040(const void* pLeft, const void* pRight)
 
 // The manager of a type-erased three-float vector stored in place: copies the value (0, 1), compares (3), hands out
 // its address (4, 5), makes a reference to it (6, 7) and describes the type (8).
+struct MetaAny_140548580;
+
 // 0x00000001405C7040
-void* sub_00000001405C7040(int nOp, Storage_1405C7040* pSrc, void* pDst)
+void* sub_00000001405C7040(int nOp, const MetaAny_140548580* pAny, void* pDst)
 {
+    Storage_1405C7040* pSrc = (Storage_1405C7040*)pAny;
     Vector3_1405C7040* pValue = &pSrc->tValue;
     switch (nOp)
     {

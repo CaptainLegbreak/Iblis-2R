@@ -63,8 +63,9 @@ inline bool AddPageMemory_140BC8000(Pool_140BC7C00* pPool, Page_140BC7C00* pPage
 // Takes a block from the pool: from the first page that has free blocks, else from a spare or a new page (whose
 // memory is recorded in the first empty slot, the slots being reset when none is empty).
 // 0x0000000140BC8000
-void* sub_0000000140BC8000(Pool_140BC7C00* pPool)
+void* sub_0000000140BC8000(sub_0000000140BC7BB0_Object* pPoolArg)
 {
+    Pool_140BC7C00* pPool = (Pool_140BC7C00*)pPoolArg;
     unsigned int nIndex = 0;
     Page_140BC7C00* pHead = Head_140BC8000(&pPool->pPartialFirst);
     Page_140BC7C00* pFirst = pHead->pNext;

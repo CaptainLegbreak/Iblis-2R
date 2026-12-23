@@ -32,9 +32,12 @@ struct Array_00000001407FD010
     }
 };
 
+struct SmallArray_00000001407ECC80;
+
 // 0x00000001407ECC80
-void sub_00000001407ECC80(Array_00000001407FD010* pArray)
+void sub_00000001407ECC80(SmallArray_00000001407ECC80* pArrayArg)
 {
+    Array_00000001407FD010* pArray = (Array_00000001407FD010*)pArrayArg;
     pArray->nBits &= 0x80000000;
     if (pArray->IsHeap())
     {

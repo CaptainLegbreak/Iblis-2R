@@ -99,8 +99,13 @@ struct View_14104E140
 };
 
 // Describes a stream's arrays: the count is cut to what every array holds, and the range's ends are put in order.
+struct Image_141047340;
+struct Scratch_141047340;
+
 // 0x000000014104E140
-void sub_000000014104E140(const Stream_14104E140* pStream, View_14104E140* pView)
+void sub_000000014104E140(Image_141047340* pImage, Scratch_141047340* pScratch)
 {
+    const Stream_14104E140* pStream = (const Stream_14104E140*)pImage;
+    View_14104E140* pView = (View_14104E140*)pScratch;
     pView->Set(pStream->aHeader, pStream->tFirst, pStream->tSecond, pStream->tThird, pStream->vLow, pStream->vHigh);
 }

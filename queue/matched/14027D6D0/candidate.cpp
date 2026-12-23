@@ -57,9 +57,12 @@ struct Ref_14027D6D0
     }
 };
 
+struct Unit;
+
 // 0x000000014027D6D0
-void* sub_000000014027D6D0(Unit_14027D6D0* pUnit)
+void* sub_000000014027D6D0(Unit* pUnitArg)
 {
+    Unit_14027D6D0* pUnit = (Unit_14027D6D0*)pUnitArg;
     Ref_14027D6D0 tRef;
     tRef.pObject = nullptr;
     tRef.pRep = pUnit->pRep;

@@ -33,9 +33,12 @@ struct Array_1407E47E0
 };
 
 // Resizes the array's storage to nCount entries of 4 bytes.
+struct Buffer_1407ED9C0;
+
 // 0x00000001407E47E0
-bool sub_00000001407E47E0(Array_1407E47E0* pArray, unsigned int nCount)
+bool sub_00000001407E47E0(Buffer_1407ED9C0* pArrayArg, unsigned int nCount)
 {
+    Array_1407E47E0* pArray = (Array_1407E47E0*)pArrayArg;
     void* pData = Reallocate(pArray->pData, (unsigned long long)nCount * 4);
     if (!pData)
         return false;

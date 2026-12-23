@@ -32,9 +32,14 @@ static __forceinline int BitReverse_140BF5210(int v, int nBits)
     return BitReverse16_140BF5210(v) >> (16 - nBits);
 }
 
+struct stbi__zbuf;
+struct stbi__zhuffman;
+
 // 0x0000000140BF5210
-int stbi__zhuffman_decode_slowpath(BitStream_140BF5210* pStream, Huffman_140BF5210* pTable)
+int stbi__zhuffman_decode_slowpath(stbi__zbuf* a, stbi__zhuffman* z)
 {
+    BitStream_140BF5210* pStream = (BitStream_140BF5210*)a;
+    Huffman_140BF5210* pTable = (Huffman_140BF5210*)z;
     int b, s, k;
     k = BitReverse_140BF5210(pStream->nBuffer, 16);
     for (s = 10; ; ++s)

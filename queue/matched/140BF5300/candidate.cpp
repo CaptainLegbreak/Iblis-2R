@@ -12,9 +12,12 @@ struct Buffer_140BF5300
     int bGrowable;      // 0x30
 };
 
+struct stbi__zbuf;
+
 // 0x0000000140BF5300
-int stbi__zexpand(Buffer_140BF5300* pBuffer, char* pCursor, int nNeeded)
+int stbi__zexpand(stbi__zbuf* z, char* pCursor, int nNeeded)
 {
+    Buffer_140BF5300* pBuffer = (Buffer_140BF5300*)z;
     pBuffer->pCursor = pCursor;
     if (!pBuffer->bGrowable)
         return 0;

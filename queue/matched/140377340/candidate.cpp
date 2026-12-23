@@ -41,9 +41,14 @@ struct Defaults_140377340
 };
 
 // The style for a unit: a type-1 unit whose data has flag 4 set uses its own, everything else the defaults.
+struct D2GameStrc;
+struct D2UnitStrc;
+
 // 0x0000000140377340
-Style_140377340 sub_0000000140377340(Defaults_140377340* pDefaults, Unit_140377340* pUnit)
+Style_140377340 sub_0000000140377340(D2GameStrc* pGame, D2UnitStrc* pUnitArg)
 {
+    Defaults_140377340* pDefaults = (Defaults_140377340*)pGame;
+    Unit_140377340* pUnit = (Unit_140377340*)pUnitArg;
     Style_140377340 tStyle;
     tStyle.nFirst = pDefaults->nFirst;
     tStyle.nThird = pDefaults->nThird;

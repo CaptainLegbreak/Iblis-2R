@@ -81,8 +81,9 @@ __forceinline void SendPanel_140233DF0(const char* pAction, unsigned long long n
 // Shows the controller overlay (in controller mode, when its setting is on, unless it is already up and not forced),
 // resets it to its first pages and focuses the caller; with the setting off it unfocuses the caller and closes it.
 // 0x0000000140233DF0
-void sub_0000000140233DF0(Object_140CC84C0* pObject, bool bForce)
+void sub_0000000140233DF0(Widget* pArg1, bool bForce)
 {
+    Object_140CC84C0* pObject = (Object_140CC84C0*)pArg1;
     if (!g_0000000141EBE4B7)
         return;
     if (sub_00000001400A3BB0((const Map_1400A3BB0*)g_0000000141EF6918, 0x58a6c9acc4942e9cull))

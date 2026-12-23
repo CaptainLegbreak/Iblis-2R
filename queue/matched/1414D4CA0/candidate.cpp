@@ -12,9 +12,14 @@ struct MpInt_1414D4CA0
     unsigned int* pDigits;                  // 0x10
 };
 
+struct mp_int;
+
 // 0x00000001414D4CA0
-int sub_00000001414D4CA0(MpInt_1414D4CA0* a, MpInt_1414D4CA0* b, MpInt_1414D4CA0* c)
+int sub_00000001414D4CA0(const mp_int * aArg, const mp_int * bArg, mp_int * cArg)
 {
+    MpInt_1414D4CA0* a = (MpInt_1414D4CA0*)aArg;
+    MpInt_1414D4CA0* b = (MpInt_1414D4CA0*)bArg;
+    MpInt_1414D4CA0* c = (MpInt_1414D4CA0*)cArg;
     int nMin = b->nUsed;
     int nMax = a->nUsed;
     if (c->nAlloc < nMax)

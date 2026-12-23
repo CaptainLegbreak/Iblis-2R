@@ -53,9 +53,12 @@ static __forceinline unsigned char Get8_140BEF550(ImageContext_140BEF550* s)
     return 0;
 }
 
+struct stbi__context;
+
 // 0x0000000140BEF550
-int stbi__get16le(ImageContext_140BEF550* s)
+int stbi__get16le(stbi__context* sArg)
 {
+    ImageContext_140BEF550* s = (ImageContext_140BEF550*)sArg;
     int z = Get8_140BEF550(s);
     return z + (Get8_140BEF550(s) << 8);
 }

@@ -18,8 +18,9 @@ struct sub_00000001404EDDE0_Buffer
 sub_00000001404EDDE0_Allocator* sub_0000000140BB4BD0();
 
 // 0x00000001404EDDE0
-void sub_00000001404EDDE0(sub_00000001404EDDE0_Buffer* pBuffer)
+void sub_00000001404EDDE0(void* pObject)
 {
+    sub_00000001404EDDE0_Buffer* pBuffer = (sub_00000001404EDDE0_Buffer*)pObject;
     if (pBuffer->nCapacity >= 0)
     {
         void* pBlock = pBuffer->pBlock;

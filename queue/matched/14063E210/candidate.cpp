@@ -33,9 +33,12 @@ struct Storage_14063E210
 
 // The manager of a type-erased int stored in place: copies the value (0, 1), compares (3), hands out
 // its address (4, 5), makes a reference to it (6, 7) and describes the type (8).
+struct MetaAny_140548580;
+
 // 0x000000014063E210
-void* sub_000000014063E210(int nOp, Storage_14063E210* pSrc, void* pDst)
+void* sub_000000014063E210(int nOp, const MetaAny_140548580* pAny, void* pDst)
 {
+    Storage_14063E210* pSrc = (Storage_14063E210*)pAny;
     int* pValue = &pSrc->nValue;
     switch (nOp)
     {

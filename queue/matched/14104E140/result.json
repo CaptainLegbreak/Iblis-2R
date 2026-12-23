@@ -27,5 +27,17 @@
  "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 23:19:44"
+ "verified": "2026-12-22 23:19:44",
+ "reworks": [
+  {
+   "contributor": "defsig",
+   "chat": null,
+   "verified": "2026-12-23T10:29:30Z",
+   "verifier": "claude",
+   "what": [
+    "the prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

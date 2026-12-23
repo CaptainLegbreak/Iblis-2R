@@ -37,9 +37,12 @@ struct RefStorage_1408F6520
 
 // The manager of a 16-byte value held in place: copies it (0, 1), compares its address (3), hands out its address
 // (4, 5), makes a reference to it with one of the two reference managers (6, 7) and describes the type (8).
+struct MetaAny_140548580;
+
 // 0x00000001408F6520
-void* sub_00000001408F6520(int nOp, Storage_1408F6520* pSrc, void* pDst)
+void* sub_00000001408F6520(int nOp, const MetaAny_140548580* pAny, void* pDst)
 {
+    Storage_1408F6520* pSrc = (Storage_1408F6520*)pAny;
     Value_1408F6520* pValue = &pSrc->tValue;
     switch (nOp)
     {

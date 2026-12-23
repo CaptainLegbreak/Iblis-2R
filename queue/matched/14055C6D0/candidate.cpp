@@ -46,9 +46,12 @@ inline void Notify_140828A30(Listener_140828A30* pBegin, Listener_140828A30* pEn
 }
 
 // Adds the component when the entity lacks it (telling the construct listeners), otherwise tells the update listeners.
+struct Registry_140828A30;
+
 // 0x000000014055C6D0
-void sub_000000014055C6D0(Registry_1405907C0* pRegistry, unsigned int nEntity)
+void sub_000000014055C6D0(Registry_140828A30* pRegistryArg, unsigned int nEntity)
 {
+    Registry_1405907C0* pRegistry = (Registry_1405907C0*)pRegistryArg;
     Pool_1405907C0* pStorage = (&pRegistry->Assure());
     if (pStorage->Contains(nEntity))
     {

@@ -33,7 +33,8 @@ struct SharedPtr_140167830
 
 // Destroys a shared pointer: drops its use count, destroying the object and then dropping the weak count.
 // 0x00000001401AE0F0
-void sub_00000001401AE0F0(SharedPtr_140167830* pShared)
+void sub_00000001401AE0F0(void* pObject)
 {
+    SharedPtr_140167830* pShared = (SharedPtr_140167830*)pObject;
     pShared->~SharedPtr_140167830();
 }

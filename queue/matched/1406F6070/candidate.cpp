@@ -75,9 +75,13 @@ inline void Assign(Array_1406F6070* pThis, MoveIterator_1406F6070 tBegin, MoveIt
 }
 
 // Moves the other array into this one: takes its storage when it owns it, or moves the elements over one by one.
+struct Element_1406F5AA0;
+
 // 0x00000001406F6070
-void sub_00000001406F6070(Array_1406F6070* pThis, Array_1406F6070* pOther)
+void sub_00000001406F6070(Element_1406F5AA0* pArg1, const Element_1406F5AA0* pArg2)
 {
+    Array_1406F6070* pThis = (Array_1406F6070*)pArg1;
+    Array_1406F6070* pOther = (Array_1406F6070*)pArg2;
     if (!pOther->bNotOwned)
     {
         pThis->pData = pOther->pData;

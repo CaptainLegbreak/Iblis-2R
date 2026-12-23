@@ -54,8 +54,9 @@ struct NameTable_1407D3200
 // Returns the value the table maps the name to (compared in lower case), -1 when it has none, or the
 // table's default for an empty name.
 // 0x00000001407D3200
-int sub_00000001407D3200(NameTable_1407D3200* pThis, const char* szName)
+int sub_00000001407D3200(void* pArg1, const char* szName)
 {
+    NameTable_1407D3200* pThis = (NameTable_1407D3200*)pArg1;
     if (!szName || !*szName)
         return pThis->nDefault;
 

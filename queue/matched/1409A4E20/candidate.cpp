@@ -24,9 +24,12 @@ struct Array_1409A4E20
 };
 
 // Destroys the member at +0x08 of every 0x230-byte element, then frees the storage when the array owns it.
+struct Member_00000001415BD600;
+
 // 0x00000001409A4E20
-void sub_00000001409A4E20(Array_1409A4E20* pArray)
+void sub_00000001409A4E20(Member_00000001415BD600* pMember)
 {
+    Array_1409A4E20* pArray = (Array_1409A4E20*)pMember;
     Element_1409A4E20* pElement = pArray->pData;
     Element_1409A4E20* pEnd = pElement + pArray->nCount;
     for (; pElement != pEnd; ++pElement)

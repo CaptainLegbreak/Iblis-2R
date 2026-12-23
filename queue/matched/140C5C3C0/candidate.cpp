@@ -148,9 +148,12 @@ __forceinline void Accept(Command_140C5C0F0* pCommand, String_140C5C0F0& tIndex,
         sub_0000000140C16980((Owner_140C16980*)((char*)sub_0000000140C062C0() + 0x50BAC0), tInvites.pData);
 }
 // The chat command that accepts a channel invite; says so when there is none.
+struct Command_140C5C3C0;
+
 // 0x0000000140C5C3C0
-void sub_0000000140C5C3C0(Command_140C5C0F0* pCommand)
+void sub_0000000140C5C3C0(Command_140C5C3C0* pCommandArg)
 {
+    Command_140C5C0F0* pCommand = (Command_140C5C0F0*)pCommandArg;
     Array_140C167F0 tInvites;
     ((Table_140C167F0*)((char*)sub_0000000140C062C0() + 0x50BAC0))->sub_0000000140C167F0(&tInvites);
     unsigned long long nInvites = tInvites.nSize;

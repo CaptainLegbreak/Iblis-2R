@@ -39,9 +39,12 @@ inline unsigned char MapResult_140B74B50(unsigned int nResult)
 
 // Opens a file for overlapped I/O on the worker's completion port. The mode picks the access and what happens when
 // the file exists or doesn't; returns 1 for an unknown mode.
+struct Worker_140B3E8B0;
+
 // 0x0000000140B74FB0
-unsigned char sub_0000000140B74FB0(Worker_140B74E90* pWorker, void** phFile, const char* szPath, unsigned char nMode)
+unsigned char sub_0000000140B74FB0(Worker_140B3E8B0* pWorkerArg, void** phFile, const char* szPath, unsigned char nMode)
 {
+    Worker_140B74E90* pWorker = (Worker_140B74E90*)pWorkerArg;
     unsigned long dwAccess;
     unsigned long dwCreation;
     switch (nMode)

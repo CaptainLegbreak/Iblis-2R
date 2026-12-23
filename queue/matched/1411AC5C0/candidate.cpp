@@ -292,9 +292,12 @@ failure:
 #undef DO_
 
 // WireFormatLite::ReadMessageNoVirtual for that message.
+struct SubMessage_141199C50;
+
 // 0x00000001411AC5C0
-bool sub_00000001411AC5C0(CodedInput_14122C5C0* input, Message_1411AC5C0* value)
+bool sub_00000001411AC5C0(CodedInput_14122C5C0* input, SubMessage_141199C50* valueArg)
 {
+    Message_1411AC5C0* value = (Message_1411AC5C0*)valueArg;
     uint32 length;
     if (!ReadVarint32(input, &length))
         return false;

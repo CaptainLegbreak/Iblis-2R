@@ -19,9 +19,12 @@ Record_1401B7560* sub_000000014006CD90(uint8_t nVersion, int nId);   // 0x000000
 int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nValue, int nId, int nArg);   // 0x00000001402C1610
 
 // Value for a level: through the record's calc when it has one, else base + (level - 1) * per-level; 0 below level 1.
+struct D2UnitStrc;
+
 // 0x0000000140292CD0
-int SKILLS_GetToHitFactor(Object_1402019A0* pUnit, int nId, int nLevel)
+int SKILLS_GetToHitFactor(D2UnitStrc* pUnitArg, int nId, int nLevel)
 {
+    Object_1402019A0* pUnit = (Object_1402019A0*)pUnitArg;
     unsigned char nVersion;
     if (!pUnit)
         nVersion = 0;

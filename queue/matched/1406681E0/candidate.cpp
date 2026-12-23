@@ -85,8 +85,9 @@ void sub_000000014010F530(int nSoundId, void* p2, void* p3, void* p4, bool b5); 
 
 // Plays the sound with the given name: one of the ESOUND values, or else one from the sound table.
 // 0x00000001406681E0
-void sub_00000001406681E0(const StringView_1401EB9D0* pName)
+void sub_00000001406681E0(void* p)
 {
+    const StringView_1401EB9D0* pName = (const StringView_1401EB9D0*)p;
     int nSound = 0;
     EnumType_1406681E0* pType = (EnumType_1406681E0*)((long long)sub_0000000140665A70((const char*)("ESOUND")));
     const char* szName = pName->pData;

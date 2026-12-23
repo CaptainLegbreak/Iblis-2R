@@ -30,9 +30,12 @@ struct Member_141335840
 };
 
 // Destroys every node in every bucket, then frees the bucket array.
+struct Table_14084BAD0;
+
 // 0x0000000141335840
-void sub_0000000141335840(Member_141335840* pThis)
+void sub_0000000141335840(Table_14084BAD0* pThisArg)
 {
+    Member_141335840* pThis = (Member_141335840*)pThisArg;
     if (!pThis->pBuckets)
         return;
     for (unsigned long long i = 0; i < pThis->nBucketCount; ++i)

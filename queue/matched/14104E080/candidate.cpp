@@ -93,8 +93,13 @@ struct View_14104E080
 };
 
 // Describes a stream's arrays: the count is cut to what every array holds, and the range's ends are put in order.
+struct Object_1410472A0;
+struct Work_1410472A0;
+
 // 0x000000014104E080
-void sub_000000014104E080(const Stream_14104E080* pStream, View_14104E080* pView)
+void sub_000000014104E080(Object_1410472A0* pArg1, Work_1410472A0* pArg2)
 {
+    const Stream_14104E080* pStream = (const Stream_14104E080*)pArg1;
+    View_14104E080* pView = (View_14104E080*)pArg2;
     pView->Set(pStream->aHeader, pStream->tFirst, pStream->tSecond, pStream->tThird, pStream->vLow, pStream->vHigh);
 }

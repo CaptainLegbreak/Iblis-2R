@@ -39,9 +39,12 @@ struct RefStorage_1406FDA10
 
 // The manager of a value held in place: copies it (0, 1), compares it (3), hands out its address (4, 5), makes a
 // reference to it with one of the two reference managers (6, 7) and describes the type (8).
+struct MetaAny_140548580;
+
 // 0x00000001406FDA10
-void* sub_00000001406FDA10(int nOp, Storage_1406FDA10* pSrc, void* pDst)
+void* sub_00000001406FDA10(int nOp, const MetaAny_140548580* pAny, void* pDst)
 {
+    Storage_1406FDA10* pSrc = (Storage_1406FDA10*)pAny;
     Value_1406FDA10* pValue = &pSrc->tValue;
     switch (nOp)
     {

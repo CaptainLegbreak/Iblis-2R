@@ -41,8 +41,9 @@ struct FileBuffer_141143220
 
 // 0x0000000141142F20
 // Destructor body: runs the cleanup at 0x141143220, frees the buffer when owned, then drops to the base vtable.
-void sub_0000000141142F20(FileBuffer_141143220* pObject)
+void sub_0000000141142F20(void* pObjectArg)
 {
+    FileBuffer_141143220* pObject = (FileBuffer_141143220*)pObjectArg;
     pObject->pVtbl = g_00000001417C5B70;
     pObject->Close();
     if (pObject->bOwnsBuffer)
