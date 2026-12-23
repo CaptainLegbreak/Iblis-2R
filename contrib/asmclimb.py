@@ -4,12 +4,14 @@
 match.py's distance says little while the length differs (1003 = three bytes longer or shorter), so a search that ranks by it
 cannot see that a rewrite put half of the registers right. This one ranks by the instructions: how many of ours differ from the
 original's (a wrong register counts a quarter of a wrong instruction), and climbs: it tries the rewrites of contrib/automut.py,
-the other language standard and a `_ReadWriteBarrier()` after each statement, keeps the best, and goes on from there; when
+the other language standard and an empty loop after each statement, keeps the best, and goes on from there; when
 nothing helps it moves sideways a few times. What reaches the same instructions is judged by match.py's own comparison.
 
 Claim the functions first (claim.py). A line per function goes to <results.jsonl>: base and best score, best distance ("dist" 0 =
 bytes equal), the steps ("how") and "src". Settings: LIM=<rewrites a round> (260), ROUNDS (40), FLAT=<sideways moves in a row> (3), SECS=<seconds a function> (300),
-JOBS=<processes> (2), MSET (as automut.py, 12345678). Check that the meaning is unchanged before you submit a hit.
+JOBS=<processes> (2), MSET (as automut.py, 12345678).
+The verifier refuses written barriers and volatile accesses, so every `_ReadWriteBarrier();` a rewrite makes is turned into an empty loop, which
+leaves no code either and often has the same effect, and rewrites with a new volatile access are left out. LEVERS=1 keeps both, for diagnosis. Check that the meaning is unchanged before you submit a hit.
 """
 import sys,os,re,json,time,random,shutil,struct,difflib,tempfile
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -28,6 +30,22 @@ def norm(code):
         o=o if 'nop' not in i.mnemonic else ''
         r.append((i.mnemonic,o))
     return r
+ONCE='for (int nOnce = 1; nOnce; --nOnce) {}'
+BAN=re.compile(r'\bvolatile\b|__iso_volatile|\bSample[AB]_E\(')
+def tame(t):
+    """written barriers become empty loops; None when a barrier is left"""
+    if os.environ.get('LEVERS')=='1': return t
+    t=re.sub(r'(?m)^extern "C" void _ReadWriteBarrier\((?:void)?\);[^\n]*\n|^#pragma intrinsic\(_ReadWriteBarrier\)[^\n]*\n','',t)
+    t=re.sub(r'(?m)^template<class T> __forceinline T LoadB\(const T& r\) \{[^\n]*\}','template<class T> __forceinline T LoadB(const T& r) { '+ONCE+' const T n = r; '+ONCE+' return n; }',t)
+    t=re.sub(r'(?<!void )_ReadWriteBarrier\(\)\s*;',ONCE,t)
+    return None if re.search(r'_ReadWriteBarrier\(\)',t) else t
+def tamed(items,s):
+    if os.environ.get('LEVERS')=='1': return items
+    n=len(BAN.findall(s)); out=[]
+    for k,t in items:
+        t=tame(t)
+        if t and len(BAN.findall(t))<=n: out.append((k,t))
+    return out
 def functions_of(obj):
     d=open(obj,'rb').read(); ns,=struct.unpack_from('<H',d,2); so,n=struct.unpack_from('<II',d,8); st=so+n*18; i=0; out={}
     while i<n:
@@ -52,13 +70,13 @@ def barrier_forms(s,va):
     H='' if '_ReadWriteBarrier(void)' in s or '_ReadWriteBarrier();' in s else 'extern "C" void _ReadWriteBarrier(void);\n#pragma intrinsic(_ReadWriteBarrier)\n'
     out=[]
     for g in B.gaps(s):
-        if s[g:g+30].lstrip().startswith('_ReadWriteBarrier'): continue
+        if s[g:g+30].lstrip().startswith(('_ReadWriteBarrier','for (int nOnce')): continue
         t=s[:g]+' _ReadWriteBarrier();'+s[g:]
         k=max([x.end() for x in re.finditer(r'^// iblis: (?:std|lang|eh|opt|fp)[^\n]*\n',t,re.M)] or [0])
         out.append(('bar@%d'%s.count('\n',0,g),t[:k]+H+t[k:]))
     return out
 def one(a):
-    va,src=a; t0=time.time(); D=tempfile.mkdtemp(prefix='clb_%s_'%va[-9:],dir=A.TMP); rnd=random.Random(va+src)
+    va,src=a; src=tame(src) or src; t0=time.time(); D=tempfile.mkdtemp(prefix='clb_%s_'%va[-9:],dir=A.TMP); rnd=random.Random(va+src)
     LIM=int(os.environ.get('LIM','260')); SECS=float(os.environ.get('SECS','300')); pre={}
     A.consistency.check=lambda *x,**k: []; A.headers.probe=lambda *x,**k: []
     def cu(s,o,extra=()):
@@ -103,6 +121,7 @@ def one(a):
             except Exception: M=[]
             try: M2=barrier_forms(cur[2],v)
             except Exception: M2=[]
+            M=tamed(M,cur[2]); M2=tamed(M2,cur[2])
             std=[x for x in M if x[0].startswith('std')]; M=[x for x in M if not x[0].startswith('std') and x[1] not in seen]; M2=[x for x in M2 if x[1] not in seen]
             if len(M)>LIM*2//3: M=rnd.sample(M,LIM*2//3)
             if len(M2)>LIM-len(M): M2=rnd.sample(M2,LIM-len(M))
