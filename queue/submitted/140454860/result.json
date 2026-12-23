@@ -1,0 +1,68 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140454860",
+ "target": "sub_0000000140454860",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, SUNIT_GetTargetUnit, DATATBLS_IsPetType, DATATBLS_IsPetType, PLAYERPETS_GetPets, PLAYERPETS_FindPet, PLAYERPETS_HasPet"
+ ],
+ "functions_verified": [
+  "0x0000000140454860"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x197",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1bd",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1e3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x209",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x22f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4bf667fe9051f0e821b16f53a66ba2c07579dfb1bd7dda698ea7b023026136e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:26:11",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": []
+}
