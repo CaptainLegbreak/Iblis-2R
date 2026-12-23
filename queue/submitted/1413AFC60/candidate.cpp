@@ -9,24 +9,23 @@ void sub_00000001413AF9E0(char* pBuffer, unsigned long long nSize);   // 0x00000
 
 static const unsigned long long npos_1413AFC60 = (unsigned long long)-1;
 
-// The first position from nPos of the nNeedle-character text pNeedle.
 __forceinline unsigned long long Find_1413AFC60(const String_140035890* pString, const char* pNeedle, unsigned long long nPos, unsigned long long nNeedle)
 {
-    unsigned long long nSize = pString->nSize;
-    if (nPos + nNeedle <= nSize)
+    const unsigned long long nSize = pString->nSize;
+    if (nPos > nSize)
+        return npos_1413AFC60;
+    while (nPos + nNeedle <= nSize)
     {
-        for (unsigned long long i = nPos; i + nNeedle <= nSize; ++i)
+        for (unsigned long long j = 0; ; ++j)
         {
-            unsigned long long j = 0;
-            for (;;)
-            {
-                if (j >= nNeedle)
-                    return i;
-                if (*(pString->pData + i + j) != pNeedle[j])
-                    break;
-                ++j;
-            }
+            if (j >= nNeedle)
+                return nPos;
+            const char* p = pString->pData + nPos;
+            for (int nNone = 0; nNone < 0; ++nNone) {}   // does nothing: keeps the start added before the index
+            if (p[j] != pNeedle[j])
+                break;
         }
+        ++nPos;
     }
     return npos_1413AFC60;
 }

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413AFC60",
+ "target": "sub_00000001413AFC60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Find_1413AFC60, Find_1413AFC60, Resize_1413AFC60"
+ ],
+ "functions_verified": [
+  "0x00000001413AFC60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bfe591a64d90ec130966de2424f9f4a7d98def4670747e7c66fe41521e920f86",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 15:33:59",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:26:25Z",
+   "released": "2026-12-22 07:29:01Z",
+   "reason": "175/174, logic and Resize exact (pad to 45 with 0x140095AF0, fill via 0x1413AF9E0, find the first zero and resize to just after it). Left: the image sets i=0 before spilling the needle char to rcx's home and addresses data+i then [j]; ours sets i after the size check and adds j first, in for/while/pointer forms. The char needle is a by-value find(char, pos) parameter.",
+   "compiles": 8,
+   "distance": 1001,
+   "last_problem": "sub_00000001413AFC60: ours is 175 bytes, the original is 174",
+   "best": true
+  }
+ ]
+}
