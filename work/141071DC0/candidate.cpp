@@ -36,11 +36,14 @@ bool sub_0000000141071DC0(Context_141071DC0* pContext, Listener_141071DC0* pList
             tRange.nExtra = pObject->tOverride.nExtra;
         }
     }
-    if (!pObject->nKind)
-        return true;
-    bool b = tRange.pData && tRange.nCount
-        ? sub_0000000141074510(pContext, pObject, &tRange)
-        : sub_0000000141074840(pContext, pObject);
-    sub_000000014107C020(pListener, pObject);
-    return b;
+    bool ok = true;
+    if (pObject->nKind)
+    {
+        if (tRange.pData && tRange.nCount)
+            ok = sub_0000000141074510(pContext, pObject, &tRange);
+        else
+            ok = sub_0000000141074840(pContext, pObject);
+        sub_000000014107C020(pListener, pObject);
+    }
+    return ok;
 }

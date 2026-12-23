@@ -244,5 +244,93 @@
   "first_offset": "+0x46",
   "size_diff": 3,
   "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate",
+  "round": 13,
+  "change": "verbose bool ok=true; call inside if; return ok",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": true
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e83",
+  "round": 13,
+  "change": "separate bool ok declaration and true assignment",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e83",
+  "round": 13,
+  "change": "explicit nKind != 0 condition",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e83",
+  "round": 13,
+  "change": "int ok = 1 instead of bool",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e86",
+  "round": 13,
+  "change": "normalize handler result with !!bool",
+  "first_offset": "+0x46",
+  "size_diff": 2,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e85",
+  "round": 13,
+  "change": "explicit else branch setting ok=true",
+  "first_offset": "+0x46",
+  "size_diff": 1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e83",
+  "round": 13,
+  "change": "copy ok through local result before listener",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e83",
+  "round": 13,
+  "change": "store nKind condition in local check first",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": false
  }
 ]

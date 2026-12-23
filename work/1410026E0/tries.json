@@ -220,5 +220,93 @@
   "first_offset": "+0x11",
   "size_diff": -1,
   "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target call order Sum0,Sum1Y,Sum1Z (line9 reads pPoint)",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "Sum0 first then Sum1Z,Sum1Y",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target order + Sum0 direct Noise() product (remove vAt/vNoise)",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target order + Sum0 remove only vNoise temp",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target order + Sum1 vOffset const ref",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target order + split vX/vY/vZ declarations",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target order + named vOut before store",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target order + remove vNoise temps in both Sum0 and Sum1",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
  }
 ]
