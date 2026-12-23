@@ -20,5 +20,15 @@
   "distance": 1021,
   "last_problem": "sub_000000014012B2C0: ours is 377 bytes, the original is 356",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:19:12Z",
+  "reason": "Same place as before: 336 more forms (seed roll, missile id, direction setter, path order) all give the same code. The created unit stays in rax and the masked direction in al in the original.",
+  "compiles": 6,
+  "distance": 1021,
+  "last_problem": "sub_000000014012B2C0: ours is 377 bytes, the original is 356"
  }
 ]

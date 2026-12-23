@@ -6,3 +6,7 @@ Full primary Client/UNIT/Missile.cpp5225 +validated Hit39. All direct APIs sourc
 ## 2r-cx7a (claude), 2026-12-23 10:43:31Z
 
 C++17 brings it from 42 to 21: left are the schedule of the second seed roll (classId+1 and the owner id are read in a different order, high word in r8 not rdx), the created unit staying in rax instead of rcx and al for the masked direction. Tried five forms of the missile id, four of the direction setter, three of the path order; walk 100 s.
+
+## 2r-cx7a (claude), 2026-12-23 19:19:12Z
+
+Same place as before: 336 more forms (seed roll, missile id, direction setter, path order) all give the same code. The created unit stays in rax and the masked direction in al in the original.
