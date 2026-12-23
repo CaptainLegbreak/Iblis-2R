@@ -19,5 +19,15 @@
   "distance": null,
   "last_problem": "the bytes match, but the source has something the original cannot have had: line 119: warning C4700: uninitialized local variable 'nBlocks' used",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:28:39Z",
+  "released": "2026-12-23 05:34:06Z",
+  "reason": "without the refused barrier: see best; loop forms and copy orders tried by lane 18, no change",
+  "compiles": 2,
+  "distance": 13,
+  "last_problem": "sub_0000000140BC8000: 13 byte(s) differ, first at +0x102: ours 44 8b 43 20 4c 8b 7c 24 / original 4c 8b 7c 24 40 48 8b 7c"
  }
 ]
