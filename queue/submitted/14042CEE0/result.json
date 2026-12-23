@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014042CEE0",
+ "target": "AITACTICS_WalkCloseToUnit",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, UNITS_GetXPosition, UNITS_GetYPosition, SEED_RollRandomNumber, SEED_RollLimitedRandomNumber"
+ ],
+ "functions_verified": [
+  "0x000000014042CEE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2747e68fc617ccb54bfabd97c2da611961061f8e0512222a5b98a29ebd471d51",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 03:29:09",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": []
+}
