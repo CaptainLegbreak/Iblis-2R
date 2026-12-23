@@ -108,7 +108,7 @@ struct D2DamageStrc
     int nAmount;
     int aOtherFields[3];
     int nEffectParam;
-    bool bEffectEnabled;
+    bool bHitClassActiveSet;
     int aLaterFields[3];
     DamageCallbackStorage callback;
 };
@@ -134,7 +134,7 @@ inline void SetElements(Unit* pMissile, D2DamageStrc* pDamage)
     if (bHigh & bLow)
     {
         pDamage->nEffectParam = nElements;
-        pDamage->bEffectEnabled = true;
+        pDamage->bHitClassActiveSet = true;
     }
 }
 
@@ -155,7 +155,7 @@ int sub_00000001403F5550(Game* pGame, Unit* pMissile, int nFrames, int nRange)
     {
         D2DamageStrc tDamage;
         // the second argument is never read and the link removed it, so its value here is not known (1.14d passes the owner)
-        sub_00000001403EFEE0(pGame, (Unit*)0x5D, pMissile, nullptr, &tDamage);
+        sub_00000001403EFEE0(pGame, nullptr, pMissile, nullptr, &tDamage);
         tDamage.dwHitFlags |= pMissilesTxt->hitFlags;
         tDamage.wResultFlags |= pMissilesTxt->result;
         SetElements(pMissile, &tDamage);

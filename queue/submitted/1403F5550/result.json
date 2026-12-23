@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F5550",
+ "target": "sub_00000001403F5550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, SkillId, Frames, Elapsed, Owner, DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::D2DamageStrc, D2DamageStrc::~D2DamageStrc, OptionalArea::OptionalArea, CastId, SetCastId, SetElements"
+ ],
+ "functions_verified": [
+  "0x00000001403F5550"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x108",
+   "callee": "0x00000001403EFEE0",
+   "name": "",
+   "argument": 2,
+   "removed": "lea edx, [r9 + 0x6b]",
+   "bytes": "418d516b"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [
+  {
+   "callee": "0x00000001403EFEE0",
+   "name": "sub_00000001403EFEE0",
+   "argument": 2,
+   "zeros": 1,
+   "number": 107
+  }
+ ],
+ "imports": {},
+ "source_sha256": "c54f9845dc440682eea6e96908db6d87f0c6ab24f55befdc6e4547a27c182a32",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:07:08",
+ "contributor": "claude",
+ "chat": "2r-l26c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l26c",
+   "contributor": "claude",
+   "claimed": "2026-12-23 14:37:53Z",
+   "released": "2026-12-23 14:57:54Z",
+   "reason": "finished source in work/ and /mnt/project-files/d2r/lane26/ready, waits on branch lane26-standin and argument 1 of 0x1403EFEE0",
+   "compiles": 9,
+   "distance": 0,
+   "last_problem": "sub_00000001403F5550: ours is 752 bytes, the original is 750",
+   "best": true
+  }
+ ]
+}
