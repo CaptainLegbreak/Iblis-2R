@@ -9,5 +9,16 @@
   "distance": 1004,
   "last_problem": "sub_00000001408C09B0: ours is 170 bytes, the original is 174",
   "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:18:41Z",
+  "released": "2026-12-23 05:32:12Z",
+  "reason": "One byte too long, only the slot address left: retail forms (state+0x6750) in a lea and adds index*0x180 to it, ours folds 0x6750 last (add rcx,imm32). The second half matches with nWaiting volatile (two reads of pTarget). Tried: base pointer through inline accessors with null test and __assume, ring sub-object with operator[], byte arithmetic in both orders, one-element base array, noalias callees; 690 asmclimb trials: no change.",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_00000001408C09B0: ours is 175 bytes, the original is 174",
+  "best": true
  }
 ]

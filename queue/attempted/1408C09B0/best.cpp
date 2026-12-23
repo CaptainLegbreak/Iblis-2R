@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" long _InterlockedOr(long volatile* pValue, long nMask);
 #pragma intrinsic(_InterlockedOr)
 
@@ -5,7 +7,7 @@ struct Target_1408C09B0
 {
     char unk0x0000[0x3320];
     long volatile nFlags;                   // 0x3320
-    int nWaiting;                           // 0x3324
+    volatile int nWaiting;                           // 0x3324
 };
 
 // One entry of the hash-to-target table: which bit to raise on which target.
@@ -44,6 +46,10 @@ struct State_1408C09B0
     unsigned int nCurrent;                  // 0x6BD4
 };
 
+struct Ring_1408C09B0 { Slot_1408C09B0* p; Slot_1408C09B0* At(unsigned int n) const { return &p[n]; } };
+inline Slot_1408C09B0* std_get(Slot_1408C09B0 (&a)[3], unsigned int n) { Slot_1408C09B0* p = a; const long long i = n; return p + i; }
+struct Derived_1408C09B0 : State_1408C09B0 { Slot_1408C09B0* Current() { Slot_1408C09B0* p = this ? aSlots : nullptr; return p + nCurrent; } };
+inline int Load(const int* p) { int n = *p; _ReadWriteBarrier(); return n; }
 struct Owner_1408C09B0
 {
     char unk0x00[0x8];
