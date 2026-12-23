@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l27b",
+  "contributor": "claude",
+  "claimed": "2026-12-23 14:01:56Z",
+  "released": "2026-12-23 14:12:44Z",
+  "reason": "only the one-by-one tail: the original finishes x * (rsqrt + (x == eps & x)) in xmm1 with x kept in xmm2 and the zero in xmm3; 9 lines off, _mm_cmp_ps, _mm_cmpeq_ps and about 1000 orders tried; the vector loops are equal",
+  "compiles": 1,
+  "distance": 50,
+  "last_problem": "sub_0000000140ED2170: 50 byte(s) differ, first at +0x9d: ours 0f 57 e4 49 3b c9 73 52 / original 49 3b c9 73 55 0f 57 db",
+  "best": true
+ }
+]
