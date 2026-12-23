@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C2EBE0",
+ "target": "Settings_140C2EBE0::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140C2EBE0::operator=, Text_140C2EBE0::operator=, _K::?$Optional_140C2EBE0::Construct, _K::?$Optional_140C2EBE0::operator=, DroppedBuffer_140C2EBE0"
+ ],
+ "functions_verified": [
+  "0x0000000140C2EBE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "641a930cd08ae32b77dde3cdff211628a6b9203c519d6c69ac569fd18dd7baf5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 04:13:24",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:57:32Z",
+   "released": "2026-12-22 03:07:39Z",
+   "reason": "3 aligned differences: rbx saved at +0x18 (ours +8: a dead 16-byte temporary in the homes), and the copies of 0xE0/0xE8/0xE9 at +0xA9 use rcx with rax = this set early (ours rax); everything else equal, see NOTES for the optional swap form",
+   "compiles": 91,
+   "distance": 30,
+   "last_problem": "Record_140C2EBE0::operator=: ours is 264 bytes, the original is 265",
+   "best": true
+  }
+ ]
+}
