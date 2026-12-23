@@ -3505,6 +3505,10 @@ it reads it). The sources kept in queue/attempted match as they stand once the e
 - 0x0000000140998000, argument 1 (rdx): its two call sites, in 0x140994D00 (a tail call) and 0x140995A00, set rcx and r8, never rdx.
 - 0x000000014143E820, argument 0 (rcx): its three call sites, in 0x14143E200 (twice) and 0x14143E4C0, set rdx, never rcx.
 - 0x0000000141148CC0, argument 0 (rcx): its two call sites, both in 0x141148B70, set rdx, never rcx.
+- 0x00000001402E9510, argument 0 (rcx): its one call site, in 0x1402E9700 (+0x18F), sets rdx, never rcx; the callee writes ecx at +0x31
+  before reading it (the old pMemPool). Solves 0x1402E9700 (bytes equal, source in queue/attempted) (2r-l38k).
+- 0x00000001402E92F0 and 0x00000001402E9390, argument 0 (rcx): none of their call sites sets rcx (0x1402E92F0: five in 0x1402E9390, two
+  in 0x1402E9510; 0x1402E9390: two in 0x1402E9510); the verified 0x1402E92F0 never reads it (the old pMemPool). Needed by 0x1402E9510 (2r-l38k).
 
 ### Exception state tables: what each entry says about the source (2r-9ydx, 2026-12-22)
 
