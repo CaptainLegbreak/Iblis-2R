@@ -1,0 +1,11 @@
+{
+ "va": "0x000000014126DB40",
+ "chat": "2r-l27b",
+ "contributor": "claude",
+ "claimed": "2026-12-23 13:58:04Z",
+ "batch": "2r-l27b-20261223135804",
+ "size": 2984,
+ "name": "bgs::protocol::Header::MergePartialFromCodedStream",
+ "file": "",
+ "via": "va"
+}
