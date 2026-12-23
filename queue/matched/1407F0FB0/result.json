@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001407F0FB0",
  "target": "Factory_1407F0FB0::ByKey",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "sub_00000001407F0FB0: ours is 242 bytes, the original is 238",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:22:29"
 }

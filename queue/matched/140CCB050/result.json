@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140CCB050",
  "target": "Screen_140CCB050::Update",
  "problems": [
@@ -36,5 +36,7 @@
    "last_problem": "Screen_140CCB050::Update+0x1d: sub_0000000140CCADF0 is marked 0x140ccadf0 but the original uses 0x1410cd4ed",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:22:29"
 }

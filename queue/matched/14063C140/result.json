@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014063C140",
  "target": "_Emplace_reallocate",
  "problems": [
@@ -24,5 +24,7 @@
  "contributor": "claude-cloud-l14",
  "chat": "2r-l14a",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:22:29"
 }

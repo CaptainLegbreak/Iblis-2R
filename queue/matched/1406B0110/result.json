@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001406B0110",
  "target": "Splitter_1406AFFA0::SetShare",
  "problems": [
@@ -26,5 +26,7 @@
  "contributor": "claude-lane10",
  "chat": "2r-l10m",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:22:29"
 }
