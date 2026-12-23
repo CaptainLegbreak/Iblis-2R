@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 00:14:10Z",
+  "released": "2026-12-23 00:30:42Z",
+  "reason": "same instructions but for registers: ours has the record in r14 and the owner in r15 (the original: r15, r14) and wResultFlags' first value in dx (the original: cx); also needs argument 1 (rdx) of 0x14039C790 as dropped (none of the call sites here sets it; the callee writes edx before it reads it)",
+  "compiles": 11,
+  "distance": 1008,
+  "last_problem": "MISSMODE_SetDamageFlags: ours is 822 bytes, the original is 814",
+  "best": true
+ }
+]
