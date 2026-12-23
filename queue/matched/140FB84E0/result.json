@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140FB84E0",
  "target": "ValueNoise_140FB84E0::sub_0000000140FB84E0",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "sub_0000000140FB84E0: ours is 344 bytes, the original is 345",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:32:18"
 }

@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140706BE0",
  "target": "sub_0000000140706BE0",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "Registry_140706BE0::Emplace: ours is 360 bytes, the original is 383",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:32:18"
 }
