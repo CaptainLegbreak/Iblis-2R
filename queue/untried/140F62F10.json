@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-23 09:02:34Z",
   "reason": "contrib/classreg/make.py writes a draft that compiles but isn't close yet (2597 differing, frame 0x22D0 for 0x4290): the original stops inlining earlier than the draft assumes. All 98-odd number settings are destroyed through 0x1407EA2B0, so a plain declared destructor is enough. See docs/handoff/la"
+ },
+ {
+  "chat": "2r-l20v",
+  "contributor": "claude",
+  "time": "2026-12-23 13:58:24Z",
+  "reason": "another batch first"
  }
 ]
