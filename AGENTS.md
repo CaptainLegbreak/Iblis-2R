@@ -36,8 +36,8 @@ Do it, and run grind again. It claims the next batch when you hold nothing.
 1. `python tools/claim.py` prints this chat's id (e.g. `2r-3f2a`) and claims up to 7 functions. Pass `--chat <id>`
    to every later tool in this chat (or set `IBLIS_CHAT`). Copies of solved functions come first, then unsolved
    families (see "Families first"), then single functions, bottom-up (see "Callees before callers"):
-   functions nobody has attempted first, then those whose callees are all resolved, the most-called first, then those
-   with an Iblis-Codex body, then the smallest. Narrow with `--codex`, `--fresh`, `--tried`, `--file`, `--module`,
+   functions nobody has attempted first (those with an Iblis-Codex body before the rest), then those whose callees are all resolved, the most-called first, then
+   the smallest. Narrow with `--codex`, `--fresh`, `--tried`, `--file`, `--module`,
    `--named`, `--max-size 200`, `--min-size 64`, or take one with `--va`.
 2. `python tools/brief.py <VA>` writes `work/<VA>/BRIEF.md`: annotated disassembly (callees named, imports, strings),
    the prologue's saved registers and stack size, the Iblis-Codex body when there is one, and similar verified
@@ -105,6 +105,30 @@ again when the tools or lessons learn something that could move it:
 - **When several functions stop at the same kind of difference, work on the difference, not the functions**: find the
   source shape or the tool change that explains it, and write it in `docs/MATCHING_LESSONS.md` the same day, so other
   chats have it too.
+
+## Pace: where the work is now
+
+(Owner, 2026-12-22.) Under 300 bytes, 94 % is done and nearly everything left has been tried. The bytes that are left are in
+functions of 300 bytes and more, most of them never attempted. So:
+
+- **Count KB, not functions.** `board.py` prints the KB verified per day. One 900-byte match is worth ten small ones.
+- **Take functions nobody has tried** (the queue's order already does) before another go at a small leftover.
+- **Stay in one area.** `claim.py --areas` lists the parts of the game with what is open; `claim.py --chat <id> --area skills`
+  (or `quests`, `d2game/items`, ...) keeps your batches there. Functions of one area share helpers and structs: keep what you
+  matched as text blocks and reuse it. Look at which area other chats hold before you pick one.
+- **Iblis-Codex pairs first**: the queue hands them out before other untried functions.
+- **One or two chats work on causes**, not functions: take a kind of difference that many `queue/attempted/` notes name, find the
+  source shape or tool change behind it, write it in `docs/MATCHING_LESSONS.md`, run `tools/rejudge.py`.
+- **Random search is the last step, once.** `contrib/permute/walk.py` finds a different structure sometimes; it seldom fixes a last
+  register or a last swapped instruction. One run of at most 300 seconds per function, then release.
+- **Hand in whole batches**: one `submit.py` with every EQUAL function, one `release.py --batch`, one `claim.py`. Every push competes
+  with every other chat's.
+
+**Equivalent, not byte-equal** (owner, 2026-12-22): when only the register choice or the order of independent instructions differs,
+run `python tools/equiv.py --file <VA>` before you release. It proves or refuses that; what it accepts goes to `queue/equivalent/<VA>/`,
+is counted on a line of its own, never as verified, and stays open for a byte-equal match. Release the function as usual, too. A
+refusal is worth reading: it has shown that a source "one instruction off" did something else (0x140313020, 0x1403A4920: an early
+return with an error code that looked like a misplaced `xor eax, eax`).
 
 ## Callees before callers
 

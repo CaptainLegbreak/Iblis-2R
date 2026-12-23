@@ -107,6 +107,37 @@ def codex_paired():
     return {q['va'] for q in json.load(open(p))['pairs']} if os.path.exists(p) else set()
 
 
+_AREAS = None
+
+
+def areas():
+    """{VA: area of the game, e.g. 'D2Game/SKILLS'} for functions between Codex pairs of one source folder.
+
+    The link kept the order of the source files, so a function whose nearest paired neighbours on both sides come from the
+    same Iblis-Codex folder belongs to that folder too; with different neighbours, the nearest one within 0x1000 bytes says.
+    A guide for handing out work, not a claim about the source file."""
+    global _AREAS
+    if _AREAS is None:
+        import bisect
+        p = os.path.join(ROOT, 'build', 'codex_pairs.json')
+        pairs = sorted((int(q['va'], 16), q['codex_file']) for q in (json.load(open(p))['pairs'] if os.path.exists(p) else []))
+        at = [a for a, _ in pairs]
+        folder = [('/'.join(f.split('/')[1:3]) if f.count('/') > 2 else f.split('/')[1] if '/' in f else f) for _, f in pairs]
+        _AREAS = {}
+        for va in functions():
+            v = int(va, 16)
+            k = bisect.bisect_right(at, v)
+            before = (v - at[k - 1], folder[k - 1]) if k else None
+            after = (at[k] - v, folder[k]) if k < len(at) else None
+            if before and after and before[1] == after[1] and before[0] + after[0] < 0x10000:
+                _AREAS[va] = before[1]
+            else:
+                near = min(x for x in (before, after) if x) if before or after else None
+                if near and near[0] < 0x1000:
+                    _AREAS[va] = near[1]
+    return _AREAS
+
+
 def tried_by(hist, chat):
     return any(h.get('chat') == chat for h in hist)
 
@@ -216,7 +247,7 @@ def family_standing(funcs, st):
 
 
 def open_functions(filters, chat=None, order=None):
-    """Open VAs in hand-out order, after filters (module, file, name, max_size, named, codex, fresh, tried).
+    """Open VAs in hand-out order, after filters (module, file, area, name, max_size, named, codex, fresh, tried).
 
     What pays most goes first, whatever the order (owner, 2026-12-21):
       copies of a solved function nobody has failed to port yet; then unsolved families (build/families.json), the
@@ -226,10 +257,10 @@ def open_functions(filters, chat=None, order=None):
 
     Order of the rest (claim_order in build/config.json, or order=):
       bottom-up (default): fewest attempts first (a function nobody has tried beats one that beat three agents; a
-        give-back with --untried counts as an attempt, and --fresh leaves those out too), then
+        give-back with --untried counts as an attempt, and --fresh leaves those out too), then functions with an
+        Iblis-Codex body (owner, 2026-12-22: about half of them match in one sitting), then
         functions whose direct callees are all resolved before those still waiting on one, the most-called first
-        (open callers waiting on it: the ones LTCG most likely inlined into bigger functions), then functions with an
-        Iblis-Codex body, then the smallest. A function's callees are handed out before it, so its agent can declare
+        (open callers waiting on it: the ones LTCG most likely inlined into bigger functions), then the smallest. A function's callees are handed out before it, so its agent can declare
         them, and inline their verified bodies where the original did.
       size: fewest attempts, then Iblis-Codex pairs, then the smallest (the order before 2026-12-16).
     A function this chat already tried is never handed back to it. Returns [(size, va, names row, attempts)]."""
@@ -268,6 +299,8 @@ def open_functions(filters, chat=None, order=None):
             continue
         if filters.get('name') and filters['name'].lower() not in r.get('name', '').lower():
             continue
+        if filters.get('area') and filters['area'].lower() not in areas().get(va, '').lower():
+            continue
         if filters.get('max_size') and fn['size'] > filters['max_size']:
             continue
         if filters.get('min_size') and fn['size'] < filters['min_size']:
@@ -291,7 +324,7 @@ def open_functions(filters, chat=None, order=None):
             if kind == 'family' and id(families()[va]) in gone:
                 continue        # this chat has already tried another member
         if order == 'bottom-up':
-            key = (tries, unresolved.get(va, 0) > 0, -waiting.get(va, 0), va not in paired, fn['size'])
+            key = (tries, va not in paired, unresolved.get(va, 0) > 0, -waiting.get(va, 0), fn['size'])
         else:
             key = (tries, va not in paired, fn['size'])
         first = (0, fn['size']) if kind == 'copy' else (1, -arg) if kind == 'family' else (2, 0)

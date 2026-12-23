@@ -29,6 +29,20 @@ vbytes = sum(funcs[v]['size'] for v in verified)
 by_state = collections.Counter(s for s, _ in st.values())
 print('Iblis 2R: %d of %d game functions verified (%.3f %% of %s bytes)'
       % (len(verified), len(targets), vbytes / max(total_bytes, 1) * 100, format(total_bytes, ',')))
+per_day = collections.Counter()
+for state, info in st.values():
+    m = info if state == 'matched' else info.get('rework')
+    if m and m.get('verified'):
+        for v in {va_key(v) for v in m.get('functions_verified') or [m.get('va') or info.get('va')]} & verified:
+            per_day[m['verified'][:10]] += funcs[v]['size']
+if per_day:
+    print('  KB verified per day (UTC): ' + ', '.join('%s %s' % (d[5:], format(n // 1000, ',')) for d, n in sorted(per_day.items())[-7:])
+          + '; %s KB left' % format((total_bytes - vbytes) // 1000, ','))
+eq = [va_key(f) for f in (os.listdir(os.path.join(ROOT, 'queue', 'equivalent')) if os.path.isdir(os.path.join(ROOT, 'queue', 'equivalent')) else [])
+      if len(f) == 9]
+eq = [v for v in eq if v in targets and v not in verified]
+print('  equivalent but not byte-equal, not counted above and still open (tools/equiv.py): %d functions, %d KB'
+      % (len(eq), sum(funcs[v]['size'] for v in eq) // 1000))
 lib = collections.Counter(f['state'] for f in funcs.values() if f['state'] in ('middleware', 'protected', 'missing'))
 print('  not targets: %d library functions, %d Arxan-protected, %d missing (zero-filled pages)'
       % (lib['middleware'], lib['protected'], lib['missing']))

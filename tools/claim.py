@@ -10,6 +10,8 @@
   claim.py --chat 2r-3f2a --waiting     only functions held back because two attempts stopped at the same place: for a
                                         new idea or a tool change, not for another try of the same kind
   claim.py --chat 2r-3f2a --file Units.cpp / --module D2Client / --named / --max-size 200 / --min-size 64
+  claim.py --chat 2r-3f2a --area skills only one part of the game (its Iblis-Codex folder, D2Game/SKILLS and the like):
+                                        functions of one area share helpers, so one chat stays in one; --areas lists them
   claim.py --chat 2r-3f2a --order size  the old order (smallest first), for this claim only
   claim.py --chat 2r-3f2a --va 0x14027EBF0         one specific function; several (up to 7) go in one commit and one push,
                                                    and one that isn't open is named and left out
@@ -21,8 +23,8 @@ build/families.json), the largest first and one member of each, then single func
 got no closer than an earlier one is not handed out (see --waiting). --va and --list take anything open.
 
 Order of the single functions (bottom-up, build/config.json "claim_order"): fewest attempts first, then functions whose direct
-callees are all resolved (submitted, verified, or not targets), the most-called first, then Iblis-Codex pairs, then the
-smallest. So a function's callees come before it, and the small functions LTCG inlined into big ones come first of all
+callees are all resolved (submitted, verified, or not targets), the most-called first, then the smallest; Iblis-Codex
+pairs come before all of these (owner, 2026-12-22). So a function's callees come before it, and the small functions LTCG inlined into big ones come first of all
 (tools/callgraph.py). --order size restores the old order: attempts, Codex pairs, smallest. A chat never gets back a
 function it already attempted, and holds one batch at a time: finish every function (tools/submit.py, or tools/release.py
 after attempting it) before claiming more. A claim older than claim_hours (build/config.json) is released for its
@@ -41,6 +43,8 @@ ap.add_argument('--count', type=int, default=CLAIM_SIZE)
 ap.add_argument('--va', nargs='+')
 ap.add_argument('--file')
 ap.add_argument('--module')
+ap.add_argument('--area', help='only this part of the game, by its Iblis-Codex folder (skills, quests, d2common/items; --areas)')
+ap.add_argument('--areas', action='store_true', help='list the areas: open functions, never tried, KB open')
 ap.add_argument('--name')
 ap.add_argument('--named', action='store_true', help='only functions that already have a name')
 ap.add_argument('--max-size', type=int)
@@ -60,6 +64,23 @@ ap.add_argument('--mine', action='store_true')
 a = ap.parse_args()
 who = settings()['name']
 show_notes(who)
+
+if a.areas:
+    funcs, st, rows = functions(), queue_state(), {}
+    for va, area in areas().items():
+        if funcs[va]['state'] in NOT_TARGETS:
+            continue
+        s, info = st.get(va, (None, {}))
+        r = rows.setdefault(area, [0, 0, 0, 0])
+        r[0] += 1
+        if s not in ('submitted', 'matched'):
+            r[1] += 1
+            r[2] += not info.get('history')
+            r[3] += funcs[va]['size']
+    print('%-24s %9s %6s %11s %8s' % ('area', 'functions', 'open', 'never tried', 'KB open'))
+    for area, r in sorted(rows.items(), key=lambda x: -x[1][3]):
+        print('%-24s %9d %6d %11d %8d' % (area, r[0], r[1], r[2], r[3] / 1000))
+    sys.exit(0)
 
 if a.mine:
     held = my_claims(a.chat, who)
@@ -115,7 +136,7 @@ def apply():
             die('\n'.join(why))
         left_out[:] = why
     else:
-        cands = open_functions(dict(module=a.module, file=a.file, name=a.name, named=a.named, max_size=a.max_size,
+        cands = open_functions(dict(module=a.module, file=a.file, area=a.area, name=a.name, named=a.named, max_size=a.max_size,
                                     min_size=a.min_size, codex=a.codex, fresh=a.fresh, tried=a.tried,
                                     waiting=a.waiting, all=bool(a.list)), chat,
                                order=a.order)
