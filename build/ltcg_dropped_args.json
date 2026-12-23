@@ -4307,6 +4307,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "The body only uses the two stack slots as scratch: it writes [entry rsp+28h] at +0x1B and [entry rsp+30h] at +0x143 before it passes their addresses on at +0x14F and +0x15A, and never reads them before. Both calls, at 0x140F03135 in 0x140F03000 and 0x140F03424 in 0x140F031F0, store nothing to [rsp+20h] or [rsp+28h]; no jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the arguments. Checked by the verifier."
+  },
+  "0x00000001400ACF00": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads the incoming rcx: the first touch, at +0x20, writes it, and the only branch before that goes straight to the ret. Of the three calls, 0x14014D050 and 0x14014D071 hold a leftover value that the code before them compared, and 0x14014D1DE a leftover pointer whose field was just tested; no jumps, address uses or pointers to it. Checked by the verifier."
   }
  }
 }
