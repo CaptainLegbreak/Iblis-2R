@@ -8,15 +8,15 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Array_140956050
+struct Array_14024D5D0
 {
     unsigned int* pData;                    // 0x00
     unsigned long long nSize;               // 0x08
     long long nCapacity;                    // 0x10, negative while the inline values are used
 };
-void Assign(Array_140956050* pThis, Array_140956050* pOther);   // 0x000000014024D5D0
+void Assign(Array_14024D5D0* pThis, Array_14024D5D0* pOther);   // 0x000000014024D5D0
 
-struct InlineArray_1405777A0 : Array_140956050
+struct InlineArray_1405777A0 : Array_14024D5D0
 {
     unsigned int aInline[4];                // 0x18
 

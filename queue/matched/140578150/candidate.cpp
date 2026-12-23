@@ -66,8 +66,8 @@ struct WeakRef_140578150
     }
 };
 
-struct Holder_14057DB40;
-Holder_14057DB40* sub_000000014057DB40(Holder_14057DB40* pThis, Holder_14057DB40* pOther);   // 0x000000014057DB40
+struct Object_14057DB40;
+Object_14057DB40* sub_000000014057DB40(Object_14057DB40* pThis, Object_14057DB40* pOther);   // 0x000000014057DB40
 
 struct Record_140578150
 {
@@ -77,7 +77,7 @@ struct Record_140578150
     Record_140578150(Record_140578150&& o) : tElements(static_cast<Vector_140578150&&>(o.tElements)), tOwner(static_cast<WeakRef_140578150&&>(o.tOwner)) {}
     Record_140578150& operator=(Record_140578150&& o)
     {
-        sub_000000014057DB40(reinterpret_cast<Holder_14057DB40*>(this), reinterpret_cast<Holder_14057DB40*>(&o));
+        sub_000000014057DB40(reinterpret_cast<Object_14057DB40*>(this), reinterpret_cast<Object_14057DB40*>(&o));
         return *this;
     }
 };

@@ -1,5 +1,6 @@
 extern const void* const g_0000000141658BC0;   // 0x0000000141658BC0
-void sub_000000014057EB70(void* pValue);   // 0x000000014057EB70
+struct HandleArray_14057EB70;
+void sub_000000014057EB70(HandleArray_14057EB70* pArray);   // 0x000000014057EB70
 
 struct Element_1405762A0
 {
@@ -21,7 +22,7 @@ void sub_00000001405762A0(Owner_1405762A0* pOwner)
     Element_1405762A0* pEnd = pOwner->pEnd;
     for (Element_1405762A0* pElement = pOwner->pBegin; pElement != pEnd; ++pElement)
     {
-        sub_000000014057EB70(pElement->aValue);
+        sub_000000014057EB70((HandleArray_14057EB70*)pElement->aValue);
         pElement->pVtbl = g_0000000141658BC0;
     }
     pOwner->pEnd = pOwner->pBegin;

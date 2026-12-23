@@ -1,7 +1,10 @@
-struct Inner_1405A26B0;
+struct String_140088E90;
 void Member_140079D20(char* pMember);   // 0x0000000140085E30
 // iblis: differs LTCG dropped the three unused trailing arguments at this call site
-void MoveFrom(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
+struct String_140088E90
+{
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+};
 
 struct Object_14057D9C0
 {
@@ -16,7 +19,7 @@ struct Object_14057D9C0
 // 0x000000014057D9C0
 Object_14057D9C0* sub_000000014057D9C0(Object_14057D9C0* pThis, Object_14057D9C0* pFrom)
 {
-    MoveFrom((Inner_1405A26B0*)pThis, (Inner_1405A26B0*)pFrom);
+    ((String_140088E90*)pThis)->MoveFrom(*(String_140088E90*)((String_140088E90*)pFrom));
     Member_140079D20((char*)&pThis->pTable);
     pThis->pTable = pFrom->pTable;
     pThis->nValue = pFrom->nValue;

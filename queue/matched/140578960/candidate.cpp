@@ -17,8 +17,8 @@ struct SmallArray_140578890
         bNotOwned = 1;
     }
 };
-struct SmallArray_140839220;
-void sub_000000014057EA60(SmallArray_140839220* pThis, const SmallArray_140839220* pOther);   // 0x000000014057EA60
+struct Array_14057EA60;
+void sub_000000014057EA60(Array_14057EA60* pThis, Array_14057EA60* pOther);   // 0x000000014057EA60
 inline void Release_140578890(SmallArray_140578890* pArray)
 {
     sub_000000014057E370(reinterpret_cast<PointerArray_14057E370*>(pArray));
@@ -28,7 +28,7 @@ inline void Assign_140578890(SmallArray_140578890* pThis, const SmallArray_14057
     if (pThis != pOther)
     {
         Release_140578890(pThis);
-        sub_000000014057EA60(reinterpret_cast<SmallArray_140839220*>(pThis), reinterpret_cast<const SmallArray_140839220*>(pOther));
+        sub_000000014057EA60(reinterpret_cast<Array_14057EA60*>(pThis), (Array_14057EA60*)(reinterpret_cast<const Array_14057EA60*>(pOther)));
     }
 }
 struct Owner_140578890
@@ -44,7 +44,7 @@ void sub_0000000140578960(Owner_140578890* pThis, unsigned long long nFirst, uns
     SmallArray_140578890* pA = &pThis->pFirst[nFirst];
     SmallArray_140578890* pB = &pThis->pFirst[nSecond];
     SmallArray_140578890 tTemp;
-    sub_000000014057EA60(reinterpret_cast<SmallArray_140839220*>(&tTemp), reinterpret_cast<const SmallArray_140839220*>(pA));
+    sub_000000014057EA60(reinterpret_cast<Array_14057EA60*>(&tTemp), (Array_14057EA60*)(reinterpret_cast<const Array_14057EA60*>(pA)));
     Assign_140578890(pA, pB);
     Assign_140578890(pB, &tTemp);
     Release_140578890(&tTemp);

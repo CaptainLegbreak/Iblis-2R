@@ -1,4 +1,4 @@
-struct Element_1406045A0
+struct Array_1405A2CE0
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
@@ -6,14 +6,14 @@ struct Element_1406045A0
     char aInline[0x180];                    // 0x18
     void* p198;                             // 0x198
 };
-void sub_00000001405A2CE0(Element_1406045A0* pDest, Element_1406045A0* pSource);   // 0x00000001405A2CE0
+void sub_00000001405A2CE0(Array_1405A2CE0* pThis, Array_1405A2CE0* pFrom);   // 0x00000001405A2CE0
 struct Array_1405A2C50;
 void sub_00000001405A2C50(Array_1405A2C50* pArray);   // 0x00000001405A2C50
 
 struct Owner_14059A1B0
 {
     char aUnk00[0x38];
-    Element_1406045A0* pFirst;              // 0x38
+    Array_1405A2CE0* pFirst;              // 0x38
 };
 
 // Swaps two entries of the vector of 0x1A0-byte elements (an eight-slot small array and a pointer) through a
@@ -21,9 +21,9 @@ struct Owner_14059A1B0
 // 0x000000014059A1B0
 void sub_000000014059A1B0(Owner_14059A1B0* pThis, unsigned long long nFirst, unsigned long long nSecond)
 {
-    Element_1406045A0* pA = &pThis->pFirst[nFirst];
-    Element_1406045A0* pB = &pThis->pFirst[nSecond];
-    Element_1406045A0 tTemp;
+    Array_1405A2CE0* pA = &pThis->pFirst[nFirst];
+    Array_1405A2CE0* pB = &pThis->pFirst[nSecond];
+    Array_1405A2CE0 tTemp;
     tTemp.pData = tTemp.aInline;
     tTemp.nSize = 0;
     tTemp.nCapacity = 0x8000000000000008;

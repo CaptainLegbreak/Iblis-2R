@@ -17,7 +17,7 @@ struct TreeNode
 };
 void sub_00000001401047C0(void* pTree, TreeNode* pNode);   // 0x00000001401047C0
 
-struct Item_140576910
+struct Object_14057D5C0
 {
     char unk0x00[0x10];
     TreeNode* pRoot;                // 0x10
@@ -27,8 +27,8 @@ struct Item_140576910
     long long nCapacity;            // 0x48, negative when the storage is not owned
     char aInline[0x88 - 0x50];      // 0x50
 
-    Item_140576910(Item_140576910&& other) noexcept;   // 0x000000014057D460
-    __forceinline ~Item_140576910()
+    Object_14057D5C0(Object_14057D5C0&& other) noexcept;   // 0x000000014057D460
+    __forceinline ~Object_14057D5C0()
     {
         if (nCapacity >= 0)
         {
@@ -47,20 +47,20 @@ struct Item_140576910
     }
 };
 
-void sub_000000014057D5C0(Item_140576910* pLeft, Item_140576910* pRight);   // 0x000000014057D5C0
+Object_14057D5C0* sub_000000014057D5C0(Object_14057D5C0* pThis, Object_14057D5C0* pOther);   // 0x000000014057D5C0
 
 struct Pool_140576910
 {
     char unk0x00[0x38];
-    Item_140576910* pElements;                // 0x38
+    Object_14057D5C0* pElements;                // 0x38
 };
 
 // 0x0000000140576910
 void sub_0000000140576910(Pool_140576910* pPool, unsigned long long nIndexA, unsigned long long nIndexB)
 {
-    Item_140576910& tA = pPool->pElements[nIndexA];
-    Item_140576910& tB = pPool->pElements[nIndexB];
-    Item_140576910 tTmp(static_cast<Item_140576910&&>(tA));
+    Object_14057D5C0& tA = pPool->pElements[nIndexA];
+    Object_14057D5C0& tB = pPool->pElements[nIndexB];
+    Object_14057D5C0 tTmp(static_cast<Object_14057D5C0&&>(tA));
     sub_000000014057D5C0(&tA, &tB);
     sub_000000014057D5C0(&tB, &tTmp);
 }

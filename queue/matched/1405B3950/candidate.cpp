@@ -6,22 +6,22 @@
 #include <tuple>
 
 namespace entt { enum class entity : std::uint32_t; }
-struct C0_1405B3950 { int aData[202]; };
-struct C1_1405B3950 { int aData[148]; };
-struct C2_1405B3950 { int aData[52]; };
-struct C3_1405B3950 { int aData[24]; };
-struct C4_1405B3950 { int aData[4]; };
+struct C0_1405B2FD0 { int aData[202]; };
+struct C1_1405B2FD0 { int aData[148]; };
+struct C2_1405B2FD0 { int aData[52]; };
+struct C3_1405B2FD0 { int aData[24]; };
+struct C4_1405B2FD0 { int aData[4]; };
 
 // Arguments 0 and 1 are unused (LTCG drops the setup); what the caller passed there is not known.
-void sub_000000014056E0A0(void* pUnused0, void* pUnused1, const C0_1405B3950& t0, const C1_1405B3950& t1, const C2_1405B3950& t2, const C3_1405B3950& t3, C4_1405B3950& t4);   // 0x000000014056E0A0
+void sub_000000014056E0A0(void* pUnused0, void* pUnused1, C0_1405B2FD0& t0, const C1_1405B2FD0& t1, const C2_1405B2FD0& t2, const C3_1405B2FD0& t3, const C4_1405B2FD0& t4);   // 0x000000014056E0A0
 
 struct Visit_1405B3950
 {
     void* aCaptures[8];
 
-    void operator()(entt::entity, const C0_1405B3950& t0, const C1_1405B3950& t1, const C2_1405B3950& t2, const C3_1405B3950& t3, C4_1405B3950& t4) const
+    void operator()(entt::entity, const C0_1405B2FD0& t0, const C1_1405B2FD0& t1, const C2_1405B2FD0& t2, const C3_1405B2FD0& t3, C4_1405B2FD0& t4) const
     {
-        sub_000000014056E0A0(nullptr, nullptr, t0, t1, t2, t3, t4);
+        sub_000000014056E0A0(nullptr, nullptr, (C0_1405B2FD0&)t0, t1, t2, t3, (const C4_1405B2FD0&)t4);
     }
 };
 
@@ -31,4 +31,4 @@ struct Visit_1405B3950
 struct X0_1405B3950 { int nUnused; };
 
 // 0x00000001405B3950
-template void entt::basic_view<entt::entity, entt::exclude_t<X0_1405B3950>, const C0_1405B3950, const C1_1405B3950, const C2_1405B3950, const C3_1405B3950, C4_1405B3950>::traverse<C4_1405B3950, Visit_1405B3950>(Visit_1405B3950) const;
+template void entt::basic_view<entt::entity, entt::exclude_t<X0_1405B3950>, const C0_1405B2FD0, const C1_1405B2FD0, const C2_1405B2FD0, const C3_1405B2FD0, C4_1405B2FD0>::traverse<C4_1405B2FD0, Visit_1405B3950>(Visit_1405B3950) const;

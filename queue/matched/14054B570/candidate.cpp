@@ -11,7 +11,7 @@ struct Delegate_1405F4690
 
 // Paged sparse set: the entity's bits 8-19 pick a page and its low byte the slot; a slot holds an index into the
 // instances, with 0xFFFFF in its low 20 bits when empty.
-struct Pool_14054B570
+struct Table_14057FED0
 {
     char _unk0x00[0x8];
     unsigned int** ppPages;             // 0x08
@@ -28,9 +28,9 @@ struct Registry_14057FCC0
 {
     Pool_14057FCC0& Assure();   // 0x000000014057FCC0
 };
-void sub_000000014057FED0(Pool_14054B570* pStorage, unsigned int nKey);   // 0x000000014057FED0
+unsigned char* sub_000000014057FED0(Table_14057FED0* pPool, unsigned int nEntity);   // 0x000000014057FED0
 
-static __forceinline bool Contains_14054B570(Pool_14054B570* pStorage, unsigned int nKey)
+static __forceinline bool Contains_14054B570(Table_14057FED0* pStorage, unsigned int nKey)
 {
     unsigned long long nPage = (nKey >> 8) & 0xFFF;
     unsigned int** pPages = pStorage->ppPages;
@@ -38,7 +38,7 @@ static __forceinline bool Contains_14054B570(Pool_14054B570* pStorage, unsigned 
         && (pPages[nPage][nKey & 0xFF] & 0xFFFFF) != 0xFFFFF;
 }
 
-static __forceinline char* Get_14054B570(Pool_14054B570* pStorage, unsigned int nKey)
+static __forceinline char* Get_14054B570(Table_14057FED0* pStorage, unsigned int nKey)
 {
     return &pStorage->pInstances[pStorage->ppPages[(nKey >> 8) & 0xFFF][nKey & 0xFF]];
 }
@@ -47,7 +47,7 @@ static __forceinline char* Get_14054B570(Pool_14054B570* pStorage, unsigned int 
 // 0x000000014054B570
 char* sub_000000014054B570(void* pOwner, unsigned int nKey)
 {
-    Pool_14054B570* pStorage = reinterpret_cast<Pool_14054B570*>(&static_cast<Registry_14057FCC0*>(pOwner)->Assure());
+    Table_14057FED0* pStorage = reinterpret_cast<Table_14057FED0*>(&static_cast<Registry_14057FCC0*>(pOwner)->Assure());
     if (Contains_14054B570(pStorage, nKey))
         return Get_14054B570(pStorage, nKey);
     sub_000000014057FED0(pStorage, nKey);

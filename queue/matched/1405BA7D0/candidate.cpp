@@ -7,21 +7,21 @@ struct IAllocator_14053D7B0
     virtual void Free(void* pMemory);
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
-struct Element_14059E830
+struct Object_1405A1CA0
 {
+    ~Object_1405A1CA0();   // 0x00000001405A1CA0
     char a[0x160];
 };
-void sub_00000001405A1CA0(Element_14059E830* pElement);   // 0x00000001405A1CA0
 struct Vector_1405BA7D0
 {
-    Element_14059E830* pBegin;   // 0x00
-    Element_14059E830* pEnd;   // 0x08
-    Element_14059E830* pCapacity;   // 0x10
+    Object_1405A1CA0* pBegin;   // 0x00
+    Object_1405A1CA0* pEnd;   // 0x08
+    Object_1405A1CA0* pCapacity;   // 0x10
 };
-inline void DestroyRange_1405BA7D0(Element_14059E830* pFirst, Element_14059E830* pLast)
+inline void DestroyRange_1405BA7D0(Object_1405A1CA0* pFirst, Object_1405A1CA0* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
-        sub_00000001405A1CA0(pFirst);
+        pFirst->~Object_1405A1CA0();
 }
 
 // Releases a vector of 0x160-byte elements: destroys each one, frees the storage through the allocator and leaves
@@ -32,7 +32,7 @@ void sub_00000001405BA7D0(Vector_1405BA7D0* pVector)
     if (pVector->pBegin)
     {
         DestroyRange_1405BA7D0(pVector->pBegin, pVector->pEnd);
-        Element_14059E830* pStorage = pVector->pBegin;
+        Object_1405A1CA0* pStorage = pVector->pBegin;
         if (pStorage)
             sub_00000001406DC3E0()->Free(pStorage);
         pVector->pBegin = 0;

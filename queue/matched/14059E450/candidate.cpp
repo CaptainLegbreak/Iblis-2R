@@ -21,8 +21,8 @@ struct Record_140597870
     Record_140597870(const Record_140597870& tOther);   // 0x0000000140597870
 };
 
-struct Element_1405458F0;
-void sub_0000000140548210(Element_1405458F0* pElement);   // 0x0000000140548210
+struct Object_140548210;
+Object_140548210* sub_0000000140548210(Object_140548210* pThis);   // 0x0000000140548210
 
 struct Vector_14059E450
 {
@@ -50,7 +50,7 @@ void Vector_14059E450::Reserve(unsigned long long nCount)
             new (pOut) Record_140597870(*p);
         pEnd = pData + nSize;
         for (Record_140597870* p = pData; p != pEnd; ++p)
-            sub_0000000140548210(reinterpret_cast<Element_1405458F0*>(p));
+            sub_0000000140548210(reinterpret_cast<Object_140548210*>(p));
         if (!bFixed)
         {
             void* pMemory = pData;

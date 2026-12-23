@@ -23,14 +23,15 @@ struct Record_1405973C0
     char aRest[0x68 - 0x18];
 };
 
-void sub_0000000140548190(void* pFirst, void* pLast);   // 0x0000000140548190
+struct SharedPtr_140548190;
+void sub_0000000140548190(SharedPtr_140548190* pFirst, SharedPtr_140548190* pLast);   // 0x0000000140548190
 
 // 0x00000001405973C0
 void sub_00000001405973C0(Record_1405973C0* pFirst, Record_1405973C0* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
     {
-        sub_0000000140548190(pFirst->pData, pFirst->pData + pFirst->nCount);
+        sub_0000000140548190((SharedPtr_140548190*)pFirst->pData, (SharedPtr_140548190*)(pFirst->pData + pFirst->nCount));
         if (pFirst->nCapacity >= 0)
         {
             void* pMemory = pFirst->pData;

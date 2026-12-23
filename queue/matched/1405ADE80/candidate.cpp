@@ -18,7 +18,7 @@ struct Block_1405ADE80
     unsigned long long nCount;              // 0x00
     char unk0x08[0x48 - 0x08];
 };
-void sub_00000001405C1200(Block_1405ADE80* pTo, Block_1405ADE80* pFrom);   // 0x00000001405C1200
+unsigned long long* sub_00000001405C1200(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001405C1200
 
 struct Object_1405ADE80
 {
@@ -38,7 +38,7 @@ Object_1405ADE80* sub_00000001405ADE80(Object_1405ADE80* pThis, Object_1405ADE80
     pThis->nFlag = pOther->nFlag;
     Block_1405ADE80* pBlock = &pThis->tBlock;
     pBlock->nCount = 1;
-    sub_00000001405C1200(pBlock, &pOther->tBlock);
+    sub_00000001405C1200((unsigned long long*)pBlock, (const unsigned long long*)&pOther->tBlock);
     pThis->p108 = pOther->p108;
     pThis->p110 = pOther->p110;
     pOther->p108 = nullptr;

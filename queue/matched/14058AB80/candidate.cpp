@@ -258,8 +258,9 @@ struct Loader_1407B9990
         return tLoaded.tResource;
     }
 };
-void* sub_00000001407B9990();   // 0x00000001407B9990
-__forceinline Loader_1407B9990* GetLoader() { return static_cast<Loader_1407B9990*>(sub_00000001407B9990()); }
+struct Registry_1407B9990;
+Registry_1407B9990* sub_00000001407B9990();   // 0x00000001407B9990
+__forceinline Loader_1407B9990* GetLoader() { return static_cast<Loader_1407B9990*>(((void*)sub_00000001407B9990())); }
 
 unsigned int sub_00000001400DD590(const char* szText, unsigned int nHash);   // 0x00000001400DD590
 static inline unsigned char ToLower_14058AB80(int c)

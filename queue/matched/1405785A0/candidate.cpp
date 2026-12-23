@@ -22,8 +22,8 @@ struct Resource_14091E930
 
 struct Array_14057F5E0;
 void sub_000000014057F5E0(Array_14057F5E0* pThis, Array_14057F5E0* pOther);   // 0x000000014057F5E0
-struct Object_14057DEF0;
-Object_14057DEF0* sub_000000014057DEF0(Object_14057DEF0* pThis, Object_14057DEF0* pOther);   // 0x000000014057DEF0
+struct Record_14057DEF0;
+Record_14057DEF0* sub_000000014057DEF0(Record_14057DEF0* pThis, Record_14057DEF0* pOther);   // 0x000000014057DEF0
 
 struct List_1405785A0
 {
@@ -62,7 +62,7 @@ struct Owner_1405785A0
 void Owner_1405785A0::RemoveAt(unsigned long long nIndex)
 {
     Entry_1405785A0 tLast(static_cast<Entry_1405785A0&&>(pEnd[-1]));
-    sub_000000014057DEF0((Object_14057DEF0*)&pBegin[nIndex], (Object_14057DEF0*)&tLast);
+    sub_000000014057DEF0((Record_14057DEF0*)&pBegin[nIndex], (Record_14057DEF0*)&tLast);
     Entry_1405785A0* pBack = pEnd - 1;
     if (pBack->pResource)
         pBack->pResource->Release();

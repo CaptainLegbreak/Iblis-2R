@@ -22,18 +22,18 @@ struct RefPtr_000000014057B250
     }
 };
 
-struct RefArray_000000014057B250
+struct OwnerArray_14057E3E0
 {
     RefPtr_000000014057B250* pData;         // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10 (top bit is a flag)
 };
 
-void sub_000000014057E3E0(RefArray_000000014057B250* pArray, unsigned long long nCapacity);   // 0x000000014057E3E0
+void sub_000000014057E3E0(OwnerArray_14057E3E0* pArray, unsigned long long nCount);   // 0x000000014057E3E0
 
 // Appends a reference (taking a new reference count); the value may live in the array itself.
 // 0x000000014057B250
-void sub_000000014057B250(RefArray_000000014057B250* pArray, const RefPtr_000000014057B250* pValue)
+void sub_000000014057B250(OwnerArray_14057E3E0* pArray, const RefPtr_000000014057B250* pValue)
 {
     unsigned long long nIndex = pValue - pArray->pData;
     unsigned long long nCapacity = pArray->nCapacity & 0x7FFFFFFFFFFFFFFFull;

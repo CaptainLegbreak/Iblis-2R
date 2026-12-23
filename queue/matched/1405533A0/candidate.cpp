@@ -1,23 +1,25 @@
-struct sub_00000001405533A0_Object;
+struct String_140035890;
 
-void sub_0000000140111C30(sub_00000001405533A0_Object* pObject, const sub_00000001405533A0_Object* pSource);   // 0x0000000140111C30
-void sub_000000014057C900(void* pMember, const void* pSource);   // 0x000000014057C900
+struct View_140111C30;
+String_140035890* sub_0000000140111C30(String_140035890* pString, const View_140111C30* pView);   // 0x0000000140111C30
+struct Storage_14057C900;
+Storage_14057C900* sub_000000014057C900(Storage_14057C900* pThis, const Storage_14057C900* pOther);   // 0x000000014057C900
 
-struct sub_00000001405533A0_Object
+struct String_140035890
 {
     unsigned char aUnknown00[0xB8];
     unsigned char nState;
     unsigned char aUnknownB9[7];
     unsigned char aMember[8];
 
-    sub_00000001405533A0_Object& sub_00000001405533A0(const sub_00000001405533A0_Object& source);
+    String_140035890& sub_00000001405533A0(const String_140035890& source);
 };
 
 // 0x00000001405533A0
-sub_00000001405533A0_Object& sub_00000001405533A0_Object::sub_00000001405533A0(const sub_00000001405533A0_Object& source)
+String_140035890& String_140035890::sub_00000001405533A0(const String_140035890& source)
 {
-    sub_0000000140111C30(this, &source);
+    sub_0000000140111C30(this, (const View_140111C30*)&source);
     nState = source.nState;
-    sub_000000014057C900(aMember, source.aMember);
+    sub_000000014057C900((Storage_14057C900*)aMember, (const Storage_14057C900*)source.aMember);
     return *this;
 }

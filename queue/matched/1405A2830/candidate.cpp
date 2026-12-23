@@ -7,7 +7,7 @@ struct Entry_1405A2830
     bool bFlag;                         // 0x120
 };
 
-struct SmallArray_1405A2830
+struct Array_1405A3000
 {
     void* pData;                        // 0x00
     unsigned long long nSize;           // 0x08
@@ -23,21 +23,21 @@ struct SmallArray_1405A2830
     }
 };
 
-struct Outer_1405A2830
+struct Array_1405A3180
 {
     void* pFirst;                       // 0x000
     void* pLast;                        // 0x008
     void* pCapacity;                    // 0x010
     Entry_1405A2830 aEntries[3];        // 0x018
-    SmallArray_1405A2830 tArray;        // 0x390
+    Array_1405A3000 tArray;        // 0x390
 };
 
-void sub_00000001405A3180(Outer_1405A2830* pThis, Outer_1405A2830* pOther);   // 0x00000001405A3180
-void sub_00000001405A3000(SmallArray_1405A2830* pThis, SmallArray_1405A2830* pOther);   // 0x00000001405A3000
+void sub_00000001405A3180(Array_1405A3180* pThis, Array_1405A3180* pOther);   // 0x00000001405A3180
+void sub_00000001405A3000(Array_1405A3000* pThis, Array_1405A3000* pOther);   // 0x00000001405A3000
 
 // Move-constructs the object: the vector, the three entries with their flags, then the small array.
 // 0x00000001405A2830
-Outer_1405A2830* sub_00000001405A2830(Outer_1405A2830* pThis, Outer_1405A2830* pOther)
+Array_1405A3180* sub_00000001405A2830(Array_1405A3180* pThis, Array_1405A3180* pOther)
 {
     pThis->pFirst = 0;
     pThis->pLast = 0;

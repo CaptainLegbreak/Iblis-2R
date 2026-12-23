@@ -1,5 +1,6 @@
 extern const void* const g_0000000141658BC0;   // 0x0000000141658BC0
-void sub_000000014057EB70(void* pValue);   // 0x000000014057EB70
+struct HandleArray_14057EB70;
+void sub_000000014057EB70(HandleArray_14057EB70* pArray);   // 0x000000014057EB70
 struct IAllocator_14053D7B0
 {
     virtual void Slot0();
@@ -28,7 +29,7 @@ void sub_000000014059C7D0(Vector_14059C7D0* pVector)
         Element_14059C7D0* pEnd = pVector->pEnd;
         for (Element_14059C7D0* pElement = pVector->pBegin; pElement != pEnd; ++pElement)
         {
-            sub_000000014057EB70(pElement->aValue);
+            sub_000000014057EB70((HandleArray_14057EB70*)pElement->aValue);
             pElement->pVtbl = g_0000000141658BC0;
         }
         Element_14059C7D0* pOld = pVector->pBegin;

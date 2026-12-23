@@ -1,5 +1,5 @@
-struct sub_000000014098D230_Object;
-void sub_00000001400F9220(sub_000000014098D230_Object* pObject, unsigned long long nValue);   // 0x00000001400F9220
+struct U64HashTable_1400F9220;
+void sub_00000001400F9220(U64HashTable_1400F9220* pMap, unsigned long long nRequested);   // 0x00000001400F9220
 
 struct Hash_14057E9E0
 {
@@ -16,7 +16,7 @@ bool sub_000000014057E9E0(Hash_14057E9E0* pHash)
     unsigned long long nBuckets = pHash->nBuckets;
     if ((float)pHash->nSize / (float)nBuckets > pHash->fMaxLoad)
     {
-        sub_00000001400F9220((sub_000000014098D230_Object*)pHash, nBuckets * 2);
+        sub_00000001400F9220((U64HashTable_1400F9220*)pHash, nBuckets * 2);
         return true;
     }
     return false;

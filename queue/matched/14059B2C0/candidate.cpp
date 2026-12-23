@@ -8,8 +8,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct SmallVector_14059E590;
-void Assign(SmallVector_14059E590* pThis, SmallVector_14059E590* pOther);   // 0x00000001401EBDB0
+struct Array_1401EBDB0;
+void Assign(Array_1401EBDB0* pThis, Array_1401EBDB0* pOther);   // 0x00000001401EBDB0
 struct Object_14059E620;
 Object_14059E620* sub_000000014059E620(Object_14059E620* pThis, Object_14059E620* pOther);   // 0x000000014059E620
 
@@ -30,7 +30,7 @@ struct SmallVector_14059E620
         pData = aInline;
         nSize = 0;
         nCapacity = (long long)0x8000000000000001;
-        Assign((SmallVector_14059E590*)this, (SmallVector_14059E590*)&tOther);
+        Assign((Array_1401EBDB0*)this, (Array_1401EBDB0*)&tOther);
     }
     ~SmallVector_14059E620()
     {

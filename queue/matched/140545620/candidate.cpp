@@ -8,7 +8,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_0000000140548190(void* pFirst, void* pLast);   // 0x0000000140548190
+struct SharedPtr_140548190;
+void sub_0000000140548190(SharedPtr_140548190* pFirst, SharedPtr_140548190* pLast);   // 0x0000000140548190
 
 // A 16-byte element.
 struct Element_140545620
@@ -25,7 +26,7 @@ struct Buffer_140545620
 
     ~Buffer_140545620()
     {
-        sub_0000000140548190(pData, pData + nSize);
+        sub_0000000140548190((SharedPtr_140548190*)pData, (SharedPtr_140548190*)(pData + nSize));
         if (nCapacity >= 0)
         {
             void* pMemory = pData;

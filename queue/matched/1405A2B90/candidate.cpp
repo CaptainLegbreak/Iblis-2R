@@ -25,10 +25,10 @@ void sub_00000001405B71B0(Entry_1405B71B0* pFirst, Entry_1405B71B0* pLast);   //
 void Release(void* pData);   // 0x000000014091C340
 // iblis: differs the image passes the item in rcx here (as in 0x1405B71B0 and 0x1405442A0)
 
-struct Object_1405A28F0;
-void sub_00000001405A32A0(Object_1405A28F0* pThis, Object_1405A28F0* pOther);   // 0x00000001405A32A0
+struct Array_1405A32A0;
+void sub_00000001405A32A0(Array_1405A32A0* pThis, Array_1405A32A0* pOther);   // 0x00000001405A32A0
 
-struct Object_1405A28F0
+struct Array_1405A32A0
 {
     Entry_1405B71B0* pFirst;              // 0x00 (0x118-byte entries)
     long long pLast;                     // 0x08
@@ -43,7 +43,7 @@ struct Object_1405A28F0
 // Move assignment: drops this record's entries and takes over the other's, moves the two strings across, then
 // releases this record's item and takes the other's.
 // 0x00000001405A2B90
-Object_1405A28F0* sub_00000001405A2B90(Object_1405A28F0* pThis, Object_1405A28F0* pOther)
+Array_1405A32A0* sub_00000001405A2B90(Array_1405A32A0* pThis, Array_1405A32A0* pOther)
 {
     if (pThis != pOther)
     {

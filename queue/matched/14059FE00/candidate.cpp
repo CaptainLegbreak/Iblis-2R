@@ -13,17 +13,17 @@ public:
 };
 
 // A shared pointer: the object and its reference count (moved by 0x140097000).
-struct Member20_14057E040
+struct SharedPtr_140097000
 {
     void* pObject;                          // 0x00
     RefCount_0000000140847080* pRefCount;   // 0x08
 
-    Member20_14057E040(Member20_14057E040&& tOther) : pObject(tOther.pObject), pRefCount(tOther.pRefCount)
+    SharedPtr_140097000(SharedPtr_140097000&& tOther) : pObject(tOther.pObject), pRefCount(tOther.pRefCount)
     {
         tOther.pObject = nullptr;
         tOther.pRefCount = nullptr;
     }
-    __forceinline ~Member20_14057E040()
+    __forceinline ~SharedPtr_140097000()
     {
         if (pRefCount)
         {
@@ -38,7 +38,7 @@ struct Member20_14057E040
         }
     }
 };
-Member20_14057E040* OwnedPair_14057DE10(Member20_14057E040* pThis, Member20_14057E040* pRight);   // 0x0000000140097000
+SharedPtr_140097000* OwnedPair_14057DE10(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
 
 // Drops one reference through a count already read (the element's destroy path).
 __forceinline void Release_14059FE00(RefCount_0000000140847080* pCount)
@@ -53,13 +53,13 @@ __forceinline void Release_14059FE00(RefCount_0000000140847080* pCount)
 
 struct Item_14059FE00
 {
-    Member20_14057E040 tShared;             // 0x00
+    SharedPtr_140097000 tShared;             // 0x00
     int n10;                                // 0x10
     bool b14;                               // 0x14
     bool b15;                               // 0x15
 
     Item_14059FE00(Item_14059FE00&& tOther)
-        : tShared(static_cast<Member20_14057E040&&>(tOther.tShared)), n10(tOther.n10), b14(tOther.b14), b15(tOther.b15)
+        : tShared(static_cast<SharedPtr_140097000&&>(tOther.tShared)), n10(tOther.n10), b14(tOther.b14), b15(tOther.b15)
     {
     }
     Item_14059FE00& operator=(Item_14059FE00&& tOther)

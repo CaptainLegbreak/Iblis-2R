@@ -8,7 +8,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Object_14057E1E0
+struct Array_14057F360
 {
     void* pData;                            // 0x00
     unsigned long long nCount;              // 0x08
@@ -19,11 +19,11 @@ struct Object_14057E1E0
     int nC;                                 // 0x80
     int nD;                                 // 0x84
 };
-void sub_000000014057F360(Object_14057E1E0* pThis, Object_14057E1E0* pFrom);   // 0x000000014057F360
+void sub_000000014057F360(Array_14057F360* pArray, Array_14057F360* pOther);   // 0x000000014057F360
 
 // Assigns the object: drops the owned buffer and copies the rest from pFrom.
 // 0x000000014057E1E0
-Object_14057E1E0* sub_000000014057E1E0(Object_14057E1E0* pThis, Object_14057E1E0* pFrom)
+Array_14057F360* sub_000000014057E1E0(Array_14057F360* pThis, Array_14057F360* pFrom)
 {
     if (pThis != pFrom)
     {

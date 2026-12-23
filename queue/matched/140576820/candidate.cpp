@@ -16,7 +16,7 @@ struct TreeNode
 };
 void sub_00000001401047C0(void* pTree, TreeNode* pNode);   // 0x00000001401047C0
 
-struct Item_140576910
+struct Object_14057D5C0
 {
     char unk0x00[0x10];
     TreeNode* pRoot;                // 0x10
@@ -26,8 +26,8 @@ struct Item_140576910
     long long nCapacity;            // 0x48, negative when the storage is not owned
     char aInline[0x88 - 0x50];      // 0x50
 
-    Item_140576910(Item_140576910&& other) noexcept;   // 0x000000014057D460
-    __forceinline ~Item_140576910()
+    Object_14057D5C0(Object_14057D5C0&& other) noexcept;   // 0x000000014057D460
+    __forceinline ~Object_14057D5C0()
     {
         if (nCapacity >= 0)
         {
@@ -46,7 +46,7 @@ struct Item_140576910
     }
 };
 
-void sub_000000014057D5C0(Item_140576910* pLeft, Item_140576910* pRight);   // 0x000000014057D5C0
+Object_14057D5C0* sub_000000014057D5C0(Object_14057D5C0* pThis, Object_14057D5C0* pOther);   // 0x000000014057D5C0
 
 struct Object_14057D540
 {
@@ -56,15 +56,15 @@ struct Object_14057D540
 struct Pool_140576820
 {
     char unk0x00[0x38];
-    Item_140576910* pBegin;                   // 0x38
-    Item_140576910* pEnd;                     // 0x40
+    Object_14057D5C0* pBegin;                   // 0x38
+    Object_14057D5C0* pEnd;                     // 0x40
 };
 
 // Removes a component of an EnTT storage by moving the last one into its place and dropping the last.
 // 0x0000000140576820
 void sub_0000000140576820(Pool_140576820* pPool, unsigned long long nIndex)
 {
-    Item_140576910 tLast(static_cast<Item_140576910&&>(pPool->pEnd[-1]));
+    Object_14057D5C0 tLast(static_cast<Object_14057D5C0&&>(pPool->pEnd[-1]));
     sub_000000014057D5C0(&pPool->pBegin[nIndex], &tLast);
     reinterpret_cast<Object_14057D540*>(pPool->pEnd - 1)->~Object_14057D540();
     --pPool->pEnd;

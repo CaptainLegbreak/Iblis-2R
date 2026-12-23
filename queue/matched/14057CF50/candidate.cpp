@@ -2,8 +2,8 @@ struct Owned_14057CF50;
 void Release();   // 0x00000001406435A0
 // (declared as the other units have it; it frees the object passed in rcx)
 
-struct Member20_14057E040;
-Member20_14057E040* sub_0000000140097000(Member20_14057E040* pTo, Member20_14057E040* pFrom);   // 0x0000000140097000
+struct SharedPtr_140097000;
+SharedPtr_140097000* sub_0000000140097000(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
 struct SharedPointer_14057E510;
 SharedPointer_14057E510* sub_000000014057E510(SharedPointer_14057E510* pTo, SharedPointer_14057E510* pFrom);   // 0x000000014057E510
 
@@ -36,7 +36,7 @@ Record_14057CF50& Record_14057CF50::operator=(Record_14057CF50&& tOther)
         reinterpret_cast<void (*)(Owned_14057CF50*)>(Release)(pOwned);
     pOwned = tOther.pOwned;
     tOther.pOwned = nullptr;
-    sub_0000000140097000((Member20_14057E040*)aMemberB8, (Member20_14057E040*)tOther.aMemberB8);
+    sub_0000000140097000((SharedPtr_140097000*)aMemberB8, (SharedPtr_140097000*)tOther.aMemberB8);
     sub_000000014057E510((SharedPointer_14057E510*)aMemberC8, (SharedPointer_14057E510*)tOther.aMemberC8);
     return *this;
 }

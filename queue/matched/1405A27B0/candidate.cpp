@@ -13,7 +13,7 @@ struct Element_1405A27B0
     char aData[0x138];
 };
 
-struct Object_1405A27B0
+struct Array_1405A37A0
 {
     Element_1405A27B0* pData;               // 0x00
     unsigned long long nCount;              // 0x08
@@ -23,11 +23,11 @@ struct Object_1405A27B0
 };
 
 void sub_00000001405B72A0(Element_1405A27B0* pBegin, Element_1405A27B0* pEnd);   // 0x00000001405B72A0
-void sub_00000001405A37A0(Object_1405A27B0* pThis, const Object_1405A27B0* pOther);   // 0x00000001405A37A0
+void sub_00000001405A37A0(Array_1405A37A0* pThis, Array_1405A37A0* pOther);   // 0x00000001405A37A0
 
 // Copy assignment: releases the current elements and storage, copies the other's, then the flag.
 // 0x00000001405A27B0
-Object_1405A27B0* sub_00000001405A27B0(Object_1405A27B0* pThis, const Object_1405A27B0* pOther)
+Array_1405A37A0* sub_00000001405A27B0(Array_1405A37A0* pThis, const Array_1405A37A0* pOther)
 {
     if (pThis != pOther)
     {
@@ -38,7 +38,7 @@ Object_1405A27B0* sub_00000001405A27B0(Object_1405A27B0* pThis, const Object_140
             sub_0000000140BB4BD0()->Free(pMemory);
             pThis->pData = 0;
         }
-        sub_00000001405A37A0(pThis, pOther);
+        sub_00000001405A37A0(pThis, (Array_1405A37A0*)pOther);
     }
     pThis->bFlag = pOther->bFlag;
     return pThis;

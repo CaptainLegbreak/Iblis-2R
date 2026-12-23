@@ -1,5 +1,5 @@
 struct sub_0000000140565F30_Unit;
-struct sub_0000000140565F30_Event;
+struct Entry_14057BEF0;
 
 struct sub_0000000140567FE0_Unit
 {
@@ -30,7 +30,8 @@ struct sub_0000000140567FE0_Event
     void* aUnk28[11];
 };
 
-void sub_000000014057BDF0(void* pQueue, sub_0000000140565F30_Event* pEvent);   // 0x000000014057BDF0
+struct Array_14057BEF0;
+void sub_000000014057BDF0(Array_14057BEF0* pThis, const Entry_14057BEF0* pEntry);   // 0x000000014057BDF0
 
 // 0x0000000140567FE0
 void sub_0000000140567FE0(char* pThis, sub_0000000140567FE0_Pair* pPair)
@@ -41,5 +42,5 @@ void sub_0000000140567FE0(char* pThis, sub_0000000140567FE0_Pair* pPair)
     tEvent.pUnkD8 = tEvent.pUnit->pUnkD8;
     tEvent.pTarget = pPair->pTarget;
     tEvent.nTargetId = tEvent.pTarget->nId;
-    sub_000000014057BDF0(pThis + 0x1010, (sub_0000000140565F30_Event*)&tEvent);
+    sub_000000014057BDF0((Array_14057BEF0*)(pThis + 0x1010), (const Entry_14057BEF0*)((Entry_14057BEF0*)&tEvent));
 }

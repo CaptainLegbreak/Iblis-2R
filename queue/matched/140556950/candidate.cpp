@@ -1,5 +1,5 @@
 // Ported by tools/clone_port.py from the verified 0x00000001407082A0 (sub_00000001407082A0): the same code once relocations are masked.
-struct Record_140644A30
+struct Component_140556510
 {
     char pad00[0xD0];
 };
@@ -22,23 +22,23 @@ struct Sparse_1407082A0
     }
 };
 
-struct Table_140644A30 : Sparse_1407082A0
+struct Pool_140556510 : Sparse_1407082A0
 {
     char pad18[0x38 - 0x18];
-    Record_140644A30* pRecords;             // 0x38
+    Component_140556510* pRecords;             // 0x38
 };
 
-Table_140644A30* Assure(void* pSource);   // 0x0000000140580D80
-Record_140644A30* sub_0000000140556510(Table_140644A30* pTable, void* pSource, unsigned int nHandle);   // 0x0000000140556510
+Pool_140556510* Assure(void* pSource);   // 0x0000000140580D80
+Component_140556510* sub_0000000140556510(Pool_140556510* pPool, void* pRegistry, unsigned int nEntity);   // 0x0000000140556510
 
 // Looks up a record by handle in an EnTT-style sparse table (page = bits 8-19, slot = low byte, 0xFFFFF in a slot's low
 // 20 bits means empty); a miss goes to the slow path sub_0000000140556510.
 // Contains() and SparseRef() are separate inline helpers: the original reads the slot twice, once for the check and once
 // for the index, which only happens when the second read comes from its own page lookup.
 // 0x0000000140556950
-Record_140644A30* sub_0000000140556950(void* pSource, unsigned int nHandle)
+Component_140556510* sub_0000000140556950(void* pSource, unsigned int nHandle)
 {
-    Table_140644A30* pTable = Assure(pSource);
+    Pool_140556510* pTable = Assure(pSource);
     if (pTable->Contains(nHandle))
     {
         return &pTable->pRecords[pTable->SparseRef(nHandle)];

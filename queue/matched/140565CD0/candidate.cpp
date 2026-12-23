@@ -41,7 +41,7 @@ struct Message_140565CD0
 
 struct sub_0000000140565F30_Unit;
 
-struct sub_0000000140565F30_Event
+struct Entry_14057BEF0
 {
     int nType;                           // +0x00
     void* pData;                         // +0x08
@@ -60,10 +60,11 @@ struct sub_0000000140565F30_Event
     long long unk0x70;
     long long unk0x78;
 
-    sub_0000000140565F30_Event() {}
+    Entry_14057BEF0() {}
 };
 
-void sub_000000014057BDF0(void* pQueue, sub_0000000140565F30_Event* pEvent);   // 0x000000014057BDF0
+struct Array_14057BEF0;
+void sub_000000014057BDF0(Array_14057BEF0* pThis, const Entry_14057BEF0* pEntry);   // 0x000000014057BDF0
 
 struct Owner_140565CD0
 {
@@ -85,5 +86,5 @@ void sub_0000000140565CD0(Owner_140565CD0* pOwner, const Event_140565CD0* pEvent
     message.f24 = pEvent->f14;
     message.n28 = pEvent->n18;
     message.n2C = pEvent->n1C;
-    sub_000000014057BDF0(pOwner->aQueue, (sub_0000000140565F30_Event*)&message);
+    sub_000000014057BDF0((Array_14057BEF0*)pOwner->aQueue, (const Entry_14057BEF0*)((Entry_14057BEF0*)&message));
 }

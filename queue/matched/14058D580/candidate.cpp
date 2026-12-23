@@ -137,7 +137,7 @@ struct PoolData_14058D580
     }
 };
 
-struct PoolVector_14058D580
+struct Vector_1401B27F0
 {
     PoolData_14058D580* pBegin;            // 0x00
     PoolData_14058D580* pEnd;              // 0x08
@@ -145,11 +145,11 @@ struct PoolVector_14058D580
 
     unsigned long long size() const { return pEnd - pBegin; }
 };
-void sub_00000001401B27F0(PoolVector_14058D580* pVector, unsigned long long nSize);   // 0x00000001401B27F0
+void sub_00000001401B27F0(Vector_1401B27F0* pThis, unsigned long long nNewSize);   // 0x00000001401B27F0
 
 struct Registry_14058D580
 {
-    PoolVector_14058D580 tPools;           // 0x00
+    Vector_1401B27F0 tPools;           // 0x00
 
     Pool_14058D580& Assure();
 };

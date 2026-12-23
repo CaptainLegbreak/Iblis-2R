@@ -8,16 +8,16 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Element_1405458F0
+struct Object_140548210
 {
     char aData[0xE8];
 };
 
-void sub_0000000140548210(Element_1405458F0* pElement);   // 0x0000000140548210
+Object_140548210* sub_0000000140548210(Object_140548210* pThis);   // 0x0000000140548210
 
 struct Array_1405458F0
 {
-    Element_1405458F0* pData;
+    Object_140548210* pData;
     unsigned long long nCount;
     long long nCapacity;   // negative: storage not owned
 };
@@ -26,8 +26,8 @@ struct Array_1405458F0
 // 0x00000001405458F0
 void sub_00000001405458F0(Array_1405458F0* pArray)
 {
-    Element_1405458F0* pEnd = pArray->pData + pArray->nCount;
-    for (Element_1405458F0* pElement = pArray->pData; pElement != pEnd; ++pElement)
+    Object_140548210* pEnd = pArray->pData + pArray->nCount;
+    for (Object_140548210* pElement = pArray->pData; pElement != pEnd; ++pElement)
         sub_0000000140548210(pElement);
     if (pArray->nCapacity >= 0)
     {

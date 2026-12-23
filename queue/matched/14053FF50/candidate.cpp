@@ -16,7 +16,8 @@ struct Any_14053FF50
 };
 
 int sub_00000001405421E0();   // 0x00000001405421E0
-void sub_00000001401B5690(void* pValue, void* pArg1, void* pArg2, void* pArg3);   // 0x00000001401B5690
+struct D2EventDispatcher;
+void sub_00000001401B5690(D2EventDispatcher* pDispatcher, void* pContext, const int* pFirst, const int* pLast);   // 0x00000001401B5690
 
 inline void* Cast_14053FF50(Any_14053FF50* pAny)
 {
@@ -39,5 +40,5 @@ inline void* Cast_14053FF50(Any_14053FF50* pAny)
 // 0x000000014053FF50
 void sub_000000014053FF50(Any_14053FF50* pAny, void* pArg1, void* pArg2, void* pArg3)
 {
-    sub_00000001401B5690(Cast_14053FF50(pAny), pArg1, pArg2, pArg3);
+    sub_00000001401B5690((D2EventDispatcher*)(Cast_14053FF50(pAny)), pArg1, (const int*)pArg2, (const int*)pArg3);
 }

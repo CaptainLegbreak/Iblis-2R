@@ -19,12 +19,13 @@ struct Record_1405B7150
 };
 
 void sub_00000001405B7150(Record_1405B7150* pBegin, Record_1405B7150* pEnd);   // 0x00000001405B7150
-void sub_00000001405A2AF0(void* pObject);   // 0x00000001405A2AF0
+struct Object_1405A2AF0;
+void sub_00000001405A2AF0(Object_1405A2AF0* self);   // 0x00000001405A2AF0
 
-struct Object_00000001405A2960;
-void sub_00000001404CA380(Object_00000001405A2960* pObject);   // 0x00000001404CA380
+struct Array_1404CA380;
+void sub_00000001404CA380(Array_1404CA380* pArray);   // 0x00000001404CA380
 
-struct Object_00000001405A2960
+struct Array_1404CA380
 {
     char _unk0x000[0x18];
     char tFirst[0x128];                 // 0x018
@@ -36,7 +37,7 @@ struct Object_00000001405A2960
 };
 
 // 0x00000001405A2960
-void sub_00000001405A2960(Object_00000001405A2960* pObject)
+void sub_00000001405A2960(Array_1404CA380* pObject)
 {
     sub_00000001405B7150(pObject->pRecords, pObject->pRecords + pObject->nRecords);
     if (pObject->nCapacity >= 0)
@@ -45,8 +46,8 @@ void sub_00000001405A2960(Object_00000001405A2960* pObject)
         sub_0000000140BB4BD0()->Free(pMemory);
         pObject->pRecords = nullptr;
     }
-    sub_00000001405A2AF0(pObject->tThird);
-    sub_00000001405A2AF0(pObject->tSecond);
-    sub_00000001405A2AF0(pObject->tFirst);
+    sub_00000001405A2AF0((Object_1405A2AF0*)pObject->tThird);
+    sub_00000001405A2AF0((Object_1405A2AF0*)pObject->tSecond);
+    sub_00000001405A2AF0((Object_1405A2AF0*)pObject->tFirst);
     sub_00000001404CA380(pObject);
 }

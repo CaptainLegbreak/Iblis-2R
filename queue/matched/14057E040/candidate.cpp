@@ -26,7 +26,7 @@ struct Pair_14057E040
     long long nSecond;
 };
 
-struct Member20_14057E040
+struct SharedPtr_140097000
 {
     char aData[0x10];
 };
@@ -37,7 +37,7 @@ struct Member38_14057E040
 };
 
 // Move-assign each member (both are separate functions, likely the members' own operator=).
-Member20_14057E040* sub_0000000140097000(Member20_14057E040* pThis, Member20_14057E040* pRight);   // 0x0000000140097000
+SharedPtr_140097000* sub_0000000140097000(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
 Member38_14057E040* sub_000000014057F740(Member38_14057E040* pThis, Member38_14057E040* pRight);   // 0x000000014057F740
 
 struct Record_14057E040
@@ -45,7 +45,7 @@ struct Record_14057E040
     int nId;                                    // 0x00
     Owned_14057E040 tOwned;                     // 0x08
     Pair_14057E040 tPair;                       // 0x10
-    Member20_14057E040 tFirst;                  // 0x20
+    SharedPtr_140097000 tFirst;                  // 0x20
     void* pValue;                               // 0x30
     Member38_14057E040 tSecond;                 // 0x38
 

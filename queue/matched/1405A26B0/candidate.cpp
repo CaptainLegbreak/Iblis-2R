@@ -10,17 +10,17 @@ struct RefCounted_1405A26B0
     long nRefs;
 };
 
-struct Inner_1405A26B0
+struct String_140088E90
 {
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
     void* pData[0xB];
 };
 
-void MoveFrom(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc); // 0x0000000140088E90
 
 struct Holder_1405A26B0
 {
     int nValue;
-    Inner_1405A26B0 inner;
+    String_140088E90 inner;
     void* pObject;
     RefCounted_1405A26B0* pRef;
 };
@@ -29,7 +29,7 @@ struct Holder_1405A26B0
 Holder_1405A26B0* sub_00000001405A26B0(Holder_1405A26B0* pThis, Holder_1405A26B0* pOther)
 {
     pThis->nValue = pOther->nValue;
-    MoveFrom(&pThis->inner, &pOther->inner);
+    (&pThis->inner)->MoveFrom(*(String_140088E90*)(&pOther->inner));
     RefCounted_1405A26B0* pRef = pOther->pRef;
     void* pObject = pOther->pObject;
     pOther->pRef = nullptr;

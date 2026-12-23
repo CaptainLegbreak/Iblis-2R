@@ -9,7 +9,7 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 
-struct Holder_14057D3F0
+struct Array_14057F4B0
 {
     void* pData;                                // 0x00
     char aUnk08[0x08];
@@ -19,10 +19,10 @@ struct Holder_14057D3F0
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014057F4B0(Holder_14057D3F0* pThis, const Holder_14057D3F0* pOther);   // 0x000000014057F4B0
+void sub_000000014057F4B0(Array_14057F4B0* pThis, Array_14057F4B0* pOther);   // 0x000000014057F4B0
 
 // 0x000000014057D3F0
-Holder_14057D3F0* sub_000000014057D3F0(Holder_14057D3F0* pThis, const Holder_14057D3F0* pOther)
+Array_14057F4B0* sub_000000014057D3F0(Array_14057F4B0* pThis, const Array_14057F4B0* pOther)
 {
     if (pThis != pOther)
     {
@@ -32,7 +32,7 @@ Holder_14057D3F0* sub_000000014057D3F0(Holder_14057D3F0* pThis, const Holder_140
             sub_0000000140BB4BD0()->Free(pData);
             pThis->pData = nullptr;
         }
-        sub_000000014057F4B0(pThis, pOther);
+        sub_000000014057F4B0(pThis, (Array_14057F4B0*)pOther);
     }
     pThis->nValue = pOther->nValue;
     return pThis;

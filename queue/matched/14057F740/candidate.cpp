@@ -21,7 +21,8 @@ struct Member38_14057E040
     long long nCapacity;            // 0x10
 };
 
-void sub_0000000140548190(void* pFirst, void* pLast);   // 0x0000000140548190
+struct SharedPtr_140548190;
+void sub_0000000140548190(SharedPtr_140548190* pFirst, SharedPtr_140548190* pLast);   // 0x0000000140548190
 void sub_000000014057ED20(Member38_14057E040* pThis, Member38_14057E040* pRight);   // 0x000000014057ED20
 
 // Move assignment: destroys this array's elements, frees its storage, then takes the right-hand array's.
@@ -30,7 +31,7 @@ Member38_14057E040* sub_000000014057F740(Member38_14057E040* pThis, Member38_140
 {
     if (pThis != pRight)
     {
-        sub_0000000140548190(pThis->pData, pThis->pData + pThis->nCount);
+        sub_0000000140548190((SharedPtr_140548190*)pThis->pData, (SharedPtr_140548190*)(pThis->pData + pThis->nCount));
         if (pThis->nCapacity >= 0)
         {
             void* pMemory = pThis->pData;

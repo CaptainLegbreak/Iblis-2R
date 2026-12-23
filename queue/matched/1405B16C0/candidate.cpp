@@ -6,22 +6,22 @@
 #include <tuple>
 
 namespace entt { enum class entity : std::uint32_t; }
-struct C0_1405B16C0 { int aData[28]; };
-struct C1_1405B16C0 { int aData[52]; };
-struct C2_1405B16C0 { int aData[4]; };
-struct C3_1405B16C0 { int aData[24]; };
+struct C0_1405B10E0 { int aData[28]; };
+struct C1_1405B10E0 { int aData[52]; };
+struct C2_1405B10E0 { int aData[4]; };
+struct C3_1405B10E0 { int aData[24]; };
 
-struct Visit_1405B16C0;
+struct Visit_1405B10E0;
 // Argument 1 is unused (LTCG drops the setup); what the caller passed there is not known.
-void sub_000000014056D640(const Visit_1405B16C0* pThis, void* pUnused1, const C0_1405B16C0& t0, const C1_1405B16C0& t1, const C2_1405B16C0& t2, C3_1405B16C0& t3);   // 0x000000014056D640
+void sub_000000014056D640(const Visit_1405B10E0* pThis, void* pUnused1, C0_1405B10E0& t0, const C1_1405B10E0& t1, const C2_1405B10E0& t2, const C3_1405B10E0& t3);   // 0x000000014056D640
 
-struct Visit_1405B16C0
+struct Visit_1405B10E0
 {
     void* aCaptures[8];
 
-    void operator()(entt::entity, const C0_1405B16C0& t0, const C1_1405B16C0& t1, const C2_1405B16C0& t2, C3_1405B16C0& t3) const
+    void operator()(entt::entity, const C0_1405B10E0& t0, const C1_1405B10E0& t1, const C2_1405B10E0& t2, C3_1405B10E0& t3) const
     {
-        sub_000000014056D640(this, nullptr, t0, t1, t2, t3);
+        sub_000000014056D640(this, nullptr, (C0_1405B10E0&)t0, t1, t2, (const C3_1405B10E0&)t3);
     }
 };
 
@@ -31,4 +31,4 @@ struct Visit_1405B16C0
 struct X0_1405B16C0 { int nUnused; };
 
 // 0x00000001405B16C0
-template void entt::basic_view<entt::entity, entt::exclude_t<X0_1405B16C0>, const C0_1405B16C0, const C1_1405B16C0, const C2_1405B16C0, C3_1405B16C0>::traverse<C3_1405B16C0, Visit_1405B16C0>(Visit_1405B16C0) const;
+template void entt::basic_view<entt::entity, entt::exclude_t<X0_1405B16C0>, const C0_1405B10E0, const C1_1405B10E0, const C2_1405B10E0, C3_1405B10E0>::traverse<C3_1405B10E0, Visit_1405B10E0>(Visit_1405B10E0) const;

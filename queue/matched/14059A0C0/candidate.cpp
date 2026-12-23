@@ -1,6 +1,6 @@
 // Removes the element at an index by moving the last element into its place and dropping the last one.
-struct Element_1406045A0;
-void sub_00000001405A2CE0(Element_1406045A0* pDest, Element_1406045A0* pSource);   // 0x00000001405A2CE0
+struct Array_1405A2CE0;
+void sub_00000001405A2CE0(Array_1405A2CE0* pThis, Array_1405A2CE0* pFrom);   // 0x00000001405A2CE0
 struct Array_1405A2C50;
 void sub_00000001405A2C50(Array_1405A2C50* pArray);   // 0x00000001405A2C50
 
@@ -21,14 +21,14 @@ struct List_14059A0C0
         pData = aInline;
         nSize = 0;
         nCapacity = (long long)0x8000000000000008ull;
-        sub_00000001405A2CE0((Element_1406045A0*)this, (Element_1406045A0*)&t);
+        sub_00000001405A2CE0((Array_1405A2CE0*)this, (Array_1405A2CE0*)&t);
     }
     List_14059A0C0& operator=(List_14059A0C0&& t)
     {
         if (this != &t)
         {
             sub_00000001405A2C50((Array_1405A2C50*)this);
-            sub_00000001405A2CE0((Element_1406045A0*)this, (Element_1406045A0*)&t);
+            sub_00000001405A2CE0((Array_1405A2CE0*)this, (Array_1405A2CE0*)&t);
         }
         return *this;
     }

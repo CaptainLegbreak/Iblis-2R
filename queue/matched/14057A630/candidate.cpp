@@ -13,17 +13,17 @@ public:
 };
 
 // A shared pointer: the object and its reference count (moved by 0x140097000).
-struct Member20_14057E040
+struct SharedPtr_140097000
 {
     void* pObject;                          // 0x00
     RefCount_0000000140847080* pRefCount;   // 0x08
 
-    Member20_14057E040(Member20_14057E040&& tOther) : pObject(tOther.pObject), pRefCount(tOther.pRefCount)
+    SharedPtr_140097000(SharedPtr_140097000&& tOther) : pObject(tOther.pObject), pRefCount(tOther.pRefCount)
     {
         tOther.pObject = nullptr;
         tOther.pRefCount = nullptr;
     }
-    __forceinline ~Member20_14057E040()
+    __forceinline ~SharedPtr_140097000()
     {
         if (pRefCount)
         {
@@ -38,7 +38,7 @@ struct Member20_14057E040
         }
     }
 };
-Member20_14057E040* OwnedPair_14057DE10(Member20_14057E040* pThis, Member20_14057E040* pRight);   // 0x0000000140097000
+SharedPtr_140097000* OwnedPair_14057DE10(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
 
 // Drops one reference through a count already read (the element's destroy path).
 __forceinline void Release_14057A630(RefCount_0000000140847080* pCount)
@@ -54,8 +54,8 @@ __forceinline void Release_14057A630(RefCount_0000000140847080* pCount)
 struct Owner_14057A630
 {
     char pad00[0x38];
-    Member20_14057E040* pBegin;             // 0x38
-    Member20_14057E040* pEnd;               // 0x40
+    SharedPtr_140097000* pBegin;             // 0x38
+    SharedPtr_140097000* pEnd;               // 0x40
 
     void RemoveAt(unsigned long long nIndex);
 };
@@ -64,7 +64,7 @@ struct Owner_14057A630
 // 0x000000014057A630
 void Owner_14057A630::RemoveAt(unsigned long long nIndex)
 {
-    Member20_14057E040 tLast(static_cast<Member20_14057E040&&>(pEnd[-1]));
+    SharedPtr_140097000 tLast(static_cast<SharedPtr_140097000&&>(pEnd[-1]));
     OwnedPair_14057DE10(&pBegin[nIndex], &tLast);
     Release_14057A630(pEnd[-1].pRefCount);
     --pEnd;

@@ -1,6 +1,7 @@
 // iblis: std:c++17
 struct Element_0000000140548120;
-void sub_00000001405977A0(void* , void* );   // 0x00000001405977A0
+struct Item_1405977A0;
+Item_1405977A0* sub_00000001405977A0(Item_1405977A0* pThis, Item_1405977A0* pOther);   // 0x00000001405977A0
 void sub_0000000140548120(Element_0000000140548120 *, Element_0000000140548120 *);   // 0x0000000140548120
 
 // Lifted from the image's own code with Ghidra's decompiler, its shape then found by search: names and types are inferred.
@@ -24,7 +25,7 @@ void* sub_000000014057B3A0(long long *pObject, void* pArg2, void* pArg3)
     {
         do
         {
-            sub_00000001405977A0(pValue2, pArg3);
+            sub_00000001405977A0((Item_1405977A0*)pValue2, (Item_1405977A0*)pArg3);
             pValue2 = (void* )((long long)pValue2 + 0x130);
             pArg3 = (void* )((long long)pArg3 + 0x130);
         }

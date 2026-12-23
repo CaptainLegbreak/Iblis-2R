@@ -6,24 +6,24 @@
 #include <tuple>
 
 namespace entt { enum class entity : std::uint32_t; }
-struct C0_1405B22F0 { int aData[34]; };
-struct C1_1405B22F0 { int aData[52]; };
-struct C2_1405B22F0 { int aData[202]; };
+struct C0_1405B2100 { int aData[34]; };
+struct C1_1405B2100 { int aData[52]; };
+struct C2_1405B2100 { int aData[202]; };
 struct C3_1405B22F0
 {
     void* pUnknown00;                   // 0x00
     void* pValue;                       // 0x08
 };
 
-void sub_0000000140601E60(const C0_1405B22F0& tFirst, void* pValue, C1_1405B22F0& t1, const C2_1405B22F0& t2);   // 0x0000000140601E60
+void sub_0000000140601E60(C0_1405B2100& tFirst, void* pValue, const C1_1405B2100& t1, const C2_1405B2100& t2);   // 0x0000000140601E60
 
 struct Visit_1405B22F0
 {
     void* aCaptures[8];
 
-    void operator()(entt::entity, const C0_1405B22F0& t0, C1_1405B22F0& t1, const C2_1405B22F0& t2, const C3_1405B22F0& t3) const
+    void operator()(entt::entity, const C0_1405B2100& t0, C1_1405B2100& t1, const C2_1405B2100& t2, const C3_1405B22F0& t3) const
     {
-        sub_0000000140601E60(t0, t3.pValue, t1, t2);
+        sub_0000000140601E60((C0_1405B2100&)t0, t3.pValue, (const C1_1405B2100&)t1, t2);
     }
 };
 
@@ -33,4 +33,4 @@ struct Visit_1405B22F0
 struct X0_1405B22F0 { int nUnused; };
 
 // 0x00000001405B22F0
-template void entt::basic_view<entt::entity, entt::exclude_t<X0_1405B22F0>, const C0_1405B22F0, C1_1405B22F0, const C2_1405B22F0, const C3_1405B22F0>::traverse<C1_1405B22F0, Visit_1405B22F0>(Visit_1405B22F0) const;
+template void entt::basic_view<entt::entity, entt::exclude_t<X0_1405B22F0>, const C0_1405B2100, C1_1405B2100, const C2_1405B2100, const C3_1405B22F0>::traverse<C1_1405B2100, Visit_1405B22F0>(Visit_1405B22F0) const;
