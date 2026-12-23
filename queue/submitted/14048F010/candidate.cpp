@@ -1,0 +1,315 @@
+#include "D2Assert.h"
+
+struct D2UnitStrc;
+struct UnitEvent;
+struct D2SeedStrc
+{
+    unsigned int nLowSeed;                  // 0x00
+    unsigned int nHighSeed;                 // 0x04
+};
+struct D2GameStrc
+{
+    char unk0x00[0x106];
+    unsigned char nItemsTxtVersion;         // 0x106
+    char unk0x107[0x69];
+    int dwGameFrame;                        // 0x170
+    char unk0x174[0x20BC];
+    D2UnitStrc* pPlayerList[128];           // 0x2230
+    D2UnitStrc* pMonsterList[128];          // 0x2630
+    D2UnitStrc* pObjectList[128];           // 0x2A30
+    D2UnitStrc* pItemList[128];             // 0x2E30
+    D2UnitStrc* pMissileList[128];          // 0x3230
+};
+struct D2DynamicPathStrc
+{
+    unsigned short wOffsetX;                // 0x00
+    unsigned short wPosX;                   // 0x02
+    unsigned short wOffsetY;                // 0x04
+    unsigned short wPosY;                   // 0x06
+    char unk0x08[0x68];
+    D2UnitStrc* pTargetUnit;                // 0x70
+};
+struct D2StaticPathStrc
+{
+    char unk0x00[0x10];
+    int nXPos;                              // 0x10
+    int nYPos;                              // 0x14
+};
+struct D2StatListStrc
+{
+    char unk0x00[0x1C];
+    int dwFlags;                            // 0x1C
+};
+struct AiCommand
+{
+    int unk0x00;
+    int unk0x04;
+    int unk0x08;
+    int unk0x0C;
+    int nCommand;                           // 0x10
+    int nTargetType;                        // 0x14
+    int y;                                  // 0x18
+    int nKind;                              // 0x1C
+    void* unk0x20;                          // 0x20
+};
+struct D2AiControlStrc
+{
+    char unk0x00[0x44];
+    int dwAiParam[3];                       // 0x44
+    AiCommand* pCurrentCommand;             // 0x50
+    char unk0x58[0x8];
+    D2GameStrc* pGame;                      // 0x60
+    int dwOwnerGUIDEx;                      // 0x68
+    int dwOwnerTypeEx;                      // 0x6C
+};
+struct D2PathInfoStrc
+{
+    char unk0x00[0x24];
+    int nVelocity;                          // 0x24
+    unsigned char nSteps;                   // 0x28
+};
+struct D2MonsterDataStrc
+{
+    void* pMonStatsTxt;                     // 0x00
+    char unk0x08[0x30];
+    D2AiControlStrc* pAiControl;            // 0x38
+    D2PathInfoStrc* pPathInfo;              // 0x40
+};
+struct D2UnitStrc
+{
+    int dwUnitType;                         // 0x000
+    int dwClassId;                          // 0x004
+    int dwUnitId;                           // 0x008
+    int mode;                         // 0x00C
+    D2MonsterDataStrc* pMonsterData;        // 0x010
+    char unk0x18[0x10];
+    D2SeedStrc pSeed;                       // 0x028
+    char unk0x30[0x8];
+    union
+    {
+        D2DynamicPathStrc* pDynamicPath;    // 0x038
+        D2StaticPathStrc* pStaticPath;      // 0x038
+    };
+    char unk0x40[0x48];
+    D2StatListStrc* stats;                  // 0x088
+    char unk0x90[0x94];
+    unsigned int dwFlagEx;                  // 0x124
+    unsigned int secondaryFlags;            // 0x128
+    int dwOwnerGUID;                        // 0x12C
+    char unk0x130[0x18];
+    UnitEvent* pLinkedUnits;                // 0x148
+    char unk0x150[0x8];
+    D2UnitStrc* pListNext;                  // 0x158
+    char unk0x160[0x5D];
+    unsigned char nItemsTxtVersion;         // 0x1BD
+};
+
+inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
+{
+    unsigned long long lSeed = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
+    pSeed->nLowSeed = static_cast<unsigned int>(lSeed);
+    pSeed->nHighSeed = static_cast<unsigned int>(lSeed >> 32);
+    return static_cast<unsigned int>(lSeed);
+}
+
+struct ModeChange
+{
+    int nMode;                              // 0x00
+    D2UnitStrc* pUnit;                      // 0x08
+    D2UnitStrc* target;                     // 0x10
+    int nX;                                 // 0x18
+    int nY;                                 // 0x1C
+    void* pReserved20;                      // 0x20
+    void* pReserved28;                      // 0x28
+};
+void sub_00000001403E5120(D2UnitStrc* pUnit, int nMode, ModeChange* pModeChange);   // 0x00000001403E5120
+void sub_00000001403E4A40(D2GameStrc* pGame, ModeChange* pModeChange, int bSet);   // 0x00000001403E4A40
+
+__forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTarget)
+{
+    ModeChange tModeChange;
+    sub_00000001403E5120(pUnit, nMode, &tModeChange);
+    tModeChange.target = pTarget;
+    sub_00000001403E4A40(pGame, &tModeChange, 1);
+}
+
+struct D2MonStatsTxt
+{
+    char unk0x00[0x68];
+    short nVelocity;                        // 0x68
+    short nRun;                             // 0x6A
+    char unk0x6C[0x24];
+    short nAiParam0[3];                     // 0x90
+    short nAiParam1[3];                     // 0x96
+    short nAiParam2[3];                     // 0x9C
+    char unk0xA2[0x122];
+    short nSkill1;                          // 0x1C4
+};
+struct D2AiTickParamStrc
+{
+    D2AiControlStrc* pAiControl;            // 0x00
+    char unk0x08[0x20];
+    D2MonStatsTxt* pMonstatsTxt;            // 0x28
+    char unk0x30[0xC];
+    unsigned char nDifficulty;              // 0x3C
+};
+// The callee's own verified body, so that the registers it leaves alone are known to the caller.
+// 0x0000000140377260
+static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+{
+    switch (nUnitType)
+    {
+    case 0:
+        return &pGame->pPlayerList[nUnitGUID & 0x7F];
+    case 1:
+        return &pGame->pMonsterList[nUnitGUID & 0x7F];
+    case 2:
+        return &pGame->pObjectList[nUnitGUID & 0x7F];
+    case 3:
+        return &pGame->pMissileList[nUnitGUID & 0x7F];
+    case 4:
+        return &pGame->pItemList[nUnitGUID & 0x7F];
+    }
+    return nullptr;
+}
+D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x00000001403772D0
+int sub_00000001404130C0(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2);   // 0x00000001404130C0
+int sub_00000001404134B0(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x00000001404134B0
+D2UnitStrc* sub_0000000140414D20(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pTargetArgs, int* pDistance, void* pSearchArgs, unsigned char nFlags);   // 0x0000000140414D20
+int sub_000000014042C2B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, unsigned long long pTarget);   // 0x000000014042C2B0
+void sub_000000014042C5B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nFrames);   // 0x000000014042C5B0
+void sub_000000014042C680(D2GameStrc* pGame, D2UnitStrc* pUnit, int nDelay);   // 0x000000014042C680
+int sub_000000014042C800(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);   // 0x000000014042C800
+// iblis: differs the image moves the third argument as a 64-bit pointer here; the units that declare it int pass a constant 0
+int sub_00000001404B0570(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pUnit, int nArg4, int nArg5, int nVelocity, unsigned char nArg7);   // 0x00000001404B0570
+
+inline D2AiControlStrc* MONSTERS_GetAiControl(D2UnitStrc* pUnit)
+{
+    if (pUnit && pUnit->dwUnitType == 1 && pUnit->pMonsterData)
+        return pUnit->pMonsterData->pAiControl;
+    return nullptr;
+}
+
+inline D2UnitStrc* AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)
+{
+    D2AiControlStrc* pAiControl = MONSTERS_GetAiControl(pUnit);
+    if (!pAiControl || !pAiControl->pGame)
+        return nullptr;
+    return sub_00000001403772D0(pAiControl->pGame, pAiControl->dwOwnerTypeEx, pAiControl->dwOwnerGUIDEx);
+}
+
+inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
+{
+    D2_ASSERT(pGame);
+    D2UnitStrc** ppUnit = sub_0000000140377260(nUnitType, pGame, nUnitId);
+    if (ppUnit)
+    {
+        for (D2UnitStrc* pUnit = *ppUnit; pUnit; pUnit = pUnit->pListNext)
+        {
+            if (pUnit->dwUnitId == nUnitId)
+                return pUnit;
+        }
+    }
+    return nullptr;
+}
+
+inline int MONSTERS_GetRunVelocityBonus(const D2MonStatsTxt* pMonStatsTxt)
+{
+    int nBonus = 100;
+    if (pMonStatsTxt->nVelocity > 0)
+        nBonus = 100 * pMonStatsTxt->nRun / pMonStatsTxt->nVelocity - 100;
+    return nBonus;
+}
+
+inline D2PathInfoStrc* MONSTERS_GetPathInfo(D2UnitStrc* pUnit)
+{
+    if (pUnit->dwUnitType == 1 && pUnit->pMonsterData)
+        return pUnit->pMonsterData->pPathInfo;
+    return nullptr;
+}
+
+inline void AITACTICS_SetVelocity(D2UnitStrc* pUnit, int nVelocity, unsigned char nSteps)
+{
+    D2PathInfoStrc* pPathInfo = MONSTERS_GetPathInfo(pUnit);
+    if (nVelocity)
+        pPathInfo->nVelocity = nVelocity;
+    pPathInfo->nSteps = nSteps;
+}
+
+// A follower's turn: keeps up with its owner, faster the farther away it is, and otherwise fights what it or its owner has found nearby.
+// 0x000000014048F010
+void sub_000000014048F010(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+{
+    D2AiControlStrc* pAiControl = pAiTickParam->pAiControl;
+    D2UnitStrc* pOwner = AIGENERAL_GetMinionOwner(pUnit);
+    if (pOwner)
+    {
+        pAiControl->dwAiParam[2] = pOwner->dwUnitId;
+        const int nOwnerDistance = sub_00000001404130C0(pUnit, pOwner);
+        const int nOwnerMode = pOwner->mode;
+        D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;
+        const unsigned char nDifficulty = pAiTickParam->nDifficulty;
+        if (nOwnerDistance > 50)
+        {
+            sub_00000001404B0570(pGame, pOwner, pUnit, 3, 0, 0, 0);
+            return;
+        }
+        const int nBonus = MONSTERS_GetRunVelocityBonus(pMonStatsTxt);
+        int nVelocity = 100;
+        if (nBonus < 100)
+            nVelocity = nBonus;
+        if (nOwnerDistance > 28)
+        {
+            sub_00000001404B0570(pGame, pOwner, pUnit, 0, 0, 100, 0);
+            return;
+        }
+        if (nOwnerDistance > 18)
+        {
+            if ((nOwnerMode == 2 || nOwnerMode == 6) && sub_00000001404B0570(pGame, pOwner, pUnit, 0, 0, 0, 0))
+                return;
+            if (nOwnerMode == 3 && sub_00000001404B0570(pGame, pOwner, pUnit, 0, 0, 100, 0))
+                return;
+        }
+        int nDistance;
+        int bCombat;
+        D2UnitStrc* pOwnerTarget = sub_0000000140414D20(pGame, pOwner, pAiControl, &bCombat, &nDistance, nDifficulty);
+        D2UnitStrc* pTarget = sub_0000000140414D20(pGame, pUnit, pAiControl, &nDistance, &bCombat, nDifficulty);
+        if (!pTarget || nDistance > 28 || !sub_00000001404134B0(pUnit, pTarget))
+        {
+            if (!pOwnerTarget || sub_00000001404130C0(pUnit, pOwnerTarget) >= 28 || !sub_00000001404134B0(pUnit, pOwnerTarget))
+            {
+                if (nOwnerDistance > 16)
+                    sub_00000001404B0570(pGame, pOwner, pUnit, 0, 0, 0, 0);
+                else
+                    sub_000000014042C5B0(pGame, pUnit, 15);
+                return;
+            }
+            pTarget = pOwnerTarget;
+        }
+        if (bCombat)
+        {
+            if (static_cast<int>(SEED_RollRandomNumber(&pUnit->pSeed) % 100) < pMonStatsTxt->nAiParam2[nDifficulty])
+            {
+                sub_000000014042C2B0(pGame, pUnit, pMonStatsTxt->nSkill1, reinterpret_cast<unsigned long long>(pTarget));
+                return;
+            }
+            AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
+            sub_000000014042C680(pGame, pUnit, pMonStatsTxt->nAiParam0[nDifficulty]);
+            return;
+        }
+        if (static_cast<int>(SEED_RollRandomNumber(&pUnit->pSeed) % 100) < pMonStatsTxt->nAiParam1[nDifficulty])
+            AITACTICS_SetVelocity(pUnit, nVelocity, 40);
+        sub_000000014042C800(pGame, pUnit, pTarget, 2, 0, 0, 1, 0);
+        return;
+    }
+    if (pAiControl->dwAiParam[2])
+    {
+        pOwner = SUNIT_GetServerUnit(pGame, 0, pAiControl->dwAiParam[2]);
+        if (pOwner)
+        {
+            sub_00000001404B0570(pGame, pOwner, pUnit, 3, 0, 0, 0);
+            return;
+        }
+    }
+    sub_000000014042C5B0(pGame, pUnit, 10);
+}
