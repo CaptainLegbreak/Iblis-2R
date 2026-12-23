@@ -1,0 +1,69 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140443B00",
+ "target": "sub_0000000140443B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, GetStatOr, GetOwnerGuidB"
+ ],
+ "functions_verified": [
+  "0x0000000140443B00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x227",
+   "callee": "0x00000001403B6D00",
+   "name": "sub_00000001403B6D00",
+   "argument": 6,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x227",
+   "callee": "0x00000001403B6D00",
+   "name": "sub_00000001403B6D00",
+   "argument": 11,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x26f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "41858bf2aeff315bd962f81bea9ff88788de5b708286d4401c69c1e44f017cc0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:30:42",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:38:28Z",
+   "released": "2026-12-22 21:49:41Z",
+   "reason": "register choice for the skill id (r14 for r15) and the cast id's default (r12 for r14), plus arguments 5 and 10 of 0x1403B6D00, which the link dropped (not in ltcg_dropped_args.json yet)",
+   "compiles": 5,
+   "distance": 1015,
+   "last_problem": "SKILLS_SrvDo018_DefensiveBuff: ours is 670 bytes, the original is 646",
+   "best": true
+  }
+ ]
+}

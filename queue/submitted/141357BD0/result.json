@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141357BD0",
+ "target": "Map_141357BD0::Erase",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_141357BD0::Get, Slot_141357BD0::~Slot_141357BD0, Node_141357BD0::~Node_141357BD0, ??_GNode_141357BD0@@QEAAPEAXI@Z, Iterator_141357BD0::operator++, Map_141357BD0::End"
+ ],
+ "functions_verified": [
+  "0x0000000141357BD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "42a036ac3a7e71abaceb7304d63b00156aab322d31aaa6034fde9c2c3e38cb25",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:30:38",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:46:09",
+   "released": "2026-12-16 13:46:18",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

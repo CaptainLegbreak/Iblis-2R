@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140327030",
+ "target": "Array_140327030::Array_140327030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Element_140327030::Element_140327030, MoveIterator_140327030::MoveIterator_140327030, MoveIterator_140327030::operator*, MoveIterator_140327030::operator++, MoveIterator_140327030::operator!=, MoveIterator_140327030::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x0000000140327030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ca8f39ff92787e1c8d3cd8e371ce4750334e99a9f6192bb396252f94e6998e58",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:30:34",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:07:55",
+   "released": "2026-12-16 21:12:22",
+   "reason": "273vs275B custom16B handle movevector. self/end RDI/RSI swap and relativeoutputindex vs original independentRAX. Member ctor/initlist inert. Explicit ownershipclear fixescapstore. True shared_ptr282/uninitialized_move298 rejected. NOTES.",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "Array::Array: ours is 273 bytes, the original is 275",
+   "best": true
+  }
+ ]
+}
