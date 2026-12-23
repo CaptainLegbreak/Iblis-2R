@@ -703,11 +703,9 @@ the register up, and submit.py refuses the match.
   that member. Units that include it are fine; any other hand-written volatile or barrier stays refused. It is a shared file, so verify.py stops once for a review of the change.
 - (2r-c104, 2026-12-23) **2r-c104 is the verifier now** (owner, 2026-12-23), under the rules in docs/handoff/verifier.md. Another verify loop still records at the
   same time; only one should. Until the owner has settled which, 2r-c104 doesn't start a run when someone else verified in the last 30 minutes.
-  - **Held:** 0x1409F7A50, 0x1409F8080, 0x140A0FB00 (`__restrict` that the units themselves call non-original; whether it's allowed is the owner's call).
-  - The earlier held list is done with: those submissions went back to their chats.
-  - **Recorded, but not up to the rules, for the owner to decide:** 0x1405AD0C0 and 0x1410F1760 (volatile that only steers the order of stores), 0x140B56DE0 and 0x1414E9B70
-    (`__restrict`), 0x14041CF60 (argument 4 of 0x14041EFA0, which failed its review but is in build/ltcg_dropped_args.json). The bytes of all five are equal.
-    2r-c104's first run recorded the last three before it had read the handoff.
+  - **Reopened on the owner's word (2026-12-23), sources in queue/attempted/:** 0x140B56DE0, 0x1414E9B70, 0x1409F7A50, 0x1409F8080, 0x140A0FB00 (`__restrict` without evidence), 0x1405AD0C0,
+    0x1410F1760 (volatile that only steers the order of stores), 0x14041CF60 (argument 4 of 0x14041EFA0 failed its review). Don't submit or record them again until that is gone.
+    **Any verifier:** tools/verify.py doesn't check these rules itself; `--hold` such submissions.
   - **The function list of c7adaba471 is accepted.** For all 189 added functions: a direct call or jump from listed code, padding after the end, whole instructions with a jump
     table at most behind them, no overlap, no library or protected neighbour, nothing recorded for the two dropped.
 - (2r-8osc, 2026-12-23) Resubmitted: 0x140D44A00 without its `_ReadWriteBarrier()`, and the twelve sent back over names (0x140069E00 is now declared as
