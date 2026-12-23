@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CA75A0",
+ "target": "sub_0000000140CA75A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, All_140CA75A0::All_140CA75A0, Reader_140CA6DA0::Reader_140CA6DA0, Reader_140CA6DA0::~Reader_140CA6DA0, Reader_140CA6DA0::operator=, Segment_1407DBF70::~Segment_1407DBF70, ??_GSegment_1407DBF70@@QEAAPEAXI@Z, Texture_140CA75A0::Texture_140CA75A0, RefCount_140CA75A0::Release, Shared_140CA75A0::reset, ResetState, ResetTexture"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140CA75A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "af2086f63a0b3ca31e0663c0c108faed2f563c3204870f6c8f82fc4ffad0803b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 11:55:05",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 19:52:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

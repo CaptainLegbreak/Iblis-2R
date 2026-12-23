@@ -50,7 +50,7 @@ struct All_140CA75A0
     All_140CA75A0() : nReserved(0), nFirst(0) { memset(&nPad, 0, 20); pSecond = nullptr; nSecond = 0; }
 };
 // Reads the movie file: its device, two buffers and the file's handle.
-struct Reader_140CA75A0
+struct Reader_140CA6DA0
 {
     const void* pVtbl;                      // 0x00
     IDevice_140CA6880* pDevice;             // 0x08
@@ -58,13 +58,13 @@ struct Reader_140CA75A0
     int n14;                                // 0x14
     All_140CA75A0 tAll;
 
-    Reader_140CA75A0() : pVtbl(g_0000000141739030), n10(0), n14(0), tAll() { pDevice = nullptr; }
-    ~Reader_140CA75A0()
+    Reader_140CA6DA0() : pVtbl(g_0000000141739030), n10(0), n14(0), tAll() { pDevice = nullptr; }
+    ~Reader_140CA6DA0()
     {
         pVtbl = g_0000000141739030;
         reinterpret_cast<Owner_140CA6880*>(this)->Shutdown();
     }
-    Reader_140CA75A0& operator=(Reader_140CA75A0&& tOther)
+    Reader_140CA6DA0& operator=(Reader_140CA6DA0&& tOther)
     {
         pDevice = tOther.pDevice;
         n10 = tOther.n10;
@@ -75,10 +75,10 @@ struct Reader_140CA75A0
 
 struct Owned_1407DA150;
 void sub_00000001407DA150(Owned_1407DA150* pOwned);   // 0x00000001407DA150
-struct Segment_140CA75A0
+struct Segment_1407DBF70
 {
     char unk0x00[8];
-    ~Segment_140CA75A0() { sub_00000001407DA150(reinterpret_cast<Owned_1407DA150*>(this)); }
+    ~Segment_1407DBF70() { sub_00000001407DA150(reinterpret_cast<Owned_1407DA150*>(this)); }
 };
 
 struct Range_140CA75A0
@@ -170,11 +170,12 @@ struct Shared_140CA75A0
     }
 };
 
-extern Reader_140CA75A0 g_0000000141A452C0;   // 0x0000000141A452C0
-extern Segment_140CA75A0* g_0000000141A45308;   // 0x0000000141A45308
+extern Reader_140CA6DA0 g_0000000141A452C0;   // 0x0000000141A452C0
+extern Segment_1407DBF70* g_0000000141A45308;   // 0x0000000141A45308
 extern State_140CA75A0 g_0000000141A45310;   // 0x0000000141A45310
 extern Texture_140CA75A0 g_0000000141A45350;   // 0x0000000141A45350
 extern Shared_140CA75A0 g_0000000141A45380;   // 0x0000000141A45380
+// iblis: differs the first word of the shared pointer this function resets: 0x0000000140CA7370 only reads the object through it
 extern Shared_140CA75A0 g_0000000141A45390;   // 0x0000000141A45390
 extern char g_0000000141D0B978[];   // 0x0000000141D0B978
 
@@ -213,8 +214,8 @@ inline void ResetTexture(Texture_140CA75A0& tTexture)
 void sub_0000000140CA75A0()
 {
     reinterpret_cast<Owner_140CA6880*>(&g_0000000141A452C0)->Shutdown();
-    g_0000000141A452C0 = Reader_140CA75A0();
-    Segment_140CA75A0* pSegment = g_0000000141A45308;
+    g_0000000141A452C0 = Reader_140CA6DA0();
+    Segment_1407DBF70* pSegment = g_0000000141A45308;
     g_0000000141A45308 = nullptr;
     delete pSegment;
     ResetState(g_0000000141A45310);
