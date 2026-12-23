@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-23 15:24:19Z",
+  "released": "2026-12-23 18:52:55Z",
+  "reason": "equal but for the frame size: the pass for unused stack arguments doesn't handle rbp set from r11; draft in lane22/for-lane24",
+  "compiles": 6,
+  "distance": 1024,
+  "last_problem": "sub_00000001404552B0: ours is 1050 bytes, the original is 1026",
+  "best": true
+ }
+]
