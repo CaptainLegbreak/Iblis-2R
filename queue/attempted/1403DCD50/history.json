@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:17:59Z",
+  "released": "2026-12-23 22:27:47Z",
+  "reason": "1 byte from equal: one short-jump target in the flag-2 block (ours threads past the next helper's type compare when the monster data is null). The same issue at the umod copy was solved; how, and what was tried for this one, in work/1403DCD50/NOTES.md",
+  "compiles": 66,
+  "distance": 1,
+  "last_problem": "sub_00000001403DCD50: 1 byte(s) differ, first at +0x14c: ours 0a 66 83 48 1a 02 83 3b / original 05 66 83 48 1a 02 83 3b",
+  "best": true
+ }
+]
