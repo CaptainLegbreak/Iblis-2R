@@ -437,6 +437,18 @@ def run(va, src, img, log=True):
     return run_build(va, src, img, log, 'unit')
 
 
+def run_verifier(va, src, img):
+    """run() as the verifier's judgement: nothing is logged, and a unit with the line  // iblis: tls:exe  that is equal without
+    it too is rejected. Asked here and not read from the submission: its result says what the author's machine found."""
+    r = run(va, src, img, log=False)
+    if r['status'] == 'EQUAL' and unit_tls_label(src):
+        r['tls_unneeded'] = equal_without_tls(va_key(va), src, img, 'unit')
+        if r['tls_unneeded'] is not False:
+            r.update(status='REJECTED', problems=['equal without the line "// iblis: tls:exe" too: remove it' if r['tls_unneeded'] else
+                                                  'could not tell whether the line "// iblis: tls:exe" is needed: the unit can\'t be compared without it'])
+    return r
+
+
 ACCEPTED = {}    # the last EQUAL compare's address, object (with any adjustment applied) and symbol: tools/build.py places it
 
 
@@ -506,12 +518,13 @@ def pgo_layouts(img, obj, sym, va, defs, refs, problems):
 
 
 def equal_without_tls(va, src, img, build):
-    """Is the unit equal without its line  // iblis: tls:exe  too? Then it doesn't need the line."""
+    """Is the unit equal without its line  // iblis: tls:exe  too? Then it doesn't need the line. None when that can't be told
+    (it doesn't compile without it, say)."""
     p = os.path.join(os.path.dirname(os.path.abspath(src)), 'without_tls.%d.cpp' % os.getpid())
     try:
         with open(p, 'w', encoding='utf-8') as f:
             f.write(TLS_LINE.sub('//', open(src, encoding='utf-8', errors='replace').read()))
-        return run_build(va, p, img, False, build)['status'] in ('EQUAL', 'INCONSISTENT')
+        return {'EQUAL': True, 'INCONSISTENT': True, 'DIFF': False, 'TOO_PATCHED': False}.get(run_build(va, p, img, False, build)['status'])
     finally:
         for x in (p, p[:-4] + '.obj'):
             if os.path.exists(x):
@@ -813,7 +826,7 @@ def run_build(va, src, img, log, build):
         c.notes.append('  compiled for size: /O%s from "// iblis: opt:%s" (label opt=O%s)' % (unit_opt_label(src), unit_opt_label(src), unit_opt_label(src)))
     if status == 'EQUAL' and unit_tls_label(src):
         c.notes.append('  compiled for an .exe: /GA from "// iblis: tls:exe"')
-    # asked once, for the logged result that submit.py reads; the verifier's compare doesn't depend on it
+    # for the logged result that submit.py reads; the verifier asks for itself (run_verifier)
     tls_unneeded = equal_without_tls(va, src, img, build) if status == 'EQUAL' and log and unit_tls_label(src) else None
     if tls_unneeded:
         c.notes.append('  EQUAL without "// iblis: tls:exe" too: remove the line, submit.py refuses it where it isn\'t needed')

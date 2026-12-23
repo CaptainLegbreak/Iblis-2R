@@ -13,6 +13,8 @@ tools/match.py, the check in tools/submit.py). Run after changing any of them, o
 5. Refused, one unit at a time and without ending the process: another value, two values, the line in a unit that reads
    nothing thread-local, and an object that still reads _tls_index.
 6. submit.py takes a result whose line is needed and refuses one whose line isn't, or wasn't checked.
+7. verify.py's own compare (check() there) asks again: it accepts 0x140132DA0 and rejects 0x1406F5680 with the line, and a unit
+   that can't be compared without it. It accepts 0x1406F5680 without the line, and asks nothing then.
 """
 import json, os, shutil, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -128,6 +130,33 @@ try:
         why = submits(res, source)
         if (why is not None) != (want is not None) or want and want not in why:
             fails.append('6: %s: %s' % (what, why))
+
+    # 7
+    src = open(os.path.join(HERE, 'verify.py')).read()
+    ns = dict(os=os, shutil=shutil, match=match, short=short, img=img, sub=os.path.join(tmp, 'submitted'), WORK=tmp)
+    exec(compile(src[src.index('def check(va):'):src.index('results = {}')], 'verify.py', 'exec'), ns)
+
+    def verdict(va, source):
+        os.makedirs(os.path.join(ns['sub'], short(va)), exist_ok=True)
+        open(os.path.join(ns['sub'], short(va), 'candidate.cpp'), 'w').write(source)
+        return ns['check'](va)[1]
+    asked, real = [], match.equal_without_tls
+    match.equal_without_tls = lambda *x: asked.append(x[0]) or real(*x)
+    try:
+        for what, va, source, want, said in (('needed', '0x0000000140132DA0', needs, 'EQUAL', ''),
+                                             ('not needed', '0x00000001406F5680', LINE + type_id, 'REJECTED', 'remove it'),
+                                             ('no line', '0x00000001406F5680', type_id, 'EQUAL', '')):
+            r = verdict(va, source)
+            if r['status'] != want or said not in (r['problems'] or [''])[0]:
+                fails.append('7: %s: %s %s' % (what, r['status'], r['problems'][:1]))
+        if len(asked) != 2:
+            fails.append('7: asked %d times, expected 2: %s' % (len(asked), asked))
+        match.equal_without_tls = lambda *x: None
+        r = verdict('0x0000000140132DA0', needs)
+        if r['status'] != 'REJECTED' or 'could not tell' not in r['problems'][0]:
+            fails.append('7: not comparable without the line: %s %s' % (r['status'], r['problems'][:1]))
+    finally:
+        match.equal_without_tls = real
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 if fails:

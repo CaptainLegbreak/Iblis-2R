@@ -92,7 +92,7 @@ def check(va):
     os.makedirs(tmp)
     shutil.copy(os.path.join(d, 'candidate.cpp'), tmp)
     try:
-        r = match.run(va, os.path.join(tmp, 'candidate.cpp'), img, log=False)
+        r = match.run_verifier(va, os.path.join(tmp, 'candidate.cpp'), img)
     except Exception as e:          # a tool error is a rejection with the reason, not a crash of the whole run
         r = dict(status='ERROR', problems=['verifier error: %s' % e])
     shutil.rmtree(tmp, ignore_errors=True)
