@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:31:49Z",
+  "released": "2026-12-23 22:47:35Z",
+  "reason": "DIFF same size: owner and the valid-skill flag swap rsi/rdi, otherwise equal (NOTES.md)",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_00000001403FDC50: ours is 533 bytes, the original is 526",
+  "best": true
+ }
+]
