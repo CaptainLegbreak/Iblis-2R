@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B3D990",
+ "target": "sub_0000000140B3D990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Value_140B3D990::Value_140B3D990, Value_140B3D990::~Value_140B3D990, Exchange_140B3D990, Exchange_140B3D990, Exchange_140B3D990, Entry_140B3D990::Entry_140B3D990, Entry_140B3D990::~Entry_140B3D990, ??_GEntry_140B3D990@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140B3D990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "59e9b614a97efde173effe666a7f32d480f3a858143fbf9a43e07b47e2d5e416",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 01:56:18",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:21:28Z",
+   "released": "2026-12-22 13:33:09Z",
+   "reason": "67 bytes register allocation only (r12/r15 swap)",
+   "compiles": 26,
+   "distance": 67,
+   "last_problem": "sub_0000000140B3D990: 67 byte(s) differ, first at +0x2a: ours bc 08 00 00 00 41 3b fc / original bf 08 00 00 00 41 3b ff",
+   "best": true
+  }
+ ]
+}

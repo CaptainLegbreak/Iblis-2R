@@ -1,4 +1,4 @@
-// iblis: std:c++17
+// (standard)
 #include <new>
 // Grows the entry and chain arrays of a chained hash map (16-byte key, 24-byte value) to at least
 // nCapacity (minimum 8), moving each entry into the new storage and destroying the old one.
@@ -6,13 +6,13 @@ struct Allocator_B2FFD0{virtual void Slot0();virtual void*Alloc(unsigned long lo
 
 typedef void* (*Fn_140B3D990)(void* pContext, void* pMemory, unsigned long long nSize, unsigned long long nAlign, bool bFlag, const char* szFile, int nLine);
 
-struct Hooks_140B3D990
+struct Hooks_140B40DC0
 {
     char _pad00[0x08];
     Fn_140B3D990 pfnAlloc;                  // 0x08
     void* pContext;                         // 0x10
 };
-Hooks_140B3D990* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
+Hooks_140B40DC0* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
 
 struct Key_140B3D990
 {
@@ -45,7 +45,7 @@ struct Value_140B3D990
     ~Value_140B3D990()
     {
         void* p = pData;
-        Hooks_140B3D990* pHooks = sub_0000000140B2F0D0();
+        Hooks_140B40DC0* pHooks = sub_0000000140B2F0D0();
         if (p)
             pHooks->pfnAlloc(pHooks->pContext, p, 0, 0, true, 0, 0);
     }
