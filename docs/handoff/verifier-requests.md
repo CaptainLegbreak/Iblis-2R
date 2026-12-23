@@ -17,6 +17,9 @@ How it works:
   any other instruction: it is refused if it touches a slot of the pairing, on either side, and is otherwise the same on both sides anyway. homeslot_slottest passes (it runs what is accepted: 5,042 of 20,000
   pairs, 4,905 before, none wrong), homeslot_pushedtest and homeslot_framelesstest pass. Frees 0x141341930, 2,148 bytes (queue/attempted/141341930/best.cpp).
 - 21:09, 2r-cx7a, note on 0x1413328C0 (submitted): the 0 it passes as argument 0 of 0x140069FB0 stands for a value that isn't known (the callee never reads it); its source lacks the line that says so. Send it back if you want that line in the file.
+- 21:42, 2r-cx7a, `argument`: 0x1413B2170 (DNSServiceResolve) arguments 1 (flags) and 6 (the callback), for 0x14138F870 (my source is byte-equal but for these two setups). The recorded definition writes both itself: edx = 0x400
+  and the callback's address are set in the body, and the argument's slot is only written, never read. The only call is 0x14138F8B4 in 0x14138F870: rdx still holds the interface number there, and nothing is stored at
+  [rsp+30h]. The source passes 0 and nullptr. No other reference to the function.
 
 ## Answered
 - 20:31, 2r-cx7a, `argument`: 0x141101950 argument 0 and 0x141101A60 argument 0. **Pass (2r-c104, 20:40), in the table.**
