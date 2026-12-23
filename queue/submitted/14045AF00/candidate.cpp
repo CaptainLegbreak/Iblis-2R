@@ -128,7 +128,7 @@ int sub_000000014045AE70(unsigned char nVersion, unsigned char nDifficulty, int 
 
 void sub_00000001403C9CA0(void* pUnused, D2UnitStrc* pUnit, int nType, int nState);   // 0x00000001403C9CA0
 long long sub_00000001403B6C30(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, int nSkillId, int nSkillLevel, int nOwnerGuid, int nFunction, int nType, int nState, D2UnitStrc* pOwner);   // 0x00000001403B6C30
-static __declspec(noinline) void sub_00000001403B6D00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, D2UnitStrc* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);
+static __declspec(noinline) void sub_00000001403B6D00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, D2UnitStrc* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);   // 0x00000001403B6D00
 
 // The verified body, kept here so the compiler sees that it keeps no pointer to the events, as the original's
 // whole-program build did.
@@ -207,7 +207,7 @@ struct Defaults_140377340
     char pad107;
     int nValue;              // 0x108
 };
-static __declspec(noinline) Style_140377340 sub_0000000140377340(Defaults_140377340* pDefaults, Unit_140377340* pUnit);
+static __declspec(noinline) Style_140377340 sub_0000000140377340(Defaults_140377340* pDefaults, Unit_140377340* pUnit);   // 0x0000000140377340
 
 // The verified body, kept here so the compiler sees which registers the call leaves alone, as the original's
 // whole-program build did.

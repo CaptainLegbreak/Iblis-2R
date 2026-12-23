@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014045AF00",
+ "target": "sub_000000014045AF00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_SetFlag40, GetOwner, GetCaster, GetStyle, GetOwnerGuid, IsAiState"
+ ],
+ "functions_verified": [
+  "0x0000000140377340",
+  "0x000000014045AF00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x365",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x38b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d5744d47ae073e499bf3ac1a21a292075c153384d42b346af4c260e40a748e98",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:50:42",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l17k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 05:20:04",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, so keep this source. It goes back only because the `_ReadWriteBarrier()` in the copied-in 0x140377340 has no label. Write beside it that it is non-original and give the address in 0x14045AF00 where the original reads the same memory a second time after the call, then resubmit. If th",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
