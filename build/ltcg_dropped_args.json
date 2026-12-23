@@ -4288,6 +4288,25 @@
    "sites": 3,
    "manual": true,
    "evidence": "The body never reads the incoming rcx: the first call in it, 0x140C04930, takes no argument, and the first write is at +0x74. Two calls, at 0x140C2B22B in 0x140C2B070 and at 0x140139D50 in 0x1401389E0, and a tail jump at 0x140C3D4AA in 0x140C3D3B0 set edx, r8 and r9 and leave rcx with an old value. Not recorded yet: its definition has to declare the argument. Checked by the verifier."
+  },
+  "0x0000000140F02E80": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads the incoming r8: a virtual call at +0x33 clears it before the first use, and +0x50 writes it anew. Both calls, at 0x140F030E0 in 0x140F03000 and 0x140F033C1 in 0x140F031F0, set rcx, rdx and r9 and leave r8 alone; no jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Checked by the verifier."
+  },
+  "0x0000000140806D20": {
+   "name": "",
+   "dropped": [
+    4,
+    5
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body only uses the two stack slots as scratch: it writes [entry rsp+28h] at +0x1B and [entry rsp+30h] at +0x143 before it passes their addresses on at +0x14F and +0x15A, and never reads them before. Both calls, at 0x140F03135 in 0x140F03000 and 0x140F03424 in 0x140F031F0, store nothing to [rsp+20h] or [rsp+28h]; no jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the arguments. Checked by the verifier."
   }
  }
 }
