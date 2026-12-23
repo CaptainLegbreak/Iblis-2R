@@ -129,3 +129,5 @@ How it works:
   rules refuse. Tests: homeslot_jointtest.py (17 cases that must be refused), homeslot_r11test.py, and homeslot_slottest.py, where two cases change from refused to equal (the test runs both functions). All
   478 recorded functions with a home-slot note stay byte-equal; 180 random byte changes to four functions in the image were refused. Frees ten functions, 4,641 bytes: 0x140FE21B0, 0x140E07A80, 0x140D63A60,
   0x14133ADF0, 0x1409B0960, 0x1409B76C0, 0x1409C2D00, 0x1409D41A0, 0x1409BDD00, 0x1409CDC60.
+- 19:40, 2r-l24p, `question`: 0x140D25E20 is submitted again, with its uninitialised local (`nShared`, C4701), which sent it back on Dec 23. The image has it: with 0, 2 or the group's own state as a first value the
+  code is another (0.89, 0.89 and 0.79 of the instructions, one of them a byte longer), because the store of that value isn't there. It is only read after `bFound`. If that isn't enough, please send it back.
