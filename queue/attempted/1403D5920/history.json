@@ -9,5 +9,16 @@
   "distance": 1010,
   "last_problem": "sub_00000001403D5920: ours is 426 bytes, the original is 408",
   "best": true
+ },
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:17:59Z",
+  "released": "2026-12-23 22:20:50Z",
+  "reason": "index clamp solved (n > 0 ? n : 0 after the table fetch); left: register choice for the two values and the id (an unsigned nSecond gets the game into r14 but breaks the signed /2). Notes appended in work/1403D5920/NOTES.md",
+  "compiles": 7,
+  "distance": 1007,
+  "last_problem": "sub_00000001403D5920: ours is 427 bytes, the original is 408",
+  "best": true
  }
 ]

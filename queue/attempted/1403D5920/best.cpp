@@ -71,14 +71,16 @@ void sub_00000001403D5920(Unit_1403D5920* pUnit, void* pUnused, int bApply)
     if (!pUnit || pUnit->nType != 1)
         return;
     Defaults_140377340* pDefaults = pUnit->pDefaults;
-    if (!pDefaults || !bApply)
+    if (!pDefaults ? true : !bApply)
         return;
+
     Style_140377340 tStyle = sub_0000000140377340(pDefaults, (Unit_140377340*)pUnit);
     sub_00000001403D4E70((Unit*)pUnit, -75);
-    int nIndex = tStyle.nFirst;
+    unsigned int nSecond = 300;
     int nFirst = 300;
-    int nSecond = 300;
+    int nIndex = tStyle.nFirst;
     D2DataTablesStrc* pTables = GetTables(pDefaults->nVersion);
+    nIndex = nIndex > 0 ? nIndex : 0;
     int nLast = pTables->nLevels - 1;
     Level_1403D5920* pLevel = &pTables->pLevels[nIndex < nLast ? nIndex : nLast];
     if (pLevel)
@@ -87,7 +89,8 @@ void sub_00000001403D5920(Unit_1403D5920* pUnit, void* pUnused, int bApply)
         nFirst = nSecond;
         if (pUnit->nType == 1)
         {
-            int nId = pUnit->nClassId;
+            int nId0 = pUnit->nClassId;
+            int nId = nId0;
             Record_14006CAE0* pRecord = sub_000000014006CAE0(pUnit->nVersion, nId);
             if (pRecord)
                 nId = pRecord->nBaseId;
