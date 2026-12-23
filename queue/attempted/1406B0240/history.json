@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:06:04Z",
+  "released": "2026-12-23 19:54:23Z",
+  "reason": "13 instructions: the same shown-item test as 0x1406B07B0 (widget array in rcx, size in r9, ours r9 and r10), an unused lea r12 of &nSize, and the new rectangle's address kept in rbx at +0x119",
+  "compiles": 31,
+  "distance": 1002,
+  "last_problem": "sub_00000001406B0240+0xde: ?A0x55e83f3f::D2UIWidgetStrc::GetRect is marked 0x140667940 but the original uses 0x184f7031d. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)",
+  "best": true
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:06:04Z",
+  "released": "2026-12-23 19:54:23Z",
+  "reason": "right size, registers xmm3/xmm4 at +0x71, ecx and edx swapped from +0x17c, and the operand order of the bitfield store at +0x274",
+  "compiles": 109,
+  "distance": 1011,
+  "last_problem": "sub_00000001406AF4E0+0x1eb: ?A0xfa1a258b::D2UIWidgetStrc::GetRect is marked 0x140667940 but the original uses 0x1866af251. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one",
+  "best": true
+ }
+]
