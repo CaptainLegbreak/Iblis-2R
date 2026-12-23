@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412ED640",
+ "target": "set_private_data_ptrs",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): bracketend"
+ ],
+ "functions_verified": [
+  "0x00000001412ECB30",
+  "0x00000001412ED2A0",
+  "0x00000001412ED640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "03099686d53cbe022ab10aaac6c30293317a7cb934da516ef73d6529ac9e5dfe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:51:57",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}

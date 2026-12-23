@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412E9F00",
+ "target": "sub_00000001412E9F00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): emit_mov, emit_prefetch, emit_not_with_flags"
+ ],
+ "functions_verified": [
+  "0x00000001412E9F00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c104986ca7c196c2260d84cd17189cc3afaf90ccef381b0929135d503725805e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:51:57",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}
