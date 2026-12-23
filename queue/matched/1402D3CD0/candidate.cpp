@@ -40,7 +40,7 @@ void sub_00000001402D39D0(unsigned char nDataSet, int nType, D2UnitStrc* pUnit, 
 using PropertyApplyFn = int (*)(unsigned char nDataSet, int nType, D2UnitStrc* pUnit, D2UnitStrc* hItem,
     const D2PropertyStrc* ptProperty, int nSet, unsigned short wStat, unsigned short wVal, int nPrevious,
     int nState, int nFlags, void* pContext);
-extern PropertyApplyFn g_0000000142386AB0[]; // 0x000000014163D760
+extern PropertyApplyFn g_000000014163D760[]; // 0x000000014163D760
 static const int g_0000000142386BD8=37; // 37 entries, actual ordinary property function table bound.
 
 static __forceinline void ApplyProperty(unsigned char ver, int nType, D2UnitStrc* pUnit, D2UnitStrc* hItem,
@@ -56,7 +56,7 @@ static __forceinline void ApplyProperty(unsigned char ver, int nType, D2UnitStrc
         const unsigned char nFunction = pPropTxt->nFunc[i];
         if (nFunction >= g_0000000142386BD8)
             break;
-        const PropertyApplyFn pfn = g_0000000142386AB0[nFunction];
+        const PropertyApplyFn pfn = g_000000014163D760[nFunction];
         if (!pfn)
             break;
         const int nResult = pfn(ver, nType, pUnit, hItem, ptProperty, pPropTxt->nSet[i], pPropTxt->wStat[i],

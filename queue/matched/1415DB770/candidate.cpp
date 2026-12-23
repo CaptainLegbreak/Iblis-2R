@@ -9,13 +9,13 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-extern unsigned long long g_0000000141E53C20;   // 0x0000000141EBD9C0
+extern unsigned long long g_0000000141EBD9C0;   // 0x0000000141EBD9C0
 extern char g_0000000141EBD9B0[];   // 0x0000000141EBD9B0
 
 // 0x00000001415DB770
 void sub_00000001415DB770()
 {
-    if (g_0000000141E53C20 & 0x8000000000000000ull)
+    if (g_0000000141EBD9C0 & 0x8000000000000000ull)
         return;
     void* pMemory = (*(void**)g_0000000141EBD9B0);
     sub_0000000140BB4BD0()->Free(pMemory);

@@ -22,7 +22,7 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern const char g_00000001417CB230[];   // 0x00000001417CE9C0
+extern const char g_00000001417CE9C0[];   // 0x00000001417CE9C0
 
 struct SubMessage_14120B5B0
 {
@@ -32,7 +32,7 @@ struct SubMessage_14120B5B0
     void* p18;
 
     SubMessage_14120B5B0()
-        : pVtbl(g_00000001417CB230), p08(0), p10(0), p18(0)
+        : pVtbl(g_00000001417CE9C0), p08(0), p10(0), p18(0)
     {
     }
     static void* operator new(unsigned long long nSize) noexcept

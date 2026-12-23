@@ -33,7 +33,7 @@ struct ProtoString_1413B9650
 
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern void* g_000000014180BE18[];   // 0x0000000141808468
+extern void* g_0000000141808468[];   // 0x0000000141808468
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 struct SubMessage_1413EA5E0
 {
@@ -67,11 +67,11 @@ struct Message_1413EA5E0 : Base_1413EA5E0
         // non-original: the class's vtable store, written once per branch so it stays after the first string check
         if (p40 != g_0000000141DEAF58)
         {
-            pVtbl = g_000000014180BE18;
+            pVtbl = g_0000000141808468;
             delete p40;
         }
         else
-            pVtbl = g_000000014180BE18;
+            pVtbl = g_0000000141808468;
         if ((void*)this != (void*)CharacterTemplateRequest_default_instance_)
         {
             if (p38)

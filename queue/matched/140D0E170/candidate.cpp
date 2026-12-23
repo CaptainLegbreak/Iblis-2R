@@ -6,7 +6,7 @@ public:
 };
 struct IAllocator_00000001415B6610;
 extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
-extern void* g_000000014171E420[];   // 0x000000014179BDC8
+extern void* g_000000014179BDC8[];   // 0x000000014179BDC8
 
 void* sub_00000001401C95E0(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001401C95E0
 // iblis: differs this caller still passes its two arguments in rdx and r8; the constructor itself does not read them
@@ -19,7 +19,7 @@ void* sub_0000000140D0E170(void* pOwner, void* pFirst, void* pSecond)
     if (pMemory)
     {
         sub_00000001401C95E0(pMemory, pFirst, pSecond);
-        *(void***)pMemory = g_000000014171E420;
+        *(void***)pMemory = g_000000014179BDC8;
         return pMemory;
     }
     return 0;

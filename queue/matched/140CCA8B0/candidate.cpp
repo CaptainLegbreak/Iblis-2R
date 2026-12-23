@@ -7,12 +7,12 @@ struct EnumType_000000014014D5A0
 };
 
 void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
-extern const char g_0000000141F6C848[];   // 0x0000000141D346D0
+extern const char g_0000000141D346D0[];   // 0x0000000141D346D0
 extern const char g_0000000141796BF8[];   // 0x0000000141796BF8
 
 struct MonsterHealthPanel_000000014019F5B0 : EnumType_000000014014D5A0
 {
-    MonsterHealthPanel_000000014019F5B0() : EnumType_000000014014D5A0("MiniMenuPanel", ((long long)sub_0000000140665A70("Panel")), g_0000000141F6C848)
+    MonsterHealthPanel_000000014019F5B0() : EnumType_000000014014D5A0("MiniMenuPanel", ((long long)sub_0000000140665A70("Panel")), g_0000000141D346D0)
     {
         pVtbl = g_0000000141796BF8;
     }

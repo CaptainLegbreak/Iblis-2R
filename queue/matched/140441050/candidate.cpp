@@ -1,6 +1,6 @@
 // The virtual copy of a three-value callable: base vtable, captured values, derived vtable.
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_000000014175B500[];   // 0x0000000141733DF0
+extern void* g_0000000141733DF0[];   // 0x0000000141733DF0
 
 struct Capture1408DD1C0
 {
@@ -20,6 +20,6 @@ Callable1408DD1C0* sub_0000000140441050(const Callable1408DD1C0* pThis, Callable
 {
     pWhere->pVtbl = g_0000000141717548;
     pWhere->tCapture = pThis->tCapture;
-    pWhere->pVtbl = g_000000014175B500;
+    pWhere->pVtbl = g_0000000141733DF0;
     return pWhere;
 }

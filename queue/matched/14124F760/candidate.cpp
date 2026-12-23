@@ -21,24 +21,24 @@ struct sub_00000001407122B0_Callable
 
 void sub_0000000140D672E0();   // 0x000000014124F500
 extern const sub_00000001407122B0_CallableVtbl g_000000014176AF18;   // 0x000000014176AF18
-extern volatile long long g_0000000141F64C70;   // 0x0000000141F67570
+extern volatile long long g_0000000141F67570;   // 0x0000000141F67570
 
 // 0x000000014124F760
 void sub_000000014124F760(void* p1, void* p2)   // callers pass two arguments that it does not use
 {
-    if (g_0000000141F64C70 == 2)
+    if (g_0000000141F67570 == 2)
         return;
     sub_00000001407122B0_Callable tCallable;
     tCallable.pVtbl = &g_000000014176AF18;
     tCallable.pfnTarget = sub_0000000140D672E0;
     tCallable.bDone = false;
-    if (g_0000000141F64C70 == 2)
+    if (g_0000000141F67570 == 2)
         return;
-    long long nPrevious = _InterlockedCompareExchange64(&g_0000000141F64C70, 1, 0);
+    long long nPrevious = _InterlockedCompareExchange64(&g_0000000141F67570, 1, 0);
     if (nPrevious == 0)
     {
         tCallable.pVtbl->pfnInvoke(&tCallable);
-        g_0000000141F64C70 = 2;
+        g_0000000141F67570 = 2;
         return;
     }
     if (nPrevious != 1)
@@ -46,5 +46,5 @@ void sub_000000014124F760(void* p1, void* p2)   // callers pass two arguments th
     do
     {
         Sleep(0);
-    } while (g_0000000141F64C70 == 1);
+    } while (g_0000000141F67570 == 1);
 }

@@ -2,7 +2,7 @@ extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 extern const char g_00000001417320E0[];   // 0x00000001417320E0
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
 extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
-extern void* g_00000001417AE570[];   // 0x00000001417AF670
+extern void* g_00000001417AF670[];   // 0x00000001417AF670
 extern void* g_00000001417AE550[];   // 0x00000001417AE550
 
 struct Object_140EDE730
@@ -42,7 +42,7 @@ Object_140EDE730* sub_0000000140EF74D0(Object_140EDE730* pThis)
     pThis->n30 = 0;
     pThis->b28 = false;
     pThis->n2C = 1;
-    pThis->pVtbl = g_00000001417AE570;
+    pThis->pVtbl = g_00000001417AF670;
     pThis->pSecondVtbl = g_00000001417AE550;
     pThis->p50 = 0;
     pThis->n58 = -1;

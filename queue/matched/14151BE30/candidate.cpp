@@ -33,7 +33,7 @@ struct ProtoString_1413B9650
 
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_000000014180A0A8[];   // 0x0000000141820D60
+extern const char g_0000000141820D60[];   // 0x0000000141820D60
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // The base message: its destructor leaves the base vtable.
@@ -58,7 +58,7 @@ struct Message_14151BE30 : Base_14151BE30
 
     ~Message_14151BE30()
     {
-        pVtbl = g_000000014180A0A8;
+        pVtbl = g_0000000141820D60;
         if (p38 != g_0000000141DEAF58)
             delete p38;
         if (p40 != g_0000000141DEAF58)

@@ -31,8 +31,8 @@ struct Object
     const void* pVtbl;
     char aMembers[0x40];
 };
-extern const char g_0000000141749D18[];   // 0x00000001417F90B8
-extern const char g_000000014176C5F0[];   // 0x00000001417F9050
+extern const char g_00000001417F90B8[];   // 0x00000001417F90B8
+extern const char g_00000001417F9050[];   // 0x00000001417F9050
 struct Table_14084BAD0;
 void sub_0000000140A7CCF0(Table_14084BAD0* pThis);   // 0x000000014084BAD0
 
@@ -41,9 +41,9 @@ void sub_0000000140A7CCF0(Table_14084BAD0* pThis);   // 0x000000014084BAD0
 // 0x0000000141339DC0
 Object* sub_0000000141339DC0(Object* pObject, unsigned int nFlags)
 {
-    pObject->pVtbl = g_0000000141749D18;
+    pObject->pVtbl = g_00000001417F90B8;
     sub_0000000140A7CCF0((Table_14084BAD0*)&pObject->aMembers[0x0]);
-    pObject->pVtbl = g_000000014176C5F0;
+    pObject->pVtbl = g_00000001417F9050;
     if (nFlags & 1)
         GetAllocator()->Free(pObject);
     return pObject;

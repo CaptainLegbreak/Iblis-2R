@@ -1,5 +1,5 @@
 #include "D2R/Allocator.h"
-extern const char g_00000001417CB230[];   // 0x00000001417A55B0
+extern const char g_00000001417A55B0[];   // 0x00000001417A55B0
 
 struct SubMessage_14120B5B0
 {
@@ -9,7 +9,7 @@ struct SubMessage_14120B5B0
     void* p18;
 
     SubMessage_14120B5B0()
-        : pVtbl(g_00000001417CB230), p08(0), p10(0), p18(0)
+        : pVtbl(g_00000001417A55B0), p08(0), p10(0), p18(0)
     {
     }
     static void* operator new(unsigned long long nSize) noexcept

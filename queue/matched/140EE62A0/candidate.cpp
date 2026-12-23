@@ -3,7 +3,7 @@ extern const char g_00000001417320E0[];   // 0x00000001417320E0
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
 extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
 namespace LinkedVtables { extern void* vt_DerivedSecond_140FBD990[]; }   // 0x00000001417AE598
-extern void* g_0000000141700000[];   // 0x1417AE618
+extern void* g_00000001417AE618[];   // 0x1417AE618
 
 struct Object_140EE62A0
 {
@@ -42,7 +42,7 @@ Object_140EE62A0* sub_000000014140EE62A0(Object_140EE62A0* pThis)
     pThis->nField_30 = 0;
     pThis->bField_28 = false;
     pThis->nField_2C = 1;
-    pThis->pVtbl = g_0000000141700000;
+    pThis->pVtbl = g_00000001417AE618;
     pThis->pVtbl2 = LinkedVtables::vt_DerivedSecond_140FBD990;
     pThis->pField_50 = 0;
     pThis->nField_58 = -1;

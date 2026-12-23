@@ -4,12 +4,12 @@ struct _RTL_SRWLOCK_STUB { void* Ptr; };
 extern "C" __declspec(dllimport) void __stdcall InitializeSRWLock(_RTL_SRWLOCK_STUB* SRWLock);
 
 int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-extern _RTL_SRWLOCK_STUB g_0000000141E53888;   // 0x0000000141E29058
+extern _RTL_SRWLOCK_STUB g_0000000141E29058;   // 0x0000000141E29058
 void sub_00000001415BE300();   // 0x00000001415B8F30
 
 // 0x0000000140039730
 void sub_0000000140039730()
 {
-    InitializeSRWLock(&g_0000000141E53888);
+    InitializeSRWLock(&g_0000000141E29058);
     atexit(sub_00000001415BE300);
 }

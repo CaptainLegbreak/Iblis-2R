@@ -2,7 +2,7 @@ extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_000000014180A0A8[];   // 0x1418206E8
+extern const char g_00000001418206E8[];   // 0x1418206E8
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct InlineString141519880
 {
@@ -24,7 +24,7 @@ struct D2Message141519880Strc
 void* sub_000000014141519880(D2Message141519880Strc* pObject)
 {
     pObject->Name.nSize = 0;
-    pObject->pVTable = (const void*)g_000000014180A0A8;
+    pObject->pVTable = (const void*)g_00000001418206E8;
     char* pBuffer = pObject->Name.pBuffer;
     pObject->Name.pData = pBuffer;
     pObject->Name.nCapacity = 0x800000000000000Full;

@@ -35,7 +35,7 @@ struct MessageA_1411221A0
     char pad00[0x20];
     Message_0000000141175800* pSource20;    // 0x20
 };
-struct Deletable_00000001411FEE30
+struct Deletable_0000000141202AD0
 {
     char pad00[0x20];
     void* p20;                              // 0x20
@@ -58,8 +58,8 @@ struct Context_1411221A0
 };
 
 extern void* g_00000001417CBD98[];          // 0x00000001417CBD98
-extern Deletable_00000001411FEE30* WhisperEchoNotification_default_instance_;   // 0x0000000141E0FE08
-extern Deletable_00000001411FEE30* Whisper_default_instance_;   // 0x0000000141E0FE40
+extern Deletable_0000000141202AD0* WhisperEchoNotification_default_instance_;   // 0x0000000141E0FE08
+extern Deletable_0000000141202AD0* Whisper_default_instance_;   // 0x0000000141E0FE40
 void sub_00000001410EC550(char* pThis, void* pMsg);   // 0x00000001410EC550
 // iblis: differs local call site passes only the two used arguments
 RepeatedPtrField_141122570* sub_0000000141145E00(Map_141145E00* pMap, const Message_0000000141175800* pKey);   // 0x0000000141145E00
