@@ -4775,3 +4775,19 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
   `Next()` is `if (pNode) pNode = pNode->pNext; if (!pNode) SkipEmpty();`, with the loop on `it.pNode`.
 - **`mov r11d,-1; test p,p; je; mov r11d,[p+8]`** for a unit id: `inline int GetUnitId(Unit* p) { int n = -1; if (p) n = p->nId; return n; }`.
   `p ? p->nId : -1` puts the -1 in a block of its own (0x14016BCB0, 0x140169EB0).
+
+## Missile getters and the server missile helpers (2r-l39k, 2026-12-23)
+
+- **Each missile getter reloads `pUnit->pMissileData`** (skill, then level, each with its own `mov rax,[rbx+10h]; test rax,rax`) when the
+  getter is written `if (!pUnit || pUnit->dwUnitType != 3) return 0; D2MissileDataStrc* pData = pUnit->pMissileData; if (!pData) return 0;
+  return pData->nSkill;`. The positive form `if (pUnit && type == 3) { ... }` lets ours load the data pointer once. This alone made
+  0x1403FD730, 0x1403F1C10 and 0x1403F17D0 EQUAL; in 0x1403F9A50 it also fixed a register swap through the whole body.
+- **`mov eax,[rax+48h]; and eax,8; je`** on a path's flags is `if (!pPath) return 0; return pPath->dwFlags & 8;` (verified 0x1403F49C0's
+  PATH_HasEnteredNewSubtile); with it 0x1403F1C10's frame came out right too.
+- **Owner lookup with the null case first** (`test [rdx+128h],400h; jne call; xor r8,r8; jmp`): `return !(pUnit->secondaryFlags & 0x400) ?
+  nullptr : sub_00000001403772D0(...)`; the `if (!...) return nullptr;` form puts the call first (0x1403FA980, 0x1403F1590).
+- **ceilf the compiler knows is pure** (data pointer reloaded after the call, type not): `#include <math.h>` and redeclare
+  `extern "C" float __cdecl ceilf(float _X);   // 0x00000001415A72F8` for the marker (0x1403F17D0).
+- Ring/fan helpers that fill a D2MissileStrc: compute owner, skill and level into locals before the memset when the original does
+  (0x1403FA980). The verified tree names: unit +0xE8 nOwnerType, +0xEC nOwnerId, +0x128 secondaryFlags, +0x12C dwOwnerGUID (the cast id),
+  D2MissileStrc +0x68 castId, +0x70 nInitFunc, g_ringX/g_ringY at 0x14171C7E0/0x14171C400.
