@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D166C0",
+ "target": "sub_0000000140D166C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Begin, Next"
+ ],
+ "functions_verified": [
+  "0x0000000140D166C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "local(s) moved to the original's home slots (+0x18 -> +0x10; 2 instruction(s))"
+ ],
+ "imports": {},
+ "source_sha256": "1817861b561dca1089e6d3e7f8a41c9f9c3cc68928f4e85655aca204e89d5766",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:19:17",
+ "contributor": "claude",
+ "chat": "2r-l24p",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 10:38:51",
+   "released": "2026-12-17 10:49:43",
+   "reason": "Bounded provider169B2homebytes; channel160/169 expiration/materialization phases; or7EEF60 private142Bexact stillignored-formalsetup callerblocker; fullNOTES",
+   "compiles": 6,
+   "distance": 2,
+   "last_problem": "sub_0000000140D166C0: ours is 175 bytes, the original is 169",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:20:41"
+}
