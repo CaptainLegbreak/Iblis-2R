@@ -16,7 +16,8 @@ public:
     long volatile nWeaks;   // 0x0C
 };
 
-void sub_000000014098C480(void* pHandle);   // 0x000000014098C480
+struct sub_000000014098C480Strc;
+void sub_000000014098C480(sub_000000014098C480Strc* p);   // 0x000000014098C480
 extern const char g_0000000141759EC0[];   // 0x0000000141759EC0
 
 struct Object_0000000140857250
@@ -32,7 +33,7 @@ void sub_0000000140857250(Object_0000000140857250* pThis)
 {
     pThis->pVtbl = g_0000000141759EC0;
     if (pThis->pHandle)
-        sub_000000014098C480(pThis->pHandle);
+        sub_000000014098C480((sub_000000014098C480Strc*)pThis->pHandle);
     RefCount_0000000140857250* pRefCount = pThis->pRefCount;
     if (pRefCount && _InterlockedExchangeAdd(&pRefCount->nUses, -1) == 1)
     {

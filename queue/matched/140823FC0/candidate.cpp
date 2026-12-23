@@ -12,14 +12,14 @@ struct Source_140823FC0
     void* pTarget;                  // 0x48
 };
 
-void sub_00000001407CC970(void* pTarget, void* pData, int nSize);   // 0x00000001407CC970
+bool sub_00000001407CC970(const char* szName, char* szBuffer, unsigned int nBufferSize);   // 0x00000001407CC970
 
 // 0x0000000140823FC0
 void sub_0000000140823FC0(Source_140823FC0* pSource)
 {
     if (pSource->bBuffered)
     {
-        sub_00000001407CC970(pSource->pTarget, pSource->aBuffer, 0x20);
+        sub_00000001407CC970((const char*)pSource->pTarget, (char*)pSource->aBuffer, 0x20);
         return;
     }
     pSource->nValue = pSource->Slot3();

@@ -1,4 +1,5 @@
-void sub_00000001406156B0();   // 0x00000001406156B0
+struct Registry_1406156B0;
+Registry_1406156B0* sub_00000001406156B0();   // 0x00000001406156B0
 void* sub_00000001406DB100();   // 0x00000001406DB100
 void* Assure(void* pObject);   // 0x0000000140593AE0
 void sub_000000014061CBD0(void** ppTarget, void** ppSource);   // 0x000000014061CBD0

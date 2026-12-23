@@ -7,7 +7,8 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014088BA30(void* pObj, int nFlags);   // 0x000000014088BA30
+struct Object_88BA30;
+Object_88BA30*sub_000000014088BA30(Object_88BA30*p,unsigned int flags);   // 0x000000014088BA30
 
 struct Element_14088B5F0 { char aData[0x88]; };
 
@@ -26,7 +27,7 @@ void sub_000000014088B5F0(Array_14088B5F0* pArray)
 {
     Element_14088B5F0* pEnd = pArray->pData + pArray->nCount;
     for (Element_14088B5F0* p = pArray->pData; p != pEnd; ++p)
-        sub_000000014088BA30(p, 0);
+        sub_000000014088BA30((Object_88BA30*)p, 0);
     if (!pArray->bNotOwned)
     {
         void* pOld = pArray->pData;

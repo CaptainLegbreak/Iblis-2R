@@ -1,3 +1,5 @@
+#include <cstdint>
+
 #include <string.h>
 
 struct IAllocator_415AEB00
@@ -34,7 +36,7 @@ struct Node_1407D3200
     int nValue;                 // 0x30
 };
 
-unsigned long long sub_0000000140064860(const char* pData, unsigned long long nSize);   // 0x0000000140064860
+uint64_t sub_0000000140064860(const void* key, uint64_t len);   // 0x0000000140064860
 Node_1407D3200** sub_0000000140069FB0(unsigned long long nIndex, Node_1407D3200** ppBucket, const String_140CA9E50* pKey);   // 0x0000000140069FB0
 // iblis: differs the bucket chain node type depends on the table; this table keeps an int at 0x30
 
@@ -72,7 +74,7 @@ int sub_00000001407D3200(NameTable_1407D3200* pThis, const char* szName)
     Node_1407D3200** ppBuckets = pThis->ppBuckets;
     if (ppBuckets)
     {
-        unsigned long long nHash = sub_0000000140064860(pData, tName.nSize);
+        unsigned long long nHash = sub_0000000140064860((const void*)pData, tName.nSize);
         unsigned long long nIndex = (pThis->nBucketCount - 1) & nHash;
         Node_1407D3200* pNode = *sub_0000000140069FB0(nIndex, &ppBuckets[nIndex], reinterpret_cast<const String_140CA9E50*>(&tName));
         if (pNode)

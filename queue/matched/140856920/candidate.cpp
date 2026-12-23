@@ -12,7 +12,8 @@ struct RefCount_140856920
 };
 
 extern const char g_0000000141759E20[];   // 0x0000000141759E20
-void sub_000000014098C480(void* pHandle);   // 0x000000014098C480
+struct sub_000000014098C480Strc;
+void sub_000000014098C480(sub_000000014098C480Strc* p);   // 0x000000014098C480
 
 struct Object_140856920
 {
@@ -28,7 +29,7 @@ void sub_0000000140856920(Object_140856920* pObject)
 {
     pObject->pVtbl = g_0000000141759E20;
     if (pObject->pHandle)
-        sub_000000014098C480(pObject->pHandle);
+        sub_000000014098C480((sub_000000014098C480Strc*)pObject->pHandle);
     RefCount_140856920* pRep = pObject->pRep;
     if (pRep)
     {

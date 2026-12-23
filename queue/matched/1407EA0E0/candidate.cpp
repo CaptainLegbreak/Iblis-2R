@@ -26,7 +26,8 @@ inline IAllocator* GetAllocator()
 
 extern const char g_0000000141755E28[];   // 0x0000000141755E28
 extern const char g_00000001417320E0[];   // 0x00000001417320E0
-void sub_00000001407EA5F0(void* pMember);   // 0x00000001407EA5F0
+struct Array_1407EA5F0;
+void sub_00000001407EA5F0(Array_1407EA5F0* self);   // 0x00000001407EA5F0
 void sub_00000001407E9A20(void* pMember);   // 0x00000001407E9A20
 // iblis: differs the verified tree declares RefArray_1407E9A20*; this call passes only rcx
 void sub_00000001407EA300(void* pMember);   // 0x00000001407EA300
@@ -45,7 +46,7 @@ struct Object_1407EA0E0
 Object_1407EA0E0* sub_00000001407EA0E0(Object_1407EA0E0* pThis, unsigned int nFlags)
 {
     pThis->pVtbl = g_0000000141755E28;
-    sub_00000001407EA5F0(reinterpret_cast<char*>(pThis) + 0xC8);
+    sub_00000001407EA5F0((Array_1407EA5F0*)(reinterpret_cast<char*>(pThis) + 0xC8));
     sub_00000001407E9A20(reinterpret_cast<char*>(pThis) + 0xB8);
     char* pMember = reinterpret_cast<char*>(pThis) + 0xB8;
     for (int i = 0; i < 2; ++i)

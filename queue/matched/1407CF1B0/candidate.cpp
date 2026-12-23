@@ -24,7 +24,7 @@ struct CVar_1407CF1B0
     float fValue;                           // 0xB0
     int nValue;                             // 0xB4
 };
-CVar_1407CF1B0* sub_00000001407CE520(const char* szName);   // 0x00000001407CE520
+void* sub_00000001407CE520(const char* szName);   // 0x00000001407CE520
 void sub_00000001407CEB80(CVar_1407CF1B0* pCVar, const char* szValue);   // 0x00000001407CEB80
 void sub_00000001407CDAA0(CVar_1407CF1B0* pCVar);   // 0x00000001407CDAA0
 
@@ -46,7 +46,7 @@ void sub_00000001407CF1B0(void* pCommand, const Args_1407CF1B0* pArgs)
     ArgList_1407CF1B0 tArgs;
     sub_00000001406818C0(&tArgs, pArgs->pData, pArgs->pData + pArgs->nCount);
     String_140035890* pTokens = tArgs.data;
-    CVar_1407CF1B0* pCVar = sub_00000001407CE520(pTokens[0].pData);
+    CVar_1407CF1B0* pCVar = ((CVar_1407CF1B0*)sub_00000001407CE520(pTokens[0].pData));
     if (pCVar->HasFlag(1))
         sub_00000001400B07D0("CVar %s: '%s' (read only)", pCVar->szName, pCVar->szValue);
     else if (tArgs.size > 1)

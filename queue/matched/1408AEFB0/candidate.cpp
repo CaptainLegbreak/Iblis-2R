@@ -6,23 +6,23 @@ struct StringView_140237810;
 
 namespace {
 
-struct Elem_1408AEFB0
+struct Element_1408B7B50
 {
     char pad[0x58];
 };
 
-struct Vec_1408AEFB0
+struct Vector_1408B7B50
 {
-    Elem_1408AEFB0* pBegin;             // +0x00
-    Elem_1408AEFB0* pEnd;               // +0x08
-    Elem_1408AEFB0* pCap;               // +0x10
+    Element_1408B7B50* pBegin;             // +0x00
+    Element_1408B7B50* pEnd;               // +0x08
+    Element_1408B7B50* pCap;               // +0x10
 };
 
 struct Mgr_1408AEFB0
 {
     char pad0[0x20];
     Vector_1405A2EB0 tLock;             // +0x20
-    Vec_1408AEFB0 tVec;                 // +0x38
+    Vector_1408B7B50 tVec;                 // +0x38
 };
 
 struct AllocVtbl_1408AEFB0
@@ -44,24 +44,24 @@ void sub_00000001405A2EB0(Vector_1405A2EB0* self, unsigned long long count);   /
 void* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 // iblis: differs element copy helper called as (dst, src) on the local element view
 String_140237810* sub_0000000140237810(String_140237810* pDst, const StringView_140237810* pSrc);   // 0x0000000140237810
-void sub_00000001408B7B50(Vec_1408AEFB0* pVec, Elem_1408AEFB0* pNew, unsigned long long nCount, unsigned long long nCapacity);   // 0x00000001408B7B50
+void sub_00000001408B7B50(Vector_1408B7B50* pVector, Element_1408B7B50* pNew, unsigned long long nSize, unsigned long long nCapacity);   // 0x00000001408B7B50
 
 // 0x00000001408AEFB0
 void sub_00000001408AEFB0(void* pSource)
 {
     Mgr_1408AEFB0* pMgr = reinterpret_cast<Mgr_1408AEFB0*>(Assure(pSource));
     sub_00000001405A2EB0(&pMgr->tLock, 0x400);
-    Vec_1408AEFB0* pVec = &pMgr->tVec;
-    long long nCap = (reinterpret_cast<char*>(pVec->pCap) - reinterpret_cast<char*>(pVec->pBegin)) / static_cast<long long>(sizeof(Elem_1408AEFB0));
+    Vector_1408B7B50* pVec = &pMgr->tVec;
+    long long nCap = (reinterpret_cast<char*>(pVec->pCap) - reinterpret_cast<char*>(pVec->pBegin)) / static_cast<long long>(sizeof(Element_1408B7B50));
     if (static_cast<unsigned long long>(nCap) >= 0x400)
         return;
-    long long nCount = (reinterpret_cast<char*>(pVec->pEnd) - reinterpret_cast<char*>(pVec->pBegin)) / static_cast<long long>(sizeof(Elem_1408AEFB0));
+    long long nCount = (reinterpret_cast<char*>(pVec->pEnd) - reinterpret_cast<char*>(pVec->pBegin)) / static_cast<long long>(sizeof(Element_1408B7B50));
     AllocObj_1408AEFB0* pAlloc = reinterpret_cast<AllocObj_1408AEFB0*>(sub_00000001406DC3E0());
     void* (*pAllocFn)(void*, unsigned int, int) = pAlloc->pVtbl->pAlloc;
-    Elem_1408AEFB0* pNew = reinterpret_cast<Elem_1408AEFB0*>(pAllocFn(pAlloc, 0x400 * sizeof(Elem_1408AEFB0), 8));
-    Elem_1408AEFB0* pEnd = pVec->pEnd;
-    Elem_1408AEFB0* pSrc = pVec->pBegin;
-    Elem_1408AEFB0* pDst = pNew;
+    Element_1408B7B50* pNew = reinterpret_cast<Element_1408B7B50*>(pAllocFn(pAlloc, 0x400 * sizeof(Element_1408B7B50), 8));
+    Element_1408B7B50* pEnd = pVec->pEnd;
+    Element_1408B7B50* pSrc = pVec->pBegin;
+    Element_1408B7B50* pDst = pNew;
     while (pSrc != pEnd)
     {
         sub_0000000140237810(reinterpret_cast<String_140237810*>(pDst), reinterpret_cast<const StringView_140237810*>(pSrc));

@@ -1,7 +1,7 @@
 // Copies one record into another: two vectors, a string, a value, a member, a second string and five flags.
 // (The strings are assigned through 0x140088E90, named MoveFrom in the tree, as 0x1401B0310 assigns them.)
-struct Member20_14057E040;
-Member20_14057E040* sub_0000000140097000(Member20_14057E040* pThis, Member20_14057E040* pRight);   // 0x0000000140097000
+struct SharedPtr_140097000;
+SharedPtr_140097000* sub_0000000140097000(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
 // The string type whose assignment the records here reuse.
 struct String_140088E90
 {
@@ -25,7 +25,7 @@ struct Member_1408B75E0
     long long a[2];
     Member_1408B75E0& operator=(Member_1408B75E0& tRight)
     {
-        sub_0000000140097000(reinterpret_cast<Member20_14057E040*>(this), reinterpret_cast<Member20_14057E040*>(&tRight));
+        sub_0000000140097000(reinterpret_cast<SharedPtr_140097000*>(this), reinterpret_cast<SharedPtr_140097000*>(&tRight));
         return *this;
     }
 };

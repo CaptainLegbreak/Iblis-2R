@@ -1,4 +1,4 @@
-void sub_0000000140BBA000(unsigned char nChannel, float fFirst, float fSecond);   // 0x0000000140BBA000
+void sub_0000000140BBA000(char nPad, float fLeft, float fRight);   // 0x0000000140BBA000
 
 struct Setting_00000001407D0010
 {

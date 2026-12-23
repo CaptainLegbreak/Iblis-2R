@@ -23,7 +23,8 @@ struct Atomic_14081F8B0
 };
 
 struct Object_14081F8B0;
-void sub_000000014081C560(char* pTarget, char* pSource);   // 0x000000014081C560
+struct Value_14081C560;
+Value_14081C560* sub_000000014081C560(Value_14081C560* p,const Value_14081C560* q);   // 0x000000014081C560
 void sub_000000014081F530(Object_14081F8B0* pObject);     // 0x000000014081F530
 
 struct Object_14081F8B0
@@ -41,7 +42,7 @@ struct Object_14081F8B0
 // 0x000000014081F8B0
 void sub_000000014081F8B0(Object_14081F8B0* pThis)
 {
-    sub_000000014081C560(pThis->aState, (char*)pThis->pShared + 0x68);
+    sub_000000014081C560((Value_14081C560*)pThis->aState, (const Value_14081C560*)((char*)pThis->pShared + 0x68));
     Shared_14081F8B0* pShared = pThis->pShared;
     if (pShared && _InterlockedExchangeAdd(&pShared->nRefs, -1) == 1)
         pShared->Destroy(1);

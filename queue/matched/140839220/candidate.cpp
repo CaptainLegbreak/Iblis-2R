@@ -2,7 +2,7 @@
 // the end of the copies.
 #include <new>
 
-struct SmallArray_140839220
+struct Array_14057EA60
 {
     void** pData;                           // 0x00
     unsigned long long nCount;              // 0x08
@@ -10,7 +10,7 @@ struct SmallArray_140839220
     unsigned long long bNotOwned : 1;
     void* aInline[3];                       // 0x18
 
-    SmallArray_140839220()
+    Array_14057EA60()
     {
         pData = aInline;
         nCount = 0;
@@ -19,12 +19,12 @@ struct SmallArray_140839220
     }
 };
 
-void sub_000000014057EA60(SmallArray_140839220* pThis, const SmallArray_140839220* pOther);   // 0x000000014057EA60
+void sub_000000014057EA60(Array_14057EA60* pThis, Array_14057EA60* pOther);   // 0x000000014057EA60
 
 typedef unsigned long long size_t;
 
 // 0x0000000140839220
-SmallArray_140839220* sub_0000000140839220(void* pAllocator, const SmallArray_140839220* pFirst, const SmallArray_140839220* pLast, SmallArray_140839220* pDest)
+Array_14057EA60* sub_0000000140839220(void* pAllocator, const Array_14057EA60* pFirst, const Array_14057EA60* pLast, Array_14057EA60* pDest)
 {
     (void)pAllocator;
     if (pFirst != pLast)
@@ -32,10 +32,10 @@ SmallArray_140839220* sub_0000000140839220(void* pAllocator, const SmallArray_14
         const long long nDelta = reinterpret_cast<const char*>(pFirst) - reinterpret_cast<char*>(pDest);
         do
         {
-            new (pDest) SmallArray_140839220();
-            sub_000000014057EA60(pDest, reinterpret_cast<const SmallArray_140839220*>(reinterpret_cast<char*>(pDest) + nDelta));
+            new (pDest) Array_14057EA60();
+            sub_000000014057EA60(pDest, (Array_14057EA60*)(reinterpret_cast<const Array_14057EA60*>(reinterpret_cast<char*>(pDest) + nDelta)));
             ++pDest;
-        } while (reinterpret_cast<const SmallArray_140839220*>(reinterpret_cast<char*>(pDest) + nDelta) != pLast);
+        } while (reinterpret_cast<const Array_14057EA60*>(reinterpret_cast<char*>(pDest) + nDelta) != pLast);
     }
     return pDest;
 }

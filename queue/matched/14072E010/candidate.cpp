@@ -218,7 +218,7 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
     return false;
 }
 
-struct Message_14072E010;
+struct Owner_140727C00;
 struct Message_14072CA50;
 struct Owner_14072CA50;
 Message_14072CA50* sub_000000014072CA50(Owner_14072CA50* pThis);   // 0x000000014072CA50
@@ -281,13 +281,13 @@ static inline bool ReadMessage_14072D610(CodedInputStream* input, Object_14072D3
     DecrementRecursionDepth(input);
     return true;
 }
-struct Sub_14072E010_2;
+struct Message_140725700;
 struct Message_140758630;
-struct Repeated_14072E010_2
+struct RepeatedPtrField_140725700
 {
     void* aWords[3];
 };
-Sub_14072E010_2* sub_0000000140725700(Repeated_14072E010_2* pField);   // 0x0000000140725700
+Message_140725700* sub_0000000140725700(RepeatedPtrField_140725700* pField);   // 0x0000000140725700
 bool sub_0000000140724790(CodedInput_14122C5C0* input, Message_140758630* value);   // 0x0000000140724790
 struct SubMessage_140727AC0;
 struct Message_140727AC0;
@@ -299,9 +299,9 @@ struct Message_140727B60;
 struct Message_14075A1E0;
 SubMessage_140727B60* sub_0000000140727B60(Message_140727B60* pThis);   // 0x0000000140727B60
 bool sub_00000001407249D0(CodedInput_14122C5C0* input, Message_14075A1E0* value);   // 0x00000001407249D0
-struct Sub_14072E010_5;
+struct Message_1411DC480;
 struct Message_14073D9F0;
-Sub_14072E010_5* sub_0000000140727C00(Message_14072E010* pThis);   // 0x0000000140727C00
+Message_1411DC480* sub_0000000140727C00(Owner_140727C00* pThis);   // 0x0000000140727C00
 bool sub_0000000140724AF0(CodedInput_14122C5C0* input, Message_14073D9F0* value);   // 0x0000000140724AF0
 struct sub_000000014073F6D0_Object;
 struct Message_140727CC0;
@@ -315,17 +315,17 @@ Message_140729470* sub_0000000140729470(Owner_140729470* pThis);   // 0x00000001
 bool sub_00000001407130C0(CodedInput_14122C5C0* input, Message_140748F50* value);   // 0x00000001407130C0
 
 // A generated protobuf message (2.x).
-struct Message_14072E010
+struct Owner_140727C00
 {
     const void* pVtbl;                      // 0x00
     void* pUnknownFields;                   // 0x08
     uint32 aHasBits[1];                     // 0x10
     int nCachedSize;                        // 0x14
     Message_14072CA50* pField1;   // 0x18
-    Repeated_14072E010_2 tField2;   // 0x20
+    RepeatedPtrField_140725700 tField2;   // 0x20
     SubMessage_140727AC0* pField3;   // 0x38
     SubMessage_140727B60* pField4;   // 0x40
-    Sub_14072E010_5* pField5;   // 0x48
+    Message_1411DC480* pField5;   // 0x48
     sub_000000014073F6D0_Object* pField6;   // 0x50
     Message_140729470* pField7;   // 0x58
 
@@ -334,7 +334,7 @@ struct Message_14072E010
 
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
 // 0x000000014072E010
-bool Message_14072E010::MergePartialFromCodedStream(CodedInputStream* input)
+bool Owner_140727C00::MergePartialFromCodedStream(CodedInputStream* input)
 {
     uint32 tag;
     for (;;)

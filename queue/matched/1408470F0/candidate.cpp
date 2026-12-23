@@ -13,7 +13,8 @@ public:
     long volatile nWeaks;   // 0x0C
 };
 
-void sub_0000000140847080(void* pThis);   // 0x0000000140847080
+struct Object_0000000140847080;
+void sub_0000000140847080(Object_0000000140847080* pThis);   // 0x0000000140847080
 
 struct Object_00000001408470F0
 {
@@ -33,5 +34,5 @@ void sub_00000001408470F0(Object_00000001408470F0* pThis)
         if (nWeaks - 1 == 0)
             pRefCount->DeleteThis();
     }
-    sub_0000000140847080(pThis);
+    sub_0000000140847080((Object_0000000140847080*)pThis);
 }

@@ -5,7 +5,10 @@ extern "C" void* _InterlockedExchangePointer(void* volatile* pTarget, void* pVal
 
 struct Registry_140A15F10;
 void sub_0000000140A15F10(Registry_140A15F10* pThis, int nId, void* pPayload);   // 0x0000000140A15F10
-void Add(void*, void*); // 0x140901330
+struct Owner_140901330
+{
+    void Add(void* pItem);   // 0x0000000140901330
+};
 extern char g_0000000141D0C9E8[];   // 0x0000000141D0C9E8
 extern char g_0000000141D0B978[];   // 0x0000000141D0B978
 extern long g_0000000141E4AFCC;   // 0x0000000141E4AFCC
@@ -41,7 +44,7 @@ void sub_000000014084C910(Resource_14084C910* pThis)
     if (!pThis->bDetached && nOld <= 1)
         _InterlockedExchangeAdd(&g_0000000141E4AFCC, -1);
     if (pThis->pHandle)
-        Add(g_0000000141D0B978, pThis->pHandle);
+        ((Owner_140901330*)g_0000000141D0B978)->Add(pThis->pHandle);
     if (pThis->pExternal && g_0000000141EFC168)
         g_0000000141EFC168->Release(pThis->pExternal);
     if (pThis->pCurrent)

@@ -20,7 +20,7 @@ struct Holder_140823EF0
 struct sub_0000000140823E40_Pipe;
 int sub_0000000140823E40(sub_0000000140823E40_Pipe* pPipe);   // 0x0000000140823E40
 // iblis: differs the result of the last stage is returned here
-void sub_00000001407CC970(void* pTarget, void* pData, int nSize);   // 0x00000001407CC970
+bool sub_00000001407CC970(const char* szName, char* szBuffer, unsigned int nBufferSize);   // 0x00000001407CC970
 
 struct Pipe_140823EF0
 {
@@ -48,7 +48,7 @@ bool sub_0000000140823EF0(Pipe_140823EF0* pThis)
         return nResult != sub_0000000140823E40(reinterpret_cast<sub_0000000140823E40_Pipe*>(pThis));
     }
     unsigned char aBuffer[32] = {};
-    sub_00000001407CC970(pThis->pSource, aBuffer, 32);
+    sub_00000001407CC970((const char*)pThis->pSource, (char*)aBuffer, 32);
     const unsigned char* pA = aBuffer;
     const unsigned char* pB = pThis->szText;
     int nA = *pA++;

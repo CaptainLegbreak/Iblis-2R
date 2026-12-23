@@ -16,7 +16,8 @@ public:
 };
 
 extern void* g_0000000141759908[];   // 0x0000000141759908
-void sub_000000014088BA30(void* pObj, int nFlags);   // 0x000000014088BA30
+struct Object_88BA30;
+Object_88BA30*sub_000000014088BA30(Object_88BA30*p,unsigned int flags);   // 0x000000014088BA30
 
 struct Object_00000001408566A0
 {
@@ -32,7 +33,7 @@ void sub_00000001408566A0(Object_00000001408566A0* pThis)
 {
     pThis->pVtbl = g_0000000141759908;
     if (pThis->pOwned)
-        sub_000000014088BA30(pThis->pOwned, 1);
+        sub_000000014088BA30((Object_88BA30*)pThis->pOwned, 1);
     RefCount_00000001408566A0* pOld = pThis->pRefCount;
     if (pOld && _InterlockedExchangeAdd(&pOld->nUses, -1) == 1)
     {

@@ -1,7 +1,8 @@
 struct Queue_1407BBEB0;
 struct Node_1407BBEB0;
 
-void sub_00000001407BBE10(void* pList, char* pEntry);   // 0x00000001407BBE10
+struct Map_1407BBE10;
+unsigned long long sub_00000001407BBE10(Map_1407BBE10* pMap,const unsigned int& rKey);   // 0x00000001407BBE10
 void sub_000000014064F130(Node_1407BBEB0** ppHead, Node_1407BBEB0* pNode);   // 0x000000014064F130
 
 struct Object_1407BBEB0
@@ -25,7 +26,7 @@ unsigned long long sub_00000001407BBEB0(Object_1407BBEB0* pThis)
     unsigned long long nCount = 0;
     while (pThis->pCursor > pThis->pLimit)
     {
-        sub_00000001407BBE10(pThis->tList, reinterpret_cast<char*>(pThis->pHead) + 0x10);
+        sub_00000001407BBE10((Map_1407BBE10*)pThis->tList, *(const unsigned int*)(reinterpret_cast<char*>(pThis->pHead) + 0x10));
         sub_000000014064F130(&pThis->pHead, pThis->pHead);
         ++nCount;
     }

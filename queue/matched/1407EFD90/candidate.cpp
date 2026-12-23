@@ -31,7 +31,7 @@ static __forceinline void Release_1407EFD90(Shared_0000000140614050* pShared)
     }
 }
 
-struct Node_1407EFD90 : Shared_0000000140614050
+struct Node_7EF8F0 : Shared_0000000140614050
 {
     SharedRef_0000000140614050 tParent;     // 0x10
     SharedRef_0000000140614050 tLink;       // 0x18
@@ -40,24 +40,24 @@ struct Node_1407EFD90 : Shared_0000000140614050
 // A reference-holding parameter, released by the callee.
 struct NodeRef_1407EFD90
 {
-    Node_1407EFD90* pNode;
+    Node_7EF8F0* pNode;
     NodeRef_1407EFD90(const NodeRef_1407EFD90& other);
     ~NodeRef_1407EFD90() { Release_1407EFD90(pNode); }
 };
 
-void sub_00000001407EF8F0(Node_1407EFD90* pNode);   // 0x00000001407EF8F0
+void sub_00000001407EF8F0(Node_7EF8F0* p);   // 0x00000001407EF8F0
 
 // Detaches the node, then links it under the given parent: takes the parent's link, points the link back at
 // the node, and makes the parent hold the node.
 // 0x00000001407EFD90
-void sub_00000001407EFD90(Node_1407EFD90* pNode, NodeRef_1407EFD90 tParent)
+void sub_00000001407EFD90(Node_7EF8F0* pNode, NodeRef_1407EFD90 tParent)
 {
     sub_00000001407EF8F0(pNode);
     if (!tParent.pNode)
         return;
     sub_000000014061D0E0(&pNode->tLink, tParent.pNode->tLink.pShared);
     if (pNode->tLink.pShared)
-        sub_000000014061D0E0(&((Node_1407EFD90*)pNode->tLink.pShared)->tParent, pNode);
+        sub_000000014061D0E0(&((Node_7EF8F0*)pNode->tLink.pShared)->tParent, pNode);
 
     Shared_0000000140614050* pNew = tParent.pNode;
     Shared_0000000140614050* pOld = pNode->tParent.pShared;
@@ -71,5 +71,5 @@ void sub_00000001407EFD90(Node_1407EFD90* pNode, NodeRef_1407EFD90 tParent)
         pNode->tParent.pShared = pNew;
         Release_1407EFD90(pOld);
     }
-    sub_000000014061D0E0(&((Node_1407EFD90*)pNode->tParent.pShared)->tLink, pNode);
+    sub_000000014061D0E0(&((Node_7EF8F0*)pNode->tParent.pShared)->tLink, pNode);
 }

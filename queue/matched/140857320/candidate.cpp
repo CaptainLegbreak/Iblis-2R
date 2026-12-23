@@ -1,6 +1,7 @@
 void sub_000000014084CCB0(void* pObject);   // 0x000000014084CCB0
 void sub_000000014088B0F0(char* pObject);   // 0x000000014088B0F0
-void sub_00000001401AE0F0(void* pObject);   // 0x00000001401AE0F0
+struct SharedPtr_140167830;
+void sub_00000001401AE0F0(SharedPtr_140167830* pShared);   // 0x00000001401AE0F0
 extern void* g_000000014175A1D0[];   // 0x000000014175A1D0
 
 struct Object_140A14C80
@@ -13,7 +14,7 @@ struct Object_140A14C80
 struct Pair_140857320
 {
     char unk0x00[0x10];
-    ~Pair_140857320() { sub_00000001401AE0F0(this); }
+    ~Pair_140857320() { sub_00000001401AE0F0((SharedPtr_140167830*)this); }
 };
 
 struct Slot_140857320

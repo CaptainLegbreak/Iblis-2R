@@ -8,7 +8,7 @@ struct Shared_1408437D0
     volatile long nRefs;                    // 0x00
 };
 
-struct Array_1408437D0
+struct OwnerArray_140844020
 {
     Shared_1408437D0** pData;               // 0x00
     unsigned long long nCount;              // 0x08
@@ -32,10 +32,10 @@ struct Ptr_1408437D0
     }
 };
 
-void sub_0000000140844020(Array_1408437D0* pArray, unsigned long long nCapacity);   // 0x0000000140844020
+void sub_0000000140844020(OwnerArray_140844020* pArray, unsigned long long nCount);   // 0x0000000140844020
 
 // 0x00000001408437D0
-void sub_00000001408437D0(Array_1408437D0* pArray, Shared_1408437D0* const& pValue)
+void sub_00000001408437D0(OwnerArray_140844020* pArray, Shared_1408437D0* const& pValue)
 {
     unsigned long long nIndex = &pValue - pArray->pData;
     if (pArray->nCount == pArray->nCapacity)

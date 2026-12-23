@@ -4,7 +4,7 @@ typedef void* (*Manage_14082DFB0)(int nOp, Holder_14082DFB0* pHolder, void* pArg
 typedef void (*Free_14082DFB0)(void* pMemory, unsigned long long nSize);
 typedef void (*Release_14082DFB0)(void* pObject);
 
-struct Hooks_14082DFB0
+struct Object_14082D4B0
 {
     char _unk0x00[0x90];
     Release_14082DFB0 pfnRelease;   // 0x90
@@ -16,13 +16,13 @@ struct Holder_14082DFB0
     void* pObject;                  // 0x08
     void* p10;                      // 0x10
     Free_14082DFB0 pfnFree;         // 0x18
-    Hooks_14082DFB0* pHooks;        // 0x20
+    Object_14082D4B0* pHooks;        // 0x20
 };
 
 void* sub_000000014083A420(int nOp, Holder_14082DFB0* pHolder, void* pArg);   // 0x000000014083A420
 void sub_000000014005F410(void* pMemory, unsigned long long nSize);   // 0x000000014005F410
 // iblis: differs sized operator delete; stored here as the holder's free function
-Hooks_14082DFB0* sub_000000014082D4B0();   // 0x000000014082D4B0
+Object_14082D4B0* sub_000000014082D4B0();   // 0x000000014082D4B0
 
 // Sets up an empty holder, then releases whatever the other holder held (its manager is called with op 4 to hand
 // the object to the release hook, and op 2 to destroy it).

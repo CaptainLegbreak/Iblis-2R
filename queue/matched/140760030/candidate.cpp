@@ -14,7 +14,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
@@ -101,7 +102,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -222,7 +223,9 @@ struct SubMerge_14075A760
 };
 SubMessage_140727B60* sub_0000000140727B60(Message_140727B60* pThis);   // 0x0000000140727B60
 SubMessage_14075D320* sub_000000014075D320(Message_14075D320* pThis);   // 0x000000014075D320
-void* sub_000000014075D3C0(void* pTo);   // 0x000000014075D3C0
+struct SubMessage_14075D3C0;
+struct Message_14075D3C0;
+SubMessage_14075D3C0* sub_000000014075D3C0(Message_14075D3C0* pThis);   // 0x000000014075D3C0
 void sub_0000000140A7CDE0(void* pTo, const void* pFrom);   // 0x0000000140A7CDE0
 
 struct Message_0000000140760030
@@ -305,7 +308,7 @@ void Message_0000000140760030::MergeFrom(const Message_0000000140760030& from)
         }
         if (from.has_50())
         {
-            ((Message_000000014075EB40*)sub_000000014075D3C0(this))->MergeFrom(from.get_50());
+            ((Message_000000014075EB40*)((void*)sub_000000014075D3C0((Message_14075D3C0*)this)))->MergeFrom(from.get_50());
         }
     }
     sub_0000000140A7CDE0(&internal_metadata, &from.internal_metadata);

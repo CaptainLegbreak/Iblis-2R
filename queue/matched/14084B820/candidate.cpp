@@ -35,7 +35,7 @@ struct String_000000014005D060
     }
 };
 
-struct StringArray_14005CB40
+struct Array_14005CE20
 {
     String_000000014005D060* pData;             // 0x00
     unsigned long long nCount;                  // 0x08
@@ -46,9 +46,9 @@ struct StringArray_14005CB40
     __forceinline void PushBack(String_000000014005D060&& tValue);
 };
 
-void sub_000000014005CCC0(StringArray_14005CB40* pArray, unsigned long long nMinimum);   // 0x000000014005CCC0
+void sub_000000014005CCC0(Array_14005CE20* pArray, unsigned long long nRequired);   // 0x000000014005CCC0
 
-void StringArray_14005CB40::PushBack(String_000000014005D060&& tValue)
+void Array_14005CE20::PushBack(String_000000014005D060&& tValue)
 {
     long long nIndex = &tValue - pData;
     if (nCount == nCapacity)
@@ -61,7 +61,7 @@ void StringArray_14005CB40::PushBack(String_000000014005D060&& tValue)
 
 struct Slot_14084B820
 {
-    StringArray_14005CB40 tNames;               // 0x00
+    Array_14005CE20 tNames;               // 0x00
     char pad0x18[0x28];
 };
 extern Slot_14084B820 g_0000000141E4B2D0[];   // 0x0000000141E4B2D0
@@ -70,6 +70,6 @@ extern Slot_14084B820 g_0000000141E4B2D0[];   // 0x0000000141E4B2D0
 // 0x000000014084B820
 void sub_000000014084B820(void* pUnused, int nSlot, const char* pName)
 {
-    StringArray_14005CB40* pNames = &g_0000000141E4B2D0[nSlot].tNames;
+    Array_14005CE20* pNames = &g_0000000141E4B2D0[nSlot].tNames;
     pNames->PushBack(String_000000014005D060(pName));
 }

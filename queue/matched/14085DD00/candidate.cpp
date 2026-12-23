@@ -1,7 +1,12 @@
 // Tears an object down: its 20 equal members 0x98 bytes apart, then the last one at 0xBE8, and returns the object.
+#include <new>
+
 struct Holder_14051EEA0;
 Holder_14051EEA0* sub_000000014051EEA0(Holder_14051EEA0* pMember);   // 0x000000014051EEA0
-void Settings_14051EF20(void* pMember);   // 0x000000014051EF20
+struct Settings_14051EF20
+{
+    Settings_14051EF20();   // 0x000000014051EF20
+};
 
 // 0x000000014085DD00
 void* sub_000000014085DD00(char* pThis)
@@ -27,6 +32,6 @@ void* sub_000000014085DD00(char* pThis)
     sub_000000014051EEA0((Holder_14051EEA0*)(pThis + 0xAB0));
     sub_000000014051EEA0((Holder_14051EEA0*)(pThis + 0xB48));
     *reinterpret_cast<void**>(pThis + 0xBE0) = nullptr;
-    Settings_14051EF20(pThis + 0xBE8);
+    new (pThis + 0xBE8) Settings_14051EF20();
     return pThis;
 }

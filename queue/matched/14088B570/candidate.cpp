@@ -27,8 +27,13 @@ inline IAllocator* GetAllocator()
 }
 
 extern char g_0000000141D0B978[];   // 0x0000000141D0B978
-void sub_0000000140980580(void* pTarget, void* pSource);   // 0x0000000140980580
-void sub_0000000140986F80(void* pObject);   // 0x0000000140986F80
+struct Owner_1409809B0;
+struct Target_140980580
+{
+    void sub_0000000140980580(Owner_1409809B0* pOwner);   // 0x0000000140980580
+};
+struct Owner_140986F80;
+void sub_0000000140986F80(Owner_140986F80* pThis);   // 0x0000000140986F80
 void sub_00000001408554B0(void* pObject);   // 0x00000001408554B0
 struct Object_00000001409A2FA0;
 void sub_0000000140855A40(Object_00000001409A2FA0* pThis);   // 0x0000000140855A40
@@ -46,7 +51,7 @@ struct Member_14088B570
 
     __forceinline ~Member_14088B570()
     {
-        sub_0000000140986F80(this);
+        sub_0000000140986F80((Owner_140986F80*)this);
         sub_00000001408554B0(this);
     }
 };
@@ -56,7 +61,7 @@ struct Object_14088B570
     Settings_14088B570 tSettings;           // 0x00
     Member_14088B570 tMember;               // 0xB0
 
-    __forceinline ~Object_14088B570() { sub_0000000140980580(this, g_0000000141D0B978); }
+    __forceinline ~Object_14088B570() { ((Target_140980580*)this)->sub_0000000140980580((Owner_1409809B0*)g_0000000141D0B978); }
 };
 
 // Destroys an object and frees it with the global allocator; a null pointer is ignored.

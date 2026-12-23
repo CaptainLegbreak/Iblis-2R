@@ -286,13 +286,13 @@ static inline bool ReadMessage_140722920(CodedInputStream* input, Object_1407227
     DecrementRecursionDepth(input);
     return true;
 }
-struct Sub_140723590_3;
+struct Message_140725700;
 struct Message_140758630;
-struct Repeated_140723590_3
+struct RepeatedPtrField_140725700
 {
     void* aWords[3];
 };
-Sub_140723590_3* sub_0000000140725700(Repeated_140723590_3* pField);   // 0x0000000140725700
+Message_140725700* sub_0000000140725700(RepeatedPtrField_140725700* pField);   // 0x0000000140725700
 bool sub_0000000140724790(CodedInput_14122C5C0* input, Message_140758630* value);   // 0x0000000140724790
 struct SubMessage_140721C60;
 struct Message_140721C60;
@@ -324,7 +324,7 @@ struct Message_140723590
     int nCachedSize;                        // 0x14
     Message_140718AE0* pField1;   // 0x18
     Msg_1400787B0* pField2;   // 0x20
-    Repeated_140723590_3 tField3;   // 0x28
+    RepeatedPtrField_140725700 tField3;   // 0x28
     SubMessage_140721C60* pField4;   // 0x40
     SubMessage_140721D00* pField5;   // 0x48
     Message_140721DA0* pField6;   // 0x50

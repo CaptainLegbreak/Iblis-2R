@@ -13,7 +13,8 @@ struct Object_140803DD0
     void* hHandle;              // 0x38
 };
 
-void sub_0000000140801DB0(void* pObject);   // 0x0000000140801DB0
+struct Object_140801DB0;
+void sub_0000000140801DB0(Object_140801DB0* pThis);   // 0x0000000140801DB0
 
 // Scalar deleting destructor.
 // 0x0000000140803DD0
@@ -26,7 +27,7 @@ Object_140803DD0* sub_0000000140803DD0(Object_140803DD0* pThis, unsigned int nFl
         CloseHandle(pThis->hHandle);
         pThis->hHandle = (void*)-1;
     }
-    sub_0000000140801DB0(pThis);
+    sub_0000000140801DB0((Object_140801DB0*)pThis);
     if (nFlags & 1)
         GetAllocator()->Free(pThis);
     return pThis;

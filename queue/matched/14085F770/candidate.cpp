@@ -10,7 +10,7 @@ public:
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Owner_14085F770
+struct Object_85FC90
 {
     char pad_0000[0x168];           // 0x000
     void* pData;                    // 0x168
@@ -18,10 +18,10 @@ struct Owner_14085F770
     long long nCapacity;            // 0x178
 };
 
-void sub_000000014085FC90(Owner_14085F770* pOwner);   // 0x000000014085FC90
+void sub_000000014085FC90(Object_85FC90*p);   // 0x000000014085FC90
 
 // 0x000000014085F770
-void sub_000000014085F770(Owner_14085F770* pOwner)
+void sub_000000014085F770(Object_85FC90* pOwner)
 {
     if (pOwner->nCapacity >= 0)
     {

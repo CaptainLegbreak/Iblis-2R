@@ -16,7 +16,9 @@ struct sub_000000014122C650Inner
     sub_000000014122C650Res* Get(sub_000000014122C650Res* pOut);   // 0x0000000140A6CCA0
 };
 
-sub_000000014122C650Res* sub_0000000140713C40(int nMode, void* pSource, sub_000000014122C650Res* pOut);   // 0x0000000140713C40
+struct uint8;
+struct string;
+uint8* sub_0000000140713C40(int field_number, const string& value, uint8* target);   // 0x0000000140713C40
 
 struct Strc_14074CA70
 {
@@ -31,7 +33,7 @@ struct Strc_14074CA70
 sub_000000014122C650Res* Strc_14074CA70::Get(sub_000000014122C650Res* pOut)
 {
     if (nFlags & 1)
-        pOut = sub_0000000140713C40(1, pSource, pOut);
+        pOut = ((sub_000000014122C650Res*)sub_0000000140713C40(1, *(const string*)pSource, (uint8*)pOut));
     if (tInner.pNode && tInner.pNode->p8)
         return tInner.Get(pOut);
     return pOut;

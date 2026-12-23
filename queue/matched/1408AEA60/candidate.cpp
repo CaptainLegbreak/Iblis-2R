@@ -1,6 +1,6 @@
 // Reserve-like helper for a registry container.
 
-struct Vector_1405A2EB0 { char pad[0x18]; };
+struct Vector_14053E030 { char pad[0x18]; };
 struct Record_1408C5840
 {
     char pad[0x250];
@@ -27,7 +27,7 @@ struct Vec_1408AEA60
 struct Mgr_1408AEA60
 {
     char pad0[0x20];
-    Vector_1405A2EB0 tLock;             // +0x20
+    Vector_14053E030 tLock;             // +0x20
     Vec_1408AEA60 tVec;                 // +0x38
 };
 
@@ -45,7 +45,7 @@ struct AllocObj_1408AEA60
 } // namespace
 
 void* Assure(void* pSource);   // 0x00000001408B9660
-void sub_00000001405A2EB0(Vector_1405A2EB0* self, unsigned long long count);   // 0x00000001405A2EB0
+void sub_00000001405A2EB0(Vector_14053E030* self,unsigned long long count);   // 0x00000001405A2EB0
 void* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 // iblis: differs allocator singleton is called through its local vtable view; the default allocator returns 16-byte aligned memory
 void sub_00000001408B7D40(Vector_1408B7D40* pVector, Entry_1408B7D40* pNew, unsigned long long nSize, unsigned long long nCapacity);   // 0x00000001408B7D40

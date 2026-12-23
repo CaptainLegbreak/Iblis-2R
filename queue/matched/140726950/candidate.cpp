@@ -52,7 +52,12 @@ struct UnknownFieldSet_140726950
 };
 
 struct Message_140748E70;
-void sub_0000000140748E70(Message_140748E70* pThis);   // 0x0000000140748E70
+namespace Blizzard { namespace Telemetry { namespace Fenway { namespace Client { 
+struct UserData
+{
+    void Clear();   // 0x0000000140748E70
+};
+}}}}
 
 struct Message_14075C670;
 void sub_000000014075C670(Message_14075C670* pThis);   // 0x000000014075C670
@@ -120,7 +125,7 @@ void Message_140726950::Clear()
     if (aHasBits[0] & 0x7B)
     {
         if (HasBit(0) && pFirst)
-            sub_0000000140748E70(pFirst);
+            ((Blizzard::Telemetry::Fenway::Client::UserData*)pFirst)->Clear();
         if (HasBit(1) && pSecond)
             pSecond->Clear();
         if (HasBit(3) && pFourth)

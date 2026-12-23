@@ -13,14 +13,14 @@ struct Field_00000001408620E0
     char unk0x00[0x20];
 };
 
-struct List_00000001408620E0
+struct Map_14088B020
 {
     char unk0x00[0x20];
 };
 
 void sub_0000000140145450(Field_00000001408620E0* pField);   // 0x0000000140145450
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
-void sub_000000014088B020(List_00000001408620E0* pList);     // 0x000000014088B020
+void sub_000000014088B020(Map_14088B020* pMap);   // 0x000000014088B020
 
 struct String_00000001408620E0
 {
@@ -44,7 +44,7 @@ struct Record_00000001408620E0
     char unk0x00[0x8];
     String_00000001408620E0 name;           // 0x08
     char unk0x20[0x10];
-    List_00000001408620E0 list;             // 0x30
+    Map_14088B020 list;             // 0x30
     Field_00000001408620E0 fields[6];       // 0x50
 
     void Destroy();

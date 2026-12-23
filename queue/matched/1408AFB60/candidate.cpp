@@ -18,7 +18,7 @@ struct Vector_1405F79D0
     Element_1405F79D0* pCapacity;           // 0x10
 };
 void sub_00000001405F79D0(Vector_1405F79D0* pVector, Element_1405F79D0* pNew, unsigned long long nSize, unsigned long long nCapacity);   // 0x00000001405F79D0
-struct Vector_1405A2EB0;
+struct Vector_14053E030;
 
 struct Pool_1405F4690
 {
@@ -27,7 +27,7 @@ struct Pool_1405F4690
     Vector_1405F79D0 tEntries;              // 0x38
 };
 Pool_1405F4690 * Assure(void *);   // 0x0000000140590370
-void sub_00000001405A2EB0(Vector_1405A2EB0* pVector, unsigned long long nCount);   // 0x00000001405A2EB0
+void sub_00000001405A2EB0(Vector_14053E030* self,unsigned long long count);   // 0x00000001405A2EB0
 
 inline void Reserve_1408AFB60(Vector_1405F79D0* pVector, unsigned long long nCount)
 {
@@ -48,6 +48,6 @@ inline void Reserve_1408AFB60(Vector_1405F79D0* pVector, unsigned long long nCou
 void sub_00000001408AFB60(void* pArg)
 {
     Pool_1405F4690* pPool = Assure(pArg);
-    sub_00000001405A2EB0((Vector_1405A2EB0*)pPool->aIds, 0x400);
+    sub_00000001405A2EB0((Vector_14053E030*)pPool->aIds, 0x400);
     Reserve_1408AFB60(&pPool->tEntries, 0x400);
 }

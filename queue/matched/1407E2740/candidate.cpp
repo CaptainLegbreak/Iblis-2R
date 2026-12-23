@@ -10,7 +10,7 @@ struct TypeHolder_1407E2740
     TypeInfo_1407E2740* pInfo;      // 0x78
 };
 
-struct Source_1407E2740
+struct Cluster_1407E08E0
 {
     TypeHolder_1407E2740* pType;    // 0x00
     char pad08[0x20];
@@ -23,12 +23,12 @@ struct Layout_1407E2740
     short nExtra;                   // 0x18
 };
 
-int sub_00000001407E08E0(Source_1407E2740* pSource, int* pFirst, int* pSecond);   // 0x00000001407E08E0
+long sub_00000001407E08E0(Cluster_1407E08E0* pThis, long long& pos, long& len);   // 0x00000001407E08E0
 
 // Byte size of the source's elements plus the extra ones, with overflow checks: -1 when the count or the product
 // does not fit.
 // 0x00000001407E2740
-long long sub_00000001407E2740(Layout_1407E2740* pLayout, Source_1407E2740* pSource)
+long long sub_00000001407E2740(Layout_1407E2740* pLayout, Cluster_1407E08E0* pSource)
 {
     long long nCount;
     if (!pSource)
@@ -39,7 +39,7 @@ long long sub_00000001407E2740(Layout_1407E2740* pLayout, Source_1407E2740* pSou
     {
         int nFirst;
         int nSecond;
-        int nResult = sub_00000001407E08E0(pSource, &nSecond, &nFirst);
+        int nResult = sub_00000001407E08E0(pSource, *(long long*)(&nSecond), *(long*)(&nFirst));
         long long nBase = nResult;
         if (nResult >= 0)
             nBase = pSource->nCount;

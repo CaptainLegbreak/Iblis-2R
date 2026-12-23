@@ -41,7 +41,10 @@ struct Shared_1407EF7D0
 extern const char g_0000000141756120[];   // 0x0000000141756120
 struct Owner_1407EF660;
 void sub_00000001407EF660(Owner_1407EF660* pMember);   // 0x00000001407EF660
-void sub_00000001407EF710(void* pThis);   // 0x00000001407EF710
+struct Node_1407EF710
+{
+    ~Node_1407EF710();   // 0x00000001407EF710
+};
 
 struct Object_1407EF7D0
 {
@@ -68,7 +71,7 @@ Object_1407EF7D0* sub_00000001407EF7D0(Object_1407EF7D0* pThis, unsigned int nFl
         else
             sub_00000001407E3030(pShared, 0);
     }
-    sub_00000001407EF710(pThis);
+    ((Node_1407EF710*)pThis)->~Node_1407EF710();
     if (nFlags & 1)
         GetAllocator()->Free(pThis);
     return pThis;

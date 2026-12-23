@@ -4,7 +4,10 @@ struct sub_00000001408BC030Args
     void* p8;
 };
 
-void Disconnect(sub_00000001408BC030Args* pArgs);   // 0x00000001408BBF80
+struct Sink_1408BBF80
+{
+    void Disconnect();   // 0x00000001408BBF80
+};
 
 // 0x00000001408BC030
 void sub_00000001408BC030(void* p)
@@ -12,5 +15,5 @@ void sub_00000001408BC030(void* p)
     sub_00000001408BC030Args tArgs;
     tArgs.p8 = p;
     tArgs.p0 = nullptr;
-    Disconnect(&tArgs);
+    ((Sink_1408BBF80*)(&tArgs))->Disconnect();
 }

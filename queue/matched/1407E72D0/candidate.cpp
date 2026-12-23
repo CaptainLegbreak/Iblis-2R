@@ -29,7 +29,8 @@ inline void* Reallocate(void* pMemory, unsigned long long nSize)
     return sub_00000001407E2E00(pMemory, nSize, 8, 0);
 }
 
-bool sub_00000001407E5650(void* pFirst, void* pSecond);   // 0x00000001407E5650
+struct Text_1407E5650;
+bool sub_00000001407E5650(const Text_1407E5650& tA, const Text_1407E5650& tB);   // 0x00000001407E5650
 
 struct Item_1407E72D0
 {
@@ -96,7 +97,7 @@ struct List_1407E72D0
 // 0x00000001407E72D0
 bool sub_00000001407E72D0(List_1407E72D0* pThis, Item_1407E72D0* pItem)
 {
-    if (!sub_00000001407E5650(pItem->aKey, pThis->aKey))
+    if (!sub_00000001407E5650(*(const Text_1407E5650*)pItem->aKey, *(const Text_1407E5650*)pThis->aKey))
         return false;
     if (pThis->tItems.Add(pItem) == g_0000000141D38140)
         return false;

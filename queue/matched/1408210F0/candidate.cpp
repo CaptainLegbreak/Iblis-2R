@@ -53,18 +53,18 @@ void sub_0000000140823CB0(void* pTree, Node_140823CB0* pNode)
 }
 
 // An item kept in the tree; its tree hook sits at +0x18 and it is chained through +0x40 while in the pool.
-struct Item_1408210F0
+struct Object_140823C20
 {
     char unk0x00[0x08];
     char tValue[0x10];                      // 0x08
     Node_140823CB0 tHook;                   // 0x18
     char unk0x38[0x08];
-    Item_1408210F0* pNextFree;              // 0x40
+    Object_140823C20* pNextFree;              // 0x40
 };
 
 struct Pool_1408210F0
 {
-    Item_1408210F0* pFree;                  // 0x00
+    Object_140823C20* pFree;                  // 0x00
     char unk0x08[0x08];
     unsigned int nLive;                     // 0x10
     unsigned int nFree;                     // 0x14
@@ -111,7 +111,7 @@ struct Map_140820670 : Tree_140BC4C30
 {
     unsigned long long Erase(const Key_140820670* pKey);   // 0x0000000140820670
 };
-void sub_0000000140823C20(Item_1408210F0* pItem);   // 0x0000000140823C20
+Object_140823C20* sub_0000000140823C20(Object_140823C20* pObject);   // 0x0000000140823C20
 
 struct Set_1408210F0
 {
@@ -119,7 +119,7 @@ struct Set_1408210F0
     char unk0x08[0x08];
     Tree_1408210F0 tTree;                   // 0x10
 
-    void Release(Item_1408210F0* pItem)
+    void Release(Object_140823C20* pItem)
     {
         Pool_1408210F0* p = pPool;
         --p->nLive;
@@ -143,7 +143,7 @@ Set_1408210F0* sub_00000001408210F0(Set_1408210F0* pThis)
 {
     while (!pThis->tTree.Empty())
     {
-        Item_1408210F0* pItem = reinterpret_cast<Item_1408210F0*>(reinterpret_cast<char*>(pThis->tTree.tHeader.pLeft) - 0x18);
+        Object_140823C20* pItem = reinterpret_cast<Object_140823C20*>(reinterpret_cast<char*>(pThis->tTree.tHeader.pLeft) - 0x18);
         reinterpret_cast<Map_140820670*>(&pThis->tTree)->Erase(reinterpret_cast<const Key_140820670*>(pItem->tValue));
         pThis->Release(pItem);
     }

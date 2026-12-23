@@ -2,11 +2,11 @@
 
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
 
-void sub_0000000140805490(void* pData, unsigned short nValue, unsigned int nCount);   // 0x0000000140805490
+void sub_0000000140805490(unsigned short* pDest, unsigned short nValue, unsigned int nCount);   // 0x0000000140805490
 void sub_0000000140805540(unsigned int* pValues, unsigned int nValue, unsigned int nCount);   // 0x0000000140805540
-void sub_0000000140805660(void* pData, const void* pValue, unsigned int nCount);   // 0x0000000140805660
+void sub_0000000140805660(unsigned short* pDest, const unsigned short* pPattern, unsigned int nCount);   // 0x0000000140805660
 void sub_0000000140805980(unsigned long long* begin, unsigned long long value, unsigned int count);   // 0x0000000140805980
-void sub_0000000140805AE0(void* pSource, void* pDest, int nCount);   // 0x0000000140805AE0
+void sub_0000000140805AE0(unsigned int* pDest, const unsigned int* pPattern, unsigned int nCount);   // 0x0000000140805AE0
 
 // Fills nCount 16-byte elements: four at a time when 16-byte aligned, then one at a time.
 inline void Fill16_140805ED0(char* pData, const void* pValue, unsigned int nCount)
@@ -51,19 +51,19 @@ void sub_0000000140805ED0(void* pData, const void* pValue, unsigned int nCount, 
         memset(pData, *(const unsigned char*)pValue, nCount);
         return;
     case 2:
-        sub_0000000140805490(pData, *(const unsigned short*)pValue, nCount);
+        sub_0000000140805490((unsigned short*)pData, *(const unsigned short*)pValue, nCount);
         return;
     case 4:
         sub_0000000140805540((unsigned int*)pData, *(const unsigned int*)pValue, nCount);
         return;
     case 6:
-        sub_0000000140805660(pData, pValue, nCount);
+        sub_0000000140805660((unsigned short*)pData, (const unsigned short*)pValue, nCount);
         return;
     case 8:
         sub_0000000140805980((unsigned long long*)pData, *(const unsigned long long*)pValue, nCount);
         return;
     case 12:
-        sub_0000000140805AE0(pData, (void*)pValue, nCount);
+        sub_0000000140805AE0((unsigned int*)pData, (const unsigned int*)((void*)pValue), nCount);
         return;
     case 16:
         Fill16_140805ED0((char*)pData, pValue, nCount);

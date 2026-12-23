@@ -5,7 +5,7 @@ struct Entry_140781930
     char aUnknown38[0x40 - 0x38];
 };
 
-struct Pool_140781930
+struct sub_000000014078FDB0_Pool
 {
     Entry_140781930* pEntries;              // 0x00
     int nCount;                             // 0x08
@@ -20,12 +20,12 @@ struct Table_140781930
     int nCapacity;                          // 0x08
     int nIdCount;                           // 0x0C
     char aUnknown10[0x30 - 0x10];
-    Pool_140781930 aPools[4];               // 0x30
+    sub_000000014078FDB0_Pool aPools[4];               // 0x30
     int nActive;                            // 0xD0
 };
 
-void sub_00000001407905C0(Pool_140781930* pPool, int nIndex);   // 0x00000001407905C0
-void sub_000000014078FDB0(Pool_140781930* pPool, int nIndex);   // 0x000000014078FDB0
+void sub_00000001407905C0(sub_000000014078FDB0_Pool* pPool, int nIndex);   // 0x00000001407905C0
+void sub_000000014078FDB0(sub_000000014078FDB0_Pool* pPool, int nIndex);   // 0x000000014078FDB0
 
 // Frees a handle: clears every reference to it in the id list, drops the active count, then, when the handle's slot
 // in its pool (low two bits pick the pool, the rest is the index) exists and is not locked, releases it there.
@@ -38,7 +38,7 @@ void sub_0000000140781930(Table_140781930* pTable, int nHandle)
             pTable->pIds[i] = -1;
     }
     --pTable->nActive;
-    Pool_140781930* pPool = &pTable->aPools[nHandle & 3];
+    sub_000000014078FDB0_Pool* pPool = &pTable->aPools[nHandle & 3];
     int nIndex = nHandle >> 2;
     if (nIndex >= 0 && pPool->nCount > nIndex && pPool->pEntries[nIndex].nLocked == 0)
     {

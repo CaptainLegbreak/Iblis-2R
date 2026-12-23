@@ -4,7 +4,8 @@ typedef void (*Free_1408073E0)(void* pMemory, int nFlags);
 extern Free_1408073E0 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
-void sub_00000001407E6130(void* pMemory, int nValue, int nSize);   // 0x00000001407E6130
+struct Counted_1407E6130;
+void sub_00000001407E6130(Counted_1407E6130** ppItems, int nFirst, int nEnd);   // 0x00000001407E6130
 extern const char g_000000014173CBA8[];   // 0x000000014173CBA8
 
 inline void FreeMemory_1408073E0(void* pMemory)
@@ -33,7 +34,7 @@ void sub_00000001408073E0(Buffers_1408073E0* pObject)
     }
     if (pObject->pData)
     {
-        sub_00000001407E6130(pObject->pData, 0, pObject->nSize);
+        sub_00000001407E6130((Counted_1407E6130**)pObject->pData, 0, pObject->nSize);
         if (pObject->pData)
         {
             FreeMemory_1408073E0(pObject->pData);

@@ -1,5 +1,8 @@
-struct Inner_1405A26B0;
-void MoveFrom(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc); // 0x0000000140088E90
+struct String_140088E90;
+struct String_140088E90
+{
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+};
 
 struct Object_1408B7210
 {
@@ -17,10 +20,10 @@ struct Object_1408B7210
 // 0x00000001408B7210
 Object_1408B7210* sub_00000001408B7210(Object_1408B7210* pThis, Object_1408B7210* pOther)
 {
-    MoveFrom((Inner_1405A26B0*)pThis->aFirst, (Inner_1405A26B0*)pOther->aFirst);
-    MoveFrom((Inner_1405A26B0*)pThis->aSecond, (Inner_1405A26B0*)pOther->aSecond);
-    MoveFrom((Inner_1405A26B0*)pThis->aThird, (Inner_1405A26B0*)pOther->aThird);
-    MoveFrom((Inner_1405A26B0*)pThis->aFourth, (Inner_1405A26B0*)pOther->aFourth);
+    ((String_140088E90*)pThis->aFirst)->MoveFrom(*(String_140088E90*)((String_140088E90*)pOther->aFirst));
+    ((String_140088E90*)pThis->aSecond)->MoveFrom(*(String_140088E90*)((String_140088E90*)pOther->aSecond));
+    ((String_140088E90*)pThis->aThird)->MoveFrom(*(String_140088E90*)((String_140088E90*)pOther->aThird));
+    ((String_140088E90*)pThis->aFourth)->MoveFrom(*(String_140088E90*)((String_140088E90*)pOther->aFourth));
     pThis->n2C0 = pOther->n2C0;
     pThis->n2C4 = pOther->n2C4;
     pThis->n2C8 = pOther->n2C8;

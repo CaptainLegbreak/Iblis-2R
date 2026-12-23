@@ -1,4 +1,5 @@
-bool sub_00000001407E5650(void* pFirst, void* pSecond);   // 0x00000001407E5650
+struct Text_1407E5650;
+bool sub_00000001407E5650(const Text_1407E5650& tA, const Text_1407E5650& tB);   // 0x00000001407E5650
 
 struct Checker_1407F1660
 {
@@ -22,7 +23,7 @@ struct Checker_1407F1660
 // 0x00000001407F1660
 bool sub_00000001407F1660(Checker_1407F1660* pThis, void* pFirst, void* pSecond, bool bFlag)
 {
-    if (sub_00000001407E5650(pFirst, pSecond))
+    if (sub_00000001407E5650(*(const Text_1407E5650*)pFirst, *(const Text_1407E5650*)pSecond))
         return true;
     if (pThis->Acquire(pFirst, pSecond, bFlag))
     {

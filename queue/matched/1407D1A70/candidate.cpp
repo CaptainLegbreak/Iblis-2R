@@ -47,11 +47,12 @@ struct D2LogFindDataStrc
     char szFileName[1];                     // 0x0C
 };
 
-void sub_0000000140BC6E70(char* szBuffer, int nBufferSize, const char* szDirectory, const char* szFileName);   // 0x0000000140BC6E70
+void sub_0000000140BC6E70(char* szOut, unsigned long long nSize, const char* szBase, const char* szPath);   // 0x0000000140BC6E70
 typedef void (*D2GetSystemTimeFn)(D2FileTimeStrc* pFileTime);
 extern D2GetSystemTimeFn g_0000000141D1CA40;   // 0x0000000141D1CA40
 int sub_00000001400A3C50(const char* szBuffer, const char* szFormat, ...);   // 0x00000001400A3C50
-uint64_t sub_0000000140BC86A0(D2LogDateStrc* pDate);   // 0x0000000140BC86A0
+struct DateTime_140BC86A0;
+long long sub_0000000140BC86A0(const DateTime_140BC86A0* pTime);   // 0x0000000140BC86A0
 unsigned long sub_0000000140BC6340(const char*path);   // 0x0000000140BC6340
 
 inline const char* LOGMANAGER_GetFileName(const char* szPath)
@@ -88,7 +89,7 @@ bool LOGMANAGER_SweepLogFile(D2LogManagerStrc* pLogManager, D2LogFindDataStrc* p
         tDate.nYear = nYear > 90 ? nYear : nYear + 100;
         tDate.nMonth = nMonth - 1;
         tDate.nDay = nDay;
-        nThen = sub_0000000140BC86A0(&tDate);
+        nThen = sub_0000000140BC86A0((const DateTime_140BC86A0*)&tDate);
     }
 
     if (nNow >= nThen && (int64_t)(nNow - nThen) >= 518400000000000)

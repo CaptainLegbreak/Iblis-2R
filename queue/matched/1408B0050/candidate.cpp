@@ -5,10 +5,11 @@ struct D2Owner1408B0050Strc
 };
 
 D2Owner1408B0050Strc* Assure();   // 0x00000001405AE390
-void sub_00000001405A2EB0(void* pMember, int nValue);   // 0x00000001405A2EB0
+struct Vector_14053E030;
+void sub_00000001405A2EB0(Vector_14053E030* self,unsigned long long count);   // 0x00000001405A2EB0
 
 // 0x00000001408B0050
 void sub_00000001408B0050()
 {
-    sub_00000001405A2EB0(Assure()->aMember, 0x100);
+    sub_00000001405A2EB0((Vector_14053E030*)(Assure()->aMember), 0x100);
 }

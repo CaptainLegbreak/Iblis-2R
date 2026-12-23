@@ -12,7 +12,8 @@ union SmallObjectHolder
     unsigned char nFlags;           // 0x00: bit 0 set when the object is on the heap
 };
 
-void sub_000000014005F1C0(SmallObjectHolder* pHolder);   // 0x000000014005F1C0
+struct Tagged14005F1C0;
+void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 
 // 0x00000001407C0770
 void sub_00000001407C0770(SmallObjectHolder* pHolder)
@@ -21,6 +22,6 @@ void sub_00000001407C0770(SmallObjectHolder* pHolder)
     if (pObject)
     {
         pObject->~HeldObject();
-        sub_000000014005F1C0(pHolder);
+        sub_000000014005F1C0((Tagged14005F1C0*)pHolder);
     }
 }

@@ -1,6 +1,6 @@
 #include <string.h>
 
-unsigned int sub_0000000140817BB0(const char* pText, unsigned int nLength, bool* pValue, unsigned int* pFlags);   // 0x0000000140817BB0
+int sub_0000000140817BB0(const char* szText, unsigned int nLength, bool* pValue, unsigned int* pFlags);   // 0x0000000140817BB0
 int sub_0000000140817CF0(const char* pText, unsigned int nLength, const char* szName, unsigned int* pFlags);   // 0x0000000140817CF0
 void sub_0000000140806260(unsigned int* pFlags, void* p2, ...);   // 0x0000000140806260
 

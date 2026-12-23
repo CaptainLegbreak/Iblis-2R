@@ -15,7 +15,8 @@ struct Buffer
     long long nCapacity;   // negative: storage not owned
 };
 
-void sub_000000014084C0A0(void* pMember);   // 0x000000014084C0A0
+struct Table_14084C0A0;
+void sub_000000014084C0A0(Table_14084C0A0* pThis);   // 0x000000014084C0A0
 
 struct Object_14084BFD0
 {
@@ -30,7 +31,7 @@ struct Object_14084BFD0
 // 0x000000014084BFD0
 void sub_000000014084BFD0(Object_14084BFD0* pThis)
 {
-    sub_000000014084C0A0((char*)pThis + 0x80);
+    sub_000000014084C0A0((Table_14084C0A0*)((char*)pThis + 0x80));
     if (pThis->tThird.nCapacity >= 0)
     {
         void* pMemory = pThis->tThird.pData;

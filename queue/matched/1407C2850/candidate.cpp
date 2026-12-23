@@ -14,7 +14,8 @@ struct sub_0000000140069E80_Slot
     }
 };
 void sub_000000014005F1C0(sub_0000000140069E80_Slot* pSlot);   // 0x000000014005F1C0
-void sub_00000001407C28C0(char* pThis);   // 0x00000001407C28C0
+struct Object_1407C28C0;
+void sub_00000001407C28C0(Object_1407C28C0* pThis);   // 0x00000001407C28C0
 struct Object1407C2850
 {
     sub_0000000140069E80_Slot tSlot;
@@ -30,7 +31,7 @@ struct Object1407C2850
 // 0x00000001407C2850
 void sub_00000001407C2850(Object1407C2850* pObject)
 {
-    sub_00000001407C28C0(pObject->tTail);
+    sub_00000001407C28C0((Object_1407C28C0*)pObject->tTail);
     if (pObject->nCapacity >= 0)
     {
         char* pBuffer = pObject->pBuffer;

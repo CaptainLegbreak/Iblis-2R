@@ -13,8 +13,11 @@ inline void FreeMemory_1407D6A40(void* pMemory)
     sub_0000000140BB4BD0()->Free(pMemory);
 }
 
-struct Value_1407D6A40;
-void sub_00000001407D6BD0(Value_1407D6A40* pValue);   // 0x00000001407D6BD0
+struct Callbacks_1407D6BD0;
+struct Callbacks_1407D6BD0
+{
+    ~Callbacks_1407D6BD0();   // 0x00000001407D6BD0
+};
 
 struct Node_1407D6A40
 {
@@ -41,7 +44,7 @@ void sub_00000001407D6A40(Table_1407D6A40* pThis)
         while (pNode)
         {
             Node_1407D6A40* pNext = pNode->pNext;
-            sub_00000001407D6BD0((Value_1407D6A40*)pNode->aValue);
+            ((Callbacks_1407D6BD0*)pNode->aValue)->~Callbacks_1407D6BD0();
             FreeMemory_1407D6A40(pNode);
             pNode = pNext;
         }

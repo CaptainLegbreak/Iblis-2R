@@ -15,7 +15,8 @@ struct OptionalHolder
     bool bEngaged;                          // 0x28
 };
 
-void sub_000000014005F1C0(OptionalHolder* pHolder);   // 0x000000014005F1C0
+struct Tagged14005F1C0;
+void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 
 // 0x00000001407C07B0
 void sub_00000001407C07B0(OptionalHolder* pHolder)
@@ -26,7 +27,7 @@ void sub_00000001407C07B0(OptionalHolder* pHolder)
         if (pValue)
         {
             pValue->Destroy(0);
-            sub_000000014005F1C0(pHolder);
+            sub_000000014005F1C0((Tagged14005F1C0*)pHolder);
         }
     }
 

@@ -1,4 +1,8 @@
-void sub_0000000140980580(void* pTarget, void* pSource);   // 0x0000000140980580
+struct Owner_1409809B0;
+struct Target_140980580
+{
+    void sub_0000000140980580(Owner_1409809B0* pOwner);   // 0x0000000140980580
+};
 struct Panel_140988A90;
 struct Source_140988A90;
 void sub_0000000140988A90(Panel_140988A90* pThis, Source_140988A90* pSource);   // 0x0000000140988A90
@@ -17,8 +21,8 @@ struct Targets_14087B400
 
     __forceinline void Apply(Settings_14087B400* pSettings)
     {
-        sub_0000000140980580(tFirst, pSettings->tBlock);
-        sub_0000000140980580(tSecond, pSettings->tBlock);
+        ((Target_140980580*)tFirst)->sub_0000000140980580((Owner_1409809B0*)pSettings->tBlock);
+        ((Target_140980580*)tSecond)->sub_0000000140980580((Owner_1409809B0*)pSettings->tBlock);
         sub_0000000140988A90((Panel_140988A90*)tThird, (Source_140988A90*)pSettings);
     }
 };

@@ -10,7 +10,7 @@ struct Result_14080C0B0
     int nCode;                              // 0x00
 };
 
-void sub_00000001407F4750(const char* pBegin, const char* pEnd, Result_14080C0B0* pResult);   // 0x00000001407F4750
+const char* sub_00000001407F4750(const char* pText, const char* pEnd, int* pValue);   // 0x00000001407F4750
 
 // SSE2 string length: scans aligned 16-byte blocks for the terminator.
 inline unsigned int SseStrlen_14080C0B0(const char* szText)
@@ -45,5 +45,5 @@ void sub_000000014080C0B0(Result_14080C0B0* pResult, const char* szBegin, const 
             nLength = SseStrlen_14080C0B0(szBegin);
         szEnd = szBegin + nLength;
     }
-    sub_00000001407F4750(szBegin, szEnd, pResult);
+    sub_00000001407F4750(szBegin, szEnd, (int*)pResult);
 }

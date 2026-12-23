@@ -19,17 +19,17 @@ struct UniquePtr_1408B6DF0
     UniquePtr_1408B6DF0(UniquePtr_1408B6DF0&& tOther) : pObject(tOther.pObject) { tOther.pObject = nullptr; }
 };
 
-struct Entry_1408B6DF0
+struct SharedPointer_1408B50C0
 {
     UniquePtr_1408B6DF0 tPointer;                   // 0x00
 
-    Entry_1408B6DF0(Entry_1408B6DF0&&) = default;
+    SharedPointer_1408B50C0(SharedPointer_1408B50C0&&) = default;
 };
-void sub_00000001408B50C0(Entry_1408B6DF0* pFirst, Entry_1408B6DF0* pLast);   // 0x00000001408B50C0
+void sub_00000001408B50C0(SharedPointer_1408B50C0* pFirst, SharedPointer_1408B50C0* pLast);   // 0x00000001408B50C0
 
 struct Vector_00000001408B6DF0
 {
-    Entry_1408B6DF0* pData;                  // 0x00
+    SharedPointer_1408B50C0* pData;                  // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
@@ -50,11 +50,11 @@ void Vector_00000001408B6DF0::Reserve(unsigned long long nRequired)
         IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
         void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
             (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))(*(void***)pAllocator)[1];
-        Entry_1408B6DF0* pNew = (Entry_1408B6DF0*)pfnAllocate(pAllocator, nNew * sizeof(Entry_1408B6DF0), 16);
-        Entry_1408B6DF0* pOut = pNew;
-        Entry_1408B6DF0* pEnd = pData + nSize;
-        for (Entry_1408B6DF0* p = pData; p != pEnd; ++p, ++pOut)
-            new (pOut) Entry_1408B6DF0(static_cast<Entry_1408B6DF0&&>(*p));
+        SharedPointer_1408B50C0* pNew = (SharedPointer_1408B50C0*)pfnAllocate(pAllocator, nNew * sizeof(SharedPointer_1408B50C0), 16);
+        SharedPointer_1408B50C0* pOut = pNew;
+        SharedPointer_1408B50C0* pEnd = pData + nSize;
+        for (SharedPointer_1408B50C0* p = pData; p != pEnd; ++p, ++pOut)
+            new (pOut) SharedPointer_1408B50C0(static_cast<SharedPointer_1408B50C0&&>(*p));
         sub_00000001408B50C0(pData, pData + nSize);
         if (!bNotOwned)
         {
