@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-iyeu",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 05:30:45",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but its own helper IsUnique() reads through a hand-written `*(volatile long*)`. The original writes this field with a lock in the same function, so declare the field itself `volatile long nRefs;` and read it plainly (`pBlock->nRefs == 1`), as 0x1410BFFD0 does: I tried that and it st",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

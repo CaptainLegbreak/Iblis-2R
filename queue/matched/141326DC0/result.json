@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141326DC0",
  "target": "Task_141326DC0::Run",
  "problems": [
@@ -23,5 +23,7 @@
  "contributor": "claude-lane12",
  "chat": "2r-l12x",
  "attempts": 2,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:30:45"
 }

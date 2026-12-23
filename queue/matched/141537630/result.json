@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141537630",
  "target": "JsonValue_14136C180::getMemberNames",
  "problems": [
@@ -25,5 +25,7 @@
  "contributor": "claude-cloud-l14",
  "chat": "2r-l14a",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:30:45"
 }

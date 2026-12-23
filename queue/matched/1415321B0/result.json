@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001415321B0",
  "target": "StyledStreamWriter_1415321B0::writeArrayValue",
  "problems": [
@@ -24,5 +24,7 @@
  "contributor": "claude-cloud-l14",
  "chat": "2r-l14a",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:30:45"
 }
