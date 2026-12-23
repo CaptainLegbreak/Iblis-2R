@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:04:14Z",
+  "released": "2026-12-23 22:18:52Z",
+  "reason": "register allocation: pGame spilled and zero register differs (control flow and calls match); see NOTES.md",
+  "compiles": 12,
+  "distance": 1042,
+  "last_problem": "PLRSAVE2_InitializeStats: ours is 1526 bytes, the original is 1484",
+  "best": true
+ }
+]
