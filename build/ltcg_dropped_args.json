@@ -4613,6 +4613,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "The body writes rcx before it reads it, and its call before that does not read it. The calls 0x14084058D and 0x140840626 leave rcx. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x00000001406D6340": {
+   "name": "sub_00000001406D6340",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rcx. The only calls, 0x14003A11F and 0x14003A20C, leave in it what was there. The recorded definition declares it and never reads it. Found by 2r-cx7a and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 18:46)."
   }
  }
 }
