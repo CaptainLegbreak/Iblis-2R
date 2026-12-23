@@ -31,6 +31,7 @@ typedef void* (*Realloc_0000000141041C90)(void* pMemory, unsigned long long nSiz
 extern Realloc_0000000141041C90 g_0000000141DE7260;   // 0x0000000141DE7260
 void* sub_00000001407E2E00(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2E00
 
+// non-original: 0x140FBD460 is 2 lines off without this steering (the operand order of one lea).
 // non-original: a sum that the compiler works out late; the check on it leaves no code but settles which operand comes first
 static __forceinline int VanishingLoop(int n)
 {
@@ -42,7 +43,7 @@ static __forceinline int VanishingLoop(int n)
 __forceinline void Free(void* pMemory, int nFlags)
 {
     if (VanishingLoop(2) != 1)   // non-original: never true
-        *reinterpret_cast<volatile char*>(3) = 0;
+        nFlags = 0;
     if (g_0000000141DE7278)
         g_0000000141DE7278(pMemory, nFlags);
     else
@@ -59,7 +60,7 @@ __forceinline void* Allocate(unsigned long long nSize, unsigned long long nAlign
 __forceinline void* Reallocate(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags)
 {
     if (VanishingLoop(2) != 1)   // non-original: never true
-        *reinterpret_cast<volatile char*>(3) = 0;
+        nFlags = 0;
     if (!nSize)
     {
         if (pMemory)

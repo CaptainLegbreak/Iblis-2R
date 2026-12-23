@@ -17,21 +17,11 @@ extern Index_141031CD0 g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 inline bool Index_141031CD0::Valid() const { return !(*this == g_0000000141D38140); }
 
-struct V3
+struct V2
 {
-    float x, y, z;
+    float x, y;
 };
 extern float g_0000000142068548;   // 0x0000000142068548
-// 0x0000000141022680
-// non-original: this body and the ones below that have an address of their own are here so that the compiler knows which registers they change
-static __declspec(noinline) V3* sub_0000000141022680(V3* p)
-{
-    float v = g_0000000142068548;
-    p->x = v;
-    p->y = v;
-    p->z = v;
-    return p;
-}
 
 // Where an element lives: which storage, and its place there.
 struct Place_141031CD0
@@ -109,19 +99,20 @@ struct Decoded { unsigned int nElement; unsigned int nStorage; };
 inline Decoded Decode(const Place_141031CD0& p) { return Decoded{p.GetElement(), p.GetStorage()}; }
 
 // Reads one element's value of a stream; the default without an element.
-// 0x0000000141031F50
-static __declspec(noinline) void sub_0000000141031F50(Index_141031CD0 tStream, const Handles_141031CD0* pHandles, Index_141031CD0 tHandle, const Storages_141031CD0* pStorages, V3* pOut)
+// 0x0000000141032000
+static __declspec(noinline) void sub_0000000141032000(Index_141031CD0 tStream, const Handles_141031CD0* pHandles, Index_141031CD0 tHandle, const Storages_141031CD0* pStorages, V2* pOut)
 {
     if (tHandle.nValue != g_0000000141D38140.nValue)
     {
         const Decoded t = Decode(pHandles->Find((unsigned int)tHandle.nValue));
         const unsigned int nElement = t.nElement;
         const unsigned int nStorage = t.nStorage;
-        *pOut = pStorages->GetStream<V3>(nStorage, tStream)[nElement];
+        *pOut = pStorages->GetStream<V2>(nStorage, tStream)[nElement];
         return;
     }
-    V3 tDefault;
-    *pOut = *sub_0000000141022680(&tDefault);
+    const float v = g_0000000142068548;
+    *pOut = V2{v, v};
+    _ReadWriteBarrier();   // non-original: the caller reads the search's result again after this call, as the original does at 0x0000000141022FC8
 }
 
 struct Id_14101E9F0
@@ -243,6 +234,7 @@ typedef void* (*Realloc_0000000141041C90)(void* pMemory, unsigned long long nSiz
 extern Realloc_0000000141041C90 g_0000000141DE7260;   // 0x0000000141DE7260
 void* sub_00000001407E2E00(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2E00
 
+// non-original: 0x140FBD460 is 2 lines off without this steering (the operand order of one lea).
 // non-original: a sum that the compiler works out late; the check on it leaves no code but settles which operand comes first
 static __forceinline int VanishingLoop(int n)
 {
@@ -254,7 +246,7 @@ static __forceinline int VanishingLoop(int n)
 __forceinline void Free(void* pMemory, int nFlags)
 {
     if (VanishingLoop(2) != 1)   // non-original: never true
-        *reinterpret_cast<volatile char*>(3) = 0;
+        nFlags = 0;
     if (g_0000000141DE7278)
         g_0000000141DE7278(pMemory, nFlags);
     else
@@ -271,7 +263,7 @@ __forceinline void* Allocate(unsigned long long nSize, unsigned long long nAlign
 __forceinline void* Reallocate(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags)
 {
     if (VanishingLoop(2) != 1)   // non-original: never true
-        *reinterpret_cast<volatile char*>(3) = 0;
+        nFlags = 0;
     if (!nSize)
     {
         if (pMemory)
@@ -530,12 +522,12 @@ inline bool FindId(const Entries_141027730* pEntries, Id_14101E9F0 tId, Index_14
 }
 
 // The search itself, once the stream is known.
-__forceinline bool Fill(Span_141027730<V3>* pOut, const Span_141027730<const Position_141027730>* pPositions, const Span_141027730<const float>* pRadii, bool bOne, Context_1410230E0* pContext, const Handles_141031CD0* pHandles, const Storages_141031CD0* pStorages, Index_141031CD0 tStream, Index_141031CD0 nNone)
+__forceinline bool Fill(Span_141027730<V2>* pOut, const Span_141027730<const Position_141027730>* pPositions, const Span_141027730<const float>* pRadii, bool bOne, Context_1410230E0* pContext, const Handles_141031CD0* pHandles, const Storages_141031CD0* pStorages, Index_141031CD0 tStream, Index_141031CD0 nNone)
 {
     const unsigned int nRanks = bOne;
     Cache_1410230E0* const pCache = GetCache(pContext, pOut->nCount, nRanks, nNone);
-    V3* pTo = pOut->pData;
-    V3* const pEnd = pOut->GetEnd();
+    V2* pTo = pOut->pData;
+    V2* const pEnd = pOut->GetEnd();
     const Position_141027730* pPosition = pPositions->pData;
     const float* pRadius = pRadii->pData;
     if (pCache)
@@ -550,7 +542,7 @@ __forceinline bool Fill(Span_141027730<V3>* pOut, const Span_141027730<const Pos
         {
             while (pTo < pEnd)
             {
-                sub_0000000141031F50(tStream, pHandles, *pRow, pStorages, pTo);
+                sub_0000000141032000(tStream, pHandles, *pRow, pStorages, pTo);
                 ++pTo;
                 pRow += nStride;
             }
@@ -565,12 +557,12 @@ __forceinline bool Fill(Span_141027730<V3>* pOut, const Span_141027730<const Pos
             {
                 Search_14102A790 tSearch(*pRadius);
                 sub_000000014102A790(pHandles, pPosition, *pRadius, &tSearch);
-                sub_0000000141031F50(tStream, pHandles, tSearch.tElement, pStorages, pTo);
+                sub_0000000141032000(tStream, pHandles, tSearch.tElement, pStorages, pTo);
                 const Position_141027730 tPosition = *pPosition;
                 pKey->tPosition = tPosition;
                 pKey->fRadius = *pRadius;
                 ++pKey;
-                *pRow = Index_141031CD0(*(const volatile unsigned int*)&tSearch.tElement);   // non-original: read again from the search
+                *pRow = tSearch.tElement;
                 pRow += nRanks;
                 ++pTo;
                 pPosition = Advance(pPosition, pPositions->nStride);
@@ -585,7 +577,7 @@ __forceinline bool Fill(Span_141027730<V3>* pOut, const Span_141027730<const Pos
         {
             Search_14102A790 tSearch(*pRadius);
             sub_000000014102A790(pHandles, pPosition, *pRadius, &tSearch);
-            sub_0000000141031F50(tStream, pHandles, tSearch.tElement, pStorages, pTo);
+            sub_0000000141032000(tStream, pHandles, tSearch.tElement, pStorages, pTo);
             pPosition = Advance(pPosition, pPositions->nStride);
             ++pTo;
             pRadius = Advance(pRadius, pRadii->nStride);
@@ -596,8 +588,8 @@ __forceinline bool Fill(Span_141027730<V3>* pOut, const Span_141027730<const Pos
 
 // For each position, finds the nearest element within its radius and writes that element's value of the stream with this
 // id; with bOne the elements are kept in the context's table for later calls. False when the layer has no such stream.
-// 0x00000001410230E0
-bool sub_00000001410230E0(Span_141027730<V3>* pOut, const Table_14101E9F0* pTable, const Span_141027730<const Position_141027730>* pPositions, const Span_141027730<const float>* pRadii, bool bOne, Id_14101E9F0 tId, Context_1410230E0* pContext)
+// 0x0000000141022CB0
+bool sub_0000000141022CB0(Span_141027730<V2>* pOut, const Table_14101E9F0* pTable, const Span_141027730<const Position_141027730>* pPositions, const Span_141027730<const float>* pRadii, bool bOne, Id_14101E9F0 tId, Context_1410230E0* pContext)
 {
     if (!pTable || !pTable->pLayer || !pTable->p08)
         return false;

@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FBD460",
+ "target": "sub_0000000140FBD460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Index_141031CD0::Index_141031CD0, Index_141031CD0::operator==, Index_141031CD0::Valid, VanishingLoop, Free, Allocate, Reallocate, Entry_140FBD770::~Entry_140FBD770, Entry_140FBD770::Allocate2, Entry_140FBD770::Grow, ??_GEntry_140FBD770@@QEAAPEAXI@Z, Array_140FBD460::SetCapacity, Array_140FBD460::Reserve, Array_140FBD460::Add, Array_140FBD460::Remove, Take"
+ ],
+ "functions_verified": [
+  "0x0000000140FBD460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2c7840ae2833007b1711387f4d54b2d9df7caaf0c094c7fa2cc38323ffda6256",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:02:25",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l16f",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:54:33Z",
+   "released": "2026-12-22 16:49:13Z",
+   "reason": "instructions right, register choice left: the original keeps the type in edi and the table in rbp, ours table rsi, type r12d. Notes and sources: d2r/lane16/nearest-cached (project files). Tried about 5000 variants of helpers, loops, wrappers",
+   "compiles": 14,
+   "distance": 1004,
+   "last_problem": "sub_0000000140FBD460+0xa1: g_0000000141DE7278 is marked 0x141de7278 but the original uses 0x1b101604d. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+   "best": true
+  },
+  {
+   "chat": "2r-iyeu",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 00:36:43",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes match, so keep this source. It goes back only because it has a volatile write behind a check that never passes. Such a write isn't allowed anywhere, a copied-in callee included, since it only steers the compiler. Resubmit once it is equal without that write.",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
