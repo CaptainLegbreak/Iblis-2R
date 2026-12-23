@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+# az VA [base.cpp] [k=N]: every subset (up to N sites) of `p[i]` through a small view struct; strict compare of the zero scores
+import sys,os,itertools,re
+os.environ.pop('TMPDIR',None); os.chdir('/home/claude/iblis-2r'); sys.path[:0]=['/root/s/perm','tools']
+import perm
+from mut import Src,walk,apply
+VIEW='''// A view of an array, indexed by a 64-bit position.
+template <class T> struct ArrayView { T* pData; __forceinline T& operator[](unsigned long long nIndex) const { return pData[nIndex]; } };
+template <class T, class I> __forceinline T& At(T* pData, I nIndex) { ArrayView<T> tView; tView.pData = pData; const ArrayView<T>& rView = tView; return rView[(long long)nIndex]; }
+'''
+def sites(text):
+    s=Src(text); return s,[n for f in s.fns for n in walk(f.child_by_field_name('body')) if n.type=='subscript_expression']
+def build(s,ns):
+    def tx(n):
+        if n in S:
+            a=n.children[0]; b=n.child_by_field_name('index') or n.child_by_field_name('indices') or n.children[1]
+            bt=rec(b); bt=bt[1:-1] if bt.startswith('[') else (n.children[2] and rec(n.children[2]) if bt=='[' else bt)
+            return 'At(%s, %s)'%(rec(a),bt)
+        return None
+    S=set(ns)
+    def rec(n):
+        r=tx(n)
+        if r is not None: return r
+        if not n.children: return s.tx(n)
+        o='';p=n.start_byte
+        for c in n.children: o+=s.b[p:c.start_byte].decode()+rec(c); p=c.end_byte
+        return o+s.b[p:n.end_byte].decode()
+    t=s.b[:s.t.root_node.start_byte].decode()+rec(s.t.root_node)
+    inc=[x.end() for x in re.finditer(r'^#[^\n]*\n',t,re.M)]; m=re.search(r'^(?!#|//|\s*$)',t,re.M); i=max(inc) if inc else (m.start() if m else 0)
+    return t[:i]+VIEW+t[i:]
+if __name__=='__main__':
+    va=sys.argv[1]; K=9; f=f'queue/attempted/{va}/best.cpp'
+    for a in sys.argv[2:]:
+        if a.startswith('k='): K=int(a[2:])
+        else: f=a
+    src=open(f).read(); T=perm.Target('0x'+va); d=f'/root/s/perm/w/az{va}'; os.makedirs(d,exist_ok=True); b=d+'/base.cpp'; open(b,'w').write(src); dr=perm.markers(b)
+    s,N=sites(src); X=[src];L=['base']
+    for k in range(1,min(K,len(N))+1):
+        for c in itertools.combinations(range(len(N)),k):
+            X.append(build(s,[N[i] for i in c])); L.append(' '.join('%d'%i for i in c))
+        if len(X)>600: break
+    sc=[]
+    for i in range(0,len(X),32): sc+=perm.evalb(T,d,X[i:i+32],dr)
+    o=sorted(range(len(X)),key=lambda i:sc[i]); print(va,'sites',[s.tx(n) for n in N],'n',len(X),'base',sc[0])
+    for i in o[:5]:
+        st=perm.final(va,X[i]) if sc[i]<=.05 else ''
+        print('  ',sc[i],L[i],str(st)[:260])
+        if st and st[0] in('EQUAL','INCONSISTENT'): open(f'work/{va}/az.cpp','w').write(X[i]); break

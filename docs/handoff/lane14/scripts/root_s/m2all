@@ -1,0 +1,4 @@
+#!/bin/bash
+# m2all FILE... : each file is VA.cpp or VA.x.cpp; compare all with the private tools (application switch on)
+cd /home/claude/v/root2
+printf '%s\n' "$@" | xargs -P 4 -I{} sh -c 'v=$(basename {} | cut -d. -f1); b=/home/claude/iblis-2r/work/$v; mkdir -p $b; mkdir -p /tmp/m2/$v; r=$(env -u TMPDIR python3 tools/match.py 0x$v --src {} --scratch 2>&1 | grep -v "scratch: not\|bodies not\|  data \|D2RLoader" | sed -n 1,2p | tr "\n" " " | cut -c1-230); echo "$(basename {} .cpp) $r"'

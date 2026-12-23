@@ -1,0 +1,5 @@
+#!/bin/bash
+# logged match for each VA, prints status + build
+cd /home/claude/iblis-2r; export IBLIS_CHAT=2r-l14a
+for v in "$@"; do (env -u TMPDIR python3 tools/match.py 0x$v >/tmp/fin_$v.txt 2>&1; python3 -c "
+import json,sys; j=json.load(open('work/$v/last_compare.json')); print('$v', j.get('status'), 'build=',j.get('build'), 'ltcg=',str(j.get('ltcg'))[:150], 'pgo=',str(j.get('pgo'))[:100], 'home=',str(j.get('homeslot'))[:100])"; grep -A3 INCONS /tmp/fin_$v.txt | cut -c1-400) & done; wait

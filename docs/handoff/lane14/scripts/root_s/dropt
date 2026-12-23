@@ -1,0 +1,12 @@
+#!/bin/bash
+# dropt VA CALLEE:ARG... : scratch compare with extra unused-argument entries, in a private copy of the table
+cd /home/claude/iblis-2r; v=$1; shift; cp build/ltcg_dropped_args.json /tmp/da.json
+python3 - "$@" <<'P'
+import json,sys
+p='build/ltcg_dropped_args.json'; d=json.load(open(p))
+for x in sys.argv[1:]:
+    c,a=x.split(':'); k='0x%016X'%int(c,16); k=next((q for q in d['callees'] if int(q,16)==int(c,16)),k)
+    e=d['callees'].get(k,{'name':'','dropped':[],'sites':1,'manual':True,'evidence':'local test'}); e['dropped']=sorted(set(e['dropped'])|{int(a)}); d['callees'][k]=e
+json.dump(d,open(p,'w'))
+P
+python3 tools/match.py 0x$v --scratch | sed -n 2,6p | cut -c1-400; cp /tmp/da.json build/ltcg_dropped_args.json; git status --short build | head -3

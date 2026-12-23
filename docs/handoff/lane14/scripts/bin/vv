@@ -1,0 +1,9 @@
+#!/bin/bash
+# vv VA file.py idx... : diff summary of single variants
+export PYTHONPATH=/home/claude/s
+v=$1; f=$2; shift 2; cd /home/claude/iblis-2r
+for i in "$@"; do python3 - $f $i $v <<'P'
+import sys
+ns={'__name__':'q'}; exec(open(sys.argv[1]).read(),ns); open('/home/claude/iblis-2r/work/%s/candidate.cpp'%sys.argv[3],'w').write(ns['TEXTS'][int(sys.argv[2])])
+P
+echo "#### $i $(mm $v | sed -n 2,3p | tr '\n' ' ' | cut -c1-150)"; dd2 $v 0 | grep '^\*' | cut -c1-${W:-108} | head -${N:-14}; done

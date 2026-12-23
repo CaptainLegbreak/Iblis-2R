@@ -1,0 +1,2 @@
+#!/bin/bash
+python3 /home/claude/s/nport.py "$1" "$2" && /usr/local/bin/mm $1 | cut -c1-260 | head -4 && /usr/local/bin/dd2 $1 0 2>/dev/null | grep -c '^\*'

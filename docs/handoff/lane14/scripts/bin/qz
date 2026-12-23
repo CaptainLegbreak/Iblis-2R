@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+# qz VA file.py [n] : fast scores (jumps counted) for TEXTS/LAB in batches; strict compare for the zeros
+import sys,os,time
+os.environ.pop('TMPDIR',None); os.chdir('/home/claude/iblis-2r'); sys.path[:0]=['/root/s/perm','/home/claude/s','tools']
+va,f=sys.argv[1:3]; N=int(sys.argv[3]) if len(sys.argv)>3 else 10; ns={}; exec(open(f).read(),ns); X=ns['TEXTS']; L=ns['LAB']
+import perm
+T=perm.Target('0x'+va); d=f'/root/s/perm/w/qz{va}'; os.makedirs(d,exist_ok=True); b=d+'/base.cpp'; open(b,'w').write(X[0]); dr=perm.markers(b); sc=[]; t0=time.time()
+for i in range(0,len(X),32):
+    if time.time()-t0>float(os.environ.get('LIM','100')): print('stopped at',i,'of',len(X)); break
+    sc+=perm.evalb(T,d,X[i:i+32],dr)
+o=sorted(range(len(sc)),key=lambda i:sc[i])
+for i in o[:N]:
+    st=str(perm.final(va,X[i]))[:200] if sc[i]<=.05 else ''
+    print(sc[i],L[i],st)
+if o: open(f'work/{va}/qz.cpp','w').write(X[o[0]])

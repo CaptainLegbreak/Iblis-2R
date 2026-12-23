@@ -1,0 +1,13 @@
+#!/bin/bash
+# vw VA [taillines]: load the port as candidate (unless K=1), diff, source tail, original
+cd /home/claude/iblis-2r; v=$1; n=${2:-45}
+[ -z "$K" ] && cp work/$v/ported.cpp work/$v/candidate.cpp
+s=$(python3 -c "
+import json
+for l in open('/home/claude/bulk2.jsonl'):
+    r=json.loads(l)
+    if r['va']=='$v': print(r['size']);break")
+echo "===== $v $s  $(ls -d queue/*/$v 2>/dev/null)"; mm $v | sed -n 2,3p | cut -c1-150
+dd2 $v 0 2>/dev/null | grep "^\*" | cut -c1-103 | head -${D:-16}
+grep -v "^#include\|^$" work/$v/candidate.cpp | tail -$n | cut -c1-170
+python3 /home/claude/s/disx.py $v $s | cut -c7- | tr '\n' ';'; echo

@@ -1,0 +1,14 @@
+#!/bin/bash
+# combomany FILE : FILE has "VA CALLEE:0" lines; all compared with private tables, 5 at a time
+cd /home/claude/iblis-2r; exec 9>/tmp/combo.lock; flock 9; cp build/ltcg_dropped_args.json /tmp/da.json; cp /home/claude/v/match_combo.py tools/
+python3 - $1 <<'P'
+import json,sys
+p='build/ltcg_dropped_args.json'; d=json.load(open(p))
+for l in open(sys.argv[1]):
+    for x in l.split()[1:]:
+        c,a=x.split(':'); k=next((q for q in d['callees'] if int(q,16)==int(c,16)),'0x%016X'%int(c,16))
+        e=d['callees'].get(k,{'name':'','dropped':[],'sites':1,'manual':True,'evidence':'local test'}); e['dropped']=sorted(set(e['dropped'])|{int(a)}); d['callees'][k]=e
+json.dump(d,open(p,'w'))
+P
+cut -d' ' -f1 $1 | xargs -P 5 -I{} sh -c 'echo "{} $(env -u TMPDIR python3 tools/match_combo.py 0x{} --scratch | sed -n 2,3p | tr "\n" " " | sed "s/with the PGO.*new place)//" | cut -c1-200)"' | sort -k2
+cp /tmp/da.json build/ltcg_dropped_args.json; rm tools/match_combo.py

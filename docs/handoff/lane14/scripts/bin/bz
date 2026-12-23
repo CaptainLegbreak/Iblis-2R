@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+# bz VA [base.cpp ...] [d=3] [w=6] [n=160]: beam search over the deterministic edits: struct wraps, array views, fresh copies, moved exits
+import sys,os,itertools,re,time,importlib.machinery,importlib.util
+os.environ.pop('TMPDIR',None); os.chdir('/home/claude/iblis-2r'); sys.path[:0]=['/root/s/perm','tools']
+import perm,wrapone,sweep3
+l=importlib.machinery.SourceFileLoader('az','/usr/local/bin/az'); sp=importlib.util.spec_from_loader('az',l); az=importlib.util.module_from_spec(sp); l.exec_module(az)
+def gens(t):
+    out=[]
+    try:
+        s,S=wrapone.sites(t)
+        for n,e in S:
+            x=wrapone.build(s,[e]); 
+            if x:
+                if t.count(wrapone.WD): x=x.replace(wrapone.WD,'',1)
+                out.append(('W '+n,x))
+    except Exception: pass
+    try:
+        s,N=az.sites(t); 
+        for i,n in enumerate(N):
+            x=az.build(s,[n])
+            if az.VIEW in t: x=x.replace(az.VIEW,'',1)
+            out.append(('A%d %s'%(i,s.tx(n)[:24]),x))
+    except Exception: pass
+    try: out+=sweep3.gen(t)
+    except Exception: pass
+    return out
+if __name__=='__main__':
+    va=sys.argv[1]; D,W,NN=3,6,200; fs=[]
+    for a in sys.argv[2:]:
+        if a[:2]=='d=': D=int(a[2:])
+        elif a[:2]=='w=': W=int(a[2:])
+        elif a[:2]=='n=': NN=int(a[2:])
+        else: fs.append(a)
+    fs=fs or [f'queue/attempted/{va}/best.cpp']; T=perm.Target('0x'+va); d=f'/root/s/perm/w/bz{va}'; os.makedirs(d,exist_ok=True)
+    os.makedirs(f'work/{va}',exist_ok=True); t0=time.time(); seen=set(); B=[]
+    for f in fs:
+        t=open(f).read(); b=d+'/base.cpp'; open(b,'w').write(t); dr=perm.markers(b); B.append((perm.evalb(T,d,[t],dr)[0],os.path.basename(f),t)); seen.add(t)
+    print(va,'base',[x[0] for x in B]); best=min(B)[0]; fin=False; LIM=float(os.environ.get('LIM','100'))
+    for depth in range(D):
+        X=[]
+        for sc,lab,t in B:
+            for l,x in gens(t)[:NN]:
+                if x not in seen: seen.add(x); X.append((lab+' > '+l,x))
+        R=[]
+        for i in range(0,len(X),32):
+            if time.time()-t0>LIM: break
+            R+=[(s,l,x) for s,(l,x) in zip(perm.evalb(T,d,[y[1] for y in X[i:i+32]],dr),X[i:i+32])]
+        for s,l,x in sorted(R,key=lambda r:r[0]):
+            if s>0.05: break
+            st,p=perm.final(va,x)
+            if st in('EQUAL','INCONSISTENT'): print('*** ',l,st,str(p)[:260]); open(f'work/{va}/bz.cpp','w').write(x); fin=True; break
+        if fin or not R: break
+        B=sorted(R+B,key=lambda r:r[0])[:W]; print(' depth',depth+1,'tried',len(R),'best',B[0][0],B[0][1][:200]); sys.stdout.flush(); open(f'work/{va}/bz.cpp','w').write(B[0][2])
+        if time.time()-t0>LIM: break

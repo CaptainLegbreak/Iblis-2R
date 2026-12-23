@@ -1,0 +1,4 @@
+#!/bin/bash
+# m2va LISTFILE: lines "VA SRC"; status only
+cd /home/claude/v/root2
+xargs -P 4 -L1 sh -c 'mkdir -p /home/claude/iblis-2r/work/$0; r=$(env -u TMPDIR timeout 50 python3 tools/match.py 0x$0 --src $1 --scratch 2>&1 | grep -v "scratch: not\|bodies not\|  data \|D2RLoader" | sed -n 1,2p | tr "\n" " " | cut -c1-260); echo "$0 $r"' < $1

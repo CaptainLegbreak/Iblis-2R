@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+# tidy VA : apply what the consistency check asks for in work/VA/candidate.cpp (names, field names, prototypes with casts at the calls); print what is left
+import sys,re,subprocess
+sys.path.insert(0,'/root/s/perm')
+from mut import Src,walk,apply
+va=sys.argv[1]; p=f'/home/claude/iblis-2r/work/{va}/candidate.cpp'
+def run(): return subprocess.run(['mm',va],capture_output=True,text=True).stdout
+def split(a):
+    o=[];d=0;c=''
+    for ch in a:
+        if ch in '(<[': d+=1
+        if ch in ')>]': d-=1
+        if ch==',' and d==0: o.append(c.strip()); c=''
+        else: c+=ch
+    if c.strip(): o.append(c.strip())
+    return o
+def sig(s):
+    # RET(ARGS) with function pointer args possible
+    d=0
+    for i in range(len(s)-1,-1,-1):
+        if s[i]==')': d+=1
+        if s[i]=='(':
+            d-=1
+            if d==0: return s[:i].strip(),split(s[i+1:-1])
+def ptr(t): return t.endswith('*') or t.endswith('&')
+def base(t): return re.sub(r'\bconst\b|[*& ]','',t)
+KNOWN={'void','int','char','bool','float','double','unsigned','short','long','longlong','unsignedint','unsignedchar','unsignedshort','unsignedlonglong','signedchar','__int64','wchar_t','unsignedlong'}
+def fix(t,name,here,want):
+    s=Src(t); H=sig(here); W=sig(want)
+    if not H or not W or len(H[1])!=len(W[1]) or '(' in ''.join(W[1]): return t
+    decl=None
+    for n in walk(s.t.root_node):
+        if n.type=='declaration':
+            for d in walk(n):
+                if d.type=='function_declarator' and s.tx(d.child_by_field_name('declarator'))==name: decl=n
+            if decl: break
+    if decl is None: return t
+    ed=[]; fw=''
+    for x in [W[0]]+W[1]:
+        b=base(x)
+        if ptr(x) and b not in KNOWN and re.fullmatch(r'\w+',b) and not re.search(r'\b(struct|class|union|typedef[^;]*) %s\b'%b,t[:len(s.b[:decl.start_byte].decode())]): 
+            if 'struct %s;'%b not in fw: fw+='struct %s;\n'%b
+    ed.append((decl.start_byte,decl.end_byte,fw+'%s %s(%s);'%(W[0],name,', '.join(W[1]))))
+    for n in walk(s.t.root_node):
+        if n.type=='call_expression' and s.tx(n.child_by_field_name('function'))==name:
+            args=[c for c in n.child_by_field_name('arguments').children if c.is_named and c.type!='comment']
+            for a,h,w in zip(args,H[1],W[1]):
+                if ptr(w) and base(h)!=base(w) and base(w)!='void': ed.append((a.start_byte,a.start_byte,'reinterpret_cast<%s>('%w)); ed.append((a.end_byte,a.end_byte,')'))
+                elif ptr(w) and h.startswith('const') and not w.startswith('const'): ed.append((a.start_byte,a.start_byte,'const_cast<%s>('%w)); ed.append((a.end_byte,a.end_byte,')'))
+            if ptr(H[0]) and base(H[0])!=base(W[0]) and n.parent.type!='expression_statement': ed.append((n.start_byte,n.start_byte,'reinterpret_cast<%s>('%H[0])); ed.append((n.end_byte,n.end_byte,')'))
+    # apply inserts stably (nested calls): later offsets first, closers before openers at the same offset
+    b=s.b
+    for a,e,r in sorted(ed,key=lambda x:(-x[0],0 if x[2]!=')' else 1)): b=b[:a]+r.encode()+b[e:]
+    return b.decode()
+o=''
+for _ in range(9):
+    o=run(); t=open(p).read(); n=t
+    for a,name in re.findall(r'0x0*([0-9A-F]{9}) is ([\w:]+) in the verified tree; declare',o):
+        n=re.sub(r'\b(sub|g)_0*%s\b'%a,name,n)
+        if n==t:
+            m=re.search(r'(\w+)\s*(?:\([^;\n]*\)|\[\])?\s*;\s*//\s*0x0*%s'%a,n,re.I)
+            if m: n=re.sub(r'\b%s\b'%m[1],name,n)
+    if n==t:
+        for st,off,new,old in re.findall(r'(\w+)\+(0x[0-9a-f]+) is (\w+) in the verified tree \(\w+\), not (\w+): use that name',o):
+            m=re.search(r'struct (?:\w+\(\d+\) )?%s\s*(?::[^{;]*)?\{'%st,n)
+            n=re.sub(r'((?:->|\.)\s*)%s\b'%old,r'\1'+new,n)
+            m=re.search(r'struct (?:\w+\(\d+\) )?%s\s*(?::[^{;]*)?\{'%st,n)
+            if m:
+                i=m.end(); d=1; j=i
+                while d and j<len(n): d+= (n[j]=='{')-(n[j]=='}'); j+=1
+                n=n[:i]+re.sub(r'\b%s\b'%old,new,n[i:j])+n[j:]
+            print('field',st,off,old,'->',new)
+    if n==t:
+        for f,h,w in re.findall(r'function (\w+) is declared (.+?) here but (.+?) by its (?:definition|declarations) in',o):
+            x=fix(n,f,h,w)
+            if x!=n: print('prototype',f,h,'->',w); n=x; break
+    if n==t: break
+    open(p,'w').write(n)
+print('\n'.join(l[:420] for l in o.split('\n') if 'declared' in l or 'verified tree' in l or 'EQUAL' in l or 'DIFF' in l or 'error' in l))

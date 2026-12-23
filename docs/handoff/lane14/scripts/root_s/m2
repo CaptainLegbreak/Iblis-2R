@@ -1,0 +1,3 @@
+#!/bin/bash
+# m2 VA: scratch compare with my private copy of the tools (wider window for the thread index)
+cd /home/claude/v/root2 && env -u TMPDIR python3 tools/match.py 0x$1 --scratch | grep -v "scratch: not\|bodies not\|  data \|^  function\|D2RLoader" | cut -c1-500 | head -${N:-6}

@@ -4331,3 +4331,21 @@ a jump in its long form, as the image has it. Growing it in the same loop that s
 - **A plain struct below another one in a frame with a cookie**: only a struct with a bare `char` array is moved up; an array inside a union does not count. Two such objects in a fixed
   order are members of one struct.
 - **An assert whose failing path calls the function before it once more**: the flag setter above tests the pointer (`if (p) p->flags |= x;`), the assert belongs to the next getter.
+
+## Statics made on first use, and tables filled at run time (2r-l14a, 2026-12-23)
+
+Handoff with sources: `docs/handoff/lane14.md`.
+
+- **The guard's block stays in place in the original, ours moves it to the end or cuts its loops and branches in pieces.** With a plain `static`, or with both helpers under their plain
+  names, the compiler takes the block for one that hardly runs. Allowed only where the plain `static` isn't equal, with a label that says so: write the guard out as the compiler does,
+  `if (g > _Init_thread_epoch) { _Init_thread_header(&g); if (g == -1) { new (&tObject) T(...); atexit(Destroy); crt::_Init_thread_footer(&g); } }`, with
+  `extern "C" __declspec(thread) int _Init_thread_epoch;` and the footer declared in a namespace. Name the destructor's address in the label. 25 property tables, 0x14009A450, 0x1406DC3E0, 0x1407CA910.
+- **A table of rows filled at run time where ours merges stores of two rows:** the rows are 16-byte aligned (`typedef __declspec(align(16)) Row AlignedRow; extern AlignedRow g[];`). Fill them
+  field by field, and the closing row by placement new of `{ nullptr, 0, 0, nullptr, {} }` (0x14066B5A0 and 24 more).
+- **`movaps` or an ordering of stores that only an aligned object gives, where the recorded declaration has no alignment:** `extern __declspec(align(16)) void* g;` and then the recorded
+  `extern void* g;   // 0x...` on the next line. Only when the address is a multiple of 16; say both in a comment (0x14009A450).
+- **A callable whose first word is a tag and whose rest is cleared with it:** `unsigned long long aWords[5]; F() : aWords{} { aWords[0] = 1; }`.
+- **Two zero registers where ours clears with one:** write four pointer members, not an `__m128i`.
+- **`mov r9,[rcx+8]; call r9`:** the function pointer is read from the vtable by hand and then called, not a virtual call.
+- **The thread's slot is read through `_tls_index` and the tool can't fold it** (guard in a loop, or the load moved): the compiler switch /GA gives the image's form directly. It's under review
+  and not on main: `docs/handoff/lane14/application-switch/README.md`. Don't submit anything that needs it before it's accepted.

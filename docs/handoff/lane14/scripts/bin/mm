@@ -1,0 +1,4 @@
+#!/bin/bash
+# scratch match, short
+cd /home/claude/iblis-2r; export IBLIS_CHAT=2r-l14a
+for v in "$@"; do (env -u TMPDIR python3 tools/match.py 0x$v --scratch 2>&1 | head -${N:-12} | sed "s/^/$v: /") & done; wait

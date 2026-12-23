@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+# b5 VA [bases...] [d=4] [w=6] [n=150]: beam over wraps, views, copies, const refs; env LIM seconds; best in work/VA/b5.cpp
+import sys,os,time
+os.environ.pop('TMPDIR',None); os.chdir('/home/claude/v/root2'); sys.path[:0]=['/root/s/perm','tools']
+import sweep5,perm
+va=sys.argv[1]; o=dict(d=4,w=6,n=150); fs=[]
+for a in sys.argv[2:]:
+    if a[1:2]=='=': o[a[0]]=int(a[2:])
+    else: fs.append(a)
+q=f'queue/attempted/{va}/best.cpp'; fs=fs or [q]; LIM=float(os.environ.get('LIM','100')); t0=time.time(); T=perm.Target('0x'+va); d=f'/root/s/perm/w/b5{va}'; os.makedirs(d,exist_ok=True); os.makedirs(f'work/{va}',exist_ok=True)
+S=[open(f).read() for f in fs]; b=d+'/base.cpp'; open(b,'w').write(S[0]); dr=perm.markers(b); B=sorted(zip(perm.evalb(T,d,S,dr),[os.path.basename(f) for f in fs],S)); seen=set(S); print('base',[x[0] for x in B])
+for D in range(o['d']):
+    X=[]
+    for s,l,t in B:
+        k=0
+        for m,x in sweep5.gens(t):
+            if x in seen: continue
+            seen.add(x); X.append((l+' > '+m,x)); k+=1
+            if k>=o['n']: break
+    R=[]
+    for i in range(0,len(X),32):
+        if time.time()-t0>LIM: break
+        R+=[(s,l,x) for s,(l,x) in zip(perm.evalb(T,d,[y[1] for y in X[i:i+32]],dr),X[i:i+32])]
+    R.sort(key=lambda r:(r[0],r[1])); fin=False
+    for s,l,x in R:
+        if s>.05: break
+        st,pr=perm.final(va,x)
+        if st in('EQUAL','INCONSISTENT'): print('***',l,st,str(pr)[:300]); open(f'work/{va}/b5.cpp','w').write(x); fin=True; break
+    if fin or not R: break
+    B=sorted(R+B,key=lambda r:(r[0],r[1]))[:o['w']]; print(' depth',D+1,'tried',len(R),'of',len(X),'best',[(x[0],x[1][-120:]) for x in B[:2]]); sys.stdout.flush(); open(f'work/{va}/b5.cpp','w').write(B[0][2])
+    if time.time()-t0>LIM: break
