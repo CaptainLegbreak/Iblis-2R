@@ -3719,6 +3719,20 @@ Seen so far in 0x140F73B50, 0x140F71980, 0x140F70F50, 0x140F73010, 0x140F73470, 
 - **The class pointer and the zero have rbx and rdi swapped** (0x140F8C4D0): hold the class pointer in an aggregate, `Holder<ClassInfo*> tClass = { NewClassInfo() };`.
 - **Settings joined with 0x1407EED70** need that function's verified body copied into the unit (its registers are used across the call), and the settings passed as a temporary.
 - Compiling a few hundred variants as namespaces of one unit takes seconds instead of minutes, which is what found the constructor orders above.
+- **The form the original seems to have had** (0x140F9D4F0, 0x141049810, 0x140FB64C0, 0x140F8CAB0; start from this one): `// iblis: std:c++17` and the whole
+  registration as **one fluent expression**, `AddFirst<T>(pClass, "Name", pObject + off)->Apply(settings)->Add<T>("Next", ...)->Apply(...);`. All temporaries then live
+  to its end, which gives the stack slots and the row of destructors at the bottom.
+  - Settings have natural constructors with plain zero assignments (no intrinsics) and are joined by
+    `Settings With(const Settings& tOther) const { Settings tResult(*this); sub_1407EED70(&tResult, &tOther); return tResult; }`. The left operand comes out as
+    scalar stores, the right one as SSE stores, which tells which is which.
+  - A number's or a switch's settings derive from Settings, `alignas(16)`, with an array for the values (it brings the /GS cookie), the list of names after it, and
+    the list's address passed to the base constructor. Joins: 0x140F07AF0 for numbers, 0x140F07D70 for switches.
+  - All members go through one init-list constructor with a plain `int nKind`; wrapping the kind in a struct changes the order of the first stores. The body-assigning
+    second constructor above is only needed where this one fails.
+  - When the registers of the first member are wrong, build the later members in a helper that takes its arguments by reference:
+    `template <class T> T* Create(ClassInfo* const& pClass, const char* const& szName, void* const& pValue)`. That alone fixed 0x140F9D4F0 (109 lines off to 0),
+    without `__assume`.
+  - Leave `pObject = pfn ? p : 0` in the handler as it is: it folds away but decides the order of two stores.
 - **Finding a register choice with asmclimb.py**: when it reaches 0 only with a barrier, read what the barrier kept alive and write a
   statement that uses it. In 0x1404E2940 a trailing `if (pLink->nSize) return;` keeps the pointer live over the destructors (rdi, not rbx).
 - **Where /GS puts locals**: a local whose own members or base hold a char array goes above the others. An array inside
