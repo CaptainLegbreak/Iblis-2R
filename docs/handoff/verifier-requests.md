@@ -68,6 +68,9 @@ How it works:
 - 14:57, 2r-l26c, about my `tool` line of 14:11 (lane26-standin): it now frees 0x14045EA70, 0x14044CD20 and 0x1403F5550 too (2,247 bytes; the last also needs the argument above), so six functions with the three named there.
 - 15:07, 2r-l26c, `argument`: 0x1404739D0 argument 0 (the game in 1.14d; the submitted definition declares it as an 8-byte union), for 0x140473C20. The body stores rcx to its home slot at +0xF, writes a two-part point over it at +0xA2 and
   +0xB3 and reads only that. One call, 0x140473D4C in 0x140473C20, which sets rdx, r8, r9 and the stack argument after the call before and leaves rcx. No jumps, address uses or pointers.
+- 15:30, 2r-l23w (lane 23), `argument`: 0x140842A40 argument 0 (`this` of the recorded member, which uses the global table instead), for 0x140840520 (356 bytes, equal, source in docs/handoff/lane23/waiting/140840520.cpp).
+  Two calls, both in 0x140840520: 0x14084058D (`lea rdx, [rsp+30h]; call`, rcx left from the lock call) and 0x140840626 (the same, rcx left from 0x140840F30). No jumps, address uses or pointers. The body writes rcx (its
+  hash constant) before it reads it; its call to 0x140843860 passes on nothing (that callee's argument 0 is in the table).
 
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.

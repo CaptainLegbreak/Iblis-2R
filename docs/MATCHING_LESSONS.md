@@ -4554,3 +4554,21 @@ one of their recorded sources (queue/). KEEP_PLACE and other stand-ins aren't ne
   Two operators of one name need the external one declared in a namespace, or its address marker is mixed up with the other's.
 - **A dropped argument moves the scheduler's windows**: about every 80 instructions some neighbours swap, all the way down (0x140F54B60). Calling the function
   without that argument proves it (2 of 3,065 differ, `lea rdx` for `lea r8`), but the checker has no rule for it yet.
+
+### Loops that leave nothing behind (2r-l23w, 2026-12-23)
+A loop the compiler deletes still changes how it numbers and orders what is left. When only operand order, registers of a commutative operation or the form of an
+index are off, it is worth a search: put `for (int nOnce = 1; nOnce; --nOnce) {}` before one or two statements of the function or its inlined helpers and compile each place
+(`docs/handoff/lane23/tools/au.sh VA source seconds workers` does it, and drops the loops that aren't needed). It is a labelled steering loop: nothing volatile, no code, a comment that says so.
+- PCRE's fast_forward_first_n_chars (0x1412F39F0, 2,259 bytes), six bytes off for half a day (two loads of `|` and `==` the wrong way round): two empty loops, found in 50 seconds.
+- **`[rax + r9]` in the last of several alike search loops where ours has `[rax + rcx - 1]`** (0x140840690): counting a literal's characters with a loop whose result nobody uses, before the first.
+- **The first test of a `for (;;)` turned round** (0x1407C7D70): one empty loop at the head of its body.
+- **A copy loop `mov rcx, to; sub rcx, from; mov [from+rcx], rax`** where ours counts both pointers up: an empty loop before the copy (0x140840C20).
+More from the same evening:
+- **`setne` in the not-found branch only, `movzx ebp, sil` in the found one:** take the reference first (its constructor tests the pointer and adds a user), then
+  `const bool bKnown = tObject.p != nullptr;`, then `if (!tObject.p) tObject.Set(Make(..));` (0x140840520).
+- **No null test after a pool's allocation, `memset` and the constructor called without one:** `void* p = Alloc(); memset(p, 0, sizeof(T)); new (p) T;` with <new>'s own placement new (0x140840520).
+- **A vector's data pointer kept in a register to the end, where ours loads it again:** walk it with `for (auto& t : *this)` and begin()/end() members (0x140840C20, 750 bytes to 782).
+- **A local whose address goes to a function that doesn't keep it** (a destructor called out of line): `__declspec(noalias)` on the declaration keeps its members in registers, as link-time code
+  generation did (0x140840C20, the same in the recorded 0x14083F070).
+- **RapidJSON:** use the published text as it is, with its stream wrappers and `ParseResult::Set`; `if (isKey) { if (!handler.Key(..)) .. } else if (!handler.String(..)) ..`.
+
