@@ -10,7 +10,6 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern unsigned long long g_0000000141E59E10;   // 0x0000000141E59E10
 extern char g_0000000141E59E00[];   // 0x0000000141E59E00
-// iblis: differs used here through its own type; the other unit only handles the pointer
 
 // 0x00000001415D1840
 void sub_00000001415D1840()
