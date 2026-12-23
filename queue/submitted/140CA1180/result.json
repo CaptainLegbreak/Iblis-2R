@@ -1,0 +1,33 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CA1180",
+ "target": "sub_0000000140CA1180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, IAllocator_415AEB00::IAllocator_415AEB00, DefaultAllocator_140BB4BD0::DefaultAllocator_140BB4BD0, GetAllocator, PoolFree, FreeTable"
+ ],
+ "functions_verified": [
+  "0x0000000140CA1180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "moved the static guard's initialiser inline at +0x17e (47 bytes)",
+  "the initialiser at +0x180 shares the unwind entry around it"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0e5da6555d80965b74c9aee96da336e09e64abdac2f926c6dccd73814e9ce4a0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": "exe",
+ "tls_unneeded": false,
+ "time": "2026-12-23 19:30:25",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}
