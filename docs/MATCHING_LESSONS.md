@@ -4163,3 +4163,27 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
 - **`xor edi, edi; test rdi, rdi; je` after a cast in a loop** (0x1404ECD00): use the cast's result under one name everywhere (`AsToggle(pButton)`), not a second local of the other type.
 - **An iterator that is copied before each use** (`mov rdx, rbx` at the loop's head and end, 0x140CF1890): `if (nNext != nEnd) for (i = nNext; nNext != nEnd; i = ++nNext)`, with nNext a one-member struct used by reference.
 - **`lea rcx; [mem]` in the arms, a widget in rbx and strlen's -1 in rdi** (0x1404D1110): the labelled button in a one-member struct used by reference, inside a `__forceinline SetLabel(pButton, key)`.
+
+## Window, session and monster functions (2r-l10m, 2026-12-23)
+
+Each of these made at least one function equal; the address is an example.
+
+- **Search loops**: `T* pFound = nullptr; for (...) { if (hit) { pFound = x; break; } } return pFound;` instead of a `return` inside the loop gives the
+  image's shrink-wrapped loop and full epilogues (0x14066E520, 0x140C1D700, 0x140C22090).
+- **In-place construction**: `#include <new>` instead of an own placement `operator new` removes a null check in construction loops (0x140C21060,
+  0x140605840, 0x1402BD5D0).
+- **The widget cast**: `return pWidget && IsKind(pWidget->GetType(), GetWanted()) ? pWidget : nullptr;`, with `IsKind(pType, pWanted)` a loop helper of
+  its own (0x140D4F040, 0x140CB8A40, 0x140D0FBB0, 0x1406CBE60).
+- **Tail calls next to a local whose address is taken**: put that part in an inline function of its own. The local moves to the caller's home area, the
+  registers are pushed instead of homed, and the tail calls come back (0x1404EF5B0).
+- **Copy loops**: a `Copy(pFirst, pLast, pTo)` helper keeps the empty-range check that the same loop written in place loses (0x1404EF0B0).
+- **A flag tested in both arms**: `if (a && !b) {...} else if (!a && b) {...}` compares the flag in memory in each arm; nested ifs load it once (0x140CF1C00).
+- **A text view built by hand**: `t.pData = s; const n = Length(s); t.nSize = n;` stores the pointer before the length is counted (0x1406CBE60).
+- **cmovae and cmovb**: `!(a < b) ? b : a` and `a >= b` give different conditions; try both (0x14068A5E0, 0x1404EF0B0).
+- **Two verdicts on one comparison**, returned as int (`if (n == 1) return a >= x; return a >= y;`), give one merged `setae al; test al,al` (0x140D37300, equal but
+  waiting for the body of 0x1404C9460).
+- **Order of loads at the top** follows the order in which fields are read into locals, also for fields that are tested much later (0x1404ACE10).
+- **A field read again through its owner** (`pUnit->pMissile->nLoops = n` instead of `pMissile->nLoops = n`) frees the pointer's register for the value
+  (0x1401C0540).
+
+Unfinished sources, scripts and next steps: `docs/handoff/lane10.md`.
