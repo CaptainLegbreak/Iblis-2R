@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140448800",
+ "target": "sub_0000000140448800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetItemsTxtVersion, SKILLS_GetHighestLevelSkillFromSkillId, SKILLS_GetSkillLevel, SKILLS_CapSkillLevel, STATLIST_GetBaseStatValue"
+ ],
+ "functions_verified": [
+  "0x0000000140448800"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x27f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2a5",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2cb",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5840921660d1bc5f2134a27aea3e0dad5d53b2d24f3ca957a3ef467c87146680",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:57:43",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": []
+}
