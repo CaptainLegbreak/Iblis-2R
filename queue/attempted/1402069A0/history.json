@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:19:22Z",
+  "released": "2026-12-23 22:33:57Z",
+  "reason": "10 bytes short, registers and one CSE: best source has the four ITEMS_CheckItemFlag tests (0x100 then 0x4000, item then the other hand) as separate ifs and matches the layout and prologue. Left: the original keeps pUnit in rbp and the body location in esi (ours swaps them), and it loads pItemData into rax, overwrites it with the flag test and reloads it for the 0x4000 test, where ours keeps pItemData in rcx (the 10 bytes). automut depth 2 found nothing.",
+  "compiles": 33,
+  "distance": 29,
+  "last_problem": "sub_00000001402069A0: ours is 410 bytes, the original is 420",
+  "best": true
+ }
+]
