@@ -4143,3 +4143,18 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
 - **All parts of a struct loaded before the first is stored, the first load above a flag test** (0x1400BDF30): an optional's assignment from a value handed on through a
   reference (`T tCopy = tValue; T& tSame = tCopy; return tSame;`), with the empty case first.
 - **A clear loop with list and index in each other's registers**: hold the list in a sub-object and loop through a local reference to it, `Items& t = tItems;` (0x1414FA7D0).
+
+## Stack slots, copies in memory and a type of its own (2r-8osc, 2026-12-22, third batch)
+
+- **Which locals share a stack slot, and which slot is highest** (0x1401E8E10): only locals whose scopes do not overlap share one, and a `char` buffer joins the first group it fits.
+  To move a group, change what the buffer may join: a block around the wrong partner *and* the buffer's use keeps them apart. A dead `pData = nullptr` in an inlined destructor stays only
+  if the object's scope goes on past a later call.
+- **A local at the bottom of the frame where ours sits in an argument's home slot** (0x140CF1890): the original's object is bigger. An event of one pointer became a struct of six words,
+  and `movzx; jmp; mov edx, 0; test edx, edx` for its test came right with it.
+- **`lea rdx, [tmp]`, one arm writes tmp, reads it back and stores it again** (0x140CDE800): `MoveBy(!b ? Copy(-t) : t)` with a `const Point&` parameter and `Copy` returning its argument by value.
+- **`mov r8, rax` (unit) and `mov edx, [rax]` (type) in STATES_CheckState**: `const int nType = pUnit ? pUnit->dwUnitType : 6; switch (nType)` as D2MOO has it, not an early return (0x140CC6DF0).
+- **Copies of the counter that is passed by address** (0x1404ECD00): the original keeps the counter in a register and stores it before each round. Write `k` and `j` apart: read the count first, then
+  `++k; nAt = k; j = k;`, and take `k = j` back after the call that got `&j`.
+- **`xor edi, edi; test rdi, rdi; je` after a cast in a loop** (0x1404ECD00): use the cast's result under one name everywhere (`AsToggle(pButton)`), not a second local of the other type.
+- **An iterator that is copied before each use** (`mov rdx, rbx` at the loop's head and end, 0x140CF1890): `if (nNext != nEnd) for (i = nNext; nNext != nEnd; i = ++nNext)`, with nNext a one-member struct used by reference.
+- **`lea rcx; [mem]` in the arms, a widget in rbx and strlen's -1 in rdi** (0x1404D1110): the labelled button in a one-member struct used by reference, inside a `__forceinline SetLabel(pButton, key)`.
