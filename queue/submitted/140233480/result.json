@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140233480",
+ "target": "sub_0000000140233480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_14066E050::Point_14066E050::Point_14066E050, Known_14066E050::Point_14066E050::operator=, Known_14066E050::Point_14066E050::operator+, Known_14066E050::SetTextPosition, Known_14066E0F0::Point_14066E050::Point_14066E050, Known_14066E0F0::Point_14066E050::operator=, Known_14066E0F0::Point_14066E050::operator+, Known_14066E0F0::CopyOf, Known_14066E0F0::SetFrame, Known_1400A3BB0::Map_1400A3BB0::Hash, Known_1400A3BB0::Map_1400A3BB0::Find, OptionalInt_140CD1830::OptionalInt_140CD1830, String_140035890::String_140035890, String_140035890::~String_140035890, TIME_GetNanoseconds, Deadline::HasPassed, UI_CastWidget, SetDisabled, UpdateChildren, SetText, FindPlayer, GetTraderName, SetText, IsSet, FindText"
+ ],
+ "functions_verified": [
+  "0x00000001400A3BB0",
+  "0x0000000140233480",
+  "0x000000014066E050",
+  "0x000000014066E0F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fac44924023143e2f48f18af5cd32aedebc387a44a422f07b6d92dfd52a5b2bb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:30:17",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": []
+}
