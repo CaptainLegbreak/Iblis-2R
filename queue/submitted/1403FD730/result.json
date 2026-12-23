@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FD730",
+ "target": "sub_00000001403FD730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MISSILE_GetClassId, MISSILE_GetSkill, MISSILE_GetLevel, UNITS_GetXPosition, UNITS_GetYPosition"
+ ],
+ "functions_verified": [
+  "0x00000001403FD730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6b88558fc6810b6e07bb881322ffb909217ffa2b5382548fb876cbb031623353",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:54:16",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l39k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:14:50Z",
+   "released": "2026-12-23 21:36:48Z",
+   "reason": "equal but for three reloads of pMissile->pMissileData before the skill/level/count getters (ours loads it once); tried memset, unions, store orders (all 210), forceinline; see NOTES",
+   "compiles": 222,
+   "distance": 1001,
+   "last_problem": "sub_00000001403FD730: ours is 584 bytes, the original is 601",
+   "best": true
+  }
+ ]
+}

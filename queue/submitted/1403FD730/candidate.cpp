@@ -15,10 +15,10 @@ struct D2UnitStrc
     char pad18[0x20];
     union { D2DynamicPathStrc* pDynamicPath; D2StaticPathStrc* pStaticPath; };
     char pad40[0xA8];
-    int dwOwnerType, dwOwnerGUID;
+    int nOwnerType, nOwnerId;
     char padF0[0x34];
-    unsigned dwFlags, dwFlagEx;
-    int nCastId;
+    unsigned dwFlagEx, secondaryFlags;
+    int dwOwnerGUID;
 };
 struct D2GameStrc { char pad00[0x106]; unsigned char nVersion; };
 struct Record_1400DD730 { char pad00[0x46]; short nHitSubMissile; char pad48[0x28]; int nHitPar[2]; };
@@ -31,9 +31,9 @@ struct D2MissileStrc
     D2UnitStrc* pTarget;
     int nMissile, nX, nY, nTargetX, nTargetY, nGfxArg, nVelocity, nSkill, nSkillLevel;
     char pad44[0x24];
-    int nCastId;
+    int castId;
     char pad6C[4];
-    int nInitializer;
+    int nInitFunc;
     char pad74[0x24];
 };
 
@@ -52,26 +52,22 @@ inline unsigned MISSILE_GetClassId(D2UnitStrc* pUnit)
 
 __forceinline int MISSILE_GetSkill(D2UnitStrc* pUnit)
 {
-    if (pUnit && pUnit->dwUnitType == 3)
-    {
-        D2MissileDataStrc* pData = pUnit->pMissileData;
-        if (!pData)
-            return 0;
-        return pData->nSkill;
-    }
-    return 0;
+    if (!pUnit || pUnit->dwUnitType != 3)
+        return 0;
+    D2MissileDataStrc* pData = pUnit->pMissileData;
+    if (!pData)
+        return 0;
+    return pData->nSkill;
 }
 
 __forceinline int MISSILE_GetLevel(D2UnitStrc* pUnit)
 {
-    if (pUnit && pUnit->dwUnitType == 3)
-    {
-        D2MissileDataStrc* pData = pUnit->pMissileData;
-        if (!pData)
-            return 0;
-        return pData->nSkillLevel;
-    }
-    return 0;
+    if (!pUnit || pUnit->dwUnitType != 3)
+        return 0;
+    D2MissileDataStrc* pData = pUnit->pMissileData;
+    if (!pData)
+        return 0;
+    return pData->nSkillLevel;
 }
 
 inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
@@ -109,24 +105,24 @@ inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
 int sub_00000001403FD730(D2GameStrc* pGame, D2UnitStrc* pMissile)
 {
     Record_1400DD730* pRecord = sub_00000001400DD730(pGame->nVersion, MISSILE_GetClassId(pMissile));
-    if (!pRecord || pRecord->nHitSubMissile < 0 || !pMissile || !(pMissile->dwFlagEx & 0x400))
+    if (!pRecord || pRecord->nHitSubMissile < 0 || !pMissile || !(pMissile->secondaryFlags & 0x400))
         return 1;
 
-    D2UnitStrc* pOwner = sub_00000001403772D0(pGame, pMissile->dwOwnerType, pMissile->dwOwnerGUID);
+    D2UnitStrc* pOwner = sub_00000001403772D0(pGame, pMissile->nOwnerType, pMissile->nOwnerId);
     if (!pOwner)
         return 1;
 
     D2MissileStrc missileParams;
     memset(&missileParams, 0, sizeof(missileParams));
     missileParams.dwFlags = 3;
+    missileParams.nX = UNITS_GetXPosition(pMissile);
+    missileParams.nY = UNITS_GetYPosition(pMissile);
+    missileParams.pOwner = pOwner;
+    missileParams.nMissile = pRecord->nHitSubMissile;
     missileParams.nSkill = MISSILE_GetSkill(pMissile);
     missileParams.nSkillLevel = MISSILE_GetLevel(pMissile);
-    missileParams.nCastId = pMissile->nCastId;
-    missileParams.pOwner = pOwner;
-    missileParams.nX = UNITS_GetXPosition(pMissile);
-    missileParams.nMissile = pRecord->nHitSubMissile;
-    missileParams.nY = UNITS_GetYPosition(pMissile);
-    missileParams.nInitializer = 6;
+    missileParams.castId = pMissile->dwOwnerGUID;
+    missileParams.nInitFunc = 6;
 
     int nCount = pRecord->nHitPar[0] + (MISSILE_GetLevel(pMissile) - 1) * pRecord->nHitPar[1];
     if (nCount <= 0)

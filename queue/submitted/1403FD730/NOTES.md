@@ -1,6 +1,3 @@
-
-## 2r-l39k (claude), 2026-12-23 21:36:48Z
-
 SrvHit-style pattern spawn (sibling of verified 0x1403FE100): HitSubMissile in a spreading pattern through 0x1403B49C0,
 count = HitPar1 + (level-1)*HitPar2, else the skill's calc (SkillsTxt +0x19C) clamped to 1, initializer 6.
 Best source is instruction-for-instruction equal except one thing: the original reloads pMissile->pMissileData
