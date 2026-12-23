@@ -28,6 +28,28 @@ struct Text_14108DFD0
 
     const char* c_str() const { return nLength < 0 ? pText : aInline; }
 };
+// The characters of a shared text, which are in place or elsewhere, or null for none.
+__forceinline const char* Data_14108DFD0(const Text_14108DFD0* p)
+{
+    const char* pText = nullptr;
+    if (p)
+    {
+        pText = p->aInline;
+        if (p->nLength < 0)
+            pText = *(const char* const*)pText;
+    }
+    return pText;
+}
+// Tells whether a shared text has any characters.
+__forceinline bool HasText_14108DFD0(const Text_14108DFD0* p)
+{
+    const char* pText = Data_14108DFD0(p);
+    int nHas = 0;
+    if (pText && *pText)
+        nHas = 1;
+    return nHas != 0;
+}
+__forceinline bool IsEmpty_14108DFD0(const Text_14108DFD0* p) { return !HasText_14108DFD0(p); }
 struct Name_14108DFD0
 {
     Text_14108DFD0* pText;
@@ -47,29 +69,28 @@ struct Table_14108DFD0
 {
     unsigned char pad00[0x10];
     Map_14108DFD0 tMap;                     // 0x10
+
+    Index_14108DFD0 sub_000000014108E510(const Name_14108DFD0* pName);   // 0x000000014108E510
 };
 extern Table_14108DFD0* g_0000000141E0F800;   // 0x0000000141E0F800
 Index_14108DFD0* sub_000000014108EA70(Map_14108DFD0* pMap, Index_14108DFD0* pResult, const Name_14108DFD0* pName);   // 0x000000014108EA70
-Index_14108DFD0* sub_000000014108E510(Table_14108DFD0* pTable, Index_14108DFD0* pResult, const Name_14108DFD0* pName);   // 0x000000014108E510
+
+struct Lock_14108DFD0
+{
+    __forceinline Lock_14108DFD0() { EnterCriticalSection(&g_0000000141EBBD50); }
+    __forceinline ~Lock_14108DFD0() { LeaveCriticalSection(&g_0000000141EBBD50); }
+};
 
 // 0x000000014108DFD0
-Index_14108DFD0* sub_000000014108DFD0(Index_14108DFD0* pResult, const Name_14108DFD0* pName)
+Index_14108DFD0 sub_000000014108DFD0(const Name_14108DFD0* pName)
 {
-    EnterCriticalSection(&g_0000000141EBBD50);
+    Lock_14108DFD0 tLock;
     Table_14108DFD0* pTable = g_0000000141E0F800;
-    const char* szText;
-    if (!pName->pText || !(szText = pName->pText->c_str()) || !*szText)
-    {
-        *pResult = Index_14108DFD0(g_0000000141D38140);
-        LeaveCriticalSection(&g_0000000141EBBD50);
-        return pResult;
-    }
+    if (!HasText_14108DFD0(pName->pText))
+        return g_0000000141D38140;
     Index_14108DFD0 tFound;
     sub_000000014108EA70(&pTable->tMap, &tFound, pName);
-    if (tFound.nValue == g_0000000141D38140)
-        sub_000000014108E510(pTable, pResult, pName);
-    else
-        *pResult = Index_14108DFD0(pTable->tMap.pEntries[(unsigned int)tFound.nValue].nId);
-    LeaveCriticalSection(&g_0000000141EBBD50);
-    return pResult;
+    if (tFound.nValue != g_0000000141D38140)
+        return pTable->tMap.pEntries[(unsigned int)tFound.nValue].nId;
+    return pTable->sub_000000014108E510(pName);
 }
