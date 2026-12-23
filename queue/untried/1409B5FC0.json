@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "time": "2026-12-23 04:57:20Z",
+  "reason": "source is EQUAL, at /mnt/project-files/d2r/lane16/needs-dropped-args/1409B5FC0.cpp; waits on 0x140BC6FB0 argument 1 in build/ltcg_dropped_args.json (2r-l16f submits it)"
+ }
+]
