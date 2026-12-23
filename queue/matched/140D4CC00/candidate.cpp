@@ -60,7 +60,7 @@ struct Name_140D4CC00
     {
         sub_000000014005CDA0(reinterpret_cast<String_140035890*>(this), pText, nLength);
     }
-    ~Name_140D4CC00() { if (!(nCapacity & 0x8000000000000000ull)) { char* pText = pData; D2_GetAllocator()->Free(pText); } }
+    ~Name_140D4CC00() { if (!(nCapacity & 0x8000000000000000ull)) { char* pText = pData; sub_0000000140BB4BD0()->Free(pText); } }
 };
 
 inline int CompareText_140D4CC00(const char* pA, unsigned long long nA, const char* pB, unsigned long long nB)
