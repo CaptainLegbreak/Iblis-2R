@@ -4451,6 +4451,168 @@
    "sites": 3,
    "manual": true,
    "evidence": "The body stores r9d to its home slot and never reads the slot before it writes it. The calls 0x1403BCC81, 0x1403BCE00 and 0x1403BCE7E leave r9. No jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-cx7a, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md)."
+  },
+  "0x0000000140339930": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 14,
+   "manual": true,
+   "evidence": "The body writes rcx before it reads it. The 14 calls (docs/handoff/lane19.md) leave rcx; 0x1404ACBEC holds a unit type it compared. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-cx7a and lane 19, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x0000000140F5C7A0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes edx before it reads it. The call 0x140F57489 leaves rdx from the call before. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l20v, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x0000000140F5C870": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes edx before it reads it. The call 0x140F57539 leaves rdx from the call before. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l20v, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x0000000140FAFB40": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes edx before it reads it. The call 0x140FAD949 leaves rdx from the call before. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l20v, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x00000001404B10C0": {
+   "name": "",
+   "dropped": [
+    5
+   ],
+   "sites": 13,
+   "manual": true,
+   "evidence": "The body only parks a word in the slot at +0x2A6 and reads that back at +0x2DC. None of the 13 calls sets [rsp+28h]; the store at 0x14048EB13 is on another path, which does not reach the call. No jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-l22d, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x00000001403B6460": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body writes r9 at +0x13 before it reads it. The calls 0x14046ACB5, 0x140489920 and 0x140490DF1 leave r9. No jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-l22d, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x0000000140844460": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes rdx before its first branch or read. The only call, 0x14084086B in 0x140840690, leaves rdx. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x00000001408447A0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes rdx before its first branch or read. The only call, 0x140840880 in 0x140840690, leaves rdx. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x0000000140844B00": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes rdx before its first branch or read. The only call, 0x140840895 in 0x140840690, leaves rdx. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x0000000140844E60": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes rdx before its first branch or read. The only call, 0x1408408AA in 0x140840690, leaves rdx. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x00000001408451C0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes rdx before its first branch or read. The only call, 0x1408408BF in 0x140840690, leaves rdx. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x0000000140845700": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes rdx before its first branch or read. The only call, 0x1408408D4 in 0x140840690, leaves rdx. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x0000000140845A50": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes rdx before its first branch or read. The only call, 0x1408408ED in 0x140840690, leaves rdx. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x0000000140845E30": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes rdx before its first branch or read. The only call, 0x140840902 in 0x140840690, leaves rdx. No jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x00000001408461F0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes rdx before its first branch or read. The only call, 0x140840917 in 0x140840690, leaves rdx. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x00000001403EFEE0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 11,
+   "manual": true,
+   "evidence": "The body writes rdx at +0x4E before it reads it or calls anything. None of the 11 calls sets rdx for it; five hold what an inlined coordinate switch left. No jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-l26c, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x00000001404739D0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body stores rcx to its home slot, writes a two-part point over it and reads only that. The call 0x140473D4C leaves rcx. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l26c, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
+  },
+  "0x0000000140842A40": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body writes rcx before it reads it, and its call before that does not read it. The calls 0x14084058D and 0x140840626 leave rcx. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 16:25)."
   }
  }
 }
