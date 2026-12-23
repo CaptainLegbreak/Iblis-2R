@@ -1,0 +1,266 @@
+{
+ "1409A5470": [
+  "ad88d0bcf3fb362bfbec0cb0b11451ae0345a9b4c6de78b8f887346260164390",
+  "replaced by a cleaner source"
+ ],
+ "141342E60": [
+  "15dda901b2e24647bd53e9cd718228d83df753b4c8d9ae4f76a9e9075e7477d8",
+  "replaced by a cleaner source"
+ ],
+ "1414EDAF0": [
+  "d74834e938ac6cd267e41b6d19af70f234c1490bdcf0f699f914797be112eff8",
+  "replaced by a cleaner source"
+ ],
+ "1404D5FF0": [
+  "3ab3b74d2dff2d15a96b75dc0e33a761b54b63e3500d57063a4d96ca7632420b",
+  "replaced by a cleaner source"
+ ],
+ "1401D3670": [
+  "81644e316c32adf2d73a4564904e51225251c5148e70558e6c634fbb6f91f1ca",
+  "the bytes match, but the source calls the global at 0x141D0B100 `allocator`, a name copied from units that are being reworked: declare it as g_0000000141D0B100, then submit again"
+ ],
+ "140301F90": [
+  "a57745345f0e0e45121fee26abb14d751a736680f0f6dfbbd8b28a9ebfb0a908",
+  "the bytes match, but the source calls the global at 0x141D0B100 `allocator`, a name copied from units that are being reworked: declare it as g_0000000141D0B100, then submit again"
+ ],
+ "1403AAB10": [
+  "6758fc4b625ce78d4a6d7203960f080d381c86f897770eb4ebf757199ae496a8",
+  "the bytes match, but the source calls 0x14027FE50 `Animation`, a name from one unit that is being reworked: once that rework is in, declare it as sub_000000014027FE50 and submit again"
+ ],
+ "1403ACDB0": [
+  "91ac0b9983195ce538c052d7b58de489c9da8715e3504aecc05d6c8a3f8bf384",
+  "the bytes match, but the source calls 0x14027FE50 `Animation`, a name from one unit that is being reworked: once that rework is in, declare it as sub_000000014027FE50 and submit again"
+ ],
+ "14053A380": [
+  "8cd25f0700e64b5d38a1f3b9ab062811d56174442d39a7ced6ed29c26ff7bb23",
+  "_ReadWriteBarrier() in the target isn't accepted; submit the clean version, which is equal without it"
+ ],
+ "140539C80": [
+  "0171452761eeedc99ade28699d007104888d1e4c60d06a2883b516e2d04cff4c",
+  "_ReadWriteBarrier() in the target isn't accepted; submit the clean version, which is equal without it"
+ ],
+ "14015A330": [
+  "735e4f0f58807d7e8e127747297198c145f1f26ef92845845ffb26494ac475b7",
+  "the last parameter of 0x1407C9B70 is a bool, not an int; submit the corrected version"
+ ],
+ "14015A3E0": [
+  "b3193ac07b51574eef7fc39943b745533830503d50ca7328c17345db5bb033dc",
+  "the last parameter of 0x1407C9A20 is a bool, not an int; submit the corrected version"
+ ],
+ "140FAE8B0": [
+  "b3662b7e4cdc455f37aa703ca9c99413d327e8c4b053e6783fd48645a244a553",
+  "has a volatile it doesn't need; submit the clean version, which is equal without it"
+ ],
+ "1400AE1D0": [
+  "4e4b099dbd1e32c7f74f8334867984fd663c705f037ea7a8f96660b8cba111c1",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "1402C9820": [
+  "22a6918630ca1521ac1678d30ced443fe4c794789b7f9cefdb9f91e02924f144",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "14008E8B0": [
+  "6b9688fddb865087bfd1e2521c1ffceb0efa9e86dc23ab99aa4567c7bf2d36b5",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "1405BAFA0": [
+  "bc7f4165673f2dd36e1762222af747153757aab4ef39e5ac2286d4fecee2034d",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "1408C55B0": [
+  "edfd068e957c0546383c77bf60ff17eb46f690f5d33bb2021167710eb8d43849",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "140EFF590": [
+  "06beeeef7be192ada72b25a804b8db7290e0f0a549ad3d4bdeee5b6e7314c7b9",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "140FA9DC0": [
+  "7edeaf03c17918a979688a8f9825e39f73b882702847a360a09bfc79ee6e99fa",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "141013650": [
+  "e2c40835025d70afbe00cbdfd684cc1442bac3d63797163f31d8d7ab02e62f86",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "1410BE640": [
+  "028d7e3c77d2ed7afea77490d64c56a4a15f8e541438c81d5d85d39280787b91",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "1404D5150": [
+  "be8447aab4a8f7ec2ec959c6e4a20aa57eea9506b8eaf38f33cfe82f5396eae3",
+  "the bytes match, but an inline helper of its own has _ReadWriteBarrier() in it, which ends up in the target. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "140674240": [
+  "1aeb9a51a35f04f01505e8ef38e8d239315290b384d8177bf9dfa257d3c04200",
+  "the bytes match, but an inline helper of its own has _ReadWriteBarrier() in it, which ends up in the target. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "140D25C70": [
+  "626e6c860ef62c0551dd6c669279d724e65129ebe9348201d20a0597fc25ad72",
+  "the bytes match, but an inline helper of its own has _ReadWriteBarrier() in it, which ends up in the target. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "140F97C40": [
+  "9ab6ec1226b64381c687b36b7b4cdcd7cdf61b4ab8392c9a98ba7be633a7cbee",
+  "the bytes match, but an inline helper of its own has _ReadWriteBarrier() in it, which ends up in the target. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "141507120": [
+  "5a61667deb9e6f507537fdd3b137600267f29f1bcfa9a5975ce45f351fee68b0",
+  "the bytes match, but an inline helper of its own has _ReadWriteBarrier() in it, which ends up in the target. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "14043DF20": [
+  "e65cd39270f7f7ff9bda218825b67109129d86c4218cdfd83ef377786ee62817",
+  "the bytes match, but the target reads or writes through a hand-written volatile cast. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "1409BD700": [
+  "267325464754c4e00636b7f6639c413ef0b61d14fe746bfe08ee2dec5e4ae891",
+  "the bytes match, but the target reads or writes through a hand-written volatile cast. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "140CD6A10": [
+  "4bb043af2e5e5afdc5dd8c0a25714ae3a7fc2b1a4d32e3febb14b0094c477268",
+  "the bytes match, but the target reads or writes through a hand-written volatile cast. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "140FEF000": [
+  "2e188c29fd69105c4081864b07c7b2612294bd7d01764776aec01be3975cefbd",
+  "the bytes match, but the target reads or writes through a hand-written volatile cast. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "14040ECA0": [
+  "158ebe7c7735b390c2f5cc3ccfeecc476a09171e846e31d54b3584237947b32f",
+  "the bytes match, but an inline helper of its own reads or writes through a hand-written volatile. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "1404A2060": [
+  "ea4aa31683baef772fe420a4d2de0dd9f660dc7a084fd9eccf4d60ea5f231cb7",
+  "the bytes match, but an inline helper of its own reads or writes through a hand-written volatile. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "1404B9550": [
+  "9cff098b28dee73b424c1d593568167af3f4307754bdfd2fc3ab0f79a089e8d5",
+  "the bytes match, but an inline helper of its own reads or writes through a hand-written volatile. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "1408310B0": [
+  "6d9f2461abe290c3c9ce711032821e0172bc849d67af3c10fc067fe0e5fe239b",
+  "the bytes match, but IncrefNz has _ReadWriteBarrier() in it, which ends up in the target. The use count is changed by a locked compare-exchange, so std::atomic<long> is allowed for that field, with the evidence named in the source: use its load instead of the barrier."
+ ],
+ "14016A360": [
+  "fe4f4093cf96cbbf1cd7f1938a583da9abe1bf72e36f2bf2be91c953eba0990c",
+  "the bytes match, but an inline helper of its own has _ReadWriteBarrier() in it, which ends up in the target. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "1400F2C80": [
+  "f4ac3fe8efcff4c2388b0b823c5eb676e3eeae39c511cefb4a128b76190a1b5f",
+  "the bytes match, but an inline helper of its own has _ReadWriteBarrier() in it, which ends up in the target. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "1406BCFA0": [
+  "69fe8cdc2fcd241362c84633a9e84323f9d8490478af6e437e4a8408d21b13f5",
+  "the bytes match, but it has a hand-written volatile write (*reinterpret_cast<volatile char*>(3) = 0 behind VanishingLoop), which the rule covers also when it never runs. The function needs a source without any hand-written volatile access; a loop with nothing volatile in it isn't covered by the rule."
+ ],
+ "1406C7F60": [
+  "32166c60d467c9a5308d8c6ed523a66bcf24901917ba166ed9a14967139a89c7",
+  "the bytes match, but it has a hand-written volatile write (*reinterpret_cast<volatile char*>(3) = 0 behind VanishingLoop), which the rule covers also when it never runs. The function needs a source without any hand-written volatile access; a loop with nothing volatile in it isn't covered by the rule."
+ ],
+ "140A39760": [
+  "fdb3f45be14bf5242288d654111cce660157e3548839c4e680d796c3adb9ab0e",
+  "the bytes match, but it has a hand-written volatile write (*reinterpret_cast<volatile char*>(3) = 0 behind VanishingLoop), which the rule covers also when it never runs. The function needs a source without any hand-written volatile access; a loop with nothing volatile in it isn't covered by the rule."
+ ],
+ "140D2FC40": [
+  "3616c9b78a455c6ccab36566d1135c19138439ca4a6ee924ae3c3764a67cb4fb",
+  "the bytes match, but it has a hand-written volatile write (*reinterpret_cast<volatile char*>(3) = 0 behind VanishingLoop), which the rule covers also when it never runs. The function needs a source without any hand-written volatile access; a loop with nothing volatile in it isn't covered by the rule."
+ ],
+ "141079A40": [
+  "20950e83bfeaf358a849a8466df261b899251c83b8a331e9fcf2d9ba724ae1fd",
+  "the bytes match, but it has a hand-written volatile write (*reinterpret_cast<volatile char*>(3) = 0 behind VanishingLoop), which the rule covers also when it never runs. The function needs a source without any hand-written volatile access; a loop with nothing volatile in it isn't covered by the rule."
+ ],
+ "1410CF770": [
+  "37443b7b41cd5ed274fab92fa6fb4667bc90c1cb9b958c92269d9ed34a64fb48",
+  "the bytes match, but it has a hand-written volatile write (*reinterpret_cast<volatile char*>(3) = 0 behind VanishingLoop), which the rule covers also when it never runs. The function needs a source without any hand-written volatile access; a loop with nothing volatile in it isn't covered by the rule."
+ ],
+ "140F15BE0": [
+  "c4f6f0cb9a676d2b040c373ec044e71c685574bf8b01abe7fd67250b86960b7c",
+  "the bytes match, but it has a hand-written volatile write (*reinterpret_cast<volatile char*>(3) = 0 behind VanishingLoop), which the rule covers also when it never runs. The function needs a source without any hand-written volatile access; a loop with nothing volatile in it isn't covered by the rule."
+ ],
+ "1410E9350": [
+  "25b5968c21704ecc12498224d2cd6c400fed8722c35f2d4b1a39b4bb72f348d8",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "14131F8B0": [
+  "6706239e7f9d442615f9e770c0e80f352fe3bbc2998b1260c6c1d3d3c2c35c82",
+  "the bytes match and the barrier sits only in the copied-in 0x1413205C0, which is allowed, but only with a label. Please resubmit with one comment on AtomicLoad: non-original, stands for the atomic load of the byte at +0x179, evidence: 0x141329220 exchanges that same byte with a locked write (std::atomic<unsigned char> and load() would do as well). Nothing else needs to change."
+ ],
+ "141329220": [
+  "7b4be37aa401e831a23a4a6f1981592d4936e97aa6dd2825a6f0629477dd90cc",
+  "the bytes match, the volatile flag is backed by the locked exchange, and the barrier sits only in the copied-in 0x1413205C0, which is allowed, but only with a label. Please resubmit with one comment on AtomicLoad: non-original, stands for the atomic load of the flag byte at +0x179, evidence: this function's own locked exchange of it (std::atomic<unsigned char> and load() would do as well). Nothing else needs to change."
+ ],
+ "14109A050": [
+  "6fa1d154eb551f3d7108713d3edc261868154e350eeee42c781f181316ad95ae",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "14111F640": [
+  "63c780ccc0945007aff98ca531940d841518fc059aef7b96d42b6848900e277d",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "1410F1760": [
+  "7959d2ba02eb785301e714a40933bc6cea824abae5a4eed2bf22860f0836e273",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "14111B920": [
+  "3284e28486f84295560a107703066a1b92d86543d6873902741327d8d9891173",
+  "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it."
+ ],
+ "141022880": [
+  "7f1e0b1c5361a807438b29ffea84f5e7d3ccb303a02298a7dc9fd20584ebe8c3",
+  "equal, so keep this source: all six of the family (0x141022880, 0x141022CB0, 0x1410230E0, 0x141023510, 0x141023F10, 0x141024380) are equal. It goes back only because its copied-in 0x140FBD460 contains a volatile write behind a check that never passes (the VanishingLoop lines in Free and Reallocate). Such a write isn't allowed anywhere, a copied-in callee included, since it only steers the compiler. Resubmit once 0x140FBD460, the shared piece, is equal without that write."
+ ],
+ "141022CB0": [
+  "af027742ab729af70aa6d1a0cb5de7f5e671d1197189f259d84470ff780680b2",
+  "equal, so keep this source: all six of the family (0x141022880, 0x141022CB0, 0x1410230E0, 0x141023510, 0x141023F10, 0x141024380) are equal. It goes back only because its copied-in 0x140FBD460 contains a volatile write behind a check that never passes (the VanishingLoop lines in Free and Reallocate). Such a write isn't allowed anywhere, a copied-in callee included, since it only steers the compiler. Resubmit once 0x140FBD460, the shared piece, is equal without that write."
+ ],
+ "1410230E0": [
+  "c3d7f3e6b2de68ac2da3095d9f1ff9e9f50ef102efa91000fa193005c6ce3dc3",
+  "equal, so keep this source: all six of the family (0x141022880, 0x141022CB0, 0x1410230E0, 0x141023510, 0x141023F10, 0x141024380) are equal. It goes back only because its copied-in 0x140FBD460 contains a volatile write behind a check that never passes (the VanishingLoop lines in Free and Reallocate). Such a write isn't allowed anywhere, a copied-in callee included, since it only steers the compiler. Resubmit once 0x140FBD460, the shared piece, is equal without that write."
+ ],
+ "141023510": [
+  "0345d21144b363e8afea89b50a933b95585c0fb7f7c743d64da412999d3847a1",
+  "equal, so keep this source: all six of the family (0x141022880, 0x141022CB0, 0x1410230E0, 0x141023510, 0x141023F10, 0x141024380) are equal. It goes back only because its copied-in 0x140FBD460 contains a volatile write behind a check that never passes (the VanishingLoop lines in Free and Reallocate). Such a write isn't allowed anywhere, a copied-in callee included, since it only steers the compiler. Resubmit once 0x140FBD460, the shared piece, is equal without that write."
+ ],
+ "141023F10": [
+  "092606fec930be265ca7006fb9d1a11cb75ca3338875960a1aedd5e371d547e6",
+  "equal, so keep this source: all six of the family (0x141022880, 0x141022CB0, 0x1410230E0, 0x141023510, 0x141023F10, 0x141024380) are equal. It goes back only because its copied-in 0x140FBD460 contains a volatile write behind a check that never passes (the VanishingLoop lines in Free and Reallocate). Such a write isn't allowed anywhere, a copied-in callee included, since it only steers the compiler. Resubmit once 0x140FBD460, the shared piece, is equal without that write."
+ ],
+ "141024380": [
+  "3b3265a874861382a0f3837b240c82b7434ef113495b0afd5b6bd6b22ac5d243",
+  "equal, so keep this source: all six of the family (0x141022880, 0x141022CB0, 0x1410230E0, 0x141023510, 0x141023F10, 0x141024380) are equal. It goes back only because its copied-in 0x140FBD460 contains a volatile write behind a check that never passes (the VanishingLoop lines in Free and Reallocate). Such a write isn't allowed anywhere, a copied-in callee included, since it only steers the compiler. Resubmit once 0x140FBD460, the shared piece, is equal without that write."
+ ],
+ "1404BFA00": [
+  "a3f4e0909aa9e444ce46c0627c3176db00d3d8f8e532c4631214eb0f7ea988e8",
+  "the bytes match, so keep this source. It goes back only because its own inline helper has a hand-written volatile read (`*(int volatile*)pMax`), which only steers the compiler. That isn't allowed in the target or its own helpers. Resubmit once it is equal without it."
+ ],
+ "14045B2A0": [
+  "c52e3a399bda10eabd8e0f7080da1e9214ab54bc28a88d8758342d7a3174d107",
+  "the bytes match, but the `_ReadWriteBarrier()` in the copied-in 0x140377340 isn't needed: this source is equal without it. Take it out and resubmit."
+ ],
+ "14045AF00": [
+  "ef035175b79036a7d15b2e29fe26ac7c7440fcaae94986197b565425edcfd9cb",
+  "the bytes match, so keep this source. It goes back only because the `_ReadWriteBarrier()` in the copied-in 0x140377340 has no label. Write beside it that it is non-original and give the address in 0x14045AF00 where the original reads the same memory a second time after the call, then resubmit. If the original has no such second read, the barrier can't stay."
+ ],
+ "1401286F0": [
+  "10546c1495f4635f2758ade5510e5fbe9a97eaaa84480ae7837cd76943f0ed12",
+  "the bytes match, so keep this source. It goes back only because of the `_ReadWriteBarrier()` in the target itself: it only steers the compiler, and a barrier is allowed only in a copied-in callee, labelled, where the original really reads the memory again. Resubmit once it is equal without it."
+ ],
+ "14068FA40": [
+  "ebd78937d99c363e36060ec17a8ebf3373753b3be617562fd01ab3a8693054b0",
+  "the bytes match, so keep this source. It goes back only because of the `_ReadWriteBarrier()` in the target itself: it only steers the compiler, and a barrier is allowed only in a copied-in callee, labelled, where the original really reads the memory again. Resubmit once it is equal without it."
+ ],
+ "140CB8D70": [
+  "e31e68fb00b57f88e7abe352a75bbd9c3b6df00c69bae88993f2ebfe39812931",
+  "the bytes match, so keep this source. It goes back only because of the `_ReadWriteBarrier()` in its own String_140035890 constructor, which is a helper of this source and has no address: it only steers the compiler, and a barrier is allowed only in a copied-in callee, labelled, where the original really reads the memory again. Resubmit once it is equal without it."
+ ],
+ "1407E4D20": [
+  "fd66a1a243daf1ded37b3efa7b4f6798570afa12ff559ca00d8c93792cbeb678",
+  "the bytes match, so keep this source. The atomic load is fine, but the source has to name the proof beside the field: the original writes the same field (+0x08) with a lock at 0x14061D0F3 and 0x14061D107. Add that line and resubmit."
+ ],
+ "1410BFC40": [
+  "3276ff545b76a90dfefa3362d1ed10ba485e2c964e8784a062377503dc31cbcc",
+  "the bytes match, but its own helper IsUnique() reads through a hand-written `*(volatile long*)`. The original writes this field with a lock in the same function, so declare the field itself `volatile long nRefs;` and read it plainly (`pBlock->nRefs == 1`), as 0x1410BFFD0 does: I tried that and it stays equal. The unused `_ReadWriteBarrier` declaration can go too."
+ ],
+ "1413ABEE0": [
+  "fff6b98cd3901f039dd33f4759703ace095c70b022d4dc28a58d219452c51ffa",
+  "the bytes match, so keep this source. It goes back only because of the `_ReadWriteBarrier()` in the target itself: it only steers the compiler, and a barrier is allowed only in a copied-in callee, labelled, where the original really reads the memory again. The atomic counter is fine. Resubmit once it is equal without the barrier."
+ ]
+}

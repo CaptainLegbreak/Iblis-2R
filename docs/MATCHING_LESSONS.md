@@ -4187,3 +4187,19 @@ Each of these made at least one function equal; the address is an example.
   (0x1401C0540).
 
 Unfinished sources, scripts and next steps: `docs/handoff/lane10.md`.
+
+## What the verifier sends back most, and what fixes it (verifier, 2026-12-23)
+
+The bytes were equal in all of these. Fix the source before you submit, and it goes in the first time.
+
+- **A barrier or a hand-written volatile in the target or its own helper**: find it equal without. In a copied-in callee a barrier may stay only if it's labelled
+  and the source gives the address where the original reads the memory again.
+- **A reference count read plainly**: declare the field `volatile long` or `std::atomic` when the same function changes it with a lock, and read the field, not
+  a cast (0x1410BFFD0). When the lock is in another function, name that address beside the field (0x1407E4D20 waits for one line).
+- **A callee declared differently from its recorded definition**: `match.py` says INCONSISTENT. Run it again just before you submit, because the tree's names and
+  types change every few minutes.
+- **An unused argument**: count from 0 with `this` as 0, and declare it in the callee's own definition. A value that a call site sets is a real argument.
+- **A static written out by hand** (guard, header, footer, atexit): only where a real `static` isn't equal. The destructor is then only named by address, so say so.
+- **A `x = x;` line, an unused local, a read of something uninitialised**: these come back even when the bytes agree.
+
+Rules, open reviews and scripts: `docs/handoff/verifier.md`.

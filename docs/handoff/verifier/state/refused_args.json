@@ -1,0 +1,10 @@
+{
+ "1400D4F90:0": "0x1400D4F90 takes no arguments: its verified definition is `Registry_1400D4F90* sub_00000001400D4F90()`. Declare it with () instead of a void* parameter; the dropped-argument entry this match used is not accepted, and the source matches without it",
+ "140F6BC30:2": "0x140F6BC30 takes one pointer besides this in its verified definition, which declares no argument 2: use that prototype. The dropped-argument entry this match used is not accepted",
+ "1412E92D0:2": "0x1412E92D0 takes a compiler pointer and an int in its verified definition, which declares no argument 2: use that prototype. The dropped-argument entry this match used is not accepted",
+ "140374940:2": "0x140374940 takes a hash table and a count in its verified definition, which declares no argument 2: use that prototype. The dropped-argument entry this match used is not accepted",
+ "140CA0B30:2": "0x140CA0B30 takes a hash table and a count in its verified definition, which declares no argument 2: use that prototype. The dropped-argument entry this match used is not accepted",
+ "14130EB70:2": "0x14130EB70 takes a hash table and a count in its verified definition, which declares no argument 2: use that prototype. The dropped-argument entry this match used is not accepted",
+ "1413ADCC0:2": "0x1413ADCC0 takes a hash table and a count in its verified definition, which declares no argument 2: use that prototype. The dropped-argument entry this match used is not accepted",
+ "14044CA20:7": "0x14044CA20's recorded definition takes the address of argument 7 (nMode) and hands it to 0x1403B6880, which leaves it unwritten when it falls back to the unit's own record; the body then reads it. So as written the argument is used. Declare it as an unused parameter and make nMode a local variable; if that is equal, it can pass"
+}
