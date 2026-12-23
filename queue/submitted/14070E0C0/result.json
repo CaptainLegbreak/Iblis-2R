@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014070E0C0",
+ "target": "sub_000000014070E0C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], String_14070E0C0::String_14070E0C0, String_14070E0C0::~String_14070E0C0, Shared_14070E0C0::~Shared_14070E0C0, Shared_14070E0C0::Shared_14070E0C0, Component_14070E0C0::Component_14070E0C0, Component_14070E0C0::~Component_14070E0C0, UComponent_14070E0C0::?$vector::push_back, UComponent_14070E0C0::?$vector::operator[], UComponent_14070E0C0::?$vector::_Orphan_range, UComponent_14070E0C0::?$vector::_Getal, UComponent_14070E0C0::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, Emplace, move, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), emplace_back, forward, _Emplace_back_with_unused_capacity, _Unfancy, construct, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], forward, forward"
+ ],
+ "functions_verified": [
+  "0x000000014070E0C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b2b0b49774af2f448f5965724dfb914d9c98c03b81862878caa99f95a07c8e62",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 06:04:49",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 1,
+ "history": []
+}
