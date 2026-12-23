@@ -1623,6 +1623,7 @@ struct BoneMatrix_140778D10;
 struct Bone_140919F20;
 struct Bone_140E0A330;
 struct Bools;
+struct BoundArgs;
 struct Bound_0000000140C6BB60;
 struct Bound_0000000140C6BE70;
 struct Bound_000000014103F6B0;
@@ -5183,6 +5184,7 @@ struct D2PartyControlStrc;
 struct D2PartyExperienceStrc;
 struct D2PartyNodeStrc;
 struct D2PartyStrc;
+struct D2PathInfoStrc;
 struct D2PathNodesStrc;
 struct D2PathPointStrc;
 struct D2PathStrc;
@@ -14386,6 +14388,7 @@ struct Mgr_1408B0070;
 struct Middle_140989A40;
 struct Middle_140F504C0;
 struct Mind_1404B7DA0;
+struct MinionBind;
 struct MinionList_14033A7F0;
 struct MissileData;
 struct MissileData_14011C9F0;
@@ -30189,6 +30192,7 @@ typedef void (*Method_0000000141538770)(Object_0000000141538770* pSelf, void* pA
 typedef void (*Method_00000001415387D0)(Object_00000001415387D0* pSelf, void* pArg1, int nArg2);
 typedef void (*Method_0000000141538830)(Object_0000000141538830* pSelf, void* pArg1, void* pArg2);
 typedef void (*Method_0000000141538890)(Object_0000000141538890* pSelf, void* pFirst, void* pSecond);
+typedef void (*MinionCallback)(D2UnitStrc* pUnit, bool* pbFound);
 typedef void (*NotifyFn_1410FFDD0)(Listener_1410FFDD0* pThis, int nId, int nReason, String_140035890* pText);
 typedef const char* PCRE_SPTR;
 typedef TCell_FT* PCell;
@@ -39874,6 +39878,11 @@ struct Bools
 {
     char _unk0x00[0x3];
     bool w;                                          // +0x03  0x000000014103FC20
+};
+
+struct BoundArgs
+{
+    bool* pbFound;                                   // +0x00  0x0000000140483E10
 };
 
 struct Bound_0000000140C6BB60
@@ -63245,7 +63254,7 @@ struct D2AiTickParamStrc
     Record_14006CAE0* pMonstatsTxt;                  // +0x28  0x0000000140441530
     Linked_14006CB50* pLinkedMonStats;               // +0x30  0x0000000140441530
     void* pStyle;                                    // +0x38  0x0000000140441530
-    // overlapping member at 0x3C: unsigned char nDifficulty; (from 0x000000014048D9A0)
+    // overlapping member at 0x3C: unsigned char nDifficulty; (from 0x00000001404846F0)
 };
 
 struct D2AnimDataRecordStrc
@@ -65656,7 +65665,7 @@ struct D2MonsterDataStrc
         D2OwnerRefStrc* pOwnerRef;                   // +0x38  0x00000001404B1E70
         unsigned short wValue;                       // +0x38  0x00000001400CE4B0
     };
-    char _unk0x40[0x8];
+    D2PathInfoStrc* pPathInfo;                       // +0x40  0x00000001404846F0
     int nOwnerUnitId;                                // +0x48  0x000000014045F050
     int nOwnerKind;                                  // +0x4C  0x000000014045F050
     char _unk0x50[0x4];
@@ -67161,6 +67170,12 @@ struct D2PartyStrc
     char _unk0x02[0x6];
     D2PartyNodeStrc* pPartyNodes;                    // +0x08  0x000000014037E620
     D2PartyStrc* pNext;                              // +0x10  0x000000014037E620
+};
+
+struct D2PathInfoStrc
+{
+    char _unk0x00[0x20];
+    int nField20;                                    // +0x20  0x00000001404846F0
 };
 
 struct D2PathPointStrc
@@ -125535,6 +125550,12 @@ struct Middle_140F504C0
     Inner_140F504C0* pInner;                         // +0x10  0x0000000140F504C0
 };
 
+struct MinionBind
+{
+    MinionCallback pfFunction;                       // +0x00  0x0000000140483E10
+    BoundArgs tArgs;                                 // +0x08  0x0000000140483E10
+};
+
 struct MissileData
 {
     char _unk0x00[0xE];
@@ -169218,9 +169239,9 @@ struct Record_1400AB780
 {
     char _unk0x00[0x9E];
     int nCategory;                                   // +0x9E  0x00000001400AC6E0
-    char _unk0xA2[0xD];
-    unsigned char nFlags;                            // +0xAF  0x000000014010FC70
-    char _unk0xB0[0xB];
+    char _unk0xA2[0x1];
+    int nBlock[6];                                   // +0xA3  0x000000014014D100
+    // overlapping member at 0xAF: unsigned char nFlags; (from 0x000000014010FC70)
     int nLinked;                                     // +0xBB  0x00000001400AB780
     char _unk0xBF[0x8];
     int nValue;                                      // +0xC7  0x00000001400AB780
@@ -181781,7 +181802,8 @@ struct Settings_077F30
         int n0C;                                     // +0x0C  0x00000001401503B0
         unsigned int nFrame;                         // +0x0C  0x0000000140127890
     };
-    char _unk0x10[0x8];
+    char _unk0x10[0x4];
+    int nTick;                                       // +0x14  0x000000014014D100
     float f18;                                       // +0x18  0x0000000140077F30
     char _unk0x1C[0x40];
     union
@@ -205586,6 +205608,7 @@ struct UnitEvent
     union
     {
         UnitEvent* next;                             // +0x38  0x000000014030FA20
+        UnitEvent* pNext;                            // +0x38  0x00000001404846F0
         UnitEvent* pRoomNext;                        // +0x38  0x0000000140335020
     };
     UnitEvent* pRoomPrev;                            // +0x40  0x0000000140335020

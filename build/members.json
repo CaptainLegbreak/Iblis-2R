@@ -19103,6 +19103,14 @@
 "0x000000014103FC20"
 ]
 },
+"BoundArgs": {
+"pbFound": [
+0,
+8,
+"bool* pbFound;",
+"0x0000000140483E10"
+]
+},
 "Bound_000000014103F6B0": {
 "pFirst": [
 0,
@@ -59828,7 +59836,7 @@
 60,
 1,
 "unsigned char nDifficulty;",
-"0x000000014048D9A0"
+"0x00000001404846F0"
 ],
 "nTargetDistance": [
 32,
@@ -65828,6 +65836,12 @@
 "D2OwnerRefStrc* pOwnerRef;",
 "0x00000001404B1E70"
 ],
+"pPathInfo": [
+64,
+8,
+"D2PathInfoStrc* pPathInfo;",
+"0x00000001404846F0"
+],
 "pVision": [
 104,
 8,
@@ -68719,6 +68733,14 @@
 8,
 "D2PartyNodeStrc* pPartyNodes;",
 "0x000000014037E620"
+]
+},
+"D2PathInfoStrc": {
+"nField20": [
+32,
+4,
+"int nField20;",
+"0x00000001404846F0"
 ]
 },
 "D2PathPointStrc": {
@@ -191619,6 +191641,20 @@
 "0x0000000140F504C0"
 ]
 },
+"MinionBind": {
+"pfFunction": [
+0,
+8,
+"MinionCallback pfFunction;",
+"0x0000000140483E10"
+],
+"tArgs": [
+8,
+16,
+"BoundArgs tArgs;",
+"0x0000000140483E10"
+]
+},
 "MissileData": {
 "level": [
 14,
@@ -284622,6 +284658,12 @@
 ]
 },
 "Record_1400AB780": {
+"nBlock": [
+163,
+24,
+"int nBlock[6];",
+"0x000000014014D100"
+],
 "nCategory": [
 158,
 4,
@@ -313069,6 +313111,12 @@
 4,
 "int nSkillUseCounter;",
 "0x00000001400CDC60"
+],
+"nTick": [
+20,
+4,
+"int nTick;",
+"0x000000014014D100"
 ],
 "nTime": [
 8,
@@ -369085,6 +369133,12 @@
 8,
 "UnitEvent* pListPrev;",
 "0x0000000140335020"
+],
+"pNext": [
+56,
+8,
+"UnitEvent* pNext;",
+"0x00000001404846F0"
 ],
 "pRoom": [
 8,
