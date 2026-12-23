@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C41220",
+ "target": "sub_0000000140C41220",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140C41220::~String_140C41220, String_140C41220::operator=, Friend_140C41220::~Friend_140C41220, Friend_140C41220::operator=, ??_GFriend_140C41220@@QEAAPEAXI@Z, Friends_140C41220::Friends_140C41220, Friends_140C41220::~Friends_140C41220, IsUpper, Lower, Compare"
+ ],
+ "functions_verified": [
+  "0x0000000140C41220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e63196915cd5b03fcf2f477356e69852c84de3fc0cd343c811d7ffa2abaa437e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 03:53:13",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": []
+}
