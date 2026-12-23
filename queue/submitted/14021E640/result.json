@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014021E640",
+ "target": "sub_000000014021E640",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x56eef0e3::D2UIPointStrc::D2UIPointStrc, ?A0x56eef0e3::D2UIRectStrc::D2UIRectStrc, GetRectInlined_14021E640, Vector2_14021E640::Vector2_14021E640, Vector2_14021E640::Vector2_14021E640, Vector2_14021E640::operator+=, Vector2_14021E640::operator*=, Vector2_14021E640::operator*=, operator+, operator*, operator*, GetScreenRect_14021E640, GetColor_14021E640, DrawFrame_14021E640"
+ ],
+ "functions_verified": [
+  "0x0000000140189160",
+  "0x00000001401891A0",
+  "0x000000014021E640",
+  "0x0000000140667940",
+  "0x0000000140667CC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7074bdcf52d6c1b4675e2536b5264c6e39d4397e09480a3273e1a9bdc6799d8b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:14:50",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:29:50",
+   "released": "2026-12-17 09:33:23",
+   "reason": "179/native232 after real private dimensiongetter noinline; native repeatedpackedhigh snapshots/imagebase LUT source shape unresolved. Actual copied helper bodies not freshly equal-gated dueprimarylengthfailure.",
+   "compiles": 3,
+   "distance": 1053,
+   "last_problem": "?A0x363431a4::sub_000000014021E640: ours is 179 bytes, the original is 232",
+   "best": true
+  }
+ ]
+}
