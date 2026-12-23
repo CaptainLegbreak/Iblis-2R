@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:35:21Z",
+  "released": "2026-12-22 12:40:49Z",
+  "reason": "9 bytes: only the return-value move is scheduled differently at the end (original stores [rbx+0x2d0] before mov rax,rbx, ours after). Constructor: base 0x14066E350, vtable set in an inline middle class, all fields in the member-init list, map ctor assigns count/size/buckets/load, two tree heads, string ctor via 0x14005CDA0. Tried the three trailing fields in init list vs body, in a tail struct, int/unsigned/float types and every store order.",
+  "compiles": 11,
+  "distance": 9,
+  "last_problem": "Object_140CB8D70::Object_140CB8D70: 9 byte(s) differ, first at +0x11f: ours 48 8b c3 89 bb d0 02 00 / original 89 bb d0 02 00 00 48 8b",
+  "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 05:26:48",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the bytes match, so keep this source. It goes back only because of the `_ReadWriteBarrier()` in its own String_140035890 constructor, which is a helper of this source and has no address: it only steers the compiler, and a barrier is allowed only in a copied-in callee, labelled, where the original re",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

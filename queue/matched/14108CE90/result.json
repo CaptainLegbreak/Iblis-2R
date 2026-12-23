@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014108CE90",
+ "target": "Registry_14108CE90::Registry_14108CE90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Free_140F3DD50, Shared_0000000140614050::Shared_0000000140614050, Shared_0000000140614050::Count, Shared_0000000140614050::AddRef, Shared_0000000140614050::Release, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_140F3DD50::Data, Text_140F3DD50::Length, UText_140F3DD50::?$Ref_140F3DD50::?$Ref_140F3DD50, UText_140F3DD50::?$Ref_140F3DD50::~?$Ref_140F3DD50, Name_140F3DD50::Data, Name_140F3DD50::Length, Name_140F3DD50::~Name_140F3DD50, Name_140F3DD50::Name_140F3DD50, UShared_0000000140614050::?$Ref_140F3DD50::?$Ref_140F3DD50, UShared_0000000140614050::?$Ref_140F3DD50::~?$Ref_140F3DD50, Value_140F3DD50::~Value_140F3DD50, Value_140F3DD50::Value_140F3DD50, Link_140F3DD50::Link_140F3DD50, NodeBase_140F3DD50::NodeBase_140F3DD50, Node_140F3DD50::Node_140F3DD50, Allocate_140F3DD50, Table_140F3DD50::Table_140F3DD50, Table_140F3DD50::Table_140F3DD50, Table_140F3DD50::~Table_140F3DD50, Table_140F3DD50::Rehash, HashOf_140F3DD50, Set_140F3DD50, InsertAfter_140F3DD50, ULink_140F3DD50::?$Ref_140F3DD50::?$Ref_140F3DD50, ULink_140F3DD50::?$Ref_140F3DD50::~?$Ref_140F3DD50, ULink_140F3DD50::?$Ref_140F3DD50::Assign, UNode_140F3DD50::?$Ref_140F3DD50::?$Ref_140F3DD50, UNode_140F3DD50::?$Ref_140F3DD50::~?$Ref_140F3DD50, Lock_14108CE90::Lock_14108CE90, RegistryBase_14108CE90::RegistryBase_14108CE90, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x00000001407E6270",
+  "0x00000001407FD730",
+  "0x0000000140F3DD50",
+  "0x000000014108CE90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b54a0f767d8c7860f322c210c92552b69964e90b0c42e824fe2dd052754d990e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:40:29",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:26:48"
+}

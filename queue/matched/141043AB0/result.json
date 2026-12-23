@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141043AB0",
+ "target": "sub_0000000141043AB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocateObject, operator new, ClassInfo::ClassInfo, NewClassInfo, MemberInfo::Apply, MemberInfo::Apply, Handler::Handler, Handler::Set, Settings::Settings, Settings::Settings, Settings::Settings, Entry::Entry, EntryArray::EntryArray, EntryArray::PushBack, EntryArray::~EntryArray, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::With, IntSettings::With, IntSettings::~IntSettings, Vec4::Vec4, Entries4::~Entries4, Vec4Settings::Vec4Settings, Vec4Settings::~Vec4Settings, PlusInfinity, AddFirst, Add"
+ ],
+ "functions_verified": [
+  "0x00000001407EED70",
+  "0x0000000141043AB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a92ff2e2e5d0a271e3ff7258d55a89173967f0a9209e3a589f869e69b2412210",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 04:35:46",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:26:48"
+}

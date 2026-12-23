@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410314C0",
+ "target": "sub_00000001410314C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator==, PointGrid_14102AF00::FindCell, Place_1410314C0::GetElement, Place_1410314C0::GetStorage, Handles_1410314C0::Find, IsStrideOk, Decode, Object_141032210::Add, FloatBits_14102AF00, IsFinite_14102AF00, Mask3_14102AF00, Mask1_14102AF00, Load3_14102AF00, Hash_14102AF00, Float4::Float4, Float4::Float4, Float4::Min, Float4::Max, operator+, operator-, operator*, LoadFloat4, Int4::Int4, FloorToInt, Store, Clamp, GetStream, UVector3_1410314C0::?$View_1410314C0::?$View_1410314C0, UVector3_1410314C0::?$View_1410314C0::?$View_1410314C0, UVector3_1410314C0::?$View_1410314C0::operator[], As"
+ ],
+ "functions_verified": [
+  "0x00000001407E8030",
+  "0x0000000140932EE0",
+  "0x00000001410314C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b099f5896fa05ab5dcd0e4d1da422cd18f1d0d774bbf679586d76d28a8648802",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:20:47",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:26:48"
+}
