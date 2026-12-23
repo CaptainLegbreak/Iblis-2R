@@ -31,17 +31,19 @@ struct Buffer_1410993A0
 
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* lpCriticalSection);
 extern int g_0000000141D38140;   // 0x0000000141D38140
-struct sub_0000000140F14C40_Guard;
-void sub_000000014093E9A0(sub_0000000140F14C40_Guard* pGuard, void* pMutex);   // 0x000000014093E9A0
+struct Guard_14093E9A0;
+struct SharedLock_14093E9A0;
+Guard_14093E9A0* sub_000000014093E9A0(Guard_14093E9A0* pThis,SharedLock_14093E9A0* pLock);   // 0x000000014093E9A0
 void sub_00000001407E7E40(void* dest, const void* source, long long length);   // 0x00000001407E7E40
-void sub_00000001407FD730(void* pThis);   // 0x00000001407FD730
+struct List_1407FC010;
+void sub_00000001407FD730(List_1407FC010* self);   // 0x00000001407FD730
 void sub_000000014109A050();   // 0x000000014109A050
 
 struct SpinGuard_1410993A0
 {
     long volatile* pLock;
 
-    __forceinline explicit SpinGuard_1410993A0(long volatile* p) { sub_000000014093E9A0(reinterpret_cast<sub_0000000140F14C40_Guard*>(this), (void*)p); }
+    __forceinline explicit SpinGuard_1410993A0(long volatile* p) { sub_000000014093E9A0(reinterpret_cast<Guard_14093E9A0*>(this), (SharedLock_14093E9A0*)((void*)p)); }
     __forceinline ~SpinGuard_1410993A0()
     {
         _mm_mfence();
@@ -107,7 +109,7 @@ struct Table_1410993A0
     void* unk0x00;
     Buffer_1410993A0 tBuffer;               // 0x08
 
-    __forceinline ~Table_1410993A0() { sub_00000001407FD730(this); }
+    __forceinline ~Table_1410993A0() { sub_00000001407FD730((List_1407FC010*)this); }
 };
 
 struct Base_1410993A0

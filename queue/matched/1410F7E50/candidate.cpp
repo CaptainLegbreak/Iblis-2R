@@ -32,12 +32,13 @@ struct Owner_1410F7E50
     char tMember[1];                            // 0x10
 };
 
-void sub_00000001410F5EF0(void* pMember);   // 0x00000001410F5EF0
+struct D2Object1410F5EF0Strc;
+void sub_00000001410F5EF0(D2Object1410F5EF0Strc* pObject);   // 0x00000001410F5EF0
 
 // 0x00000001410F7E50
 Owner_1410F7E50* sub_00000001410F7E50(Owner_1410F7E50* pObject, unsigned int nFlags)
 {
-    sub_00000001410F5EF0(pObject->tMember);
+    sub_00000001410F5EF0((D2Object1410F5EF0Strc*)pObject->tMember);
     if (nFlags & 1)
     {
         IAllocator* pAllocator = GetAllocator();

@@ -152,17 +152,17 @@ struct Metadata_1410F92A0
     __forceinline ~Metadata_1410F92A0() { sub_0000000140A7CCF0(this); }
 };
 // The empty message that goes out as the answer.
-struct Message_1410F92A0
+struct IMessage_14122E9A0
 {
     void** pVtbl;                           // 0x00
     Metadata_1410F92A0 tMetadata;            // 0x08
     unsigned int has_bits[1];               // 0x10
     int nCachedSize;                        // 0x10
 
-    __forceinline Message_1410F92A0() : pVtbl(g_00000001417E2188), tMetadata() { nCachedSize = 0; memset(has_bits, 0, sizeof(has_bits)); }
-    __forceinline Message_1410F92A0(const Message_1410F92A0& from) : pVtbl(g_00000001417E2188), tMetadata() { nCachedSize = 0; memset(has_bits, 0, sizeof(has_bits)); MergeFrom(from); }
-    __forceinline ~Message_1410F92A0() { pVtbl = g_00000001417E2188; }
-    void MergeFrom(const Message_1410F92A0& from);   // 0x000000014122C7F0
+    __forceinline IMessage_14122E9A0() : pVtbl(g_00000001417E2188), tMetadata() { nCachedSize = 0; memset(has_bits, 0, sizeof(has_bits)); }
+    __forceinline IMessage_14122E9A0(const IMessage_14122E9A0& from) : pVtbl(g_00000001417E2188), tMetadata() { nCachedSize = 0; memset(has_bits, 0, sizeof(has_bits)); MergeFrom(from); }
+    __forceinline ~IMessage_14122E9A0() { pVtbl = g_00000001417E2188; }
+    void MergeFrom(const IMessage_14122E9A0& from);   // 0x000000014122C7F0
 };
 struct Client_1410F92A0;
 struct Response_1410F9450;
@@ -175,8 +175,8 @@ struct Placeholder_1410F92A0 { __forceinline Placeholder_1410F92A0() {} __forcei
 // std::bind(&handler, pClient, _1, _2, message): the arguments are laid out last one first.
 struct Bound3_1410F92A0
 {
-    Message_1410F92A0 tMessage;
-    __forceinline Bound3_1410F92A0(const Message_1410F92A0& m) : tMessage(m) {}
+    IMessage_14122E9A0 tMessage;
+    __forceinline Bound3_1410F92A0(const IMessage_14122E9A0& m) : tMessage(m) {}
     __forceinline Bound3_1410F92A0(Bound3_1410F92A0&& o) : tMessage(o.tMessage) {}
 };
 struct Bound0_1410F92A0 : Bound3_1410F92A0
@@ -184,7 +184,7 @@ struct Bound0_1410F92A0 : Bound3_1410F92A0
     alignas(8) Placeholder_1410F92A0 tSecond;
     alignas(8) Placeholder_1410F92A0 tFirst;
     Client_1410F92A0* pClient;
-    __forceinline Bound0_1410F92A0(Client_1410F92A0* const& p, const Message_1410F92A0& m) : Bound3_1410F92A0(m), pClient(p) {}
+    __forceinline Bound0_1410F92A0(Client_1410F92A0* const& p, const IMessage_14122E9A0& m) : Bound3_1410F92A0(m), pClient(p) {}
     __forceinline Bound0_1410F92A0(Bound0_1410F92A0&& o) : Bound3_1410F92A0(static_cast<Bound3_1410F92A0&&>(o)), pClient(o.pClient) {}
 };
 typedef void (Owner_1410F8E40::*Handler_1410F92A0)(const int&, const Response_1410F9450&);
@@ -192,7 +192,7 @@ struct Binder_1410F92A0
 {
     Handler_1410F92A0 pfn;
     Bound0_1410F92A0 tBound;
-    __forceinline Binder_1410F92A0(Handler_1410F92A0 p, Client_1410F92A0* const& pClient, const Message_1410F92A0& m) : pfn(p), tBound(pClient, m) {}
+    __forceinline Binder_1410F92A0(Handler_1410F92A0 p, Client_1410F92A0* const& pClient, const IMessage_14122E9A0& m) : pfn(p), tBound(pClient, m) {}
     __forceinline Binder_1410F92A0(Binder_1410F92A0&& o) : pfn(o.pfn), tBound(static_cast<Bound0_1410F92A0&&>(o.tBound)) {}
     __forceinline Binder_1410F92A0(Handler_1410F92A0 p, Binder_1410F92A0& o) : pfn(p), tBound(static_cast<Bound0_1410F92A0&&>(o.tBound)) {}
 };
@@ -261,7 +261,8 @@ struct Client_1410F92A0
 
     void Start(const Header_1410F92A0& tHeader, const Text_1410F92A0& tText);
 };
-void sub_000000014122E9A0(unsigned int nService, void* pText, Message_1410F92A0* pMessage, Payload_1413832F0* pCallback);   // 0x000000014122E9A0
+struct String_14120A9B0;
+void sub_000000014122E9A0(unsigned int nConnection, const String_14120A9B0& sTarget, const IMessage_14122E9A0* pRequest, const Payload_1413832F0& tCallback);   // 0x000000014122E9A0
 
 // Takes over the address and the text, then sends an empty request over the client's connection; the answer goes to the bound handler.
 // 0x00000001410F92A0
@@ -269,7 +270,7 @@ void Client_1410F92A0::Start(const Header_1410F92A0& tHeader, const Text_1410F92
 {
     tAddress.CopyFrom(tHeader.pAddress ? *tHeader.pAddress : *g_0000000141E0F938->pAddress);
     sub_0000000140069E00(aText, tText.pData, tText.nSize);
-    Message_1410F92A0 tMessage;
+    IMessage_14122E9A0 tMessage;
     Payload_1413832F0 tHandler(Binder_1410F92A0(&Owner_1410F8E40::OnLoaded, this, tMessage));
-    sub_000000014122E9A0(pConnection->pSession->pChannel->nService, aText, &tMessage, &tHandler);
+    sub_000000014122E9A0(pConnection->pSession->pChannel->nService, *(const String_14120A9B0*)aText, (const IMessage_14122E9A0*)&tMessage, *(const Payload_1413832F0*)(&tHandler));
 }

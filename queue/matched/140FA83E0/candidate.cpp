@@ -32,16 +32,16 @@ struct Shared_0000000140FA83E0
 };
 
 // Counted reference: copies take a reference, the last one destroys and frees the object.
-struct Ref_0000000140FA83E0
+struct Ref_0000000140F9C180
 {
     Shared_0000000140FA83E0* pObject;
 
-    __forceinline Ref_0000000140FA83E0(const Ref_0000000140FA83E0& tOther) : pObject(tOther.pObject)
+    __forceinline Ref_0000000140F9C180(const Ref_0000000140F9C180& tOther) : pObject(tOther.pObject)
     {
         if (pObject)
             ++pObject->nRefs;
     }
-    __forceinline ~Ref_0000000140FA83E0()
+    __forceinline ~Ref_0000000140F9C180()
     {
         Shared_0000000140FA83E0* p = pObject;
         if (p && p->nRefs-- == 1)
@@ -55,7 +55,7 @@ struct Ref_0000000140FA83E0
     }
 };
 
-struct Registry_0000000140FA83E0;
+struct Registry_0000000140F9C180;
 
 struct Factory_0000000140FA83E0
 {
@@ -63,7 +63,7 @@ struct Factory_0000000140FA83E0
     virtual void Slot08();
     virtual void Slot10();
     virtual void Slot18();
-    virtual Shared_0000000140FA83E0* Create(Registry_0000000140FA83E0* pRegistry, unsigned int nTypeId, const Ref_0000000140FA83E0& tSource,
+    virtual Shared_0000000140FA83E0* Create(Registry_0000000140F9C180* pRegistry, unsigned int nTypeId, const Ref_0000000140F9C180& tSource,
                                             bool bFlag, void* pArg, int* pnAlign, void* pExtra);   // +0x20
 };
 
@@ -77,9 +77,9 @@ struct Guard_0000000140FA83E0
 struct Handle_0000000140FA83E0
 {
     Shared_0000000140FA83E0* pObject;              // 0x00
-    Registry_0000000140FA83E0* pRegistry;          // 0x08
+    Registry_0000000140F9C180* pRegistry;          // 0x08
 
-    __forceinline Handle_0000000140FA83E0(Registry_0000000140FA83E0* pIn, Shared_0000000140FA83E0* p) : pObject(p)
+    __forceinline Handle_0000000140FA83E0(Registry_0000000140F9C180* pIn, Shared_0000000140FA83E0* p) : pObject(p)
     {
         if (pObject)
             ++pObject->nRefs;
@@ -87,7 +87,7 @@ struct Handle_0000000140FA83E0
     }
 };
 
-struct Registry_0000000140FA83E0
+struct Registry_0000000140F9C180
 {
     void* pVtbl;                                   // 0x00
     CRITICAL_SECTION tLock;                        // 0x08
@@ -101,9 +101,9 @@ struct Registry_0000000140FA83E0
             return ppFactories[nTypeId];
         return 0;
     }
-    Handle_0000000140FA83E0 sub_0000000140FA83E0(const Ref_0000000140FA83E0& tSource, bool bFlag, void* pArg);
+    Handle_0000000140FA83E0 sub_0000000140FA83E0(const Ref_0000000140F9C180& tSource, bool bFlag, void* pArg);
 };
-void sub_0000000140F3B860(Registry_0000000140FA83E0* pRegistry, Ref_0000000140FA83E0* pSource, bool* pbFlag, int* pnAlign);   // 0x0000000140F3B860
+void sub_0000000140F3B860(Registry_0000000140F9C180* pRegistry, Ref_0000000140F9C180* pSource, bool* pbFlag, int* pnAlign);   // 0x0000000140F3B860
 
 __forceinline unsigned int GetTypeId_0000000140FA83E0()
 {
@@ -121,7 +121,7 @@ __forceinline unsigned int GetTypeId_0000000140FA83E0()
 
 // Makes an object of the lazily numbered type through its registered factory and returns it with its registry.
 // 0x0000000140FA83E0
-Handle_0000000140FA83E0 Registry_0000000140FA83E0::sub_0000000140FA83E0(const Ref_0000000140FA83E0& tSource, bool bFlag, void* pArg)
+Handle_0000000140FA83E0 Registry_0000000140F9C180::sub_0000000140FA83E0(const Ref_0000000140F9C180& tSource, bool bFlag, void* pArg)
 {
     int nAlign = 0x10000;
     unsigned int nTypeId = GetTypeId_0000000140FA83E0();
@@ -129,7 +129,7 @@ Handle_0000000140FA83E0 Registry_0000000140FA83E0::sub_0000000140FA83E0(const Re
     Shared_0000000140FA83E0* pObject = 0;
     if (pFactory)
     {
-        Ref_0000000140FA83E0 tCopy(tSource);
+        Ref_0000000140F9C180 tCopy(tSource);
         bFlag = false;
         sub_0000000140F3B860(this, &tCopy, &bFlag, &nAlign);
         pObject = pFactory->Create(this, nTypeId, tCopy, bFlag, pArg, &nAlign, 0);

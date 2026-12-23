@@ -6,10 +6,10 @@ struct sub_0000000141038F20_Object
     int nValue;                     // +0x08
 };
 
-void sub_0000000140806140(void* pValue, int nValue);   // 0x0000000140806140
+void sub_0000000140806140(int* pValues, unsigned int nCount);   // 0x0000000140806140
 
 // 0x0000000141038F20
 void sub_0000000141038F20(const sub_0000000141038F20_Object* pObject)
 {
-    return sub_0000000140806140(pObject->pValue, pObject->nValue);
+    return sub_0000000140806140((int*)pObject->pValue, pObject->nValue);
 }

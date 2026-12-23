@@ -1,6 +1,11 @@
+#include <new>
+
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BD900[];   // 0x00000001417BD900
-void* Payload_1413832F0(void* pDest, const void* pSource);   // 0x000000014008D6F0
+struct Payload_1413832F0
+{
+    Payload_1413832F0(const Payload_1413832F0& other);   // 0x000000014008D6F0
+};
 
 struct Object_1410F50B0 { void** pVtable; void* pFirst; char aMember[8]; };
 
@@ -9,7 +14,7 @@ Object_1410F50B0* sub_00000001410F50B0(const Object_1410F50B0* pThis, Object_141
 {
     pCopy->pVtable = g_0000000141717548;
     pCopy->pFirst = pThis->pFirst;
-    Payload_1413832F0(pCopy->aMember, pThis->aMember);
+    ((void*)new (pCopy->aMember) Payload_1413832F0(*(const Payload_1413832F0*)pThis->aMember));
     pCopy->pVtable = g_00000001417BD900;
     return pCopy;
 }

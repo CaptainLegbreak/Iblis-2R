@@ -1,7 +1,7 @@
 #include <string.h>
 
 struct List_14107C8E0 { char a[0x10]; };
-struct Table_14107C8E0 { char a[0x10]; };
+struct StridedArray_141017250 { char a[0x10]; };
 
 // An array of fixed-size records: data, count and stride, each record starting with a pointer.
 struct Records_14107C8E0
@@ -12,16 +12,16 @@ struct Records_14107C8E0
 };
 
 void sub_000000014107C9A0(List_14107C8E0* pList);   // 0x000000014107C9A0
-void sub_0000000141017250(Table_14107C8E0* pTable);   // 0x0000000141017250
+void sub_0000000141017250(StridedArray_141017250* pArray);   // 0x0000000141017250
 
 struct Cache_14107C8E0
 {
     char pad00[0x08];
     List_14107C8E0 tFirst;              // 0x08
     List_14107C8E0 tSecond;             // 0x18
-    Table_14107C8E0 tThird;             // 0x28
+    StridedArray_141017250 tThird;             // 0x28
     Records_14107C8E0 tRecords;         // 0x38
-    Table_14107C8E0 tFifth;             // 0x48
+    StridedArray_141017250 tFifth;             // 0x48
     List_14107C8E0 tSixth;              // 0x58
 };
 

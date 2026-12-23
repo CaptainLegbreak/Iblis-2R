@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 struct Payload_1413832F0
 {
     void* aData[2];
@@ -37,8 +38,8 @@ Callable_1410EAB70* sub_00000001410EAB70(const Callable_1410EAB70* pThis, Callab
     pWhere->pOwner = pThis->pOwner;
     new (&pWhere->tPayload) Payload_1413832F0(pThis->tPayload);
     pWhere->nValue = pThis->nValue;
-    sub_000000014005CDA0(pWhere->aFirst, (const void*)pThis->aFirst[0], pThis->aFirst[1]);
-    sub_000000014005CDA0(pWhere->aSecond, (const void*)pThis->aSecond[0], pThis->aSecond[1]);
+    sub_000000014005CDA0((String_140035890*)pWhere->aFirst, (const char*)((const void*)pThis->aFirst[0]), pThis->aFirst[1]);
+    sub_000000014005CDA0((String_140035890*)pWhere->aSecond, (const char*)((const void*)pThis->aSecond[0]), pThis->aSecond[1]);
     pWhere->nTail = pThis->nTail;
     pWhere->pVtbl = g_00000001417BD500;
     return pWhere;

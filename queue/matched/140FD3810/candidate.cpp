@@ -8,7 +8,7 @@ struct Source_140FD3810
     int nSecond;
 };
 
-struct Args_140FD3810
+struct Args_140FD36D0
 {
     void* pObject;
     int nFirst;
@@ -16,29 +16,29 @@ struct Args_140FD3810
     int nType;
 };
 
-struct Callback_140FD3810
+struct Callback_140FD36D0
 {
     void (*pfn)(void*, void*);
     int nAdjust;
 };
 
 void sub_0000000140FCAE10(void* pThis, void* pData);   // 0x0000000140FCAE10
-void sub_0000000140FC9CC0(void* pTarget, int nFlags, Args_140FD3810* pArgs, Callback_140FD3810* pCallback, int nCount);   // 0x0000000140FC9CC0
+void sub_0000000140FC9CC0(void* pTarget, long long nFlags, Args_140FD36D0* pArgs, Callback_140FD36D0* pCallback, int nCount);   // 0x0000000140FC9CC0
 
-inline Callback_140FD3810 MakeCallback_140FD3810(void (*pfn)(void*, void*))
+inline Callback_140FD36D0 MakeCallback_140FD3810(void (*pfn)(void*, void*))
 {
-    Callback_140FD3810 callback = { pfn, 0 };
+    Callback_140FD36D0 callback = { pfn, 0 };
     return callback;
 }
 
 // 0x0000000140FD3810
 void sub_0000000140FD3810(Source_140FD3810* pSource, void* pTarget)
 {
-    Args_140FD3810 args;
+    Args_140FD36D0 args;
     args.pObject = pSource->pObject;
     args.nFirst = pSource->nFirst;
     args.nSecond = pSource->nSecond;
-    Callback_140FD3810 callback = MakeCallback_140FD3810(sub_0000000140FCAE10);
+    Callback_140FD36D0 callback = MakeCallback_140FD3810(sub_0000000140FCAE10);
     args.nType = 0x21;
     sub_0000000140FC9CC0(pTarget, 0, &args, &callback, 1);
 }

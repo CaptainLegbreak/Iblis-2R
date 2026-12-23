@@ -2,8 +2,9 @@ extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417E0FB0[];   // 0x00000001417E0FB0
 extern void* g_00000001417BDC50[];   // 0x00000001417BDC50
 
-struct Locale_1410FAB30
+struct Message_0000000141224340
 {
+    void MergeFrom(const Message_0000000141224340& from);   // 0x0000000141224340
     void** pVtbl;                           // 0x00
     void* p08;                              // 0x08
     int n10;                                // 0x10
@@ -13,7 +14,6 @@ struct Locale_1410FAB30
     int nLocale;                            // 0x20, a four-character code such as 'enUS'
 };
 
-void MergeFrom(Locale_1410FAB30* pDest, const Locale_1410FAB30* pSrc);   // 0x0000000141224340
 struct Payload_14113D830
 {
     void* aData[5];
@@ -33,7 +33,7 @@ struct Bound_1410F7CC0
     bool b08;                               // 0x08
     char aUnk09[0x07];
     Payload_14113D830 tObject;              // 0x10
-    Locale_1410FAB30 tLocale;               // 0x38
+    Message_0000000141224340 tLocale;               // 0x38
     void* p60;                              // 0x60
 };
 
@@ -44,7 +44,7 @@ struct Callable_1410F7CC0
     bool b10;                               // 0x10
     char aUnk11[0x07];
     Payload_14113D830 tObject;              // 0x18
-    Locale_1410FAB30 tLocale;               // 0x40
+    Message_0000000141224340 tLocale;               // 0x40
     void* p68;                              // 0x68
 };
 
@@ -57,7 +57,7 @@ Callable_1410F7CC0* sub_00000001410F7CC0(Callable_1410F7CC0* pThis, const Bound_
     pThis->p08 = pBound->p00;
     pThis->b10 = pBound->b08;
     new (&pThis->tObject) Payload_14113D830(pBound->tObject);
-    Locale_1410FAB30* pLocale = &pThis->tLocale;
+    Message_0000000141224340* pLocale = &pThis->tLocale;
     pLocale->pVtbl = g_00000001417E0FB0;
     pLocale->nLocale = 'enUS';
     pLocale->p08 = nullptr;
@@ -65,7 +65,7 @@ Callable_1410F7CC0* sub_00000001410F7CC0(Callable_1410F7CC0* pThis, const Bound_
     pLocale->n18 = 0;
     pLocale->n1C = 0;
     pLocale->n10 = 0;
-    MergeFrom(pLocale, &pBound->tLocale);
+    pLocale->MergeFrom(*(const Message_0000000141224340*)(&pBound->tLocale));
     pThis->p68 = pBound->p60;
     pThis->pVtbl = g_00000001417BDC50;
     return pThis;

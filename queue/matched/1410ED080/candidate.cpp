@@ -1,8 +1,8 @@
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
 struct ProtoString_1413B9650;
-void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
-void sub_0000000140713320();   // 0x0000000140713320
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417D1C58[];   // 0x00000001417D1C58
 extern void* g_00000001417BD540[];   // 0x00000001417BD540

@@ -3,7 +3,8 @@ extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 void sub_00000001407E3030(void** ppBlock);   // 0x00000001407E3030
-void sub_0000000140F0DEA0(void* pMember);   // 0x0000000140F0DEA0
+struct Array_140F0DEA0;
+void sub_0000000140F0DEA0(Array_140F0DEA0* self);   // 0x0000000140F0DEA0
 
 struct EntryView_140FC6810
 {

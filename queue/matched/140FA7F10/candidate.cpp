@@ -30,7 +30,10 @@ __declspec(noinline) float sub_00000001400C7050(float f)
     return (float)fabs(f);
 }
 }
-void SetAngles(void* pMember);   // 0x000000014104E780
+struct Transform_14104E780
+{
+    bool SetAngles();   // 0x000000014104E780
+};
 void sub_0000000140FA6650(Owner_140FA7000* pOwner);   // 0x0000000140FA6650
 struct Object_140FA6720
 {
@@ -47,7 +50,7 @@ bool sub_0000000140FA7F10(Owner_140FA7000* pOwner)
 {
     if (pOwner->fMaximum != 0.0f)
         pOwner->fRatio = pOwner->fCurrent / pOwner->fMaximum;
-    SetAngles(pOwner->aMember);
+    ((Transform_14104E780*)(pOwner->aMember))->SetAngles();
     sub_0000000140FA6650(pOwner);
     ((Object_140FA6720*)pOwner)->Update();
     sub_0000000140FA6800(pOwner);

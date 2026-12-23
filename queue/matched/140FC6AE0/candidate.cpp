@@ -3,7 +3,8 @@ extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 void sub_00000001407E3030(void** ppBlock);   // 0x00000001407E3030
-void sub_0000000140FC6810(void* pMember);   // 0x0000000140FC6810
+struct Array_140FC6810;
+void sub_0000000140FC6810(Array_140FC6810* self);   // 0x0000000140FC6810
 
 struct EntryView_140FC6AE0
 {
@@ -37,7 +38,7 @@ void sub_0000000140FC6AE0(Array_140FC6AE0* self)
         for (int i = -(int)n; i < 0; ++i)
         {
             char* p = end + i * 0x78;
-            sub_0000000140FC6810(p + 0x58);
+            sub_0000000140FC6810((Array_140FC6810*)(p + 0x58));
             void* pData = *reinterpret_cast<void**>(p);
             if (pData)
             {

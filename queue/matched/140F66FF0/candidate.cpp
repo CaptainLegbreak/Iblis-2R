@@ -13,22 +13,22 @@ struct RefCounted_140F66FF0
 struct RefArray_1407E9A20;
 void sub_00000001407E9A20(RefArray_1407E9A20* pArray); // 0x00000001407E9A20
 
-struct ArrayView_140F66FF0
+struct ArrayView_140F667E0
 {
     RefCounted_140F66FF0** pData; // 0x00
     unsigned int nCount;          // 0x08
 };
-struct RefList_140F66FF0
+struct RefList_140F667E0
 {
     RefCounted_140F66FF0** pData; // 0x00
     unsigned int nCount;          // 0x08
     unsigned int nCapacity;       // 0x0C
 
-    RefList_140F66FF0()
+    RefList_140F667E0()
         : pData(nullptr), nCount(0), nCapacity(0)
     {
     }
-    ~RefList_140F66FF0()
+    ~RefList_140F667E0()
     {
         sub_00000001407E9A20(reinterpret_cast<RefArray_1407E9A20*>(this));
     }
@@ -53,7 +53,7 @@ struct RefList_140F66FF0
         }
     }
 };
-RefList_140F66FF0* sub_0000000140F69AD0(RefList_140F66FF0* pList, const ArrayView_140F66FF0* pView); // 0x0000000140F69AD0
+RefList_140F667E0* sub_0000000140F69AD0(RefList_140F667E0* pList, const ArrayView_140F667E0* pView);   // 0x0000000140F69AD0
 
 struct Node_140F66FF0
 {
@@ -61,8 +61,8 @@ struct Node_140F66FF0
     Node_140F66FF0** ppLinks; // 0x70
     unsigned int nLinks;      // 0x78
 
-    void sub_0000000140F627C0(RefList_140F66FF0* pLinks); // 0x0000000140F627C0
-    void sub_0000000140F62670(RefList_140F66FF0* pLinks); // 0x0000000140F62670
+    void sub_0000000140F627C0(RefList_140F667E0* pLinks); // 0x0000000140F627C0
+    void sub_0000000140F62670(RefList_140F667E0* pLinks); // 0x0000000140F62670
     void sub_0000000140F66FF0();
 };
 
@@ -79,8 +79,8 @@ void Node_140F66FF0::sub_0000000140F66FF0()
         {
             if (pOther->ppLinks[j] == this)
             {
-                RefList_140F66FF0 tLinks;
-                ArrayView_140F66FF0 tView = {reinterpret_cast<RefCounted_140F66FF0**>(pOther->ppLinks), pOther->nLinks};
+                RefList_140F667E0 tLinks;
+                ArrayView_140F667E0 tView = {reinterpret_cast<RefCounted_140F66FF0**>(pOther->ppLinks), pOther->nLinks};
                 sub_0000000140F69AD0(&tLinks, &tView);
                 tLinks.RemoveAt(j);
                 pOther->sub_0000000140F62670(&tLinks);
@@ -88,6 +88,6 @@ void Node_140F66FF0::sub_0000000140F66FF0()
             }
         }
     }
-    RefList_140F66FF0 tEmpty;
+    RefList_140F667E0 tEmpty;
     sub_0000000140F627C0(&tEmpty);
 }

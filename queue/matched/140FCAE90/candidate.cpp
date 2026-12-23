@@ -34,7 +34,7 @@ struct Vector_140FCAE90
     Vector_140FCAE90(float fX, float fY, float fZ) { a[0] = fX; a[1] = fY; a[2] = fZ; }
 };
 
-void sub_0000000140805AE0(void* pSource, void* pDest, int nCount);   // 0x0000000140805AE0
+void sub_0000000140805AE0(unsigned int* pDest, const unsigned int* pPattern, unsigned int nCount);   // 0x0000000140805AE0
 struct sub_0000000141003B10_Row{int nValue,nUnused04,nUnused08;};
 extern sub_0000000141003B10_Row g_0000000141D26A50[]; // 0x0000000141D26A50
 namespace
@@ -67,7 +67,7 @@ bool sub_0000000140FCAE90(Owner_140FCB000* pOwner, Desc_140FCB000* pDesc, int nA
             Store_140FCB000* pStore = pOwner->pStore ? pOwner->pStore : &g_0000000142091C90;
             const Row_140FCAE90* pRow = &((const Row_140FCAE90*)pStore)[nRow];
             float fSign = (float)nSign;
-            sub_0000000140805AE0(pItems, &Vector_140FCAE90(fSign * pRow->x, fSign * pRow->y, fSign * pRow->z), nCount);
+            sub_0000000140805AE0((unsigned int*)pItems, (const unsigned int*)(&Vector_140FCAE90(fSign * pRow->x, fSign * pRow->y, fSign * pRow->z)), nCount);
             return true;
         }
     }

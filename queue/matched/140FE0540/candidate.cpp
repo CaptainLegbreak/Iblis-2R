@@ -6,7 +6,7 @@ struct sub_0000000140FE0540_Key
     int nSub;        // +0x0C
 };
 
-struct sub_0000000140FE0540_Request
+struct Request_140FE0440
 {
     void* pName;     // +0x00
     int nIndex;      // +0x08
@@ -14,12 +14,12 @@ struct sub_0000000140FE0540_Request
     int nKind;       // +0x10
 };
 
-void sub_0000000140FDC780(void* pTarget, void* pUnused, sub_0000000140FE0540_Request* pRequest, void* pArg);   // 0x0000000140FDC780
+void sub_0000000140FDC780(void* pA, void* pC, Request_140FE0440* pRequest, void* pB);   // 0x0000000140FDC780
 
 // 0x0000000140FE0540
 void sub_0000000140FE0540(const sub_0000000140FE0540_Key* pKey, void* pTarget, void* pArg)
 {
-    sub_0000000140FE0540_Request tRequest;
+    Request_140FE0440 tRequest;
     tRequest.pName = pKey->pName;
     tRequest.nIndex = pKey->nIndex;
     tRequest.nKind = 0x1F;

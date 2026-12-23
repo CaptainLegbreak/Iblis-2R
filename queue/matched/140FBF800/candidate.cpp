@@ -11,13 +11,13 @@ struct Owner_140FBF800
     int nId;          // 0x28
 };
 
-void sub_0000000140805540(void* pData, int nId, int nSize);   // 0x0000000140805540
+void sub_0000000140805540(unsigned int* pValues, unsigned int nValue, unsigned int nCount);   // 0x0000000140805540
 
 // 0x0000000140FBF800
 bool sub_0000000140FBF800(Owner_140FBF800* pThis, Request_140FBF800* pRequest)
 {
     if (!pRequest->pData || !pRequest->nSize || pRequest->nType != 4)
         return false;
-    sub_0000000140805540(pRequest->pData, pThis->nId, pRequest->nSize);
+    sub_0000000140805540((unsigned int*)pRequest->pData, pThis->nId, pRequest->nSize);
     return true;
 }

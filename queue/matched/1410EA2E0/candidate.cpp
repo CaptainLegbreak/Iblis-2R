@@ -4,7 +4,8 @@ struct IAllocator_415AEB00
     virtual void Free(void* pData);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_00000001410EA340(void* pThis);   // 0x00000001410EA340
+struct Pair_00000001410EA340;
+void sub_00000001410EA340(Pair_00000001410EA340* pThis);   // 0x00000001410EA340
 
 struct sub_00000001410EA2E0_Obj
 {
@@ -32,5 +33,5 @@ void sub_00000001410EA2E0(sub_00000001410EA2E0_Obj* pThis)
         void* pData = pThis->pSecond;
         sub_0000000140BB4BD0()->Free(pData);
     }
-    sub_00000001410EA340(pThis);
+    sub_00000001410EA340((Pair_00000001410EA340*)pThis);
 }

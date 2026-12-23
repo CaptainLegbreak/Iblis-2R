@@ -6,7 +6,7 @@ struct Source_0000000140FE1160
     int nSecond;
 };
 
-struct Descriptor_0000000140FE1160
+struct Descriptor_0000000140FE10C0
 {
     void* pData;
     int nFirst;
@@ -14,12 +14,12 @@ struct Descriptor_0000000140FE1160
     int nWidth;
 };
 
-int sub_0000000140FDFEE0(void* pTarget, void* pExtra, const Descriptor_0000000140FE1160* pDescriptor, void* pArg3, void* pArg4);   // 0x0000000140FDFEE0
+int sub_0000000140FDFEE0(void* pTarget, void* pExtra, const Descriptor_0000000140FE10C0* pDescriptor, void* pArg3, void* pArg4);   // 0x0000000140FDFEE0
 
 // 0x0000000140FE1160
 int sub_0000000140FE1160(const Source_0000000140FE1160* pSource, void* pTarget, void* pArg3, void* pArg4, void* pExtra)
 {
-    Descriptor_0000000140FE1160 tDescriptor;
+    Descriptor_0000000140FE10C0 tDescriptor;
     tDescriptor.pData = pSource->pData;
     tDescriptor.nFirst = pSource->nFirst;
     tDescriptor.nWidth = 33;

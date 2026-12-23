@@ -24,7 +24,8 @@ union Tagged14005F1C0
 };
 
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
-void sub_00000001411B2C00(void* pMember);   // 0x00000001411B2C00
+struct Message_1411B2C00;
+void sub_00000001411B2C00(Message_1411B2C00* pMessage);   // 0x00000001411B2C00
 
 struct Object_1410FB5F0
 {
@@ -53,5 +54,5 @@ void sub_00000001410FB5F0(Object_1410FB5F0* pObject)
         void* pData = pObject->pData;
         sub_0000000140BB4BD0()->Free(pData);
     }
-    sub_00000001411B2C00(pObject->aMember08);
+    sub_00000001411B2C00((Message_1411B2C00*)pObject->aMember08);
 }

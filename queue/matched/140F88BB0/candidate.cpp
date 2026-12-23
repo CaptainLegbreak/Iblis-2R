@@ -17,7 +17,7 @@ inline const char* Chars_0000000140F88BB0(StringData_0000000140F88BB0* pData)
     return sz;
 }
 
-struct String_0000000140F88BB0
+struct Ref
 {
     StringData_0000000140F88BB0* pData;
 };
@@ -25,17 +25,18 @@ struct String_0000000140F88BB0
 struct Owner_0000000140F88BB0
 {
     char unk0x00[0x78];
-    String_0000000140F88BB0 tText;   // 0x78
+    Ref tText;   // 0x78
 };
 
-void sub_00000001407E4FE0(String_0000000140F88BB0* pString);   // 0x00000001407E4FE0
+void sub_00000001407E4FE0(Ref* self);   // 0x00000001407E4FE0
 void sub_00000001407F01C0(const char* sz);   // 0x00000001407F01C0
-void sub_00000001407E4C80(String_0000000140F88BB0* pString);   // 0x00000001407E4C80
+struct String_1407E4C80;
+void sub_00000001407E4C80(String_1407E4C80** ppString);   // 0x00000001407E4C80
 
 // 0x0000000140F88BB0
 bool sub_0000000140F88BB0(Owner_0000000140F88BB0* pThis)
 {
-    String_0000000140F88BB0* pText = &pThis->tText;
+    Ref* pText = &pThis->tText;
     if (pText->pData)
     {
         const char* sz = Chars_0000000140F88BB0(pText->pData);
@@ -43,7 +44,7 @@ bool sub_0000000140F88BB0(Owner_0000000140F88BB0* pThis)
         {
             sub_00000001407E4FE0(pText);
             sub_00000001407F01C0(Chars_0000000140F88BB0(pText->pData));
-            sub_00000001407E4C80(pText);
+            sub_00000001407E4C80((String_1407E4C80**)pText);
         }
     }
     return true;

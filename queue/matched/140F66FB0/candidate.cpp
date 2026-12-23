@@ -1,4 +1,6 @@
 // Builds the object in place: two base steps, its own vtable, and two cleared pointers.
+#include <new>
+
 extern void* g_00000001417B0D70[];   // 0x00000001417B0D70
 
 struct sub_0000000140F66FB0_Object
@@ -9,16 +11,19 @@ struct sub_0000000140F66FB0_Object
     void* pSecond;       // +0x78
 };
 
-void sub_0000000140F66BD0(sub_0000000140F66FB0_Object* pThis);   // 0x0000000140F66BD0
-void Object_140F65B50(sub_0000000140F66FB0_Object* pThis);   // 0x0000000140F65B50
+void sub_0000000140F66BD0(char* pObject);   // 0x0000000140F66BD0
+struct Object_140F65B50
+{
+    Object_140F65B50();   // 0x0000000140F65B50
+};
 
 // 0x0000000140F66FB0
 sub_0000000140F66FB0_Object* sub_0000000140F66FB0(sub_0000000140F66FB0_Object* pThis)
 {
     if (pThis)
     {
-        sub_0000000140F66BD0(pThis);
-        Object_140F65B50(pThis);
+        sub_0000000140F66BD0((char*)pThis);
+        new (pThis) Object_140F65B50();
         pThis->pVtbl = g_00000001417B0D70;
         pThis->pFirst = nullptr;
         pThis->pSecond = nullptr;

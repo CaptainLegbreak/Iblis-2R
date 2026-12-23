@@ -19,9 +19,9 @@ struct SharedRef_0000000140FA7170
     Shared_0000000140FA7170* pShared;
 };
 
-struct RefHolder_140FA7170
+struct SharedRef_0000000140614050
 {
-    ~RefHolder_140FA7170()
+    ~SharedRef_0000000140614050()
     {
         Shared_0000000140FA7170* pOld = pShared;
         if (pOld && _InterlockedExchangeAdd(&pOld->nRefs, -1) == 1)
@@ -44,9 +44,9 @@ struct Owner_140FA7000
 
 void sub_0000000140FA6AF0(Owner_140FA7000* pOwner, bool bFlag);                      // 0x0000000140FA6AF0
 // iblis: differs this unit only sees the part of the type it uses
-RefHolder_140FA7170* sub_0000000140FA7240(Owner_140FA7000* pOwner, RefHolder_140FA7170* pOut);   // 0x0000000140FA7240
+SharedRef_0000000140614050* sub_0000000140FA7240(Owner_140FA7000* pOwner, SharedRef_0000000140614050* pOut);   // 0x0000000140FA7240
 // iblis: differs this unit only sees the part of the type it uses
-void sub_0000000140FA80C0(void* pMember, RefHolder_140FA7170* pValue);            // 0x0000000140FA80C0
+SharedRef_0000000140614050* sub_0000000140FA80C0(SharedRef_0000000140614050* pThis, SharedRef_0000000140614050* pOther);   // 0x0000000140FA80C0
 void Refresh(Owner_140FA7000* pOwner);                               // 0x0000000140FA7D20
 void sub_00000001407EC940(Owner_140FA7000* pOwner);                               // 0x00000001407EC940
 // iblis: differs this unit only sees the part of the type it uses
@@ -57,8 +57,8 @@ void sub_0000000140FA7170(Owner_140FA7000* pOwner)
 {
     sub_0000000140FA6AF0(pOwner, true);
     {
-        RefHolder_140FA7170 tValue;
-        sub_0000000140FA80C0(pOwner->pTarget, sub_0000000140FA7240(pOwner, &tValue));
+        SharedRef_0000000140614050 tValue;
+        sub_0000000140FA80C0((SharedRef_0000000140614050*)pOwner->pTarget, sub_0000000140FA7240(pOwner, &tValue));
     }
     Refresh(pOwner);
     sub_00000001407EC940(pOwner);

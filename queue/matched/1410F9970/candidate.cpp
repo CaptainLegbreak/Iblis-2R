@@ -2,7 +2,8 @@ extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
 extern void* g_00000001417BDDC8[];   // 0x00000001417BDDC8
 
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 struct Value_1410F4EE0
 {
@@ -38,7 +39,7 @@ Callable_1410F9970* sub_00000001410F9970(const Callable_1410F9970* pThis, Callab
     pValue->MergeFrom(&pThis->tValue);
     unsigned long long* pCount = &pWhere->nValue;
     *pCount = 1;
-    sub_00000001400781C0(pCount, &pThis->nValue);
+    sub_00000001400781C0((Storage_1400781C0*)pCount, (Storage_1400781C0*)&pThis->nValue);
     pWhere->pVtbl = g_00000001417BDDC8;
     return pWhere;
 }

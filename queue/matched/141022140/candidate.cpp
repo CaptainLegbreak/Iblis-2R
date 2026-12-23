@@ -18,13 +18,13 @@ struct Table_141022140
         return true;
     }
 };
-struct Buffer_141022140;
-bool sub_0000000141029F80(Buffer_141022140* pBuffer, Table_141022140* pTable, void* pArg3, void* pArg4, void* pArg5, Id_141022140 tId, void* pArg7, void* pArg8, bool bFlag);   // 0x0000000141029F80
-void sub_0000000141024780(Buffer_141022140* pBuffer);   // 0x0000000141024780
+struct Buffer_14101E390;
+bool sub_0000000141029F80(Buffer_14101E390* pBuffer, Table_141022140* pTable, void* pArg3, void* pArg4, void* pArg5, Id_141022140 tId, void* pArg7, void* pArg8, bool bFlag);   // 0x0000000141029F80
+void sub_0000000141024780(Buffer_14101E390* pBuffer);   // 0x0000000141024780
 
 // Hands the id at an index of a complete node table on to the converter, or resets the buffer.
 // 0x0000000141022140
-void sub_0000000141022140(Buffer_141022140* pBuffer, Table_141022140* pTable, void* pArg3, void* pArg4, void* pArg5, unsigned int nIndex, void* pArg7, void* pArg8)
+void sub_0000000141022140(Buffer_14101E390* pBuffer, Table_141022140* pTable, void* pArg3, void* pArg4, void* pArg5, unsigned int nIndex, void* pArg7, void* pArg8)
 {
     Id_141022140 tId;
     if (pTable && pTable->Find(nIndex, &tId))

@@ -1,6 +1,6 @@
 extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSize);
 
-void sub_0000000140805540(void* pDest, int nValue, int nCount);   // 0x0000000140805540
+void sub_0000000140805540(unsigned int* pValues, unsigned int nValue, unsigned int nCount);   // 0x0000000140805540
 
 struct Value_141003260
 {
@@ -35,7 +35,7 @@ void sub_0000000141003260(const Target_141003260* pThis, const Context_141003260
     Value_141003260 tValue = (*pContext->ppSource)->tValue;
     if (tValue.nType == 0)
     {
-        sub_0000000140805540(pThis->pDest, *(const int*)tValue.pData, (int)pThis->nCount);
+        sub_0000000140805540((unsigned int*)pThis->pDest, *(const int*)tValue.pData, (int)pThis->nCount);
         return;
     }
     unsigned int nSize = pThis->nStride ? pThis->nStride * pThis->nCount : 4;

@@ -9,21 +9,22 @@ struct List_1410F91A0
     int nCount;                             // 0x28
 };
 
-struct Owner_1410F91A0
+struct Message_0000000141229E60;
+struct Owner_1410F8E40
 {
+    void Add(const Message_0000000141229E60& tMessage);   // 0x00000001410F8E40
     char aPad[0x90];
     CRITICAL_SECTION tLock;                 // 0x90
 };
 
-void Add(Owner_1410F91A0* pOwner, void* pItem); // 0x00000001410F8E40
 
 // 0x00000001410F91A0
-void sub_00000001410F91A0(Owner_1410F91A0* pOwner, List_1410F91A0* pList)
+void sub_00000001410F91A0(Owner_1410F8E40* pOwner, List_1410F91A0* pList)
 {
     EnterCriticalSection(&pOwner->tLock);
     void** p = pList->ppItems;
     void** pEnd = p + pList->nCount;
     for (; p != pEnd; ++p)
-        Add(pOwner, *p);
+        pOwner->Add(*(const Message_0000000141229E60*)(*p));
     LeaveCriticalSection(&pOwner->tLock);
 }

@@ -19,14 +19,14 @@ struct Owner_140FCA9E0
 	bool Upload(const Buffer_140FCA9E0* pBuffer);
 };
 
-void sub_0000000140805540(void* pData, int nId, int nSize);   // 0x0000000140805540
+void sub_0000000140805540(unsigned int* pValues, unsigned int nValue, unsigned int nCount);   // 0x0000000140805540
 
 // 0x0000000140FCA9E0
 bool Owner_140FCA9E0::Upload(const Buffer_140FCA9E0* pBuffer)
 {
 	if (pTarget && pBuffer->pData && pBuffer->nSize && pBuffer->nType == 4)
 	{
-		sub_0000000140805540(pBuffer->pData, pTarget->nId, pBuffer->nSize);
+		sub_0000000140805540((unsigned int*)pBuffer->pData, pTarget->nId, pBuffer->nSize);
 		return true;
 	}
 	return false;

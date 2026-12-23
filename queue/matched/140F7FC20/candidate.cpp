@@ -6,15 +6,16 @@ extern "C" void _mm_mfence(void);
 extern "C" long _InterlockedExchange(long volatile* pTarget, long nValue);
 #pragma intrinsic(_mm_mfence, _InterlockedExchange)
 
-struct sub_0000000140F14C40_Guard;
-void sub_000000014093E9A0(sub_0000000140F14C40_Guard* pGuard, void* pMutex);   // 0x000000014093E9A0
+struct Guard_14093E9A0;
+struct SharedLock_14093E9A0;
+Guard_14093E9A0* sub_000000014093E9A0(Guard_14093E9A0* pThis,SharedLock_14093E9A0* pLock);   // 0x000000014093E9A0
 
 // Holds a spin lock while it lives.
 struct SpinGuard_140F7FC20
 {
     long volatile* pLock;
 
-    __forceinline explicit SpinGuard_140F7FC20(long volatile* p) { sub_000000014093E9A0(reinterpret_cast<sub_0000000140F14C40_Guard*>(this), (void*)p); }
+    __forceinline explicit SpinGuard_140F7FC20(long volatile* p) { sub_000000014093E9A0(reinterpret_cast<Guard_14093E9A0*>(this), (SharedLock_14093E9A0*)((void*)p)); }
     __forceinline ~SpinGuard_140F7FC20()
     {
         _mm_mfence();

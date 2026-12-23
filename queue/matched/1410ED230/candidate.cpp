@@ -16,8 +16,11 @@ extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
-struct Inner_1410EB1F0;
-void SharedDtor(Inner_1410EB1F0* pInner);   // 0x00000001411B7740
+struct Message_1411B7740;
+struct Message_1411B7740
+{
+    void SharedDtor();   // 0x00000001411B7740
+};
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern void* g_00000001417D1BC0[];   // 0x00000001417D1BC0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
@@ -38,7 +41,7 @@ Object* sub_00000001410ED230(Object* pObject, unsigned int nFlags)
 {
     Member* pMember = &pObject->tMember;
     pMember->pVtbl = g_00000001417D1BC0;
-    SharedDtor(reinterpret_cast<Inner_1410EB1F0*>(pMember));
+    (reinterpret_cast<Message_1411B7740*>(pMember))->SharedDtor();
     sub_0000000140A7CCF0(pMember->aMetadata);
     pMember->pVtbl = g_000000014176C5F0;
     if (nFlags & 1)

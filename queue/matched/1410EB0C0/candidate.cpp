@@ -6,7 +6,8 @@ struct Array_1410F4430;
 void sub_00000001410F4430(Array_1410F4430* pArray);   // 0x00000001410F4430
 struct Array_1410F41A0;
 void sub_00000001410F41A0(Array_1410F41A0* pArray);   // 0x00000001410F41A0
-void sub_0000000140900760(void* pObject);   // 0x0000000140900760
+struct Map_140900760;
+void sub_0000000140900760(Map_140900760* pMap);   // 0x0000000140900760
 void sub_00000001410EC9D0(char** ppObject);   // 0x00000001410EC9D0
 
 struct Lock_1410EB0C0
@@ -55,7 +56,7 @@ struct MemberD_1410EB0C0
 {
     char data[0x20];
 
-    __forceinline ~MemberD_1410EB0C0() { sub_0000000140900760((void*)this); }
+    __forceinline ~MemberD_1410EB0C0() { sub_0000000140900760((Map_140900760*)((void*)this)); }
 };
 struct MemberE_1410EB0C0
 {

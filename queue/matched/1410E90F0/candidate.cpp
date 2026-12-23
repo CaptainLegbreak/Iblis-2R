@@ -32,7 +32,8 @@ struct Array_1410F41A0;
 struct Array_1410F4430;
 void sub_00000001410F41A0(Array_1410F41A0* pArray);   // 0x00000001410F41A0
 void sub_00000001410F4430(Array_1410F4430* pArray);   // 0x00000001410F4430
-void sub_00000001410EA7D0(void* pMember);   // 0x00000001410EA7D0
+struct Table_1410EA7D0;
+void sub_00000001410EA7D0(Table_1410EA7D0* pThis);   // 0x00000001410EA7D0
 
 struct Object_1410E90F0
 {
@@ -47,7 +48,7 @@ struct Object_1410E90F0
 Object_1410E90F0* sub_00000001410E90F0(Object_1410E90F0* pObject, unsigned int nFlags)
 {
     pObject->pVtbl = g_00000001417BD458;
-    sub_00000001410EA7D0(pObject->aMember);
+    sub_00000001410EA7D0((Table_1410EA7D0*)pObject->aMember);
     pObject->pVtbl = g_00000001417BFE40;
     sub_00000001410F41A0((Array_1410F41A0*)pObject->aArray);
     sub_00000001410F4430((Array_1410F4430*)pObject->aArray);

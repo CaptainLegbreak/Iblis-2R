@@ -1,19 +1,19 @@
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 
-struct Signal_140F487C0
+struct CallbackList_140F48810
 {
+    void sub_0000000140F48810(void* pArgument);   // 0x0000000140F48810
     char aData[0x18];
 };
 
 struct Target_140F487C0
 {
     char pad000[0x320];
-    Signal_140F487C0 first;                 // 0x320
-    Signal_140F487C0 second;                // 0x338
+    CallbackList_140F48810 first;                 // 0x320
+    CallbackList_140F48810 second;                // 0x338
 };
 
 void sub_0000000140EFC200(Target_140F487C0* pTarget);   // 0x0000000140EFC200
-void sub_0000000140F48810(Signal_140F487C0* pSignal, Target_140F487C0* pTarget);   // 0x0000000140F48810
 
 struct Owner_140F487C0
 {
@@ -26,7 +26,7 @@ struct Owner_140F487C0
 void sub_0000000140F487C0(Owner_140F487C0* pOwner)
 {
     sub_0000000140EFC200(pOwner->pTarget);
-    sub_0000000140F48810(&pOwner->pTarget->first, pOwner->pTarget);
+    (&pOwner->pTarget->first)->sub_0000000140F48810((void*)pOwner->pTarget);
     SetEvent(*pOwner->phEvent);
-    sub_0000000140F48810(&pOwner->pTarget->second, pOwner->pTarget);
+    (&pOwner->pTarget->second)->sub_0000000140F48810((void*)pOwner->pTarget);
 }

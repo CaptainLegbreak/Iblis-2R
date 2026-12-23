@@ -112,7 +112,7 @@ struct Object_140F65BF0;
 extern void* g_00000001417B0D70[];   // 0x00000001417B0D70
 void sub_00000001407E9A20(RefArray_1407E9A20* pArray);   // 0x00000001407E9A20
 struct sub_0000000140F66FB0_Object;
-void sub_0000000140F66BD0(sub_0000000140F66FB0_Object* pObject);   // 0x0000000140F66BD0
+void sub_0000000140F66BD0(char* pObject);   // 0x0000000140F66BD0
 void sub_0000000140F65BF0(Object_140F65BF0* pThis);   // 0x0000000140F65BF0
 
 // Registers the object with the tracker before anything of it is built.
@@ -120,7 +120,7 @@ struct Registered
 {
     Registered()
     {
-        sub_0000000140F66BD0((sub_0000000140F66FB0_Object*)this);
+        sub_0000000140F66BD0((char*)((sub_0000000140F66FB0_Object*)this));
     }
 };
 

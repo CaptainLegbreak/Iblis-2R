@@ -9,7 +9,8 @@ struct Array_00000001407FD010
     }
 };
 
-void sub_00000001407EE620(void* pData, int nFirst, unsigned int nCount);   // 0x00000001407EE620
+struct Slot_1407EE620;
+void sub_00000001407EE620(Slot_1407EE620* pSlots, int nFirst, int nLast);   // 0x00000001407EE620
 void sub_00000001407ECC80(Array_00000001407FD010* pArray);   // 0x00000001407ECC80
 // iblis: differs the same small-buffer array, seen through the header view that 0x1407FD010 also uses
 
@@ -24,7 +25,7 @@ inline void DestroyArray_140F9FE30(Array_00000001407FD010* pThis)
     if (pThis->Data())
     {
         unsigned int nCount = pThis->nHeader & 0x7FFFFFFF;
-        sub_00000001407EE620(pThis->Data(), 0, nCount);
+        sub_00000001407EE620((Slot_1407EE620*)(pThis->Data()), 0, nCount);
     }
     sub_00000001407ECC80(pThis);
 }

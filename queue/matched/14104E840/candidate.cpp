@@ -13,7 +13,8 @@ __forceinline void Free_14104E840(void* pMemory)
         sub_00000001407E3030(pMemory, 0);
 }
 
-void sub_000000014104EAC0(void* pEntries, unsigned int nUnused, unsigned int nCount);   // 0x000000014104EAC0
+struct Entry_14104EAC0;
+void sub_000000014104EAC0(Entry_14104EAC0* pEntries, int nUnused, int nCount);   // 0x000000014104EAC0
 
 struct Buffer_14104E840
 {
@@ -38,7 +39,7 @@ struct Array_14104E840
     {
         if (pEntries)
         {
-            sub_000000014104EAC0(pEntries, 0, nCount);
+            sub_000000014104EAC0((Entry_14104EAC0*)pEntries, 0, nCount);
             if (pEntries)
             {
                 Free_14104E840(pEntries);

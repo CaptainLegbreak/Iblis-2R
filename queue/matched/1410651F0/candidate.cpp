@@ -15,7 +15,11 @@ struct Object_1410651F0
     Source_1410651F0* pSource;              // 0x70
 };
 
-void Scale(Vec3* pVector, void* pTransform);   // 0x0000000141066890
+struct Vector3;
+struct Box_141066890
+{
+    Box_141066890& Scale(const Vector3& tScale);   // 0x0000000141066890
+};
 
 // Writes the source's position at +0x188 run through the transform at +0x60, or the default vector when there is no
 // source.
@@ -26,7 +30,7 @@ void sub_00000001410651F0(Object_1410651F0* pObject, Vec3* pResult)
     if (pSource)
     {
         Vec3 vPosition = pSource->vPosition;
-        Scale(&vPosition, pObject->aTransform);
+        ((Box_141066890*)(&vPosition))->Scale(*(const Vector3*)pObject->aTransform);
         *pResult = vPosition;
     }
     else

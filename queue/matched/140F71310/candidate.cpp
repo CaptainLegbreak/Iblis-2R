@@ -29,7 +29,8 @@ inline void ReleaseRef(RefObject_00000001415BA1D0* pObject)
 
 extern const char g_00000001417B16F8[];   // 0x00000001417B16F8
 extern const char g_00000001417560E8[];   // 0x00000001417560E8
-void sub_00000001407E9A20(void* pMember);   // 0x00000001407E9A20
+struct RefArray_1407E9A20;
+void sub_00000001407E9A20(RefArray_1407E9A20* pArray);   // 0x00000001407E9A20
 void sub_00000001407ECCF0(void* pMember);   // 0x00000001407ECCF0
 
 struct Object_0000000140F71310
@@ -47,7 +48,7 @@ struct Object_0000000140F71310
 void sub_0000000140F71310(Object_0000000140F71310* pObject)
 {
     pObject->pVtbl = g_00000001417B16F8;
-    sub_00000001407E9A20(pObject->tMember60);
+    sub_00000001407E9A20((RefArray_1407E9A20*)pObject->tMember60);
     if (RefObject_00000001415BA1D0* pRef = pObject->pRef)
         ReleaseRef(pRef);
     pObject->pVtbl = g_00000001417560E8;

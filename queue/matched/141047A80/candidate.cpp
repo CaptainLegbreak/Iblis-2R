@@ -19,11 +19,12 @@ struct alignas(16) Frame_141047400
     Frame_141047400() : pData(nullptr), p10(nullptr), p18(nullptr), p20(nullptr) {}
 };
 
-struct Image_141047400;
-void sub_000000014104E230(Image_141047400* pImage, Frame_141047400* pFrame);   // 0x000000014104E230
+struct Stream_14104E230;
+struct View_14104E230;
+void sub_000000014104E230(const Stream_14104E230* pStream, View_14104E230* pView);   // 0x000000014104E230
 void sub_000000014104BE50(Frame_141047400* pFrame, const Buffer_141047400* pTarget, const Buffer_141047400* pFirst, const Buffer_141047400* pSecond);   // 0x000000014104BE50
 
-struct Image_141047400
+struct Stream_14104E230
 {
     virtual void Slot0();
     virtual unsigned int GetChannels();     // 0x08
@@ -39,7 +40,7 @@ struct Image_141047400
 };
 
 // 0x0000000141047A80
-bool Image_141047400::ConvertPair(const Buffer_141047400* pFirst, const Buffer_141047400* pSecond, const Buffer_141047400* pTarget)
+bool Stream_14104E230::ConvertPair(const Buffer_141047400* pFirst, const Buffer_141047400* pSecond, const Buffer_141047400* pTarget)
 {
     if (nRows < 2)
         return false;
@@ -58,7 +59,7 @@ bool Image_141047400::ConvertPair(const Buffer_141047400* pFirst, const Buffer_1
     if (nPlaneThird * 3 != nPlaneBytes)
         return false;
     Frame_141047400 tFrame;
-    sub_000000014104E230(this, &tFrame);
+    sub_000000014104E230((const Stream_14104E230*)this, (View_14104E230*)&tFrame);
     sub_000000014104BE50(&tFrame, pTarget, pFirst, pSecond);
     return true;
 }

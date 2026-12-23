@@ -15,17 +15,17 @@ struct StreamState_00000001410E84C0
     int nState;                               // 0x10
 };
 
-struct Stream_00000001410E84C0
+struct Stream_1410E8510
 {
     const int* pVbtable;   // [1] is the offset of the virtual base that holds the state
 
     StreamState_00000001410E84C0* State() { return (StreamState_00000001410E84C0*)((char*)this + pVbtable[1]); }
 };
 
-void sub_00000001410E8510(Stream_00000001410E84C0* pStream, char ch);   // 0x00000001410E8510
+Stream_1410E8510* sub_00000001410E8510(Stream_1410E8510* pStream, char nChar);   // 0x00000001410E8510
 
 // 0x00000001410E84C0
-Stream_00000001410E84C0* sub_00000001410E84C0(Stream_00000001410E84C0* pStream)
+Stream_1410E8510* sub_00000001410E84C0(Stream_1410E8510* pStream)
 {
     sub_00000001410E8510(pStream, '\n');
     StreamState_00000001410E84C0* pState = pStream->State();

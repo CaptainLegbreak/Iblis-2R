@@ -16,7 +16,7 @@ extern "C" int _mm_cvtsi128_si32(__m128i vValue);
 
 inline int FloatBits(float fValue) { return _mm_cvtsi128_si32(_mm_castps_si128(_mm_set_ss(fValue))); }
 
-void sub_0000000140805540(void* pData, int nId, int nSize);   // 0x0000000140805540
+void sub_0000000140805540(unsigned int* pValues, unsigned int nValue, unsigned int nCount);   // 0x0000000140805540
 
 struct Blob_140FCA000
 {
@@ -50,6 +50,6 @@ bool Owner_140FCA000::Apply(const Blob_140FCA000* pBlob)
     }
     const int nSize = pBlob->nSize;
     float fId = pSource->GetId();
-    sub_0000000140805540(pBlob->pData, FloatBits(fId), nSize);
+    sub_0000000140805540((unsigned int*)pBlob->pData, FloatBits(fId), nSize);
     return true;
 }

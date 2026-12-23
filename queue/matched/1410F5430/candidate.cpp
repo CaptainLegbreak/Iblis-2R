@@ -1,6 +1,6 @@
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
-void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417E06F0[];   // 0x00000001417E06F0
 extern void* g_00000001417BD710[];   // 0x00000001417BD710

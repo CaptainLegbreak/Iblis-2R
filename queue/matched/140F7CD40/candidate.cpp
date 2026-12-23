@@ -1,6 +1,7 @@
 struct Object_140F7CD40;
 
-void sub_0000000140F7C670(void* pObject);   // 0x0000000140F7C670
+struct Owner_140F7C670;
+void sub_0000000140F7C670(Owner_140F7C670* pOwner);   // 0x0000000140F7C670
 void sub_00000001407F3520(void* pTarget);   // 0x00000001407F3520
 
 struct Object_140F7CD40
@@ -28,7 +29,7 @@ void sub_0000000140F7CD40(Object_140F7CD40* pObject, unsigned nFlags)
         pObject->bFlag1 = bNew1;
         if (pObject->bLive)
         {
-            sub_0000000140F7C670(pObject);
+            sub_0000000140F7C670((Owner_140F7C670*)pObject);
             sub_00000001407F3520(pObject->aTarget);
         }
     }

@@ -11,16 +11,16 @@ inline void Free_140F473F0(void* pMemory)
         sub_00000001407E3030(pMemory, 0);
 }
 
-struct Element_140F473F0
+struct Object_140F0E2F0
 {
+    ~Object_140F0E2F0();   // 0x0000000140F0E2F0
     char pad00[0xB8];
 };
 
-void sub_0000000140F0E2F0(Element_140F473F0* pElement);   // 0x0000000140F0E2F0
 
 struct Array_140F473F0
 {
-    Element_140F473F0* pData;     // 0x00
+    Object_140F0E2F0* pData;     // 0x00
     unsigned int nCount;        // 0x08
 };
 
@@ -31,9 +31,9 @@ void sub_0000000140F473F0(Array_140F473F0* pThis)
     if (!pThis->pData)
         return;
     unsigned int nCount = pThis->nCount;
-    Element_140F473F0* pEnd = pThis->pData + nCount;
+    Object_140F0E2F0* pEnd = pThis->pData + nCount;
     for (int i = -(int)nCount; i < 0; ++i)
-        sub_0000000140F0E2F0(&pEnd[i]);
+        (&pEnd[i])->~Object_140F0E2F0();
     if (pThis->pData)
     {
         Free_140F473F0(pThis->pData);

@@ -18,13 +18,13 @@ struct Table_141021D70
         return true;
     }
 };
-struct Buffer_141021D70;
-bool sub_0000000141028DE0(Buffer_141021D70* pBuffer, Table_141021D70* pTable, void* pFirst, void* pSecond, Id_141021D70 tId);   // 0x0000000141028DE0
-void sub_0000000141024780(Buffer_141021D70* pBuffer);   // 0x0000000141024780
+struct Buffer_14101E390;
+bool sub_0000000141028DE0(Buffer_14101E390* pBuffer, Table_141021D70* pTable, void* pFirst, void* pSecond, Id_141021D70 tId);   // 0x0000000141028DE0
+void sub_0000000141024780(Buffer_14101E390* pBuffer);   // 0x0000000141024780
 
 // Binds the id at an index of a complete node table, or resets the binder.
 // 0x0000000141021D70
-void sub_0000000141021D70(Buffer_141021D70* pBuffer, Table_141021D70* pTable, void* pFirst, void* pSecond, unsigned int nIndex)
+void sub_0000000141021D70(Buffer_14101E390* pBuffer, Table_141021D70* pTable, void* pFirst, void* pSecond, unsigned int nIndex)
 {
     Id_141021D70 tId;
     if (pTable && pTable->Find(nIndex, &tId))

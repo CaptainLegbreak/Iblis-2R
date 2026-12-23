@@ -1,7 +1,12 @@
+#include <new>
+
 typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlign, int nFlags);
 extern AllocHook_1407E3940 g_0000000141DE7268; // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2F70
-void* Object_140FB6970(void* pObject);   // 0x0000000140FB6970
+struct Object_140FB6970
+{
+    Object_140FB6970();   // 0x0000000140FB6970
+};
 
 // 0x0000000140FB6470
 void* sub_0000000140FB6470()
@@ -17,7 +22,7 @@ void* sub_0000000140FB6470()
     }
     if (pMemory)
     {
-        return Object_140FB6970(pMemory);
+        return ((void*)new (pMemory) Object_140FB6970());
     }
     return nullptr;
 }

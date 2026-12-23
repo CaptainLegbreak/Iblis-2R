@@ -26,7 +26,8 @@ inline IAllocator* GetAllocator()
 }
 
 extern const char g_00000001417B8E70[];   // 0x00000001417B8E70
-void sub_00000001407E9A20(void* p0);   // 0x00000001407E9A20
+struct RefArray_1407E9A20;
+void sub_00000001407E9A20(RefArray_1407E9A20* pArray);   // 0x00000001407E9A20
 extern const char g_00000001417560E8[];   // 0x00000001417560E8
 void sub_00000001407ECCF0(void* p0);   // 0x00000001407ECCF0
 
@@ -36,7 +37,7 @@ void sub_00000001407ECCF0(void* p0);   // 0x00000001407ECCF0
 void* sub_0000000140FB63D0(void* pObject, unsigned int nFlags)
 {
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001417B8E70;
-    sub_00000001407E9A20(reinterpret_cast<char*>(pObject) + 0x50);
+    sub_00000001407E9A20((RefArray_1407E9A20*)(reinterpret_cast<char*>(pObject) + 0x50));
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001417560E8;
     sub_00000001407ECCF0(reinterpret_cast<char*>(pObject) + 0x18);
     if (nFlags & 1)

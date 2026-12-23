@@ -11,7 +11,7 @@ struct Shared_0000000140614050
 struct Handle_0000000140FA82B0;
 void sub_0000000140F9C020(Handle_0000000140FA82B0* pThis);   // 0x0000000140F9C020
 struct Handle_1409B2840;
-void sub_00000001409B2D60(Handle_1409B2840* pThis);   // 0x00000001409B2D60
+void sub_00000001409B2D60(Handle_0000000140FA82B0* pThis);   // 0x00000001409B2D60
 void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
 void sub_0000000140F9ACA0(void*);   // 0x0000000140F9ACA0
 void sub_0000000140F9A910(void*);   // 0x0000000140F9A910
@@ -87,7 +87,7 @@ void Object_140F9B8C0::Detach()
         tDelegate.pObject = sub_00000001403264A0(this);
         sub_00000001409443A0(pSource->tListeners, &tDelegate);
     }
-    sub_00000001409B2D60((Handle_1409B2840*)&pSecond);
+    sub_00000001409B2D60((Handle_0000000140FA82B0*)((Handle_1409B2840*)&pSecond));
     nFlags &= ~0x10;
     bReady = false;
 }

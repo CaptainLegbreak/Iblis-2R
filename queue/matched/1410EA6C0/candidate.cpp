@@ -10,7 +10,8 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Value_1410EA7D0;
-void sub_00000001410EA5B0(Value_1410EA7D0* pThis);   // 0x00000001410EA5B0
+struct Object_1410EA5B0;
+void sub_00000001410EA5B0(Object_1410EA5B0** ppMessage);   // 0x00000001410EA5B0
 
 struct Node_1413585E0
 {
@@ -76,7 +77,7 @@ Iterator_1413585E0 HashMap_1413585E0::sub_00000001410EA6C0(Iterator_1413585E0 tW
             tNext.ppEnd = ppBuckets + nBuckets;
             Iterator_1413585E0& tResult = ++tNext;
             Node_1413585E0* pAfter = pNode->pNext;
-            sub_00000001410EA5B0((Value_1410EA7D0*)pNode->aValue);
+            sub_00000001410EA5B0((Object_1410EA5B0**)((Value_1410EA7D0*)pNode->aValue));
             sub_0000000140BB4BD0()->Free(pNode);
             pPrev->pNext = pAfter;
             --nCount;

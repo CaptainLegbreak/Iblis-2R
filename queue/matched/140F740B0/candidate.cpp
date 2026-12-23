@@ -27,7 +27,8 @@ struct Object_0000000140F740B0
     Counted_0000000140F740B0* pShared;      // 0x80
 };
 
-void sub_00000001407E9A20(void* pMember);   // 0x00000001407E9A20
+struct RefArray_1407E9A20;
+void sub_00000001407E9A20(RefArray_1407E9A20* pArray);   // 0x00000001407E9A20
 void sub_00000001407ECCF0(void* pMember);   // 0x00000001407ECCF0
 
 // Destructor: drops the shared object at +0x80, tears down the members at +0x68 and +0x58, then the base part.
@@ -45,8 +46,8 @@ void sub_0000000140F740B0(Object_0000000140F740B0* pThis)
         else
             sub_00000001407E3030(pObject, 0);
     }
-    sub_00000001407E9A20(pThis->tMember68);
-    sub_00000001407E9A20(pThis->tMember58);
+    sub_00000001407E9A20((RefArray_1407E9A20*)pThis->tMember68);
+    sub_00000001407E9A20((RefArray_1407E9A20*)pThis->tMember58);
     pThis->pVtbl = g_00000001417560E8;
     sub_00000001407ECCF0(pThis->tBase18);
 }

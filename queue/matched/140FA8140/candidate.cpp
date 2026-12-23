@@ -12,15 +12,15 @@ struct Shared_0000000140614050
     long volatile nRefs;   // 0x08
 };
 
-struct Holder_140FA8140
+struct Handle_0000000140FA82B0
 {
     Shared_0000000140614050* pShared;
 };
 
-void sub_0000000140FA82B0(Holder_140FA8140* pHolder);   // 0x0000000140FA82B0
+void sub_0000000140FA82B0(Handle_0000000140FA82B0* pThis);   // 0x0000000140FA82B0
 
 // 0x0000000140FA8140
-void sub_0000000140FA8140(Holder_140FA8140* pHolder)
+void sub_0000000140FA8140(Handle_0000000140FA82B0* pHolder)
 {
     sub_0000000140FA82B0(pHolder);
     Shared_0000000140614050* pShared = pHolder->pShared;

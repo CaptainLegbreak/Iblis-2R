@@ -1,5 +1,6 @@
-void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
-void sub_00000001411B76C0(void* pTo, const void* pFrom);   // 0x00000001411B76C0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+struct Message_1411B76C0;
+Message_1411B76C0* sub_00000001411B76C0(Message_1411B76C0* pThis, void* pArena);   // 0x00000001411B76C0
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417BD610[];   // 0x00000001417BD610
 
@@ -27,7 +28,7 @@ __forceinline void CopyBound_1410ED000(Bound_1410ED000* pTo, const Bound_1410ED0
     unsigned long long* pCount = &pTo->nValue;
     *pCount = 1;
     sub_000000014008F8C0(pCount, &pFrom->nValue);
-    sub_00000001411B76C0(pTo->tBody, pFrom->tBody);
+    sub_00000001411B76C0((Message_1411B76C0*)pTo->tBody, (void*)pFrom->tBody);
     pTo->nTail = pFrom->nTail;
 }
 

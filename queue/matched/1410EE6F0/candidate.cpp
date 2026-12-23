@@ -2,7 +2,7 @@ extern void* g_0000000141717548[];   // 0x0000000141717548
 extern char g_00000001417E0658[];   // 0x00000001417E0658
 extern void* g_00000001417BD6B0[];   // 0x00000001417BD6B0
 
-void sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
+unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 
 struct Value_1410EE6F0
 {

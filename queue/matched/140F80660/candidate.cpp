@@ -7,7 +7,7 @@ struct Counted_140F80660
     long nRefCount;   // 0x08
 };
 
-struct Owner_140F80660
+struct Object_140F0A5F0
 {
     char pad00[0x60];
     void* pFirst;                 // 0x60
@@ -16,11 +16,11 @@ struct Owner_140F80660
     Counted_140F80660* pCounted;  // 0x78
 };
 
-void sub_0000000140F0A5F0(Owner_140F80660* pOwner);   // 0x0000000140F0A5F0
+void sub_0000000140F0A5F0(Object_140F0A5F0* pThis);   // 0x0000000140F0A5F0
 
 // Clears the cached pointers, drops the counted reference, then finishes the reset.
 // 0x0000000140F80660
-void sub_0000000140F80660(Owner_140F80660* pOwner)
+void sub_0000000140F80660(Object_140F0A5F0* pOwner)
 {
     pOwner->pFirst = 0;
     pOwner->pSecond = 0;

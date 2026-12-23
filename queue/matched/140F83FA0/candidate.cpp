@@ -29,7 +29,8 @@ void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 struct Buffers_140F84040;
 void sub_0000000140F84040(Buffers_140F84040* pBuffers);   // 0x0000000140F84040
-void sub_0000000140EE3690(void* pMember);   // 0x0000000140EE3690
+struct Array_140EE3690;
+void sub_0000000140EE3690(Array_140EE3690* pArray);   // 0x0000000140EE3690
 
 struct Buffer_140F83FA0
 {
@@ -60,7 +61,7 @@ struct Object_140F83FA0
 // free) and clears it, then runs the base destructor.
 inline void Destroy_140F83FA0(Object_140F83FA0* pObject)
 {
-    sub_0000000140EE3690(pObject->aMember);
+    sub_0000000140EE3690((Array_140EE3690*)pObject->aMember);
     pObject->tBuffer.~Buffer_140F83FA0();
     sub_0000000140F84040(reinterpret_cast<Buffers_140F84040*>(pObject));
 }

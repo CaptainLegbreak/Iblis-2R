@@ -13,16 +13,21 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Member_140161DA0
+struct Table_140166900
 {
     char pad0[0x30];
 };
 
 extern void* g_00000001417BD338[];   // 0x00000001417BD338
-void sub_00000001410E83F0(void* pBase);   // 0x00000001410E83F0
-void sub_0000000140166900(Member_140161DA0* pMember);   // 0x0000000140166900
-void sub_0000000140900760(void* pObject);   // 0x0000000140900760
-void sub_00000001410E8050(void* pMember);   // 0x00000001410E8050
+struct Queue_1410E83F0;
+void sub_00000001410E83F0(Queue_1410E83F0* pQueue);   // 0x00000001410E83F0
+void sub_0000000140166900(Table_140166900* pTable);   // 0x0000000140166900
+struct Map_140900760;
+void sub_0000000140900760(Map_140900760* pMap);   // 0x0000000140900760
+struct Owner_1410E8050
+{
+    ~Owner_1410E8050();   // 0x00000001410E8050
+};
 
 struct Buffer_1410E78B0
 {
@@ -57,9 +62,9 @@ void sub_00000001410E78B0(Object_1410E78B0* pThis)
 {
     pThis->pVtbl = g_00000001417BD338;
     pThis->tBuffer.~Buffer_1410E78B0();
-    sub_00000001410E8050(pThis->aMemberB8);
+    ((Owner_1410E8050*)(pThis->aMemberB8))->~Owner_1410E8050();
     DeleteCriticalSection(&pThis->tLock);
-    sub_0000000140900760(pThis->aMember60);
-    sub_0000000140166900((Member_140161DA0*)pThis->aMember38);
-    sub_00000001410E83F0(pThis->aBase);
+    sub_0000000140900760((Map_140900760*)pThis->aMember60);
+    sub_0000000140166900((Table_140166900*)pThis->aMember38);
+    sub_00000001410E83F0((Queue_1410E83F0*)pThis->aBase);
 }

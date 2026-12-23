@@ -3,10 +3,14 @@ extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
-void sub_0000000140FC6AE0(void* pMember);   // 0x0000000140FC6AE0
-void sub_0000000140FC6810(void* pMember);   // 0x0000000140FC6810
-void sub_0000000140FC68D0(void* pMember);   // 0x0000000140FC68D0
-void sub_0000000140F0DEA0(void* pMember);   // 0x0000000140F0DEA0
+struct Array_140FC6AE0;
+void sub_0000000140FC6AE0(Array_140FC6AE0* self);   // 0x0000000140FC6AE0
+struct Array_140FC6810;
+void sub_0000000140FC6810(Array_140FC6810* self);   // 0x0000000140FC6810
+struct Array_140FC68D0;
+void sub_0000000140FC68D0(Array_140FC68D0* self);   // 0x0000000140FC68D0
+struct Array_140F0DEA0;
+void sub_0000000140F0DEA0(Array_140F0DEA0* self);   // 0x0000000140F0DEA0
 
 // A buffer's inline destructor: frees the storage through the free hook and clears the pointer.
 struct Buffer_140FC5720
@@ -42,10 +46,10 @@ struct Object_140FC5720
 // 0x0000000140FC5720
 void sub_0000000140FC5720(Object_140FC5720* pThis)
 {
-    sub_0000000140FC6AE0(pThis->aMemberC0);
-    sub_0000000140FC6810(pThis->aMemberA8);
+    sub_0000000140FC6AE0((Array_140FC6AE0*)pThis->aMemberC0);
+    sub_0000000140FC6810((Array_140FC6810*)pThis->aMemberA8);
     pThis->tBuffer50.~Buffer_140FC5720();
-    sub_0000000140FC68D0(pThis->aMember38);
-    sub_0000000140F0DEA0(pThis->aMember20);
+    sub_0000000140FC68D0((Array_140FC68D0*)pThis->aMember38);
+    sub_0000000140F0DEA0((Array_140F0DEA0*)pThis->aMember20);
     pThis->tBuffer08.~Buffer_140FC5720();
 }

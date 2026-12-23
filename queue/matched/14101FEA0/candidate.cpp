@@ -11,7 +11,7 @@ struct Id_14101FEA0 { int nValue; };
 extern int g_0000000141EBB498;   // 0x0000000141EBB498
 // iblis: differs only the 32-bit id is read here
 
-struct Position_14101FEA0
+struct Position_14101F220
 {
     float x, y, z;
 };
@@ -43,7 +43,7 @@ struct Table_14101FEA0
     Entry_14101FEA0* pEntries;                  // 0x00
     unsigned int nCount;                    // 0x08
 };
-struct Shape_14101FEA0;
+struct Shape_14101F220;
 struct Resource_14101FEA0
 {
     virtual void Slot00();
@@ -69,7 +69,7 @@ struct Descriptor_14101FEA0
     void* pUnknown00;
     Class_14101FEA0* pClass;                    // 0x08
     char unk0x10[0x10];
-    const Shape_14101FEA0* pShape;              // 0x20
+    const Shape_14101F220* pShape;              // 0x20
     Resource_14101FEA0* pResource;              // 0x28
 };
 struct Layer_14101FEA0
@@ -91,20 +91,20 @@ struct Obj_14102A3E0;
 void sub_000000014102A3E0(Obj_14102A3E0* pNearest, float fRadius);   // 0x000000014102A3E0
 
 // The nearest point of a shape found so far, and the shape it is on.
-struct Nearest_14101FEA0
+struct Nearest_14101F220
 {
     float fDistanceSquared;                 // 0x00
     Value_14101FEA0 vA;                     // 0x04
     Value_14101FEA0 vB;                     // 0x14
     int nUnknown;                           // 0x24
-    const Shape_14101FEA0* pShape;              // 0x28
+    const Shape_14101F220* pShape;              // 0x28
     void* pTransforms;                      // 0x30
     Index_14101FEA0 nIndex;                     // 0x38
 
-    Nearest_14101FEA0(const Shape_14101FEA0* p, void* q, Index_14101FEA0 n) { sub_000000014102A360(this, (void*)p, q, n.nValue); }
+    Nearest_14101F220(const Shape_14101F220* p, void* q, Index_14101FEA0 n) { sub_000000014102A360(this, (void*)p, q, n.nValue); }
     void Reset(float f) { sub_000000014102A3E0((Obj_14102A3E0*)this, f); }
 };
-void sub_000000014102C0E0(const Shape_14101FEA0* pShape, const Position_14101FEA0* pPoint, float fRadius, Nearest_14101FEA0* pNearest);   // 0x000000014102C0E0
+void sub_000000014102C0E0(const Shape_14101F220* pShape, const Position_14101F220* pPoint, float fRadius, Nearest_14101F220* pNearest);   // 0x000000014102C0E0
 
 inline Index_14101FEA0 FindId_14101FEA0(const Table_14101FEA0* pTable, Id_14101FEA0 nId)
 {
@@ -122,7 +122,7 @@ inline Index_14101FEA0 FindId_14101FEA0(const Table_14101FEA0* pTable, Id_14101F
 // Finds the nearest point of the sampler's shape for each position, within that position's radius, and writes its
 // first value; clears the output when there is no such shape.
 // 0x000000014101FEA0
-void sub_000000014101FEA0(Span_14101FEA0<Value_14101FEA0>* pOut, const Samplers_14101FEA0* pSamplers, const Span_14101FEA0<const Position_14101FEA0>* pPositions, const Span_14101FEA0<const float>* pRadii, unsigned int nSampler)
+void sub_000000014101FEA0(Span_14101FEA0<Value_14101FEA0>* pOut, const Samplers_14101FEA0* pSamplers, const Span_14101FEA0<const Position_14101F220>* pPositions, const Span_14101FEA0<const float>* pRadii, unsigned int nSampler)
 {
     if (!pSamplers || !pSamplers->pLayer || !pSamplers->pUnknown08 || nSampler >= pSamplers->nCount)
     {
@@ -133,7 +133,7 @@ void sub_000000014101FEA0(Span_14101FEA0<Value_14101FEA0>* pOut, const Samplers_
     Id_14101FEA0 nId = pSamplers->pIds[nSampler];
     if (pDescriptor && g_0000000141EBB498 == pDescriptor->pClass->nId)
     {
-        const Shape_14101FEA0* pShape = pDescriptor->pShape;
+        const Shape_14101F220* pShape = pDescriptor->pShape;
         if (pShape)
         {
             void* pTransforms = pDescriptor->pResource->GetTransforms();
@@ -142,9 +142,9 @@ void sub_000000014101FEA0(Span_14101FEA0<Value_14101FEA0>* pOut, const Samplers_
             {
                 Value_14101FEA0* pTo = pOut->pData;
                 Value_14101FEA0* const pEnd = pOut->End();
-                const Position_14101FEA0* pFrom = pPositions->pData;
+                const Position_14101F220* pFrom = pPositions->pData;
                 const float* pRadius = pRadii->pData;
-                Nearest_14101FEA0 tNearest(pShape, pTransforms, nIndex);
+                Nearest_14101F220 tNearest(pShape, pTransforms, nIndex);
                 while (pTo < pEnd)
                 {
                     tNearest.Reset(*pRadius);

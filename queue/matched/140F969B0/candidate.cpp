@@ -35,16 +35,18 @@ struct Object_0000000140F969B0
 
 extern const char g_00000001417560E8[];   // 0x00000001417560E8
 
-void sub_0000000140F97730(void* pMember);   // 0x0000000140F97730
-void sub_00000001407E9A20(void* pMember);   // 0x00000001407E9A20
+struct Array_140F97730;
+void sub_0000000140F97730(Array_140F97730* pThis);   // 0x0000000140F97730
+struct RefArray_1407E9A20;
+void sub_00000001407E9A20(RefArray_1407E9A20* pArray);   // 0x00000001407E9A20
 void sub_00000001407ECCF0(void* pMember);   // 0x00000001407ECCF0
 
 // Scalar deleting destructor: tears down the members at +0x68 and +0x58, drops to the base vtable, destroys the base part at +0x18, then frees through the default allocator when bit 0 is set.
 // 0x0000000140F969B0
 Object_0000000140F969B0* sub_0000000140F969B0(Object_0000000140F969B0* pThis, unsigned int nFlags)
 {
-    sub_0000000140F97730(pThis->tMember68);
-    sub_00000001407E9A20(pThis->tMember58);
+    sub_0000000140F97730((Array_140F97730*)pThis->tMember68);
+    sub_00000001407E9A20((RefArray_1407E9A20*)pThis->tMember58);
     pThis->pVtbl = g_00000001417560E8;
     sub_00000001407ECCF0(pThis->tBase18);
     if (nFlags & 1)

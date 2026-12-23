@@ -2,7 +2,8 @@ extern void* g_0000000141717548[];   // 0x0000000141717548
 extern char g_00000001417E0658[];   // 0x00000001417E0658
 extern void* g_00000001417BD6B0[];   // 0x00000001417BD6B0
 
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 struct Value_1410EE3F0
 {
@@ -37,7 +38,7 @@ __forceinline void CopyBound_1410EE3F0(Bound_1410EE3F0* pTo, const Bound_1410EE3
 {
     unsigned long long* pCount = &pTo->nValue;
     *pCount = 1;
-    sub_00000001400781C0(pCount, &pFrom->nValue);
+    sub_00000001400781C0((Storage_1400781C0*)pCount, (Storage_1400781C0*)&pFrom->nValue);
     Value_1410EE3F0* pValue = &pTo->tValue;
     pValue->pVtable = g_00000001417E0658;
     pValue->p08 = nullptr;

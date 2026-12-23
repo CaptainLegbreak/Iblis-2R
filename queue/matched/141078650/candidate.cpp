@@ -27,7 +27,8 @@ struct Buffer_141078650
         }
     }
 };
-void sub_0000000140EE3690(void* pMember);   // 0x0000000140EE3690
+struct Array_140EE3690;
+void sub_0000000140EE3690(Array_140EE3690* pArray);   // 0x0000000140EE3690
 struct Owner_1410793C0;
 void sub_00000001410793C0(Owner_1410793C0* pThis);   // 0x00000001410793C0
 
@@ -41,7 +42,7 @@ struct MemberB_141078650
 {
     char data[0x10];
 
-    __forceinline ~MemberB_141078650() { sub_0000000140EE3690((void*)this); }
+    __forceinline ~MemberB_141078650() { sub_0000000140EE3690((Array_140EE3690*)((void*)this)); }
 };
 struct Data_141078650
 {

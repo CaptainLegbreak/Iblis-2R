@@ -55,7 +55,7 @@ extern "C" int __cdecl _purecall();   // 0x000000014156F44C
 
 // A type-erased callable: bit 0 set means the slot holds a heap pointer (1 alone is empty); clear means the object
 // lives in the slot itself.
-struct Function_1410F79A0
+struct Payload_1413832F0
 {
     unsigned long long nValue;
     unsigned long long aInline[4];
@@ -64,17 +64,17 @@ struct Function_1410F79A0
     {
         return (*(unsigned char*)&nValue & 1) ? (FunctionImplBase*)(nValue & ~1ull) : (FunctionImplBase*)this;
     }
-    Function_1410F79A0(const Function_1410F79A0& tOther) { ::new ((void*)this) Payload_14113D830((const Payload_14113D830&)tOther); }
-    Function_1410F79A0(Function_1410F79A0&& tOther) { ::new ((void*)this) Payload_14113D830((const Payload_14113D830&)tOther); }
+    Payload_1413832F0(const Payload_1413832F0& tOther) { ::new ((void*)this) Payload_14113D830((const Payload_14113D830&)tOther); }
+    Payload_1413832F0(Payload_1413832F0&& tOther) { ::new ((void*)this) Payload_14113D830((const Payload_14113D830&)tOther); }
     template <class Impl, class Callable>
-    Function_1410F79A0(Impl*, Callable tCallable) : nValue(1)
+    Payload_1413832F0(Impl*, Callable tCallable) : nValue(1)
     {
         void* pWhere = (sizeof(Impl) <= 0x28 && alignof(Impl) <= 8) ? (void*)this : AllocPayload_1410F79A0(sizeof(Impl));
         if (pWhere != this)
             nValue = (unsigned long long)pWhere | 1;
         ::new (pWhere) Impl(static_cast<Callable&&>(tCallable));
     }
-    ~Function_1410F79A0()
+    ~Payload_1413832F0()
     {
         FunctionImplBase* pObject = Get();
         if (pObject)
@@ -88,10 +88,10 @@ struct Function_1410F79A0
 // The job: the callback it calls.
 struct Callable_1410F79A0
 {
-    Function_1410F79A0 tCallback;                   // +0x00
+    Payload_1413832F0 tCallback;                   // +0x00
 
-    Callable_1410F79A0(const Function_1410F79A0& f) : tCallback(f) {}
-    Callable_1410F79A0(Callable_1410F79A0&& other) : tCallback(static_cast<Function_1410F79A0&&>(other.tCallback)) {}
+    Callable_1410F79A0(const Payload_1413832F0& f) : tCallback(f) {}
+    Callable_1410F79A0(Callable_1410F79A0&& other) : tCallback(static_cast<Payload_1413832F0&&>(other.tCallback)) {}
 };
 
 struct FunctionImpl_1410F79A0 : FunctionImplBase, Callable_1410F79A0
@@ -105,7 +105,8 @@ struct FunctionImpl_1410F79A0 : FunctionImplBase, Callable_1410F79A0
 	void* GetCallable() override;   // 0x000000014005F300
 };
 
-void sub_0000000141225C60(int nConnection, const void* pRequest, Function_1410F79A0* pDone);   // 0x0000000141225C60
+struct IMessage_141225C60;
+void sub_0000000141225C60(unsigned int nConnection, const IMessage_141225C60* pRequest, const Payload_1413832F0& tCallback);   // 0x0000000141225C60
 
 struct Connection_1410F79A0
 {
@@ -130,7 +131,7 @@ struct Owner_1410F79A0
 // What the outer callable captured: the callback to run when done, the request and the owner.
 struct Request_1410F79A0
 {
-    Function_1410F79A0 fnDone;                      // 0x00
+    Payload_1413832F0 fnDone;                      // 0x00
     char tRequest[0x38];                            // 0x28
     Owner_1410F79A0* pOwner;                        // 0x60
 };
@@ -144,8 +145,8 @@ struct RequestImpl_1410F79A0
 
 inline void Send_1410F79A0(Request_1410F79A0& tRequest)
 {
-    Function_1410F79A0 tJob((FunctionImpl_1410F79A0*)nullptr, Callable_1410F79A0(tRequest.fnDone));
-    sub_0000000141225C60(tRequest.pOwner->pClient->pSession->pConnection->nId, tRequest.tRequest, &tJob);
+    Payload_1413832F0 tJob((FunctionImpl_1410F79A0*)nullptr, Callable_1410F79A0(tRequest.fnDone));
+    sub_0000000141225C60(tRequest.pOwner->pClient->pSession->pConnection->nId, (const IMessage_141225C60*)tRequest.tRequest, *(const Payload_1413832F0*)(&tJob));
 }
 
 // The call operator of a blz::function's implementation: sends the captured request with a copy of its callback.

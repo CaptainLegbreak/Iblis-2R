@@ -105,7 +105,7 @@ struct Id_14101E9F0
 extern int g_0000000141EBB498;   // 0x0000000141EBB498
 // iblis: differs only its 32-bit id is read here
 
-struct Position_141027E30
+struct Position_141027730
 {
     float x, y, z;
 };
@@ -194,7 +194,7 @@ static __declspec(noinline) D2Unk14102A460* sub_000000014102A460(D2Unk14102A460*
     p1->f08 = (f3 * f3) * 1.05f;
     return p1;
 }
-void sub_000000014102AF00(const Handles_141031CD0* pHandles, const Position_141027E30* pPosition, float fRadius, D2Unk14102A460* pSearch);   // 0x000000014102AF00
+void sub_000000014102AF00(const Handles_141031CD0* pHandles, const Position_141027730* pPosition, float fRadius, D2Unk14102A460* pSearch);   // 0x000000014102AF00
 
 inline Index_141031CD0 FindId(const Entries_141027E30* pEntries, Id_14101E9F0 tId)
 {
@@ -212,7 +212,7 @@ inline float Max(float a, float b) { return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(
 // For each position, finds the nearest element between its two radii and writes that element's value of the stream with
 // this id; false when the layer has no such stream. The sixth, seventh and ninth arguments aren't read.
 // 0x0000000141027E30
-bool sub_0000000141027E30(Span_141027E30<One>* pOut, const Table_14101E9F0* pTable, const Span_141027E30<const Position_141027E30>* pPositions, const Span_141027E30<const float>* pFirst, const Span_141027E30<const float>* pSecond, int n6, int n7, Id_14101E9F0 tId, int p9)
+bool sub_0000000141027E30(Span_141027E30<One>* pOut, const Table_14101E9F0* pTable, const Span_141027E30<const Position_141027730>* pPositions, const Span_141027E30<const float>* pFirst, const Span_141027E30<const float>* pSecond, int n6, int n7, Id_14101E9F0 tId, int p9)
 {
     if (!pTable || !pTable->pLayer || !pTable->p08)
         return false;
@@ -229,7 +229,7 @@ bool sub_0000000141027E30(Span_141027E30<One>* pOut, const Table_14101E9F0* pTab
         return false;
     One* pTo = pOut->pData;
     One* const pEnd = pOut->GetEnd();
-    const Position_141027E30* pPosition = pPositions->pData;
+    const Position_141027730* pPosition = pPositions->pData;
     const float* pA = pFirst->pData;
     const float* pB = pSecond->pData;
     while (pTo < pEnd)

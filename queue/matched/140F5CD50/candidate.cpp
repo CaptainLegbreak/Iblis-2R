@@ -26,7 +26,10 @@ inline IAllocator* GetAllocator()
 }
 
 extern const char g_00000001417B08A8[];   // 0x00000001417B08A8
-void sub_0000000140F5CDC0(void* p0);   // 0x0000000140F5CDC0
+struct Object_140F5CDC0
+{
+    ~Object_140F5CDC0();   // 0x0000000140F5CDC0
+};
 extern const char g_00000001417320E0[];   // 0x00000001417320E0
 
 // Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
@@ -35,7 +38,7 @@ extern const char g_00000001417320E0[];   // 0x00000001417320E0
 void* sub_0000000140F5CD50(void* pObject, unsigned int nFlags)
 {
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001417B08A8;
-    sub_0000000140F5CDC0(reinterpret_cast<char*>(pObject) + 0x40);
+    ((Object_140F5CDC0*)(reinterpret_cast<char*>(pObject) + 0x40))->~Object_140F5CDC0();
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001417320E0;
     if (nFlags & 1)
     {

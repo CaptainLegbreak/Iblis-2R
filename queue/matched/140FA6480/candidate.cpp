@@ -51,11 +51,14 @@ struct Owner_140FA7000_140FA6480
     char pTarget[0x08]; // +0x238
 };
 
-void SetAngles(void* pMember);                                                      // 0x000000014104E780
+struct Transform_14104E780
+{
+    bool SetAngles();   // 0x000000014104E780
+};
 RefHolder_140FA6480* sub_0000000140FA7240(Owner_140FA7000_140FA6480* pOwner, RefHolder_140FA6480* pOut); // 0x0000000140FA7240
 // iblis: differs this unit only sees the part of the type it uses
-struct RefHolder_140FA7170;
-void sub_0000000140FA80C0(void* pMember, RefHolder_140FA7170* pValue);   // 0x0000000140FA80C0
+struct SharedRef_0000000140614050;
+SharedRef_0000000140614050* sub_0000000140FA80C0(SharedRef_0000000140614050* pThis, SharedRef_0000000140614050* pOther);   // 0x0000000140FA80C0
 void sub_0000000140FA7D20(Owner_140FA7000_140FA6480* pOwner);                    // 0x0000000140FA7D20
 // iblis: differs this unit only sees the part of the type it uses
 
@@ -83,11 +86,11 @@ void sub_0000000140FA6480(Owner_140FA7000_140FA6480* pOwner)
     pSource->Load(pOwner->tState);
     {
         Updating_140FA6480 tUpdating(pOwner);
-        SetAngles(&pOwner->tSource);
+        ((Transform_14104E780*)(&pOwner->tSource))->SetAngles();
     }
     {
         RefHolder_140FA6480 tValue;
-        sub_0000000140FA80C0(pOwner->pTarget, (RefHolder_140FA7170*)(sub_0000000140FA7240(pOwner, &tValue)));
+        sub_0000000140FA80C0((SharedRef_0000000140614050*)pOwner->pTarget, (SharedRef_0000000140614050*)(sub_0000000140FA7240(pOwner, &tValue)));
     }
     sub_0000000140FA7D20(pOwner);
 }

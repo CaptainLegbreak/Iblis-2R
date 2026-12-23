@@ -9,8 +9,9 @@ struct Stream_1410D9600
     virtual long long Read(void* pBuffer, long long nSize) = 0;   // 0x08
 };
 
-struct PkmmFile_1410D9600
+struct Owner_1410D9290
 {
+    void Clear();   // 0x00000001410D9290
     void* pVtbl;                     // 0x00
     volatile long nRefs;             // 0x08
     int unk0x0C;                     // 0x0C
@@ -19,8 +20,8 @@ struct PkmmFile_1410D9600
 
 struct Ref_1410D9600
 {
-    PkmmFile_1410D9600* pObj;
-    Ref_1410D9600(PkmmFile_1410D9600* p) : pObj(p) { _InterlockedIncrement(&p->nRefs); }
+    Owner_1410D9290* pObj;
+    Ref_1410D9600(Owner_1410D9290* p) : pObj(p) { _InterlockedIncrement(&p->nRefs); }
     Ref_1410D9600(const Ref_1410D9600& other);
     ~Ref_1410D9600();
 };
@@ -29,10 +30,9 @@ extern int g_0000000141F64F2C;   // 0x0000000141F64F2C
 
 void sub_0000000140806280(unsigned int* pFlags, void* p2, ...);   // 0x0000000140806280
 bool sub_00000001410E14D0(Ref_1410D9600 ref, Stream_1410D9600* pStream, unsigned char* pHeader, int nVersion, unsigned int* pFlags);   // 0x00000001410E14D0
-void Clear(PkmmFile_1410D9600* pFile);   // 0x00000001410D9290
 
 // 0x00000001410D9600
-bool sub_00000001410D9600(PkmmFile_1410D9600* pFile, Stream_1410D9600* pStream, unsigned int* pFlags)
+bool sub_00000001410D9600(Owner_1410D9290* pFile, Stream_1410D9600* pStream, unsigned int* pFlags)
 {
     unsigned char header[8] = {};
     if (pStream->Read(header, 8) == 8)
@@ -53,6 +53,6 @@ bool sub_00000001410D9600(PkmmFile_1410D9600* pFile, Stream_1410D9600* pStream, 
     {
         sub_0000000140806280(pFlags, (void*)"Failed reading PKMM file header");
     }
-    Clear(pFile);
+    pFile->Clear();
     return false;
 }

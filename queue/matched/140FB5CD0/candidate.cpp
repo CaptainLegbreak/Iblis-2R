@@ -26,7 +26,8 @@ struct Object_140FB5CD0
     Source_140FB5CD0* pSource;              // 0x168
 };
 
-void sub_0000000140FB5FB0(Source_140FB5CD0** ppSource);   // 0x0000000140FB5FB0
+struct Handle_0000000140FA82B0;
+void sub_0000000140FB5FB0(Handle_0000000140FA82B0* pThis);   // 0x0000000140FB5FB0
 
 // Stops listening to the source, drops it, and clears flag 0x10 and the active byte.
 // 0x0000000140FB5CD0
@@ -40,7 +41,7 @@ void sub_0000000140FB5CD0(Object_140FB5CD0* pThis)
         tDelegate.pObject = sub_00000001403264A0(pThis);
         sub_00000001409443A0(pSource->tListeners, &tDelegate);
     }
-    sub_0000000140FB5FB0(&pThis->pSource);
+    sub_0000000140FB5FB0((Handle_0000000140FA82B0*)&pThis->pSource);
     pThis->nFlags &= ~0x10;
     pThis->bActive = false;
 }

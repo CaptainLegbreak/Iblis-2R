@@ -5,7 +5,8 @@ typedef void (*Free_00000001407EC470)(void* pMemory, int nFlags);
 extern Free_00000001407EC470 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs the hook and this fallback are called with the same (pointer, 0) pair here; edx is zeroed for both
-void sub_00000001407E6130(void* pMemory, int nValue, int nSize);   // 0x00000001407E6130
+struct Counted_1407E6130;
+void sub_00000001407E6130(Counted_1407E6130** ppItems, int nFirst, int nEnd);   // 0x00000001407E6130
 
 struct Counted_140F97210
 {
@@ -34,7 +35,7 @@ void sub_0000000140F97210(Holder_140F97210* pThis)
 {
     if (pThis->pData)
     {
-        sub_00000001407E6130(pThis->pData, 0, pThis->nSize);
+        sub_00000001407E6130((Counted_1407E6130**)pThis->pData, 0, pThis->nSize);
         if (pThis->pData)
         {
             FreeMemory_140F97210(pThis->pData);

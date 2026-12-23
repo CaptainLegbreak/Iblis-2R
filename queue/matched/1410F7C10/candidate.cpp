@@ -2,8 +2,9 @@ extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417E0FB0[];   // 0x00000001417E0FB0
 extern void* g_00000001417BDC50[];   // 0x00000001417BDC50
 
-struct Locale_1410FAB30
+struct Message_0000000141224340
 {
+    void MergeFrom(const Message_0000000141224340& from);   // 0x0000000141224340
     void** pVtbl;                           // 0x00
     void* p08;                              // 0x08
     int n10;                                // 0x10
@@ -13,7 +14,6 @@ struct Locale_1410FAB30
     int nLocale;                            // 0x20, a four-character code such as 'enUS'
 };
 
-void MergeFrom(Locale_1410FAB30* pDest, const Locale_1410FAB30* pSrc);   // 0x0000000141224340
 struct Payload_1413832F0
 {
     void* aData[2];
@@ -35,7 +35,7 @@ struct Callable_1410F7C10
     char aUnk11[0x07];
     Payload_1413832F0 tObject;              // 0x18
     char aUnk28[0x18];
-    Locale_1410FAB30 tLocale;               // 0x40
+    Message_0000000141224340 tLocale;               // 0x40
     void* p68;                              // 0x68
 };
 
@@ -48,7 +48,7 @@ Callable_1410F7C10* sub_00000001410F7C10(const Callable_1410F7C10* pThis, Callab
     pWhere->p08 = pThis->p08;
     pWhere->b10 = pThis->b10;
     new (&pWhere->tObject) Payload_1413832F0(pThis->tObject);
-    Locale_1410FAB30* pLocale = &pWhere->tLocale;
+    Message_0000000141224340* pLocale = &pWhere->tLocale;
     pLocale->pVtbl = g_00000001417E0FB0;
     pLocale->nLocale = 'enUS';
     pLocale->p08 = nullptr;
@@ -56,7 +56,7 @@ Callable_1410F7C10* sub_00000001410F7C10(const Callable_1410F7C10* pThis, Callab
     pLocale->n18 = 0;
     pLocale->n1C = 0;
     pLocale->n10 = 0;
-    MergeFrom(pLocale, &pThis->tLocale);
+    pLocale->MergeFrom(*(const Message_0000000141224340*)(&pThis->tLocale));
     pWhere->p68 = pThis->p68;
     pWhere->pVtbl = g_00000001417BDC50;
     return pWhere;

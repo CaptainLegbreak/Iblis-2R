@@ -5,7 +5,8 @@ typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long lon
 extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2F70
 
-unsigned int sub_000000014104E930(int nKind, void* pSource);   // 0x000000014104E930
+struct Extent_14104E930;
+unsigned int sub_000000014104E930(int nFormat, const Extent_14104E930* pExtent);   // 0x000000014104E930
 extern const char g_0000000141756F50[];   // 0x0000000141756F50
 
 // A reference-counted block with its payload stored inline after the header, aligned to 16 bytes.
@@ -28,7 +29,7 @@ struct Ref_1410C0580
 // 0x00000001410C0580
 Ref_1410C0580* sub_00000001410C0580(Ref_1410C0580* pResult, void* pUnused, void* pSource, void* pUnused2, int nKind)
 {
-    unsigned int nSize = sub_000000014104E930(nKind, pSource);
+    unsigned int nSize = sub_000000014104E930(nKind, (const Extent_14104E930*)pSource);
     unsigned long long nBytes = (unsigned int)(nSize + 0x2F);
     if (nBytes)
     {

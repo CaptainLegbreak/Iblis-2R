@@ -14,7 +14,8 @@ struct D2Object140F82210Strc
     void* p68;                          // 0x68
 };
 
-void sub_0000000140F0A5F0(D2Object140F82210Strc* pObject);   // 0x0000000140F0A5F0
+struct Object_140F0A5F0;
+void sub_0000000140F0A5F0(Object_140F0A5F0* pThis);   // 0x0000000140F0A5F0
 
 // 0x0000000140F82210
 void sub_0000000140F82210(D2Object140F82210Strc* pObject)
@@ -25,5 +26,5 @@ void sub_0000000140F82210(D2Object140F82210Strc* pObject)
     }
     pObject->pShared = nullptr;
     pObject->p68 = nullptr;
-    sub_0000000140F0A5F0(pObject);
+    sub_0000000140F0A5F0((Object_140F0A5F0*)pObject);
 }
