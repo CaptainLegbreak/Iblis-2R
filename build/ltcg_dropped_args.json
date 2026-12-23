@@ -4270,6 +4270,24 @@
    "sites": 2,
    "manual": true,
    "evidence": "checked 2026-12-23 (2r-c104): the image's body reads rcx and r8 on no path before writing them, calls and tail calls followed; its two tail-call sites (0x140292F40, 0x140293180) set neither; not address-taken"
+  },
+  "0x0000000140905E20": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body stores the incoming rcx in its home slot at +0xF and never reads it back: it writes the slot again at +0x14E and +0x209 before each later use. Both calls, at 0x140906214 and 0x140906243 in 0x1409061D0, set rdx, r8 and r9 and leave rcx with an old value (the second a byte tested by a wait loop); no jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Checked by the verifier."
+  },
+  "0x0000000140C2B320": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads the incoming rcx: the first call in it, 0x140C04930, takes no argument, and the first write is at +0x74. Two calls, at 0x140C2B22B in 0x140C2B070 and at 0x140139D50 in 0x1401389E0, and a tail jump at 0x140C3D4AA in 0x140C3D3B0 set edx, r8 and r9 and leave rcx with an old value. Not recorded yet: its definition has to declare the argument. Checked by the verifier."
   }
  }
 }
