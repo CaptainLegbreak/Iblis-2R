@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140979FE0",
+ "target": "Vector_140979FE0::InsertGap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Item_140979FE0::Item_140979FE0, Item_140979FE0::~Item_140979FE0, ??_GItem_140979FE0@@QEAAPEAXI@Z, Vector_140979FE0::DestroyRange, Vector_140979FE0::CopyRange, Vector_140979FE0::MoveBackward"
+ ],
+ "functions_verified": [
+  "0x0000000140979FE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a31d47210ac7899a6227e08256cb62a9c409c8b19628bc027da8726bdd1a2ac6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 04:45:17",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 3,
+ "history": []
+}
