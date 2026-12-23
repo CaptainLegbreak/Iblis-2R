@@ -4294,3 +4294,31 @@ Unfinished sources, scripts, the unused-arguments table's routine and next steps
   0x140F696D0 is the join, with its body in the unit. A null start value is `TextSettings(Text())`.
 - **Type names must agree with the tree**: a record that another function already names (`Object_140F7ED60`) can't be given a second name. match.py says equal and the
   verifier refuses it (0x140F7D860).
+
+## The Codex pairs of d2game/unit: 15 of 21 in one evening (2r-cx7a, 2026-12-23, seventh)
+
+Most of these matched within three rounds once the source was written from the Codex body with D2R's own helpers. What moved the rest:
+
+- **A flag that stays a value (`shr r15d, 31; mov [slot], r15d; test r15d, r15d`)** instead of becoming a sign test: read it through a helper with a null test,
+  `if (pUnit) return (pUnit->dwFlags & nFlag) != 0; return 0;`. The null test is dropped late, after the compiler would have folded the compare (0x14037C140).
+- **Two bits of one byte tested one after the other** (`test al, 8; jne; test al, 10h; je`), ours merged to `test al, 18h`: one `if (...) return true;` per bit, and `return` the last one, each
+  through `inline unsigned int CheckFlag(p, nMask)`. `a || b` in one return merges (0x14037C620, 0x14037C830, 0x1403969C0).
+- **`mov ebx, 95; cmp eax, ebx; cmovl; cmp ebp, ebx; cmovl` with a copy of the value kept in ebp**: `Min(n > -100 ? n : -100, Min(nMax, 95))`. The lower bound can't be reached any more, but it keeps the copy (0x1403969C0).
+- **An empty loop between two steps of one expression swaps eax and ecx for all of it** (0x1403C2D10: between `% 10` and `- 5 + nLevel`; 0x14037C620: before a setter). Try it by hand at each step before a long search.
+- **A type test that loads the type into eax**: `Fights(const D2UnitStrc& t) { const int n = t.dwUnitType; if (n == 0) return true; return n == 1; }` (0x14039BD10, 0x14039DC30, 0x14039D870).
+- **A parameter passed as a small class with a constructor** changes which registers go to home slots (0x14037A2E0). Copying the parameter to a local moves an 8-byte local to the home slot (0x14037A5F0).
+- **A volatile register used after a call** (`cmp [rbx+8], r8d` after `call 0x140377260`): the link knew the callee. Its verified body goes into the unit as
+  `static __declspec(noinline)` with its marker (0x14037E620, 0x1403C3450).
+- **`cmp rcx, rbp` against the zero register for a count, not `test rcx, rcx`**: loop over a reference to the span and return `static_cast<bool>(pRoom->tClients.n)` (0x1403773B0).
+- **The pointer read, then `i = 0`, then the count**: a local for the pointer, the count read in the loop's condition (0x1403C3450). A span copied by its two members, not as a struct, avoids `movups`.
+- **A found pointer tested at the loop's top and never again after it**: `for (i = 0; i < 43 && !p; ++i)` (0x1403C3450).
+- **An inlined function that ours calls**: the diff shows a call with one argument too many or a block that is missing. `__forceinline` it (0x14039D870, 0x1403757F0).
+- **A stack cookie from a struct with a `char` array of 4 as padding**: make the padding an `int` (0x1403783B0).
+- **Flags set to zero before the level id is read**: declare them before it. Declaration order decided the register of the zero (0x1403783B0).
+- **A shared `return` in two places** (`count <= 0` returns, `count == 1` joins the other arm): write the call twice, `__forceinline`; the compiler merges them (0x14039D870).
+
+For build/ltcg_dropped_args.json: 0x0000000140377CF0, argument 0 (rcx): none of its three call sites (0x14030C243, 0x1403774E4, 0x14037798A) sets rcx, there is no tail call or pointer to it,
+and the callee writes rcx before it reads it. Makes 0x1403773B0 EQUAL (source in queue/attempted).
+
+For the owner of the judge: `strip()` in tools/ltcg.py gives up when taking out a dropped argument makes a *short* jump too long (a loop head's padding grew from 2 to 5 bytes, 0x1403BE620). The compiler writes such
+a jump in its long form, as the image has it. Growing it in the same loop that shortens the others makes 0x1403BE620 EQUAL, unwind data included (source in queue/attempted; tried locally only).
