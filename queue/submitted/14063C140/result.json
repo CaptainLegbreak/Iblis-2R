@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014063C140",
+ "target": "_Emplace_reallocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, RefCount::IncrefNz, SharedRef::SharedRef, SharedRef::SharedRef, BufferRef_14063C140::BufferRef_14063C140, BufferRef_14063C140::BufferRef_14063C140, ResourceRef_14063C140::ResourceRef_14063C140, ResourceRef_14063C140::ResourceRef_14063C140, Record_14063C140::Record_14063C140, Record_14063C140::Record_14063C140, Record_14063C140::~Record_14063C140, ??_GRecord_14063C140@@QEAAPEAXI@Z, URecord_14063C140::?$allocator::allocate, URecord_14063C140::?$allocator::deallocate, URecord_14063C140::?$allocator::max_size, URecord_14063C140::V?$allocator::?$_Normal_allocator_traits::max_size, URecord_14063C140::?$vector::max_size, URecord_14063C140::?$vector::capacity, URecord_14063C140::?$vector::_Umove, URecord_14063C140::?$vector::_Umove_if_noexcept, URecord_14063C140::?$vector::_Destroy, URecord_14063C140::?$vector::_Calculate_growth, URecord_14063C140::?$vector::_Change_array, URecord_14063C140::?$vector::_Getal, URecord_14063C140::?$vector::_Getal, URecord_14063C140::V?$allocator::?$_Compressed_pair::_Get_first, URecord_14063C140::V?$allocator::?$_Compressed_pair::_Get_first, _Uninitialized_move, URecord_14063C140::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, URecord_14063C140::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, URecord_14063C140::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, _Destroy_range, destroy, _Get_unwrapped, move, _Emplace_back, _Unfancy, forward, construct, forward, construct, min"
+ ],
+ "functions_verified": [
+  "0x000000014057CDD0",
+  "0x000000014063C140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b7f50f40b736e9839623e590cec92ac4a8eaa919b4f0a4563fbb59066e233a73",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:21:24",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
