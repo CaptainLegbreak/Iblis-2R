@@ -111,9 +111,10 @@ def c_returns(code, name):
     return bool(found) and all(found)
 
 
-def variant(text, name, params, c=False):
+def variant(text, name, params, c=False, also=None):
     """(the unit's source with parameters `params` (counted from 0) of the callee `name` left out of its declaration and of
-    every call, the number of parameters it had). `c`: the unit is compiled as C. Raises Refused where that is not a plain edit."""
+    every call, the number of parameters it had). `c`: the unit is compiled as C. Raises Refused where that is not a plain edit. `also`: a pattern
+    of further arguments that do nothing."""
     code = blank(text)
     macros = set(re.findall(r'^[ \t]*#[ \t]*define[ \t]+(\w+)', code, re.M)) if c else None
     edits, counts, declared, called = [], set(), 0, 0
@@ -134,7 +135,7 @@ def variant(text, name, params, c=False):
         after = re.match(r'\s*(\{|:|;|const\b|noexcept\b)?', code[close + 1:]).group(1)
         # a declaration has a type before the name; a call has an operator, a bracket, return or nothing
         before = code[max(code.rfind(c, 0, m.start()) for c in ';{}#') + 1:m.start()].strip()
-        declares = bool(re.search(r'[\w\*&>]\s*$', before)) and not re.search(r'(?:\breturn|\belse|\bdo|\bcase|\bthrow)\s*$', before) \
+        declares = bool(re.search(r'(?:[\w\*&]|(?<!-)>)\s*$', before)) and not re.search(r'(?:\breturn|\belse|\bdo|\bcase|\bthrow)\s*$', before) \
             and '(' not in re.sub(r'\([^()]*\)', '', before) and '=' not in before
         if declares:
             declared += 1
@@ -145,7 +146,7 @@ def variant(text, name, params, c=False):
         else:
             called += 1
             for p in params:
-                if not plain(entries[p], macros):
+                if not plain(entries[p], macros) and not (also and also.match(entries[p])):
                     raise Refused('argument %d of %s is "%s": more than a constant or a name' % (p, name, entries[p]))
         a, b = items[0][0], items[-1][1]
         kept = ','.join(text[x:y] for p, (x, y) in enumerate(items) if p not in params)

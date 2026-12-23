@@ -782,6 +782,43 @@ def run_build(va, src, img, log, build, copy=None):
             # the length without the removal says little: the line after the removal does
             why = [x for x in res['problems'] if 'dropped-argument setup(s) removed' in x] or res['problems'] or [res['status']]
             problems.append('with the stand-in %#x for the zeros passed for dropped arguments: %s' % (number, why[0]))
+    # a dropped register argument whose setup moved the code around it: the unit is compiled once more without that
+    # parameter, the later arguments keep their registers (reviewed table only, tools/regargs.py)
+    import regargs
+    if status == 'DIFF' and build == 'unit' and regargs.ENABLED and not copy and \
+            abs(standin.size(unit_obj, unit_sym) - functions().get(va, {}).get('size', 0)) <= 64:
+        import homeslot, ltcg
+        try:
+            o2, s2, recs, no = regargs.attempt(src, unit_obj, unit_sym, c.marker_for)
+        except regargs.Refused as e:
+            o2, no = None, [str(e)]
+        if no:
+            problems.append('without the dropped register arguments: not tried, %s' % '; '.join(no))
+        if o2 is not None:
+            o3, recs3 = ltcg.strip(o2, s2, Comparer(img, o2, defs, refs).marker_for, ltcg.table(False))
+            for o4, more in ((o2, []), (o3, recs3)):
+                if o4 is None or status != 'DIFF':
+                    continue
+                o5, hnotes = homeslot.normalise(o4, o4.symbols[s2['idx']], img, int(va, 16))
+                for o6, moved in ((o4, []), (o5, hnotes)):
+                    if o6 is None or status != 'DIFF':
+                        continue
+                    c2 = Comparer(img, o6, defs, refs)
+                    try:
+                        c2.reference(o6.symbols[s2['idx']], int(va, 16), 0, 'target')
+                        obj, c, ltcg_removed, homeslot_changes = o6, c2, ltcg_removed + recs + more, homeslot_changes + moved
+                        funcs = obj.functions()
+                        tsym = [obj.symbols[s2['idx']]]
+                        status, problems = 'EQUAL', []
+                        c.notes.append('  LTCG: compiled without %d dropped register argument(s), the later ones kept in their registers: %s' % (
+                            len(recs), ', '.join('arg %d of %s at %s' % (r['argument'], r['name'], r['at']) for r in recs)))
+                        if more:
+                            c.notes.append('  LTCG: removed %d dropped-argument setup(s): %s' % (len(more), ', '.join(
+                                '%s %s (arg %d of %s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee']) for r in more)))
+                        if moved:
+                            c.notes.append('  home slots: ' + '; '.join(moved))
+                    except Mismatch as e8:
+                        problems.append('compiled without %d dropped register argument(s): %s' % (len(recs), e8))
     # other marked definitions in the file are compared at their own addresses
     for k, v in defs.items():
         if va_key(v) == va:
