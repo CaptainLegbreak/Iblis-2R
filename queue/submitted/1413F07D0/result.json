@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413F07D0",
+ "target": "sub_00000001413F07D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, google::protobuf::io::CodedInputStream::ReadVarint32, google::protobuf::io::CodedInputStream::ReadVarint64, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::ReadVarint32Fallback, google::protobuf::io::CodedInputStream::ReadVarint32Slow, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, ReadPrimitive, ReadPrimitive, CodedOutput_1413D2BF0::CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::~CodedOutput_1413D2BF0, CodedOutput_1413D2BF0::WriteVarint32, CodedOutput_1413D2BF0::Refresh, Message_1413F07D0::mutable_field5, Message_1413F07D0::mutable_field6, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000140A6AFF0",
+  "0x0000000140A6B9B0",
+  "0x00000001413F07D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f49739dc46941799d5911209d861acdd317eb28d59f5401a77bb4e362694736a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 13:52:49",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:23:16Z",
+   "released": "2026-12-22 01:25:01Z",
+   "reason": "protobuf draft from tools/pbtoarray.py, all modes: ValueError: no caller of 0x1413F07D0 shows what its message is",
+   "compiles": 5,
+   "distance": 2945,
+   "last_problem": "sub_00000001413F07D0: ours is 3 bytes, the original is 1948",
+   "best": true
+  }
+ ]
+}

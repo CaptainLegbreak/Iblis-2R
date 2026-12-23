@@ -1,35 +1,58 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
+// non-original: internal linkage tells the compiler what link-time code generation knew, that no pointer reaches this global.
+struct IAllocator;
+static IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (written from the tags, readers
+// and accessors the original uses).
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
 #include "google/protobuf/repeated_field.h"
+// the varint and limit functions of coded_stream.cc are inlined at every sub-message here
+#define inline __forceinline
+#include "google/protobuf/io/coded_stream_ltcg.h"
+#undef inline
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 
 bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+// inferred: the last string is reached through an object that holds the array and the index (the array is loaded first)
+struct ElementAt
 {
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nAllocated;      // 0x0C
-    int nCapacity;       // 0x10
+    const ::google::protobuf::string* const* ppElements;
+    __int64 nIndex;
+    ElementAt(const ::google::protobuf::string* const* pp, int n) : ppElements(pp), nIndex(n) {}
+    const ::google::protobuf::string& operator*() const { return *ppElements[nIndex]; }
 };
-::google::protobuf::string* sub_0000000140690780(RepeatedPtrField_14015C740* pField);   // 0x0000000140690780
-bool sub_0000000140735EB0(int tag_size, ::google::protobuf::uint32 tag, ::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* values);   // 0x0000000140735EB0
+struct ProtoString_1413B9650;
+struct RepeatedPtrField_140690780;
+ProtoString_1413B9650* sub_0000000140690780(RepeatedPtrField_140690780* pField);   // 0x0000000140690780
 bool sub_0000000140736280(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* values);   // 0x0000000140736280
+bool sub_0000000140735EB0(int tag_size, ::google::protobuf::uint32 tag, ::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* values);   // 0x0000000140735EB0
 
-// the message whose vtable at slot 0 has 0x00000001412B33A0 (its deleting destructor)
-class Object_1412B33A0 : public ::google::protobuf::Message
+struct Message_1412B3660
 {
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline const ::google::protobuf::string& field2() const { return *field2_; }
+    const void* pVtbl;                                      // 0x00
+    ::google::protobuf::UnknownFieldSet _unknown_fields_;   // 0x08
+    ::google::protobuf::uint32 _has_bits_[1];               // 0x10
+    char unk0x14[0x4];
+    ::google::protobuf::string* field2_;                    // 0x18
+    ::google::protobuf::RepeatedPtrField< ::google::protobuf::string> field3_;// 0x20
+    ::google::protobuf::RepeatedField< ::google::protobuf::uint32> field4_;// 0x38
+    char unk0x48[0x4];
+    ::google::protobuf::uint32 field1_;                     // 0x4C
+    bool field5_;                                           // 0x50
+    bool field6_;                                           // 0x51
+    char unk0x52[0x6];
+    ::google::protobuf::RepeatedField< ::google::protobuf::uint32> field9_;// 0x58
+    char unk0x68[0x8];
+    ::google::protobuf::RepeatedField< ::google::protobuf::uint32> field10_;// 0x70
+    char unk0x80[0x4];
+    ::google::protobuf::uint32 field7_;                     // 0x84
+
     inline ::google::protobuf::string* mutable_field2() {
-      set_has_field2();
+      _has_bits_[0] |= 0x00000002u;
       if (field2_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
         // Blizzard's build: a new string from the game's allocator, null if that fails
         void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
@@ -37,45 +60,13 @@ public:
       }
       return field2_;
     }
-    inline ::google::protobuf::string* add_field3() { return sub_0000000140690780(&field3_); }
-    inline int field3_size() const { return field3_.nSize; }
-    inline const ::google::protobuf::string& field3(int index) const {
-      return *static_cast<const ::google::protobuf::string*>(field3_.ppElements[index]);
-    }
-    inline ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* mutable_field4() { return &field4_; }
-    inline ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* mutable_field9() { return &field9_; }
-    inline ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* mutable_field10() { return &field10_; }
 
-    Object_1412B33A0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field5() { _has_bits_[0] |= 0x00000010u; }
-    inline void set_has_field6() { _has_bits_[0] |= 0x00000020u; }
-    inline void set_has_field7() { _has_bits_[0] |= 0x00000040u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::string* field2_;
-    RepeatedPtrField_14015C740 field3_;
-    ::google::protobuf::RepeatedField< ::google::protobuf::uint32> field4_;
-    mutable int _field4_cached_byte_size_;
-    ::google::protobuf::uint32 field1_;
-    bool field5_;
-    bool field6_;
-    ::google::protobuf::RepeatedField< ::google::protobuf::uint32> field9_;
-    mutable int _field9_cached_byte_size_;
-    ::google::protobuf::RepeatedField< ::google::protobuf::uint32> field10_;
-    mutable int _field10_cached_byte_size_;
-    ::google::protobuf::uint32 field7_;
+    inline int field3_size() const { return field3_.size(); }
+    inline const ::google::protobuf::string& field3(int index) const { GOOGLE_DCHECK_GE(index, 0); ElementAt tElement(field3_.data(), index); return *tElement; }
 };
 
 // 0x00000001412B3660
-bool Object_1412B33A0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
+bool sub_00000001412B3660(Message_1412B3660* pThis, ::google::protobuf::io::CodedInputStream* input)
 {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
@@ -87,8 +78,8 @@ bool Object_1412B33A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
       // optional uint32 field1 = 1;
       case 1: {
         if (tag == 8) {
-          DO_((sub_0000000140711F50(input, &field1_)));
-          set_has_field1();
+          DO_(sub_0000000140711F50(input, &pThis->field1_));
+          pThis->_has_bits_[0] |= 0x00000001u;
         } else {
           goto handle_unusual;
         }
@@ -101,9 +92,9 @@ bool Object_1412B33A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
         if (tag == 18) {
          parse_field2:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                input, this->mutable_field2()));
+                input, pThis->mutable_field2()));
           DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->field2(), ::google::protobuf::internal::WireFormat::PARSE, "field2"));
+            *pThis->field2_, ::google::protobuf::internal::WireFormat::PARSE, "field2"));
         } else {
           goto handle_unusual;
         }
@@ -116,9 +107,9 @@ bool Object_1412B33A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
         if (tag == 26) {
          parse_field3:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                input, this->add_field3()));
+                input, reinterpret_cast<::google::protobuf::string*>(sub_0000000140690780(reinterpret_cast<RepeatedPtrField_140690780*>(&pThis->field3_)))));
           DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->field3(this->field3_size() - 1), ::google::protobuf::internal::WireFormat::PARSE, "field3"));
+            pThis->field3(pThis->field3_size() - 1), ::google::protobuf::internal::WireFormat::PARSE, "field3"));
         } else {
           goto handle_unusual;
         }
@@ -127,13 +118,13 @@ bool Object_1412B33A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
         break;
       }
 
-      // repeated uint32 field4 = 4 [packed = true];
+      // repeated uint32 field4 [packed = true] = 4;
       case 4: {
         if (tag == 34) {
          parse_field4:
-          DO_((sub_0000000140736280(input, this->mutable_field4())));
+          DO_((sub_0000000140736280(input, &pThis->field4_)));
         } else if (tag == 32) {
-          DO_((sub_0000000140735EB0(1, 34, input, this->mutable_field4())));
+          DO_((sub_0000000140735EB0(1, 34, input, &pThis->field4_)));
         } else {
           goto handle_unusual;
         }
@@ -147,8 +138,8 @@ bool Object_1412B33A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
          parse_field5:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field5_)));
-          set_has_field5();
+                 input, &pThis->field5_)));
+          pThis->_has_bits_[0] |= 0x00000010u;
         } else {
           goto handle_unusual;
         }
@@ -162,8 +153,8 @@ bool Object_1412B33A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
          parse_field6:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field6_)));
-          set_has_field6();
+                 input, &pThis->field6_)));
+          pThis->_has_bits_[0] |= 0x00000020u;
         } else {
           goto handle_unusual;
         }
@@ -175,8 +166,8 @@ bool Object_1412B33A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
       case 7: {
         if (tag == 56) {
          parse_field7:
-          DO_((sub_0000000140711F50(input, &field7_)));
-          set_has_field7();
+          DO_(sub_0000000140711F50(input, &pThis->field7_));
+          pThis->_has_bits_[0] |= 0x00000040u;
         } else {
           goto handle_unusual;
         }
@@ -184,13 +175,13 @@ bool Object_1412B33A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
         break;
       }
 
-      // repeated uint32 field9 = 9 [packed = true];
+      // repeated uint32 field9 [packed = true] = 9;
       case 9: {
         if (tag == 74) {
          parse_field9:
-          DO_((sub_0000000140736280(input, this->mutable_field9())));
+          DO_((sub_0000000140736280(input, &pThis->field9_)));
         } else if (tag == 72) {
-          DO_((sub_0000000140735EB0(1, 74, input, this->mutable_field9())));
+          DO_((sub_0000000140735EB0(1, 74, input, &pThis->field9_)));
         } else {
           goto handle_unusual;
         }
@@ -198,13 +189,13 @@ bool Object_1412B33A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
         break;
       }
 
-      // repeated uint32 field10 = 10 [packed = true];
+      // repeated uint32 field10 [packed = true] = 10;
       case 10: {
         if (tag == 82) {
          parse_field10:
-          DO_((sub_0000000140736280(input, this->mutable_field10())));
+          DO_((sub_0000000140736280(input, &pThis->field10_)));
         } else if (tag == 80) {
-          DO_((sub_0000000140735EB0(1, 82, input, this->mutable_field10())));
+          DO_((sub_0000000140735EB0(1, 82, input, &pThis->field10_)));
         } else {
           goto handle_unusual;
         }
@@ -220,7 +211,7 @@ bool Object_1412B33A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
           goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
-              input, tag, mutable_unknown_fields()));
+              input, tag, &pThis->_unknown_fields_));
         break;
       }
     }
