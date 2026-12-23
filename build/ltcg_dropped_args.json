@@ -3715,6 +3715,79 @@
    "sites": 8,
    "manual": true,
    "evidence": "the slot [rsp+0x30] is never set at any of the eight direct call sites; the body stores a value of its own there before it passes the slot's address on and reads it back, so the incoming value is never used; no function address taken"
+  },
+  "0x00000001404E3670": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): none of the 6 call sites (all in 0x1404E3260) sets rcx; the callee writes rcx before it reads it; also in ltcg_proved_args.json"
+  },
+  "0x000000014039C790": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): its one call site (0x1404015D9) leaves a remainder's leftover in rdx; the callee writes edx before any read; also in ltcg_proved_args.json"
+  },
+  "0x000000014041EFA0": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): neither call site (0x14041CFAA, 0x14041CFD3) stores the stack slot, the caller's frame keeps its room; the callee never touches the slot (std::copy_if's empty predicate)"
+  },
+  "0x00000001403B6D00": {
+   "name": "",
+   "dropped": [
+    5,
+    10
+   ],
+   "sites": 13,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): none of the 13 call sites stores either stack slot; the callee never touches them"
+  },
+  "0x0000000140443020": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): its one call site (0x14044348D) does not store the stack slot; the callee never touches it"
+  },
+  "0x000000014039C240": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): no call site sets rcx for the call (two leave a remainder's leftover, one is a tail call); the callee only stores rcx to its home slot, which it overwrites before every read"
+  },
+  "0x000000014040DE20": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): neither call site sets rdx; the callee stores it to its home slot, which it overwrites before reading, and writes rdx before any other read"
+  },
+  "0x0000000140363730": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): its one call site (0x140363AE8) does not store the stack slot; the callee never touches it"
   }
  }
 }
