@@ -3961,3 +3961,27 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
 - **Both bodies of the button functions in the unit** solved 0x14068BA70, 0x140CF2430, 0x140D55C40, 0x140D43D70 and 0x140CE2C50 at once or nearly. Copy the namespaces from
   0x140D55C40's candidate.cpp (search for `Known_14066E050`). About 40 more callers are untried.
 - **A flag stored after two branches** (0x140CF2430): store it in each branch; as a function's result it is stored after the next test is read.
+
+## PopcornFX arrays: the push that works `n + 1` out twice (lane 11)
+
+- **Sign:** `cmp esi,[cap]; jb; lea ecx,[rsi+1]; test ecx,ecx; jne; lea edx,[rcx+8]; jmp; mov eax,ecx; lea edx,[rcx+8]; shr eax,1; add edx,eax; cmp edx,ecx; jb`
+  and later a second `lea eax,[rsi+1]` for the size, with a call to a grow function (0x140816520 for 16-byte elements) between them. Ours moves one
+  `lea` up in front of the first compare.
+- **The original's form:** the new room comes from a small function, and the overflow check follows the call instead of sitting in its second branch:
+
+      static unsigned int Grown(unsigned int n) { if (n == 0) return n + 8; return n + 8 + (n >> 1); }
+      ...
+      unsigned int nNeeded = nIndex + 1;
+      unsigned int nNew = Grown(nNeeded);
+      if (nNew < nNeeded) return -1;
+      if (!sub_0000000140816520(this, nNew)) return -1;
+      ...
+      nSize = nIndex + 1;
+
+  The check for the first branch folds away late, and until then it keeps the compiler from sharing `n + 1`. No steering is needed
+  (0x140F59850, 5.4 KB, equal on the first compile; the loop inside an inlined 0x140F072E0 too).
+- **Settings of three and four numbers** (0x140F07F10, 0x140F5D2B0 construct them): `struct { Range { T tMin; T tMax; } tRange; T tStart; Entries tEntries; }`.
+  The join 0x140F07000 is a free operator that returns by value, `operator<<(const Vec3Settings&, const Settings&)` (result, left, right in rcx, rdx, r8),
+  and its body must be in the unit, or every temporary gets a stack slot of its own. A handler's copy constructor clears both fields before it sets them.
+- **An infinite start value** stored as four `mov dword` from eax is `_mm_cvtss_f32(_mm_castsi128_ps(_mm_cvtsi32_si128(0x7F800000)))` inlined, the twin of 0x140EDB560.
+- **`movdqu` where ours has `movdqa`** on the settings' cleared handlers: leave out `alignas(16)` on every settings struct. Some functions need it, some don't.
