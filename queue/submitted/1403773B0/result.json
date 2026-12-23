@@ -1,0 +1,115 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403773B0",
+ "target": "SUNIT_Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClientSpan::begin, ClientSpan::end, DUNGEON_GetLevelIdFromRoom, SUNIT_RoomHasClients, UNITS_InitializeStaticPath, SUNIT_AddToUnitList, UNITS_GetDynamicPath, UNITS_SetCurrentRoomInvalid, UNITS_SetAct"
+ ],
+ "functions_verified": [
+  "0x00000001403773B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x134",
+   "callee": "0x0000000140377CF0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x310",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x336",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x35c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x382",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3a8",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3ce",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3f4",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x41a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e225e4ca027d152138776d8f984464bdae6bcf38643f0ba60e6150c471c36f61",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:13:05",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 08:23:49Z",
+   "released": "2026-12-23 09:05:33Z",
+   "reason": "EQUAL, but submit.py refuses it: it needs argument 0 (rcx) of 0x140377CF0 in build/ltcg_dropped_args.json. None of that function's 3 call sites (0x14030C243, 0x1403774E4, 0x14037798A) sets rcx, there is no tail call or pointer to it, and the callee writes rcx (mov rcx, rbx) before any read. Submit this source as it stands once the entry is there.",
+   "compiles": 12,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): ClientSpan::begin, ClientSpan::end, DUNGEON_GetLevelIdFromRoom, SUNIT_RoomHasClients, UNITS_InitializeStaticPath, SUNIT_AddToUnitList, UNITS_GetDynamicPath, UNITS_SetCurrentRoomInvalid, UNITS_SetAct",
+   "best": true
+  }
+ ]
+}

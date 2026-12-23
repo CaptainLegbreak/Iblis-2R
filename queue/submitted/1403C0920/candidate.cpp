@@ -273,7 +273,8 @@ int D2GAME_NPC_ResurrectMerc(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc*
                     tGuard.t.bChanged = false;
                     if (nGold >= 0 && nStash >= 0 && 0x7FFFFFFF - nGold >= nStash && nCost <= static_cast<unsigned int>(nGold + nStash))
                     {
-                        const int bPaid = sub_00000001403BD5F0(pGame, pPlayer, nCost);
+                        // nullptr: the callee never reads it, and what the original passes is not known.
+                        const int bPaid = sub_00000001403BD5F0(nullptr, pPlayer, nCost);
                         D2_ASSERT(bPaid);
                         pHireling->dwFlags &= 0xFFFEFFFF;
                         UNITS_ChangeAnimMode(AsUnit(pHireling), 1);
