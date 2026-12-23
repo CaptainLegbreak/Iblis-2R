@@ -77,7 +77,7 @@ struct StatePairVector
     ~StatePairVector()
     {
         StatePair* pMemory = pData;
-        for (int nOnce = 1; nOnce; --nOnce) {}
+        
         if ((nCapacity & 0x8000000000000000ULL) == 0)
             sub_0000000140BB4BD0()->Free(pMemory);
     }
@@ -93,6 +93,7 @@ Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex);   //
 
 inline int STATLIST_UnitGetBaseStatValue(D2UnitStrc* pUnit, int nStatId)
 {
+    // non-original, no code: an empty loop, which settles the registers around the inlined stat read
     for (int nOnce = 1; nOnce; --nOnce) {}
     if (!pUnit)
         return 0;
@@ -115,7 +116,7 @@ int sub_0000000140396580(ResistContext* pContext, ResistInfo* pInfo, int nResist
         return nResist;
 
     const int nBaseValue = STATLIST_UnitGetBaseStatValue(pContext->pAttacker, pInfo->nPierceStat);
-    for (int nOnce = 1; nOnce; --nOnce) {}
+    
     const unsigned char nVersion = pContext->pGame->nItemsTxtVersion;
 
     StatePairVector tStates;
@@ -145,6 +146,7 @@ int sub_0000000140396580(ResistContext* pContext, ResistInfo* pInfo, int nResist
         nTotal -= nMaxResistBonus;
         nResist = nTotal + nResist > 95 ? nTotal + nResist : 95;
         nResist -= (100 > nResist ? 5 : 1) * nFlagged;
+        // non-original, no code: an empty loop, which keeps the two subtractions apart
         for (int nOnce = 1; nOnce; --nOnce) {}
         nResist -= nOther;
     }

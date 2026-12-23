@@ -65,6 +65,7 @@ struct D2DataTablesSlotStrc
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 int IsA(void* pItem, int nItemType);   // 0x0000000140273980
+// Argument 0 of 0x140328820 is never read, so the link dropped it, and what the original passed is not known: the nullptr stands for it.
 void sub_0000000140328820(D2GameStrc* pGame, D2UnitStrc* pItem, D2ItemDropStrc* pItemDrop);   // 0x0000000140328820
 void sub_0000000140273BC0(D2UnitStrc* item, int fileIndex);   // 0x0000000140273BC0
 Record_14025BCE0* sub_000000014025BCE0(unsigned char nVersion, unsigned int nIndex);   // 0x000000014025BCE0
