@@ -42,7 +42,6 @@ struct RefObject_00000001415BA440
 };
 
 extern RefObject_00000001415BA440* g_0000000141E2AED8;   // 0x0000000141E2AED8
-// iblis: differs the same global, seen through the types this unit names
 
 struct SharedRef_14092F130
 {

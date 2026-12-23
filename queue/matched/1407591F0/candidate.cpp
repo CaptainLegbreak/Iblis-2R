@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000140759270* Skill_default_instance_;   // 0x0000000141DDCEB8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140759270* g_0000000141DDCEC0;   // 0x0000000141DDCEC0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* Skill_descriptor_;   // 0x0000000141EF8640
 extern void* SkillState_descriptor_;   // 0x0000000141EF8638
 

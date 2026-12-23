@@ -1,12 +1,12 @@
 #include <new>
 struct Allocator_140682150{virtual void Slot0();virtual void* Allocate(unsigned long long,unsigned long long);};
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 void* sub_00000001406732B0(void*,void*,void*); // 0x00000001406732B0
 // iblis: differs the panel base is built through untyped pointers here, as in 0x1406BD2A0
 extern const char g_0000000141746F68[]; // 0x0000000141746F68
 extern const char g_00000001415F6C40[]; // 0x00000001415F6C40
 extern const char g_000000014173D8F8[3]; // 0x000000014173D8F8
-// iblis: differs the "up" name, a global defined elsewhere
 
 struct String_140035890
 {
@@ -62,6 +62,6 @@ struct Object_1406CC910 : Base_1406CC910
 // 0x00000001406CC910
 Object_1406CC910* sub_00000001406CC910(void* pUnused, void* a, void* b)
 {
-    void* p = ((Allocator_140682150*)g_0000000141A87F18)->Allocate(0x640, 4);
+    void* p = ((Allocator_140682150*)((char*)&g_0000000141A87F18))->Allocate(0x640, 4);
     return p ? new (p) Object_1406CC910(a, b) : nullptr;
 }

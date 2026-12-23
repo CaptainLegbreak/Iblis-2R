@@ -19,7 +19,6 @@ struct IAllocator_00000001415B6610
     virtual void Free(void* pMemory);
 };
 extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
-// iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
 
 struct Owner_1401C8C90;
 void sub_00000001401C8B20(Owner_1401C8C90* pObject);   // 0x00000001401C8B20

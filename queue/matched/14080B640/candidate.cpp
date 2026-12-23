@@ -83,7 +83,6 @@ struct Index_14080B640
     unsigned int nValue;
 };
 extern int g_0000000141D38140;   // 0x0000000141D38140
-// iblis: differs the invalid index is an index object, not a plain int
 
 struct Row_14080B640
 {

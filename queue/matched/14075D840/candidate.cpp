@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_000000014075D8C0* g_0000000141DDCEE0;   // 0x0000000141DDCEE0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014075D8C0* AttackerState_default_instance_;   // 0x0000000141DDCED8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* UniqueBonusState_descriptor_;   // 0x0000000141EF8690
 extern void* AttackerState_descriptor_;   // 0x0000000141EF8678
 

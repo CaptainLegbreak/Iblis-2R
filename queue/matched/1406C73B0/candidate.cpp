@@ -1,6 +1,7 @@
 struct IAllocator_415AEB00{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
 struct WidgetAllocator_14021CD70:IAllocator_415AEB00{};
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 void sub_000000014005F410(void*,unsigned long long); // 0x000000014005F410
 // iblis: differs observed sized delete passes pointer RCX and the object size in EDX; old empty autogen void() omits parameters.
 
@@ -62,7 +63,7 @@ Panel_1406C73B0* sub_00000001406C73B0(Panel_1406C73B0* pThis, unsigned int nFlag
     {
         if (!(nFlags & 4))
         {
-            ((WidgetAllocator_14021CD70*)g_0000000141A87F18)->Free(pThis);
+            ((WidgetAllocator_14021CD70*)((char*)&g_0000000141A87F18))->Free(pThis);
             return pThis;
         }
         sub_000000014005F410(pThis, 0x1FC8);

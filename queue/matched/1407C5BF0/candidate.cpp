@@ -7,7 +7,6 @@ struct Locale_141E29C80
 };
 
 extern Locale_141E29C80 g_0000000141E29C80[];   // 0x0000000141E29C80
-// iblis: differs the tree's char array is the same table; it holds 0xA8-byte locale records
 int sub_00000001407B8670(char* pBuffer, const char* pFormat, ...);   // 0x00000001407B8670
 
 inline bool IsUpper(int c) { return !(c < 'A' || c > 'Z'); }

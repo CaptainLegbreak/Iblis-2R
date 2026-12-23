@@ -8,7 +8,8 @@ public:
     virtual void v0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern void* g_0000000141745610[];   // 0x0000000141745610
 
 void* sub_0000000140666EE0(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140666EE0
@@ -44,7 +45,7 @@ Widget_1406BAE30* sub_00000001406BAE30(void* pOwner, void* pFirst, void* pSecond
     // non-original: a lambda around the body; the original probably inlined a helper here
     return [=]() mutable -> Widget_1406BAE30*
     {
-        void* pMemory = ((Heap_1401906B0*)g_0000000141A87F18)->Alloc(0xD8, 4);
+        void* pMemory = ((Heap_1401906B0*)((char*)&g_0000000141A87F18))->Alloc(0xD8, 4);
         if (pMemory)
         {
             sub_0000000140666EE0(pMemory, pFirst, pSecond);

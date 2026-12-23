@@ -76,7 +76,6 @@ struct Array_1415BB7B0
     // iblis: differs the same function, seen through the types this unit names
 };
 extern Array_1415BB7B0 g_0000000141E4EC50;   // 0x0000000141E4EC50
-// iblis: differs the same global, seen through the types this unit names
 
 __forceinline void Reserve_1408E7B20(Array_1415BB7B0& t, unsigned long long nWanted)
 {

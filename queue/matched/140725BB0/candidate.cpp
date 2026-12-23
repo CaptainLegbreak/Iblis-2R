@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000140725C30* ActUpdated_default_instance_;   // 0x0000000141DDCD80
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140725C30* g_0000000141DDCD78;   // 0x0000000141DDCD78
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* ActUpdated_descriptor_;   // 0x0000000141EF8298
 extern void* ActUpdated_ActSessionDetails_descriptor_;   // 0x0000000141EF82A8
 

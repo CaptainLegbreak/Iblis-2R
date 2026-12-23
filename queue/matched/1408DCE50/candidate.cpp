@@ -8,7 +8,6 @@ struct TreeNode_1408DCE50
 };
 
 extern TreeNode_1408DCE50* g_0000000142090638;   // 0x0000000142090638
-// iblis: differs the other unit only takes its address as raw bytes; here it is the root pointer of the tree
 
 inline void RotateLeft_1408DCE50(TreeNode_1408DCE50* pNode)
 {

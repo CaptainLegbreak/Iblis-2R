@@ -62,7 +62,6 @@ struct Element_1407E4320
 
 struct RefObject_00000001415BA0E0;
 extern RefObject_00000001415BA0E0* g_0000000141D38188;   // 0x0000000141D38188
-// iblis: differs the whole default element is copied here; the other unit only reads its shared pointer at +0
 
 struct Array_1407E4320
 {

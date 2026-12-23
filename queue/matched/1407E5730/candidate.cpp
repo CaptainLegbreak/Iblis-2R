@@ -15,7 +15,6 @@ void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 struct Index_141031CD0 { int nValue; };
 extern int g_0000000141D38140;   // 0x0000000141D38140
-// iblis: differs the "none" index as an object of the index class, which this unit returns by value
 
 struct Body_1407E5730
 {

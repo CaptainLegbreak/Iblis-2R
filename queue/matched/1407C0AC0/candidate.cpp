@@ -82,7 +82,6 @@ struct Array_1415B9A60
 };
 
 extern Array_1415B9A60 g_0000000141D09800;   // 0x0000000141D09800
-// iblis: differs the same object seen through this vector element
 
 // Grows the array to hold at least nRequired elements.
 // 0x00000001407C0AC0

@@ -77,7 +77,6 @@ struct Network_1407C0350
     Resolver_140821210* pResolver;
 };
 extern Network_1407C0350* g_0000000141DEA290; // 0x0000000141DEA290
-// iblis: differs this unit reaches the resolver pointer at +0x70 of the network state
 extern volatile long g_0000000141E4AFC8; // 0x0000000141E4AFC8
 
 // Starts the shared name resolver thread on first use.

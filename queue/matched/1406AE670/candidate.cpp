@@ -20,8 +20,8 @@ struct Pool_1406AE670
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-// iblis: differs the same global, seen through the types this unit names
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 struct Block_1406AE670
 {
     void* pMemory;                          // 0x00
@@ -31,7 +31,7 @@ struct Block_1406AE670
     __forceinline ~Block_1406AE670()
     {
         if (pMemory)
-            reinterpret_cast<Pool_1406AE670*>((Pool_1406AE670**)g_0000000141A87F18)->Free(pMemory);
+            reinterpret_cast<Pool_1406AE670*>((Pool_1406AE670**)((char*)&g_0000000141A87F18))->Free(pMemory);
     }
 };
 struct Part1_1406AE670

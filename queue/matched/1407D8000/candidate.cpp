@@ -44,7 +44,6 @@ static __forceinline unsigned long long HashKey(long long nKey)
 
 struct Map_1407D7C40;
 extern Map_1407D7C40 g_0000000141D0B258;   // 0x0000000141D0B258
-// iblis: differs the rehash template takes the table struct base, not the verified scalar global
 
 // Rehashes the global map at 0x141D0B258.
 // 0x1407D8000

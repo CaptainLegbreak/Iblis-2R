@@ -16,7 +16,6 @@ struct sub_000000014072B990_Object
 extern const char g_000000014174C1A0[];   // 0x000000014174C1A0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 extern sub_000000014072B990_Object* LoadingScreenUpdated_default_instance_;   // 0x0000000141DDCDA0
-// iblis: differs the default instance of this message, compared with the object being destroyed
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // 0x000000014072BD90

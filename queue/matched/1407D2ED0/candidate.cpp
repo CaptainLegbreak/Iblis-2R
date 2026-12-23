@@ -6,7 +6,8 @@ struct D2AllocatorStrc
 
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct Table_00000001407D2ED0
 {
@@ -33,7 +34,7 @@ struct Table_00000001407D2ED0
 Table_00000001407D2ED0* sub_00000001407D2ED0()
 {
     sub_00000001407D0100();
-    Table_00000001407D2ED0* pTableLocal = (Table_00000001407D2ED0*)((D2AllocatorStrc*)allocator)->Alloc(sizeof(Table_00000001407D2ED0), 16);
+    Table_00000001407D2ED0* pTableLocal = (Table_00000001407D2ED0*)((D2AllocatorStrc*)((char*)&allocator))->Alloc(sizeof(Table_00000001407D2ED0), 16);
     Table_00000001407D2ED0*& pTable = pTableLocal;
     pTable->pEnd = nullptr;
     pTable->qwLoad = 0;

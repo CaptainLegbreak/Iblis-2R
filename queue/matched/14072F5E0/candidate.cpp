@@ -5,17 +5,15 @@ struct Deletable_000000014072F5E0
 };
 
 extern Deletable_000000014072F5E0* PlayerDied_default_instance_;   // 0x0000000141DDCDB8
-extern Deletable_000000014072F5E0* g_0000000141EF8350;   // 0x0000000141EF8350
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_000000014072F5E0* PlayerDied_reflection_;   // 0x0000000141EF8350
 extern Deletable_000000014072F5E0* g_0000000141DDCDC0;   // 0x0000000141DDCDC0
-extern Deletable_000000014072F5E0* g_0000000141EF8340;   // 0x0000000141EF8340
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_000000014072F5E0* PlayerDied_PlayerDeathDetails_reflection_;   // 0x0000000141EF8340
 
 // 0x000000014072F5E0
 void sub_000000014072F5E0()
 {
     delete PlayerDied_default_instance_;
-    delete g_0000000141EF8350;
+    delete PlayerDied_reflection_;
     delete g_0000000141DDCDC0;
-    delete g_0000000141EF8340;
+    delete PlayerDied_PlayerDeathDetails_reflection_;
 }

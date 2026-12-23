@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_000000014073EA00* Level_default_instance_;   // 0x0000000141DDCE10
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014073EA00* GameContext_default_instance_;   // 0x0000000141DDCE18
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* Level_descriptor_;   // 0x0000000141EF8438
 extern void* GameContext_descriptor_;   // 0x0000000141EF8458
 

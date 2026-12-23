@@ -20,7 +20,6 @@ void sub_00000001415B9E70();   // 0x00000001415B9E70
 // iblis: differs the static's destructor; LTCG folded its this pointer to the global
 
 extern Buffer_1400863A0 g_0000000142068518;   // 0x0000000142068518
-// iblis: differs here the shared empty buffer is used as a whole; the other unit declares only its first pointer
 
 struct Initializer_00000001407CDA10
 {

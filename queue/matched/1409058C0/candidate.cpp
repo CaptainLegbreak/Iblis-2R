@@ -87,7 +87,6 @@ struct Config_1409A0670
 };
 
 extern Config_1409A0670* g_00000001419ADDE0;   // 0x00000001419ADDE0
-// iblis: differs read here as the typed config (as 1409A0670 does); other units keep it void*
 
 // An owning pointer to an object.
 struct Handle_1409058C0

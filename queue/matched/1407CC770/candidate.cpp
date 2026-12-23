@@ -98,7 +98,6 @@ struct Iterator_1407CC770
 };
 
 extern List_1415B9DE0 g_0000000141BBC168;   // 0x0000000141BBC168
-// iblis: differs the list's head is used here as a link of the list, not as the whole list object
 extern unsigned long long g_0000000141BBC178;   // 0x0000000141BBC178
 
 inline List_1415B9DE0* Insert_1407CC770(List_1415B9DE0* pWhere, Inner_14051EDB0&& tValue)

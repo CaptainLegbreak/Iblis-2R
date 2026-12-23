@@ -3,7 +3,8 @@ struct IAllocator_140674900
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern void* g_0000000141746540[];   // 0x0000000141746540
 struct Object_140666EE0;
 Object_140666EE0* sub_0000000140666EE0(Object_140666EE0* pThis, const char* szName, void* pOwner);   // 0x0000000140666EE0
@@ -70,6 +71,6 @@ inline Object_1406C3A20* Construct_1406C3A20(Object_1406C3A20* pThis, void* pFir
 // 0x00000001406C3A20
 Object_1406C3A20* sub_00000001406C3A20(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<IAllocator_140674900*>(g_0000000141A87F18)->Alloc(0x568, 4);
+    void* pMemory = reinterpret_cast<IAllocator_140674900*>((char*)&g_0000000141A87F18)->Alloc(0x568, 4);
     return pMemory ? Construct_1406C3A20((Object_1406C3A20*)pMemory, pFirst, pSecond) : 0;
 }

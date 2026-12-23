@@ -9,7 +9,6 @@ struct Payload_1402A5F00
 };
 typedef unsigned long long size_t;
 extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern void* g_000000014175BE10[];   // 0x000000014175BE10
 
 struct Bound_140954BF0

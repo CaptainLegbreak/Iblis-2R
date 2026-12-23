@@ -46,7 +46,6 @@ extern float g_0000000141EDE590; // 0x0000000141EDE590
 inline bool SpriteMode_14066BB00() {if(g_0000000141EF6910)return g_0000000141EF6910->bEnabled;return g_0000000141EDE590>0.0f;}
 
 extern long long g_0000000141D709B8; // 0x141D709B8
-// iblis: differs a signed count here: the update is a signed max (cmovg), which a void* compare cannot give
 extern const char g_0000000141744310[];   // 0x0000000141744310
 
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00

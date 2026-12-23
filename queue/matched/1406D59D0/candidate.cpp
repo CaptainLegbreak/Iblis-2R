@@ -6,7 +6,7 @@ struct IAllocator_00000001415B6610
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Element_1406D59D0
 {
@@ -43,7 +43,7 @@ inline void Assign(Array_1406D59D0* pThis, MoveIterator_1406D59D0 tBegin, MoveIt
     unsigned long long nCount = tEnd - tBegin;
     if (nCount > pThis->nCapacity || !pThis->bNotOwned)
     {
-        pThis->pData = (Element_1406D59D0*)reinterpret_cast<IAllocator_00000001415B6610*>(g_0000000141A87F18)->Alloc(nCount * sizeof(Element_1406D59D0), 8);
+        pThis->pData = (Element_1406D59D0*)reinterpret_cast<IAllocator_00000001415B6610*>((char*)&g_0000000141A87F18)->Alloc(nCount * sizeof(Element_1406D59D0), 8);
         pThis->bNotOwned = 0;
         pThis->nCapacity = nCount;
     }

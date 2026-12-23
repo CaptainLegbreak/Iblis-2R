@@ -22,7 +22,6 @@ struct Widget_1406C62C0 {
 struct UI;
 extern UI* g_0000000141EF6910; // 0x141EF6910
 extern Widget_1406C62C0* g_0000000141EF6E18; // 0x141EF6E18
-// iblis: differs matched before the verified tree settled this declaration
 Widget_1406C62C0* sub_000000014068FC60(UI*, const char*); // 0x14068FC60
 // iblis: differs matched before the verified tree settled this declaration
 WidgetType* sub_00000001406C55A0(); // 0x1406C55A0

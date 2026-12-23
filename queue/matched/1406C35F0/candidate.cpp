@@ -6,7 +6,8 @@ struct Allocator_1406C35F0
     virtual void slot3() = 0;
     virtual void Free(void*) = 0;
 };
-extern char g_0000000141A87F18[]; // 0x141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern void* g_0000000141746540[]; // 0x141746540
 struct sub_00000001401C8AB0_Obj;
 void sub_00000001401C8AB0(sub_00000001401C8AB0_Obj*); // 0x1401C8AB0
@@ -39,7 +40,7 @@ struct Object_1406C35F0
 // 0x00000001406C35F0
 Object_1406C35F0* sub_00000001406C35F0(Object_1406C35F0* p, unsigned flags)
 {
-    auto allocator = reinterpret_cast<Allocator_1406C35F0*>(g_0000000141A87F18);
+    auto allocator = reinterpret_cast<Allocator_1406C35F0*>((char*)&g_0000000141A87F18);
     p->vtable = g_0000000141746540;
     if (p->bAt90)
         sub_00000001406C4BE0(p);

@@ -38,7 +38,6 @@ struct RefPtr_000000014094B550
 };
 
 extern RefObject_00000001415BA440* g_0000000141E2AED8;   // 0x0000000141E2AED8
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 // 0x000000014094B550
 bool sub_000000014094B550()

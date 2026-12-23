@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000140737ED0* KeybindingsUpdated_default_instance_;   // 0x0000000141DDCDE0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140737ED0* g_0000000141DDCDE8;   // 0x0000000141DDCDE8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* KeybindingsUpdated_descriptor_;   // 0x0000000141EF83D0
 extern void* KeybindingsUpdated_KeybindingCommand_descriptor_;   // 0x0000000141EF83C0
 

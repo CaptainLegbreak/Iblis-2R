@@ -87,7 +87,6 @@ void sub_00000001415B9960();                                                    
 
 extern const unsigned char g_000000014173CBF8[]; // 0x000000014173CBF8
 extern Registry_1407B9990 g_0000000142067B08;    // 0x0000000142067B08
-// iblis: differs the object itself; the destructor unit only needs its address
 
 struct Initializer_00000001407B9990
 {

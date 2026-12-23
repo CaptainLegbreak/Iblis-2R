@@ -44,7 +44,8 @@ struct Allocator_140691340
     virtual void Free(void* pMemory);
 };
 // the allocator, declared opaque so its virtual call is not devirtualized (as 0x1406577E0)
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 extern void* g_0000000141EF6E18;   // 0x0000000141EF6E18
 
@@ -81,7 +82,7 @@ void Dropdown_1406C5F00::Open()
         if (g_0000000141EF6910)
             g_0000000141EF6910->Post(&tMessage);
         if (tMessage.pData)
-            reinterpret_cast<Allocator_140691340*>(g_0000000141A87F18)->Free(tMessage.pData);
+            reinterpret_cast<Allocator_140691340*>((char*)&g_0000000141A87F18)->Free(tMessage.pData);
     }
     if (tShowMessage.nAction && tShowMessage.nTarget && g_0000000141EF6910)
         g_0000000141EF6910->Post(&tShowMessage);

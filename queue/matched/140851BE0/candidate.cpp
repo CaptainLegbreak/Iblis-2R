@@ -74,7 +74,6 @@ void sub_00000001408523E0(BlzHashTable* pMap, unsigned long long nBuckets);   //
 extern unsigned long long g_0000000141D0B610;   // 0x0000000141D0B610
 // The map's buckets.
 extern Node_1408519A0** g_0000000141D0B618;   // 0x0000000141D0B618
-// iblis: differs the buckets hold this unit's node type (as in 0x140851AC0)
 // The map's node count.
 extern unsigned long long g_0000000141D0B620;   // 0x0000000141D0B620
 

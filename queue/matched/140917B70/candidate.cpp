@@ -10,7 +10,6 @@ struct IMemory_140917B70
     virtual void Free(void* pMemory);
 };
 extern void** g_0000000141D0CEA0;   // 0x0000000141D0CEA0
-// iblis: differs the same global, seen through the types this unit names
 
 struct Item_140917B70
 {

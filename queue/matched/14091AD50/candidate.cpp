@@ -10,7 +10,6 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 extern void** g_0000000141D0CEA0;   // 0x0000000141D0CEA0
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 typedef void* Entry_14091AD50;
 

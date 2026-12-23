@@ -43,7 +43,6 @@ struct Layout_1406CFBD0
 };
 
 extern Layout_1406CFBD0 g_00000001420648A0;   // 0x00000001420648A0
-// iblis: differs the shared text layout itself; other units only take its address
 extern "C" int atexit(void (*pFunction)());
 void sub_00000001415B8EE0();   // 0x00000001415B8EE0
 // The shared layout is set up on first use and freed at exit.

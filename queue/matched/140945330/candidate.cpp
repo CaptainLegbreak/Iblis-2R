@@ -5,7 +5,6 @@ struct Index
     int nValue;
 };
 extern int g_0000000141D38140;   // 0x0000000141D38140
-// iblis: differs the invalid index is an index object, not a plain int
 
 struct Span_140945330
 {

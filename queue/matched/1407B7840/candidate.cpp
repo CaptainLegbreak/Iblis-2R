@@ -16,7 +16,8 @@ struct Channel_00000001401643F0
 };
 
 extern Channel_00000001401643F0 g_0000000141D1C820[8];   // 0x0000000141D1C820
-extern void* g_0000000141F26598;   // 0x0000000141F26598
+struct HWND__;
+extern HWND__* g_0000000141F26598;   // 0x0000000141F26598
 
 // A growable byte list with room for 8 bytes in place; the flag marks that storage, which is not freed.
 struct ByteList_1407B7840
@@ -68,7 +69,7 @@ void sub_00000001407B7840()
         if ((unsigned char)nChannel <= 7)
         {
             g_0000000141D1C820[nChannel].nDeviceId = 0;
-            sub_0000000140BB57A0(g_0000000141F26598, 0x29, nChannel, 0, nullptr);
+            sub_0000000140BB57A0((void*)g_0000000141F26598, 0x29, nChannel, 0, nullptr);
         }
     }
 }

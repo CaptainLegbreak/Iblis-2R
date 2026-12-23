@@ -7,7 +7,8 @@ public:
     virtual void v3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Point_1406D3E90 { char a[0x3C]; };
 struct Span_1406D3E90 { char a[0x10]; };
@@ -28,7 +29,7 @@ struct PointArray_1406D3E90
     ~PointArray_1406D3E90()
     {
         if (nCapacity >= 0)
-            reinterpret_cast<Heap_1406BD3D0*>(g_0000000141A87F18)->Free(pData);
+            reinterpret_cast<Heap_1406BD3D0*>((char*)&g_0000000141A87F18)->Free(pData);
     }
 };
 
@@ -48,7 +49,7 @@ struct SpanArray_1406D3E90
     {
         if (nCapacity >= 0)
         {
-            reinterpret_cast<Heap_1406BD3D0*>(g_0000000141A87F18)->Free(pData);
+            reinterpret_cast<Heap_1406BD3D0*>((char*)&g_0000000141A87F18)->Free(pData);
             pData = 0;
         }
     }

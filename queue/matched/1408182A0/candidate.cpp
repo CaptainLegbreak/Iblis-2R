@@ -115,7 +115,6 @@ struct Index_1408182A0
     unsigned int nValue;                    // 0x00
 };
 extern int g_0000000141D38140;   // 0x0000000141D38140
-// iblis: differs the invalid index is a one-member class; the compiler reads it again at every compare
 
 struct Table_1408182A0
 {

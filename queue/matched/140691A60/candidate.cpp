@@ -43,7 +43,8 @@ struct Allocator_140690FC0
     virtual void Free(void* pMemory);
 };
 // the allocator, declared opaque so its virtual call is not devirtualized (as 0x1406577E0)
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // A widget with children it can propagate an action to.
 struct Widget_140691A60
@@ -118,7 +119,7 @@ void Widget_140691A60::sub_0000000140691A60()
         if (g_0000000141EF6910)
             g_0000000141EF6910->Post(&tMessage);
         if (tMessage.pData)
-            reinterpret_cast<Allocator_140690FC0*>(g_0000000141A87F18)->Free(tMessage.pData);
+            reinterpret_cast<Allocator_140690FC0*>((char*)&g_0000000141A87F18)->Free(tMessage.pData);
     }
     n1B8 = 0;
     n178 = 0;

@@ -235,7 +235,6 @@ struct Entries_1408D9220
     }
 };
 extern Entries_1408D9220 g_0000000141E4EB40;   // 0x0000000141E4EB40
-// iblis: differs the pointer the other unit frees is the first member of this array
 
 // 0x00000001408D9220
 void* sub_00000001408D9220(const Key_140A617B0* pDescription)

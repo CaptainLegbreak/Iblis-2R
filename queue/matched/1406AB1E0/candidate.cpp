@@ -12,7 +12,7 @@ struct Widget {
     unsigned long long count;
 };
 
-extern void* g_0000000141D709B8; // 0x141D709B8
+extern long long g_0000000141D709B8;   // 0x0000000141D709B8
 struct Counter_1406AB240
 {
     void SetCount(long long nCount);   // 0x00000001406AB240
@@ -21,7 +21,7 @@ struct Counter_1406AB240
 // 0x1406AB1E0
 void sub_00000001406AB1E0(Widget* panel)
 {
-    ((Counter_1406AB240*)panel)->SetCount((long long)g_0000000141D709B8);
+    ((Counter_1406AB240*)panel)->SetCount((long long)(*(void**)&g_0000000141D709B8));
     for (Widget** it = panel->begin, **last = panel->begin + panel->count; it != last; ++it) {
         Widget* child = *it;
         if (child->active)

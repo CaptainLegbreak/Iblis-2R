@@ -9,7 +9,6 @@ struct String_140823D10
 };
 
 extern String_140823D10 g_0000000142068590;   // 0x0000000142068590
-// iblis: differs the atexit destructor 0x1415BA960 sees only the data pointer; the whole string lives here
 void sub_00000001415BA960();   // 0x00000001415BA960
 
 struct Initializer_0000000140823D10

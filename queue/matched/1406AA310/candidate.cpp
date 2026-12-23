@@ -38,7 +38,6 @@ struct BlzHashTable
 unsigned long long sub_0000000140064860(const void* pKey, unsigned long long nKeyLength);   // 0x0000000140064860
 
 extern char g_00000001420623D8[];   // 0x1420623D8
-// iblis: differs the rehash template takes the table struct base, not the verified scalar global
 
 // Rehashes the global map at 0x1420623D8.
 // 0x1406AA310

@@ -27,7 +27,7 @@ inline IAllocator* GetAllocator()
 void sub_000000014157AA04(void* pMember);   // 0x000000014157AA04
 // iblis: differs the verified tree declares void(); this call passes the member pointer in rcx
 extern const char g_00000001415E6BD0[];   // 0x00000001415E6BD0
-extern const char g_00000001415E5B60[];   // 0x00000001415E5B60
+extern void* g_00000001415E5B60[];   // 0x00000001415E5B60
 
 struct Object_1407C2690
 {
@@ -57,7 +57,7 @@ Object_1407C2690* sub_00000001407C2690(Object_1407C2690* pThis, unsigned int nFl
             pAlloc->Free(p);
     }
     sub_000000014157AA04(pThis->pAt28);
-    pThis->pVtbl = g_00000001415E5B60;
+    pThis->pVtbl = (const char*)g_00000001415E5B60;
     if (nFlags & 1)
         GetAllocator()->Free(pThis);
     return pThis;

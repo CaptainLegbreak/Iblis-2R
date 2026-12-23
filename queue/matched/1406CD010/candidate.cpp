@@ -5,7 +5,6 @@ unsigned long long sub_00000001400649B0(const char*,unsigned long long); // 0x00
 struct Message{unsigned long long target,action;void*data;bool flag;};
 struct UI{void**table;char pad[0xB0];bool bInputHandled;};
 extern UI* g_0000000141EF6910; // 0x0000000141EF6910
-// iblis: differs only the input-handled flag at 0xB8 is named here
 
 struct KeyEvent_1406CD010
 {

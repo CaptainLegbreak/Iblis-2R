@@ -3,7 +3,8 @@
 // (0x1406732B0), with its own vtable, empty pointers and four 0xFF-defaulted values.
 #include <new>
 struct Allocator_140682150 { virtual void Slot0(); virtual void* Allocate(unsigned long long, unsigned long long); };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 struct Panel_1406732B0;
 Panel_1406732B0* sub_00000001406732B0(Panel_1406732B0* pThis, const char* szName, void* pOwner);   // 0x00000001406732B0
 extern const char g_0000000141745C20[];   // 0x0000000141745C20
@@ -62,6 +63,6 @@ struct Object_1406BDE20 : Base_1406BDE20
 // 0x00000001406BDE20
 Object_1406BDE20* sub_00000001406BDE20(void* pUnused, void* a, void* b)
 {
-    void* p = ((Allocator_140682150*)g_0000000141A87F18)->Allocate(0x5A8, 4);
+    void* p = ((Allocator_140682150*)((char*)&g_0000000141A87F18))->Allocate(0x5A8, 4);
     return p ? new (p) Object_1406BDE20(a, b) : nullptr;
 }

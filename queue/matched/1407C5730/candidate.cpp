@@ -27,7 +27,6 @@ extern sub_00000001407B6C00_ClientPtr g_0000000141F40E20;   // 0x0000000141F40E2
 // iblis: differs this unit's own view of the types; same registers and sizes
 extern char g_0000000141D32F78[];                    // 0x0000000141D32F78
 extern Context_1407B7D20 g_0000000141D32F88;    // 0x0000000141D32F88
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 // One achievement's progress: a mask of the steps done and the mask of steps that completes it.
 struct Achievement_1407C5730

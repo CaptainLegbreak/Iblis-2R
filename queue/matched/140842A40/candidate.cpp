@@ -37,7 +37,6 @@ struct BlzHashTable : UIntHashTable_14008B260
     void*& sub_0000000140842A40(const unsigned int& nKey);
 };
 extern BlzHashTable g_0000000141D0B5A0;   // 0x0000000141D0B5A0
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Emplaced_140842A40
 {

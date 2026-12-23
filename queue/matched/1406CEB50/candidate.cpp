@@ -37,7 +37,6 @@ struct GlyphSet_1406CEB50
     char pad10[0x18];
 };
 extern GlyphSet_1406CEB50 g_0000000141E29060[14];   // 0x0000000141E29060
-// iblis: differs the 14 glyph sets are typed here to reach their fields; the at-exit destructor only needs their storage
 
 struct Element_1415B91D0
 {
@@ -68,7 +67,6 @@ struct FaceAllocator_1406CEB50
     const FaceAllocatorVtbl_1406CEB50* pVtbl;
 };
 extern FaceAllocator_1406CEB50 g_0000000141A87EB8;   // 0x0000000141A87EB8
-// iblis: differs the storage is the face allocator object; its initializer only writes its vtable
 
 struct Face_1406CEB50
 {

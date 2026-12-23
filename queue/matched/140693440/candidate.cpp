@@ -35,7 +35,8 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // A buffer freed through the global allocator.
 struct Buffer_140693440
@@ -44,7 +45,7 @@ struct Buffer_140693440
     ~Buffer_140693440()
     {
         if (pData)
-            reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pData);
+            reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Free(pData);
     }
 };
 

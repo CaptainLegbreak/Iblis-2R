@@ -22,7 +22,6 @@ void sub_00000001415B9BB0();   // 0x00000001415B9BB0
 // iblis: differs the static's destructor; LTCG folded its this pointer to the global
 
 extern Global_1407C14D0 g_0000000142067CE0;   // 0x0000000142067CE0
-// iblis: differs the object itself; the destructor unit only needs its address
 
 struct Initializer_00000001407C14D0
 {

@@ -6,8 +6,7 @@ int sub_0000000140823E40(void* pSetting);   // 0x0000000140823E40
 // iblis: differs this caller tests the returned int
 
 struct D2UIPointStrc { int nX, nY; };
-extern void* g_0000000141EDADD0;   // 0x0000000141EDADD0
-// iblis: differs this unit reads the cursor position as one point
+extern int g_0000000141EDADD0;   // 0x0000000141EDADD0
 
 struct Widget_1406C2650;
 struct Focus_1406C2650

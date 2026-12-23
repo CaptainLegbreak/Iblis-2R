@@ -4,11 +4,11 @@ struct Iface_1406D09D0
     virtual void v4();
 };
 struct Storage_1406D09D0 { void* vtbl; };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-// iblis: differs legacy source spelling; ABI-identical to the verified type
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // 0x00000001406D09D0
 void sub_00000001406D09D0()
 {
-    reinterpret_cast<Iface_1406D09D0*>((Storage_1406D09D0*)g_0000000141A87F18)->v4();
+    reinterpret_cast<Iface_1406D09D0*>((Storage_1406D09D0*)((char*)&g_0000000141A87F18))->v4();
 }

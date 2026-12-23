@@ -1,0 +1,25 @@
+class Heap_140D141B0
+{
+public:
+    virtual void v0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
+};
+extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+extern void* g_000000014179C890[];   // 0x0000000141746158
+
+struct Panel_1406732B0;
+Panel_1406732B0* sub_00000001406732B0(Panel_1406732B0* pThis, const char* szName, void* pOwner);   // 0x00000001406732B0
+
+// Allocates the object from the heap, runs the base constructor with the two arguments and installs the derived vtable.
+// 0x00000001406C2560
+void* sub_00000001406C2560(void* pOwner, void* pFirst, void* pSecond)
+{
+    void* pMemory = ((Heap_140D141B0*)g_0000000141A87F18)->Alloc(0x558, 4);
+    if (pMemory)
+    {
+        ((void*)sub_00000001406732B0((Panel_1406732B0*)pMemory, (const char*)pFirst, pSecond));
+        *(void***)pMemory = g_000000014179C890;
+        return pMemory;
+    }
+    return 0;
+}

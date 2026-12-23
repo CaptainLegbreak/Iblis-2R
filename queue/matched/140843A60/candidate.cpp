@@ -110,7 +110,6 @@ struct Array_1415BAB70
     Gap_140843A60 sub_0000000140847210(Item_140843A60* pWhere);   // 0x0000000140847210
 };
 extern Array_1415BAB70 g_0000000141E4B1F8;   // 0x0000000141E4B1F8
-// iblis: differs the same global, seen through the types this unit names
 
 __forceinline void Reserve_140843A60(Array_1415BAB70& t, unsigned long long nWanted)
 {

@@ -44,7 +44,6 @@ struct Index_140810BF0
     unsigned int nValue;                    // 0x00
 };
 extern int g_0000000141D38140;   // 0x0000000141D38140
-// iblis: differs the invalid index is a one-member class; the compiler reads it again at every compare
 extern const unsigned short g_0000000141DE7530[256];   // 0x0000000141DE7530
 
 struct Value_140810BF0

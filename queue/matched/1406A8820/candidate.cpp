@@ -8,7 +8,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // A global allocator object; this table frees its nodes and buckets through it rather than the engine allocator.
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // A buffer freed through the engine allocator unless the capacity is negative (borrowed storage).
 struct Buffer_1406A8820
@@ -54,7 +55,7 @@ void sub_00000001406A8820(Map_1406A8820* pMap)
             {
                 Node_1406A8820* pNext = pNode->pNext;
                 pNode->~Node_1406A8820();
-                ((IAllocator_415AEB00*)g_0000000141A87F18)->Free(pNode);
+                ((IAllocator_415AEB00*)((char*)&g_0000000141A87F18))->Free(pNode);
                 pNode = pNext;
             }
             pMap->ppBuckets[nBucket] = nullptr;

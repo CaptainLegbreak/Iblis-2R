@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_000000014075B2E0* Item_default_instance_;   // 0x0000000141DDCEC8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014075B2E0* g_0000000141DDCED0;   // 0x0000000141DDCED0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* Item_descriptor_;   // 0x0000000141EF8660
 extern void* InventoryState_descriptor_;   // 0x0000000141EF8650
 

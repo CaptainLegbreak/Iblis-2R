@@ -31,7 +31,6 @@ void sub_00000001407C1130(Queue_1407C1130* pQueue, Job_1407C1130* pJob, int nPri
 
 extern void* g_0000000141717C38[];   // 0x0000000141717C38
 extern const void* const g_00000001417541D8[];   // 0x00000001417541D8
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct RefCount_1407C4B00
 {

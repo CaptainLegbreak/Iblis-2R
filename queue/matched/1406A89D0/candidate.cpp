@@ -9,8 +9,9 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 // an allocator object whose class this unit does not know
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-static __forceinline IAllocator_415AEB00* Allocator_1406A89D0() { return reinterpret_cast<IAllocator_415AEB00*>(g_0000000141A87F18); }
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
+static __forceinline IAllocator_415AEB00* Allocator_1406A89D0() { return reinterpret_cast<IAllocator_415AEB00*>((char*)&g_0000000141A87F18); }
 
 typedef unsigned long long uint64_t;
 uint64_t sub_0000000140064860(const void* key, uint64_t len);   // 0x0000000140064860

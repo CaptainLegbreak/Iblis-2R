@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000140722320* QuestUpdate_default_instance_;   // 0x0000000141DDCD68
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140722320* g_0000000141DDCD70;   // 0x0000000141DDCD70
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* QuestUpdate_descriptor_;   // 0x0000000141EF8278
 extern void* QuestUpdate_QuestProgressDetails_descriptor_;   // 0x0000000141EF8290
 

@@ -81,7 +81,6 @@ struct Array_1415BB7B0
     Gap_1408F4530 InsertGap(Element_140834E10* pPosition, unsigned long long n);
 };
 extern Array_1415BB7B0 g_0000000141E4EC50;   // 0x0000000141E4EC50
-// iblis: differs the same object, seen through the types this unit names
 
 // Makes room for one element at a position, growing the array when it is full.
 // 0x00000001408F4530

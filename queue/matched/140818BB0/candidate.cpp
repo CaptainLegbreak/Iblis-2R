@@ -30,15 +30,15 @@ struct Deletable_0000000140714120
     virtual ~Deletable_0000000140714120();
 };
 
-extern void* FileOptions_default_instance_;   // 0x0000000141DEA160
+extern Deletable_0000000140714120* FileOptions_default_instance_;   // 0x0000000141DEA160
 extern void* FileOptions_reflection_;   // 0x0000000141EFC130
-extern void* g_0000000141DEA288;   // 0x0000000141DEA288
+extern Deletable_0000000140714120* g_0000000141DEA288;   // 0x0000000141DEA288
 extern void* MessageOptions_reflection_;   // 0x0000000141EFC138
-extern void* LogMessageOptions_default_instance_;   // 0x0000000141DEA148
+extern Deletable_0000000140714120* LogMessageOptions_default_instance_;   // 0x0000000141DEA148
 extern Deletable_0000000140714120* LogMessageOptions_reflection_;   // 0x0000000141EFC120
-extern void* g_0000000141DEA140;   // 0x0000000141DEA140
+extern Deletable_0000000140714120* g_0000000141DEA140;   // 0x0000000141DEA140
 extern void* FieldOptions_reflection_;   // 0x0000000141EFC128
-extern void* LogFieldOptions_default_instance_;   // 0x0000000141DEA168
+extern Deletable_0000000140714120* LogFieldOptions_default_instance_;   // 0x0000000141DEA168
 extern Deletable_0000000140714120* LogFieldOptions_reflection_;   // 0x0000000141EFC148
 struct IProvider;
 extern IProvider* g_0000000141DEA178;   // 0x0000000141DEA178

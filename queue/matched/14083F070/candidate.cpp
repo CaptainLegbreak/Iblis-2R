@@ -216,7 +216,6 @@ struct Array_1415BAB70
 };
 
 extern Array_1415BAB70 g_0000000141E4B1F8;   // 0x0000000141E4B1F8
-// iblis: differs the same global, seen through the types this unit names
 
 struct Object_14083F070
 {

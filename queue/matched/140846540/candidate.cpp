@@ -335,7 +335,6 @@ struct Array_1415BAB70
     __forceinline Entry_140846540* Find(unsigned int nHash) { const Span_140846540 t = { pData, nSize }; return FindIn(t, nHash); }
 };
 extern Array_1415BAB70 g_0000000141E4B1F8;   // 0x0000000141E4B1F8
-// iblis: differs the same global, seen through the types this unit names
 
 struct ObjectRef_140846540;
 struct Children_140846540
