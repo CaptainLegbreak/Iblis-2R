@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C00E40",
+ "target": "sub_0000000140C00E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey_140C0FDC0, std::H$03::?$_Atomic_storage::load, GetTarget, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140C00E40",
+  "0x0000000140C0FDC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b6ba92681d6b3afb240bf0cb1ecbefb64ae28f41de39de2e3221eae4d893091d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:17:38",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": []
+}
