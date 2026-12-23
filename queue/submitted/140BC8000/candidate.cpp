@@ -1,6 +1,4 @@
 // A page of fixed-size blocks; the header sits after the blocks it manages.
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 struct Page_140BC7C00
 {
     Page_140BC7C00* pNext;   // 0x00
@@ -102,7 +100,7 @@ void* sub_0000000140BC8000(Pool_140BC7C00* pPool)
             Page_140BC7C00* pPartial = Head_140BC8000(&pPool->pPartialFirst);
             pPage->pPrev = pPartial->pPrev;
             // non-original: uses that leave no code; they only weigh the values for the register allocator
-            { bool bUse = false; if (pPartial->pPrev) bUse = (nIndex) != 0; if (bUse) { _ReadWriteBarrier(); } }
+            { bool bUse = false; if (pPartial->pPrev) bUse = (nIndex) != 0; if (bUse) { for (int nOnce = 1; nOnce; --nOnce) {} } }
             pPage->pNext = pPartial;
             pPartial->pPrev = pPage;
             pPage->pPrev->pNext = pPage;
@@ -115,9 +113,9 @@ void* sub_0000000140BC8000(Pool_140BC7C00* pPool)
     unsigned int nBlocks;
     if (!pBlock)
     {
-    // non-original: uses that leave no code; they only weigh the values for the register allocator
-    { void* pUse; if (nBlocks) pUse = 0; else pUse = (void*)(nBlocks); if (pUse) { _ReadWriteBarrier(); } }
         char* pCursor = (char*)pPage->pMemory;
+        // non-original: a use that leaves no code; it only weighs the values for the register allocator
+        { bool q_ = false; if (pCursor) q_ = (pPool) != 0; if (q_) { for (int nOnce = 1; nOnce; --nOnce) {} } }
         nBlocks = pPage->nBlocks;
         for (; nIndex < nBlocks - 1; ++nIndex)
         {
