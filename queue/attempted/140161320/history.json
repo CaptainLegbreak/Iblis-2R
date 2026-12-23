@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:19:22Z",
+  "released": "2026-12-23 22:30:53Z",
+  "reason": "register choice only, 15 bytes: best source has 0x140189160 as a static noinline copy (UI is a scale node), GetFrameSize's result read through the returned pointer, Point operator-. The original keeps the UI pointer in rdx and the sprite holder in rax; ours puts them in rax and r9 (bEnabled in ecx, not eax). equiv.py refuses it only because both read the y half of the Point home slot. automut depth 2 twice found nothing more.",
+  "compiles": 30,
+  "distance": 15,
+  "last_problem": "sub_0000000140161320: 15 byte(s) differ, first at +0x1d: ours 05 00 00 00 00 48 85 c0 / original 15 ce 55 d9 01 48 85 d2",
+  "best": true
+ }
+]
