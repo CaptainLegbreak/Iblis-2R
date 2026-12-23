@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F4E680",
+ "target": "Owner_140F4E680::sub_0000000140F4E680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, ??B?$atomic@H@std@@QEBAHXZ, Buffer_140F6AD80::AddRef, Buffer_140F6AD80::Release, Buffer_140F6AD80::Delete, Buffer_140F6AD80::SetCount, Buffer_140F6AD80::GetRoom, BufferPtr::BufferPtr, BufferPtr::BufferPtr, BufferPtr::~BufferPtr, Append, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140F4E680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x10 -> +0x8, rsi home +0x18 -> +0x10; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "8db0416d60345857c979b18faac17b2c3977b3a5882db3852daf6a715796da49",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:28:08",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
