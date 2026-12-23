@@ -9,5 +9,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-n5kt",
+  "contributor": "claude",
+  "claimed": "2026-12-23 00:41:30Z",
+  "released": "2026-12-23 00:44:22Z",
+  "reason": "one register: the first release after the call loads the vtable into r8 in the image, into rax here (xadd uses edx in both). Tried: temporaries and named names, nested helpers, int/uchar results, four release forms, fetch_sub, walk.py for a minute; everything else equal. Same base as 0x1407F0DA0",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "Factory_1407F1190::ByKey: ours is 404 bytes, the original is 405",
+  "best": true
  }
 ]
