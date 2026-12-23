@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "time": "2026-12-23 20:00:15Z",
+  "reason": "Not compiled: its last branch goes to 0x140E1B851, a block outside the function that no function entry covers, so the listing is only a piece of a larger split function (bytes to floats, 16, 4 and 1 at a time, scaled by 1 over a 16-bit value)."
+ }
+]
