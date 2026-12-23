@@ -5,7 +5,8 @@ struct Array_1410F4430;
 void sub_00000001410F4430(Array_1410F4430* pArray);   // 0x00000001410F4430
 struct Array_1410F41A0;
 void sub_00000001410F41A0(Array_1410F41A0* pArray);   // 0x00000001410F41A0
-void sub_0000000140900760(void* pObject);   // 0x0000000140900760
+struct Map_140900760;
+void sub_0000000140900760(Map_140900760* pMap);   // 0x0000000140900760
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 struct Lock_1411201C0
@@ -41,14 +42,22 @@ struct MemberD_1411201C0
 {
     char data[0x20];
 
-    __forceinline ~MemberD_1411201C0() { sub_0000000140900760(this); }
+    __forceinline ~MemberD_1411201C0() { sub_0000000140900760((Map_140900760*)this); }
 };
-struct Owned_1411201C0
+struct Table_1411223D0;
+struct Deleter_1411223D0
 {
-    void* p;
+    void operator()(Table_1411223D0* pTable) const;   // 0x00000001411223D0
+};
+struct Owned_1411201C0 : Deleter_1411223D0
+{
+    Table_1411223D0* p;
 
-    void sub_00000001411223D0(void* pOwned);   // 0x00000001411223D0
-    __forceinline ~Owned_1411201C0() { if (p) sub_00000001411223D0(p); }
+    __forceinline ~Owned_1411201C0()
+    {
+        if (p)
+            Deleter_1411223D0()(p);
+    }
 };
 struct Base_1411201C0
 {

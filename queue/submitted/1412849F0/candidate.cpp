@@ -1,6 +1,7 @@
+// iblis: std:c++17
+// Asks the service for the reply to a request (its two ids from this object, the request's kind and data) into a
+// local reply message, and hands the reply to this object's callback when the call succeeded.
 #include "D2R/Allocator.h"
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
@@ -75,14 +76,13 @@ struct Message_1411CB960 : Base_1411CB960
     Message_1411CB960()
     {
         sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         aHasBits[0] = 0;
         nCachedSize = 0;
-        pString40 = pEmpty;
-        pString58 = pEmpty;
-        pString60 = pEmpty;
-        pString68 = pEmpty;
-        pString70 = pEmpty;
+        pString40 = g_0000000141DEAF58;
+        pString58 = g_0000000141DEAF58;
+        pString60 = g_0000000141DEAF58;
+        pString68 = g_0000000141DEAF58;
+        pString70 = g_0000000141DEAF58;
         p38 = nullptr;
         p18 = nullptr;
         b78 = false;
@@ -94,29 +94,10 @@ struct Message_1411CB960 : Base_1411CB960
     }
 };
 
-struct Request_1412849F0
-{
-    int nKind;                              // 0x00
-    char _unk0x04[4];
-    void* p08;                              // 0x08
-    char _unk0x10[8];
-    void* pData;                            // 0x18
-};
-
-struct Service_1412849F0;
-struct ServiceVtbl_1412849F0
-{
-    void* apSlots[5];
-    bool (*pfnRequest)(Service_1412849F0* pThis, int nFirst, int nSecond, int nKind, void* pData, Message_1411CB960* pReply);
-};
 struct Service_1412849F0
 {
-    ServiceVtbl_1412849F0* pVtbl;           // 0x00
-    bool Request(int nFirst, int nSecond, int nKind, void* pData, Message_1411CB960* pReply)
-    {
-        bool (*pfnRequest)(Service_1412849F0*, int, int, int, void*, Message_1411CB960*) = pVtbl->pfnRequest;
-        return pfnRequest(this, nFirst, nSecond, nKind, pData, pReply);
-    }
+    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
+    virtual bool Request(int nFirst, int nSecond, int nKind, void* pData, Message_1411CB960* pReply);   // slot 5
 };
 struct EventSinkHolder
 {
@@ -142,7 +123,13 @@ struct Function_1412849F0
     ICallable_1412849F0* Get() { return bOnHeap ? (ICallable_1412849F0*)(nStorage & ~1ull) : (ICallable_1412849F0*)this; }
 };
 
-
+struct Request_1412849F0
+{
+    int nKind;                              // 0x00
+    char _unk0x04[4];
+    char _unk0x08[0x10];
+    void* pData;                            // 0x18
+};
 
 struct Client_1412849F0
 {
@@ -154,18 +141,18 @@ struct Client_1412849F0
     void sub_00000001412849F0(Request_1412849F0* pRequest);
 };
 
-inline bool Ask(Service_1412849F0* p, int a, int b, Request_1412849F0* r, Message_1411CB960* m) { bool (*pfn)(Service_1412849F0*, int, int, int, void*, Message_1411CB960*) = p->pVtbl->pfnRequest; return pfn(p, a, b, r->nKind, r->pData, m); }
-inline bool Ask2(int a, int b, int c, void* d, Message_1411CB960* m) { Service_1412849F0* p = g_0000000141EBC5B8.pSink; bool (*pfn)(Service_1412849F0*, int, int, int, void*, Message_1411CB960*) = p->pVtbl->pfnRequest; return pfn(p, a, b, c, d, m); }
-inline bool Ask3(int a, int b, int c, void* d, Message_1411CB960& m) { Service_1412849F0* p = g_0000000141EBC5B8.pSink; bool (*pfn)(Service_1412849F0*, int, int, int, void*, Message_1411CB960*) = p->pVtbl->pfnRequest; return pfn(p, a, b, c, d, &m); }
-// Asks the service for the reply to a request into a local reply message and, when there is one, hands it to this object's
-// callback, then destroys it.
+// non-original: passes the kind on through a local; the original probably calls an accessor here
+__forceinline int ByValue(int nValue)
+{
+    int nLocal = nValue;
+    int& rLocal = nLocal;
+    return rLocal;
+}
+
 // 0x00000001412849F0
 void Client_1412849F0::sub_00000001412849F0(Request_1412849F0* pRequest)
 {
     Message_1411CB960 tReply;
-    Message_1411CB960* pReply = &tReply;
-    void* pData = pRequest->pData;
-    Service_1412849F0* pSink = g_0000000141EBC5B8.pSink;
-    if (pSink->Request(nFirst, nSecond, pRequest->nKind, pData, pReply))
+    if (g_0000000141EBC5B8.pSink->Request(nFirst, nSecond, ByValue(pRequest->nKind), pRequest->pData, &tReply))
         tCallback.Get()->Invoke(&tReply);
 }

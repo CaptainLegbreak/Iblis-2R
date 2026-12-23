@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141284B40",
+ "target": "Client_141284B40::sub_0000000141284B40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reply_141284B40::Reply_141284B40, Reply_141284B40::~Reply_141284B40, Function_141284B40::Get, ByValue"
+ ],
+ "functions_verified": [
+  "0x0000000141284B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "74be8d0c97d097b506a1e94965d93d0f1a0d479ddc0a47c8409fd16d361a40b9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:20:42",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-21 06:08:18Z",
+   "released": "2026-12-21 14:14:52Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}
