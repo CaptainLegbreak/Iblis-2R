@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400AF2B0",
+ "target": "sub_00000001400AF2B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Handle_1400AF2B0::Handle_1400AF2B0, Handle_1400AF2B0::Handle_1400AF2B0, Handle_1400AF2B0::~Handle_1400AF2B0, Resolve, Queue, HandleEvents"
+ ],
+ "functions_verified": [
+  "0x00000001400AF2B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0d93d52c0368f619d9a7a9d229534feae7c9a411a9085b0cee3a8dbed8aaf470",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:50:19",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": []
+}
