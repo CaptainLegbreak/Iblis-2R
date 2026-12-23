@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:34:00Z",
+  "released": "2026-12-23 21:38:08Z",
+  "reason": "505 vs 504 after the LTCG drop: frame 0x10 bigger; the original reuses the callback count's slot [rsp+0x30] for the file handle and keeps the record count in ebp, bytes in r15. See NOTES.md.",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "sub_00000001402490B0: ours is 512 bytes, the original is 504",
+  "best": true
+ }
+]

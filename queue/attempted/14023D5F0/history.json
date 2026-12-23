@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:34:00Z",
+  "released": "2026-12-23 21:38:08Z",
+  "reason": "360 vs 358 bytes, same code but for the order inside if (pFile): the original loads each vtable after setting rcx (and after the +0x130 byte store); ours loads it first into r8/r9. Strlen forms and slot reuse solved; see NOTES.md.",
+  "compiles": 7,
+  "distance": 1002,
+  "last_problem": "sub_000000014023D5F0: ours is 360 bytes, the original is 358",
+  "best": true
+ }
+]
