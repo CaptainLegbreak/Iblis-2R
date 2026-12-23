@@ -19,5 +19,16 @@
   "distance": null,
   "last_problem": "the bytes match, but the target has _ReadWriteBarrier() written into it. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source without it.",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:20:07Z",
+  "released": "2026-12-23 05:23:31Z",
+  "reason": "near: only r14/r15 (this and the bucket index) swapped",
+  "compiles": 2,
+  "distance": 17,
+  "last_problem": "Owner_14111F640::sub_000000014111F640: 17 byte(s) differ, first at +0x5: ours 56 48 83 ec 30 4c 8b f1 / original 57 48 83 ec 30 4c 8b f9",
+  "best": true
  }
 ]
