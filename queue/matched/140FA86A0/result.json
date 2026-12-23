@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FA86A0",
+ "target": "Registry_140FA86A0::Registry_140FA86A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Free_140F3DD50, Shared_0000000140614050::Shared_0000000140614050, Shared_0000000140614050::Count, Shared_0000000140614050::AddRef, Shared_0000000140614050::Release, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_140F3DD50::Data, Text_140F3DD50::Length, UText_140F3DD50::?$Ref_140F3DD50::?$Ref_140F3DD50, UText_140F3DD50::?$Ref_140F3DD50::~?$Ref_140F3DD50, Name_140F3DD50::Data, Name_140F3DD50::Length, Name_140F3DD50::~Name_140F3DD50, Name_140F3DD50::Name_140F3DD50, UShared_0000000140614050::?$Ref_140F3DD50::?$Ref_140F3DD50, UShared_0000000140614050::?$Ref_140F3DD50::~?$Ref_140F3DD50, Value_140F3DD50::~Value_140F3DD50, Value_140F3DD50::Value_140F3DD50, Link_140F3DD50::Link_140F3DD50, NodeBase_140F3DD50::NodeBase_140F3DD50, Node_140F3DD50::Node_140F3DD50, Allocate_140F3DD50, Table_140F3DD50::Table_140F3DD50, Table_140F3DD50::Table_140F3DD50, Table_140F3DD50::~Table_140F3DD50, Table_140F3DD50::Rehash, HashOf_140F3DD50, Set_140F3DD50, InsertAfter_140F3DD50, ULink_140F3DD50::?$Ref_140F3DD50::?$Ref_140F3DD50, ULink_140F3DD50::?$Ref_140F3DD50::~?$Ref_140F3DD50, ULink_140F3DD50::?$Ref_140F3DD50::Assign, UNode_140F3DD50::?$Ref_140F3DD50::?$Ref_140F3DD50, UNode_140F3DD50::?$Ref_140F3DD50::~?$Ref_140F3DD50, SpinGuard_140FA86A0::SpinGuard_140FA86A0, SpinGuard_140FA86A0::~SpinGuard_140FA86A0, Event_140FA86A0::Add, Lock_140FA86A0::Lock_140FA86A0, RegistryBase_140FA86A0::RegistryBase_140FA86A0, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x00000001407E6270",
+  "0x00000001407FD730",
+  "0x0000000140F3DD50",
+  "0x0000000140FA86A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0e7e2f0692ad1b4acb612f47ab3f509fe59711cffc73b2da4c6bcf4449dd1c68",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 03:52:15",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:51:14Z",
+   "released": "2026-12-22 09:01:12Z",
+   "reason": "48 instructions off, 401 vs 455 bytes: registry constructor written from 0x140F3C030's best and verified 0x140FA8870/0x1410993A0. The image keeps the temporary table's four fields in registers (ebx, r14, r15d, r12d) as well as on the stack and reloads them only after the fill loop; 1,100 variants of the table constructor, the loop and the swap did not give that. Same blocker as 0x140F3C030",
+   "compiles": 3,
+   "distance": 1053,
+   "last_problem": "Registry_140FA86A0::Registry_140FA86A0: ours is 402 bytes, the original is 455",
+   "best": true
+  },
+  {
+   "chat": "2r-w3zu",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:49:05Z",
+   "released": "2026-12-22 14:54:42Z",
+   "reason": "444 bytes or so (from 402) by not inlining the allocation result through a local; layout of the rehash still open",
+   "compiles": 1,
+   "distance": 1011,
+   "last_problem": "Registry_140FA86A0::Registry_140FA86A0: ours is 466 bytes, the original is 455",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:40:53Z",
+   "released": "2026-12-22 22:36:11Z",
+   "reason": "Nothing new: the dropped byte buffer makes it 470 bytes (75 on my score against 71), so the best source stays. The temporary table's fields live in registers beside their stack copies in the original: likely the case described in the lessons as 'members kept in registers because no callee keeps the address', so define every function that gets the table as static in the unit.",
+   "compiles": 2,
+   "distance": 1011,
+   "last_problem": "Registry_140FA86A0::Registry_140FA86A0: ours is 466 bytes, the original is 455"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:24:36"
+}

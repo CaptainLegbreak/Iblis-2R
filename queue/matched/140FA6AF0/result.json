@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FA6AF0",
+ "target": "sub_0000000140FA6AF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::H$03::?$_Atomic_integral::operator--, Shared_0000000140614050::Release, Data_140FA6AF0, HasText_140FA6AF0, Ref_140FA6AF0::Name, Ref_140FA6AF0::~Ref_140FA6AF0, Handle_0000000140FA83E0::~Handle_0000000140FA83E0, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140FA6AF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa0",
+   "callee": "0x0000000140FA83E0",
+   "name": "",
+   "argument": 4,
+   "removed": "xor r9d, r9d",
+   "bytes": "4533c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1d699feda9ff837261ae14b609593278ae4a43ac447616f1cc4190fc54621ec3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 04:24:33",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:24:36"
+}

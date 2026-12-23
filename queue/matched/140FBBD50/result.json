@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FBBD50",
+ "target": "sub_0000000140FBBD50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, AllocateObject, operator new, Place::Place, MemberList::MemberList, ClassInfo::ClassInfo, NewClassInfo, Guid::Guid, MemberInfo::MemberInfo, MemberInfo::Apply, MemberInfo::Apply, MemberInfo::Category, Callback::Callback, ListSizes::ListSizes, Storage::Storage, Traits78::Traits78, Traits88::Traits88, Member1Base::Member1Base, Member1::Member1, Member2Base::Member2Base, Member2::Member2, Handler::Handler, Handler::Set, Settings::Settings, Settings::Settings, Entry::Entry, EntryArray::EntryArray, EntryArray::Grown, EntryArray::PushBack, EntryArray::~EntryArray, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::With, IntSettings::With, IntSettings::~IntSettings, AddFirst, Add"
+ ],
+ "functions_verified": [
+  "0x00000001407EED70",
+  "0x0000000140FBBD50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4c5",
+   "callee": "0x0000000140F80050",
+   "name": "",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "55bc1f9edfe2e713b9bfb387ecb62b09215085fc64fde648603cd2c119ea3d31",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:09:13",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l11q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 23:58:01Z",
+   "released": "2026-12-23 00:40:37Z",
+   "reason": "every line equal except rsi and rdi swapped (class and last member); source in handoff/lane11-files/classinfo/140FBBD50-close.cpp",
+   "compiles": 2,
+   "distance": 1007,
+   "last_problem": "sub_0000000140FBBD50: ours is 1461 bytes, the original is 1454",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:24:36"
+}

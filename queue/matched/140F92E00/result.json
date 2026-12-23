@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F92E00",
+ "target": "sub_0000000140F92E00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocateObject, operator new, Place::Place, MemberList::MemberList, ClassInfo::ClassInfo, NewClassInfo, MemberInfo::Apply, MemberInfo::Apply, MemberInfo::Apply, MemberInfo::Category, Handler::Handler, Settings::Settings, Settings::Settings, Settings::Settings, Entry::Entry, EntryArray::EntryArray, EntryArray::Grown, EntryArray::PushBack, EntryArray::~EntryArray, SwitchSettings::SwitchSettings, SwitchSettings::With, SwitchSettings::~SwitchSettings, NumberSettings::NumberSettings, NumberSettings::With, NumberSettings::~NumberSettings, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::With, IntSettings::With, IntSettings::~IntSettings, AddFirst, Add, Add, Add"
+ ],
+ "functions_verified": [
+  "0x00000001407EED70",
+  "0x0000000140F92E00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a907e64f87fffafd8f4c1d12e733dfd5445a5235929ebd0bb405a5214f304f50",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:10:35",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:24:36"
+}

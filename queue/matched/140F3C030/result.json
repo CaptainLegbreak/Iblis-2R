@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F3C030",
+ "target": "Registry_140F3C030::Registry_140F3C030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Free_140F3DD50, Shared_0000000140614050::Shared_0000000140614050, Shared_0000000140614050::Count, Shared_0000000140614050::AddRef, Shared_0000000140614050::Release, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_140F3DD50::Data, Text_140F3DD50::Length, UText_140F3DD50::?$Ref_140F3DD50::?$Ref_140F3DD50, UText_140F3DD50::?$Ref_140F3DD50::~?$Ref_140F3DD50, Name_140F3DD50::Data, Name_140F3DD50::Length, Name_140F3DD50::~Name_140F3DD50, Name_140F3DD50::Name_140F3DD50, UShared_0000000140614050::?$Ref_140F3DD50::?$Ref_140F3DD50, UShared_0000000140614050::?$Ref_140F3DD50::~?$Ref_140F3DD50, Value_140F3DD50::~Value_140F3DD50, Value_140F3DD50::Value_140F3DD50, Link_140F3DD50::Link_140F3DD50, NodeBase_140F3DD50::NodeBase_140F3DD50, Node_140F3DD50::Node_140F3DD50, Allocate_140F3DD50, Table_140F3DD50::Table_140F3DD50, Table_140F3DD50::Table_140F3DD50, Table_140F3DD50::~Table_140F3DD50, Table_140F3DD50::Rehash, HashOf_140F3DD50, Set_140F3DD50, InsertAfter_140F3DD50, ULink_140F3DD50::?$Ref_140F3DD50::?$Ref_140F3DD50, ULink_140F3DD50::?$Ref_140F3DD50::~?$Ref_140F3DD50, ULink_140F3DD50::?$Ref_140F3DD50::Assign, UNode_140F3DD50::?$Ref_140F3DD50::?$Ref_140F3DD50, UNode_140F3DD50::?$Ref_140F3DD50::~?$Ref_140F3DD50, Lock_140F3C030::Lock_140F3C030, RegistryBase_140F3C030::RegistryBase_140F3C030, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x00000001407E6270",
+  "0x00000001407FD730",
+  "0x0000000140F3C030",
+  "0x0000000140F3DD50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "319e585a5d8de45b37116aa7aecfe4aa69298e451d7d735e8e89821ffd5f1fa7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:40:26",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:30:10Z",
+   "released": "2026-12-22 04:39:41Z",
+   "reason": "ctor of the 140F3C1A0 class: vtbl (base), lock member (InitializeCriticalSectionAndSpinCount 0x20), empty hash table member at +0x30, then Rehash(0x200): temp table with 0x200 zeroed buckets (alloc hook DE7268/1407E2F70), reinsert every node via 140F3DD50 (open), swap, temp dtor (1407FD730 + free hook). Order and calls right; the original keeps the temp's four fields in ebx/rbp/r14d/edi and reloads them only after the reinsert loop, ours works from the stack copy: 338 vs 360",
+   "compiles": 4,
+   "distance": 1018,
+   "last_problem": "Registry_140F3C030::Registry_140F3C030: ours is 338 bytes, the original is 360",
+   "best": true
+  },
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:06:39Z",
+   "released": "2026-12-22 05:13:06Z",
+   "reason": "temporary table fields kept in callee-saved registers in the original; see NOTES.md for the next try",
+   "compiles": 1,
+   "distance": 1018,
+   "last_problem": "Registry_140F3C030::Registry_140F3C030: ours is 342 bytes, the original is 360"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:24:36"
+}

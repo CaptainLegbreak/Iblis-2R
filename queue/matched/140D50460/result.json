@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D50460",
+ "target": "Scroll_140D50460::Draw",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0xe013e0bd::D2UIPointStrc::D2UIPointStrc, ?A0xe013e0bd::D2UIRectStrc::D2UIRectStrc, GetRectInlined_140D50460, GetPlace_140D50460, FindFirst_140D50460"
+ ],
+ "functions_verified": [
+  "0x0000000140667940",
+  "0x0000000140D50460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "835e90d68a985a98bb2dadf66b0e93f0b786ce6687e4d556e4cdbf33e01c74ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 03:53:21",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:24:36"
+}

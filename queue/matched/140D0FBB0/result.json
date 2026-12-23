@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D0FBB0",
+ "target": "sub_0000000140D0FBB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SpriteMode_140D0FBB0, IsKind_140D0FBB0, Cast_140D0FBB0"
+ ],
+ "functions_verified": [
+  "0x0000000140D0FBB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "272deffe117fa7f8bc0a24a9d5df0afc8512694c61fc8c7d811b79867909bce0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:19:46",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 13:42:12Z",
+   "released": "2026-12-22 18:13:43Z",
+   "reason": "Close (only the UI pointer load placement): the panel setup matches when 0x140667550 is declared under its sub_ name (two functions share the UI_FindDescendantByName name and the marker map takes one address for both). The original reads g_0000000141EF6910 before storing the legend pointer; ours stores first. Tried a local for the UI pointer, a separate sprite-mode flag and a store inside the cast loop. Candidate in work/.",
+   "compiles": 12,
+   "distance": 1006,
+   "last_problem": "sub_0000000140D0FBB0: ours is 377 bytes, the original is 371",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:24:36"
+}

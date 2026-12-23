@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D47E60",
+ "target": "sub_0000000140D47E60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsUpper, Lower, CompareNoCase, FindExtension"
+ ],
+ "functions_verified": [
+  "0x0000000140D47E60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "833701ab84193c5b9eb6f29645bd0435ee924b4f54a21fad6286370879de2b59",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 03:59:10",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:24:36"
+}

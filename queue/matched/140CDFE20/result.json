@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CDFE20",
+ "target": "sub_0000000140CDFE20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, HelpPanel_0000000140CDFE20::HelpPanel_0000000140CDFE20"
+ ],
+ "functions_verified": [
+  "0x0000000140CDFE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "42f066c5990aee488b18b1b52f40b15b942b339761b3e52c2c3cf8271e405d49",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:14:23",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:24:36"
+}
