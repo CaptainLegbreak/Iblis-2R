@@ -1,0 +1,13 @@
+{
+ "va": "0x0000000140FC57C0",
+ "target": "Object_140FC57C0::Clear",
+ "bytes": 355,
+ "instructions": 98,
+ "states": 25,
+ "differs": "register choice",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

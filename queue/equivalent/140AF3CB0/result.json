@@ -1,0 +1,13 @@
+{
+ "va": "0x0000000140AF3CB0",
+ "target": "sub_0000000140AF3CB0_Cursor::Move",
+ "bytes": 77,
+ "instructions": 26,
+ "states": 7,
+ "differs": "register choice",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

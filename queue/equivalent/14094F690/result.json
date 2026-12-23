@@ -1,0 +1,13 @@
+{
+ "va": "0x000000014094F690",
+ "target": "Object_14094F690::sub_000000014094F690",
+ "bytes": 463,
+ "instructions": 116,
+ "states": 22,
+ "differs": "register choice",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

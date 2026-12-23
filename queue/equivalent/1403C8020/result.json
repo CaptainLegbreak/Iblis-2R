@@ -1,0 +1,13 @@
+{
+ "va": "0x00000001403C8020",
+ "target": "SKILLITEM_ApplyCrushingBlow",
+ "bytes": 932,
+ "instructions": 281,
+ "states": 55,
+ "differs": "register choice",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

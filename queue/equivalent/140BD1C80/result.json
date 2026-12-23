@@ -1,0 +1,22 @@
+{
+ "va": "0x0000000140BD1C80",
+ "target": "sub_0000000140BD1C80",
+ "bytes": 109,
+ "instructions": 26,
+ "states": 3,
+ "differs": "instruction order",
+ "ltcg": [
+  {
+   "callee": "0x0000000140BD4180",
+   "argument": 1
+  },
+  {
+   "callee": "0x0000000140BD4180",
+   "argument": 3
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

@@ -1,0 +1,13 @@
+{
+ "va": "0x00000001406C1920",
+ "target": "Owner_1406C1920::GetItem",
+ "bytes": 190,
+ "instructions": 57,
+ "states": 14,
+ "differs": "instruction order",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

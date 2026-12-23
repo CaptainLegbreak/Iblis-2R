@@ -1,0 +1,13 @@
+{
+ "va": "0x000000014156FA78",
+ "target": "Exception_14156FA78::Exception_14156FA78",
+ "bytes": 60,
+ "instructions": 17,
+ "states": 1,
+ "differs": "instruction order",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

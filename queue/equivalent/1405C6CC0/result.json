@@ -1,0 +1,30 @@
+{
+ "va": "0x00000001405C6CC0",
+ "target": "sub_00000001405C6CC0",
+ "bytes": 384,
+ "instructions": 108,
+ "states": 10,
+ "differs": "instruction order",
+ "ltcg": [
+  {
+   "callee": "0x00000001405C6B50",
+   "argument": 1
+  },
+  {
+   "callee": "0x00000001405C6B50",
+   "argument": 1
+  },
+  {
+   "callee": "0x00000001405D1380",
+   "argument": 1
+  },
+  {
+   "callee": "0x00000001405D1380",
+   "argument": 1
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

@@ -1,0 +1,13 @@
+{
+ "va": "0x0000000140762480",
+ "target": "sub_0000000140762480",
+ "bytes": 133,
+ "instructions": 34,
+ "states": 11,
+ "differs": "register choice",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

@@ -1,0 +1,22 @@
+{
+ "va": "0x000000014015EF90",
+ "target": "sub_000000014015EF90",
+ "bytes": 293,
+ "instructions": 62,
+ "states": 9,
+ "differs": "register choice",
+ "ltcg": [
+  {
+   "callee": "0x0000000140161930",
+   "argument": 1
+  },
+  {
+   "callee": "0x0000000140161930",
+   "argument": 1
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

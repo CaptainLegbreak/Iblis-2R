@@ -1,0 +1,22 @@
+{
+ "va": "0x0000000140401460",
+ "target": "MISSMODE_SetDamageFlags",
+ "bytes": 814,
+ "instructions": 217,
+ "states": 57,
+ "differs": "instruction order",
+ "ltcg": [
+  {
+   "callee": "0x000000014039C790",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001407C0350",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

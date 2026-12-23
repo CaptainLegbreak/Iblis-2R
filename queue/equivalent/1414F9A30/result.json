@@ -1,0 +1,13 @@
+{
+ "va": "0x00000001414F9A30",
+ "target": "Endpoints_1414F9A30::Endpoints_1414F9A30",
+ "bytes": 379,
+ "instructions": 98,
+ "states": 14,
+ "differs": "register choice",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

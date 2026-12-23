@@ -1,0 +1,13 @@
+{
+ "va": "0x00000001412E61E0",
+ "target": "Mask_1412E61E0::sub_00000001412E61E0",
+ "bytes": 351,
+ "instructions": 88,
+ "states": 12,
+ "differs": "register choice",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}

@@ -1,0 +1,13 @@
+{
+ "va": "0x000000014070A680",
+ "target": "sub_000000014070A680",
+ "bytes": 257,
+ "instructions": 46,
+ "states": 1,
+ "differs": "instruction order",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 07:40:41Z"
+}
