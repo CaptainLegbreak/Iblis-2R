@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:28:59Z",
+  "released": "2026-12-23 22:39:21Z",
+  "reason": "register choice only: handle and record swap rsi/rdi (11 bytes); filed equivalent; asmclimb only matched with an aliasing hack; see NOTES",
+  "compiles": 15,
+  "distance": 11,
+  "last_problem": "sub_00000001401AE940: 11 byte(s) differ, first at +0x32: ours fa 66 0f 6e f0 48 8b f1 / original f2 66 0f 6e f0 48 8b f9",
+  "best": true
+ }
+]
