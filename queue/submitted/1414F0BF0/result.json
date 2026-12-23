@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414F0BF0",
+ "target": "sub_00000001414F0BF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140088E90::String_140088E90, String_140088E90::~String_140088E90, String_140088E90::operator=, Iterator::operator*, Iterator::operator[], Iterator::operator--, Iterator::operator-, MakeHeap, SortHeap"
+ ],
+ "functions_verified": [
+  "0x00000001414F0BF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a11d80a5f4317a48f5b28bfead51f4ec8b79ca41df52e85e3edb035054bc42fc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:52:47",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
