@@ -1,6 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-18 19:11:48
-
-Positive anchored SrvHit13 identity, complete primary1690/005AA8B0 and full supported unpaired45D9B0, all current ordinary dependencies. Actual Damage180B+opaque callback release copied from exactImmolationArrow; modern optional area/context save+restore, record10C elemental switch preserved. Seven meaningful source probes + one mechanical missing INCLUDE compile error. First1062/native1061 is NOT a one-byte near hit: game R12/nativeR15, levelR15/nativeR12, firstcalcEDI/native range stack+40, row reload plus nullClassIdLEA/MOV difference and various operands.
-
-Reusing range as intermediatecalc inert, unsigned low32 ClassId gives1064 (nativeMOV restored but other roles remain); std::max authentic header inert1062; separated getter/coordinate declarations inert. Actual default member init each scalarfield expanded1109; supported true head/tail unions of16int default initializers + defaulted constructor recover1062, still same residues. Restored header-free aggregate source1062 in candidate/pre-ctor.cpp; full actual source variants retained. No local helper calls accidentally left (target relocs inspected). No EQUAL claimed; fresh actual calc lifetime/storage evidence needed, not broad grammar.

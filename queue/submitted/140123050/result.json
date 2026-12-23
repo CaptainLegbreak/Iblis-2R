@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140123050",
+ "target": "sub_0000000140123050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Record, Skill, Level, Extra"
+ ],
+ "functions_verified": [
+  "0x0000000140123050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "97a2a95b903e0cba1579b2908df05acd32d85bf1b8bddfb396ff34152ef9ddf4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:19:09",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 17:37:22",
+   "released": "2026-12-19 17:41:40",
+   "reason": "FullprimaryHit1 fivegrounded getter/value-boundary probes; uint32class190/native188, actualLevelInline/record snapshots inert, initializedresult161worse. Broad redundant-guard/argument phase, all8realSpawnBurstslots retained, no tiny2byte claim.",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_0000000140123050: ours is 161 bytes, the original is 188",
+   "best": true
+  }
+ ]
+}

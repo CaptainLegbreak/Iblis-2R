@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140119AF0",
+ "target": "sub_0000000140119AF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ResetLight, Default, UnitType, FramesLeft, Remaining, Owner, Skill, Level, Extra, PATH_GetXPosition, X, PATH_GetYPosition, Y, Stamp"
+ ],
+ "functions_verified": [
+  "0x0000000140119AF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8210f27cb777efd8a8a2e1c35c4343fdd7d82fbed7319d140e875bdf27b14c13",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:19:06",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 19:12:21",
+   "released": "2026-12-19 19:14:58",
+   "reason": "Full primary/9-slot request source1222/native1316; retained source has correct ZERO FOG inventory. Prior inherited asserted coordinate variants REJECTED despitecloser size; see NOTES. Three bounded bodies, no grammar replay.",
+   "compiles": 3,
+   "distance": 1029,
+   "last_problem": "sub_0000000140119AF0: ours is 1222 bytes, the original is 1316",
+   "best": true
+  }
+ ]
+}

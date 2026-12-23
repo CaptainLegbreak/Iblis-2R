@@ -10,20 +10,22 @@ struct Unit{int type,classId;unsigned id;int mode;MissileData*data;char pad18[0x
 struct Record_1400DD730{char pad[0x3A];short sub;char pad3C[0xA];short hitSub;char pad48[0x10];short overlay;char pad5A[2];int param[5];int hitPar[12];char padA0[0xC];unsigned hitCalc;char padB0[0x20];unsigned hitFlags;unsigned short result;char padD6[0x36];unsigned char element;char pad10D[0xBF];};
 struct Skill{char pad[0x80];unsigned auraLength,auraRange;char pad88[0x108];unsigned calc[4];};
 Record_1400DD730* sub_00000001400DD730(unsigned char,int); // 0x00000001400DD730
-void* GetSkill(unsigned char,int); // 0x000000014006CD90
+struct Record_1401B7560;
+Record_1401B7560* GetSkill(unsigned char,int); // 0x000000014006CD90
 Unit* Server(Game*,int,int); // 0x00000001403772D0
 // iblis: differs equivalent known gameplay game/unit prefixes and actualpointerresult/full3formals.
 int sub_00000001403F17D0(Game*,Unit*); // 0x00000001403F17D0
 // iblis: differs actual known collisionintresult andfulltwoformaltypedgameplayview.
 int Evaluate(unsigned char,Unit*,unsigned,int,int); // 0x00000001402C1610
 // iblis: differs equivalent actual ordinary ownerpointer andunsignedcalc bitrepresentation, fullfiveformals retained.
-inline int ClassId(Unit*u){if(!u)return -1;return u->classId;}
+inline unsigned ClassId(Unit*u){if(!u)return ~0u;return u->classId;}
 // Non-original unsigned low32 ClassId representation preserves nullUINT_MAX conversion to actual intrecordindex.
 inline int SkillId(Unit*u){if(u&&u->type==3){auto data=u->data;if(!data)return 0;return data->skill;}return 0;}
 inline int Level(Unit*u){if(u&&u->type==3){auto data=u->data;if(!data)return 0;return data->level;}return 0;}
 inline int Frames(const Unit*u){if(u&&u->type==3){const auto*data=u->data;if(!data)return 0;return(int)ceilf(data->milliseconds/40.0f);}return 0;}
 inline int Elapsed(const Unit*u){if(u&&u->type==3){const auto*data=u->data;if(!data)return 0;const int frames=Frames(u);return data->total-frames;}return 0;}
 inline Unit* Owner(Game*g,Unit*u){if(!u)return nullptr;if(!(u->flagsEx&0x400))return nullptr;return Server(g,u->ownerType,u->ownerId);}
+inline int Calc(Game*g,Unit*u,unsigned calc,int skill,int level){auto caster=Owner(g,u);return Evaluate(g->version,caster,calc,skill,level);}
 inline int Dead(Unit*u){if(!u)return 1;if(u->flags&0x10000)return 1;switch(u->type){case 0:if(u->mode==0||u->mode==17)return 1;return 0;case 1:if(u->mode==0||u->mode==12)return 1;return 0;}if(u->flagsEx&0x4000000)return 1;return 0;}
 inline int Step(Unit*u){if(u&&u->type==3){auto data=u->data;if(data){auto field=&data->step;if(field)return*field;}}return 0;}
 inline void SetStep(Unit*u,int value){if(u&&u->type==3){auto data=u->data;if(data){auto field=&data->step;if(field)*field=value;}}}
@@ -132,4 +134,4 @@ inline unsigned char Element(Game*g,Unit*u){auto row=sub_00000001400DD730(g->ver
 inline void SetLength(Game*g,Unit*u,D2DamageStrc*d,int value){switch(Element(g,u)){case 4:d->aFieldsBeforeAmount[0]=value;break;case 5:d->aFieldsBeforeList[13]=value;break;case 9:d->aFieldsBeforeAmount[5]=value;break;case 11:d->aFieldsBeforeList[8]=value;break;case 12:d->aFieldsBeforeAmount[1]=value;break;}}
 // Complete primary1690/005AA8B0 andfullsupported45D9B0, actual damage/optional constructors and opaque release from exactImmolationArrow; no changed tools or unknown bodies.
 // 0x00000001403FA1E0
-int MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown(Game*g,Unit*u,Unit*unit){auto row=sub_00000001400DD730(g->version,ClassId(u));if(!row)return 1;const int skill=SkillId(u);const int level=Level(u);auto record=(const Skill*)GetSkill(g->version,skill);if(!record)return 1;int range=row->hitPar[0];if(range<=0){range=record->auraRange;auto caster=Owner(g,u);range=Evaluate(g->version,caster,(unsigned)range,skill,level);if(range<1)range=1;}int length=row->hitPar[1];if(length<=0){const unsigned calc=record->auraLength;auto caster=Owner(g,u);length=Evaluate(g->version,caster,calc,skill,level);}const int x=X(u);const int y=Y(u);D2DamageStrc damage;DamageValue(g,u,unit,&damage);if(length>0)SetLength(g,u,&damage,length);damage.dwHitFlags|=row->hitFlags;damage.wResultFlags|=row->result;auto owner=Owner(g,u);int previous=0;if(owner){previous=CastId(owner);SetCastId(owner,CastId(u));}if(!ApplyArea(g,owner,x,y,range,&damage,0,OptionalArea())){if(owner)SetCastId(owner,previous);return 3;}if(owner)SetCastId(owner,previous);return 1;}
+int MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown(Game*g,Unit*u,Unit*unit){auto row=sub_00000001400DD730(g->version,ClassId(u));if(!row)return 1;const int skill=SkillId(u);const int level=Level(u);auto record=(const Skill*)GetSkill(g->version,skill);if(!record)return 1;int range=row->hitPar[0];if(range<=0){range=Evaluate(g->version,Owner(g,u),record->auraRange,skill,level);if(range<1)range=1;}int length=row->hitPar[1];if(length<=0){const unsigned calc=record->auraLength;auto caster=Owner(g,u);length=Evaluate(g->version,caster,calc,skill,level);}const int x=X(u);const int y=Y(u);D2DamageStrc damage;DamageValue(g,u,unit,&damage);if(length>0)SetLength(g,u,&damage,length);damage.dwHitFlags|=row->hitFlags;damage.wResultFlags|=row->result;auto owner=Owner(g,u);int previous=0;if(owner){previous=CastId(owner);SetCastId(owner,CastId(u));}if(!ApplyArea(g,owner,x,y,range,&damage,0,OptionalArea())){if(owner)SetCastId(owner,previous);return 3;}if(owner)SetCastId(owner,previous);return 1;}

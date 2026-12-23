@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include "D2Assert.h"
 struct D2UnitStrc;
 struct Data{char gap[0xC];short skill,level;char gap10[0x20];int targetX,targetY;};
@@ -13,10 +14,10 @@ inline unsigned Class(Unit*u){if(!u)return ~0u;return static_cast<unsigned>(u->c
 inline int Skill(Unit*u){if(u&&u->type==3&&u->data)return u->data->skill;return 0;}
 // Complete actual nullable data-value LevelInline body from D2Common/Units/Missile.cpp954.
 inline int Kind(Unit*u){int type=6;if(u)type=u->type;return type;}
-inline unsigned Level(Unit*u){Data*d=Kind(u)==3?u->data:nullptr;if(!d)return 0;return d->level;}
+inline int Level(Unit*u){if(!u||u->type!=3)return 0;auto d=u->data;if(!d)return 0;return d->level;}
 inline unsigned Extra(Unit*u){if(!u)return ~0u;return static_cast<unsigned>(u->castId);}
-void sub_0000000140122B40(Unit*,int,int,int,int,int,int,int); // 0x140122B40
+int sub_0000000140122B40(D2UnitStrc*,int,int,int,int,int,int,int); // 0x140122B40
 // Full source MISSILE_SpawnBurst1199 role; actual modern eight slots insert actorcastId6 before perStep7/mult8. Opaque unchanged.
 // Full primary Missile.cpp1229, validated Hit1; second callback input genuinely unused, retained.
 // 0x140123050
-int sub_0000000140123050(Unit*u,Unit*unused){auto r=Record(u);if(r&&r->sub[0]>=0)sub_0000000140122B40(u,r->hitParams[0],0x109,Skill(u),static_cast<int>(Level(u)),static_cast<int>(Extra(u)),r->hitParams[1],1);return 1;}
+int sub_0000000140123050(Unit*u,Unit*unused){auto r=Record(u);if(r&&r->sub[0]>=0)sub_0000000140122B40(reinterpret_cast<D2UnitStrc*>(u),r->hitParams[0],0x109,Skill(u),Level(u),static_cast<int>(Extra(u)),r->hitParams[1],1);return 1;}
