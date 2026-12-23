@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405BD5D0",
+ "target": "each",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::$$V::?$tuple::?$tuple, Record_57D790::Record_57D790, URecord_57D790::?$vector::push_back, URecord_57D790::?$vector::operator[], URecord_57D790::?$vector::_Orphan_range, URecord_57D790::?$vector::_Getal, URecord_57D790::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, Storage_1405BD5D0::Emplace, Storage_1405BD5D0::?1??Emplace::Room::Room, move, Table_1405BD5D0::End, Span_1405BD5D0::begin, Span_1405BD5D0::end, Circular, Visit_1405BD5D0::operator(), entt::W4entity::?$basic_view::each, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), emplace_back, forward, _Emplace_back_with_unused_capacity, _Unfancy, construct, forward, forward, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::end, entt::W4entity::?$basic_view::iterable_view::iterable_view, entt::W4entity::?$basic_view::iterable_view::begin, entt::W4entity::?$basic_view::iterable_view::end, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::?$iterable_view_iterator, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator++, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator==, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator!=, URecord_57D790::V?$storage_iterator::?$tuple::?$tuple, URecord_57D790::?$storage_iterator::?$storage_iterator, URecord_57D790::?$storage_iterator::operator++, URecord_57D790::?$storage_iterator::operator->, URecord_57D790::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$tuple::?$tuple, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::?$iterable_view_iterator, apply, forward, forward, _Apply_impl, get, get, invoke, get, get, get, get, ?0W4entity, ?0$$V, get, forward, ?0U_Exact_args_t, ?0AEAVsparse_set_iterator, ?0U_Exact_args_t, forward, ?0AEBW4entity, forward, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0AEAURecord_57D790, ?0U_Exact_args_t, ?0AEAVsparse_set_iterator, ?0AEAV?$storage_iterator"
+ ],
+ "functions_verified": [
+  "0x000000014057D790",
+  "0x00000001405BD5D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "41c6c002d04e51970f2c0d42c4510a5c01f3fb6d35f841d7b774fa5e459871c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:37:45",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2zg",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:10:04Z",
+   "released": "2026-12-22 12:20:15Z",
+   "reason": "the component's base address is kept in rsi, ours spills it (NOTES.md)",
+   "compiles": 72,
+   "distance": 1005,
+   "last_problem": "each: ours is 655 bytes, the original is 648",
+   "best": true
+  }
+ ]
+}
