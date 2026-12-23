@@ -1,3 +1,6 @@
+// iblis: std:c++17
+
+static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 extern int g_0000000141D38140;   // 0x0000000141D38140
 
 typedef union __declspec(intrin_type) __declspec(align(16)) __m128 { float m128_f32[4]; } __m128;
@@ -95,6 +98,8 @@ struct View
         if (nS - 1 > 14)
         {
             pData = t.pData + nS * nFirst;
+            // non-original, no code: an empty loop; that the function has one more loop changes how the optimizer goes round
+            VanishingLoop(1);
             nCount = n;
             nStride = nS;
         }
@@ -141,7 +146,7 @@ void sub_0000000141088010(StridedArray_141017250* pOut, unsigned int nSlot, cons
             Layout_141088010* pLayout = pShader->pLayout;
             if (nSlot < pLayout->nSlots)
             {
-                Layout_141088010* pActual = pBuffers->pLayout;
+                Layout_141088010* const& pActual = pBuffers->pLayout;
                 unsigned int i = Find(pActual, pLayout->pSlots[nSlot].nId);
                 if (i != g_0000000141D38140 && pActual->pElements[i].nUsage == 0x22)
                 {
