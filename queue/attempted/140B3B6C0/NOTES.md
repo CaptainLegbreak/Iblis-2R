@@ -1,0 +1,1 @@
+Only register pick and loop rotation: original keeps the count byte in al and the scan pointer r8, ours uses r8b and r10; original saves rbx/rbp/rsi/rdi in the prologue and pushes r13/r14/r15, ours sinks rbx/r14 saves around the Allocate call; parse loop and log block match; best 481 vs 474 bytes.

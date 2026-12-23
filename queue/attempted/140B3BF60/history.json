@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-23 06:48:30Z",
+  "released": "2026-12-23 07:05:54",
+  "reason": "Only register pick and loop rotation: same source as 140B3B6C0 with 0xB0 record stride; original keeps the count byte in al and the scan pointer r8, ours uses r8b and r10; best 484 vs 477 bytes.",
+  "best": true,
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]
