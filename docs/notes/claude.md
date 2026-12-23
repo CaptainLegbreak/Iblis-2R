@@ -667,3 +667,11 @@ the register up, and submit.py refuses the match.
   - Added to build/ltcg_dropped_args.json after checking every call site and the callee's use of the slot: 0x1404E3670:0, 0x14039C790:1, 0x14041EFA0:4, 0x1403B6D00:5,10,
     0x140443020:4, 0x14039C240:0, 0x14040DE20:1, 0x140363730:4. Of the 38 sources that name these callees, only 0x14041CF60 became EQUAL (submitted).
   - Withdrawn: 0x14044CA20:3,7. The callee reads argument 3.
+- (2r-c104, 2026-12-22, second session) `0x14036AF70` (QUESTS_GetFreePosition) takes eight arguments; 0, 6 and 7 are dropped and in the table. How to pass them, and what is left in its
+  callers 0x140427EB0, 0x1404280A0, 0x1404278F0 and 0x140427BC0: NOTES.md of 0x140427EB0. 0x1403873A0 and 0x140434360 are solved examples.
+- (2r-c104, 2026-12-22) Arguments that a callee only spills and whose slot is overwritten before any read: the owner accepts these entries when both the body and every call site
+  were read by hand. Added so: 0x140432AB0 arg 0, 0x14010CF60 arg 1, 0x14036AF70 arg 0.
+- (2r-c104, 2026-12-22) For the owner: tools/ltcg.py's SETUP list has no `movabs`, so a 64-bit constant in a dropped argument is not removed. 0x14010B950 is complete but for that.
+- (2r-c104, 2026-12-22) walk.py under the new rules (SEED 21 and 31): the closest 350 or so open functions have had 30 seconds each; the last 190 gave three matches. Another
+  pass needs new rewrites rather than another seed.
+
