@@ -4687,6 +4687,85 @@
    "sites": 2,
    "manual": true,
    "evidence": "The body never reads the slot ([rbp+1028h]). The only calls, 0x140B603F6 and 0x140B6A1F6, do not write it. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:40)."
+  },
+  "0x00000001413B2170": {
+   "name": "sub_00000001413B2170",
+   "dropped": [
+    1,
+    6
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes edx and the callback itself and never reads either argument. The only call, 0x14138F8B4, sets neither. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 23:00)."
+  },
+  "0x00000001413208D0": {
+   "name": "sub_00000001413208D0",
+   "dropped": [
+    3
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body overwrites r9 before any read. The only call, 0x14134BC70, leaves it; its own argument there is always 0. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 23:00)."
+  },
+  "0x0000000140328820": {
+   "name": "sub_0000000140328820",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rcx. The only calls, in 0x140329340 and the tail jump at 0x1403290F0, leave it. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 23:00)."
+  },
+  "0x000000014035D020": {
+   "name": "sub_000000014035D020",
+   "dropped": [
+    3
+   ],
+   "sites": 17,
+   "manual": true,
+   "evidence": "The body never reads r9. None of the 17 calls sets it. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 23:00)."
+  },
+  "0x00000001413B2B10": {
+   "name": "sub_00000001413B2B10",
+   "dropped": [
+    1,
+    2,
+    5,
+    6,
+    8,
+    9,
+    10
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes edx, r8 and the callback itself and never reads these arguments. The only call, 0x14138EDC7, sets none of them. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 23:00)."
+  },
+  "0x0000000140097E80": {
+   "name": "sub_0000000140097E80",
+   "dropped": [
+    3
+   ],
+   "sites": 27,
+   "manual": true,
+   "evidence": "The body never reads r9. None of the 27 calls sets it. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 23:00)."
+  },
+  "0x00000001403AECE0": {
+   "name": "sub_00000001403AECE0",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads r8. Neither call sets it. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 23:00)."
+  },
+  "0x0000000140261E60": {
+   "name": "sub_0000000140261E60",
+   "dropped": [
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads r8. Neither call sets it. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 23:00)."
   }
  }
 }
