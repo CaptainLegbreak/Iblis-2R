@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 19:05:35Z",
+  "released": "2026-12-23 19:18:39Z",
+  "reason": "column layout, right size: only r8 and r9 are swapped (child and last placed child)",
+  "compiles": 1,
+  "distance": 37,
+  "last_problem": "Flow_1406C88A0::PlaceChildrenInColumn: 37 byte(s) differ, first at +0x2b: ours c6 49 8d 34 c2 4c 3b d6 / original ce 49 8d 34 c2 4c 3b d6",
+  "best": true
+ }
+]

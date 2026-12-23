@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 19:05:35Z",
+  "released": "2026-12-23 19:18:39Z",
+  "reason": "texture compressor loader, 440 of 446 bytes: the original works out nLength - 1 twice, holds 0x5C in r8 and tests the second pointer with test instead of cmp",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "sub_0000000140B51B10: ours is 440 bytes, the original is 446",
+  "best": true
+ }
+]

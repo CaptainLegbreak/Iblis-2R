@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 19:05:35Z",
+  "released": "2026-12-23 19:18:39Z",
+  "reason": "settings Set, right size: only registers differ, this in r15, the call target and result in r12, the string mask in r13",
+  "compiles": 1,
+  "distance": 26,
+  "last_problem": "sub_0000000141332700: 26 byte(s) differ, first at +0x6: ours 54 41 55 41 56 48 81 ec / original 55 41 56 41 57 48 81 ec",
+  "best": true
+ }
+]
