@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401B2B20",
+ "target": "each",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::apply, move, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], ??B?$basic_view@W4entity@entt@@U?$exclude_t@$$V@2@UTransform_1401B2B20@@UEntity_1401B2B20@@@entt@@QEBA_NXZ, get, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UTransform_1401B2B20::?$vector::operator[], UTransform_1401B2B20::?$vector::operator[], move, traverse, get, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UEntity_1401B2B20::?$vector::operator[], UEntity_1401B2B20::?$vector::operator[], traverse, get_as_tuple, forward_as_tuple, get_as_tuple, forward_as_tuple, UTransform_1401B2B20::?$storage_iterator::?$storage_iterator, UTransform_1401B2B20::?$storage_iterator::operator++, UTransform_1401B2B20::?$storage_iterator::operator->, UTransform_1401B2B20::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, make_tuple, dispatch_get, dispatch_get, tuple_cat, UEntity_1401B2B20::?$storage_iterator::?$storage_iterator, UEntity_1401B2B20::?$storage_iterator::operator++, UEntity_1401B2B20::?$storage_iterator::operator->, UEntity_1401B2B20::?$storage_iterator::operator*, dispatch_get, dispatch_get, as_const, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, ?0AEAUTransform_1401B2B20, forward, ?0AEAUEntity_1401B2B20, forward, forward, forward, ?0W4entity, forward, forward_as_tuple, _Tuple_cat, ?8W4entity, ?0U_Exact_args_t, ?0U_Exact_args_t, get, get, ?0U_Exact_args_t, ?0V?$tuple, forward, get, get, get, get, ?0W4entity, ?BW4entity, ?0U_Exact_args_t, ?0AEAUTransform_1401B2B20, ?0AEAUEntity_1401B2B20, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0AEBW4entity, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple, ?0W4entity, ?0V?$tuple"
+ ],
+ "functions_verified": [
+  "0x00000001401B2B20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8a907249fe78536ac5f311564d8d4757c7b14363bd620c39fa0e9302b01e7973",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 21:37:00",
+ "contributor": "claude",
+ "chat": "2r-twin2",
+ "attempts": 3,
+ "history": []
+}
