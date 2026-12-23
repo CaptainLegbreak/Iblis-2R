@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 06:54:30Z",
+  "released": "2026-12-23 08:06:46Z",
+  "reason": "register choice only: the inner loop's counter is in rbp and this in r14 in the original, swapped in ours (rbp is then saved in the prologue and r14 later)",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "sub_000000014019DE70: ours is 1125 bytes, the original is 1116",
+  "best": true
+ }
+]
