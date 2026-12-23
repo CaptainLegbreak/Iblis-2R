@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F84C0",
+ "target": "sub_00000001409F84C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): cf2_getWindingMomentum, FT_MulFix, cf2_hintmask_isNew, FT_DivFix"
+ ],
+ "functions_verified": [
+  "0x00000001409F6B90",
+  "0x00000001409F7940",
+  "0x00000001409F7A50",
+  "0x00000001409F7CF0",
+  "0x00000001409F8080",
+  "0x00000001409F84C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d008b2de82a4e5abf2b1f8d524c7dbee8937c6b04e9b510d9bae36d8e0b9337c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:40:39",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": []
+}
