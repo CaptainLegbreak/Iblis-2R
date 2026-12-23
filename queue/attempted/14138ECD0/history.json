@@ -9,5 +9,15 @@
   "distance": 1029,
   "last_problem": "Registration::Registration: ours is 833 bytes, the original is 804",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:23:30Z",
+  "released": "2026-12-23 23:37:36Z",
+  "reason": "the unused arguments of 0x1413B2B10 are recorded now, and without them ours is 802 of 804 bytes: this in r14 (ours) against rsi, the address of tDone the other way round, and dword [rcx+20h] = 0 right after [rcx+28h] where ours stores it later. Tried this time: nType set in the initialiser, the body, a default member value, a Reset(); an empty loop at four places. Two 300 s walks: nothing",
+  "compiles": 19,
+  "distance": 1029,
+  "last_problem": "Registration::Registration: ours is 833 bytes, the original is 804"
  }
 ]
