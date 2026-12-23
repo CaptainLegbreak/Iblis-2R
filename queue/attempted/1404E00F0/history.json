@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 01:25:02Z",
+  "released": "2026-12-23 02:39:56Z",
+  "reason": "two spots left: the original tests ppBuckets in memory and loads it again after the test (+0x15C, +0x177), ours keeps the first load; and it works out the lengths' difference with sub into eax (+0x1C3) where ours compares",
+  "compiles": 11,
+  "distance": 1001,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x22; padded the loop heads again for their new place): sub_00000001404E00F0: ours is 873 bytes, the original is 841",
+  "best": true
+ }
+]
