@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140556D40",
+ "target": "sub_0000000140556D40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Table_140556D40::Table_140556D40, Table_140556D40::Table_140556D40, Table_140556D40::~Table_140556D40, Component_140556D40::~Component_140556D40, Component_140556D40::Component_140556D40, UComponent_140556D40::?$vector::push_back, UComponent_140556D40::?$vector::operator[], UComponent_140556D40::?$vector::back, UComponent_140556D40::?$vector::_Orphan_range, UComponent_140556D40::?$vector::_Getal, UComponent_140556D40::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], get_or_emplace, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, emplace, emplace, emplace, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, move, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, forward, _Unfancy, ?8W4entity, emplace_back, forward, _Emplace_back_with_unused_capacity, construct, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x0000000140556D40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7921f8e47698d66dc71fb5ef4da211c50dcdf8b0fedeea85a2e1807571389b24",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:21:25",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:50:14Z",
+   "released": "2026-12-22 19:05:16Z",
+   "reason": "1 byte off (332 vs 331): only the callee-saved register choice differs. Candidate in work/140556D40. EnTT get_or_emplace<Component> on Registry_1405922D0::sub_14058E5E0's pool. The component is an empty chained hash map {nBuckets 8, ppBuckets 0, nSize 0, fMaxLoad 1.0} whose destructor is sub_140545710. The pool's Contains check returns &payload[index]. Otherwise: construct a temp, then emplace_back(move(temp)) (in place when end != cap, else sub_1405B6700(&payload, end, &temp)), destroy the temp, sub_1405394F0(pool, entity), and call the construct delegates at +0x50/+0x58. The original's constant in-place stores need a move ctor that reads all four fields into locals before storing, in the order nBuckets, fMaxLoad, nSize, ppBuckets, and a default ctor that assigns fMaxLoad, nBuckets, nSize, ppBuckets. Left: the original keeps the entity in rbp and saves an unused r14 in the slow path; ours keeps it in r14 and saves an unused rbp. Using pPool->tPayload directly (no local) puts the entity in rbp but drops the phantom register (311 bytes). Tried int vs unsigned entity, one-member holders on the entity and the registry, an inline Emplace, and an inverted if.",
+   "compiles": 13,
+   "distance": 1001,
+   "last_problem": "sub_0000000140556D40: ours is 332 bytes, the original is 331",
+   "best": true
+  }
+ ]
+}
