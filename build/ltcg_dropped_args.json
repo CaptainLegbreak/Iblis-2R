@@ -4622,6 +4622,71 @@
    "sites": 2,
    "manual": true,
    "evidence": "The body never reads rcx. The only calls, 0x14003A11F and 0x14003A20C, leave in it what was there. The recorded definition declares it and never reads it. Found by 2r-cx7a and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 18:46)."
+  },
+  "0x0000000141101950": {
+   "name": "sub_0000000141101950",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rcx (it is overwritten from a global first). The only calls, 0x1410FDD5F and 0x1410FE3F0, leave rcx. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:40)."
+  },
+  "0x0000000141101A60": {
+   "name": "sub_0000000141101A60",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads rcx (it is overwritten from a global first). The only calls, 0x1410FDD6D and 0x1410FE3DE, leave rcx. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:40)."
+  },
+  "0x000000014008ADD0": {
+   "name": "sub_000000014008ADD0",
+   "dropped": [
+    2
+   ],
+   "sites": 22,
+   "manual": true,
+   "evidence": "The body overwrites r8 before any read. All 22 calls leave in r8 what their own code had there. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:40)."
+  },
+  "0x00000001405686E0": {
+   "name": "sub_00000001405686E0",
+   "dropped": [
+    3,
+    4
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body reads neither r9 nor the fifth argument. The only calls, 0x1405682D0 and 0x140568557, set neither. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:40)."
+  },
+  "0x0000000140562220": {
+   "name": "sub_0000000140562220",
+   "dropped": [
+    0,
+    2
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body overwrites rcx and r8 before any read. The only calls, 0x14056213B and 0x140562699, leave both. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:40)."
+  },
+  "0x00000001400DC3A0": {
+   "name": "sub_00000001400DC3A0",
+   "dropped": [
+    1
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads rdx. Its call of itself passes 1, the real value; the other two, 0x1400DC037 and 0x14013E321, leave rdx. Sources pass 1. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:40)."
+  },
+  "0x0000000140B695E0": {
+   "name": "sub_0000000140B695E0",
+   "dropped": [
+    7
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body never reads the slot ([rbp+1028h]). The only calls, 0x140B603F6 and 0x140B6A1F6, do not write it. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:40)."
   }
  }
 }
