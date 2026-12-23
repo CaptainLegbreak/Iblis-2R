@@ -2,8 +2,8 @@ struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
-struct Ring_140A15E80;
-void sub_0000000140A15E80(Ring_140A15E80* pRing);   // 0x0000000140A15E80
+struct Owner_140A15FD0;
+void sub_0000000140A15E80(Owner_140A15FD0* pRing);   // 0x0000000140A15E80
 void sub_0000000140A15EF0(void* p1, void* p2);   // 0x0000000140A15EF0
 void sub_0000000140A15F00(void* p1, void* p2);   // 0x0000000140A15F00
 
@@ -44,5 +44,5 @@ void sub_0000000140900FD0(Batcher_140900FD0* pThis)
     pThis->tSecond.nCount = 0;
     ReleaseSRWLockExclusive(&pThis->tLock);
     sub_0000000140900E90(pThis);
-    sub_0000000140A15E80((Ring_140A15E80*)pThis->tRing);
+    sub_0000000140A15E80((Owner_140A15FD0*)pThis->tRing);
 }

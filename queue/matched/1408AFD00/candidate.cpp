@@ -1,7 +1,7 @@
 // EnTT: reserves room for 0x100 components in the pool: the entity array (0x1405A2EB0), then the component array,
 // whose elements are copied one by one into the new block.
 #include <new>
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -9,9 +9,9 @@ struct IAllocator_14053D7B0
 struct AllocatorVtbl_14053D7B0
 {
     void* pfnSlot0;
-    void* (*pfnAllocate)(IAllocator_14053D7B0* pThis, unsigned long long nSize, unsigned long long nAlignment);
+    void* (*pfnAllocate)(Registry_1406DC3E0* pThis, unsigned long long nSize, unsigned long long nAlignment);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 struct Vector_1405A2EB0;
 void sub_00000001405A2EB0(Vector_1405A2EB0* self, unsigned long long nCount);   // 0x00000001405A2EB0
 struct Pool_1405A6BA0;
@@ -54,8 +54,8 @@ struct Components_1408AFD00
 // Allocates through the allocator's table entry, read into a local first, as the original calls it.
 inline void* Allocate_1408AFD00(unsigned long long nSize, unsigned long long nAlignment)
 {
-    IAllocator_14053D7B0* pAllocator = sub_00000001406DC3E0();
-    void* (*pfnAllocate)(IAllocator_14053D7B0*, unsigned long long, unsigned long long) = (*(AllocatorVtbl_14053D7B0**)pAllocator)->pfnAllocate;
+    Registry_1406DC3E0* pAllocator = sub_00000001406DC3E0();
+    void* (*pfnAllocate)(Registry_1406DC3E0*, unsigned long long, unsigned long long) = (*(AllocatorVtbl_14053D7B0**)pAllocator)->pfnAllocate;
     return pfnAllocate(pAllocator, nSize, nAlignment);
 }
 

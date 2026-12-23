@@ -1,4 +1,4 @@
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -6,7 +6,7 @@ struct IAllocator_14053D7B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 struct alignas(8) FullEntry_140710950 { char data[0xB98]; };
 struct Array_0000000140085F80;
 void sub_0000000140085F80(Array_0000000140085F80* pElement);   // 0x0000000140085F80

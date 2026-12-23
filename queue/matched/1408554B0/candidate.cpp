@@ -36,12 +36,12 @@ struct EntryList_1408554B0
 };
 
 // A hash map of buffers.
-struct Map_140145450
+struct Field_00000001408620E0
 {
     char aData[0x20];                       // 0x00
 };
-void sub_0000000140145450(Map_140145450* pMap);   // 0x0000000140145450
-struct Map_1408554B0 : Map_140145450
+void sub_0000000140145450(Field_00000001408620E0* pMap);   // 0x0000000140145450
+struct Map_1408554B0 : Field_00000001408620E0
 {
     __forceinline ~Map_1408554B0() { sub_0000000140145450(this); }
 };

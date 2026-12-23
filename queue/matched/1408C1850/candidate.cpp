@@ -1,4 +1,4 @@
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -6,7 +6,7 @@ struct IAllocator_14053D7B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 struct Object_1408B7170 { char aData[0x2D0]; };
 void sub_00000001408B7170(Object_1408B7170* pThis);   // 0x00000001408B7170
 struct Vector_1408C1850

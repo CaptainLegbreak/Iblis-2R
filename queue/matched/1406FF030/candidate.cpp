@@ -1,5 +1,5 @@
 // Ported by tools/clone_port.py from the verified 0x00000001407100F0 (sub_00000001407100F0): the same code once relocations are masked.
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -7,7 +7,7 @@ struct IAllocator_14053D7B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 struct Element_1406F5AA0 { char _unk0x00[0x20]; };
 void Member_140079D20(Element_1406F5AA0* pElement);   // 0x0000000140085E30
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)

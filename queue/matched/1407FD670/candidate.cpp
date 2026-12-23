@@ -18,12 +18,12 @@ struct Registry_1407FD670
 
     ~Registry_1407FD670();
 };
-struct List_1407FC010;
-void sub_00000001407FD730(List_1407FC010* self);   // 0x00000001407FD730
+struct Table_140F3DD50;
+void sub_00000001407FD730(Table_140F3DD50* self);   // 0x00000001407FD730
 
 inline Registry_1407FD670::~Registry_1407FD670()
 {
-    sub_00000001407FD730((List_1407FC010*)this);
+    sub_00000001407FD730((Table_140F3DD50*)this);
     if (pBuffer)
     {
         Free_1407FD670(pBuffer);

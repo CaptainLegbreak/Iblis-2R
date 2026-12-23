@@ -5,7 +5,8 @@ inline void* operator new(unsigned long long, void* pWhere) noexcept { return pW
 struct Vector_1408B8160 { char pad[0x18]; };
 struct Element_1408B8160 { char pad[0x290]; };
 
-void sub_00000001408C55B0(void* pUnused, void* pDest, const void* pSource);   // 0x00000001408C55B0
+struct List_1408C55B0;
+void sub_00000001408C55B0(void* pAllocator, List_1408C55B0* pThis, const List_1408C55B0* pOther);   // 0x00000001408C55B0
 
 namespace {
 
@@ -13,7 +14,7 @@ struct Elem_1408AF720
 {
     char pad[0x290];
     // the callee never reads its first argument
-    Elem_1408AF720(const Elem_1408AF720& tOther) { sub_00000001408C55B0(0, this, &tOther); }
+    Elem_1408AF720(const Elem_1408AF720& tOther) { sub_00000001408C55B0(0, (List_1408C55B0*)this, (const List_1408C55B0*)&tOther); }
 };
 
 struct Vec_1408AF720

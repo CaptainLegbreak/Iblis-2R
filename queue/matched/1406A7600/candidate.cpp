@@ -50,7 +50,7 @@ struct String_140CA9E50;
 Node_140CA9E50** sub_0000000140069FB0(unsigned long long nIndex, Node_140CA9E50** ppBucket, const String_140CA9E50* pKey);   // 0x0000000140069FB0
 
 // The hash map from an enum's names to its values.
-struct NameMap_140666760
+struct Map_140694F90
 {
     unsigned long long nBucketCount;    // 0x00
     Node_140CA9E50** ppBuckets;         // 0x08
@@ -69,7 +69,7 @@ struct NameMap_140666760
     }
     EnumNode_140666760* End() { return nullptr; }
 };
-NameMap_140666760* sub_0000000140694F90();   // 0x0000000140694F90
+Map_140694F90* sub_0000000140694F90();   // 0x0000000140694F90
 
 struct EnumType_140666760
 {
@@ -80,7 +80,7 @@ struct EnumType_140666760
 // 0x00000001406A7600
 int EnumType_140666760::sub_00000001406A7600(const char* szName)
 {
-    NameMap_140666760* pMap = sub_0000000140694F90();
+    Map_140694F90* pMap = sub_0000000140694F90();
     String_140035890 tKey(szName);
     char* pText = tKey.pData;
     EnumNode_140666760* pNode = pMap->Find(tKey);

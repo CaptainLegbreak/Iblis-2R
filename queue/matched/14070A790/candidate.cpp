@@ -70,8 +70,8 @@ struct Allocator_14070A790
 {
     AllocTable_14070A790* pTable;
 };
-struct IAllocator_14053D7B0;
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+struct Registry_1406DC3E0;
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 struct Element_140578440 { char aData[0x290]; };
 struct Record_1406FC690;

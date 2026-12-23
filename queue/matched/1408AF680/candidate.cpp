@@ -10,8 +10,8 @@ struct Registry_1405805A0
 };
 void sub_00000001405A2EB0(void*,int); // 0x00000001405A2EB0
 // iblis: differs this unit declares it on its own view of the same types
-struct IAllocator_14053D7B0 { virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*); };
-IAllocator_14053D7B0* sub_00000001406DC3E0(); // 0x00000001406DC3E0
+struct Registry_1406DC3E0 { virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*); };
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 void sub_0000000140839110(void*,Element_1408AF680*,Element_1408AF680*,Element_1408AF680*); // 0x0000000140839110
 void sub_0000000140839080(Vector_1408AF680*,Element_1408AF680*,unsigned long long,unsigned long long); // 0x0000000140839080

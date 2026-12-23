@@ -51,7 +51,8 @@ struct Rect_1406ACD50
     int nD;                                     // 0x0C
 };
 
-Point* PositionPhysical_140D096B0(Widget*, Point*); // 0x140667CC0
+struct Widget_140667CC0;
+Point* PositionPhysical_140D096B0(Widget_140667CC0* widget, Point* result);   // 0x0000000140667CC0
 void sub_00000001405EA2C0(const Rect_1406ACD50& tRect);   // 0x00000001405EA2C0
 void sub_00000001405EA420();   // 0x00000001405EA420
 
@@ -60,7 +61,7 @@ void sub_00000001406ACD50(Widget* pWidget)
 {
     {
         Point tFirst;
-        Point tPos = *PositionPhysical_140D096B0(pWidget, &tFirst);
+        Point tPos = *PositionPhysical_140D096B0((Widget_140667CC0*)pWidget, &tFirst);
         D2UIPointStrc tSize;
         tSize = ((const D2UIWidgetStrc*)pWidget)->sub_00000001401891A0();
         sub_00000001405EA2C0(Rect_1406ACD50(tPos.x, tPos.y, tSize.nX, tSize.nY));

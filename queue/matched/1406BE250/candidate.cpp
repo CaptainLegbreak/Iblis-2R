@@ -90,7 +90,8 @@ struct UI_1406B2E40
 struct UI;
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 
-Point* PositionPhysical_140D096B0(Widget*, Point*); // 0x140667CC0
+struct Widget_140667CC0;
+Point* PositionPhysical_140D096B0(Widget_140667CC0* widget, Point* result);   // 0x0000000140667CC0
 Widget* sub_00000001401E3850();   // 0x00000001401E3850
 void sub_0000000140679B60(Widget* pTooltip, const char* szName, Rect_140673810 tRect, void* pText, const char* szExtra);   // 0x0000000140679B60
 void sub_000000014009A9A0(void* pMember);   // 0x000000014009A9A0
@@ -110,7 +111,7 @@ void sub_00000001406BE250(TipWidget_1406BE250* pWidget)
         tStyle.nColor = sub_00000001406D88F0(*(volatile int*)&pWidget->nRed, *(volatile int*)&pWidget->nGreen, pWidget->nBlue);
         tStyle.n38 = 1;
         Point tTemp;
-        Point tPos = *PositionPhysical_140D096B0(pWidget, &tTemp);
+        Point tPos = *PositionPhysical_140D096B0((Widget_140667CC0*)pWidget, &tTemp);
         D2UIPointStrc tSize;
         tSize = ((const D2UIWidgetStrc*)pWidget)->sub_00000001401891A0();
         const char* szTip = pWidget->szTip;

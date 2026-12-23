@@ -11,7 +11,11 @@ struct Visit_1406F4E30
     void** ppKey;           // 0x08
 };
 
-void* Assure(void* pSource);   // 0x000000014053C300
+struct Pool_14053C300;
+struct Registry_14053C300
+{
+    Pool_14053C300& Assure();   // 0x000000014053C300
+};
 void sub_00000001406FBB10(void** ppFound, Visit_1406F4E30* pVisit);   // 0x00000001406FBB10
 
 // Looks the source up, then visits the result with the request and its key.
@@ -19,7 +23,7 @@ void sub_00000001406FBB10(void** ppFound, Visit_1406F4E30* pVisit);   // 0x00000
 void sub_00000001406F4E30(Request_1406F4E30* pRequest)
 {
     void* pKey = pRequest->pKey;
-    void* pFound = Assure(pRequest->pSource);
+    void* pFound = (&((Registry_14053C300*)(pRequest->pSource))->Assure());
     Visit_1406F4E30 tVisit = { pRequest, &pKey };
     sub_00000001406FBB10(&pFound, &tVisit);
 }

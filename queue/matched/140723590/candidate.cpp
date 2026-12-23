@@ -309,10 +309,10 @@ struct Owner_140721DA0;
 struct Message_14073D9F0;
 Message_140721DA0* sub_0000000140721DA0(Owner_140721DA0* pThis);   // 0x0000000140721DA0
 bool sub_0000000140724AF0(CodedInput_14122C5C0* input, Message_14073D9F0* value);   // 0x0000000140724AF0
-struct sub_000000014073F6D0_Object;
+struct sub_000000014073F6D0_Msg;
 struct Message_140721E60;
 struct Message_14073FB60;
-sub_000000014073F6D0_Object* sub_0000000140721E60(Message_140721E60* pThis);   // 0x0000000140721E60
+sub_000000014073F6D0_Msg* sub_0000000140721E60(Message_140721E60* pThis);   // 0x0000000140721E60
 bool sub_0000000140724C10(CodedInput_14122C5C0* input, Message_14073FB60* value);   // 0x0000000140724C10
 
 // A generated protobuf message (2.x).
@@ -328,7 +328,7 @@ struct Message_140723590
     SubMessage_140721C60* pField4;   // 0x40
     SubMessage_140721D00* pField5;   // 0x48
     Message_140721DA0* pField6;   // 0x50
-    sub_000000014073F6D0_Object* pField7;   // 0x58
+    sub_000000014073F6D0_Msg* pField7;   // 0x58
 
     bool MergePartialFromCodedStream(CodedInputStream* input);
 };

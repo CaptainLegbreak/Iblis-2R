@@ -1,13 +1,13 @@
 // Ported by tools/clone_port.py from the verified 0x0000000140828A30 (sub_0000000140828A30): the same code once relocations are masked.
-struct Registry_140828A30;
+struct Registry_14053B3A0;
 
 struct Listener_140828A30
 {
-    void (*pfnCall)(void* pContext, Registry_140828A30* pRegistry, unsigned int nEntity);
+    void (*pfnCall)(void* pContext, Registry_14053B3A0* pRegistry, unsigned int nEntity);
     void* pContext;
 };
 
-struct Storage_140828A30
+struct Pool_14053B3A0
 {
     void* pVtbl;                                // 0x00
     unsigned int** ppSparseBegin;               // 0x08
@@ -32,11 +32,14 @@ struct Storage_140828A30
     }
 };
 
-Storage_140828A30* Assure(Registry_140828A30* pRegistry);   // 0x000000014053B3A0
+struct Registry_14053B3A0
+{
+    Pool_14053B3A0& Assure();   // 0x000000014053B3A0
+};
 struct Notifier_140554A70;
 void sub_00000001405394F0(Notifier_140554A70* pStorage, int nEntity);   // 0x00000001405394F0
 
-inline void Notify_140828A30(Listener_140828A30* pBegin, Listener_140828A30* pEnd, Registry_140828A30* pRegistry, unsigned int nEntity)
+inline void Notify_140828A30(Listener_140828A30* pBegin, Listener_140828A30* pEnd, Registry_14053B3A0* pRegistry, unsigned int nEntity)
 {
     for (Listener_140828A30* p = pBegin; p != pEnd; ++p)
         p->pfnCall(p->pContext, pRegistry, nEntity);
@@ -44,9 +47,9 @@ inline void Notify_140828A30(Listener_140828A30* pBegin, Listener_140828A30* pEn
 
 // Adds the component when the entity lacks it (telling the construct listeners), otherwise tells the update listeners.
 // 0x0000000140828B00
-void sub_0000000140828B00(Registry_140828A30* pRegistry, unsigned int nEntity)
+void sub_0000000140828B00(Registry_14053B3A0* pRegistry, unsigned int nEntity)
 {
-    Storage_140828A30* pStorage = Assure(pRegistry);
+    Pool_14053B3A0* pStorage = (&pRegistry->Assure());
     if (pStorage->Contains(nEntity))
     {
         Notify_140828A30(pStorage->pUpdateBegin, pStorage->pUpdateEnd, pRegistry, nEntity);

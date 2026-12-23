@@ -12,11 +12,11 @@ struct Allocator_14070A390
 {
     AllocTable_14070A390* pTable;
 };
-struct IAllocator_14053D7B0;
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+struct Registry_1406DC3E0;
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 struct Node_1406FDE10;
-struct Table_1406FDE10
+struct Table_1406FDD20
 {
     U64 nBuckets;                           // 0x00
     Node_1406FDE10** ppBuckets;             // 0x08
@@ -33,8 +33,8 @@ struct Table_1406FDE10
         nBuckets = 8;
     }
 };
-void sub_00000001406FDE10(void* pUnused, Table_1406FDE10* pTo, const Table_1406FDE10* pFrom);   // 0x00000001406FDE10
-Table_1406FDE10* sub_00000001405BB6A0(void* pUnused, Table_1406FDE10* pFirst, Table_1406FDE10* pLast, Table_1406FDE10* pDest);   // 0x00000001405BB6A0
+void sub_00000001406FDE10(void* pUnused, Table_1406FDD20* pTo, const Table_1406FDD20* pFrom);   // 0x00000001406FDE10
+Table_1406FDD20* sub_00000001405BB6A0(void* pUnused, Table_1406FDD20* pFirst, Table_1406FDD20* pLast, Table_1406FDD20* pDest);   // 0x00000001405BB6A0
 
 struct Element_1406F5AA0;
 struct Vector_1406F95D0;
@@ -45,26 +45,26 @@ void sub_00000001406FF030(Vector_1406F95D0* pVector, Element_1406F5AA0* pNew, U6
 
 struct Owner_14070A390
 {
-    Table_1406FDE10* pFirst;                // 0x00
-    Table_1406FDE10* pLast;                 // 0x08
-    Table_1406FDE10* pEnd;                  // 0x10
+    Table_1406FDD20* pFirst;                // 0x00
+    Table_1406FDD20* pLast;                 // 0x08
+    Table_1406FDD20* pEnd;                  // 0x10
 
-    Table_1406FDE10* sub_000000014070A390();
+    Table_1406FDD20* sub_000000014070A390();
 };
 
 // 0x000000014070A390
-Table_1406FDE10* Owner_14070A390::sub_000000014070A390()
+Table_1406FDD20* Owner_14070A390::sub_000000014070A390()
 {
-    Table_1406FDE10* pWhere = pLast;
-    Table_1406FDE10* const pCapacityEnd = pEnd;
+    Table_1406FDD20* pWhere = pLast;
+    Table_1406FDD20* const pCapacityEnd = pEnd;
     if (pWhere != pCapacityEnd)
     {
         pWhere->Init();
-        Table_1406FDE10* pResult = pLast;
+        Table_1406FDD20* pResult = pLast;
         ++pLast;
         return pResult;
     }
-    Table_1406FDE10* const pOldFirst = pFirst;
+    Table_1406FDD20* const pOldFirst = pFirst;
     const U64 nWhereOff = pWhere - pOldFirst;
     const U64 nOldSize = pLast - pOldFirst;
     const U64 nMax = 0xFFFFFFFF;
@@ -81,12 +81,12 @@ Table_1406FDE10* Owner_14070A390::sub_000000014070A390()
     }
     Allocator_14070A390* pAllocator = (Allocator_14070A390*)sub_00000001406DC3E0();
     void* (*pfnAllocate)(Allocator_14070A390*, U64, U64) = pAllocator->pTable->pfnAllocate;
-    Table_1406FDE10* const pNew = (Table_1406FDE10*)pfnAllocate(pAllocator, nNewCapacity * sizeof(Table_1406FDE10), 8);
+    Table_1406FDD20* const pNew = (Table_1406FDD20*)pfnAllocate(pAllocator, nNewCapacity * sizeof(Table_1406FDD20), 8);
     (pNew + nWhereOff)->Init();
     if (pWhere == pLast)
     {
-        Table_1406FDE10* pDest = pNew;
-        for (Table_1406FDE10* p = pFirst, *pEndOld = pLast; p != pEndOld; ++pDest, ++p)
+        Table_1406FDD20* pDest = pNew;
+        for (Table_1406FDD20* p = pFirst, *pEndOld = pLast; p != pEndOld; ++pDest, ++p)
             sub_00000001406FDE10(nullptr, pDest, p);
     }
     else

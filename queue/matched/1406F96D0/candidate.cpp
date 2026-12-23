@@ -2,8 +2,8 @@
 // std::vector<int>::push_back with the engine allocator, reallocation inlined.
 #include <cstring>
 typedef unsigned long long U64;
-struct IAllocator_14053D7B0 { virtual void Slot0(); virtual void* Allocate(U64 nSize, U64 nAlign); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* p); };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+struct Registry_1406DC3E0 { virtual void Slot0(); virtual void* Allocate(U64 nSize, U64 nAlign); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* p); };
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 [[noreturn]] void sub_00000001401B4B70();   // 0x00000001401B4B70
 // iblis: differs its body only calls the [[noreturn]] _Xlength_error; declaring it noreturn keeps the original cold-path layout
 
@@ -43,8 +43,8 @@ void Vector_1406F96D0::sub_00000001406F96D0(const int& nValue)
         if (nNewCapacity < nNewSize)
             nNewCapacity = nNewSize;
     }
-    IAllocator_14053D7B0* pAllocator = sub_00000001406DC3E0();
-    auto pfnAllocate = (*(void* (***)(IAllocator_14053D7B0*, U64, U64))pAllocator)[1];
+    Registry_1406DC3E0* pAllocator = sub_00000001406DC3E0();
+    auto pfnAllocate = (*(void* (***)(Registry_1406DC3E0*, U64, U64))pAllocator)[1];
     int* const pNew = (int*)pfnAllocate(pAllocator, nNewCapacity * sizeof(int), 4);
     pNew[nWhereOff] = nValue;
     if (pWhere == rLast)

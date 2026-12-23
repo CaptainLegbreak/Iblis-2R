@@ -1,7 +1,7 @@
 // iblis: std:c++17
 extern "C" long _InterlockedExchangeAdd(long volatile* pValue, long nAdd);
 #pragma intrinsic(_InterlockedExchangeAdd)
-struct IAllocator_14053D7B0;
+struct Registry_1406DC3E0;
 struct Object1_1406F6270
 {
     virtual void Slot0();
@@ -17,7 +17,7 @@ struct Object2_1406F6270
     virtual void Slot3();
     virtual void Slot4(long long);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 // Lifted from the image's own code with Ghidra's decompiler, its shape then found by search: names and types are inferred.
 // 0x00000001406F6270

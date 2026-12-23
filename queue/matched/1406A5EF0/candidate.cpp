@@ -6,7 +6,7 @@ struct Node_1406A5EF0
     int nId;                           // 0x30
 };
 
-struct NameMap_140666760
+struct Map_140696C20
 {
     unsigned long long nBuckets;       // 0x00
     Node_1406A5EF0** ppBuckets;               // 0x08
@@ -18,7 +18,7 @@ struct Iterator_1406A5EF0
     Node_1406A5EF0** ppBucket;
     Node_1406A5EF0** ppEnd;
 
-    Iterator_1406A5EF0(NameMap_140666760* pTable) : pNode(0), ppBucket(0), ppEnd(0)
+    Iterator_1406A5EF0(Map_140696C20* pTable) : pNode(0), ppBucket(0), ppEnd(0)
     {
         if (pTable->ppBuckets)
         {
@@ -49,7 +49,7 @@ struct Iterator_1406A5EF0
     }
 };
 
-NameMap_140666760* sub_0000000140696C20();   // 0x0000000140696C20
+Map_140696C20* sub_0000000140696C20();   // 0x0000000140696C20
 
 // Returns the name of the table entry with the given id, or an empty string.
 // 0x00000001406A5EF0

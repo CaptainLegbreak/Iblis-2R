@@ -50,7 +50,7 @@ struct sub_0000000140BC7BB0_Object
     _RTL_SRWLOCK tLock;                  // 0x98
 };
 
-struct sub_00000001407BBDA0_Object;
+struct IdentityHashTable_C9A10;
 
 struct HashTable_1407B9990
 {
@@ -81,7 +81,7 @@ struct Registry_1407B9990
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();                                              // 0x0000000140BB4BD0
-void sub_00000001407BBDA0(sub_00000001407BBDA0_Object* pObject, unsigned __int64 nValue); // 0x00000001407BBDA0
+void sub_00000001407BBDA0(IdentityHashTable_C9A10* pObject, unsigned __int64 nValue);   // 0x00000001407BBDA0
 void sub_00000001415B9960();                                                              // 0x00000001415B9960
 // iblis: differs the static's destructor; LTCG folded its this pointer to the global
 
@@ -107,7 +107,7 @@ struct Initializer_00000001407B9990
         tRegistry.nRangeMin = 0;
         tRegistry.nRangeMax = 0x40;
         tRegistry.nLimit = 10;
-        sub_00000001407BBDA0((sub_00000001407BBDA0_Object*)&tRegistry.tEntries, 0x4A);
+        sub_00000001407BBDA0((IdentityHashTable_C9A10*)&tRegistry.tEntries, 0x4A);
         InitializeCriticalSection(tRegistry.tSection);
 
         sub_0000000140BC7BB0_Object& tPool = tRegistry.tPool;

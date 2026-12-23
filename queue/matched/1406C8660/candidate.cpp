@@ -10,7 +10,10 @@ struct Widget {
     int mode;
 };
 void sub_00000001406C88A0(Widget*); // 0x1406C88A0
-void sub_00000001406C86E0(Widget*); // 0x1406C86E0
+struct Flow_1406C86E0
+{
+    void PlaceChildrenInRow();   // 0x00000001406C86E0
+};
 
 // 0x1406C8660
 void sub_00000001406C8660(Widget* panel)
@@ -26,5 +29,5 @@ void sub_00000001406C8660(Widget* panel)
     if (panel->mode >= 2)
         sub_00000001406C88A0(panel);
     else
-        sub_00000001406C86E0(panel);
+        ((Flow_1406C86E0*)panel)->PlaceChildrenInRow();
 }

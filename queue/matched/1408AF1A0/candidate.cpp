@@ -1,5 +1,5 @@
 #include <cstring>
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -10,9 +10,9 @@ struct IAllocator_14053D7B0
 struct AllocatorVtbl_14053D7B0
 {
     void* pfnSlot0;
-    void* (*pfnAllocate)(IAllocator_14053D7B0* pThis, unsigned long long nSize, unsigned long long nAlignment);
+    void* (*pfnAllocate)(Registry_1406DC3E0* pThis, unsigned long long nSize, unsigned long long nAlignment);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 struct Element_1408B7A50
 {
@@ -34,8 +34,8 @@ inline void Vector_1408B7A50::Reserve(unsigned long long nCapacity)
     if (nCapacity > (unsigned long long)(pEnd - pFirst))
     {
         const unsigned long long nSize = pLast - pFirst;
-        IAllocator_14053D7B0* pAllocator = sub_00000001406DC3E0();
-        void* (*pfnAllocate)(IAllocator_14053D7B0*, unsigned long long, unsigned long long) = (*(AllocatorVtbl_14053D7B0**)pAllocator)->pfnAllocate;
+        Registry_1406DC3E0* pAllocator = sub_00000001406DC3E0();
+        void* (*pfnAllocate)(Registry_1406DC3E0*, unsigned long long, unsigned long long) = (*(AllocatorVtbl_14053D7B0**)pAllocator)->pfnAllocate;
         Element_1408B7A50* pNew = (Element_1408B7A50*)pfnAllocate(pAllocator, nCapacity * sizeof(Element_1408B7A50), 4);
         memcpy(pNew, pFirst, (char*)pLast - (char*)pFirst);
         sub_00000001408B7A50(this, pNew, nSize, nCapacity);

@@ -282,10 +282,10 @@ static inline bool ReadMessage_140745690(CodedInputStream* input, Message_14068B
     DecrementRecursionDepth(input);
     return true;
 }
-struct sub_000000014073F6D0_Object;
+struct sub_000000014073F6D0_Msg;
 struct Message_1404E5770;
 struct Message_14073FB60;
-sub_000000014073F6D0_Object* sub_00000001404E5770(Message_1404E5770* pThis);   // 0x00000001404E5770
+sub_000000014073F6D0_Msg* sub_00000001404E5770(Message_1404E5770* pThis);   // 0x00000001404E5770
 bool sub_0000000140724C10(CodedInput_14122C5C0* input, Message_14073FB60* value);   // 0x0000000140724C10
 
 // A generated protobuf message (2.x).
@@ -297,7 +297,7 @@ struct Message_140746350
     int nCachedSize;                        // 0x14
     Message_140718AE0* pField1;
     Message_14068BB60* pField2;
-    sub_000000014073F6D0_Object* pField3;
+    sub_000000014073F6D0_Msg* pField3;
 
     bool MergePartialFromCodedStream(CodedInputStream* input);
 };

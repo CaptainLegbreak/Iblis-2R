@@ -1,8 +1,8 @@
-struct Registry_140833240;
+struct Registry_1405AC330;
 
 struct Listener_140833240
 {
-    void (*pfnCall)(void* pContext, Registry_140833240* pRegistry, unsigned int nEntity);
+    void (*pfnCall)(void* pContext, Registry_1405AC330* pRegistry, unsigned int nEntity);
     void* pContext;
 };
 
@@ -16,7 +16,7 @@ struct PackedVector_140833240
     void pop_back() { --pEnd; }
 };
 
-struct Storage_140833240
+struct Pool_1405AC330
 {
     virtual void Slot0();
     virtual void SwapAndPop(unsigned int nPosition);
@@ -28,13 +28,16 @@ struct Storage_140833240
     Listener_140833240* pListenersEnd;          // 0x58
 };
 
-Storage_140833240* Assure(Registry_140833240* pRegistry);   // 0x00000001405AC330
+struct Registry_1405AC330
+{
+    Pool_1405AC330& Assure();   // 0x00000001405AC330
+};
 
 // Removes the entity's component: tells the listeners, swap-removes it from the sparse set, then lets the storage drop it.
 // 0x0000000140833240
-void sub_0000000140833240(Registry_140833240* pRegistry, unsigned int nEntity)
+void sub_0000000140833240(Registry_1405AC330* pRegistry, unsigned int nEntity)
 {
-    Storage_140833240* pStorage = Assure(pRegistry);
+    Pool_1405AC330* pStorage = (&pRegistry->Assure());
     Listener_140833240* pEnd = pStorage->pListenersEnd;
     for (Listener_140833240* p = pStorage->pListenersBegin; p != pEnd; ++p)
         p->pfnCall(p->pContext, pRegistry, nEntity);

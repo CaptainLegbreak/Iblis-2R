@@ -39,13 +39,13 @@ struct Node_1406A6B60
     int nValue;                         // 0x30
 };
 
-struct NameMap_140666760
+struct Map_140695B70
 {
     unsigned long long nBucketCount;    // 0x00
     Node_1406A6B60** ppBuckets;         // 0x08
     unsigned long long nCount;          // 0x10
 };
-NameMap_140666760* sub_0000000140695B70();   // 0x0000000140695B70
+Map_140695B70* sub_0000000140695B70();   // 0x0000000140695B70
 
 // Walks every node of a map (the iterator of the verified 0x14013FFA0).
 struct Iterator_1406A6B60
@@ -84,7 +84,7 @@ struct EnumType_1406A6B60
 void EnumType_1406A6B60::GetValues(Array_140150620* pValues)
 {
     sub_0000000140150620(pValues, sub_0000000140695B70()->nCount + pValues->nCount);
-    NameMap_140666760* pMap = sub_0000000140695B70();
+    Map_140695B70* pMap = sub_0000000140695B70();
     if (pMap->ppBuckets)
     {
         Iterator_1406A6B60 it;

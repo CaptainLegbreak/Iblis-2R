@@ -32,7 +32,8 @@ extern "C" unsigned long long __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
 struct Point { int x, y; };
 struct Widget;
-Point* PositionPhysical_140D096B0(Widget*, Point*); // 0x140667CC0
+struct Widget_140667CC0;
+Point* PositionPhysical_140D096B0(Widget_140667CC0* widget, Point* result);   // 0x0000000140667CC0
 struct Rect_140673810 { int nX, nY, nWidth, nHeight; };
 Widget* sub_00000001401E3850();   // 0x00000001401E3850
 void sub_0000000140679B60(Widget* pTooltip, const char* szName, Rect_140673810 tRect, void* pText, const char* szExtra);   // 0x0000000140679B60
@@ -72,7 +73,7 @@ void TipButton_1406B2E40::Update()
     if ((pState->pFocus == this || pState->pHover == this) && pTipSource)
     {
         Point tTemp;
-        Point tPos = *PositionPhysical_140D096B0((Widget*)this, &tTemp);
+        Point tPos = *PositionPhysical_140D096B0((Widget_140667CC0*)((Widget*)this), &tTemp);
         D2UIPointStrc tSize;
         tSize = ((const D2UIWidgetStrc*)this)->sub_00000001401891A0();
         Rect_140673810 tRect;

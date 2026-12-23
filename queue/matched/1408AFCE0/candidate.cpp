@@ -5,11 +5,11 @@ struct D2Owner1408AFCE0Strc
 };
 
 D2Owner1408AFCE0Strc* Assure();   // 0x0000000140536BB0
-struct Vector_14053E030;
-void sub_00000001405A2EB0(Vector_14053E030* self,unsigned long long count);   // 0x00000001405A2EB0
+struct Vector_1405A2EB0;
+void sub_00000001405A2EB0(Vector_1405A2EB0* self,unsigned long long count);   // 0x00000001405A2EB0
 
 // 0x00000001408AFCE0
 void sub_00000001408AFCE0()
 {
-    sub_00000001405A2EB0((Vector_14053E030*)(Assure()->aMember), 0x100);
+    sub_00000001405A2EB0((Vector_1405A2EB0*)(Assure()->aMember), 0x100);
 }

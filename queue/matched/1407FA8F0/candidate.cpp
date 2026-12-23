@@ -38,15 +38,15 @@ static __forceinline void Release_1407EFD90(Shared_0000000140614050* pShared)
     }
 }
 
-struct Node_1407EFD90;
+struct Node_7EF8F0;
 struct NodeRef_1407EFD90
 {
-    Node_1407EFD90* pNode;
-    NodeRef_1407EFD90(Node_1407EFD90* pNodeIn) : pNode(pNodeIn) { if (pNode) _InterlockedIncrement(&((Shared_0000000140614050*)pNode)->nRefs); }
+    Node_7EF8F0* pNode;
+    NodeRef_1407EFD90(Node_7EF8F0* pNodeIn) : pNode(pNodeIn) { if (pNode) _InterlockedIncrement(&((Shared_0000000140614050*)pNode)->nRefs); }
     NodeRef_1407EFD90(const NodeRef_1407EFD90& other) : pNode(other.pNode) { if (pNode) _InterlockedIncrement(&((Shared_0000000140614050*)pNode)->nRefs); }
     ~NodeRef_1407EFD90() { Release_1407EFD90((Shared_0000000140614050*)pNode); }
 };
-void sub_00000001407EFD90(Node_1407EFD90* pNode, NodeRef_1407EFD90 tParent);   // 0x00000001407EFD90
+void sub_00000001407EFD90(Node_7EF8F0* pNode, NodeRef_1407EFD90 tParent);   // 0x00000001407EFD90
 
 // A shared string; the length's top bit clear says the text is not inside.
 struct String_1407FA8F0
@@ -142,12 +142,12 @@ StringRef_1407FA8F0* sub_00000001407FA8F0(Map_1407FA8F0* pMap, const StringRef_1
     if (pMemory)
     {
         Node_1407FA8F0* pNode = new (pMemory) Node_1407FA8F0(tKey, nHash, tValue);
-        NodeRef_1407EFD90 tNode((Node_1407EFD90*)pNode);
+        NodeRef_1407EFD90 tNode((Node_7EF8F0*)pNode);
         unsigned int nBucket = (pMap->nBuckets - 1) & nHash;
         if (nBucket < pMap->nFirst)
             pMap->nFirst = nBucket;
         if (pMap->pBuckets[nBucket].pShared)
-            sub_00000001407EFD90(tNode.pNode, (Node_1407EFD90*)pMap->pBuckets[nBucket].pShared);
+            sub_00000001407EFD90(tNode.pNode, (Node_7EF8F0*)pMap->pBuckets[nBucket].pShared);
         sub_000000014061D0E0(&pMap->pBuckets[nBucket], (Shared_0000000140614050*)tNode.pNode);
         ++pMap->nCount;
         pResult = &pNode->tValue;

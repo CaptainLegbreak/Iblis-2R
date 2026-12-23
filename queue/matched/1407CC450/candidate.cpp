@@ -47,7 +47,8 @@ struct Store_1407CC450
 {
     File_1407CC450 sub_00000001407CB8B0(int nFolder, const char* szName);   // 0x00000001407CB8B0
 };
-void* sub_00000001407CA910();   // 0x00000001407CA910
+struct State_1407CA910;
+State_1407CA910* sub_00000001407CA910();   // 0x00000001407CA910
 void sub_0000000140090F10(D2FileTimeStrc tTime, D2LockStrc& tLock);   // 0x0000000140090F10
 
 struct Access_1407CC450
@@ -64,7 +65,7 @@ bool sub_00000001407CC450(int nValue)
 {
     if (!g_0000000141EF7037)
         return false;
-    Store_1407CC450* pStore = static_cast<Store_1407CC450*>(sub_00000001407CA910());
+    Store_1407CC450* pStore = static_cast<Store_1407CC450*>(((void*)sub_00000001407CA910()));
     File_1407CC450 tFile = pStore->sub_00000001407CB8B0(0, "Settings");
     Access_1407CC450 tAccess = { nValue, &tFile };
     sub_0000000140090F10(D2FileTimeStrc(), tFile);

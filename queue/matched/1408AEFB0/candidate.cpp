@@ -38,7 +38,11 @@ struct AllocObj_1408AEFB0
 
 } // namespace
 
-void* Assure(void* pSource);   // 0x00000001408BAB20
+struct Pool_1408BAB20;
+struct Registry_1408BAB20
+{
+    Pool_1408BAB20& Assure();   // 0x00000001408BAB20
+};
 void sub_00000001405A2EB0(Vector_1405A2EB0* self, unsigned long long count);   // 0x00000001405A2EB0
 // iblis: differs allocator singleton is called through its local vtable view; the default allocator returns 16-byte aligned memory
 void* sub_00000001406DC3E0();   // 0x00000001406DC3E0
@@ -49,7 +53,7 @@ void sub_00000001408B7B50(Vector_1408B7B50* pVector, Element_1408B7B50* pNew, un
 // 0x00000001408AEFB0
 void sub_00000001408AEFB0(void* pSource)
 {
-    Mgr_1408AEFB0* pMgr = reinterpret_cast<Mgr_1408AEFB0*>(Assure(pSource));
+    Mgr_1408AEFB0* pMgr = reinterpret_cast<Mgr_1408AEFB0*>((&((Registry_1408BAB20*)pSource)->Assure()));
     sub_00000001405A2EB0(&pMgr->tLock, 0x400);
     Vector_1408B7B50* pVec = &pMgr->tVec;
     long long nCap = (reinterpret_cast<char*>(pVec->pCap) - reinterpret_cast<char*>(pVec->pBegin)) / static_cast<long long>(sizeof(Element_1408B7B50));

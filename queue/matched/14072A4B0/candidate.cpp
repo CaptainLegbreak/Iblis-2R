@@ -246,10 +246,10 @@ struct Message_1411DC480;
 struct Message_14073D9F0;
 Message_1411DC480* sub_0000000140727C00(Owner_140727C00* pThis);   // 0x0000000140727C00
 bool sub_0000000140724AF0(CodedInput_14122C5C0* input, Message_14073D9F0* value);   // 0x0000000140724AF0
-struct sub_000000014073F6D0_Object;
+struct sub_000000014073F6D0_Msg;
 struct Message_140727CC0;
 struct Message_14073FB60;
-sub_000000014073F6D0_Object* sub_0000000140727CC0(Message_140727CC0* pThis);   // 0x0000000140727CC0
+sub_000000014073F6D0_Msg* sub_0000000140727CC0(Message_140727CC0* pThis);   // 0x0000000140727CC0
 bool sub_0000000140724C10(CodedInput_14122C5C0* input, Message_14073FB60* value);   // 0x0000000140724C10
 struct Message_140729470;
 struct Owner_140729470;
@@ -269,7 +269,7 @@ struct Owner_140727C00
     SubMessage_140727AC0* pField3;   // 0x38
     SubMessage_140727B60* pField4;   // 0x40
     Message_1411DC480* pField5;   // 0x48
-    sub_000000014073F6D0_Object* pField6;   // 0x50
+    sub_000000014073F6D0_Msg* pField6;   // 0x50
     Message_140729470* pField7;   // 0x58
 
     bool MergePartialFromCodedStream(CodedInputStream* input);

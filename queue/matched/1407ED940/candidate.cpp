@@ -5,11 +5,11 @@ struct Entry_1407ED940
     unsigned char aBytes[3];
 };
 
-struct EntryBuffer_1407ED940;
+struct Array_1407EEAD0;
 
-bool sub_00000001407EEAD0(EntryBuffer_1407ED940* pThis, unsigned int nCapacity);   // 0x00000001407EEAD0
+bool sub_00000001407EEAD0(Array_1407EEAD0* pArray, unsigned int nCount);   // 0x00000001407EEAD0
 
-struct EntryBuffer_1407ED940
+struct Array_1407EEAD0
 {
     Entry_1407ED940* pData;         // 0x00
     unsigned int nSize;             // 0x08
@@ -18,7 +18,7 @@ struct EntryBuffer_1407ED940
 
 // Copy-assigns a buffer of 3-byte entries, growing this one when the source is larger.
 // 0x00000001407ED940
-EntryBuffer_1407ED940* sub_00000001407ED940(EntryBuffer_1407ED940* pThis, const EntryBuffer_1407ED940* pOther)
+Array_1407EEAD0* sub_00000001407ED940(Array_1407EEAD0* pThis, const Array_1407EEAD0* pOther)
 {
     if (pOther != pThis)
     {

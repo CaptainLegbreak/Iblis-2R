@@ -56,7 +56,8 @@ struct Store_1407C71E0
 {
     File_1407C71E0 sub_00000001407CB8B0(int nFolder, const char* szName);   // 0x00000001407CB8B0
 };
-void* sub_00000001407CA910();   // 0x00000001407CA910
+struct State_1407CA910;
+State_1407CA910* sub_00000001407CA910();   // 0x00000001407CA910
 void sub_0000000140090F10(D2LockStrc* pUnused, D2LockStrc& tLock);   // 0x0000000140090F10
 // iblis: differs nothing passes the unused first argument; this view hands over the lock itself, as 0x140090FE0 does
 struct _RTL_SRWLOCK_STUB;
@@ -194,7 +195,7 @@ bool sub_00000001407C71E0()
 {
     if (!SteamInterface() || !g_0000000141EF7036)
         return false;
-    Store_1407C71E0* pStore = static_cast<Store_1407C71E0*>(sub_00000001407CA910());
+    Store_1407C71E0* pStore = static_cast<Store_1407C71E0*>(((void*)sub_00000001407CA910()));
     File_1407C71E0 tFile = pStore->sub_00000001407CB8B0(0, "Settings");
     sub_0000000140090F10(&tFile, tFile);
     {

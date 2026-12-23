@@ -20,7 +20,7 @@ struct State_140906270
     std::atomic<unsigned char> nPhase;           // 0xC8
 };
 
-struct Scene_140906270
+struct Source_1409061D0
 {
     char pad000[0x20];
     State_140906270* pState;   // 0x20
@@ -31,13 +31,14 @@ struct Scene_140906270
     bool IsReady() const { const State_140906270* p = pState; __assume(p != nullptr); return p->nPhase == 4; }
 };
 
-void sub_00000001409061D0(void* pContext, Scene_140906270* pScene, unsigned int nEntity, Registry_140828A30* pRegistry);   // 0x00000001409061D0
+struct Output_1409061D0;
+void sub_00000001409061D0(Output_1409061D0* pOut, Source_1409061D0* pSource, int nMode, void* pContext);   // 0x00000001409061D0
 
 // 0x0000000140906270
-void sub_0000000140906270(Registry_140828A30* pRegistry, unsigned int nEntity, Scene_140906270** ppScene, void* pContext)
+void sub_0000000140906270(Registry_140828A30* pRegistry, unsigned int nEntity, Source_1409061D0** ppScene, void* pContext)
 {
-    sub_00000001409061D0(pContext, *ppScene, nEntity, pRegistry);
-    Scene_140906270* pScene = *ppScene;
+    sub_00000001409061D0((Output_1409061D0*)pContext, *ppScene, nEntity, (void*)pRegistry);
+    Source_1409061D0* pScene = *ppScene;
     while (!pScene->IsReady())
     {
     }

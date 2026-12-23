@@ -1,11 +1,11 @@
 // Destroys every engaged optional value in the array (0x50-byte entries, a polymorphic value at +8 with its engaged flag
 // at +0x48), then frees the storage when it is owned (a negative capacity marks storage that is not).
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3();
     virtual void Free(void* pData);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 struct Value_1406DBE90
 {

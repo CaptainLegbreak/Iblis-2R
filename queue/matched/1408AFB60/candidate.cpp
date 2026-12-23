@@ -1,10 +1,10 @@
 // iblis: std:c++17
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 struct Element_1405F79D0
 {
@@ -18,16 +18,19 @@ struct Vector_1405F79D0
     Element_1405F79D0* pCapacity;           // 0x10
 };
 void sub_00000001405F79D0(Vector_1405F79D0* pVector, Element_1405F79D0* pNew, unsigned long long nSize, unsigned long long nCapacity);   // 0x00000001405F79D0
-struct Vector_14053E030;
+struct Vector_1405A2EB0;
 
-struct Pool_1405F4690
+struct Pool_140590370
 {
     char unk0x00[0x20];
     char aIds[0x18];                        // 0x20  a vector of 4-byte ids (0x1405A2EB0 reserves it)
     Vector_1405F79D0 tEntries;              // 0x38
 };
-Pool_1405F4690 * Assure(void *);   // 0x0000000140590370
-void sub_00000001405A2EB0(Vector_14053E030* self,unsigned long long count);   // 0x00000001405A2EB0
+struct Registry_140590370
+{
+    Pool_140590370& Assure();   // 0x0000000140590370
+};
+void sub_00000001405A2EB0(Vector_1405A2EB0* self,unsigned long long count);   // 0x00000001405A2EB0
 
 inline void Reserve_1408AFB60(Vector_1405F79D0* pVector, unsigned long long nCount)
 {
@@ -47,7 +50,7 @@ inline void Reserve_1408AFB60(Vector_1405F79D0* pVector, unsigned long long nCou
 // 0x00000001408AFB60
 void sub_00000001408AFB60(void* pArg)
 {
-    Pool_1405F4690* pPool = Assure(pArg);
-    sub_00000001405A2EB0((Vector_14053E030*)pPool->aIds, 0x400);
+    Pool_140590370* pPool = (&((Registry_140590370*)pArg)->Assure());
+    sub_00000001405A2EB0((Vector_1405A2EB0*)pPool->aIds, 0x400);
     Reserve_1408AFB60(&pPool->tEntries, 0x400);
 }

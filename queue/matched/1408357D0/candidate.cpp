@@ -1,4 +1,4 @@
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -8,7 +8,7 @@ struct IAllocator_14053D7B0
 };
 
 struct Object_1405B6F60;
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 void sub_00000001405B6F60(Object_1405B6F60* pFirst, Object_1405B6F60* pLast);   // 0x00000001405B6F60
 
 struct Object_1405B6F60
