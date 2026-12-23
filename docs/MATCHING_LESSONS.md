@@ -3509,6 +3509,8 @@ it reads it). The sources kept in queue/attempted match as they stand once the e
   before reading it (the old pMemPool). Solves 0x1402E9700 (bytes equal, source in queue/attempted) (2r-l38k).
 - 0x00000001402E92F0 and 0x00000001402E9390, argument 0 (rcx): none of their call sites sets rcx (0x1402E92F0: five in 0x1402E9390, two
   in 0x1402E9510; 0x1402E9390: two in 0x1402E9510); the verified 0x1402E92F0 never reads it (the old pMemPool). Needed by 0x1402E9510 (2r-l38k).
+- 0x00000001402CA5D0 (DRLGROOM_AllocPresetUnit), argument 0 (rcx): none of its 3 call sites (0x1402FA06E in 0x1402F9E60, 0x1402FA62C in
+  0x1402FA580, 0x1402FEF71 in 0x1402FEB50) sets rcx; its verified source never reads it. Solves 0x1402F9E60 (bytes equal, source in queue/attempted) (2r-l38k).
 
 ### Exception state tables: what each entry says about the source (2r-9ydx, 2026-12-22)
 
