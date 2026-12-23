@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 03:56:10Z",
+  "released": "2026-12-23 04:25:26Z",
+  "reason": "6 bytes: the tab's name view is carried in rdx (size) and rax (text) in the original, ours the other way round (+0x114..+0x13B); all else equal",
+  "compiles": 18,
+  "distance": 6,
+  "last_problem": "sub_0000000140D10D10: ours is 471 bytes, the original is 453",
+  "best": true
+ }
+]
