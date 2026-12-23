@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ai7z",
+  "contributor": "claude",
+  "claimed": "2026-12-23 20:25:59Z",
+  "released": "2026-12-23 21:08:08Z",
+  "reason": "equivalent, not equal: with a 64-bit nDifficulty only r12/r13 are swapped and one compare differs, with a 32-bit one the zero is made too early (NOTES.md)",
+  "compiles": 51,
+  "distance": 1012,
+  "last_problem": "sub_00000001404ACB20: ours is 762 bytes, the original is 747",
+  "best": true
+ }
+]

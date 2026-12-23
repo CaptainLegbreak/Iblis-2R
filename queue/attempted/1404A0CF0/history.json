@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ai7z",
+  "contributor": "claude",
+  "claimed": "2026-12-23 20:25:59Z",
+  "released": "2026-12-23 21:08:08Z",
+  "reason": "equivalent, not equal: nTargetDistance, bCombat, nDifficulty in r10, edx, ecx in the original, edx, ecx, r10 in ours (NOTES.md)",
+  "compiles": 119,
+  "distance": 1001,
+  "last_problem": "sub_00000001404A0CF0: ours is 500 bytes, the original is 494",
+  "best": true
+ }
+]

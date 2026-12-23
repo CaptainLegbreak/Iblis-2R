@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ai7z",
+  "contributor": "claude",
+  "claimed": "2026-12-23 20:25:59Z",
+  "released": "2026-12-23 21:08:08Z",
+  "reason": "whole AI written (2,309 of 2,318 bytes); left: block order (the burst state sits behind the code that chooses it, before the switch) and the registers that follow; all case orders tried (NOTES.md)",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_00000001404A2390: ours is 2316 bytes, the original is 2318",
+  "best": true
+ }
+]
