@@ -1,0 +1,72 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403A4920",
+ "target": "PLRSAVE2_CreateNewbiePlayer",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENTS_SetPlayerUnitAlive, UNITS_GetPlayerData, SKILLS_GetHighestLevelSkillFromSkillId"
+ ],
+ "functions_verified": [
+  "0x00000001403A4920"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1a4",
+   "callee": "0x00000001403A3DB0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  },
+  {
+   "at": "+0x1ea",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x210",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x236",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "13a601f4d17ca62b405f9b73ebb9cbeb7d61487cd7bf8f92df66c77187199a06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 06:14:47",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-23 04:03:54Z",
+   "released": "2026-12-23 04:40:02Z",
+   "reason": "one instruction out of place: the original has xor eax,eax before the last store (*ppPlayer), ours after the first restore of the epilogue; everything else equal; same as 0x140313020; see NOTES",
+   "compiles": 36,
+   "distance": 1008,
+   "last_problem": "no \"// 0x00000001403A4920\" line directly above the definition of the function",
+   "best": true
+  }
+ ]
+}
