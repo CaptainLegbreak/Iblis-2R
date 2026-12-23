@@ -1,0 +1,55 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412F9680",
+ "target": "compile_simple_assertion_matchingpath",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_alloc_memory, sljit_set_label, sljit_set_current_flags, add_jump"
+ ],
+ "functions_verified": [
+  "0x00000001412F9680"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x264",
+   "callee": "0x00000001412EC570",
+   "name": "",
+   "argument": 4,
+   "removed": "mov r9d, 0x2b7e1516",
+   "bytes": "41b916157e2b"
+  },
+  {
+   "at": "+0x2bd",
+   "callee": "0x00000001412EC570",
+   "name": "",
+   "argument": 4,
+   "removed": "mov r9d, 0x2b7e1516",
+   "bytes": "41b916157e2b"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [
+  {
+   "callee": "0x00000001412EC570",
+   "name": "sub_00000001412EC570",
+   "argument": 4,
+   "zeros": 2,
+   "number": 729683222
+  }
+ ],
+ "imports": {},
+ "source_sha256": "9a2bcacce2b5a2a60f92895d19e732988599dd448a344551b8c63d0e4111a608",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 18:59:24",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}
