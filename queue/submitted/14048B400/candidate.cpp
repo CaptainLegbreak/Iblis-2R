@@ -5,7 +5,7 @@ struct D2SkillsTxt
 {
     short nSkillId;                         // 0x00
     char unk0x02[0x32];
-    signed char nRange;                     // 0x34
+    signed char nAuraTargetState;                     // 0x34
 };
 struct D2SkillStrc
 {
@@ -99,7 +99,7 @@ inline int SKILLS_GetRange(D2UnitStrc* pUnit, D2SkillStrc* pSkill)
 {
     if (!pSkill->pSkillsTxt)
         return 0;
-    int nRange = pSkill->pSkillsTxt->nRange;
+    int nRange = pSkill->pSkillsTxt->nAuraTargetState;
     if (nRange == 3)
         nRange = UNITS_GetWeaponRange(pUnit);
     return nRange;
