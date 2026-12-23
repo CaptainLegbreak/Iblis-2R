@@ -39,36 +39,37 @@ __forceinline String_140035890::String_140035890(const String_140035890& tOther)
 inline int CompareText(const char* pLeft, unsigned long long nLeft, const char* pRight, unsigned long long nRight)
 {
     const unsigned long long& nLeftSize = nLeft;
-    const unsigned long long& nRightSize = nRight;
-    unsigned long long nCompare = nRightSize >= nLeftSize ? nLeftSize : nRightSize;
+    unsigned long long nCompare = nRight >= nLeftSize ? nLeftSize : nRight;
     if (nCompare)
     {
         int nResult = memcmp(pLeft, pRight, nCompare);
         if (nResult)
             return nResult;
     }
-    return (int)(nLeftSize - nRightSize);
+    return (int)(nLeftSize - nRight);
 }
 
-struct Entry_140696F20
+struct Entry_140696900
 {
     String_140035890 tKey;                  // 0x00
     int nValue;                             // 0x28
 };
 
 struct BlzHashTable;
-void sub_1406A92C0(BlzHashTable* pUnused, unsigned long long nRequested);   // 0x00000001406A92C0
-extern void* g_0000000142061820;   // 0x0000000142061820
+void sub_1406A9660(BlzHashTable* pUnused, unsigned long long nRequested);   // 0x00000001406A9660
+// non-original: the map's ppBuckets (+0x08 of g_0000000142062940) under a second name, read only. The original reads it twice:
+// it is compared with zero at 0x0000000140696A2D and loaded again at 0x0000000140696A48; under one name our compiler reads it once.
+extern void* g_0000000142062948;   // 0x0000000142062948
 
 // A chained hash map from names to values.
-struct Map_140696F20
+struct Map_140696900
 {
     struct Node
     {
         Node* pNext;                        // 0x00
-        Entry_140696F20 tEntry;             // 0x08
+        Entry_140696900 tEntry;             // 0x08
 
-        __forceinline Node(const Entry_140696F20& t) : pNext(nullptr), tEntry(t) {}
+        __forceinline Node(const Entry_140696900& t) : pNext(nullptr), tEntry(t) {}
     };
 
     unsigned long long nBucketCount;        // 0x00
@@ -99,7 +100,7 @@ struct Map_140696F20
         void* (*pfnAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (*reinterpret_cast<void* (***)(IAllocator_415AEB00*, unsigned long long, unsigned long long)>(pAllocator))[1];
         return pfnAlloc(pAllocator, nBytes, nAlign);
     }
-    __forceinline Map_140696F20(std::initializer_list<Entry_140696F20> tEntries)
+    __forceinline Map_140696900(std::initializer_list<Entry_140696900> tEntries)
     {
         fMaxLoadFactor = 1.0f;
         nBucketCount = 8;
@@ -107,12 +108,12 @@ struct Map_140696F20
         ppBuckets = nullptr;
         unsigned long long nBuckets = nBucketCount;
 
-        for (const Entry_140696F20& tEntry : tEntries)
+        for (const Entry_140696900& tEntry : tEntries)
         {
             const unsigned long long nHash = sub_0000000140064860(tEntry.tKey.pData, tEntry.tKey.nSize);
-            if (!g_0000000142061820)
+            if (!g_0000000142062948)
             {
-                sub_1406A92C0(nullptr, nBuckets);
+                sub_1406A9660(nullptr, nBuckets);
                 nBuckets = nBucketCount;
             }
             Node** ppNode = FindLink(&ppBuckets[nHash & (nBuckets - 1)], tEntry.tKey);
@@ -122,43 +123,45 @@ struct Map_140696F20
             *ppNode = pNode;
             ++nSize;
             if (static_cast<float>(nSize) / static_cast<float>(nBucketCount) > fMaxLoadFactor)
-                sub_1406A92C0(nullptr, nBucketCount + nBucketCount);
+                sub_1406A9660(nullptr, nBucketCount + nBucketCount);
             nBuckets = nBucketCount;
         }
     }
 };
 
 extern "C" __declspec(thread) int _Init_thread_epoch;
-// non-original: a function-local static's guard, spelled out. Under its plain name the compiler takes the header call for the
-// start of a block that hardly ever runs and lays the block out at the end, in pieces; the retail build's profile kept it in place.
+// non-original: the guard of a function-local static, spelled out as the compiler writes it. The plain static was tried and
+// isn't equal: the compiler takes the block behind a guard for one that hardly ever runs and lays it out at the end, in
+// pieces, where the retail build's profile kept it in place. It knows the block by the header's plain name, so the two helpers
+// stand in a namespace here. The object's destructor runs from the function handed to atexit, 0x00000001415B7700, which only
+// stands here by its address and is matched as a function of its own.
 namespace crt
 {
 void _Init_thread_header(int* pGuard);   // 0x000000014156E2CC
 void _Init_thread_footer(int* pGuard);   // 0x000000014156E26C
 }
 extern "C" int atexit(void (*pfn)());   // 0x000000014156E12C
-void sub_00000001415B7720();   // 0x00000001415B7720
-extern int g_000000014206081C;   // 0x000000014206081C
-extern char g_0000000142061818[];   // 0x0000000142061818
+void sub_00000001415B7700();   // 0x00000001415B7700
+extern int g_00000001420615A4;   // 0x00000001420615A4
+extern char g_0000000142062940[];   // 0x0000000142062940
 
-// The values by name, built on first use: custom, horizontal, vertical, reversevertical.
-// 0x0000000140696F20
-Map_140696F20* sub_0000000140696F20()
+// The values by name, built on first use: ignored, standard, reversed.
+// 0x0000000140696900
+Map_140696900* sub_0000000140696900()
 {
-    if (g_000000014206081C > _Init_thread_epoch)
+    if (g_00000001420615A4 > _Init_thread_epoch)
     {
-        crt::_Init_thread_header(&g_000000014206081C);
-        if (g_000000014206081C == -1)
+        crt::_Init_thread_header(&g_00000001420615A4);
+        if (g_00000001420615A4 == -1)
         {
-            new (g_0000000142061818) Map_140696F20({
-                { "custom", 0 },
-                { "horizontal", 1 },
-                { "vertical", 2 },
-                { "reversevertical", 3 },
+            new (g_0000000142062940) Map_140696900({
+                { "ignored", 0 },
+                { "standard", 1 },
+                { "reversed", 2 },
             });
-            atexit(sub_00000001415B7720);
-            crt::_Init_thread_footer(&g_000000014206081C);
+            atexit(sub_00000001415B7700);
+            crt::_Init_thread_footer(&g_00000001420615A4);
         }
     }
-    return (Map_140696F20*)g_0000000142061818;
+    return (Map_140696900*)g_0000000142062940;
 }
