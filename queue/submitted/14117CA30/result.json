@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014117CA30",
+ "target": "bgs::protocol::account::v1::AccountLevelInfo::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator delete[], operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::String_140035890, String_140035890::data, String_140035890::size, String_140035890::clear, String_140035890::~String_140035890, google::protobuf::internal::LogMessage::LogMessage, google::protobuf::internal::LogMessage::~LogMessage, google::protobuf::internal::LogMessage::operator<<, google::protobuf::internal::LogMessage::Finish, google::protobuf::internal::LogFinisher::operator=, google::protobuf::internal::Mutex::Lock, google::protobuf::internal::Mutex::Unlock, google::protobuf::internal::MutexLock::MutexLock, google::protobuf::internal::MutexLock::~MutexLock, google::protobuf::internal::GetEmptyStringAlreadyInited, google::protobuf::UnknownFieldSet::Clear, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::ClearFallback, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::clear, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::_K::?$RepeatedField::Clear, bgs::protocol::account::v1::OptIns::mutable_unknown_fields, bgs::protocol::account::v1::OptIns::Clear, bgs::protocol::account::v1::AccountLevelInfo::mutable_unknown_fields, bgs::protocol::account::v1::AccountLevelInfo::has_country, bgs::protocol::account::v1::AccountLevelInfo::has_full_name, bgs::protocol::account::v1::AccountLevelInfo::has_battle_tag, bgs::protocol::account::v1::AccountLevelInfo::has_email, bgs::protocol::account::v1::AccountLevelInfo::has_phone_number, bgs::protocol::account::v1::AccountLevelInfo::has_birthdate, bgs::protocol::account::v1::AccountLevelInfo::has_opt_ins, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::io::?A0x133a575a::ReadVarint32FromArray, google::protobuf::?A0x133a575a::UnknownFieldSet_field_count, google::protobuf::io::?A0x133a575a::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x133a575a::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0x133a575a::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0x133a575a::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x133a575a::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x133a575a::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x133a575a::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x133a575a::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0x133a575a::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x133a575a::Inline_WriteBoolToArray, google::protobuf::internal::?A0x133a575a::Inline_WriteStringToArray, google::protobuf::internal::?A0x133a575a::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x133a575a::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x133a575a::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x133a575a::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x133a575a::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x133a575a::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0x133a575a::WireFormatLite_WriteDoubleToArray, bgs::protocol::account::v1::VAccountLicense::?$GenericTypeHandler::Clear, Clear, cast"
+ ],
+ "functions_verified": [
+  "0x00000001407245B0",
+  "0x000000014117CA30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f2aaa0eccfc6c9d0560300cc9635d4340554b0732b78054c8a210b755fc125a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:35:09",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2c9",
+   "contributor": "claude",
+   "claimed": "2026-12-16 14:43:01",
+   "released": "2026-12-16 14:59:15",
+   "reason": "body solved (candidate.cpp): only the first hasbits load is scheduled after the global load instead of before. nBits-first trick (0x1411CA520) breaks the bit-2 test form (test dl,4 or destructive shr); threading nBits swaps rcx/rdx. See NOTES.md.",
+   "compiles": 13,
+   "distance": 186,
+   "last_problem": "Message_14117CA30::Clear+0xd: g_0000000141DEAF58 is marked 0x141deaf58 but the original uses 0xcc60b774",
+   "best": true
+  }
+ ]
+}
