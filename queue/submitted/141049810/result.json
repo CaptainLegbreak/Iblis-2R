@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141049810",
+ "target": "sub_0000000141049810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, AllocateObject, operator new, ClassInfo::ClassInfo, NewClassInfo, Guid::Guid, MemberInfo::MemberInfo, MemberInfo::Apply, Callback::Callback, ListSizes::ListSizes, Storage::Storage, Traits88::Traits88, Member1Base::Member1Base, Member1::Member1, Handler::Handler, Settings::Settings, EntryArray::EntryArray, EntryArray::~EntryArray, NumberSettings::NumberSettings, NumberSettings::With, NumberSettings::~NumberSettings, AddFirst, Add"
+ ],
+ "functions_verified": [
+  "0x0000000141049810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fb3d52e16012e22ddd75c654af0c3566001339ac4270db4c712b29058464d5ea",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:05:06",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": []
+}
