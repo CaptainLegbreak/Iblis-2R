@@ -219,15 +219,15 @@ __forceinline String_140035890::String_140035890(const char* pText, unsigned lon
 {
     sub_000000014005CDA0(this, pText, nLength);
 }
-struct StringView
+struct StringView_1401EB9D0
 {
     const char* pData;                      // 0x00
     unsigned long long nSize;               // 0x08
 };
-const char* sub_00000001404C3C50(const StringView* pName);   // 0x00000001404C3C50
-inline const char* Localize(const StringView& tKey)
+void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
+inline const char* Localize(const StringView_1401EB9D0& tKey)
 {
-    return sub_00000001404C3C50(&tKey);
+    return static_cast<const char*>(sub_00000001404C3C50(&tKey));
 }
 struct WidgetType
 {
@@ -287,7 +287,7 @@ struct Friends
     FriendList* pRecent;                    // 0x15C0
     StatusFrame aFrames[4];                 // 0x15C8
 };
-Friends* sub_00000001406ACEE0();   // 0x00000001406ACEE0
+void* sub_00000001406ACEE0();   // 0x00000001406ACEE0
 struct TextBoxWidget;
 void sub_00000001406C19E0(void* pUnused, const FriendInfo* pFriend, TextBoxWidget* pName);   // 0x00000001406C19E0
 struct PlacedWidget
@@ -325,7 +325,7 @@ inline void HidePart(Widget* pRow, const char* szName, WidgetType* (*pfnType)())
 void sub_00000001406C0D10(void* pThis, void* pRow, int nEntry)
 {
     Widget* pRoot = static_cast<Widget*>(pRow);
-    const FriendList* pList = sub_00000001406ACEE0()->pRecent;
+    const FriendList* pList = static_cast<Friends*>(sub_00000001406ACEE0())->pRecent;
     if (!pList)
         return;
     const FriendInfo* pFriend = pList->ppEntries[nEntry];
