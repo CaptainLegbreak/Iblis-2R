@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "claimed": "2026-12-23 04:03:05Z",
+  "released": "2026-12-23 04:13:52Z",
+  "reason": "all equal but the loop that joins the named values in place (its count + 1 is taken once, the original takes it twice) and the registers that follow; source in handoff/lane11-files/classinfo/140FB47E0-close.cpp",
+  "compiles": 1,
+  "distance": 1005,
+  "last_problem": "sub_0000000140FB47E0: ours is 3482 bytes, the original is 3487",
+  "best": true
+ }
+]
