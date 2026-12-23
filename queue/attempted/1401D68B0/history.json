@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:34:52Z",
+  "released": "2026-12-23 23:04:10Z",
+  "reason": "needs dropped-argument entries for 0x1405F0A30 (2,3,4,5,7) and 0x1401D7C90 (3); then ebp/esi/edi are still permuted",
+  "compiles": 5,
+  "distance": 1019,
+  "last_problem": "sub_00000001401D68B0: ours is 682 bytes, the original is 663",
+  "best": true
+ }
+]

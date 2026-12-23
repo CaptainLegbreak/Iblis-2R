@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:34:52Z",
+  "released": "2026-12-23 23:04:10Z",
+  "reason": "block layout only: the return comes before the other-unit branch in the original",
+  "compiles": 18,
+  "distance": 1002,
+  "last_problem": "sub_00000001401D0EA0: ours is 526 bytes, the original is 520",
+  "best": true
+ }
+]

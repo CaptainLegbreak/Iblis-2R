@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:34:52Z",
+  "released": "2026-12-23 23:04:10Z",
+  "reason": "the component parameter stays in its home slot in the original, ours takes a register for it; the rest follows",
+  "compiles": 31,
+  "distance": 1006,
+  "last_problem": "sub_00000001400E2BD0: ours is 676 bytes, the original is 669",
+  "best": true
+ }
+]

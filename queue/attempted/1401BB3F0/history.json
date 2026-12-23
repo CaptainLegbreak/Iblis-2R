@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:34:52Z",
+  "released": "2026-12-23 23:04:10Z",
+  "reason": "the attack skill search loop is not rotated in the original (jmp to the test); registers follow from it",
+  "compiles": 29,
+  "distance": 1003,
+  "last_problem": "sub_00000001401BB3F0: ours is 621 bytes, the original is 618",
+  "best": true
+ }
+]
