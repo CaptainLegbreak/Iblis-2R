@@ -11,3 +11,7 @@ Best: 294 vs 290 (/home/claude/scripts/03a100.src + .py; candidate.cpp in work/)
 - Remaining: original compares the key loaded from the stack pair (mov ecx,[rsp+20]) where ours uses an immediate;
   original stores node->next=0 before the 16-byte value copy; original loads the bucket count after the size
   conversion. All three look like the pair being reached through a pointer the compiler can't see through.
+
+## 2r-cx7a (claude), 2026-12-23 18:45:03Z
+
+The attached source is byte-equal and waits only for argument 0 of 0x1406D6340 in the reviewed table (asked in docs/handoff/verifier-requests.md, 18:46). Once it is in, match and submit it as it stands.
