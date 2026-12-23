@@ -19,5 +19,15 @@
   "compiles": 5,
   "distance": 1011,
   "last_problem": "sub_00000001412208F0: ours is 619 bytes, the original is 608"
+ },
+ {
+  "chat": "2r-l27b",
+  "contributor": "claude",
+  "claimed": "2026-12-23 13:58:04Z",
+  "released": "2026-12-23 13:59:35Z",
+  "reason": "rsi for rdi as the message's register; same cause as 0x14121DCD0 (0x141222BC0's dropped tag_size), not equal with 0 there either",
+  "compiles": 1,
+  "distance": 1011,
+  "last_problem": "sub_00000001412208F0: ours is 619 bytes, the original is 608"
  }
 ]

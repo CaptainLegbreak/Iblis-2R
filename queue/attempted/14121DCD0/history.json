@@ -19,5 +19,15 @@
   "compiles": 5,
   "distance": 1003,
   "last_problem": "sub_000000014121DCD0: ours is 574 bytes, the original is 577"
+ },
+ {
+  "chat": "2r-l27b",
+  "contributor": "claude",
+  "claimed": "2026-12-23 13:58:04Z",
+  "released": "2026-12-23 13:59:35Z",
+  "reason": "only the tag's register: the original has ecx free because 0x141222BC0's unused tag_size (argument 0) was dropped before registers were given out; ours builds the 1 from edx. With 0 in that place the unit is equal, but the real value is known to be 1 (ruling: no made-up constant). Waits on a stand-in in tools/ltcg.py",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_000000014121DCD0: ours is 574 bytes, the original is 577"
  }
 ]
