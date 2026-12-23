@@ -44,6 +44,21 @@ struct RefCount_1413AB4A0
     virtual void DeleteThis();              // 0x18
     long volatile nUses;                    // 0x08
     long volatile nWeaks;                   // 0x0C
+    __forceinline void Release()
+    {
+        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
+        {
+            Destroy();
+            if (_InterlockedExchangeAdd(&nWeaks, -1) == 1)
+                DeleteThis();
+        }
+    }
+    __forceinline void ReleaseWeak()
+    {
+        const long nLeft = _InterlockedExchangeAdd(&nWeaks, -1);
+        if (nLeft - 1 == 0)
+            DeleteThis();
+    }
 };
 struct SharedPtr_1413AB4A0
 {
@@ -71,8 +86,12 @@ struct WeakPtr_1413AB4A0
 
     __forceinline ~WeakPtr_1413AB4A0()
     {
-        if (pRep && _InterlockedExchangeAdd(&pRep->nWeaks, -1) == 1)
-            pRep->DeleteThis();
+        if (RefCount_1413AB4A0* p = pRep)
+        {
+            const long nLeft = _InterlockedExchangeAdd(&p->nWeaks, -1);
+            if (nLeft - 1 == 0)
+                p->DeleteThis();
+        }
     }
 };
 
@@ -131,6 +150,12 @@ struct Request_1413AB4A0
     void* pTag;                             // 0xC0
 };
 
+static __forceinline void Drop_1413AB4A0(RefCount_1413AB4A0* p)
+{
+    if (p)
+        p->Release();
+}
+
 // Ends the request: restarts the connection's timer, tells the caller's function and the connection's sink, then
 // destroys the request's members.
 // 0x00000001413AB4A0
@@ -143,7 +168,7 @@ void sub_00000001413AB4A0(Request_1413AB4A0* pThis)
     pThis->tDone.Get()->Invoke(nReason, bDone, &pThis->pResult);
     pThis->pConnection->pSink->OnClosed(pThis->pTag);
     pThis->pLast.~SharedPtr_1413AB4A0();
-    pThis->pResult.~SharedPtr_1413AB4A0();
+    Drop_1413AB4A0(pThis->pResult.pRep);
     pThis->pFirst.~SharedPtr_1413AB4A0();
     pThis->pOwner.~WeakPtr_1413AB4A0();
     pThis->tDone.~Function_1413AB4A0();
