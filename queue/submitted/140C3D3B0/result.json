@@ -1,0 +1,45 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C3D3B0",
+ "target": "sub_0000000140C3D3B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Map_140C3D3B0::Hash, Map_140C3D3B0::Find, GetModeFlags_140C3D3B0"
+ ],
+ "functions_verified": [
+  "0x0000000140C3D3B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xf5",
+   "callee": "0x0000000140C2B320",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9",
+   "tail": true
+  },
+  {
+   "at": "+0x109",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c6876e3a0c89321c26f8b03f28b51a61433387a8bfd64d9655d7d3cb2a2abedf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:24:00",
+ "contributor": "claude",
+ "chat": "2r-l19c",
+ "attempts": 2,
+ "history": []
+}
