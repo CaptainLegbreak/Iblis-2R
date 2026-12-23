@@ -17,8 +17,12 @@
 7. room() against the compiler: for functions where only the unused argument's own setup differs, the unit without that
    setup (ltcg.strip) and the copy after room() and shift() are the same bytes, unwind records included. Among them saves
    that come later (chained records), a stack cookie, 16-byte locals, a loop, and arguments that don't change the room.
-8. room() refuses: an offset that needs a longer instruction, a frame register, an exception handler, other pushes, and a
+   7b: the same where a displacement needs a longer instruction: from rsp past 0x7F, under a jump, with a small frame that
+   becomes a large one in the unwind record, and in a function that reaches its locals from rbp.
+8. room() refuses: code that moves before a jump table, a frame made by alloca, an exception handler, other pushes, and a
    difference its arguments don't explain.
+9. 0x141087190 (a longer displacement, no loop, no jump) and 0x140464630 (the same with rbp as the frame register) are EQUAL.
+   Must fail: small mistakes in their sources, a frame 0x10 too large, and every far local reached from rsp.
 """
 import os, sys, tempfile, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -154,7 +158,7 @@ try:
         if r['status'] != 'DIFF':
             fails.append('6: %s %s' % (r['status'], what))
     # 7 and 8: h() calls f(), whose arguments `drop` (counted from 0) are unused
-    HEAD = '#include <xmmintrin.h>\nvoid use(void*); long long k(long long, long long); void six(%s);\n' % ', '.join(['long long'] * 6)
+    HEAD = '#include <xmmintrin.h>\n#include <malloc.h>\nvoid use(void*); long long k(long long, long long); void six(%s);\n' % ', '.join(['long long'] * 6)
 
     def pair(body, args, drop, params='long long a, long long b, long long c, long long d'):
         """(unit, its h, copy, its h, number of arguments) for h with `f(...)` written as CALL in the body."""
@@ -199,8 +203,35 @@ try:
         want, _ = ltcg.strip(u, us, mark, {F: {'dropped': drop}})
         if d != larger or want is None or bytes_of(want, want.symbols[us['idx']]) != bytes_of(got, got.symbols[cs['idx']]):
             fails.append('7: %s: %#x bytes more, %s' % (what, d, 'nothing taken out of the unit' if want is None else 'not the same function'))
+    # 7b: the same where a displacement needs a longer instruction, so the code behind it moves
+    MANY = ''.join('v%d = (int)k(v%d, v%d); use(&v%d); ' % (i, (i + 3) % 12, (i + 5) % 12, i) for i in range(12))
+    LONGER = {
+        'an address past 0x7F': (0x10, 'int x[17]; use(&x); CALL; use(&x[16]);', ['0', '-1', '1', '0', '0'], [4], False),
+        'a jump over it': (0x10, 'int x[20]; int y; use(&x); use(&y); if (b) { CALL; use(&x[1]); r += k(y, 2); } use(&x[18]); r += k(y, x[18]);',
+                           ['5', '6', '7', '8', '9'], [4], False),
+        'a small frame that becomes a large one': (0x10, 'int x[16]; use(&x); CALL; use(&x[13]);', ['0', '-1', '1', '0', '0'], [4], False),
+        'rbp': (0x10, 'int x[92]; int ' + ', '.join('v%d = (int)a' % i for i in range(12)) + '; use(&x); ' + MANY + 'CALL; use(&x[73]); use(&x[74]); if (b) use(&x[75]); ' + MANY, ['0', '-1', '1', '0', '0'], [4], True),
+    }
+    for what, (larger, body, args, drop, framed) in LONGER.items():
+        u, us, c, cs, n = pair(body, args, drop)
+        try:
+            insns, depths, pushed, frame = stackargs._frame(c, cs)
+            rbp = stackargs._rbp(insns, depths, frame + 8 * len(pushed), frame)
+            got, d = stackargs.room(u, us, c, cs, n, n - len(drop))
+            got, _ = stackargs.shift(got, got.symbols[cs['idx']], mark, F, drop, n)
+        except stackargs.Refused as e:
+            fails.append('7b: %s: refused, %s' % (what, e))
+            continue
+        want, _ = ltcg.strip(u, us, mark, {F: {'dropped': drop}})
+        one, two = bytes_of(want, want.symbols[us['idx']]), bytes_of(got, got.symbols[cs['idx']])
+        if (rbp is not None) != framed or len(two[0]) <= len(bytes_of(c, cs)[0]):
+            fails.append('7b: %s: the case is not what it says' % what)
+        if d != larger or one != two:
+            fails.append('7b: %s: %#x bytes more, not the same function' % (what, d))
     REFUSED = {
-        'cannot hold': ('int x[17]; use(&x); CALL; use(&x[16]);', ['0', '1', '1', '0', '0'], [4]),
+        'jump table': ('int x[17]; use(&x); CALL; use(&x[16]); switch (d) { case 0: r = k(1, 2); break; case 1: r = k(2, a); break; case 2: r = k(a, 7); break; case 3: use(0); break; case 4: r = k(b, 1); break; case 5: use(&x[3]); break; case 6: r = 9; break; }',
+                       ['0', '-1', '1', '0', '0'], [4]),
+        'frame': ('use(_alloca(a)); CALL;', ['0', '-1', '1', '0', '0'], [4]),
         'handler': ('__try { CALL; } __except (1) { r = 1; }', ['0', '1', '1', '0', '0'], [4]),
         'pushes other registers': ('__m128 x; use(&x); if (b) r += k(1, 2); if (b) r += k(1, 2); CALL;', ['-1', '-1', '1', 'c', '0', '0', 'a', '0', '0', 'a'], [4, 6, 9]),
     }
@@ -218,6 +249,45 @@ try:
             fails.append('8: %d and %d arguments accepted: %#x' % (most, fewest, stackargs.room(u, us, c, cs, most, fewest)[1]))
         except stackargs.Refused:
             pass
+    # 9: two functions whose displacements need longer instructions
+    WIDE = {
+        '0x141087190': (('another count', '&tResult, pSource->nCount, 0};\n    Range_141087190 tSecond', '&tResult, 0, 0};\n    Range_141087190 tSecond'),
+                        ('the ranges swapped', '(&tFirst), reinterpret_cast<void*>(&tSecond)', '(&tSecond), reinterpret_cast<void*>(&tFirst)'),
+                        ('a member more', 'int nD;   // 0x0C', 'int nD;   // 0x0C\n    int nE[4];'),
+                        ('the argument missing', ', bool nDropped, ', ', ')),
+        '0x140464630': (('another filter', '0x8583', '0x8587'), ('another flag', 'dwHitFlags |= 1', 'dwHitFlags |= 2'),
+                        ('two arguments swapped', '&tArgs, nFlags);', '&tArgs, nRange);')),
+    }
+
+    def runw(va, text):
+        p = os.path.join(tmp, 'candidate.cpp')
+        open(p, 'w').write(text)
+        return match.run_build(va, p, img, False, 'unit')
+    for va, wrong in WIDE.items():
+        text = open(os.path.join(HERE, 'ltcg_tests', 'stack_%s.cpp' % va[2:])).read()
+        r = runw(va, text)
+        if r['status'] != 'EQUAL' or not all('(0x10 bytes)' in x['removed'] for x in r['ltcg'] if x.get('stack')):
+            fails.append('9: %s: %s %s' % (va, r['status'], r['problems'][-1:]))
+        for what, a, b in wrong:
+            assert a in text, a
+            bad = text.replace(a, b)
+            if what == 'the argument missing':
+                bad = bad.replace('nFlags, nFlags, pExtra', 'nFlags, pExtra')
+            r = runw(va, bad)
+            if r['status'] != 'DIFF':
+                fails.append('9: %s: %s with %s' % (va, r['status'], what))
+        reach, stackargs._reach = stackargs._reach, lambda i, at, rb, real=stackargs._reach: real(i, at + 0x10, rb)
+        r = runw(va, text)
+        stackargs._reach = reach
+        if r['status'] != 'DIFF':
+            fails.append('9: %s: %s with every local 0x10 too high' % (va, r['status']))
+        if va == '0x140464630':
+            reach, stackargs._reach = stackargs._reach, lambda i, at, rb, real=stackargs._reach: \
+                real(i, at, rb) if i.disp > 0x7F or at <= 0x7F else real(i, at, None)
+            r = runw(va, text)
+            stackargs._reach = reach
+            if r['status'] != 'DIFF':
+                fails.append('9: %s: %s with a far local reached from rsp' % (va, r['status']))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 if fails:
