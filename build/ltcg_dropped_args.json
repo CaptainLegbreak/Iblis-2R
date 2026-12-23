@@ -3798,6 +3798,15 @@
    "manual": true,
    "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): the member function never reads its this pointer (it overwrites rcx before the first read); 0x140D4E1B0 calls it right after another call without setting rcx, and 0x140D4E500 passes its own rcx through untouched"
   },
+  "0x000000014019E720": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-8osc, on the owner's say): the callee writes ecx before it reads it, and neither call site (0x14019DF52, 0x14019E534) sets it, only edx; also in ltcg_proved_args.json"
+  },
   "0x000000014032D130": {
    "name": "",
    "dropped": [
