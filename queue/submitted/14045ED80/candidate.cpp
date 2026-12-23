@@ -2,6 +2,9 @@
 
 #include "D2Assert.h"
 
+
+// Non-original: an argument passed as a class of one member; only the order of the register loads depends on it.
+template<class T> struct Par_E { T n; __forceinline Par_E(T x) : n(x) {} };
 struct D2UnitStrc;
 struct D2DynamicPathStrc
 {
@@ -41,8 +44,8 @@ struct D2AiControlStrc
 {
     char unk0x00[0x60];
     D2GameStrc* pGame;                      // 0x60
-    int nOwnerGUID;                         // 0x68
-    int nOwnerType;                         // 0x6C
+    int dwOwnerGUIDEx;                         // 0x68
+    int dwOwnerTypeEx;                         // 0x6C
 };
 struct D2SkillListStrc
 {
@@ -66,12 +69,12 @@ struct D2UnitStrc
     char unk0x108[0x1C];
     unsigned int dwFlagEx;                  // 0x124
     char unk0x128[0x20];
-    UnitEvent* pEvents;                     // 0x148
+    UnitEvent* pLinkedUnits;                     // 0x148
     char unk0x150[0x28];
-    int nSizeUnitType;                      // 0x178
-    int nSizeClassId;                       // 0x17C
-    int nUnitSizeX;                         // 0x180
-    int nUnitSizeY;                         // 0x184
+    int cachedType;                      // 0x178
+    int cachedKind;                       // 0x17C
+    int width;                         // 0x180
+    int height;                         // 0x184
 };
 
 struct D2CoordStrc
@@ -86,18 +89,24 @@ struct D2ModeChangeStrc
     void* unk0x00[6];
 };
 int PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit);   // 0x000000014026CF30
-void sub_00000001402AC750(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);   // 0x00000001402AC750
+void COLLISION_ResetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);   // 0x00000001402AC750
 int sub_000000014027E550(D2UnitStrc* pUnit);   // 0x000000014027E550
 int sub_000000014027E600(D2UnitStrc* pUnit);   // 0x000000014027E600
 D2ActiveRoomStrc* sub_00000001402ACDB0(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, void* pUnused, int nSize, int nMask, int nFieldMask, int nStep, int nMaxTries, int nArg9);   // 0x00000001402ACDB0
-void sub_00000001403AAEE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused);   // 0x00000001403AAEE0
+// iblis: differs the same object, seen through the types this unit names
+void sub_00000001403AAEE0(D2GameStrc* pGame, D2UnitStrc* pUnit, Par_E<int> nUnused);   // 0x00000001403AAEE0
+// iblis: differs the same object, seen through the types this unit names
 int sub_00000001403E5120(D2UnitStrc* pUnit, int nMode, D2ModeChangeStrc* pModeChange);   // 0x00000001403E5120
+// iblis: differs the same object, seen through the types this unit names
 int sub_00000001403E4A40(D2GameStrc* pGame, D2ModeChangeStrc* pModeChange, int nArg3);   // 0x00000001403E4A40
+// iblis: differs the same object, seen through the types this unit names
 D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nUnitType, int nUnitGUID);   // 0x00000001403772D0
 void sub_0000000140339DC0(D2UnitStrc* pUnit);   // 0x0000000140339DC0
 void sub_0000000140339C50(D2UnitStrc* pUnit);   // 0x0000000140339C50
-void sub_0000000140290350(D2UnitStrc* pUnit, int nSkillId, unsigned int nOwnerGUID);   // 0x0000000140290350
+void sub_0000000140290350(D2UnitStrc* pUnit, int nSkillId, unsigned int dwOwnerGUIDEx);   // 0x0000000140290350
+// iblis: differs the same object, seen through the types this unit names
 int sub_000000014037A5F0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6, int nArg7);   // 0x000000014037A5F0
+// iblis: differs the same object, seen through the types this unit names
 
 inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
 {
@@ -131,14 +140,14 @@ inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
 
 inline int UNITS_GetUnitSizeX(D2UnitStrc* pUnit)
 {
-    if (pUnit->nSizeUnitType != pUnit->dwUnitType || pUnit->nSizeClassId != pUnit->dwClassId)
+    if (pUnit->cachedType != pUnit->dwUnitType || pUnit->cachedKind != pUnit->dwClassId)
     {
-        pUnit->nSizeClassId = pUnit->dwClassId;
-        pUnit->nSizeUnitType = pUnit->dwUnitType;
-        pUnit->nUnitSizeX = sub_000000014027E550(pUnit);
-        pUnit->nUnitSizeY = sub_000000014027E600(pUnit);
+        pUnit->cachedKind = pUnit->dwClassId;
+        pUnit->cachedType = pUnit->dwUnitType;
+        pUnit->width = sub_000000014027E550(pUnit);
+        pUnit->height = sub_000000014027E600(pUnit);
     }
-    return pUnit->nUnitSizeX;
+    return pUnit->width;
 }
 
 inline void UNITS_SetFlagEx(D2UnitStrc* pUnit, unsigned int nFlag)
@@ -153,7 +162,7 @@ inline D2UnitStrc* AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)
     {
         D2AiControlStrc* pAiControl = pUnit->pMonsterData->pAiControl;
         if (pAiControl->pGame)
-            return sub_00000001403772D0(pAiControl->pGame, pAiControl->nOwnerType, pAiControl->nOwnerGUID);
+            return sub_00000001403772D0(pAiControl->pGame, pAiControl->dwOwnerTypeEx, pAiControl->dwOwnerGUIDEx);
     }
     return nullptr;
 }
@@ -175,7 +184,7 @@ inline void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
     if (pUnit)
     {
         UnitEvent* pNext;
-        for (UnitEvent* pEvent = pUnit->pEvents; pEvent; pEvent = pNext)
+        for (UnitEvent* pEvent = pUnit->pLinkedUnits; pEvent; pEvent = pNext)
         {
             pNext = pEvent->next;
             if (pEvent->type == nType)
@@ -192,7 +201,7 @@ void SKILLS_RelocateRevivedTarget(D2GameStrc* pGame, D2CoordStrc tCoords, D2Unit
     const int nY = UNITS_GetYPosition(pTarget);
     const int nX = UNITS_GetXPosition(pTarget);
     D2ActiveRoomStrc* pTargetRoom = UNITS_GetRoom(pTarget);
-    sub_00000001402AC750(pTargetRoom, nX, nY, nPattern, 0x8000);
+    COLLISION_ResetMaskWithPattern(pTargetRoom, nX, nY, nPattern, 0x8000);
     tCoords.nX = UNITS_GetXPosition(pTarget);
     tCoords.nY = UNITS_GetYPosition(pTarget);
     const int nSize = UNITS_GetUnitSizeX(pTarget);
