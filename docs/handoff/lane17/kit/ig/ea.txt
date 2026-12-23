@@ -1,0 +1,108 @@
+struct D2ItemsTxt
+{
+    char p000[0x12E];
+    short wType;                            // 0x12E
+};
+struct D2ItemTypesTxt
+{
+    char p00[0xA];
+    unsigned char nBodyLoc1;                // 0x0A
+};
+int sub_000000014045A550(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014045A550
+D2ItemsTxt* sub_000000014025BCE0(unsigned char nVersion, unsigned int nIndex);   // 0x000000014025BCE0
+D2ItemTypesTxt* sub_000000014026DAD0(unsigned char nVersion, int nId);   // 0x000000014026DAD0
+void sub_0000000140392AF0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140392AF0
+void sub_000000014027E980(D2UnitStrc* pUnit);   // 0x000000014027E980
+void sub_00000001402AA400(D2UnitStrc* pUnit);   // 0x00000001402AA400
+bool sub_000000014031C3A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, unsigned char nBodyLoc);   // 0x000000014031C3A0
+void sub_000000014045E530(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nOwnerGuid);   // 0x000000014045E530
+void sub_000000014035CBC0(Client* pClient, D2UnitStrc* pUnit);   // 0x000000014035CBC0
+
+inline D2UnitStrc* GetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit)
+{
+    sub_0000000140378760(pGame, pUnit);
+    D2_ASSERT(pUnit);
+    D2_ASSERT(pUnit->dwUnitType != 5);
+    return GetPathTarget(pUnit->pDynamicPath, pUnit);
+}
+inline unsigned int GetItemType(D2UnitStrc* pItem)
+{
+    D2ItemsTxt* pItemsTxt = sub_000000014025BCE0(pItem->tableIndex, pItem->dwClassId);
+    if (!pItemsTxt)
+        return -1;
+    return pItemsTxt->wType;
+}
+inline unsigned char GetBodyLoc(D2UnitStrc* pItem)
+{
+    if (!pItem |\
+| pItem->dwUnitType != 4)
+        return 0;
+    const int nType = GetItemType(pItem);
+    D2ItemTypesTxt* pItemTypesTxt = sub_000000014026DAD0(pItem->tableIndex, nType);
+    if (!pItemTypesTxt)
+        return 0;
+    return pItemTypesTxt->nBodyLoc1;
+}
+inline Client* GetClient(D2UnitStrc* pUnit)
+{
+    if (pUnit->dwUnitType != 0)
+        return nullptr;
+    return pUnit->pPlayerData->pClient;
+}
+
+inline unsigned char GetPetType(D2GameStrc* pGame, unsigned char nPetType) { if (nPetType >= GetTables(pGame->nItemsTxtVersion)->nPetTypeCount) return 0; return nPetType; }
+inline unsigned char GetPetType2(unsigned char nVersion, unsigned char nPetType) { if (nPetType < GetTables(nVersion)->nPetTypeCount) return nPetType; return 0; }
+inline unsigned char GetPetType3(D2GameStrc* pGame, Record_1401B7560* pSkillsTxt) { unsigned char n = pSkillsTxt->nPetType; if (n >= GetTables(pGame->nItemsTxtVersion)->nPetTypeCount) n = 0; return n; }
+inline void ClampPetType(D2GameStrc* pGame, unsigned char& n) { if (n >= GetTables(pGame->nItemsTxtVersion)->nPetTypeCount) n = 0; }
+inline int IsPetType(unsigned char nVersion, int n) { return n >= 0 && n < GetTables(nVersion)->nPetTypeCount; }
+inline bool IsPetTypeB(unsigned char nVersion, int n) { if (n < 0) return false; if (n >= GetTables(nVersion)->nPetTypeCount) return false; return true; }
+inline void* GetPetRecord(unsigned char nVersion, int n) { if (n < 0) return nullptr; if (n >= GetTables(nVersion)->nPetTypeCount) return nullptr; return (void*)&g_aDataTables[n + 1]; }
+inline int Clamp0(int n, int nMax) { if (n >= nMax) return 0; return n; }
+// The necromancer's Iron Golem: takes the item on the ground, makes the golem where it lay and hands the item to it.
+// 0x000000014045EA70
+int sub_000000014045EA70(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel)
+{
+    if (!sub_000000014045A550(pGame, pUnit))
+        return 0;
+    if (pUnit)
+        pUnit->dwFlagEx |= 0x40;
+    Record_1401B7560* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkill);
+    if (!nSkill)
+        return 0;
+    int nMode;
+    // the fourth argument is never read, and the link removed it
+    const int nMonster = sub_00000001403B6880(pUnit, 0, nSkill, {{1||nSkill||nLevel}}, &nMode, nullptr, nullptr);
+    if (nMonster < 0)
+        return 0;
+    unsigned char nPetType = pSkillsTxt->nPetType;
+    if (nPetType >= GetTables(pGame->nItemsTxtVersion)->nPetTypeCount)
+        nPetType = 0;
+    D2SummonArgStrc tArg;
+    tArg.dwFlags = 1;
+    tArg.n12 = 0;
+    tArg.n2C = 0;
+    tArg.pOwner = pUnit;
+    tArg.nMonster = nMonster;
+    tArg.nAiState = 0;
+    tArg.nMode = nMode;
+    tArg.nX = GetX(pUnit);
+    tArg.nY = GetY(pUnit);
+    tArg.nPetType = nPetType;
+    tArg.nPetMax = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->nPetMax, nSkill, nLevel);
+    D2UnitStrc* pTarget = GetTarget(pGame, pUnit);
+    const unsigned char nBodyLoc = GetBodyLoc(pTarget);
+    tArg.nX = GetX(pTarget);
+    tArg.nY = GetY(pTarget);
+    D2UnitStrc* pPet = sub_00000001403B4DD0(pGame, &tArg);
+    if (!pPet)
+        return 0;
+    sub_0000000140392AF0(pTarget->pGame, pTarget);
+    sub_000000014027E980(pTarget);
+    sub_00000001402AA400(pTarget);
+    const bool bEquipped = sub_000000014031C3A0(pGame, pPet, pTarget, nBodyLoc);
+    D2_ASSERT(bEquipped);
+    sub_000000014045E530(pGame, pUnit, pPet, nSkill, nLevel, pUnit->dwOwnerGUID);
+    sub_000000014035CBC0(GetClient(pUnit), pPet);
+    sub_00000001404367B0(pGame, pPet, nullptr, pUnit->dwNodeIndex);
+    return 1;
+}

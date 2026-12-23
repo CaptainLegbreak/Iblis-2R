@@ -4240,3 +4240,31 @@ Unfinished sources, scripts, more forms and next steps: `docs/handoff/lane12.md`
   [entry rsp+28h] and [entry rsp+30h] as scratch, then ask for the unused argument entries.
 - **A reference count read again after `lock xadd`**: `if (p && p->Drop()) p->Delete();`. Read once: `if (p) p->Release();` (0x1407E32A0).
 - **Text view with the pointer read first**: the null in an `else`, not set before (0x140F692B0). More in `docs/handoff/lane16/levers.md`.
+
+## Skill states, summoned pets and the monster AI starter (2r-l17k, 2026-12-23)
+
+- **A value from a getter with a default stays loaded early**: `SetType(pUnit, GetUnitType(pTarget))`, where the getter is `if (!p) return 6; return p->dwUnitType;`,
+  keeps `mov ecx,[target]` before the test. `pTarget->dwUnitType` passed directly sinks the load to its use (0x1404665B0).
+- **`mov eax,ecx` kept across a type test**: the second setter gets its data through a getter that calls `GetUnitType(pUnit) != 0`; a direct
+  `pUnit->dwUnitType != 0` lets the compiler put a constant 0 there (0x1404665B0).
+- **`mov eax,-1` before the null test** of an owner id: `int n = -1; if (p) n = p->dwOwnerGUID; return n;`. With an `unsigned int` local or two returns the
+  registers come out differently; try all three (0x14045AF00, 0x140444BB0, 0x140456710).
+- **The value passed for a dropped argument steers the scheduling**: pass one the image already has in a register, or one of the same length. Try 0, -1, the game,
+  the unit and the skill (0x1403B6D00, 0x140444BB0).
+- **Dropped stack arguments**: read match.py's "compiled without N dropped stack argument(s)" line, not the instruction diff. The room the frame keeps is
+  handled there (0x140444BB0).
+- **A record's field that feeds a call read before a struct is filled**: `const unsigned int nCalc = pRecord->dwCalc;` in its own local gives the image's `r8d` first;
+  and `const int nDuration = Eval(...);` with the member written after the next field is read gives its order (0x1403D7880).
+- **`if (p) { ...whole body... }` against `if (!p) return;`** changes the order of later argument loads, also far from the test. Try both before permuting
+  (0x1403D7880, 0x14044D9D0).
+- **A clamp to -1**: `if (n > 0) t.x = n; else t.x = -1;` with `n` in its own local, not a ternary (0x14044D9D0).
+- **A verified callee's body in the unit (labelled copied-in) changes the caller**: the compiler then knows which registers it leaves alone and that a local whose
+  address it gets doesn't escape, so values stay in registers or stores move past the call as in the image (0x14045AB40, 0x1403B4DD0).
+- **`mov eax,ebp; mov [rsp+rax*4+x]`**: index with `static_cast<unsigned int>(i)`.
+- **`mov edx,0FFFCh; and word`**: two steps, `n &= ~1; n &= ~2;`.
+- **A list that is emptied one entry at a time** (0x140441530): `while (pLast) FreeCurrent(pUnit);` with `FreeCurrent` forced inline and getting the control from the
+  unit again gives the image's repeated tests. The branch for the last entry comes out of line when the unlinking is the `if` and the reset the `else`.
+- **bc::function made from a plain function**: the capture is stored first, then the table pointer (0x140441530).
+- **A pet or table count checked twice** in the image is a signed test in the caller and a clamp of the byte in an inline helper (0x1404665B0).
+
+Unfinished sources, scripts, the unused-arguments table's routine and next steps: `docs/handoff/lane17.md`.

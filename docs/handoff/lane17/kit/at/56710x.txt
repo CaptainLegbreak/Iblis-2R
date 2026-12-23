@@ -1,0 +1,161 @@
+void sub_0000000140466D20(D2UnitStrc* pUnit, StatList* pStatList, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);   // 0x0000000140466D20
+StatList* sub_0000000140254A60(D2UnitStrc* pUnit, int nState);   // 0x0000000140254A60
+struct D2LinkedCurseStrc
+{
+    int n00;                                // 0x00
+    int nSkillId;                           // 0x04
+    int nSkillLevel;                        // 0x08
+    int nDuration;                          // 0x0C
+    const D2SkillsTxt* pSkillsTxtRecord;    // 0x10
+};
+inline int TypeOf(D2UnitStrc* pUnit) { if (!pUnit) return 6; return pUnit->dwUnitType; }
+inline unsigned int IdOf(D2UnitStrc* pUnit) { if (!pUnit) return -1; return pUnit->dwUnitId; }
+inline int IdOfI(D2UnitStrc* pUnit) { if (!pUnit) return -1; return pUnit->dwUnitId; }
+inline unsigned int GetOwnerGuidU(D2UnitStrc* pUnit) { unsigned int n = -1; if (pUnit) n = pUnit->dwOwnerGUID; return n; }
+inline unsigned int GetOwnerGuidV(D2UnitStrc* pUnit) { return pUnit ? pUnit->dwOwnerGUID : -1; }
+
+// Puts a skill's target state on one unit for another, and writes each of the two into the other's state list.
+// 0x0000000140456710
+void sub_0000000140456710(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, const D2LinkedCurseStrc* pArgs)
+{
+{{    D2CurseStrc tCurse;
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pTarget;
+    tCurse.pStateRemoveCallback = nullptr;
+    tCurse.nSkill = pArgs->nSkillId;
+    tCurse.nSkillLevel = pArgs->nSkillLevel;
+    tCurse.nDuration = pArgs->nDuration;
+    tCurse.nStat = -1;
+    tCurse.nStatValue = 0;
+    tCurse.nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
+||    D2CurseStrc tCurse;
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pTarget;
+    tCurse.nSkill = pArgs->nSkillId;
+    tCurse.pStateRemoveCallback = nullptr;
+    tCurse.nSkillLevel = pArgs->nSkillLevel;
+    tCurse.nDuration = pArgs->nDuration;
+    tCurse.nStat = -1;
+    tCurse.nStatValue = 0;
+    tCurse.nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
+||    D2CurseStrc tCurse;
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pTarget;
+    tCurse.nSkill = pArgs->nSkillId;
+    tCurse.nSkillLevel = pArgs->nSkillLevel;
+    tCurse.nDuration = pArgs->nDuration;
+    tCurse.pStateRemoveCallback = nullptr;
+    tCurse.nStat = -1;
+    tCurse.nStatValue = 0;
+    tCurse.nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
+||    D2CurseStrc tCurse;
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pTarget;
+    tCurse.nSkill = pArgs->nSkillId;
+    tCurse.nSkillLevel = pArgs->nSkillLevel;
+    tCurse.nDuration = pArgs->nDuration;
+    tCurse.nStat = -1;
+    tCurse.pStateRemoveCallback = nullptr;
+    tCurse.nStatValue = 0;
+    tCurse.nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
+||    D2CurseStrc tCurse;
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pTarget;
+    tCurse.nSkill = pArgs->nSkillId;
+    tCurse.nSkillLevel = pArgs->nSkillLevel;
+    tCurse.nDuration = pArgs->nDuration;
+    tCurse.nStat = -1;
+    tCurse.nStatValue = 0;
+    tCurse.nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
+    tCurse.pStateRemoveCallback = nullptr;
+||    D2CurseStrc tCurse;
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pTarget;
+    tCurse.nSkill = pArgs->nSkillId;
+    tCurse.nSkillLevel = pArgs->nSkillLevel;
+    tCurse.nDuration = pArgs->nDuration;
+    tCurse.nStat = -1;
+    tCurse.nStatValue = 0;
+    tCurse.pStateRemoveCallback = nullptr;
+    tCurse.nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
+||    D2CurseStrc tCurse = {};
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pTarget;
+    tCurse.nSkill = pArgs->nSkillId;
+    tCurse.nSkillLevel = pArgs->nSkillLevel;
+    tCurse.nDuration = pArgs->nDuration;
+    tCurse.nStat = -1;
+    tCurse.nStatValue = 0;
+    tCurse.nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
+||    D2CurseStrc tCurse = {};
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pTarget;
+    tCurse.nSkill = pArgs->nSkillId;
+    tCurse.nSkillLevel = pArgs->nSkillLevel;
+    tCurse.nDuration = pArgs->nDuration;
+    tCurse.nStat = -1;
+    tCurse.nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
+||    D2CurseStrc tCurse;
+    const int nSkillId = pArgs->nSkillId;
+    tCurse.pStateRemoveCallback = nullptr;
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pTarget;
+    tCurse.nSkill = nSkillId;
+    tCurse.nSkillLevel = pArgs->nSkillLevel;
+    tCurse.nDuration = pArgs->nDuration;
+    tCurse.nStat = -1;
+    tCurse.nStatValue = 0;
+    tCurse.nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
+||    D2CurseStrc tCurse;
+    tCurse.pStateRemoveCallback = nullptr;
+    const int nSkillId = pArgs->nSkillId;
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pTarget;
+    tCurse.nSkill = nSkillId;
+    tCurse.nSkillLevel = pArgs->nSkillLevel;
+    tCurse.nDuration = pArgs->nDuration;
+    tCurse.nStat = -1;
+    tCurse.nStatValue = 0;
+    tCurse.nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
+||    D2CurseStrc tCurse;
+    tCurse.pStateRemoveCallback = nullptr;
+    tCurse.nSkill = pArgs->nSkillId;
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pTarget;
+    tCurse.nSkillLevel = pArgs->nSkillLevel;
+    tCurse.nDuration = pArgs->nDuration;
+    tCurse.nStat = -1;
+    tCurse.nStatValue = 0;
+    tCurse.nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
+||    D2CurseStrc tCurse;
+    tCurse.pStateRemoveCallback = nullptr;
+    tCurse.pUnit = pUnit;
+    tCurse.nSkill = pArgs->nSkillId;
+    tCurse.nSkillLevel = pArgs->nSkillLevel;
+    tCurse.pTarget = pTarget;
+    tCurse.nDuration = pArgs->nDuration;
+    tCurse.nStat = -1;
+    tCurse.nStatValue = 0;
+    tCurse.nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
+}}    StatList* pStatList = ApplyState(&tCurse);
+    if (pStatList)
+    {
+        const int nGuid = GetStatOr(pGame->nItemsTxtVersion, pStatList, 202, GetOwnerGuidU(pUnit));
+        STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 350, pArgs->nSkillId, 0);
+        STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 351, pArgs->nSkillLevel, 0);
+        STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 202, nGuid, 0);
+        sub_0000000140466D20(pUnit, pStatList, pArgs->pSkillsTxtRecord, pArgs->nSkillId, pArgs->nSkillLevel);
+        sub_00000001403B6D00(pGame, pTarget, pArgs->nSkillId, pArgs->nSkillLevel, nGuid, nGuid, pArgs->pSkillsTxtRecord->wAuraState, nullptr, pArgs->pSkillsTxtRecord->wAuraEvent, pArgs->pSkillsTxtRecord->wAuraEventFunc, pArgs->nSkillLevel);
+        STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 353, TypeOf(pUnit), 0);
+        STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 354, IdOf(pUnit), 0);
+        StatList* pSourceList = sub_0000000140254A60(pUnit, pArgs->pSkillsTxtRecord->wAuraState);
+        if (pSourceList)
+        {
+            unsigned short nCount = static_cast<unsigned short>(GetStat(GetVersion(pUnit), pSourceList, 84, 0));
+            STATLIST_SetStatValue(GetVersion(pUnit), pSourceList, 353, TypeOf(pTarget), nCount);
+            STATLIST_SetStatValue(GetVersion(pUnit), pSourceList, 354, IdOf(pTarget), nCount);
+            ++nCount;
+            STATLIST_SetStatValue(GetVersion(pUnit), pSourceList, 84, nCount, 0);
+        }
+    }
+}

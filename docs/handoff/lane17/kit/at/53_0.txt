@@ -1,0 +1,58 @@
+FORCEDEAD
+struct D2DamageStrc;
+void sub_0000000140466D20(D2UnitStrc* pUnit, StatList* pStatList, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);   // 0x0000000140466D20
+
+inline bool IsMonster(D2UnitStrc* pUnit) { return pUnit && pUnit->dwUnitType == 1; }
+inline bool IsPlayer(D2UnitStrc* pUnit) { return pUnit && pUnit->dwUnitType == 0; }
+
+// Unit event: puts the skill's target state on the unit that was hit for as long as the skill's first calc says. The state
+// 217 brings its own three events.
+// 0x0000000140453AD0
+int sub_0000000140453AD0(D2GameStrc* pGame, int nEvent, D2UnitStrc* pUnit, D2UnitStrc* pTarget, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel, int nOwnerGuid)
+{
+    if (!pUnit)
+        return 0;
+    if (!IsMonster(pTarget) && !IsPlayer(pTarget))
+        return 0;
+    if (IsDead(pUnit) |\
+| IsDead(pTarget))
+        return 0;
+    const D2SkillsTxt* pSkillsTxtRecord = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
+    if (!pSkillsTxtRecord)
+        return 0;
+    const int nDuration = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxtRecord->dwCalc[0], nSkillId, nSkillLevel);
+    if (nDuration <= 0)
+        return 0;
+    if (pSkillsTxtRecord->wAuraTargetState < 0 |\
+| pSkillsTxtRecord->wAuraTargetState >= DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nStatesTxtRecordCount)
+        return 0;
+    sub_00000001403B04B0(pTarget, pSkillsTxtRecord->wAuraTargetState, 0);
+    D2CurseStrc tCurse;
+    tCurse.nDuration = nDuration;
+    tCurse.pStateRemoveCallback = nullptr;
+    tCurse.nStatValue = 0;
+    tCurse.nState = pSkillsTxtRecord->wAuraTargetState;
+    tCurse.pUnit = pUnit;
+    tCurse.pTarget = pTarget;
+    tCurse.nSkill = nSkillId;
+    tCurse.nSkillLevel = nSkillLevel;
+    tCurse.nStat = -1;
+    StatList* pStatList = ApplyState(&tCurse);
+    if (!pStatList)
+        return 0;
+    sub_0000000140466D20(pUnit, pStatList, pSkillsTxtRecord, nSkillId, nSkillLevel);
+    STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 350, nSkillId, 0);
+    STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 351, nSkillLevel, 0);
+    STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 202, nOwnerGuid, 0);
+    const int nCount = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxtRecord->dwCalc[2], nSkillId, nSkillLevel);
+    if (nCount > 0)
+        STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 84, nCount, 0);
+    if (tCurse.nState == 217)
+    {
+        const short aEvents[4] = { 2, 1, 15, -1 };
+        const short aFunctions[4] = { pSkillsTxtRecord->w1B8, pSkillsTxtRecord->w1B8, pSkillsTxtRecord->w1B8, -1 };
+        const int nGuid = GetStatOr(pGame->nItemsTxtVersion, pStatList, 202, nOwnerGuid);
+        sub_00000001403B6D00(pGame, pTarget, nSkillId, nSkillLevel, nGuid, 0, 217, nullptr, aEvents, aFunctions, 0);
+    }
+    return 1;
+}

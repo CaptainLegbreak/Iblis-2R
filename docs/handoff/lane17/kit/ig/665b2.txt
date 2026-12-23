@@ -1,0 +1,118 @@
+struct TargetData
+{
+    char p000[0x1D8];
+    int nTargetId;                          // 0x1D8
+    int nTargetType;                        // 0x1DC
+};
+void sub_0000000140254410(D2UnitStrc* pUnit, int nStat, int nValue, int nLayer);   // 0x0000000140254410
+int sub_000000014045D090(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pPet, int nLevel, int nBonus);   // 0x000000014045D090
+void sub_000000014045C8F0(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x000000014045C8F0
+void sub_000000014028FEF0(void* pUnit, int nSkill, int nLevel, int nArg4, int nArg5);   // 0x000000014028FEF0
+
+inline D2UnitStrc* GetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit)
+{
+    sub_0000000140378760(pGame, pUnit);
+    D2_ASSERT(pUnit);
+    D2_ASSERT(pUnit->dwUnitType != 5);
+    D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
+    if (!pPath)
+        return nullptr;
+    D2UnitStrc* pTarget = pPath->pTargetUnit;
+    return pTarget != pUnit ? pTarget : nullptr;
+}
+inline unsigned int GetOwnerId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return -1;
+    return pUnit->dwOwnerGUID;
+}
+inline int TypeOf0(D2UnitStrc* pUnit) { return pUnit->dwUnitType; }
+inline int TypeOf1(D2UnitStrc* pUnit) { if (!pUnit) return 6; return pUnit->dwUnitType; }
+inline int TypeOf2(D2UnitStrc* pUnit) { return pUnit ? pUnit->dwUnitType : 6; }
+inline int IdOf1(D2UnitStrc* pUnit) { if (!pUnit) return -1; return pUnit->id; }
+inline int IdOf2(D2UnitStrc* pUnit) { return pUnit ? pUnit->id : -1; }
+inline int IdOf0(D2UnitStrc* pUnit) { return pUnit->id; }
+inline TargetData* GetData(D2UnitStrc* pUnit) { return reinterpret_cast<TargetData*>(pUnit->pPlayerData); }
+inline TargetData* GetDataN(D2UnitStrc* pUnit) { if (pUnit->dwUnitType != 0) return nullptr; return GetData(pUnit); }
+inline void SetIdA(D2UnitStrc* pUnit, int nId) { if (nId != -1 && pUnit->dwUnitType == 0 && GetData(pUnit)) GetData(pUnit)->nTargetId = nId; }
+inline void SetIdB(D2UnitStrc* pUnit, int nId) { if (nId == -1) return; TargetData* p = GetDataN(pUnit); if (p) p->nTargetId = nId; }
+inline void SetIdC(D2UnitStrc* pUnit, int nId) { if (nId == -1) return; if (pUnit->dwUnitType != 0) return; TargetData* p = GetData(pUnit); if (!p) return; p->nTargetId = nId; }
+inline void SetTypeA(D2UnitStrc* pUnit, int nType) { if (pUnit->dwUnitType == 0 && GetData(pUnit)) GetData(pUnit)->nTargetType = nType; }
+inline void SetTypeB(D2UnitStrc* pUnit, int nType) { TargetData* p = GetDataN(pUnit); if (p) p->nTargetType = nType; }
+inline void SetTypeC(D2UnitStrc* pUnit, int nType) { if (pUnit->dwUnitType != 0) return; TargetData* p = GetData(pUnit); if (!p) return; p->nTargetType = nType; }
+inline TargetData* GetDataD(D2UnitStrc* pUnit) { if (TypeOf1(pUnit) != 0) return nullptr; return GetData(pUnit); }
+inline TargetData* GetDataE(D2UnitStrc* pUnit) { return pUnit->dwUnitType == 0 ? GetData(pUnit) : nullptr; }
+inline TargetData* GetDataF(D2UnitStrc* pUnit) { return pUnit && pUnit->dwUnitType == 0 ? GetData(pUnit) : nullptr; }
+inline TargetData* GetDataG(D2UnitStrc* pUnit) { if (pUnit && pUnit->dwUnitType == 0) return GetData(pUnit); return nullptr; }
+inline TargetData* GetDataH(D2UnitStrc* pUnit) { TargetData* p = nullptr; if (pUnit->dwUnitType == 0) p = GetData(pUnit); return p; }
+inline TargetData* GetDataI(D2UnitStrc* pUnit) { switch (pUnit->dwUnitType) { case 0: return GetData(pUnit); default: return nullptr; } }
+inline TargetData* GetDataJ(D2UnitStrc* pUnit) { if (pUnit->dwUnitType) return nullptr; return GetData(pUnit); }
+inline void SetIdD(D2UnitStrc* pUnit, int nId) { if (nId == -1) return; TargetData* p = GetDataD(pUnit); if (p) p->nTargetId = nId; }
+inline void SetTypeD(D2UnitStrc* pUnit, int nType) { TargetData* p = GetDataD(pUnit); if (p) p->nTargetType = nType; }
+inline void SetIdE(D2UnitStrc* pUnit, int nId) { if (nId == -1) return; TargetData* p = GetDataE(pUnit); if (p) p->nTargetId = nId; }
+inline void SetTypeE(D2UnitStrc* pUnit, int nType) { TargetData* p = GetDataE(pUnit); if (p) p->nTargetType = nType; }
+inline void SetIdF(D2UnitStrc* pUnit, int nId) { if (nId == -1) return; TargetData* p = GetDataF(pUnit); if (p) p->nTargetId = nId; }
+inline void SetTypeF(D2UnitStrc* pUnit, int nType) { TargetData* p = GetDataF(pUnit); if (p) p->nTargetType = nType; }
+inline void SetIdG(D2UnitStrc* pUnit, int nId) { if (nId == -1) return; TargetData* p = GetDataG(pUnit); if (p) p->nTargetId = nId; }
+inline void SetTypeG(D2UnitStrc* pUnit, int nType) { TargetData* p = GetDataG(pUnit); if (p) p->nTargetType = nType; }
+inline void SetIdH(D2UnitStrc* pUnit, int nId) { if (nId == -1) return; TargetData* p = GetDataH(pUnit); if (p) p->nTargetId = nId; }
+inline void SetTypeH(D2UnitStrc* pUnit, int nType) { TargetData* p = GetDataH(pUnit); if (p) p->nTargetType = nType; }
+inline void SetIdI(D2UnitStrc* pUnit, int nId) { if (nId == -1) return; TargetData* p = GetDataI(pUnit); if (p) p->nTargetId = nId; }
+inline void SetTypeI(D2UnitStrc* pUnit, int nType) { TargetData* p = GetDataI(pUnit); if (p) p->nTargetType = nType; }
+inline void SetIdJ(D2UnitStrc* pUnit, int nId) { if (nId == -1) return; TargetData* p = GetDataJ(pUnit); if (p) p->nTargetId = nId; }
+inline void SetTypeJ(D2UnitStrc* pUnit, int nType) { TargetData* p = GetDataJ(pUnit); if (p) p->nTargetType = nType; }
+inline void SetBothA(D2UnitStrc* pUnit, int nId, int nType) { SetIdA(pUnit, nId); SetTypeA(pUnit, nType); }
+
+// Makes the skill's pet beside the unit, gives it the skill's levels and sets it on the unit's target.
+// 0x00000001404665B0
+int sub_00000001404665B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel)
+{
+    Record_1401B7560* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkill);
+    if (pSkillsTxt)
+    {
+        int nMode;
+        // the fourth argument is never read, and the link removed it
+        const int nMonster = sub_00000001403B6880(pUnit, 0, nSkill, -1, &nMode, nullptr, nullptr);
+        if (nMonster < 0)
+            return 0;
+        const int nSigned = static_cast<signed char>(pSkillsTxt->nPetType);
+        if (nSigned < 0 |\
+| nSigned >= GetTables(pGame->nItemsTxtVersion)->nPetTypeCount)
+            return 0;
+        const int nType = static_cast<unsigned char>(nSigned);
+        const unsigned char nPetType = nType >= GetTables(pGame->nItemsTxtVersion)->nPetTypeCount ? 0 : nType;
+        if (pUnit)
+            pUnit->dwFlagEx |= 0x40;
+        D2SummonArgStrc tArg;
+        tArg.dwFlags = 0;
+        tArg.n12 = 0;
+        tArg.nX = 0;
+        tArg.nY = 0;
+        tArg.n2C = 0;
+        tArg.pOwner = pUnit;
+        tArg.nMonster = nMonster;
+        tArg.nAiState = 0;
+        tArg.nMode = nMode;
+        tArg.nPetType = nPetType;
+        tArg.nPetMax = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->nPetMax, nSkill, nLevel);
+        D2UnitStrc* pPet = sub_00000001403B4DD0(pGame, &tArg);
+        if (!pPet)
+            return 0;
+        pPet->dwFlagEx &= ~4;
+        sub_0000000140254410(pPet, 74, 0, 0);
+        const int nCalc = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc[1], nSkill, nLevel);
+        sub_000000014045D090(pGame, pUnit, pPet, nCalc < 1 ? 1 : nCalc, nLevel);
+        sub_000000014045C8F0(pGame, pUnit, pPet, nSkill, nLevel, GetOwnerId(pUnit), 0);
+        D2UnitStrc* pTarget = GetTarget(pGame, pUnit);
+        if (pTarget)
+        {
+            {{SetIdA||SetIdB||SetIdC||SetIdD||SetIdE||SetIdF||SetIdG||SetIdH||SetIdI||SetIdJ}}(pUnit, {{IdOf0||IdOf1}}(pTarget));
+            {{SetTypeA||SetTypeB||SetTypeC||SetTypeD||SetTypeE||SetTypeF||SetTypeG||SetTypeH||SetTypeI||SetTypeJ}}(pUnit, TypeOf1(pTarget));
+        }
+        Record_14006CAE0* pMonStats = sub_000000014006CAE0(pGame->nItemsTxtVersion, nMonster);
+        if (pMonStats)
+            sub_000000014028FEF0(pPet, pMonStats->n1C4, nLevel, 0, 1);
+        return 1;
+    }
+    return 0;
+}
