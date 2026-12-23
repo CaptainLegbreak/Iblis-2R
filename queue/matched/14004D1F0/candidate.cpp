@@ -5,11 +5,10 @@ void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned
 int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
 void sub_00000001415CA500();   // 0x00000001415CA500
 extern char g_0000000141E577B8[];   // 0x0000000141E577B8
-extern const char g_000000014178B980[];   // 0x000000014178B980
 
 // 0x000000014004D1F0
 void sub_000000014004D1F0()
 {
-    sub_000000014005CDA0((String_140035890*)g_0000000141E577B8, (const char*)g_000000014178B980, 9);
+    sub_000000014005CDA0((String_140035890*)g_0000000141E577B8, "OSI-TRADE", 9);
     atexit(sub_00000001415CA500);
 }
