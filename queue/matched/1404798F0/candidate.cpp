@@ -16,8 +16,8 @@ inline int MissileCount(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTab
 inline int X(Unit*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->x;default:if(u->path)return u->path->x;return 0;}}
 inline int Y(Unit*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->y;default:if(u->path)return u->path->y;return 0;}}
 inline int Evaluate(D2GameStrc*g,Unit*u,int formula,int skill,int level){return sub_00000001402C1610(g->version,reinterpret_cast<Object_1402019A0*>(u),formula,skill,level);}
-extern const int g_ringX[]; // 0x14171C7E0
-extern const int g_ringY[]; // 0x14171C400
+extern int g_ringX[];   // 0x000000014171C7E0
+extern int g_ringY[];   // 0x000000014171C400
 // Non-original ordinary const-reference max boundary for the actual at-least-one step clamp.
 inline const int& Max(const int&a,const int&b){return a<b?b:a;}
 // 0x1404798F0

@@ -67,7 +67,7 @@ struct Handle_1405BEB00
 
 }
 
-extern char g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern const void* g_000000014173B148[];   // 0x000000014173B148
 
 struct Callable_1405F7D80
@@ -80,7 +80,7 @@ struct Callable_1405F7D80
 // 0x00000001405F7D80
 Callable_1405F7D80* sub_00000001405F7D80(Callable_1405F7D80* pThis, Callable_1405F7D80* pWhere)
 {
-    pWhere->pVtbl = (void**)g_0000000141717B20;
+    pWhere->pVtbl = (void**)((char*)g_0000000141717B20);
     new (&pWhere->tPayload) Handle_1405BEB00((Handle_1405BEB00&&)pThis->tPayload);
     pWhere->pVtbl = (void**)g_000000014173B148;
     return pWhere;

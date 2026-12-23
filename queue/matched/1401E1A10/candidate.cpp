@@ -17,13 +17,13 @@ __declspec(noinline) float sub_0000000140189160(sub_0000000140189160_Node* pNode
 }
 }
 
-struct Scale_1401E1A10 { char aUnk00[0x30]; sub_0000000140189160_Node* pNode; char aUnk38[0x48]; float fScale; };
-extern Scale_1401E1A10* g_0000000141EF6910; // 0x0000000141EF6910
+struct UI { char aUnk00[0x30]; sub_0000000140189160_Node* pNode; char aUnk38[0x48]; float fScale; };
+extern UI* g_0000000141EF6910; // 0x0000000141EF6910
 // iblis: differs this caller reads the scale fields only
 struct Unit_1401E1A10 { char aUnk00[0xDC]; int nValue; };
 inline float GetScale_1401E1A10()
 {
-    Scale_1401E1A10* pScale = g_0000000141EF6910;
+    UI* pScale = g_0000000141EF6910;
     if (pScale)
         return (pScale->pNode ? sub_0000000140189160(pScale->pNode) : 1.0f) * pScale->fScale;
     return 1.0f;

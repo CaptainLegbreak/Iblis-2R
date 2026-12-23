@@ -7,7 +7,7 @@ public:
     virtual void* Alloc(long long nSize, int nAlign);
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-extern const char g_00000001417367E8[];   // 0x00000001417367E8
+extern void* g_00000001417367E8[];   // 0x00000001417367E8
 // iblis: differs the panel's vtable, only its address is used here
 void* sub_0000000140666EE0(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140666EE0
 // iblis: differs the base widget constructor, called on raw memory with its two arguments passed through untyped
@@ -82,7 +82,7 @@ struct Base_1404D7270
     Base_1404D7270(void* pFirst, void* pSecond)
     {
         sub_0000000140666EE0(this, pFirst, pSecond);
-        pVtbl = g_00000001417367E8;
+        pVtbl = (const char*)g_00000001417367E8;
     }
 };
 

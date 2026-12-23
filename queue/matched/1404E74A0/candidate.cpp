@@ -26,23 +26,23 @@ struct Owner_1404E74A0
     State_1404E74A0* pState;                // 0x178
 };
 
-extern void** g_0000000141E157D8;   // 0x0000000141E157D8
+extern void* g_0000000141E157D8;   // 0x0000000141E157D8
 // iblis: differs the list's storage is read here as an array of pointers
-extern unsigned long long g_0000000141E157E0;   // 0x0000000141E157E0
+extern int g_0000000141E157E0;   // 0x0000000141E157E0
 // iblis: differs the list's count is compared here as a 64-bit size
-extern void** g_0000000141E15818;   // 0x0000000141E15818
+extern void* g_0000000141E15818;   // 0x0000000141E15818
 // iblis: differs the list's storage is read here as an array of pointers
-extern unsigned long long g_0000000141E15820;   // 0x0000000141E15820
+extern int g_0000000141E15820;   // 0x0000000141E15820
 // iblis: differs the list's count is compared here as a 64-bit size
 
 inline unsigned long long GetCount_1404E74A0(int nMode)
 {
-    return !nMode ? g_0000000141E157E0 : g_0000000141E15820;
+    return !nMode ? (*(unsigned long long*)&g_0000000141E157E0) : (*(unsigned long long*)&g_0000000141E15820);
 }
 
 inline void* GetEntry_1404E74A0(int nMode, unsigned long long nIndex)
 {
-    void** pEntries = !nMode ? g_0000000141E157D8 : g_0000000141E15818;
+    void** pEntries = !nMode ? ((void**)g_0000000141E157D8) : ((void**)g_0000000141E15818);
     return pEntries[nIndex];
 }
 

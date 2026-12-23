@@ -1,7 +1,7 @@
 struct IAllocator_415AEB00{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
-typedef void(*FreeHook_14076D540)(void*);
-extern FreeHook_14076D540 g_0000000141EF86A0; // 0x0000000141EF86A0
+typedef void(*FreeHook_14076D490)(void*);
+extern FreeHook_14076D490 g_0000000141EF86A0; // 0x0000000141EF86A0
 void Release(void*); // 0x00000001406435A0
 // iblis: differs Native call passes the owned object pointer in RCX; existing void() declarations omit the observed parameter.
 inline void FreeMemory_1406443C0(void* memory){auto release=g_0000000141EF86A0;if(release)release(memory);else sub_0000000140BB4BD0()->Free(memory);}

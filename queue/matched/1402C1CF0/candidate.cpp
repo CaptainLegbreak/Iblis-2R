@@ -1,7 +1,7 @@
 #include "D2Assert.h"
 
-struct sub_00000001402C1CF0_Entry { char* pData; void* pExtra; };
-extern sub_00000001402C1CF0_Entry g_aDataTables[];   // 0x0000000141E14C40
+struct D2DataTablesSlotStrc { char* pData; void* pExtra; };
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 // iblis: differs this unit's own view of the types; same registers and sizes
 void sub_00000001402C1C90();   // 0x00000001402C1C90
 // iblis: differs this unit's own view of the types; same registers and sizes

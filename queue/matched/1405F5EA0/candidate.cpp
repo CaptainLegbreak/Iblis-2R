@@ -26,7 +26,7 @@ struct Slots_1405F5EA0
     char aPad0000[0x7ED8];
     Slot_1405F5EA0 aSlots[65];          // 0x7ED8
 };
-extern Slots_1405F5EA0 g_0000000141E16BB0;   // 0x0000000141E16BB0
+extern char g_0000000141E16BB0[];   // 0x0000000141E16BB0
 // iblis: differs the slot table seen as its typed layout; char[] elsewhere only takes its address
 
 inline void SetFlag_1405F5EA0(unsigned int* pFlags, unsigned int nValue)
@@ -45,10 +45,10 @@ void sub_00000001405F5EA0(int nSlot)
 {
     if ((unsigned int)nSlot > 0x40)
         return;
-    if (g_0000000141E16BB0.aSlots[nSlot].bLocked)
+    if ((*(Slots_1405F5EA0*)g_0000000141E16BB0).aSlots[nSlot].bLocked)
         return;
     Registry_14053B080* pRegistry = static_cast<Registry_14053B080*>(sub_00000001406DB100());
-    EntityList_1405F5EA0* pList = g_0000000141E16BB0.aSlots[nSlot].pEntities;
+    EntityList_1405F5EA0* pList = (*(Slots_1405F5EA0*)g_0000000141E16BB0).aSlots[nSlot].pEntities;
     for (Entity* p = pList->pData, *pEnd = pList->pData + pList->nCount; p != pEnd; ++p)
     {
         Component_14055C660* pComponent = sub_000000014055C660(pRegistry, *p);

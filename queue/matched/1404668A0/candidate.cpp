@@ -44,12 +44,12 @@ struct DataTables_1404668A0
     char p02D4[0x102C];
     int nPetTypeCount;                      // 0x1300
 };
-struct DataTablesSlot_1404668A0
+struct D2DataTablesSlotStrc
 {
     DataTables_1404668A0* pTables;       // 0x00
     void* pUnused;                          // 0x08
 };
-extern DataTablesSlot_1404668A0 g_aDataTables[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 // iblis: differs the same records under the type names this unit uses
 struct D2SummonArgStrc
 {

@@ -108,12 +108,12 @@ struct Bank
     char gap[0x2D0];
     int stateCount;
 };
-struct BankSlot
+struct D2DataTablesSlotStrc
 {
     Bank* bank;
     void* unknown;
 };
-extern BankSlot g_0000000141E14C40[4]; // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 // iblis: differs: complete source caller Unit/Game views; all physical arguments unchanged.
 void sub_0000000140378920(Game*, Unit*, int);                          // 0x0000000140378920
 void EVENT_SetEvent(Game*, Unit*, int, unsigned, int, int, int); // 0x0000000140336780
@@ -147,7 +147,7 @@ inline int CheckState(Unit* unit, int state)
         case 3:
             unsigned char tableIndex = unit->tableIndex;
             D2_ASSERT(tableIndex >= 1 && tableIndex <= 3);
-            if (state >= 0 && state < g_0000000141E14C40[tableIndex].bank->stateCount)
+            if (state >= 0 && state < g_aDataTables[tableIndex].bank->stateCount)
             {
                 Stats* stats = unit->stats;
                 if (stats && stats->flags < 0)

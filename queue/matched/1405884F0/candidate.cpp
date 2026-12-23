@@ -33,16 +33,16 @@ struct Inner_14051EDB0
         }
     }
 };
-struct Vector3_1405884F0
+struct Vector3_1405819C0
 {
     float x, y, z;
 };
-extern const Vector3_1405884F0 g_00000001416530F0;   // 0x00000001416530F0
+extern const Vector3_1405819C0 g_00000001416530F0;   // 0x00000001416530F0
 struct Component_1405884F0_
 {
     Inner_14051EDB0 sName;                  // 0x00
     int nId = -1;                           // 0x58
-    Vector3_1405884F0 tOffset = g_00000001416530F0; // 0x5C
+    Vector3_1405819C0 tOffset = g_00000001416530F0; // 0x5C
 
 };
 

@@ -24,7 +24,7 @@ __forceinline void Array::Append(const unsigned short&value){
  *dest=copied;
  ++size;
 }
-extern const int g_dwBitMasks[]; // 0x000000014165ABB0
+extern int g_dwBitMasks[];   // 0x000000014165ABB0
 // 0x00000001402470A0
 Array sub_00000001402470A0(unsigned char version,int flag){
  auto tables=DATATBLS_GetDataTables(version);

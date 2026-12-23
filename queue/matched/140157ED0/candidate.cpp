@@ -36,7 +36,7 @@ inline void Send(Event_140157ED0* pMessage)
         reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pMessage->pData);
 }
 
-extern void* g_0000000141EDAF98[8];   // 0x0000000141EDAF98
+extern void* g_0000000141EDAF98;   // 0x0000000141EDAF98
 // iblis: differs the eight open dialog slots, as an array
 struct Object_140136FB0;
 extern Object_140136FB0* g_0000000141ED9E20;   // 0x0000000141ED9E20
@@ -150,8 +150,8 @@ __forceinline void SendSwitcher_140157ED0(const char* pAction, unsigned long lon
 // 0x0000000140157ED0
 void sub_0000000140157ED0()
 {
-    if (g_0000000141EDAF98[0] || g_0000000141EDAF98[1] || g_0000000141EDAF98[2] || g_0000000141EDAF98[3]
-        || g_0000000141EDAF98[4] || g_0000000141EDAF98[5] || g_0000000141EDAF98[6] || g_0000000141EDAF98[7]
+    if (((void**)&g_0000000141EDAF98)[0] || ((void**)&g_0000000141EDAF98)[1] || ((void**)&g_0000000141EDAF98)[2] || ((void**)&g_0000000141EDAF98)[3]
+        || ((void**)&g_0000000141EDAF98)[4] || ((void**)&g_0000000141EDAF98)[5] || ((void**)&g_0000000141EDAF98)[6] || ((void**)&g_0000000141EDAF98)[7]
         || g_0000000141ED9E20)
         return;
     if (sub_00000001400A03E0(9))

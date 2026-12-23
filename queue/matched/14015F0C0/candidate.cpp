@@ -1,7 +1,7 @@
 // Tells whether the state allows it: one of two flags set, a blocking flag clear and the global lock clear; the
 // alternate mode only checks the second flag and the blocking flag.
 bool sub_00000001400BD230(bool bFlag);   // 0x00000001400BD230
-extern volatile bool g_0000000141E28F1A;   // 0x0000000141E28F1A
+extern bool g_0000000141E28F1A;   // 0x0000000141E28F1A
 // iblis: differs read as a volatile (or atomic) flag: the original loads it with movzx and tests the register
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 extern bool g_0000000141EDADCC;   // 0x0000000141EDADCC
@@ -10,7 +10,7 @@ extern bool g_0000000141EDADCF;   // 0x0000000141EDADCF
 
 inline bool IsAllowed_14015F0C0()
 {
-    return (g_0000000141EDADCC || g_0000000141EDADCD) && !g_0000000141EDADCF && !g_0000000141E28F1A;
+    return (g_0000000141EDADCC || g_0000000141EDADCD) && !g_0000000141EDADCF && !(*(volatile bool*)&g_0000000141E28F1A);
 }
 
 inline int IsAllowedAlt_14015F0C0()

@@ -13,9 +13,10 @@ typedef sub_00000001407B6C00_Client* sub_00000001407B6C00_ClientPtr;
 extern sub_00000001407B6C00_ClientPtr g_0000000141F40E20;   // 0x0000000141F40E20
 
 extern char g_000000014198BDE8[];   // 0x000000014198BDE8
-extern void* g_000000014198BDF8;   // 0x000000014198BDF8
+struct Context_140145EC0;
+extern Context_140145EC0 g_000000014198BDF8;   // 0x000000014198BDF8
 // iblis: differs this unit declares it on its own view of the same types
-extern unsigned char g_0000000141EC1681;   // 0x0000000141EC1681
+extern bool g_0000000141EC1681;   // 0x0000000141EC1681
 extern unsigned char g_0000000141EC1682;   // 0x0000000141EC1682
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 
@@ -42,7 +43,7 @@ inline void** GetInterfaceSlot_14008EF90()
 {
     if (g_0000000141F40E20)
         return ((void** (*)(void*))g_0000000141F40E20->pRelease)(g_000000014198BDE8);
-    return &g_000000014198BDF8;
+    return ((void**)&g_000000014198BDF8);
 }
 
 // Forwards the request for the current player when the interface is up, both flags are set and the request's target is
@@ -52,7 +53,7 @@ void sub_000000014008EF90(Request_14008EF90* pRequest)
 {
     if (!*GetInterfaceSlot_14008EF90())
         return;
-    if (!g_0000000141EC1682 || !g_0000000141EC1681)
+    if (!g_0000000141EC1682 || !(*(unsigned char*)&g_0000000141EC1681))
         return;
     const int nUnitId = g_PlayerIndex;
     Unit_14008EF90* pPlayer = (Unit_14008EF90*)sub_0000000140073B10(nUnitId);

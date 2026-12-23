@@ -26,7 +26,7 @@ struct D2QuestDataStrc
     int nQuest;                             // 0x2F0
 };
 
-extern const int g_dwBitMasks[8];   // 0x000000014165ABB0
+extern int g_dwBitMasks[];   // 0x000000014165ABB0
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs this unit's own view of the types; same registers and sizes
 

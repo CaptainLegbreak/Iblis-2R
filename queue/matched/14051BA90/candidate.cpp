@@ -79,17 +79,17 @@ struct Record_14051BA90
 {
     char szName[0x60];                      // 0x00
 };
-struct Tables_14051BA90
+struct DataTables_1400AB780
 {
     char a0000[0x18C8];                     // 0x0000
     Record_14051BA90* pRecords;                     // 0x18C8
     unsigned long long nRecords;            // 0x18D0
 };
-extern Tables_14051BA90* g_0000000141E14C70;   // 0x0000000141E14C70
+extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
 // iblis: differs the same global, seen through the types this unit names
 static __forceinline const Record_14051BA90* Find(int n)
 {
-    Tables_14051BA90* const p = g_0000000141E14C70;
+    DataTables_1400AB780* const p = g_0000000141E14C70;
     if (static_cast<unsigned long long>(n) >= p->nRecords || n < 0)
         return nullptr;
     return &p->pRecords[n];

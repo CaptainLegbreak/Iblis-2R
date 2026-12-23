@@ -16,7 +16,7 @@ struct Callable_A46A0{virtual void Destroy(bool);};
 extern const char g_000000014171A5A0[]; // 0x000000014171A5A0
 extern void* g_000000014171A268[]; // 0x000000014171A268
 // non-original separate erased-vtable symbol views, all bound to the same observed linked table. They retain the three actual address materializations before linker-equivalent address resolution; no new table bytes or accesses are introduced.
-extern void* g_000000014171A028_Validator[]; // 0x000000014171A028
+extern void* g_000000014171A028[]; // 0x000000014171A028
 // iblis: differs non-original symbol view of the same actual linked erased table, not a distinct runtime object.
 extern void* g_000000014171A028_OnSet[]; // 0x000000014171A028
 // iblis: differs non-original symbol view of the same actual linked erased table, not a distinct runtime object.
@@ -36,7 +36,7 @@ struct Setting_00000001400A4060{const void*table;bool active;char gap9[3];ZeroGr
  Setting_00000001400A4060():minimum(Deferred_A46A0{}),maximum(Deferred_A46A0{}),name(Deferred_A46A0{}),payload(Deferred_A46A0{}),onChange(Deferred_A46A0{}),validator(Deferred_A46A0{}),onSet(Deferred_A46A0{}),onReset(Deferred_A46A0{}),onCompute(Deferred_A46A0{}){
  _ReadWriteBarrier();active=true;table=g_000000014171A5A0;zeroGroup.Clear();minimum.present=false;maximum.present=false;
  sub_000000014005CDA0(&name,"Screen Resolution (Windowed)",28);flag70=false;
- payload.InitEmpty();onChange.Init(g_000000014171A268,sub_00000001400A4640);validator.Init(g_000000014171A028_Validator);onSet.Init(g_000000014171A028_OnSet);onReset.Init(g_000000014171A028_OnReset);onCompute.Init(g_0000000141719F68);
+ payload.InitEmpty();onChange.Init(g_000000014171A268,sub_00000001400A4640);validator.Init(g_000000014171A028);onSet.Init(g_000000014171A028_OnSet);onReset.Init(g_000000014171A028_OnReset);onCompute.Init(g_0000000141719F68);
  }
 
  ~Setting_00000001400A4060(); // 0x00000001400A3DB0

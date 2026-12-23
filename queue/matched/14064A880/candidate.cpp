@@ -74,23 +74,23 @@ struct Handle_14064A880
     }
 };
 
-struct _RTL_SRWLOCK;
-extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
+struct _RTL_SRWLOCK_STUB;
+extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK_STUB* pLock);
 
 struct LockedHandle_14064A880
 {
     Handle_14064A880 tHandle;        // 0x00
-    _RTL_SRWLOCK* pLock;             // 0x10
+    _RTL_SRWLOCK_STUB* pLock;             // 0x10
     bool bLocked;                    // 0x18
 
-    LockedHandle_14064A880(Handle_14064A880 tOther, _RTL_SRWLOCK* pNewLock) : tHandle(tOther), pLock(pNewLock), bLocked(true)
+    LockedHandle_14064A880(Handle_14064A880 tOther, _RTL_SRWLOCK_STUB* pNewLock) : tHandle(tOther), pLock(pNewLock), bLocked(true)
     {
         AcquireSRWLockExclusive(pLock);
     }
 };
 
 extern Handle_14064A880 g_0000000141E28F00;   // 0x0000000141E28F00
-extern _RTL_SRWLOCK g_0000000141E28F10;       // 0x0000000141E28F10
+extern _RTL_SRWLOCK_STUB g_0000000141E28F10;       // 0x0000000141E28F10
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 // 0x000000014064A880

@@ -23,7 +23,7 @@ struct Scale_1400AC770
 };
 
 extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
-extern char g_0000000141D6826A;   // 0x0000000141D6826A
+extern bool g_0000000141D6826A;   // 0x0000000141D6826A
 extern void* g_0000000141E28F60;   // 0x0000000141E28F60
 extern unsigned long long g_0000000141E28F68;   // 0x0000000141E28F68
 
@@ -36,7 +36,7 @@ inline Record_1400AB780* GetRecord_1400AC770(int nIndex)
     if (nIndex < 0 || nIndex >= nRecords)
         return nullptr;
     Record_1400AB780* pRecord = &pTables->pRecords[nIndex];
-    if (g_0000000141D6826A)
+    if ((*(char*)&g_0000000141D6826A))
     {
         int nLinked = pRecord->nLinked;
         if (nLinked > 0 && nLinked < nRecords)

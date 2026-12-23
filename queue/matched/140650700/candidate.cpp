@@ -35,7 +35,7 @@ struct Job_1407C1130;
 void sub_00000001407C1130(Queue_1407C1130* pQueue, Job_1407C1130* pJob, int nPriority);   // 0x00000001407C1130
 
 extern void* g_0000000141717C38[];   // 0x0000000141717C38
-extern const char g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern void* g_000000014173CD70[];   // 0x000000014173CD70
 
 struct Part_140650700
@@ -59,7 +59,7 @@ struct Holder_140650700
     const void* pVtbl;                      // 0x00
     Lambda_140650700 tLambda;               // 0x08
 
-    __forceinline Holder_140650700(Lambda_140650700&& t) : pVtbl(g_0000000141717B20), tLambda(std::move(t))
+    __forceinline Holder_140650700(Lambda_140650700&& t) : pVtbl((const char*)g_0000000141717B20), tLambda(std::move(t))
     {
         std::launder(this)->pVtbl = g_000000014173CD70;
     } 
@@ -143,13 +143,13 @@ __forceinline void Submit(Pools* pPools, Lambda_140650700&& tLambda, int nPriori
     sub_00000001407C1130(pPools->pQueue, (Job_1407C1130*)tJob.pShared, nPriority);
 }
 
-struct Sink_140650700
+struct Unk1415B6460
 {
     void** pVtbl;                           // 0x00
     void* p08;                              // 0x08
     bool bSet;                              // 0x10
 };
-extern Sink_140650700 g_0000000141F9BFF0;   // 0x0000000141F9BFF0
+extern Unk1415B6460 g_0000000141F9BFF0;   // 0x0000000141F9BFF0
 // iblis: differs the whole object, its flag included, is set up here
 extern void* g_000000014173CD88[];   // 0x000000014173CD88
 void sub_00000001415B6460();   // 0x00000001415B6460

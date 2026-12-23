@@ -20,7 +20,7 @@ struct Input
     bool down, repeat;                      // 0x18
 };
 
-extern Binding g_00000001419E95F0[138];   // 0x00000001419E95F0
+extern char g_00000001419E95F0[];   // 0x00000001419E95F0
 // iblis: differs Typed packed10B binding array view of prior erased char[] storage; native action0/key4/mode6 and138 entries establish the layout.
 
 bool sub_0000000140155210(const Binding* binding, const Input* input, U16 modifiers);   // 0x0000000140155210
@@ -54,8 +54,8 @@ bool sub_000000014015BDF0(const Input* input)
         break;
     }
     // non-original: signed table-address comparison reflects the observed code (positive user-space addresses)
-    for (Binding* binding = g_00000001419E95F0;
-         reinterpret_cast<long long>(binding) < reinterpret_cast<long long>(g_00000001419E95F0 + 138); ++binding)
+    for (Binding* binding = (Binding*)g_00000001419E95F0;
+         reinterpret_cast<long long>(binding) < reinterpret_cast<long long>(((Binding*)g_00000001419E95F0) + 138); ++binding)
     {
         if (sub_0000000140155210(binding, input, 0xf000)
             || (modifier && (U16)(binding->key & 0xf000) == ModifierMask((U16)input->key)))

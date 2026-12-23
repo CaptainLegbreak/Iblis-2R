@@ -1,6 +1,6 @@
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
-extern void const* g_0000000141658BC0;   // 0x0000000141658BC0
+extern const void* const g_0000000141658BC0;   // 0x0000000141658BC0
 
 struct SmallVec4_140538630
 {
@@ -67,7 +67,7 @@ Object_140538630* sub_0000000140538630(Object_140538630* pThis, Object_140538630
     // non-original: held in a one-member struct, which gives the original's register choice
     struct Holder_pEmpty { void const* value; };
     Holder_pEmpty t_pEmpty;
-    t_pEmpty.value = g_0000000141658BC0;
+    t_pEmpty.value = (*(void const**)&g_0000000141658BC0);
     pOther->pFirst = t_pEmpty.value;
     // non-original: compiler barrier, keeps the original order of the statements around it
     _ReadWriteBarrier();

@@ -3,7 +3,7 @@
 // _Func_base vtable, copies the callable, then the derived vtable.
 #include <new>
 
-extern void* g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern void* g_000000014173B398[];   // 0x000000014173B398
 
@@ -32,7 +32,7 @@ typedef unsigned long long size_t;
 // 0x00000001405FCD30
 Callable_140405E50* sub_00000001405FCD30(const Callable_140405E50* pThis, Callable_140405E50* pWhere)
 {
-    pWhere->pVtbl = g_0000000141717B20;
+    pWhere->pVtbl = (void**)g_0000000141717B20;
     new (&pWhere->tCaptures) Captures_140405E50(pThis->tCaptures);
     pWhere->pVtbl = g_000000014173B398;
     return pWhere;

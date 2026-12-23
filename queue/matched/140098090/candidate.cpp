@@ -6,8 +6,8 @@ struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
-struct Pool_140BC8000;
-void sub_0000000140BC8180(Pool_140BC8000* pPool, void* pItem);   // 0x0000000140BC8180
+struct sub_0000000140BC7BB0_Object;
+void sub_0000000140BC8180(sub_0000000140BC7BB0_Object* pPool, void* pItem);   // 0x0000000140BC8180
 // iblis: differs the same function, seen through the types this unit names
 
 struct Light_140097E80
@@ -19,10 +19,10 @@ struct Light_140097E80
 };
 
 extern _RTL_SRWLOCK g_0000000141E11A58;   // 0x0000000141E11A58
-extern Pool_140BC8000 g_0000000141E119C0;   // 0x0000000141E119C0
+extern sub_0000000140BC7BB0_Object g_0000000141E119C0;   // 0x0000000141E119C0
 // iblis: differs the same global, seen through the types this unit names
 extern _RTL_SRWLOCK g_0000000141E11AF8;   // 0x0000000141E11AF8
-extern Pool_140BC8000 g_0000000141E11A60;   // 0x0000000141E11A60
+extern sub_0000000140BC7BB0_Object g_0000000141E11A60;   // 0x0000000141E11A60
 // iblis: differs the same global, seen through the types this unit names
 static Light_140097E80* g_0000000141EC16A8;   // 0x0000000141EC16A8
 extern int g_0000000141EC5EB4;   // 0x0000000141EC5EB4

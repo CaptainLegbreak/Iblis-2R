@@ -11,8 +11,8 @@ Record*sub_000000014025BCE0(unsigned char,unsigned); // 0x000000014025BCE0
 Record_1400F94C0*sub_00000001400F94C0(unsigned char,int); // 0x00000001400F94C0
 int sub_0000000140250F10(StatList*,unsigned,Record_1400F94C0*); // 0x0000000140250F10
 // iblis: differs same actual total-stat opaque entry, three physical slots and statcostrecord identity retained.
-struct Tables{char gap[0x15c0];Record*items;unsigned count;};struct Slot{Tables*t;void*other;};
-extern Slot g_aDataTables[]; // 0x0000000141E14C40
+struct Tables{char gap[0x15c0];Record*items;unsigned count;};struct D2DataTablesSlotStrc{Tables*t;void*other;};
+extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
 // iblis: differs same actual sixteen-byte data bank slots, itemtable15C0/countDWORD15C8.
 __forceinline Tables*Table(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].t;}
 __forceinline Record*InlineRecord(unsigned char v,unsigned id){auto t=Table(v);const unsigned& idRef = id;

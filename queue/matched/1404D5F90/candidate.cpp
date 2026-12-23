@@ -23,7 +23,7 @@ inline bool IncrementIfNonZero_00000001404D5F90(RefCount_00000001404D5F90* pRep)
 }
 
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_0000000141736458[];   // 0x0000000141736458
+extern const void* const g_0000000141736458[];   // 0x0000000141736458
 
 struct Callable_00000001404D5F90
 {
@@ -41,6 +41,6 @@ Callable_00000001404D5F90* sub_00000001404D5F90(const Callable_00000001404D5F90*
     pWhere->pRep_10 = pRep;
     if (pRep && !IncrementIfNonZero_00000001404D5F90(pRep))
         pWhere->pField_8 = 0;
-    pWhere->pVtbl = g_0000000141736458;
+    pWhere->pVtbl = (void**)g_0000000141736458;
     return pWhere;
 }

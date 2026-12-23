@@ -130,8 +130,8 @@ struct SkillList{char gap[0x18];D2SkillStrc* used;};
 struct Stats{char gap[0x1C];int flags;char gap20[0xB10];unsigned state;};
 struct EventLocal{unsigned char type;char gap[0x37];EventLocal*next;};
 struct Tables{char gap[0x2D0];int stateCount;char gap2D4[0xE8C];int missileCount;};
-struct Slot{Tables*tables;void*unused;};
-extern Slot g_aDataTables[4]; // 0x0000000141E14C40
+struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 // iblis: differs canonical16Bslots actual DWORDstate/missile counts2D0/1160.
 inline int sub_00000001401B89A0_GetMissilesTxtCount(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->missileCount;}
 inline D2SkillStrc* UNITS_GetUsedSkill(D2UnitStrc*u){D2_ASSERT(u);if(!u->skills)return nullptr;return u->skills->used;}

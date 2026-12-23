@@ -19,21 +19,21 @@ struct Metadata_14006B6E0
     ~Metadata_14006B6E0() { sub_0000000140A7CCF0(this); }
 };
 
-struct Message_14006B6E0 : Base_14006B6E0
+struct Owned_140721270 : Base_14006B6E0
 {
     Metadata_14006B6E0 tMetadata;       // 0x08
     char aUnk10[0x08];                  // 0x10
     IMessage_14006B6E0* pChild;         // 0x18
     char aUnk20[0x18];                  // 0x20
-    ~Message_14006B6E0();
+    ~Owned_140721270();
 };
 
-extern Message_14006B6E0* g_0000000141DDCD60;   // 0x0000000141DDCD60
+extern Owned_140721270* BGSDisconnect_default_instance_;   // 0x0000000141DDCD60
 // iblis: differs only compared by address against each element here; typed as this message so the comparison needs no cast
 
-inline Message_14006B6E0::~Message_14006B6E0()
+inline Owned_140721270::~Owned_140721270()
 {
-    if (this == g_0000000141DDCD60)
+    if (this == BGSDisconnect_default_instance_)
         pVtbl = g_000000014174A968;
     else
     {
@@ -45,8 +45,8 @@ inline Message_14006B6E0::~Message_14006B6E0()
 
 // Destroys every message in [pFirst, pLast).
 // 0x000000014006B6E0
-void sub_000000014006B6E0(Message_14006B6E0* pFirst, Message_14006B6E0* pLast)
+void sub_000000014006B6E0(Owned_140721270* pFirst, Owned_140721270* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
-        pFirst->~Message_14006B6E0();
+        pFirst->~Owned_140721270();
 }

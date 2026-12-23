@@ -8,7 +8,7 @@ struct Linked_14006CB50
 };
 Linked_14006CB50* sub_000000014006CB50(unsigned char nVersion, int nIndex);   // 0x000000014006CB50
 extern const int g_0000000141607720[15];   // 0x0000000141607720
-extern const int g_dwBitMasks[];   // 0x000000014165ABB0
+extern int g_dwBitMasks[];   // 0x000000014165ABB0
 extern float g_0000000141EDE590;   // 0x0000000141EDE590
 
 struct ModeParams_1400E3B70

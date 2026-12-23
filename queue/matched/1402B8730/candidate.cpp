@@ -56,7 +56,7 @@ void DATATBLS_CompileTxt(uint8_t nVersion, const char* szFile, const char* szNam
 void sub_00000001402670A0(Array_14024C0F0* pDest, Array_14024C0F0* pSource);   // 0x00000001402670A0
 // iblis: differs the same object under the type this unit uses
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
-extern const void* const g_0000000141728298[];   // 0x0000000141728298
+extern void* g_0000000141728298[];   // 0x0000000141728298
 // iblis: differs the same object under the type this unit uses
 
 __forceinline void VECTOR_Free(Array_14024C0F0* pVector)
@@ -85,7 +85,7 @@ Table_00000001407D2ED0* CreateLinker();   // 0x00000001407D2ED0
 int ParseString(void*,char*,int*,int); // 0x000000014023D9F0
 // iblis: differs the same object under the type this unit uses
 void sub_000000014024C0F0(Array_14024C0F0*,size_t); // 0x000000014024C0F0
-extern unsigned g_dwBitMasks[]; // 0x000000014165ABB0
+extern int g_dwBitMasks[];   // 0x000000014165ABB0
 // iblis: differs the same object under the type this unit uses
 // Non-original scalar array view for canonical resize; same24-byte fields.
 __forceinline bool Nested(uint8_t version,int first,int second) {
@@ -120,7 +120,7 @@ void DATATBLS_LoadMonTypeTxt(uint8_t nVersion) {
  {"end",0,0,0,nullptr}};
  tables->typeLink=((void*)CreateLinker());
  // Non-original explicit spelling of the source-proven row-vector move/free lifetime phases, same3x24B values and real enginecalls.
- Array_14024C0F0 rows;D2TxtRowCallback callback={g_0000000141728298,&rows};
+ Array_14024C0F0 rows;D2TxtRowCallback callback={((const void* const*)g_0000000141728298),&rows};
  DATATBLS_CompileTxt(nVersion,"MonType","MonType","MonType",pTbl,12,&callback);
  Array_14024C0F0 result;sub_00000001402670A0(&result,&rows);
  VECTOR_Free(&rows);VECTOR_MoveAssign(&tables->monTypes,&result);
@@ -131,7 +131,7 @@ void DATATBLS_LoadMonTypeTxt(uint8_t nVersion) {
  for(size_t i=0;i<tables->monTypes.nSize;++i){
  auto* bits=(unsigned*)tables->bits.pData+tables->words*i;
  for(size_t j=0;j<tables->monTypes.nSize;++j){
- if(Nested(nVersion,(int)i,(int)j))bits[j>>5]|=g_dwBitMasks[j&31];
+ if(Nested(nVersion,(int)i,(int)j))bits[j>>5]|=((unsigned*)g_dwBitMasks)[j&31];
  }
  }
 }

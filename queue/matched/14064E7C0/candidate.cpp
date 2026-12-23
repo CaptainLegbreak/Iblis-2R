@@ -68,7 +68,7 @@ struct Entry_14064E7C0
     }
 };
 
-struct Vector_14064E7C0
+struct Vector_1415B6230
 {
     Entry_14064E7C0* pData;                         // 0x00
     unsigned long long nSize;               // 0x08
@@ -121,12 +121,12 @@ struct Vector_14064E7C0
         ++nSize;
     }
 };
-extern Vector_14064E7C0 g_0000000141E28FA0;   // 0x0000000141E28FA0
+extern Vector_1415B6230 g_0000000141E28FA0;   // 0x0000000141E28FA0
 // iblis: differs the same object seen through this vector element
 
 // Appends an element, which may be one of the vector's own, to the one vector every caller uses.
 // 0x000000014064E7C0
-void PushBack_14064E7C0(Vector_14064E7C0* pVector, const Entry_14064E7C0& tValue)
+void PushBack_14064E7C0(Vector_1415B6230* pVector, const Entry_14064E7C0& tValue)
 {
     g_0000000141E28FA0.PushBack(tValue);
 }

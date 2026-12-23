@@ -54,7 +54,7 @@ static __forceinline const unsigned long long& BlzMax(const unsigned long long& 
     return b >= a ? b : a;
 }
 
-struct Vector_1405BAFA0
+struct Array_1415BABD0
 {
     Element_1405C02D0* pData;                         // 0x00
     unsigned long long nSize;               // 0x08
@@ -86,15 +86,15 @@ struct Vector_1405BAFA0
     }
     Gap_1405BAFA0 InsertGap(Element_1405C02D0* pPosition);
 };
-extern Vector_1405BAFA0 g_0000000141E4B1D8;   // 0x0000000141E4B1D8
+extern Array_1415BABD0 g_0000000141E4B1D8;   // 0x0000000141E4B1D8
 // iblis: differs the same object, seen through the types this unit names
 
 // Makes room for one element at a position, growing the array when it is full.
 // 0x00000001405BAFA0
-Gap_1405BAFA0 Vector_1405BAFA0::InsertGap(Element_1405C02D0* pPosition)
+Gap_1405BAFA0 Array_1415BABD0::InsertGap(Element_1405C02D0* pPosition)
 {
     unsigned long long n = 1;                       // every caller passes 1: LTCG made the count a constant
-    Vector_1405BAFA0* pThis = &g_0000000141E4B1D8;
+    Array_1415BABD0* pThis = &g_0000000141E4B1D8;
     Gap_1405BAFA0 tGap;
     unsigned long long nIndex = pPosition - pThis->pData;
     unsigned long long nOldSize = pThis->nSize;

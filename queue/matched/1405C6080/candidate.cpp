@@ -5,13 +5,13 @@ struct Object_1405ADE10
 {
     Object_1405ADE10(const Object_1405ADE10& other);   // 0x00000001405ADE10
 };
-extern char g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern char g_0000000141739688[];   // 0x0000000141739688
 
 // 0x00000001405C6080
 void** sub_00000001405C6080(void** pThis, void** pWhere)
 {
-    pWhere[0] = g_0000000141717B20;
+    pWhere[0] = (char*)g_0000000141717B20;
     new (&pWhere[1]) Object_1405ADE10(*(const Object_1405ADE10*)(&pThis[1]));
     pWhere[0] = g_0000000141739688;
     return pWhere;

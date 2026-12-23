@@ -1,6 +1,6 @@
 #include <intrin.h>
 
-extern int g_0000000141E14918;   // 0x0000000141E14918
+extern void* g_0000000141E14918;   // 0x0000000141E14918
 // iblis: differs read here as a 32-bit id (dword compare and load in the image)
 
 #pragma pack(push, 1)
@@ -25,7 +25,7 @@ void sub_00000001401479B0(Buffer_140192DD0* pBuffer);   // 0x00000001401479B0
 // 0x00000001401926F0
 bool sub_00000001401926F0()
 {
-    if (g_0000000141E14918)
+    if ((*(int*)&g_0000000141E14918))
     {
         Buffer_140192DD0 tBuffer;
         Message_140192DD0 tPacket = {};
@@ -37,7 +37,7 @@ bool sub_00000001401926F0()
         nValue = _rotr(nValue, 2);
         nValue ^= 0xA9;
         tPacket.nId = (unsigned char)nValue;
-        tPacket.nValue = g_0000000141E14918;
+        tPacket.nValue = (*(int*)&g_0000000141E14918);
         sub_0000000140191780(&tPacket, &tBuffer);
         sub_00000001401479B0(&tBuffer);
         return true;

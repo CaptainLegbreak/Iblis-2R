@@ -32,7 +32,7 @@ struct BlzHashTable_140046680
     unsigned long long nSize;          // 0x10
     float fMaxLoadFactor;              // 0x18
 };
-extern BlzHashTable_140046680 g_0000000141E53BA0;   // 0x0000000141E53BA0
+extern char g_0000000141E53BA0[];   // 0x0000000141E53BA0
 // iblis: differs the table itself, as its initializer sees it
 
 struct InsertResult_140C03730
@@ -53,14 +53,14 @@ void sub_00000001400467C0()
 {
     {
         const Element_140046680 aPairs[3] = { { g_00000001416B0AB8, 4 }, { g_00000001416AF9F8, 0x800 }, { g_00000001416B0B08, 0x200000 } };
-        g_0000000141E53BA0.nBucketCount = 8;
-        g_0000000141E53BA0.nSize = 0;
-        g_0000000141E53BA0.ppBuckets = nullptr;
-        g_0000000141E53BA0.fMaxLoadFactor = 1.0f;
+        (*(BlzHashTable_140046680*)g_0000000141E53BA0).nBucketCount = 8;
+        (*(BlzHashTable_140046680*)g_0000000141E53BA0).nSize = 0;
+        (*(BlzHashTable_140046680*)g_0000000141E53BA0).ppBuckets = nullptr;
+        (*(BlzHashTable_140046680*)g_0000000141E53BA0).fMaxLoadFactor = 1.0f;
         for (const Element_140046680* p = aPairs; p != aPairs + 3; ++p)
         {
             InsertResult_140C03730 tResult;
-            sub_0000000140C03730(&g_0000000141E53BA0, &tResult, p);
+            sub_0000000140C03730((BlzHashTable_140046680*)g_0000000141E53BA0, &tResult, p);
         }
     }
     atexit(sub_00000001415BF140);

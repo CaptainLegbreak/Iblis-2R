@@ -134,8 +134,8 @@ static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 
 void* SKILLS_GetSkillsTxtRecord(unsigned char version, int nSkill);   // 0x000000014006CD90
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
-struct Tables{char gap[0x2D0];int stateCount;char gap2D4[0xFC4];int statCount;};struct Slot{Tables*tables;void*unused;};
-extern Slot g_aDataTables[4]; // 0x0000000141E14C40
+struct Tables{char gap[0x2D0];int stateCount;char gap2D4[0xFC4];int statCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 // iblis: differs actual16Bslots/signedDWORDstate2D0/stat1298counts.
 inline Tables* Table(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables;}
 inline int sub_00000001402141A0(unsigned char v){return Table(v)->stateCount;}

@@ -72,8 +72,8 @@ __forceinline int PATH_GetXPosition(D2DynamicPathStrc*p){D2_ASSERT(p);return p->
 __forceinline int PATH_GetYPosition(D2DynamicPathStrc*p){D2_ASSERT(p);return p->y;}
 void* SKILLS_GetSkillsTxtRecord(unsigned char version, int nSkill);   // 0x000000014006CD90
 // iblis: differs this unit declares it on its own view of the same types
-struct Tables{char gap[0x1160];int count;};struct Slot{Tables*tables;void*unused;};
-extern Slot g_aDataTables[4]; // 0x0000000141E14C40
+struct Tables{char gap[0x1160];int count;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 // iblis: differs canonical16Bslots/currentDWORDmissilecount1160.
 inline int sub_00000001401B89A0_GetMissilesTxtCount(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->count;}
 __forceinline void sub_00000001403376D0(int*x,int*y){int d=*x**x+*y**y;if(d<4){*x<<=2;*y<<=2;d=*x**x+*y**y;}if(d<16){*x<<=1;*y<<=1;}}

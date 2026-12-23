@@ -35,7 +35,7 @@ struct EntryList_1404EC460
     unsigned long long nEntries;            // 0x08
     unsigned long long nCapacity;           // 0x10
 };
-extern EntryList_1404EC460 g_0000000141E15C20[9];   // 0x0000000141E15C20
+extern char g_0000000141E15C20[];   // 0x0000000141E15C20
 // iblis: differs the same object under the type this unit uses
 struct Quest_140CB8070
 {
@@ -105,7 +105,7 @@ GameParams_1404EC460 Panel_1404EC460::GetParams() const
     unsigned int nQuestLevel = 0xFFFFFFFF;
     if (tSelected)
     {
-        const Entry_1404EC460 tEntry = g_0000000141E15C20[nTab].pEntries[*tSelected];
+        const Entry_1404EC460 tEntry = ((EntryList_1404EC460*)g_0000000141E15C20)[nTab].pEntries[*tSelected];
         if (tEntry.nLevel != 50)
             nQuestLevel = tEntry.nLevel;
         else if (tEntry.nId != 42)

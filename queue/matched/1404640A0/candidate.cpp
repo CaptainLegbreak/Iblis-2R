@@ -2,8 +2,8 @@
 struct Unit{int type,classId;char pad8[0x11C];unsigned flags;char pad128[4];int context;};
 struct Game{char pad[0x106];unsigned char version;};
 struct Skill{char pad[0x68];short missile;char pad6A[0x126];unsigned calc[4];};
-struct MonRecord{char pad[0x86];unsigned char chain;char pad87[0x175];};struct Tables{char pad[0xF90];MonRecord*monsters;unsigned long long monsterCount;char padFA0[0x1C0];int missileCount;};struct Slot{Tables*tables;void*unused;};
-extern Slot g_aDataTables[4]; // 0x0000000141E14C40
+struct MonRecord{char pad[0x86];unsigned char chain;char pad87[0x175];};struct Tables{char pad[0xF90];MonRecord*monsters;unsigned long long monsterCount;char padFA0[0x1C0];int missileCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 // iblis: differs source-proven tableprefix atactualDWORD1160, same four16-byte slots/versionindex; no unsupported narrowcast/assert added.
 void* GetSkill(unsigned char,int); // 0x000000014006CD90
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype

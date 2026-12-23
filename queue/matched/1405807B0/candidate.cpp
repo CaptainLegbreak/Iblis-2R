@@ -129,7 +129,8 @@ template <class T> struct WeakRef
 
 struct Vector3 { float x, y, z; };
 struct Property;
-extern Property g_0000000141E16A20;   // 0x0000000141E16A20
+struct Shared_1415B5060;
+extern Shared_1415B5060* g_0000000141E16A20;   // 0x0000000141E16A20
 // iblis: differs only its address matters here: the property that this overload is always called with
 struct Target;
 // One of several kinds of value, with the kind's index behind it.
@@ -189,7 +190,7 @@ struct ScopedLock
 void sub_00000001405807B0(SharedRef<Target> tTarget, void* pProperty, const Vector3& tValue)
 {
     ScopedLock tLock(&g_0000000141E16968);
-    const PropertyValue tQueued(&g_0000000141E16A20, tValue);
+    const PropertyValue tQueued((Property*)&g_0000000141E16A20, tValue);
     const SharedRef<Target> tCopy(tTarget);
     g_0000000141E169A8.Add(tCopy, tQueued);
 }

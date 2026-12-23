@@ -3,8 +3,8 @@ struct D2UnitStrc{char unknown0[0x124];unsigned flags;int unknown128,requestExtr
 struct Record_1401B7560{char unknown0[0x140];short cltMissileA,cltMissileB;char unknown144[0x28];int cltCalc0;};
 Record_1401B7560* sub_000000014006CD90(unsigned char,int); // 0x14006CD90
 struct Tables{char unknown0[0x1160];int missileCount;};
-struct Slot{Tables* tables;void*unused;};
-extern Slot g_aDataTables[4]; // 0x141E14C40
+struct D2DataTablesSlotStrc{Tables* tables;void*unused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x141E14C40
 // iblis: differs same verified16B dataset slots; actual source GetMissilesTxtCount lowDWORD view at1160.
 int sub_00000001401FA070(D2UnitStrc*,int,int,int,int); // 0x1401FA070
 int SKILLSEMON_CreateMissileFan(D2UnitStrc*,int,int,int,int,int); // 0x1401F9F40

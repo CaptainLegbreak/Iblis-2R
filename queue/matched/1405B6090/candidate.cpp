@@ -206,14 +206,14 @@ template <class T, unsigned long long N> struct InPlaceArray
     }
     ~InPlaceArray() { sub_000000014057EB70((HandleArray_14057EB70*)(this)); }
 };
-extern const void* g_0000000141658BC0;   // 0x0000000141658BC0
+extern const void* const g_0000000141658BC0;   // 0x0000000141658BC0
 struct Handle
 {
     const void* nId;
 
     Handle(const Handle& t) : nId(t.nId) {}
-    Handle(Handle&& t) : nId(t.nId) { t.nId = g_0000000141658BC0; }
-    ~Handle() { nId = g_0000000141658BC0; }
+    Handle(Handle&& t) : nId(t.nId) { t.nId = (*(const void**)&g_0000000141658BC0); }
+    ~Handle() { nId = (*(const void**)&g_0000000141658BC0); }
 };
 struct Item { void* pValue; CountedRef tOwner; };
 struct Record_1405BB4A0

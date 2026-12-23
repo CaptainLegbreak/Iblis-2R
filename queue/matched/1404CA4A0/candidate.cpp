@@ -60,7 +60,7 @@ struct OptionalString_14008DFC0
 };
 void sub_000000014008DFC0(OptionalString_14008DFC0* pLeft, OptionalString_14008DFC0* pRight);   // 0x000000014008DFC0
 
-extern OptionalString_14008DFC0 g_0000000141E15830;   // 0x0000000141E15830
+extern void* g_0000000141E15830;   // 0x0000000141E15830
 // iblis: differs the optional text this setter swaps into (one other unit declares only its address)
 
 struct Owner_1404CA4A0
@@ -75,6 +75,6 @@ OptionalString_14008DFC0* Owner_1404CA4A0::SetText(const char* szText)
     LongText_1404CA4A0 tText;
     sub_000000014008D920(&tText, szText);
     OptionalString_14008DFC0 tNew(static_cast<LongText_1404CA4A0&&>(tText));
-    sub_000000014008DFC0(&tNew, &g_0000000141E15830);
-    return &g_0000000141E15830;
+    sub_000000014008DFC0(&tNew, (OptionalString_14008DFC0*)&g_0000000141E15830);
+    return ((OptionalString_14008DFC0*)&g_0000000141E15830);
 }

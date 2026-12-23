@@ -19,21 +19,21 @@ struct Metadata_14006B660
     ~Metadata_14006B660() { sub_0000000140A7CCF0(this); }
 };
 
-struct Message_14006B660 : Base_14006B660
+struct Owned_140718EE0 : Base_14006B660
 {
     Metadata_14006B660 tMetadata;       // 0x08
     char aUnk10[0x08];                  // 0x10
     IMessage_14006B660* pChild;         // 0x18
     char aUnk20[0x20];                  // 0x20
-    ~Message_14006B660();
+    ~Owned_140718EE0();
 };
 
-extern Message_14006B660* g_0000000141DDCD28;   // 0x0000000141DDCD28
+extern Owned_140718EE0* D2RServicesLoginAttempt_default_instance_;   // 0x0000000141DDCD28
 // iblis: differs only compared by address against each element here; typed as this message so the comparison needs no cast
 
-inline Message_14006B660::~Message_14006B660()
+inline Owned_140718EE0::~Owned_140718EE0()
 {
-    if (this == g_0000000141DDCD28)
+    if (this == D2RServicesLoginAttempt_default_instance_)
         pVtbl = g_0000000141749538;
     else
     {
@@ -45,8 +45,8 @@ inline Message_14006B660::~Message_14006B660()
 
 // Destroys every message in [pFirst, pLast).
 // 0x000000014006B660
-void sub_000000014006B660(Message_14006B660* pFirst, Message_14006B660* pLast)
+void sub_000000014006B660(Owned_140718EE0* pFirst, Owned_140718EE0* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
-        pFirst->~Message_14006B660();
+        pFirst->~Owned_140718EE0();
 }

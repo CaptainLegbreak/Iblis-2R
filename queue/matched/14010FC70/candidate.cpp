@@ -19,7 +19,7 @@ struct DataTables_1400AB780
 };
 
 extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
-extern char g_0000000141D6826A;   // 0x0000000141D6826A
+extern bool g_0000000141D6826A;   // 0x0000000141D6826A
 
 inline Record_1400AB780* GetRecord_14010FC70(DataTables_1400AB780* const& pTables, int nIndex)
 {
@@ -29,7 +29,7 @@ inline Record_1400AB780* GetRecord_14010FC70(DataTables_1400AB780* const& pTable
     if (nIndex < 0 || nIndex >= nRecords)
         return nullptr;
     Record_1400AB780* pRecord = &pTables->pRecords[nIndex];
-    if (g_0000000141D6826A)
+    if ((*(char*)&g_0000000141D6826A))
     {
         int nLinked = pRecord->nLinked;
         if (nLinked > 0 && nLinked < nRecords)
@@ -66,7 +66,7 @@ static __declspec(noinline) int sub_00000001400AB780(int nIndex)
     if (nIndex >= 0 && nIndex < nRecords)
     {
         pRecord = &pTables->pRecords[nIndex];
-        if (g_0000000141D6826A)
+        if ((*(char*)&g_0000000141D6826A))
         {
             int nLinked = pRecord->nLinked;
             if (nLinked > 0 && nLinked < nRecords)

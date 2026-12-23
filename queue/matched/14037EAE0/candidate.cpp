@@ -28,7 +28,7 @@ struct MemoryPool_14037EAE0
     virtual void Slot3();
     virtual void Free(void* pMemory);       // +0x20
 };
-extern MemoryPool_14037EAE0 allocator;   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 // iblis: differs this unit's own view of the types; same registers and sizes
 void sub_00000001407D0100();   // 0x00000001407D0100
 // iblis: differs this unit's own view of the types; same registers and sizes
@@ -64,7 +64,7 @@ void sub_000000014037EAE0(void* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pOther)
                 else
                     pPlayerData->pList = pNext;
                 sub_00000001407D0100();
-                MemoryPool_14037EAE0* pPool = &allocator;
+                MemoryPool_14037EAE0* pPool = (MemoryPool_14037EAE0*)allocator;
                 pPool->Free(pNode);
                 return;
             }

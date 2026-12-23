@@ -8,7 +8,7 @@ struct Linked_14006CB50
     uint8_t aModes[0x128 - 0xF0];           // 0xF0: one bit per mode
 };
 Linked_14006CB50* sub_000000014006CB50(uint8_t nVersion, int nIndex);   // 0x000000014006CB50
-extern const int g_dwBitMasks[];   // 0x000000014165ABB0
+extern int g_dwBitMasks[];   // 0x000000014165ABB0
 
 struct Owner_1400DF620
 {

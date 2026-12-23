@@ -11,20 +11,20 @@ struct Record_1401ABF00
 };
 #pragma pack(pop)
 
-struct Tables_1401ABF00
+struct DataTables_1400AB780
 {
     char aUnk000[0x518];
     Record_1401ABF00* pRecords;                 // 0x518
     int nRecords;                               // 0x520
 };
 
-extern Tables_1401ABF00* g_0000000141E14C70;   // 0x0000000141E14C70
+extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
 extern bool g_0000000141D6826A;   // 0x0000000141D6826A
 
 // 0x00000001401ABF00
 bool sub_00000001401ABF00(int nId)
 {
-    Tables_1401ABF00* pTables = g_0000000141E14C70;
+    DataTables_1400AB780* pTables = g_0000000141E14C70;
     int nRecords = pTables->nRecords;
     if (!nRecords || nId < 0 || nId >= nRecords)
         return false;

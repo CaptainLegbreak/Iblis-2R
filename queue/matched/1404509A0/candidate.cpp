@@ -2,8 +2,8 @@
 struct SkillId{short id;};struct Learned{SkillId*row;Learned*next;char gap10[0x28];int level;char gap3c[8];int owner;char gap48[4];int excluded;};struct SkillList{Learned*first;};
 struct D2UnitStrc{char gap[0x100];SkillList*skills;char gap108[0x24];int context;};struct Game{char gap[0x106];unsigned char version;};struct Skill{char gap[0x80];unsigned length;char gap84[0x1c];short state;};
 struct Level{char gap[0x1f8];int id;};struct Drlg{char gap[0x90];Level*level;};struct RoomEx{char gap[0x18];Drlg*drlg;};
-struct Tables{char gap[0x2D0];int count;};struct Slot{Tables*tables;void*unused;};
-extern Slot g_aDataTables[4]; // 0x0000000141E14C40
+struct Tables{char gap[0x2D0];int count;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 // iblis: differs canonical16Bslot actual signed DWORDstatecount2D0.
 void* GetSkill(unsigned char,int); // 0x000000014006CD90
 // iblis: differs the same object under the type this unit uses

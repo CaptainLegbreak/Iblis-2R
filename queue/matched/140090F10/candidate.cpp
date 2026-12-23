@@ -26,10 +26,10 @@ struct D2LockStrc
 extern "C" __declspec(dllimport) int __stdcall TryEnterCriticalSection(D2CriticalSectionStrc* pSection);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned int dwMilliseconds);
 
-typedef void (*GetSystemTimeFn_0000000141D1CA40)(D2FileTimeStrc*);
+typedef void (*D2GetSystemTimeFn)(D2FileTimeStrc*);
 typedef void (*WaitCallback_0000000141DE1628)();
 
-extern GetSystemTimeFn_0000000141D1CA40 g_0000000141D1CA40;   // 0x0000000141D1CA40
+extern D2GetSystemTimeFn g_0000000141D1CA40;   // 0x0000000141D1CA40
 extern WaitCallback_0000000141DE1628 g_0000000141DE1628;   // 0x0000000141DE1628
 
 static __forceinline unsigned long long GetSystemTimeNanoseconds(D2FileTimeStrc* pTime)

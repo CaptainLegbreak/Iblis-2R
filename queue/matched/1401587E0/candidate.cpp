@@ -23,7 +23,7 @@ struct Unit
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 extern SlotFlag_0000000141E12221 g_0000000141E12221[];   // 0x0000000141E12221
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
-extern volatile bool g_0000000141E28F1A;   // 0x0000000141E28F1A
+extern bool g_0000000141E28F1A;   // 0x0000000141E28F1A
 // iblis: differs read here as volatile: the original loads it into a register before testing it
 
 Unit* sub_0000000140073B10(int nId);   // 0x0000000140073B10
@@ -60,7 +60,7 @@ void sub_00000001401587E0()
             break;
         }
     }
-    if (g_0000000141EBE4B7 && !g_0000000141E28F1A)
+    if (g_0000000141EBE4B7 && !(*(volatile bool*)&g_0000000141E28F1A))
         sub_0000000140656CC0(0);
     const int nSlot = g_PlayerIndex;
     g_0000000141E12221[static_cast<unsigned int>(nSlot)].bActive = 0;

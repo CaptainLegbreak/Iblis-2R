@@ -45,9 +45,9 @@ struct Selection_1404C9C90
 };
 extern Selection_1404C9C90 g_0000000141E157C8;   // 0x0000000141E157C8
 extern Selection_1404C9C90 g_0000000141E157F0;   // 0x0000000141E157F0
-extern unsigned long long g_0000000141E157E0; // 0x141E157E0
+extern int g_0000000141E157E0;   // 0x0000000141E157E0
 // iblis: differs The conditional selection reads a 64-bit count.
-extern unsigned long long g_0000000141E15820; // 0x141E15820
+extern int g_0000000141E15820;   // 0x0000000141E15820
 // iblis: differs The conditional selection reads a 64-bit count.
 
 struct View_1406B2F30;
@@ -74,7 +74,7 @@ struct Owner_1404E80C0
 void sub_00000001404E8130(Owner_1404E80C0* p)
 {
     int nMode = p->state->mode;
-    if (!(!nMode ? g_0000000141E157E0 : g_0000000141E15820))
+    if (!(!nMode ? (*(unsigned long long*)&g_0000000141E157E0) : (*(unsigned long long*)&g_0000000141E15820)))
     {
         sub_000000014067FE50((Owner_14067FE50*)p->pQueue);
     }

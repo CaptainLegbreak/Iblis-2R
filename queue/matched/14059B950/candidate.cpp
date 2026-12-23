@@ -7,7 +7,7 @@ typedef unsigned long long size_t;
 }
 
 // The virtual move of a callable: base vtable, captures (the owned pointer moved out), derived vtable.
-extern void* g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern void* g_0000000141739398[];   // 0x0000000141739398
 
 struct Callable_14059B950
@@ -25,7 +25,7 @@ struct Callable_14059B950
 // 0x000000014059B950
 Callable_14059B950* sub_000000014059B950(Callable_14059B950* pThis, Callable_14059B950* pWhere)
 {
-    pWhere->pVtbl = g_0000000141717B20;
+    pWhere->pVtbl = (void**)g_0000000141717B20;
     pWhere->pCapture = pThis->pCapture;
     new (&pWhere->tOwned) Callable_14059B950::Owned(static_cast<Callable_14059B950::Owned&&>(pThis->tOwned));
     pWhere->nValue = pThis->nValue;

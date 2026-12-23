@@ -111,7 +111,7 @@ void sub_00000001404E2DD0(Panel_1404E2B70* pThis);   // 0x00000001404E2DD0
 // iblis: differs the same object under the type this unit uses
 bool sub_000000014008D160();   // 0x000000014008D160
 struct HWND__;
-extern HWND__* g_0000000141F26598;   // 0x0000000141F26598
+extern void* g_0000000141F26598;   // 0x0000000141F26598
 // iblis: differs the same object under the type this unit uses
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(HWND__* hWnd, int nCmdShow);
 
@@ -179,7 +179,7 @@ void sub_00000001404E2940(Panel_1404E2B70* pThis, const Message_1404E2940* pMess
                     if (pLink->bAppendId)
                         UI_AppendId(&tUrl);
                     sub_0000000140BBA110(nullptr, tUrl.pData);
-                    ShowWindow(g_0000000141F26598, 6);
+                    ShowWindow((HWND__*)g_0000000141F26598, 6);
                     if (pLink->nSize)   // handled: the original still knows the link here (it keeps it in rdi)
                         return;
                 }

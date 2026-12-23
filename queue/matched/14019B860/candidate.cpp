@@ -115,7 +115,7 @@ struct D2DataTablesSlotStrc
     void* pUnused;                          // 0x08
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
-extern uint8_t g_0000000141D67CD0;   // 0x0000000141D67CD0
+extern unsigned char g_0000000141D67CD0;   // 0x0000000141D67CD0
 struct TypeMask_4019B860
 {
     unsigned short nWord;
@@ -140,7 +140,7 @@ static __forceinline void* AllocateFlags()
 // 0x000000014019B860
 void sub_000000014019B860()
 {
-    const uint8_t nVersion = g_0000000141D67CD0;
+    const uint8_t nVersion = (*(uint8_t*)&g_0000000141D67CD0);
     BitBuffer_4019B860 tFlags;
     tFlags.pWords = static_cast<unsigned short*>(AllocateFlags());
     memset(tFlags.pWords, 0, 16);

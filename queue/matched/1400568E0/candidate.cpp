@@ -12,7 +12,8 @@ struct Vector_1400568E0
     float y;                                // 0x04
     float z;                                // 0x08
 };
-extern Vector_1400568E0 g_0000000142621B70[2];   // 0x0000000142621B70
+struct AlignedVec3;
+extern const AlignedVec3 g_0000000142621B70;   // 0x0000000142621B70
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 // non-original: the compiler's `vector constructor iterator' (??_H), written out so it inlines here as in ??__E
@@ -36,6 +37,6 @@ inline void Set_1400568E0(Vector_1400568E0* pItems, const Vector_1400568E0& tFir
 void sub_00000001400568E0()
 {
     Vector_1400568E0 tZero = { 0.0f, 0.0f, 0.0f };
-    Set_1400568E0(g_0000000142621B70, tZero, tZero);
+    Set_1400568E0((Vector_1400568E0*)&g_0000000142621B70, tZero, tZero);
     atexit(sub_00000001415D8180);
 }

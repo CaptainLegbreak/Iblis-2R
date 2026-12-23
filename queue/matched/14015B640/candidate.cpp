@@ -11,7 +11,7 @@ struct Binding
 };
 #pragma pack(pop)
 
-extern Binding g_00000001419E95F0[138];   // 0x00000001419E95F0
+extern char g_00000001419E95F0[];   // 0x00000001419E95F0
 // iblis: differs Typed packed10B binding array view of prior erased char[] storage; native action0/key4/mode6 and138 entries establish the layout.
 extern Binding g_00000001419E7830[138];   // 0x00000001419E7830
 extern void* g_00000001419F0968;   // 0x00000001419F0968
@@ -36,7 +36,7 @@ void* sub_000000014015B640(unsigned action, unsigned mode)
 {
     U16 key = 0xffff;
     if ((unsigned)(mode - 2) > 3)
-        Find(key, g_00000001419E95F0, g_00000001419E95F0 + 138, action, mode);
+        Find(key, (Binding*)g_00000001419E95F0, ((Binding*)g_00000001419E95F0) + 138, action, mode);
     else
         Find(key, g_00000001419E7830, g_00000001419E7830 + 138, action, mode);
     switch (key & 0xf000)

@@ -1,8 +1,8 @@
-struct GameClock {
+struct Settings_077F30 {
     unsigned int reserved[2];
     unsigned int ticks;
 };
-extern GameClock* g_0000000141E11688; // 0x141E11688
+extern Settings_077F30* g_0000000141E11688; // 0x141E11688
 extern unsigned int g_0000000141F6C984; // 0x141F6C984
 struct D2UnitStrc;
 void sub_00000001400D0DB0(D2UnitStrc*, int, int); // 0x1400D0DB0

@@ -48,8 +48,8 @@ void SetUnitStat(Unit*,int,int,unsigned short); // 0x0000000140254410
 void UNITS_SetOverlay(Unit*,int); // 0x0000000140281300
 // iblis: differs the call passes two arguments; the third is never set here
 // Actualcurrenttwoformaloverlay operation, no fabricatedunusedthirdslot.
-struct Tables{char pad[0x1268];int overlayCount;};struct Slot{Tables*tables;void*unused;};
-extern Slot g_aDataTables[4]; // 0x0000000141E14C40
+struct Tables{char pad[0x1268];int overlayCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 // iblis: differs only the overlay count of the tables is laid out here
 // Actual source-known overlaycount accessor force-inlined where retail expands its assert/tablebody; no alternatecallee logic.
 __forceinline int OverlayCount(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->overlayCount;}

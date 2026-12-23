@@ -64,7 +64,7 @@ struct Global_1405F2AE0
     Text_1405F2AE0 aTexts[150];      // 0x38
     Entry_1405F2AE0 aEntries[65];    // 0x7EC8
 };
-extern Global_1405F2AE0 g_0000000141E16BB0; // 0x0000000141E16BB0
+extern char g_0000000141E16BB0[];   // 0x0000000141E16BB0
 // iblis: differs the global seen as its typed layout; char[] elsewhere only takes its address
 
 // 0x00000001405F2AE0
@@ -78,13 +78,13 @@ void sub_00000001405F2AE0(const String_1405F2AE0& tName, int nSlot)
     {
         if (i >= 150)
             return;
-        if (Compare_1405F2AE0(g_0000000141E16BB0.aTexts[i].tName, tView) == 0)
+        if (Compare_1405F2AE0((*(Global_1405F2AE0*)g_0000000141E16BB0).aTexts[i].tName, tView) == 0)
             return;
-        if (g_0000000141E16BB0.aTexts[i].tName.nLength == 0)
+        if ((*(Global_1405F2AE0*)g_0000000141E16BB0).aTexts[i].tName.nLength == 0)
             break;
         ++i;
     }
-    g_0000000141E16BB0.aTexts[i].tFirst = g_0000000141E16BB0.aEntries[nSlot].tFirst;
-    g_0000000141E16BB0.aTexts[i].tSecond = g_0000000141E16BB0.aEntries[nSlot].tSecond;
-    g_0000000141E16BB0.aTexts[i].tName = tName;
+    (*(Global_1405F2AE0*)g_0000000141E16BB0).aTexts[i].tFirst = (*(Global_1405F2AE0*)g_0000000141E16BB0).aEntries[nSlot].tFirst;
+    (*(Global_1405F2AE0*)g_0000000141E16BB0).aTexts[i].tSecond = (*(Global_1405F2AE0*)g_0000000141E16BB0).aEntries[nSlot].tSecond;
+    (*(Global_1405F2AE0*)g_0000000141E16BB0).aTexts[i].tName = tName;
 }

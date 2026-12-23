@@ -2,7 +2,7 @@
 struct EventData_1400FC380 { unsigned char pad[6]; unsigned char nType, nIndex; unsigned short nX, nY; };
 struct Point_1400FC380 { unsigned short nX, nY; };
 struct Data_1400FC380 { unsigned long long nType; Point_1400FC380* pPoint; int aUnknown10[10]; };
-extern unsigned int g_PlayerIndex; // 0x0000000141EBE5EC
+extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 // iblis: differs this unit's own view of the types; same registers and sizes
 void* sub_0000000140073B10(unsigned int nIndex); // 0x0000000140073B10
 // iblis: differs this unit's own view of the types; same registers and sizes
@@ -12,7 +12,7 @@ void sub_00000001400CCE90(int nIndex, void* pContext, Data_1400FC380* pData, int
 // 0x00000001400FC380
 void sub_00000001400FC380(void* pContext, const EventData_1400FC380* pEvent)
 {
-    if (pContext == sub_0000000140073B10(g_PlayerIndex))
+    if (pContext == sub_0000000140073B10((*(unsigned int*)&g_PlayerIndex)))
         return;
     D2_ASSERT(pContext);
     Point_1400FC380 tPoint;

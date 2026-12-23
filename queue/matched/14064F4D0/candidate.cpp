@@ -21,12 +21,12 @@ struct Entry_14064F4D0
     RefCount_14064F4D0* pRep;               // 0x08
 };
 
-struct Vector_14064F4D0
+struct Vector_1415B6230
 {
     Entry_14064F4D0* pData;                 // 0x00
     unsigned long long nSize;               // 0x08
 };
-extern Vector_14064F4D0 g_0000000141E28FA0;   // 0x0000000141E28FA0
+extern Vector_1415B6230 g_0000000141E28FA0;   // 0x0000000141E28FA0
 // iblis: differs only the data and size of the shared vector are needed here
 extern SRWLOCK g_0000000141EF68F8;   // 0x0000000141EF68F8
 extern volatile char g_0000000141E28F19;   // 0x0000000141E28F19

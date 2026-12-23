@@ -38,12 +38,12 @@ struct Vector_140105440
     }
 };
 
-struct Lists_1400FBD10
+struct Settings_077F30
 {
     char unk0x000[0x408];
     Vector_140105440 tEntries;              // 0x408
 };
-extern Lists_1400FBD10* g_0000000141E11688;   // 0x0000000141E11688
+extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
 // iblis: differs this unit's view of the global: the list at 0x408
 
 #pragma pack(push, 2)

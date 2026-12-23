@@ -1,8 +1,8 @@
 #include <intrin.h>
 
-extern int g_0000000141E14910;   // 0x0000000141E14910
+extern void* g_0000000141E14910;   // 0x0000000141E14910
 // iblis: differs this function reads it as a 32-bit trade id (dword compare and load in the image)
-extern int g_0000000141E14918;   // 0x0000000141E14918
+extern void* g_0000000141E14918;   // 0x0000000141E14918
 // iblis: differs read here only as a 32-bit flag (dword compare in the image)
 
 #pragma pack(push, 1)
@@ -27,7 +27,7 @@ void sub_00000001401479B0(Buffer_140192DD0* pBuffer);   // 0x00000001401479B0
 // 0x0000000140192D10
 bool sub_0000000140192D10()
 {
-    if (!g_0000000141E14910 && !g_0000000141E14918)
+    if (!(*(int*)&g_0000000141E14910) && !(*(int*)&g_0000000141E14918))
         return false;
 
     Buffer_140192DD0 tBuffer;
@@ -40,7 +40,7 @@ bool sub_0000000140192D10()
     nValue += 0x1D0F297D;
     nValue = _rotr(nValue, 9);
     tPacket.nId = (unsigned char)nValue;
-    tPacket.nValue = g_0000000141E14910;
+    tPacket.nValue = (*(int*)&g_0000000141E14910);
     sub_0000000140191780(&tPacket, &tBuffer);
     sub_00000001401479B0(&tBuffer);
     return true;

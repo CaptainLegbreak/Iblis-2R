@@ -2,8 +2,8 @@
 #include <cstring>
 struct Table_1407D2F30;
 struct Data{char pad[0x180];Table_1407D2F30* table;};
-struct Slot{Data* data;void* other;};
-extern Slot g_aDataTables[]; // 0x141E14C40
+struct D2DataTablesSlotStrc{Data* data;void* other;};
+extern D2DataTablesSlotStrc g_aDataTables[]; // 0x141E14C40
 // iblis: differs Observed per-version prefix with lookup table at180; other functions use other fields.
 int sub_00000001407D2F30(const Table_1407D2F30*,unsigned); // 0x1407D2F30
 // non-original: reconstructed scalar character-padding helper.

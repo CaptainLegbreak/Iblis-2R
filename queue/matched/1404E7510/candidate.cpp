@@ -45,16 +45,16 @@ struct Owner_1404E80C0
     bool bDirty;                            // 0x200
 };
 
-extern unsigned long long g_0000000141E157E0;   // 0x0000000141E157E0
+extern int g_0000000141E157E0;   // 0x0000000141E157E0
 // iblis: differs the list's count is compared here as a 64-bit size
-extern unsigned long long g_0000000141E15820;   // 0x0000000141E15820
+extern int g_0000000141E15820;   // 0x0000000141E15820
 // iblis: differs the list's count is compared here as a 64-bit size
 
 void sub_00000001404E8130(Owner_1404E80C0* p);   // 0x00000001404E8130
 
 inline unsigned long long GetCount_1404E74A0(int nMode)
 {
-    return !nMode ? g_0000000141E157E0 : g_0000000141E15820;
+    return !nMode ? (*(unsigned long long*)&g_0000000141E157E0) : (*(unsigned long long*)&g_0000000141E15820);
 }
 
 // 0x00000001404E7510

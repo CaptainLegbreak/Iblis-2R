@@ -9,11 +9,11 @@ struct D2LvlWarpTxt {char pad00[0x2C];unsigned int dwLevelId;};
 struct D2RoomTileStrc {void* unknown00;D2RoomTileStrc* pNext;void* unknown10;D2DrlgTileDataStrc* pSelectedTiles;D2LvlWarpTxt* pLvlWarpTxtRecord;D2DrlgTileDataStrc* pUnselectedTiles;};
 struct RoomData {char unknown00[0x78];D2RoomTileStrc* pRoomTiles;};
 struct D2ActiveRoomStrc {char unknown00[0x18];RoomData* data;};
-struct FlagState_1401073B0 {unsigned int dwFlags;};
-extern FlagState_1401073B0* g_0000000141D68290; // 0x0000000141D68290
+struct Layout_140151020 {unsigned int dwFlags;};
+extern Layout_140151020* g_0000000141D68290; // 0x0000000141D68290
 // iblis: differs only the shared layout flags at offset0 are used by this partial view
-struct Pending_1401073B0 {bool bEnabled;char pad01[3];int nType;unsigned int nUnitId;int unknown0C;};
-extern Pending_1401073B0 g_0000000141E12220[]; // 0x0000000141E12220
+struct sub_000000014002F5E0_Element {bool bEnabled;char pad01[3];int nType;unsigned int nUnitId;int unknown0C;};
+extern sub_000000014002F5E0_Element g_0000000141E12220[]; // 0x0000000141E12220
 // iblis: differs pending-slot typed view names the observed enabled/type/id fields in each16-byte entry
 // DRLGWARP_UpdateWarpRoomSelect from Codex D2Common/DRLG/DrlgWarp.cpp0066AB90, inlined by LTCG.
 inline void DRLGWARP_UpdateWarpRoomSelect(RoomData* pDrlgRoom,int nLevelId) {

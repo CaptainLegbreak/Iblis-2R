@@ -43,7 +43,7 @@ D2BitBufferStrc* sub_000000014030DF30(Game* pGame, D2UnitStrc* pUnit);   // 0x00
 // iblis: differs the verified tree names the game struct both Game and D2GameStrc; this unit uses Game (LogQuest's prototype)
 void DeleteItem(Game* pGame, D2UnitStrc* pUnit, uint32_t dwCode, D2QuestEventStrc* pEvent);   // 0x0000000140366FF0
 void LogQuest(Game* pGame, const char* szMessage, int nArg2, int nArg3);   // 0x000000014033F500
-extern int32_t questDebug;   // 0x0000000141D70684
+extern int questDebug;   // 0x0000000141D70684
 
 inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -96,7 +96,7 @@ void ACT1Q3_SetRewardGranted(Game* pGame, D2UnitStrc* pUnit)
 
         // The store sits between the questDebug compare and its branch in the original: written in both arms, the
         // compiler hoists it there (one store before the if puts it ahead of the compare).
-        if (questDebug)
+        if ((*(int32_t*)&questDebug))
         {
             pQuestData->bActive = 0;
             LogQuest(pGame, "deactivated tools of trade", 0x1A, 4);

@@ -35,8 +35,8 @@ void* Weapon(void*); // 0x00000001402826C0
 // Complete primary SkillBar668 and supported567A20 establish ordinary equippedweapon getter role/fullsingleformal.
 int Evaluate(unsigned char,D2UnitStrc*,unsigned,int,int); // 0x00000001402C1610
 // iblis: differs same actual gameplay unitprefix and unsigned formula-bit view; fullfiveformals.
-struct Tables{char gap[0x1160];int missileCount;};struct Slot{Tables*tables;void*unused;};
-extern Slot g_aDataTables[4]; // 0x0000000141E14C40
+struct Tables{char gap[0x1160];int missileCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 // iblis: differs physical16Bslot/currentDWORDmissilecount1160, versionassert unchanged.
 inline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->missileCount;}
 // 0x00000001404702E0

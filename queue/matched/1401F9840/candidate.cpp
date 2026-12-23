@@ -5,8 +5,8 @@ Record_1401B7560*sub_000000014006CD90(unsigned char,int); // 0x14006CD90
 int sub_0000000140200DF0(D2UnitStrc*,int); // 0x140200DF0
 void sub_000000014010F530(int,void*,void*,void*,bool); // 0x14010F530
 // Exact existing API declarations from matched2008B0/173040; GetCltMissileId and sound stayopaque.
-struct Tables{char unknown0[0x1160];int missileCount;};struct Slot{Tables*tables;void*unused;};
-extern Slot g_aDataTables[4]; // 0x141E14C40
+struct Tables{char unknown0[0x1160];int missileCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x141E14C40
 // iblis: differs same verified16B slots; actual lowDWORD GetMissilesTxtCount view.
 inline unsigned char Version(D2UnitStrc*u){if(!u)return 0;return u->version;}
 inline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->missileCount;}

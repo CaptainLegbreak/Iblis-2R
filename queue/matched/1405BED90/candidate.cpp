@@ -31,7 +31,7 @@ struct Job_1407C1130;
 void sub_00000001407C1130(Queue_1407C1130* pQueue, Job_1407C1130* pJob, int nPriority);   // 0x00000001407C1130
 
 extern void* g_0000000141717C38[];   // 0x0000000141717C38
-extern const char g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern void* g_00000001417395B0[];   // 0x00000001417395B0
 
 struct RefCount_1405BED90
@@ -100,7 +100,7 @@ struct Holder_1405BED90
     const void* pVtbl;                      // 0x00
     Lambda_1405BED90 tLambda;               // 0x08
 
-    __forceinline Holder_1405BED90(Lambda_1405BED90&& t) : pVtbl(g_0000000141717B20), tLambda(static_cast<Lambda_1405BED90&&>(t))
+    __forceinline Holder_1405BED90(Lambda_1405BED90&& t) : pVtbl((const char*)g_0000000141717B20), tLambda(static_cast<Lambda_1405BED90&&>(t))
     {
         pVtbl = g_00000001417395B0;
     }

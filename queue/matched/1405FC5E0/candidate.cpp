@@ -1,6 +1,7 @@
 struct Sink_140953250;
 struct Key_140953250;
-extern Key_140953250 g_0000000141E27058;   // 0x0000000141E27058
+struct sub_0000000140037B00_StringData;
+extern sub_0000000140037B00_StringData* g_0000000141E27058;   // 0x0000000141E27058
 void sub_0000000140953250(Sink_140953250* pSink, const Key_140953250* pKey, float fValue);   // 0x0000000140953250
 int sub_0000000140548B70();   // 0x0000000140548B70
 
@@ -63,7 +64,7 @@ void Node_1405FC5E0::Apply(const Event_1405FC5E0* pEvent, bool bForce)
     {
         Sink_140953250* pSink = pRegistry->Get(nEntity).pSink;
         if (pSink)
-            sub_0000000140953250(pSink, &g_0000000141E27058, pEvent->fValue);
+            sub_0000000140953250(pSink, (Key_140953250*)&g_0000000141E27058, pEvent->fValue);
     }
     else
         Fallback(pEvent, bForce);

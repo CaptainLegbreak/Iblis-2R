@@ -35,9 +35,9 @@ struct Owner_1404E80C0
 };
 void sub_00000001404E80C0(Owner_1404E80C0*); // 0x1404E80C0
 void sub_00000001404E8130(Owner_1404E80C0*); // 0x1404E8130
-extern unsigned long long g_0000000141E15820; // 0x141E15820
+extern int g_0000000141E15820;   // 0x0000000141E15820
 // iblis: differs The conditional selection reads a 64-bit count.
-extern unsigned long long g_0000000141E157E0; // 0x141E157E0
+extern int g_0000000141E157E0;   // 0x0000000141E157E0
 // iblis: differs The conditional selection reads a 64-bit count.
 
 // 0x00000001404E8740
@@ -45,7 +45,7 @@ void sub_00000001404E8740(Owner_1404E80C0* p)
 {
     sub_00000001404E80C0(p);
     sub_00000001404E8130(p);
-    if (!p->state->mode ? g_0000000141E157E0 : g_0000000141E15820)
+    if (!p->state->mode ? (*(unsigned long long*)&g_0000000141E157E0) : (*(unsigned long long*)&g_0000000141E15820))
     {
         auto view = static_cast<View_1404E8740*>(p->pQueue);
         int i = view->index;

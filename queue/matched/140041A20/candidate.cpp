@@ -9,18 +9,18 @@ struct Vec4_140041A20
     // iblis: differs the vector's empty out-of-line constructor; the verified source writes it as a function returning its argument
 };
 
-struct __declspec(align(16)) Matrix_140041A20
+struct __declspec(align(16)) Store_140FCB000
 {
     Vec4_140041A20 aRows[4];
 };
 
-extern Matrix_140041A20 g_0000000142091C90;   // 0x0000000142091C90
+extern Store_140FCB000 g_0000000142091C90;   // 0x0000000142091C90
 // iblis: differs the global is the identity matrix; another unit reads it through a placeholder store type
 
 // 0x0000000140041A20
 void sub_0000000140041A20()
 {
-    Matrix_140041A20 tMatrix;
+    Store_140FCB000 tMatrix;
     for (int i = 0; i < 4; ++i)
         for (int j = 0; j < 4; ++j)
             tMatrix.aRows[i][j] = 0.0f;

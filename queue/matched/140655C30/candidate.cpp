@@ -1,5 +1,5 @@
-struct Obj_140655C30 { char pad[0xB9]; bool bEnabled; };
-extern Obj_140655C30* g_0000000141EF6910; // 0x0000000141EF6910
+struct UI { char pad[0xB9]; bool bEnabled; };
+extern UI* g_0000000141EF6910; // 0x0000000141EF6910
 extern float g_0000000141EDE590; // 0x0000000141EDE590
 
 // 0x0000000140655C30

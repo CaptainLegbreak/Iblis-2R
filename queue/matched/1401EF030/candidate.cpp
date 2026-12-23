@@ -56,7 +56,7 @@ struct IAllocator_00000001415B6610
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
+extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 // iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
 
 // Deleting destructor: when the object holds a value and its flag is set, stores the value in the optional at 0x141E14C38;
@@ -73,7 +73,7 @@ Object_1401EF030* sub_00000001401EF030(Object_1401EF030* pThis, unsigned int nFl
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            (&g_0000000141A87F18)->Free(pThis);
+            ((IAllocator_00000001415B6610*)g_0000000141A87F18)->Free(pThis);
         else
             sub_000000014005F410(pThis, 0x1D0);
     }

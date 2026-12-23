@@ -7,8 +7,8 @@ struct D2UnitStrc;
 unsigned sub_000000014029D380(D2UnitStrc*,int); // 0x14029D380
 void sub_00000001400E2380(Unit*,int,int,int,int,int,int); // 0x1400E2380
 // iblis: differs Full current ordinary GFX0E2380 body has prologue delta148, only incoming stack5/6/7 at170/178/180; no188/eighth read or escape. Classic USED speed-jitter branch is removed entirely: current publishes recordC4<<4 directly. This is labelled modern API adaptation, not an unused argument/clobber invention.
-struct Tables{char prefix[0x2D0];int states;char gap2D4[0xF94];int overlays;};struct Slot{Tables*t;void*unused;};
-extern Slot g_aDataTables[]; // 0x141E14C40
+struct Tables{char prefix[0x2D0];int states;char gap2D4[0xF94];int overlays;};struct D2DataTablesSlotStrc{Tables*t;void*unused;};
+extern D2DataTablesSlotStrc g_aDataTables[]; // 0x141E14C40
 // iblis: differs same actual16B slot prefix, counts2D0/1268.
 inline unsigned char Version(Unit*u){if(!u)return 0;return u->version;}
 __forceinline Tables*GetTables(unsigned char version){D2_ASSERT(version>=1&&version<=3);return g_aDataTables[version].t;}

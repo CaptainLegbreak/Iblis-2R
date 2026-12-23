@@ -13,7 +13,7 @@ struct Thing_1400AB080;
 extern unsigned char g_0000000141D6826D;   // 0x0000000141D6826D
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
-extern volatile bool g_0000000141E28F1A;   // 0x0000000141E28F1A
+extern bool g_0000000141E28F1A;   // 0x0000000141E28F1A
 
 Unit* sub_0000000140073B10(int nId);   // 0x0000000140073B10
 bool sub_00000001400A03E0(int nValue);   // 0x00000001400A03E0
@@ -45,7 +45,7 @@ void sub_0000000140156D60(int nSlot, bool bFallback)
         Registry_1400D4F90* pData = sub_00000001400D4F90();
         if (nIndex == -1 || (unsigned)(nIndex - 0x165) <= 7 || nIndex == 0x172 || !pData->pTable[nIndex].b20)
         {
-            if (g_0000000141E28F1A)
+            if ((*(volatile bool*)&g_0000000141E28F1A))
                 return;
             int nId = g_PlayerIndex;
             Registry_1400D4F90* pData2 = sub_00000001400D4F90();

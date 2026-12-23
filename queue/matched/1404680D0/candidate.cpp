@@ -8,8 +8,8 @@ struct Skills{char pad[0x18];Skill* active;};
 struct D2UnitStrc{char pad[0x100];Skills* skills;};
 struct Game{char pad[0x106];unsigned char version;};
 struct Tables{char pad[0x2d0];int count;};
-struct Slot{Tables* tables;void* other;};
-extern Slot g_aDataTables[]; // 0x141E14C40
+struct D2DataTablesSlotStrc{Tables* tables;void* other;};
+extern D2DataTablesSlotStrc g_aDataTables[]; // 0x141E14C40
 // iblis: differs Observed record-count prefix2D0.
 unsigned sub_000000014029D380(D2UnitStrc*,int); // 0x14029D380
 // iblis: differs Actual independently EQUAL submitted29D380 returns unsigned; prior int declarations consume only its truth value, as does this caller.

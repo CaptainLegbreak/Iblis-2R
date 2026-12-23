@@ -13,8 +13,8 @@ int Evaluate(unsigned char,Unit*,unsigned,int,int); // 0x00000001402C1610
 // iblis: differs source-proven ordinary casterprefix/unsignedformulabits, allfiveactualformals retained.
 void Ring(Game*,Unit*,Unit*,int,int,int,int,int); // 0x00000001403B4880
 static __forceinline void Call_Ring(Game* a0, Unit* a1, Unit* a2, int a3, int a4, int a5, int a6, int a7) { Ring(a0, a1, a2, a3, a4, a5, a6, a7); }
-struct Tables{char gap[0x1160];int missileCount;};struct Slot{Tables*tables;void*unused;};
-extern Slot g_aDataTables[4]; // 0x0000000141E14C40
+struct Tables{char gap[0x1160];int missileCount;};struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 // iblis: differs physical canonical16Bslots and actual DWORDcount1160.
 inline int MissileCount(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->missileCount;}
 // 0x000000014047B060

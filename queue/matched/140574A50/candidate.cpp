@@ -11,7 +11,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 struct P8 { const void* v; P8() {} __forceinline P8(const void* x) : v(x) {} };
 extern const void* g_0000000141650E58;   // 0x0000000141650E58
-extern void const* g_0000000141658BC0;   // 0x0000000141658BC0
+extern const void* const g_0000000141658BC0;   // 0x0000000141658BC0
 struct Array_14057EC00;
 void sub_000000014057EC00(Array_14057EC00* pThis, Array_14057EC00* pOther);   // 0x000000014057EC00
 struct HandleArray_14057EB70;
@@ -23,8 +23,8 @@ struct Id_140574A50
     P8 nValue;
 
     Id_140574A50() : nValue(*(const P8*)&g_0000000141650E58) {}
-    Id_140574A50(Id_140574A50&& tOther) { P8 n = g_0000000141658BC0; nValue = tOther.nValue; tOther.nValue = n; } 
-    void Destroy() { nValue = g_0000000141658BC0; }
+    Id_140574A50(Id_140574A50&& tOther) { P8 n = (*(void const**)&g_0000000141658BC0); nValue = tOther.nValue; tOther.nValue = n; } 
+    void Destroy() { nValue = (*(void const**)&g_0000000141658BC0); }
 };
 
 // A vector of 16-byte handles with room for one of them; the capacity's top bit marks storage it does not own.

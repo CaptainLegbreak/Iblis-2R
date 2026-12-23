@@ -39,7 +39,7 @@ struct DataTables_1400AB780
 };
 
 #pragma pack(push, 4)
-struct Entry_14010FEE0
+struct Entry_140610610
 {
     char unk0x00[0x04];
     int nIndex;                             // 0x04
@@ -49,10 +49,10 @@ struct Entry_14010FEE0
 #pragma pack(pop)
 
 extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
-extern Entry_14010FEE0** g_0000000141E122A0;   // 0x0000000141E122A0
+extern Entry_140610610** g_0000000141E122A0;   // 0x0000000141E122A0
 // iblis: differs this caller reads the entry's index at 0x04 as well as its key
 extern unsigned long long g_0000000141E122A8;  // 0x0000000141E122A8
-extern char g_0000000141D6826A;   // 0x0000000141D6826A
+extern bool g_0000000141D6826A;   // 0x0000000141D6826A
 
 // 0x1400AB780 (returns the value at 0xC7 of record nIndex, taken from its linked record when linking is on),
 // defined here as LTCG saw it: the caller keeps nIndex in r10 across it.
@@ -67,7 +67,7 @@ static __declspec(noinline) int sub_00000001400AB780(int nIndex)
     if (nIndex >= 0 && nIndex < nRecords)
     {
         pRecord = &pTables->pRecords[nIndex];
-        if (g_0000000141D6826A)
+        if ((*(char*)&g_0000000141D6826A))
         {
             int nLinked = pRecord->nLinked;
             if (nLinked > 0 && nLinked < nRecords)
@@ -88,8 +88,8 @@ static __declspec(noinline) bool sub_000000014010FEE0(void* pKey, int nIndex)
 {
     if (!pKey)
         return false;
-    Entry_14010FEE0** pEnd = g_0000000141E122A0 + g_0000000141E122A8;
-    Entry_14010FEE0** pEntry = g_0000000141E122A0;
+    Entry_140610610** pEnd = g_0000000141E122A0 + g_0000000141E122A8;
+    Entry_140610610** pEntry = g_0000000141E122A0;
     for (; pEntry != pEnd; ++pEntry)
     {
         if ((*pEntry)->pKey == pKey)

@@ -39,7 +39,7 @@ struct DataTables_1400AB780
 };
 
 extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
-extern char g_0000000141D6826A;   // 0x0000000141D6826A
+extern bool g_0000000141D6826A;   // 0x0000000141D6826A
 
 namespace
 {
@@ -53,7 +53,7 @@ __declspec(noinline) bool sub_00000001401ABE90(int nId)
     if (!nRecords || nId < 0 || nId >= nRecords)
         return false;
     Record_1401ABF00* pRecord = &pTables->pRecords[nId];
-    if (g_0000000141D6826A)
+    if ((*(char*)&g_0000000141D6826A))
     {
         int nAlternateId = pRecord->nAlternateId;
         if (nAlternateId > 0 && nAlternateId < nRecords)

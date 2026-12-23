@@ -56,12 +56,12 @@ __declspec(noinline) unsigned char sub_00000001400A3BB0(const Map_1400A3BB0* pMa
 }
 }
 
-struct State_14014E2A0
+struct Settings_077F30
 {
     char aUnk00[0x5C];
     unsigned char nMode;   // 0x5C
 };
-extern State_14014E2A0* g_0000000141E11688;   // 0x0000000141E11688
+extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
 // iblis: differs only the mode byte at 0x5C is read here
 extern void* g_0000000141EF6918;   // 0x0000000141EF6918
 
@@ -69,7 +69,7 @@ extern void* g_0000000141EF6918;   // 0x0000000141EF6918
 int sub_000000014014E2A0()
 {
     bool bReady = sub_0000000140823E40(static_cast<sub_0000000140823E40_Pipe*>(sub_00000001400A9B80())) != 0;
-    State_14014E2A0* pState = g_0000000141E11688;
+    Settings_077F30* pState = g_0000000141E11688;
     if (pState && pState->nMode == 1)
         return 0;
     if (!sub_00000001400A3BB0(static_cast<const Map_1400A3BB0*>(g_0000000141EF6918), 0xF2D7CF8E9CC08212ull) || !bReady)

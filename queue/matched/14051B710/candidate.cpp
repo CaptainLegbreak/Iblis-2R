@@ -23,13 +23,13 @@ struct Row_14051B710
     char szFirst[0x72];                     // 0x02
     char szSecond[0x6C];                    // 0x74
 };
-struct Tables_14051B710
+struct DataTables_1400AB780
 {
     char a0000[0x1260];                     // 0x0000
     Row_14051B710* pRows;                   // 0x1260
     unsigned long long nRows;               // 0x1268
 };
-extern Tables_14051B710* g_0000000141E14C70;   // 0x0000000141E14C70
+extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
 // iblis: differs the same global, seen through the types this unit names
 
 struct Item_14051B710

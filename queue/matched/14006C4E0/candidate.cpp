@@ -34,12 +34,12 @@ struct ShaderRef_14006C4E0
     }
 };
 
-struct ShaderTable_14006C4E0
+struct ShaderTable_14006BF60
 {
     ShaderRef_14006C4E0 Register(unsigned char nKind, const char* pName);   // 0x000000014084A4C0
 };
 
-extern ShaderTable_14006C4E0 g_0000000141E4B218;   // 0x0000000141E4B218
+extern ShaderTable_14006BF60 g_0000000141E4B218;   // 0x0000000141E4B218
 
 // 0x000000014006C4E0
 bool sub_000000014006C4E0()

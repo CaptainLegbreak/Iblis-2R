@@ -53,7 +53,7 @@ extern bool g_0000000141EDADCC;   // 0x0000000141EDADCC
 extern int g_00000001419E95C0;   // 0x00000001419E95C0
 extern float g_00000001419E95C8;   // 0x00000001419E95C8
 extern ModeInfo_14066D770 g_00000001419E9DF0[];   // 0x00000001419E9DF0
-extern bool g_0000000141EBE4B7;   // 0x0000000141EBE4B7
+extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 // iblis: differs this unit declares it on its own view of the same types
 
 void sub_00000001406681E0(void* p);   // 0x00000001406681E0
@@ -76,7 +76,7 @@ bool sub_000000014066D770(Unit_14066D770* __restrict pUnit)
     {
         g_00000001419E95C8 = 0.0f;
         g_00000001419E95C0 = 7;
-        if (!g_0000000141EBE4B7)
+        if (!(*(bool*)&g_0000000141EBE4B7))
         {
             g_00000001419E95C0 = 4;
             // non-original: compiler barrier, keeps the two writes of the mode apart

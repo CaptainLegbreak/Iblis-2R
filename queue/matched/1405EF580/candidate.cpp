@@ -13,7 +13,7 @@ struct Setting_1405EF580
         return nValue || !sub_0000000141575480(szValue, "t") || !sub_0000000141575480(szValue, "true");
     }
 };
-extern Setting_1405EF580* g_0000000141E16B70;   // 0x0000000141E16B70
+extern void* g_0000000141E16B70;   // 0x0000000141E16B70
 // iblis: differs the setting object is typed here to read its value and flag; 0x140037260 only stores it
 extern float g_0000000141EDE590;   // 0x0000000141EDE590
 
@@ -35,7 +35,7 @@ int sub_00000001405EF110(Loader_1405EF580* pLoader, Object_140CA0490* pObject, i
 // 0x00000001405EF580
 int sub_00000001405EF580(Object_140CA0490* pObject, int nA, int nB, void* pC, int nD, bool bE)
 {
-    if (!g_0000000141E16B70->IsOn())
+    if (!((Setting_1405EF580*)g_0000000141E16B70)->IsOn())
         return 0;
     int nResult = 0;
     if (sub_0000000140CA0490(pObject, 1.0f > g_0000000141EDE590))

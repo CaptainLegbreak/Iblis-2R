@@ -9,7 +9,7 @@ struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 extern int g_0000000141A88348;   // 0x0000000141A88348
-extern const char* g_0000000141A88350;   // 0x0000000141A88350
+extern void* g_0000000141A88350;   // 0x0000000141A88350
 // iblis: differs the text of a name with its length beside it, passed on as characters here
 extern unsigned long long g_0000000141A88358;   // 0x0000000141A88358
 
@@ -34,9 +34,9 @@ extern bool g_0000000141A88280;   // 0x0000000141A88280
 int sub_00000001400388F0()
 {
     g_0000000141A881B8 = g_0000000141A88348;
-    sub_000000014005CDA0(&g_0000000141A881C0, g_0000000141A88350, g_0000000141A88358);
+    sub_000000014005CDA0(&g_0000000141A881C0, (const char*)g_0000000141A88350, g_0000000141A88358);
     g_0000000141A881E8 = g_0000000141A88348;
-    sub_000000014005CDA0(&g_0000000141A881F0, g_0000000141A88350, g_0000000141A88358);
+    sub_000000014005CDA0(&g_0000000141A881F0, (const char*)g_0000000141A88350, g_0000000141A88358);
     memset(&g_0000000141A88218, 0, sizeof(g_0000000141A88218));
     unsigned long long* pCount = &g_0000000141A88230;
     memset(pCount, 0, sizeof(*pCount));

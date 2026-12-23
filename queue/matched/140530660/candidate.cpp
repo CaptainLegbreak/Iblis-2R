@@ -28,7 +28,7 @@ struct Owner_140533920
 };
 void sub_0000000140533920(Owner_140533920* pOwner);   // 0x0000000140533920
 
-extern void const* g_0000000141658BC0;   // 0x0000000141658BC0
+extern const void* const g_0000000141658BC0;   // 0x0000000141658BC0
 
 struct Object_140530660
 {
@@ -53,7 +53,7 @@ void sub_0000000140530660(Object_140530660* pObject)
         pObject->tArray.pData = nullptr;
     }
     sub_0000000140533920(&pObject->tMember);
-    void const* nDefault = g_0000000141658BC0;
+    void const* nDefault = (*(void const**)&g_0000000141658BC0);
     pObject->nSecond = nDefault;
     pObject->nFirst = nDefault;
 }

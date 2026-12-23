@@ -31,7 +31,7 @@ struct DataTables_1400AB780
 };
 
 extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
-extern char g_0000000141D6826A;   // 0x0000000141D6826A
+extern bool g_0000000141D6826A;   // 0x0000000141D6826A
 extern bool g_0000000141E14B9C; // 0x0000000141E14B9C
 extern Entry_14010DEA0 g_0000000141EDB120; // 0x0000000141EDB120
 extern int g_PlayerIndex; // 0x0000000141EBE5EC
@@ -51,7 +51,7 @@ inline Record_1400AB780* GetRecord_14010DEA0(int nIndex)
     if (nIndex >= 0 && nIndex < nRecords)
     {
         pRecord = &pTables->pRecords[nIndex];
-        if (g_0000000141D6826A)
+        if ((*(char*)&g_0000000141D6826A))
         {
             int nLinked = pRecord->nLinked;
             if (nLinked > 0 && nLinked < nRecords)

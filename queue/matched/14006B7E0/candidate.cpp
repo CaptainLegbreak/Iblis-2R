@@ -3,7 +3,7 @@ struct Owned_000000014006B7E0
 {
     virtual void Destroy(unsigned int nFlags);
 };
-struct Message_000000014006B7E0
+struct Deletable_000000014071D140
 {
     const void* pVtbl;                  // 0x00
     void* pMetadata;                    // 0x08
@@ -13,17 +13,17 @@ struct Message_000000014006B7E0
     unsigned long long nBits;           // 0x28
 };
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
-extern Message_000000014006B7E0* g_0000000141DDCD40;   // 0x0000000141DDCD40
+extern Deletable_000000014071D140* SettingsUpdated_default_instance_;   // 0x0000000141DDCD40
 // iblis: differs the default instance of this message; only compared by address here
 extern const char g_000000014174A140[];   // 0x000000014174A140
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // 0x000000014006B7E0
-void sub_000000014006B7E0(Message_000000014006B7E0* pBegin, Message_000000014006B7E0* pEnd)
+void sub_000000014006B7E0(Deletable_000000014071D140* pBegin, Deletable_000000014071D140* pEnd)
 {
     for (; pBegin != pEnd; ++pBegin)
     {
-        if (pBegin == g_0000000141DDCD40)
+        if (pBegin == SettingsUpdated_default_instance_)
             pBegin->pVtbl = g_000000014174A140;
         else
         {

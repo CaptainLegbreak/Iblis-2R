@@ -1,6 +1,6 @@
 // Ported by tools/clone_port.py from the verified 0x00000001403917B0 (sub_00000001403917B0): the same code once relocations are masked.
 // The virtual copy of a three-value callable: base vtable, captured values, derived vtable.
-extern void* g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern void* g_00000001417396A0[];   // 0x00000001417396A0
 
@@ -20,7 +20,7 @@ struct Callable1403917B0
 // 0x000000014059B630
 Callable1403917B0* sub_000000014059B630(const Callable1403917B0* pThis, Callable1403917B0* pWhere)
 {
-    pWhere->pVtbl = g_0000000141717B20;
+    pWhere->pVtbl = (void**)g_0000000141717B20;
     pWhere->tCapture = pThis->tCapture;
     pWhere->pVtbl = g_00000001417396A0;
     return pWhere;

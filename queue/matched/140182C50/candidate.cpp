@@ -31,7 +31,7 @@ struct Item_140182C50
 };
 Item_140182C50* Array_140183E50(Item_140182C50* pTo, const Item_140182C50* pFrom);   // 0x0000000140183E50
 
-struct Vector_140182C50
+struct BufferArray_00000001415B0F60
 {
     Item_140182C50* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
@@ -49,10 +49,10 @@ struct Vector_140182C50
             p->~Item_140182C50();
     }
 };
-extern Vector_140182C50 g_0000000141E148B0;   // 0x0000000141E148B0
+extern BufferArray_00000001415B0F60 g_0000000141E148B0;   // 0x0000000141E148B0
 // iblis: differs the same global, seen through the types this unit names
 
-__forceinline void Reserve_140182C50(Vector_140182C50& t, unsigned long long nWanted)
+__forceinline void Reserve_140182C50(BufferArray_00000001415B0F60& t, unsigned long long nWanted)
 {
     if (nWanted > g_0000000141E148B0.nCapacity)
     {
@@ -61,8 +61,8 @@ __forceinline void Reserve_140182C50(Vector_140182C50& t, unsigned long long nWa
             nNew = nWanted;
         g_0000000141E148B0.nCapacity = nNew;
         Item_140182C50* const pNew = static_cast<Item_140182C50*>(sub_0000000140BB4BD0()->Allocate(nNew * sizeof(Item_140182C50), 16));
-        Vector_140182C50::MoveRange(t.pData, t.pData + g_0000000141E148B0.nSize, pNew);
-        Vector_140182C50::DestroyRange(t.pData, t.pData + g_0000000141E148B0.nSize);
+        BufferArray_00000001415B0F60::MoveRange(t.pData, t.pData + g_0000000141E148B0.nSize, pNew);
+        BufferArray_00000001415B0F60::DestroyRange(t.pData, t.pData + g_0000000141E148B0.nSize);
         if (!t.bNotOwned)
         {
             void* const pMemory = t.pData;
@@ -76,7 +76,7 @@ __forceinline void Reserve_140182C50(Vector_140182C50& t, unsigned long long nWa
 // 0x0000000140182C50
 void sub_0000000140182C50(void* pThis, const Item_140182C50& tValue)
 {
-    Vector_140182C50& t = g_0000000141E148B0;
+    BufferArray_00000001415B0F60& t = g_0000000141E148B0;
     const unsigned long long nIndex = &tValue - t.pData;
     if (g_0000000141E148B0.nSize == g_0000000141E148B0.nCapacity)
         Reserve_140182C50(t, g_0000000141E148B0.nCapacity + 1);

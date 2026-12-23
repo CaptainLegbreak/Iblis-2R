@@ -49,7 +49,7 @@ void sub_00000001406D3BA0();   // 0x00000001406D3BA0
 void sub_000000014068C7E0(UI* pUI);   // 0x000000014068C7E0
 struct Table_1670A0;
 void sub_00000001401670A0(Table_1670A0* p, unsigned long long key);   // 0x00000001401670A0
-extern Table_1670A0* g_0000000141EF6918;   // 0x0000000141EF6918
+extern void* g_0000000141EF6918;   // 0x0000000141EF6918
 // iblis: differs the table this unit passes on
 bool sub_00000001400A1550(bool bA, bool bB);   // 0x00000001400A1550
 struct Object_140167190
@@ -108,9 +108,9 @@ bool sub_0000000140656CC0(int nMethod)
             if (!pUI->bInputSet && (bController != bWasController || bTypeChanged))
             {
                 sub_000000014068C7E0(pUI);
-                sub_00000001401670A0(g_0000000141EF6918, 0x5c084b9abbd8df60ull);
-                sub_00000001401670A0(g_0000000141EF6918, 0x56e7d51bc75d3895ull);
-                sub_00000001401670A0(g_0000000141EF6918, 0xb7a0980a1670eaa1ull);
+                sub_00000001401670A0((Table_1670A0*)g_0000000141EF6918, 0x5c084b9abbd8df60ull);
+                sub_00000001401670A0((Table_1670A0*)g_0000000141EF6918, 0x56e7d51bc75d3895ull);
+                sub_00000001401670A0((Table_1670A0*)g_0000000141EF6918, 0xb7a0980a1670eaa1ull);
                 sub_00000001400A1550(false, true);
                 sub_00000001406D3BA0();
                 pUI->bInputSet = true;

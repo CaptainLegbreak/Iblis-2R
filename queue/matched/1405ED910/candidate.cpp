@@ -7,7 +7,7 @@ namespace String_000000014005D060
     Payload_1405ED910* String_000000014005D060(Payload_1405ED910* pTo, const Payload_1405ED910* pFrom);   // 0x000000014005D060
     // iblis: differs the target passes separate destination and source pointers (copy construction); the verified tree names this address as a one-argument constructor
 }
-extern char g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern char g_000000014173AF88[];   // 0x000000014173AF88
 
 struct DoubleBox_1405ED910 { double value; };
@@ -36,7 +36,7 @@ __forceinline void CopyBound_1405ED910(Bound_1405ED910* pTo, const Bound_1405ED9
 Event_1405ED910* sub_00000001405ED910(const Event_1405ED910* pThis, Event_1405ED910* pWhere)
 {
     const Bound_1405ED910* pFrom = &pThis->tBound;
-    pWhere->pVTable = (void**)g_0000000141717B20;
+    pWhere->pVTable = (void**)((char*)g_0000000141717B20);
     CopyBound_1405ED910(&pWhere->tBound, pFrom);
     pWhere->pVTable = (void**)g_000000014173AF88;
     return pWhere;

@@ -17,7 +17,7 @@ Linked_14006CB50* sub_000000014006CB50(unsigned char nVersion, int nIndex); // 0
 int sub_00000001400DD6C0(Unit_1400E0920* pUnit); // 0x00000001400DD6C0
 void sub_00000001400E0760(Unit_1400E0920* pUnit, int nMode, int bFlag); // 0x00000001400E0760
 extern const int g_0000000141607720[15]; // 0x0000000141607720
-extern const int g_dwBitMasks[]; // 0x000000014165ABB0
+extern int g_dwBitMasks[];   // 0x000000014165ABB0
 extern float g_0000000141EDE590; // 0x0000000141EDE590
 
 // 0x00000001400E0920

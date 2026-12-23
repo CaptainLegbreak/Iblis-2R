@@ -6,12 +6,12 @@ struct Selection {
     int reserved;
     int id;
 };
-struct ClassPanel {
+struct G {
     unsigned char reserved[8];
     struct Entry { unsigned char reserved[28]; int classId; } *entry;
 };
 extern int g_PlayerIndex; // 0x141EBE5EC
-extern ClassPanel* g_0000000141EDAEB0; // 0x141EDAEB0
+extern G* g_0000000141EDAEB0; // 0x141EDAEB0
 Unit* sub_0000000140073B10(int); // 0x140073B10
 void* sub_0000000140172100(); // 0x140172100
 void sub_0000000140173280(int id, bool b);   // 0x0000000140173280

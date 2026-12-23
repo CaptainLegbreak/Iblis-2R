@@ -78,14 +78,14 @@ struct IAllocator_415AEB00
 {
     AllocatorVtbl* pVtbl;                   // 0x00
 };
-extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
+extern char allocator[];   // 0x0000000141D0B100
 // iblis: differs the same object under the type this unit uses
 void sub_00000001407D0100();   // 0x00000001407D0100
 // iblis: differs the same object under the type this unit uses
 
 inline IAllocator_415AEB00* FOG_GetAllocator()
 {
-    return &allocator;
+    return ((IAllocator_415AEB00*)allocator);
 }
 
 inline D2PlayerDataStrc* UNITS_GetPlayerData(D2UnitStrc* pUnit)

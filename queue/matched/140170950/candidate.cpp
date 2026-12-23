@@ -119,8 +119,8 @@ struct Setting_00000001400A4060
 extern void* g_00000001417193F0[];   // 0x00000001417193F0
 // 0x0000000141758948
 extern const char g_0000000141758948[];
-typedef int (*LanguageHook_140170950)(int nLanguage);
-extern LanguageHook_140170950 g_0000000141EDE3E8;   // 0x0000000141EDE3E8
+typedef int (*Fn)(int nLanguage);
+extern Fn g_0000000141EDE3E8;   // 0x0000000141EDE3E8
 // iblis: differs the hook is called here with a language id and returns one
 extern int g_00000001419E8F44;   // 0x00000001419E8F44
 

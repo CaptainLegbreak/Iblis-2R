@@ -72,7 +72,7 @@ struct Owner_1406736F0
 
 struct UI;
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
-extern const void* const g_000000014173F088[];   // 0x000000014173F088
+extern const void* g_000000014173F088[];   // 0x000000014173F088
 
 struct Panel_1406736F0 : Object_0000000140666FD0
 {
@@ -93,7 +93,7 @@ struct Panel_1406736F0 : Object_0000000140666FD0
 // 0x00000001406736F0
 Panel_1406736F0::~Panel_1406736F0()
 {
-    pVtbl = g_000000014173F088;
+    pVtbl = (const void* const*)g_000000014173F088;
     unsigned char* pRoot = *reinterpret_cast<unsigned char**>(reinterpret_cast<unsigned char*>(g_0000000141EF6910) + 0xD0);
     sub_000000014065D5F0(reinterpret_cast<Registry*>(pRoot + 0x180), reinterpret_cast<Widget*>(this));
     sub_000000014065D5F0(reinterpret_cast<Registry*>(pRoot + 0x168), reinterpret_cast<Widget*>(this));

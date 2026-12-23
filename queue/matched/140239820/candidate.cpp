@@ -2,9 +2,9 @@
 struct IAllocator{virtual void S0();virtual void* Allocate(unsigned long long,unsigned long long);};
 struct DefaultAllocator;
 extern DefaultAllocator g_DefaultAllocator; // 0x141F2E6B8
-extern char g_0000000141788AB8[]; // 0x141788AB8
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern IAllocator* g_pAllocator; // 0x141F2E780
-inline void* Allocate(unsigned long long size){auto allocator=g_pAllocator;if(!allocator){*reinterpret_cast<const void**>(&g_DefaultAllocator)=g_0000000141788AB8;allocator=reinterpret_cast<IAllocator*>(&g_DefaultAllocator);g_pAllocator=allocator;}return allocator->Allocate(size,16);}
+inline void* Allocate(unsigned long long size){auto allocator=g_pAllocator;if(!allocator){*reinterpret_cast<const void**>(&g_DefaultAllocator)=(char*)g_0000000141788AB8;allocator=reinterpret_cast<IAllocator*>(&g_DefaultAllocator);g_pAllocator=allocator;}return allocator->Allocate(size,16);}
 // non-original: initialized intrusive-link prefix and defined low32/integer address-displacement views, not a complete original container declaration.
 struct Link{Link* next;uintptr_t previous;Link():next(nullptr),previous(0){}void Unlink(){if(next){Link* p;if(!(previous&1)&&previous){int displacement=(unsigned)(uintptr_t)this-(unsigned)next->previous;p=reinterpret_cast<Link*>(previous+(intptr_t)displacement);}else p=reinterpret_cast<Link*>(previous&~uintptr_t(1));p->next=next;next->previous=previous;next=nullptr;previous=0;}}};
 inline Link* Previous(Link* head,uintptr_t previous,int offset){if(!(previous&1)&&previous){if(offset<0)offset=(unsigned)(uintptr_t)head-(unsigned)head->next->previous;return reinterpret_cast<Link*>(previous+(intptr_t)offset);}return reinterpret_cast<Link*>(previous&~uintptr_t(1));}
