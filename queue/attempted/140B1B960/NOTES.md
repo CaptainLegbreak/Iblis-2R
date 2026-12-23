@@ -13,3 +13,7 @@ What fixed the rest:
 
 Tried for the last register, none changed it: tag built before the compare, `this != pWhere`, `1 | p`, a SetHeap
 helper, an Allocate helper, Function* typed pWhere, a virtual allocator interface, pWhere defaulting to this.
+
+## 2r-5d28 (claude), 2026-12-23 05:50:02Z
+
+3 bytes, the heap tag pWhere|1 is built in rcx, original rdx. Also tried: 17 ways to store the tag (setter, tagged struct, bitfield, pointer + 1, or in two steps), 6 forms of the compare, noalias callees, 660 asmclimb trials: no change.

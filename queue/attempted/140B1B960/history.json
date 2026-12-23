@@ -9,5 +9,15 @@
   "distance": 3,
   "last_problem": "Function_140B1B960::operator=: 3 byte(s) differ, first at +0xb9: ours c8 48 83 c9 01 48 89 0f / original d0 48 83 ca 01 48 89 17",
   "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:33:03Z",
+  "released": "2026-12-23 05:50:02Z",
+  "reason": "3 bytes, the heap tag pWhere|1 is built in rcx, original rdx. Also tried: 17 ways to store the tag (setter, tagged struct, bitfield, pointer + 1, or in two steps), 6 forms of the compare, noalias callees, 660 asmclimb trials: no change.",
+  "compiles": 270,
+  "distance": 3,
+  "last_problem": "Function_140B1B960::operator=: 3 byte(s) differ, first at +0xb9: ours c8 48 83 c9 01 48 89 0f / original d0 48 83 ca 01 48 89 17"
  }
 ]
