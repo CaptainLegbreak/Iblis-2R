@@ -1,3 +1,4 @@
+// iblis: std:c++17
 struct IAllocator_415AEB00{virtual void Slot0();virtual void*Allocate(unsigned long long,unsigned long long);virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 struct String_000000014005D060{char*pData;unsigned long long nSize;unsigned long long nCapacity:63;unsigned long long bNotOwned:1;char aBuffer[16];String_000000014005D060(String_000000014005D060&&); // 0x000000014005D060

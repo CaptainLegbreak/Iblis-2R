@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "Holder_141101C60::Holder_141101C60: ours is 159 bytes, the original is 158",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:17:02Z",
+  "reason": "Registers only (the new object in rsi and lea order in the original, rbx here). walk 70 s found nothing closer.",
+  "compiles": 3,
+  "distance": 11,
+  "last_problem": "Holder_141101C60::Holder_141101C60: 11 byte(s) differ, first at +0x33: ours d8 48 3b c7 74 07 48 83 / original f0 48 3b c7 74 07 48 83",
+  "best": true
  }
 ]
