@@ -4038,3 +4038,31 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
   named local for its result moves the vtable store (0x140C39440, one swap left).
 - Open, one line each: the guard byte's `add cl,4; sub cl,4` (0x140138250, 0x1401044D0); loops the image does not unroll and ours does (0x1410BFDF0); one SIB
   byte after a copied string (0x14094F690).
+
+## EnTT adds down to the last store, callee bodies in the unit, dropped stack arguments (2r-iyeu, 2026-12-23)
+
+- **`get_or_emplace` / `emplace` for one component** (0x14055C440, 0x14082C4A0, 0x14070B5E0, 0x140556D40, 0x140556C20, 0x140706BE0): write the storage as
+  `struct Storage : entt::basic_sparse_set<entt::entity> { std::vector<C> tInstances; entt::sigh<…> tConstruction; C& Emplace(…) }` and return
+  `tInstances[index(nEntity)]`; the checker can't name an instantiation with a `decltype(auto)` result. The vector gets a `std::allocator<C>`
+  specialisation on 0x1406DC3E0 and a declared `_Emplace_reallocate` (or a declared `push_back` where the image calls one).
+- **Zeroing a component's fields says what they are.** `xor eax,eax` and a store from eax next to `rbx` stores from another zero: `bool a[4] = {};` (an
+  array cleared as a block) or four `bool` members with `= false` in a row (merged later); a plain `int = 0` takes the zero that is already in a register.
+  Two of these choices were worth 36 of the last 43 points of 0x140706BE0.
+- **A rotation made in a member initialiser**: `Quaternion q = FromAxisAngle({0,1,0}, a);` with the helper returning `{ v.x*s, v.y*s, v.z*s, cosf(h) }`
+  keeps the multiplied values in registers across the `cosf` call; a constructor that stores x, y, z first does not (0x140706BE0).
+- **One store out of place in a value-initialised component**: move the fields between in-class initialisers and the constructor's body. For 0x1406039F0 the
+  first hash has its initialiser in the class, everything else is set in the body of a member struct's constructor, and the outer struct's constructor
+  is `= default` so that the block is still cleared first.
+- **16-byte aligned constants copied with `movaps`** (0x140556C20): name them (`static constexpr Vec4 kMin = {…}`, `alignas(16)`, four floats) and copy them
+  into the members. Literals in every member load each constant again, `__m128` members store with `movups`.
+- **A small callee's solved body in the unit** changes its caller, because the compiler then knows which registers the callee leaves alone:
+  0x1410DB760's body makes the later calls load both stack arguments before storing either (0x1410BEAA0, 0x1410BFFD0, 0x1410BFC40), and 0x14057D790's
+  body puts `mov rdx, rax` before the branch (0x1405BD5D0). Try it whenever only the register or place of a value next to a call is off.
+- **A copy that nothing destroys and whose address is the callee's result** (0x1405BD5D0): a union with an empty constructor as the room, and
+  `push_back(std::move(*Copy(&tRoom.tValue, &t)))`.
+- **An array of structs as filler inside a component** brings a stack cookie the image does not have: write the fields one by one.
+- **Four floats into a member**: plain `a[0] = fX; …` in the constructor rather than an `__m128` local (0x1410CF0D0).
+- **A dropped stack argument** (0x141087470): fit the call without the argument, with a plain constant for it in the final source. Structs of one member for the
+  pointer and for the flags gave the register order.
+- **Reference-counted block converters** (0x1410BFC40, also 0x1410BF060, 0x1410BEAA0): a factory with an early `if (!p) return nullptr;`, a `Ref` whose Release copies the
+  pointer to a `Block* const` first, a result returned by value, and the size as a product over `aSize[2 - i]`.
