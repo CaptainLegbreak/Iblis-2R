@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140BB6060",
  "target": "sub_0000000140BB6060",
  "problems": [],
@@ -55,5 +55,7 @@
    "last_problem": "sub_0000000140BB6060+0xa: __security_cookie is marked 0x14198b178 but the original uses 0x14646a8e6. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:37:00"
 }
