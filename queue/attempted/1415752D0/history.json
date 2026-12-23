@@ -9,5 +9,16 @@
   "distance": 1004,
   "last_problem": "sub_00000001415752D0: ours is 42 bytes, the original is 38",
   "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:33:03Z",
+  "released": "2026-12-23 05:49:43Z",
+  "reason": "Stores rcx and rdx into their homes after sub rsp, reloads only rdx, then a real call: also tried locals and a two-member struct (volatile or not) that sit in the homes; either the tail jump or a larger frame comes out. Looks like library or unoptimised code.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001415752D0: ours is 42 bytes, the original is 38",
+  "best": true
  }
 ]
