@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-23 22:18:41Z",
+  "reason": "std::ofstream member and a string stream, both inlined: use <fstream> with marked specialisations; ios::init (0x141358450) and clear (0x141358570) each have an unused argument that needs review first"
+ }
+]
