@@ -52,5 +52,11 @@
   "contributor": "claude",
   "time": "2026-12-23 20:06:32Z",
   "reason": "waits for 0x14107C020, as its notes say"
+ },
+ {
+  "chat": "2r-l5ja",
+  "contributor": "review",
+  "time": "2026-12-23 20:32:16Z",
+  "reason": "claimed by mistake during a repo review, never compiled"
  }
 ]
