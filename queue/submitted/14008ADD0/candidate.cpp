@@ -54,12 +54,19 @@ struct Value_14008ADD0
     bool bFlag = false;                     // 0x2c
 };
 
+// The key and its value, built together.
+struct Pair_14008ADD0
+{
+    Pair_14008ADD0(const unsigned int& nKeyRef) : nKey(nKeyRef), tValue() {}
+    unsigned int nKey;                      // 0x00
+    Value_14008ADD0 tValue;                 // 0x08
+};
 struct Node_14008ADD0
 {
-    Node_14008ADD0(const unsigned int& nKeyRef) : pNext(nullptr), nKey(nKeyRef), tValue() {}
     Node_14008ADD0* pNext;                  // 0x00
-    unsigned int nKey;                      // 0x08
-    Value_14008ADD0 tValue;                 // 0x10
+    Pair_14008ADD0 tPair;                   // 0x08
+
+    Node_14008ADD0(const unsigned int& nKeyRef) : pNext(nullptr), tPair(nKeyRef) {}
 };
 
 struct Iterator_14008ADD0
@@ -110,23 +117,23 @@ InsertResult_14008ADD0 Map_14008ADD0::sub_000000014008ADD0(EmplaceTag_14008ADD0 
     AllocFn_14008ADD0 pfnAlloc = pAllocator->pVtbl->pfnAlloc;
     Node_14008ADD0* pNode = (Node_14008ADD0*)pfnAlloc(pAllocator, sizeof(Node_14008ADD0), 16);
     pNode->Node_14008ADD0::Node_14008ADD0(nKeyRef);
-    unsigned int nKey = pNode->nKey;
+    unsigned int nKey = pNode->tPair.nKey;
     Node_14008ADD0** ppBucket = &ppBuckets[Hash_14008ADD0(nKey) & (nBucketCount - 1)];
     Node_14008ADD0** ppSlot = ppBucket;
     for (Node_14008ADD0* pCur = *ppSlot; pCur; pCur = *ppSlot)
     {
-        if (nKey == pCur->nKey)
+        if (nKey == pCur->tPair.nKey)
             break;
         ppSlot = &pCur->pNext;
     }
     Node_14008ADD0* pFound = *ppSlot;
     if (pFound)
     {
-        IPayload_14008ADD0* pPayload = pNode->tValue.tSlot.Get();
+        IPayload_14008ADD0* pPayload = pNode->tPair.tValue.tSlot.Get();
         if (pPayload)
         {
             pPayload->Destroy(0);
-            sub_000000014005F1C0((Tagged14005F1C0*)&pNode->tValue.tSlot);
+            sub_000000014005F1C0((Tagged14005F1C0*)&pNode->tPair.tValue.tSlot);
         }
         sub_0000000140BB4BD0()->Free(pNode);
         return InsertResult_14008ADD0(Iterator_14008ADD0(pFound, ppBucket, ppBuckets + nBucketCount), false);
@@ -137,7 +144,7 @@ InsertResult_14008ADD0 Map_14008ADD0::sub_000000014008ADD0(EmplaceTag_14008ADD0 
     if ((float)nSize / (float)nBucketCount > fMaxLoadFactor)
     {
         sub_000000014008B260((UIntHashTable_14008B260*)this, nBucketCount * 2);
-        ppBucket = &ppBuckets[Hash_14008ADD0(pNode->nKey) & (nBucketCount - 1)];
+        ppBucket = &ppBuckets[Hash_14008ADD0(pNode->tPair.nKey) & (nBucketCount - 1)];
     }
     return InsertResult_14008ADD0(Iterator_14008ADD0(pNode, ppBucket, ppBuckets + nBucketCount), true);
 }
