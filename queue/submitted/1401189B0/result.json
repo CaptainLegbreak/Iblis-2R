@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401189B0",
+ "target": "MISSILE_CltDoLightGrow",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner, Skill, Level, PathX, PathY, X, Y, GetOwner, UnitType, FramesLeft, Remaining, EndStep, ResetLight, DefaultBody, GetMotion, MotionA, MotionB"
+ ],
+ "functions_verified": [
+  "0x00000001401189B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x646",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "171f3b2bf0b567c3eb3519caa113f8f98e8900e67b423d8a391bbdebf6320587",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:29:08",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 18:17:21",
+   "released": "2026-12-19 18:25:44",
+   "reason": "Three full faithful bodies1636raw/1629normalized/native1629; broad allocation/home roles differ across90 groups and cold relocation placement. Plainmemset and sharednullable lookup inert; no EQUAL/operational-parity claim.",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "MISSILE_CltDoLightGrow: ours is 1636 bytes, the original is 1629",
+   "best": true
+  }
+ ]
+}

@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-19 18:25:44
-
-Complete primary Missile2244 LightGrow +known LightGetSize/current fixed3 radius18; opaque ResetLightSize097FE0 identified by exact callphase, NOT sound API. Descriptor152, actual MotionA offsets4/8/C andB10/14/18 fixed11, all sound/API/formula slots, mirrored previous-frame18, three actual inlineDefaults and one real Unitassert retained. Three faithful bodies1636raw/1629normalized/native1629 but broad90 allocation/home groups (UnitRBX/nativeRDI,versionR14/nativeR15,rowR15/nativeR13,zeroEDI/nativeESI); no operational/EQUAL claim and stock comparer reports relocated call mismatch afterdifferent cold placement. Plain literal memset and combinednullable version/class lookup inert. All source/receipts retained. No flag/padding/barrier/clobber changes.
