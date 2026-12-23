@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F741B0",
+ "target": "sub_0000000140F741B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, AllocateObject, operator new, Place::Place, MemberList::MemberList, ClassInfo::ClassInfo, NewClassInfo, Guid::Guid, Guid::Guid, MemberInfo::MemberInfo, MemberInfo::MemberInfo, MemberInfo::Apply, MemberInfo::Apply, Callback::Callback, ListSizes::ListSizes, Storage::Storage, Traits88::Traits88, StartText::StartText, Traits80::Traits80, Traits78::Traits78, Member1Base::Member1Base, Member1::Member1, Member2Base::Member2Base, Member2::Member2, Member3Base::Member3Base, Member3::Member3, Member4Base::Member4Base, Member4::Member4, Member5Base::Member5Base, Member5::Member5, Member6Base::Member6Base, Member6::Member6, Member7Base::Member7Base, Member7::Member7, Member8Base::Member8Base, Member8::Member8, Member9Base::Member9Base, Member9::Member9, Member10Base::Member10Base, Member10::Member10, Member11Base::Member11Base, Member11::Member11, Member12Base::Member12Base, Member12::Member12, Member13Base::Member13Base, Member13::Member13, Handler::Handler, Handler::Handler, Settings::Settings, Settings::Settings, Settings::Settings, Entry::Entry, EntryArray::EntryArray, EntryArray::Grown, EntryArray::PushBack, IntSettingsData::IntSettingsData, IntSettingsData::IntSettingsData, IntSettingsData::IntSettingsData, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::~IntSettings, CalledSettings::CalledSettings, CalledSettings::CalledSettings, AddFirst, Add, Add, Add, Add, Add, Add, Add, Add, Add, Add, Add, Add, Add, Add, Add, Add, Add, Add, Add, Create"
+ ],
+ "functions_verified": [
+  "0x00000001407EED70",
+  "0x0000000140F741B0",
+  "0x0000000140F76B20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e622b86f2697b15fa22154e1ec8cf3966a4e113945a626b02c705dd8198223db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:30:18",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l11q",
+   "contributor": "claude",
+   "claimed": "2026-12-23 04:43:46Z",
+   "released": "2026-12-23 05:08:57Z",
+   "reason": "every member and call right; the ten inline list members keep the address of their entry array in a register in the original, so registers and stack differ; source handoff/lane11-files/classinfo/140F741B0-close.cpp",
+   "compiles": 1,
+   "distance": 1408,
+   "last_problem": "sub_0000000140F741B0: ours is 9178 bytes, the original is 9586",
+   "best": true
+  }
+ ]
+}

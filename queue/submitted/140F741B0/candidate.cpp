@@ -1,5 +1,4 @@
 // iblis: std:c++17
-#include <emmintrin.h>
 typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
 extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
@@ -124,6 +123,18 @@ struct Guid
 };
 
 // A member's kind; the top bit marks a list.
+struct Kind
+{
+    unsigned int nValue;                // 0x00
+
+    void Set(int nKind, bool bList)
+    {
+        nValue = nKind;
+        if (bList)
+            nValue |= 0x80000000;
+    }
+};
+
 struct Settings_140F07AF0;
 void sub_0000000140F07AF0(Settings_140F07AF0* pThis, Settings_140F07AF0* pOther);   // 0x0000000140F07AF0
 
@@ -131,7 +142,7 @@ void sub_0000000140F07AF0(Settings_140F07AF0* pThis, Settings_140F07AF0* pOther)
 struct MemberInfo
 {
     const void* pVtbl;                  // 0x00
-    int nKind;                          // 0x08
+    Kind tKind;                         // 0x08
     void* pValue;                       // 0x10
     void* pTraits;                      // 0x18
     ClassInfo* pClass;                  // 0x20
@@ -139,31 +150,32 @@ struct MemberInfo
     const char* szName;                 // 0x30
     const char* szCategory;             // 0x38
 
-    void SetKind(int nKindIn, bool bList)
-    {
-        nKind = nKindIn;
-        if (bList)
-            nKind |= 0x80000000;
-    }
-
     __forceinline MemberInfo(int nKindIn, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
-        : pVtbl(g_00000001417320E0), nKind(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
+        : pVtbl(g_00000001417320E0), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
           szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0)
     {
+        tKind.nValue = nKindIn;
     }
 
-    // The same for a member that follows another.
-    __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
+    // The same for a member whose settings come right after it.
+    __forceinline MemberInfo(ClassInfo* pClassIn, const char* szNameIn, int nKindIn, bool bList, void* pValueIn)
     {
         pVtbl = g_00000001417320E0;
         pValue = pValueIn;
-        SetKind(nKindIn, bList);
+        if (bList)
+            tKind.nValue = nKindIn | 0x80000000;
+        else
+            tKind.nValue = nKindIn;
         szName = szNameIn;
-        pTraits = pTraitsIn;
+        pTraits = this + 1;
         pClass = pClassIn;
         tIndex.nValue = -1;
         szCategory = pClassIn ? pClassIn->szCategory : 0;
     }
+
+    // The same for a member that follows another.
+    __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
+        : pVtbl(g_00000001417320E0), tKind{ (unsigned int)nKindIn | (bList ? 0x80000000u : 0u) }, pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1), szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0) {}
 
     // Joins the settings with the member's own.
     MemberInfo* Apply(const struct Settings& tSettings)
@@ -174,7 +186,7 @@ struct MemberInfo
 
     MemberInfo* sub_0000000140F76A50(const char* szName, void* pValue);   // 0x0000000140F76A50
     // Joins the settings of a number member with this one's.
-    MemberInfo* Apply(const struct IntSettings& tSettings)
+    MemberInfo* Apply(const struct IntSettingsData& tSettings)
     {
         sub_0000000140F07AF0((struct Settings_140F07AF0*)((char*)this + 0x40), (struct Settings_140F07AF0*)&tSettings);
         return this;
@@ -232,12 +244,17 @@ struct Member_140F07A50 : MemberInfo
     Member_140F07A50(ClassInfo* pClass, const char* szName, void* pValue);   // 0x0000000140F07A50
 };
 
+template <class T>
+__forceinline MemberInfo* Create(ClassInfo* const& pClass, const char* const& szName, void* const& pValue)
+{
+    void* pMemory = AllocateObject(sizeof(T), 8);
+    return pMemory ? new (pMemory) T(pClass, szName, pValue) : 0;
+}
 // Adds a class's first member.
 template <class T>
 __forceinline MemberInfo* AddFirst(ClassInfo* pClass, const char* szName, void* pValue)
 {
-    void* pMemory = AllocateObject(sizeof(T), 8);
-    MemberInfo* pMember = pMemory ? new (pMemory) T(pClass, szName, pValue) : 0;
+    MemberInfo* pMember = Create<T>(pClass, szName, pValue);
     pClass->AddMember(pMember);
     return pMember;
 }
@@ -289,6 +306,22 @@ struct Traits88
     __forceinline Traits88() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage) {}
 };
 
+struct TextData
+{
+    virtual void Destroy(int nFlags);
+    volatile long nRefs;                // 0x08
+};
+struct StartText
+{
+    TextData* pData;                    // 0x00
+
+    __forceinline StartText(TextData* pDataIn = 0) : pData(pDataIn)
+    {
+        if (pData)
+            pData->nRefs++;
+    }
+};
+
 // A member's settings when it keeps two strings.
 struct Traits80
 {
@@ -302,10 +335,10 @@ struct Traits80
     void* p58;                          // 0x58
     Storage* pStorage;                  // 0x60
     Slot aSlots[2];                     // 0x68
-    void* p78;                          // 0x78
+    StartText tStart;                   // 0x78
     Storage tStorage;                   // 0x80
 
-    __forceinline Traits80() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage), p78(0) {}
+    __forceinline Traits80() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage) {}
 };
 
 // A member's settings when its value is a plain number.
@@ -515,8 +548,8 @@ extern long long g_0000000141E0EE18;   // 0x0000000141E0EE18
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member9Base : MemberInfo
 {
-    __forceinline Member9Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
-        : MemberInfo(0x13, false, pClass, szName, pValue, pTraits)
+    __forceinline Member9Base(ClassInfo* pClass, const char* szName, void* pValue)
+        : MemberInfo(pClass, szName, 0x13, false, pValue)
     {
         pVtbl = g_00000001417AFC40;
     }
@@ -527,7 +560,7 @@ struct Member9 : Member9Base
     Traits80 tTraits;                    // 0x40
 
     __forceinline Member9(ClassInfo* pClass, const char* szName, void* pValue)
-        : Member9Base(pClass, szName, pValue, &tTraits)
+        : Member9Base(pClass, szName, pValue)
     {
         tTraits.p48 = &g_0000000141E0EE18;
     }
@@ -555,14 +588,78 @@ struct Member10 : Member10Base
     }
 };
 
-void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
+extern const char g_0000000141755EA8_Second[];   // 0x0000000141755EA8
+// Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
+struct Member11Base : MemberInfo
+{
+    __forceinline Member11Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
+        : MemberInfo(0x7, false, pClass, szName, pValue, pTraits)
+    {
+        pVtbl = g_0000000141755EA8_Second;
+    }
+};
+
+struct Member11 : Member11Base
+{
+    Traits78 tTraits;                    // 0x40
+
+    __forceinline Member11(ClassInfo* pClass, const char* szName, void* pValue)
+        : Member11Base(pClass, szName, pValue, &tTraits)
+    {
+        tTraits.p48 = 0;
+    }
+};
+
+extern const char g_0000000141755EA8_Third[];   // 0x0000000141755EA8
+// Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
+struct Member12Base : MemberInfo
+{
+    __forceinline Member12Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
+        : MemberInfo(0x7, false, pClass, szName, pValue, pTraits)
+    {
+        pVtbl = g_0000000141755EA8_Third;
+    }
+};
+
+struct Member12 : Member12Base
+{
+    Traits78 tTraits;                    // 0x40
+
+    __forceinline Member12(ClassInfo* pClass, const char* szName, void* pValue)
+        : Member12Base(pClass, szName, pValue, &tTraits)
+    {
+        tTraits.p48 = 0;
+    }
+};
+
+extern const char g_0000000141755EA8_Fourth[];   // 0x0000000141755EA8
+// Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
+struct Member13Base : MemberInfo
+{
+    __forceinline Member13Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
+        : MemberInfo(0x7, false, pClass, szName, pValue, pTraits)
+    {
+        pVtbl = g_0000000141755EA8_Fourth;
+    }
+};
+
+struct Member13 : Member13Base
+{
+    Traits78 tTraits;                    // 0x40
+
+    __forceinline Member13(ClassInfo* pClass, const char* szName, void* pValue)
+        : Member13Base(pClass, szName, pValue, &tTraits)
+    {
+        tTraits.p48 = 0;
+    }
+};
+
 struct Handler
 {
     void* pObject;                      // 0x00
     void* pfnCall;                      // 0x08
     Handler() {}
     Handler(const Handler& tOther) : pObject(0), pfnCall(0) { pfnCall = tOther.pfnCall; pObject = tOther.pObject; }
-    void Set(void* p, void* pfn) { pfnCall = pfn; pObject = pfn ? p : 0; }
 };
 
 // What a member's editor shows and does: flags, four handlers, a kind and a caption. Not original: the empty handlers are
@@ -595,7 +692,7 @@ struct Settings
         p60 = 0;
     }
 
-    explicit Settings(struct EntryArray* pEntries) : nFlags(0)
+    __forceinline explicit Settings(struct EntryArray* pEntries) : nFlags(0)
     {
         tHandler08.pObject = 0;
         tHandler08.pfnCall = 0;
@@ -609,40 +706,6 @@ struct Settings
         n50 = 0;
         szCaption = 0;
         p60 = pEntries;
-    }
-
-    explicit Settings(const char* szCaptionIn) : nFlags(0)
-    {
-        tHandler08.pObject = 0;
-        tHandler08.pfnCall = 0;
-        tHandler18.pObject = 0;
-        tHandler18.pfnCall = 0;
-        tHandler28.pObject = 0;
-        tHandler28.pfnCall = 0;
-        tHandler38.pObject = 0;
-        tHandler38.pfnCall = 0;
-        p48 = 0;
-        n50 = 0;
-        p60 = 0;
-        szCaption = szCaptionIn;
-    }
-
-    // Tells pfnCall of the changes; the object it is called on is none.
-    explicit Settings(void* pfnCall) : nFlags(0)
-    {
-        tHandler08.pObject = 0;
-        tHandler08.pfnCall = 0;
-        tHandler18.pObject = 0;
-        tHandler18.pfnCall = 0;
-        tHandler28.pObject = 0;
-        tHandler28.pfnCall = 0;
-        tHandler38.pObject = 0;
-        tHandler38.pfnCall = 0;
-        p48 = 0;
-        n50 = 0;
-        szCaption = 0;
-        p60 = 0;
-        tHandler08.Set(sub_00000001403264A0(0), pfnCall);
     }
 
     explicit Settings(int n) : nFlags(0)
@@ -669,13 +732,6 @@ struct Settings
     }
 
 
-    // These settings joined with others, as a new object.
-    Settings With(const Settings& tOther) const
-    {
-        Settings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
-        return tResult;
-    }
 };
 
 // Values paired with the names an editor shows for them.
@@ -703,7 +759,7 @@ struct EntryArray
             return n + 8;
         return n + 8 + (n >> 1);
     }
-    int PushBack(const Entry& tEntry)
+    __forceinline int PushBack(const Entry& tEntry)
     {
         unsigned int nIndex = nSize;
         if (nIndex >= nCapacity)
@@ -722,62 +778,66 @@ struct EntryArray
         return nIndex;
     }
     EntryArray(const EntryArray& tOther);   // 0x0000000140F07550
-    __forceinline ~EntryArray()
-    {
-        if (pData)
-        {
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(pData, 0);
-            else
-                sub_00000001407E3030(pData, 0);
-            pData = 0;
-        }
-    }
 };
 
 // The smallest and the largest value.
 struct IntRange
 {
-    int nMin;
-    int nMax;
+    int aLimits[2];                     // 0x00
 };
 
 // The settings of a number member: its smallest and largest value and the step an editor changes it by.
-struct alignas(16) IntSettings : Settings
+struct alignas(16) IntSettingsData : Settings
 {
     IntRange tRange;                    // 0x68
     int nStart;                         // 0x70
     EntryArray tEntries;                // 0x78
 
-    explicit IntSettings(int nStartIn) : Settings(&tEntries)
+    __forceinline explicit IntSettingsData(int nStartIn) : Settings(&tEntries)
     {
         nStart = nStartIn;
         nFlags = 4;
     }
-    IntSettings(const char* szName, int nValue) : Settings(&tEntries) { tEntries.PushBack(Entry(szName, nValue)); }
-    __forceinline IntSettings(const IntSettings& tOther)
+    __forceinline IntSettingsData(const char* szName, int nValue) : Settings(&tEntries) { tEntries.PushBack(Entry(szName, nValue)); }
+    __forceinline IntSettingsData(const IntSettingsData& tOther)
         : Settings(tOther), tRange(tOther.tRange), nStart(tOther.nStart), tEntries(tOther.tEntries)
     {
     }
+};
 
-    // These settings joined with others, as a new object.
-    IntSettings With(const Settings& tOther) const
+// Settings freed in place.
+struct IntSettings : IntSettingsData
+{
+    __forceinline explicit IntSettings(int nStartIn) : IntSettingsData(nStartIn) {}
+    __forceinline IntSettings(const char* szName, int nValue) : IntSettingsData(szName, nValue) {}
+    __forceinline IntSettings(const IntSettings& tOther) : IntSettingsData(tOther) {}
+    __forceinline IntSettings(const IntSettingsData& tOther) : IntSettingsData(tOther) {}
+    __forceinline ~IntSettings()
     {
-        IntSettings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
-        return tResult;
-    }
-    IntSettings With(const IntSettings& tOther) const
-    {
-        IntSettings tResult(*this);
-        sub_0000000140F07AF0((Settings_140F07AF0*)&tResult, (Settings_140F07AF0*)&tOther);
-        return tResult;
+        if (tEntries.pData)
+        {
+            if (g_0000000141DE7278)
+                g_0000000141DE7278(tEntries.pData, 0);
+            else
+                sub_00000001407E3030(tEntries.pData, 0);
+            tEntries.pData = 0;
+        }
     }
 };
 
+// Settings freed through the destructor's own function, as the first three below are.
+struct CalledSettings : IntSettingsData
+{
+    __forceinline explicit CalledSettings(int nStartIn) : IntSettingsData(nStartIn) {}
+    __forceinline CalledSettings(const char* szName, int nValue) : IntSettingsData(szName, nValue) {}
+    CalledSettings(const CalledSettings& tOther);
+    ~CalledSettings();   // 0x00000001407EA2B0
+};
+CalledSettings operator<<(const CalledSettings& tFirst, const CalledSettings& tSecond);   // 0x0000000140F76B20
+
 // The settings of a number member joined with others, as a new object.
 // 0x0000000140F76B20
-static __declspec(noinline) IntSettings operator<<(const IntSettings& tFirst, const IntSettings& tSecond)
+static __declspec(noinline) IntSettings operator<<(const IntSettingsData& tFirst, const IntSettingsData& tSecond)
 {
     IntSettings tResult(tFirst);
     sub_0000000140F07AF0((Settings_140F07AF0*)&tResult, (Settings_140F07AF0*)&tSecond);
@@ -814,10 +874,10 @@ ClassInfo* sub_0000000140F741B0(char* pObject)
         ->sub_0000000140F76A50("WaitingState_TimeFixed", pObject + 0x11C)
         ->Add<StringMember>("LayerName", pObject + 0x130)
         ->Add<Member10>("PreferredSimLocation", pObject + 0x138)
-        ->Apply(IntSettings(0) << IntSettings("Auto", 0) << IntSettings("CPU", 1) << IntSettings("GPU", 2))
-        ->Add<Member10>("PreferredStorageSize", pObject + 0x13C)
+        ->Apply(CalledSettings(0) << CalledSettings("Auto", 0) << IntSettings("CPU", 1) << IntSettings("GPU", 2))
+        ->Add<Member11>("PreferredStorageSize", pObject + 0x13C)
         ->Apply(IntSettings(0) << IntSettings("Auto", 0) << IntSettings("Tiny", 1) << IntSettings("Small", 2) << IntSettings("Medium", 3) << IntSettings("Large", 4))
-        ->Add<Member10>("PreferredLocalization", pObject + 0x140)
+        ->Add<Member12>("PreferredLocalization", pObject + 0x140)
         ->Apply(IntSettings(0) << IntSettings("Default", 0) << IntSettings("Localized", 1) << IntSettings("NotLocalized", 2))
         ->Add<IntMember>("FeatureFlags", pObject + 0x144)
         ->Add<IntMember>("RandomSeedModifier", pObject + 0x148)
@@ -826,7 +886,7 @@ ClassInfo* sub_0000000140F741B0(char* pObject)
         ->Apply(Settings(17))
         ->Add<Member_140F07A50>("LODDistanceMax", pObject + 0x154)
         ->Apply(Settings(17))
-        ->Add<Member10>("PrewarmPreferredSubdivision", pObject + 0x158)
+        ->Add<Member13>("PrewarmPreferredSubdivision", pObject + 0x158)
         ->Apply(IntSettings(0) << IntSettings("Default", 0) << IntSettings("Enabled", 1) << IntSettings("Disabled", 2))
         ->Add<Member_140F07A50>("PrewarmMaxTickDelta", pObject + 0x15C)
         ->Add<IntMember>("PrewarmMaxTickCount", pObject + 0x160);
