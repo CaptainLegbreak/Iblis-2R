@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 15:26:31Z",
+  "released": "2026-12-23 15:31:34Z",
+  "reason": "equal but for the home slots of rbx and rdi (one lower in the original); tools/homeslot.py accepts that only when the restores go through rsp, and this epilogue restores through r11 (lea r11,[rsp+N]); waits for a reviewed tool change",
+  "compiles": 1,
+  "distance": 4,
+  "last_problem": "sub_00000001409B76C0: 4 byte(s) differ, first at +0x4: ours 18 48 89 7c 24 20 55 48 / original 10 48 89 7c 24 18 55 48",
+  "best": true
+ }
+]
