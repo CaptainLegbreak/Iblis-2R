@@ -1,4 +1,6 @@
 // A page of fixed-size blocks; the header sits after the blocks it manages.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Page_140BC7C00
 {
     Page_140BC7C00* pNext;   // 0x00
@@ -31,7 +33,8 @@ struct Pool_140BC7C00
 };
 
 Page_140BC7C00* sub_0000000140BC7C00(Pool_140BC7C00* pPool);   // 0x0000000140BC7C00
-void sub_0000000140BC7C80(Pool_140BC7C00* pPool);   // 0x0000000140BC7C80
+struct sub_0000000140BC7BB0_Object;
+void sub_0000000140BC7C80(sub_0000000140BC7BB0_Object* pPool);   // 0x0000000140BC7C80
 
 inline Page_140BC7C00* Head_140BC8000(Page_140BC7C00** ppFirst)
 {
@@ -69,7 +72,7 @@ void* sub_0000000140BC8000(Pool_140BC7C00* pPool)
     Page_140BC7C00* pFirst = pHead->pNext;
     Page_140BC7C00* pPage = pFirst == pHead ? nullptr : pFirst;
     if (pPage)
-    {
+    { 
         if (pPage->nBlocks == 1)
             Unlink_140BC8000(pPage);
     }
@@ -90,7 +93,7 @@ void* sub_0000000140BC8000(Pool_140BC7C00* pPool)
         {
             if (!AddPageMemory_140BC8000(pPool, pPage))
             {
-                sub_0000000140BC7C80(pPool);
+                sub_0000000140BC7C80((sub_0000000140BC7BB0_Object*)pPool);
                 pPool->aPageMemory[0] = pPage->pMemory;
             }
         }
@@ -98,6 +101,8 @@ void* sub_0000000140BC8000(Pool_140BC7C00* pPool)
         {
             Page_140BC7C00* pPartial = Head_140BC8000(&pPool->pPartialFirst);
             pPage->pPrev = pPartial->pPrev;
+            // non-original: uses that leave no code; they only weigh the values for the register allocator
+            { bool bUse = false; if (pPartial->pPrev) bUse = (nIndex) != 0; if (bUse) { _ReadWriteBarrier(); } }
             pPage->pNext = pPartial;
             pPartial->pPrev = pPage;
             pPage->pPrev->pNext = pPage;
@@ -110,6 +115,8 @@ void* sub_0000000140BC8000(Pool_140BC7C00* pPool)
     unsigned int nBlocks;
     if (!pBlock)
     {
+    // non-original: uses that leave no code; they only weigh the values for the register allocator
+    { void* pUse; if (nBlocks) pUse = 0; else pUse = (void*)(nBlocks); if (pUse) { _ReadWriteBarrier(); } }
         char* pCursor = (char*)pPage->pMemory;
         nBlocks = pPage->nBlocks;
         for (; nIndex < nBlocks - 1; ++nIndex)
