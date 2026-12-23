@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 04:20:11Z",
+  "released": "2026-12-23 04:51:48Z",
+  "reason": "Same size, one swap: the image loads g_pAllocator for the second allocation before it stores the derived vtable (mov rcx,[alloc]; lea rax,[vtbl]; mov [rdi],rax), ours after. The object: base Session (0x141125650's class, vtable 0x1417BFE40) with Subscribe() in its constructor, derived vtable 0x1417BD570, two maps allocated for +0x28, two lock/state/map groups written as direct members (a struct for the group adds a base register), a third lock, two empty function slots. A named local in the inline operator new settled the same swap for the first vtable store. Tried: seven forms of the second new, make helpers, wrapper members, C++17, asmclimb.",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "data ??_7Session_140C39440@@6B@+0x0: Session_140C39440::Destroy is marked 0x1410eb0c0 but the original uses 0x0. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look th",
+  "best": true
+ }
+]
