@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:52:13Z",
+  "reason": "Codex draft is 541 B against 972 B; 8 open callees (0x14027F320, 0x140310320, 0x140310640, 0x14032E600, 0x140357BB0, 0x14037FCD0, 0x14038D3B0, 0x140398E40)"
+ }
+]

@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:52:13Z",
+  "reason": "Codex draft compiles once ModeRequest is typedef'd to D2ModeChangeStrc, but it is 482 B against 834 B (much inlined: living-player iterate, packet 0x9B, pool free); 3 open callees"
+ }
+]
