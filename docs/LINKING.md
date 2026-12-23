@@ -32,6 +32,11 @@ What a linker would meet in the 180,372 references of the 34,243:
 The two counts of linking units differ a little in method: the first asked that all units agree on a variable's name, the second
 that the unit uses the most common one. By the first method the later count is 11,928.
 
+2026-12-23, after `append`, `assign` and `reserve` became members of the string class, 20 more names, a second pass of
+`tools/signatures.py` and `tools/defsig.py` (definitions with placeholder types take their callers' prototype): **13,680 of 39,804
+units** link by name; 49,559 references to verified functions carry the definition's name and 15,926 another; 2,430 declarations
+differ from a verified definition's prototype.
+
 An executable cannot be linked while functions are missing; a **byte-exact image with every verified function compiled from
 source and the rest carried over** can.
 
@@ -68,7 +73,7 @@ are. `tools/protogen.py` cuts a function out as a candidate and replaces verifie
    replaces ours (`tools/protogen.py --all --commit`); other names go in with `tools/rename.py`, which recompiles the
    function and everything that calls it.
 2. **One name and prototype per function.** Mostly done (`tools/modernize.py --only names`, `tools/signatures.py`). The
-   3,095 prototypes left are chiefly definitions with stand-in parameter types and globals typed in two ways.
+   2,430 prototypes left are chiefly definitions with stand-in parameter types and globals typed in two ways.
 3. **Data.** `tools/onetype.py` gave each variable one type and name in the units that declare it, and `tools/datadefs.py` writes the
    definitions (`Source/Data/Globals.cpp`, counts in docs/DATA.md). Left: about 2,200 variables whose start value the image does not
    have. `tools/start_values.py` found 33 in build 93847; the others are not paired with a variable there.
