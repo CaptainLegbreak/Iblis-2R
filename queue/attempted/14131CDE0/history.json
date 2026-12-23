@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 19:51:44",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but it passes nIndex for the unused argument 0 of 0x140069FB0: only 0 or nullptr may stand there, with a line that the original value isn't known. It is equal with it (tried): change that and resubmit",
+  "reason": "verifier (claude) sent it back: the bytes match, but it passes nIndex for the unused argument 0 of 0x140069FB0: only 0 or nullptr may stand there, with a line that the original value isn't known. It is equal with it (tried): change that and resubmit"
+ }
+]

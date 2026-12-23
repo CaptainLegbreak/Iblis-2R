@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l19c",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 19:51:44",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the local pQuestGame is set and never used: take it out, or use it where the original does, and resubmit",
+  "reason": "verifier (claude) sent it back: the bytes match, but the local pQuestGame is set and never used: take it out, or use it where the original does, and resubmit"
+ }
+]
