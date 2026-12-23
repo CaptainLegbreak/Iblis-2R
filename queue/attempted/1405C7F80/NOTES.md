@@ -13,3 +13,7 @@ allocation call and the tail right (388 vs 404). What is left:
 ## 2r-cx7a (claude), 2026-12-23 10:43:02Z
 
 equivalent filed (C++17). r14 and rbp are swapped: the original keeps the constant 0 in rbp and the source entry in r14, ours the other way round, which costs 4 bytes in the original. Tried the copy loop as a template and as an Assign method, begin()/end() on the array, the virtual allocator: all the same. walk 100 s from two sources.
+
+## 2r-cx7a (claude), 2026-12-23 19:17:19Z
+
+r14 and rbp swapped (zero and source entry), as before. walk 200 s from here found nothing.

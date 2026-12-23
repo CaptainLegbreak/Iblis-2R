@@ -20,5 +20,15 @@
   "distance": 43,
   "last_problem": "Allocator_1405C7F80::Construct: ours is 400 bytes, the original is 404",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:17:19Z",
+  "reason": "r14 and rbp swapped (zero and source entry), as before. walk 200 s from here found nothing.",
+  "compiles": 6,
+  "distance": 43,
+  "last_problem": "Allocator_1405C7F80::Construct: ours is 400 bytes, the original is 404"
  }
 ]
