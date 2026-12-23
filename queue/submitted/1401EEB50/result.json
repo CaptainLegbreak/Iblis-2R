@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401EEB50",
+ "target": "Dialog_1401EEB50::sub_00000001401EEB50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, TIME_GetNanoseconds, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, Message_1401EEB50::operator=, Length, FindText, FindButton"
+ ],
+ "functions_verified": [
+  "0x00000001401EEB50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c570ae98b6d1e7e918f696f6f0de54fda418b94d8a81c9dfcdc976ea9e289563",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 22:01:17",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
