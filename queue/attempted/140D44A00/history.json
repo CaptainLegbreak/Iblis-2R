@@ -1,0 +1,22 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 09:22:45",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "the bytes match, so keep this source. It goes back only because of `_ReadWriteBarrier()` in its own helper IsIdle. That isn't allowed in the target or in a helper written for it, labelled or not, because it only steers the compiler. Also give the address of a locked write to the byte at +0x2A next t",
+  "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 09:38:15",
+  "compiles": 8,
+  "distance": null,
+  "last_problem": "the bytes match, so keep this source. It goes back only for one comment: an atomic load needs the address where the game writes that field with a locked instruction. I found it: 0x1407C173E (xchg byte ptr [job+0x2A], in 0x1407C1620), and that function releases the same object the same way (word coun",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]
