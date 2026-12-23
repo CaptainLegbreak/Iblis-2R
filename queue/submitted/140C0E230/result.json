@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C0E230",
+ "target": "AccountStorage_140C0E230::sub_0000000140C0E230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Lock_140C44300::UnlockReader, Lock_140C44300::UnlockWriter, ReadHold_140C44300::ReadHold_140C44300, ReadHold_140C44300::~ReadHold_140C44300, WriteHold_140C44300::WriteHold_140C44300, WriteHold_140C44300::~WriteHold_140C44300, Guard_140C44300::Guard_140C44300, Guard_140C44300::~Guard_140C44300, ??_GRecord_140C0B2C0@@QEAAPEAXI@Z, Optional_140C516A0::Optional_140C516A0, Optional_140C516A0::Optional_140C516A0, Optional_140C516A0::~Optional_140C516A0, Infos_140C0E230::Infos_140C0E230, Infos_140C0E230::~Infos_140C0E230, std::H$03::?$_Atomic_storage::load, AccountStorage_140C0E230::IsReady, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140C0E230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "40c123c8d27df65422f44411c7775f90c242f5d9de9a79e652b5b04a44a5f2ff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:33:28",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": []
+}
