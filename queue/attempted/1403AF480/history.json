@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 15:06:09Z",
+  "released": "2026-12-23 15:20:47Z",
+  "reason": "order of two moves before both calls of 0x14035D530, whose dropped third argument takes a place in our schedule; about 140 forms tried, see NOTES.md",
+  "compiles": 25,
+  "distance": 1003,
+  "last_problem": "sub_00000001403AF480: ours is 728 bytes, the original is 711",
+  "best": true
+ }
+]
