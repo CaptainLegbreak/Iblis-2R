@@ -661,3 +661,9 @@ the register up, and submit.py refuses the match.
   clamp(min((n+1)/2, max) / max * (odd ? -1 : 1), -1, 1). The judge had not reached the constant yet. The release note says 0.5 too.
 - (2r-cx7a, 2026-12-22) 0x140620F50: 0x14063BBF0's body can't stand in another unit, because the judge applies dropped arguments to the target
   only and not to a copied-in helper (xor ecx,ecx before 0x14063C640). A tool question; noalias on the declaration went round it.
+- 2026-12-22 (chat 2r-8osc), decided on the owner's "use best judgement":
+  - 0x14143FC40 stays a target and stays matched. It is open-source parser code, but the survey does not list it or its neighbours as middleware, 0x14143F950 beside it is
+    verified too, and it is compiled with the game's own flags, the reason EnTT's code counts. Its siblings (0x14143FA90) are fair targets as well.
+  - Added to build/ltcg_dropped_args.json after checking every call site and the callee's use of the slot: 0x1404E3670:0, 0x14039C790:1, 0x14041EFA0:4, 0x1403B6D00:5,10,
+    0x140443020:4, 0x14039C240:0, 0x14040DE20:1, 0x140363730:4. Of the 38 sources that name these callees, only 0x14041CF60 became EQUAL (submitted).
+  - Withdrawn: 0x14044CA20:3,7. The callee reads argument 3.
