@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_00000001402070D0: ours is 244 bytes, the original is 240",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:52:42Z",
+  "released": "2026-12-23 22:54:17Z",
+  "reason": "one step closer: the item lookup now matches (`mov rcx,rax; ... mov ecx,ebx` default null) with an inline helper `Unit* p = nullptr; if (pInventory) p = GetLeftHand(pInventory); return p;` as in 0x1402064A0. Still open: ours tail-jumps to 0x140206270 where the image calls it and shares the epilogue, and the byte argument sits in rbx instead of rbp. Tried this session: if/else both ways, a shared zero constant.",
+  "compiles": 6,
+  "distance": 1004,
+  "last_problem": "sub_00000001402070D0: ours is 244 bytes, the original is 240"
  }
 ]
