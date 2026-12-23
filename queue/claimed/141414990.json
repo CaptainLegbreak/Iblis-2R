@@ -1,0 +1,11 @@
+{
+ "va": "0x0000000141414990",
+ "chat": "2r-l27b",
+ "contributor": "claude",
+ "claimed": "2026-12-23 10:24:40Z",
+ "batch": "2r-l27b-20261223102440",
+ "size": 1940,
+ "name": "classic::protocol::v1::game_proxy::UDPPacket::MergePartialFromCodedStream",
+ "file": "",
+ "via": "va"
+}
