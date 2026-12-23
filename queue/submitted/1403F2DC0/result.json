@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F2DC0",
+ "target": "MISSMODE_SrvDo10_BlizzardCenter",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Level, SkillId, ClassId, Owner"
+ ],
+ "functions_verified": [
+  "0x00000001403F2DC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5dd17d252f3f21b2735560fb7dc6369158952bf49d53b97f343f32db179cdcb6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:52:35",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:13:10",
+   "released": "2026-12-18 18:17:24",
+   "reason": "Actualanchoredsrvdo10 fullprimary;399baseline to417/native424 via LevelthenCalc0snapshot,calc1snapshot beforeOwner2,andtrueOwnerseparate guards. Sole2BnullClassIdLEA vsMOV plus5B Level/Calc0 branch placement; nativecapturescalc0before data-nulltest/reusesoriginalskillRAX on nonmissilebranch. EquivalentLevelassignmentinert; fullEval5formals/ordinarydeps retained.",
+   "compiles": 5,
+   "distance": 1007,
+   "last_problem": "MISSMODE_SrvDo10_BlizzardCenter: ours is 417 bytes, the original is 424",
+   "best": true
+  }
+ ]
+}
