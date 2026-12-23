@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:16Z",
+  "released": "2026-12-23 21:40:40Z",
+  "reason": "close: Codex structure, D2GAME_AssignSkill inlined at the left-hand call (as 0x140318BC0, submitted). Differs only in register choice (orig: flag r12 pushed in prologue, bAdd r15, quantity r14, skill id rsi, 0 in rbp; ours rotates them) and the first inlined SKILLS_GetSkillById loop, which the original leaves unrotated (jmp to the test). Tried for/while/break/goto/found-variable loops and c++17. See NOTES.",
+  "compiles": 14,
+  "distance": 1015,
+  "last_problem": "ITEMMODE_UpdateBookScrollSkillQuantity: ours is 752 bytes, the original is 737",
+  "best": true
+ }
+]
