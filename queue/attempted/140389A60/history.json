@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:55:07Z",
+  "released": "2026-12-23 20:32:37Z",
+  "reason": "random roll form not found",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "sub_0000000140389A60: ours is 1789 bytes, the original is 1768",
+  "best": true
+ }
+]
