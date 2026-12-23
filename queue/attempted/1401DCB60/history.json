@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "Grid_1401DCB60::sub_00000001401DCB60: ours is 363 bytes, the original is 367",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:22:13Z",
+  "released": "2026-12-23 05:22:52Z",
+  "reason": "Second look, no closer: holding the cell height in a one-member struct (by value and by reference, at either use), __restrict on the grid and taking both quotients at once still share the one load of +0x5BC. State as in the earlier note: a barrier before nRow leaves only the operand order of the lea at +0x49.",
+  "compiles": 10,
+  "distance": 5,
+  "last_problem": "Grid_1401DCB60::sub_00000001401DCB60: ours is 363 bytes, the original is 367",
+  "best": true
  }
 ]

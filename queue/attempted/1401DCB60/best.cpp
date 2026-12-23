@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 // The node's scale times all its ancestors' scales.
 struct sub_0000000140189160_Node
 {
@@ -86,6 +88,7 @@ struct PointF_1401DCB60 { float x, y; };
 inline PointF_1401DCB60 ToFloat(const Point& t) { return PointF_1401DCB60{(float)t.x, (float)t.y}; }
 inline PointF_1401DCB60 operator/(const PointF_1401DCB60& t, float f) { return PointF_1401DCB60{t.x / f, t.y / f}; }
 inline Point ToInt(const PointF_1401DCB60& t) { return Point{(int)t.x, (int)t.y}; }
+inline Point operator+(const Point& a, const Point& b) { return Point{a.x + b.x, a.y + b.y}; }
 inline Point operator-(const Point& a, const Point& b) { return Point{a.x - b.x, a.y - b.y}; }
 
 struct Grid_1401DCB60
@@ -137,7 +140,10 @@ Cell_1401DCB60 Grid_1401DCB60::sub_00000001401DCB60(Point tPoint)
     const int nDY = tPoint.y - tPos.y;
     const int nTitle = sub_00000001401DAE00(reinterpret_cast<Widget_1401DAE00*>(pGrid));
     const int nHeight = sub_00000001401DAE80(reinterpret_cast<sub_00000001401F2EB0_Object*>(pGrid));
-    const Point tDelta = {nDX, nDY + nTitle + nHeight};
+    int nBelow = nDY + nTitle;
+    for (int nOnce = 1; nOnce; --nOnce) {}
+    nBelow += nHeight;
+    const Point tDelta = {nDX, nBelow};
     const float fScale = (pGrid->pParent ? sub_0000000140189160(pGrid->pParent) : 1.0f) * pGrid->fScale;
     const Point tLocal = ToInt(ToFloat(tDelta) / fScale);
     const Point tCell = {tLocal.x - pGrid->nLeft, tLocal.y - pGrid->nTop};
@@ -146,13 +152,13 @@ Cell_1401DCB60 Grid_1401DCB60::sub_00000001401DCB60(Point tPoint)
     if (nX < 0 || nY < 0)
         return Cell_1401DCB60(-1, -1);
     const int nRows = GetRows(pGrid);
-    const int nStepX = pGrid->nGapX + pGrid->nCellWidth;
-    const int nStepY = pGrid->nCellHeight + pGrid->nGapY;
-    const int nColumn = nX / nStepX;
-    if (nColumn >= 4 || nX % nStepX >= pGrid->nCellWidth)
+    const Point tStep = {pGrid->nGapX + pGrid->nCellWidth, pGrid->nCellHeight + pGrid->nGapY};
+    const int nColumn = nX / tStep.x;
+    if (nColumn >= 4 || nX % tStep.x >= pGrid->nCellWidth)
         return Cell_1401DCB60(-1, -1);
-    const int nRow = nY / nStepY;
-    if (nRow >= nRows || nY % nStepY >= pGrid->nCellHeight)
+    _ReadWriteBarrier();
+    const int nRow = nY / tStep.y;
+    if (nRow >= nRows || nY % tStep.y >= pGrid->nCellHeight)
         return Cell_1401DCB60(-1, -1);
     const int nIndex = (nRows - nRow - 1) * 4 + nColumn;
     if (nIndex >= pGrid->nLevel)
