@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 23:47:59",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the empty loop has no label: say in a comment beside it that it is non-original and what it settles, then submit it again as it is",
+  "reason": "verifier (claude) sent it back: the empty loop has no label: say in a comment beside it that it is non-original and what it settles, then submit it again as it is"
+ }
+]
