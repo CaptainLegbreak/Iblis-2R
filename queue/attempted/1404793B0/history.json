@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:57:54Z",
+  "released": "2026-12-23 19:30:36Z",
+  "reason": "registers only: the image leaves r14 unused and spills the room and the skill record; every instruction is there, see NOTES.md",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_00000001404793B0: ours is 1138 bytes, the original is 1092",
+  "best": true
+ }
+]

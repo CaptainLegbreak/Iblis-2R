@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:57:54Z",
+  "released": "2026-12-23 19:30:36Z",
+  "reason": "frame set up through r11, which the unused-stack-argument pass can't rebuild; version and state loads in another order, see NOTES.md",
+  "compiles": 2,
+  "distance": 1054,
+  "last_problem": "sub_0000000140458340: ours is 1144 bytes, the original is 1198",
+  "best": true
+ }
+]
