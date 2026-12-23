@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:08:45Z",
+  "released": "2026-12-23 18:53:18Z",
+  "reason": "1,244 of 1,230 bytes, one place: the second type test (+0x1DE..+0x216). The original keeps the list in rbx, writes mov rbx,rdi when the type walk ends without a hit and tests rbx once behind both; ours makes test rax,rax; mov rbx,0; cmovne rbx,rsi",
+  "compiles": 61,
+  "distance": 1001,
+  "last_problem": "sub_0000000140CA8B20: ours is 1244 bytes, the original is 1230",
+  "best": true
+ }
+]
