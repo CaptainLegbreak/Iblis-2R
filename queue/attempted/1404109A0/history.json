@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:55:07Z",
+  "released": "2026-12-23 20:32:11Z",
+  "reason": "assert block order against the epilogue's place",
+  "compiles": 10,
+  "distance": 1076,
+  "last_problem": "sub_00000001404109A0: ours is 1652 bytes, the original is 1564",
+  "best": true
+ }
+]
