@@ -9,5 +9,16 @@
   "distance": 1005,
   "last_problem": "sub_00000001407F6340: ours is 195 bytes, the original is 177",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:43:47Z",
+  "released": "2026-12-23 11:01:13Z",
+  "reason": "C++17: the index search is the original's but for the operand order of one cmp. Left: the original computes the in-place address once for the two later Data() calls (lea rax,[r9+27h] before the heap test, and in both arms, rcx = first result, rax kept for the second), ours computes it in each arm, 3 bytes less. Tried five forms of Data(), three of the use count test; walk 340 s.",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1407F6340\\candidate.cpp(54): error C3861: 'ArgCopy_E': identifier not found",
+  "best": true
  }
 ]

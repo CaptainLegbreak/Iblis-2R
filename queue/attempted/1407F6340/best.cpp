@@ -1,3 +1,13 @@
+// iblis: std:c++17
+
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> struct ArgClass_E { T n; __forceinline ArgClass_E(const ArgClass_E& o) : n(o.n) {} };
+template<class T> __forceinline T ArgCopy_E(const T& r) { return ArgClass_E<T>((const ArgClass_E<T>&)r).n; }
+template<class T> __forceinline T ArgValue_E(T v) { return v; }
+template<class T> struct Par_E { T n; __forceinline Par_E(T x) : n(x) {} };
+template<class T> __forceinline T SampleA_E(const T& r) { const T n = r; _ReadWriteBarrier(); return n; }
+template<class T> __forceinline T SampleB_E(const T& r) { _ReadWriteBarrier(); return r; }
 extern int g_0000000141D38140;   // 0x0000000141D38140
 
 struct Entry_1407F6340
@@ -14,27 +24,23 @@ struct SmallArray_1407FA800
     unsigned int pad;
     Entry_1407F6340* heap;      // 0x08
 
-    __forceinline Entry_1407F6340* Data() { return (int)bits < 0 ? heap : (Entry_1407F6340*)((unsigned long long)((char*)this + 0xF) & ~7ull); }
+    __forceinline Entry_1407F6340* Data() { if (bits >> 31) return heap; return (Entry_1407F6340*)(((unsigned long long)&heap + 7) & ~7ull); }
     unsigned int Size() const { return bits & 0x7FFFFFFF; }
     void Erase(unsigned first, unsigned last);   // 0x00000001407FA800
 
     __forceinline unsigned int Find(void* pObject)
     {
-        unsigned int nFound = 0xFFFFFFFF;
-        unsigned int i = 0;
-        unsigned int nSize = Size();
-        if (nSize)
+
+        struct W_nFound_0 { unsigned int v; }; W_nFound_0 w_nFound; w_nFound.v = 0xFFFFFFFF; unsigned int& nFound = w_nFound.v;
+        { unsigned int i = 0; if ( i < (Size())) do
         {
-            Entry_1407F6340* pData = Data();
-            for (; i < nSize; ++i)
+            if (Data()[i].pObject == pObject)
             {
-                if (pData[i].pObject == pObject)
-                {
-                    nFound = i;
-                    break;
-                }
+                nFound = i;
+                break;
             }
-        }
+             ++i;
+        } while ( i < (Size())); }
         return nFound;
     }
 };
@@ -49,12 +55,13 @@ struct Registry_1407F6340
 // 0x00000001407F6340
 void sub_00000001407F6340(void* pObject, Registry_1407F6340** ppRegistry)
 {
-    Registry_1407F6340* pRegistry = *ppRegistry;
+    Registry_1407F6340* o_pRegistry = *ppRegistry;
+    Registry_1407F6340*& pRegistry = o_pRegistry;
     if (pRegistry)
     {
-        unsigned int nIndex = pRegistry->tEntries.Find(pObject);
+        unsigned int nIndex = pRegistry->tEntries.Find(ArgCopy_E(pObject));
         if (nIndex != (unsigned int)g_0000000141D38140 && pRegistry->tEntries.Data()[nIndex].nCount > 0
             && --pRegistry->tEntries.Data()[nIndex].nCount == 0)
-            pRegistry->tEntries.Erase(nIndex, nIndex + 1);
+            { auto t_2472 = nIndex + 1; pRegistry->tEntries.Erase(nIndex, t_2472); }
     }
 }
