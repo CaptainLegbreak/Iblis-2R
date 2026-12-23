@@ -4334,6 +4334,33 @@
    "sites": 1,
    "manual": true,
    "evidence": "The body never reads the incoming rcx: the first touch, at +0x1A, writes it, and no branch comes before that. The only call, 0x140CAEC12 in 0x140CAE8C0, sets rdx and r8 but not rcx after the calls that every path to it ends with; no jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Checked by the earlier verifier (docs/handoff/verifier.md, section on passed arguments) and again by 2r-l26c."
+  },
+  "0x00000001412EDC90": {
+   "name": "",
+   "dropped": [
+    4
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "PCRE's init_frame, `stacktop`, used only in debug asserts. The five calls, 0x1412FE6CF, 0x1413004C0, 0x141301619, 0x141303D69 and 0x14130828C, never write [rsp+20h]; no jumps, address uses or pointers to it. The body never reads the slot, it only writes it at +0x532 as an argument of its own closing jump. The recorded definition declares it. Checked by 2r-l26c and the verifier (2r-c104, docs/handoff/verifier-requests.md)."
+  },
+  "0x00000001404587F0": {
+   "name": "",
+   "dropped": [
+    9
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The only call, 0x1404592C1 in 0x140459040, sets [rsp+40h] and [rsp+50h] on both paths but never [rsp+48h]; no jumps, address uses or pointers to it. The body never touches the slot ([rsp+138h] there). Not recorded yet: its definition has to declare the argument. Checked by 2r-l26c and the verifier (2r-c104, docs/handoff/verifier-requests.md)."
+  },
+  "0x00000001403BD5F0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 9,
+   "manual": true,
+   "evidence": "The body writes rcx before it reads it on every path and passes it nowhere. None of the nine calls sets rcx for it: 0x1403BF1BE, 0x1403BF563, 0x1403BFBD1, 0x1403C0BA5, 0x1403C1376, 0x1403C185F, 0x1403C1D32, 0x1403C1E52 and 0x1403C284E hold what a call left or a value used for something else; no jumps, address uses or pointers to it. The recorded definition declares it. Checked by 2r-l26c, 2r-cx7a and the verifier (2r-c104, docs/handoff/verifier-requests.md)."
   }
  }
 }
