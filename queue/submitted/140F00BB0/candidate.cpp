@@ -167,6 +167,26 @@ struct MemberInfo
     {
     }
 
+    // The same for a list member that follows the first one.
+    __forceinline MemberInfo(int nKindIn, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn, bool bList)
+        : pVtbl(g_00000001417320E0), nKind(bList ? nKindIn | 0x80000000 : nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1), szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0) {}
+
+    // The same for a member whose settings come right after it.
+    __forceinline MemberInfo(ClassInfo* pClassIn, const char* szNameIn, int nKindIn, bool bList, void* pValueIn)
+    {
+        pVtbl = g_00000001417320E0;
+        pValue = pValueIn;
+        if (bList)
+            nKind = nKindIn | 0x80000000;
+        else
+            nKind = nKindIn;
+        szName = szNameIn;
+        pTraits = this + 1;
+        pClass = pClassIn;
+        tIndex.nValue = -1;
+        szCategory = pClassIn ? pClassIn->szCategory : 0;
+    }
+
     // The same for a member that follows another.
     __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
     {
@@ -196,9 +216,7 @@ struct MemberInfo
     }
 
     // Joins the settings of a whole number member with this one's.
-    MemberInfo* sub_0000000140F072E0(const struct IntSettings& tOther);   // 0x0000000140F072E0
-    // The same where the compiler put it in place.
-    __forceinline MemberInfo* ApplyHere(const struct IntSettings& tOther);
+    MemberInfo* sub_0000000140F072E0(const struct IntSettingsData& tOther);   // 0x0000000140F072E0
 
     // Joins the settings of a number member with this one's.
     MemberInfo* Apply(const struct NumberSettings& tSettings)
@@ -207,7 +225,7 @@ struct MemberInfo
         return this;
     }
 
-    MemberInfo* Apply(const struct IntSettings& tSettings)
+    MemberInfo* Apply(const struct IntSettingsData& tSettings)
     {
         sub_0000000140F07AF0((struct Settings_140F07AF0*)((char*)this + 0x40), (struct Settings_140F07AF0*)&tSettings);
         return this;
@@ -291,6 +309,22 @@ struct Slot
     Slot();   // 0x00000001407E3970
 };
 
+struct TextData
+{
+    virtual void Destroy(int nFlags);
+    volatile long nRefs;                // 0x08
+};
+struct StartText
+{
+    TextData* pData;                    // 0x00
+
+    __forceinline StartText(TextData* pDataIn = 0) : pData(pDataIn)
+    {
+        if (pData)
+            pData->nRefs++;
+    }
+};
+
 // A member's settings when it keeps two strings.
 struct Traits80
 {
@@ -304,10 +338,10 @@ struct Traits80
     void* p58;                          // 0x58
     Storage* pStorage;                  // 0x60
     Slot aSlots[2];                     // 0x68
-    void* p78;                          // 0x78
+    StartText tStart;                   // 0x78
     Storage tStorage;                   // 0x80
 
-    __forceinline Traits80() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage), p78(0) {}
+    __forceinline Traits80() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage) {}
 };
 
 // A member's settings when it holds a list.
@@ -376,7 +410,7 @@ extern long long g_0000000141E0EE88;   // 0x0000000141E0EE88
 struct Member2Base : MemberInfo
 {
     __forceinline Member2Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
-        : MemberInfo(0x13, true, pClass, szName, pValue, pTraits)
+        : MemberInfo(0x13, pClass, szName, pValue, pTraits, true)
     {
         pVtbl = g_0000000141755E28;
     }
@@ -398,8 +432,8 @@ extern long long g_0000000141E0ED78;   // 0x0000000141E0ED78
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member3Base : MemberInfo
 {
-    __forceinline Member3Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
-        : MemberInfo(0x13, true, pClass, szName, pValue, pTraits)
+    __forceinline Member3Base(ClassInfo* pClass, const char* szName, void* pValue)
+        : MemberInfo(pClass, szName, 0x13, true, pValue)
     {
         pVtbl = g_0000000141755E28_Second;
     }
@@ -410,7 +444,7 @@ struct Member3 : Member3Base
     Traits88 tTraits;                    // 0x40
 
     __forceinline Member3(ClassInfo* pClass, const char* szName, void* pValue)
-        : Member3Base(pClass, szName, pValue, &tTraits)
+        : Member3Base(pClass, szName, pValue)
     {
         tTraits.p48 = &g_0000000141E0ED78;
     }
@@ -443,8 +477,8 @@ extern const char g_0000000141755EA8[];   // 0x0000000141755EA8
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member5Base : MemberInfo
 {
-    __forceinline Member5Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
-        : MemberInfo(0x7, false, pClass, szName, pValue, pTraits)
+    __forceinline Member5Base(ClassInfo* pClass, const char* szName, void* pValue)
+        : MemberInfo(pClass, szName, 0x7, false, pValue)
     {
         pVtbl = g_0000000141755EA8;
     }
@@ -455,7 +489,7 @@ struct Member5 : Member5Base
     Traits78 tTraits;                    // 0x40
 
     __forceinline Member5(ClassInfo* pClass, const char* szName, void* pValue)
-        : Member5Base(pClass, szName, pValue, &tTraits)
+        : Member5Base(pClass, szName, pValue)
     {
         tTraits.p48 = 0;
     }
@@ -468,6 +502,7 @@ bool sub_00000001407E9260();   // 0x00000001407E9260
 int sub_0000000140F02D20(char*);   // 0x0000000140F02D20
 int sub_0000000140F02D40(char*);   // 0x0000000140F02D40
 int sub_0000000140F02D30(char*);   // 0x0000000140F02D30
+struct Later {};
 struct Handler
 {
     void* pObject;                      // 0x00
@@ -491,6 +526,8 @@ struct Settings
     const char* szCaption;              // 0x58
     void* p60;                          // 0x60
 
+    // Filled in by the function that gets it.
+    __forceinline explicit Settings(Later) {}
     Settings() : nFlags(0)
     {
         tHandler08.pObject = 0;
@@ -617,13 +654,14 @@ struct Entry
 };
 struct Array_140816520;
 bool sub_0000000140816520(Array_140816520* pArray, unsigned int nCount);   // 0x0000000140816520
-struct EntryArray
+struct EntryStore
 {
     Entry* pData;                       // 0x00
     unsigned int nSize;                 // 0x08
     unsigned int nCapacity;             // 0x0C
 
-    EntryArray() : pData(0), nSize(0), nCapacity(0) {}
+    explicit EntryStore(Later) {}
+    EntryStore() : pData(0), nSize(0), nCapacity(0) {}
     // How much room to make for n elements.
     static unsigned int Grown(unsigned int n)
     {
@@ -649,6 +687,13 @@ struct EntryArray
             new (pSlot) Entry(tEntry);
         return nIndex;
     }
+};
+
+// The same, freed with its owner.
+struct EntryArray : EntryStore
+{
+    EntryArray() {}
+    explicit EntryArray(Later t) : EntryStore(t) {}
     ~EntryArray()
     {
         if (pData)
@@ -687,6 +732,7 @@ struct NumberSettings : Settings
     float aLimits[3];                   // 0x68
     EntryArray tEntries;                // 0x78
 
+    __forceinline NumberSettings() : Settings(Later()), tEntries(Later()) {}
     NumberSettings(int nWhich, float tValue) : Settings(&tEntries)
     {
         aLimits[nWhich] = tValue;
@@ -713,68 +759,77 @@ struct NumberSettings : Settings
 };
 
 // The same for a whole number.
-struct IntSettings : Settings
+struct IntSettingsData : Settings
 {
-    int aLimits[3];                   // 0x68
-    EntryArray tEntries;                // 0x78
+    int aLimits[3];                     // 0x68
+    EntryStore tEntries;                // 0x78
 
-    IntSettings(int nWhich, int nValue) : Settings(&tEntries)
+    __forceinline IntSettingsData(int nWhich, int nValue) : Settings((EntryArray*)&tEntries)
     {
         aLimits[nWhich] = nValue;
         nFlags = 1 << nWhich;
     }
-    IntSettings(const char* szName, int nValue) : Settings(&tEntries) { tEntries.PushBack(Entry(szName, nValue)); }
-    IntSettings(const IntSettings& tOther);   // 0x0000000140F075D0
-    // 0x00000001407EA2B0
-    ~IntSettings() {}
-
-    // Joins other settings of the same kind with these.
-    __forceinline void Join(const IntSettings& tOther)
-    {
-        unsigned int nCount = tOther.tEntries.nSize;
-        if (nCount)
-        {
-            EntryArray& tMine = tEntries;
-            unsigned int nTotal = tMine.nSize + nCount;
-            if (nTotal > tMine.nCapacity)
-                sub_0000000140816520((Array_140816520*)&tMine, nTotal);
-            for (unsigned int i = 0; i < nCount; ++i)
-            {
-                const Entry& tFrom = tOther.tEntries.pData[i];
-                Entry tEntry(tFrom.szName, tFrom.nValue);
-                tMine.PushBack(tEntry);
-            }
-        }
-        if (tOther.nFlags & 4)
-            aLimits[2] = tOther.aLimits[2];
-        if (tOther.nFlags & 1)
-            aLimits[0] = tOther.aLimits[0];
-        if (tOther.nFlags & 2)
-            aLimits[1] = tOther.aLimits[1];
-        sub_00000001407EED70((Settings_1407EED70*)this, (const Settings_1407EED70*)&tOther);
-    }
+    __forceinline IntSettingsData(const char* szName, int nValue) : Settings((EntryArray*)&tEntries) { tEntries.PushBack(Entry(szName, nValue)); }
+    IntSettingsData(const IntSettingsData& tOther);   // 0x0000000140F075D0
 
     // These settings joined with others, as a new object.
-    IntSettings With(const Settings& tOther) const
+    template <class Result>
+    __forceinline Result With(const Settings& tOther) const
     {
-        IntSettings tResult(*this);
+        Result tResult(*this);
         sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
         return tResult;
     }
-    IntSettings With(const IntSettings& tOther) const
+    template <class Result>
+    __forceinline Result With(const IntSettingsData& tOther) const
     {
-        IntSettings tResult(*this);
+        Result tResult(*this);
         sub_0000000140F07AF0((Settings_140F07AF0*)&tResult, (Settings_140F07AF0*)&tOther);
         return tResult;
     }
-
 };
 
-__forceinline MemberInfo* MemberInfo::ApplyHere(const IntSettings& tOther)
+// Settings freed in place.
+struct IntSettings : IntSettingsData
 {
-    ((IntSettings*)((char*)this + 0x40))->Join(tOther);
-    return this;
-}
+    __forceinline IntSettings(int nWhich, int nValue) : IntSettingsData(nWhich, nValue) {}
+    __forceinline IntSettings(const char* szName, int nValue) : IntSettingsData(szName, nValue) {}
+    __forceinline IntSettings(const IntSettingsData& tOther) : IntSettingsData(tOther) {}
+    __forceinline IntSettings(const IntSettings& tOther) : IntSettingsData(tOther) {}
+    __forceinline ~IntSettings()
+    {
+        if (tEntries.pData)
+        {
+            FreeMemory(tEntries.pData);
+            tEntries.pData = 0;
+        }
+    }
+};
+
+// Settings freed in place through the free function that is not inlined, as the sixth object below is.
+void sub_00000001407E3010(void* pMemory, int nFlags);   // 0x00000001407E3010
+struct HelperFreedSettings : IntSettingsData
+{
+    __forceinline HelperFreedSettings(const char* szName, int nValue) : IntSettingsData(szName, nValue) {}
+    __forceinline ~HelperFreedSettings()
+    {
+        if (tEntries.pData)
+        {
+            sub_00000001407E3010(tEntries.pData, 0);
+            tEntries.pData = 0;
+        }
+    }
+};
+
+// Settings freed through the destructor's own function, as the first five objects below are.
+struct CalledSettings : IntSettingsData
+{
+    __forceinline CalledSettings(int nWhich, int nValue) : IntSettingsData(nWhich, nValue) {}
+    __forceinline CalledSettings(const char* szName, int nValue) : IntSettingsData(szName, nValue) {}
+    __forceinline CalledSettings(const IntSettingsData& tOther) : IntSettingsData(tOther) {}
+    __forceinline CalledSettings(const CalledSettings& tOther) : IntSettingsData(tOther) {}
+    ~CalledSettings();   // 0x00000001407EA2B0
+};
 
 
 // 3 numbers of one value.
@@ -849,11 +904,82 @@ inline MemberInfo* MemberInfo::Apply(const Vec3Settings& tSettings)
 }
 
 
-// The settings of a number member that starts with a value.
-NumberSettings sub_0000000140F6BE30(const float& tValue);   // 0x0000000140F6BE30
+// What the function below fills in, seen as the words that it writes.
+struct Variant_140F6BE80
+{
+    int nType;                          // 0x00
+    void* p08;
+    void* p10;
+    void* p18;
+    void* p20;
+    void* p28;
+    void* p30;
+    void* p38;
+    void* p40;
+    void* p48;
+    int n50;
+    void* p58;
+    void* pStorage;                     // 0x60
+    int nValue68;                       // 0x68
+    int nPad6C;
+    int nValue70;                       // 0x70
+    int nPad74;
+    unsigned long long aInline[2];      // 0x78
+};
 
-// The settings of a number member with a smallest value.
-NumberSettings sub_0000000140F6BE80(const float& tValue);   // 0x0000000140F6BE80
+// The settings of a number member with a smallest value. Defined here because link-time code knew that it leaves r9 alone.
+// 0x0000000140F6BE80
+static __declspec(noinline) Variant_140F6BE80* sub_0000000140F6BE80(Variant_140F6BE80* pThis, const int* pValue)
+{
+    pThis->nType = 0;
+    unsigned long long* pInline = pThis->aInline;
+    pThis->pStorage = pInline;
+    pInline[0] = 0;
+    pInline[1] = 0;
+    pThis->p48 = nullptr;
+    pThis->n50 = 0;
+    pThis->p58 = nullptr;
+    pThis->nValue68 = *pValue;
+    pThis->p08 = nullptr;
+    pThis->p10 = nullptr;
+    pThis->p18 = nullptr;
+    pThis->p20 = nullptr;
+    pThis->p28 = nullptr;
+    pThis->p30 = nullptr;
+    pThis->p38 = nullptr;
+    pThis->p40 = nullptr;
+    pThis->nType = 1;
+    return pThis;
+}
+
+// The settings of a number member that starts with a value.
+// 0x0000000140F6BE30
+static __declspec(noinline) Variant_140F6BE80* sub_0000000140F6BE30(Variant_140F6BE80* pThis, const int* pValue)
+{
+    pThis->nType = 0;
+    unsigned long long* pInline = pThis->aInline;
+    pThis->pStorage = pInline;
+    pInline[0] = 0;
+    pInline[1] = 0;
+    pThis->p48 = nullptr;
+    pThis->n50 = 0;
+    pThis->p58 = nullptr;
+    pThis->nValue70 = *pValue;
+    pThis->p08 = nullptr;
+    pThis->p10 = nullptr;
+    pThis->p18 = nullptr;
+    pThis->p20 = nullptr;
+    pThis->p28 = nullptr;
+    pThis->p30 = nullptr;
+    pThis->p38 = nullptr;
+    pThis->p40 = nullptr;
+    pThis->nType = 4;
+    return pThis;
+}
+
+// The same two for a value at hand; they build the settings in the place they get.
+__forceinline NumberSettings& StartAt(float tValue, NumberSettings&& tPlace = NumberSettings()) { return *(NumberSettings*)sub_0000000140F6BE30((Variant_140F6BE80*)&tPlace, (const int*)&tValue); }
+__forceinline NumberSettings& AtLeast(float tValue, NumberSettings&& tPlace = NumberSettings()) { return *(NumberSettings*)sub_0000000140F6BE80((Variant_140F6BE80*)&tPlace, (const int*)&tValue); }
 
 // Registers the class with its reflected members.
 // 0x0000000140F00BB0
@@ -872,7 +998,7 @@ ClassInfo* sub_0000000140F00BB0(char* pObject)
         ->Apply(Settings((void*)sub_00000001407E9260))
         ->Category("Bounds")
         ->Add<Member5>("BoundsMode", pObject + 0x80)
-        ->Apply(IntSettings(2, 0).With(IntSettings("None", 0)).With(IntSettings("ExplicitWorld", 1)).With(IntSettings("ExplicitLocal", 2)).With(Settings("Determines if the effect instance will store explicit static bounds for culling inside the game-engine.")))
+        ->Apply(CalledSettings(2, 0).With<CalledSettings>(CalledSettings("None", 0)).With<CalledSettings>(CalledSettings("ExplicitWorld", 1)).With<IntSettings>(HelperFreedSettings("ExplicitLocal", 2)).With<IntSettings>(Settings("Determines if the effect instance will store explicit static bounds for culling inside the game-engine.")))
         ->sub_0000000140F06F30("StaticBoundsMin", pObject + 0x84)
         ->Apply(Vec3Settings(Vec3(-0.1f)) << Settings((void*)sub_00000001400A8580) << Settings((Handler38*)sub_0000000140F02D20) << Settings("Min xyz corner of the bounding box"))
         ->sub_0000000140F06F30("StaticBoundsMax", pObject + 0x90)
@@ -881,18 +1007,18 @@ ClassInfo* sub_0000000140F00BB0(char* pObject)
         ->Add<Member_140F079B0>("LODMetricOverride", pObject + 0x9C)
         ->Apply(Settings("If enabled, will override the default LOD metrics for all layers which do not have an explicit LOD override. Otherwise, will use the project default settings"))
         ->Add<Member_140F07A50>("LODDistanceMin", pObject + 0xA0)
-        ->Apply(sub_0000000140F6BE30(-1.0f).With(Settings(17)).With(Settings((Handler38*)sub_0000000140F02D40)).With(Settings("Distance below which the LOD level is at highest detail (lod = 0.0).\nA negative value will use the project default.")))
+        ->Apply(StartAt(-1.0f).With(Settings(17)).With(Settings((Handler38*)sub_0000000140F02D40)).With(Settings("Distance below which the LOD level is at highest detail (lod = 0.0).\nA negative value will use the project default.")))
         ->Add<Member_140F07A50>("LODDistanceMax", pObject + 0xA4)
-        ->Apply(sub_0000000140F6BE30(-1.0f).With(Settings(17)).With(Settings((Handler38*)sub_0000000140F02D40)).With(Settings("Distance above which the LOD level is at lowest detail (lod = 1.0).\nA negative value will use the project default.")))
+        ->Apply(StartAt(-1.0f).With(Settings(17)).With(Settings((Handler38*)sub_0000000140F02D40)).With(Settings("Distance above which the LOD level is at lowest detail (lod = 1.0).\nA negative value will use the project default.")))
         ->Category("Prewarm")
         ->Add<Member_140F079B0>("EnablePrewarm", pObject + 0xA8)
         ->Apply(SwitchSettings(false).With(Settings("Enable the effect prewarm.")))
         ->Add<Member_140F07A50>("PrewarmTime", pObject + 0xAC)
-        ->Apply(sub_0000000140F6BE30(0.0f).With(sub_0000000140F6BE80(0.0f)).With(Settings((Handler38*)sub_0000000140F02D30)).With(Settings("Default prewarm time when starting the effect.\n(Can be overridden in-engine)")))
+        ->Apply(StartAt(0.0f).With(AtLeast(0.0f)).With(Settings((Handler38*)sub_0000000140F02D30)).With(Settings("Default prewarm time when starting the effect.\n(Can be overridden in-engine)")))
         ->Add<Member_140F07A50>("PrewarmMaxTickDelta", pObject + 0xB0)
-        ->Apply(sub_0000000140F6BE30(0.2f).With(sub_0000000140F6BE80(0.001f)).With(Settings((Handler38*)sub_0000000140F02D30)).With(Settings("Maximum delta time used to subdivide and compute the first frame to prewarm the effect.")))
+        ->Apply(StartAt(0.2f).With(AtLeast(0.001f)).With(Settings((Handler38*)sub_0000000140F02D30)).With(Settings("Maximum delta time used to subdivide and compute the first frame to prewarm the effect.")))
         ->Add<IntMember>("PrewarmMaxTickCount", pObject + 0xB4)
-        ->sub_0000000140F072E0(IntSettings(2, 10).With(IntSettings(0, 1)).With(Settings((Handler38*)sub_0000000140F02D30)).With(Settings("Maximum subdivisions to prewarm the effect.\nIf the maximum subdivisions isn't enough to prewarm the default time with the maximum delta time, the maximum delta time will be grown accordingly.")));
+        ->sub_0000000140F072E0(IntSettings(2, 10).With<IntSettings>(IntSettings(0, 1)).With<IntSettings>(Settings((Handler38*)sub_0000000140F02D30)).With<IntSettings>(Settings("Maximum subdivisions to prewarm the effect.\nIf the maximum subdivisions isn't enough to prewarm the default time with the maximum delta time, the maximum delta time will be grown accordingly.")));
     pClass->Finish(pObject);
     return pClass;
 }
