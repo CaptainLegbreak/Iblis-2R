@@ -1,0 +1,16 @@
+{
+ "va": "0x0000000140FE7870",
+ "chat": "2r-twin2",
+ "contributor": "claude",
+ "reason": "MSVC register allocation: out-pointer helper body 140F08780 is 66 bytes equal and helper 140F088A0 is 160 bytes equal, stack footprint is 0x118, but allocator colors pD/pStore/pA/pB/pC differently (896 bytes best; struct-return variant hits 925 with 3 extra copy instructions), so size/frame/registers do not converge.",
+ "released": "2026-12-23 12:06:16Z",
+ "attempts": 1,
+ "tries": [
+  {
+   "time": "2026-12-23 04:01:40",
+   "status": "DIFF",
+   "distance": null,
+   "first_problem": "sub_0000000140FE7870: ours is 896 bytes, the original is 925"
+  }
+ ]
+}
