@@ -126,8 +126,8 @@ int sub_0000000140116EB0(int nValue, int nMultiplier, int nDivisor);   // 0x0000
 int BaseStat(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x0000000140250EA0
 void sub_0000000140252850(unsigned char nVersion, void* pStatList);   // 0x0000000140252850
 void STATLIST_FreeStatList(unsigned char nVersion, List* pList);   // 0x0000000140253270
-void SetStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
-int sub_0000000140256210(D2UnitStrc* pUnit);   // 0x0000000140256210
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
+int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x0000000140256210
 void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int bSet);   // 0x000000014029D1C0
 void sub_0000000140379F40(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x0000000140379F40
 // iblis: differs the second argument is loaded as a byte here, which an int parameter does not give
@@ -197,13 +197,13 @@ void sub_000000014044F760(unsigned char nVersion, D2UnitStrc* pUnit, int nState)
     {
         const int nLevel = STATLIST_GetBaseStatValue(nVersion, pStatList, 176, 0);
         const int nMaxLife = STATLIST_GetBaseStatValue(nVersion, pStatList, 177, 0);
-        const int nConvertedMaxLife = sub_0000000140256210(pUnit) >> 8;
+        const int nConvertedMaxLife = STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
         const int nConvertedLife = STATLIST_UnitGetStatValue(pUnit, 6, 0) >> 8;
         int nLife = sub_0000000140116EB0(nMaxLife, nConvertedLife, nConvertedMaxLife);
         nLife = MIN(MAX(nLife, 1), nConvertedMaxLife);
-        SetStat(pUnit, 12, nLevel, 0);
-        SetStat(pUnit, 6, nLife << 8, 0);
-        SetStat(pUnit, 7, nMaxLife << 8, 0);
+        STATLIST_SetUnitStat(pUnit, 12, nLevel, 0);
+        STATLIST_SetUnitStat(pUnit, 6, nLife << 8, 0);
+        STATLIST_SetUnitStat(pUnit, 7, nMaxLife << 8, 0);
         STATLIST_FreeList(nVersion, pUnit, pStatList);
     }
     pStatList = STATLIST_GetStatListFromUnitAndFlag(pUnit, 8);
