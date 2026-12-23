@@ -182,3 +182,14 @@ How it works:
 - 2026-12-23 (chat 2r-8osc), for build/ltcg_dropped_args.json: `0x00000001405F0A30` arguments 2, 3, 4, 5 and 7 (r8, r9, [rsp+20h], [rsp+28h], [rsp+38h]): neither of its 2 call sites (0x1401D68B0,
   0x1401D7220) sets them. `0x00000001401D7C90` argument 3 (r9): its one call site (0x1401D68B0) doesn't set it, and the callee writes r9 before reading it. In 1.14d these are the cell's
   position, the screen position and the draw mode, and a constant 0.
+- 2026-12-23 (chat 2r-8osc), `argument`, for build/ltcg_dropped_args.json. With these entries in a local copy of the table, 0x1400C0180 (724 bytes) and 0x14035FEE0 (684 bytes) are byte-equal;
+  the sources are in docs/handoff/lane8osc/waiting/, ready to submit.
+  - `0x00000001402852F0` argument 6 ([rsp+30h]): none of its 14 call sites (12 callers) sets it. D2MOO's INVENTORY_PlaceItemInGrid has seven parameters; callers' frames keep the slot. The body reads that
+    slot only as the home of two locals that nobody wrote (the item record is missing). Also needed by the open 0x140287420 and 0x1400C0EC0.
+  - `0x0000000140285CC0` argument 2 (r8): none of its 17 call sites sets it; the verified body names it `nUnused`.
+  - `0x0000000140430750` argument 4 ([rsp+20h]): none of its 4 call sites (0x14035FEE0, 0x140360190, 0x140360340, 0x1403D4B30) sets it; the verified body never reads it.
+- 2026-12-23 (chat 2r-8osc), `question`: a search loop entered by a jump to its test. 15 open functions have `mov p,[list]; jmp test; (align) body: ...; mov p,[p+8]; test: test p,p; jne body`, and no matched one has it.
+  Our compiler repeats the test at the entry (`test p,p; je end`), whatever the source form, also with /GL and /LTCG. In 0x14028FAC0 (96 bytes) that is the only difference: 5 bytes at +0x1B,
+  `48 85 C0 74 1A` against `EB 18 0F 1F 00`, the same length because the jump is followed by the loop's alignment. Is this a layout choice of the profile-guided build that match.py could fold, like the
+  static guards? The others: 0x1401BB1C0, 0x1401BB3F0, 0x1401BB660 (all three inline the same list search), 0x14033DFC0, 0x1400CD2E0, 0x1403B61A0, 0x14033E200, 0x140318140, 0x1400EDD70, 0x14048DB10,
+  0x1404B1FC0, 0x14048A310 (twice), 0x140CF7990.

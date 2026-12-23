@@ -4909,3 +4909,20 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
   The compiler merges the two, but only after it has handed out the registers.
 - **`test dword ptr [rbx], 200h` where ours loads the flags and uses `bt`** (0x1402E01F0): the inlined town test before it. Its `switch` needs a `default: return 0;` after an early return for a null room.
 - **A getter through a data table, `return 0` first in one use and last in another** (0x1403D5290): test the index against the table's count in the getter itself, then call the record function, which tests it again.
+
+## Codex pairs written by hand, and the order of assert blocks (2r-8osc, 2026-12-23)
+
+- **High-confidence Codex pairs of 500 to 800 bytes that nobody tried** often match in three to five compiles when written by hand from the Codex body with
+  `__forceinline` helpers for every Codex callee that has no call (0x14026C8F0, 0x140289460, 0x14030BB70, 0x140337450, 0x140142C20).
+- **An assert inside an inlined packet sender comes first after the return**: `if (pClient) { ...; return; } D2_ASSERT(false);`. The asserts of a loop further down then go last (0x140337450).
+- **`or [p+128h],1; cmp [p],0; jne; or [p+128h],2`** as two memory operations: a setter with its own null check, called twice
+  (`if (pUnit) pUnit->dwFlags |= nFlag;`). Plain `|=` twice loads the flags once (0x14030BB70).
+- **A room's coordinates read through `movd` / `psrldq`**, with the level id read as an int between them: both getters test the room for null, as in 0x1403E6290 (0x140337450).
+- **The same end pointer loaded again for a second loop**: write the second as `for (x : vector)` with begin() and end(), the first as a pointer loop (0x140337450).
+- **A /GS cookie and a `movsd` + `mov word` copy of a 10-byte packet**: the sender copies it into `unsigned char abPacket[sizeof(T)]` with memcpy (0x14030BB70).
+- **`mov edx,-1; test p,p; je; mov edx,[p+4]`**: `unsigned int n = -1; if (p) n = p->dwClassId;`, not a conditional expression (0x140289460).
+- **`p ? p->nVersion : 0` as a helper with `if (!p) return 0;`** puts the null case first (`xor cl,cl; jmp`) (0x1400C0180, 0x140289460).
+- **`cmp [p],1020304h` and not `mov eax,[p]; cmp`**: return early on `!=` in the inlined getter (0x1400C0180).
+- **16 bytes of frame too many for the calls you see**: look for a stack argument no caller sets. It needs a dropped-argument entry (0x1400C0180).
+- **`switch (type) { case 0: case 1: return true; default: return false; }`** gives `test; je; cmp 1; jne` (0x140413D50). An `int` index checked with
+  `D2_ASSERT(n >= 0 && n < 14)` avoids a zero-extension (0x140142C20).
