@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140605840",
+ "target": "sub_0000000140605840",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Entry_140605840::Entry_140605840"
+ ],
+ "functions_verified": [
+  "0x0000000140605840"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a484a1fa2f9203a1d89e6013964ae62d8d0868855ac11917168a0c95f8cf586d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:06:57",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 13:38:27",
+   "released": "2026-12-13 13:42:26",
+   "reason": "Very close (kept): uninitialized copy of 0x30-byte entries with a weak-count increment at rep+0xC. Field-by-field assignment (no placement new, which adds a null test) matches everything except the double at +0x20: retail copies it with movsd, ours with an integer mov. Placement new + copy ctor gives a null check; a defaulted sub-struct copy gives movups.",
+   "compiles": 4,
+   "distance": 106,
+   "last_problem": "sub_0000000140605840: ours ends after 106 bytes, but the original continues (next byte 8b)",
+   "best": true
+  }
+ ]
+}
