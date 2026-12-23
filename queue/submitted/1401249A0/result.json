@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401249A0",
+ "target": "sub_00000001401249A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MISSILE_GetSkill, MISSILE_GetLevel, UNITS_GetXPosition, UNITS_GetYPosition"
+ ],
+ "functions_verified": [
+  "0x00000001401249A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ccb21d9f65e15e6f45b7495b9cac2b2128a7d60a3f5bc6257fdecb2fec3b0f93",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:22:26",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": []
+}
