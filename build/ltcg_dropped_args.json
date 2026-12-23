@@ -4775,6 +4775,15 @@
    "sites": 3,
    "manual": true,
    "evidence": "The body never reads rdx before writing it. None of its three calls sets it. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 23:35)."
+  },
+  "0x00000001402CA5D0": {
+   "name": "sub_00000001402CA5D0",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads rcx. The only calls, 0x1402FA06E, 0x1402FA62C and 0x1402FEF71, leave in it what their own code had there. Passed by the verifier (2r-c104, Dec 24 00:00)."
   }
  }
 }
