@@ -3818,6 +3818,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "checked 2026-12-23 by the verifier and again by 2r-l17k: both call sites (0x1402387EF, 0x140238903) leave rcx unset after the call before; the body writes rcx before any read on every path, and the recorded definition declares the unused argument"
+  },
+  "0x000000014045AA40": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and 2r-l17k: three of the six call sites (0x140457565, 0x14045760B, 0x14045AD30) leave rcx unset after the call before; at 0x14045BC35 and 0x14047E4C9 it only holds a leftover pointer and at 0x14045ABD8 it can still be the caller's own first argument; the body writes ecx at +0x2e before any read, and the recorded definition declares the unused argument"
   }
  }
 }
