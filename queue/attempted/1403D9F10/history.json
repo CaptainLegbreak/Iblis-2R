@@ -9,5 +9,16 @@
   "distance": 1018,
   "last_problem": "sub_00000001403D9F10: ours is 857 bytes, the original is 837",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:26:15Z",
+  "released": "2026-12-23 10:43:16Z",
+  "reason": "C++17, monster flag as a bit-field read through an int getter (gives test byte ptr [..+1Ah],80h). Left: in the target getter the owner's path is in rdx in the original and r8 in ours, r8d/rdx the other way round for the target's type and path after it, so ours has one mov rdx,r8 more. Tried four forms of the target getter, x and y order, Sign helper, getters of the verified tree; walk 150 s.",
+  "compiles": 4,
+  "distance": 1015,
+  "last_problem": "sub_00000001403D9F10: ours is 852 bytes, the original is 837",
+  "best": true
  }
 ]

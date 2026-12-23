@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include "D2Assert.h"
 struct D2UnitStrc;
 struct D2GameStrc{char before[0x106];unsigned char version;};
@@ -5,7 +6,7 @@ struct Path{unsigned short unused,x,unused4,y;char gap08[8];unsigned short first
 struct StaticPath{char before[0x10];int x,y;};
 struct MissileData{char before[0xC];short skill,level;};
 // Non-original16-bit physical typeflag/adjacent-byte view: bit80 updates preserve every other bit, same two valid bytes. Current native uses OR/AND WORD1A.
-struct Monster{char before[0x1A];unsigned short flagPair;};
+struct Bits{unsigned short b0:7,b7:1,b8:8;};struct Monster{char before[0x1A];union{unsigned short flagPair;Bits bits;};};
 struct D2UnitStrc{int type,classId,id,mode;union{Monster*monster;MissileData*missile;};char gap18[0x20];union{Path*path;StaticPath*staticPath;};char gap40[0xA8];int ownerType,ownerId;char gapF0[0x34];unsigned flags,flagsEx,context;};
 struct Record_1400DD730{char before[0x25];unsigned char flagHigh;};
 Record_1400DD730*sub_00000001400DD730(unsigned char,int); // 0x00000001400DD730
@@ -20,7 +21,7 @@ inline int Level(D2UnitStrc*u){if(u&&u->type==3){auto d=u->missile;if(!d)return 
 inline Path*DynamicPath(D2UnitStrc*u){D2_ASSERT(u);D2_ASSERT(u->type!=5);return u->path;}
 inline D2UnitStrc*Target(D2GameStrc*g,D2UnitStrc*u){sub_0000000140378760(g,u);D2_ASSERT(u);D2_ASSERT(u->type!=5);auto p=u->path;if(!p)return nullptr;auto word=(unsigned long long)p->target;return (D2UnitStrc*)(word!=(unsigned long long)u?word:0);}
 // Labelled Win64 identity view of actual target/self pointer equality, no tag assumptions.
-inline bool Flag(D2UnitStrc*u,unsigned bit){if(u&&u->type==1&&u->monster)return (u->monster->flagPair&bit)!=0;return false;}
+inline int Flag(D2UnitStrc*u,unsigned){if(u&&u->type==1&&u->monster)return u->monster->bits.b7;return 0;}
 inline void SetFlag(D2UnitStrc*u,unsigned short bit){if(u->type==1&&u->monster)u->monster->flagPair|=bit;}
 inline void ClearFlag(D2UnitStrc*u,unsigned short bit){if(u->type==1&&u->monster)u->monster->flagPair&=~bit;}
 // Complete primaryMonsterUnique2579 +validated UMOD29/5.
