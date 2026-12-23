@@ -83,6 +83,8 @@ void sub_0000000140C04A40()
     {
         char* pManager = sub_0000000140C062C0();
         char* pClient = *(char**)(pManager + 0x50B4A8);
+        // The state is an atomic: the image writes it with a locked exchange (xchg [rcx+50819Ch], eax at 0x140C38AA5,
+        // and at 0x140C37D25 and 0x140C387FF).
         if (pClient && ((std::atomic<int>*)(pClient + 0x50819C))->load() == 1)
         {
             void* pTarget = sub_0000000140C0FDC0(*(HashMap_140C0FDC0**)(pManager + 0x50B4A8));
