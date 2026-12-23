@@ -1,3 +1,4 @@
+Top lever line (Round 14): levers that actually moved a byte today: (1) early-return/ternary bool flow on 141071DC0 (first diff +0x46 -> +0x86, 216 -> 217 B) and (2) reversing Sum0/Sum1 call order on 1410026E0 (frame 0xa0 -> 0x90, first diff +0x11 -> +0x1f); levers that never moved a byte: removing vAt/vNoise 16-byte temps, const-reference vOffset, split/named locals, int/!!bool type changes, and verbose bool/Sum0-first ordering only moved bytes backward or changed only size/instruction count.
 # Round 7 scan notes
 
 ## Count gap: 7,032 open in the string scan vs about 10,900 open with no anchor
