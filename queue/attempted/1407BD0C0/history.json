@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "sub_00000001407BD0C0: ours is 341 bytes, the original is 340",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:18:28Z",
+  "reason": "As C++17 every instruction is right but the two locals sit the other way round on the stack: PayloadInfo at rsp+20h and the temporary at rsp+38h in the original. Tried 260 forms (storage types, padding, the copy in a member, a helper or the constructor, the swap through helpers); walk 160 s.",
+  "compiles": 4,
+  "distance": 15,
+  "last_problem": "sub_00000001407BD0C0: 15 byte(s) differ, first at +0x2e: ours 48 01 48 8d 34 40 48 c7 / original 60 01 48 8d 34 40 48 c7",
+  "best": true
  }
 ]
