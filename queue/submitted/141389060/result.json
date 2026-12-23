@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141389060",
+ "target": "sub_0000000141389060",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_141389060::Text_141389060, Text_141389060::~Text_141389060, Slot_14008F8C0::Get, Payload_1413832F0::Payload_1413832F0, Payload_1413832F0::~Payload_1413832F0, Guard_141389060::Guard_141389060, Guard_141389060::~Guard_141389060"
+ ],
+ "functions_verified": [
+  "0x0000000141389060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "004174aa2316fe32aab4591ddc51378fd27e7e96ead4cc3f691d5da20fb597cf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:03:39",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": []
+}
