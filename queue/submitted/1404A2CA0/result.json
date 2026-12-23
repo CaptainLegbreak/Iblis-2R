@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404A2CA0",
+ "target": "sub_00000001404A2CA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, StateBits, GetVersion, EnableState, AI_RollSeed, AI_RollUnitSeed"
+ ],
+ "functions_verified": [
+  "0x00000001404A2CA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x17c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1a2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eb0ec190459f9e0097ccd7a3836d905b10794ac57fe480a94c4b133b54403c3a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:23:51",
+ "contributor": "claude",
+ "chat": "2r-l19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:58:23Z",
+   "released": "2026-12-22 19:07:08Z",
+   "reason": "Close: 431 vs 434 after dropped args. Spawns random object 725-730 (ids/flag tables on stack), sets flags|0x4000000, EnableState(184) inlined, SEED_RollLimitedRandomNumber(&unit->seed,8). Only diff: original keeps target in r11 (mov r11,r8; cmove r11,rdx; mov rdx,r11), ours cmovne rdx,r9. Tried if/ternary/local at top and after roll.",
+   "compiles": 8,
+   "distance": 1011,
+   "last_problem": "sub_00000001404A2CA0: ours is 445 bytes, the original is 434",
+   "best": true
+  }
+ ]
+}
