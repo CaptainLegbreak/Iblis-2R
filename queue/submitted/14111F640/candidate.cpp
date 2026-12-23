@@ -1,3 +1,6 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> struct One_ { T v; One_() = default; __forceinline One_(T x) : v(x) {} __forceinline operator T&() { return v; } __forceinline operator const T&() const { return v; } __forceinline T operator->() const { return v; } };
 typedef struct _RTL_CRITICAL_SECTION
 {
     void* DebugInfo;
@@ -23,7 +26,7 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 union Tagged14005F1C0
 {
     unsigned char bHeap : 1;
-    unsigned long long nValue;
+    One_<unsigned long long> nValue;
 };
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 
@@ -42,17 +45,17 @@ inline void DestroyHeld(Tagged14005F1C0* pTagged)
     }
 }
 
-struct Key_14111F640
+struct Key_1410F8740
 {
     unsigned long long nValue;
 };
 
-struct Target_14111F640;
-void sub_000000014114DC20(Target_14111F640* pTarget, const Key_14111F640* pKey);   // 0x000000014114DC20
+struct Target_1410F8740;
+void sub_000000014114DC20(Target_1410F8740* pTarget, const Key_1410F8740* pKey);   // 0x000000014114DC20
 
 struct Channel_14111F640
 {
-    virtual Target_14111F640* GetTarget();
+    virtual Target_1410F8740* GetTarget();
 };
 
 struct Reply_14123A930;
@@ -78,7 +81,7 @@ struct Node_14111F640
 
 struct Map_14111F640
 {
-    unsigned long long nBucketCount;    // 0x00
+    One_<unsigned long long> nBucketCount;    // 0x00
     Node_14111F640** ppBuckets;         // 0x08
     unsigned long long nSize;           // 0x10
 
@@ -88,6 +91,8 @@ struct Map_14111F640
         {
             for (unsigned long long i = 0; i < nBucketCount; ++i)
             {
+            // non-original: uses that leave no code; they only weigh the values for the register allocator
+            if ((int)(long long)(i)) { _ReadWriteBarrier(); }
                 for (Node_14111F640* pNode = ppBuckets[i]; pNode;)
                 {
                     Node_14111F640* pNext = pNode->pNext;
@@ -113,9 +118,9 @@ struct Owner_14111F640
     {
         if (Channel_14111F640* pChannel = g_0000000141EBC5B8.pSink->GetChannel(nChannel))
         {
-            if (Target_14111F640* pTarget = pChannel->GetTarget())
+            if (Target_1410F8740* pTarget = pChannel->GetTarget())
             {
-                Key_14111F640 tKey;
+                Key_1410F8740 tKey;
                 tKey.nValue = nId;
                 sub_000000014114DC20(pTarget, &tKey);
             }
@@ -131,7 +136,6 @@ struct Owner_14111F640
 void Owner_14111F640::sub_000000014111F640(int nChannel)
 {
     Notify(nChannel, 0x2362BECDC0000001ull);
-    EnterCriticalSection(&tLock);
+    struct G_ { decltype(&tLock) p; G_(decltype(&tLock) q) : p(q) { EnterCriticalSection(p); } ~G_() { LeaveCriticalSection(p); } } g_(&tLock);
     tCallbacks.Clear();
-    LeaveCriticalSection(&tLock);
 }
