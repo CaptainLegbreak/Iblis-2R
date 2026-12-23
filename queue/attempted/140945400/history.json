@@ -1,0 +1,16 @@
+{
+ "va": "0x0000000140945400",
+ "chat": "2r-twin2",
+ "contributor": "claude",
+ "reason": "140945400 not matched: first source reconstruction is 1850 bytes vs 1480; inlined vector/container and spline call shapes not yet exact (helpers 1409445F0 and 1407E47E0 are matched, 140F helpers declared).",
+ "released": "2026-12-23 12:17:18Z",
+ "attempts": 1,
+ "tries": [
+  {
+   "time": "2026-12-23 04:17:18",
+   "status": "DIFF",
+   "distance": null,
+   "first_problem": "sub_0000000140945400: ours is 1850 bytes, the original is 1480"
+  }
+ ]
+}
