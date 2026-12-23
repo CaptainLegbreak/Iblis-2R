@@ -3706,6 +3706,15 @@
    "sites": 6,
    "manual": true,
    "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; none of the 6 call sites sets it; no tail calls or address-taken uses"
+  },
+  "0x0000000140385130": {
+   "name": "",
+   "dropped": [
+    6
+   ],
+   "sites": 8,
+   "manual": true,
+   "evidence": "the slot [rsp+0x30] is never set at any of the eight direct call sites; the body stores a value of its own there before it passes the slot's address on and reads it back, so the incoming value is never used; no function address taken"
   }
  }
 }
