@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413AB4A0",
+ "target": "sub_00000001413AB4A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413AB4A0::~String_1413AB4A0, ??_GString_1413AB4A0@@QEAAPEAXI@Z, RefCount_1413AB4A0::Release, SharedPtr_1413AB4A0::~SharedPtr_1413AB4A0, ??_GSharedPtr_1413AB4A0@@QEAAPEAXI@Z, WeakPtr_1413AB4A0::~WeakPtr_1413AB4A0, ??_GWeakPtr_1413AB4A0@@QEAAPEAXI@Z, Function_1413AB4A0::Get, Function_1413AB4A0::~Function_1413AB4A0, ??_GFunction_1413AB4A0@@QEAAPEAXI@Z, Drop_1413AB4A0"
+ ],
+ "functions_verified": [
+  "0x00000001413AB4A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1c909fd2bc76cd6316da69d74914be7e683f644541738537928600af5a46e7af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 15:36:23",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l12x",
+   "contributor": "claude-lane12",
+   "claimed": "2026-12-22 23:14:07Z",
+   "released": "2026-12-22 23:23:24Z",
+   "reason": "close: ours saves two registers it never uses where the original saves one, and one release compares differently; draft in d2r/lane12/wip",
+   "compiles": 4,
+   "distance": 1017,
+   "last_problem": "sub_00000001413AB4A0: ours is 443 bytes, the original is 426",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

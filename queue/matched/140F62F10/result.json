@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F62F10",
+ "target": "sub_0000000140F62F10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ??__G@YAXPEAX0_K1P6APEAX00@Z@Z, AllocateObject, operator new, Place::Place, MemberList::MemberList, ClassInfo::ClassInfo, NewClassInfo, Guid::Guid, Entry::Entry, Name::Name, Name::Name, Name::operator=, MemberInfo::MemberInfo, MemberInfo::SetKind, MemberInfo::Apply, MemberInfo::Apply, MemberInfo::Apply, MemberInfo::Category, MemberInfo::Apply, Callback::Callback, ListSizes::ListSizes, Storage::Storage, Traits80::Traits80, Member1Base::Member1Base, Member1::Member1, MemberMethod::MemberMethod, ObjectOf, FunctionOf, DelegateMemento::DelegateMemento, DelegateMemento::Clear, DelegateMemento::SetMementoFrom, ClosurePtr::Bind, ClosurePtr::ClosurePtr, Handler::Handler, Handler::Handler, Handler::operator=, Handler::Clear, Handler::Handler, CopyFrom, MakeHandler, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, EntryArray::EntryArray, EntryArray::Grown, EntryArray::PushBack, SwitchSettings::SwitchSettings, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::IntSettings, TextRef::Assign, Text::Text, Ref_140614030::Ref_140614030, TextStart::TextStart, TextEntries::TextEntries, TextSettings::TextSettings, TextSettings::TextSettings, LateCaption, operator<<, LateHandler08, operator<<, operator<<, AddFirst, Add, Add"
+ ],
+ "functions_verified": [
+  "0x00000001407EED70",
+  "0x0000000140F07210",
+  "0x0000000140F072B0",
+  "0x0000000140F62F10",
+  "0x0000000140F696D0",
+  "0x0000000140F69800",
+  "0x0000000140F6BC30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b1e56ba232e854d3dde0781f772c4e7885c096c1d37f567492cf1fe15c2ae25d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 15:29:29",
+ "contributor": "claude",
+ "chat": "2r-l20v",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

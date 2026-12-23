@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141032520",
+ "target": "Sink_1410335F0::Finish",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec_141032520::Vec_141032520, Vec_141032520::Vec_141032520, Vec_141032520::operator*, Vec_141032520::operator/"
+ ],
+ "functions_verified": [
+  "0x0000000141032520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d01e731273bd145ebfc346454828d2a7258fe92b48239e22bbe9d14316f1e15a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 15:15:37",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 07:08:53",
+   "released": "2026-12-14 07:10:48",
+   "reason": "float zero test is ucomiss+je with no jp (fast-math style), and the two scaled floats are stored as one movsd after unpcklps; /fp:precise always gives jp/jne here and separate movss stores",
+   "compiles": 6,
+   "distance": 1004,
+   "last_problem": "sub_0000000141032520: ours is 124 bytes, the original is 128",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

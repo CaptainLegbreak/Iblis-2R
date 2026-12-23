@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F97FE0",
+ "target": "sub_0000000140F97FE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocateObject, operator new, Place::Place, MemberList::MemberList, ClassInfo::ClassInfo, NewClassInfo, Entry::Entry, MemberInfo::Apply, MemberInfo::Apply, MemberInfo::ApplyHere, MemberInfo::Apply, MemberInfo::Apply, MemberInfo::Apply, MemberMethod::MemberMethod, ObjectOf, FunctionOf, DelegateMemento::DelegateMemento, DelegateMemento::Clear, DelegateMemento::SetMementoFrom, ClosurePtr::Bind, ClosurePtr::ClosurePtr, Handler::Handler, Handler::Handler, Handler::operator=, Handler::Clear, Handler::Handler, Handler::Bind, CopyFrom, MakeHandler, PassHandler, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, EntryArray::EntryArray, EntryArray::Grown, EntryArray::PushBack, SwitchSettings::SwitchSettings, NumberSettings::NumberSettings, NumberSettings::NumberSettings, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::Join, TextSettings::TextSettings, LateCaption, operator<<, Vec2::Vec2, Vec2Array::Vec2Array, Vec2Settings::Vec2Settings, Vec2Settings::Vec2Settings, Vec2Settings::Vec2Settings, LateHandler38, LateHandler08, FloatVec4::FloatVec4, FloatVec4::FloatVec4, LateKind, operator<<, operator<<, operator<<, operator<<, operator<<, operator<<, operator<<, AddFirst, Add, Add, Add, Add"
+ ],
+ "functions_verified": [
+  "0x00000001407EED70",
+  "0x0000000140F07210",
+  "0x0000000140F6BC30",
+  "0x0000000140F97FE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2e510c64a803b6c3ea713497184ce02b920a53c9f5ecd2bd873712a98125021e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 15:26:59",
+ "contributor": "claude",
+ "chat": "2r-l20v",
+ "attempts": 9,
+ "history": [
+  {
+   "chat": "2r-l20v",
+   "contributor": "claude",
+   "claimed": "2026-12-23 09:08:39Z",
+   "released": "2026-12-23 13:58:24Z",
+   "reason": "all 1,711 instructions right, one shared stack place left (r15's home with the smallest value of a between); see NOTES.md. Coming back to it.",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_0000000140F97FE0: ours is 9744 bytes, the original is 9748",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

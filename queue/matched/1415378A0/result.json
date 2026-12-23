@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001415378A0",
+ "target": "TreeIterator_1415378A0::operator--",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TreeIterator_1415378A0::_Max"
+ ],
+ "functions_verified": [
+  "0x00000001415378A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ed17fe2d20cbee1422c3b5e52dbb82d60d88d7fca5b1a9ef02b12063f99b6a37",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:21:42",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

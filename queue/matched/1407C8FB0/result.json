@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C8FB0",
+ "target": "sub_00000001407C8FB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0xd4512a9d::Stream_1407C9110::Peek, ?A0xd4512a9d::Stream_1407C9110::Take, ?A0xd4512a9d::Stream_1407C9110::Skip, ?A0xd4512a9d::Stream_1407C9110::Tell, ?A0xd4512a9d::PeekAt_1407C9110, ?A0xd4512a9d::Consume_1407C9110, ?A0xd4512a9d::SkipWhitespace_1407C9110, JsonStack_1407C8FB0::JsonStack_1407C8FB0, JsonStack_1407C8FB0::~JsonStack_1407C8FB0, JsonStack_1407C8FB0::Clear, JsonStack_1407C8FB0::Pop, Result_1407C9580::Result_1407C9580, Result_1407C9580::Set, Reader_1407C8FB0::Reader_1407C8FB0, Reader_1407C8FB0::ClearStackOnExit::ClearStackOnExit, Reader_1407C8FB0::ClearStackOnExit::~ClearStackOnExit, Reader_1407C8FB0::HasParseError, Reader_1407C8FB0::Parse, Reader_1407C8FB0::~Reader_1407C8FB0, Document_1407C8FB0::ClearStackOnExit::ClearStackOnExit, Document_1407C8FB0::ClearStackOnExit::~ClearStackOnExit, Document_1407C8FB0::ClearStack, Document_1407C8FB0::Take"
+ ],
+ "functions_verified": [
+  "0x00000001404C5F20",
+  "0x00000001407C8FB0",
+  "0x00000001407C9110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2aa44f3bf66b66e3f16646ebf36b0ca41887aca0cd747d5aaf9a671d1974bbb8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:15:11",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

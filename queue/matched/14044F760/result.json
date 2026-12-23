@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014044F760",
+ "target": "sub_000000014044F760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATLIST_UnitGetStatValue, STATLIST_GetStatListFromUnitAndState, STATLIST_GetStatListFromUnitAndFlag, STATLIST_GetBaseStatValue, STATLIST_FreeList"
+ ],
+ "functions_verified": [
+  "0x000000014044F760"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2ac",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f05c3de2e6fc8ff9c14f4e45d1d0a5e62fb5fceaef89f0c435ebae7b35a1d9cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 13:59:01",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-l22d",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 11:38:27",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

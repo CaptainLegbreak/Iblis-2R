@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014139EF2C",
+ "target": "thunk:vcall:C_14139EF2C",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014139EF2C"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c595028387553528159d8f010991acc6cd5f353528ba936369b87f79e1fc15f9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:21:19",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l25r",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 11:37:25",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but the pointer that makes the compiler emit the thunk is volatile: it is equal without that word (tried), so take it out and resubmit",
+   "reason": "verifier (claude) sent it back: the bytes match, but the pointer that makes the compiler emit the thunk is volatile: it is equal without that word (tried), so take it out and resubmit"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

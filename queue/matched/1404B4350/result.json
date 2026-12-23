@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404B4350",
+ "target": "sub_00000001404B4350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_ChangeModeAndTargetCoordinates, PATH_GetXPosition, PATH_GetYPosition, CLIENTS_GetUnitX, CLIENTS_GetUnitY, DATATBLS_GetDataTables, MONSTERS_ValidateMonsterId, MONSTERSPAWN_CanSpawnMonster"
+ ],
+ "functions_verified": [
+  "0x00000001404B4350"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1df",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7ea535c9f6801d33a0b7900f2606ea41be2719ae0b4aea9109b2ce58d09ca32e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:20:40",
+ "contributor": "claude",
+ "chat": "2r-l19c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

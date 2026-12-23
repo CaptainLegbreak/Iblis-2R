@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413ABEE0",
+ "target": "Sender_1413ABEE0::Send",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::_Load_barrier, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, Counts_1413ABEE0::TryAdd, Counts_1413ABEE0::Release, Shared_1413ABEE0::Shared_1413ABEE0, Shared_1413ABEE0::~Shared_1413ABEE0, FunctionImplBase::FunctionImplBase, Impl_1413ABEE0::Impl_1413ABEE0, Slot_1413ABEE0::Get, Slot_1413ABEE0::Clear, ?0UBound_1413ABEE0, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001413ABEE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e1a39a2f87d96ce9334fbfa813085abbb3fbfd6a0535a08c64462225bfb689fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 15:33:02",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 09:21:58",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, so keep this source. It goes back only because of the `_ReadWriteBarrier()` in the target itself: it only steers the compiler, and a barrier is allowed only in a copied-in callee, labelled, where the original really reads the memory again. The atomic counter is fine. Resubmit once i",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}
