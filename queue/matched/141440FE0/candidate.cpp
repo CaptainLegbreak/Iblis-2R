@@ -13,7 +13,6 @@ public:
     unsigned long long nSize;
     unsigned long long nCapacity;
 };
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 class Object_0000000141440FE0
 {
@@ -24,5 +23,5 @@ public:
 // 0x0000000141440FE0
 String_0000000141440FE0 Object_0000000141440FE0::GetName() const
 {
-    return String_0000000141440FE0(g_00000001415F6C40, 0);
+    return String_0000000141440FE0("", 0);
 }

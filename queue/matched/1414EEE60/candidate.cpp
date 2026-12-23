@@ -22,7 +22,6 @@ void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 
 // "0"
-extern const char g_00000001417185D8[];   // 0x00000001417185D8
 
 struct String_140088E90
 {
@@ -89,12 +88,12 @@ inline String_140088E90 Rest_1414EEE60(const String_140088E90* pString, unsigned
 // 0x00000001414EEE60
 bool sub_00000001414EEE60(String_140088E90* pString)
 {
-    unsigned long long nPos = sub_0000000140AB22B0((const StringView_140AB22B0*)pString, g_00000001417185D8, 0);
+    unsigned long long nPos = sub_0000000140AB22B0((const StringView_140AB22B0*)pString, "0", 0);
     {
         String_140088E90 tRest = Rest_1414EEE60(pString, nPos);
         pString->MoveFrom(tRest);
     }
     if (!pString->nSize)
-        sub_0000000140069E00(pString, g_00000001417185D8, 1);
+        sub_0000000140069E00(pString, "0", 1);
     return FindFirstNotOf_1414EEE60((const StringView_140AB22B0*)pString, "0123456789", 0) == (unsigned long long)-1;
 }

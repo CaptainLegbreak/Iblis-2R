@@ -1,13 +1,12 @@
 typedef void (*FreeHook_1414388A0)(void* pContext, void* pMemory);
 extern FreeHook_1414388A0 g_0000000141F68458; // 0x141F68458
 extern void* g_0000000141F68450; // 0x141F68450
-extern const char g_00000001416EC0E8[]; // 0x1416EC0E8
 void sub_000000014157AA04(void* pMemory); // 0x14157AA04
 // iblis: differs it frees the pointer passed in rcx (the fallback when no free hook is set), so it takes that pointer
 
 inline void Free_1414388A0(void* pMemory)
 {
-    if (pMemory == g_00000001416EC0E8)
+    if (pMemory == "")
         return;
     if (g_0000000141F68458)
         g_0000000141F68458(g_0000000141F68450, pMemory);

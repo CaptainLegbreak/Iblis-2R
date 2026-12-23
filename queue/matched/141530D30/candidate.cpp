@@ -1,5 +1,4 @@
 // Resets both name strings and the flag, refreshes three parts from the source, then returns a copy of the first name.
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 class String_0000000141530D30
 {
@@ -31,9 +30,9 @@ struct Object_0000000141530D30
 // 0x0000000141530D30
 String_0000000141530D30* sub_0000000141530D30(Object_0000000141530D30* pThis, String_0000000141530D30* pResult, void* pSource)
 {
-    pThis->tFirst.Assign(g_00000001415F6C40, 0);
+    pThis->tFirst.Assign("", 0);
     pThis->bFlag = false;
-    pThis->tSecond.Assign(g_00000001415F6C40, 0);
+    pThis->tSecond.Assign("", 0);
     sub_0000000141531790(pThis, pSource);
     sub_0000000141530DC0(pThis, pSource);
     sub_00000001415318F0(pThis, pSource);

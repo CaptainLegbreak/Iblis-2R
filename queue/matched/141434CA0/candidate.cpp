@@ -4,7 +4,6 @@ extern sub_0000000140AEDEC0_AllocFn g_0000000141F68440;   // 0x0000000141F68440
 typedef void (*FreeFn140AF0C60)(void* pContext, void* pBlock);
 extern FreeFn140AF0C60 g_0000000141F68458;   // 0x0000000141F68458
 extern void* g_0000000141F68450;   // 0x0000000141F68450
-extern const char g_00000001416EC0E8[];   // 0x00000001416EC0E8
 void* sub_0000000141585E48(unsigned long long nSize);   // 0x0000000141585E48
 // iblis: differs malloc: it takes the size and returns the block
 void free();   // 0x000000014157AA04
@@ -19,11 +18,11 @@ inline void* uprv_malloc(unsigned long long s)
             return sub_0000000141585E48(s);
     }
     else
-        return (void*)g_00000001416EC0E8;
+        return (void*)"";
 }
 inline void uprv_free(void* buffer)
 {
-    if (buffer != g_00000001416EC0E8)
+    if (buffer != "")
     {
         if (g_0000000141F68458)
             g_0000000141F68458(g_0000000141F68450, buffer);

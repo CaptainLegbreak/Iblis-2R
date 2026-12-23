@@ -2,11 +2,10 @@
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_000000014180C5F0[];   // 0x000000014180C5F0
 
 // 0x00000001414166D0
 void* sub_00000001414166D0(void* pThis, void* pOut)
 {
-    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_000000014180C5F0, 54);
+    sub_000000014005CDA0((String_140035890*)pOut, "classic.protocol.v1.game_proxy.DisconnectClientRequest", 54);
     return pOut;
 }

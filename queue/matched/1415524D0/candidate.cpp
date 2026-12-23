@@ -6,7 +6,6 @@ void* sub_0000000140BD1BC0(unsigned long long nSize);   // 0x0000000140BD1BC0
 void operator delete(void* pMemory, unsigned long long nSize);   // 0x00000001405B4DA0
 // iblis: differs the sized delete the new-expression cleanup calls with the facet size; the image has one runtime delete at this address
 extern const char g_00000001415E76E8[];   // 0x00000001415E76E8
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct _Ctypevec
 {
@@ -81,7 +80,7 @@ struct Locale_1415524D0
     char unk0x00[0x8];
     LocaleImp_1415524D0* _Ptr;              // 0x08
 
-    const char* c_str() const { return _Ptr ? _Ptr->_Name.c_str() : g_00000001415F6C40; }
+    const char* c_str() const { return _Ptr ? _Ptr->_Name.c_str() : ""; }
 };
 
 struct Facet_1415524D0

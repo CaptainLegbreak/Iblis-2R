@@ -13,7 +13,6 @@ struct String_140035890
 
 struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* pMemory); };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-extern const char g_0000000141718E18[];   // 0x0000000141718E18
 
 // Text with its own storage; the top bit of the capacity says that it is not owned.
 struct Text_14132C9A0
@@ -69,6 +68,6 @@ struct Names_14150F0F0
 // 0x000000014150F0F0
 Text_14132C9A0 sub_000000014150F0F0(const Names_14150F0F0* pNames)
 {
-    Text_14132C9A0 tJoined = Text_14132C9A0(pNames->tFirst.pData, pNames->tFirst.nSize).Append(g_0000000141718E18, 1);
+    Text_14132C9A0 tJoined = Text_14132C9A0(pNames->tFirst.pData, pNames->tFirst.nSize).Append(".", 1);
     return static_cast<Text_14132C9A0&&>(tJoined.Append(pNames->tSecond.pData, pNames->tSecond.nSize));
 }

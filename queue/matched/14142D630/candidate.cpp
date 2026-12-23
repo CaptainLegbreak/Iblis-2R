@@ -2,11 +2,10 @@
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_00000001418113B8[];   // 0x00000001418113B8
 
 // 0x000000014142D630
 void* sub_000000014142D630(void* pThis, void* pOut)
 {
-    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_00000001418113B8, 53);
+    sub_000000014005CDA0((String_140035890*)pOut, "Blizzard.Telemetry.Fenway.D2RServices.NetworkToonInfo", 53);
     return pOut;
 }

@@ -2,11 +2,10 @@
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_000000014180D120[];   // 0x000000014180D120
 
 // 0x000000014141BE50
 void* sub_000000014141BE50(void* pThis, void* pOut)
 {
-    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_000000014180D120, 71);
+    sub_000000014005CDA0((String_140035890*)pOut, "classic.protocol.external.v1.diablo_clone.DiabloCloneMessageTierRequest", 71);
     return pOut;
 }

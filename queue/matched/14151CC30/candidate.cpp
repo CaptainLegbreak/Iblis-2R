@@ -2,11 +2,10 @@
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_0000000141820B70[];   // 0x0000000141820B70
 
 // 0x000000014151CC30
 void* sub_000000014151CC30(void* pThis, void* pOut)
 {
-    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_0000000141820B70, 44);
+    sub_000000014005CDA0((String_140035890*)pOut, "Blizzard.Telemetry.Standard.Metric.MetricSet", 44);
     return pOut;
 }

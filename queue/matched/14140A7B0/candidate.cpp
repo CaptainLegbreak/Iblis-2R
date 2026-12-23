@@ -2,11 +2,10 @@
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_000000014180B9D0[];   // 0x000000014180B9D0
 
 // 0x000000014140A7B0
 void* sub_000000014140A7B0(void* pThis, void* pOut)
 {
-    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_000000014180B9D0, 34);
+    sub_000000014005CDA0((String_140035890*)pOut, "classic.protocol.v1.lobby.ToonInfo", 34);
     return pOut;
 }

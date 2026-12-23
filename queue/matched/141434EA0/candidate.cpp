@@ -2,12 +2,11 @@
 typedef void (*FreeFn140AF0C60)(void* pContext, void* pBlock);
 extern FreeFn140AF0C60 g_0000000141F68458;   // 0x0000000141F68458
 extern void* g_0000000141F68450;   // 0x0000000141F68450
-extern const char g_00000001416EC0E8[];   // 0x00000001416EC0E8
 void free();   // 0x000000014157AA04
 
 inline void uprv_free(void* buffer)
 {
-    if (buffer != g_00000001416EC0E8)
+    if (buffer != "")
     {
         if (g_0000000141F68458)
             g_0000000141F68458(g_0000000141F68450, buffer);

@@ -2,11 +2,10 @@
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-extern const char g_0000000141810348[];   // 0x0000000141810348
 
 // 0x000000014141F640
 void* sub_000000014141F640(void* pThis, void* pOut)
 {
-    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_0000000141810348, 60);
+    sub_000000014005CDA0((String_140035890*)pOut, "classic.protocol.external.v1.charlist.UpdateCharacterRequest", 60);
     return pOut;
 }
