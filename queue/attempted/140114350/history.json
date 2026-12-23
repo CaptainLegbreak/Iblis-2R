@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:45:18Z",
+  "released": "2026-12-23 23:02:58Z",
+  "reason": "close: retail needs one callee-saved register less (nBodyLoc and the grid share rbp) and keeps the unit to read in rcx for the inventory call; NOTES.md",
+  "compiles": 16,
+  "distance": 1024,
+  "last_problem": "sub_0000000140114350: ours is 541 bytes, the original is 516",
+  "best": true
+ }
+]

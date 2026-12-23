@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:45:18Z",
+  "released": "2026-12-23 23:02:58Z",
+  "reason": "close: retail tests the player for null before the room/level loads and checks the data-set range after them, and aligns two loops; NOTES.md",
+  "compiles": 18,
+  "distance": 1006,
+  "last_problem": "UNITSND_CheckLevelSpeech: ours is 513 bytes, the original is 519",
+  "best": true
+ }
+]
