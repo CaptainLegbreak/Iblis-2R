@@ -1,9 +1,9 @@
+template<class T> __forceinline T Hold2(const T& v) { T r = v; const T& q = r; return q; }
 struct Handle_140761B40
 {
-    int nIndex;                 // 0x0
-    unsigned short nSerial;     // 0x4
-    unsigned short nTable;      // 0x6
+    union { unsigned long long nValue; struct { int nIndex; unsigned short nSerial; unsigned short nTable; }; };
 };
+inline Handle_140761B40 Make(int nIndex, unsigned short nSerial, unsigned short nTable) { Handle_140761B40 t; t.nIndex = nIndex; t.nTable = nTable; t.nSerial = nSerial; return t; }
 
 struct Slot_140761B40
 {
@@ -36,17 +36,20 @@ extern Item** g_00000001419966F8;   // 0x00000001419966F8
 extern const Handle_140761B40 g_0000000141659B68;   // 0x0000000141659B68
 
 // Resolves a slot handle to the handle of the record it points at, or the invalid handle.
+template <class T> struct ArrayView { T* pData; __forceinline T& operator[](unsigned long long nIndex) const { return pData[nIndex]; } };
+template <class T, class I> __forceinline T& At(T* pData, I nIndex) { ArrayView<T> tView; tView.pData = pData; const ArrayView<T>& rView = tView; return rView[(long long)nIndex]; }
 // 0x0000000140761B40
 Handle_140761B40 sub_0000000140761B40(Handle_140761B40 tHandle)
 {
     if (0x800 > tHandle.nTable)
     {
         Item* pItem = g_00000001419966F8[tHandle.nTable];
-        if (pItem && (unsigned int)tHandle.nIndex != 0xFFFFFFFFu && tHandle.nIndex >= 0 && tHandle.nIndex < pItem->nSlots)
+        if (pItem && (unsigned int)tHandle.nValue != 0xFFFFFFFF)
         {
-            if (pItem->pSlots[tHandle.nIndex].nIndex == tHandle.nIndex && pItem->pSlots[tHandle.nIndex].nSerial == tHandle.nSerial)
+            int nIndex = (int)tHandle.nValue;
+            if (nIndex >= 0 && nIndex < pItem->nSlots && pItem->pSlots[nIndex].nIndex == nIndex && tHandle.nSerial == pItem->pSlots[nIndex].nSerial)
             {
-                int nRecord = pItem->pSlots[tHandle.nIndex].nRecord;
+                int nRecord = pItem->pSlots[nIndex].nRecord;
                 if (nRecord != -1)
                 {
                     Handle_140761B40 tResult;
