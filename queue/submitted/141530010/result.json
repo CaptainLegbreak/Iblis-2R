@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141530010",
+ "target": "sub_0000000141530010",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): http_message_needs_eof"
+ ],
+ "functions_verified": [
+  "0x0000000141530010"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a6ebc288a01ae26235cbda1ea5e00f988779c5d2e3d4d89425f37a3cb026f2a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:29:57",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
