@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014032E440",
+ "target": "sub_000000014032E440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATLIST_GetBaseStat, ITEMS_DropGoldPile, PLRTRADE_AddGold"
+ ],
+ "functions_verified": [
+  "0x000000014032E440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "10d1a4753fa42f782ba242a109d7d254e9d186fc8e9af1e39827d4593331cf22",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:34:33",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": []
+}
