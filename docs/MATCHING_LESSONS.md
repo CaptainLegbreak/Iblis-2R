@@ -3943,6 +3943,13 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
   0x1403E6290, 0x14042CEE0).
 - **Two constants stored as one 16-byte constant**: `_mm_storeu_si128` with `_mm_set_epi64x` (labelled; 0x14035D530, not finished).
 - For functions with a switch, a diff that stops at the first `$LN` label hides the rest: compare to the end of the section.
+- **A helper's argument that the original compares as a full int** (`movsx edx, word [..]; cmp edx, r8d` where ours is `cmp word [..], dx`)
+  came from a parameter by reference: `const int& nSkillId` in the inlined skill search (0x140313020).
+- **`mov r9d, 0xffffffff` where ours is `lea r9d, [rax - 1]`** (rax known to be 0): the constant is unsigned, `0xFFFFFFFF` (same function;
+  also `mov eax, 0xffffffff` against `mov eax, edi`, 0x140215FC0, where the class index is unsigned as well).
+- **A global read once before two calls and again only after a call between them**: the link knew the first callee leaves it alone. A
+  local, set again after the other call, gives it (labelled non-original, 0x140215FC0).
+- **Six table look-ups that ours calls**: `__forceinline` on the data-table getter with its assert (0x1401FD300).
 
 ## 2026-12-22, chat 2r-8osc: temporaries bound to a reference, and what 0x14066E050 / 0x14066E0F0 opened
 
