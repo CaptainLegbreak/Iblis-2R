@@ -1,231 +1,61 @@
-// Writes six optional scalar and string fields, then any unknown fields.
-#include <cstring>
-
-struct Node_140749440
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_140749440
-{
-    Node_140749440* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
-
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
-
-// The varint fallback (middleware), defined here as LTCG saw it: callers keep values in r8-r10 across it.
-static __declspec(noinline) unsigned char* sub_0000000140A6B9B0(unsigned int nValue, unsigned char* pTarget)
-{
-    pTarget[0] = (unsigned char)(nValue | 0x80);
-    if (nValue >= (1 << 7))
-    {
-        pTarget[1] = (unsigned char)((nValue >> 7) | 0x80);
-        if (nValue >= (1 << 14))
-        {
-            pTarget[2] = (unsigned char)((nValue >> 14) | 0x80);
-            if (nValue >= (1 << 21))
-            {
-                pTarget[3] = (unsigned char)((nValue >> 21) | 0x80);
-                if (nValue >= (1 << 28))
-                {
-                    pTarget[4] = (unsigned char)(nValue >> 28);
-                    return pTarget + 5;
-                }
-                pTarget[3] &= 0x7F;
-                return pTarget + 4;
-            }
-            pTarget[2] &= 0x7F;
-            return pTarget + 3;
-        }
-        pTarget[1] &= 0x7F;
-        return pTarget + 2;
-    }
-    pTarget[0] &= 0x7F;
-    return pTarget + 1;
-}
-
-inline unsigned char* WriteVarint32ToArray(unsigned int nValue, unsigned char* pTarget)
-{
-    if (nValue < 0x80)
-    {
-        *pTarget = (unsigned char)nValue;
-        return pTarget + 1;
-    }
-    return sub_0000000140A6B9B0(nValue, pTarget);
-}
-
-// The 64-bit varint writer (middleware), defined here as LTCG saw it: callers keep values in r11 across it.
-static __declspec(noinline) unsigned char* sub_0000000140A6BAE0(unsigned long long nValue, unsigned char* pTarget)
-{
-    unsigned int nPart0 = static_cast<unsigned int>(nValue);
-    unsigned int nPart1 = static_cast<unsigned int>(nValue >> 28);
-    unsigned int nPart2 = static_cast<unsigned int>(nValue >> 56);
-    int nSize;
-
-    if (nPart2 == 0)
-    {
-        if (nPart1 == 0)
-        {
-            if (nPart0 < (1 << 14))
-            {
-                if (nPart0 < (1 << 7)) { nSize = 1; goto size1; }
-                else { nSize = 2; goto size2; }
-            }
-            else
-            {
-                if (nPart0 < (1 << 21)) { nSize = 3; goto size3; }
-                else { nSize = 4; goto size4; }
-            }
-        }
-        else
-        {
-            if (nPart1 < (1 << 14))
-            {
-                if (nPart1 < (1 << 7)) { nSize = 5; goto size5; }
-                else { nSize = 6; goto size6; }
-            }
-            else
-            {
-                if (nPart1 < (1 << 21)) { nSize = 7; goto size7; }
-                else { nSize = 8; goto size8; }
-            }
-        }
-    }
-    else
-    {
-        if (nPart2 < (1 << 7)) { nSize = 9; goto size9; }
-        else { nSize = 10; goto size10; }
-    }
-
-size10: pTarget[9] = static_cast<unsigned char>((nPart2 >> 7) | 0x80);
-size9:  pTarget[8] = static_cast<unsigned char>(nPart2 | 0x80);
-size8:  pTarget[7] = static_cast<unsigned char>((nPart1 >> 21) | 0x80);
-size7:  pTarget[6] = static_cast<unsigned char>((nPart1 >> 14) | 0x80);
-size6:  pTarget[5] = static_cast<unsigned char>((nPart1 >> 7) | 0x80);
-size5:  pTarget[4] = static_cast<unsigned char>(nPart1 | 0x80);
-size4:  pTarget[3] = static_cast<unsigned char>((nPart0 >> 21) | 0x80);
-size3:  pTarget[2] = static_cast<unsigned char>((nPart0 >> 14) | 0x80);
-size2:  pTarget[1] = static_cast<unsigned char>((nPart0 >> 7) | 0x80);
-size1:  pTarget[0] = static_cast<unsigned char>(nPart0 | 0x80);
-
-    pTarget[nSize - 1] &= 0x7F;
-    return pTarget + nSize;
-}
-
-inline unsigned char* WriteTagToArray(unsigned int nTag, unsigned char* pTarget)
-{
-    if (nTag < (1 << 7))
-    {
-        pTarget[0] = static_cast<unsigned char>(nTag);
-        return pTarget + 1;
-    }
-    else if (nTag < (1 << 14))
-    {
-        pTarget[0] = static_cast<unsigned char>(nTag | 0x80);
-        pTarget[1] = static_cast<unsigned char>(nTag >> 7);
-        return pTarget + 2;
-    }
-    return sub_0000000140A6B9B0(nTag, pTarget);
-}
-
-static __declspec(noinline) unsigned char* sub_0000000140719C70(int nField, int nValue, unsigned char* pTarget);
-
-// 0x0000000140719C70
-static unsigned char* sub_0000000140719C70(int nField, int nValue, unsigned char* pTarget)
-// iblis: differs defined here as LTCG saw it: a field writer
-{
-    return WriteVarint32ToArray(nValue, WriteTagToArray(static_cast<unsigned int>(nField << 3), pTarget));
-}
-
-static __declspec(noinline) unsigned char* sub_0000000140711FE0(int nField, unsigned long long nValue, unsigned char* pTarget);
-
-// 0x0000000140711FE0
-static unsigned char* sub_0000000140711FE0(int nField, unsigned long long nValue, unsigned char* pTarget)
-// iblis: differs defined here as LTCG saw it: a field writer
-{
-    return sub_0000000140A6BAE0(nValue, WriteTagToArray(static_cast<unsigned int>(nField << 3), pTarget));
-}
-
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries still shape the frame.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct String_140713C40
-{
-    const char* pData;
-    int nSize;
-};
-
-static __declspec(noinline) unsigned char* sub_0000000140713C40(int nField, const String_140713C40* pValue, unsigned char* pTarget);
-
-// 0x0000000140713C40
-static unsigned char* sub_0000000140713C40(int nField, const String_140713C40* pValue, unsigned char* pTarget)
-// iblis: differs defined here as LTCG saw it: a string field writer
-{
-    GOOGLE_DCHECK(pValue->nSize >= 0);
-    GOOGLE_DCHECK(pValue->nSize <= 0x7FFFFFFF);
-    pTarget = WriteVarint32ToArray(pValue->nSize, WriteTagToArray(static_cast<unsigned int>((nField << 3) | 2), pTarget));
-    int nSize = pValue->nSize;
-    memcpy(pTarget, pValue->pData, nSize);
-    return pTarget + nSize;
-}
-
-struct Message_140749440
-{
-    void* pVtbl;
-    Metadata_140749440 tMetadata;
-    union { unsigned char nFirstByte; unsigned int nHasBits; };
-    int nCachedSize;
-    String_140713C40* pField2;
-    int nField1;
-    int nField4;
-    String_140713C40* pField3;
-    String_140713C40* pField5;
-    unsigned long long nField6;
-
-    bool HasBit(int nIndex) const
-    {
-        return (nHasBits >> nIndex) & 1;
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget);
-};
+// Blizzard::Telemetry::Fenway::Client::UserData::SerializeWithCachedSizesToArray, as protoc wrote it in common_user_data.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_UInt32
+#define IBLIS_KEPT_String
+#define IBLIS_KEPT_UInt64
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "common_user_data.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "common_user_data.ltcg.h"
 
 // 0x0000000140749440
-unsigned char* Message_140749440::Serialize(unsigned char* pTarget)
-{
-    if (nFirstByte & 1)
-        pTarget = sub_0000000140719C70(1, nField1, pTarget);
-    if (HasBit(1))
-        pTarget = sub_0000000140713C40(2, pField2, pTarget);
-    if (HasBit(2))
-        pTarget = sub_0000000140713C40(3, pField3, pTarget);
-    if (HasBit(3))
-        pTarget = sub_0000000140719C70(4, nField4, pTarget);
-    if (HasBit(4))
-        pTarget = sub_0000000140713C40(5, pField5, pTarget);
-    if (HasBit(5))
-        pTarget = sub_0000000140711FE0(6, nField6, pTarget);
-    if (tMetadata.HasFields())
-        pTarget = tMetadata.Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::UserData::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.UserData)
+  // optional uint32 battlenet_id = 1;
+  if (has_battlenet_id()) {
+    target = ::google::protobuf::internal::WireFormatLite_WriteUInt32ToArray(1, this->battlenet_id(), target);
+  }
+
+  // optional string account_region = 2;
+  if (has_account_region()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite_WriteStringToArray(
+        2, this->account_region(), target);
+  }
+
+  // optional string country = 3;
+  if (has_country()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite_WriteStringToArray(
+        3, this->country(), target);
+  }
+
+  // optional uint32 preferred_region = 4;
+  if (has_preferred_region()) {
+    target = ::google::protobuf::internal::WireFormatLite_WriteUInt32ToArray(4, this->preferred_region(), target);
+  }
+
+  // optional string platform_name = 5;
+  if (has_platform_name()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite_WriteStringToArray(
+        5, this->platform_name(), target);
+  }
+
+  // optional uint64 game_account_id = 6;
+  if (has_game_account_id()) {
+    target = ::google::protobuf::internal::WireFormatLite_WriteUInt64ToArray(6, this->game_account_id(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.UserData)
+  return target;
 }

@@ -1,93 +1,39 @@
-// A protobuf 2.6 generated message: ByteSize as protoc 2.6.1 writes it (drafted by tools/pbsize.py
-// from the class in its parser's unit, 0x140D65A00).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_140748F50 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x0000000140749520
-};
-class Message_14075B8D0 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x000000014075C000
-};
-class Message_14073FB60 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x00000001407408A0
-};
-
-// the message whose vtable at slot 0 has 0x0000000140D65820 (its deleting destructor)
-class Object_140D65820 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field1() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_140748F50& field1(const Object_140D65820* default_instance) const {
-      return field1_ != NULL ? *field1_ : *default_instance->field1_;
-    }
-    inline bool has_field2() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const Message_14075B8D0& field2(const Object_140D65820* default_instance) const {
-      return field2_ != NULL ? *field2_ : *default_instance->field2_;
-    }
-    inline bool has_field3() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const Message_14073FB60& field3(const Object_140D65820* default_instance) const {
-      return field3_ != NULL ? *field3_ : *default_instance->field3_;
-    }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Object_140D65820* default_instance_;   // 0x0000000141DEB868
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Message_140748F50* mutable_field1();   // 0x0000000140718AE0
-    Message_14075B8D0* mutable_field2();   // 0x0000000140D650B0
-    Message_14073FB60* mutable_field3();   // 0x00000001404E5770
-
-    Object_140D65820();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x0000000140D65A00
-    int ByteSize() const;
-
-private:
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_140748F50* field1_;
-    Message_14075B8D0* field2_;
-    Message_14073FB60* field3_;
-};
+// Blizzard::Telemetry::Fenway::Client::ItemConsumed::ByteSize, as protoc wrote it in item_consumed.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "item_consumed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "item_consumed.ltcg.h"
 
 // 0x0000000140D66D70
-int Object_140D65820::ByteSize() const {
+int Blizzard::Telemetry::Fenway::Client::ItemConsumed::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // read once for the group, as the image does (LTCG)
-    const Object_140D65820* default_instance = default_instance_;
-    // optional .Message_140748F50 field1 = 1;
-    if (has_field1()) {
+    // read once here, as the image does (LTCG); protoc has this->x() below
+    const ItemConsumed* default_instance = default_instance_;
+    // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+    if (has_user_data()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field1(default_instance));
+          (user_data_ != NULL ? *user_data_ : *default_instance->user_data_));
     }
 
-    // optional .Message_14075B8D0 field2 = 2;
-    if (has_field2()) {
+    // optional .Blizzard.Telemetry.Fenway.Client.Item item = 2;
+    if (has_item()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field2(default_instance));
+          (item_ != NULL ? *item_ : *default_instance->item_));
     }
 
-    // optional .Message_14073FB60 field3 = 3;
-    if (has_field3()) {
+    // optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 3;
+    if (has_game_context()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field3(default_instance));
+          (game_context_ != NULL ? *game_context_ : *default_instance->game_context_));
     }
 
   }

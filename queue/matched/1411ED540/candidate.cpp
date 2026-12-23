@@ -1,12 +1,59 @@
-struct Unknown_14074CA20 {void* p0;void* p8;};
-int Size(Unknown_14074CA20**); // 0x0000000140A6CFB0
-union Flags_1411AE1E0{unsigned int nValue;struct Bits{unsigned int bFirst:1,bSecond:1,bThird:1,nRest:29;} bits;};
-struct Message_1411ED240{void* p0;Unknown_14074CA20* pUnknown;Flags_1411AE1E0 flags;unsigned int nCached;void* pFirst;void* pSecond;};
-extern Message_1411ED240* const DeclineInvitationRequest_default_instance_; // 0x0000000141E0FDA8
-int MessageSize_14118E1C0(void*); // 0x000000014118E1C0
-int sub_00000001411ADC60(void*); // 0x00000001411ADC60
+// bgs::protocol::channel::v2::DeclineInvitationRequest::ByteSize, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace google {
+namespace protobuf {
+namespace internal {
+
+template <>
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(const ::bgs::protocol::account::v1::GameAccountHandle& value);   // 0x000000014118E1C0
+template <>
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::channel::v2::ChannelId>(const ::bgs::protocol::channel::v2::ChannelId& value);   // 0x00000001411ADC60
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
+
 // 0x00000001411ED540
-unsigned int sub_00000001411ED540(Message_1411ED240* pThis){unsigned int nSize=0;unsigned int nBits=pThis->flags.nValue;if((unsigned char)nBits){Message_1411ED240* pDefault=DeclineInvitationRequest_default_instance_;if(nBits&1){nSize=1+MessageSize_14118E1C0(pThis->pFirst?pThis->pFirst:pDefault->pFirst);nBits=pThis->flags.nValue;}if(((unsigned char)(nBits>>1))&1){unsigned int nChild=sub_00000001411ADC60(pThis->pSecond?pThis->pSecond:pDefault->pSecond);++nSize;nSize+=nChild;nBits=pThis->flags.nValue;}if(((unsigned char)(nBits>>2))&1)nSize+=9;}if(pThis->pUnknown && pThis->pUnknown->p8)nSize+=Size(&pThis->pUnknown);pThis->nCached=nSize;return nSize;}
+int bgs::protocol::channel::v2::DeclineInvitationRequest::ByteSize() const {
+  int total_size = 0;
 
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // read once here, as the image does (LTCG); protoc has this->x() below
+    const DeclineInvitationRequest* default_instance = default_instance_;
+    // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
+    if (has_agent_id()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          (agent_id_ != NULL ? *agent_id_ : *default_instance->agent_id_));
+    }
 
+    // optional .bgs.protocol.channel.v2.ChannelId channel_id = 2;
+    if (has_channel_id()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          (channel_id_ != NULL ? *channel_id_ : *default_instance->channel_id_));
+    }
 
+    // optional fixed64 invitation_id = 3;
+    if (has_invitation_id()) {
+      total_size += 1 + 8;
+    }
+
+  }
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}

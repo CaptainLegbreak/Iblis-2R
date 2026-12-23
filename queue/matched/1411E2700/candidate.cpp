@@ -1,109 +1,69 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizesToArray
-// as protoc 2.6.1 writes it (drafted by tools/pbtoarray.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_array_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_14118E1C0 : public ::google::protobuf::Message
-{
-};
+// bgs::protocol::channel::v2::GetChannelRequest::SerializeWithCachedSizesToArray, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_Bool
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 namespace google {
 namespace protobuf {
 namespace internal {
+
 template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_14118E1C0>(int field_number, const Message_14118E1C0& value, uint8* target);   // 0x000000014118E0E0
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::account::v1::GameAccountHandle>(int field_number_arg, const ::bgs::protocol::account::v1::GameAccountHandle& value, uint8* target);   // 0x000000014118E0E0
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::channel::v2::ChannelId>(int field_number_arg, const ::bgs::protocol::channel::v2::ChannelId& value, uint8* target);   // 0x00000001411ADA60
+
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
-
-class Message_1411ADC60 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_1411ADC60>(int field_number, const Message_1411ADC60& value, uint8* target);   // 0x00000001411ADA60
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Object_1411E2040 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_14118E1C0& field_18() const { return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const Message_1411ADC60& field_20() const { return field_20_ != NULL ? *field_20_ : *default_instance_->field_20_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline bool field_28() const { return field_28_; }
-    inline bool has_field_29() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline bool field_29() const { return field_29_; }
-    inline bool has_field_2a() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline bool field_2a() const { return field_2a_; }
-    inline bool has_field_2b() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline bool field_2b() const { return field_2b_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Object_1411E2040* default_instance_;   // 0x0000000141E0FD70
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14118E1C0* field_18_;   // 0x18
-    Message_1411ADC60* field_20_;   // 0x20
-    bool field_28_;   // 0x28
-    bool field_29_;   // 0x29
-    bool field_2a_;   // 0x2A
-    bool field_2b_;   // 0x2B
-};
 
 // 0x00000001411E2700
-::google::protobuf::uint8* Object_1411E2040::SerializeWithCachedSizesToArray(
+::google::protobuf::uint8* bgs::protocol::channel::v2::GetChannelRequest::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // optional .Message_14118E1C0 field_18 = 1;
-  if (has_field_18()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        1, this->field_18(), target);
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.channel.v2.GetChannelRequest)
+  // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
+  if (has_agent_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->agent_id(), target);
   }
 
-  // optional .Message_1411ADC60 field_20 = 2;
-  if (has_field_20()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        2, this->field_20(), target);
+  // optional .bgs.protocol.channel.v2.ChannelId channel_id = 2;
+  if (has_channel_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        2, this->channel_id(), target);
   }
 
-  // optional bool field_28 = 5;
-  if (has_field_28()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteBoolToArray(5, this->field_28(), target);
+  // optional bool fetch_attributes = 5;
+  if (has_fetch_attributes()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(5, this->fetch_attributes(), target);
   }
 
-  // optional bool field_29 = 6;
-  if (has_field_29()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteBoolToArray(6, this->field_29(), target);
+  // optional bool fetch_members = 6;
+  if (has_fetch_members()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(6, this->fetch_members(), target);
   }
 
-  // optional bool field_2a = 7;
-  if (has_field_2a()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteBoolToArray(7, this->field_2a(), target);
+  // optional bool fetch_invitations = 7;
+  if (has_fetch_invitations()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(7, this->fetch_invitations(), target);
   }
 
-  // optional bool field_2b = 8;
-  if (has_field_2b()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteBoolToArray(8, this->field_2b(), target);
+  // optional bool fetch_roles = 8;
+  if (has_fetch_roles()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(8, this->fetch_roles(), target);
   }
 
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.channel.v2.GetChannelRequest)
   return target;
 }

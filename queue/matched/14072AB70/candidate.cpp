@@ -1,216 +1,109 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizesToArray
-// as protoc 2.6.1 writes it (drafted by tools/pbtoarray.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_array_ltcg.h"
-#include "google/protobuf/wire_format.h"
+// Blizzard::Telemetry::Fenway::Client::GameEnded::SerializeWithCachedSizesToArray, as protoc wrote it in game_ended.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_UInt64
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "game_ended.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Message_14072AD70_18 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::uint64 field_18() const { return field_18_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    __forceinline ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint64 field_18_;   // 0x18
-};
+namespace google {
+namespace protobuf {
+namespace internal {
 
-__forceinline ::google::protobuf::uint8* Message_14072AD70_18::SerializeWithCachedSizesToArray(
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::Blizzard::Telemetry::Fenway::Client::StatEntry>(int field_number_arg, const ::Blizzard::Telemetry::Fenway::Client::StatEntry& value, uint8* target);   // 0x0000000140724E40
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::Blizzard::Telemetry::Fenway::Client::InventoryState>(int field_number_arg, const ::Blizzard::Telemetry::Fenway::Client::InventoryState& value, uint8* target);   // 0x0000000140724F20
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::Blizzard::Telemetry::Fenway::Client::SkillState>(int field_number_arg, const ::Blizzard::Telemetry::Fenway::Client::SkillState& value, uint8* target);   // 0x0000000140725090
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::Blizzard::Telemetry::Fenway::Client::CharacterDetails>(int field_number_arg, const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& value, uint8* target);   // 0x00000001407251B0
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::Blizzard::Telemetry::Fenway::Client::GameContext>(int field_number_arg, const ::Blizzard::Telemetry::Fenway::Client::GameContext& value, uint8* target);   // 0x00000001407252D0
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::Blizzard::Telemetry::Fenway::Client::UserData>(int field_number_arg, const ::Blizzard::Telemetry::Fenway::Client::UserData& value, uint8* target);   // 0x00000001407131E0
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
+
+// game_ended.pb.cc, inlined here by link-time code generation
+__forceinline ::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // optional uint64 field_18 = 1;
-  if (has_field_18()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteUInt64ToArray(1, this->field_18(), target);
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.GameEnded.GameSessionDetails)
+  // optional uint64 session_duration_ms = 1;
+  if (has_session_duration_ms()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(1, this->session_duration_ms(), target);
   }
 
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.GameEnded.GameSessionDetails)
   return target;
 }
 
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-__forceinline uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_14072AD70_18>(int field_number, const Message_14072AD70_18& value, uint8* target) {
-  target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
-  target = io::CodedOutputStream::WriteVarint32ToArray(value.Message_14072AD70_18::GetCachedSize(), target);
-  return value.Message_14072AD70_18::SerializeWithCachedSizesToArray(target);
-}
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_1407255D0 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_1407255D0>(int field_number, const Message_1407255D0& value, uint8* target);   // 0x0000000140724E40
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_140725350 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_140725350>(int field_number, const Message_140725350& value, uint8* target);   // 0x0000000140724F20
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_1407254D0 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_1407254D0>(int field_number, const Message_1407254D0& value, uint8* target);   // 0x0000000140725090
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Object_14073D6E0 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Object_14073D6E0>(int field_number, const Object_14073D6E0& value, uint8* target);   // 0x00000001407251B0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_1407408A0 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_1407408A0>(int field_number, const Message_1407408A0& value, uint8* target);   // 0x00000001407252D0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Object_140748C30 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Object_140748C30>(int field_number, const Object_140748C30& value, uint8* target);   // 0x00000001407131E0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_14072AD70 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_14072AD70_18& field_18() const { return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_; }
-    inline int field_20_size() const { return field_20_.size(); }
-    inline const Message_1407255D0& field_20(int index) const { return field_20_.Get(index); }
-    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const Message_140725350& field_38() const { return field_38_ != NULL ? *field_38_ : *default_instance_->field_38_; }
-    inline bool has_field_40() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const Message_1407254D0& field_40() const { return field_40_ != NULL ? *field_40_ : *default_instance_->field_40_; }
-    inline bool has_field_48() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline const Object_14073D6E0& field_48() const { return field_48_ != NULL ? *field_48_ : *default_instance_->field_48_; }
-    inline bool has_field_50() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline const Message_1407408A0& field_50() const { return field_50_ != NULL ? *field_50_ : *default_instance_->field_50_; }
-    inline bool has_field_58() const { return (_has_bits_[0] & 0x00000040u) != 0; }
-    inline const Object_140748C30& field_58() const { return field_58_ != NULL ? *field_58_ : *default_instance_->field_58_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_14072AD70* default_instance_;   // 0x0000000141DDCD90
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14072AD70_18* field_18_;   // 0x18
-    ::google::protobuf::RepeatedPtrField< Message_1407255D0 > field_20_;   // 0x20
-    Message_140725350* field_38_;   // 0x38
-    Message_1407254D0* field_40_;   // 0x40
-    Object_14073D6E0* field_48_;   // 0x48
-    Message_1407408A0* field_50_;   // 0x50
-    Object_140748C30* field_58_;   // 0x58
-};
-
 // 0x000000014072AB70
-::google::protobuf::uint8* Message_14072AD70::SerializeWithCachedSizesToArray(
+::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::GameEnded::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // optional .Message_14072AD70_18 field_18 = 1;
-  if (has_field_18()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        1, this->field_18(), target);
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.GameEnded)
+  // optional .Blizzard.Telemetry.Fenway.Client.GameEnded.GameSessionDetails game_session_details = 1;
+  if (has_game_session_details()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->game_session_details(), target);
   }
 
-  // repeated .Message_1407255D0 field_20 = 2;
-  for (int i = 0; i < this->field_20_size(); i++) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        2, this->field_20(i), target);
+  // repeated .Blizzard.Telemetry.Fenway.Client.StatEntry stats = 2;
+  for (int i = 0; i < this->stats_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        2, this->stats(i), target);
   }
 
-  // optional .Message_140725350 field_38 = 3;
-  if (has_field_38()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        3, this->field_38(), target);
+  // optional .Blizzard.Telemetry.Fenway.Client.InventoryState inventory_state = 3;
+  if (has_inventory_state()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        3, this->inventory_state(), target);
   }
 
-  // optional .Message_1407254D0 field_40 = 4;
-  if (has_field_40()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        4, this->field_40(), target);
+  // optional .Blizzard.Telemetry.Fenway.Client.SkillState skill_state = 4;
+  if (has_skill_state()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        4, this->skill_state(), target);
   }
 
-  // optional .Object_14073D6E0 field_48 = 5;
-  if (has_field_48()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        5, this->field_48(), target);
+  // optional .Blizzard.Telemetry.Fenway.Client.CharacterDetails character_details = 5;
+  if (has_character_details()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        5, this->character_details(), target);
   }
 
-  // optional .Message_1407408A0 field_50 = 6;
-  if (has_field_50()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        6, this->field_50(), target);
+  // optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 6;
+  if (has_game_context()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        6, this->game_context(), target);
   }
 
-  // optional .Object_140748C30 field_58 = 7;
-  if (has_field_58()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        7, this->field_58(), target);
+  // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 7;
+  if (has_user_data()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        7, this->user_data(), target);
   }
 
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.GameEnded)
   return target;
 }

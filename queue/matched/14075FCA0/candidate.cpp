@@ -1,166 +1,86 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_1407254D0 : public ::google::protobuf::Message
-{
-public:
-};
+// Blizzard::Telemetry::Fenway::Client::AttackerState::ByteSize, as protoc wrote it in common_attacker_state.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "common_attacker_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 namespace google {
 namespace protobuf {
 namespace internal {
+
 template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1407254D0>(const Message_1407254D0& value);   // 0x00000001407254D0
+int WireFormatLite::MessageSizeNoVirtual< ::Blizzard::Telemetry::Fenway::Client::SkillState>(const ::Blizzard::Telemetry::Fenway::Client::SkillState& value);   // 0x00000001407254D0
+template <>
+int WireFormatLite::MessageSizeNoVirtual< ::Blizzard::Telemetry::Fenway::Client::InventoryState>(const ::Blizzard::Telemetry::Fenway::Client::InventoryState& value);   // 0x0000000140725350
+template <>
+int WireFormatLite::MessageSizeNoVirtual< ::Blizzard::Telemetry::Fenway::Client::StatEntry>(const ::Blizzard::Telemetry::Fenway::Client::StatEntry& value);   // 0x00000001407255D0
+
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
-
-class Message_140725350 : public ::google::protobuf::Message
-{
-public:
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_140725350>(const Message_140725350& value);   // 0x0000000140725350
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_14075E900 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x000000014075E900
-    // iblis: differs this is the message's ByteSize (slot 8 of its vtable), sized here by a direct call
-};
-
-class Message_1407255D0 : public ::google::protobuf::Message
-{
-public:
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1407255D0>(const Message_1407255D0& value);   // 0x00000001407255D0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_14075FCA0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::uint32 field_38() const { return field_38_; }
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const ::google::protobuf::string& field_18() const { return *field_18_; }
-    inline bool has_field_40() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const Message_1407254D0& field_40() const {
-      return field_40_ != NULL ? *field_40_ : *default_instance_->field_40_;
-    }
-    inline bool has_field_48() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline const Message_140725350& field_48() const {
-      return field_48_ != NULL ? *field_48_ : *default_instance_->field_48_;
-    }
-    inline bool has_field_3c() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline ::google::protobuf::int32 field_3c() const { return field_3c_; }
-    inline bool has_field_58() const { return (_has_bits_[0] & 0x00000040u) != 0; }
-    inline ::google::protobuf::int32 field_58() const { return field_58_; }
-    inline bool has_field_50() const { return (_has_bits_[0] & 0x00000080u) != 0; }
-    inline const Message_14075E900& field_50() const {
-      return field_50_ != NULL ? *field_50_ : *default_instance_->field_50_;
-    }
-    inline int field_20_size() const { return field_20_.size(); }
-    inline const Message_1407255D0& field_20(int index) const { return field_20_.Get(index); }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_14075FCA0* default_instance_;   // 0x0000000141DDCED8
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::string* field_18_;   // 0x18
-    ::google::protobuf::RepeatedPtrField< Message_1407255D0 > field_20_;   // 0x20
-    ::google::protobuf::uint32 field_38_;   // 0x38
-    ::google::protobuf::int32 field_3c_;   // 0x3C
-    Message_1407254D0* field_40_;   // 0x40
-    Message_140725350* field_48_;   // 0x48
-    Message_14075E900* field_50_;   // 0x50
-    ::google::protobuf::int32 field_58_;   // 0x58
-};
 
 // 0x000000014075FCA0
-int Message_14075FCA0::ByteSize() const {
+int Blizzard::Telemetry::Fenway::Client::AttackerState::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional uint32
-    if (has_field_38()) {
+    // optional uint32 attacker_id = 1;
+    if (has_attacker_id()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt32Size(
-          this->field_38());
+          this->attacker_id());
     }
 
-    // optional string
-    if (has_field_18()) {
+    // optional string attacker_name = 2;
+    if (has_attacker_name()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_18());
+          this->attacker_name());
     }
 
-    // optional .Message_1407254D0
-    if (has_field_40()) {
+    // optional .Blizzard.Telemetry.Fenway.Client.SkillState skill_state = 4;
+    if (has_skill_state()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_40());
+          this->skill_state());
     }
 
-    // optional .Message_140725350
-    if (has_field_48()) {
+    // optional .Blizzard.Telemetry.Fenway.Client.InventoryState inventory_state = 5;
+    if (has_inventory_state()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_48());
+          this->inventory_state());
     }
 
-    // optional int32
-    if (has_field_3c()) {
+    // optional .Blizzard.Telemetry.Fenway.Client.AttackerState.AttackerType attacker_type = 6;
+    if (has_attacker_type()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::Int32Size(
-          this->field_3c());
+        ::google::protobuf::internal::WireFormatLite::EnumSize(this->attacker_type());
     }
 
-    // optional int32
-    if (has_field_58()) {
+    // optional .Blizzard.Telemetry.Fenway.Client.AttackerState.ChampionBonus champion_bonus = 7;
+    if (has_champion_bonus()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::Int32Size(
-          this->field_58());
+        ::google::protobuf::internal::WireFormatLite::EnumSize(this->champion_bonus());
     }
 
-    // optional .Message_14075E900
-    if (has_field_50()) {
+    // optional .Blizzard.Telemetry.Fenway.Client.UniqueBonusState unique_bonuses = 8;
+    if (has_unique_bonuses()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_50());
+          this->unique_bonuses());
     }
 
   }
-  // repeated .Message_1407255D0
-  total_size += 1 * this->field_20_size();
-  for (int i = 0; i < this->field_20_size(); i++) {
-    total_size += ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_20(i));
+  // repeated .Blizzard.Telemetry.Fenway.Client.StatEntry stats = 3;
+  total_size += 1 * this->stats_size();
+  for (int i = 0; i < this->stats_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->stats(i));
   }
 
   if (!unknown_fields().empty()) {

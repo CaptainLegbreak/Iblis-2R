@@ -1,53 +1,57 @@
-// Writes the message's optional field 1 and its oneof field (10 to 13), then any unknown fields it carries.
-struct Node_1411D1C90
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_1411D1C90
-{
-    Node_1411D1C90* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
-
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
-
-unsigned char* sub_0000000140711FE0(int nField, void* pValue, unsigned char* pTarget);   // 0x0000000140711FE0
-// iblis: differs protobuf field writer: the target is the output byte pointer
-unsigned char* sub_0000000140713C40(int nField, void* pValue, unsigned char* pTarget);   // 0x0000000140713C40
-// iblis: differs protobuf field writer: the target is the output byte pointer
-
-struct Message_1411D1C90
-{
-    void* pVtbl;                    // 0x00
-    Metadata_1411D1C90 tMetadata;   // 0x08
-    unsigned char nHasBits;         // 0x10
-    int nCachedSize;                // 0x14
-    void* pFirst;                   // 0x18
-    void* pValue;                   // 0x20
-    int nValueCase;                 // 0x28
-
-    unsigned char* Serialize(unsigned char* pTarget);
-};
+// bgs::protocol::friends::v2::client::SendInvitationTarget::SerializeWithCachedSizesToArray, as protoc wrote it in friends_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_String
+#define IBLIS_KEPT_UInt64
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/friends_types.ltcg.h"
 
 // 0x00000001411D1C90
-unsigned char* Message_1411D1C90::Serialize(unsigned char* pTarget)
-{
-    if (nHasBits & 1)
-        pTarget = sub_0000000140713C40(1, pFirst, pTarget);
-    if (nValueCase == 10)
-        pTarget = sub_0000000140711FE0(10, pValue, pTarget);
-    if (nValueCase == 11)
-        pTarget = sub_0000000140713C40(11, pValue, pTarget);
-    if (nValueCase == 12)
-        pTarget = sub_0000000140713C40(12, pValue, pTarget);
-    if (nValueCase == 13)
-        pTarget = sub_0000000140713C40(13, pValue, pTarget);
-    if (tMetadata.HasFields())
-        return tMetadata.Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* bgs::protocol::friends::v2::client::SendInvitationTarget::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.friends.v2.client.SendInvitationTarget)
+  // optional string name = 1;
+  if (has_name()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        1, this->name(), target);
+  }
+
+  // optional uint64 account_id = 10;
+  if (has_account_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(10, this->account_id(), target);
+  }
+
+  // optional string email = 11;
+  if (has_email()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        11, this->email(), target);
+  }
+
+  // optional string battle_tag = 12;
+  if (has_battle_tag()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        12, this->battle_tag(), target);
+  }
+
+  // optional string phone_number = 13;
+  if (has_phone_number()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        13, this->phone_number(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.friends.v2.client.SendInvitationTarget)
+  return target;
 }

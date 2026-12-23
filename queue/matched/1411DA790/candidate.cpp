@@ -1,98 +1,45 @@
-// Writes the message's optional field and its repeated field, then any unknown fields it carries.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
+// bgs::protocol::recent_players::v1::client::RecentPlayerOptions::SerializeWithCachedSizesToArray, as protoc wrote it in recent_players_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_UInt64
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v1/recent_players_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
+namespace google {
+namespace protobuf {
+namespace internal {
 
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::v2::Attribute>(int field_number_arg, const ::bgs::protocol::v2::Attribute& value, uint8* target);   // 0x00000001411ACBE0
 
-struct Node_1411DA790
-{
-    void* p0;
-    void* p8;
-};
-
-struct Metadata_1411DA790
-{
-    Node_1411DA790* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
-
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
-
-struct Message_1411ACBE0;
-
-struct RepeatedPtrFieldBase
-{
-    void** ppElements;
-    int nSize;
-    int nAllocatedSize;
-    int nTotalSize;
-
-    int size() const
-    {
-        return nSize;
-    }
-
-    template <typename T>
-    const T& Get(int nIndex) const
-    {
-        GOOGLE_DCHECK((nIndex) >= (0));
-        GOOGLE_DCHECK((nIndex) < (size()));
-        return *static_cast<T*>(ppElements[nIndex]);
-    }
-};
-
-template <typename T>
-struct RepeatedPtrField : RepeatedPtrFieldBase
-{
-    const T& Get(int nIndex) const
-    {
-        return RepeatedPtrFieldBase::Get<T>(nIndex);
-    }
-};
-
-unsigned char* sub_0000000140711FE0(int nField, long long nValue, unsigned char* pTarget);   // 0x0000000140711FE0
-// iblis: differs this serializer passes the 64-bit field value and the output cursor as plain values
-
-unsigned char* sub_00000001411ACBE0(int nField, const Message_1411ACBE0& tMessage, unsigned char* pTarget);   // 0x00000001411ACBE0
-
-struct Message_1411DA790
-{
-    void* pVtbl;
-    Metadata_1411DA790 tMetadata;   // 0x08
-    unsigned int nHasBits;   // 0x10
-    long long nValue;   // 0x18
-    RepeatedPtrField<Message_1411ACBE0> tItems;   // 0x20
-
-    bool has_value() const
-    {
-        return (nHasBits & 1) != 0;
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget);
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x00000001411DA790
-unsigned char* Message_1411DA790::Serialize(unsigned char* pTarget)
-{
-    if (has_value())
-        pTarget = sub_0000000140711FE0(1, nValue, pTarget);
-    for (int i = 0; i < tItems.size(); i++)
-        pTarget = sub_00000001411ACBE0(5, tItems.Get(i), pTarget);
-    if (tMetadata.HasFields())
-        return tMetadata.Get(pTarget);
-    return pTarget;
+::google::protobuf::uint8* bgs::protocol::recent_players::v1::client::RecentPlayerOptions::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.recent_players.v1.client.RecentPlayerOptions)
+  // optional uint64 account_id = 1;
+  if (has_account_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(1, this->account_id(), target);
+  }
+
+  // repeated .bgs.protocol.v2.Attribute attribute = 5;
+  for (int i = 0; i < this->attribute_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        5, this->attribute(i), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.recent_players.v1.client.RecentPlayerOptions)
+  return target;
 }

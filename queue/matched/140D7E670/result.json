@@ -37,5 +37,17 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-21 23:19:27"
+ "verified": "2026-12-21 23:19:27",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:31Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

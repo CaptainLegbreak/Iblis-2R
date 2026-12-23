@@ -1,192 +1,122 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizesToArray
-// as protoc 2.6.1 writes it (drafted by tools/pbtoarray.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_array_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Object_14074A230 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::int32 field_18() const { return field_18_; }
-    inline bool has_field_1c() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::int32 field_1c() const { return field_1c_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline ::google::protobuf::int32 field_28() const { return field_28_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const ::google::protobuf::string& field_20() const { return *field_20_; }
-    inline bool has_field_2c() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline ::google::protobuf::uint32 field_2c() const { return field_2c_; }
-    inline bool has_field_30() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline ::google::protobuf::int32 field_30() const { return field_30_; }
-    inline bool has_field_34() const { return (_has_bits_[0] & 0x00000040u) != 0; }
-    inline ::google::protobuf::int32 field_34() const { return field_34_; }
-    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000080u) != 0; }
-    inline ::google::protobuf::int32 field_38() const { return field_38_; }
-    inline bool has_field_3c() const { return (_has_bits_[0] & 0x00000100u) != 0; }
-    inline ::google::protobuf::int32 field_3c() const { return field_3c_; }
-    inline bool has_field_40() const { return (_has_bits_[0] & 0x00000200u) != 0; }
-    inline ::google::protobuf::int32 field_40() const { return field_40_; }
-    inline bool has_field_44() const { return (_has_bits_[0] & 0x00000400u) != 0; }
-    inline ::google::protobuf::int32 field_44() const { return field_44_; }
-    inline bool has_field_48() const { return (_has_bits_[0] & 0x00000800u) != 0; }
-    inline ::google::protobuf::int32 field_48() const { return field_48_; }
-    inline bool has_field_4c() const { return (_has_bits_[0] & 0x00001000u) != 0; }
-    inline ::google::protobuf::int32 field_4c() const { return field_4c_; }
-    inline bool has_field_50() const { return (_has_bits_[0] & 0x00002000u) != 0; }
-    inline ::google::protobuf::int32 field_50() const { return field_50_; }
-    inline bool has_field_54() const { return (_has_bits_[0] & 0x00004000u) != 0; }
-    inline ::google::protobuf::int32 field_54() const { return field_54_; }
-    inline bool has_field_58() const { return (_has_bits_[0] & 0x00008000u) != 0; }
-    inline ::google::protobuf::int32 field_58() const { return field_58_; }
-    inline bool has_field_5c() const { return (_has_bits_[0] & 0x00010000u) != 0; }
-    inline ::google::protobuf::int32 field_5c() const { return field_5c_; }
-    inline bool has_field_60() const { return (_has_bits_[0] & 0x00020000u) != 0; }
-    inline ::google::protobuf::int32 field_60() const { return field_60_; }
-    inline bool has_field_64() const { return (_has_bits_[0] & 0x00040000u) != 0; }
-    inline ::google::protobuf::int32 field_64() const { return field_64_; }
-    inline bool has_field_68() const { return (_has_bits_[0] & 0x00080000u) != 0; }
-    inline ::google::protobuf::int32 field_68() const { return field_68_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::int32 field_18_;   // 0x18
-    ::google::protobuf::int32 field_1c_;   // 0x1C
-    ::google::protobuf::string* field_20_;   // 0x20
-    ::google::protobuf::int32 field_28_;   // 0x28
-    ::google::protobuf::uint32 field_2c_;   // 0x2C
-    ::google::protobuf::int32 field_30_;   // 0x30
-    ::google::protobuf::int32 field_34_;   // 0x34
-    ::google::protobuf::int32 field_38_;   // 0x38
-    ::google::protobuf::int32 field_3c_;   // 0x3C
-    ::google::protobuf::int32 field_40_;   // 0x40
-    ::google::protobuf::int32 field_44_;   // 0x44
-    ::google::protobuf::int32 field_48_;   // 0x48
-    ::google::protobuf::int32 field_4c_;   // 0x4C
-    ::google::protobuf::int32 field_50_;   // 0x50
-    ::google::protobuf::int32 field_54_;   // 0x54
-    ::google::protobuf::int32 field_58_;   // 0x58
-    ::google::protobuf::int32 field_5c_;   // 0x5C
-    ::google::protobuf::int32 field_60_;   // 0x60
-    ::google::protobuf::int32 field_64_;   // 0x64
-    ::google::protobuf::int32 field_68_;   // 0x68
-};
+// Blizzard::Telemetry::Fenway::Client::AudioSettings::SerializeWithCachedSizesToArray, as protoc wrote it in settings_game_audio.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_String
+#define IBLIS_KEPT_UInt32
+#include "settings_game_audio.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014074AFD0
-::google::protobuf::uint8* Object_14074A230::SerializeWithCachedSizesToArray(
+::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::AudioSettings::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // optional int32 field_18 = 1;
-  if (has_field_18()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(1, this->field_18(), target);
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.AudioSettings)
+  // optional int32 sound_volume = 1;
+  if (has_sound_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(1, this->sound_volume(), target);
   }
 
-  // optional int32 field_1c = 2;
-  if (has_field_1c()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(2, this->field_1c(), target);
+  // optional int32 music_volume = 2;
+  if (has_music_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(2, this->music_volume(), target);
   }
 
-  // optional int32 field_28 = 3;
-  if (has_field_28()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(3, this->field_28(), target);
+  // optional int32 npc_speech_mode = 3;
+  if (has_npc_speech_mode()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(3, this->npc_speech_mode(), target);
   }
 
-  // optional string field_20 = 4;
-  if (has_field_20()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(4, this->field_20(), target);
+  // optional string language = 4;
+  if (has_language()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        4, this->language(), target);
   }
 
-  // optional uint32 field_2c = 5;
-  if (has_field_2c()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteUInt32ToArray(5, this->field_2c(), target);
+  // optional uint32 advanced_audio_preset = 5;
+  if (has_advanced_audio_preset()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt32ToArray(5, this->advanced_audio_preset(), target);
   }
 
-  // optional int32 field_30 = 6;
-  if (has_field_30()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(6, this->field_30(), target);
+  // optional int32 vo_volume = 6;
+  if (has_vo_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(6, this->vo_volume(), target);
   }
 
-  // optional int32 field_34 = 7;
-  if (has_field_34()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(7, this->field_34(), target);
+  // optional int32 sfx_master_volume = 7;
+  if (has_sfx_master_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(7, this->sfx_master_volume(), target);
   }
 
-  // optional int32 field_38 = 8;
-  if (has_field_38()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(8, this->field_38(), target);
+  // optional int32 sfx_ui_volume = 8;
+  if (has_sfx_ui_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(8, this->sfx_ui_volume(), target);
   }
 
-  // optional int32 field_3c = 9;
-  if (has_field_3c()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(9, this->field_3c(), target);
+  // optional int32 sfx_items_volume = 9;
+  if (has_sfx_items_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(9, this->sfx_items_volume(), target);
   }
 
-  // optional int32 field_40 = 10;
-  if (has_field_40()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(10, this->field_40(), target);
+  // optional int32 sfx_monster_volume = 10;
+  if (has_sfx_monster_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(10, this->sfx_monster_volume(), target);
   }
 
-  // optional int32 field_44 = 11;
-  if (has_field_44()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(11, this->field_44(), target);
+  // optional int32 sfx_player_skills_volume = 11;
+  if (has_sfx_player_skills_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(11, this->sfx_player_skills_volume(), target);
   }
 
-  // optional int32 field_48 = 12;
-  if (has_field_48()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(12, this->field_48(), target);
+  // optional int32 sfx_ambient_master_volume = 12;
+  if (has_sfx_ambient_master_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(12, this->sfx_ambient_master_volume(), target);
   }
 
-  // optional int32 field_4c = 13;
-  if (has_field_4c()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(13, this->field_4c(), target);
+  // optional int32 sfx_ambient_footsteps_volume = 13;
+  if (has_sfx_ambient_footsteps_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(13, this->sfx_ambient_footsteps_volume(), target);
   }
 
-  // optional int32 field_50 = 14;
-  if (has_field_50()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(14, this->field_50(), target);
+  // optional int32 sfx_ambient_foley_volume = 14;
+  if (has_sfx_ambient_foley_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(14, this->sfx_ambient_foley_volume(), target);
   }
 
-  // optional int32 field_54 = 15;
-  if (has_field_54()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(15, this->field_54(), target);
+  // optional int32 sfx_ambient_objects_volume = 15;
+  if (has_sfx_ambient_objects_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(15, this->sfx_ambient_objects_volume(), target);
   }
 
-  // optional int32 field_58 = 16;
-  if (has_field_58()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(16, this->field_58(), target);
+  // optional int32 sfx_ambient_environment_volume = 16;
+  if (has_sfx_ambient_environment_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(16, this->sfx_ambient_environment_volume(), target);
   }
 
-  // optional int32 field_5c = 17;
-  if (has_field_5c()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(17, this->field_5c(), target);
+  // optional int32 sfx_combat_master_volume = 17;
+  if (has_sfx_combat_master_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(17, this->sfx_combat_master_volume(), target);
   }
 
-  // optional int32 field_60 = 18;
-  if (has_field_60()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(18, this->field_60(), target);
+  // optional int32 sfx_combat_impacts_volume = 18;
+  if (has_sfx_combat_impacts_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(18, this->sfx_combat_impacts_volume(), target);
   }
 
-  // optional int32 field_64 = 19;
-  if (has_field_64()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(19, this->field_64(), target);
+  // optional int32 sfx_combat_weapon_volume = 19;
+  if (has_sfx_combat_weapon_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(19, this->sfx_combat_weapon_volume(), target);
   }
 
-  // optional int32 field_68 = 20;
-  if (has_field_68()) {
-    target = ::google::protobuf::internal::Inline_WriteInt32ToArray(20, this->field_68(), target);
+  // optional int32 sfx_combat_gore_volume = 20;
+  if (has_sfx_combat_gore_volume()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt32ToArray(20, this->sfx_combat_gore_volume(), target);
   }
 
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.AudioSettings)
   return target;
 }

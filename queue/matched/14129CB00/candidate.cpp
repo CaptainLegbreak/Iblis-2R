@@ -1,42 +1,30 @@
-struct sub_000000014122C650Node
-{
-    void* p0;
-    void* p8;
-};
-
-struct sub_000000014122C650Res
-{
-    void* p0;
-    void* p8;
-};
-
-struct sub_000000014122C650Inner
-{
-    sub_000000014122C650Node* pNode;
-    sub_000000014122C650Res* Get(sub_000000014122C650Res* pOut);   // 0x0000000140A6CCA0
-};
-
-struct Object_14129CB00
-{
-    void* pUnused00;                        // 0x00
-    sub_000000014122C650Inner tInner;       // 0x08
-    unsigned char nFlags;                   // 0x10
-    char pad11[7];                          // 0x11
-    void* pContext;                         // 0x18
-};
-
-struct uint8;
-struct string;
-uint8* sub_0000000140713C40(int field_number, const string& value, uint8* target);   // 0x0000000140713C40
+// bgs::protocol::channel::v1::MemberAccountInfo::SerializeWithCachedSizesToArray, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_String
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/channel_types.ltcg.h"
 
 // 0x000000014129CB00
-sub_000000014122C650Res* sub_000000014129CB00(Object_14129CB00* pObject, sub_000000014122C650Res* pOut)
-{
-    if (pObject->nFlags & 1)
-        pOut = ((sub_000000014122C650Res*)sub_0000000140713C40(3, *(const string*)pObject->pContext, (uint8*)pOut));
+::google::protobuf::uint8* bgs::protocol::channel::v1::MemberAccountInfo::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.channel.v1.MemberAccountInfo)
+  // optional string battle_tag = 3;
+  if (has_battle_tag()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        3, this->battle_tag(), target);
+  }
 
-    if (pObject->tInner.pNode && pObject->tInner.pNode->p8)
-        return pObject->tInner.Get(pOut);
-
-    return pOut;
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.channel.v1.MemberAccountInfo)
+  return target;
 }

@@ -1,47 +1,32 @@
-// Serializes a message with two optional fields (1 and 2) into the output buffer, then any unknown fields.
-
-struct sub_000000014122C650Node
-{
-    void* p0;
-    void* p8;
-};
-
-struct sub_000000014122C650Res
-{
-    void* p0;
-    void* p8;
-};
-
-struct sub_000000014122C650Inner
-{
-    sub_000000014122C650Node* pNode;
-    sub_000000014122C650Res* Get(sub_000000014122C650Res* pOut);   // 0x0000000140A6CCA0
-};
-
-sub_000000014122C650Res* sub_0000000140711FE0(int nField, void* pSource, sub_000000014122C650Res* pOut);   // 0x0000000140711FE0
-struct uint8;
-struct string;
-uint8* sub_0000000140713C40(int field_number, const string& value, uint8* target);   // 0x0000000140713C40
-
-struct Strc_14072D870
-{
-    void* p0;
-    sub_000000014122C650Inner tInner;       // 0x08
-    unsigned int nFlags;                    // 0x10
-    void* pFirst;                           // 0x18
-    void* pSecond;                          // 0x20
-    sub_000000014122C650Res* Get(sub_000000014122C650Res* pOut);
-};
+// Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::SerializeWithCachedSizesToArray, as protoc wrote it in game_boss_killed.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_UInt64
+#define IBLIS_KEPT_String
+#include "game_boss_killed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014072D870
-sub_000000014122C650Res* Strc_14072D870::Get(sub_000000014122C650Res* pOut)
-{
-    if (static_cast<unsigned char>(nFlags) & 1)
-        pOut = sub_0000000140711FE0(1, pFirst, pOut);
-    bool bSecond = (nFlags >> 1) & 1;
-    if (bSecond)
-        pOut = ((sub_000000014122C650Res*)sub_0000000140713C40(2, *(const string*)pSecond, (uint8*)pOut));
-    if (tInner.pNode && tInner.pNode->p8)
-        return tInner.Get(pOut);
-    return pOut;
+::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.BossKilled.BossDetails)
+  // optional uint64 fight_duration_ms = 1;
+  if (has_fight_duration_ms()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(1, this->fight_duration_ms(), target);
+  }
+
+  // optional string boss_name = 2;
+  if (has_boss_name()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        2, this->boss_name(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.BossKilled.BossDetails)
+  return target;
 }

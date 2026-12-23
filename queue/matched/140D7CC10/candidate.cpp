@@ -1,295 +1,189 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_1407408A0 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x00000001407408A0
-};
-
-class Object_14074FD50 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x00000001407504D0
-};
-
-class Message_1407569E0 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x00000001407569E0
-};
-
-class Message_1407185E0 : public ::google::protobuf::Message
-{
-public:
-};
+// Blizzard::Telemetry::Fenway::Client::PerformanceDecreaseUpdate::ByteSize, as protoc wrote it in performance_decrease_update.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "performance_decrease_update.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 namespace google {
 namespace protobuf {
 namespace internal {
+
 template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1407185E0>(const Message_1407185E0& value);   // 0x00000001407185E0
+int WireFormatLite::MessageSizeNoVirtual< ::Blizzard::Telemetry::Fenway::Client::MemoryDetails>(const ::Blizzard::Telemetry::Fenway::Client::MemoryDetails& value);   // 0x00000001407185E0
+
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
 
-class Object_14074D530 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x000000014074EA10
-};
-
-class Message_140D7CC10 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_1407408A0& field_18(const Message_140D7CC10* default_instance) const {
-      return field_18_ != NULL ? *field_18_ : *default_instance->field_18_;
-    }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const Object_14074FD50& field_20(const Message_140D7CC10* default_instance) const {
-      return field_20_ != NULL ? *field_20_ : *default_instance->field_20_;
-    }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const Message_1407569E0& field_28(const Message_140D7CC10* default_instance) const {
-      return field_28_ != NULL ? *field_28_ : *default_instance->field_28_;
-    }
-    inline bool has_field_30() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const Message_1407185E0& field_30(const Message_140D7CC10* default_instance) const {
-      return field_30_ != NULL ? *field_30_ : *default_instance->field_30_;
-    }
-    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline const Object_14074D530& field_38(const Message_140D7CC10* default_instance) const {
-      return field_38_ != NULL ? *field_38_ : *default_instance->field_38_;
-    }
-    inline bool has_bit5() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline bool has_bit6() const { return (_has_bits_[0] & 0x00000040u) != 0; }
-    inline bool has_bit7() const { return (_has_bits_[0] & 0x00000080u) != 0; }
-    inline bool has_field_48() const { return (_has_bits_[0] & 0x00000100u) != 0; }
-    inline ::google::protobuf::uint64 field_48() const { return field_48_; }
-    inline bool has_bit9() const { return (_has_bits_[0] & 0x00000200u) != 0; }
-    inline bool has_bit10() const { return (_has_bits_[0] & 0x00000400u) != 0; }
-    inline bool has_bit11() const { return (_has_bits_[0] & 0x00000800u) != 0; }
-    inline bool has_bit12() const { return (_has_bits_[0] & 0x00001000u) != 0; }
-    inline bool has_bit13() const { return (_has_bits_[0] & 0x00002000u) != 0; }
-    inline bool has_bit14() const { return (_has_bits_[0] & 0x00004000u) != 0; }
-    inline bool has_bit15() const { return (_has_bits_[0] & 0x00008000u) != 0; }
-    inline bool has_bit16() const { return (_has_bits_[0] & 0x00010000u) != 0; }
-    inline bool has_bit17() const { return (_has_bits_[0] & 0x00020000u) != 0; }
-    inline bool has_field_70() const { return (_has_bits_[0] & 0x00040000u) != 0; }
-    inline ::google::protobuf::uint64 field_70() const { return field_70_; }
-    inline bool has_field_78() const { return (_has_bits_[0] & 0x00080000u) != 0; }
-    inline ::google::protobuf::uint64 field_78() const { return field_78_; }
-    inline bool has_field_80() const { return (_has_bits_[0] & 0x00100000u) != 0; }
-    inline ::google::protobuf::uint64 field_80() const { return field_80_; }
-    inline bool has_field_88() const { return (_has_bits_[0] & 0x00200000u) != 0; }
-    inline ::google::protobuf::uint64 field_88() const { return field_88_; }
-    inline bool has_field_90() const { return (_has_bits_[0] & 0x00400000u) != 0; }
-    inline ::google::protobuf::uint64 field_90() const { return field_90_; }
-    inline bool has_field_98() const { return (_has_bits_[0] & 0x00800000u) != 0; }
-    inline ::google::protobuf::uint32 field_98() const { return field_98_; }
-    inline bool has_field_9c() const { return (_has_bits_[0] & 0x01000000u) != 0; }
-    inline ::google::protobuf::uint32 field_9c() const { return field_9c_; }
-    inline bool has_bit25() const { return (_has_bits_[0] & 0x02000000u) != 0; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_140D7CC10* default_instance_;   // 0x0000000141DEB8F8
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_1407408A0* field_18_;   // 0x18
-    Object_14074FD50* field_20_;   // 0x20
-    Message_1407569E0* field_28_;   // 0x28
-    Message_1407185E0* field_30_;   // 0x30
-    Object_14074D530* field_38_;   // 0x38
-    char aUnknown040[0x48 - 0x40];
-    ::google::protobuf::uint64 field_48_;   // 0x48
-    char aUnknown050[0x70 - 0x50];
-    ::google::protobuf::uint64 field_70_;   // 0x70
-    ::google::protobuf::uint64 field_78_;   // 0x78
-    ::google::protobuf::uint64 field_80_;   // 0x80
-    ::google::protobuf::uint64 field_88_;   // 0x88
-    ::google::protobuf::uint64 field_90_;   // 0x90
-    ::google::protobuf::uint32 field_98_;   // 0x98
-    ::google::protobuf::uint32 field_9c_;   // 0x9C
-};
-
 // 0x0000000140D7CC10
-int Message_140D7CC10::ByteSize() const {
+int Blizzard::Telemetry::Fenway::Client::PerformanceDecreaseUpdate::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // read once for the group, as the image does (LTCG)
-    const Message_140D7CC10* default_instance = default_instance_;
-    // optional .Message_1407408A0
-    if (has_field_18()) {
+    // read once here, as the image does (LTCG); protoc has this->x() below
+    const PerformanceDecreaseUpdate* default_instance = default_instance_;
+    // optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 1;
+    if (has_game_context()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_18(default_instance));
+          (game_context_ != NULL ? *game_context_ : *default_instance->game_context_));
     }
 
-    // optional .Object_14074FD50
-    if (has_field_20()) {
+    // optional .Blizzard.Telemetry.Fenway.Client.CpuDetails cpu_details = 2;
+    if (has_cpu_details()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_20(default_instance));
+          (cpu_details_ != NULL ? *cpu_details_ : *default_instance->cpu_details_));
     }
 
-    // optional .Message_1407569E0
-    if (has_field_28()) {
+    // optional .Blizzard.Telemetry.Fenway.Client.GpuDetails gpu_details = 3;
+    if (has_gpu_details()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_28(default_instance));
+          (gpu_details_ != NULL ? *gpu_details_ : *default_instance->gpu_details_));
     }
 
-    // optional .Message_1407185E0
-    if (has_field_30()) {
+    // optional .Blizzard.Telemetry.Fenway.Client.MemoryDetails memory_details = 4;
+    if (has_memory_details()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_30(default_instance));
+          (memory_details_ != NULL ? *memory_details_ : *default_instance->memory_details_));
     }
 
-    // optional .Object_14074D530
-    if (has_field_38()) {
+    // optional .Blizzard.Telemetry.Fenway.Client.GraphicsSettings graphics_settings = 5;
+    if (has_graphics_settings()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_38(default_instance));
+          (graphics_settings_ != NULL ? *graphics_settings_ : *default_instance->graphics_settings_));
     }
 
-    // optional bool
-    if (has_bit5()) {
+    // optional bool recovered = 6;
+    if (has_recovered()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit6()) {
+    // optional bool window_minimized = 7;
+    if (has_window_minimized()) {
       total_size += 1 + 1;
     }
 
-    // optional bool
-    if (has_bit7()) {
+    // optional bool window_focus_dropped = 8;
+    if (has_window_focus_dropped()) {
       total_size += 1 + 1;
     }
 
   }
   if (_has_bits_[8 / 32] & (0xffu << (8 % 32))) {
-    // optional uint64
-    if (has_field_48()) {
+    // optional uint64 hitch_duration_ms = 9;
+    if (has_hitch_duration_ms()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field_48());
+          this->hitch_duration_ms());
     }
 
-    // optional fixed32
-    if (has_bit9()) {
+    // optional float frame_rate_min = 10;
+    if (has_frame_rate_min()) {
       total_size += 1 + 4;
     }
 
-    // optional fixed32
-    if (has_bit10()) {
+    // optional float frame_rate_max = 11;
+    if (has_frame_rate_max()) {
       total_size += 1 + 4;
     }
 
-    // optional fixed32
-    if (has_bit11()) {
+    // optional float frame_rate_avg = 12;
+    if (has_frame_rate_avg()) {
       total_size += 1 + 4;
     }
 
-    // optional fixed32
-    if (has_bit12()) {
+    // optional float cpu_time_min = 13;
+    if (has_cpu_time_min()) {
       total_size += 1 + 4;
     }
 
-    // optional fixed32
-    if (has_bit13()) {
+    // optional float cpu_time_max = 14;
+    if (has_cpu_time_max()) {
       total_size += 1 + 4;
     }
 
-    // optional fixed32
-    if (has_bit14()) {
+    // optional float cpu_time_avg = 15;
+    if (has_cpu_time_avg()) {
       total_size += 1 + 4;
     }
 
-    // optional fixed32
-    if (has_bit15()) {
+    // optional float gpu_time_min = 16;
+    if (has_gpu_time_min()) {
       total_size += 2 + 4;
     }
 
   }
   if (_has_bits_[16 / 32] & (0xffu << (16 % 32))) {
-    // optional fixed32
-    if (has_bit16()) {
+    // optional float gpu_time_max = 17;
+    if (has_gpu_time_max()) {
       total_size += 2 + 4;
     }
 
-    // optional fixed32
-    if (has_bit17()) {
+    // optional float gpu_time_avg = 18;
+    if (has_gpu_time_avg()) {
       total_size += 2 + 4;
     }
 
-    // optional uint64
-    if (has_field_70()) {
+    // optional uint64 vram_avg_used = 19;
+    if (has_vram_avg_used()) {
       total_size += 2 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field_70());
+          this->vram_avg_used());
     }
 
-    // optional uint64
-    if (has_field_78()) {
+    // optional uint64 vram_min_used = 20;
+    if (has_vram_min_used()) {
       total_size += 2 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field_78());
+          this->vram_min_used());
     }
 
-    // optional uint64
-    if (has_field_80()) {
+    // optional uint64 vram_max_used = 21;
+    if (has_vram_max_used()) {
       total_size += 2 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field_80());
+          this->vram_max_used());
     }
 
-    // optional uint64
-    if (has_field_88()) {
+    // optional uint64 vram_budget = 22;
+    if (has_vram_budget()) {
       total_size += 2 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field_88());
+          this->vram_budget());
     }
 
-    // optional uint64
-    if (has_field_90()) {
+    // optional uint64 vram_total = 23;
+    if (has_vram_total()) {
       total_size += 2 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field_90());
+          this->vram_total());
     }
 
-    // optional uint32
-    if (has_field_98()) {
+    // optional uint32 monsters_min_count = 24;
+    if (has_monsters_min_count()) {
       total_size += 2 +
         ::google::protobuf::internal::WireFormatLite::UInt32Size(
-          this->field_98());
+          this->monsters_min_count());
     }
 
   }
   if (_has_bits_[24 / 32] & (0xffu << (24 % 32))) {
-    // optional uint32
-    if (has_field_9c()) {
+    // optional uint32 monsters_max_count = 25;
+    if (has_monsters_max_count()) {
       total_size += 2 +
         ::google::protobuf::internal::WireFormatLite::UInt32Size(
-          this->field_9c());
+          this->monsters_max_count());
     }
 
-    // optional fixed32
-    if (has_bit25()) {
+    // optional float monsters_avg_count = 26;
+    if (has_monsters_avg_count()) {
       total_size += 2 + 4;
     }
 

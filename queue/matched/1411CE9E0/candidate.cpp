@@ -1,108 +1,67 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizesToArray
-// as protoc 2.6.1 writes it (drafted by tools/pbtoarray.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_array_ltcg.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::authentication::v1::VersionInfoNotification::SerializeWithCachedSizesToArray, as protoc wrote it in authentication_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_UInt32
+#define IBLIS_KEPT_String
+#define IBLIS_KEPT_Bool
+#define IBLIS_KEPT_UInt64
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/authentication_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/authentication_service.ltcg.h"
 
-class Message_1411CF670 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::uint32 field_20() const { return field_20_; }
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const ::google::protobuf::string& field_18() const { return *field_18_; }
-    inline bool has_field_24() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline bool field_24() const { return field_24_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline ::google::protobuf::uint64 field_28() const { return field_28_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    __forceinline ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::string* field_18_;   // 0x18
-    ::google::protobuf::uint32 field_20_;   // 0x20
-    bool field_24_;   // 0x24
-    ::google::protobuf::uint64 field_28_;   // 0x28
-};
-
-__forceinline ::google::protobuf::uint8* Message_1411CF670::SerializeWithCachedSizesToArray(
+// authentication_service.pb.cc, inlined here by link-time code generation
+__forceinline ::google::protobuf::uint8* bgs::protocol::authentication::v1::VersionInfo::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // optional uint32 field_20 = 1;
-  if (has_field_20()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteUInt32ToArray(1, this->field_20(), target);
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.authentication.v1.VersionInfo)
+  // optional uint32 number = 1;
+  if (has_number()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt32ToArray(1, this->number(), target);
   }
 
-  // optional string field_18 = 2;
-  if (has_field_18()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(2, this->field_18(), target);
+  // optional string patch = 2;
+  if (has_patch()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        2, this->patch(), target);
   }
 
-  // optional bool field_24 = 3;
-  if (has_field_24()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteBoolToArray(3, this->field_24(), target);
+  // optional bool is_optional = 3;
+  if (has_is_optional()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(3, this->is_optional(), target);
   }
 
-  // optional uint64 field_28 = 4;
-  if (has_field_28()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteUInt64ToArray(4, this->field_28(), target);
+  // optional uint64 kick_time = 4;
+  if (has_kick_time()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(4, this->kick_time(), target);
   }
 
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.authentication.v1.VersionInfo)
   return target;
 }
 
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-__forceinline uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_1411CF670>(int field_number, const Message_1411CF670& value, uint8* target) {
-  target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
-  target = io::CodedOutputStream::WriteVarint32ToArray(value.Message_1411CF670::GetCachedSize(), target);
-  return value.Message_1411CF670::SerializeWithCachedSizesToArray(target);
-}
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Object_1411CE550 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_1411CF670& field_18() const { return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Object_1411CE550* default_instance_;   // 0x0000000141E0FBC8
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_1411CF670* field_18_;   // 0x18
-};
-
 // 0x00000001411CE9E0
-::google::protobuf::uint8* Object_1411CE550::SerializeWithCachedSizesToArray(
+::google::protobuf::uint8* bgs::protocol::authentication::v1::VersionInfoNotification::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // optional .Message_1411CF670 field_18 = 1;
-  if (has_field_18()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        1, this->field_18(), target);
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.authentication.v1.VersionInfoNotification)
+  // optional .bgs.protocol.authentication.v1.VersionInfo version_info = 1;
+  if (has_version_info()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->version_info(), target);
   }
 
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.authentication.v1.VersionInfoNotification)
   return target;
 }

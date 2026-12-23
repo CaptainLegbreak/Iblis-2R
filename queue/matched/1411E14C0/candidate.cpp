@@ -1,76 +1,42 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_14118E1C0 : public ::google::protobuf::Message
-{
-public:
-};
+// bgs::protocol::channel::v2::CreateChannelRequest::ByteSize, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 namespace google {
 namespace protobuf {
 namespace internal {
+
 template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_14118E1C0>(const Message_14118E1C0& value);   // 0x000000014118E1C0
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(const ::bgs::protocol::account::v1::GameAccountHandle& value);   // 0x000000014118E1C0
+
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
 
-class Message_1411A0FD0 : public ::google::protobuf::Message
-{
-public:
-    int ByteSize() const;   // 0x00000001411A0FD0
-};
-
-class Message_1411E14C0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_14118E1C0& field_18(const Message_1411E14C0* default_instance) const {
-      return field_18_ != NULL ? *field_18_ : *default_instance->field_18_;
-    }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const Message_1411A0FD0& field_20(const Message_1411E14C0* default_instance) const {
-      return field_20_ != NULL ? *field_20_ : *default_instance->field_20_;
-    }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_1411E14C0* default_instance_;   // 0x0000000141E0FCF0
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14118E1C0* field_18_;   // 0x18
-    Message_1411A0FD0* field_20_;   // 0x20
-};
-
 // 0x00000001411E14C0
-int Message_1411E14C0::ByteSize() const {
+int bgs::protocol::channel::v2::CreateChannelRequest::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // read once for the group, as the image does (LTCG)
-    const Message_1411E14C0* default_instance = default_instance_;
-    // optional .Message_14118E1C0
-    if (has_field_18()) {
+    // read once here, as the image does (LTCG); protoc has this->x() below
+    const CreateChannelRequest* default_instance = default_instance_;
+    // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
+    if (has_agent_id()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_18(default_instance));
+          (agent_id_ != NULL ? *agent_id_ : *default_instance->agent_id_));
     }
 
-    // optional .Message_1411A0FD0
-    if (has_field_20()) {
+    // optional .bgs.protocol.channel.v2.CreateChannelOptions options = 2;
+    if (has_options()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_20(default_instance));
+          (options_ != NULL ? *options_ : *default_instance->options_));
     }
 
   }
