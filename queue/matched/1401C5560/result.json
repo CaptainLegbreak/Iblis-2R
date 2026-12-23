@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401C5560",
+ "target": "sub_00000001401C5560",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Evaluate, Type, Stream, Range"
+ ],
+ "functions_verified": [
+  "0x00000001401C5560"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1c0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bd8897ff9efd4e732faaf338725a065ae7d482ded9f04ce69edd8c0df2f36efd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:30:40",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 17:08:13",
+   "released": "2026-12-19 17:12:39",
+   "reason": "Full primary stream471 normalized but descriptor init publication differs; nullable Type fixes setters, aggregate init and XY order inert,4 bounded bodies",
+   "compiles": 4,
+   "distance": 1003,
+   "last_problem": "SKILLSMON_StreamAtTarget: ours is 478 bytes, the original is 471",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:36:55"
+}

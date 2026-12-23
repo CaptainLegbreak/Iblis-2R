@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F627C0",
+ "target": "Object_140F627C0::SetConnectedPins",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EntryView_140F627C0::EntryView_140F627C0, EntryView_140F627C0::operator[], Index_140F627C0::Index_140F627C0, Object_140F627C0::SetByIndex, Length_140F627C0, Same_140F627C0, Find_140F627C0, Lookup_140F627C0"
+ ],
+ "functions_verified": [
+  "0x0000000140F627C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1b",
+  "moved the static guard's initialiser inline at +0x38 (199 bytes)",
+  "padded the loop heads again for their new place",
+  "the instructions around the TLS read put in the image's order (2 instructions at +0x1b): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ed578bd6986c4fc1e18d0e0a94ee9e71e2c454d771e97e85a7a5005c4f657e8b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:28:32",
+ "contributor": "claude",
+ "chat": "2r-l20v",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:36:55"
+}

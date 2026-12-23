@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FB99E0",
+ "target": "Object_140FB99E0::SetValuesF4",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EntryView_140FB99E0::EntryView_140FB99E0, EntryView_140FB99E0::operator[], Index_140FB99E0::Index_140FB99E0, Object_140FB99E0::SetByIndex, Length_140FB99E0, Find_140FB99E0, Lookup_140FB99E0"
+ ],
+ "functions_verified": [
+  "0x0000000140FB99E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1b",
+  "moved the static guard's initialiser inline at +0x38 (142 bytes)",
+  "padded the loop heads again for their new place",
+  "the instructions around the TLS read put in the image's order (2 instructions at +0x1b): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6de12b769408e9a8afd0785e7684512a0f3d364ce9ab3190dc225bf985d86051",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:27:24",
+ "contributor": "claude",
+ "chat": "2r-l20v",
+ "attempts": 10,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:16:33Z",
+   "released": "2026-12-22 10:19:10Z",
+   "reason": "property setter: prologue order around the TLS fold (pgo.py)",
+   "compiles": 7,
+   "distance": 1008,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x1b; moved the static guard's initialiser inline at +0x38 (142 bytes); padded the loop heads again for their new place): Object_140FB99E0::SetValuesF4+0x1f: _Init_thread_epoch is marked 0x14182cc88 but the original uses 0x2340e1470. That is outside th",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:36:55"
+}

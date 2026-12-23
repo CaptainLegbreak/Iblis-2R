@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014139F680",
+ "target": "Service_14139F680::sub_000000014139F680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): $00$0JIJGIA::_JU?$ratio::?$duration::count, ?0_J$0A, $00$0DLJKMKAA::_JU?$ratio::?$duration::count, $00$0DLJKMKAA::_JU?$ratio::?$duration::operator-=, ?0_J$0A, $00$0DOI::_JU?$ratio::?$duration::count, Now_14139F680, ?0_JU?$ratio, NowMilliseconds_14139F680, duration_cast, String_14139F680::String_14139F680, String_14139F680::~String_14139F680, Address_14139F680::Address_14139F680, Address_14139F680::GetAddress, Address_14139F680::~Address_14139F680, Map_14139F680::Find, duration_cast, ?0_J$0A"
+ ],
+ "functions_verified": [
+  "0x000000014139F680"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x72",
+   "callee": "0x0000000141379330",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "45776ede15fa7ec7c306be9cd482b8bf41ef846b5f0799fb18cd429673370ba5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:25:21",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 04:20:11Z",
+   "released": "2026-12-23 04:52:13Z",
+   "reason": "Logic complete (looks an address up in the map at +0x38, checks age and round trip, hands out the known address); 468 of 464 bytes. Left: the image keeps the key string's pointer and capacity in registers on the path without a search (lea rdi,[buf]; r10 = capacity; xor ebx,ebx for the empty result) and reloads them from the frame only after the search, then test r10,r10; js; ours tests the frame's copy at the join. The hash functor's this is unset in the image (a dropped argument; the null pointer here only avoids a frame slot). Also: the time difference is computed before the timestamp is loaded. Tried: find by value, by reference and written out with explicit copies (the compiler threads the jump), int and 64-bit time.",
+   "compiles": 8,
+   "distance": 1004,
+   "last_problem": "Relay_14139F680::sub_000000014139F680: ours is 468 bytes, the original is 464",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:36:55"
+}

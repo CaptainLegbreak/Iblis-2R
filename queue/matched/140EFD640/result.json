@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EFD640",
+ "target": "Events_140EFD640::sub_0000000140EFD640",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Ref_140EFFB80::Ref_140EFFB80, Reallocate, Reallocate, Lock_140EFD640::Lock_140EFD640, Lock_140EFD640::~Lock_140EFD640, UBuffer_1407ED9C0::?$Array_140EFD640::Grow, UBuffer_1407ED9C0::?$Array_140EFD640::Add, UBuffer_1407ED9C0::?$Array_140EFD640::Resize, UArray_1407E61B0::?$Array_140EFD640::Grow, UArray_1407E61B0::?$Array_140EFD640::Add"
+ ],
+ "functions_verified": [
+  "0x0000000140EFD640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cea4c7f4313eab389d6b985dfaa100e30b31973df60a3281cdc9b3e48fe26629",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:31:19",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:36:55"
+}
