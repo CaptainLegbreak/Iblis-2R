@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "sub_0000000140087170: ours is 216 bytes, the original is 222",
   "best": true
+ },
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-23 00:42:16Z",
+  "released": "2026-12-23 00:42:58Z",
+  "reason": "Equal only with two dropped arguments nobody has reviewed: arguments 4 and 5 of 0x14008ADD0 (stack constants; both callers have the 0x10 larger frame and store nothing). best.cpp is byte-equal apart from the two stores (16 bytes).",
+  "compiles": 7,
+  "distance": 1006,
+  "last_problem": "Chain_140087170::sub_0000000140087170: ours is 238 bytes, the original is 222"
  }
 ]
