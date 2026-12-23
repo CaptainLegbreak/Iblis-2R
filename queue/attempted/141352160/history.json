@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 01:07:29Z",
+  "released": "2026-12-23 01:55:09Z",
+  "reason": "458 of 458 bytes, two stores out of place. The constructor clears the weak self-reference (+0x20, +0x28), sets both counts, then the vtables. In the original +0x28 is cleared between the lea and the store of the first object vtable; ours clears it after that store, whatever its place in the source (p1: the first clear before the counts is the closest; it goes through rax where the original has rbx). The vtables are stored from g_ arrays here: writing the control block and the object (vtables 0x1417FA730 and 0x1417FA7F0) as real C++ classes was not tried and is the next thing to do.",
+  "compiles": 8,
+  "distance": null,
+  "last_problem": "sub_0000000141352160+0xa6: g_00000001417FA7F0 is marked 0x1417fa7f0 but the original uses 0x146c26a1a. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]
