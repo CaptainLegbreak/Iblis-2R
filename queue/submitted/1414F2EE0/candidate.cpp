@@ -59,10 +59,9 @@ struct Queue_1414F2EE0
     Vector_1414F2EE0 tHeap;         // 0x08
 };
 
-void sub_000000014084BB80(Vector_1414F2EE0* pVector);   // 0x000000014084BB80
-// iblis: differs LTCG folded the heap top (0) into the callee, which never reads r8; the caller leaves the count there
-struct Less_1414F2EE0 {};
-void sub_00000001414EA150(SharedPtr_1414F2EE0* pFirst, long long nHole, long long nUnused, SharedPtr_1414F2EE0* pValue, Less_1414F2EE0 tLess);   // 0x00000001414EA150
+__declspec(noalias) void sub_000000014084BB80(Vector_1414F2EE0* pVector);   // 0x000000014084BB80
+// iblis: differs LTCG folded the heap top (0) into the callee, which never reads r8; the unused fifth argument, the comparator, is left out
+__declspec(noalias) void sub_00000001414EA150(SharedPtr_1414F2EE0* pFirst, long long nHole, long long nUnused, SharedPtr_1414F2EE0* pValue);   // 0x00000001414EA150
 
 // The standard push_heap on the entries.
 inline void PushHeap_1414F2EE0(SharedPtr_1414F2EE0* pFirst, SharedPtr_1414F2EE0* pLast)
@@ -70,8 +69,14 @@ inline void PushHeap_1414F2EE0(SharedPtr_1414F2EE0* pFirst, SharedPtr_1414F2EE0*
     long long nCount = pLast - pFirst;
     if (nCount >= 2)
     {
-        SharedPtr_1414F2EE0 tValue(static_cast<SharedPtr_1414F2EE0&&>(*--pLast));
-        sub_00000001414EA150(pFirst, nCount - 1, nCount, &tValue, Less_1414F2EE0());
+        // non-original: the two unused words keep the stack room of the comparator argument that the call no longer passes
+        struct Value
+        {
+            void* aRoom[2];
+            SharedPtr_1414F2EE0 tEntry;
+            Value(SharedPtr_1414F2EE0&& tOther) : tEntry(static_cast<SharedPtr_1414F2EE0&&>(tOther)) {}
+        } tValue(static_cast<SharedPtr_1414F2EE0&&>(*--pLast));
+        sub_00000001414EA150(pFirst, nCount - 1, nCount, &tValue.tEntry);
     }
 }
 
