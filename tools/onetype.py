@@ -55,7 +55,8 @@ def survey():
     jobs = collections.defaultdict(dict)
     known = json.load(open(os.path.join(ROOT, 'build', 'registry.json')))['data']
     for va in types:
-        if len(types[va]) == 1 and len(names[va]) == 1 and not any((v, va) in noted for v, _, _ in where[va]):
+        wrong = [n for n in names[va] if re.fullmatch(r'g_[0-9A-Fa-f]{8,16}', n) and int(n[2:], 16) != int(va, 16)]
+        if len(types[va]) == 1 and len(names[va]) == 1 and not wrong and not any((v, va) in noted for v, _, _ in where[va]):
             continue
         rank = lambda t: (types[va][t] + (0.5 if user(t) and not placeholder(user(t)) else 0), t)
         t = max(types[va], key=rank)

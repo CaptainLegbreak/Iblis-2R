@@ -147,7 +147,7 @@ def main():
         print('  %8d  %s, %s' % (n, st_, nm))
     print('units whose every reference would link by name, with each zero-initialised variable of one name defined:', joined)
     if a.json:
-        json.dump(dict(state=st, bytes=by, refs=c, joined=joined, variables={'%s, %s' % k: n for k, n in data.items()}, worst=[('%X' % t, n) for t, n in bad.most_common(200)]),
+        json.dump(dict(symbols={va_key(t): dict(k) for t, k in sorted(names.items())}, state=st, bytes=by, refs=c, joined=joined, variables={'%s, %s' % k: n for k, n in data.items()}, worst=[('%X' % t, n) for t, n in bad.most_common(200)]),
                   open(a.json, 'w'), indent=1)
 
 
