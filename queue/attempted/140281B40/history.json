@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:12:33Z",
+  "released": "2026-12-23 22:44:59Z",
+  "reason": "close: all equal but retail does not thread the failed inventory-signature test to the exit; NOTES.md",
+  "compiles": 16,
+  "distance": 1018,
+  "last_problem": "sub_0000000140281B40: ours is 1194 bytes, the original is 1176",
+  "best": true
+ }
+]

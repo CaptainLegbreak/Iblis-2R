@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:12:33Z",
+  "released": "2026-12-23 22:44:59Z",
+  "reason": "close: retail shares the tail of the inlined strlcat between the two whole-buffer exits but keeps two dest-strlen loops; ours gives two full copies or one; NOTES.md",
+  "compiles": 14,
+  "distance": 1028,
+  "last_problem": "sub_000000014022DED0: ours is 899 bytes, the original is 838",
+  "best": true
+ }
+]

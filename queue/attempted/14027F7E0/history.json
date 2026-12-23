@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:12:33Z",
+  "released": "2026-12-23 22:44:59Z",
+  "reason": "close: the two action-frame loops come out strength-reduced to a pointer in ours, indexed in retail; see work NOTES.md",
+  "compiles": 12,
+  "distance": 1032,
+  "last_problem": "sub_000000014027F7E0: ours is 569 bytes, the original is 531",
+  "best": true
+ }
+]
