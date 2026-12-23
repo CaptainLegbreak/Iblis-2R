@@ -20,10 +20,30 @@ What a linker would meet in the 180,372 references of the 34,243:
 | the unit's own strings and constants | 12,370 |
 | a function nobody has solved | 7,627 |
 
-7,325 units would link by name today. The plain names agree almost everywhere now (395 declarations differ, 8,070 before
-the pass of 2026-12-22); what keeps the decorated names apart is prototypes (10,678 declarations) and callers that
-declare a class's member as a free function. An executable cannot be linked while functions are missing and data has no
+7,325 units would link by name when this was measured, before the pass over signatures the same day. Declarations that
+differ from the verified definition since then: 393 names (8,070 before), 3,095 prototypes (10,800 before). An executable cannot be linked while functions are missing and data has no
 definitions; a **byte-exact image with every verified function compiled from source and the rest carried over** can.
+
+## The image, built from source (2026-12-22)
+
+`python tools/build.py` blanks every verified function in a copy of the original, compiles each from its source, resolves
+its relocations and writes it back. All 39,232 verified functions:
+
+| | |
+|---|---|
+| compiled and placed as they are | 35,865 |
+| placed with an adjustment match.py documents (dropped arguments, home slots, the profile build's guards) | 3,363 |
+| carried over from the original | 4 |
+| code from source | 7,693,840 bytes, 41.4 % of the game's |
+| read-only data from source | 489,512 bytes |
+| references resolved from the source's address markers | 248,410 |
+| references to a unit's own strings, constants and statics, whose addresses are read from the original | 55,387 |
+
+The image is identical to the original. A function whose linked bytes were wrong would be carried over, so the count of
+placed functions is the result to watch, not the checksum. A second run takes seconds: only changed units compile again.
+
+The four carried over: 0x140656060, 0x14016A2B0, 0x140079D20, 0x140655FD0. The current judge calls them DIFF at the
+`atexit` helper of their static object; they need another look.
 
 ## Blizzard's own files (2026-12-22)
 
@@ -36,9 +56,10 @@ are. `tools/protogen.py` cuts a function out as a candidate and replaces verifie
 1. **Real names.** `build/proto_names.json` has 5,494 (protobuf). Where Source/Proto has the function, its original source
    replaces ours (`tools/protogen.py --all --commit`); other names go in with `tools/rename.py`, which recompiles the
    function and everything that calls it.
-2. **One name and prototype per function.** Names: done but for 395. Next the prototypes and member functions behind the
-   23,942 references above (`tools/modernize.py --only protos --units ...`).
+2. **One name and prototype per function.** Mostly done (`tools/modernize.py --only names`, `tools/signatures.py`). The
+   3,095 prototypes left are chiefly definitions with stand-in parameter types and globals typed in two ways.
 3. **Data.** Give each global one definition, with its bytes read from the image at build time as Codex does.
 4. **Files.** Assemble units into Blizzard's files. The protobuf modules first: their .proto sources, file names and
    function order are known.
-5. **Byte-exact build**, then an ordinary link once the functions are complete.
+5. **Byte-exact build:** done for what is verified (`tools/build.py`). An ordinary link follows once the data has
+   definitions and the functions are complete.
