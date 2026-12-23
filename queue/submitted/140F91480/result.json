@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F91480",
+ "target": "sub_0000000140F91480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllocateObject, operator new, ClassInfo::ClassInfo, NewClassInfo, Guid::Guid, MemberInfo::MemberInfo, MemberInfo::SetKind, MemberInfo::Apply, MemberInfo::Apply, Callback::Callback, ListSizes::ListSizes, Storage::Storage, Traits78::Traits78, Member1Base::Member1Base, Member1::Member1, Handler::Handler, Handler::Handler, Handler::Set, Settings::Settings, Settings::Settings, Settings::Settings, Settings::Settings, Settings::With, Settings::With, Entry::Entry, EntryArray::EntryArray, EntryArray::PushBack, EntryArray::~EntryArray, IntSettings::IntSettings, IntSettings::IntSettings, IntSettings::With, IntSettings::With, IntSettings::~IntSettings, AddFirst, Add, Add"
+ ],
+ "functions_verified": [
+  "0x00000001407EED70",
+  "0x0000000140F91480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "24415ee41a62e33dea00d56a91a5d2ad81001522ff0388693a766d7d45d0c0ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 04:06:01",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 3,
+ "history": []
+}
