@@ -4349,3 +4349,22 @@ Handoff with sources: `docs/handoff/lane14.md`.
 - **`mov r9,[rcx+8]; call r9`:** the function pointer is read from the vtable by hand and then called, not a virtual call.
 - **The thread's slot is read through `_tls_index` and the tool can't fold it** (guard in a loop, or the load moved): the compiler switch /GA gives the image's form directly. It's under review
   and not on main: `docs/handoff/lane14/application-switch/README.md`. Don't submit anything that needs it before it's accepted.
+
+## Reload functions down to the last register (2r-n5kt, 2026-12-23)
+
+Each closed at least one of the PopcornFX functions that load a resource or swap in its new contents.
+
+- **The returned pointer and the last release share a register** (0x140F83390): put the counted result in a scope of its own, read `pResult = tResult.pShared;` as the
+  last line in it, and test it after: `if (!pResult) return nullptr; return pResult;`. Without the test the return value is loaded after both releases.
+- **All callee-saved registers one place round, or one saved that is never used** (0x140F83390): hold the pointer in a one-member struct through a reference in the
+  destructor (`struct Held { T* p; } tHeld; tHeld.p = pShared; Held& t = tHeld; if (t.p && t.p->Drop()) pShared->Kill();`). It moved the whole function from 0.91 to 0.98.
+- **One shared copy of a lock's release with several ways out** (0x140FA92E0): move the settled cases to an inline helper with a `return nullptr` each, and let it return the
+  entry only when there is more to do.
+- **The early exit also moves the register saves** (0x140F3CBE0): read the source pointer into a local, store it, then test the local. The null case jumps straight out,
+  and the saves and the -1 for the counts go up to the start.
+- **A second null test after a release** (0x140F83390, 0x140FA92E0): give the object an inner scope that ends before the "nothing loaded" lines.
+- **A swap through the wrong register** (0x141099CC0): make the swapped fields a struct of their own with its own `Swap`.
+- **A hidden return pointer plus an unused tag argument** (0x14108D880): declare a free function with the out pointer written out, and pass a named local as the tag.
+- **A temporary for a `const&` that the original releases through the known pointer**: build the entry by hand, AddRef, call, then Release the pointer you already hold (0x140FA92E0).
+
+Unfinished sources, scripts and next steps: `docs/handoff/lane15.md`.
