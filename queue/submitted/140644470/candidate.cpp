@@ -1,5 +1,7 @@
 // EnTT-style all_of for two component types: true when the entity is in both components' storages (each looked up
 // by its type sequence number; a missing storage means false).
+// Element access of the original's container class (reads the data pointer through the object).
+template<class T, class I> __forceinline T& At(T* pData, I nIndex) { T* pLocal = pData; T*& rData = pLocal; return rData[nIndex]; }
 int sub_00000001405B9C90();   // 0x00000001405B9C90
 int sub_00000001401B5A80();   // 0x00000001401B5A80
 
@@ -12,7 +14,7 @@ struct SparseSet_140644470
     __forceinline bool contains(unsigned int nEntity) const
     {
         const unsigned long long nPage = ((unsigned long long)nEntity >> 8) & 0xFFF;
-        return nPage < (unsigned long long)(ppPagesEnd - ppPages) && ppPages[nPage] && (ppPages[nPage][nEntity & 0xFF] & 0xFFFFF) != 0xFFFFF;
+        return nPage < (unsigned long long)(ppPagesEnd - ppPages) && At(ppPages, nPage) && (At(ppPages, nPage)[nEntity & 0xFF] & 0xFFFFF) != 0xFFFFF;
     }
 };
 
@@ -29,8 +31,8 @@ struct Registry_140644470
 
     const SparseSet_140644470* assure(unsigned long long nIndex) const
     {
-        if (nIndex < (unsigned long long)(pPoolsEnd - pPools) && pPools[nIndex].pPool)
-            return pPools[nIndex].pPool;
+        if (nIndex < (unsigned long long)(pPoolsEnd - pPools) && At(pPools, nIndex).pPool)
+            return At(pPools, nIndex).pPool;
         return nullptr;
     }
 
