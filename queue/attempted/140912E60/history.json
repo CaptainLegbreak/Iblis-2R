@@ -31,5 +31,15 @@
   "distance": 17,
   "last_problem": "sub_0000000140912E60: 17 byte(s) differ, first at +0xce: ours 0f 11 40 10 0f 11 40 20 / original 33 c0 0f 11 47 10 0f 11",
   "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:39:26Z",
+  "released": "2026-12-23 04:52:39Z",
+  "reason": "no new source; 17 bytes, order of one xor eax,eax",
+  "compiles": 1,
+  "distance": 17,
+  "last_problem": "sub_0000000140912E60: 17 byte(s) differ, first at +0xce: ours 0f 11 40 10 0f 11 40 20 / original 33 c0 0f 11 47 10 0f 11"
  }
 ]

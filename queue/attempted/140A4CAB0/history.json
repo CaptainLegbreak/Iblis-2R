@@ -9,5 +9,15 @@
   "distance": 1009,
   "last_problem": "sub_0000000140A4CAB0: ours is 106 bytes, the original is 97",
   "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:39:26Z",
+  "released": "2026-12-23 04:52:39Z",
+  "reason": "waits for 0x140A36900 (body in the unit): there the operand pointer has to stand in r8 and the count in rdx; 336 forms tried",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "sub_0000000140A4CAB0: ours is 106 bytes, the original is 97"
  }
 ]

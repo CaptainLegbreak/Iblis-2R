@@ -9,5 +9,15 @@
   "distance": 1,
   "last_problem": "Owner_1408C3C40::sub_00000001408C3C40: 1 byte(s) differ, first at +0x1b3: ours 3b 48 8b d7 e8 00 00 00 / original 1f 48 8b d7 e8 54 12 9e",
   "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:39:26Z",
+  "released": "2026-12-23 04:52:39Z",
+  "reason": "one byte: lea rcx,[rdi+rbx] comes out as [rbx+rdi] in the last move loop, also from the real std::vector with the game's allocator; loops, steering and 450 walk edits don't turn it",
+  "compiles": 1,
+  "distance": 1,
+  "last_problem": "Owner_1408C3C40::sub_00000001408C3C40: 1 byte(s) differ, first at +0x1b3: ours 3b 48 8b d7 e8 00 00 00 / original 1f 48 8b d7 e8 54 12 9e"
  }
 ]

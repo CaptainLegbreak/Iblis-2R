@@ -9,5 +9,15 @@
   "distance": 1009,
   "last_problem": "MISSILE_CltDoOwnerSubMissile: ours is 603 bytes, the original is 594",
   "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:39:26Z",
+  "released": "2026-12-23 04:52:39Z",
+  "reason": "no new source; 603 bytes against 594",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "MISSILE_CltDoOwnerSubMissile: ours is 603 bytes, the original is 594"
  }
 ]
