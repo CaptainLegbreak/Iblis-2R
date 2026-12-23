@@ -4763,3 +4763,15 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
 - **A mode read once** (`mov r9d,[rax+0Ch]` used far below) is a local of its own; the type of the difficulty (byte, int, 64-bit) changes registers everywhere, so try all three before
   anything else (0x1404A55B0 needs the byte and rolls through the unit).
 - **nDifficulty in ecx**: no solved AI has it. 0x1404A8F20, 0x1404A0CF0, 0x140497A70, 0x1404A7A90, 0x1404B2A20 and 0x140492DD0 do, so they probably wait for one cause.
+
+## Client UI small shapes (2r-l32k, 2026-12-23)
+
+- **A range's top, `lea r8,[low+1]; cmp low,high; cmovl r8,high`**: `int nTop = nHigh; if (nLow >= nHigh) nTop = nLow + 1;`. The usual
+  `nTop = nLow + 1; if (nLow < nHigh) nTop = nHigh;` gives `cmovge` with the two values in each other's registers (0x14020A560).
+- **A short string built from a C string with one capacity store per arm** (`lea rax,[s+18h]; mov [s],rax; mov [s+8],0; mov byte [rax],0`,
+  then in each arm `mov [s+10h], 8000000000000010h; call reserve`): one sequence, `n = *p ? strlen(p) : 0; nCapacity = ...; reserve(n);
+  if (n) memcpy(...); pData[n] = 0; nSize = n;`. Two arms written out get their identical capacity stores hoisted (0x14009D440).
+- **A hash map walk whose skip loops end in `test node,node`** (0x140171B20): Begin() computes the end inside `if (ppBuckets)`, and
+  `Next()` is `if (pNode) pNode = pNode->pNext; if (!pNode) SkipEmpty();`, with the loop on `it.pNode`.
+- **`mov r11d,-1; test p,p; je; mov r11d,[p+8]`** for a unit id: `inline int GetUnitId(Unit* p) { int n = -1; if (p) n = p->nId; return n; }`.
+  `p ? p->nId : -1` puts the -1 in a block of its own (0x14016BCB0, 0x140169EB0).
