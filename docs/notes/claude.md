@@ -675,3 +675,14 @@ the register up, and submit.py refuses the match.
 - (2r-c104, 2026-12-22) walk.py under the new rules (SEED 21 and 31): the closest 350 or so open functions have had 30 seconds each; the last 190 gave three matches. Another
   pass needs new rewrites rather than another seed.
 - (2r-8osc, 2026-12-22) For build/ltcg_dropped_args.json: `0x00000001404E1FB0`, argument 0 (rcx): both call sites are in 0x1404E00F0 (0x1404E025B, 0x1404E037A); neither sets it (the second leaves a count in it), and the callee writes rcx before it reads it; already in ltcg_proved_args.json. 0x1404E00F0 is not complete yet.
+
+
+## Iblis-Codex as a cross reference (2r-c104, 2026-12-22)
+
+- `build/codex_pairs.json` now pairs 1,624 functions with their 1.14d body (102 before). `tools/codex_xref.py` grows them from the known names over
+  the call graph, constants and strings; with 90 known pairs held back, 55 of the 56 it found again were right. `margin` says how clear each one is.
+- `tools/codex_convert.py <VA>` drafts far more of them: it brings the inlined helpers with their own callees, constants, typedefs and globals from
+  any Codex file, drops memory pools inside helpers too, places members where `build/members.json` proves them, and reads the data tables the way this
+  build does (`DATATBLS_GetDataTables(UNITS_GetDataSet(pUnit))`: the unit's set is at +0x1BD, the game's at +0x106; some functions take it first).
+  About 60 % of the paired functions now give a draft that compiles; the best are 90 % the same instructions as the original.
+- A draft is a starting point: read it against the brief, delete what it doesn't need, fix every `TODO`.

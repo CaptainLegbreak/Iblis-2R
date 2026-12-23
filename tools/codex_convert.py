@@ -28,6 +28,12 @@ KEYWORDS = {'if', 'while', 'for', 'switch', 'return', 'sizeof', 'case', 'do', 'e
             'static_cast', 'reinterpret_cast', 'const_cast', 'int', 'unsigned', 'char', 'short', 'long', 'void',
             'float', 'double', 'bool', 'new', 'delete', '__int64'}
 LAYOUT = os.path.join(ROOT, 'build', 'struct_layout.json')
+WIN_DECL = {n: 'extern "C" __declspec(dllimport) %s __stdcall %s(%s);' % (r, n, a) for n, r, a in (
+    ('EnterCriticalSection', 'void', 'void* pSection'), ('LeaveCriticalSection', 'void', 'void* pSection'),
+    ('InitializeCriticalSection', 'void', 'void* pSection'), ('DeleteCriticalSection', 'void', 'void* pSection'),
+    ('GetTickCount', 'unsigned long', ''), ('SetLastError', 'void', 'unsigned long nError'), ('GetLastError', 'unsigned long', ''),
+    ('IsBadCodePtr', 'int', 'const void* p'), ('IsBadReadPtr', 'int', 'const void* p, unsigned __int64 n'), ('SendMessageA', '__int64', 'void* hWnd, unsigned int nMsg, unsigned __int64 w, __int64 l'),
+    ('Sleep', 'void', 'unsigned long nMs'), ('InterlockedIncrement', 'long', 'volatile long* p'), ('InterlockedDecrement', 'long', 'volatile long* p'))}
 CRT_DECL = {
     'memset': 'extern "C" void* memset(void* pDst, int nValue, unsigned __int64 nSize);',
     'memcpy': 'extern "C" void* memcpy(void* pDst, const void* pSrc, unsigned __int64 nSize);',
@@ -79,6 +85,10 @@ def blocks(text):
             j += 1
         end = text.find(';', j)
         out.setdefault(m.group(2), (m.group(1), text[m.start():end + 1]))
+    for k, m in enumerate(re.finditer(r'^enum\s*\{[^}]*\}\s*;', text, re.M)):
+        first = re.search(r'\{\s*(?://[^\n]*\s*)*(\w+)', m.group(0))
+        if first:
+            out.setdefault('anon_' + first.group(1), ('enum', m.group(0)))
     return out
 
 
@@ -90,18 +100,34 @@ class CodexIndex:
         for f in sorted(os.listdir(inc)):
             if f.endswith('.h'):
                 self.scan(open(os.path.join(inc, f), errors='replace').read())
+        texts = []
+        self.modules = {}
+        for d, _, fs in sorted(os.walk(os.path.join(CODEX, 'Source'))):     # each module's own headers
+            for f in sorted(fs):
+                if f.endswith('.h') and d != inc:
+                    t = open(os.path.join(d, f), errors='replace').read()
+                    self.scan(t)
+                    self.modules.setdefault(os.path.relpath(d, os.path.join(CODEX, 'Source')).split(os.sep)[0], []).append(t)
         # every function Codex defines: its signature is a prototype, its marker the 1.14d address
         for u in json.load(open(os.path.join(CODEX, 'build', 'units.json')))['units']:
             path = os.path.join(CODEX, u['file'])
             if not os.path.exists(path):
                 continue
             text = open(path, errors='replace').read()
+            texts.append(text)
             for m in re.finditer(r'^//\s*0x([0-9A-Fa-f]{6,8})\s*\n((?:[^\n{;]*\n?){1,4}?)\s*\{', text, re.M):
                 sig = ' '.join(m.group(2).split())
                 n = re.findall(r'(\w+)\s*\(', sig)
                 if n and sig.endswith(')'):
                     self.protos.setdefault(n[0], (sig, int(m.group(1), 16)))
                     self.files.setdefault(n[0], path)
+
+        self.renames = lambda sig: re.sub(r'\b(Unit|Game|Point|Room)\b(?=\s*\*)', lambda m: ren[m.group(1)], sig)
+        for t in texts:         # last, what each source file declares for itself (constants, helpers, typedefs)
+            self.scan(t)
+        ren = {'Unit': 'D2UnitStrc', 'Game': 'D2GameStrc', 'Point': 'D2CoordStrc', 'Room': 'D2ActiveRoomStrc'}
+        for n, (sig, at) in list(self.protos.items()):      # a file's own short name for a type everyone else spells out
+            self.protos[n] = (self.renames(sig), at)
 
     def body(self, name):
         """The definition of `name` in whichever Codex file has it, or None."""
@@ -113,7 +139,7 @@ class CodexIndex:
         for name, (kind, body) in blocks(text).items():
             self.types.setdefault(name, (kind, body))
             if kind == 'enum':
-                for c in re.findall(r'^\s*(\w+)\s*(?:=|,|$)', body.split('{', 1)[1], re.M):
+                for c in re.findall(r'(?:^|,|\{)\s*(\w+)\s*(?=[=,}]|$)', re.sub(r'//[^\n]*', '', '{' + body.split('{', 1)[1]), re.M):
                     self.enumconst.setdefault(c, name)
         for m in re.finditer(r'^typedef\s+[^;{]+;', text, re.M):
             n = re.findall(r'(\w+)\s*(?:\)\s*\(|\[|;)', m.group(0))
@@ -141,6 +167,10 @@ class CodexIndex:
             m = re.match(r'^\s*(extern\s+(?:"C"\s+)?[^;()=#/]*?\b(\w+)\s*(?:\[[^\]]*\])?)\s*;\s*//\s*0x([0-9A-Fa-f]{6,8})', line)
             if m:
                 self.globals.setdefault(m.group(2), (m.group(1).strip(), int(m.group(3), 16)))
+                continue
+            m = re.match(r'^(?:static\s+|const\s+)*([A-Za-z_][\w \t*]*?\b(\w+)\s*((?:\[[^\]]*\])*))\s*(?:;|=[^/]*)\s*//\s*0x([0-9A-Fa-f]{6,8})', line)
+            if m and not m.group(1).startswith(('return', 'extern', 'typedef')):
+                self.globals.setdefault(m.group(2), ('extern ' + m.group(1).strip(), int(m.group(4), 16)))
 
 
 def d2r_side(img, va, size):
@@ -204,8 +234,8 @@ def d2r_side(img, va, size):
 
 
 RETAIL_ASSERT = {0x1407C0760, 0x1407C0350, 0x1415765C8}   # FOG_GetReturnAddress, FOG_DisplayHalt, exit
-FLAG_OF_UNIT = 0    # 93847 had (unit) -> data-table set at 0x14034A0E0; not located in 95032 yet
-DATA_TABLES = 0     # 93847: (data-table set) -> the data tables at 0x140300A90; not located in 95032 yet
+FLAG_OF_UNIT = 0    # not a function here: the link inlined it (UNITS_GetDataSet, unit +0x1BD)
+DATA_TABLES = 0     # likewise (DATATBLS_GetDataTables, g_aDataTables)
 GAME_TABLESET = 0x106          # D2GameStrc::nTableSet in 93847; unproved in 95032
 POOL = re.compile(r'^[ph]?mem(ory)?pool$', re.I)
 
@@ -263,31 +293,57 @@ def reads_game_table_set(img, va, size):
 
 
 def takes_data_flag(img, va):
-    """True when a D2R function passes its first argument, unchanged, to the data-table getter."""
+    """True when a D2R function takes the data-table set (1 to 3) first: its first argument's byte, less one, is
+    compared with 2 near the start (the inlined assert of DATATBLS_GetDataTables)."""
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     try:
-        code = img.read(va - BASE, 96)
+        code = img.read(va - BASE, 160)
     except ValueError:
         return False
-    moved = {'rcx'}
-    for k, ins in enumerate(md.disasm(code, va)):
-        if k > 24:
+    moved, less, k = {'rcx'}, set(), 0
+    full = lambda r: W64.get(r, r)
+    for ins in md.disasm(code, va):
+        k += 1
+        if k > 32 or ins.mnemonic in ('call', 'ret'):
             break
-        ops = [o.strip() for o in ins.op_str.split(',')]
-        if ins.mnemonic in ('call', 'jmp') and ins.op_str.startswith('0x'):
-            return int(ins.op_str, 16) == DATA_TABLES and 'rcx' in moved
+        ops = [full(o.strip()) for o in ins.op_str.split(',')]
+        if ins.mnemonic == 'cmp' and len(ops) == 2 and ops[0] in less and ops[1] == '2':
+            return True
         if ins.mnemonic in ('mov', 'movzx') and len(ops) == 2:
-            dst = {'ecx': 'rcx', 'cl': 'rcx', 'cx': 'rcx'}.get(ops[0], ops[0])
-            src_ = {'ecx': 'rcx', 'cl': 'rcx', 'cx': 'rcx'}.get(ops[1], ops[1])
-            if dst == 'rcx':
-                if src_ in moved:
-                    continue
-                moved.discard('rcx')
-            elif src_ in moved:
-                moved.add(dst)
-        elif ops and {'ecx': 'rcx', 'cl': 'rcx'}.get(ops[0], ops[0]) == 'rcx' and ins.mnemonic not in ('test', 'cmp', 'push'):
-            moved.discard('rcx')
+            (moved.add if ops[1] in moved else moved.discard)(ops[0])
+            less.discard(ops[0])
+        elif ins.mnemonic == 'lea' and len(ops) == 2:
+            m = re.match(r'\[(\w+) - 1\]$', ops[1])
+            (less.add if m and full(m.group(1)) in moved else less.discard)(ops[0])
+            moved.discard(ops[0])
+        elif ins.mnemonic in ('dec', 'sub', 'add') and ops[0] in moved and ops[1:] in ([], ['1'], ['-1'], ['0xff']):
+            less.add(ops[0])
+            moved.discard(ops[0])
     return False
+
+
+W64 = {}
+for _r in 'abcd':
+    for _f in ('e%sx', '%sl', '%sx'):
+        W64[_f % _r] = 'r%sx' % _r
+for _r in ('si', 'di', 'bp'):
+    W64.update({'e' + _r: 'r' + _r, _r + 'l': 'r' + _r, _r: 'r' + _r})
+for _r in range(8, 16):
+    W64.update({'r%d%s' % (_r, _x): 'r%d' % _r for _x in 'dwb'})
+SET_PRELUDE = """struct D2DataTablesSlotStrc
+{
+    D2DataTablesStrc* pDataTables;          // 0x00
+    void* pUnused08;                        // 0x08
+};
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+
+// The link inlined these three: D2R keeps one set of data tables per version (1 to 3).
+inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    return g_aDataTables[nVersion].pDataTables;
+}
+"""
 
 
 def same_file_body(ctext, name):
@@ -320,6 +376,10 @@ def convert(va, img, idx, pairs, names, sizes, pads=None, more=()):
     local.types, local.typedefs, local.protos, local.enumconst, local.defines, local.inlines = {}, {}, {}, {}, {}, {}
     local.globals = {}
     local.scan(ctext)
+    for t in idx.modules.get(p['codex_file'].split('/')[1], []):
+        local.scan(t)
+    if not re.search(r'\b(?:Unit|Game|Point|Room)\b', body):
+        local.protos = {n: (idx.renames(x[0]), x[1]) for n, x in local.protos.items()}
     get = lambda attr, k: getattr(local, attr).get(k) or getattr(idx, attr).get(k)
     body = '\n'.join(l for l in body.splitlines() if not re.match(r'^//\s*0x', l))
     body = CONV.sub('', body)
@@ -366,7 +426,7 @@ def convert(va, img, idx, pairs, names, sizes, pads=None, more=()):
               for x in sig[sig.rfind('(') + 1:sig.rfind(')')].split(',') if x.strip() and x.strip() != 'void']
     pre = []
     if extra > 0:
-        for f, line, par in asserts[:extra]:
+        for f, line, par in (asserts[:extra] if not re.search(r'\bsgptDataTables\b', rest) else []):
             if par is None or par >= len(pnames):
                 pre = None
                 break
@@ -422,34 +482,42 @@ def convert(va, img, idx, pairs, names, sizes, pads=None, more=()):
 
     # D2R keeps two data-table sets: record getters take the set first, and the set comes from the unit
     dflag = takes_data_flag(img, int(va, 16))
-    flag_expr = None
-    if dflag:
-        sig = with_params(sig, ['unsigned char nDataFlag'] + [d for d, n in params(sig)])
-        flag_expr = 'nDataFlag'
-    elif FLAG_OF_UNIT in calls:
-        unit = next((n for d, n in params(sig) if 'D2UnitStrc' in d), None)
-        if unit:
-            flag_expr = 'sub_000000014034A0E0_GetDataFlag(%s)' % unit
-    if not flag_expr and reads_game_table_set(img, int(va, 16), sizes[va_key(va)]):
-        game = next((n for d, n in params(sig) if 'D2GameStrc' in d), None)
-        if game:
-            flag_expr = 'D2_GAME_TABLESET(%s)' % game
-    calls = [c for c in calls if c not in (FLAG_OF_UNIT, DATA_TABLES)]
     extra_decls = []
-    if flag_expr and flag_expr.startswith('D2_GAME_TABLESET'):
-        extra_decls.append('// D2GameStrc::nTableSet, the game\'s data-table set, is at +0x%X (Source/Include/D2R/Structs.h)\n'
-                           '#define D2_GAME_TABLESET(pGame) (*((const unsigned char*)(pGame) + 0x%X))' % (GAME_TABLESET, GAME_TABLESET))
-    elif flag_expr and flag_expr != 'nDataFlag':
-        extra_decls.append('unsigned char sub_000000014034A0E0_GetDataFlag(D2UnitStrc* pUnit);   // 0x000000014034A0E0')
-    if re.search(r'\bsgptDataTables\b', rest) and flag_expr:
-        rest = re.sub(r'\bsgptDataTables\b', 'sub_0000000140300A90(%s)' % flag_expr, rest)
-        extra_decls.append('D2DataTablesStrc* sub_0000000140300A90(unsigned char nDataFlag);   // 0x0000000140300A90')
+
+    def set_of(sig_):
+        """The data-table set a function reads: from its unit, its game, or a parameter D2R added in front."""
+        ps = params(sig_)
+        if ps and ps[0][1] == 'nDataSet':
+            return 'nDataSet'
+        for d, n in ps:
+            if re.search(r'\bD2UnitStrc\s*\*(?!\s*\*)', d):
+                return 'UNITS_GetDataSet(%s)' % n
+        for d, n in ps:
+            if re.search(r'\bD2GameStrc\s*\*(?!\s*\*)', d):
+                return 'GAME_GetDataSet(%s)' % n
+        return None
+    if dflag:
+        sig = with_params(sig, ['unsigned char nDataSet'] + [d for d, n in params(sig)])
+    flag_expr = set_of(sig)
+    uses_set = [False]
+
+    def tables(txt, expr):
+        if not re.search(r'\bsgptDataTables\b', txt):
+            return txt
+        uses_set[0] = True
+        return re.sub(r'\bsgptDataTables\b', 'DATATBLS_GetDataTables(%s)' % expr, txt)
+    if re.search(r'\bsgptDataTables\b', rest):
+        if not flag_expr:
+            u = re.search(r'\bD2UnitStrc\s*\*\s*(\w+)\s*(?:=|;)', rest)
+            flag_expr = 'UNITS_GetDataSet(%s)' % u.group(1) if u else '1 /* TODO: the data set */'
+            gaps.append('no parameter gives the data-table set')
+        rest = tables(rest, flag_expr)
 
     # callees
     tname0 = re.search(r'(\w+)\s*\(', sig).group(1)
     called = []
     for n in re.findall(r'\b([A-Za-z_]\w*)\s*\(', re.sub(r'"(?:\\.|[^"\\])*"', '', rest)):
-        if n not in KEYWORDS and n not in called and n != tname0 and (get('protos', n) or get('inlines', n)):
+        if n not in KEYWORDS and n not in called and n != tname0 and not get('defines', n) and n not in WIN_DECL and (get('protos', n) or get('inlines', n)):
             called.append(n)
     d2r_of = {int(q['codex'], 16): int(q['va'], 16) for q in pairs.values()}
     mapping, left = {}, []
@@ -533,17 +601,11 @@ def convert(va, img, idx, pairs, names, sizes, pads=None, more=()):
             local.inlines.pop(n, None)
     flag_callees = {n for n in called if n in mapping and takes_data_flag(img, mapping[n])}
     if flag_callees and not flag_expr:
+        flag_expr = '1 /* TODO: the data set */'
         gaps.append('callees take the data-table set and no unit parameter gives it: ' + ', '.join(sorted(flag_callees)))
     for n in flag_callees:
         if flag_expr:
             rest = rewrite_calls(rest, n, lambda a: [flag_expr] + a)
-    if flag_expr and '(' in flag_expr and flag_expr in rest:
-        # D2R reads the unit's data-table set into a local first (0x1402F48C0 matched only that way)
-        at = rest.index(flag_expr)
-        ls = rest.rfind('\n', 0, at) + 1
-        ind = re.match(r'[ \t]*', rest[ls:]).group(0)
-        rest = rest.replace(flag_expr, 'nDataFlag')
-        rest = rest[:ls] + '%sconst unsigned char nDataFlag = %s;\n' % (ind, flag_expr) + rest[ls:]
     decls, rename = list(extra_decls), {}
     for n in called:
         proto = CONV.sub('', get('protos', n)[0])
@@ -552,7 +614,7 @@ def convert(va, img, idx, pairs, names, sizes, pads=None, more=()):
         if n in pool_drop:
             proto = with_params(proto, [d for k, (d, _) in enumerate(params(proto)) if k not in pool_drop[n]])
         if n in flag_callees:
-            proto = with_params(proto, ['unsigned char nDataFlag'] + [d for d, _ in params(proto)])
+            proto = with_params(proto, ['unsigned char nDataSet'] + [d for d, _ in params(proto)])
         if n in mapping:
             nn = d2r_name(n, mapping[n])
             rename[n] = nn
@@ -584,30 +646,117 @@ def convert(va, img, idx, pairs, names, sizes, pads=None, more=()):
         rename[tname] = own['name']
     elif tname.startswith('sub_'):
         rename[tname] = d2r_name(tname, int(va, 16))
+    get_crt = CRT_DECL
+    sig = re.sub(r'extern\s+"C"\s+', '', sig)
     text = sig + '{' + rest
     for a, b in rename.items():
         text = re.sub(r'\b%s\b' % a, b, text)
 
     # types: everything named that Codex defines, with by-value members pulled in
-    helpers = []
-    for w in sorted(set(re.findall(r'\b(\w+)\s*\(', text)) - set(called) - {tname}):
-        h = get('inlines', w)
-        if h:
-            h = CONV.sub('', h)
+    helpers, hdone, htodo = {}, set(called) | {tname} | set(rename.values()), [text]
+    defined = lambda w: get('defines', w) and not re.match(r'D2_(CHECK|STATIC)|\w*ASSERT', w)
+    horder = []
+    hset, flag_callees_out = set(), {rename.get(n, n) for n in flag_callees} | set(flag_callees)
+
+    def bring(txt, depth=0, expr=None):
+        """Helpers the text calls, their own callees first (link-time code generation inlined them, so D2R shows no call)."""
+        code = re.sub(r'"(?:\\.|[^"\\])*"', '', txt)
+        for w in sorted(set(re.findall(r'\b([A-Za-z_]\w*)\b', code))):
+            if w in KEYWORDS:
+                continue
+            if w in hset or (depth and w in flag_callees_out):
+                txt = rewrite_calls(txt, w, lambda a: [expr] + a)
+            if w in hdone:
+                continue
+            if defined(w):
+                hdone.add(w)
+                bring(get('defines', w).split(None, 2)[2] if len(get('defines', w).split(None, 2)) > 2 else '', depth + 1)
+                continue
+            if w in CRT_DECL or 'ASSERT' in w:
+                continue
+            pr = get('protos', w)
+            if not re.search(r'\b%s\s*\(' % w, code):
+                if pr and w not in rename.values():        # its address is taken
+                    hdone.add(w)
+                    at = d2r_of.get(pr[1])
+                    decls.append('%s;   // %s' % (re.sub(r'^\s*(?:(?:static|inline|__forceinline)\s+)+', '', re.sub(r'__declspec\(\w+\)\s*', '', CONV.sub('', pr[0]))), '0x%016X' % at if at else 'TODO: D2R address'))
+                continue
+            if w in WIN_DECL:
+                hdone.add(w)
+                decls.append(WIN_DECL[w])
+                continue
+            at = d2r_of.get(pr[1]) if pr else None
+            at = at if at in calls else next((c for c in calls if names.get(c, {}).get('name') == w), None)
+            h = None if at or depth > 3 else (get('inlines', w) or same_file_body(ctext, w) or idx.body(w))
+            if h and pr and h.count('\n') > (60 if depth == 0 else 30):      # too big for the link to have inlined it
+                h = None
+            if not h:
+                if pr:
+                    hdone.add(w)
+                    d_ = re.sub(r'^\s*(?:(?:static|inline|__forceinline)\s+)+', '', re.sub(r'__declspec\(\w+\)\s*', '', CONV.sub('', pr[0])))
+                    keep = [x for x, n_ in params(d_) if not POOL.match(n_)]
+                    at = at or d2r_of.get(pr[1])
+                    decls.append('%s;   // %s' % (with_params(d_, keep), '0x%016X' % at if at else 'TODO: D2R address'))
+                continue
+            hdone.add(w)
+            h = CONV.sub('', re.sub(r'^\s*//\s*0x[0-9A-Fa-f]+[^\n]*\n', '', h))
             h = re.sub(r'\b\w*ASSERT\w*\s*\(((?:[^()]|\([^()]*\))*?),\s*\d+\s*\)', r'D2_ASSERT(\1)', h)
             hs, hb = h.split('{', 1)
+            hs = re.sub(r'extern\s+"C"\s+', '', hs)
+            if not re.match(r'\s*(static|inline|__forceinline)\b', hs):
+                hs = 'static ' + hs.lstrip()
             if any(POOL.match(n) for _, n in params(hs)):
                 hs = with_params(hs, [d for d, n in params(hs) if not POOL.match(n)])
             h = hs + '{' + hb
-            helpers.append(h)
+            for n in set(re.findall(r'\b([A-Za-z_]\w*)\s*\(', h)) - {w}:
+                pr2 = get('protos', n) or (get('inlines', n) and (get('inlines', n).split('{', 1)[0], 0))
+                gone = [k for k, (_, pn) in enumerate(params(pr2[0])) if POOL.match(pn)] if pr2 else []
+                if gone:
+                    np = len(params(pr2[0]))
+                    h = rewrite_calls(h, n, lambda a, g=gone, np=np: [x for k, x in enumerate(a) if k not in g] if len(a) == np else a)
+            hs, hb = h.split('{', 1)
+            for d_, n_ in params(hs):       # a file's own view of the unit: take any pointer, look at it that way
+                q = re.match(r'(?:const\s+)?(Unit|Game|Point|Room)\s*\*\s*\w+$', d_)
+                if q:
+                    hs = hs.replace(d_, 'void* %s_' % n_)
+                    hb = '\n    %s = (%s*)%s_;' % (d_, q.group(1), n_) + hb
+            mine = set_of(hs)
+            own_ = mine or 'nDataSet'
+            hb2 = tables(bring(hb, depth + 1, own_), own_)
+            if not mine and re.search(r'\bnDataSet\b', hb2):
+                hs = with_params(hs, ['unsigned char nDataSet'] + [d for d, _ in params(hs)])
+                hb2 = rewrite_calls(hb2, w, lambda a: a if a and a[0] == 'nDataSet' else ['nDataSet'] + a)
+                hset.add(w)
+                txt = rewrite_calls(txt, w, lambda a: [expr or 'nDataSet'] + a)
+            horder.append(hs + '{' + hb2)
+        return txt
+    text = bring(text, 0, flag_expr or '1 /* TODO: the data set */')
+    everything = lambda: text + '\n'.join(helpers_all())
+    helpers_all = lambda: horder
+    # any other global the text or its helpers name
+    for w in sorted(set(re.findall(r'\b([A-Za-z_]\w*)\b', everything()))):
+        if get('globals', w) and w != 'sgptDataTables' and not any(re.search(r'\b%s\b' % w, d) for d in decls) and w not in rename.values():
+            decls.append('%s;   // TODO: D2R address' % re.sub(r'__declspec\(\w+\)\s*', '', get('globals', w)[0]))
+    post = []
+    if uses_set[0]:
+        decls.insert(0, SET_PRELUDE)
+    if re.search(r'\bUNITS_GetDataSet\b', everything()):
+        decls.insert(1 if uses_set[0] else 0, 'inline unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit)\n{\n    D2_ASSERT(pUnit);\n    return *((const unsigned char*)pUnit + 0x1BD);\n}')
+    if re.search(r'\bGAME_GetDataSet\b', everything()):
+        decls.insert(1 if uses_set[0] else 0, 'inline unsigned char GAME_GetDataSet(const D2GameStrc* pGame)\n{\n    return *((const unsigned char*)pGame + 0x106);\n}')
+    pool = lambda x: re.sub(r'(?m)^[ \t]*[\w>.-]*\bpMem(?:ory)?Pool\s*=[^;]*;[ \t]*\n', '', x)
+    pool_ = pool
+    pool = lambda x: re.sub(r'(?:\b\w+\s*(?:->|\.)\s*)*\bpMem(?:ory)?Pool\b(?!\s*[;)]?\s*$)', 'nullptr', pool_(x))
+    text = pool(text)
+    helpers = [pool(h) for h in horder]
     words = set(re.findall(r'\b\w+\b', text + '\n'.join(decls) + '\n'.join(helpers))) | set(more)
     need, order, seen = [w for w in words if get('types', w) or get('typedefs', w)], [], set()
     enums = {get('enumconst', w) for w in words if get('enumconst', w)}
     need += sorted(e for e in enums if e)
-    defines = [get('defines', w) for w in words if get('defines', w) and not w.startswith('D2_')]
+    defines = sorted({get('defines', w) for w in words | hdone if defined(w) and w not in get_crt and w not in ('NULL', 'TRUE', 'FALSE', 'sgptDataTables') and not re.search(r'\b(struct|__asm|pragma)\b', get('defines', w))})
 
     def visit(n, depth=0):
-        if n in seen or depth > 6:
+        if n in seen or depth > 24:
             return
         seen.add(n)
         t = get('types', n)
@@ -618,13 +767,14 @@ def convert(va, img, idx, pairs, names, sizes, pads=None, more=()):
         if base:
             visit(base.group(1), depth + 1)
         for w in set(re.findall(r'\b\w+\b', src)) - {n}:
-            if (get('types', w) or get('typedefs', w)) and not re.search(r'\b%s\s*\*' % w, src):
+            if get('typedefs', w) or (get('types', w) and (get('types', w)[0] == 'enum' or re.search(r'\b%s\s+\w' % w, re.sub(r'\b(struct|union)\s+(?=\w+\s*\*)', '', src)))):
                 visit(w, depth + 1)       # by value: its definition must come first
         order.append(n)
     for n in sorted(need):
         visit(n)
     defs = []
     fwd = set()
+    consts = {w for w in words | hdone if defined(w)}
     for n in order:
         t = get('types', n)
         src = t[1] if t else get('typedefs', n)
@@ -632,32 +782,94 @@ def convert(va, img, idx, pairs, names, sizes, pads=None, more=()):
         src = re.sub(r'^[^\n]*\b(pMemoryPool|pMemPool)\b[^\n]*;[^\n]*\n', '', src, flags=re.M)
         src = re.sub(r'\b(D2_CHECK_SIZE|D2_CHECK_OFFSET)\s*\([^)]*\)\s*;?', '', src)
         src = CONV.sub('', src)
+        if t and t[0] in ('struct', 'union'):
+            src = without_methods(src)
+        if t and t[0] == 'enum':
+            vals = enum_values(src)
+            if any(c in consts for c, _ in vals):       # two enums (or an enum and a macro) share constants
+                src = ('' if n.startswith('anon_') else 'typedef int %s;\n' % n) + ''.join('const int %s = %d;\n' % (c, v) for c, v in vals if c not in consts and v is not None)
+            consts |= {c for c, _ in vals}
         src = re.sub(r'[ \t]*//\s*0x[0-9A-Fa-f]+[^\n]*', '', src)   # Codex's x86 offsets would mislead
         for f, n_ in ((pads or {}).get(n) or {}).items():
             src = pad_member(src, f, n_)
         defs.append(src)
-        for w in re.findall(r'\b(D2\w+Strc|D2\w+Txt|\w+Strc)\s*\*', src):
-            if w not in seen:
+        for w in re.findall(r'\b(\w+)\s*\*', src):
+            if w not in seen and (re.search(r'(Strc|Txt)$', w) or (get('types', w) or ('',))[0] in ('struct', 'union')):
                 fwd.add(w)
-    for w in re.findall(r'\b(D2\w+Strc|D2\w+Txt|\w+Strc)\b', text + '\n'.join(decls)):
-        if w not in seen:
+    alltext = text + '\n'.join(decls) + '\n'.join(helpers)
+    for w in re.findall(r'\b(D2\w+Strc|D2\w+Txt|\w+Strc)\b', alltext) + re.findall(r'\b([A-Z]\w*[a-z]\w*)\s*\*', '\n'.join(defs) + '\n'.join(decls) + sig):
+        if w not in seen and not get('typedefs', w):
             fwd.add(w)
+    std = []
+    ev = alltext + '\n'.join(defs)
+    if re.search(r'\bva_(list|start|arg)\b', ev):
+        std.append('#include <cstdarg>')
+    if re.search(r'\b(_iobuf|FILE|v?s?n?w?printf|vsprintf|_v?snw?printf|sprintf)\b', ev):
+        std.append('#include <cstdio>')
+    if '_ReturnAddress' in ev:
+        std.append('#include <intrin.h>')
+    if re.search(r'\b(_?time(32)?|_?localtime(32)?)\s*\(', ev):
+        std.append('#include <ctime>')
+    fwd |= {w for w in ('HWND__', 'HINSTANCE__', 'HDC__') if re.search(r'\b%s\b' % w, ev)}
+    fwd -= {'_iobuf', 'FILE', 'tm'}
+    if re.search(r'\bBOOL\b', ev) and 'BOOL' not in seen:
+        std.append('typedef int BOOL;')
+    std += ['#define %s %d' % (w, v_) for w, v_ in (('TRUE', 1), ('FALSE', 0), ('NULL', 0)) if re.search(r'\b%s\b' % w, ev)]
     for n in order:     # definitions can point at each other in any order
         t = get('types', n)
         if t and t[0] in ('struct', 'union'):
                 fwd.add(n)
-    crt = sorted(set(re.findall(r'\b(%s)\s*\(' % '|'.join(CRT_DECL), text + '\n'.join(helpers) + '\n'.join(defines))))
+    crt = sorted(set(re.findall(r'\b(%s)\s*\(' % '|'.join(CRT_DECL), text + '\n'.join(helpers) + '\n'.join(defines) + '\n'.join(defs))))
     head = ['// 0x%s  %s' % (va_key(va)[2:], asserts[0][0] if asserts and asserts[0][0] else '(converted draft)'),
             "// Converted by tools/codex_convert.py from Iblis-Codex's %s (1.14d 0x%08X, %s)." % (
                 p['codex_name'], caddr, p['codex_file']),
             '// Struct layouts are Codex\'s made x64 (memory pool removed): a prediction an EQUAL match proves.',
-            '#include "D2Assert.h"'] + [CRT_DECL[c] for c in crt if c in CRT_DECL] + ['']
+            '#include "D2Assert.h"'] + [CRT_DECL[c] for c in crt if c in CRT_DECL] + std + ['']
     src = '\n'.join(head + ['%s %s;' % ((get('types', w) or ('struct',))[0] if (get('types', w) or ('struct',))[0] in ('struct', 'union') else 'struct', w) for w in sorted(fwd)] + [''] + defs + [''] + defines +
-                    [''] + decls + [''] + helpers + ['', '// %s' % va_key(va), text.strip(), ''])
+                    [''] + ['#ifndef %s\n%s\n#endif' % (re.match(r'#define\s+(\w+)', x).group(1), x) for x in defines] + decls + [''] + [h.split('{', 1)[0].strip() + ';' for h in helpers if not re.search(r'\boperator\b|::', h.split('{', 1)[0])] + [''] + helpers + ['', '// %s' % va_key(va), text.strip(), ''])
     fields = sorted({(n, f) for n in order if (get('types', n) or ('',))[0] in ('struct', 'union')
                      for f in set(re.findall(r'(?:->|\.)\s*(\w+)', text))
                      if re.search(r'\b%s\s*(\[|;|:)' % f, get('types', n)[1])})
     return src, gaps, fields
+
+
+def without_methods(src):
+    """A struct without the bodies of its member functions (Codex's classes): a draft needs the layout only."""
+    out, i = [], src.find('{') + 1
+    out.append(src[:i])
+    for m in re.finditer(r'\)\s*(?:const\s*)?(?::[^;{}]*(?:\{\})?[^;{}]*)?\{', src):
+        if m.start() < i:
+            continue
+        depth, j = 0, m.end() - 1
+        while j < len(src):
+            depth += {'{': 1, '}': -1}.get(src[j], 0)
+            if not depth:
+                break
+            j += 1
+        if not re.search(r'\b\w+\s*\(|\bg\w+\[', src[m.end():j]) or 'operator' in src[max(0, m.start() - 60):m.start()]:
+            continue
+        out.append(src[i:m.start()] + ')' + (' const' if re.match(r'\)\s*const', src[m.start():]) else '') + ';')
+        i = j + 1
+    out.append(src[i:])
+    return ''.join(out)
+
+
+def enum_values(src):
+    """[(name, value or None)] of an enum's constants."""
+    out, v = [], -1
+    for c in re.sub(r'//[^\n]*', '', src[src.index('{') + 1:src.rindex('}')]).split(','):
+        m = re.match(r'\s*(\w+)\s*(?:=\s*(.+?))?\s*$', c, re.S)
+        if not m:
+            continue
+        if m.group(2):
+            try:
+                v = int(eval(re.sub(r'(?<=[0-9A-Fa-f])[uUlL]+\b', '', m.group(2)), {}, dict(out)))
+            except Exception:
+                v = None
+        elif v is not None:
+            v += 1
+        out.append((m.group(1), v))
+    return out
 
 
 def pad_member(src, field, n):
@@ -699,7 +911,7 @@ def probe(src, fields):
     lines = [src]
     for k, (n, f) in enumerate(fields):
         lines.append('extern "C" const int iblis_probe_%d = (int)__builtin_offsetof(%s, %s);' % (k, n, f))
-    d = os.path.join('/tmp', 'codex_probe')
+    d = os.path.join('/tmp', 'codex_probe_%d' % os.getpid())
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, 'probe.cpp')
     open(path, 'w').write('\n'.join(lines))
@@ -736,7 +948,7 @@ def disp_diffs(img, va, obj_path):
     return out
 
 
-def draft(va, img, idx, pairs, names, sizes, workdir, layout):
+def draft(va, img, idx, pairs, names, sizes, workdir, layout, proved={}):
     """Convert, then place struct members at the offsets D2R's disassembly shows, as a person would by reading
     it. -> (src, gaps, scratch result, pads)."""
     import match
@@ -746,7 +958,7 @@ def draft(va, img, idx, pairs, names, sizes, workdir, layout):
         src, gaps, fields = convert(va, img, idx, pairs, names, sizes, pads, extra)
         if src is None:
             return None, gaps, None, pads
-        want = {(n, f): layout[n][f] for n, f in fields if f in layout.get(n, {})}
+        want = {(n, f): layout.get(n, {}).get(f, proved.get(n, {}).get(f)) for n, f in fields if f in layout.get(n, {}) or f in proved.get(n, {})}
         path = os.path.join(workdir, 'codex_draft.cpp')
         open(path, 'w').write(src)
         if True:
@@ -800,15 +1012,16 @@ def main():
     todo = [va_key(a.va)] if a.va else sorted((v for v in pairs if short(v) not in held), key=lambda v: sizes.get(v, 0))
     if a.only:
         keep = {va_key(x.split()[0]) for x in open(a.only) if re.match(r'\s*0x[0-9A-Fa-f]+', x)}
-        todo = [v for v in todo if v in keep]
+        todo = sorted((v for v in pairs if v in keep), key=lambda v: sizes.get(v, 0))
     tally = collections.Counter()
     saved = json.load(open(LAYOUT)) if os.path.exists(LAYOUT) else {}
     layout, proof = saved.get('offsets', {}), saved.get('seen_in', {})
+    proved = {n: {f: x[0] for f, x in ms.items() if x[0] is not None} for n, ms in json.load(open(os.path.join(ROOT, 'build', 'members.json'))).items()}
     for va in todo:
         d = os.path.join(WORK, short(va)) if a.va else os.path.join('/tmp', 'codex_auto', short(va))
         os.makedirs(d, exist_ok=True)
         try:
-            src, gaps, res, pads = draft(va, img, idx, pairs, names, sizes, d, layout)
+            src, gaps, res, pads = draft(va, img, idx, pairs, names, sizes, d, layout, proved)
         except Exception as e:      # a body the converter does not understand: report, move on
             if a.va:
                 raise
