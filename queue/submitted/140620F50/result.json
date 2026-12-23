@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140620F50",
+ "target": "Storage_140620F50::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, SharedRef::SharedRef, SharedRef::SharedRef, SharedRef16::SharedRef16, SharedRef16::SharedRef16, Record_14063C640::Record_14063C640, Record_14063C640::~Record_14063C640, URecord_14063C640::?$vector::push_back, URecord_14063C640::?$vector::operator[], URecord_14063C640::?$vector::_Orphan_range, URecord_14063C640::?$vector::_Getal, URecord_14063C640::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], move, emplace_back, forward, _Emplace_back_with_unused_capacity, _Unfancy, construct, forward, forward"
+ ],
+ "functions_verified": [
+  "0x00000001405A2720",
+  "0x0000000140620F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "34d659f579221779a06033271cffdfe504adce322b6951ddae3b8e405aed954b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 16:28:54",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
