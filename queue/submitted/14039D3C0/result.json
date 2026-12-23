@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014039D3C0",
+ "target": "SUNITDMG_GetExperienceOwner",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, AIGENERAL_GetAiControlFromUnit, AIGENERAL_GetMinionOwner, STATES_CheckStateMaskExpOnUnit, STATLIST_FindStatListByFlag, STATLIST_GetStatListFromUnitAndFlag"
+ ],
+ "functions_verified": [
+  "0x000000014039D3C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x187",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1ad",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3a30113547d3a149f58f8ce2889a203103adb0fb9c4d333a1ef88349bfb9f3c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 03:35:41",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": []
+}
