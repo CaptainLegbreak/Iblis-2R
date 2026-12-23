@@ -250,6 +250,9 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   `build/type_unify.json` (`tools/typeunify.py`) lists the names proved to be one type, from verified prototypes and
   agreeing member offsets, and the name each such type takes: use that name, not a new `<Noun>_<VA>`. The consistency
   check treats a cluster's names as the same type.
+- **An empty loop that leaves no code** (`for (int nOnce = 1; nOnce; --nOnce) {}` and the like) is allowed (2026-12-23, left to the verifier by the owner) when ordinary
+  code was tried first (operand order, a local, a reference, an inline helper), nothing volatile, atomic or a barrier is in it, and a comment beside it says
+  "non-original" and what it settles. One in a function, two at most. A barrier under another name (`std::atomic_signal_fence`) stays refused.
 - Classes with virtual functions: write them as C++ classes, not as a `pVtbl` member stored from a `g_` array.
   The judge follows the compiler's vtable (`??_7Class@@6B@`) to the image's and compares every slot, so declare each
   virtual function with its slot's marker (`_purecall` for a pure slot); the compiler-made deleting destructor behind

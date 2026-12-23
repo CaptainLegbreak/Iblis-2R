@@ -83,7 +83,7 @@ A match counts when the plain unit build equals the image byte for byte, after t
 **Allowed:**
 - A labelled `_ReadWriteBarrier()` or self-store in a copied-in callee, if that callee is equal at its own address and the original really reads the
   memory again. Look at that second read in the image yourself, and the source must give its address.
-- A steering loop with nothing volatile in it, if it's labelled.
+- A steering loop with nothing volatile in it, if it's labelled. Confirmed on 2026-12-23 (the owner left it to 2r-c104): only after ordinary code was tried, one or two in a function.
 - A field declared volatile or `std::atomic`, if a locked write to the same field of the same type is proven. The target's own locked instruction
   proves it. Otherwise the source has to name the address.
 - A field declared volatile where the image itself repeats the load with nothing between.
