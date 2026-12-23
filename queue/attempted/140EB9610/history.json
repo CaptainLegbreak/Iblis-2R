@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 14:17:51Z",
+  "released": "2026-12-23 14:39:05Z",
+  "reason": "27 lines off. The original loads pIn from the stack at entry before the setup; ours loads it later and hands out the registers in another order. Its sibling 0x140EB95D0 has the same opening. About 180 forms tried.",
+  "compiles": 3,
+  "distance": 16,
+  "last_problem": "data __xmm@ffffffffffffffffffffffffffffffff: 16 byte(s) differ, first at +0x0: ours ff ff ff ff ff ff ff ff / original 41 0f 2e f1 0f 57 d2 0f",
+  "best": true
+ }
+]

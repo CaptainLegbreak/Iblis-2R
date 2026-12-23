@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 14:17:51Z",
+  "released": "2026-12-23 14:39:05Z",
+  "reason": "42 of about 110 lines off at 365 against 367 bytes. The two slices sit in one shared stack slot in ours; the original gives each its own (+0x20 and +0x30, frame 0x70), copies them with a direct movups and compares the counts from ecx. The form with two if/return branches in ToSlice gives two slots but loses the test of the shape pointer and one register. About 850 forms tried (ToSlice shape, args built in place or from locals, helper tests). 0x141005740 copied in and fp:fast are needed.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_0000000141038B80: ours is 365 bytes, the original is 367",
+  "best": true
+ }
+]

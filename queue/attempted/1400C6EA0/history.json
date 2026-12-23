@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 14:17:51Z",
+  "released": "2026-12-23 14:39:05Z",
+  "reason": "15 lines off, 432 against 429 bytes. The inner loop's pointer base should be the destination (rbx + 0x801); ours keeps the source as base. Best form uses file-private statics, an array of one for the shift table and count loops. About 300 forms tried.",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_00000001400C6EA0: ours is 432 bytes, the original is 429",
+  "best": true
+ }
+]

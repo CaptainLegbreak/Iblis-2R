@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 14:17:51Z",
+  "released": "2026-12-23 14:39:05Z",
+  "reason": "17 lines off, 393 against 407 bytes. Code order is right with eh:s and 0x140B74FB0 copied in; the one real difference is that the original keeps the null result, the pool object and the result in rdi, ours puts the pool object in rsi (so three saved registers in place of four), and the name's size goes through rcx in place of rdx. A result holder struct merges them but swaps rbx and rdi. About 700 forms tried.",
+  "compiles": 1,
+  "distance": 1014,
+  "last_problem": "sub_0000000140B23450: ours is 393 bytes, the original is 407",
+  "best": true
+ }
+]
