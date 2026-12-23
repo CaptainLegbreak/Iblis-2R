@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 01:07:29Z",
+  "released": "2026-12-23 01:55:18Z",
+  "reason": "Everything lines up but one thing: the original divides by the scale at +0x1F0 twice from memory (divps xmm,[rcx+1F0h]); ours loads it once into a register, which shifts all the others and the frame. y1 (Yzx with a local copy) has the right instruction order; its home alias of vOffset is wrong (it overwrites parameters) and only for the diagnosis: a one-member struct does the same. Reads through other types, one-trip and empty loops, setr of the four floats, walk (2100) don't give two loads.",
+  "compiles": 7,
+  "distance": 1011,
+  "last_problem": "sub_0000000140776910: ours is 469 bytes, the original is 458",
+  "best": true
+ }
+]
