@@ -1,5 +1,3 @@
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 using U64 = unsigned long long;
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 
@@ -108,8 +106,10 @@ void sub_00000001410F1760(Map_1410F1760* pMap, const Message_00000001411C5AE0& t
                 pCur = *ppLink;
             } while (pCur);
         }
+        // non-original: a use that leaves no code; it only weighs the values for the register allocator
+        { bool q_ = false; if (tKey.f_20) q_ = (pMap) != 0; if (q_) { for (int nOnce = 1; nOnce; --nOnce) {} } }
         // non-original: a use that leaves no code; it only weighs the value for the register allocator
-        if (ppBuckets) { _ReadWriteBarrier(); }
+        if (ppBuckets) { for (int nOnce = 1; nOnce; --nOnce) {} }
         if (pNode)
         {
             Node_1410F1760* pNext = pNode->pNext;
