@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014121B5F0",
+ "target": "Client_14121B5F0::sub_000000014121B5F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reply_14121B5F0::Reply_14121B5F0, Reply_14121B5F0::~Reply_14121B5F0, Function_14121B5F0::Get, ByValue"
+ ],
+ "functions_verified": [
+  "0x000000014121B5F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "80b881b47577dc598bc63f24e562d1b41b3cf99cbaddd30b0584618709ed98a4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:19:19",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-21 22:45:24Z",
+   "released": "2026-12-21 22:55:50Z",
+   "reason": "about 10 bytes: where the reply address is computed; the rest matches",
+   "compiles": 10,
+   "distance": 1003,
+   "last_problem": "Client_14121B5F0::Run+0x46: g_0000000141EBC5B8 is marked 0x141ebc5b8 but the original uses 0xcc69e65e",
+   "best": true
+  }
+ ]
+}
