@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:17:50Z",
+  "reason": "the tentacle call to 0x140430F70 never sets r9 (argument 3, Codex's 1) in the original and 0x140430F70 is not in the dropped-args tables: cannot be equal until that is reviewed. D2R adds a count-down minion loop and an inline minion-list push through the g_141D0B100 allocator."
+ }
+]
