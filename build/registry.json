@@ -76137,7 +76137,7 @@
 "0x0000000142068548": {
 "name": "g_0000000142068548",
 "proto": "float",
-"source": "declarations in 63 unit(s)",
+"source": "declarations in 64 unit(s)",
 "text": "extern float g_0000000142068548;"
 },
 "0x0000000142068590": {
@@ -231626,6 +231626,12 @@
 "source": "definition in 0x0000000140EBAB70",
 "text": "void sub_0000000140EBAB70(float* pOut, unsigned int nOutStride, const float* pIn, unsigned int nInStride, unsigned int nCount);"
 },
+"0x0000000140EBABD0": {
+"name": "sub_0000000140EBABD0",
+"proto": "void(float*,unsigned int,float const*,unsigned int,unsigned int)",
+"source": "definition in 0x0000000140EBABD0",
+"text": "void sub_0000000140EBABD0(float* pOut, unsigned int nOutStride, const float* pIn, unsigned int nInStride, unsigned int nCount);"
+},
 "0x0000000140EBAC50": {
 "name": "sub_0000000140EBAC50",
 "proto": "void(float*,unsigned int,float const*,unsigned int,unsigned int)",
@@ -232087,6 +232093,12 @@
 "proto": "void(float*,float const*,unsigned int)",
 "source": "definition in 0x0000000140ED2090",
 "text": "void sub_0000000140ED2090(float* pDst, const float* pSrc, unsigned int nCount);"
+},
+"0x0000000140ED2170": {
+"name": "sub_0000000140ED2170",
+"proto": "void(float*,float const*,unsigned int)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_0000000140ED2170(float* pOut, const float* pIn, unsigned int nCount);"
 },
 "0x0000000140ED2270": {
 "name": "sub_0000000140ED2270",
