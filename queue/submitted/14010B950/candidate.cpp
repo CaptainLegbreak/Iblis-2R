@@ -92,7 +92,7 @@ inline void OpenPanel_14010B950(const char* pPanel)
 void sub_000000014010B950()
 {
     unsigned long long nEnd = TIME_GetNanoseconds() + 90ull * 1000000000;
-    sub_000000014010CF60(g_0000000141EF6918, 0xae27289007417be3ull, &nEnd);
+    sub_000000014010CF60(g_0000000141EF6918, 0, &nEnd);   // the second argument is never read and the original does not set it: its value is not known
     OpenPanel_14010B950("EndGameTimerPanel");
     g_00000001419D6558 = 0;
 }
