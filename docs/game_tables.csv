@@ -1,0 +1,480 @@
+table,number,address,bytes,state,name,basis
+skill start,1,0x00000001403B07E0,212,verified,SKILLS_SrvSt01_Attack_LeftHandSwing,table
+skill start,2,0x00000001403B0A50,488,verified,,table
+skill start,3,0x00000001403B0C40,400,verified,SKILLS_SrvSt03_Unsummon,table
+skill start,4,0x000000014046B260,79,verified,,table
+skill start,5,0x000000014046B2B0,34,verified,,table
+skill start,6,0x000000014046B2E0,662,verified,SKILLS_SrvSt06_PowerStrike_ChargedStrike,table
+skill start,7,0x000000014046B800,925,verified,SKILLS_SrvSt07_Impale,table
+skill start,8,0x000000014046BBA0,647,tried,SKILLS_SrvSt08_Strafe,table
+skill start,9,0x000000014046BE30,532,tried,SKILLS_SrvSt09_Fend,table
+skill start,10,0x000000014046C230,831,verified,SKILLS_SrvSt10_LightningStrike,table
+skill start,11,0x0000000140443360,398,tried,SKILLS_SrvSt11_Inferno_ArcticBlast,table
+skill start,12,0x00000001404434F0,640,tried,SKILLS_SrvSt12_Telekinesis_DragonFlight,table
+skill start,13,0x0000000140443770,222,verified,,table
+skill start,14,0x0000000140443850,165,verified,,table
+skill start,15,0x0000000140459EA0,266,verified,,table
+skill start,16,0x0000000140459FB0,744,verified,SKILLS_SrvSt16_PoisonDagger,table
+skill start,17,0x000000014045A2A0,240,verified,SKILLS_SrvSt17_Poison_CorpseExplosion,table
+skill start,18,0x000000014005F400,6,verified,,table
+skill start,19,0x000000014045A490,188,verified,SKILLS_SrvSt19_BonePrison,table
+skill start,20,0x000000014045A550,499,tried,SKILLS_SrvSt20_IronGolem,table
+skill start,21,0x000000014045A820,152,verified,,table
+skill start,22,0x0000000140447670,284,verified,SKILLS_SrvSt22_PsychicHammer,table
+skill start,23,0x0000000140447CA0,85,verified,,table
+skill start,24,0x000000014044C290,187,verified,,table
+skill start,25,0x0000000140447CA0,85,verified,,table
+skill start,26,0x000000014044E160,939,verified,,table
+skill start,27,0x000000014044EF50,833,verified,SKILLS_SrvSt27_DragonTail,table
+skill start,28,0x00000001404509A0,708,verified,SKILLS_SrvSt28_BladeShield,table
+skill start,29,0x000000014047D020,772,verified,SKILLS_SrvSt29_Sacrifice,table
+skill start,30,0x00000001403B7810,1531,untried,,table
+skill start,31,0x000000014047F9F0,1731,tried,SKILLS_SrvSt31_Charge,table
+skill start,32,0x000000014046ED70,255,verified,SKILLS_SrvSt32_Conversion_Bash_Stun_Concentrate_BearSmite,table
+skill start,33,0x000000014046EE70,357,tried,SKILLS_SrvSt33_FindPotion_GrimWard,table
+skill start,34,0x000000014046FF40,143,verified,,table
+skill start,35,0x0000000140480BE0,2341,verified,SKILLS_SrvSt35_Vengeance,table
+skill start,36,0x0000000140481920,48,verified,,table
+skill start,37,0x000000014046C050,480,verified,,table
+skill start,38,0x0000000140471190,1730,untried,,table
+skill start,39,0x0000000140472A40,1069,verified,,table
+skill start,40,0x00000001404732D0,1792,tried,SKILLS_SrvSt40_Leap,table
+skill start,41,0x0000000140474470,1221,verified,,table
+skill start,42,0x00000001404753A0,786,verified,,table
+skill start,43,0x00000001404757B0,42,verified,,table
+skill start,44,0x0000000140475B40,371,verified,,table
+skill start,45,0x0000000140475CC0,157,verified,,table
+skill start,46,0x00000001404761D0,279,verified,,table
+skill start,47,0x0000000140476600,1182,verified,,table
+skill start,48,0x0000000140477180,400,verified,,table
+skill start,49,0x00000001404773E0,581,tried,SKILLS_SrvSt49_Nest_EvilHutSpawner,table
+skill start,50,0x0000000140477920,437,verified,,table
+skill start,51,0x0000000140477FC0,18,verified,,table
+skill start,52,0x0000000140478030,18,verified,,table
+skill start,53,0x0000000140478050,597,verified,,table
+skill start,54,0x000000014047A460,405,tried,SKILLS_SrvSt54_DiabRun,table
+skill start,55,0x000000014047B1D0,426,tried,,table
+skill start,56,0x0000000140467A50,730,verified,SKILLS_SrvSt56_FeralRage_Maul,table
+skill start,57,0x00000001404680D0,255,verified,,table
+skill start,58,0x0000000140468840,717,tried,,table
+skill start,59,0x0000000140461DD0,597,verified,,table
+skill start,60,0x0000000140462520,1072,verified,SKILLS_SrvSt60_SuckBlood,table
+skill start,61,0x0000000140463700,100,verified,,table
+skill start,62,0x0000000140464870,359,verified,,table
+skill start,63,0x00000001404657F0,931,verified,,table
+skill start,64,0x0000000140452F50,254,tried,,table
+skill start,65,0x00000001403B08C0,79,verified,,table
+skill start,66,0x00000001403B0910,305,untried,,table
+skill start,67,0x0000000140470F50,84,verified,,table
+skill start,68,0x000000014046F800,137,verified,,table
+skill start,69,0x0000000140454860,554,verified,,table
+skill start,70,0x0000000140456180,1410,untried,,table
+skill do,1,0x00000001403B0DD0,1277,untried,,table
+skill do,2,0x00000001403B12D0,892,untried,,table
+skill do,3,0x00000001403B16C0,495,verified,,table
+skill do,4,0x00000001403B1650,99,verified,,table
+skill do,5,0x00000001403B18B0,495,verified,,table
+skill do,6,0x000000014046C640,533,tried,,table
+skill do,7,0x000000014046C860,711,verified,SKILLS_SrvDo007_Jab,table
+skill do,8,0x000000014046CB30,1107,verified,SKILLS_SrvDo008_MultipleShot_Teeth_ShockWave,table
+skill do,9,0x0000000140470FB0,475,verified,,table
+skill do,10,0x000000014046CF90,840,tried,SKILLS_SrvDo010_GuidedArrow_BoneSpirit,table
+skill do,11,0x000000014046D2E0,839,tried,SKILLS_SrvDo011_ChargedStrike,table
+skill do,12,0x000000014046D630,1015,tried,,table
+skill do,13,0x000000014046DA30,1004,tried,SKILLS_SrvDo013_Fend_Zeal_Fury,table
+skill do,14,0x000000014046DE20,951,verified,,table
+skill do,15,0x000000014046E1E0,1042,tried,,table
+skill do,16,0x000000014046E600,832,tried,,table
+skill do,17,0x0000000140443900,511,verified,,table
+skill do,18,0x0000000140443B00,646,tried,SKILLS_SrvDo018_DefensiveBuff,table
+skill do,19,0x0000000140443D90,179,verified,,table
+skill do,20,0x0000000140444470,518,verified,SKILLS_SrvDo020_StaticField,table
+skill do,21,0x0000000140444680,1005,verified,,table
+skill do,22,0x0000000140444A70,309,verified,,table
+skill do,23,0x0000000140444BB0,617,verified,,table
+skill do,24,0x00000001404452B0,1060,verified,SKILLS_SrvDo024_FireWall,table
+skill do,25,0x00000001404456E0,666,tried,,table
+skill do,26,0x0000000140445980,344,verified,,table
+skill do,27,0x0000000140445D50,191,verified,SKILLS_SrvDo027_Teleport,table
+skill do,28,0x0000000140445E10,450,tried,,table
+skill do,29,0x0000000140445FE0,1205,verified,,table
+skill do,30,0x000000014045AF00,923,tried,,table
+skill do,31,0x000000014045D220,1484,tried,,table
+skill do,32,0x000000014045D7F0,181,verified,,table
+skill do,33,0x0000000140447790,1283,untried,,table
+skill do,34,0x0000000140447F90,821,verified,,table
+skill do,35,0x00000001404482D0,469,tried,,table
+skill do,36,0x000000014044A560,351,verified,SKILLS_SrvDo036_ClawsOfThunder_ProgressiveFn2,table
+skill do,37,0x000000014044A6C0,318,verified,,table
+skill do,38,0x0000000140449930,808,tried,SKILLS_SrvDo038_FistsOfFire_BladesOfIce_ProgressiveFn2,table
+skill do,39,0x0000000140449C60,701,tried,,table
+skill do,40,0x000000014044A940,158,verified,,table
+skill do,41,0x000000014044A9E0,610,tried,,table
+skill do,42,0x000000014044C350,845,tried,SKILLS_SrvDo042_DragonTalon,table
+skill do,43,0x000000014044C940,224,verified,,table
+skill do,44,0x000000014044CD20,722,tried,,table
+skill do,45,0x000000014044D000,161,verified,,table
+skill do,46,0x000000014044D400,645,verified,SKILLS_SrvDo046_DragonClaw,table
+skill do,47,0x000000014044DB60,989,untried,,table
+skill do,48,0x000000014044DF40,543,tried,SKILLS_SrvDo048_BladeFury,table
+skill do,49,0x000000014044EB20,1070,tried,,table
+skill do,50,0x000000014044F2A0,1213,tried,,table
+skill do,51,0x00000001404501F0,703,tried,SKILLS_SrvDo051_MindBlast,table
+skill do,52,0x00000001404504B0,1256,tried,SKILLS_SrvDo052_DragonFlight,table
+skill do,53,0x0000000140450C70,639,verified,SKILLS_SrvDo053_ApplyAreaDamage,table
+skill do,54,0x0000000140451370,394,verified,SKILLS_SrvDo054_BladeShield,table
+skill do,55,0x000000014045DA30,217,verified,,table
+skill do,56,0x000000014045E5B0,1207,untried,,table
+skill do,57,0x000000014045EA70,775,tried,,table
+skill do,58,0x000000014045F370,1083,untried,,table
+skill do,59,0x000000014045B670,771,verified,,table
+skill do,60,0x000000014045F7B0,1410,tried,,table
+skill do,61,0x000000014045BF30,821,verified,,table
+skill do,62,0x000000014045FFB0,725,verified,SKILLS_SrvDo062_BonePrison,table
+skill do,63,0x0000000140460290,662,verified,,table
+skill do,64,0x000000014047D330,1240,tried,SKILLS_SrvDo064_Sacrifice,table
+skill do,65,0x000000014047E840,1512,untried,,table
+skill do,66,0x000000014047F290,1882,untried,,table
+skill do,67,0x0000000140480180,1976,untried,,table
+skill do,68,0x000000014046F700,256,verified,SKILLS_SrvDo068_BasicShout,table
+skill do,69,0x000000014046F1D0,790,tried,SKILLS_SrvDo069_FindPotion,table
+skill do,70,0x000000014046F890,404,verified,,table
+skill do,71,0x000000014046FAE0,1110,untried,,table
+skill do,72,0x000000014046FFD0,778,verified,,table
+skill do,73,0x0000000140481510,1028,untried,,table
+skill do,74,0x00000001404702E0,498,verified,SKILLS_SrvDo074_DoubleThrow,table
+skill do,75,0x00000001404704E0,1308,untried,,table
+skill do,76,0x00000001404723F0,5,verified,,table
+skill do,77,0x0000000140473FA0,737,verified,SKILLS_SrvDo077_Leap,table
+skill do,78,0x0000000140474FE0,5,verified,,table
+skill do,79,0x0000000140481CF0,1848,untried,,table
+skill do,80,0x0000000140482430,629,tried,SKILLS_SrvDo080_FistOfTheHeavens,table
+skill do,81,0x0000000140482A30,1896,untried,,table
+skill do,82,0x0000000140483520,1257,untried,,table
+skill do,83,0x00000001404756C0,239,verified,,table
+skill do,84,0x00000001404757E0,433,verified,,table
+skill do,85,0x00000001404759A0,412,verified,,table
+skill do,86,0x0000000140475D60,487,verified,SKILLS_SrvDo086_MaggotDown,table
+skill do,87,0x0000000140475F50,629,verified,,table
+skill do,88,0x00000001404762F0,774,tried,,table
+skill do,89,0x0000000140476AA0,1760,untried,,table
+skill do,90,0x0000000140477310,208,verified,,table
+skill do,91,0x0000000140477630,751,untried,,table
+skill do,92,0x0000000140477AE0,434,verified,,table
+skill do,93,0x0000000140477CA0,799,tried,SKILLS_SrvDo093_GargoyleTrap,table
+skill do,94,0x0000000140477FE0,70,verified,,table
+skill do,95,0x0000000140478660,958,verified,SKILLS_SrvDo095_MonInferno,table
+skill do,96,0x0000000140478A20,704,tried,SKILLS_SrvDo096_ZakarumHeal_Bestow,table
+skill do,97,0x00000001404793B0,1092,untried,,table
+skill do,98,0x0000000140479800,236,verified,,table
+skill do,99,0x00000001404798F0,626,verified,,table
+skill do,100,0x0000000140479B70,765,verified,SKILLS_SrvDo100_DiabCold,table
+skill do,101,0x0000000140479E70,986,tried,,table
+skill do,102,0x000000014047A250,514,verified,,table
+skill do,103,0x000000014047A600,1480,untried,,table
+skill do,104,0x000000014047ABD0,389,tried,,table
+skill do,105,0x000000014047AD60,761,verified,,table
+skill do,106,0x000000014047B060,366,verified,SKILLS_SrvDo106_ArcaneTower,table
+skill do,107,0x000000014047B380,1392,untried,,table
+skill do,108,0x000000014047B8F0,713,tried,,table
+skill do,109,0x00000001403C6940,91,verified,,table
+skill do,110,0x000000014047C180,940,verified,,table
+skill do,111,0x000000014047CE00,533,verified,,table
+skill do,112,0x000000014047C530,755,verified,SKILLS_SrvDo112_MonCurseCast,table
+skill do,113,0x00000001403C69A0,123,verified,,table
+skill do,114,0x00000001404665B0,744,tried,,table
+skill do,115,0x00000001404668A0,800,verified,,table
+skill do,116,0x0000000140467040,914,verified,,table
+skill do,117,0x00000001404675C0,274,verified,SKILLS_SrvDo117_Firestorm,table
+skill do,118,0x00000001404676E0,274,verified,SKILLS_SrvDo118_Twister_Tornado,table
+skill do,119,0x0000000140467800,584,verified,,table
+skill do,120,0x0000000140467D30,918,verified,,table
+skill do,121,0x0000000140468500,823,verified,,table
+skill do,122,0x0000000140468B10,1040,verified,SKILLS_SrvDo122_Hunger,table
+skill do,123,0x0000000140468F20,579,verified,,table
+skill do,124,0x0000000140469170,813,verified,,table
+skill do,125,0x0000000140461BD0,497,verified,,table
+skill do,126,0x0000000140462030,1250,untried,,table
+skill do,127,0x0000000140462950,822,tried,SKILLS_SrvDo127_SuckBlood,table
+skill do,128,0x0000000140462C90,419,verified,,table
+skill do,129,0x0000000140463350,933,tried,,table
+skill do,130,0x00000001404638A0,267,verified,SKILLS_SrvDo130_VineAttack,table
+skill do,131,0x0000000140463D50,840,tried,,table
+skill do,132,0x00000001404640A0,375,verified,SKILLS_SrvDo132_ImpFireMissile,table
+skill do,133,0x0000000140464500,303,verified,SKILLS_SrvDo133_Impregnate,table
+skill do,134,0x0000000140464630,561,verified,SKILLS_SrvDo134_SiegeBeastStomp,table
+skill do,135,0x00000001404649E0,480,verified,,table
+skill do,136,0x0000000140464BC0,730,tried,SKILLS_SrvDo136_DeathMaul,table
+skill do,137,0x0000000140464EA0,978,verified,,table
+skill do,138,0x0000000140465280,931,tried,,table
+skill do,139,0x0000000140465630,437,verified,,table
+skill do,140,0x0000000140465E90,912,tried,SKILLS_SrvDo140_BaalTentacle,table
+skill do,141,0x0000000140466300,245,verified,SKILLS_SrvDo141_BaalCorpseExplode,table
+skill do,142,0x00000001404510F0,629,verified,,table
+skill do,143,0x000000014044A800,318,verified,,table
+skill do,144,0x0000000140446C30,881,tried,,table
+skill do,145,0x00000001404694A0,1385,untried,,table
+skill do,146,0x0000000140469A10,1807,untried,,table
+skill do,147,0x0000000140465BA0,71,verified,,table
+skill do,148,0x000000014047BBC0,727,tried,,table
+skill do,149,0x000000014047BEA0,727,tried,,table
+skill do,150,0x000000014047D810,1525,tried,SKILLS_SrvDo150_Smite,table
+skill do,151,0x0000000140445AE0,621,tried,,table
+skill do,152,0x0000000140478660,958,verified,SKILLS_SrvDo095_MonInferno,table
+skill do,153,0x0000000140451AE0,191,verified,,table
+skill do,154,0x0000000140451BA0,711,verified,SKILLS_CreateNova,table
+skill do,155,0x00000001404520A0,1431,untried,,table
+skill do,156,0x00000001404543D0,648,verified,,table
+skill do,157,0x0000000140451500,723,verified,,table
+skill do,158,0x0000000140453050,709,untried,,table
+skill do,159,0x0000000140454A90,1664,untried,,table
+skill do,160,0x00000001404556C0,400,tried,,table
+skill do,161,0x0000000140455B80,862,verified,,table
+skill do,162,0x0000000140456AB0,634,verified,,table
+skill do,163,0x0000000140457810,872,verified,,table
+skill do,164,0x0000000140457CE0,779,untried,,table
+skill do,165,0x0000000140458340,1198,untried,,table
+skill do,166,0x0000000140459040,757,untried,,table
+skill do,167,0x0000000140459A50,357,verified,,table
+skill do,168,0x0000000140472250,404,verified,,table
+skill do,169,0x0000000140478CE0,1120,verified,,table
+skill do,170,0x0000000140474FF0,370,verified,,table
+skill do,171,0x000000014047C830,482,verified,,table
+missile do,1,0x0000000140402000,5,verified,,table
+missile do,2,0x00000001403F1DF0,272,tried,,table
+missile do,3,0x00000001403F1F00,315,tried,,table
+missile do,4,0x0000000140402880,447,untried,,table
+missile do,5,0x00000001403F2040,628,verified,,table
+missile do,6,0x00000001403F22C0,555,tried,MISSMODE_SrvDo06_MoltenBoulder_FireWallMaker,table
+missile do,7,0x00000001403F24F0,661,tried,MISSMODE_SrvDo07_GuidedArrow_BoneSpirit,table
+missile do,8,0x00000001403F2AE0,206,verified,MISSMODE_SrvDo08_MonBlizzCenter,table
+missile do,9,0x00000001403F2BB0,514,tried,MISSMODE_SrvDo09_BatLightningBolt,table
+missile do,10,0x00000001403F2DC0,424,tried,MISSMODE_SrvDo10_BlizzardCenter,table
+missile do,11,0x00000001403F2F70,888,tried,,table
+missile do,12,0x00000001403F32F0,579,tried,,table
+missile do,13,0x00000001403F3540,1056,tried,MISSMODE_SrvDo13_BoneWallMaker,table
+missile do,14,0x00000001403F3960,367,tried,,table
+missile do,15,0x00000001403F3AD0,582,tried,,table
+missile do,16,0x00000001403F3D20,554,tried,,table
+missile do,17,0x00000001403F4080,448,tried,MISSMODE_SrvDo17_CairnStones,table
+missile do,18,0x00000001403F4240,1355,tried,MISSMODE_SrvDo18_TowerChestSpawner,table
+missile do,19,0x00000001404017F0,345,tried,MISSMODE_SrvDo19_RadamentDeath,table
+missile do,20,0x00000001403F48C0,247,tried,,table
+missile do,21,0x00000001403F49C0,670,verified,,table
+missile do,22,0x00000001403F4C60,810,tried,,table
+missile do,23,0x00000001403F4F90,574,tried,MISSMODE_SrvDo23_24_SuccFireBall_FirestormMaker,table
+missile do,24,0x00000001403F4F90,574,tried,MISSMODE_SrvDo23_24_SuccFireBall_FirestormMaker,table
+missile do,25,0x00000001403F51D0,430,tried,MISSMODE_SrvDo25_EruptionCenter,table
+missile do,26,0x00000001403F5380,456,verified,MISSMODE_SrvDo26_Vines_PlagueVines,table
+missile do,27,0x00000001403F5B00,364,tried,MISSMODE_SrvDo27_Tornado,table
+missile do,28,0x00000001403F5C70,1060,tried,MISSMODE_SrvDo28_Volcano,table
+missile do,29,0x00000001403F60A0,1296,verified,MISSMODE_SrvDo29_RecyclerDelay,table
+missile do,30,0x00000001403F6A40,1165,tried,MISSMODE_SrvDo30_RabiesPlague,table
+missile do,31,0x00000001403F6ED0,534,tried,MISSMODE_SrvDo31_WakeOfDestructionMaker_BaalColdMaker,table
+missile do,32,0x00000001403F70F0,460,verified,,table
+missile do,33,0x00000001403F65B0,1159,tried,MISSMODE_SrvDo33_VineRecyclerDelay,table
+missile do,34,0x00000001403F72C0,608,verified,,table
+missile do,35,0x00000001403F7520,715,tried,,table
+missile do,36,0x0000000140401AE0,132,verified,,table
+missile do,37,0x0000000140401BB0,1091,tried,,table
+missile do,38,0x0000000140402210,529,verified,,table
+missile do,39,0x0000000140404410,1112,untried,,table
+missile do,40,0x0000000140402430,525,tried,MISSMODE_SrvDo23_24_SuccFireBall_FirestormMaker,table
+missile do,41,0x0000000140402640,170,verified,,table
+missile do,42,0x0000000140402010,504,verified,,table
+missile do,43,0x0000000140402F00,1755,untried,,table
+missile do,44,0x0000000140404870,325,untried,,table
+missile do,45,0x0000000140404B70,245,untried,,table
+missile hit,1,0x00000001403F77F0,988,tried,,table
+missile hit,2,0x00000001403F8310,336,tried,,table
+missile hit,3,0x00000001403F87A0,12,verified,,table
+missile hit,4,0x00000001403FA610,443,verified,,table
+missile hit,5,0x00000001403FCE80,508,verified,,table
+missile hit,6,0x00000001403F8C40,345,verified,,table
+missile hit,7,0x00000001403F87B0,942,tried,MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt,table
+missile hit,8,0x00000001403F8B60,209,verified,,table
+missile hit,9,0x00000001403F8DA0,1001,verified,MISSMODE_SrvHit09_ImmolationArrow,table
+missile hit,10,0x00000001403F94D0,746,tried,MISSMODE_SrvHit10_GuidedArrow_BoneSpirit,table
+missile hit,11,0x00000001403FA7D0,421,verified,,table
+missile hit,12,0x00000001403F9E60,885,tried,MISSMODE_SrvHit12_ChainLightning_LightningStrike,table
+missile hit,13,0x00000001403FA1E0,1061,verified,MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown,table
+missile hit,14,0x00000001403FAB80,950,untried,,table
+missile hit,15,0x00000001403FAF40,456,tried,MISSMODE_SrvHit15_SpiderGooLay,table
+missile hit,16,0x00000001403FB110,623,tried,MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither,table
+missile hit,17,0x00000001403FB380,599,tried,MISSMODE_SrvHit17_Howl,table
+missile hit,18,0x00000001403FB5E0,171,tried,,table
+missile hit,19,0x00000001403FB690,617,tried,MISSMODE_SrvHit19_FingerMageSpider,table
+missile hit,20,0x00000001403FBA50,790,tried,MISSMODE_SrvHit20_LightningFury,table
+missile hit,21,0x00000001403FBD70,433,verified,MISSMODE_SrvHit21_BattleCry,table
+missile hit,22,0x00000001403FC120,1030,tried,MISSMODE_SrvHit22_FistOfTheHeavensDelay,table
+missile hit,23,0x00000001403FF880,296,verified,,table
+missile hit,24,0x00000001403F7BD0,797,tried,MISSMODE_SrvHit24_PantherPotOrange,table
+missile hit,25,0x00000001403FC530,586,tried,MISSMODE_SrvHit25_PantherPotGreen,table
+missile hit,26,0x00000001403FC780,565,verified,MISSMODE_SrvHit26_GrimWardStart,table
+missile hit,27,0x000000014005F400,6,verified,,table
+missile hit,28,0x00000001403FC9C0,625,untried,,table
+missile hit,29,0x00000001403FCC40,572,verified,,table
+missile hit,30,0x00000001403F8020,744,tried,MISSMODE_SrvHit_FreezeInArea,table
+missile hit,31,0x00000001403FD080,557,verified,,table
+missile hit,32,0x00000001403FD2B0,124,verified,MISSMODE_SrvHit32_CairnStones,table
+missile hit,33,0x00000001403FD330,40,verified,,table
+missile hit,34,0x00000001403FD360,205,verified,,table
+missile hit,35,0x00000001403FD430,298,verified,MISSMODE_SrvHit35_OrbMist,table
+missile hit,36,0x00000001403FD560,433,tried,,table
+missile hit,37,0x00000001403FD720,9,verified,,table
+missile hit,38,0x00000001403FD990,5,verified,,table
+missile hit,39,0x00000001403FD9C0,151,verified,,table
+missile hit,40,0x00000001403FDA60,484,verified,MISSMODE_SrvHit40_CatapultSpikeBall,table
+missile hit,41,0x0000000140403790,910,untried,,table
+missile hit,42,0x00000001403FDC50,526,untried,,table
+missile hit,43,0x00000001403FDE60,658,verified,MISSMODE_SrvHit43_HealingVortex,table
+missile hit,44,0x00000001403F8460,830,untried,,table
+missile hit,45,0x00000001403FE100,467,verified,MISSMODE_SrvHit45_LightningTrailingJavelin,table
+missile hit,46,0x0000000140403B20,2055,untried,,table
+missile hit,47,0x00000001403FE2E0,881,untried,,table
+missile hit,48,0x00000001403FE660,487,verified,,table
+missile hit,49,0x00000001403FF9B0,876,untried,,table
+missile hit,50,0x00000001403FE850,211,verified,MISSMODE_SrvHit50_PlagueVinesTrail,table
+missile hit,51,0x00000001403FE930,406,verified,,table
+missile hit,52,0x00000001403FEAD0,514,verified,,table
+missile hit,53,0x00000001403FECE0,252,verified,,table
+missile hit,54,0x00000001403FEDE0,395,verified,,table
+missile hit,55,0x00000001403FEF70,420,verified,,table
+missile hit,56,0x00000001403FF120,850,untried,,table
+missile hit,57,0x0000000140401B70,51,verified,,table
+missile hit,58,0x00000001403FF480,752,tried,,table
+missile hit,59,0x00000001403FF770,264,verified,,table
+missile hit,60,0x00000001403FD9A0,17,verified,,table
+AI,2,0x000000014048F480,1095,untried,AITHINK_Fn002_Skeleton,good
+AI,3,0x0000000140490340,1538,untried,AITHINK_Fn003_Zombie,unsure
+AI,4,0x0000000140495230,841,verified,AITHINK_Fn004_Bighead,good
+AI,5,0x0000000140495580,941,verified,AITHINK_Fn005_BloodHawk,good
+AI,6,0x0000000140495930,2104,untried,AITHINK_Fn006_Fallen,good
+AI,8,0x0000000140496260,1510,untried,AITHINK_Fn008_SandRaider,good
+AI,9,0x0000000140496850,288,tried,AITHINK_Fn009_Wraith,good
+AI,10,0x0000000140496970,630,tried,AITHINK_Fn010_CorruptRogue,unsure
+AI,11,0x0000000140496BF0,2263,untried,AITHINK_Fn011_Baboon,good
+AI,12,0x00000001404976B0,308,tried,AITHINK_Fn012_019_Goatman_Swarm,good
+AI,13,0x0000000140497A70,1124,untried,AITHINK_Fn013_FallenShaman,good
+AI,15,0x0000000140497EE0,330,verified,AITHINK_SpecialFn015_SandMaggot,unsure
+AI,15,0x0000000140498030,1293,untried,AITHINK_Fn015_SandMaggot,good
+AI,16,0x0000000140498540,1288,untried,AITHINK_Fn016_ClawViper,unsure
+AI,17,0x0000000140498F90,751,verified,AITHINK_Fn017_SandLeaper,good
+AI,18,0x0000000140499280,756,untried,AITHINK_Fn018_PantherWoman,unsure
+AI,20,0x0000000140499AC0,571,verified,AITHINK_Fn020_Scarab,good
+AI,22,0x0000000140499FB0,1576,untried,AITHINK_Fn022_GreaterMummy,unsure
+AI,23,0x000000014049ABC0,2998,untried,AITHINK_Fn023_Vulture,good
+AI,24,0x000000014049B780,855,verified,AITHINK_Fn024_Mosquito,good
+AI,25,0x000000014049BB90,3706,untried,AITHINK_Fn025_Willowisp,good
+AI,26,0x000000014049CA10,1620,untried,AITHINK_Fn026_Arach,good
+AI,27,0x000000014049D070,960,verified,AITHINK_Fn027_ThornHulk,good
+AI,28,0x000000014049D430,2711,untried,AITHINK_Fn028_Vampire,good
+AI,29,0x000000014049DFE0,2111,untried,AITHINK_Fn029_BatDemon,good
+AI,30,0x000000014049E820,1363,untried,AITHINK_Fn030_Fetish,good
+AI,33,0x000000014049EFC0,711,untried,AITHINK_Fn033_HellMeteor,unsure
+AI,35,0x000000014049F290,1398,untried,AITHINK_Fn035_CorruptArcher,good
+AI,36,0x000000014049F810,1150,untried,AITHINK_Fn036_CorruptLancer,good
+AI,37,0x000000014049FC90,627,verified,AITHINK_Fn037_SkeletonBow,good
+AI,38,0x000000014049FF10,379,tried,AITHINK_Fn038_MaggotLarva,unsure
+AI,39,0x00000001404A0090,635,verified,AITHINK_Fn039_PinHead,good
+AI,40,0x00000001404A0310,389,verified,AITHINK_Fn040_MaggotEgg,good
+AI,43,0x00000001404A04C0,633,verified,AITHINK_Fn043_FoulCrowNest,good
+AI,44,0x00000001404A0740,789,verified,AITHINK_Fn044_Duriel,good
+AI,45,0x00000001404A0A60,642,verified,AITHINK_Fn045_Sarcophagus,good
+AI,46,0x00000001404A0CF0,494,untried,AITHINK_Fn046_ElementalBeast,good
+AI,47,0x00000001404A0EE0,556,verified,AITHINK_Fn047_FlyingScimitar,good
+AI,48,0x00000001404A1110,1807,untried,AITHINK_Fn048_ZakarumZealot,good
+AI,49,0x00000001404A19D0,1665,untried,AITHINK_Fn049_ZakarumPriest,good
+AI,50,0x00000001404A2390,2318,untried,AITHINK_Fn050_Mephisto,good
+AI,51,0x00000001404A30D0,2420,untried,AITHINK_Fn051_Diablo,good
+AI,52,0x00000001404A3B80,1559,untried,AITHINK_Fn052_FrogDemon,good
+AI,53,0x00000001404A41A0,1718,untried,AITHINK_Fn053_Summoner,good
+AI,55,0x00000001404A4860,979,verified,AITHINK_Fn055_Izual,good
+AI,57,0x00000001404A4C40,1091,untried,AITHINK_Fn057_TentacleHead,unsure
+AI,59,0x00000001404A5090,1312,untried,AITHINK_Fn059_BloodRaven,unsure
+AI,60,0x00000001404A55B0,939,untried,AITHINK_Fn060_GoodNpcRanged,unsure
+AI,63,0x00000001404A5960,719,verified,AITHINK_Fn063_GargoyleTrap,good
+AI,64,0x00000001404A5C30,1071,untried,AITHINK_Fn064_SkeletonMage,good
+AI,65,0x00000001404A6390,1304,untried,AITHINK_Fn065_FetishShaman,good
+AI,66,0x00000001404A68B0,530,verified,AITHINK_Fn066_SandMaggotQueen,good
+AI,68,0x00000001404A6D10,1163,untried,AITHINK_Fn068_VileMother,good
+AI,69,0x00000001404A71A0,359,tried,AITHINK_Fn069_VileDog,good
+AI,70,0x00000001404A7310,1550,untried,AITHINK_Fn070_FingerMage,good
+AI,71,0x00000001404A7A90,2005,untried,AITHINK_Fn071_Regurgitator,good
+AI,72,0x00000001404A8270,346,tried,AITHINK_Fn072_DoomKnight,good
+AI,73,0x00000001404A83D0,897,untried,AITHINK_Fn073_AbyssKnight,good
+AI,74,0x00000001404A8910,1542,untried,AITHINK_Fn074_OblivionKnight,good
+AI,75,0x00000001404A8F20,392,untried,AITHINK_Fn075_QuillMother,good
+AI,76,0x00000001404A90B0,1055,verified,AITHINK_Fn076_EvilHole,good
+AI,77,0x00000001404A94D0,402,verified,AITHINK_Fn077_TrapMissile,good
+AI,78,0x00000001404A9750,492,verified,AITHINK_Fn078_TrapRightArrow,good
+AI,79,0x00000001404A9940,533,verified,AITHINK_Fn079_TrapLeftArrow,good
+AI,80,0x00000001404A9B60,399,verified,AITHINK_Fn080_092_TrapPoison_TrapNova,good
+AI,82,0x00000001404A9DF0,893,untried,AITHINK_Fn082_InvisoSpawner,good
+AI,83,0x00000001404AA170,525,verified,AITHINK_Fn083_MosquitoNest,good
+AI,84,0x00000001404AA3E0,88,verified,AITHINK_Fn084_BoneWall,unsure
+AI,85,0x00000001404AA540,2198,untried,AITHINK_Fn085_HighPriest,good
+AI,92,0x00000001404AADE0,933,untried,AITHINK_Fn092_TrapNova,unsure
+AI,93,0x00000001404AB640,314,verified,AITHINK_Fn093_ArcaneTower,unsure
+AI,95,0x00000001404AB780,800,verified,AITHINK_Fn095_PantherJavelin,good
+AI,96,0x00000001404ABAA0,1484,untried,AITHINK_Fn096_FetishBlowgun,good
+AI,108,0x00000001404AC070,624,verified,AITHINK_Fn108_SpiritWolf,good
+AI,113,0x00000001404AC690,308,verified,AITHINK_Fn113_SiegeTower,good
+AI,115,0x00000001404AC7D0,844,untried,AITHINK_Fn115_SiegeBeast,good
+AI,116,0x00000001404ACB20,747,untried,AITHINK_Fn116_Minion,good
+AI,117,0x00000001404ACE10,327,verified,AITHINK_Fn117_SuicideMinion,unsure
+AI,118,0x00000001404ACF60,1083,untried,AITHINK_Fn118_Succubus,good
+AI,119,0x00000001404AD3A0,1599,untried,AITHINK_Fn119_SuccubusWitch,good
+AI,120,0x00000001404ADDC0,1693,untried,AITHINK_Fn120_Overseer,good
+AI,121,0x00000001404AE540,304,verified,AITHINK_Fn121_MinionSpawner,good
+AI,122,0x00000001404AEC40,1986,untried,AITHINK_Fn122_Imp,good
+AI,123,0x00000001404AF410,196,verified,AITHINK_Fn123_Catapult,good
+AI,124,0x00000001404AF4E0,996,verified,AITHINK_Fn124_FrozenHorror,good
+AI,126,0x00000001404AF8D0,470,untried,AITHINK_Fn126_CatapultSpotter,unsure
+AI,127,0x00000001404B2A20,1729,untried,AITHINK_Fn127_NpcBarb,unsure
+AI,130,0x00000001404B3110,389,verified,AITHINK_Fn130_DeathMauler,unsure
+AI,131,0x00000001404B32A0,935,untried,AITHINK_Fn131_Wussie,unsure
+AI,133,0x00000001404B3650,296,tried,AITHINK_Fn133_Ancient,unsure
+AI,134,0x00000001404B38D0,1977,untried,AITHINK_Fn134_BaalThrone,unsure
+AI,139,0x00000001404B4350,502,verified,AITHINK_Fn139_BaalTentacle,unsure
+AI,140,0x00000001404B66F0,950,untried,AITHINK_Fn140_BaalCrabClone,unsure
+AI,142,0x00000001404B6B20,1056,untried,AITHINK_Fn142_ClawViperEx,unsure
+AI,144,0x00000001404B7880,726,verified,AITHINK_Fn144_UberIzual,good
+AI,,0x000000014048F010,1133,untried,,not placed
+AI,,0x000000014048F8D0,877,untried,,not placed
+AI,,0x000000014048FD90,916,verified,,not placed
+AI,,0x0000000140490130,514,tried,,not placed
+AI,,0x0000000140490950,2499,untried,,not placed
+AI,,0x0000000140491320,404,verified,,not placed
+AI,,0x00000001404923F0,1596,untried,,not placed
+AI,,0x0000000140492A80,839,untried,,not placed
+AI,,0x0000000140492DD0,430,untried,,not placed
+AI,,0x0000000140492F80,620,untried,,not placed
+AI,,0x00000001404931F0,509,tried,,not placed
+AI,,0x0000000140493440,390,verified,,not placed
+AI,,0x0000000140494BE0,625,tried,,not placed
+AI,,0x0000000140494E60,438,untried,,not placed
+AI,,0x0000000140495020,513,verified,,not placed
+AI,,0x00000001404974D0,480,tried,,not placed
+AI,,0x0000000140498A50,1334,untried,,not placed
+AI,,0x0000000140499580,1344,untried,,not placed
+AI,,0x000000014049DED0,259,verified,,not placed
+AI,,0x000000014049ED80,564,tried,,not placed
+AI,,0x00000001404A3A50,304,verified,,not placed
+AI,,0x00000001404A6060,224,verified,,not placed
+AI,,0x00000001404A9CF0,241,verified,,not placed
+AI,,0x00000001404AA380,86,verified,,not placed
+AI,,0x00000001404AB190,1197,untried,,not placed
+AI,,0x00000001404AD9E0,338,tried,,not placed
+AI,,0x00000001404AE670,268,verified,,not placed
+AI,,0x00000001404AE780,1198,untried,,not placed
+AI,,0x00000001404AFAB0,168,verified,,not placed
+AI,,0x00000001404AFB60,251,verified,,not placed
+AI,,0x00000001404B1D30,138,verified,,not placed
+AI,,0x00000001404B4560,2545,untried,,not placed
+AI,,0x00000001404B5ED0,1746,untried,,not placed
+AI,,0x00000001404B6AB0,99,verified,,not placed
+AI,,0x00000001404B7110,1084,untried,,not placed
+AI,,0x00000001404B7550,801,untried,,not placed
+AI,,0x00000001404BD8C0,782,untried,,not placed
+AI,,0x00000001404BDBD0,933,untried,,not placed
