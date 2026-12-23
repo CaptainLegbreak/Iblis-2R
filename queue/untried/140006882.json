@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "time": "2026-12-23 15:14:22Z",
+  "reason": "MMX assembly of libvpx (vp8 idct with rbp frame), not compiled C++"
+ }
+]
