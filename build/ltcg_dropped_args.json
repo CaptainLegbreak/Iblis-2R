@@ -3854,6 +3854,16 @@
    "sites": 2,
    "manual": true,
    "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; none of the 2 call sites sets it; no tail calls or address-taken uses"
+  },
+  "0x000000014032CB20": {
+   "name": "",
+   "dropped": [
+    3,
+    4
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-n5kt: the only call site (0x1403EBEA2) sets neither r9 nor the fifth argument's stack slot; the body writes r9d at 0x14032CB82, on its only path so far, before any read and never touches the slot; not recorded yet, so its own definition has to declare both"
   }
  }
 }
