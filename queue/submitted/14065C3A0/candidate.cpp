@@ -11,7 +11,9 @@ static __declspec(noinline) bool sub_000000014065BDA0(Node_14065BDA0* pNode)
 }
 bool sub_000000014015F0C0();   // 0x000000014015F0C0
 struct Widget;
-void* sub_000000014066E520(Widget* pThis);   // 0x000000014066E520
+struct Widget_14066E520;
+struct Screen_14066E520;
+Widget_14066E520* sub_000000014066E520(Screen_14066E520* pThis);   // 0x000000014066E520
 struct Registry;
 struct SelectionWidget_14065D670;
 void sub_000000014065D670(Registry* p, SelectionWidget_14065D670* active, SelectionWidget_14065D670* related);   // 0x000000014065D670
@@ -85,7 +87,7 @@ struct Root_14065C3A0 : Widget_14065C3A0
             return;
         Widget_14065C3A0* pWidget = pScreen->pFocus;
         if (!pWidget)
-            pWidget = (Widget_14065C3A0*)sub_000000014066E520((Widget*)pScreen);
+            pWidget = (Widget_14065C3A0*)sub_000000014066E520((Screen_14066E520*)pScreen);
         pScreen->pFocus = pWidget;
         sub_000000014065D670((Registry*)&tFocus, (SelectionWidget_14065D670*)pScreen, (SelectionWidget_14065D670*)pWidget);
         pFocusScreen = pScreen;

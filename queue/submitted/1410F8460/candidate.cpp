@@ -25,10 +25,16 @@ void sub_0000000140097280(UIntHashTable_14008B260* pMap, unsigned long long nReq
 struct Map_140C0A4A0;
 void sub_0000000140C0A4A0(Map_140C0A4A0* pMap);   // 0x0000000140C0A4A0
 
-struct String_140035890;
+struct String_140035890
+{
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10  top bit: pData is the local buffer
+    char aBuffer[16];                       // 0x18
+
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-struct Param2_140069E00 { unsigned long long value; };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
 
 // A string with a 15-character buffer of its own; the capacity's top bit marks that the buffer is in use.
 struct String_140088E90
@@ -191,9 +197,9 @@ struct Function_1410F8460
     }
 };
 
-struct Owner_1410F91A0;
+struct Owner_1410F8E40;
 struct List_1410F91A0;
-void sub_00000001410F91A0(Owner_1410F91A0* pOwner, List_1410F91A0* pList);   // 0x00000001410F91A0
+void sub_00000001410F91A0(Owner_1410F8E40* pOwner, List_1410F91A0* pList);   // 0x00000001410F91A0
 struct Owner_1410F9220;
 struct List_1410F9220;
 void sub_00000001410F9220(Owner_1410F9220* pOwner, List_1410F9220* pList);   // 0x00000001410F9220
@@ -208,8 +214,7 @@ __forceinline void Register_1410F8460(unsigned int nChannel)
 {
     Service_1410F8460 tService;
     tService.nHash = 0xB5DD8A75;
-    Param2_140069E00 tLength = { g_00000001417F2BE8[0] ? sizeof(g_00000001417F2BE8) - 1 : 0 };
-    sub_0000000140069E00((String_140035890*)&tService.tName, g_00000001417F2BE8, tLength);
+    ((String_140035890*)&tService.tName)->assign(g_00000001417F2BE8, g_00000001417F2BE8[0] ? sizeof(g_00000001417F2BE8) - 1 : 0);
     tService.tMethods.Reserve(2);
     tService.tMethods.Set(1, Value_141271720("OnBlockedPlayerAdded", 20, 0xB5DD8A75C0000001ull, 1));
     tService.tMethods.Set(2, Value_141271720("OnBlockedPlayerRemoved", 22, 0xB5DD8A75C0000002ull, 1));
