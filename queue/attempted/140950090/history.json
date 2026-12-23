@@ -19,5 +19,15 @@
   "compiles": 3,
   "distance": 1002,
   "last_problem": "Table::FindOrMake: ours is 794 bytes, the original is 796"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:18:16Z",
+  "reason": "One register (r13 for the bucket address, rdi here), as before. The source still zeroes three members through volatile, which the verifier won't take without proof: that has to go too.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "Table::FindOrMake: ours is 794 bytes, the original is 796"
  }
 ]
