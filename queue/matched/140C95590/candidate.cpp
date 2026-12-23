@@ -5,7 +5,7 @@ struct Owned_140C95590
 };
 
 struct sub_0000000140D654A0_Object;
-extern char g_00000001417A3228[];   // 0x00000001417A3228
+extern const char g_00000001417A3228[];   // 0x00000001417A3228
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 extern sub_0000000140D654A0_Object* ItemImbued_default_instance_;   // 0x0000000141DEB860
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
@@ -48,7 +48,7 @@ struct Message_140C95590 : Base_140C95590
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
         if ((void*)this != (void*)ItemImbued_default_instance_)
         {
-            pVtbl = g_00000001417A3228;
+            pVtbl = (char*)g_00000001417A3228;
             if (pOwned18)
                 pOwned18->DeletingDestructor(1);
             if (pOwned20)
@@ -57,7 +57,7 @@ struct Message_140C95590 : Base_140C95590
                 pOwned28->DeletingDestructor(1);
         }
         else
-            pVtbl = g_00000001417A3228;
+            pVtbl = (char*)g_00000001417A3228;
     }
 };
 

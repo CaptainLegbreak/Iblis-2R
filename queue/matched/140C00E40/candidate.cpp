@@ -41,7 +41,7 @@ static __declspec(noinline) void* sub_0000000140C0FDC0(const HashMap_140C0FDC0* 
     __assume(0);
 }
 
-extern void* default_instance_;   // 0x0000000141E0F938
+extern void* Identity_default_instance_;   // 0x0000000141E0F938
 struct Registry_140C062C0;
 Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 struct Name_140C00E40
@@ -71,7 +71,7 @@ struct Manager_140C00E40
 inline void* GetTarget(const Manager_140C00E40* pManager)
 {
     void* pTarget = pManager->pTarget;
-    return pTarget ? pTarget : *(void**)((char*)default_instance_ + 0x20);
+    return pTarget ? pTarget : *(void**)((char*)Identity_default_instance_ + 0x20);
 }
 
 // When the manager's session is active (state 1) and the name isn't empty, hands the request on with the session's

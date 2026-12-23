@@ -9,7 +9,7 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-extern char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_00000001417320E0[];   // 0x00000001417320E0
 
 struct Buffer_0000000140A16800
 {
@@ -29,5 +29,5 @@ void sub_0000000140A16800(Buffer_0000000140A16800* pThis)
         sub_0000000140BB4BD0()->Free(pData);
         pThis->pData = 0;
     }
-    pThis->pVtbl = (void**)g_00000001417320E0;
+    pThis->pVtbl = (void**)((char*)g_00000001417320E0);
 }

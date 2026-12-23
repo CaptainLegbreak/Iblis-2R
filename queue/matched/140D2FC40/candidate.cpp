@@ -74,7 +74,7 @@ struct LadderInfo_140D2FC40
     unsigned int nLadderId;                     // 0x18
 };
 struct GameState_140D2FC40;
-extern void* default_instance_;   // 0x0000000141E0F938
+extern void* Identity_default_instance_;   // 0x0000000141E0F938
 struct GameState_140D2FC40
 {
     char pad00[0x20];
@@ -82,7 +82,7 @@ struct GameState_140D2FC40
 
     const LadderInfo_140D2FC40& ladder() const
     {
-        return pLadder != nullptr ? *pLadder : *static_cast<GameState_140D2FC40*>(default_instance_)->pLadder;
+        return pLadder != nullptr ? *pLadder : *static_cast<GameState_140D2FC40*>(Identity_default_instance_)->pLadder;
     }
 };
 struct Session_140D2FC40

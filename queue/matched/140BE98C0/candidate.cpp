@@ -6,8 +6,8 @@ wchar_t* sub_0000000141571158(const wchar_t* pString, wchar_t nCharacter);   // 
 extern bool g_0000000141F2E904;   // 0x0000000141F2E904
 struct HINSTANCE__;
 extern HINSTANCE__* ghDbgHelp;   // 0x0000000141F2E908
-typedef unsigned int (__stdcall* PFN_SymGetOptions)();
-extern PFN_SymGetOptions gpfnSymGetOptions;   // 0x0000000141F2E918
+typedef unsigned int (__stdcall* FARPROC)();
+extern FARPROC gpfnSymGetOptions;   // 0x0000000141F2E918
 // iblis: differs called here with dbghelp's real signature
 typedef unsigned int (__stdcall* PFN_SymSetOptions)(unsigned int dwOptions);
 extern PFN_SymSetOptions gpfnSymSetOptions;   // 0x0000000141F2E958

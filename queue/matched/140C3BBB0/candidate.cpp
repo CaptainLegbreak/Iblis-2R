@@ -2,7 +2,7 @@
 // first, then the derived part, which takes ownership of the pointer at +0x10.
 #include <new>
 
-extern void* const g_0000000141717548[];   // 0x0000000141717548
+extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* const g_000000014178F058[];   // 0x000000014178F058
 
 typedef unsigned long long size_t;
@@ -24,7 +24,7 @@ struct CallableBase_C3BBB0
     void* p8;
 
     CallableBase_C3BBB0(CallableBase_C3BBB0&& tOther)
-        : pVtbl(g_0000000141717548), p8(tOther.p8)
+        : pVtbl((void* const*)g_0000000141717548), p8(tOther.p8)
     {
     }
 };

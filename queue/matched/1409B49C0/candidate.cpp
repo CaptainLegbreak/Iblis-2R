@@ -105,7 +105,8 @@ extern Vector_1409B49C0 g_0000000141E532E8;   // 0x0000000141E532E8
 // iblis: differs the same global, seen through the types this unit names
 extern void* g_0000000141E53308;   // 0x0000000141E53308
 // iblis: differs the same global, seen through the types this unit names
-extern void* g_0000000141E53170;   // 0x0000000141E53170
+struct _RTL_SRWLOCK_STUB;
+extern _RTL_SRWLOCK_STUB g_0000000141E53170;   // 0x0000000141E53170
 // iblis: differs the same global, seen through the types this unit names
 extern char g_0000000141DEAB30[];   // 0x0000000141DEAB30
 void* sub_000000014085BA30();   // 0x000000014085BA30
@@ -122,7 +123,7 @@ static __forceinline void FreeLater(unsigned int nHandle)
 // 0x00000001409B49C0
 void Owner_1409B49C0::Close(int nId)
 {
-    AcquireSRWLockExclusive(&g_0000000141E53170);
+    AcquireSRWLockExclusive((void**)&g_0000000141E53170);
     Held_1409B49C0* p = tHeld.pData;
     Held_1409B49C0* const pEnd = tHeld.pData + tHeld.nSize;
     for (; p != pEnd; ++p)
@@ -146,5 +147,5 @@ void Owner_1409B49C0::Close(int nId)
             --tHeld.nSize;
             break;
         }
-    ReleaseSRWLockExclusive(&g_0000000141E53170);
+    ReleaseSRWLockExclusive((void**)&g_0000000141E53170);
 }

@@ -16,7 +16,7 @@ struct Widget {
     virtual void slot10() = 0;
     virtual WidgetType* type() = 0;
 };
-extern char g_0000000141D23BA0[];   // 0x0000000141D23BA0
+extern void* g_0000000141D23BA0;   // 0x0000000141D23BA0
 // iblis: differs legacy source spelling; ABI-identical to the verified type
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 Widget* UI_FindDescendantByName(Widget*, const char*);   // 0x0000000140667600
@@ -29,7 +29,7 @@ void sub_0000000140686CC0(Widget* pThis, bool bValue);   // 0x0000000140686CC0
 // 0x0000000140D48A90
 void sub_0000000140D48A90(Widget* pRoot)
 {
-    sub_0000000140069E00(g_0000000141D23BA0, "", 0);
+    sub_0000000140069E00((char*)&g_0000000141D23BA0, "", 0);
     Widget* pChild = UI_FindDescendantByName(pRoot, "InputText");
     if (pChild) {
         WidgetType* pExpected = sub_0000000140681A50();

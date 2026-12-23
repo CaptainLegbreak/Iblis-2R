@@ -12,7 +12,7 @@ struct SystemError_140BC66E0
 {
     unsigned int nCode;
 };
-extern const SystemError_140BC66E0 g_000000014165C98C;   // 0x000000014165C98C
+extern const int g_000000014165C98C;   // 0x000000014165C98C
 // iblis: differs the error code is a small struct: only that keeps it in the image's registers
 
 // The kinds of a CreateFileW argument and the UTF-16 path. Being structs decides which registers they get.
@@ -86,5 +86,5 @@ SystemError_140BC66E0 sub_0000000140BC66E0(void** phFile, const char* szPath, un
     }
     if (nMode == 6 || nMode == 7)
         SetFilePointer(hFile, 0, nullptr, 2);
-    return g_000000014165C98C;
+    return (*(const SystemError_140BC66E0*)&g_000000014165C98C);
 }

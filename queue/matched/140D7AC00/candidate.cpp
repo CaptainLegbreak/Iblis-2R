@@ -224,7 +224,7 @@ struct GeneratedMessageReflection_140712050
 {
     void** pVtbl;                                   // 0x00
     const Descriptor_140712050* descriptor_;        // 0x08
-    const Message_140712050* default_instance_;     // 0x10
+    const Message_140712050* PerformanceDecreaseUpdate_default_instance_;     // 0x10
     const void* default_oneof_instance_;            // 0x18
     const int* offsets_;                            // 0x20
     int has_bits_offset_;                           // 0x28
@@ -240,7 +240,7 @@ struct GeneratedMessageReflection_140712050
                                          const DescriptorPool_140712050* const& descriptor_pool, void* factory, int object_size)
     {
         descriptor_ = descriptor;
-        default_instance_ = default_instance;
+        PerformanceDecreaseUpdate_default_instance_ = default_instance;
         const DescriptorPool_140712050* p = descriptor_pool;
         pVtbl = g_000000014176BFB8;
         offsets_ = offsets;
@@ -259,7 +259,7 @@ void protobuf_AddDesc_performance_decrease_update_2eproto();   // 0x0000000140D7
 // the message's descriptor, reflection, default instance and field offsets
 extern void* PerformanceDecreaseUpdate_descriptor_;   // 0x0000000141F64DE0
 extern void* PerformanceDecreaseUpdate_reflection_;   // 0x0000000141F64DE8
-extern void* default_instance_;   // 0x0000000141DEB8F8
+extern void* PerformanceDecreaseUpdate_default_instance_;   // 0x0000000141DEB8F8
 extern const int g_00000001417A6F50[];   // 0x00000001417A6F50
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its message's reflection.
@@ -272,6 +272,6 @@ void sub_0000000140D7AC00()
     GOOGLE_CHECK(file != NULL);
     PerformanceDecreaseUpdate_descriptor_ = (void*)file->message_type(0);
     PerformanceDecreaseUpdate_reflection_ = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)PerformanceDecreaseUpdate_descriptor_, (Message_140712050* const&)default_instance_, (const int*)g_00000001417A6F50, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)PerformanceDecreaseUpdate_descriptor_, (Message_140712050* const&)PerformanceDecreaseUpdate_default_instance_, (const int*)g_00000001417A6F50, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0xA8);
 }

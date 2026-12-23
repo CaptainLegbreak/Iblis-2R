@@ -11,7 +11,7 @@ struct Functor_14097C010
     Capture_14097C010 tCapture;             // 0x10
 };
 
-extern const void* const g_0000000141717548[];   // 0x0000000141717548
+extern void* g_0000000141717548[];   // 0x0000000141717548
 // iblis: differs this unit's own types for the same values
 extern const void* const g_000000014175E738[];   // 0x000000014175E738
 
@@ -19,7 +19,7 @@ extern const void* const g_000000014175E738[];   // 0x000000014175E738
 // 0x000000014097C010
 Functor_14097C010* sub_000000014097C010(const Functor_14097C010* pThis, Functor_14097C010* pWhere)
 {
-    pWhere->pVtbl = g_0000000141717548;
+    pWhere->pVtbl = (const void* const*)g_0000000141717548;
     pWhere->tCapture = pThis->tCapture.Get();
     pWhere->pVtbl = g_000000014175E738;
     return pWhere;

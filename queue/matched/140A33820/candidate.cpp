@@ -25,10 +25,10 @@ struct sub_0000000140A33820_Owner
     sub_0000000140A33820_Device* pDevice;   // 0x30
 };
 
-extern unsigned int g_00000001416708E0[256];   // 0x00000001416708E0
+extern const unsigned int g_00000001416708E0[];   // 0x00000001416708E0
 
 // 0x0000000140A33820
 void sub_0000000140A33820(sub_0000000140A33820_Owner* pThis, sub_0000000140A33820_Desc* pDst, sub_0000000140A33820_Desc* pSrc)
 {
-    pThis->pDevice->Submit(pSrc->pData, pSrc->nCount, pDst->pData, pDst->nCount, g_00000001416708E0[(unsigned char)(pSrc->nFlags >> 4)]);
+    pThis->pDevice->Submit(pSrc->pData, pSrc->nCount, pDst->pData, pDst->nCount, ((unsigned int*)g_00000001416708E0)[(unsigned char)(pSrc->nFlags >> 4)]);
 }

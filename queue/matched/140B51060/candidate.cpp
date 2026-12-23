@@ -57,7 +57,7 @@ struct Overlapped_140B51060
 extern "C" __declspec(dllimport) int __stdcall ReadFile(void* hFile, void* pBuffer, unsigned int nBytesToRead, unsigned int* pBytesRead, Overlapped_140B51060* pOverlapped);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetLastError();
 
-extern const SystemError_140B51060 g_000000014165C98C;   // 0x000000014165C98C
+extern const int g_000000014165C98C;   // 0x000000014165C98C
 // iblis: differs the error code is a small struct: only that keeps it in ebx beside the bytes read
 
 struct File_140B51060
@@ -78,7 +78,7 @@ struct File_140B51060
             return tError;
         }
         *pRead = nRead;
-        return g_000000014165C98C;
+        return (*(const SystemError_140B51060*)&g_000000014165C98C);
     }
 };
 extern "C" void* _alloca(unsigned __int64 nSize);
@@ -159,7 +159,7 @@ static __declspec(noinline) SystemError_140B51060 sub_0000000140BC66E0(void** ph
     }
     if (nMode == 6 || nMode == 7)
         SetFilePointer(hFile, 0, nullptr, 2);
-    return g_000000014165C98C;
+    return (*(const SystemError_140B51060*)&g_000000014165C98C);
 }
 
 // A handle that isn't owned yet; being a struct decides its register later on.

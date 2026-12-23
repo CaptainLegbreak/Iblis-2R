@@ -4,7 +4,7 @@ struct Index
 {
     int nValue;
 };
-extern Index g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 
 struct Span_140940BD0
@@ -77,7 +77,7 @@ struct Owner_140940BD0
 // 0x0000000140940BD0
 bool Owner_140940BD0::AddEntry(EntryArray_14093F9D0& tEntries) const
 {
-    if (tEntries.sub_000000014093F9D0().nValue == g_0000000141D38140.nValue)
+    if (tEntries.sub_000000014093F9D0().nValue == (*(Index*)&g_0000000141D38140).nValue)
         return false;
     Entry_140940BD0& tEntry = tEntries.Back();
     tEntry.pOwner = this;

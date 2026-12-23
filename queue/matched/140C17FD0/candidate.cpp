@@ -14,13 +14,13 @@ struct Owned_140C17FD0
 };
 
 // A generated message: vtable, metadata and has-bits, and an owned submessage.
-struct Message_140C17FD0
+struct Message
 {
     const void* pVtbl;                      // 0x00
     char aMembers[0x10];                    // 0x08
     Owned_140C17FD0* pOwned;         // 0x18
 };
-extern Message_140C17FD0* g_0000000141E0F9B8;   // 0x0000000141E0F9B8
+extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
 // iblis: differs the default instance of this message, compared with the object being destroyed
 extern const char g_00000001417CE390[];   // 0x00000001417CE390
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
@@ -36,7 +36,7 @@ struct Node_140C17FD0
     unsigned long long nNameSize;           // 0x28
     long long nNameCapacity;                // 0x30, negative when the storage is not owned
     char aGap38[0x10];
-    Message_140C17FD0 tMessage;             // 0x48
+    Message tMessage;             // 0x48
 };
 
 // Frees a subtree of map nodes (name to message): each node's message, its name and the node itself.
@@ -50,9 +50,9 @@ void sub_0000000140C17FD0(void* pTree, Node_140C17FD0* pNode)
     {
         sub_0000000140C17FD0(pTree, pNodeHeld.v->pRight);
         Node_140C17FD0* pNext = pNodeHeld.v->pLeft;
-        Message_140C17FD0* pMessage = &pNodeHeld.v->tMessage;
+        Message* pMessage = &pNodeHeld.v->tMessage;
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if (pMessage != g_0000000141E0F9B8)
+        if (pMessage != ChannelId_default_instance_)
         {
             pMessage->pVtbl = g_00000001417CE390;
             if (pMessage->pOwned)

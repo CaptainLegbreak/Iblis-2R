@@ -7,7 +7,7 @@ struct Array_14006ADF0;
 struct Message_000000014071C5F0;
 struct Message_14071AD10;
 void sub_000000014071AD10(Message_14071AD10* pMessage);   // 0x000000014071AD10
-extern const char g_0000000141749DB0[];   // 0x0000000141749DB0
+extern char g_0000000141749DB0[];   // 0x0000000141749DB0
 struct Message_000000014071C5F0
 {
     virtual void Slot0();

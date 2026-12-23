@@ -117,7 +117,7 @@ void sub_0000000140D3C5D0(Screen_140D3C5D0* pScreen);   // 0x0000000140D3C5D0
 struct Owner_140D3C350;
 void sub_0000000140D3C6B0(Owner_140D3C350* pOwner);   // 0x0000000140D3C6B0
 struct HWND__;
-extern HWND__* g_0000000141F26598;   // 0x0000000141F26598
+extern void* g_0000000141F26598;   // 0x0000000141F26598
 // iblis: differs the same global, seen through the types this unit names
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(HWND__* hWnd, int nCmdShow);
 void sub_0000000140BBA110(void* pUnused, const char* pText);   // 0x0000000140BBA110
@@ -190,7 +190,7 @@ void sub_0000000140D3BF90(EulaModal_140D3C400* pModal, WidgetEvent140D55350* pEv
         {
             const char* pText = pEvent->pText && pEvent->bShowText ? pEvent->pText : nullptr;
             sub_0000000140BBA110((void*)pText, pText);
-            ShowWindow(g_0000000141F26598, 6);
+            ShowWindow((HWND__*)g_0000000141F26598, 6);
         }
         return;
     }

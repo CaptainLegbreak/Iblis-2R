@@ -1,7 +1,7 @@
 #include "D2R/Allocator.h"
 void Member_140079D20(char* pThis);   // 0x0000000140085E30
 // iblis: differs the destructor takes only its object; the four-argument declarations come from other call sites
-extern const char g_00000001418044C8[];   // 0x00000001418044C8
+extern char g_00000001418044C8[];   // 0x00000001418044C8
 
 struct IOwner_140C2AFF0
 {

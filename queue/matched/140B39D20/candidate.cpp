@@ -36,7 +36,7 @@ static __declspec(noinline) long long sub_0000000140BC60B0(char* szOut, unsigned
 void sub_0000000140BD1C10(const char* szCategory, int nLevel, const char* szFunction, int nLine, const char* szFormat, ...);   // 0x0000000140BD1C10
 void sub_0000000140B325F0(void* pHeap, void* pMemory);   // 0x0000000140B325F0
 // iblis: differs this unit's own types for the same values
-extern const char* const g_0000000141D1C640[];   // 0x0000000141D1C640
+extern const char* g_0000000141D1C640[];   // 0x0000000141D1C640
 
 struct Owner_140B39D20
 {
@@ -78,7 +78,7 @@ unsigned char sub_0000000140B39D20(Download_140B39D20* p)
         Known_140BC60B0::sub_0000000140BC60B0((char*)szKey, (unsigned long long)sizeof(szKey), (const unsigned char*)p->aKey, (unsigned long long)sizeof(p->aKey));
         Known_140BC60B0::sub_0000000140BC60B0((char*)szContentKey, (unsigned long long)sizeof(szContentKey), (const unsigned char*)p->aContentKey, (unsigned long long)sizeof(p->aContentKey));
         sub_0000000140BD1C10("tact", 4, "<>", 0, "Failed to download missing data for target '%s|%s'. Error(%u) : %s",
-                             szKey, szContentKey, (unsigned int)p->nError, g_0000000141D1C640[p->nError]);
+                             szKey, szContentKey, (unsigned int)p->nError, ((const char* const*)g_0000000141D1C640)[p->nError]);
         if (p->nError != 0xB && p->nError != 0xA)
             p->nError = 7;
         return p->nError;

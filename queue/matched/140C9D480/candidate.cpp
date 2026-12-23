@@ -1,10 +1,10 @@
 #include <intrin.h>
 
-struct Direction_140C9D480
+struct Direction_14066BB00
 {
     int aDirections[64];
 };
-extern const Direction_140C9D480 g_00000001416B2480[];   // 0x00000001416B2480
+extern const Direction_14066BB00 g_00000001416B2480[];   // 0x00000001416B2480
 // iblis: differs the same 256-byte rows, read here as the 64 direction remaps of each row rather than its first count
 
 struct Context_140C9D480

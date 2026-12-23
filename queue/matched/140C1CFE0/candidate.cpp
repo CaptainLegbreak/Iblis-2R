@@ -113,7 +113,7 @@ struct ProtoString_1413B9650;
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-extern void* const g_00000001417CFD20[];   // 0x00000001417CFD20
+extern void* g_00000001417CFD20[];   // 0x00000001417CFD20
 extern const char g_00000001417D00B0[];   // 0x00000001417D00B0
 void* sub_000000014005EDE0(void* pThis, const char* szFormat, ...);   // 0x000000014005EDE0
 struct Param2_140069E00 { unsigned long long value; };
@@ -157,7 +157,7 @@ struct Owner_1411B33E0
     int allocated_size_;                            // 0x2C
     int total_size_;                                // 0x30
 
-    __forceinline Owner_1411B33E0() : pVtbl(g_00000001417CFD20), internal_metadata(nullptr), elements_(nullptr), current_size_(0), allocated_size_(0), total_size_(0)
+    __forceinline Owner_1411B33E0() : pVtbl((void* const*)g_00000001417CFD20), internal_metadata(nullptr), elements_(nullptr), current_size_(0), allocated_size_(0), total_size_(0)
     {
         sub_0000000140713320();
         nCachedSize = 0;

@@ -6,7 +6,7 @@ struct Index
 {
     int nValue;
 };
-extern Index g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 
 struct Buffer_1407ED9C0
@@ -33,10 +33,10 @@ struct UIntArray_1409481D0 : Buffer_1407ED9C0
             {
                 nNewCapacity = nNewSize + nNewSize / 2 + 8;
                 if (nNewCapacity < nNewSize)
-                    return g_0000000141D38140;
+                    return (*(Index*)&g_0000000141D38140);
             }
             if (!sub_00000001407E47E0(this, nNewCapacity))
-                return g_0000000141D38140;
+                return (*(Index*)&g_0000000141D38140);
         }
         nSize = nNewSize;
         new ((unsigned int*)pData + nIndex) unsigned int(nValue);
@@ -127,7 +127,7 @@ bool Owner_1409481D0::AddEntries(const List_1409481D0& tItems, EntryArray_14093F
 {
     if (!bPerItem)
     {
-        if (tEntries.sub_000000014093F9D0().nValue == g_0000000141D38140.nValue)
+        if (tEntries.sub_000000014093F9D0().nValue == (*(Index*)&g_0000000141D38140).nValue)
             return false;
         Entry_1409481D0& tEntry = tEntries.Back();
         tEntry.pOwner = this;
@@ -142,9 +142,9 @@ bool Owner_1409481D0::AddEntries(const List_1409481D0& tItems, EntryArray_14093F
     const unsigned int nCount = tItems.nSize;
     for (unsigned int i = 0; i < nCount; ++i)
     {
-        if (tEntries.sub_000000014093F9D0().nValue == g_0000000141D38140.nValue)
+        if (tEntries.sub_000000014093F9D0().nValue == (*(Index*)&g_0000000141D38140).nValue)
             return false;
-        if (tMasks.Add(1u << i).nValue == g_0000000141D38140.nValue)
+        if (tMasks.Add(1u << i).nValue == (*(Index*)&g_0000000141D38140).nValue)
             return false;
         Fill(tEntries.Back());
     }

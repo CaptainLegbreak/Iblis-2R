@@ -21,7 +21,7 @@ struct IAllocator_141A87F18
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern IAllocator_141A87F18 g_0000000141A87F18;   // 0x0000000141A87F18
+extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 // iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
 
 void sub_0000000140663DD0(void* pThis);   // 0x0000000140663DD0
@@ -58,7 +58,7 @@ Object_140CC4E00* sub_0000000140CC4E00(Object_140CC4E00* pThis, unsigned int nFl
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            (&g_0000000141A87F18)->Free(pThis);
+            ((IAllocator_141A87F18*)g_0000000141A87F18)->Free(pThis);
         else
             sub_000000014005F410(pThis, 0xF0);
     }

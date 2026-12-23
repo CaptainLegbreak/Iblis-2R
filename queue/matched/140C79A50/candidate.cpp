@@ -30,8 +30,8 @@ struct FileTime_140C79A50
     unsigned int nLow;                      // 0x00
     unsigned int nHigh;                     // 0x04
 };
-typedef void (*GetTime_140C79A50)(FileTime_140C79A50* pTime);
-extern GetTime_140C79A50 g_0000000141D1CA40;   // 0x0000000141D1CA40
+typedef void (*D2GetSystemTimeFn)(FileTime_140C79A50* pTime);
+extern D2GetSystemTimeFn g_0000000141D1CA40;   // 0x0000000141D1CA40
 // iblis: differs the same global, seen through the types this unit names
 unsigned long long sub_000000014005F220(const char* pText, unsigned long long nTextSize, const char* pNeedle, unsigned long long nStart, unsigned long long nNeedleSize);   // 0x000000014005F220
 void sub_0000000140C05750();   // 0x0000000140C05750

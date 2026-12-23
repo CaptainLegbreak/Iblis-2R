@@ -54,7 +54,7 @@ struct Overlapped_140B6F690
 extern "C" __declspec(dllimport) int __stdcall ReadFile(void* hFile, void* pBuffer, unsigned int nBytesToRead, unsigned int* pBytesRead, Overlapped_140B6F690* pOverlapped);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetLastError();
 
-extern const SystemError_140B6F690 g_000000014165C98C;   // 0x000000014165C98C
+extern const int g_000000014165C98C;   // 0x000000014165C98C
 // iblis: differs the error code is a small struct: only that keeps it in ebx beside the bytes read
 
 struct File_140B6F690
@@ -75,7 +75,7 @@ struct File_140B6F690
             return tError;
         }
         *pRead = nRead;
-        return g_000000014165C98C;
+        return (*(const SystemError_140B6F690*)&g_000000014165C98C);
     }
 };
 

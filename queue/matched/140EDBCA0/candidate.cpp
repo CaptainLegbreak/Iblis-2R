@@ -58,7 +58,7 @@ struct Renderer_140EDBCA0
     Pools_140EDE1C0 tPools;                 // 0x1B520
 };
 extern Renderer_140EDBCA0* g_0000000141E0E8F0;   // 0x0000000141E0E8F0
-extern const float g_0000000142068548;   // 0x0000000142068548
+extern float g_0000000142068548;   // 0x0000000142068548
 
 struct Item_140EDBCA0
 {

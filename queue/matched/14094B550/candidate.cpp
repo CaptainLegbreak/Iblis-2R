@@ -3,12 +3,12 @@ extern "C" long _InterlockedIncrement(long volatile* pAddend);
 #pragma intrinsic(_InterlockedExchangeAdd)
 #pragma intrinsic(_InterlockedIncrement)
 
-typedef void (*Free_000000014094B550)(void* pMemory, int nFlags);
-extern Free_000000014094B550 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called with the same (pointer, flags) pair as the free hook; the extra flags argument is ignored
 
-class RefObject_000000014094B550
+class RefObject_00000001415BA440
 {
 public:
     virtual void Destroy(int nFlags);
@@ -18,8 +18,8 @@ public:
 
 struct RefPtr_000000014094B550
 {
-    RefObject_000000014094B550* p;
-    RefPtr_000000014094B550(RefObject_000000014094B550* pObject) : p(pObject)
+    RefObject_00000001415BA440* p;
+    RefPtr_000000014094B550(RefObject_00000001415BA440* pObject) : p(pObject)
     {
         if (p)
             _InterlockedIncrement(&p->nRefCount);
@@ -37,7 +37,7 @@ struct RefPtr_000000014094B550
     }
 };
 
-extern RefObject_000000014094B550* g_0000000141E2AED8;   // 0x0000000141E2AED8
+extern RefObject_00000001415BA440* g_0000000141E2AED8;   // 0x0000000141E2AED8
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 // 0x000000014094B550

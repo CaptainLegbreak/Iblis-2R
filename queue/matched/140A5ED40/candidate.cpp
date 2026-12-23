@@ -12,7 +12,7 @@ struct IPool_140A5ED40
     virtual void Free(void* pObject) = 0;
 };
 
-extern const char g_000000014176A398[];   // 0x000000014176A398
+extern char g_000000014176A398[];   // 0x000000014176A398
 
 // Releases a COM reference and clears it.
 inline void SafeRelease(IReleased_140A5ED40*& p)

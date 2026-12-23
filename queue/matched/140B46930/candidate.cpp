@@ -7,7 +7,7 @@ struct Adapter_140B2F040
 };
 
 Adapter_140B2F040* sub_0000000140B2F040();   // 0x0000000140B2F040
-extern char g_0000000141777478[];   // 0x0000000141777478
+extern void* g_0000000141777478[];   // 0x0000000141777478
 
 struct Owner_140B46930
 {
@@ -47,7 +47,7 @@ void Object_140B46930::Reset()
         reinterpret_cast<Owner_140B46930*>(tFirst.nOwner & ~1ULL)->Release(tFirst.pData);
     if (!(tSecond.nTag & 1))
         reinterpret_cast<Owner_140B46930*>(tSecond.nOwner & ~1ULL)->Release(tSecond.pData);
-    pVtbl = reinterpret_cast<void**>(g_0000000141777478);
+    pVtbl = reinterpret_cast<void**>((char*)g_0000000141777478);
     Adapter_140B2F040* pRegistry = sub_0000000140B2F040();
     pRegistry->pfnRegister(pRegistry->pContext, this, nullptr, nullptr, false, nullptr, 0);
 }

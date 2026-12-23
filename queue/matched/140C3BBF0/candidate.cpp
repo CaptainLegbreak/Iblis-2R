@@ -3,7 +3,7 @@ extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_000000014178F058[];   // 0x000000014178F058
+extern void* const g_000000014178F058[];   // 0x000000014178F058
 
 struct RefCounted_140C3BBF0
 {
@@ -28,6 +28,6 @@ Callable_140C3BBF0* sub_0000000140C3BBF0(const Callable_140C3BBF0* pThis, Callab
     if (pWhere->pShared)
         _InterlockedExchangeAdd(&pWhere->pShared->nRefs, 1);
     pWhere->pValue = pThis->pValue;
-    pWhere->pVtbl = g_000000014178F058;
+    pWhere->pVtbl = (void**)g_000000014178F058;
     return pWhere;
 }

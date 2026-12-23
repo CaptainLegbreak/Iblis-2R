@@ -9,8 +9,8 @@ struct Deletable_140C8F5A0
 };
 // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
 __declspec(noalias) void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-struct Default;
-extern Default* default_instance_;   // 0x0000000141DDCE00
+struct sub_000000014073C3E0_Object;
+extern sub_000000014073C3E0_Object* ItemSold_default_instance_;   // 0x0000000141DDCE00
 extern const char g_000000014174E408[];   // 0x000000014174E408
 struct Message_000000014073CE60
 {
@@ -63,7 +63,7 @@ struct Msg_140C8F5A0
     ~Msg_140C8F5A0()
     {
         pVtbl = g_000000014174E408;
-        if ((void*)this != (void*)default_instance_)
+        if ((void*)this != (void*)ItemSold_default_instance_)
         {
             if (pField18)
                 pField18->DeletingDestructor(1);

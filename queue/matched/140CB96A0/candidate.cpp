@@ -51,7 +51,8 @@ struct UI_140CB96A0
     char pad000[0xD0];
     Hover_140CB96A0* pState;                // 0xD0
 };
-extern UI_140CB96A0* g_0000000141EF6910;   // 0x0000000141EF6910
+struct UI;
+extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 // iblis: differs only the UI fields this unit reads, the focus and hover widgets under +0xD0
 
 struct Part_140CB96A0
@@ -79,7 +80,7 @@ void TipButton_140CB96A0::Update()
 {
     sub_0000000140673810((TipWidget_140673810*)this);
     tPart.Refresh();
-    Hover_140CB96A0* pState = g_0000000141EF6910->pState;
+    Hover_140CB96A0* pState = ((UI_140CB96A0*)g_0000000141EF6910)->pState;
     if (pState->pHover == this || pState->pFocus == this)
     {
         Point tTemp;

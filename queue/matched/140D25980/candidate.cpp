@@ -15,12 +15,12 @@ struct Table_140350;
 // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
 __declspec(noalias) int sub_0000000140140350(Table_140350* p, const unsigned int* key);   // 0x0000000140140350
 
-struct Registry_140D25980
+struct DataTables_1400AB780
 {
     char gap000[0x258];
     Table_1407D2F30* pKnownIds;     // 0x258
 };
-extern Registry_140D25980* g_0000000141E14C70;   // 0x0000000141E14C70
+extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
 // iblis: differs the same global, seen through the types this unit names
 
 // An insert's result: the iterator to the element and whether it was added.

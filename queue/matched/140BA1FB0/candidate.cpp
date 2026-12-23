@@ -1,12 +1,12 @@
 typedef void (*FreeFunc)(void* pMemory);
 extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
-struct Funcs_140BA1FB0
+struct sub_140BABC10_Funcs
 {
     void* pUnk0[9];
     void (*pfnClose)(void* pHandle);    // 0x48
 };
-extern Funcs_140BA1FB0* g_0000000141DEB0E8;   // 0x0000000141DEB0E8
+extern sub_140BABC10_Funcs* g_0000000141DEB0E8;   // 0x0000000141DEB0E8
 // iblis: differs this caller uses the slot at 0x48; the other units declare only the slots they call
 
 struct State_140BA1FB0

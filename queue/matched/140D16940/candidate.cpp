@@ -2,7 +2,7 @@
 // _Func_base vtable, copies the callable, then the derived vtable.
 #include <new>
 
-extern char g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern void* g_000000014179CB58[];   // 0x000000014179CB58
 
 struct Capture_140D16940
@@ -30,7 +30,7 @@ typedef unsigned long long size_t;
 // 0x0000000140D16940
 Callable_140D16940* sub_0000000140D16940(const Callable_140D16940* pThis, Callable_140D16940* pWhere)
 {
-    pWhere->pVtbl = (void**)g_0000000141717B20;
+    pWhere->pVtbl = (void**)((char*)g_0000000141717B20);
     new (&pWhere->tCaptures) Captures_140D16940(pThis->tCaptures);
     pWhere->pVtbl = g_000000014179CB58;
     return pWhere;

@@ -4,7 +4,7 @@ extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
 struct SmallArray_00000001407ECC80;
 void sub_0000000140F0A650(SmallArray_00000001407ECC80* pArray);   // 0x0000000140F0A650
 extern const char g_00000001417320E0[];   // 0x00000001417320E0
-extern const char g_000000014171B3F0[];   // 0x000000014171B3F0
+extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 
 // Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
 // asked to.

@@ -7,7 +7,7 @@ struct Adapter_140B2F040
     void* pContext;
 };
 Adapter_140B2F040* sub_0000000140B2F040();   // 0x0000000140B2F040
-extern const char g_0000000141777478[];   // 0x0000000141777478
+extern void* g_0000000141777478[];   // 0x0000000141777478
 
 struct Allocator_140B3DC00
 {
@@ -43,7 +43,7 @@ void sub_0000000140B3DC00(File_140B3DC00* pThis)
     }
     if (!(*(const unsigned char*)&pThis->nTaggedAllocator & 1))
         ((Allocator_140B3DC00*)(pThis->nTaggedAllocator & ~1ull))->Free(pThis->pBuffer);
-    pThis->pVtbl = g_0000000141777478;
+    pThis->pVtbl = (const char*)g_0000000141777478;
     Adapter_140B2F040* pRegistry = sub_0000000140B2F040();
     pRegistry->pfnAlloc(pRegistry->pContext, pThis, 0, 0, false, 0, 0);
 }

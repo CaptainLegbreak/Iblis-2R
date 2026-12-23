@@ -24,7 +24,7 @@ struct Index_140EDE1C0
 {
     unsigned int nValue;
 };
-extern Index_140EDE1C0 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 
 struct ThreadSlot_140EDE1C0
@@ -121,7 +121,7 @@ static __forceinline Index_140EDE1C0 GetThreadSlot_140EDE1C0()
             ++i;
         } while (i < 0x80);
     }
-    return g_0000000141D38140;
+    return (*(Index_140EDE1C0*)&g_0000000141D38140);
 }
 
 // Takes an entry from the calling thread's pool, or from the shared one under its lock.

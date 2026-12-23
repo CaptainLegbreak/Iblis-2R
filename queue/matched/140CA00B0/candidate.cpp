@@ -12,7 +12,7 @@ namespace
 __declspec(noinline) Record_140C9FA00* sub_0000000140C9FA00(Record_140C9FA00* self,Record_140C9FA00* source){CopyRef_140C9FA00(&self->first,&source->first);self->moveA=source->moveA;self->moveB=source->moveB;source->moveA=nullptr;source->moveB=nullptr;CopyRef_140C9FA00(&self->second,&source->second);self->a=source->a;self->b=source->b;self->c=source->c;self->d=source->d;return self;}
 }
 
-extern char g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern char g_00000001417936D0[];   // 0x00000001417936D0
 
 struct Payload_140CA00B0
@@ -33,7 +33,7 @@ struct Holder_140CA00B0
 // 0x0000000140CA00B0
 Holder_140CA00B0* sub_0000000140CA00B0(Holder_140CA00B0* pThis, Holder_140CA00B0* pMemory)
 {
-    pMemory->pVtbl = g_0000000141717B20;
+    pMemory->pVtbl = (char*)g_0000000141717B20;
     Payload_140CA00B0* pSource = &pThis->tPayload;
     Payload_140CA00B0* pTarget = &pMemory->tPayload;
     sub_0000000140C9FA00(&pTarget->tRecord, &pSource->tRecord);

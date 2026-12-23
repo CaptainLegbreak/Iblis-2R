@@ -292,7 +292,7 @@ struct MapNode_140CA0490
 };
 
 // A chained hash map with 64-bit keys (fmix64 hash, power-of-two bucket count).
-struct Map_140CA0490
+struct Set_140CA0970
 {
     unsigned long long nBuckets;            // 0x00
     MapNode_140CA0490** ppBuckets;          // 0x08
@@ -338,7 +338,7 @@ struct Map_140CA0490
         return pNode->pValue;
     }
 };
-extern Map_140CA0490 g_0000000141D226E8;   // 0x0000000141D226E8
+extern Set_140CA0970 g_0000000141D226E8;   // 0x0000000141D226E8
 // iblis: differs the whole map; the other units name only what they use of it
 
 namespace {

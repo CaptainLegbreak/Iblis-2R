@@ -1,7 +1,7 @@
 // Reciprocal square roots of a stream of 2-float vectors (one Newton step on rsqrtss, |x| taken first; zero and
 // infinity skip the correction); packed 8-byte output strides go to the contiguous version.
 #include <emmintrin.h>
-extern const float g_0000000142068548;   // 0x0000000142068548
+extern float g_0000000142068548;   // 0x0000000142068548
 void sub_0000000140ED2270(float* pOut, const float* pIn, unsigned int nCount);   // 0x0000000140ED2270
 
 inline float ReciprocalSqrt_140EBF8C0(const float* pValue, __m128 tZero, __m128 tThree, __m128 tHalf)

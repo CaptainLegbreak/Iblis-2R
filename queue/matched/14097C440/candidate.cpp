@@ -1,9 +1,9 @@
 // iblis: std:c++17
 // Under the registry lock, finds the object's entry in the sorted global table (binary search on the key) and erases it, shifting the later entries down.
 #include <cstring>
-struct _RTL_SRWLOCK { void* Ptr; };
-extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
-extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
+struct _RTL_SRWLOCK_STUB { void* Ptr; };
+extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK_STUB* pLock);
+extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK_STUB* pLock);
 
 struct Payload_14097C440
 {
@@ -19,7 +19,7 @@ struct Entry_14097C440
 
 extern void* g_0000000141E527A8;   // 0x0000000141E527A8
 extern unsigned long long g_0000000141E527B0;   // 0x0000000141E527B0
-extern _RTL_SRWLOCK g_0000000141E52288;   // 0x0000000141E52288
+extern _RTL_SRWLOCK_STUB g_0000000141E52288;   // 0x0000000141E52288
 // iblis: differs the registry entry for this address carries another unit's lock name and stub type; this is the table lock at 0x141E52288
 
 struct Object_14097C440

@@ -12,7 +12,7 @@ struct Message_0000000140D70DA0;
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern const char g_00000001417A5050[];   // 0x00000001417A5050
 class Object_140D70390;
-extern Object_140D70390* default_instance_;   // 0x0000000141DEB8B8
+extern Object_140D70390* ItemSocketed_default_instance_;   // 0x0000000141DEB8B8
 struct Message_0000000140D70DA0
 {
     virtual void Slot0();
@@ -61,7 +61,7 @@ struct Msg_140C8E1A0
     ~Msg_140C8E1A0()
     {
         pVtbl = g_00000001417A5050;
-        if ((void*)this != (void*)default_instance_)
+        if ((void*)this != (void*)ItemSocketed_default_instance_)
         {
             if (pField18)
                 pField18->DeletingDestructor(1);

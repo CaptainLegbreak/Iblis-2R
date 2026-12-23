@@ -3,7 +3,7 @@
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* pCriticalSection);
 
-extern const char g_000000014178BED0[];   // 0x000000014178BED0
+extern char g_000000014178BED0[];   // 0x000000014178BED0
 
 struct Node_140C0BEC0;
 

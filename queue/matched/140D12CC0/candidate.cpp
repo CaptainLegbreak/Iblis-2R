@@ -3,8 +3,8 @@
 union _LARGE_INTEGER { long long QuadPart; };
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(_LARGE_INTEGER* pCount);
 
-typedef long long (*sub_0000000141D1CA38_Fn)();
-extern sub_0000000141D1CA38_Fn g_0000000141D1CA38;   // 0x0000000141D1CA38
+typedef long long (*FrequencyGetter)();
+extern FrequencyGetter g_0000000141D1CA38;   // 0x0000000141D1CA38
 
 struct State_140158B10
 {

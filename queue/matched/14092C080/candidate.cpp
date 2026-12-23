@@ -1,4 +1,4 @@
-class Iface14092C080
+class D2Interface14092C060Strc
 {
 public:
     virtual void Virtual0();
@@ -7,7 +7,7 @@ public:
     virtual void Virtual3();
     virtual void Virtual4(void* p);
 };
-extern Iface14092C080* g_0000000141F25B80;   // 0x0000000141F25B80
+extern D2Interface14092C060Strc* g_0000000141F25B80;   // 0x0000000141F25B80
 
 // 0x000000014092C080
 void sub_000000014092C080(void* p)

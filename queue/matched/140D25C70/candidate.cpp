@@ -80,13 +80,13 @@ struct Record_140D25C70
     bool bFirst;                            // 0x08
     char unk0x09[0x3];
 };
-struct DataTables_140D25C70
+struct DataTables_1400AB780
 {
     char unk0x0000[0x1320];
     Record_140D25C70* pRecords;             // 0x1320
     int nRecords;                           // 0x1328
 };
-extern DataTables_140D25C70* g_0000000141E14C70;   // 0x0000000141E14C70
+extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
 // iblis: differs this unit names the members it uses, at other offsets than the first user
 struct Settings_140D25C70
 {

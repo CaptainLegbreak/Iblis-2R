@@ -164,7 +164,7 @@ struct Message_0000000140759DF0
 };
 static const char* const s_marker_0000000140759DF0 = "Message_0000000140759DF0::MergeFrom(";   // 0x0000000140759DF0
 
-extern void* default_instance_;   // 0x0000000141DEB8C8
+extern void* SkillPointUsed_SkillUpdateDetails_default_instance_;   // 0x0000000141DEB8C8
 // iblis: differs the shared default-instance global is viewed as the +0x18 pointer field for this MergeFrom
 
 struct Default_0000000141DEB8C8
@@ -195,7 +195,7 @@ void Message_0000000140D71F80::MergeFrom(const Message_0000000140D71F80& from)
         _ReadWriteBarrier();
         if (nBits & 1u)
         {
-            reinterpret_cast<Message_0000000140759DF0*>(sub_0000000140D70FB0(this))->MergeFrom(*reinterpret_cast<Message_0000000140759DF0*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_0000000141DEB8C8*>(default_instance_)->f_18));
+            reinterpret_cast<Message_0000000140759DF0*>(sub_0000000140D70FB0(this))->MergeFrom(*reinterpret_cast<Message_0000000140759DF0*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_0000000141DEB8C8*>(SkillPointUsed_SkillUpdateDetails_default_instance_)->f_18));
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

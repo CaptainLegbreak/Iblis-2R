@@ -12,7 +12,7 @@ struct Message_0000000140746BD0;
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern const char g_000000014174F758[];   // 0x000000014174F758
 class Deletable_0000000140744FA0;
-extern Deletable_0000000140744FA0* default_instance_;   // 0x0000000141DDCE38
+extern Deletable_0000000140744FA0* ChangedInputMethod_default_instance_;   // 0x0000000141DDCE38
 struct Message_0000000140746BD0
 {
     virtual void Slot0();
@@ -61,7 +61,7 @@ struct Msg_140C92740
     ~Msg_140C92740()
     {
         pVtbl = g_000000014174F758;
-        if ((void*)this != (void*)default_instance_)
+        if ((void*)this != (void*)ChangedInputMethod_default_instance_)
         {
             if (pField18)
                 pField18->DeletingDestructor(1);

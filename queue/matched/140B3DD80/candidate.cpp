@@ -11,7 +11,7 @@ struct Object_0000000140B3DD80
     unsigned char aData[0x50];
     ListNode_0000000140B3DD80 tNode;   // 0x58
 };
-extern const char g_0000000141777478[];   // 0x0000000141777478
+extern void* g_0000000141777478[];   // 0x0000000141777478
 
 // Scalar deleting destructor: unlinks the object from its list, sets the base vtable, then frees when bit 0 is set.
 // 0x0000000140B3DD80
@@ -20,7 +20,7 @@ Object_0000000140B3DD80* sub_0000000140B3DD80(Object_0000000140B3DD80* pObject, 
     ListNode_0000000140B3DD80* pNode = &pObject->tNode;
     pNode->pPrev->pNext = pNode->pNext;
     pNode->pNext->pPrev = pNode->pPrev;
-    pObject->pVtbl = g_0000000141777478;
+    pObject->pVtbl = (const char*)g_0000000141777478;
     pNode->pPrev = pNode;
     pNode->pNext = pNode;
     if (nFlags & 1)

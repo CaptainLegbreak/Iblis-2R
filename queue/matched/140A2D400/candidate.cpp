@@ -10,7 +10,7 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 extern char g_0000000141765F18[];   // 0x0000000141765F18
 extern char g_0000000141766690[];   // 0x0000000141766690
-extern char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_00000001417320E0[];   // 0x00000001417320E0
 
 struct sub_0000000140A15620Strc;
 void sub_0000000140A5EE70(sub_0000000140A15620Strc* p, unsigned result);   // 0x0000000140A5EE70
@@ -110,5 +110,5 @@ void sub_0000000140A2D400(Object_140A2D400* pThis)
         sub_0000000140BB4BD0()->Free(pBuffer);
         pThis->pBuffer = nullptr;
     }
-    pThis->pVtbl = g_00000001417320E0;
+    pThis->pVtbl = (char*)g_00000001417320E0;
 }

@@ -45,7 +45,7 @@ inline void ErrorText_140B56B00(char* szMessage, unsigned long long nSize, const
 extern "C" __declspec(dllimport) int __stdcall WriteFile(void* hFile, const void* pBuffer, unsigned int nBytesToWrite, unsigned int* pBytesWritten, void* pOverlapped);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetLastError();
 
-extern const SystemError_140B56B00 g_000000014165C98C;   // 0x000000014165C98C
+extern const int g_000000014165C98C;   // 0x000000014165C98C
 // iblis: differs the error code is a small struct: only that keeps it in ebx beside the bytes written
 
 struct File_140B56B00
@@ -63,7 +63,7 @@ struct File_140B56B00
             return tError;
         }
         *pWritten = nWritten;
-        return g_000000014165C98C;
+        return (*(const SystemError_140B56B00*)&g_000000014165C98C);
     }
 };
 

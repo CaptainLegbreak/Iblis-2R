@@ -24,7 +24,8 @@ struct Small_140BBA000
 struct Tree_140BC0D30;
 struct Value_140BC0B70;
 Value_140BC0B70* sub_0000000140BC0B70(Tree_140BC0D30*, const unsigned int* pKey);   // 0x0000000140BC0B70
-extern Tree_140BC0D30 g_0000000141D1CA10;   // 0x0000000141D1CA10
+struct Node_140BC0D30;
+extern Node_140BC0D30* g_0000000141D1CA10;   // 0x0000000141D1CA10
 // iblis: differs the tree's own unit reads only its first field, the root pointer; here the whole tree is passed
 long sub_14153E190_SetValues(int nId, const unsigned char* values);   // 0x000000014153E190
 
@@ -36,7 +37,7 @@ __forceinline int Take_140BBA000(unsigned short nValue)
 }
 inline void SetOther_140BBA000(unsigned int nUser, float fLeft, float fRight)
 {
-    unsigned short* pLast = (unsigned short*)sub_0000000140BC0B70(&g_0000000141D1CA10, &nUser);
+    unsigned short* pLast = (unsigned short*)sub_0000000140BC0B70((Tree_140BC0D30*)&g_0000000141D1CA10, &nUser);
     union
     {
         Small_140BBA000 t;

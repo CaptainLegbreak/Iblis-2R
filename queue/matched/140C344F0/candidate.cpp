@@ -1,5 +1,5 @@
 #include "D2R/Allocator.h"
-extern const char g_00000001418044C8[];   // 0x00000001418044C8
+extern char g_00000001418044C8[];   // 0x00000001418044C8
 
 struct IOwner_140C344F0
 {

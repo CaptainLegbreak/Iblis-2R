@@ -1,6 +1,6 @@
 #include <intrin.h>
 
-struct Allocator_1409CCAB0
+struct D2Interface14092C060Strc
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -8,7 +8,7 @@ struct Allocator_1409CCAB0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern Allocator_1409CCAB0* g_0000000141F25B80;   // 0x0000000141F25B80
+extern D2Interface14092C060Strc* g_0000000141F25B80;   // 0x0000000141F25B80
 // iblis: differs called here through its Free slot; the other units name it by the slot they call
 
 typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);

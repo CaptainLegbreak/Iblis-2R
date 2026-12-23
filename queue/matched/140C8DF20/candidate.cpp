@@ -10,7 +10,7 @@ struct Deletable_140C8DF20
 // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
 __declspec(noalias) void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Default;
-extern Default* default_instance_;   // 0x0000000141DEB900
+extern void* TradeTransactionCompleted_default_instance_;   // 0x0000000141DEB900
 // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
 struct Array_140724520;
 __declspec(noalias) void sub_0000000140724520(Array_140724520* pField);   // 0x0000000140724520
@@ -87,7 +87,7 @@ struct Msg_140C8DF20
     ~Msg_140C8DF20()
     {
         pVtbl = g_00000001417A7340;
-        if ((void*)this != (void*)default_instance_)
+        if ((void*)this != (void*)((Default*)TradeTransactionCompleted_default_instance_))
         {
             if (pField18)
                 pField18->DeletingDestructor(1);

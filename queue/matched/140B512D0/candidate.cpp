@@ -46,7 +46,7 @@ inline void ErrorText_140B512D0(char* szMessage, unsigned long long nSize, const
     sub_0000000140BCEFA0(szMessage, nSize, tError.nCode);
 }
 
-extern const SystemError_140B512D0 g_000000014165C98C;   // 0x000000014165C98C
+extern const int g_000000014165C98C;   // 0x000000014165C98C
 // iblis: differs the error code is a small struct: only that keeps it in the image's registers
 
 unsigned int sub_0000000140B3EDF0(char* szOut, const char* szFolder, const void* pKey);   // 0x0000000140B3EDF0
@@ -78,7 +78,7 @@ struct File_140B512D0
             return tError;
         }
         *pWritten = nWritten;
-        return g_000000014165C98C;
+        return (*(const SystemError_140B512D0*)&g_000000014165C98C);
     }
 };
 

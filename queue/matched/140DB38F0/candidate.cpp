@@ -1,4 +1,4 @@
-struct sub_0000000140DB38F0_Manager
+struct Holder_0000000140D5E9C0
 {
     unsigned char aUnknown00[8];
     void* pQueue;
@@ -13,7 +13,7 @@ struct sub_0000000140DB38F0_Object
     void (*pfnCallback)(void*);
 };
 
-extern sub_0000000140DB38F0_Manager* g_0000000141998658;   // 0x0000000141998658
+extern Holder_0000000140D5E9C0* g_0000000141998658;   // 0x0000000141998658
 void sub_0000000140DB3F50(void* pData);   // 0x0000000140DB3F50
 void sub_0000000140D81ED0(void* pQueue, sub_0000000140DB38F0_Object* pObject);   // 0x0000000140D81ED0
 

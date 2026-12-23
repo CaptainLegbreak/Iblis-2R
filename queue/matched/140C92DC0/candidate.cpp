@@ -11,7 +11,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-extern const char g_00000001417A7340[];   // 0x00000001417A7340
+extern const void* g_00000001417A7340[];   // 0x00000001417A7340
 // iblis: differs the same object seen through this vector element
 
 // protobuf's RepeatedPtrFieldBase.
@@ -39,8 +39,8 @@ struct Message_140C92DC0
     void* field5_;                          // 0x58
     void* field6_;                          // 0x60
 
-    Message_140C92DC0() : pVtbl(g_00000001417A7340), _unknown_fields_(0) { SharedCtor(); }
-    Message_140C92DC0(const Message_140C92DC0& from) : pVtbl(g_00000001417A7340), _unknown_fields_(0)
+    Message_140C92DC0() : pVtbl((const char*)g_00000001417A7340), _unknown_fields_(0) { SharedCtor(); }
+    Message_140C92DC0(const Message_140C92DC0& from) : pVtbl((const char*)g_00000001417A7340), _unknown_fields_(0)
     {
         SharedCtor();
         MergeFrom(from);

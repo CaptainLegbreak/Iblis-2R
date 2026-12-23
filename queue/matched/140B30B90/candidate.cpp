@@ -55,7 +55,7 @@ inline void ErrorText_140B30B90(char* szMessage, unsigned long long nSize, const
     sub_0000000140BCEFA0(szMessage, nSize, tError.nCode);
 }
 
-extern const SystemError_140B30B90 g_000000014165C98C;   // 0x000000014165C98C
+extern const int g_000000014165C98C;   // 0x000000014165C98C
 // iblis: differs the error code is a small struct
 extern const int g_0000000141789078[];   // 0x0000000141789078
 
@@ -105,7 +105,7 @@ struct Thread_140B30B90
         tCall.pfRun = pfRunNew;
         tCall.pContext = pContextNew;
         ResumeThread(hThread);
-        return g_000000014165C98C;
+        return (*(const SystemError_140B30B90*)&g_000000014165C98C);
     }
 };
 

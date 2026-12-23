@@ -9,7 +9,7 @@ struct Stream_140B54670;
 void sub_0000000140B54670(Stream_140B54670* pStream);   // 0x0000000140B54670
 extern void* g_000000014177A080[];   // 0x000000014177A080
 extern void* g_000000014177A070[];   // 0x000000014177A070
-extern char g_0000000141777478[];   // 0x0000000141777478
+extern void* g_0000000141777478[];   // 0x0000000141777478
 struct D2Object140B49750Strc
 {
     const void* pVTable;
@@ -26,7 +26,7 @@ void sub_0000000140B49750(D2Object140B49750Strc* pObject)
     pObject->pVTable = (const void*)g_000000014177A080;
     pObject->pSecondVTable = (const void*)g_000000014177A070;
     sub_0000000140B54670((Stream_140B54670*)pObject->pMember);
-    pObject->pVTable = (const void*)g_0000000141777478;
+    pObject->pVTable = (const void*)((char*)g_0000000141777478);
     Adapter_140B2F040* pRegistry = sub_0000000140B2F040();
     pRegistry->pfnRemove(pRegistry->pContext, pObject, 0, 0, false, 0, 0);
 }

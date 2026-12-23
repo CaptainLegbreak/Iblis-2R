@@ -1,7 +1,7 @@
 // 0x0000000140C50070  destroys every 0x38-byte message in the array in place and empties it
 
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 struct Field_140C50070
 {
@@ -30,7 +30,7 @@ void sub_0000000140C50070(Array_140C50070* pArray)
     {
         pMessage->pVtbl = g_00000001417CBF80;
         sub_0000000140A7CCF0(&pMessage->tField);
-        pMessage->pVtbl = (void**)g_000000014176C5F0;
+        pMessage->pVtbl = (void**)((char*)g_000000014176C5F0);
     }
     pArray->nCount = 0;
 }

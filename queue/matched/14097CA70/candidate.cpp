@@ -32,7 +32,7 @@ struct Map_14097CA70
         return *ppSlot;
     }
 };
-extern Map_14097CA70 g_0000000141D0D258; // 0x0000000141D0D258
+extern char g_0000000141D0D258[];   // 0x0000000141D0D258
 // iblis: differs the registry only knows a char array here; it is the byte table map (count, buckets)
 void sub_000000014097C920(unsigned nKey, unsigned nCount); // 0x000000014097C920
 
@@ -47,7 +47,7 @@ void sub_000000014097CA70(unsigned nKey, unsigned nCount, char nValue, ...)
     unsigned i = 0;
     do
     {
-        if (Node_14097CA70* pNode = g_0000000141D0D258.Find(nKey))
+        if (Node_14097CA70* pNode = (*(Map_14097CA70*)g_0000000141D0D258).Find(nKey))
             pNode->pBytes[i] = nValue;
         nValue = va_arg(ap, char);
     } while (++i != nCount);

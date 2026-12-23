@@ -19,10 +19,11 @@ struct D2Global140C79700Strc
 
 // The global's own type is not visible here: only the interface it is used through.
 struct D2Opaque140C79700Strc;
-extern D2Opaque140C79700Strc g_0000000141A24A98;   // 0x0000000141A24A98
+struct D2Opaque140C796E0Strc;
+extern D2Opaque140C796E0Strc g_0000000141A24A98;   // 0x0000000141A24A98
 
 // 0x0000000140C79700
 void sub_0000000140C79700()
 {
-    reinterpret_cast<D2Global140C79700Strc*>(&g_0000000141A24A98)->Virtual0E(false);
+    reinterpret_cast<D2Global140C79700Strc*>((D2Opaque140C79700Strc*)&g_0000000141A24A98)->Virtual0E(false);
 }

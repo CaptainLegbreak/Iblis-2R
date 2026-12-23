@@ -3,7 +3,7 @@
 // allocator) on first use; a failed allocation leaves the pointer null.
 #include <new>
 
-extern const char g_0000000141750D68[];   // 0x0000000141750D68
+extern char g_0000000141750D68[];   // 0x0000000141750D68
 
 struct Helper_0000000140C82CE0
 {

@@ -42,13 +42,13 @@ static __forceinline unsigned long long HashKey(long long nKey)
     return h ^ (h >> 33);
 }
 
-extern BlzHashTable g_1420BDBD0;   // 0x00000001420BDBD0
+extern BlzHashTable g_00000001420BDBD0;   // 0x00000001420BDBD0
 
 // Rehashes the global map at 0x1420BDBD0.
 // 0x140C0BCC0
 void sub_140C0BCC0(BlzHashTable* pUnused, unsigned long long nRequested)
 {
-    BlzHashTable* pMap = &g_1420BDBD0;
+    BlzHashTable* pMap = &g_00000001420BDBD0;
     const float fSize = (float)pMap->nSize;
     unsigned long long nMinimum = (unsigned long long)(fSize / pMap->fMaxLoadFactor);
     if (fSize > (float)nMinimum * pMap->fMaxLoadFactor)

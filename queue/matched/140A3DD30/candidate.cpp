@@ -3,7 +3,7 @@
 #include <cstring>
 #include <intrin.h>
 
-extern long volatile g_0000000141D0B0CC;   // 0x0000000141D0B0CC
+extern volatile long g_0000000141D0B0CC;   // 0x0000000141D0B0CC
 
 struct IAllocator_140A3DD30
 {
@@ -48,7 +48,7 @@ Result_140A3DD30 Factory_140A3DD30::Create(const Source_140A3DD30& rSource, Node
     void* pKey = rSource.pKey;
     Node_140A3DD30* pNode = (Node_140A3DD30*)pAllocator->Allocate(0x20, 8);
     memset(pNode, 0, sizeof(*pNode));
-    int nId = _InterlockedExchangeAdd(&g_0000000141D0B0CC, 1) + 1;
+    int nId = _InterlockedExchangeAdd((long volatile*)&g_0000000141D0B0CC, 1) + 1;
     pNode->pKey = pKey;
     pNode->nId = nId;
     pNode->pValue = 0;

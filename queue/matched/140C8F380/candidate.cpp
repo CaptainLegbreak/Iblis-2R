@@ -13,11 +13,11 @@ struct Owned_140C8F380
 // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
 __declspec(noalias) void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
-struct Msg_140C8F380;
-extern Msg_140C8F380* default_instance_;   // 0x0000000141DDCDF8
+struct sub_000000014073B180_Object;
+extern sub_000000014073B180_Object* ItemRepaired_default_instance_;   // 0x0000000141DDCDF8
 
 // The generated protobuf message each slot starts with (vtable 0x14174E148).
-struct Msg_140C8F380
+struct sub_000000014073B180_Object
 {
     const void* pVtbl;                  // 0x00
     void* _unknown_fields_;             // 0x08
@@ -28,19 +28,19 @@ struct Msg_140C8F380
     Owned_140C8F380* field3_;           // 0x28
     void* field4_;                      // 0x30
 
-    Msg_140C8F380(const Msg_140C8F380& from)
+    sub_000000014073B180_Object(const sub_000000014073B180_Object& from)
         : pVtbl(g_000000014174E148), _unknown_fields_(0)
     {
         SharedCtor();
         MergeFrom(from);
     }
-    ~Msg_140C8F380()
+    ~sub_000000014073B180_Object()
     {
         pVtbl = g_000000014174E148;
         SharedDtor();
         sub_0000000140A7CCF0(&_unknown_fields_);
     }
-    Msg_140C8F380& operator=(const Msg_140C8F380& from)
+    sub_000000014073B180_Object& operator=(const sub_000000014073B180_Object& from)
     {
         CopyFrom(from);
         return *this;
@@ -56,7 +56,7 @@ struct Msg_140C8F380
     }
     void SharedDtor()
     {
-        if (this != default_instance_)
+        if (this != ItemRepaired_default_instance_)
         {
             if (field1_)
                 field1_->DeletingDestructor(1);
@@ -66,7 +66,7 @@ struct Msg_140C8F380
                 field3_->DeletingDestructor(1);
         }
     }
-    void CopyFrom(const Msg_140C8F380& from)
+    void CopyFrom(const sub_000000014073B180_Object& from)
     {
         if (&from == this)
             return;
@@ -75,16 +75,16 @@ struct Msg_140C8F380
     }
     void Clear()
     {
-        ((void (**)(Msg_140C8F380*))pVtbl)[3](this);
+        ((void (**)(sub_000000014073B180_Object*))pVtbl)[3](this);
     }
     // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
-    __declspec(noalias) void MergeFrom(const Msg_140C8F380& from);   // 0x000000014073BE80
+    __declspec(noalias) void MergeFrom(const sub_000000014073B180_Object& from);   // 0x000000014073BE80
 };
 
 // A ring slot: the message and its status.
 struct Slot_140C8F380
 {
-    Msg_140C8F380 tMessage;             // 0x00
+    sub_000000014073B180_Object tMessage;             // 0x00
     int nStatus;                        // 0x38
 };
 

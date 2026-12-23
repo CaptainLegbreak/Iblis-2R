@@ -5,8 +5,8 @@
 
 #pragma intrinsic(_InterlockedIncrement, _InterlockedExchangeAdd)
 
-typedef void (*FreeHook_140953E50)(void* pObject, int nFlags);
-extern FreeHook_140953E50 g_0000000141DE7278;         // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pObject, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;         // 0x0000000141DE7278
 void sub_00000001407E3030(void**);   // 0x00000001407E3030
 
 struct Service_140953B10;

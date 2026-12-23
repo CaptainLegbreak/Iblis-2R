@@ -4,7 +4,7 @@
 
 typedef unsigned long long size_t;
 
-extern const char g_0000000141751410[];   // 0x0000000141751410
+extern char g_0000000141751410[];   // 0x0000000141751410
 
 // A protobuf message with four scalar fields.
 struct Msg_140C829C0

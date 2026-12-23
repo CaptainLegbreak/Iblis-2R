@@ -1,7 +1,7 @@
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern const char g_0000000141790880[];   // 0x0000000141790880
+extern void* g_0000000141790880[];   // 0x0000000141790880
 
 typedef unsigned long long size_t;
 [[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
@@ -51,7 +51,7 @@ struct Derived_140C6BDB0 : Base_140C6BDB0
     Derived_140C6BDB0(const Derived_140C6BDB0& other)
         : Base_140C6BDB0(other), tFirst(other.tFirst), n38(other.n38), tOptional(other.tOptional), tLast(other.tLast)
     {
-        pVtbl = g_0000000141790880;
+        pVtbl = (const char*)g_0000000141790880;
     }
 
     String_140C6BDB0 tFirst;                        // 0x10

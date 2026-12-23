@@ -12,7 +12,7 @@ struct Message_0000000140743560;
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern const char g_000000014174F058[];   // 0x000000014174F058
 
-extern void* default_instance_;   // 0x0000000141DDCE28
+extern void* CharacterConverted_default_instance_;   // 0x0000000141DDCE28
 struct Message_0000000140743560
 {
     virtual void Slot0();
@@ -61,7 +61,7 @@ struct Msg_140C91830
     ~Msg_140C91830()
     {
         pVtbl = g_000000014174F058;
-        if ((void*)this != (void*)default_instance_)
+        if ((void*)this != (void*)CharacterConverted_default_instance_)
         {
             if (pField18)
                 pField18->DeletingDestructor(1);

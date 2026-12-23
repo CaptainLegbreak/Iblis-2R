@@ -34,7 +34,7 @@ inline void ErrorText_140B6D620(char* szMessage, unsigned long long nSize, const
         sub_0000000140BCEFA0(szMessage, nSize, tError.nCode);
 }
 
-extern const SystemError_140B6D620 g_000000014165C98C;   // 0x000000014165C98C
+extern const int g_000000014165C98C;   // 0x000000014165C98C
 // iblis: differs the error code is a small struct: only that keeps it in ebx with the zero byte of "Success" taken from edi
 
 // The library's result code for a system error.
@@ -64,7 +64,7 @@ inline SystemError_140B6D620 Write_140B6D620(void* hFile, const void* pData, uns
         return tError;
     }
     *pWritten = nWritten;
-    return g_000000014165C98C;
+    return (*(const SystemError_140B6D620*)&g_000000014165C98C);
 }
 
 // Appends a block to a table file.

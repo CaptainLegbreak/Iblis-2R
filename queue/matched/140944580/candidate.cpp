@@ -1,10 +1,10 @@
-struct Allocator_0000000140944580
+struct D2Interface14092C060Strc
 {
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, int nAlign);
 };
 
-extern Allocator_0000000140944580* g_0000000141F25B80;   // 0x0000000141F25B80
+extern D2Interface14092C060Strc* g_0000000141F25B80;   // 0x0000000141F25B80
 // iblis: differs slot 1 is the allocator's Alloc(size, alignment) and its block is returned here; the other units only use other slots
 
 struct Array_0000000140944580

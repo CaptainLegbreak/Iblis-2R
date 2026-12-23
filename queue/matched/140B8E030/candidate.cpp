@@ -1,7 +1,7 @@
-typedef void* (*AllocFunc_140B8E030)(unsigned long long nCount, unsigned long long nSize);
+typedef void* (*sub_0000000140BA64F0_Alloc)(unsigned long long nCount, unsigned long long nSize);
 typedef char* (*DupFunc_140B8E030)(const char* pszText);
 typedef void (*FreeFunc)(void* pMemory);
-extern AllocFunc_140B8E030 g_0000000141997AF8;   // 0x0000000141997AF8
+extern sub_0000000140BA64F0_Alloc g_0000000141997AF8;   // 0x0000000141997AF8
 extern DupFunc_140B8E030 gpfn_0000000141997938;   // 0x0000000141997938
 extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 

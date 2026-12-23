@@ -22,9 +22,9 @@ struct IAllocator_00000001415B6610
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
+extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 // iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
-extern const char g_0000000141794AC0[];   // 0x0000000141794AC0
+extern void* g_0000000141794AC0[];   // 0x0000000141794AC0
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Initializer_140CB5F40
@@ -49,7 +49,7 @@ struct Object_140CB5F40
 // 0x0000000140CB5F40
 Object_140CB5F40* sub_0000000140CB5F40(Object_140CB5F40* pThis, unsigned int nFlags)
 {
-    pThis->pVtbl = (void**)g_0000000141794AC0;
+    pThis->pVtbl = (void**)((const char*)g_0000000141794AC0);
     if (pThis->bCounted)
     {
         static Initializer_140CB5F40 s_tInit;
@@ -59,7 +59,7 @@ Object_140CB5F40* sub_0000000140CB5F40(Object_140CB5F40* pThis, unsigned int nFl
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            (&g_0000000141A87F18)->Free(pThis);
+            ((IAllocator_00000001415B6610*)g_0000000141A87F18)->Free(pThis);
         else
             sub_000000014005F410(pThis, sizeof(Object_140CB5F40));
     }

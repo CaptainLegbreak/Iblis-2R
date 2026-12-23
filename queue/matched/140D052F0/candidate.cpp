@@ -6,7 +6,8 @@ struct UI_140663EB0
     char pad0[0xB9];
     bool bEnabled;                          // 0xB9
 };
-extern UI_140663EB0* g_0000000141EF6910;   // 0x0000000141EF6910
+struct UI;
+extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 // iblis: differs only the enabled flag at 0xB9 is read here
 extern float g_0000000141EDE590;   // 0x0000000141EDE590
 struct Direction_14066BB00
@@ -52,7 +53,7 @@ namespace
 // 0x0000000140663EB0
 __declspec(noinline) sub_140D052F0_Point* sub_0000000140663EB0(Source_140663EB0* pSource, sub_140D052F0_Point* pResult, int nFrame)
 {
-    UI_140663EB0* pUI = g_0000000141EF6910;
+    UI_140663EB0* pUI = (UI_140663EB0*)g_0000000141EF6910;
     *reinterpret_cast<unsigned long long*>(pResult) = 0;
     bool bEnabled = pUI ? pUI->bEnabled : g_0000000141EDE590 > 0.0f;
     if (bEnabled)

@@ -32,7 +32,7 @@ inline IAllocator* GetAllocator()
 
 struct __std_exception_data;
 extern "C" void __std_exception_destroy(__std_exception_data* pData) noexcept;   // 0x0000000141570F54
-extern const char g_00000001415E5A80[];   // 0x00000001415E5A80
+extern void* g_00000001415E5A80[];   // 0x00000001415E5A80
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Object_140B18DF0
@@ -44,7 +44,7 @@ struct Object_140B18DF0
 // 0x0000000140B18DF0
 Object_140B18DF0* sub_0000000140B18DF0(Object_140B18DF0* pObject, unsigned int nFlags) noexcept
 {
-    pObject->pVtbl = g_00000001415E5A80;
+    pObject->pVtbl = (const char*)g_00000001415E5A80;
     __std_exception_destroy((__std_exception_data*)pObject->aData);
     if (nFlags & 1)
         GetAllocator()->Free(pObject);

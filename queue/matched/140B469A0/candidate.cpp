@@ -14,7 +14,7 @@ struct Object_140B469A0
     Storage_140B469A0 tFirst;        // 0x40
     Storage_140B469A0 tSecond;       // 0x60
 };
-extern const char g_0000000141777478[];   // 0x0000000141777478
+extern void* g_0000000141777478[];   // 0x0000000141777478
 
 inline void Release_140B469A0(Storage_140B469A0* pStorage)
 {
@@ -29,7 +29,7 @@ Object_140B469A0* sub_0000000140B469A0(Object_140B469A0* pObject, unsigned int n
 {
     Release_140B469A0(&pObject->tSecond);
     Release_140B469A0(&pObject->tFirst);
-    pObject->pVtbl = g_0000000141777478;
+    pObject->pVtbl = (const char*)g_0000000141777478;
     if (nFlags & 1)
         GetAllocator()->Free(pObject);
     return pObject;

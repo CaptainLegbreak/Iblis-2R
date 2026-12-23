@@ -42,7 +42,7 @@ extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
 struct Object_140D75A90;
 // the default instance
-extern Object_140D75A90* default_instance_;   // 0x0000000141DEB8E0
+extern Object_140D75A90* UserReportV4_default_instance_;   // 0x0000000141DEB8E0
 
 // A generated message with 2 string fields and 13 submessages.
 struct Message_140D76070
@@ -77,7 +77,7 @@ void Message_140D76070::SharedDtor()
         delete pString18;
     if (pString20 != g_0000000141DEAF58)
         delete pString20;
-    if (reinterpret_cast<Object_140D75A90*>(this) != default_instance_)
+    if (reinterpret_cast<Object_140D75A90*>(this) != UserReportV4_default_instance_)
     {
         delete pMessage28;
         delete pMessage30;

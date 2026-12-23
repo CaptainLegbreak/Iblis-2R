@@ -34,7 +34,7 @@ static IBLIS_NOINLINE D2UIPointStrc* ScaledPhysical_140D096B0(const D2UIWidgetSt
 *out=static_cast<const D2UIPointStrc&>(result);return out;}
 
 extern unsigned char g_0000000141EDAE30[16]; // 0x0000000141EDAE30
-extern unsigned long long g_0000000141EDADD0; // 0x0000000141EDADD0
+extern void* g_0000000141EDADD0;   // 0x0000000141EDADD0
 // iblis: differs observed8B load passed to existing15FA50 context; some legacy declarations expose only lowDWORD of this address.
 D2UIPointStrc* PositionPhysical_140D096B0(const D2UIWidgetStrc*,D2UIPointStrc*); // 0x0000000140667CC0
 // iblis: differs local verified-layout Widget/Point8 prefix views of canonical Widget*/Point* out-return ABI; const receiver view changes no physical register input and asserts no callee preservation. Full position body remains unknown.
@@ -43,4 +43,4 @@ void sub_000000014015FA50(unsigned long long); // 0x000000014015FA50
 namespace {struct Child_140D096B0{void** vtable;char unknown[0x48];bool active;};}
 // Actual verified scaled-size chain retained privately; previous rectangle snapshot then active-child layout refresh.
 // 0x0000000140D096B0
-void sub_0000000140D096B0(D2UIWidgetStrc* self){auto p=self->children;auto end=p+self->count;for(;p!=end;++p){auto child=*p;if(child->active)((void(*)(Child_140D096B0*))child->vtable[6])(child);}self->previous=*(D2UIRectStrc*)g_0000000141EDAE30;unsigned long long context;{D2UIPointStrc posHome,sizeHome;auto pos=PositionPhysical_140D096B0(self,&posHome);D2UIPointStrc posCopy;memcpy(&posCopy,pos,8);auto size=ScaledPhysical_140D096B0(self,&sizeHome);D2UIRectStrc rect;rect.tPosition.nY=posCopy.nY;context=g_0000000141EDADD0;/* non-original: preserve observed context-read phase before reading returned dimensions. */_ReadWriteBarrier();unsigned long long packedSize;memcpy(&packedSize,size,8);rect.tSize.nX=(int)packedSize;rect.tSize.nY=(int)(packedSize>>32);rect.tPosition.nX=posCopy.nX;*(D2UIRectStrc*)g_0000000141EDAE30=rect;}return sub_000000014015FA50(context);}
+void sub_0000000140D096B0(D2UIWidgetStrc* self){auto p=self->children;auto end=p+self->count;for(;p!=end;++p){auto child=*p;if(child->active)((void(*)(Child_140D096B0*))child->vtable[6])(child);}self->previous=*(D2UIRectStrc*)g_0000000141EDAE30;unsigned long long context;{D2UIPointStrc posHome,sizeHome;auto pos=PositionPhysical_140D096B0(self,&posHome);D2UIPointStrc posCopy;memcpy(&posCopy,pos,8);auto size=ScaledPhysical_140D096B0(self,&sizeHome);D2UIRectStrc rect;rect.tPosition.nY=posCopy.nY;context=(*(unsigned long long*)&g_0000000141EDADD0);/* non-original: preserve observed context-read phase before reading returned dimensions. */_ReadWriteBarrier();unsigned long long packedSize;memcpy(&packedSize,size,8);rect.tSize.nX=(int)packedSize;rect.tSize.nY=(int)(packedSize>>32);rect.tPosition.nX=posCopy.nX;*(D2UIRectStrc*)g_0000000141EDAE30=rect;}return sub_000000014015FA50(context);}

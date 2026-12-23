@@ -44,7 +44,7 @@ static __declspec(noinline) void* sub_0000000140C0FDC0(const HashMap_140C0FDC0* 
 char* sub_0000000140C062C0();   // 0x0000000140C062C0
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 
-extern void* default_instance_;   // 0x0000000141E0F938
+extern void* Identity_default_instance_;   // 0x0000000141E0F938
 
 struct Session_140C04A40
 {
@@ -66,7 +66,7 @@ void sub_0000000140C42D80(void* pTarget, void* pMessage);   // 0x0000000140C42D8
 inline void* GetMessage(char* pManager)
 {
     void* pMessage = *(void**)(pManager + 0x50B4D0);
-    return pMessage ? pMessage : *(void**)((char*)default_instance_ + 0x20);
+    return pMessage ? pMessage : *(void**)((char*)Identity_default_instance_ + 0x20);
 }
 // Ends the current session: unless one is pending, sends the closing message to the connected client first; then
 // closes the session and clears its state.

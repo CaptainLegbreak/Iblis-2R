@@ -6,7 +6,7 @@ struct Adapter_140B2F040
 };
 
 Adapter_140B2F040* sub_0000000140B2F040();   // 0x0000000140B2F040
-extern const char g_0000000141777478[];   // 0x0000000141777478
+extern void* g_0000000141777478[];   // 0x0000000141777478
 
 struct sub_0000000140B3DD20_Link
 {
@@ -28,7 +28,7 @@ void sub_0000000140B3DD20(sub_0000000140B3DD20_Obj* pThis)
     sub_0000000140B3DD20_Link* pLink = &pThis->link;
     pLink->pPrev->pNext = pLink->pNext;
     pLink->pNext->pPrev = pLink->pPrev;
-    pThis->pVtbl = g_0000000141777478;
+    pThis->pVtbl = (const char*)g_0000000141777478;
     pLink->pPrev = pLink;
     pLink->pNext = pLink;
     Adapter_140B2F040* pRegistry = sub_0000000140B2F040();

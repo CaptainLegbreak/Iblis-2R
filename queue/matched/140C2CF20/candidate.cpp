@@ -32,7 +32,7 @@ void sub_0000000140069240(Map_140069240* pMap);   // 0x0000000140069240
 void sub_0000000140C0A870(Map_140C0A870* pMap);   // 0x0000000140C0A870
 void sub_0000000140095510(char* p0);   // 0x0000000140095510
 // iblis: differs this caller passes only the object (rcx); the longer declarations come from other call sites
-extern const char g_00000001418044C8[];   // 0x00000001418044C8
+extern char g_00000001418044C8[];   // 0x00000001418044C8
 struct IInterface140C2CF20_40
 {
     virtual void Slot0();

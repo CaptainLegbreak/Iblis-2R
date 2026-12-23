@@ -1,6 +1,6 @@
 #include "D2Assert.h"
 
-extern const int g_dwBitMasks[];   // 0x000000014165ABB0
+extern int g_dwBitMasks[];   // 0x000000014165ABB0
 
 struct BitBuffer_140CB8730
 {

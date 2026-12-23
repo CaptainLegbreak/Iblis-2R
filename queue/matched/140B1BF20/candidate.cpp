@@ -13,9 +13,10 @@ struct Object_140B1BF20
     volatile long nRefs;                    // 0x18
 };
 
-extern void* g_0000000141E53758;   // 0x0000000141E53758
+struct _RTL_SRWLOCK_STUB;
+extern _RTL_SRWLOCK_STUB g_0000000141E53758;   // 0x0000000141E53758
 // iblis: differs this unit's own types for the same values
-extern Object_140B1BF20* g_0000000141D14F48;   // 0x0000000141D14F48
+extern unsigned long long g_0000000141D14F48;   // 0x0000000141D14F48
 // iblis: differs this unit's own types for the same values
 
 static __declspec(thread) int g_LastError_140B1BF20;
@@ -26,7 +27,7 @@ inline int IsEnd_140B1BF20(Object_140B1BF20* p)
 }
 inline Object_140B1BF20* Head_140B1BF20()
 {
-    Object_140B1BF20* p = g_0000000141D14F48;
+    Object_140B1BF20* p = (*(Object_140B1BF20**)&g_0000000141D14F48);
     return !IsEnd_140B1BF20(p) ? p : nullptr;
 }
 
@@ -40,7 +41,7 @@ struct Ref_140B1BF20
 
 inline Object_140B1BF20* Find_140B1BF20(void* hObject)
 {
-    AcquireSRWLockExclusive(&g_0000000141E53758);
+    AcquireSRWLockExclusive((void**)&g_0000000141E53758);
     Object_140B1BF20* p = Head_140B1BF20();
     while (!IsEnd_140B1BF20(p))
     {
@@ -48,12 +49,12 @@ inline Object_140B1BF20* Find_140B1BF20(void* hObject)
         if (p == hObject)
         {
             _InterlockedExchangeAdd(&p->nRefs, 1);
-            ReleaseSRWLockExclusive(&g_0000000141E53758);
+            ReleaseSRWLockExclusive((void**)&g_0000000141E53758);
             return p;
         }
         p = pNext;
     }
-    ReleaseSRWLockExclusive(&g_0000000141E53758);
+    ReleaseSRWLockExclusive((void**)&g_0000000141E53758);
     g_LastError_140B1BF20 = 6;
     SetLastError(6);
     return nullptr;

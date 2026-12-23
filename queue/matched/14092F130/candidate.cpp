@@ -35,20 +35,20 @@ extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
-struct Shared_0000000140614050
+struct RefObject_00000001415BA440
 {
     virtual void Destroy(int nFlags);
     Atomic<long> nRefs;
 };
 
-extern Shared_0000000140614050* g_0000000141E2AED8;   // 0x0000000141E2AED8
+extern RefObject_00000001415BA440* g_0000000141E2AED8;   // 0x0000000141E2AED8
 // iblis: differs the same global, seen through the types this unit names
 
 struct SharedRef_14092F130
 {
-    Shared_0000000140614050* pShared;
+    RefObject_00000001415BA440* pShared;
 
-    SharedRef_14092F130(Shared_0000000140614050* p) : pShared(p)
+    SharedRef_14092F130(RefObject_00000001415BA440* p) : pShared(p)
     {
         if (pShared)
             _InterlockedIncrement(&pShared->nRefs);
@@ -100,7 +100,7 @@ struct Job_14092F130
     Atomic<bool> bDone;                // 0x2A
 };
 
-void sub_000000014092ABE0(Shared_0000000140614050* pContext);   // 0x000000014092ABE0
+void sub_000000014092ABE0(RefObject_00000001415BA440* pContext);   // 0x000000014092ABE0
 // iblis: differs the same function, seen through the types this unit names
 
 struct Owner_14092F130

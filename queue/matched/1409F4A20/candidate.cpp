@@ -91,7 +91,7 @@ struct FT_SizeRec_FT
 typedef FT_SizeRec_FT* FT_Size;
 
 // FreeType builder funcs table: 8 function pointers, 16-byte aligned in .rdata
-struct __declspec(align(16)) Builder_FuncsRec_FT
+struct __declspec(align(16)) T1_Builder_FuncsRec_FT
 {
     void* funcs[8];                         // 0x00
 };
@@ -271,7 +271,7 @@ struct T1_BuilderRec_FT
     FT_Bool metrics_only;                   // 0x5E
     void* hints_funcs;                      // 0x60
     void* hints_globals;                    // 0x68
-    Builder_FuncsRec_FT funcs;              // 0x70
+    T1_Builder_FuncsRec_FT funcs;              // 0x70
 };
 typedef T1_BuilderRec_FT* T1_Builder;
 
@@ -306,7 +306,7 @@ struct T1_DecoderRec_FT
 typedef T1_DecoderRec_FT* T1_Decoder;
 
 // FreeType t1_builder_funcs / t1_decoder_funcs (psauxmod.c)
-extern const Builder_FuncsRec_FT g_00000001416602E0;   // 0x00000001416602E0
+extern const T1_Builder_FuncsRec_FT g_00000001416602E0;   // 0x00000001416602E0
 // iblis: differs FreeType prototype; this unit spells the record types its own way
 extern const T1_Decoder_FuncsRec_FT g_0000000141660340;   // 0x0000000141660340
 

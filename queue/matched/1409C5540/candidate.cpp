@@ -1,4 +1,4 @@
-struct Unk1409C5540
+struct D2Interface14092C060Strc
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -7,10 +7,10 @@ struct Unk1409C5540
     virtual void Notify(void* pArg);   // +0x20
 };
 
-extern Unk1409C5540* g_0000000141F25B80;   // 0x0000000141F25B80
+extern D2Interface14092C060Strc* g_0000000141F25B80;   // 0x0000000141F25B80
 
 // 0x00000001409C5540
-void sub_00000001409C5540(Unk1409C5540* pThis)
+void sub_00000001409C5540(D2Interface14092C060Strc* pThis)
 {
     pThis->Notify(nullptr);
     g_0000000141F25B80->Notify(pThis);

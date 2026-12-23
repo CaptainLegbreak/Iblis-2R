@@ -12,8 +12,8 @@ struct Message_000000014071FA80;
 // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
 __declspec(noalias) void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern const char g_000000014174A3B8[];   // 0x000000014174A3B8
-class sub_0000000140D66610_Object;
-extern sub_0000000140D66610_Object* default_instance_;   // 0x0000000141DDCD50
+class Owned_14071F050;
+extern Owned_14071F050* D2RServiceDisconnect_default_instance_;   // 0x0000000141DDCD50
 // iblis: differs the same global, seen through the types this unit names
 struct Message_000000014071FA80
 {
@@ -64,7 +64,7 @@ struct Msg_140C8D470
     ~Msg_140C8D470()
     {
         pVtbl = g_000000014174A3B8;
-        if ((void*)this != (void*)default_instance_)
+        if ((void*)this != (void*)D2RServiceDisconnect_default_instance_)
         {
             if (pField18)
                 pField18->DeletingDestructor(1);

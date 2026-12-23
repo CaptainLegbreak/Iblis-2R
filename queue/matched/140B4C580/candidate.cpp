@@ -24,7 +24,7 @@ struct Request_140B4C6C0
     unsigned char bPatchBusy;        // 0x90
     unsigned char nPatchError;       // 0x91
 };
-extern const char* const g_0000000141D1C640[];   // 0x0000000141D1C640
+extern const char* g_0000000141D1C640[];   // 0x0000000141D1C640
 void sub_0000000140BD1C10(const char* szCategory, int nLevel, const char* szFunction, int nLine, const char* szFormat, ...);   // 0x0000000140BD1C10
 void sub_0000000140B4C4F0(Request_140B4C6C0* pRequest, unsigned char nState);   // 0x0000000140B4C4F0
 void sub_0000000140B4C940(Request_140B4C6C0* pRequest);   // 0x0000000140B4C940
@@ -44,9 +44,9 @@ void sub_0000000140B4C580(Request_140B4C6C0* pThis)
     if (pThis->nBaseError || pThis->nPatchError)
     {
         if (pThis->nBaseError)
-            sub_0000000140BD1C10("tact", 4, "<>", 0, "Failed to read base file for patching. Error (%u): %s", pThis->nBaseError, g_0000000141D1C640[pThis->nBaseError]);
+            sub_0000000140BD1C10("tact", 4, "<>", 0, "Failed to read base file for patching. Error (%u): %s", pThis->nBaseError, ((const char* const*)g_0000000141D1C640)[pThis->nBaseError]);
         if (pThis->nPatchError)
-            sub_0000000140BD1C10("tact", 4, "<>", 0, "Failed to download patch file for patching. Error (%u): %s", pThis->nPatchError, g_0000000141D1C640[pThis->nPatchError]);
+            sub_0000000140BD1C10("tact", 4, "<>", 0, "Failed to download patch file for patching. Error (%u): %s", pThis->nPatchError, ((const char* const*)g_0000000141D1C640)[pThis->nPatchError]);
         sub_0000000140B4C4F0(pThis, pThis->nBaseError ? pThis->nBaseError : pThis->nPatchError);
         return;
     }

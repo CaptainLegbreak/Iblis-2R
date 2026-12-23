@@ -197,7 +197,7 @@ struct Worker_140B6DA80
     int sub_0000000140B6DA80(void* pFile, int nAccess, int nTable, void* p4);   // 0x0000000140B6DA80
 };
 
-extern const char* const g_0000000141D1C710[];   // 0x0000000141D1C710
+extern const char* g_0000000141D1C710[];   // 0x0000000141D1C710
 
 // The path of a table's backing file for a version.
 inline void TablePath_140B72C20(char* szPath, unsigned long long nSize, const Tables_140B72C20* pThis, unsigned int nTable, unsigned int nVersion)
@@ -243,7 +243,7 @@ int sub_0000000140B72C20(Tables_140B72C20* pThis, unsigned int nTable, unsigned 
     {
         const unsigned int nBound = pBucket->sub_0000000140B6DA80(&tTable.tFile, pThis->nAccess, nTable, pBucket->p0040);
         if (nBound != 0)
-            sub_0000000140BD1C10("casc", 4, "<>", 0, "Cannot bind to new backing file '%s'. Error (%u): %s", szPath, nBound, g_0000000141D1C710[nBound]);
+            sub_0000000140BD1C10("casc", 4, "<>", 0, "Cannot bind to new backing file '%s'. Error (%u): %s", szPath, nBound, ((const char* const*)g_0000000141D1C710)[nBound]);
     }
     return nResult;
 }

@@ -224,7 +224,7 @@ struct GeneratedMessageReflection_140712050
 {
     void** pVtbl;                                   // 0x00
     const Descriptor_140712050* descriptor_;        // 0x08
-    const Message_140712050* default_instance_;     // 0x10
+    const Message_140712050* UserReportV4_default_instance_;     // 0x10
     const void* default_oneof_instance_;            // 0x18
     const int* offsets_;                            // 0x20
     int has_bits_offset_;                           // 0x28
@@ -240,7 +240,7 @@ struct GeneratedMessageReflection_140712050
                                          const DescriptorPool_140712050* const& descriptor_pool, void* factory, int object_size)
     {
         descriptor_ = descriptor;
-        default_instance_ = default_instance;
+        UserReportV4_default_instance_ = default_instance;
         const DescriptorPool_140712050* p = descriptor_pool;
         pVtbl = g_000000014176BFB8;
         offsets_ = offsets;
@@ -260,7 +260,7 @@ void protobuf_AddDesc_user_report_V4_2eproto();   // 0x0000000140D75AD0
 extern void* UserReportV4_descriptor_;   // 0x0000000141F64DA0
 extern void* UserReportV4_reflection_;   // 0x0000000141F64DA8
 struct Object_140D75A90;
-extern Object_140D75A90* default_instance_;   // 0x0000000141DEB8E0
+extern Object_140D75A90* UserReportV4_default_instance_;   // 0x0000000141DEB8E0
 extern const int g_00000001417A5D70[];   // 0x00000001417A5D70
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its message's reflection.
@@ -273,6 +273,6 @@ void sub_0000000140D75750()
     GOOGLE_CHECK(file != NULL);
     UserReportV4_descriptor_ = (void*)file->message_type(0);
     UserReportV4_reflection_ = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)UserReportV4_descriptor_, (Message_140712050* const&)default_instance_, (const int*)g_00000001417A5D70, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)UserReportV4_descriptor_, (Message_140712050* const&)UserReportV4_default_instance_, (const int*)g_00000001417A5D70, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0xA8);
 }

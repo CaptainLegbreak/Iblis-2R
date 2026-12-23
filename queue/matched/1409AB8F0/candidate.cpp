@@ -9,7 +9,7 @@ struct IMemory_1409AB8F0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern IMemory_1409AB8F0* g_0000000141D0CEA0;   // 0x0000000141D0CEA0
+extern void** g_0000000141D0CEA0;   // 0x0000000141D0CEA0
 // iblis: differs the same object, seen through the types this unit names
 
 IMemory_1409AB8F0* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
@@ -76,7 +76,7 @@ struct Vector_1409AB8F0
 
     static __forceinline void* Allocate(unsigned long long nBytes, unsigned long long nAlignment)
     {
-        return !nBytes ? nullptr : reinterpret_cast<IMemory_1409AB8F0*>(&g_0000000141D0CEA0)->Allocate(nBytes, nAlignment);
+        return !nBytes ? nullptr : reinterpret_cast<IMemory_1409AB8F0*>((IMemory_1409AB8F0**)&g_0000000141D0CEA0)->Allocate(nBytes, nAlignment);
     }
     __forceinline void Reserve(unsigned long long nWanted)
     {
@@ -92,7 +92,7 @@ struct Vector_1409AB8F0
             if (!bNotOwned && pData)
             {
                 void* const pMemory = pData;
-                reinterpret_cast<IMemory_1409AB8F0*>(&g_0000000141D0CEA0)->Free(pMemory);
+                reinterpret_cast<IMemory_1409AB8F0*>((IMemory_1409AB8F0**)&g_0000000141D0CEA0)->Free(pMemory);
             }
             pData = pNew;
             bNotOwned = 0;
@@ -148,7 +148,7 @@ Gap_1409AB8F0 Vector_1409AB8F0::sub_00000001409ABD60(Item_1409AB8F0* pWhere)
         if (!bNotOwned && pData)
         {
             void* const pMemory = pData;
-            reinterpret_cast<IMemory_1409AB8F0*>(&g_0000000141D0CEA0)->Free(pMemory);
+            reinterpret_cast<IMemory_1409AB8F0*>((IMemory_1409AB8F0**)&g_0000000141D0CEA0)->Free(pMemory);
         }
         pData = pNew;
         bNotOwned = 0;

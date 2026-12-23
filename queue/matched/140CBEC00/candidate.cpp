@@ -15,12 +15,12 @@ void sub_000000014066E050(Control* pControl);   // 0x000000014066E050
 extern int g_0000000141D68240;   // 0x0000000141D68240
 
 // One of the eight states and the name of its label text.
-struct StateName_140CBEC00
+struct StateName_140CBECD0
 {
     const char* pszName;
     void* pUnused;
 };
-extern const StateName_140CBEC00 g_00000001416B2D10[8];   // 0x00000001416B2D10
+extern const StateName_140CBECD0 g_00000001416B2D10[8];   // 0x00000001416B2D10
 // iblis: differs this unit's own types for the same values
 
 inline unsigned long long Length_140CBEC00(const char* psz)

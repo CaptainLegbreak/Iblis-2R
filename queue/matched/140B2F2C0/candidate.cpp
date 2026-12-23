@@ -16,7 +16,7 @@ struct SystemError_140B2F2C0
 {
     unsigned int nCode;
 };
-extern const SystemError_140B2F2C0 g_000000014165C98C;   // 0x000000014165C98C
+extern const int g_000000014165C98C;   // 0x000000014165C98C
 // iblis: differs the error code is a small struct: only that keeps it in the image's registers
 
 // The kinds of a CreateFileW argument and the UTF-16 path. Being structs decides which registers they get.
@@ -90,7 +90,7 @@ static __declspec(noinline) SystemError_140B2F2C0 sub_0000000140BC66E0(void** ph
     }
     if (nMode == 6 || nMode == 7)
         SetFilePointer(hFile, 0, nullptr, 2);
-    return g_000000014165C98C;
+    return (*(const SystemError_140B2F2C0*)&g_000000014165C98C);
 }
 
 // A text on an allocator.
@@ -141,10 +141,10 @@ struct File_140B2F2C0
         {
             *pRead = 0;
             const SystemError_140B2F2C0 tError = { GetLastError() };
-            return tError.nCode == 109 ? g_000000014165C98C : tError;
+            return tError.nCode == 109 ? (*(const SystemError_140B2F2C0*)&g_000000014165C98C) : tError;
         }
         *pRead = nRead;
-        return g_000000014165C98C;
+        return (*(const SystemError_140B2F2C0*)&g_000000014165C98C);
     }
 };
 
@@ -168,5 +168,5 @@ SystemError_140B2F2C0 sub_0000000140B2F2C0(const char* szPath, Text_140B2F2C0* p
         return tError;
     if (nRead != pText->nSize)
         return { 122 };
-    return g_000000014165C98C;
+    return (*(const SystemError_140B2F2C0*)&g_000000014165C98C);
 }

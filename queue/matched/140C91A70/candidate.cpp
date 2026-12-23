@@ -14,7 +14,7 @@ struct Owned_140C91A70
 __declspec(noalias) void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 struct Msg_140C91A70;
-extern Msg_140C91A70* default_instance_;   // 0x0000000141DDCE30
+extern void* MouseClick_default_instance_;   // 0x0000000141DDCE30
 
 // The generated protobuf message each slot starts with (vtable 0x14174F318).
 struct Msg_140C91A70
@@ -56,7 +56,7 @@ struct Msg_140C91A70
     }
     void SharedDtor()
     {
-        if (this != default_instance_)
+        if (this != (Msg_140C91A70*)MouseClick_default_instance_)
         {
             if (field1_)
                 field1_->DeletingDestructor(1);

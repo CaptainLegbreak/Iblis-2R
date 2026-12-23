@@ -20,7 +20,8 @@ struct Counted_00000001409535A0
 
 __forceinline void Add(Counted_00000001409535A0* p) { if (p) _InterlockedIncrement(&p->nUses); }
 struct Table_14092DD10;
-extern void* g_00000001419ADDE0;   // 0x00000001419ADDE0
+struct Config_1409A0670;
+extern Config_1409A0670* g_00000001419ADDE0;   // 0x00000001419ADDE0
 void sub_000000014092DD10(Table_14092DD10* pThis, unsigned int nKey);   // 0x000000014092DD10
 
 struct Owner_00000001409535A0
