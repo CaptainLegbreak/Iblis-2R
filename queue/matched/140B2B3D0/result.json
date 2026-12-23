@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B2B3D0",
+ "target": "Words_140B2B3D0::SetShiftedRight",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WordArray_140B2B3D0::Reach, WordArray_140B2B3D0::Resize, Words_140B2B3D0::Has, Words_140B2B3D0::Get, Words_140B2B3D0::Set"
+ ],
+ "functions_verified": [
+  "0x0000000140B2B3D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6187bc24d4ddb16a465a1aa6b0117f70a54066191f9ddfe6c8092edb909b439e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:23:11",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:45"
+}

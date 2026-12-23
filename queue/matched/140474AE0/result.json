@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140474AE0",
+ "target": "sub_0000000140474AE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::getObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, DATATBLS_GetDataTables, SKILLS_Calc, SKILLS_GetHighestLevelSkill, STATLIST_GetStateList, SKILLS_ApplyHitState"
+ ],
+ "functions_verified": [
+  "0x0000000140474AE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x485",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4ab",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4d1",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4f7",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5692581b4a9c3215de58401bfd18db5cf12fb33498ad95032bb5aff6d3263d29",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:31:13",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:45"
+}

@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140621770",
+ "target": "sub_0000000140621770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Component_140621770::begin, Component_140621770::end, Pool_1405905B0::Get, Initializer_140621770::Initializer_140621770"
+ ],
+ "functions_verified": [
+  "0x0000000140621770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x77",
+  "moved the static guard's initialiser inline at +0x8f (50 bytes)"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bbee5b86018552618b1ce6ad951faa6df95ed4c31c6f331611d25a7a01577df3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:27:47",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:45"
+}

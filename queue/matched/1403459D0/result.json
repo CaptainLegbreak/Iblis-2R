@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403459D0",
+ "target": "sub_00000001403459D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SUNIT_GetServerUnit, STATLIST_UnitGetStatValue, ITEMS_GetItemFormat, ITEMS_CheckItemFlag, ITEMS_HasInventoryValue, ITEMS_HasInventory, Keep, INVENTORY_GetItemCount, ITEMS_GetSocketedCount, INVENTORY_HasRoom"
+ ],
+ "functions_verified": [
+  "0x00000001403459D0",
+  "0x0000000140377260"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2e7",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fcc84b86221d261dbd9cc1cdbf2682ec44d819f43be6e02c8e36bd9624582a72",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:46:22",
+ "contributor": "claude",
+ "chat": "2r-l24p",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:44"
+}

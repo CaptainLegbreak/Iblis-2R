@@ -1,0 +1,120 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014046E1E0",
+ "target": "sub_000000014046E1E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2SummonArgStrc::D2SummonArgStrc, GetTables, GetX, GetY, GetVersion, GetMonsterCount, GetControl, GetStat, ApplyRatio, GetUMods, AddUMod, GetOwnerId, SetFlagEx, GetNode"
+ ],
+ "functions_verified": [
+  "0x0000000140297F40",
+  "0x00000001403B6880",
+  "0x000000014046E1E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x206",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140297F40"
+  },
+  {
+   "at": "+0xd0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B6880"
+  },
+  {
+   "at": "+0xf6",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B6880"
+  },
+  {
+   "at": "+0x5f",
+   "callee": "0x00000001403B6880",
+   "name": "",
+   "argument": 4,
+   "removed": "lea r9d, [rbx + 0x73]",
+   "bytes": "448d4b73"
+  },
+  {
+   "at": "+0x3a6",
+   "callee": "0x00000001404367B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8d, 0x73",
+   "bytes": "41b873000000"
+  },
+  {
+   "at": "+0x3e2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x408",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [
+  {
+   "callee": "0x00000001403B6880",
+   "name": "sub_00000001403B6880",
+   "argument": 4,
+   "zeros": 1,
+   "number": 115
+  },
+  {
+   "callee": "0x00000001404367B0",
+   "name": "sub_00000001404367B0",
+   "argument": 3,
+   "zeros": 1,
+   "number": 115
+  }
+ ],
+ "imports": {},
+ "source_sha256": "3ccf709278518a8793b93e07bb2f72c527ee0dd143f49609498b29a5f5b6cc7e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:05:42",
+ "contributor": "claude",
+ "chat": "2r-l26c",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l26c",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 11:38:27",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:45"
+}

@@ -1,0 +1,196 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014045EA70",
+ "target": "sub_000000014045EA70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2SummonArgStrc::D2SummonArgStrc, SpawnArgs_140430680::SpawnArgs_140430680, GetTables, GetX, GetY, GetPath, GetPathTarget, GetVersion, GetMonsterCount, GetControl, FindUnit, GetUserId, SetUserId, GetIdOrNone, Attach, CheckState, GetAiControl, SetOwner, GetTypeOrNone, GetUnitId, EVENT_DeleteEvent, SpawnMonster, GetTarget, SetFlagEx, GetClient, GetItemTypeRecord, GetBodyLocs"
+ ],
+ "functions_verified": [
+  "0x0000000140297F40",
+  "0x0000000140377260",
+  "0x00000001403B4750",
+  "0x00000001403B4C30",
+  "0x00000001403B4DD0",
+  "0x00000001403B6880",
+  "0x000000014045EA70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xec",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B4750"
+  },
+  {
+   "at": "+0x112",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B4750"
+  },
+  {
+   "at": "+0x206",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140297F40"
+  },
+  {
+   "at": "+0xd0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B6880"
+  },
+  {
+   "at": "+0xf6",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B6880"
+  },
+  {
+   "at": "+0x148",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B4C30"
+  },
+  {
+   "at": "+0x16e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B4C30"
+  },
+  {
+   "at": "+0x194",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B4C30"
+  },
+  {
+   "at": "+0x294",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B4DD0"
+  },
+  {
+   "at": "+0x2ba",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B4DD0"
+  },
+  {
+   "at": "+0x7e",
+   "callee": "0x00000001403B6880",
+   "name": "",
+   "argument": 4,
+   "removed": "lea r9d, [rsi + 0x2f]",
+   "bytes": "448d4e2f"
+  },
+  {
+   "at": "+0x279",
+   "callee": "0x00000001404367B0",
+   "name": "",
+   "argument": 3,
+   "removed": "mov r8d, 0x2f",
+   "bytes": "41b82f000000"
+  },
+  {
+   "at": "+0x2bc",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2e2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x308",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [
+  {
+   "callee": "0x00000001403B6880",
+   "name": "sub_00000001403B6880",
+   "argument": 4,
+   "zeros": 1,
+   "number": 47
+  },
+  {
+   "callee": "0x00000001404367B0",
+   "name": "sub_00000001404367B0",
+   "argument": 3,
+   "zeros": 1,
+   "number": 47
+  }
+ ],
+ "imports": {},
+ "source_sha256": "7ea5b3e9cacd735daeac8dcbff02c1c8e649357293c344dc773af8ff413b8ab1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:06:28",
+ "contributor": "claude",
+ "chat": "2r-l26c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l26c",
+   "contributor": "claude",
+   "claimed": "2026-12-23 14:37:53Z",
+   "released": "2026-12-23 14:54:00Z",
+   "reason": "finished source in work/, equal only with branch lane26-standin (dropped 0 of 0x1403B6880); waits on the review",
+   "compiles": 3,
+   "distance": 1028,
+   "last_problem": "sub_000000014045EA70: ours is 803 bytes, the original is 775",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:45"
+}

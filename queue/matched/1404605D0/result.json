@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404605D0",
+ "target": "sub_00000001404605D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, D2GAME_GetUnitStyle, DATATBLS_GetDifficultyLevelsTxtRecord, MONSTERS_GetAiControl, AIGENERAL_GetMinionOwner, SUNIT_IsAlive, DATATBLS_ApplyRatio, D2_Min"
+ ],
+ "functions_verified": [
+  "0x00000001404605D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x497",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "397d3662b5a326ab6c833affd6c462ea85a3050283ef26096dfee51c0607b5f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:31:10",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:45"
+}

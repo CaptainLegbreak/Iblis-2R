@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141370600",
+ "target": "sub_0000000141370600",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard_141370600::Guard_141370600, Guard_141370600::~Guard_141370600, Callback_141370600::~Callback_141370600, Service_141370600::Find, Service_141370600::GetLock, Text_141370600::Text_141370600, Text_141370600::~Text_141370600, Base_141370600::~Base_141370600, Base_141370600::Base_141370600, Request_141370600::Request_141370600, Request_141370600::~Request_141370600, Request_141370600::SetKey, Request_141370600::SetMember, Callback2_141370600::Callback2_141370600, Callback2_141370600::~Callback2_141370600"
+ ],
+ "functions_verified": [
+  "0x0000000141370600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "39a677e52ae86d0725050a61773f7d1096cb47fff377f7631b49204b97fd6622",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:46:00",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:45"
+}

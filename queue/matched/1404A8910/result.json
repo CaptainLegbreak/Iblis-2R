@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404A8910",
+ "target": "sub_00000001404A8910",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_UseSkill, PATH_GetXPosition, PATH_GetYPosition, CLIENTS_GetUnitX, CLIENTS_GetUnitY, MONSTERS_GetPathInfo, MONSTERMODE_SetVelocityParams, AITACTICS_SetAiParam, AI_RollSeed, AI_RollUnitSeed, AITACTICS_WalkToTargetWithRandomPathType, AITACTICS_WalkAwayFromTarget, AITHINK_GetSquaredDistance, MONSTERS_GetComponent"
+ ],
+ "functions_verified": [
+  "0x00000001404A8910"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5ef",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ecd6840d564b2e37a71427e33727e4599ed757948ff3715b63ff88925df27818",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:31:19",
+ "contributor": "claude",
+ "chat": "2r-l19c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:45"
+}

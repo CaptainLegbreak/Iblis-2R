@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CB6420",
+ "target": "sub_0000000140CB6420",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Widget::begin, Widget::end, Initializer_140CB6420::Initializer_140CB6420, IsBusy_140CB6420"
+ ],
+ "functions_verified": [
+  "0x0000000140CB6420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xab",
+  "moved the static guard's initialiser inline at +0xc3 (50 bytes)",
+  "padded the loop heads again for their new place"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "17ccfd08725d45eb3aaa788c5e9bb3408a4d39d7687dc2922a9ec66f7f706315",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:27:47",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:45"
+}

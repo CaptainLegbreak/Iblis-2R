@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141143590",
+ "target": "rapidjson::GenericDocument::sub_0000000141143590",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ??_GValue_141143100@@QEAAPEAXI@Z, rapidjson::MemoryStream::Peek, rapidjson::MemoryStream::Take, rapidjson::MemoryStream::Tell, rapidjson::EncodedInputStream::Peek, rapidjson::EncodedInputStream::PeekInline, rapidjson::EncodedInputStream::Take, rapidjson::EncodedInputStream::Tell, rapidjson::CrtAllocator::Realloc, rapidjson::CrtAllocator::Free, rapidjson::internal::Stack::Stack, rapidjson::internal::Stack::~Stack, rapidjson::internal::Stack::Destroy, rapidjson::internal::Stack::Clear, rapidjson::internal::Stack::Empty, rapidjson::internal::Stack::ShrinkToFit, rapidjson::internal::Stack::Resize, rapidjson::internal::Stack::GetCapacity, rapidjson::internal::Stack::GetSize, rapidjson::ParseResult::ParseResult, rapidjson::ParseResult::IsError, rapidjson::ParseResult::Clear, rapidjson::ParseResult::Set, rapidjson::GenericReader::GenericReader, rapidjson::GenericReader::Parse, rapidjson::GenericReader::HasParseError, rapidjson::GenericReader::SetParseError, rapidjson::GenericReader::ClearStack, rapidjson::GenericReader::ClearStackOnExit::ClearStackOnExit, rapidjson::GenericReader::ClearStackOnExit::~ClearStackOnExit, rapidjson::GenericReader::SkipWhitespaceAndComments, rapidjson::GenericReader::~GenericReader, SkipWhitespace, rapidjson::GenericValue::~GenericValue, rapidjson::GenericValue::operator=, rapidjson::GenericValue::RawAssign, ??_GGenericValue@rapidjson@@QEAAPEAXI@Z, rapidjson::GenericDocument::ClearStackOnExit::ClearStackOnExit, rapidjson::GenericDocument::ClearStackOnExit::~ClearStackOnExit, rapidjson::GenericDocument::ParseStream, rapidjson::GenericDocument::ClearStack, Pop"
+ ],
+ "functions_verified": [
+  "0x00000001404C5F20",
+  "0x0000000141143590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cb7cfe96c9646d25781192eedfeeae862baf7326997e74e12072e9cbd83a1cb1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:08:16",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:45"
+}
