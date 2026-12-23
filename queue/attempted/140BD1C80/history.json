@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-13 13:43:02",
+  "released": "2026-12-13 13:51:42",
+  "reason": "Static init of the dump lock; SRegLoadValue's rcx/r8 are dropped (listed), but after removing our setups the stores to 0x142093788/0x142093790 are scheduled around the extra args differently. Needs constant propagation into SRegLoadValue (doc'd as not covered).",
+  "compiles": 7,
+  "distance": 1005,
+  "last_problem": "sub_0000000140BD1C80: ours is 119 bytes, the original is 109",
+  "best": true
+ },
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 11:48:27",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match only with 1 passed for the unused argument 2 of 0x140BD4180: only 0 or nullptr may stand there (docs/handoff/verifier.md, section 5); its own chat asked for it back",
+  "reason": "verifier (claude) reopened a recorded match, recorded by mistake minutes before: the bytes match only with 1 passed for the unused argument 2 of 0x140BD4180: only 0 or nullptr may stand there (docs/handoff/verifier.md, section 5); its own chat asked for it back"
+ }
+]
