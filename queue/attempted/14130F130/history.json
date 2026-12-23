@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "Registry_14130F130::sub_000000014130F130: ours is 735 bytes, the original is 732",
   "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:01:08Z",
+  "released": "2026-12-23 04:19:05Z",
+  "reason": "right shape and size without barriers; only rdi and r14 are swapped between the constant zero and the kept parameter (640 forms of holder, owner and return tried, also with vanishing loops)",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "Registry_14130F130::sub_000000014130F130: ours is 733 bytes, the original is 732",
+  "best": true
  }
 ]

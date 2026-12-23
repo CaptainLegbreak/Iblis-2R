@@ -9,5 +9,15 @@
   "distance": 28,
   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x82; moved the static guard's initialiser inline at +0x9a (57 bytes)): sub_0000000140890690: 28 byte(s) differ, first at +0x139: ours cf 88 45 cf 48 8d 05 00 / original f7 88 45 f7 48 8d 05 3c",
   "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:01:08Z",
+  "released": "2026-12-23 04:19:05Z",
+  "reason": "C++14 copy 28 bytes off (two any slots swapped); real entt.hpp differs in one call through memory that becomes a register call as soon as the static's guard is inline",
+  "compiles": 1,
+  "distance": 28,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x82; moved the static guard's initialiser inline at +0x9a (57 bytes)): sub_0000000140890690: 28 byte(s) differ, first at +0x139: ours cf 88 45 cf 48 8d 05 00 / original f7 88 45 f7 48 8d 05 3c"
  }
 ]

@@ -8,5 +8,15 @@
   "compiles": 4,
   "distance": null,
   "last_problem": "Registry_141313170::sub_0000000141313170+0x16: __security_cookie is marked 0x14198b178 but the original uses 0x1a8b11e8f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)"
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:01:08Z",
+  "released": "2026-12-23 04:19:05Z",
+  "reason": "right shape and size without barriers; only rdi and r14 are swapped between the constant zero and the kept parameter (640 forms of holder, owner and return tried, also with vanishing loops)",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Registry_141313170::sub_0000000141313170+0x16: __security_cookie is marked 0x14198b178 but the original uses 0x1a8b11e8f. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)"
  }
 ]

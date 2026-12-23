@@ -1,8 +1,6 @@
 // iblis: std:c++17
 // Creates a service and keeps it: makes a shared holder, moves the new service into it and queues a record that refers to the holder.
 // Returns the service.
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange)
@@ -162,6 +160,24 @@ template <class T> struct SharedRef
     }
 };
 
+struct Service_14130F130
+{
+    const void* pVtbl;            // 0x00
+    char a08[0x160];
+
+    Service_14130F130(const void* pSource);   // 0x000000014134B9D0
+};
+// The service's control block; its Destroy calls the service's own.
+struct ServiceCount_14130F130 : RefCount_141313C50
+{
+    union { Service_14130F130 tObject; };         // 0x10
+
+    ServiceCount_14130F130(const void* pSource) : tObject(pSource) {}
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void Destroy() override;   // 0x000000014131A230
+    void DeleteThis() override;   // 0x0000000140087400
+};
+
 // The make_shared control block: counts, then the object in place.
 template <class T> struct RefCountObject : RefCount_141313C50
 {
@@ -173,28 +189,19 @@ template <class T> struct RefCountObject : RefCount_141313C50
     void DeleteThis() override;   // 0x0000000140087400
     
 };
-template <class T, class... A> __forceinline SharedRef<T> MakeShared(A&... a)
+template <class T, class R = RefCountObject<T>, class... A> __forceinline SharedRef<T> MakeShared(A&... a)
 {
-    void* pMemory = GetAllocator()->Allocate(sizeof(RefCountObject<T>), 0x10);
-    RefCountObject<T>* pRep;
+    void* pMemory = GetAllocator()->Allocate(sizeof(R), 0x10);
+    R* pRep;
     if (!pMemory)
         pRep = nullptr;
     else
-        pRep = new (pMemory) RefCountObject<T>(a...);
+        pRep = new (pMemory) R(a...);
     SharedRef<T> tResult;
     tResult.pObject = &pRep->tObject;
     tResult.pRefCount = reinterpret_cast<RefCount_141313C50*>(pRep);
     return tResult;
 }
-
-extern const char g_0000000141802310[];   // 0x0000000141802310
-struct Service_14130F130
-{
-    const void* pVtbl;   // 0x00
-    const void* pSecond;       // 0x08
-
-    Service_14130F130(const void* pSecond_) : pVtbl(g_0000000141802310), pSecond(pSecond_) {}
-};
 
 extern const char g_00000001417F6E50[];   // 0x00000001417F6E50
 struct Holder_14130F130
@@ -257,23 +264,14 @@ struct Registry_14130F130
     char pad00[0x48];
     Vector_141313EB0 tList;         // 0x48
 
-    Service_14130F130* sub_000000014130F130(const void* pSecond);
+    Service_14130F130* sub_000000014130F130(const void* pSource);
 };
 
 // 0x000000014130F130
-Service_14130F130* Registry_14130F130::sub_000000014130F130(const void* pSecond)
+Service_14130F130* Registry_14130F130::sub_000000014130F130(const void* pSource)
 {
     SharedRef<Holder_14130F130> tHolder = MakeShared<Holder_14130F130>();
-    tHolder.pObject->tService = MakeShared<Service_14130F130>(pSecond);
-    {
-        // Non-original, no code: one more use of the constant zero, which settles that it gets rdi.
-        bool bNone = false;
-        if (tHolder.pRefCount)
-            bNone = tHolder.pObject != nullptr;
-        if (bNone) { _ReadWriteBarrier(); }
-        // Non-original, no code: and one more use of the holder, which keeps pSecond in rsi.
-        if (tHolder.pObject) { _ReadWriteBarrier(); }
-    }
+    tHolder.pObject->tService = MakeShared<Service_14130F130, ServiceCount_14130F130>(pSource);
     tList.EmplaceBack(reinterpret_cast<const Entry_141313EB0&>(static_cast<const Owner_141313C50&>(Owner_141313C50(tHolder))));
     return tHolder.pObject->tService.pObject;
 }
