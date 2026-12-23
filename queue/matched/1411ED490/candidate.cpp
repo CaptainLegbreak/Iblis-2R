@@ -26,7 +26,6 @@ unsigned char* sub_0000000140A6C790(int nField, unsigned long long pValue, unsig
 struct Message_1411ED490;
 struct Message_1411ED240;
 extern Message_1411ED240* const DeclineInvitationRequest_default_instance_;   // 0x0000000141E0FDA8
-// iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_1411ED490
 {

@@ -4,7 +4,6 @@ void String_000000014005D060(void* pTo, void* pFrom);   // 0x000000014005D060
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417FF030[];   // 0x00000001417FF030
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 // 0x000000014136D9B0
 void** sub_000000014136D9B0(void** pThis, void** pWhere)

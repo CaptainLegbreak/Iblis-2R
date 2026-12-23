@@ -2,21 +2,13 @@
 struct Deletable_000000014126A160 { virtual ~Deletable_000000014126A160(); };
 struct Owned_140718EE0 { virtual ~Owned_140718EE0(); };
 extern Deletable_000000014126A160* g_0000000141E10240;   // 0x0000000141E10240
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014126A160* Address_default_instance_;   // 0x0000000141E10250
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014126A160* g_0000000141E10248;   // 0x0000000141E10248
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014126A160* ObjectAddress_default_instance_;   // 0x0000000141E10268
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014126A160* g_0000000141E10230;   // 0x0000000141E10230
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014126A160* ErrorInfo_default_instance_;   // 0x0000000141E10238
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014126A160* g_0000000141E10258;   // 0x0000000141E10258
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014126A160* g_0000000141E10260;   // 0x0000000141E10260
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* NO_RESPONSE_descriptor_;   // 0x0000000141F677E0
 extern void* Address_descriptor_;   // 0x0000000141F67818
 extern void* ProcessId_descriptor_;   // 0x0000000141F677E8

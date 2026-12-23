@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000141282EF0* g_0000000141E10340;   // 0x0000000141E10340
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141282EF0* g_0000000141E10338;   // 0x0000000141E10338
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* WordFilter_descriptor_;   // 0x0000000141F67A28
 extern void* WordFilters_descriptor_;   // 0x0000000141F67A08
 

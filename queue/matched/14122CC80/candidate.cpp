@@ -21,7 +21,6 @@ struct Deletable_000000014122BDE0
 };
 
 extern Deletable_000000014122BDE0* SubscribeResponse_default_instance_;   // 0x0000000141E0FFE0
-// iblis: differs this unit reads the default instance's sub-message pointer at 0x18
 
 unsigned char* sub_000000014122E820(Deletable_000000014122BDE0* pUnused, Sub_14122CC80* pMessage, unsigned char* pTarget);   // 0x000000014122E820
 // iblis: differs non-original: LTCG folded the constant field number 1 into the callee, so the caller sets no rcx

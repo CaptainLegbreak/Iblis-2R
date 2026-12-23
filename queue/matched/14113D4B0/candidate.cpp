@@ -15,7 +15,6 @@ struct Deletable_000000014128B270
     int nKeep;                              // 0x20
 };
 extern Deletable_000000014128B270* LogonCompleteNotification_default_instance_;   // 0x0000000141E10380
-// iblis: differs the configuration message's default instance, read here for its settings field
 struct Handler_14113D4B0
 {
     virtual void Slot00();

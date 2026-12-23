@@ -96,7 +96,6 @@ unsigned char* sub_00000001411ADA60(int nField, IMessage* pMessage, unsigned cha
 
 struct Message_1411EECD0;
 extern Message_1411EECD0* GetJoinVoiceTokenRequest_default_instance_;   // 0x0000000141E0FD00
-// iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_1411EECD0
 {

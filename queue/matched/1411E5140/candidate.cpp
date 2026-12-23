@@ -30,7 +30,6 @@ struct Message
 };
 
 extern Message* SubscribeRequest_default_instance_;   // 0x0000000141E0FD08
-// iblis: differs this is the message's default instance; the field reads need its type
 
 int MessageSize_14118E1C0(void* pMessage);   // 0x000000014118E1C0
 int sub_00000001411ADC60(void* pMessage);   // 0x00000001411ADC60

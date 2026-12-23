@@ -24,7 +24,6 @@ inline IAllocator* GetAllocator()
 }
 
 extern void* g_00000001417EFD18[];   // 0x00000001417EFD18
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 struct ProtoString_1413B9650;
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58

@@ -1,0 +1,93 @@
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+extern const char g_00000001417D31F8[];   // 0x00000001417D31F8
+struct ProtoString_1413B9650;
+// the shared empty string
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+// GetEmptyString(): makes sure the shared empty string exists.
+void sub_0000000140713320();   // 0x0000000140713320
+// iblis: differs legacy source spelling; ABI-identical to the verified prototype
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+
+struct UnknownFieldSet_1411C4D50
+{
+    void* pFields;
+    UnknownFieldSet_1411C4D50() : pFields(nullptr) {}
+};
+
+// A generated protobuf (2.x) message, 0x28 bytes.
+struct Message_1411C4D50
+{
+    const void* pVtbl;                         // 0x00
+    UnknownFieldSet_1411C4D50 tUnknownFields;  // 0x08
+    unsigned int aHasBits[1];                  // 0x10
+    int nCachedSize;                           // 0x14
+    unsigned char pad18[0x8];
+    unsigned int n20;
+    unsigned char pad24[0x4];
+
+    Message_1411C4D50()
+        : pVtbl(g_00000001417D31F8)
+    {
+        SharedCtor();
+    }
+    void SharedCtor()
+    {
+        sub_0000000140713320();
+        nCachedSize = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
+        n20 = 0;
+    }
+    static void* operator new(unsigned long long nSize) noexcept
+    {
+        return GetAllocator()->Allocate(nSize, 0x10);
+    }
+};
+
+struct RepeatedPtrField_1411C4D50
+{
+    Message_1411C4D50** ppElements;   // 0x00
+    int nSize;                 // 0x08
+    int nAllocated;            // 0x0C
+    int nCapacity;             // 0x10
+};
+
+// RepeatedPtrFieldBase::Reserve(): grows the element array.
+void Reserve(RepeatedPtrField_1411C4D50* pField, int nCapacity);   // 0x0000000140A692E0
+// iblis: differs legacy source spelling; ABI-identical to the verified prototype
+
+// Add(): reuses a cleared element when one is left, otherwise appends a new message.
+// 0x00000001411C4D50
+Message_1411C4D50* sub_00000001411C4D50(RepeatedPtrField_1411C4D50* pField)
+{
+    if (pField->nSize < pField->nAllocated)
+        return pField->ppElements[pField->nSize++];
+    if (pField->nAllocated == pField->nCapacity)
+        Reserve(pField, pField->nCapacity + 1);
+    Message_1411C4D50* pMessage = new Message_1411C4D50;
+    ++pField->nAllocated;
+    pField->ppElements[pField->nSize++] = pMessage;
+    return pMessage;
+}

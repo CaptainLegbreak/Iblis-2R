@@ -7,7 +7,7 @@ struct IMessage
     virtual bool IsInitialized();
 };
 
-struct Message_1412217A0
+struct Deletable_0000000140714120
 {
     void* pVtbl;                            // 0x00
     char unk0x08[0x08];
@@ -20,12 +20,12 @@ struct Message_1412217A0
     int nItems;                             // 0x48
 };
 
-extern Message_1412217A0* SubscribeRequest_default_instance_;   // 0x0000000141E0FF68
+extern Deletable_0000000140714120* SubscribeRequest_default_instance_;   // 0x0000000141E0FF68
 
 // IsInitialized: both required fields must be set, each sub-message (or the default instance's) must be
 // initialized, and every repeated item too.
 // 0x000000014121E4C0
-bool sub_000000014121E4C0(Message_1412217A0* pThis)
+bool sub_000000014121E4C0(Deletable_0000000140714120* pThis)
 {
     if ((pThis->nHasBits & 6) != 6)
         return false;

@@ -30,8 +30,7 @@ struct Deletable_1412BF2D0
 };
 
 extern Deletable_1412BF2D0* g_0000000141E10560;   // 0x0000000141E10560
-extern Deletable_1412BF2D0* g_0000000141F67EC0;   // 0x0000000141F67EC0
-// iblis: differs the body deletes it through slot 0 with 1, so it points to an object with a virtual destructor
+extern Deletable_1412BF2D0* BGSMethodOptions_reflection_;   // 0x0000000141F67EC0
 extern void* g_0000000141E10568;   // 0x0000000141E10568
 
 // Deletes the two singletons, then frees the buffer through the default allocator.
@@ -39,7 +38,7 @@ extern void* g_0000000141E10568;   // 0x0000000141E10568
 void sub_00000001412BF2D0()
 {
     delete g_0000000141E10560;
-    delete g_0000000141F67EC0;
+    delete BGSMethodOptions_reflection_;
     IAllocator* pAllocator = GetAllocator();
     if (g_0000000141E10568)
         pAllocator->Free(g_0000000141E10568);

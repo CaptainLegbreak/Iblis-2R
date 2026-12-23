@@ -19,7 +19,6 @@ struct Deletable_00000001412B9850
 };
 
 extern Deletable_00000001412B9850* ActiveChannelDescription_default_instance_;   // 0x0000000141E10528
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 int MessageSize_1411AD2E0(Sub1_1411E5D00* pMessage);   // 0x00000001411AD2E0
 int sub_00000001411ADC60(Sub2_1411E5D00* pMessage);   // 0x00000001411ADC60
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)

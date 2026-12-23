@@ -6,7 +6,6 @@ struct Owned_140718EE0;
 void* sub_0000000140A6A0B0(void* pManager, void* pKey, Owned_140718EE0* pValue);   // 0x0000000140A6A0B0
 struct Deletable_1412BF2D0;
 extern Deletable_1412BF2D0* g_0000000141E10560;   // 0x0000000141E10560
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern void* BGSMethodOptions_descriptor_;   // 0x0000000141F67EC8
 
 // 0x00000001412BF280

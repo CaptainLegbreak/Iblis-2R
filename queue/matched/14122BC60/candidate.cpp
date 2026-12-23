@@ -2,19 +2,12 @@
 struct Deletable_000000014122BDE0 { virtual ~Deletable_000000014122BDE0(); };
 struct Owned_140718EE0 { virtual ~Owned_140718EE0(); };
 extern Deletable_000000014122BDE0* g_0000000141E0FFE8;   // 0x0000000141E0FFE8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014122BDE0* SubscribeResponse_default_instance_;   // 0x0000000141E0FFE0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014122BDE0* g_0000000141E0FFF8;   // 0x0000000141E0FFF8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014122BDE0* g_0000000141E0FFF0;   // 0x0000000141E0FFF0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014122BDE0* GetStateResponse_default_instance_;   // 0x0000000141E10010
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014122BDE0* BlockPlayerRequest_default_instance_;   // 0x0000000141E10008
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014122BDE0* UnblockPlayerRequest_default_instance_;   // 0x0000000141E10000
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* SubscribeRequest_descriptor_;   // 0x0000000141F67318
 extern void* SubscribeResponse_descriptor_;   // 0x0000000141F672D0
 extern void* UnsubscribeRequest_descriptor_;   // 0x0000000141F672B8

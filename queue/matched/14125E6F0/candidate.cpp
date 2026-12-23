@@ -13,7 +13,6 @@ void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
 void sub_0000000140A7CCF0(void* p0);   // 0x0000000140A7CCF0
 
 extern void* g_00000001417F45D8[];   // 0x00000001417F45D8
-// iblis: differs the global is a byte block in the verified tree; this unit uses pointer-size slots at the same address.
 
 // The reply message, built empty on the stack.
 struct Reply_14123A930

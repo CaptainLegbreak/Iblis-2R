@@ -182,7 +182,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_playe
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x000000014126A2D0
 extern const char g_00000001417E7FF0[];   // 0x00000001417E7FF0
 void* sub_000000014125EFD0(void* pArg1, void* pArg2);   // 0x000000014125EFD0
-extern const char g_00000001417E88C0[];   // 0x00000001417E88C0
+extern void* g_00000001417E88C0[];   // 0x00000001417E88C0
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static Deletable_000000014125F150* g_0000000141E101E8;   // 0x0000000141E101E8
 extern const char g_00000001417E8828[];   // 0x00000001417E8828
@@ -215,7 +215,7 @@ struct Object1_14125F2A0
     int nCachedSize;
     Object1_14125F2A0()
     {
-        pVtbl = g_00000001417E88C0;
+        pVtbl = (const char*)g_00000001417E88C0;
         p08 = nullptr;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

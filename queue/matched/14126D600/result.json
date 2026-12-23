@@ -19,5 +19,17 @@
  "attempts": 5,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 23:33:46"
+ "verified": "2026-12-15 23:33:46",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:12:54Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

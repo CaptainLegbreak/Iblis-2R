@@ -10,11 +10,8 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000141223990* g_0000000141E0FFA0;   // 0x0000000141E0FFA0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141223990* g_0000000141E0FF98;   // 0x0000000141E0FF98
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141223990* g_0000000141E0FF90;   // 0x0000000141E0FF90
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* ContentHandleRequest_descriptor_;   // 0x0000000141F67220
 extern void* GetTitleIconsRequest_descriptor_;   // 0x0000000141F67210
 extern void* GetTitleIconsResponse_descriptor_;   // 0x0000000141F67200

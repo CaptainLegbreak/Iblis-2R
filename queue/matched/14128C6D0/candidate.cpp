@@ -59,7 +59,7 @@ struct ProtoString_1413B9650
 
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417EE230[];   // 0x00000001417EE230
+extern void* g_00000001417EE230[];   // 0x00000001417EE230
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
@@ -90,7 +90,7 @@ struct Message_14128C6D0 : Base_14128C6D0
 // 0x000000014128C6D0
 void sub_000000014128C6D0(Message_14128C6D0* pMessage)
 {
-    pMessage->pVtbl = g_00000001417EE230;
+    pMessage->pVtbl = (const char*)g_00000001417EE230;
     if (pMessage->pString18 != g_0000000141DEAF58)
         delete pMessage->pString18;
     if (pMessage->pString20 != g_0000000141DEAF58)

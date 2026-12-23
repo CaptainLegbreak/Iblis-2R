@@ -38,7 +38,7 @@ struct Message_14119DD40
 };
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-extern const char g_00000001417CE248[];   // 0x00000001417CE248
+extern char g_00000001417CE248[];   // 0x00000001417CE248
 extern Message_14119DD40* g_0000000141E0F9C8;   // 0x0000000141E0F9C8
 // iblis: differs the default instance of this message, compared with the object being destroyed
 

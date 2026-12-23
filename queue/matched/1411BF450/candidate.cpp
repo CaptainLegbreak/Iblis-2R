@@ -33,7 +33,7 @@ struct ProtoString_1413B9650
 
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417D19B8[];   // 0x00000001417D19B8
+extern void* g_00000001417D19B8[];   // 0x00000001417D19B8
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
@@ -64,7 +64,6 @@ struct Message_1411BF9E0 : Base_1411BF450
     ~Message_1411BF9E0();
 };
 extern Message_1411BF9E0* g_0000000141E0FB48;   // 0x0000000141E0FB48
-// iblis: differs the default instance of this message, compared with the object being destroyed
 
 // Deletes the string unless it is the shared empty one, and the owned submessage unless this is the default instance.
 // 0x00000001411BF450
@@ -73,11 +72,11 @@ Message_1411BF9E0::~Message_1411BF9E0()
     // non-original: the class's vtable store, written once per branch so it stays after the first string check
     if (pString20 != g_0000000141DEAF58)
     {
-        pVtbl = g_00000001417D19B8;
+        pVtbl = (const char*)g_00000001417D19B8;
         delete pString20;
     }
     else
-        pVtbl = g_00000001417D19B8;
+        pVtbl = (const char*)g_00000001417D19B8;
     if (this != g_0000000141E0FB48 && pOwned)
         pOwned->DeletingDestructor(1);
 }

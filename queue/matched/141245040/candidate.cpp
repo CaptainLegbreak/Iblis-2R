@@ -2,19 +2,12 @@
 struct Deletable_00000001412451C0 { virtual ~Deletable_00000001412451C0(); };
 struct Owned_140718EE0 { virtual ~Owned_140718EE0(); };
 extern Deletable_00000001412451C0* g_0000000141E100E0;   // 0x0000000141E100E0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412451C0* g_0000000141E100F8;   // 0x0000000141E100F8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412451C0* g_0000000141E100D0;   // 0x0000000141E100D0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412451C0* g_0000000141E100E8;   // 0x0000000141E100E8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412451C0* g_0000000141E100F0;   // 0x0000000141E100F0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412451C0* g_0000000141E100C8;   // 0x0000000141E100C8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412451C0* g_0000000141E100D8;   // 0x0000000141E100D8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* FriendAddedNotification_descriptor_;   // 0x0000000141F674D8
 extern void* FriendRemovedNotification_descriptor_;   // 0x0000000141F674C8
 extern void* ReceivedInvitationAddedNotification_descriptor_;   // 0x0000000141F674A0

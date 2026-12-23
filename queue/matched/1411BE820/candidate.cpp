@@ -33,7 +33,7 @@ struct ProtoString_1413B9650
 
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417D2378[];   // 0x00000001417D2378
+extern void* g_00000001417D2378[];   // 0x00000001417D2378
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // Deletes an owned string field unless it is the shared empty string.
@@ -51,7 +51,7 @@ inline void DestroyString_1411BE820(ProtoString_1413B9650* text)
 }
 
 struct Message;
-extern Message* default_instance_;   // 0x0000000141E0FB50
+extern Message* g_0000000141E0FB50;   // 0x0000000141E0FB50
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 struct Owned_1411BE820
@@ -73,11 +73,11 @@ struct Object_1411BE7C0
 // 0x00000001411BE820
 Object_1411BE7C0::~Object_1411BE7C0()
 {
-    vptr = g_00000001417D2378;
+    vptr = (const char*)g_00000001417D2378;
     DestroyString_1411BE820(p20);
     DestroyString_1411BE820(p28);
     DestroyString_1411BE820(p30);
-    if (this != reinterpret_cast<Object_1411BE7C0*>(default_instance_) && pChild)
+    if (this != reinterpret_cast<Object_1411BE7C0*>(g_0000000141E0FB50) && pChild)
         pChild->Destroy(1);
     sub_0000000140A7CCF0(aMetadata);
     vptr = g_000000014176C5F0;

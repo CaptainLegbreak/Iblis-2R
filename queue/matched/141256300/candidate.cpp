@@ -5,7 +5,6 @@ void sub_0000000140713320();   // 0x0000000140713320
 // iblis: differs this unit's own view of the types; same registers and sizes
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// iblis: differs this unit's own view of the types; same registers and sizes
 extern void* g_00000001417DC188[];   // 0x00000001417DC188
 
 struct Reply_141256300;

@@ -10,13 +10,10 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000140714120* g_0000000141E10100;   // 0x0000000141E10100
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* g_0000000141E10110;   // 0x0000000141E10110
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* g_0000000141E10108;   // 0x0000000141E10108
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* Notification_default_instance_;   // 0x0000000141E10118
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* UserDescription_descriptor_;   // 0x0000000141F67538
 extern void* Filter_descriptor_;   // 0x0000000141F67550
 extern void* SendNotificationOptions_descriptor_;   // 0x0000000141F67530

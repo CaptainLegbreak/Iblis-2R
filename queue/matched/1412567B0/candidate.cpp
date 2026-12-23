@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000141256830* g_0000000141E10160;   // 0x0000000141E10160
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141256830* g_0000000141E10168;   // 0x0000000141E10168
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* GetEventOptions_descriptor_;   // 0x0000000141F67610
 extern void* ViewMarker_descriptor_;   // 0x0000000141F67608
 

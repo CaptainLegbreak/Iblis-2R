@@ -12,7 +12,6 @@ struct Object_14131BF80
 };
 
 extern Object_14131BF80 g_0000000142621FC0;   // 0x0000000142621FC0
-// iblis: differs this unit builds the object there; the other unit only takes its address
 
 void sub_00000001415DAC60();   // 0x00000001415DAC60
 // iblis: differs the static's destructor ; LTCG folded its this pointer to the global

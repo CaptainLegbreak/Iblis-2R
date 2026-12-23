@@ -18,7 +18,6 @@ namespace SecondInstance_141250700
     extern Deletable_00000001412507B0* default_instance_;   // 0x0000000141E10128
 }
 extern Deletable_00000001412507B0* PublishRequest_default_instance_;   // 0x0000000141E10130
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* SubscribeRequest_descriptor_;   // 0x0000000141F675A8
 extern void* UnsubscribeRequest_descriptor_;   // 0x0000000141F67580
 extern void* PublishRequest_descriptor_;   // 0x0000000141F67598

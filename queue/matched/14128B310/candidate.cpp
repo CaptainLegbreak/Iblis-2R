@@ -174,7 +174,7 @@ extern const char g_00000001417EDDF0[];   // 0x00000001417EDDF0
 void* sub_000000014128B1C0(void* p1, void* p2);   // 0x000000014128B1C0
 extern const char g_00000001417EE2C8[];   // 0x00000001417EE2C8
 extern const char g_00000001417EE360[];   // 0x00000001417EE360
-extern const char g_00000001417EE230[];   // 0x00000001417EE230
+extern void* g_00000001417EE230[];   // 0x00000001417EE230
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
@@ -244,7 +244,7 @@ struct Object3_14128B310
     void* p28;
     Object3_14128B310()
     {
-        pVtbl = g_00000001417EE230;
+        pVtbl = (const char*)g_00000001417EE230;
         p08 = nullptr;
         sub_0000000140713320();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;

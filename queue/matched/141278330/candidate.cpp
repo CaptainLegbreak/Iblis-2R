@@ -173,7 +173,6 @@ struct Message_141278330
 };
 
 extern Message_141278330* default_instance_;   // 0x0000000141E10290
-// iblis: differs this is the message's default instance; the field reads need its type
 
 inline IMessage* Message_141278330::fourth() const
 {

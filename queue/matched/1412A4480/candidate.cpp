@@ -5,17 +5,15 @@ struct Deletable_00000001412A4480
 };
 
 extern Deletable_00000001412A4480* Invitation_default_instance_;   // 0x0000000141E10488
-extern Deletable_00000001412A4480* g_0000000141F67CC0;   // 0x0000000141F67CC0
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_00000001412A4480* Invitation_reflection_;   // 0x0000000141F67CC0
 extern Deletable_00000001412A4480* InvitationParams_default_instance_;   // 0x0000000141E10480
-extern Deletable_00000001412A4480* g_0000000141F67CE0;   // 0x0000000141F67CE0
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_00000001412A4480* InvitationParams_reflection_;   // 0x0000000141F67CE0
 
 // 0x00000001412A4480
 void sub_00000001412A4480()
 {
     delete Invitation_default_instance_;
-    delete g_0000000141F67CC0;
+    delete Invitation_reflection_;
     delete InvitationParams_default_instance_;
-    delete g_0000000141F67CE0;
+    delete InvitationParams_reflection_;
 }

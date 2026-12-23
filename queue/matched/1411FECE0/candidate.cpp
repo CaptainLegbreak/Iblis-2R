@@ -10,17 +10,11 @@ struct Owned_140718EE0
 };
 
 extern Deletable_00000001411FEE30* WhisperNotification_default_instance_;   // 0x0000000141E0FE10
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001411FEE30* WhisperEchoNotification_default_instance_;   // 0x0000000141E0FE08
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001411FEE30* TypingIndicatorNotification_default_instance_;   // 0x0000000141E0FE20
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001411FEE30* AdvanceViewTimeNotification_default_instance_;   // 0x0000000141E0FE18
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001411FEE30* WhisperUpdatedNotification_default_instance_;   // 0x0000000141E0FE00
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001411FEE30* AdvanceClearTimeNotification_default_instance_;   // 0x0000000141E0FE28
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* WhisperNotification_descriptor_;   // 0x0000000141F66EC0
 extern void* WhisperEchoNotification_descriptor_;   // 0x0000000141F66F08
 extern void* TypingIndicatorNotification_descriptor_;   // 0x0000000141F66EB8

@@ -129,11 +129,8 @@ struct PoolTable_141371FD0
 extern DefaultAllocator* g_pAllocator;   // 0x0000000141F2E780
 // iblis: differs the same global, seen through the types this unit names
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-// iblis: differs the same global, seen through the types this unit names
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-// iblis: differs the same global, seen through the types this unit names
 extern const char g_00000001417320F0[];   // 0x00000001417320F0
-// iblis: differs the same global, seen through the types this unit names
 extern const void* const g_00000001417FF340[];   // 0x00000001417FF340
 struct Hash_141371FD0
 {

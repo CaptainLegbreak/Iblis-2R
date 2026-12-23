@@ -10,7 +10,8 @@ struct Message_141E0FAD0
 {
     static Message* default_instance_;   // 0x0000000141E0FAD0
 };
-extern void* g_0000000141E0FAB0;   // 0x0000000141E0FAB0
+struct Message_1411B64D0;
+extern Message_1411B64D0* g_0000000141E0FAB0;   // 0x0000000141E0FAB0
 struct Message_141E0FAB8
 {
     static Message* default_instance_;   // 0x0000000141E0FAB8
@@ -27,8 +28,8 @@ struct Default_1411BB4E0
 {
     static Default_1411BB4E0* default_instance_;   // 0x0000000141E0FB20
 };
-extern void* g_0000000141E0FAD8;   // 0x0000000141E0FAD8
-extern void* g_0000000141E0FB30;   // 0x0000000141E0FB30
+extern Message_1411B64D0* g_0000000141E0FAD8;   // 0x0000000141E0FAD8
+extern Message_1411B64D0* g_0000000141E0FB30;   // 0x0000000141E0FB30
 struct Message_141E0FB18
 {
     static Message* default_instance_;   // 0x0000000141E0FB18
@@ -41,9 +42,9 @@ struct Message_141E0FB28
 {
     static Message* default_instance_;   // 0x0000000141E0FB28
 };
-extern void* g_0000000141E0FB08;   // 0x0000000141E0FB08
-extern void* RefreshSessionKeyRequest_default_instance_;   // 0x0000000141E0FB00
-extern void* g_0000000141E0FAF0;   // 0x0000000141E0FAF0
+extern Message_1411B64D0* g_0000000141E0FB08;   // 0x0000000141E0FB08
+extern Message_1411B64D0* RefreshSessionKeyRequest_default_instance_;   // 0x0000000141E0FB00
+extern Message_1411B64D0* g_0000000141E0FAF0;   // 0x0000000141E0FAF0
 struct Message_141E0FB40
 {
     static Message* default_instance_;   // 0x0000000141E0FB40
@@ -118,11 +119,11 @@ void* sub_00000001411B6060(void* p1, void* p2)
     void* pName0 = CreateSessionRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName0, static_cast<Owned_140718EE0*>(pInstance0));
-    void* pInstance1 = g_0000000141E0FAB0;
+    void* pInstance1 = (void*)g_0000000141E0FAB0;
     if (!pInstance1)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_service_2eproto();
-        pInstance1 = g_0000000141E0FAB0;
+        pInstance1 = (void*)g_0000000141E0FAB0;
     }
     void* pName1 = CreateSessionResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
@@ -163,20 +164,20 @@ void* sub_00000001411B6060(void* p1, void* p2)
     void* pName5 = GetSessionStateByBenefactorResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName5, static_cast<Owned_140718EE0*>(pInstance5));
-    void* pInstance6 = g_0000000141E0FAD8;
+    void* pInstance6 = (void*)g_0000000141E0FAD8;
     if (!pInstance6)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_service_2eproto();
-        pInstance6 = g_0000000141E0FAD8;
+        pInstance6 = (void*)g_0000000141E0FAD8;
     }
     void* pName6 = MarkSessionsAliveRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName6, static_cast<Owned_140718EE0*>(pInstance6));
-    void* pInstance7 = g_0000000141E0FB30;
+    void* pInstance7 = (void*)g_0000000141E0FB30;
     if (!pInstance7)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_service_2eproto();
-        pInstance7 = g_0000000141E0FB30;
+        pInstance7 = (void*)g_0000000141E0FB30;
     }
     void* pName7 = MarkSessionsAliveResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
@@ -208,29 +209,29 @@ void* sub_00000001411B6060(void* p1, void* p2)
     void* pName10 = GetSignedSessionStateRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName10, static_cast<Owned_140718EE0*>(pInstance10));
-    void* pInstance11 = g_0000000141E0FB08;
+    void* pInstance11 = (void*)g_0000000141E0FB08;
     if (!pInstance11)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_service_2eproto();
-        pInstance11 = g_0000000141E0FB08;
+        pInstance11 = (void*)g_0000000141E0FB08;
     }
     void* pName11 = GetSignedSessionStateResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName11, static_cast<Owned_140718EE0*>(pInstance11));
-    void* pInstance12 = RefreshSessionKeyRequest_default_instance_;
+    void* pInstance12 = (void*)RefreshSessionKeyRequest_default_instance_;
     if (!pInstance12)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_service_2eproto();
-        pInstance12 = RefreshSessionKeyRequest_default_instance_;
+        pInstance12 = (void*)RefreshSessionKeyRequest_default_instance_;
     }
     void* pName12 = RefreshSessionKeyRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName12, static_cast<Owned_140718EE0*>(pInstance12));
-    void* pInstance13 = g_0000000141E0FAF0;
+    void* pInstance13 = (void*)g_0000000141E0FAF0;
     if (!pInstance13)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsession_service_2eproto();
-        pInstance13 = g_0000000141E0FAF0;
+        pInstance13 = (void*)g_0000000141E0FAF0;
     }
     void* pName13 = RefreshSessionKeyResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();

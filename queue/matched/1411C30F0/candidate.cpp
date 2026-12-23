@@ -10,13 +10,9 @@ struct Owned_140718EE0
 };
 
 extern Deletable_00000001411C31E0* g_0000000141E0FB68;   // 0x0000000141E0FB68
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001411C31E0* g_0000000141E0FB60;   // 0x0000000141E0FB60
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001411C31E0* GetAllValuesForAttributeRequest_default_instance_;   // 0x0000000141E0FB58
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001411C31E0* g_0000000141E0FB70;   // 0x0000000141E0FB70
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* ProcessTaskRequest_descriptor_;   // 0x0000000141F66918
 extern void* ProcessTaskResponse_descriptor_;   // 0x0000000141F66910
 extern void* GetAllValuesForAttributeRequest_descriptor_;   // 0x0000000141F66948

@@ -31,11 +31,9 @@ struct Deletable_0000000140714120
 };
 
 extern Deletable_0000000140714120* g_0000000141E10558;   // 0x0000000141E10558
-extern Deletable_0000000140714120* g_0000000141F67EB8;   // 0x0000000141F67EB8
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_0000000140714120* BGSServiceOptions_reflection_;   // 0x0000000141F67EB8
 extern Deletable_0000000140714120* g_0000000141E10540;   // 0x0000000141E10540
-extern Deletable_0000000140714120* g_0000000141F67EB0;   // 0x0000000141F67EB0
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_0000000140714120* SDKServiceOptions_reflection_;   // 0x0000000141F67EB0
 extern void* g_0000000141E10550;   // 0x0000000141E10550
 extern void* g_0000000141E10548;   // 0x0000000141E10548
 
@@ -44,9 +42,9 @@ extern void* g_0000000141E10548;   // 0x0000000141E10548
 void sub_00000001412BD530()
 {
     delete g_0000000141E10558;
-    delete g_0000000141F67EB8;
+    delete BGSServiceOptions_reflection_;
     delete g_0000000141E10540;
-    delete g_0000000141F67EB0;
+    delete SDKServiceOptions_reflection_;
     IAllocator* pAllocator = GetAllocator();
     if (g_0000000141E10550 != nullptr)
         pAllocator->Free(g_0000000141E10550);

@@ -10,13 +10,9 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000141286370* LogonRequest_default_instance_;   // 0x0000000141E10350
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141286370* g_0000000141E10358;   // 0x0000000141E10358
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141286370* g_0000000141E10360;   // 0x0000000141E10360
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141286370* g_0000000141E10348;   // 0x0000000141E10348
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* LogonRequest_descriptor_;   // 0x0000000141F67A60
 extern void* VerifyAuthTokenRequest_descriptor_;   // 0x0000000141F67A38
 extern void* GenerateAuthTokenRequest_descriptor_;   // 0x0000000141F67A50

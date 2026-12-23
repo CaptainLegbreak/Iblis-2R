@@ -176,7 +176,6 @@ inline unsigned char* WriteMessageToArray(int nField, const SubMessage_14123EC60
 
 struct Message_14123EB70;
 extern Message_14123EB70* GetFriendsRequest_default_instance_;   // 0x0000000141E10038
-// iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_14123EB70
 {

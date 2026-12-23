@@ -17,7 +17,6 @@ template<class T> struct Atomic
     }
 };
 extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
-// iblis: differs the same global, seen through the types this unit names
 
 struct IAllocator_415AEB00
 {

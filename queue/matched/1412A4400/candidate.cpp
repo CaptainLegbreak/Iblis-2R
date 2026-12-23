@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_00000001412A4480* Invitation_default_instance_;   // 0x0000000141E10488
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412A4480* InvitationParams_default_instance_;   // 0x0000000141E10480
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* Invitation_descriptor_;   // 0x0000000141F67CD0
 extern void* InvitationParams_descriptor_;   // 0x0000000141F67CD8
 

@@ -28,7 +28,7 @@ inline IAllocator* GetAllocator()
 void Member_140079D20(char* pThis);   // 0x0000000140085E30
 // iblis: differs the destructor takes only its object; the four-argument declarations come from other call sites
 // The retail linker folded two identical vtables onto one address; the code still loads each separately.
-extern const char g_00000001417743D0[];   // 0x00000001417743D0
+extern void* g_00000001417743D0[];   // 0x00000001417743D0
 extern const char g_00000001417743D0_Second[];   // 0x00000001417743D0
 
 struct Object_14130BD50
@@ -47,7 +47,7 @@ Object_14130BD50* sub_000000014130BD50(Object_14130BD50* pObject, unsigned int n
 {
     Member_140079D20(pObject->tMember);
     pObject->pSecondVtbl = g_00000001417743D0_Second;
-    pObject->pVtbl = g_00000001417743D0;
+    pObject->pVtbl = (const char*)g_00000001417743D0;
     if (nFlags & 1)
     {
         GetAllocator()->Free(pObject);

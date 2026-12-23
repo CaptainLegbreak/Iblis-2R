@@ -5,17 +5,15 @@ struct Deletable_0000000141266DA0
 };
 
 extern Deletable_0000000141266DA0* g_0000000141E10228;   // 0x0000000141E10228
-extern Deletable_0000000141266DA0* g_0000000141F677B0;   // 0x0000000141F677B0
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_0000000141266DA0* RPCMethodConfig_reflection_;   // 0x0000000141F677B0
 extern Deletable_0000000141266DA0* g_0000000141E10220;   // 0x0000000141E10220
-extern Deletable_0000000141266DA0* g_0000000141F677C0;   // 0x0000000141F677C0
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_0000000141266DA0* RPCMeterConfig_reflection_;   // 0x0000000141F677C0
 
 // 0x0000000141266DA0
 void sub_0000000141266DA0()
 {
     delete g_0000000141E10228;
-    delete g_0000000141F677B0;
+    delete RPCMethodConfig_reflection_;
     delete g_0000000141E10220;
-    delete g_0000000141F677C0;
+    delete RPCMeterConfig_reflection_;
 }

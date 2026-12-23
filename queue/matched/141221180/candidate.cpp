@@ -182,7 +182,6 @@ static const char* const s_marker_00000001411C5AE0 = "Message_00000001411C5AE0::
 
 struct Message141221330;
 extern Message141221330* BatchSubscribeRequest_default_instance_;   // 0x0000000141E0FF50
-// iblis: differs the shared default-instance global is viewed as the +0x18 pointer field for this MergeFrom
 
 struct Default_0000000141E0FF50
 {

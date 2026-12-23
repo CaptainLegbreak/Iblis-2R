@@ -1,4 +1,4 @@
-extern const char g_00000001417EA208[];   // 0x00000001417EA208
+extern void* g_00000001417EA208[];   // 0x00000001417EA208
 
 struct sub_000000014126D530_List
 {
@@ -28,7 +28,7 @@ void sub_000000014126F7D0(sub_000000014126D530_Object* pObject, const void* pSou
 // 0x000000014126D600
 sub_000000014126D530_Object* sub_000000014126D600(sub_000000014126D530_Object* pObject, const void* pSource)
 {
-    pObject->pVtbl = g_00000001417EA208;
+    pObject->pVtbl = (const char*)g_00000001417EA208;
     pObject->pUnk08 = nullptr;
     pObject->tList30.pFirst = nullptr;
     pObject->tList30.pLast = nullptr;

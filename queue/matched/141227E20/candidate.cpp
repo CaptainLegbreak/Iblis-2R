@@ -87,11 +87,10 @@ struct IMessage;
 
 unsigned char* sub_0000000141228220(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x0000000141228220
 
-struct Message_141227E20;
-extern Message_141227E20* TitleIconContentHandle_default_instance_;   // 0x0000000141E0FFA8
-// iblis: differs this is the message's default instance; the field reads need its type
+struct Deletable_0000000141226A80;
+extern Deletable_0000000141226A80* TitleIconContentHandle_default_instance_;   // 0x0000000141E0FFA8
 
-struct Message_141227E20
+struct Deletable_0000000141226A80
 {
     void* pVtbl;
     Metadata_141227E20 tMetadata;   // 0x08
@@ -114,7 +113,7 @@ struct Message_141227E20
 };
 
 // 0x0000000141227E20
-unsigned char* Message_141227E20::Serialize(unsigned char* pTarget)
+unsigned char* Deletable_0000000141226A80::Serialize(unsigned char* pTarget)
 {
     if (HasBit(0))
         pTarget = sub_0000000140719C70(1, nValue, pTarget);

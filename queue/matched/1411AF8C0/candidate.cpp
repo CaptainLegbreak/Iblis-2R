@@ -180,7 +180,7 @@ extern void* g_00000001417CFD20[];   // 0x00000001417CFD20
 extern void* g_0000000141E0FA80;   // 0x0000000141E0FA80
 extern const char g_00000001417D00B0[];   // 0x00000001417D00B0
 extern void* g_0000000141E0FA70;   // 0x0000000141E0FA70
-extern const char g_00000001417CFA28[];   // 0x00000001417CFA28
+extern void* g_00000001417CFA28[];   // 0x00000001417CFA28
 extern void* GetRanksByClubIdRequest_default_instance_;   // 0x0000000141E0FA50
 extern const char g_00000001417CFB58[];   // 0x00000001417CFB58
 extern void* g_0000000141E0FA58;   // 0x0000000141E0FA58
@@ -453,7 +453,7 @@ struct Object11_1411AF8C0
     void* p28;
     Object11_1411AF8C0()
     {
-        pVtbl = g_00000001417CFA28;
+        pVtbl = (const char*)g_00000001417CFA28;
         p08 = nullptr;
         sub_0000000140713320();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;

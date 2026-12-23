@@ -169,7 +169,6 @@ static const char* const s_marker_000000014122A690 = "Message_000000014122A690::
 
 struct Deletable_000000014122BDE0;
 extern Deletable_000000014122BDE0* UnblockPlayerRequest_default_instance_;   // 0x0000000141E10000
-// iblis: differs the shared default-instance global is viewed as the +0x18 pointer field for this MergeFrom
 
 struct Default_0000000141E10000
 {

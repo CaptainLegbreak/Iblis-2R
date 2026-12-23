@@ -5,17 +5,15 @@ struct Deletable_00000001412C1B30
 };
 
 extern Deletable_00000001412C1B30* g_0000000141E10578;   // 0x0000000141E10578
-extern Deletable_00000001412C1B30* g_0000000141F67EF0;   // 0x0000000141F67EF0
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_00000001412C1B30* ChallengeExternalRequest_reflection_;   // 0x0000000141F67EF0
 extern Deletable_00000001412C1B30* g_0000000141E10570;   // 0x0000000141E10570
-extern Deletable_00000001412C1B30* g_0000000141F67ED8;   // 0x0000000141F67ED8
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_00000001412C1B30* ChallengeExternalResult_reflection_;   // 0x0000000141F67ED8
 
 // 0x00000001412C1B30
 void sub_00000001412C1B30()
 {
     delete g_0000000141E10578;
-    delete g_0000000141F67EF0;
+    delete ChallengeExternalRequest_reflection_;
     delete g_0000000141E10570;
-    delete g_0000000141F67ED8;
+    delete ChallengeExternalResult_reflection_;
 }

@@ -36,8 +36,7 @@ struct Category_14135F170
     char pad10[0x18];
     Sink_14135F170* pSink;                 // 0x28
 };
-extern Category_14135F170* g_0000000141EBD570;   // 0x0000000141EBD570
-// iblis: differs the others only pass its address
+extern char g_0000000141EBD570[];   // 0x0000000141EBD570
 extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
 bool sub_0000000141329AE0();   // 0x0000000141329AE0
 bool sub_0000000141329A30(int nLevel);   // 0x0000000141329A30
@@ -69,7 +68,7 @@ struct LogMessage_14135F170
 };
 inline int MinLevel_14135F170()
 {
-    Category_14135F170* pCategory = g_0000000141EBD570;
+    Category_14135F170* pCategory = (*(Category_14135F170**)g_0000000141EBD570);
     if (pCategory->pSink && pCategory->pSink->IsOverride() && g_0000000141EBD620)
         GetCurrentThreadId();
     return pCategory->pSink->nMinLevel.load();
@@ -96,7 +95,7 @@ struct Client_14135F170
 void Client_14135F170::OnError(const StringView& tText)
 {
     if (IsLogged_14135F170(4))
-        sub_0000000140326C60(sub_0000000140326C60(LogMessage_14135F170(g_0000000141EBD570, 4, "", 0).Stream(), "OnReadError: ", sizeof("OnReadError: ") - 1), tText.pData, tText.nSize);
+        sub_0000000140326C60(sub_0000000140326C60(LogMessage_14135F170((*(Category_14135F170**)g_0000000141EBD570), 4, "", 0).Stream(), "OnReadError: ", sizeof("OnReadError: ") - 1), tText.pData, tText.nSize);
     Close();
 }
 

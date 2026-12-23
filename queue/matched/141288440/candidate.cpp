@@ -44,14 +44,11 @@ struct Plain_141288440
 
 extern Deletable_141288440* g_0000000141E10370;   // 0x0000000141E10370
 extern Plain_141288440* g_0000000141F67A78;   // 0x0000000141F67A78
-extern Deletable_141288440* g_0000000141F67A88;   // 0x0000000141F67A88
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_141288440* LogonOptions_reflection_;   // 0x0000000141F67A88
 extern Deletable_141288440* g_0000000141E10368;   // 0x0000000141E10368
-extern Deletable_141288440* g_0000000141F67AA0;   // 0x0000000141F67AA0
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_141288440* LogonRecord_reflection_;   // 0x0000000141F67AA0
 extern Deletable_141288440* g_0000000141E10378;   // 0x0000000141E10378
-extern Deletable_141288440* g_0000000141F67A98;   // 0x0000000141F67A98
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_141288440* LogonQueueState_reflection_;   // 0x0000000141F67A98
 
 // Deletes the file's default instances and its owned string (a generated message file's shutdown).
 // 0x0000000141288440
@@ -59,9 +56,9 @@ void sub_0000000141288440()
 {
     delete g_0000000141E10370;
     delete g_0000000141F67A78;
-    delete g_0000000141F67A88;
+    delete LogonOptions_reflection_;
     delete g_0000000141E10368;
-    delete g_0000000141F67AA0;
+    delete LogonRecord_reflection_;
     delete g_0000000141E10378;
-    delete g_0000000141F67A98;
+    delete LogonQueueState_reflection_;
 }

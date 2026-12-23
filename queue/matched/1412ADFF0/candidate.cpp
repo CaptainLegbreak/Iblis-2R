@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_00000001412AE070* SubscribeNotification_default_instance_;   // 0x0000000141E104C8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412AE070* StateChangedNotification_default_instance_;   // 0x0000000141E104D0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* SubscribeNotification_descriptor_;   // 0x0000000141F67D88
 extern void* StateChangedNotification_descriptor_;   // 0x0000000141F67D90
 

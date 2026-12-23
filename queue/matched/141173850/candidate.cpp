@@ -42,7 +42,6 @@ extern void* g_0000000141E0F918;   // 0x0000000141E0F918
 // iblis: differs a plain pointer global here; elsewhere it is the message class's static default_instance_
 extern void* AccountReference_reflection_;   // 0x0000000141F663B8
 extern void* Identity_default_instance_;   // 0x0000000141E0F938
-// iblis: differs a plain pointer global here; elsewhere it is the message class's static default_instance_
 extern void* Identity_reflection_;   // 0x0000000141F663E8
 extern void* g_0000000141E0F8D0;   // 0x0000000141E0F8D0
 extern void* ProgramTag_reflection_;   // 0x0000000141F662F0

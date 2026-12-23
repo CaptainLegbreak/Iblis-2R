@@ -27,7 +27,7 @@ inline IAllocator* GetAllocator()
 
 void Member_140079D20(char* pMember);   // 0x0000000140085E30
 // iblis: differs the destructor takes only its object; the four-argument declarations come from other call sites
-extern const char g_00000001417743D0[];   // 0x00000001417743D0
+extern void* g_00000001417743D0[];   // 0x00000001417743D0
 
 // Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
 // asked to.
@@ -35,7 +35,7 @@ extern const char g_00000001417743D0[];   // 0x00000001417743D0
 void* sub_000000014130BDD0(void* pObject, unsigned int nFlags)
 {
     Member_140079D20(reinterpret_cast<char*>(reinterpret_cast<char*>(pObject) + 0x10));
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001417743D0;
+    *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = (const char*)g_00000001417743D0;
     if (nFlags & 1)
     {
         GetAllocator()->Free(pObject);

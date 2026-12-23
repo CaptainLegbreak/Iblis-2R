@@ -21,7 +21,6 @@ struct D2Object140C60CC0Strc
 };
 
 extern D2Object140C60CC0Strc* SubscribeResponse_default_instance_;   // 0x0000000141E0FDB8
-// iblis: differs this unit reads the default instance's sub-message pointer at 0x18
 
 unsigned char* sub_00000001411FE2A0(D2Object140C60CC0Strc* pUnused, Sub_1411FA910* pMessage, unsigned char* pTarget);   // 0x00000001411FE2A0
 // iblis: differs non-original: LTCG folded the constant field number 1 into the callee, so the caller sets no rcx

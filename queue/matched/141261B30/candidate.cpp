@@ -92,7 +92,7 @@ extern const char g_00000001417E8828[];   // 0x00000001417E8828
 // The reply (a generated protobuf message), empty when there is none.
 struct Child_141261B30 { virtual ~Child_141261B30(); };
 struct Deletable_000000014125F150;
-extern Deletable_000000014125F150* default_instance_;   // 0x0000000141E101C0
+extern Deletable_000000014125F150* SubscribeResponse_default_instance_;   // 0x0000000141E101C0
 struct Response_141261B30
 {
     const void* pVtbl;                      // 0x00
@@ -110,7 +110,7 @@ struct Response_141261B30
     __forceinline ~Response_141261B30()
     {
         pVtbl = g_00000001417E8828;
-        if ((const void*)this != default_instance_)
+        if ((const void*)this != SubscribeResponse_default_instance_)
         {
             delete pField18;
         }
@@ -281,7 +281,6 @@ struct IConnection_141261B30
 struct IMessage_141261B30;
 
 extern void* g_00000001417EA208[];   // 0x00000001417EA208
-// iblis: differs it is a virtual function table, an array of function pointers
 struct Message_14126D680;
 void sub_000000014126D680(Message_14126D680* pThis);   // 0x000000014126D680
 struct RepeatedField_141261B30
@@ -330,7 +329,6 @@ struct EventSinkHolder
 };
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
 extern String_14120A9B0 g_0000000141EBC6B0;   // 0x0000000141EBC6B0
-// iblis: differs the static-object constructors see it as bytes
 
 // Calls method 1 of the service: sends the request to nConnection and keeps the callback for the response. Without a
 // ready connection the callback gets the error at once.

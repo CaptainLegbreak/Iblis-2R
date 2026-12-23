@@ -61,7 +61,6 @@ struct Message141221330
     char aField48[0x10];                    // 0x48
 };
 extern Message141221330* BatchSubscribeRequest_default_instance_;   // 0x0000000141E0FF50
-// iblis: differs legacy source spelling; ABI-identical to the verified type
 
 // Destructor of a generated message: deletes the owned submessage unless this is the default instance, then destroys
 // the repeated fields (two through 0x140724520, one scalar array freed to the default allocator) and the metadata.

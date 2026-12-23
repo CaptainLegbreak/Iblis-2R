@@ -21,7 +21,6 @@ extern void* EntityId_descriptor_;   // 0x0000000141F66960
 extern void* Identity_descriptor_;   // 0x0000000141F66970
 // the second message's default instance
 extern void* Identity_default_instance_;   // 0x0000000141E0FB78
-// iblis: differs only the pointer is handled here; the teardown unit deletes it through its virtual destructor
 
 inline void InternalRegisterGeneratedMessage_1411C5200(void* pDescriptor, void* pMessage)
 {

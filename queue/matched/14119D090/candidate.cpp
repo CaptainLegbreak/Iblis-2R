@@ -123,7 +123,6 @@ struct Message
 };
 
 extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
-// iblis: differs this is the message's default instance; the field reads need its type
 
 // 0x000000014119D090
 unsigned char* Message::Serialize(unsigned char* pTarget)

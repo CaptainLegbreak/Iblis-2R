@@ -78,9 +78,7 @@ struct Handle_14131A250
 };
 
 extern void* g_0000000141717548[];   // 0x0000000141717548
-// iblis: differs this unit's own view of the types; same registers and sizes
 extern void* g_00000001417F7030[];   // 0x00000001417F7030
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Base_14131A250
 {

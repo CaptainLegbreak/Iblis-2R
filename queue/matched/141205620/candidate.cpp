@@ -32,7 +32,6 @@ struct Deletable_0000000141202AD0
 };
 
 extern Deletable_0000000141202AD0* SendOptions_default_instance_;   // 0x0000000141E0FE30
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 sub_000000014122C650Res* sub_000000014118E480(int nField, Value_1411B9F50* pValue, sub_000000014122C650Res* pOut);   // 0x000000014118E480
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 struct uint8;

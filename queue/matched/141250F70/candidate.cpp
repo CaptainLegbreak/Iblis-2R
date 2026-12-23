@@ -23,7 +23,6 @@ unsigned char* sub_0000000141252010(Deletable_00000001412507B0* pThis, Deletable
 
 struct Message_141250F70;
 extern Deletable_00000001412507B0* SubscribeRequest_default_instance_;   // 0x0000000141E10138
-// iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_141250F70
 {

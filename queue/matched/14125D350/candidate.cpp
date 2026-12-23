@@ -88,7 +88,7 @@ struct Repeated_14125D350
     __forceinline Repeated_14125D350() : ppData(0), nSize(0), nAllocated(0), nTotal(0) {}
     __forceinline ~Repeated_14125D350() { sub_0000000140724520((Array_140724520*)this); }
 };
-extern const char g_00000001417E7A58[];   // 0x00000001417E7A58
+extern void* g_00000001417E7A58[];   // 0x00000001417E7A58
 // The reply (a generated protobuf message), empty when there is none.
 struct Response_14125D350
 {
@@ -98,12 +98,12 @@ struct Response_14125D350
     int nCachedSize;                        // 0x14
     Repeated_14125D350 aItems;                      // 0x18
 
-    __forceinline Response_14125D350() : pVtbl(g_00000001417E7A58)
+    __forceinline Response_14125D350() : pVtbl((const char*)g_00000001417E7A58)
     {
         nCachedSize = 0;
         aHasBits[0] = 0;
     }
-    __forceinline ~Response_14125D350() { pVtbl = g_00000001417E7A58; }
+    __forceinline ~Response_14125D350() { pVtbl = (const char*)g_00000001417E7A58; }
 };
 
 struct PayloadInfo_14125D350
@@ -270,7 +270,6 @@ struct IConnection_14125D350
 struct IMessage_14125D350;
 
 extern void* g_00000001417EA208[];   // 0x00000001417EA208
-// iblis: differs it is a virtual function table, an array of function pointers
 struct Message_14126D680;
 void sub_000000014126D680(Message_14126D680* pThis);   // 0x000000014126D680
 struct RepeatedField_14125D350
@@ -319,7 +318,6 @@ struct EventSinkHolder
 };
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
 extern String_14120A9B0 g_0000000141EBC6B0;   // 0x0000000141EBC6B0
-// iblis: differs the static-object constructors see it as bytes
 
 // Calls method 1 of the service: sends the request to nConnection and keeps the callback for the response. Without a
 // ready connection the callback gets the error at once.

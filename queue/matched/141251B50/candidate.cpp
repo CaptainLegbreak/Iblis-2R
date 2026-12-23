@@ -97,7 +97,6 @@ inline unsigned char* WriteMessageToArray(int nField, const Sub2_141251B50& tMes
 struct Deletable_00000001412507B0;
 
 extern Deletable_00000001412507B0* PublishRequest_default_instance_;   // 0x0000000141E10130
-// iblis: differs this is the message's default instance; the field reads need its type
 
 struct Deletable_00000001412507B0
 {

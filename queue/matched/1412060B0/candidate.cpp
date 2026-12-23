@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000141206130* Score_default_instance_;   // 0x0000000141E0FE48
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141206130* Rank_default_instance_;   // 0x0000000141E0FE50
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* Score_descriptor_;   // 0x0000000141F66F68
 extern void* Rank_descriptor_;   // 0x0000000141F66F50
 

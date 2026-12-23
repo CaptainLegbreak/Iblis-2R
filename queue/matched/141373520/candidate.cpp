@@ -35,7 +35,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-extern const char g_00000001417743D0[];   // 0x00000001417743D0
+extern void* g_00000001417743D0[];   // 0x00000001417743D0
 
 // A buffer whose capacity is negative when it doesn't own its storage.
 struct Buffer_141373520
@@ -69,7 +69,7 @@ Object_141373520* sub_0000000141373520(Object_141373520* pThis, unsigned int nFl
 {
     DestroyBuffer_141373520(&pThis->tSecond);
     DestroyBuffer_141373520(&pThis->tFirst);
-    pThis->pVtbl = g_00000001417743D0;
+    pThis->pVtbl = (const char*)g_00000001417743D0;
     if (nFlags & 1)
         GetAllocator()->Free(pThis);
     return pThis;

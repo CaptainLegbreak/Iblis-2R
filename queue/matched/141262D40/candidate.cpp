@@ -10,15 +10,10 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000141262E60* ChannelStateChangedNotification_default_instance_;   // 0x0000000141E10208
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141262E60* MemberAddedNotification_default_instance_;   // 0x0000000141E10218
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141262E60* MemberRemovedNotification_default_instance_;   // 0x0000000141E101F8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141262E60* MemberStateChangedNotification_default_instance_;   // 0x0000000141E10210
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141262E60* MemberRoleChangedNotification_default_instance_;   // 0x0000000141E10200
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* ChannelStateChangedNotification_descriptor_;   // 0x0000000141F67790
 extern void* MemberAddedNotification_descriptor_;   // 0x0000000141F67780
 extern void* MemberRemovedNotification_descriptor_;   // 0x0000000141F67788

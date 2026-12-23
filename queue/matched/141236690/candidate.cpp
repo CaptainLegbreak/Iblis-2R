@@ -10,11 +10,8 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000141236740* g_0000000141E10028;   // 0x0000000141E10028
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141236740* ChannelRole_default_instance_;   // 0x0000000141E10018
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141236740* g_0000000141E10020;   // 0x0000000141E10020
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* ChannelPrivilegeSet_descriptor_;   // 0x0000000141F67340
 extern void* ChannelRole_descriptor_;   // 0x0000000141F67330
 extern void* ChannelRoleSet_descriptor_;   // 0x0000000141F67358

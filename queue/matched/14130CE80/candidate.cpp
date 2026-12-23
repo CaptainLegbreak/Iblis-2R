@@ -26,7 +26,6 @@ template<class T> struct Atomic
 };
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
-// iblis: differs the same global, seen through the types this unit names
 
 struct Array_14051DA60
 {

@@ -164,7 +164,7 @@ struct Plain_1411C6960;
 struct Message_1411ACCC0;
 extern const char g_00000001417D2FC0[];   // 0x00000001417D2FC0
 void* sub_00000001411C68B0(void* p1, void* p2);   // 0x00000001411C68B0
-extern const char g_00000001417D31F8[];   // 0x00000001417D31F8
+extern void* g_00000001417D31F8[];   // 0x00000001417D31F8
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static Default_1411ACBE0* g_0000000141E0FB90;   // 0x0000000141E0FB90
@@ -198,7 +198,7 @@ struct Object1_1411C6A30
     char pad24[0x4];
     Object1_1411C6A30()
     {
-        pVtbl = g_00000001417D31F8;
+        pVtbl = (const char*)g_00000001417D31F8;
         p08 = nullptr;
         sub_0000000140713320();
         nCachedSize = 0;

@@ -10,11 +10,8 @@ struct Owned_140718EE0
 };
 
 extern Deletable_141288440* g_0000000141E10370;   // 0x0000000141E10370
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_141288440* g_0000000141E10368;   // 0x0000000141E10368
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_141288440* g_0000000141E10378;   // 0x0000000141E10378
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* LogonOptions_descriptor_;   // 0x0000000141F67AA8
 extern void* LogonRecord_descriptor_;   // 0x0000000141F67A80
 extern void* LogonQueueState_descriptor_;   // 0x0000000141F67AB0

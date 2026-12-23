@@ -31,7 +31,7 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern char g_00000001417FEE90[];   // 0x00000001417FEE90
+extern void* g_00000001417FEE90[];   // 0x00000001417FEE90
 
 // The bound arguments: a value, a flag, the payload, the text and the member.
 struct Bound_14136BCE0
@@ -79,5 +79,5 @@ Callback_14136BCE0::Callback_14136BCE0(Bound_14136BCE0 tBound)
         aWords[0] = (unsigned long long)pEvent | 1;
     pEvent->pVTable = g_0000000141717548;
     CopyBound_14136BCE0(&pEvent->tBound, &tBound);
-    pEvent->pVTable = (void**)g_00000001417FEE90;
+    pEvent->pVTable = (void**)((char*)g_00000001417FEE90);
 }

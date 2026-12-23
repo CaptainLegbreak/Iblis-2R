@@ -192,7 +192,6 @@ struct Message_141241EA0
 };
 
 extern void* AcceptInvitationRequest_default_instance_;   // 0x0000000141E100A8
-// iblis: differs this is the message's default instance; the field reads need its type
 
 // 0x0000000141241EA0
 unsigned char* Message_141241EA0::Serialize(unsigned char* pTarget)

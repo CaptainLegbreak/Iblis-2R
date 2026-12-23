@@ -5,22 +5,19 @@ struct Deletable_00000001412C2E70
 };
 
 extern Deletable_00000001412C2E70* g_0000000141E10590;   // 0x0000000141E10590
-extern Deletable_00000001412C2E70* g_0000000141F67F10;   // 0x0000000141F67F10
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_00000001412C2E70* UnsignedIntRange_reflection_;   // 0x0000000141F67F10
 extern Deletable_00000001412C2E70* g_0000000141E10580;   // 0x0000000141E10580
-extern Deletable_00000001412C2E70* g_0000000141F67F28;   // 0x0000000141F67F28
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_00000001412C2E70* SignedIntRange_reflection_;   // 0x0000000141F67F28
 extern Deletable_00000001412C2E70* g_0000000141E10588;   // 0x0000000141E10588
-extern Deletable_00000001412C2E70* g_0000000141F67F00;   // 0x0000000141F67F00
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
+extern Deletable_00000001412C2E70* FloatRange_reflection_;   // 0x0000000141F67F00
 
 // 0x00000001412C2E70
 void sub_00000001412C2E70()
 {
     delete g_0000000141E10590;
-    delete g_0000000141F67F10;
+    delete UnsignedIntRange_reflection_;
     delete g_0000000141E10580;
-    delete g_0000000141F67F28;
+    delete SignedIntRange_reflection_;
     delete g_0000000141E10588;
-    delete g_0000000141F67F00;
+    delete FloatRange_reflection_;
 }

@@ -285,7 +285,6 @@ struct IConnection_1412854E0
 struct IMessage_1412854E0;
 
 extern void* g_00000001417EA208[];   // 0x00000001417EA208
-// iblis: differs it is a virtual function table, an array of function pointers
 struct Message_14126D680;
 void sub_000000014126D680(Message_14126D680* pThis);   // 0x000000014126D680
 struct RepeatedField_1412854E0
@@ -334,9 +333,7 @@ struct EventSinkHolder
 };
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
 extern String_14120A9B0 g_0000000141EBCF28;   // 0x0000000141EBCF28
-// iblis: differs the static-object constructors see it as bytes
 extern String_14120A9B0 g_0000000141EBC6B0;   // 0x0000000141EBC6B0
-// iblis: differs the static-object constructors see it as bytes
 
 // Calls method 8 of the service: sends the request to nConnection and keeps the callback for the response. Without a
 // ready connection the callback gets the error at once.

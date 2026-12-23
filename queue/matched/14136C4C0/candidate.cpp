@@ -20,7 +20,6 @@ inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
 }
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417FEE90[];   // 0x00000001417FEE90
-// iblis: differs legacy source spelling; ABI-identical to the verified type
 
 struct Bound_14136C4C0
 {

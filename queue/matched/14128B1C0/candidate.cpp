@@ -10,11 +10,8 @@ struct Owned_140718EE0
 };
 
 extern Deletable_000000014128B270* LogonCompleteNotification_default_instance_;   // 0x0000000141E10380
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014128B270* LogonQueueUpdateNotification_default_instance_;   // 0x0000000141E10388
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_000000014128B270* g_0000000141E10390;   // 0x0000000141E10390
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* LogonCompleteNotification_descriptor_;   // 0x0000000141F67AB8
 extern void* LogonQueueUpdateNotification_descriptor_;   // 0x0000000141F67AE8
 extern void* ExternalChallengeNotification_descriptor_;   // 0x0000000141F67AC0

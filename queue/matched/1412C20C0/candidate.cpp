@@ -29,7 +29,7 @@ inline IAllocator* GetAllocator()
 
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417F6060[];   // 0x00000001417F6060
+extern void* g_00000001417F6060[];   // 0x00000001417F6060
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
 // A protobuf message with three string fields.
@@ -43,7 +43,7 @@ struct Msg_00000001412C20C0
     ProtoString_1413B9650* pSecond;     // 0x20
     ProtoString_1413B9650* pThird;      // 0x28
 
-    Msg_00000001412C20C0() : pVtbl(g_00000001417F6060), pMetadata(0)
+    Msg_00000001412C20C0() : pVtbl((const char*)g_00000001417F6060), pMetadata(0)
     {
         sub_0000000140713320();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;

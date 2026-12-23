@@ -96,7 +96,7 @@ struct Metadata_14126D6F0
 };
 
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern const char g_00000001417EA208[];   // 0x00000001417EA208
+extern void* g_00000001417EA208[];   // 0x00000001417EA208
 
 struct Base_14126D6F0
 {
@@ -138,6 +138,6 @@ inline void Message_14126D6F0::SharedDtor()
 // 0x000000014126D6F0
 Message_14126D6F0::~Message_14126D6F0()
 {
-    pVtbl = g_00000001417EA208;
+    pVtbl = (const char*)g_00000001417EA208;
     SharedDtor();
 }

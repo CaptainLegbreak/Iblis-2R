@@ -2,17 +2,11 @@
 struct Deletable_00000001412B9850 { virtual ~Deletable_00000001412B9850(); };
 struct Owned_140718EE0 { virtual ~Owned_140718EE0(); };
 extern Deletable_00000001412B9850* CreateChannelServerOptions_default_instance_;   // 0x0000000141E10518
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412B9850* g_0000000141E10520;   // 0x0000000141E10520
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412B9850* ChannelStateAssignment_default_instance_;   // 0x0000000141E10510
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412B9850* UpdateMemberStateOptions_default_instance_;   // 0x0000000141E10530
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412B9850* MemberStateAssignment_default_instance_;   // 0x0000000141E10538
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412B9850* ActiveChannelDescription_default_instance_;   // 0x0000000141E10528
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* CreateChannelServerOptions_descriptor_;   // 0x0000000141F67E90
 extern void* ChannelStateOptions_descriptor_;   // 0x0000000141F67E78
 extern void* ChannelStateAssignment_descriptor_;   // 0x0000000141F67E30

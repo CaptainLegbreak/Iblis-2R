@@ -36,7 +36,7 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern const char g_00000001417D31F8[];   // 0x00000001417D31F8
+extern void* g_00000001417D31F8[];   // 0x00000001417D31F8
 
 // A vector whose storage may be borrowed (the top bit of the capacity), allocated on its own.
 struct Vector_1411C6E60
@@ -92,7 +92,7 @@ struct Message_1411C6E60 : Base_1411C6E60
 
     ~Message_1411C6E60()
     {
-        pVtbl = g_00000001417D31F8;
+        pVtbl = (const char*)g_00000001417D31F8;
         if (nCase != 0)
             clear_value();
     }

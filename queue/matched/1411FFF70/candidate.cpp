@@ -13,7 +13,6 @@ struct Deletable_00000001411FEE30
 };
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
 extern Deletable_00000001411FEE30* WhisperEchoNotification_default_instance_;   // 0x0000000141E0FE08
-// iblis: differs the default instance of this message; only compared by address here
 extern char g_00000001417DC350[];   // 0x00000001417DC350
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 

@@ -118,7 +118,6 @@ union Tagged14005F1C0
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 extern void* g_00000001417F7A20[];   // 0x00000001417F7A20
 extern Shared_1413200F0 g_0000000141EBD590;   // 0x0000000141EBD590
-// iblis: differs the variable this function fills is a whole shared pointer, 16 bytes
 
 // The variable's registration, run once a registry exists.
 struct Pending_1413200F0

@@ -10,11 +10,8 @@ struct Owned_140718EE0
 };
 
 extern Default_1411ACBE0* g_0000000141E0FB90;   // 0x0000000141E0FB90
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Default_1411ACBE0* Attribute_default_instance_;   // 0x0000000141E0FB88
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Default_1411ACBE0* g_0000000141E0FB98;   // 0x0000000141E0FB98
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* Variant_descriptor_;   // 0x0000000141F669B8
 extern void* Attribute_descriptor_;   // 0x0000000141F669B0
 extern void* AttributeFilter_descriptor_;   // 0x0000000141F66980

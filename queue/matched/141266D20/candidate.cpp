@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000141266DA0* g_0000000141E10228;   // 0x0000000141E10228
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141266DA0* g_0000000141E10220;   // 0x0000000141E10220
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* RPCMethodConfig_descriptor_;   // 0x0000000141F677A0
 extern void* RPCMeterConfig_descriptor_;   // 0x0000000141F677B8
 

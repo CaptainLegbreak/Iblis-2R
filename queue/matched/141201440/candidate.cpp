@@ -24,7 +24,6 @@ unsigned char* sub_0000000140711FE0(int nField, void* pValue, unsigned char* pTa
 
 struct Deletable_00000001411FEE30;
 extern Deletable_00000001411FEE30* AdvanceViewTimeNotification_default_instance_;   // 0x0000000141E0FE18
-// iblis: differs this is the message's default instance; the field reads need its type
 
 struct Deletable_00000001411FEE30
 {

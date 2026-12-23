@@ -28,7 +28,7 @@ void sub_0000000140545710(Map_140545710* pMap);   // 0x0000000140545710
 extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern const char g_00000001417743D0[];   // 0x00000001417743D0
+extern void* g_00000001417743D0[];   // 0x00000001417743D0
 
 struct Object_1413735E0
 {
@@ -50,7 +50,7 @@ Object_1413735E0* sub_00000001413735E0(Object_1413735E0* pObject, unsigned int n
         sub_0000000140BB4BD0()->Free(pMemory);
         pObject->pData = nullptr;
     }
-    pObject->pVtbl = g_00000001417743D0;
+    pObject->pVtbl = (const char*)g_00000001417743D0;
     if (nFlags & 1)
     {
         IAllocator* pAllocator = g_pAllocator;

@@ -22,7 +22,7 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern const char g_00000001417F0CD0[];   // 0x00000001417F0CD0
+extern void* g_00000001417F0CD0[];   // 0x00000001417F0CD0
 struct ProtoString_1413B9650;
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
@@ -48,7 +48,7 @@ struct Message_14129F9F0
     unsigned char pad24[0x4];
 
     Message_14129F9F0()
-        : pVtbl(g_00000001417F0CD0)
+        : pVtbl((const char*)g_00000001417F0CD0)
     {
         SharedCtor();
     }

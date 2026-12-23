@@ -10,11 +10,8 @@ struct Owned_140718EE0
 };
 
 extern Deletable_00000001412C2E70* g_0000000141E10590;   // 0x0000000141E10590
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412C2E70* g_0000000141E10580;   // 0x0000000141E10580
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412C2E70* g_0000000141E10588;   // 0x0000000141E10588
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* UnsignedIntRange_descriptor_;   // 0x0000000141F67F18
 extern void* SignedIntRange_descriptor_;   // 0x0000000141F67F30
 extern void* FloatRange_descriptor_;   // 0x0000000141F67F20

@@ -39,17 +39,14 @@ struct Deletable_0000000140714120
 };
 
 extern Deletable_0000000140714120* g_0000000141E10100;   // 0x0000000141E10100
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* UserDescription_reflection_;   // 0x0000000141F67520
 extern Deletable_0000000140714120* g_0000000141E10110;   // 0x0000000141E10110
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* g_0000000141F67528;   // 0x0000000141F67528
 extern void* Filter_reflection_;   // 0x0000000141F67548
 extern Deletable_0000000140714120* g_0000000141E10108;   // 0x0000000141E10108
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern void* SendNotificationOptions_reflection_;   // 0x0000000141F67518
 extern Deletable_0000000140714120* Notification_default_instance_;   // 0x0000000141E10118
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* Notification_reflection_;   // 0x0000000141F67558
 
 // Shutdown of a generated file's default instances: deletes each one and frees the raw buffer.

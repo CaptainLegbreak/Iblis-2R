@@ -10,13 +10,9 @@ struct Owned_140718EE0
 };
 
 extern Deletable_00000001412A8600* EmbedImage_default_instance_;   // 0x0000000141E104B0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412A8600* Provider_default_instance_;   // 0x0000000141E104A8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412A8600* EmbedHTML_default_instance_;   // 0x0000000141E104B8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_00000001412A8600* EmbedInfo_default_instance_;   // 0x0000000141E104A0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* EmbedImage_descriptor_;   // 0x0000000141F67D18
 extern void* Provider_descriptor_;   // 0x0000000141F67D30
 extern void* EmbedHTML_descriptor_;   // 0x0000000141F67D58

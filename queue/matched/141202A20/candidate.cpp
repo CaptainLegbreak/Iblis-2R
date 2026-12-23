@@ -10,11 +10,8 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000141202AD0* Whisper_default_instance_;   // 0x0000000141E0FE40
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141202AD0* WhisperView_default_instance_;   // 0x0000000141E0FE38
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141202AD0* SendOptions_default_instance_;   // 0x0000000141E0FE30
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* Whisper_descriptor_;   // 0x0000000141F66F18
 extern void* WhisperView_descriptor_;   // 0x0000000141F66F40
 extern void* SendOptions_descriptor_;   // 0x0000000141F66F20

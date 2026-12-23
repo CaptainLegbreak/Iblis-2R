@@ -174,7 +174,6 @@ inline unsigned char* WriteMessageToArray(int nField, const Sub_14122E1C0& tValu
 
 struct Deletable_000000014122BDE0;
 extern Deletable_000000014122BDE0* UnblockPlayerRequest_default_instance_;   // 0x0000000141E10000
-// iblis: differs this unit reads the default instance's sub-message pointer at 0x18
 
 struct Deletable_000000014122BDE0
 {

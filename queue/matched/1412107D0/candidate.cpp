@@ -2,7 +2,6 @@ struct IDeletable_1412107D0 { virtual void Destroy(int bFree); };
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Message;
 extern Message* GetAccountStateRequest_default_instance_;   // 0x0000000141E0FEE8
-// iblis: differs only its address is compared with the object being destroyed; the other unit declares its type
 extern void* g_00000001417DECE8[];   // 0x00000001417DECE8
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 struct D2Object1412107D0Strc { const void* pVTable; char pMember[0x10]; IDeletable_1412107D0* pFirst; char pad20[0x8]; IDeletable_1412107D0* pSecond; IDeletable_1412107D0* pThird; };

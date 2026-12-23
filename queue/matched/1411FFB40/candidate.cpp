@@ -117,7 +117,6 @@ struct Deletable_00000001411FEE30
 };
 
 extern Deletable_00000001411FEE30* WhisperNotification_default_instance_;   // 0x0000000141E0FE10
-// iblis: differs this is the message's default instance; the field reads need its type
 
 // 0x00000001411FFB40
 unsigned char* Deletable_00000001411FEE30::Serialize(unsigned char* pTarget)

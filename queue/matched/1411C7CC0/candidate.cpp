@@ -88,7 +88,6 @@ struct Default_1411ACBE0 : Base_00000001411C7CC0
 };
 
 extern Default_1411ACBE0* Attribute_default_instance_;   // 0x0000000141E0FB88
-// iblis: differs the message's default instance, only compared by address here; typed as this message so the comparison needs no cast
 
 inline Default_1411ACBE0::~Default_1411ACBE0()
 {

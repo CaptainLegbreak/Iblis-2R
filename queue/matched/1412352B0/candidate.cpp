@@ -118,7 +118,6 @@ struct Sessions_1412352B0
 };
 struct EventSinkHolder;
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
-// iblis: differs this unit calls the object the holder points to, with its session lookup in slot 2
 void sub_000000014114D8B0(Target_1410F8740* pTarget, unsigned long long nId, void* pUnused, void* pData);   // 0x000000014114D8B0
 
 // Registers a handler for one method of a service with a session's dispatcher.

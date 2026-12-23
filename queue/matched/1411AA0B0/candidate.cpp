@@ -18,7 +18,6 @@ struct D2Object140C60CA0Strc
 extern const char g_00000001417CECD0[];   // 0x00000001417CECD0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 extern D2Object140C60CA0Strc* ChannelInvitation_default_instance_;   // 0x0000000141E0F9A8
-// iblis: differs the default instance of this message, compared with the object being destroyed
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // 0x00000001411AA0B0

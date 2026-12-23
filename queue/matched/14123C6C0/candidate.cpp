@@ -188,7 +188,6 @@ extern void* g_00000001417E3F40[];   // 0x00000001417E3F40
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static void* g_0000000141E10098;   // 0x0000000141E10098
 extern const char g_00000001417E42D0[];   // 0x00000001417E42D0
-// iblis: differs the name the tree has for it is another address's
 static void* g_0000000141E10040;   // 0x0000000141E10040
 extern const char g_00000001417E4368[];   // 0x00000001417E4368
 static void* g_0000000141E100B8;   // 0x0000000141E100B8
@@ -213,7 +212,6 @@ extern const char g_00000001417E4498[];   // 0x00000001417E4498
 extern const char g_00000001417E3C48[];   // 0x00000001417E3C48
 static void* g_0000000141E10058;   // 0x0000000141E10058
 extern const char g_00000001417E41A0[];   // 0x00000001417E41A0
-// iblis: differs the name the tree has for it is another address's
 static void* g_0000000141E10088;   // 0x0000000141E10088
 extern void* g_00000001417E4530[];   // 0x00000001417E4530
 extern const char g_00000001417E3EA8[];   // 0x00000001417E3EA8

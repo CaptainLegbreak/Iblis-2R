@@ -23,7 +23,6 @@ inline IAllocator* GetAllocator()
 }
 
 extern void* g_00000001417DC668[];   // 0x00000001417DC668
-// iblis: differs legacy source spelling; ABI-identical to the verified type
 struct ProtoString_1413B9650;
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58

@@ -2,10 +2,9 @@
 // local reply message, and hands the reply to this object's callback when the call succeeded.
 void sub_0000000140713320();   // 0x0000000140713320
 // iblis: differs this unit's own view of the types; same registers and sizes
-extern const void* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// iblis: differs this unit's own view of the types; same registers and sizes
+struct ProtoString_1413B9650;
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern void* g_00000001417EE230[];   // 0x00000001417EE230
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Reply_141284B40;
 void sub_000000014128C6D0(Reply_141284B40* pReply);   // 0x000000014128C6D0
@@ -27,9 +26,9 @@ struct Reply_141284B40
         sub_0000000140713320();
         aHasBits[0] = 0;
         nCachedSize = 0;
-        pText18 = g_0000000141DEAF58;
-        pText20 = g_0000000141DEAF58;
-        pText28 = g_0000000141DEAF58;
+        pText18 = (const void*)g_0000000141DEAF58;
+        pText20 = (const void*)g_0000000141DEAF58;
+        pText28 = (const void*)g_0000000141DEAF58;
     }
     ~Reply_141284B40() { sub_000000014128C6D0(this); }
 };

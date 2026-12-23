@@ -230,7 +230,6 @@ static unsigned char* sub_0000000141282760(int nField, const Item_141282760& tMe
 
 struct Message;
 extern Message* default_instance_;   // 0x0000000141E10310
-// iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message
 {

@@ -18,8 +18,9 @@ struct Message_141E0FF18
 {
     static Message* default_instance_;   // 0x0000000141E0FF18
 };
-extern void* g_0000000141E0FED0;   // 0x0000000141E0FED0
-extern void* g_0000000141E0FEE0;   // 0x0000000141E0FEE0
+struct Message_14120D3D0;
+extern Message_14120D3D0* g_0000000141E0FED0;   // 0x0000000141E0FED0
+extern Message_14120D3D0* g_0000000141E0FEE0;   // 0x0000000141E0FEE0
 struct Message_141E0FEE8
 {
     static Message* default_instance_;   // 0x0000000141E0FEE8
@@ -32,7 +33,7 @@ struct Message_141E0FE68
 {
     static Message* default_instance_;   // 0x0000000141E0FE68
 };
-extern void* g_0000000141E0FF00;   // 0x0000000141E0FF00
+extern Message_14120D3D0* g_0000000141E0FF00;   // 0x0000000141E0FF00
 struct Message_141E0FEB8
 {
     static Message* default_instance_;   // 0x0000000141E0FEB8
@@ -45,7 +46,7 @@ struct Message_141E0FF20
 {
     static Message* default_instance_;   // 0x0000000141E0FF20
 };
-extern void* g_0000000141E0FE98;   // 0x0000000141E0FE98
+extern Message_14120D3D0* g_0000000141E0FE98;   // 0x0000000141E0FE98
 struct Message_141E0FE90
 {
     static Message* default_instance_;   // 0x0000000141E0FE90
@@ -74,7 +75,7 @@ struct Message_141E0FEA0
 {
     static Message* default_instance_;   // 0x0000000141E0FEA0
 };
-extern void* g_0000000141E0FEC8;   // 0x0000000141E0FEC8
+extern Message_14120D3D0* g_0000000141E0FEC8;   // 0x0000000141E0FEC8
 struct Message_141E0FE78
 {
     static Message* default_instance_;   // 0x0000000141E0FE78
@@ -174,20 +175,20 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pName2 = GameAccountFlagUpdateRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName2, static_cast<Owned_140718EE0*>(pInstance2));
-    void* pInstance3 = g_0000000141E0FED0;
+    void* pInstance3 = (void*)g_0000000141E0FED0;
     if (!pInstance3)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
-        pInstance3 = g_0000000141E0FED0;
+        pInstance3 = (void*)g_0000000141E0FED0;
     }
     void* pName3 = SubscriptionUpdateRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName3, static_cast<Owned_140718EE0*>(pInstance3));
-    void* pInstance4 = g_0000000141E0FEE0;
+    void* pInstance4 = (void*)g_0000000141E0FEE0;
     if (!pInstance4)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
-        pInstance4 = g_0000000141E0FEE0;
+        pInstance4 = (void*)g_0000000141E0FEE0;
     }
     void* pName4 = SubscriptionUpdateResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
@@ -219,11 +220,11 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pName7 = GetSignedAccountStateRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName7, static_cast<Owned_140718EE0*>(pInstance7));
-    void* pInstance8 = g_0000000141E0FF00;
+    void* pInstance8 = (void*)g_0000000141E0FF00;
     if (!pInstance8)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
-        pInstance8 = g_0000000141E0FF00;
+        pInstance8 = (void*)g_0000000141E0FF00;
     }
     void* pName8 = GetSignedAccountStateResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
@@ -255,11 +256,11 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pName11 = GetLicensesRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName11, static_cast<Owned_140718EE0*>(pInstance11));
-    void* pInstance12 = g_0000000141E0FE98;
+    void* pInstance12 = (void*)g_0000000141E0FE98;
     if (!pInstance12)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
-        pInstance12 = g_0000000141E0FE98;
+        pInstance12 = (void*)g_0000000141E0FE98;
     }
     void* pName12 = GetLicensesResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
@@ -327,11 +328,11 @@ void* sub_000000014120CE00(void* p1, void* p2)
     void* pName19 = GetAuthorizedDataRequest_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pName19, static_cast<Owned_140718EE0*>(pInstance19));
-    void* pInstance20 = g_0000000141E0FEC8;
+    void* pInstance20 = (void*)g_0000000141E0FEC8;
     if (!pInstance20)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2faccount_service_2eproto();
-        pInstance20 = g_0000000141E0FEC8;
+        pInstance20 = (void*)g_0000000141E0FEC8;
     }
     void* pName20 = GetAuthorizedDataResponse_descriptor_;
     pRegistry = sub_0000000140A69D80();
