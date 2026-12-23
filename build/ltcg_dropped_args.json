@@ -3648,6 +3648,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "not set for the call at either of the two direct call sites (at 0x14083A3BC rcx is left over from copying a field) and not read in the body: rcx is overwritten before its first use; no address taken"
+  },
+  "0x0000000140942460": {
+   "name": "",
+   "dropped": [
+    5
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "the slot [rsp+0x28] is never set at the one direct call site (0x140936ACA in 0x140936AA0) and not read in the body, which reads only its other three stack arguments; no address taken"
   }
  }
 }
