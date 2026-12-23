@@ -1,0 +1,4 @@
+
+## 2r-cx7a (claude), 2026-12-23 06:53:44Z
+
+same length (421), 41 bytes differ, all in register names: the lock's count pointer is rdi in the original and rbx in ours, so the later -1 and loop pointer are rbx there and rdi here; and the first read of the batch (+0x47) is in rdx, ours rax. Everything else is right: a weak pointer locked by a do/while over compare_exchange, std::atomic<int> counts released with fetch_sub(1) - 1 == 0, the batch's list as a struct Items { pData; nCount } cleared through a local Items& (that fixed the clear loop), the two trace loops kept in both arms. Holding n48 + 1 in a local before GetDelay (rbx across the call) gives the right rdi/rbx but loads n48 before the call, which the original does after it: look for what else could sit in rbx there. Tried: five ways to write the lock, all release forms, six conditions, four shapes of the send test.
