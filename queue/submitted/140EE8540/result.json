@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EE8540",
+ "target": "Vec4_140EE8540::Vec4_140EE8540",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140EE8540"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fb245e4468d6c2813bbccc8d268a8bc5fa1554b2c7c0a67e36e4f6c28989db09",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:00:04",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
