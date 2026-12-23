@@ -3,7 +3,6 @@ struct Index_140EE3940
     int nValue;
 };
 extern int g_0000000141D38140;   // 0x0000000141D38140
-// iblis: differs the invalid index is an index object, not a plain int
 
 struct Item_140EE3940
 {

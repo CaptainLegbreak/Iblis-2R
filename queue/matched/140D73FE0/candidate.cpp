@@ -32,7 +32,6 @@ struct Object_140D73900
 };
 
 extern Object_140D73900* LobbyActivityChanged_default_instance_;   // 0x0000000141DEB8D0
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 sub_000000014122C650Res* sub_00000001407131E0(int nField, Value_1411B9F50* pValue, sub_000000014122C650Res* pOut);   // 0x00000001407131E0
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 sub_000000014122C650Res* sub_0000000140711FE0(int nField, void* pValue, sub_000000014122C650Res* pOut);   // 0x0000000140711FE0

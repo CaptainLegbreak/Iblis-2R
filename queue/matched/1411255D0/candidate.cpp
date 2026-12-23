@@ -25,7 +25,7 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern const char g_00000001417E88C0[];   // 0x00000001417E88C0
+extern void* g_00000001417E88C0[];   // 0x00000001417E88C0
 void sub_0000000140A7CCF0(void* p0);   // 0x0000000140A7CCF0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
@@ -35,7 +35,7 @@ extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void* sub_00000001411255D0(void* pObject, unsigned int nFlags)
 {
     const void** ppVtbl10 = reinterpret_cast<const void**>(static_cast<char*>(pObject) + 0x10);
-    *ppVtbl10 = g_00000001417E88C0;
+    *ppVtbl10 = (const char*)g_00000001417E88C0;
     sub_0000000140A7CCF0(reinterpret_cast<char*>(pObject) + 0x18);
     *ppVtbl10 = g_000000014176C5F0;
     if (nFlags & 1)

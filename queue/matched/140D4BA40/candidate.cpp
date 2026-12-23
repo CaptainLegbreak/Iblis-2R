@@ -56,7 +56,7 @@ struct IAllocator_00000001415B6610
     virtual void Free(void* pMemory);
 };
 // The default allocator object.
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // Options for the message shown: an optional buffer freed on the default allocator, and a flag.
 struct MessageOptions_140D4BA40
@@ -70,7 +70,7 @@ struct MessageOptions_140D4BA40
     ~MessageOptions_140D4BA40()
     {
         if (pBuffer)
-            reinterpret_cast<IAllocator_00000001415B6610*>(g_0000000141A87F18)->Free(pBuffer);
+            reinterpret_cast<IAllocator_00000001415B6610*>((char*)&g_0000000141A87F18)->Free(pBuffer);
     }
 };
 void sub_0000000140656520(const char* pText, void* pButton, MessageOptions_140D4BA40* pOptions);   // 0x0000000140656520

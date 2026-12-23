@@ -11,7 +11,8 @@ struct IAllocator_1406577E0
     virtual void vfunc3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // A message to a named UI manager, with an optional payload it owns.
 struct Event_140D431F0
@@ -70,5 +71,5 @@ void sub_0000000140D431F0(Panel_140D431F0* pPanel)
     if (pReceiver)
         pReceiver->Send(&tEvent);
     if (tEvent.pData)
-        reinterpret_cast<IAllocator_1406577E0*>(g_0000000141A87F18)->Free(tEvent.pData);
+        reinterpret_cast<IAllocator_1406577E0*>((char*)&g_0000000141A87F18)->Free(tEvent.pData);
 }

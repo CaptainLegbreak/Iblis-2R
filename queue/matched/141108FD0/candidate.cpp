@@ -9,7 +9,7 @@ extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLoc
 extern "C" __declspec(dllimport) void WakeConditionVariable(_RTL_CONDITION_VARIABLE* pVariable);
 
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
-extern const char g_00000001417CE390[];   // 0x00000001417CE390
+extern void* g_00000001417CE390[];   // 0x00000001417CE390
 
 struct IAllocator_415AEB00
 {
@@ -61,7 +61,7 @@ struct Message_000000014119D330
     int f_20;                                   // 0x20
     int f_24;                                   // 0x24
 
-    __forceinline Message_000000014119D330(const Message_000000014119D330& tOther) : pVtable((void**)((char*)g_00000001417CE390)), internal_metadata(nullptr)
+    __forceinline Message_000000014119D330(const Message_000000014119D330& tOther) : pVtable((void**)((char*)((const char*)g_00000001417CE390))), internal_metadata(nullptr)
     {
         nCachedSize = 0;
         f_18 = nullptr;

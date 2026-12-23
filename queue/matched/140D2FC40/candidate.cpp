@@ -4,7 +4,8 @@
 unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
 struct Buffer_1406577E0;
 void sub_00000001406577E0(Buffer_1406577E0* pBuffer, const void* pSource, unsigned long long nSize);   // 0x00000001406577E0
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Event_140D2FC40
 {
@@ -105,7 +106,7 @@ inline void SetData_140D2FC40(void** ppData, void* pData)
     for (int nOnce = 1; nOnce; --nOnce) {}
     *ppData = pData;
     if (pOld)
-        reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pOld);
+        reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Free(pOld);
 }
 
 struct ContextMenu_140D2FC40 : Widget

@@ -1,7 +1,6 @@
 #include "D2R/Allocator.h"
 
 extern const char g_00000001417CEAF0[];   // 0x00000001417CEAF0
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct SubMessage_1411035D0
 {

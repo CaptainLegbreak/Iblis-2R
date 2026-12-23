@@ -26,7 +26,6 @@ struct sub_00000001407EBCF0_Obj
 };
 
 extern sub_00000001407EBCF0_Obj* g_0000000141DEA0B8;   // 0x0000000141DEA0B8
-// iblis: differs the same registry object; this unit reads the members it uses, the other unit names it by its one call
 extern const char g_00000001417BD020[];   // 0x00000001417BD020
 extern const char g_0000000141718768[];   // 0x0000000141718768
 void sub_00000001407FEB20(char* pThis, void* p2, void* p3, void* p4);   // 0x00000001407FEB20

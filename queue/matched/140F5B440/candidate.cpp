@@ -22,7 +22,8 @@ struct Call_140F5B440
 };
 struct SharedLock_14093E9A0;
 extern SharedLock_14093E9A0 g_0000000141EBB628;   // 0x0000000141EBB628
-extern char g_0000000141EBB618;   // 0x0000000141EBB618
+struct Event_140FA8870;
+extern Event_140FA8870 g_0000000141EBB618;   // 0x0000000141EBB618
 void sub_000000014093E9A0(Guard_140F5B440* pGuard, void* pMutex);   // 0x000000014093E9A0
 // iblis: differs the guard is only constructed here (its returned pointer is unused) on the lock at g_141EBB628, which this unit reads as raw storage
 struct Array_140F0F2C0;

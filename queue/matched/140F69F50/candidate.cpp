@@ -5,7 +5,7 @@ struct CRITICAL_SECTION
     char aData[0x28];
 };
 extern "C" __declspec(dllimport) int __stdcall InitializeCriticalSectionAndSpinCount(CRITICAL_SECTION* lpCriticalSection, unsigned long dwSpinCount);
-extern const char g_00000001417B0E60[]; // 0x00000001417B0E60
+extern void* g_00000001417B0E60[];   // 0x00000001417B0E60
 
 #pragma pack(push, 4)
 struct Lock_140F69F50
@@ -45,7 +45,7 @@ Pool_140F69F50* sub_0000000140F69F50(Pool_140F69F50* pPool, int nCapacity)
 {
     pPool->nCapacity = nCapacity;
     pPool->nCount = 0;
-    pPool->pVtbl = g_00000001417B0E60;
+    pPool->pVtbl = (const char*)g_00000001417B0E60;
     pPool->p10 = nullptr;
     pPool->p18 = nullptr;
     pPool->n20 = 0;

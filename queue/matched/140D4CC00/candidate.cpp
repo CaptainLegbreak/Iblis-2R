@@ -6,7 +6,8 @@ extern "C" unsigned long long __cdecl strlen(const char*);
 unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
 struct Buffer_1406577E0;
 void sub_00000001406577E0(Buffer_1406577E0* pBuffer, const void* pSource, unsigned long long nSize);   // 0x00000001406577E0
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Event_140D4CC00
 {
@@ -35,7 +36,7 @@ inline void Send(Event_140D4CC00* pMessage)
     if (pReceiver)
         pReceiver->Send(pMessage);
     if (pMessage->pData)
-        reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pMessage->pData);
+        reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Free(pMessage->pData);
 }
 
 extern unsigned char g_0000000141F64C1C;   // 0x0000000141F64C1C
@@ -47,7 +48,6 @@ struct Key_140D495B0
     unsigned long long nLength;
 };
 extern Key_140D495B0 g_0000000141D23C20;   // 0x0000000141D23C20
-// iblis: differs the name being looked up, text then length
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct Name_140D4CC00

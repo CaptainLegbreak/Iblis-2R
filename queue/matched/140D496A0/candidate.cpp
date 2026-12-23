@@ -20,9 +20,8 @@ struct Node_140D496A0
 
 struct Node_140D46520;
 extern Node_140D46520 g_0000000141D23BF8;   // 0x0000000141D23BF8
-// iblis: differs the tree's head, whose first word is the root
-extern void* g_0000000141D23C20;   // 0x0000000141D23C20
-// iblis: differs the name being looked up, text then length
+struct Key_140D495B0;
+extern Key_140D495B0 g_0000000141D23C20;   // 0x0000000141D23C20
 
 inline int CompareText_140D496A0(const char* pA, unsigned long long nA, const char* pB, unsigned long long nB)
 {

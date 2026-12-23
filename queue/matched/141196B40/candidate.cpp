@@ -139,7 +139,6 @@ unsigned char* sub_00000001411967E0(int nField, IMessage* pMessage, unsigned cha
 
 struct Message_141196B40;
 extern Message_141196B40* FieldOperation_default_instance_;   // 0x0000000141E0F948
-// iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_141196B40
 {

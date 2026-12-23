@@ -39,8 +39,7 @@ void sub_000000014119DD40(Message_14119DD40* pMessage);   // 0x000000014119DD40
 
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
-// iblis: differs this unit declares it on its own view of the same types
-extern const char g_00000001417CE390[];   // 0x00000001417CE390
+extern void* g_00000001417CE390[];   // 0x00000001417CE390
 // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
 __declspec(noalias) void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
@@ -64,7 +63,7 @@ static Message_0000000140C18100* g_0000000141E0F9B8;   // 0x0000000141E0F9B8
 
 __forceinline Message_0000000140C18100::~Message_0000000140C18100()
 {
-    pVtbl = g_00000001417CE390;
+    pVtbl = (const char*)g_00000001417CE390;
     if (this != g_0000000141E0F9B8 && pOwned) pOwned->DeletingDestructor(1);
     sub_0000000140A7CCF0(&aMembers[0x0]);
     pVtbl = g_000000014176C5F0;

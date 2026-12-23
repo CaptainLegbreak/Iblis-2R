@@ -313,7 +313,7 @@ extern const char g_00000001417CBD00[];   // 0x00000001417CBD00
 extern const char g_00000001417CB2E0[];   // 0x00000001417CB2E0
 extern const char g_00000001417CB140[];   // 0x00000001417CB140
 static void* AuthorizedData_default_instance_;   // 0x0000000141E0F838
-extern const char g_00000001417CAF78[];   // 0x00000001417CAF78
+extern void* g_00000001417CAF78[];   // 0x00000001417CAF78
 static void* g_0000000141E0F878;   // 0x0000000141E0F878
 static void* g_0000000141F663B0;   // 0x0000000141F663B0
 extern const char g_00000001417CAA78[];   // 0x00000001417CAA78
@@ -1126,7 +1126,7 @@ struct Object34_141173F50
     char pad24[0x4];
     Object34_141173F50()
     {
-        pVtbl = g_00000001417CAF78;
+        pVtbl = (const char*)g_00000001417CAF78;
         p08 = nullptr;
         sub_0000000140713320();
         nCachedSize = 0;

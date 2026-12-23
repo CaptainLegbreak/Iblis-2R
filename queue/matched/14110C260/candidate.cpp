@@ -30,7 +30,6 @@ struct Node_14110C260
 };
 
 extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Table_14110C260
 {

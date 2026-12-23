@@ -321,9 +321,7 @@ extern volatile long g_0000000141E2A214;   // 0x0000000141E2A214
 extern volatile long g_0000000141E2A218;   // 0x0000000141E2A218
 extern volatile long g_0000000141E2A21C;   // 0x0000000141E2A21C
 extern unsigned int g_0000000141EFBFF0;   // 0x0000000141EFBFF0
-// iblis: differs a set of flag bits, so unsigned
 extern unsigned int g_0000000141EFA13C;   // 0x0000000141EFA13C
-// iblis: differs the page size, passed on as an unsigned size (an int would be sign-extended)
 
 // The memory hooks the game hands to the allocator at start-up.
 struct MemoryHooks_1407E6270

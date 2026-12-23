@@ -17,7 +17,6 @@ struct sub_0000000141038750_Entry
 
 extern int g_0000000141F64F2C;   // 0x0000000141F64F2C
 extern sub_0000000141003B10_Row g_0000000141D26A50[];   // 0x0000000141D26A50
-// iblis: differs this unit's own view of the types; same registers and sizes
 extern sub_0000000141038750_Entry g_0000000142091C90[];   // 0x0000000142091C90
 // iblis: differs this unit's own view of the types; same registers and sizes
 

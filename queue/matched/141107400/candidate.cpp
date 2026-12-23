@@ -102,7 +102,7 @@ struct Metadata_141107400
 };
 
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
-extern const char g_00000001417CE390[];   // 0x00000001417CE390
+extern void* g_00000001417CE390[];   // 0x00000001417CE390
 extern void* g_00000001417D9730[];   // 0x00000001417D9730
 
 struct IMessage_141107400
@@ -155,7 +155,7 @@ struct Message_000000014119D330
     int f_20;                                   // 0x20
     int f_24;                                   // 0x24
 
-    __forceinline Message_000000014119D330() : internal_metadata(nullptr), pVtable((void**)g_00000001417CE390)
+    __forceinline Message_000000014119D330() : internal_metadata(nullptr), pVtable((void**)((const char*)g_00000001417CE390))
     {
         has_bits[0] = 0;
         nCachedSize = 0;

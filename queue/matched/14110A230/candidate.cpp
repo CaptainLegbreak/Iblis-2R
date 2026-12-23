@@ -97,7 +97,7 @@ struct Function_14008F8C0
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
-extern const char g_00000001417CE390[];   // 0x00000001417CE390
+extern void* g_00000001417CE390[];   // 0x00000001417CE390
 extern char g_00000001417CE248[];   // 0x00000001417CE248
 
 struct Message_00000001411765B0
@@ -132,7 +132,7 @@ struct Message_000000014119D330
     unsigned int f_20;                      // 0x20
     unsigned int f_24;                      // 0x24
 
-    __forceinline Message_000000014119D330(const Message_000000014119D330& from) : pVtable((void**)((char*)g_00000001417CE390)), internal_metadata(nullptr)
+    __forceinline Message_000000014119D330(const Message_000000014119D330& from) : pVtable((void**)((char*)((const char*)g_00000001417CE390))), internal_metadata(nullptr)
     {
         has_bits = 0;
         nCachedSize = 0;

@@ -19,7 +19,6 @@ struct Owner_141118410
 };
 
 extern void* Identity_default_instance_;   // 0x0000000141E0F938
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 // 0x0000000141118410
 void sub_0000000141118410(Owner_141118410* pOwner, Source_141118410* pSource)

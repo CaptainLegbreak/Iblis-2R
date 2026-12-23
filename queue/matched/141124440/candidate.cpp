@@ -143,7 +143,6 @@ template <typename F> struct Callable_141124440 : CallableBase_141124440, F
 union SmallObjectHolder;
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern void* g_00000001417E88C0[];   // 0x00000001417E88C0
-// iblis: differs it is a table of function pointers, used by address only
 
 struct Metadata_141124440
 {
@@ -224,8 +223,7 @@ struct Header_141124440
     unsigned char pad00[0x18];
     Message_0000000141175800* pAddress;              // 0x18
 };
-extern Header_141124440* g_0000000141E0F938;   // 0x0000000141E0F938
-// iblis: differs the others only pass the pointer on; this one reads the address through it
+extern void* Identity_default_instance_;   // 0x0000000141E0F938
 struct Text_141124440
 {
     const char* pData;                      // 0x00
@@ -265,7 +263,7 @@ void sub_0000000141261B30(unsigned int nConnection, const String_14120A9B0& sTar
 // 0x0000000141124440
 void Client_141124440::Start(const Header_141124440& tHeader, const Text_141124440& tText)
 {
-    tAddress.CopyFrom(tHeader.pAddress ? *tHeader.pAddress : *g_0000000141E0F938->pAddress);
+    tAddress.CopyFrom(tHeader.pAddress ? *tHeader.pAddress : *((Header_141124440*)Identity_default_instance_)->pAddress);
     sub_0000000140069E00(aText, tText.pData, tText.nSize);
     IMessage_141261B30 tMessage;
     Payload_1413832F0 tHandler(Binder_141124440(&sub_00000001411245F0, this, tMessage));

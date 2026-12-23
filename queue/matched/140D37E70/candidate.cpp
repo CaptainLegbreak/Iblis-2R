@@ -9,7 +9,8 @@ public:
     virtual void v3();
     virtual void free(void* p);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 void sub_000000014005F410(void* pMemory, unsigned long long nSize);   // 0x000000014005F410
 // iblis: differs the sized delete takes the block and its size; this caller passes both
 void sub_0000000140D37ED0(char* pThis);   // 0x0000000140D37ED0
@@ -21,7 +22,7 @@ char* sub_0000000140D37E70(char* pThis, unsigned int nFlags)
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            ((Heap*)g_0000000141A87F18)->free(pThis);
+            ((Heap*)((char*)&g_0000000141A87F18))->free(pThis);
         else
             sub_000000014005F410(pThis, 0x2D0);
     }

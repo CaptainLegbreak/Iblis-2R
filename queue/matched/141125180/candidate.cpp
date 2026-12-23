@@ -1,7 +1,7 @@
 // Copies a callable into the given storage. Its bound captures are: a pointer, then a protobuf message that starts empty and merges the
 // source's, followed by a second pointer.
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern const char g_00000001417E88C0[];   // 0x00000001417E88C0
+extern void* g_00000001417E88C0[];   // 0x00000001417E88C0
 extern void* g_00000001417BFD70[];   // 0x00000001417BFD70
 struct Message_000000014125FA00
 {
@@ -20,7 +20,7 @@ struct Tail_141125180
 
     void CopyFrom(const Tail_141125180& other)
     {
-        tMessage.pVtbl = g_00000001417E88C0;
+        tMessage.pVtbl = (const char*)g_00000001417E88C0;
         tMessage.p08 = 0;
         tMessage.n10 = 0;
         (&tMessage)->MergeFrom(*(const Message_000000014125FA00*)(&other.tMessage));

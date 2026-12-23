@@ -440,7 +440,6 @@ inline MemberInfo* MemberInfo::Apply(const Vec3Settings& tSettings)
 extern const Vec3 g_0000000141D38150;   // 0x0000000141D38150
 struct Vector3_141074430;
 extern Vector3_141074430 g_0000000141D382C0;   // 0x0000000141D382C0
-// iblis: differs the same three floats; this unit keeps them as an array for all its settings
 
 // Registers the class with its reflected members.
 // 0x0000000140F84A20

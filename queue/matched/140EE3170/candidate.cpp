@@ -25,7 +25,6 @@ struct Index_140EE3170
     unsigned int nValue;
 };
 extern int g_0000000141D38140;   // 0x0000000141D38140
-// iblis: differs the invalid index is an index object, not a plain int: only as one does the compiler keep the original's registers
 
 inline void* Alloc_140EE3170(unsigned long long nSize, unsigned long long nAlign)
 {

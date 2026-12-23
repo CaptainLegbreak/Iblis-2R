@@ -1,9 +1,7 @@
 struct CRITICAL_SECTION { char aData[0x28]; };
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 extern void* g_00000001417B0E60[];   // 0x00000001417B0E60
-// iblis: differs legacy source spelling; ABI-identical to the verified type
 extern void* g_00000001417743D0[];   // 0x00000001417743D0
-// iblis: differs legacy source spelling; ABI-identical to the verified type
 
 struct Object_0000000140F6A040
 {

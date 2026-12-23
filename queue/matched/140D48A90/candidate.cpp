@@ -17,7 +17,6 @@ struct Widget {
     virtual WidgetType* type() = 0;
 };
 extern void* g_0000000141D23BA0;   // 0x0000000141D23BA0
-// iblis: differs legacy source spelling; ABI-identical to the verified type
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 Widget* UI_FindDescendantByName(Widget*, const char*);   // 0x0000000140667600
 WidgetType* sub_0000000140681A50(); // 0x140681A50

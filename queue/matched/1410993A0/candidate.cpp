@@ -56,7 +56,7 @@ struct Delegate_1410993A0
     void* pObject;                          // 0x00
     void (*pfnCall)();                      // 0x08
 };
-struct Event_1410993A0
+struct Event_140FA8870
 {
     Delegate_1410993A0* pData;              // 0x00
     unsigned int nSize;                     // 0x08
@@ -95,8 +95,7 @@ struct Event_1410993A0
         }
     }
 };
-extern Event_1410993A0 g_0000000141EBB618;   // 0x0000000141EBB618
-// iblis: differs the event itself; the units that declare it char only pass its address
+extern Event_140FA8870 g_0000000141EBB618;   // 0x0000000141EBB618
 
 struct Lock_1410993A0
 {

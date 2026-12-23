@@ -22,7 +22,6 @@ struct Index_140F06530
     int nValue;
 };
 extern int g_0000000141D38140;   // 0x0000000141D38140
-// iblis: differs the invalid index is an index object, not a plain int: read as one, the compiler keeps it in eax as the original does
 
 // A bound callback: an object and the function to call on it.
 struct Callback_140F06530

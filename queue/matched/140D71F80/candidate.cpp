@@ -165,7 +165,6 @@ struct Message_0000000140759DF0
 static const char* const s_marker_0000000140759DF0 = "Message_0000000140759DF0::MergeFrom(";   // 0x0000000140759DF0
 
 extern void* SkillPointUsed_SkillUpdateDetails_default_instance_;   // 0x0000000141DEB8C8
-// iblis: differs the shared default-instance global is viewed as the +0x18 pointer field for this MergeFrom
 
 struct Default_0000000141DEB8C8
 {

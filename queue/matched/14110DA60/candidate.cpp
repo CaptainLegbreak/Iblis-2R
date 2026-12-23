@@ -3,7 +3,6 @@ extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSiz
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 extern void* g_00000001417CE390[];   // 0x00000001417CE390
-// iblis: differs this unit declares it on its own view of the same types
 extern void* g_00000001417BEDD8[];   // 0x00000001417BEDD8
 
 #pragma pack(push, 4)

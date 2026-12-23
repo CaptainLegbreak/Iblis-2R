@@ -10,11 +10,8 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000141197260* Variant_default_instance_;   // 0x0000000141E0F990
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141197260* Attribute_default_instance_;   // 0x0000000141E0F988
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000141197260* g_0000000141E0F980;   // 0x0000000141E0F980
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* Variant_descriptor_;   // 0x0000000141F66560
 extern void* Attribute_descriptor_;   // 0x0000000141F66558
 extern void* AttributeFilter_descriptor_;   // 0x0000000141F66530

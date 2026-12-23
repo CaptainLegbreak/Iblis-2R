@@ -228,7 +228,6 @@ struct Header_1410F92A0
     Message_0000000141175800* pAddress;              // 0x18
 };
 extern void* Identity_default_instance_;   // 0x0000000141E0F938
-// iblis: differs the others only pass the pointer on; this one reads the address through it
 struct Text_1410F92A0
 {
     const char* pData;                      // 0x00

@@ -19,7 +19,6 @@ IMemory_1410F4660* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // iblis: differs the same function, seen through the types this unit names
 
 extern void* g_00000001417D2E00[];   // 0x00000001417D2E00
-// iblis: differs the same global, seen through the types this unit names
 struct Message_00000001411C5AE0
 {
     const void* const* pVtbl;               // 0x00

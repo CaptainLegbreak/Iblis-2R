@@ -28,7 +28,7 @@ extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 extern const char g_00000001417BA0E0[];   // 0x00000001417BA0E0
-extern const char g_00000001417743D0[];   // 0x00000001417743D0
+extern void* g_00000001417743D0[];   // 0x00000001417743D0
 
 struct Object_140FDF0D0
 {
@@ -54,7 +54,7 @@ Object_140FDF0D0* sub_0000000140FDF0D0(Object_140FDF0D0* pObject, unsigned int n
     }
     pObject->pBuffer = 0;
     pObject->nCount = 0;
-    pObject->pVtbl = g_00000001417743D0;
+    pObject->pVtbl = (const char*)g_00000001417743D0;
     if (nFlags & 1)
         GetAllocator()->Free(pObject);
     return pObject;

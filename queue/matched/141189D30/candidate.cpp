@@ -33,7 +33,6 @@ inline IAllocator* GetAllocator()
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 extern void* g_00000001417CAF78[];   // 0x00000001417CAF78
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 void sub_0000000140713320();   // 0x0000000140713320
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 

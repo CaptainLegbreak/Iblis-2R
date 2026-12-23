@@ -14,7 +14,6 @@ struct Index_141031CD0
     bool Valid() const;
 };
 extern int g_0000000141D38140;   // 0x0000000141D38140
-// iblis: differs the invalid index is an index object, not a plain int
 inline bool Index_141031CD0::Valid() const { return !(*this == (*(Index_141031CD0*)&g_0000000141D38140)); }
 
 typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);

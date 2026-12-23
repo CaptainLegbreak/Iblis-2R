@@ -19,7 +19,6 @@ struct Item_141041B70
 };
 
 extern Item_141041B70** g_0000000141EBBCD0;   // 0x0000000141EBBCD0
-// iblis: differs the list of item pointers this unit walks; other units only pass the block on
 extern unsigned int g_0000000141EBBCD8;      // 0x0000000141EBBCD8
 extern unsigned int g_0000000141EBBCDC;      // 0x0000000141EBBCDC
 

@@ -96,7 +96,6 @@ struct Event_140FA8870
     }
 };
 extern Event_140FA8870 g_0000000141EBB618;   // 0x0000000141EBB618
-// iblis: differs the event itself; the units that declare it char only pass its address
 
 struct Lock_140FA8870
 {

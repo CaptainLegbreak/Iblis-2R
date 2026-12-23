@@ -16,7 +16,6 @@ struct Interface
     virtual void OnRemove(int nId);
 };
 extern Interface* g_0000000141EBC390;   // 0x0000000141EBC390
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Node_1410EA3B0
 {

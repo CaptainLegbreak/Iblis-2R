@@ -2,7 +2,7 @@ extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
-extern const char g_00000001417CE390[];   // 0x00000001417CE390
+extern void* g_00000001417CE390[];   // 0x00000001417CE390
 extern void* g_00000001417BF0E8[];   // 0x00000001417BF0E8
 
 struct Payload_14113D830
@@ -89,7 +89,7 @@ __forceinline void CopyBound_14110F680(Bound_14110F680* pTo, const Bound_14110F6
     pMessage->MergeFrom(pFrom->tObject);
     Message_000000014119D330* pValue = &pTo->tValue;
     pValue->internal_metadata = nullptr;
-    pValue->pVtable = (void**)g_00000001417CE390;
+    pValue->pVtable = (void**)((const char*)g_00000001417CE390);
     _ReadWriteBarrier();
     pValue->p10 = nullptr;
     pValue->f_18 = nullptr;

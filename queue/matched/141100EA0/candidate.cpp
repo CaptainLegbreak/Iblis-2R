@@ -156,7 +156,6 @@ extern sub_00000001407B6C00_ClientPtr g_0000000141F40E20;   // 0x0000000141F40E2
 extern char g_000000014198BDE8[];   // 0x000000014198BDE8
 struct Context_140145EC0;
 extern Context_140145EC0 g_000000014198BDF8;   // 0x000000014198BDF8
-// iblis: differs others name the fields of the context
 __forceinline void** SteamContext()
 {
     if ((*(Steam_141100EA0**)&g_0000000141F40E20))

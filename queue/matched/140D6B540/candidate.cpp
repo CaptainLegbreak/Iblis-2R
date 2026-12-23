@@ -6,7 +6,6 @@ struct Owned_140718EE0;
 void* sub_0000000140A6A0B0(void* pManager, void* pKey, Owned_140718EE0* pValue);   // 0x0000000140A6A0B0
 struct sub_0000000140D6B590_Object;
 extern sub_0000000140D6B590_Object* ItemPickedUp_default_instance_;   // 0x0000000141DEB890
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern void* ItemPickedUp_descriptor_;   // 0x0000000141F64CB0
 
 // 0x0000000140D6B540

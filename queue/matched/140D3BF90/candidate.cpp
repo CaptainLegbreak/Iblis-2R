@@ -3,7 +3,8 @@
 unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
 struct Buffer_1406577E0;
 void sub_00000001406577E0(Buffer_1406577E0* pBuffer, const void* pSource, unsigned long long nSize);   // 0x00000001406577E0
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Event_140D3BF90
 {
@@ -32,7 +33,7 @@ inline void Send(Event_140D3BF90* pMessage)
     if (pReceiver)
         pReceiver->Send(pMessage);
     if (pMessage->pData)
-        reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pMessage->pData);
+        reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Free(pMessage->pData);
 }
 
 struct StringView_1401EB9D0
@@ -118,7 +119,6 @@ struct Owner_140D3C350;
 void sub_0000000140D3C6B0(Owner_140D3C350* pOwner);   // 0x0000000140D3C6B0
 struct HWND__;
 extern HWND__* g_0000000141F26598;   // 0x0000000141F26598
-// iblis: differs the same global, seen through the types this unit names
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(HWND__* hWnd, int nCmdShow);
 void sub_0000000140BBA110(void* pUnused, const char* pText);   // 0x0000000140BBA110
 struct WidgetEvent140D55350

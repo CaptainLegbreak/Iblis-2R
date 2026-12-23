@@ -140,7 +140,6 @@ unsigned char* sub_00000001411967E0(int nField, IMessage* pMessage, unsigned cha
 
 struct Message_141196B40;
 extern Message_141196B40* FieldOperation_default_instance_;   // 0x0000000141E0F948
-// iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_141196B40
 {
@@ -236,8 +235,8 @@ inline unsigned char* WriteBoolToArray(int nField, bool bValue, unsigned char* p
 }
 
 struct Message_141195C40;
-extern void* ChannelState_default_instance_;   // 0x0000000141E0F970
-// iblis: differs this is the message's default instance; the field reads need its type
+struct Message141195EF0;
+extern Message141195EF0* ChannelState_default_instance_;   // 0x0000000141E0F970
 
 struct Message_141195C40
 {
@@ -257,7 +256,7 @@ struct Message_141195C40
 
     const Message_14118EFD0& sub() const
     {
-        return pSub ? *pSub : *((Message_141195C40*)ChannelState_default_instance_)->pSub;
+        return pSub ? *pSub : *((Message_141195C40*)((void*)ChannelState_default_instance_))->pSub;
     }
 
     unsigned char* Serialize(unsigned char* pTarget);

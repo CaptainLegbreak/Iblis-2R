@@ -21,7 +21,6 @@ struct WidgetEvent140D55350
 extern const char g_0000000141741361[];   // 0x0000000141741361
 extern const char g_000000014171EA39[];   // 0x000000014171EA39
 extern HWND__* g_0000000141F26598;   // 0x0000000141F26598
-// iblis: differs the same global, seen through the types this unit names
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(HWND__* hWnd, int nCmdShow);
 __forceinline unsigned long long call_1400649B0(const char* a0, unsigned long long a1) { return (unsigned long long)callee_1400649B0::sub_00000001400649B0(a0, a1); }
 void sub_0000000140BBA110(void* pUnused, const char* pText);   // 0x0000000140BBA110

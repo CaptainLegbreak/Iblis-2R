@@ -13,7 +13,8 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_0000000140675420(char* pThis);   // 0x0000000140675420
 void sub_000000014005F410(void* pMemory, unsigned long long nSize);   // 0x000000014005F410
 // iblis: differs the sized delete: the object and its size
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // A heap string: its storage goes back to the engine allocator unless the capacity is negative.
 struct String_140D3B890
@@ -53,7 +54,7 @@ Object_140D3B890* sub_0000000140D3B890(Object_140D3B890* pThis, unsigned int nFl
         if (!(nFlags & 4))
         {
             using Free = void (*)(void*, void*);
-            void*** pAllocator = reinterpret_cast<void***>(g_0000000141A87F18);
+            void*** pAllocator = reinterpret_cast<void***>((char*)&g_0000000141A87F18);
             reinterpret_cast<Free>((*pAllocator)[4])(pAllocator, pThis);
         }
         else

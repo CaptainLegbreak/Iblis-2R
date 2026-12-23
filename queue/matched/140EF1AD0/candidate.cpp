@@ -43,7 +43,6 @@ struct Self_EF0A90
     unsigned char bSpecial : 1;             // 0x48
 };
 extern int g_0000000141D38140;   // 0x0000000141D38140
-// iblis: differs the invalid index is an index object, not a plain int
 bool sub_0000000140EF0A90(Self_EF0A90* self, const unsigned long long* value, unsigned long long handle, Source_EF0A90* source);   // 0x0000000140EF0A90
 
 // The value kept under a key, or the shared "none".

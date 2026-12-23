@@ -25,7 +25,7 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern const char g_00000001417CE390[];   // 0x00000001417CE390
+extern void* g_00000001417CE390[];   // 0x00000001417CE390
 
 struct Value_141103540
 {
@@ -35,7 +35,7 @@ struct Value_141103540
     void* p18;          // 0x18
     void* p20;          // 0x20
 
-    Value_141103540() : pVtable((void**)g_00000001417CE390), p08(0), p10(0), p18(0), p20(0) {}
+    Value_141103540() : pVtable((void**)((const char*)g_00000001417CE390)), p08(0), p10(0), p18(0), p20(0) {}
 };
 
 struct Owner_141103540

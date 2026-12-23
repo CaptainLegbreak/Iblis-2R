@@ -51,7 +51,6 @@ struct sub_00000001407EBCF0_Obj
     char tListeners[0x8];                   // 0x138
 };
 extern sub_00000001407EBCF0_Obj* g_0000000141DEA0B8;   // 0x0000000141DEA0B8
-// iblis: differs read here only for its listener list at +0x138
 struct Resource_140FF1FB0
 {
     virtual ~Resource_140FF1FB0();

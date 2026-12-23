@@ -10,7 +10,8 @@ public:
     virtual void vfunc3();
     virtual void Free(void*);
 };
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // A UI event: who it is for, what it is, and data that goes with it.
 struct Event_140D347A0
@@ -51,7 +52,7 @@ inline void Send_140D347A0(Event_140D347A0* pEvent)
     if (pManager)
         pManager->Send(pEvent);
     if (pEvent->pData)
-        reinterpret_cast<IAllocator_1406577E0*>(g_0000000141A87F18)->Free(pEvent->pData);
+        reinterpret_cast<IAllocator_1406577E0*>((char*)&g_0000000141A87F18)->Free(pEvent->pData);
 }
 // Tells the panel manager to open or unload a panel.
 __forceinline void SendPanel_140D347A0(const char* szEvent, const char* szPanel, unsigned long long nSize)

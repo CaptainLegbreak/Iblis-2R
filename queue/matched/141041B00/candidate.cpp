@@ -26,7 +26,8 @@ template<class T, class I> __forceinline T& AtM(T* p, I i) { AtS<T> s; s.b = p; 
 template<class T, class I> __forceinline T& AtN(T* p, I i) { T* const* pp = &p; const I* pi = &i; return (*pp)[*pi]; }
 template<class T, class I> __forceinline T& AtO(T* p, I i) { AtS<T> s; s.b = p; const AtS<T>* r = &s; return *(T*)((unsigned long long)i * sizeof(T) + (unsigned long long)r->b); }
 template<class T, class I> __forceinline T& AtR(T* p, I i) { AtS<T> s; s.b = p; T*& r = s.b; return r[i]; }
-extern void* g_0000000141EBBCD0;                               // 0x0000000141EBBCD0
+struct Item_141041B70;
+extern Item_141041B70** g_0000000141EBBCD0;   // 0x0000000141EBBCD0
 extern unsigned int g_0000000141EBBCD8;                        // 0x0000000141EBBCD8
 extern unsigned int g_0000000141EBBCDC;                        // 0x0000000141EBBCDC
 bool sub_0000000141041C90(void* pContext, unsigned int nSize); // 0x0000000141041C90
@@ -51,6 +52,6 @@ bool sub_0000000141041B00(void* pContext)
 clear:
     g_0000000141EBBCD8 = 0x81;
     for (unsigned int i = 0; i < g_0000000141EBBCD8; ++i)
-        AtL(((unsigned long long*)g_0000000141EBBCD0), i) = 0;
+        AtL(((unsigned long long*)((void*)g_0000000141EBBCD0)), i) = 0;
     return true;
 }

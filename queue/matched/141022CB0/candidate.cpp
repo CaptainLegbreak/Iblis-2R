@@ -121,7 +121,6 @@ struct Id_14101E9F0
 };
 struct sub_0000000140F0CDA0_Value;
 extern sub_0000000140F0CDA0_Value g_0000000141EBB498;   // 0x0000000141EBB498
-// iblis: differs only its 32-bit id is read here
 
 struct Position_141027730
 {
@@ -473,7 +472,6 @@ static __declspec(noinline) bool sub_0000000140FBD770(Table_140FBD770* pThis, Ty
     return false;
 }
 extern int g_0000000141EBB278;   // 0x0000000141EBB278
-// iblis: differs the type id is a one-member struct here, as the two functions that take it need it
 struct Context_1410230E0
 {
     Table_140FBD770* pTable;                // 0x00

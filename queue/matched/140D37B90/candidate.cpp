@@ -27,7 +27,8 @@ struct IAllocator_140674900
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
 
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern void* g_000000014179DF38[];   // 0x000000014179DF38
 
 struct Triple_140D37B90
@@ -75,6 +76,6 @@ inline Object_140D37B90* Construct_140D37B90(Object_140D37B90* pThis, const char
 // 0x0000000140D37B90
 Object_140D37B90* sub_0000000140D37B90(void* pUnused, const char* szName, void* pOwner)
 {
-    Object_140D37B90* pObject = (Object_140D37B90*)reinterpret_cast<IAllocator_140674900*>(g_0000000141A87F18)->Alloc(sizeof(Object_140D37B90), 4);
+    Object_140D37B90* pObject = (Object_140D37B90*)reinterpret_cast<IAllocator_140674900*>((char*)&g_0000000141A87F18)->Alloc(sizeof(Object_140D37B90), 4);
     return pObject ? Construct_140D37B90(pObject, szName, pOwner) : 0;
 }

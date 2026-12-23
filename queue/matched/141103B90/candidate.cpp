@@ -17,7 +17,6 @@ struct Message
 };
 
 extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
-// iblis: differs the message type's default instance, seen here as the key message
 
 // The nested pair, or the default instance's when it is not set.
 inline const Inner_141103B90& Message::Inner() const

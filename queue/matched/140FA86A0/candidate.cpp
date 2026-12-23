@@ -304,8 +304,8 @@ struct Event_140FA86A0
         sub_0000000140F0F2C0((Array_140F0F2C0*)this, (Index_140F0F2C0*)&nIndex, (const Delegate_140F0F2C0*)&t);
     }
 };
-extern char g_0000000141EBB618;   // 0x0000000141EBB618
-// iblis: differs the event itself; the units that declare it char only pass its address
+struct Event_140FA8870;
+extern Event_140FA8870 g_0000000141EBB618;   // 0x0000000141EBB618
 void sub_0000000140FA9DC0();   // 0x0000000140FA9DC0
 
 struct Lock_140FA86A0
@@ -369,9 +369,7 @@ extern volatile long g_0000000141E2A214;   // 0x0000000141E2A214
 extern volatile long g_0000000141E2A218;   // 0x0000000141E2A218
 extern volatile long g_0000000141E2A21C;   // 0x0000000141E2A21C
 extern unsigned int g_0000000141EFBFF0;   // 0x0000000141EFBFF0
-// iblis: differs a set of flag bits, so unsigned
 extern unsigned int g_0000000141EFA13C;   // 0x0000000141EFA13C
-// iblis: differs the page size, passed on as an unsigned size (an int would be sign-extended)
 
 // The memory hooks the game hands to the allocator at start-up.
 struct MemoryHooks_1407E6270

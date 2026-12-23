@@ -42,7 +42,6 @@ struct Registry_140F799B0
     }
 };
 extern Registry_140F799B0* g_0000000141DEA0C0;   // 0x0000000141DEA0C0
-// iblis: differs the registry viewed through its lock and entry table here; the create path names only its member at +8
 
 inline unsigned int TypeId_140F79A80()
 {

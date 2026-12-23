@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000140D67730* CompletedRespec_default_instance_;   // 0x0000000141DEB878
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140D67730* CompletedRespec_RespecDetails_default_instance_;   // 0x0000000141DEB870
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* CompletedRespec_descriptor_;   // 0x0000000141F64C78
 extern void* CompletedRespec_RespecDetails_descriptor_;   // 0x0000000141F64C68
 

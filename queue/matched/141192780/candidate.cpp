@@ -10,11 +10,8 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000140714120* g_0000000141E0F958;   // 0x0000000141E0F958
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* g_0000000141E0F960;   // 0x0000000141E0F960
-// iblis: differs the same default instance; the other unit names it by its own message type
-extern Deletable_0000000140714120* g_0000000141E0F978;   // 0x0000000141E0F978
-// iblis: differs the same default instance; the other unit names it by its own message type
+extern void* Field_default_instance_;   // 0x0000000141E0F978
 extern Deletable_0000000140714120* g_0000000141E0F948;   // 0x0000000141E0F948
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* g_0000000141E0F950;   // 0x0000000141E0F950
@@ -47,8 +44,8 @@ void* sub_0000000141192780(void* pArg1, void* pArg2)
     void* pN2 = FieldKey_descriptor_;
     pReg = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pReg, pN2, reinterpret_cast<Owned_140718EE0*>(p2));
-    Deletable_0000000140714120* p3 = g_0000000141E0F978;
-    if (!p3) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_types_2eproto(); p3 = g_0000000141E0F978; }
+    Deletable_0000000140714120* p3 = (Deletable_0000000140714120*)Field_default_instance_;
+    if (!p3) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fpresence_types_2eproto(); p3 = (Deletable_0000000140714120*)Field_default_instance_; }
     void* pN3 = Field_descriptor_;
     pReg = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pReg, pN3, reinterpret_cast<Owned_140718EE0*>(p3));

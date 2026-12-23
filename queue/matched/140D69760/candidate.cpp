@@ -10,9 +10,7 @@ struct Owned_140718EE0
 };
 
 extern Deletable_0000000140D697E0* PlayerActivityChanged_default_instance_;   // 0x0000000141DEB888
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140D697E0* g_0000000141DEB880;   // 0x0000000141DEB880
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* PlayerActivityChanged_descriptor_;   // 0x0000000141F64C90
 extern void* PlayerActivityChanged_SegmentDetails_descriptor_;   // 0x0000000141F64C88
 

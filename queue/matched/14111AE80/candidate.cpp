@@ -2,7 +2,6 @@
 // The virtual copy of a three-value callable: base vtable, captured values, derived vtable.
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern const void* const g_00000001417BF640[];   // 0x00000001417BF640
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 struct Capture1403917B0
 {

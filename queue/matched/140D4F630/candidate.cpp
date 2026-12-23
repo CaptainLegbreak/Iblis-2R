@@ -5,9 +5,9 @@ struct Allocator_140D4F630
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern const char g_000000014173E278[];   // 0x000000014173E278
-// iblis: differs the caller passes the constructor its two arguments, which its body may never read
 void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
 // iblis: differs this unit's own types for the same values
 
@@ -96,6 +96,6 @@ struct CreditsTextHolder_140D4F630 : Base_140D4F630
 // 0x0000000140D4F630
 CreditsTextHolder_140D4F630* sub_0000000140D4F630(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<Allocator_140D4F630*>(g_0000000141A87F18)->Alloc(0x190, 4);
+    void* pMemory = reinterpret_cast<Allocator_140D4F630*>((char*)&g_0000000141A87F18)->Alloc(0x190, 4);
     return pMemory ? new (pMemory) CreditsTextHolder_140D4F630(pFirst, pSecond) : nullptr;
 }

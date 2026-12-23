@@ -13,7 +13,7 @@ void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern const char g_00000001417CE390[];   // 0x00000001417CE390
+extern void* g_00000001417CE390[];   // 0x00000001417CE390
 
 // A message part: its vtable at +0x00, its metadata member at +0x08.
 struct Part_141109170
@@ -65,14 +65,14 @@ void sub_0000000141109170(Object_141109170* pObject)
     if ((void*)pSecond != (void*)ChannelId_default_instance_)
     {
         pObject->tThird.pVtbl = g_000000014176C5F0;
-        pSecond->pVtbl = g_00000001417CE390;
+        pSecond->pVtbl = (const char*)g_00000001417CE390;
         if (pSecond->pOwned)
             pSecond->pOwned->Destroy(1);
     }
     else
     {
         pObject->tThird.pVtbl = g_000000014176C5F0;
-        pSecond->pVtbl = g_00000001417CE390;
+        pSecond->pVtbl = (const char*)g_00000001417CE390;
     }
     sub_0000000140A7CCF0(&pSecond->pMetadata);
     pSecond->pVtbl = g_000000014176C5F0;

@@ -1,7 +1,7 @@
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
-extern const char g_00000001417CE390[];   // 0x00000001417CE390
+extern void* g_00000001417CE390[];   // 0x00000001417CE390
 
 #include <new>
 struct FunctionStorage;
@@ -49,7 +49,7 @@ struct Message_000000014119D330
     void* p18;                              // 0x18
     void* p20;                              // 0x20
 
-    __forceinline Message_000000014119D330(const Message_000000014119D330& from) : pVtbl((void**)((char*)g_00000001417CE390)), internal_metadata(nullptr)
+    __forceinline Message_000000014119D330(const Message_000000014119D330& from) : pVtbl((void**)((char*)((const char*)g_00000001417CE390))), internal_metadata(nullptr)
     {
         p10 = nullptr;
         p18 = nullptr;

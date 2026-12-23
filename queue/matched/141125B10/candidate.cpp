@@ -9,7 +9,7 @@ struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
-extern const char g_00000001417CE390[];   // 0x00000001417CE390
+extern void* g_00000001417CE390[];   // 0x00000001417CE390
 extern const char g_00000001417E29A8[];   // 0x00000001417E29A8
 extern const char g_00000001417BFE80[];   // 0x00000001417BFE80
 
@@ -23,7 +23,7 @@ struct Message_000000014119D330
     int f_20;                               // 0x20
     int f_24;                               // 0x24
 
-    __forceinline Message_000000014119D330(const Message_000000014119D330& from) : pVtable(g_00000001417CE390), internal_metadata(nullptr)
+    __forceinline Message_000000014119D330(const Message_000000014119D330& from) : pVtable((const char*)g_00000001417CE390), internal_metadata(nullptr)
     {
         nCachedSize = 0; f_18 = nullptr; f_20 = 0; f_24 = 0; has_bits[0] = 0;
         MergeFrom(from);

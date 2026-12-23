@@ -100,7 +100,6 @@ struct ClassMap
     }
 };
 extern ClassMap* g_0000000141DEA130;   // 0x0000000141DEA130
-// iblis: differs the class map 0x1407EF9E0 hands on as a plain pointer
 
 RegisteredClass* sub_00000001407EFBA0(ClassMap* pMap, const char* const& szName, const RegisteredClass& tInfo);   // 0x00000001407EFBA0
 // iblis: differs 0x1407EF9E0 hands the name and the class on without naming them
@@ -162,8 +161,8 @@ inline void BeginTracking(RegisteredClass* pInfo)
     pInfo->bActive = true;
 }
 
-typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
-extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
+typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
+extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
 // iblis: differs called the way the allocation hook is called, since it stands in for the hook
 

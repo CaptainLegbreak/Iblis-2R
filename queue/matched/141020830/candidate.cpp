@@ -6,11 +6,9 @@ void sub_00000001410230B0(OtherSpan_141020830* pSpan);   // 0x00000001410230B0
 
 struct Index_141020830 { int nValue; };
 extern int g_0000000141D38140;   // 0x0000000141D38140
-// iblis: differs the "not found" index is an index object, not a plain int
 struct Id_141020830 { int nValue; };
 struct sub_0000000140F0CDA0_Value;
 extern sub_0000000140F0CDA0_Value g_0000000141EBB498;   // 0x0000000141EBB498
-// iblis: differs only the 32-bit id is read here
 
 struct Position_141020830
 {
