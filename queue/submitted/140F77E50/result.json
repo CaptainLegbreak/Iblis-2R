@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F77E50",
+ "target": "sub_0000000140F77E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, operator new, AllocateObject, ClassInfo::ClassInfo, NewClassInfo, Guid::Guid, MemberInfo::MemberInfo, Callback::Callback, ListSizes::ListSizes, Storage::Storage, std::H$03::?$_Atomic_integral::operator++, StartText::StartText, Traits80::Traits80, LayerCacheMemberBase::LayerCacheMemberBase, LayerCacheMember::LayerCacheMember, AddFirst, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140F77E50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c2ac0118e225d7397b827c868eb0184206da666b87ec717f0af1646481d067e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:15:32",
+ "contributor": "claude",
+ "chat": "2r-l20v",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l11q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:30:33Z",
+   "released": "2026-12-22 22:28:19Z",
+   "reason": "PopcornFX class registry; 2 to 4 lines off, drafts and notes in d2r/handoff/lane11-files/classinfo",
+   "compiles": 9,
+   "distance": 11,
+   "last_problem": "sub_0000000140F77E50: 15 byte(s) differ, first at +0x166: ours 6c 24 08 48 8b 6c 24 50 / original 7f 78 4c 8b 7c 24 20 49",
+   "best": true
+  }
+ ]
+}

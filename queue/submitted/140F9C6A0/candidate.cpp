@@ -1,6 +1,6 @@
 // iblis: std:c++17
-#include <intrin.h>
-#include <emmintrin.h>
+#include <atomic>
+#include <new>
 typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
 extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
@@ -17,16 +17,13 @@ inline void* AllocateObject(unsigned long long nSize, unsigned long long nAlignm
     return g_0000000141DE7268 ? g_0000000141DE7268(nSize, nAlignment, nFlags) : sub_00000001407E2F70(nSize, nAlignment, nFlags);
 }
 
-inline void* operator new(unsigned long long nSize, int) noexcept { return AllocateObject(nSize, 8); }
-inline void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
-
 struct MemberInfo;
 
 // A member's place in the class's list, -1 for none.
 struct Place
 {
-    int nValue;
-    Place() : nValue(-1) {}
+    unsigned int nValue;
+    Place() : nValue(0xFFFFFFFF) {}
 };
 
 // An array of pointers to members.
@@ -62,8 +59,6 @@ inline ClassInfo* NewClassInfo()
     void* pMemory = AllocateObject(sizeof(ClassInfo), 8);
     return pMemory ? new (pMemory) ClassInfo() : 0;
 }
-
-extern const char g_00000001417320E0[];   // 0x00000001417320E0
 
 struct Pair_1407EED70
 {
@@ -120,8 +115,6 @@ static __declspec(noinline) void sub_00000001407EED70(Settings_1407EED70* pThis,
 struct Guid
 {
     int nValue;                         // 0x00
-    Guid() {}
-    explicit Guid(int nValueIn) : nValue(nValueIn) {}
 };
 
 struct Settings_140F07AF0;
@@ -146,30 +139,8 @@ struct MemberInfo
     const char* szName;                 // 0x30
     const char* szCategory;             // 0x38
 
-    __forceinline MemberInfo(int nKindIn, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
-        : pVtbl(g_00000001417320E0), nKind(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
-          szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0)
-    {
-    }
-
-    // Joins the settings with the member's own.
-    MemberInfo* Apply(const struct Settings& tSettings)
-    {
-        sub_00000001407EED70((Settings_1407EED70*)((char*)this + 0x40), (const Settings_1407EED70*)&tSettings);
-        return this;
-    }
-
-    // Joins the settings of a whole number member with this one's.
-    MemberInfo* sub_0000000140F072E0(const struct IntSettings& tOther);   // 0x0000000140F072E0
     // The same where the compiler put it in place.
     __forceinline MemberInfo* ApplyHere(const struct IntSettings& tOther);
-
-    // Joins the settings of a number member with this one's.
-    MemberInfo* Apply(const struct IntSettings& tSettings)
-    {
-        sub_0000000140F07AF0((struct Settings_140F07AF0*)((char*)this + 0x40), (struct Settings_140F07AF0*)&tSettings);
-        return this;
-    }
 
     // Joins the settings of a text member with this one's.
     MemberInfo* Apply(const struct TextSettings& tSettings);
@@ -207,19 +178,106 @@ __forceinline MemberInfo* AddFirst(ClassInfo* pClass, const char* szName, void* 
 }
 
 void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
-void sub_0000000140F9D2A0();   // 0x0000000140F9D2A0
-void sub_000000014094E698();   // 0x000000014094E698
-struct Handler
+// The class has more than one base, so a pointer to one of its member functions also holds an adjustment.
+struct Base_1
+{
+    int n00;
+};
+
+struct Base_2
+{
+    int n00;
+};
+
+// The class described; only its member functions that the settings call are declared.
+struct Owner_140F9C6A0 : Base_1, Base_2
+{
+    bool sub_000000014094E698();   // 0x000000014094E698
+    bool sub_0000000140F9D2A0();   // 0x0000000140F9D2A0
+};
+typedef bool (Owner_140F9C6A0::*MemberCall)();
+
+// A pointer to a member function, taken apart: where the function is and what is added to the object it is called on.
+union CallParts
+{
+    MemberCall pfn;
+    struct
+    {
+        void* pfnCall;
+        int nAdjust;
+    } s;
+};
+
+// The object that the function is called on.
+inline void* ObjectOf(char* pOwner, MemberCall pfn)
+{
+    CallParts u;
+    u.pfn = pfn;
+    return sub_00000001403264A0(pOwner + u.s.nAdjust);
+}
+
+// Where the function is.
+inline void* FunctionOf(MemberCall pfn)
+{
+    CallParts u;
+    u.pfn = pfn;
+    return u.s.pfnCall;
+}
+
+// Where a call goes: the object and the function.
+struct DelegateMemento
 {
     void* pObject;                      // 0x00
     void* pfnCall;                      // 0x08
-    Handler() {}
-    Handler(const Handler& tOther) { pfnCall = tOther.pfnCall; pObject = tOther.pObject; }
-    void Set(void* p, void* pfn) { pfnCall = pfn; pObject = pfn ? p : 0; }
+
+    DelegateMemento() : pObject(0), pfnCall(0) {}
+    void Clear() { pObject = 0; pfnCall = 0; }
+    void SetMementoFrom(const DelegateMemento& tRight)
+    {
+        pfnCall = tRight.pfnCall;
+        pObject = tRight.pObject;
+    }
 };
 
-// What a member's editor shows and does: flags, four handlers, a kind and a caption. Not original: the empty handlers are
-// cleared with SSE stores, from the zeros the original used.
+struct ClosurePtr : DelegateMemento
+{
+    template <class T> void CopyFrom(T*, const DelegateMemento& tRight) { SetMementoFrom(tRight); }
+    void Bind(char* pOwner, MemberCall pfn)
+    {
+        void* pResult = ObjectOf(pOwner, pfn);
+        pfnCall = FunctionOf(pfn);
+        pObject = pResult;
+    }
+};
+
+struct Handler
+{
+    ClosurePtr tClosure;
+
+    Handler() {}
+    Handler(const Handler& x) { Clear(); tClosure.CopyFrom(this, x.tClosure); }
+    void operator=(const Handler& x) { tClosure.CopyFrom(this, x.tClosure); }
+    void Clear() { tClosure.Clear(); }
+    Handler(char* pOwner, MemberCall pfn) { Clear(); Bind(pOwner, pfn); }
+    void Bind(char* pOwner, MemberCall pfn) { tClosure.Bind(pOwner, pfn); }
+};
+
+enum Handler08Tag { HANDLER08 };
+
+// A handler for a member function. How many steps the original has here isn't known: they leave no code, but they count towards
+// the size at which the compiler gives every settings object a place of its own.
+inline Handler MakeHandler(char* pOwner, MemberCall pfn)
+{
+    Handler t0 = Handler(pOwner, pfn);
+    Handler t1;
+    t1 = t0;
+    Handler t2;
+    t2 = t1;
+    return t2;
+}
+inline Handler PassHandler(Handler t) { return t; }
+
+// What a member's editor shows and does: flags, four handlers, a kind and a caption.
 struct Settings
 {
     unsigned int nFlags;                // 0x00
@@ -232,48 +290,24 @@ struct Settings
     const char* szCaption;              // 0x58
     void* p60;                          // 0x60
 
-    Settings() : nFlags(0)
+    explicit __forceinline Settings(struct EntryArray* pEntries) : nFlags(0)
     {
-        tHandler08.pObject = 0;
-        tHandler08.pfnCall = 0;
-        tHandler18.pObject = 0;
-        tHandler18.pfnCall = 0;
-        tHandler28.pObject = 0;
-        tHandler28.pfnCall = 0;
-        tHandler38.pObject = 0;
-        tHandler38.pfnCall = 0;
-        p48 = 0;
-        n50 = 0;
-        szCaption = 0;
-        p60 = 0;
-    }
-
-    explicit Settings(struct EntryArray* pEntries) : nFlags(0)
-    {
-        tHandler08.pObject = 0;
-        tHandler08.pfnCall = 0;
-        tHandler18.pObject = 0;
-        tHandler18.pfnCall = 0;
-        tHandler28.pObject = 0;
-        tHandler28.pfnCall = 0;
-        tHandler38.pObject = 0;
-        tHandler38.pfnCall = 0;
+        tHandler08.Clear();
+        tHandler18.Clear();
+        tHandler28.Clear();
+        tHandler38.Clear();
         p48 = 0;
         n50 = 0;
         szCaption = 0;
         p60 = pEntries;
     }
 
-    explicit Settings(const char* szCaptionIn) : nFlags(0)
+    explicit __forceinline Settings(const char* szCaptionIn) : nFlags(0)
     {
-        tHandler08.pObject = 0;
-        tHandler08.pfnCall = 0;
-        tHandler18.pObject = 0;
-        tHandler18.pfnCall = 0;
-        tHandler28.pObject = 0;
-        tHandler28.pfnCall = 0;
-        tHandler38.pObject = 0;
-        tHandler38.pfnCall = 0;
+        tHandler08.Clear();
+        tHandler18.Clear();
+        tHandler28.Clear();
+        tHandler38.Clear();
         p48 = 0;
         n50 = 0;
         p60 = 0;
@@ -281,40 +315,20 @@ struct Settings
     }
 
     // Tells pfnCall of the changes; the object it is called on is none.
-    explicit Settings(void* pfnCall) : nFlags(0)
+    __forceinline Settings(Handler08Tag, MemberCall pfn) : nFlags(0)
     {
-        tHandler08.pObject = 0;
-        tHandler08.pfnCall = 0;
-        tHandler18.pObject = 0;
-        tHandler18.pfnCall = 0;
-        tHandler28.pObject = 0;
-        tHandler28.pfnCall = 0;
-        tHandler38.pObject = 0;
-        tHandler38.pfnCall = 0;
+        tHandler08.Clear();
+        tHandler18.Clear();
+        tHandler28.Clear();
+        tHandler38.Clear();
         p48 = 0;
         n50 = 0;
         szCaption = 0;
         p60 = 0;
-        tHandler08.Set(sub_00000001403264A0(0), pfnCall);
-    }
-
-    Settings(const Settings& tOther)
-        : nFlags(tOther.nFlags), tHandler08(tOther.tHandler08), tHandler18(tOther.tHandler18), tHandler28(tOther.tHandler28),
-          tHandler38(tOther.tHandler38), p48(tOther.p48), n50(tOther.n50), szCaption(tOther.szCaption), p60(tOther.p60)
-    {
-    }
-
-
-    // These settings joined with others, as a new object.
-    Settings With(const Settings& tOther) const
-    {
-        Settings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
-        return tResult;
+        tHandler08 = PassHandler(MakeHandler(0, pfn));
     }
 };
 
-// Values paired with the names an editor shows for them.
 // A name for one value of a member.
 struct Entry
 {
@@ -373,7 +387,7 @@ struct EntryArray
 // The settings of a number member: its smallest and largest value and the step an editor changes it by.
 struct IntSettings : Settings
 {
-    int aLimits[3];                   // 0x68
+    int aLimits[3];                     // 0x68
     EntryArray tEntries;                // 0x78
 
     IntSettings(int nWhich, int tValue) : Settings(&tEntries)
@@ -423,7 +437,6 @@ struct IntSettings : Settings
         sub_0000000140F07AF0((Settings_140F07AF0*)&tResult, (Settings_140F07AF0*)&tOther);
         return tResult;
     }
-
 };
 
 __forceinline MemberInfo* MemberInfo::ApplyHere(const IntSettings& tOther)
@@ -436,7 +449,7 @@ __forceinline MemberInfo* MemberInfo::ApplyHere(const IntSettings& tOther)
 struct TextData
 {
     virtual void Destroy(int nFlags);
-    volatile long nRefs;                // 0x08
+    std::atomic<int> nRefs;             // 0x08
 };
 struct SharedRef_0000000140614050;
 struct Shared_0000000140614050;
@@ -448,22 +461,18 @@ struct TextRef
 };
 struct Text : TextRef
 {
-
-    Text() { pData = 0; }
     explicit Text(const char* szText);
-    Text(Text&& tOther) { pData = tOther.pData; tOther.pData = 0; }
-    Text& operator=(Text&& tOther)
+    __forceinline void Take(Text& t)
     {
         TextData* pMine = pData;
-        pData = tOther.pData;
-        tOther.pData = pMine;
-        tOther.Assign(0);
-        return *this;
+        pData = t.pData;
+        t.pData = pMine;
+        t.Assign(0);
     }
     __forceinline ~Text()
     {
         TextData* pOld = pData;
-        if (pOld && _InterlockedExchangeAdd(&pOld->nRefs, -1) == 1)
+        if (pOld && pOld->nRefs-- == 1)
         {
             pOld->Destroy(0);
             if (g_0000000141DE7278)
@@ -474,19 +483,36 @@ struct Text : TextRef
     }
 };
 
-Text sub_00000001407E4900(const char* szText);   // 0x00000001407E4900
-inline Text::Text(const char* szText)
+struct String_1407E4900;
+String_1407E4900* sub_00000001407E4900(String_1407E4900* pString, const char* pText);   // 0x00000001407E4900
+struct Raw
 {
-    Text tNew;
-    Text* p = &tNew;
-    Text** pp = &p;
-    **pp = sub_00000001407E4900(szText);
-    pData = (**pp).pData;
-    (**pp).pData = 0;
+    TextData* pData;
+    __forceinline ~Raw()
+    {
+        TextData* pOld = pData;
+        if (pOld && pOld->nRefs-- == 1)
+        {
+            pOld->Destroy(0);
+            if (g_0000000141DE7278)
+                g_0000000141DE7278(pOld, 0);
+            else
+                sub_00000001407E3030(pOld, 0);
+        }
+    }
+};
+__forceinline Text::Text(const char* szText)
+{
+    pData = 0;
+    if (szText && *szText)
+    {
+        Raw tRaw;
+        Take(*(Text*)sub_00000001407E4900((String_1407E4900*)&tRaw, szText));
+    }
 }
 
-struct TextSettings;
 TextSettings operator<<(const TextSettings& tFirst, const Settings& tSecond);   // 0x0000000140F696D0
+// iblis: differs the recorded body writes the settings through its first parameter; here they are returned by value, which passes the same registers
 
 // The settings of a text member: its limits, the text it starts with and named values.
 struct TextSettings : Settings
@@ -522,9 +548,9 @@ ClassInfo* sub_0000000140F9C6A0(char* pObject)
     pClass->nSize = 0x158;
     pClass->szCategory = "Audio";
     AddFirst<StringMember>(pClass, "ChannelGroup", pObject + 0x148)
-        ->Apply(TextSettings(("Master")) << Settings((void*)sub_0000000140F9D2A0) << Settings("Name of the channel group the spectrum analyzer should listen to. By default, set to the master channel (global)"))
+        ->Apply(TextSettings(("Master")) << Settings(HANDLER08, &Owner_140F9C6A0::sub_0000000140F9D2A0) << Settings("Name of the channel group the spectrum analyzer should listen to. By default, set to the master channel (global)"))
         ->Add<IntMember>("Mode", pObject + 0x150)
-        ->ApplyHere(IntSettings(2, 1).With(IntSettings("Waveform", 0)).With(IntSettings("Spectrum", 1)).With(Settings((void*)sub_000000014094E698)).With(Settings("Tells the sampler what to sample<ul><li><c>Spectrum</c>: will sample the frequency spectrum of the audio channel</li><li><c>Waveform</c>: will sample the raw audio waveform</li></ul>")));
+        ->ApplyHere(IntSettings(2, 1).With(IntSettings("Waveform", 0)).With(IntSettings("Spectrum", 1)).With(Settings(HANDLER08, &Owner_140F9C6A0::sub_000000014094E698)).With(Settings("Tells the sampler what to sample<ul><li><c>Spectrum</c>: will sample the frequency spectrum of the audio channel</li><li><c>Waveform</c>: will sample the raw audio waveform</li></ul>")));
     pClass->Finish(pObject);
     return pClass;
 }

@@ -13,20 +13,36 @@ inline void* operator new(unsigned long long, void* pMemory) noexcept { return p
 
 struct MemberInfo;
 
+// A member's place in the class's list, -1 for none.
+struct Place
+{
+    int nValue;
+    Place() : nValue(-1) {}
+};
+
+// An array of pointers to members.
+struct MemberList
+{
+    void* pData;                        // 0x00
+    unsigned int nSize;                 // 0x08
+    unsigned int nCapacity;             // 0x0C
+
+    MemberList() : pData(0), nSize(0), nCapacity(0) {}
+};
+
 // Describes one reflected class: its name, category, size and list of members.
 struct ClassInfo
 {
     const char* szName;                 // 0x00
     const char* szCategory;             // 0x08
-    long long n10;                      // 0x10
+    Place tTitle;                       // 0x10  the member shown as the title
+    Place tDescription;                 // 0x14  the member shown as the description
     int nSize;                          // 0x18
     int n1C;                            // 0x1C
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    void* p38;                          // 0x38
+    MemberList tMembers;                // 0x20
+    MemberList tOther;                  // 0x30
 
-    ClassInfo() : szCategory("General"), n10(-1), n1C(0), p20(0), p28(0), p30(0), p38(0) {}
+    ClassInfo() : szCategory("General"), n1C(0) {}
 
     void AddMember(MemberInfo* pMember);   // 0x00000001407ECDB0
     void Finish(void* pObject);   // 0x00000001407ECE20
@@ -96,22 +112,17 @@ struct Guid
 {
     int nValue;                         // 0x00
     Guid() {}
-    explicit Guid(int nValueIn) : nValue(nValueIn) {}
 };
 
-// A member's kind; the top bit marks a list.
-struct Kind
+// A name as a member keeps it.
+struct Name
 {
-    unsigned int nValue;                // 0x00
-
-    void Set(int nKind, bool bList)
-    {
-        nValue = nKind;
-        if (bList)
-            nValue |= 0x80000000;
-    }
+    const char* sz;
+    Name() {}
+    Name(const char* s) : sz(s) {}
+    Name& operator=(const Name& t) { sz = t.sz; return *this; }
 };
-
+struct Kind { unsigned int nValue; Kind() {} Kind(int n) : nValue(n) {} Kind(int nKind, bool bList) { nValue = nKind; if (bList) nValue |= 0x80000000; } void Set(int nKind, bool bList) { nValue = nKind; if (bList) nValue |= 0x80000000; } };
 // One reflected member. Its fluent operators add the next member to the same class and return it.
 struct MemberInfo
 {
@@ -121,26 +132,20 @@ struct MemberInfo
     void* pTraits;                      // 0x18
     ClassInfo* pClass;                  // 0x20
     Guid tIndex;                        // 0x28
-    const char* szName;                 // 0x30
+    Name szName;                 // 0x30
     const char* szCategory;             // 0x38
 
-    __forceinline MemberInfo(int nKindIn, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
-        : pVtbl(g_00000001417320E0), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
-          szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0)
-    {
-        tKind.nValue = nKindIn;
-    }
-
-    // The same for a member that follows another.
     __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
     {
         pVtbl = g_00000001417320E0;
+        tKind.nValue = nKindIn;
+        if (bList)
+            tKind.nValue |= 0x80000000;
         pValue = pValueIn;
-        tKind.Set(nKindIn, bList);
-        szName = szNameIn;
         pTraits = pTraitsIn;
         pClass = pClassIn;
         tIndex.nValue = -1;
+        szName = szNameIn;
         szCategory = pClassIn ? pClassIn->szCategory : 0;
     }
 
@@ -272,8 +277,7 @@ struct Handler
     void Set(void* p, void* pfn) { pfnCall = pfn; pObject = pfn ? p : 0; }
 };
 
-// What a member's editor shows and does: flags, four handlers, a kind and a caption. Not original: the empty handlers are
-// cleared with SSE stores, from the zeros the original used.
+// What a member's editor shows and does: flags, four handlers, a kind and a caption.
 struct Settings
 {
     unsigned int nFlags;                // 0x00
@@ -298,7 +302,6 @@ struct Settings
         _mm_storeu_si128((__m128i*)&szCaption, tNone38);
         tHandler08.Set(sub_00000001403264A0(0), pfnCall);
     }
-
 };
 
 // Registers the class with its reflected members.
