@@ -18,9 +18,12 @@ def body(t):
     t=re.sub(r'(?m)^[^\n;]*_Interlocked\w+\([^\n]*$','',re.sub(r'(?m)^\s*(?:volatile (?:unsigned )?(?:long|int|short|char)|(?:unsigned )?(?:long|int|short|char) volatile) \w+;','',t))
     return re.sub(r'(?m)^template\s*<[^\n]*(SampleA_E|SampleB_E|LoadB|Raw_L)[^\n]*$','',re.sub(r'//[^\n]*','',t))
 def banned(t): return len(BANNED.findall(body(t)))
+# a local that is set and never used (C4189) is refused too
+def unused(t):
+    b=re.sub(r'//[^\n]*','',t); return sum(1 for m in set(re.findall(r'(?m)^\s+(?:const )?[\w:<>]+(?: [\w:<>]+)*[\s*&]+(?:const )?(\w+)(?: = [^;\n]+|\([^;\n]*\))?;',b)) if len(re.findall(r'\b%s\b'%re.escape(m),b))==1)
 def allm(s,va):
     if os.environ.get('LEVERS')!='1':
-        n=banned(s); return [x for x in _allm(s,va) if banned(x[1])<=n]
+        n=banned(s); u=unused(s); return [x for x in _allm(s,va) if banned(x[1])<=n and unused(x[1])<=u]
     return _allm(s,va)
 def _allm(s,va):
     out=[]
