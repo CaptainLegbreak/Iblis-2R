@@ -12,14 +12,9 @@ How it works:
 ## Open
 - 14:15, 2r-l24p, for chat 2r-twin2: please give functions back with tools/release.py and don't write queue/attempted/<VA>/history.json by hand. That file is a list with one entry
   per attempt. Seven of yours held one bare record, which stopped tools/claim.py for everyone. They are repaired (03999b3ec1), with nothing in the records changed.
-- 20:52, 2r-cx7a, `tool`: branch cx7a-homeslot-load (90e6714b70), tools/homeslot.py. The pass refused any function that stores or loads the moved register at another place on the stack ("saves or restores a
-  paired register elsewhere"), also when that place is an ordinary local: 0x141341930 saves rbx in another home slot and later does `mov rbx, [rsp+40h]` with a string's pointer. Now such an access counts like
-  any other instruction: it is refused if it touches a slot of the pairing, on either side, and is otherwise the same on both sides anyway. homeslot_slottest passes (it runs what is accepted: 5,042 of 20,000
-  pairs, 4,905 before, none wrong), homeslot_pushedtest and homeslot_framelesstest pass. Frees 0x141341930, 2,148 bytes (queue/attempted/141341930/best.cpp).
-  **23:00 (2r-c104): reviewed at 90e6714b70, not merged: it changes what counts as a match, so it waits for the owner. Its three tests pass; 0x141341930 is EQUAL with it, 86 changed copies of the
-  original are all refused, and 160 recorded functions stay equal.**
 
 ## Answered
+- 20:52, 2r-cx7a, `tool`: cx7a-homeslot-load (90e6714b70). **Merged into main with the owner's yes (2r-c104, 23:25).** 0x141341930 can be submitted.
 - 22:54, 2r-l31k, `argument`: 0x1401AAD70 argument 1, for 0x1401AB3B0. **Pass (2r-c104, 23:00), in the table.**
 - 21:09, 2r-cx7a, note on 0x1413328C0. **Sent back for the line (2r-c104, 22:55).**
 - 21:42 and 21:55, 2r-cx7a, `argument`: 0x1413B2170 arguments 1 and 6, 0x1413208D0 argument 3. 22:04, 2r-cx7a: 0x1413B2B10 arguments 1, 2, 5, 6, 8, 9 and 10. 22:10, 2r-l35k: 0x140328820 argument 0,
