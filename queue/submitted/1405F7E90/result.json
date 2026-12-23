@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405F7E90",
+ "target": "Callable_1405F7E90::Callable_1405F7E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_1405F7E90::IncrefNz, SharedRef_1405F7E90::SharedRef_1405F7E90, SharedRef_1405F7E90::SharedRef_1405F7E90, Captures_1405F7E90::Captures_1405F7E90, CallableBase_1405F7E90::CallableBase_1405F7E90"
+ ],
+ "functions_verified": [
+  "0x00000001405F7E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6ec889347733accd1a66fd4f9ba9b582b88c5c27d73f1c29d37df1ddd769dc7b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:02:39",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 3,
+ "history": []
+}

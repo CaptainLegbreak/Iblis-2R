@@ -39,4 +39,4 @@ struct C_14139EF68
     virtual void Slot34();
 };
 
-void (C_14139EF68::*volatile gp_14139EF68)() = &C_14139EF68::Slot34;
+void (C_14139EF68::*gp_14139EF68)() = &C_14139EF68::Slot34;
