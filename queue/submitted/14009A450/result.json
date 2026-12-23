@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014009A450",
+ "target": "sub_000000014009A450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Queue_14009A450::Queue_14009A450, Condition_14009A450::Condition_14009A450, Function_14009A450::Function_14009A450, Worker_14009A450::Worker_14009A450"
+ ],
+ "functions_verified": [
+  "0x000000014009A450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x4",
+  "gave the guard read at +0x13 the registers of the original"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "574ea3e17b3a989753a116efb4902127177bd0b11cbc9e49a3273156ca419fa1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 08:52:48",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:44:01Z",
+   "released": "2026-12-22 07:48:19Z",
+   "reason": "zeroing register choice in the queue slots; layout found; notes in NOTES.md",
+   "compiles": 11,
+   "distance": 1001,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (233 bytes)): sub_000000014009A450: ours is 285 bytes, the original is 284",
+   "best": true
+  }
+ ]
+}

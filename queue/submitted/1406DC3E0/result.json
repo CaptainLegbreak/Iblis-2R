@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406DC3E0",
+ "target": "sub_00000001406DC3E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, RegistryBase_1406DC3E0::RegistryBase_1406DC3E0, Registry_1406DC3E0::Registry_1406DC3E0"
+ ],
+ "functions_verified": [
+  "0x00000001406DC3E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x4",
+  "gave the guard read at +0x13 the registers of the original"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5dcaa5a4ba25004e2d8d822401c95a97ffeedaed2c2504803e42bd4328fd44e0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 08:52:49",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l3q4",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:02:27",
+   "released": "2026-12-16 15:06:26",
+   "reason": "Static singleton: our compile elides the first vtable store and the zero stores before InitializeSRWLock (static known zero), 125 vs 152 B. See NOTES.md",
+   "compiles": 2,
+   "distance": 1036,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (72 bytes)): sub_00000001406DC3E0: ours is 116 bytes, the original is 152",
+   "best": true
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:37:16",
+   "released": "2026-12-19 23:37:53",
+   "reason": "thread-safe static singleton: guard uses SECREL (_Init_thread_epoch), parked with the thread-local family; 125 vs 152",
+   "compiles": 1,
+   "distance": 1036,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (72 bytes)): sub_00000001406DC3E0: ours is 116 bytes, the original is 152"
+  }
+ ]
+}

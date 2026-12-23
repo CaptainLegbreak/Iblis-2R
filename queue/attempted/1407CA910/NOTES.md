@@ -1,6 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-16 19:31:30
-
-Original-image compatibility: guarded iblis_original_image.py throughout; original dump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c. Absent/recovered pages excluded.
-
-Nine scratch attempts. Original is external-state registry: Buffer header0/8/10 and128 B inline storage, records[4] starting98 each120 B, taggedPayload40 at518 and540, ushortflags568. String ctor7CBBE0 verified at64 B, stride288 via surrounding record. At-exit callback actual1415B9CD0. Flat external-global initializer274 normalized B (target271), hoists integerzeroRSI across string calls. Actual static State drops BSS-zero stores228 B; external-State placement construction260 B; explicit16+16+8 tagged-payload zero views fix post-loop body but retain RSI274 B. Count memset removes RSI264 B but uses XOR EAX andLEA EDI4, originalMOV EDI4 andMOV count,imm0 plus alignedloop. Floating union zero view268 B retained labelled non-original: removes RSI, but emits XORPS/MOVSD vs originalMOVQimm0 and missesloop3-byte alignment. All post-loop tagged payload stores/order thenatexit/footer recovered. Volatile count changes no body. No hiddencallbody unknown. Candidate is not EQUAL; do not treat header spelling as original. Fair bounded family stopped.
