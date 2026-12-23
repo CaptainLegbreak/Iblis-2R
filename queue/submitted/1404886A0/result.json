@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404886A0",
+ "target": "sub_00000001404886A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitType, UNITS_GetUnitId, AITACTICS_ChangeModeAndTargetCoordinates, MONSTERS_GetPathInfo, SUNIT_SetFlagEx, QUESTS_GetQuestData, QUESTS_StartPortalTimer"
+ ],
+ "functions_verified": [
+  "0x00000001404886A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9174f65f86d45792aac7be07db150d8623e083d9742c9e45913cfe75923b0466",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:51:00",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 3,
+ "history": []
+}
