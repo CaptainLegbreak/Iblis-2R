@@ -141,7 +141,7 @@ int sub_000000014045AA40(void* pUnused, D2UnitStrc* pUnit, int nStat, int nValue
 int CanApply(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x000000014045A950
 StatList* ApplyState(D2CurseStrc* pCurse);   // 0x00000001403AEF40
 // iblis: differs the same object under the type this unit uses
-void sub_000000014045A8C0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nState);   // 0x000000014045A8C0
+void sub_000000014045A8C0();   // 0x000000014045A8C0
 void sub_0000000140441530(D2GameStrc* pGame, D2UnitStrc* pUnit, AiControl_14045B670* pAiControl, int nAiState);   // 0x0000000140441530
 // iblis: differs the same object under the type this unit uses
 int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254220
@@ -150,7 +150,7 @@ int sub_0000000140250EA0(StatList* pStatList, int nKey, D2ItemStatCostTxt* pReco
 // iblis: differs the same object under the type this unit uses
 void sub_00000001403C9CA0(void* pUnused, D2UnitStrc* pUnit, int nType, int nState);   // 0x00000001403C9CA0
 long long sub_00000001403B6C30(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, int nSkillId, int nSkillLevel, int nOwnerGuid, int nFunction, int nType, int nState, D2UnitStrc* pOwner);   // 0x00000001403B6C30
-static __declspec(noinline) void sub_00000001403B6D00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, D2UnitStrc* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);
+static __declspec(noinline) void sub_00000001403B6D00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, D2UnitStrc* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);   // 0x00000001403B6D00
 
 // The verified body, kept here so the compiler sees that it keeps no pointer to the events, as the original's
 // whole-program build did.
@@ -265,7 +265,7 @@ struct Defaults_140377340
     char pad107;
     int nValue;              // 0x108
 };
-static __declspec(noinline) Style_140377340 sub_0000000140377340(Defaults_140377340* pDefaults, Unit_140377340* pUnit);
+static __declspec(noinline) Style_140377340 sub_0000000140377340(Defaults_140377340* pDefaults, Unit_140377340* pUnit);   // 0x0000000140377340
 
 // The verified body, kept here so the compiler sees which registers the call leaves alone, as the original's
 // whole-program build did.
@@ -298,7 +298,7 @@ inline int GetOwnerGuid(D2UnitStrc* pUnit)
         nGuid = pUnit->dwOwnerGUID;
     return nGuid;
 }
-static __declspec(noinline) int sub_000000014045AB40(D2UnitStrc* pUnit, void* pArg);
+static __declspec(noinline) int sub_000000014045AB40(D2UnitStrc* pUnit, void* pArg);   // 0x000000014045AB40
 // The verified body, kept here so the compiler sees that the callback keeps no pointer to the arguments, as the
 // original's whole-program build did.
 // 0x000000014045AB40
@@ -333,7 +333,7 @@ static int sub_000000014045AB40(D2UnitStrc* pUnit, void* pArg)
     tCurse.nStat = pArgs->nAuraStat[0];
     tCurse.nStatValue = nValue;
     tCurse.nState = pArgs->nAuraTargetState;
-    tCurse.pStateRemoveCallback = pArgs->bResetAi ? sub_000000014045A8C0 : nullptr;
+    tCurse.pStateRemoveCallback = pArgs->bResetAi ? reinterpret_cast<void (*)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nState)>(sub_000000014045A8C0) : nullptr;
     StatList* pStatList = ApplyState(&tCurse);
     if (!pStatList)
         return 0;
