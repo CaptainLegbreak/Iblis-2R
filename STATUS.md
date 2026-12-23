@@ -6,9 +6,9 @@ are in the [README](README.md) and the [interactive grid](https://raw.githack.co
 
 | | |
 |---|---|
-| Functions | 57,146 (49,190 with unwind entries, 7,956 leaf functions: call targets, address-taken, or in a code pointer table) |
-| Code bytes | 22,307,198 |
-| Targets | 51,207 game functions |
+| Functions | 57,333 (49,190 with unwind entries, 8,143 leaf functions: call targets, address-taken, or in a code pointer table) |
+| Code bytes | 22,334,080 |
+| Targets | 51,394 game functions |
 | Library code (not a target) | 5,669: Microsoft runtime by identity; FMOD, bgs-sdk, Botan, Granny, NVIDIA NGX, bsNetwork, ICU, libcurl, libvpx and the prebuilt protobuf runtime by source path or published source |
 | Missing (not a target) | 1 function grazes a residual zero run; the 105 previously zero-filled pages are now filled from a verified static decode of the retail `.text` (`build/missing.json`) |
 | Arxan-protected (not a target) | 269 functions |
