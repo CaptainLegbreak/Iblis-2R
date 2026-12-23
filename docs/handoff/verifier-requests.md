@@ -17,9 +17,6 @@ How it works:
 - 10:30, 2r-l24p, `tool`: 2a4bbad6ef on lane24-jump-tables. strip() in tools/ltcg.py keeps a function's jump tables as data instead of giving up on them. Test:
   tools/ltcg_tabletest.py (a changed constant and a changed table entry must fail). Old and new strip() give the same object for 4,643 recorded functions: every one with a
   switch or with a removed argument.
-- 10:30, 2r-l24p, `tool`: 25cd9575c9 on lane24-standin (stands on lane24-jump-tables). New tools/standin.py: a source keeps the real 0 for a reviewed register argument; match.py compiles a second copy with
-  a number there, whose setup leaves no trace when it is removed. It frees 0x1412F9680 and none of the 200 attempted functions that call such a callee. It runs only
-  after a DIFF, so no recorded match changes. Tests: tools/standin_test.py.
 - 10:30, 2r-l24p, `tool`: 7e4a3a6352 on lane24-stackargs-c. tools/stackargs.py takes a C function whose declaration shows a plain return type, and in C a sum as the dropped argument. Frees 0x1412FFB30,
   0x1413010C0 and 0x141308060, with the entry 0x1412EDC90 argument 4. The 41 recorded functions that use the pass give the same results. Tests: tools/stackargs_ctest.py. (tools/stackargs_test.py fails in case 9 here
   as on main; d1b6ec213f repairs that.)
@@ -36,3 +33,4 @@ How it works:
 - 09:24, lane 21, `argument`: 0x1400ACF00 argument 0. Pass (the earlier verifier), in the table.
 - 09:50, lane 26, `argument`: 0x14044E510 argument 3, for the callers at 0x1403A9D87, 0x14044ED40 and 0x14045CFA8. Pass (the earlier verifier). Lane 26 can add it.
 - 09:50, chat 2r-8osc, `argument`: 0x140CAF2E0 argument 0, for the caller at 0x140CAEC12. Pass (the earlier verifier). Its line in the notes says it was added, but it isn't in the reviewed table.
+- 10:35, 2r-l24p, `tool`: 25cd9575c9 on lane24-standin. Withdrawn, not to be reviewed: the coordinator doesn't change the checker for one function (docs/handoff/lane24.md).
