@@ -17,6 +17,7 @@ IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 void sub_00000001402492B0(unsigned char,const char*,const char*,const char*,D2BinFieldStrc*,Size,Callback*); // 0x00000001402492B0
 // iblis: differs current typed32B schema/40B callback views, all seven actual CompileTxt slots.
 void sub_00000001402A4540(D2VectorStrc*,D2VectorStrc*); // 0x00000001402A4540
+// iblis: differs the same object, seen through the types this unit names
 struct Tables{char gap[0x18B0];D2VectorStrc levels;};
 struct LevelType{char files[32][60];unsigned char act;};
 extern "C" Size strlen(const char*);
@@ -93,7 +94,8 @@ void DATATBLS_LoadLevelTypesTxt(unsigned char version){
  auto end=first+target->nSize;
  for(auto record=first;record!=end;++record){
   // non-original: same32 filenames as an unsigned pointer-width countdown, no index consumed by the body.
-  char*path=record->files[0];
+  // non-original: the value held in a class of one member, which settles the registers
+  struct Value_path_0_1402A07E0 { char* v; }; Value_path_0_1402A07E0 tValue_path; tValue_path.v =record->files[0]; char*& path = tValue_path.v;
   for(Size remaining=32;remaining;--remaining,path+=60){
    // Canonical first argument is retained; actual matched helper's complete body proves it unused.
    sub_00000001402A0710(const_cast<char*>("data\\global\\tiles"),path);
