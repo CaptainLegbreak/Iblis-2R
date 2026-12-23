@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CD04C0",
+ "target": "sub_0000000140CD04C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, Buffer_140CD04C0::Buffer_140CD04C0, Buffer_140CD04C0::~Buffer_140CD04C0, Buffer_140CD04C0::Set, ??_GBuffer_140CD04C0@@QEAAPEAXI@Z, Owned_1400F9010::Owned_1400F9010, Owned_1400F9010::~Owned_1400F9010, Iterator_140CD04C0::Iterator_140CD04C0, IdObjectMap_1400F9010::Find"
+ ],
+ "functions_verified": [
+  "0x0000000140CD04C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b02fda32e9a244e8f13fe3ec96e15fb8ed5fcd9158f87647b6e993b0d0304472",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:09:40",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": []
+}
