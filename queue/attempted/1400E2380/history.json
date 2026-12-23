@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:49:21Z",
+  "released": "2026-12-23 22:12:18Z",
+  "reason": "same instruction shape; needs 0x140097E80 argument 3 in ltcg_dropped_args (callee never reads r9, stores 0xFF itself) and a register permutation (orig nArg4 r15, nType r13, nOverlay r14, player rbp); seed roll keeps n-1 recomputed in orig; see NOTES",
+  "compiles": 34,
+  "distance": 1026,
+  "last_problem": "sub_00000001400E2380: ours is 1377 bytes, the original is 1349",
+  "best": true
+ }
+]

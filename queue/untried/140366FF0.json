@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:12:18Z",
+  "reason": "heavily changed in D2R (weak_ptr lock, open callee 0x140321BF0); lane moved on"
+ }
+]
