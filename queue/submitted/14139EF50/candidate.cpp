@@ -1,6 +1,6 @@
-// The compiler's call thunk for a pointer to virtual slot 30 (+0xF0).
-// 0x000000014139EF5C thunk vcall:C_14139EF5C
-struct C_14139EF5C
+// The compiler's call thunk for a pointer to virtual slot 28 (+0xE0).
+// 0x000000014139EF50 thunk vcall:C_14139EF50
+struct C_14139EF50
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -31,8 +31,6 @@ struct C_14139EF5C
     virtual void Slot26();
     virtual void Slot27();
     virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
 };
 
-void (C_14139EF5C::*volatile gp_14139EF5C)() = &C_14139EF5C::Slot30;
+void (C_14139EF50::*gp_14139EF50)() = &C_14139EF50::Slot28;
