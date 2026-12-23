@@ -4406,6 +4406,51 @@
    "sites": 3,
    "manual": true,
    "evidence": "The body writes rcx before it reads it. The calls 0x1406BFC8E, 0x1406C0A29 and 0x1406C0E06 leave whatever the call before left; no jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-8osc, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md)."
+  },
+  "0x0000000140377CF0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body writes rcx before it reads it. The calls 0x14030C243, 0x1403774E4 and 0x14037798A leave rcx. No jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-cx7a, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md); the owner said yes to it as well."
+  },
+  "0x00000001401174E0": {
+   "name": "",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes r8 before it reads it, and the calls it makes before that do not read it. The call 0x1401177A5 leaves r8. No jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-cx7a, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md); the owner said yes to it as well."
+  },
+  "0x000000014054D280": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body writes rcx before it reads it. The calls 0x14055BCDD, 0x140572BB4 and 0x1405B4173 hold a leftover reference count. No jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-cx7a, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md)."
+  },
+  "0x00000001403F4790": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "The body stores rcx to its home slot, writes a 4-byte point over it and reads only that. The calls 0x1403F4982, 0x1403F4BE7, 0x1403F6C90 and 0x140402949 leave rcx. No jumps, address uses or pointers to it. The recorded definition declares it. Found by 2r-cx7a, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md)."
+  },
+  "0x00000001403BBD40": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body stores r9d to its home slot and never reads the slot before it writes it. The calls 0x1403BCC81, 0x1403BCE00 and 0x1403BCE7E leave r9. No jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-cx7a, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md)."
   }
  }
 }
