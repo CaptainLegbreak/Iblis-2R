@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001412CC490",
  "target": "is_counted_repeat",
  "problems": [],
@@ -32,5 +32,7 @@
    "distance": null,
    "last_problem": "sub_00000001412CC490: ours ends after 105 bytes, but the original continues (next byte 33)"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:34:30"
 }
