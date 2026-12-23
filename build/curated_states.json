@@ -2876,6 +2876,98 @@
   "0x0000000141439350": {
    "state": "middleware",
    "reason": "ICU (third-party library, owner ruling 2026-12-22): common/umapfile.cpp uprv_mapFile"
+  },
+  "0x000000014005BA00": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/padding.cpp allowed_signature_paddings: the same names (DSA, ECDSA, ECGDSA, ECKCDSA, GOST-34.10, RSA with EMSA1, EMSA4, EMSA3)"
+  },
+  "0x00000001414B5CA0": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/emsa_pkcs1 EMSA_PKCS1v15::config_for_x509: both of its error texts and \"EMSA3\""
+  },
+  "0x00000001414B61B0": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/emsa_pkcs1 EMSA_PKCS1v15_Raw constructor: makes the hash by name and calls pkcs_hash_id"
+  },
+  "0x00000001414B64C0": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/emsa_pkcs1 EMSA_PKCS1v15_Raw::encoding_of: its error text names it"
+  },
+  "0x00000001414B6680": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/emsa1 emsa1_encoding: called by EMSA1::verify, on secure vectors"
+  },
+  "0x00000001414B67F0": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/emsa1 EMSA1::name: \"EMSA1(\" and the hash name"
+  },
+  "0x00000001414B6A10": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/emsa1 EMSA1::verify: encoding, length check, leading zero bytes"
+  },
+  "0x00000001414B6B20": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/emsa1 EMSA1::config_for_x509: \"EMSA1(\" and the same steps as 0x1414B5CA0"
+  },
+  "0x00000001414B7080": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): kdf/prf_tls TLS_PRF constructor: \"HMAC(MD5)\" and \"HMAC(SHA-1)\""
+  },
+  "0x00000001414B72F0": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): kdf/prf_tls P_hash: the same steps in the same order, called only by the two kdf functions"
+  },
+  "0x00000001414B75D0": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): kdf/prf_tls TLS_PRF::kdf: label and salt, P_hash twice"
+  },
+  "0x00000001414B7780": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): kdf/prf_tls TLS_12_PRF::kdf: label and salt, P_hash once"
+  },
+  "0x00000001414B7900": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): math/mp bigint_monty_redc_4: called only by bigint_monty_redc (0x14149C720) for its six fixed sizes; the size is taken from the order of code size"
+  },
+  "0x00000001414B7CF0": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): math/mp bigint_monty_redc_6: called only by bigint_monty_redc (0x14149C720) for its six fixed sizes; the size is taken from the order of code size"
+  },
+  "0x00000001414B8490": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): math/mp bigint_monty_redc_8: called only by bigint_monty_redc (0x14149C720) for its six fixed sizes; the size is taken from the order of code size"
+  },
+  "0x00000001414B90E0": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): math/mp bigint_monty_redc_16: called only by bigint_monty_redc (0x14149C720) for its six fixed sizes; the size is taken from the order of code size"
+  },
+  "0x00000001414BBCE0": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): math/mp bigint_monty_redc_24: called only by bigint_monty_redc (0x14149C720) for its six fixed sizes; the size is taken from the order of code size"
+  },
+  "0x00000001414C1DC0": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): math/mp bigint_monty_redc_32: called only by bigint_monty_redc (0x14149C720) for its six fixed sizes; the size is taken from the order of code size"
+  },
+  "0x00000001414CED30": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): utils/cpuid/cpuid_x86.cpp CPU feature detection: GenuineIntel, AuthenticAMD, leaf 0x80000005; called only by marked code"
+  },
+  "0x00000001414CEFD0": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/mgf1 mgf1_mask: the same loop, called only by the two marked signature padding functions"
+  },
+  "0x00000001414CF190": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/padding.cpp get_sig_paddings: map lookup with at(), called only by 0x1414CF2F0"
+  },
+  "0x00000001414CF2F0": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/padding.cpp sig_algo_and_pad_ok: called only by the config_for_x509 functions"
+  },
+  "0x00000001414CFD40": {
+   "state": "middleware",
+   "reason": "Botan 2.10.0 (third-party crypto library; the owner left the choice to best judgement when asked about these 23, 2026-12-23): pk_pad/hash_id pkcs_hash_id: \"No PKCS #1 identifier for \" and \"Parallel(MD5,SHA-160)\""
   }
  }
 }
