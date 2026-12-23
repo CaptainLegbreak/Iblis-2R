@@ -4486,18 +4486,6 @@ Still open and closer as the other standard, not worked yet (distance now, with 
   `const String* pText = b ? &tOther : &tText; return pText;` (0x1406931C0, 38 off to 0).
 - **A one-member move of a pointer** (`load; store 0 to the source; store`) in an init list: a small static `Release(void*& p)` (0x1406931C0).
 - **A flag kept in a register over several exits**: an `int` local is not threaded where a `bool` or `char` is (0x140D10EE0, still open because the original's is a byte).
-Still open and closer as the other standard (distance now, other standard; functions of 2r-cx7a's list, take any):
-140572B50 (11, 8), 1407EE3F0 (16.5, 8), 140123050 (12, 9.25), 14081DE20 (13, 10), 1413AB4A0 (13, 11.25), 1405C7F80 (17.5,
-12.5), 1401176E0 (38.75, 13), 140124770 (18.5, 13.75), 1409CF3B0 (24, 13.75), 1408FBC50 (18, 14), 1402BEF00 (16.75, 14.5),
-14003A100 (19, 15), 1407EC860 (21.25, 18.5), 140950090 (28, 19), 140D1CF80 (24.25, 19.25), 1407BD0C0 (22.75, 20), 1405C5D20
-(24, 20), 1409AC3E0 (26, 21.5), 140649E90 (29.25, 21.5), 14012B2C0 (42.5, 21.5), 1403D9F10 (31.25, 22.5), 140799540 (39.5,
-22.5), 1402AB110 (25.75, 22.75), 14040A600 (34.75, 24), 1403FA1E0 (31.25, 24.5), 140CA2320 (47.75, 24.75), 1408FA3A0 (32.75,
-25.75), 141345040 (41.75, 25.75), 140D15720 (29.75, 26), 1404229A0 (38, 27.5), 1407F6340 (45.25, 27.5), 1402EC6D0 (82.25,
-28), 140A238C0 (35.75, 29.5), 14053A230 (35.75, 30), 14064A030 (51, 30.25), 140FC2FC0 (35.5, 31.25), 140438220 (37.25, 32),
-1405BB2C0 (37.5, 33), 1403F5380 (41.75, 33.5), 140BD3DB0 (38.75, 34.5), 1403F49C0 (62.5, 36.75), 14139AA80 (45.5, 38.75),
-140FC4C80 (46.25, 38.75), 1402C8DA0 (44.25, 39.25), 1403B3D90 (53.25, 47.25), 14093EA90 (57.5, 51), 1401FC750 (71, 59.75),
-140F78250 (200.75, 62.75), 140C55350 (86.25, 76.25), 1401189B0 (119, 81), 140119AF0 (355.25, 83.25), 140C7DED0 (150.75,
-84.5), 140401BB0 (130, 101.75), 140F741B0 (2092.25, 1426.75)
 
 ## The string's append and assign (2r-9zy1, 2026-12-23)
 
