@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:05:38Z",
+  "released": "2026-12-23 22:10:30Z",
+  "reason": "Every instruction matches; only block order differs (the image has SetStat(0) and AttachSound after the else path, AddStat falling into the drop). Variants tried are in NOTES.md; possibly PGO block order",
+  "compiles": 36,
+  "distance": 1020,
+  "last_problem": "D2GAME_PickupGold: ours is 597 bytes, the original is 617",
+  "best": true
+ }
+]
