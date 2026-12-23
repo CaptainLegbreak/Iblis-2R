@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:55:15Z",
+  "released": "2026-12-23 21:59:34Z",
+  "reason": "4 bytes at +0x75: the inlined UNITS_GetX switch temp is ecx in ours, edx in the original; rest equal; filed equivalent; see NOTES",
+  "compiles": 11,
+  "distance": 4,
+  "last_problem": "sub_0000000140132C00: 4 byte(s) differ, first at +0x75: ours c8 83 e9 02 74 3b 83 e9 / original d0 83 ea 02 74 3b 83 ea",
+  "best": true
+ }
+]
