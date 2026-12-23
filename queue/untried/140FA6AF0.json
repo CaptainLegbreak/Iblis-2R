@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 19:35:03Z",
   "reason": "blocked: 0x140FA83E0 bool arg (r9) never set, needs LTCG entry"
+ },
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "time": "2026-12-23 04:16:16Z",
+  "reason": "source ready in d2r/lane16/needs-dropped-args, waits on 0x140FA83E0 argument 3"
  }
 ]
