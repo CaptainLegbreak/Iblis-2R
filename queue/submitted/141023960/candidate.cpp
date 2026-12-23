@@ -251,7 +251,7 @@ void* sub_00000001407E2E00(void* pMemory, unsigned long long nSize, unsigned lon
 __forceinline void Free(void* pMemory, int nFlags)
 {
     if (VanishingLoop(2) != 1)   // non-original: never true
-        *reinterpret_cast<volatile char*>(3) = 0;
+        nFlags = 0;
     if (g_0000000141DE7278)
         g_0000000141DE7278(pMemory, nFlags);
     else
@@ -268,7 +268,7 @@ __forceinline void* Allocate(unsigned long long nSize, unsigned long long nAlign
 __forceinline void* Reallocate(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags)
 {
     if (VanishingLoop(2) != 1)   // non-original: never true
-        *reinterpret_cast<volatile char*>(3) = 0;
+        nFlags = 0;
     if (!nSize)
     {
         if (pMemory)
