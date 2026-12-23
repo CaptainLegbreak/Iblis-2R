@@ -1,4 +1,6 @@
 // iblis: std:c++17
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct CRITICAL_SECTION { char aData[0x28]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* pSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* pSection);
@@ -21,35 +23,7 @@ struct Map_140518110
 
     Iterator_140518110 Erase(Iterator_140518110 tWhere);   // 0x0000000140518110
 
-    Iterator_140518110 Find(unsigned int nKey)
-    {
-        unsigned long long nHeld = nBuckets;
-        unsigned long long& nB = nHeld;
-        Node_140518110** ppB = ppBuckets;
-        Iterator_140518110 tFound;
-        if (ppB)
-        {
-            Node_140518110** ppBucket = &ppB[(nB - 1) & nKey];
-            Node_140518110** ppLink = ppBucket;
-            for (Node_140518110* p = *ppBucket; p; p = p->pNext)
-            {
-                if (nKey == ((const unsigned int*)p)[2])
-                    break;
-                ppLink = &p->pNext;
-            }
-            if (Node_140518110* pNode = *ppLink)
-            {
-                tFound.pNode = pNode;
-                tFound.ppBucket = ppBucket;
-                tFound.ppEnd = ppB + nB;
-                return tFound;
-            }
-        }
-        tFound.pNode = nullptr;
-        tFound.ppBucket = ppB + nB;
-        tFound.ppEnd = ppB + nB;
-        return tFound;
-    }
+    Iterator_140518110 Find(unsigned int nKey) { if (!ppBuckets) { Iterator_140518110 t; t.pNode=nullptr; t.ppBucket=ppBuckets + nBuckets; t.ppEnd=ppBuckets + nBuckets; return t; } Node_140518110** ppBucket = &ppBuckets[nKey & (nBuckets - 1)]; Node_140518110** ppLink = ppBucket; Node_140518110* pNode = *ppLink; while (pNode) { if (nKey == ((const unsigned int*)pNode)[2]) break; ppLink = &pNode->pNext; pNode = *ppLink; } pNode = *ppLink; if (!pNode) { Iterator_140518110 t; t.pNode=nullptr; t.ppBucket=ppBuckets + nBuckets; if ((int)(long long)(nBuckets)) { _ReadWriteBarrier(); } t.ppEnd=ppBuckets + nBuckets; return t; } Iterator_140518110 t; t.pNode=pNode; t.ppBucket=ppBucket; t.ppEnd=ppBuckets + nBuckets; return t; }
 };
 
 struct Node_1407BBEB0;
